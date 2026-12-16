@@ -283,6 +283,22 @@ fun HomeScreen(
                     detail = "Ten verb forms in the tenses you choose, about 3 min",
                     onClick = onVerbs,
                 )
+                o.readSuggestion?.let { r ->
+                    PlanRow(
+                        done = false,
+                        title = "Leggere: ${r.title}",
+                        detail = "About ${r.percent}% of the words are ones you know. Reading a little every day pays off.",
+                        onClick = { onStartLesson(r.unitId, r.lessonId) },
+                    )
+                }
+                o.listenSuggestion?.let { l ->
+                    PlanRow(
+                        done = false,
+                        title = "Ascoltare: ${l.title}",
+                        detail = "About ${l.percent}% of the words are ones you know.",
+                        onClick = { onStartLesson(l.unitId, l.lessonId) },
+                    )
+                }
                 if (o.probeAvailable) {
                     PlanRow(
                         done = false,

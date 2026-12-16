@@ -8,6 +8,7 @@ object WhatsNew {
     val notes: List<WhatsNewNote> = listOf(
         WhatsNewNote(1, "New: after a few days away, Ripasso shows a lighter day instead of a pile of cards. Settings now folds the rarely used options away."),
         WhatsNewNote(2, "New: the Lettura and Ascolto libraries now reach B1 and B2, with over 100 reading texts and 120 recordings in all. Find them in the course map."),
+        WhatsNewNote(3, "New: Today suggests a reading and a listening text at about the right level, wrong typed answers get a hint and a second try, and Parla is a daily round of speaking. Progress now counts the words you read and hear."),
     )
 
     /** The newest note the learner has not dismissed yet. */

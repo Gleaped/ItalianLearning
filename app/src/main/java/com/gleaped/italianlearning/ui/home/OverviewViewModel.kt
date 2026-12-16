@@ -32,6 +32,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOn
+import com.gleaped.italianlearning.domain.coverage.TextCoverage
+import com.gleaped.italianlearning.domain.coverage.TextSuggestion
+import com.gleaped.italianlearning.domain.coverage.TextSuggestions
 
 /** Everything Home, the course map and unit pages need. */
 data class Overview(
@@ -58,6 +63,9 @@ data class Overview(
     val speakDoneToday: Boolean = false,
     /** Enough old questions are waiting for "Ripasso a distanza". */
     val probeAvailable: Boolean = false,
+    /** A reading and a listening text at about the right difficulty, from the libraries. */
+    val readSuggestion: TextSuggestion? = null,
+    val listenSuggestion: TextSuggestion? = null,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
     /** Rough exam score estimate from the answers so far. */
@@ -110,6 +118,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             val lesson = content.units[saved.unitId]?.lessons?.firstOrNull { it.id == saved.lessonId }
             lesson != null && saved.index in 1..lesson.exercises.size
         }
+        val known = knownFor(content, completed)
         val courseProgress = CourseProgress(content.course, content.units, completed, settings.unlockAllUnits)
         Overview(
             content = content,
@@ -127,13 +136,25 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             mixDoneToday = extra.lastMixDay == today,
             speakAvailable = completed.size >= SpeakingMix.MIN_LESSONS,
             speakDoneToday = extra.lastSpeakDay == today,
+            readSuggestion = TextSuggestions.suggest(content.course, content.units, "LET", completed, known),
+            listenSuggestion = TextSuggestions.suggest(content.course, content.units, "ASC", completed, known),
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             readiness = ExamReadiness.estimate(SkillStats.bySkill(extra.attempts, today)),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.levelProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private var knownCache: Pair<Set<String>, Set<String>>? = null
+
+    /** The words met so far; rebuilt only when a lesson has been finished since last time. */
+    private fun knownFor(content: CourseContent, completed: Set<String>): Set<String> {
+        knownCache?.let { (key, words) -> if (key == completed) return words }
+        val words = TextCoverage.knownWords(content.course, content.units, completed)
+        knownCache = completed to words
+        return words
+    }
 
     /** Last week in a sentence, until it is dismissed. */
     val recap: StateFlow<WeekSummary?> = combine(
