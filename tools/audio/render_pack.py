@@ -40,6 +40,11 @@ VOICES = {
     "f": ({"im_nicola": 0.5, "am_adam": 0.5}, 0.95),
 }
 TALKER_CODES = "abcdef"
+# "Velluto" style (app: Settings, Recorded voices): the same lines in warm, low, slower voices.
+# g replaces the main voice, h the second speaker. Tasteful and never explicit.
+VOICES["g"] = ({"if_sara": 0.55, "af_nicole": 0.45}, 0.86)
+VOICES["h"] = ({"im_nicola": 0.65, "am_onyx": 0.35}, 0.88)
+STYLE_CODES = {"a": "g", "b": "h"}
 
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
@@ -72,6 +77,10 @@ class Lines:
     def add(self, text, voice="a"):
         if isinstance(text, str) and text.strip():
             self.items.setdefault(key(text, voice), (norm(text), voice))
+            # Every main or second-speaker line also gets its Velluto twin.
+            styled = STYLE_CODES.get(voice)
+            if styled:
+                self.items.setdefault(key(text, styled), (norm(text), styled))
 
     def add_dialogue(self, text, second=False):
         for i, turn in enumerate(dialogue_turns(text)):
