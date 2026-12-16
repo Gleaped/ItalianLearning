@@ -164,7 +164,7 @@ fun HomeScreen(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     MajorcaTile(
-                        "🃏", "Ripasso", if (reviewCount == 0) "tutto fatto" else "$reviewCount carte",
+                        "🃏", "Ripasso", if (reviewCount == 0) "tutto fatto" else if (reviewCount > 20) "con calma" else "$reviewCount carte",
                         TileStyle.TERRACOTTA, Modifier.weight(1f), onReview,
                     )
                     MajorcaTile(
@@ -265,6 +265,7 @@ fun HomeScreen(
                     title = "Review cards",
                     detail = when {
                         reviewReady == 0 -> "Nothing waiting right now"
+                        reviewReady > 20 -> "A few minutes is plenty today, the rest can wait"
                         o.reviewEased -> "${o.dueReviews} for today, the rest can wait. About ${(reviewReady + 5) / 6} min"
                         o.newCards > 0 -> "${o.dueReviews} due and ${o.newCards} new, about ${(reviewReady + 5) / 6} min"
                         else -> "${o.dueReviews} due, about ${(reviewReady + 5) / 6} min"

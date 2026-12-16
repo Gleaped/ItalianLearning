@@ -201,6 +201,7 @@ class GrammarReminderTest {
         assertEquals(ReminderTarget.Review, one.target)
         assertTrue(one.body.startsWith("One card"))
         assertTrue(ReminderComposer.review(12, seed = 1).body.startsWith("12 cards"))
+        assertTrue(ReminderComposer.review(80, seed = 1).body.none { it.isDigit() })
         val lesson = ReminderComposer.nextLesson("Al ristorante", "B1 · 3", 12, seed = 3, inactive = false, practicedToday = false)
         assertEquals(NEXT_LESSON, lesson.kind)
         assertTrue(lesson.body.contains("Al ristorante"))

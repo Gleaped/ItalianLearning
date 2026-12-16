@@ -176,8 +176,11 @@ object ReminderComposer {
         val title = reviewTitles[Math.floorMod(seed, reviewTitles.size.toLong()).toInt()]
         val body = if (cardCount == 1) {
             "One card is ready for a quick review, whenever you like."
-        } else {
+        } else if (cardCount <= 12) {
             "$cardCount cards are ready for a quick review, whenever you like."
+        } else {
+            // A big number reads like a debt, so a long list is never announced.
+            "Some cards are ready. A few minutes is plenty, and the rest can wait."
         }
         return ReminderContent(ReminderKind.REVIEW, title, body, target = ReminderTarget.Review)
     }
