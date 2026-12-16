@@ -45,6 +45,9 @@ import com.gleaped.italianlearning.domain.progress.Standing
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -277,6 +280,21 @@ fun HomeScreen(
                         onClick = onPractice,
                     )
                 }
+                if (o.speakAvailable) {
+                    PlanRow(
+                        done = o.speakDoneToday,
+                        title = "Parla",
+                        detail = if (o.speakDoneToday) {
+                            "Done today. Tap to say a few more"
+                        } else {
+                            "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min"
+                        },
+                        onClick = onSpeak,
+                    )
+                }
+                var showMore by rememberSaveable { mutableStateOf(false) }
+                val moreCount = listOf(true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                if (showMore) {
                 PlanRow(
                     done = false,
                     title = "Coniuga",
@@ -307,18 +325,6 @@ fun HomeScreen(
                         onClick = onProbe,
                     )
                 }
-                if (o.speakAvailable) {
-                    PlanRow(
-                        done = o.speakDoneToday,
-                        title = "Parla",
-                        detail = if (o.speakDoneToday) {
-                            "Done today. Tap to say a few more"
-                        } else {
-                            "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min"
-                        },
-                        onClick = onSpeak,
-                    )
-                }
                 if (o.mixAvailable) {
                     PlanRow(
                         done = o.mixDoneToday,
@@ -330,6 +336,10 @@ fun HomeScreen(
                         },
                         onClick = onMix,
                     )
+                }
+                }
+                TextButton(onClick = { showMore = !showMore }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (showMore) "Show less" else "More practice ($moreCount)")
                 }
             }
         }
