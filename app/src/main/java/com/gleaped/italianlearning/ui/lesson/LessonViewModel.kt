@@ -28,6 +28,7 @@ import com.gleaped.italianlearning.content.Transform
 import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.domain.practice.LevelCheck
 import com.gleaped.italianlearning.domain.practice.Practice
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import com.gleaped.italianlearning.domain.practice.WeakSpot
 import com.gleaped.italianlearning.domain.practice.WeakSpots
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
@@ -55,6 +56,11 @@ data class Feedback(
     val spoken: List<SpokenWord>? = null,
     /** Italian the learner can repeat aloud from the feedback panel; set by the lesson player. */
     val sayIt: String? = null,
+    /**
+     * Set when a wrong typed answer is held back for a second try: the answer and explanation wait
+     * here until the learner asks for them. [expected] is hidden meanwhile.
+     */
+    val held: Feedback? = null,
 )
 
 data class LessonSummary(
@@ -144,6 +150,8 @@ class LessonViewModel(
     /** Exercise indexes still to get right in the re-ask round, and how often each was re-asked. */
     private val retryQueue = ArrayDeque<Int>()
     private val retryCount = HashMap<Int, Int>()
+    /** Exercises that have had their second try in this run. */
+    private val triedAgain = HashSet<Int>()
 
     init {
         viewModelScope.launch {
@@ -277,6 +285,7 @@ class LessonViewModel(
         outcomes.clear()
         retryQueue.clear()
         retryCount.clear()
+        triedAgain.clear()
         clock = intro.lesson.takeIf { it.timed }?.let {
             ExamClock(it.minutes * 60, saved?.elapsedSeconds ?: 0, SystemClock.elapsedRealtime())
         }
@@ -324,6 +333,26 @@ class LessonViewModel(
     fun answer(feedback: Feedback) {
         val running = _state.value as? LessonUiState.Running ?: return
         if (running.feedback != null) return
+        val index = running.index
+        val typed = canOverride(running.exercise) &&
+            running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond
+        if (SecondChance.offered(feedback.verdict == Verdict.WRONG, typed, running.inRetry, index in triedAgain)) {
+            // Prompt first: hold the answer back and let the learner try once more.
+            _state.value = running.copy(
+                feedback = Feedback(verdict = Verdict.WRONG, note = SecondChance.hint(feedback.expected), held = feedback),
+            )
+            return
+        }
+        val second = index in triedAgain && !running.inRetry
+        val settled = if (second && feedback.verdict == Verdict.CORRECT) {
+            feedback.copy(verdict = Verdict.ALMOST, note = "Right on the second try. It counts as almost.")
+        } else {
+            feedback
+        }
+        settle(running, settled)
+    }
+
+    private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
         _state.value = running.copy(
             feedback = feedback.copy(
@@ -332,6 +361,22 @@ class LessonViewModel(
                 sayIt = sayable(running.exercise, feedback).takeIf { running.speechEnabled },
             ),
         )
+    }
+
+    /** "Try again": the same exercise, clean, with the answer still hidden. */
+    fun tryAgain() {
+        val running = _state.value as? LessonUiState.Running ?: return
+        if (running.feedback?.held == null) return
+        triedAgain += running.index
+        _state.value = running.copy(feedback = null, step = ++steps)
+    }
+
+    /** "Show answer": gives up the second try and shows the held feedback. */
+    fun showAnswer() {
+        val running = _state.value as? LessonUiState.Running ?: return
+        val held = running.feedback?.held ?: return
+        triedAgain += running.index
+        settle(running, held)
     }
 
     /**
