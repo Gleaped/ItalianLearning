@@ -259,7 +259,7 @@ private fun ChoiceView(
     val order = remember(options) { shuffledOrder(options.size) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (listen != null) {
-            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered)
+            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered, talkers = listen.talkers)
         }
         if (prompt.isNotBlank()) {
             LookupText(prompt, style = MaterialTheme.typography.titleLarge)
@@ -286,21 +286,35 @@ internal fun shuffledOrder(size: Int): List<Int> = (0 until size).shuffled()
 // ---------------------------------------------------------------- listening helpers
 
 @Composable
-private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnswer: Boolean, slowByDefault: Boolean = false) {
+private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnswer: Boolean, slowByDefault: Boolean = false, talkers: Int = 1) {
     val tts = LocalAppContainer.current.tts
     val status by tts.status.collectAsState()
     var revealed by remember { mutableStateOf(false) }
+    // Sound training: every play uses the next recorded voice, starting from a random one.
+    var talker by remember(audioText) { mutableIntStateOf((0 until talkers.coerceIn(1, 6)).random()) }
+    val play = { slow: Boolean ->
+        val many = talkers.coerceIn(1, 6)
+        if (many > 1) {
+            talker = (talker + 1) % many
+            if (!tts.speakTalker(audioText, talker, slow)) tts.speak(audioText, slow, dialogue = true)
+        } else {
+            tts.speak(audioText, slow, dialogue = true)
+        }
+    }
     LaunchedEffect(audioText, status) {
-        if (autoPlay && status == TtsStatus.READY) tts.speak(audioText, slowByDefault, dialogue = true)
+        if (autoPlay && status == TtsStatus.READY) {
+            if (talkers > 1 && tts.speakTalker(audioText, talker, slowByDefault)) Unit
+            else tts.speak(audioText, slowByDefault, dialogue = true)
+        }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            FilledTonalButton(onClick = { tts.speak(audioText, slowByDefault, dialogue = true) }) {
+            FilledTonalButton(onClick = { play(slowByDefault) }) {
                 Icon(painterResource(R.drawable.ic_volume), contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text("Play")
             }
-            OutlinedButton(onClick = { tts.speak(audioText, slow = true, dialogue = true) }) {
+            OutlinedButton(onClick = { play(true) }) {
                 Icon(painterResource(R.drawable.ic_slow), contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text("Slowly")

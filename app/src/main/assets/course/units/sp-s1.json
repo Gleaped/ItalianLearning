@@ -4,7 +4,7 @@
   "title": "Allenare l'orecchio",
   "format": 2,
   "module": "a2-m3",
-  "objective": "By the end you can hear and say the difference between single and double consonants, and between gn, gli and their plain cousins.",
+  "objective": "By the end you can hear and say the difference between single and double consonants, between gn, gli and their plain cousins, and between words that differ only in a final stressed vowel. Each listening item is voiced by several different speakers, because varied voices train the ear best.",
   "grammarFocus": "Single and double consonants (l, r, n, t, p, s), gn and gli. Many different sentences and words, because varied listening trains the ear best.",
   "remedialUnitIds": [],
   "grammarTips": [],
@@ -59,7 +59,8 @@
             "My brother"
           ],
           "answer": 0,
-          "explanation": "Nonno ha la n lunga; nono (ninth) è breve."
+          "explanation": "Nonno ha la n lunga; nono (ninth) è breve.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -74,7 +75,8 @@
             "A car"
           ],
           "answer": 0,
-          "explanation": "Carro ha la r lunga; caro (dear) è breve."
+          "explanation": "Carro ha la r lunga; caro (dear) è breve.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -89,7 +91,8 @@
             "The wall"
           ],
           "answer": 0,
-          "explanation": "Palla ha la l lunga; pala è breve."
+          "explanation": "Palla ha la l lunga; pala è breve.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -104,7 +107,8 @@
             "The pen"
           ],
           "answer": 0,
-          "explanation": "Pala ha una sola l: è l'attrezzo da giardino. Palla ha la l lunga."
+          "explanation": "Pala ha una sola l: è l'attrezzo da giardino. Palla ha la l lunga.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -119,7 +123,8 @@
             "The first"
           ],
           "answer": 0,
-          "explanation": "Nono ha una sola n: è l'ordinale."
+          "explanation": "Nono ha una sola n: è l'ordinale.",
+          "talkers": 4
         },
         {
           "type": "minimal_pair_say",
@@ -213,7 +218,8 @@
             "Very tired"
           ],
           "answer": 0,
-          "explanation": "Sete: una t sola."
+          "explanation": "Sete: una t sola.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -228,7 +234,8 @@
             "A feather"
           ],
           "answer": 0,
-          "explanation": "Penna ha la n lunga: pena è «dolore»."
+          "explanation": "Penna ha la n lunga: pena è «dolore».",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -243,7 +250,8 @@
             "At the door"
           ],
           "answer": 0,
-          "explanation": "Cassa ha la s lunga; casa è breve."
+          "explanation": "Cassa ha la s lunga; casa è breve.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -258,7 +266,8 @@
             "A cat"
           ],
           "answer": 0,
-          "explanation": "Fatto ha la t lunga: fato è «destino»."
+          "explanation": "Fatto ha la t lunga: fato è «destino».",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -273,7 +282,8 @@
             "A coat"
           ],
           "answer": 0,
-          "explanation": "Copia ha la p breve; coppia (couple) ha la p lunga."
+          "explanation": "Copia ha la p breve; coppia (couple) ha la p lunga.",
+          "talkers": 4
         },
         {
           "type": "minimal_pair_say",
@@ -367,7 +377,8 @@
             "A son"
           ],
           "answer": 0,
-          "explanation": "Sogno ha il suono gn; sono è «I am»."
+          "explanation": "Sogno ha il suono gn; sono è «I am».",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -382,7 +393,8 @@
             "Sleeps"
           ],
           "answer": 0,
-          "explanation": "Fila: l semplice; figlia ha gli."
+          "explanation": "Fila: l semplice; figlia ha gli.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -397,7 +409,8 @@
             "My line"
           ],
           "answer": 0,
-          "explanation": "Figlia ha il suono gli."
+          "explanation": "Figlia ha il suono gli.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -412,7 +425,8 @@
             "A bridge"
           ],
           "answer": 0,
-          "explanation": "Ragno ha il suono gn."
+          "explanation": "Ragno ha il suono gn.",
+          "talkers": 4
         },
         {
           "type": "listen_choose",
@@ -427,7 +441,8 @@
             "A film"
           ],
           "answer": 0,
-          "explanation": "Figlio ha il suono gli; filo ha la l semplice."
+          "explanation": "Figlio ha il suono gli; filo ha la l semplice.",
+          "talkers": 4
         },
         {
           "type": "minimal_pair_say",
@@ -468,6 +483,165 @@
           "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
           "text": "Sogno che mia figlia faccia la fila con me.",
           "translation": "I dream that my daughter stands in line with me."
+        }
+      ]
+    },
+    {
+      "id": "sp-s1-l4",
+      "title": "L'accento sull'ultima vocale",
+      "minutes": 8,
+      "goal": "Senti la differenza tra parlo e parlò, papa e papà, meta e metà.",
+      "takeaway": "Un accento sull'ultima vocale cambia la parola: ascolta se l'ultima sillaba è forte.",
+      "exercises": [
+        {
+          "type": "shadow",
+          "id": "sp-s1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Ieri Marco parlò con il papà.",
+          "translation": "Yesterday Marco spoke with dad."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-s1-l4-e02",
+          "stage": "learn",
+          "instruction": "Leggi.",
+          "title": "L'accento cambia il significato",
+          "body": "Quando la **vocale finale** è accentata, la parola cambia.\n\n- *parlo* (I speak) / *parlò* (he spoke)\n- *papa* (pope) / *papà* (dad)\n- *meta* (goal) / *metà* (half)\n- *fini* (ends) / *finì* (he finished)\n\nAscolta la sillaba finale: se è forte, c'è l'accento.",
+          "examples": [
+            {
+              "it": "parlo / parlò",
+              "en": "I speak / he spoke"
+            },
+            {
+              "it": "papa / papà",
+              "en": "pope / dad"
+            },
+            {
+              "it": "meta / metà",
+              "en": "goal / half"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-s1-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Ieri Luca parlò a lungo.",
+          "question": "Quando parla Luca?",
+          "options": [
+            "Yesterday",
+            "Now",
+            "Tomorrow"
+          ],
+          "answer": 0,
+          "explanation": "Parlò (con accento) è il passato remoto: ieri.",
+          "talkers": 4
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-s1-l4-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Adesso parlo con te.",
+          "question": "Quando parla?",
+          "options": [
+            "Now",
+            "Yesterday",
+            "Next year"
+          ],
+          "answer": 0,
+          "explanation": "Parlo, senza accento finale, è il presente.",
+          "talkers": 4
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-s1-l4-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Mio papà lavora in banca.",
+          "question": "Chi lavora in banca?",
+          "options": [
+            "My dad",
+            "The pope",
+            "My uncle"
+          ],
+          "answer": 0,
+          "explanation": "Papà ha l'accento sull'ultima vocale; papa è il Papa.",
+          "talkers": 4
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-s1-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Ho mangiato metà della torta.",
+          "question": "Quanta torta ha mangiato?",
+          "options": [
+            "Half",
+            "A goal",
+            "All"
+          ],
+          "answer": 0,
+          "explanation": "Metà (accento sull'ultima) è «half»; meta è «goal».",
+          "talkers": 4
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-s1-l4-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Domani arrivo tardi.",
+          "question": "Quando arriva?",
+          "options": [
+            "Tomorrow",
+            "Yesterday",
+            "Today"
+          ],
+          "answer": 0,
+          "explanation": "Arrivo (io arrivo) è presente; arrivò è passato.",
+          "talkers": 4
+        },
+        {
+          "type": "minimal_pair_say",
+          "id": "sp-s1-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta le due parole e di' solo la prima.",
+          "words": [
+            "papà",
+            "papa"
+          ],
+          "target": 0,
+          "translations": [
+            "dad",
+            "pope"
+          ],
+          "explanation": "Papà: la voce cade sull'ultima vocale."
+        },
+        {
+          "type": "minimal_pair_say",
+          "id": "sp-s1-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta le due parole e di' solo la prima.",
+          "words": [
+            "parlò",
+            "parlo"
+          ],
+          "target": 0,
+          "translations": [
+            "he spoke",
+            "I speak"
+          ],
+          "explanation": "Parlò: l'ultima sillaba è forte e chiusa."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-s1-l4-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "La metà della classe parlò con il papà.",
+          "translation": "Half of the class spoke with dad."
         }
       ]
     }

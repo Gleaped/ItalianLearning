@@ -122,6 +122,19 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     }
 
     /**
+     * Plays [text] recorded by talker [talker] (0 = main voice; see [TALKER_VOICES]). Returns false when
+     * the pack has no such recording, so the caller can fall back to [speak].
+     */
+    fun speakTalker(text: String, talker: Int, slow: Boolean = false): Boolean {
+        val voicePack = pack ?: return false
+        val code = TALKER_VOICES.getOrNull(talker)?.toString() ?: return false
+        val file = runCatching { voicePack.fileFor(text, code) }.getOrNull() ?: return false
+        if (_status.value == TtsStatus.READY) tts.stop()
+        packPlayer.play(listOf(file), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
+        return true
+    }
+
+    /**
      * Plays the natural-voice recording of the text when the downloaded pack has every line of it.
      * A text that is only partly in the pack is read by the phone's voice as a whole, so one
      * sentence never switches voice halfway.
@@ -184,6 +197,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     private companion object {
         const val SECOND_SPEAKER_PITCH = 0.8f
+
+        /** Voice codes of the extra talkers in the pack: a and b are the main and second voice. */
+        const val TALKER_VOICES = "abcdef"
 
         /** "Faster": real conversation is quicker than lesson speech, so listening is trained at this speed too. */
         const val FAST_FACTOR = 1.25f
