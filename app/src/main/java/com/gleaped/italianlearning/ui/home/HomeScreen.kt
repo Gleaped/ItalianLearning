@@ -129,7 +129,7 @@ fun HomeScreen(
 
         if (o.reviewEased && !o.practicedToday) {
             Text(
-                "Welcome back. Today is a light day: the rest of the backlog can wait.",
+                "Welcome back. Today is a light day: a short round is plenty and the rest can wait.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
