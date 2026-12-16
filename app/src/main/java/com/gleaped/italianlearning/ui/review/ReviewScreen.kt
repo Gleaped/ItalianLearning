@@ -68,6 +68,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import com.gleaped.italianlearning.domain.srs.Leeches
 
 data class ReviewUiState(
     val loading: Boolean = true,
@@ -355,6 +356,13 @@ private fun RecogniseCard(
                 HorizontalDivider()
                 Text(card.back, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                 ExampleLine(card.example)
+                if (Leeches.isLeech(card.lapses)) {
+                    Text(
+                        "This one keeps slipping. " + Leeches.tip(card.id),
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             } else {
                 Text("Tap to reveal", style = MaterialTheme.typography.bodyMedium)
             }
