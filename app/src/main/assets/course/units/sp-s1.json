@@ -97,14 +97,14 @@
           "stage": "practise",
           "instruction": "Ascolta e scegli.",
           "audioText": "Metti la pala in giardino.",
-          "question": "Dove va la pala?",
+          "question": "Che cosa metti in giardino?",
           "options": [
-            "In the garden",
-            "In the kitchen",
-            "In the bag"
+            "The shovel",
+            "The ball",
+            "The pen"
           ],
           "answer": 0,
-          "explanation": "Pala, una sola l: attrezzo da giardino."
+          "explanation": "Pala ha una sola l: è l'attrezzo da giardino. Palla ha la l lunga."
         },
         {
           "type": "listen_choose",
@@ -419,15 +419,15 @@
           "id": "sp-s1-l3-e07",
           "stage": "practise",
           "instruction": "Ascolta e scegli.",
-          "audioText": "Mi piace questa vigna.",
-          "question": "Che cosa piace?",
+          "audioText": "Ho un figlio di tre anni.",
+          "question": "Che cosa ha?",
           "options": [
-            "The vineyard",
-            "The wine",
-            "The village"
+            "A son",
+            "A thread",
+            "A film"
           ],
           "answer": 0,
-          "explanation": "Vigna ha il suono gn."
+          "explanation": "Figlio ha il suono gli; filo ha la l semplice."
         },
         {
           "type": "minimal_pair_say",

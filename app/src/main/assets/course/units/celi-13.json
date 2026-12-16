@@ -179,10 +179,9 @@
           "id": "celi-13-l2-e07",
           "stage": "practise",
           "instruction": "Completa la formula.",
-          "sentence": "Ho perso il treno e, ___ ___, ho dimenticato il telefono.",
+          "sentence": "Ho perso il treno e, ___, ho dimenticato il telefono.",
           "answers": [
-            "per di più",
-            "per di piu"
+            "per di più"
           ],
           "explanation": "Per di più aggiunge un fatto peggiore al precedente."
         },
