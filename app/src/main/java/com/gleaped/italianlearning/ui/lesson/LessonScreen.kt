@@ -104,8 +104,8 @@ fun LessonScreen(
             title = { Text("Leave this lesson?") },
             text = {
                 Text(
-                    if (vm.isMix) {
-                        "This round won't be saved. A new mix is ready whenever you like."
+                    if (vm.isMix || vm.isSpeak || vm.isProbe) {
+                        "This round won't be saved. A new round is ready whenever you like."
                     } else if (vm.isPractice) {
                         "This round won't be saved. The items stay in Punti deboli for next time."
                     } else {
@@ -161,7 +161,7 @@ fun LessonScreen(
                 val s = state
                 when {
                     s is LessonUiState.Running && s.feedback != null ->
-                        FeedbackPanel(s.feedback, onContinue = vm::next, onOverride = vm::overrideCorrect)
+                        FeedbackPanel(s.feedback, onContinue = vm::next, onOverride = vm::overrideCorrect, onTryAgain = vm::tryAgain, onShowAnswer = vm::showAnswer)
                     s is LessonUiState.Running -> PrimaryActionBar(primaryAction)
                     s is LessonUiState.Intro -> StartBar(
                         resumeStep = s.resumeStep,
@@ -286,7 +286,13 @@ private fun ExamCountdown(clock: ExamClock) {
 
 /** Verdict, answer and why; at most about 40% of the screen (it scrolls inside beyond that). */
 @Composable
-private fun FeedbackPanel(feedback: Feedback, onContinue: () -> Unit, onOverride: () -> Unit) {
+private fun FeedbackPanel(
+    feedback: Feedback,
+    onContinue: () -> Unit,
+    onOverride: () -> Unit,
+    onTryAgain: () -> Unit = {},
+    onShowAnswer: () -> Unit = {},
+) {
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.4f).dp
     Surface(color = verdictColor(feedback.verdict), tonalElevation = 2.dp) {
         Column(
@@ -298,6 +304,17 @@ private fun FeedbackPanel(feedback: Feedback, onContinue: () -> Unit, onOverride
         ) {
             Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback) }
             feedback.sayIt?.let { SayIt(it) }
+            if (feedback.held != null) {
+                Button(onClick = onTryAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Text("Try again", style = MaterialTheme.typography.titleMedium)
+                }
+                TextButton(
+                    onClick = onShowAnswer,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                ) { Text("Show the answer") }
+                return@Column
+            }
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text("Continue", style = MaterialTheme.typography.titleMedium)
             }

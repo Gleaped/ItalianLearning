@@ -103,6 +103,9 @@ class DictionaryLookup(private val store: DictionaryStore) {
 
     fun entry(id: Long): LemmaRow? = store.lemma(id)
 
+    /** The best (lowest) frequency rank of any lemma that has [norm] as a form, or null when none has a rank. */
+    fun bestRank(norm: String): Int? = store.formsByNorm(norm, 5).firstNotNullOfOrNull { it.second.freqRank }
+
     companion object {
         const val MAX_GROUPS = 30
         const val EXACT_LIMIT = 60

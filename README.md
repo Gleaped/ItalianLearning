@@ -66,6 +66,19 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   quick lookup sheet. Data: `assets/dictionary/dictionary.db` (read-only SQLite, copied to no-backup storage on
   first use and after an update that changes `meta.version`); without it the app works and says the dictionary
   isn't installed.
+- **Evidence-based practice (research review, 2026-12)** — based on a review of recent meta-analyses
+  (`docs/language-learning-science-review.md`):
+  - *Coverage meter and daily texts*: each unfinished library lesson shows how many of its words you already know,
+    and Today suggests a reading and a listening text at about 97% known (the 95 to 98% range studies find workable).
+  - *Hint and second try*: a wrong typed answer gets a hint (word count and first letter) and one more go before the
+    answer is shown; a right second try counts as "almost".
+  - *Parla*: a daily five-item speaking round from finished lessons.
+  - *Ripasso a distanza*: asks questions first answered three or more weeks ago; Progress shows how many were still right.
+  - *Words in*: Progress counts the words you read and hear, this week and in all.
+  - *Allenare l'orecchio* (A2, `sp-s1`): sound-contrast listening where each item is voiced by several speakers (`talkers`, needs the voice pack rendered again).
+  - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
+  - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
+  - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.
 
 ## Install on your phone (Obtainium)

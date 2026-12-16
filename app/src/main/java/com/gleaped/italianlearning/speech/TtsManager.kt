@@ -101,14 +101,14 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      * Speaks [text]. With [second], the other speaker's voice is used (role-play partner).
      * With [dialogue], lines separated by a dash are read by alternating voices.
      */
-    fun speak(text: String, slow: Boolean = false, second: Boolean = false, dialogue: Boolean = false) {
+    fun speak(text: String, slow: Boolean = false, second: Boolean = false, dialogue: Boolean = false, fast: Boolean = false) {
         // The recordings are a bonus: any failure there falls through to the phone's voice.
-        if (runCatching { speakFromPack(text, slow, second, dialogue) }.getOrDefault(false)) return
+        if (runCatching { speakFromPack(text, slow, second, dialogue, fast) }.getOrDefault(false)) return
         when (_status.value) {
             TtsStatus.INITIALISING -> pending = text to slow
             TtsStatus.READY -> {
                 packPlayer.stop()
-                tts.setSpeechRate(if (slow) baseRate * 0.7f else baseRate)
+                tts.setSpeechRate(if (slow) baseRate * 0.7f else if (fast) baseRate * FAST_FACTOR else baseRate)
                 val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
                 turns.forEachIndexed { index, turn ->
                     useVoice(second = second != (index % 2 == 1))
@@ -122,17 +122,33 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     }
 
     /**
+     * Plays [text] recorded by talker [talker] (0 = main voice; see [TALKER_VOICES]). Returns false when
+     * the pack has no such recording, so the caller can fall back to [speak].
+     */
+    fun speakTalker(text: String, talker: Int, slow: Boolean = false): Boolean {
+        val voicePack = pack ?: return false
+        val code = TALKER_VOICES.getOrNull(talker)?.toString() ?: return false
+        val file = runCatching { voicePack.fileFor(text, code) }.getOrNull() ?: return false
+        if (_status.value == TtsStatus.READY) tts.stop()
+        packPlayer.play(listOf(file), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
+        return true
+    }
+
+    /**
      * Plays the natural-voice recording of the text when the downloaded pack has every line of it.
      * A text that is only partly in the pack is read by the phone's voice as a whole, so one
      * sentence never switches voice halfway.
      */
-    private fun speakFromPack(text: String, slow: Boolean, second: Boolean, dialogue: Boolean): Boolean {
+    private fun speakFromPack(text: String, slow: Boolean, second: Boolean, dialogue: Boolean, fast: Boolean = false): Boolean {
         val voicePack = pack ?: return false
         val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
         val files = turns.mapIndexed { index, turn -> voicePack.fileFor(turn, AudioKey.voiceForTurn(index, second)) }
         if (files.isEmpty() || files.any { it == null }) return false
         if (_status.value == TtsStatus.READY) tts.stop()
-        packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
+        packPlayer.play(
+            files.filterNotNull(),
+            speed = (if (slow) 0.75f else if (fast) FAST_FACTOR else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f),
+        )
         return true
     }
 
@@ -181,5 +197,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     private companion object {
         const val SECOND_SPEAKER_PITCH = 0.8f
+
+        /** Voice codes of the extra talkers in the pack: a and b are the main and second voice. */
+        const val TALKER_VOICES = "abcdef"
+
+        /** "Faster": real conversation is quicker than lesson speech, so listening is trained at this speed too. */
+        const val FAST_FACTOR = 1.25f
     }
 }

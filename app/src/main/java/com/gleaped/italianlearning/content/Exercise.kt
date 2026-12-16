@@ -172,6 +172,11 @@ data class ListenChoose(
     val question: String = "",
     val options: List<String>,
     val answer: Int,
+    /**
+     * Sound training: how many different voices record this line (1 to 6, see tools/audio). Each play
+     * uses the next voice, because hearing a sound from many talkers is what makes the ear learn it.
+     */
+    val talkers: Int = 1,
 ) : Exercise
 
 @Serializable

@@ -2,6 +2,8 @@ package com.gleaped.italianlearning.ui.lesson
 
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.DailyMix
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
+import com.gleaped.italianlearning.domain.progress.Retention
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import kotlin.random.Random
@@ -28,6 +30,7 @@ import com.gleaped.italianlearning.content.Transform
 import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.domain.practice.LevelCheck
 import com.gleaped.italianlearning.domain.practice.Practice
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import com.gleaped.italianlearning.domain.practice.WeakSpot
 import com.gleaped.italianlearning.domain.practice.WeakSpots
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
@@ -55,6 +58,11 @@ data class Feedback(
     val spoken: List<SpokenWord>? = null,
     /** Italian the learner can repeat aloud from the feedback panel; set by the lesson player. */
     val sayIt: String? = null,
+    /**
+     * Set when a wrong typed answer is held back for a second try: the answer and explanation wait
+     * here until the learner asks for them. [expected] is hidden meanwhile.
+     */
+    val held: Feedback? = null,
 )
 
 data class LessonSummary(
@@ -125,6 +133,12 @@ class LessonViewModel(
     /** True for the "Mix del giorno" round: exercises from finished lessons, topics shuffled. */
     val isMix: Boolean = isPractice && lessonId == Practice.MIX_LESSON_ID
 
+    /** True for the daily speaking round "Parla". */
+    val isSpeak: Boolean = isPractice && lessonId == Practice.SPEAK_LESSON_ID
+
+    /** True for "Ripasso a distanza", questions first answered weeks ago. */
+    val isProbe: Boolean = isPractice && lessonId == Practice.PROBE_LESSON_ID
+
     /** True for "Test del modulo": exercises from a whole module, to test out of it. */
     private val checkModuleId: String? = if (isPractice) LevelCheck.moduleOf(lessonId) else null
     private val isCheck: Boolean = checkModuleId != null
@@ -144,6 +158,8 @@ class LessonViewModel(
     /** Exercise indexes still to get right in the re-ask round, and how often each was re-asked. */
     private val retryQueue = ArrayDeque<Int>()
     private val retryCount = HashMap<Int, Int>()
+    /** Exercises that have had their second try in this run. */
+    private val triedAgain = HashSet<Int>()
 
     init {
         viewModelScope.launch {
@@ -152,6 +168,8 @@ class LessonViewModel(
             speechEnabled = settings.speechNow()
             when {
                 isMix -> loadMix()
+                isSpeak -> loadSpeak()
+                isProbe -> loadProbe()
                 isCheck -> loadCheck()
                 isPractice -> loadPractice()
                 else -> loadLesson()
@@ -227,6 +245,61 @@ class LessonViewModel(
         )
     }
 
+    private suspend fun loadProbe() {
+        val today = LocalDate.now().toEpochDay()
+        val content = container.content.load()
+        val attempts = container.learning.attemptsNow()
+        val eligible = Retention.eligibleKeys(attempts, today)
+        val picked = DailyMix.pick(
+            candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first())
+                .filter { it.key in eligible },
+            weakUnitIds = emptySet(),
+            recent = emptySet(),
+            random = Random(System.nanoTime()),
+        )
+        if (picked.isEmpty()) {
+            _state.value = LessonUiState.Error("Nothing is ready yet. This round asks questions you first answered three or more weeks ago.")
+            return
+        }
+        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        showRound(
+            Lesson(
+                id = Practice.PROBE_LESSON_ID,
+                title = Practice.PROBE_TITLE,
+                minutes = (picked.size + 1) / 2,
+                exercises = picked.map { it.exercise },
+                goal = "Questions you first answered three or more weeks ago. They show what has really stayed, " +
+                    "and what you miss comes back in Punti deboli.",
+            ),
+        )
+    }
+
+    private suspend fun loadSpeak() {
+        val today = LocalDate.now().toEpochDay()
+        val content = container.content.load()
+        val attempts = container.learning.attemptsNow()
+        val picked = SpeakingMix.pick(
+            candidates = SpeakingMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
+            recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
+            random = Random(System.nanoTime()),
+        )
+        if (picked.isEmpty()) {
+            _state.value = LessonUiState.Error("Parla draws on speaking exercises from lessons you have finished. Finish a lesson or two first.")
+            return
+        }
+        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        showRound(
+            Lesson(
+                id = Practice.SPEAK_LESSON_ID,
+                title = Practice.SPEAK_TITLE,
+                minutes = picked.size,
+                exercises = picked.map { it.exercise },
+                goal = "Five things to say aloud, from lessons you have finished. Speaking gets better by speaking, " +
+                    "so even a minute a day counts.",
+            ),
+        )
+    }
+
     private suspend fun loadMix() {
         val today = LocalDate.now().toEpochDay()
         val content = container.content.load()
@@ -277,6 +350,7 @@ class LessonViewModel(
         outcomes.clear()
         retryQueue.clear()
         retryCount.clear()
+        triedAgain.clear()
         clock = intro.lesson.takeIf { it.timed }?.let {
             ExamClock(it.minutes * 60, saved?.elapsedSeconds ?: 0, SystemClock.elapsedRealtime())
         }
@@ -324,6 +398,31 @@ class LessonViewModel(
     fun answer(feedback: Feedback) {
         val running = _state.value as? LessonUiState.Running ?: return
         if (running.feedback != null) return
+        val index = running.index
+        // Timed papers and test-out checks are scored as first attempts only.
+        val typed = canOverride(running.exercise) && !running.lesson.timed && !isCheck &&
+            running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond && running.exercise !is Conjugation
+        if (SecondChance.offered(feedback.verdict == Verdict.WRONG, typed, running.inRetry, index in triedAgain)) {
+            // Prompt first: hold the answer back and let the learner try once more.
+            _state.value = running.copy(
+                feedback = Feedback(verdict = Verdict.WRONG, note = SecondChance.hint(hintTarget(running.exercise, feedback)), held = feedback),
+            )
+            return
+        }
+        val second = index in triedAgain && !running.inRetry
+        val settled = if (second && feedback.verdict == Verdict.CORRECT) {
+            feedback.copy(verdict = Verdict.ALMOST, note = "Right on the second try. It counts as almost.")
+        } else {
+            feedback
+        }
+        settle(running, settled)
+    }
+
+    /** What the hint describes: the word for a gap, otherwise the whole expected answer. */
+    private fun hintTarget(exercise: Exercise, feedback: Feedback): String? =
+        if (exercise is GapFill) exercise.answers.firstOrNull() ?: feedback.expected else feedback.expected
+
+    private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
         _state.value = running.copy(
             feedback = feedback.copy(
@@ -332,6 +431,22 @@ class LessonViewModel(
                 sayIt = sayable(running.exercise, feedback).takeIf { running.speechEnabled },
             ),
         )
+    }
+
+    /** "Try again": the same exercise, clean, with the answer still hidden. */
+    fun tryAgain() {
+        val running = _state.value as? LessonUiState.Running ?: return
+        if (running.feedback?.held == null) return
+        triedAgain += running.index
+        _state.value = running.copy(feedback = null, step = ++steps)
+    }
+
+    /** "Show answer": gives up the second try and shows the held feedback. */
+    fun showAnswer() {
+        val running = _state.value as? LessonUiState.Running ?: return
+        val held = running.feedback?.held ?: return
+        triedAgain += running.index
+        settle(running, held)
     }
 
     /**
@@ -433,6 +548,7 @@ class LessonViewModel(
                     },
                 )
                 if (isMix) container.settings.markMixDone(LocalDate.now().toEpochDay())
+                if (isSpeak) container.settings.markSpeakDone(LocalDate.now().toEpochDay())
                 if (isCheck) {
                     val ok = LevelCheck.passed(
                         scored.count { it.verdict == Verdict.CORRECT },

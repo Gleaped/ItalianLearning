@@ -36,6 +36,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.gleaped.italianlearning.domain.coverage.KnownWords
+import com.gleaped.italianlearning.domain.coverage.TextCoverage
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -270,6 +275,22 @@ fun UnitScreen(
             return@Scaffold
         }
         val ref = o.content.course.units.firstOrNull { it.id == unitId }
+        val isLibrary = unit.level == "LET" || unit.level == "ASC"
+        val ranks by container.libraryRanks.ranks.collectAsStateWithLifecycle()
+        LaunchedEffect(isLibrary) { if (isLibrary) container.libraryRanks.ensureLoaded() }
+        val known by produceState<KnownWords?>(null, o.completedLessons, isLibrary, ranks) {
+            value = if (isLibrary) {
+                withContext(Dispatchers.Default) {
+                    KnownWords(
+                        forms = TextCoverage.knownWords(o.content.course, o.content.units, o.completedLessons),
+                        ranks = ranks,
+                        rankLimit = TextCoverage.rankLimit(o.content.units, o.completedLessons),
+                    )
+                }
+            } else {
+                null
+            }
+        }
         val locked = ref != null && o.progress.status(ref) == UnitStatus.LOCKED
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
@@ -314,7 +335,22 @@ fun UnitScreen(
                 ) {
                     ListItem(
                         headlineContent = { Text(lesson.title) },
-                        supportingContent = { Text("${lesson.exercises.size} exercises · about ${lesson.minutes} min") },
+                        supportingContent = {
+                            Column {
+                                Text("${lesson.exercises.size} exercises · about ${lesson.minutes} min")
+                                val words = known
+                                if (isLibrary && !done && words != null) {
+                                    val c = TextCoverage.coverage(TextCoverage.passageOf(lesson), words)
+                                    if (c.total > 0) {
+                                        Text(
+                                            "You know about ${c.percent}% of the words · ${c.band.label}",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.secondary,
+                                        )
+                                    }
+                                }
+                            }
+                        },
                         trailingContent = {
                             if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Completed", tint = MaterialTheme.colorScheme.primary)
                             else Icon(Icons.Filled.PlayArrow, contentDescription = "Start")

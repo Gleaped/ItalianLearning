@@ -1,0 +1,395 @@
+{
+  "id": "celi-14",
+  "level": "CELI3",
+  "title": "C-test: controllo del livello",
+  "objective": "Alla fine dell'unità hai fatto tre brevi C-test (B1, B2, C1) per vedere a che punto sei.",
+  "grammarFocus": "Lessico, morfologia e comprensione del contesto in testi continui.",
+  "remedialUnitIds": [],
+  "lessons": [
+    {
+      "id": "celi-14-l1",
+      "title": "C-test B1: Un nuovo inizio",
+      "minutes": 8,
+      "goal": "Completa le parole a metà: un controllo veloce del tuo livello di italiano.",
+      "takeaway": "Nel C-test conta il contesto: leggi tutta la frase e poi completa la parola.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-14-l1-e01",
+          "stage": "learn",
+          "title": "Come funziona il C-test",
+          "body": "In ogni testo, **la seconda metà** di una parola su due è cancellata. Scrivi **solo la parte che manca**.\n\n- Leggi prima tutto il testo.\n- Il contesto ti dice quale parola cercare.\n- Non fermarti: se non sai una parola, vai avanti.\n\nÈ un controllo, non un esame: usalo ogni quattro settimane circa e confronta il risultato.",
+          "examples": []
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-14-l1-e02",
+          "stage": "practise",
+          "instruction": "Scrivi la parte che manca di ogni parola. Il numero tra parentesi quadre indica la lacuna.",
+          "title": "Un nuovo inizio",
+          "text": "Il mese scorso ho cambiato lavoro e mi sono trasferito in una città più piccola. All'inizio è stato diffi___ perché no___ conoscevo ness___ e mi sentivo spe___ solo. Po___ ho iniziato a freque___ un corso di cuc___, dove ho incon___ persone mol___ simpatiche. Og___ sabato cucin___ insieme e po___ mangiamo tut___ a una lun___ tavola. Ade___ la mia vi___ è più tranq___ e sono cont___ della sce___ che ho fat___.",
+          "gaps": [
+            {
+              "answers": [
+                "cile"
+              ]
+            },
+            {
+              "answers": [
+                "n"
+              ]
+            },
+            {
+              "answers": [
+                "uno"
+              ]
+            },
+            {
+              "answers": [
+                "sso"
+              ]
+            },
+            {
+              "answers": [
+                "i"
+              ]
+            },
+            {
+              "answers": [
+                "ntare"
+              ]
+            },
+            {
+              "answers": [
+                "ina"
+              ]
+            },
+            {
+              "answers": [
+                "trato"
+              ]
+            },
+            {
+              "answers": [
+                "to"
+              ]
+            },
+            {
+              "answers": [
+                "ni"
+              ]
+            },
+            {
+              "answers": [
+                "iamo"
+              ]
+            },
+            {
+              "answers": [
+                "i"
+              ]
+            },
+            {
+              "answers": [
+                "ti"
+              ]
+            },
+            {
+              "answers": [
+                "ga"
+              ]
+            },
+            {
+              "answers": [
+                "sso"
+              ]
+            },
+            {
+              "answers": [
+                "ta"
+              ]
+            },
+            {
+              "answers": [
+                "uilla"
+              ]
+            },
+            {
+              "answers": [
+                "ento"
+              ]
+            },
+            {
+              "answers": [
+                "lta"
+              ]
+            },
+            {
+              "answers": [
+                "to"
+              ]
+            }
+          ],
+          "explanation": "Il C-test misura la padronanza generale della lingua: grammatica, lessico e comprensione insieme."
+        }
+      ]
+    },
+    {
+      "id": "celi-14-l2",
+      "title": "C-test B2: Lavorare da casa",
+      "minutes": 8,
+      "goal": "Completa le parole a metà: un controllo veloce del tuo livello di italiano.",
+      "takeaway": "Nel C-test conta il contesto: leggi tutta la frase e poi completa la parola.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-14-l2-e01",
+          "stage": "learn",
+          "title": "Come funziona il C-test",
+          "body": "In ogni testo, **la seconda metà** di una parola su due è cancellata. Scrivi **solo la parte che manca**.\n\n- Leggi prima tutto il testo.\n- Il contesto ti dice quale parola cercare.\n- Non fermarti: se non sai una parola, vai avanti.\n\nÈ un controllo, non un esame: usalo ogni quattro settimane circa e confronta il risultato.",
+          "examples": []
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-14-l2-e02",
+          "stage": "practise",
+          "instruction": "Scrivi la parte che manca di ogni parola. Il numero tra parentesi quadre indica la lacuna.",
+          "title": "Lavorare da casa",
+          "text": "Negli ultimi anni il lavoro da casa è diventato una realtà per milioni di persone. Secondo alc___ ricerche, ch___ lavora a dist___ è spesso pi___ produttivo, ma risc___ di perdere il cont___ con i coll___. Per que___ molte azie___ stanno introd___ formule mis___, che preve___ due o tr___ giorni in uffi___ alla setti___. Resta pe___ aperto il prob___ degli spa___: non tut___ dispongono di un___ stanza tranquilla, e le spese per la connessione ricadono quasi sempre sul lavoratore.",
+          "gaps": [
+            {
+              "answers": [
+                "une"
+              ]
+            },
+            {
+              "answers": [
+                "i"
+              ]
+            },
+            {
+              "answers": [
+                "anza"
+              ]
+            },
+            {
+              "answers": [
+                "ù"
+              ]
+            },
+            {
+              "answers": [
+                "hia"
+              ]
+            },
+            {
+              "answers": [
+                "atto"
+              ]
+            },
+            {
+              "answers": [
+                "eghi"
+              ]
+            },
+            {
+              "answers": [
+                "sto"
+              ]
+            },
+            {
+              "answers": [
+                "nde"
+              ]
+            },
+            {
+              "answers": [
+                "ucendo"
+              ]
+            },
+            {
+              "answers": [
+                "te"
+              ]
+            },
+            {
+              "answers": [
+                "dono"
+              ]
+            },
+            {
+              "answers": [
+                "e"
+              ]
+            },
+            {
+              "answers": [
+                "cio"
+              ]
+            },
+            {
+              "answers": [
+                "mana"
+              ]
+            },
+            {
+              "answers": [
+                "rò"
+              ]
+            },
+            {
+              "answers": [
+                "lema"
+              ]
+            },
+            {
+              "answers": [
+                "zi"
+              ]
+            },
+            {
+              "answers": [
+                "ti"
+              ]
+            },
+            {
+              "answers": [
+                "a"
+              ]
+            }
+          ],
+          "explanation": "Il C-test misura la padronanza generale della lingua: grammatica, lessico e comprensione insieme."
+        }
+      ]
+    },
+    {
+      "id": "celi-14-l3",
+      "title": "C-test C1: Il valore della lettura",
+      "minutes": 8,
+      "goal": "Completa le parole a metà: un controllo veloce del tuo livello di italiano.",
+      "takeaway": "Nel C-test conta il contesto: leggi tutta la frase e poi completa la parola.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-14-l3-e01",
+          "stage": "learn",
+          "title": "Come funziona il C-test",
+          "body": "In ogni testo, **la seconda metà** di una parola su due è cancellata. Scrivi **solo la parte che manca**.\n\n- Leggi prima tutto il testo.\n- Il contesto ti dice quale parola cercare.\n- Non fermarti: se non sai una parola, vai avanti.\n\nÈ un controllo, non un esame: usalo ogni quattro settimane circa e confronta il risultato.",
+          "examples": []
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-14-l3-e02",
+          "stage": "practise",
+          "instruction": "Scrivi la parte che manca di ogni parola. Il numero tra parentesi quadre indica la lacuna.",
+          "title": "Il valore della lettura",
+          "text": "Sebbene la lettura sia spesso considerata un'attività solitaria, essa contribuisce in modo decisivo alla formazione di una coscienza collettiva. Chi leg___, infatti, ent___ in dialogo co___ voci lont___ nel tem___ e nello spa___, e impara a ricono___ punti di vis___ diversi da___ proprio. No___ sorprende, dun___, che i reg___ autoritari abbi___ sempre guar___ con sosp___ ai libri e a ch___ li diffonde. Tutt___, nell'era digitale, la sfi___ non è pi___ la censura, ben___ la dispersione dell'attenzione.",
+          "gaps": [
+            {
+              "answers": [
+                "ge"
+              ]
+            },
+            {
+              "answers": [
+                "ra"
+              ]
+            },
+            {
+              "answers": [
+                "n"
+              ]
+            },
+            {
+              "answers": [
+                "ane"
+              ]
+            },
+            {
+              "answers": [
+                "po"
+              ]
+            },
+            {
+              "answers": [
+                "zio"
+              ]
+            },
+            {
+              "answers": [
+                "scere"
+              ]
+            },
+            {
+              "answers": [
+                "ta"
+              ]
+            },
+            {
+              "answers": [
+                "l"
+              ]
+            },
+            {
+              "answers": [
+                "n"
+              ]
+            },
+            {
+              "answers": [
+                "que"
+              ]
+            },
+            {
+              "answers": [
+                "imi"
+              ]
+            },
+            {
+              "answers": [
+                "ano"
+              ]
+            },
+            {
+              "answers": [
+                "dato"
+              ]
+            },
+            {
+              "answers": [
+                "etto"
+              ]
+            },
+            {
+              "answers": [
+                "i"
+              ]
+            },
+            {
+              "answers": [
+                "avia"
+              ]
+            },
+            {
+              "answers": [
+                "da"
+              ]
+            },
+            {
+              "answers": [
+                "ù"
+              ]
+            },
+            {
+              "answers": [
+                "sì"
+              ]
+            }
+          ],
+          "explanation": "Il C-test misura la padronanza generale della lingua: grammatica, lessico e comprensione insieme."
+        }
+      ]
+    }
+  ],
+  "vocabulary": []
+}

@@ -134,6 +134,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         testVoice()
     }
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
+    fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
     fun setExamDate(epochDay: Long) = update { repo.setExamDate(epochDay) }
     fun setCoreWords(v: Int) = update { repo.setCoreWordsPerDay(v) }
     fun setUnlockAll(v: Boolean) = update { repo.setUnlockAll(v) }
@@ -531,6 +532,19 @@ fun SettingsScreen() {
             steps = 7,
         )
         MoreOptions("More learning options") {
+            Text("Remember at least ${settings.desiredRetentionPercent}% when a card comes back", style = MaterialTheme.typography.bodyLarge)
+            Slider(
+                value = settings.desiredRetentionPercent.toFloat(),
+                onValueChange = { vm.setDesiredRetention(it.roundToInt()) },
+                valueRange = 80f..95f,
+                steps = 14,
+            )
+            Text(
+                "Higher means cards return sooner, so more reviews a day and fewer forgotten words. 90% suits most people; " +
+                    "go to 93 or 95 in the weeks before an exam.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(
                 if (settings.coreWordsPerDay == 0) "Core words: off" else "Core words added each day: ${settings.coreWordsPerDay}",
                 style = MaterialTheme.typography.bodyLarge,

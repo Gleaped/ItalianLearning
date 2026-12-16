@@ -143,7 +143,8 @@ def main(argv):
                 else:
                     strings = list(italian_strings(e))
                 for field, s in strings:
-                    clean = s.replace("___", " ")
+                    # A word cut off by a gap ("diffi___", as in a C-test) is not a spelling to check.
+                    clean = re.sub(r"[\w\u00c0-\u00ff]+___", " ", s).replace("___", " ")
                     for m in WORD.finditer(clean):
                         w = norm(m.group())
                         total += 1

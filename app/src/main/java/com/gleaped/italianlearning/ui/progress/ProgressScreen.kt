@@ -51,6 +51,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.gleaped.italianlearning.content.ListenChoose
+import com.gleaped.italianlearning.content.ListenTranscribe
+import com.gleaped.italianlearning.content.Reading
+import com.gleaped.italianlearning.domain.coverage.TextCoverage
+import com.gleaped.italianlearning.domain.progress.InputVolume
+import com.gleaped.italianlearning.domain.progress.Volume
+import com.gleaped.italianlearning.domain.progress.Accuracy
+import com.gleaped.italianlearning.domain.progress.Retention
 
 /** A weak topic with the unit's title and grammar focus for display. */
 data class WeakTopicRow(val topic: WeakTopic, val title: String, val focus: String)
@@ -60,6 +70,8 @@ data class ProgressUiState(
     val weak: List<WeakTopicRow>,
     val totalAnswers: Int,
     val readiness: Readiness,
+    val volume: Volume,
+    val delayed: Accuracy,
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -69,14 +81,42 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             val unit = runCatching { container.content.unit(topic.unitId) }.getOrNull()
             WeakTopicRow(topic, unit?.title ?: topic.unitId, unit?.grammarFocus.orEmpty())
         }
-        val skills = SkillStats.bySkill(attempts, LocalDate.now().toEpochDay())
+        val today = LocalDate.now().toEpochDay()
+        val skills = SkillStats.bySkill(attempts, today)
+        val volume = volumeOf(attempts, today)
         ProgressUiState(
             skills = skills,
             weak = weak,
             totalAnswers = attempts.size,
             readiness = ExamReadiness.estimate(skills),
+            volume = volume,
+            delayed = Retention.delayed(attempts),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Words behind each reading and listening exercise, found by lesson id and index. */
+    private var wordCounts: Map<Pair<String, Int>, Int>? = null
+
+    private suspend fun volumeOf(attempts: List<com.gleaped.italianlearning.domain.practice.AttemptRecord>, today: Long): Volume {
+        val counts = wordCounts ?: withContext(Dispatchers.Default) {
+            val map = HashMap<Pair<String, Int>, Int>()
+            container.content.load().units.values.forEach { unit ->
+                unit.lessons.forEach { lesson ->
+                    lesson.exercises.forEachIndexed { index, e ->
+                        val text = when (e) {
+                            is Reading -> e.passage
+                            is ListenTranscribe -> e.audioText
+                            is ListenChoose -> e.audioText
+                            else -> null
+                        }
+                        if (text != null) map[lesson.id to index] = TextCoverage.tokens(text).size
+                    }
+                }
+            }
+            map
+        }.also { wordCounts = it }
+        return InputVolume.compute(attempts, today) { lessonId, index -> counts[lessonId to index] ?: 0 }
+    }
 
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
@@ -131,6 +171,26 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            Text("Italian in, words", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "Reading gains build up over months of steady practice, so the app counts how much Italian goes in, not only how many answers are right.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (s.volume.isEmpty) {
+                Text("Nothing yet. Reading and listening exercises add to these counts.", style = MaterialTheme.typography.bodyMedium)
+            } else {
+                Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
+            }
+
+            Text("What stays", style = MaterialTheme.typography.titleLarge)
+            Text(
+                s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
+                    ?: "Not enough yet. After a few weeks, Ripasso a distanza on Today asks old questions again and shows how much has stayed.",
+                style = MaterialTheme.typography.bodyMedium,
             )
 
             Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)

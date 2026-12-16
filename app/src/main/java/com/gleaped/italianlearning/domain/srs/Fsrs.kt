@@ -26,6 +26,22 @@ object Fsrs {
     private const val FACTOR = 19.0 / 81.0
     const val MAX_INTERVAL_DAYS = 365
 
+    /** The default target: a card is due when the chance of recalling it has fallen to 90 %. */
+    const val DEFAULT_RETENTION = 0.9
+
+    /** Target recall chance when a card falls due, set from Settings (0.80 to 0.95). */
+    @Volatile
+    var desiredRetention: Double = DEFAULT_RETENTION
+
+    /**
+     * Interval factor for a target [retention]: the days until recall falls to that chance, relative
+     * to the days at 90 %. Higher retention gives shorter intervals (about 0.5 at 95 %), lower gives longer.
+     */
+    fun intervalScale(retention: Double): Double {
+        val r = retention.coerceIn(0.7, 0.99)
+        return (r.pow(-2.0) - 1) / (DEFAULT_RETENTION.pow(-2.0) - 1)
+    }
+
     /** Probability of recalling a card of the given stability after [elapsedDays]. */
     fun retrievability(elapsedDays: Double, stability: Double): Double =
         (1 + FACTOR * elapsedDays / stability).pow(DECAY)
@@ -40,7 +56,8 @@ object Fsrs {
         if (state.easiness < 0) -state.easiness
         else (1.0 + (2.8 - state.easiness.coerceIn(1.3, 2.8)) / 1.5 * 8.0).coerceIn(1.0, 10.0)
 
-    fun review(state: SrsState, rating: Rating, todayEpochDay: Long): SrsState {
+    fun review(state: SrsState, rating: Rating, todayEpochDay: Long, retention: Double = desiredRetention): SrsState {
+        val scale = intervalScale(retention)
         val isNew = state.repetitions == 0 && state.intervalDays == 0 && state.lapses == 0
         if (isNew) {
             val s0 = w[rating.grade - 1].coerceAtLeast(0.1)
@@ -48,13 +65,14 @@ object Fsrs {
             return if (rating == Rating.AGAIN) {
                 state.copy(easiness = -d0, repetitions = 0, intervalDays = 1, dueEpochDay = todayEpochDay + 1, lapses = 1)
             } else {
-                val days = intervalFor(s0)
+                val days = intervalFor(s0 * scale)
                 state.copy(
                     easiness = -d0, repetitions = 1, intervalDays = days, dueEpochDay = todayEpochDay + days,
                 )
             }
         }
-        val s = max(0.1, state.intervalDays.toDouble())
+        // The stored interval is stability times the target-retention scale, so stability is the interval over it.
+        val s = max(0.1, state.intervalDays / scale)
         val d = difficultyOf(state)
         val last = state.dueEpochDay - state.intervalDays
         val elapsed = max(0L, todayEpochDay - last).toDouble()
@@ -72,7 +90,7 @@ object Fsrs {
         val easy = if (rating == Rating.EASY) w[16] else 1.0
         val s1 = s * (1 + exp(w[8]) * (11 - d) * s.pow(-w[9]) * (exp(w[10] * (1 - r)) - 1) * hard * easy)
         // A pass never shrinks the interval, and Hard < Good < Easy always differ by a day at least.
-        var days = intervalFor(max(s1, s + 1))
+        var days = intervalFor(max(s1, s + 1) * scale)
         if (rating == Rating.HARD) days = max(1, min(days, max(state.intervalDays + 1, (state.intervalDays * 1.2).roundToInt())))
         if (rating == Rating.EASY) days = min(MAX_INTERVAL_DAYS, max(days, state.intervalDays + 2))
         return state.copy(

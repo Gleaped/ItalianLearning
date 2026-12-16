@@ -32,7 +32,14 @@ TUNING = "2"
 VOICES = {
     "a": ({"if_sara": 0.7, "af_bella": 0.3}, 0.95),
     "b": ({"im_nicola": 0.65, "if_sara": 0.35}, 1.0),
+    # Extra talkers for sound training (listen_choose with "talkers": N uses the first N of a to f).
+    # Kokoro has only two Italian voices, so these are blends and speeds that sound like different people.
+    "c": ({"im_nicola": 0.8, "am_michael": 0.2}, 1.05),
+    "d": ({"if_sara": 0.5, "im_nicola": 0.5}, 0.9),
+    "e": ({"if_sara": 0.6, "af_sky": 0.4}, 1.1),
+    "f": ({"im_nicola": 0.5, "am_adam": 0.5}, 0.95),
 }
+TALKER_CODES = "abcdef"
 
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
@@ -76,6 +83,9 @@ def collect_exercise(e, out: Lines):
     if t in ("listen_transcribe", "listen_choose", "listen_order", "gap_listen", "speed_ladder", "dialogue_dictation"):
         if "audioText" in e:
             out.add_dialogue(e["audioText"])
+            # Sound training: the same line voiced by several talkers (see TALKER_CODES).
+            for code in TALKER_CODES[1 : max(1, min(int(e.get("talkers", 1) or 1), 6))]:
+                out.add(e["audioText"], code)
         for part in e.get("lines", []) or []:
             if isinstance(part, str):
                 out.add(part)

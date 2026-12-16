@@ -1,0 +1,386 @@
+{
+  "id": "celi-13",
+  "level": "CELI3",
+  "title": "Formule per parlare",
+  "objective": "Alla fine dell'unità usi formule pronte per aprire una risposta, dare un'opinione, collegare le idee e riparare la conversazione.",
+  "grammarFocus": "Formule e connettori per l'orale: a mio avviso, per quanto riguarda, tuttavia, d'altra parte, tutto sommato, come si dice…?",
+  "remedialUnitIds": [],
+  "lessons": [
+    {
+      "id": "celi-13-l1",
+      "title": "Prendere la parola e dare un'opinione",
+      "minutes": 10,
+      "goal": "Aprire una risposta e dare la tua opinione con formule naturali.",
+      "takeaway": "Una formula pronta ti fa guadagnare un secondo per pensare e rende la risposta più fluida.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-13-l1-e01",
+          "stage": "learn",
+          "title": "Formule per cominciare",
+          "body": "Chi parla bene non inventa tutto sul momento: usa **formule pronte**, interi blocchi che escono senza pensarci.\n\n- Per aprire: *Dunque*, *Allora*, *Per quanto riguarda…*\n- Per l'opinione: *A mio avviso*, *Secondo me*, *Dal mio punto di vista*\n- Per attenuare: *Direi che…*, *Mi sembra che…* + congiuntivo\n\nImparale come un'unica frase, non parola per parola.",
+          "examples": []
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l1-e02",
+          "stage": "learn",
+          "front": "a mio avviso",
+          "back": "in my opinion",
+          "example": "A mio avviso il servizio è migliorato."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l1-e03",
+          "stage": "learn",
+          "front": "dal mio punto di vista",
+          "back": "from my point of view",
+          "example": "Dal mio punto di vista è una scelta ragionevole."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l1-e04",
+          "stage": "learn",
+          "front": "per quanto riguarda",
+          "back": "as for, regarding",
+          "example": "Per quanto riguarda il lavoro, sono abbastanza soddisfatto."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l1-e05",
+          "stage": "learn",
+          "front": "direi che",
+          "back": "I would say that",
+          "example": "Direi che è un problema serio."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l1-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "___ mio avviso, la città dovrebbe investire di più nei trasporti.",
+          "answers": [
+            "a",
+            "A"
+          ],
+          "explanation": "A mio avviso: una formula fissa, con la preposizione a."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l1-e07",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "Per quanto ___, preferisco lavorare da casa.",
+          "answers": [
+            "mi riguarda",
+            "riguarda me"
+          ],
+          "explanation": "Per quanto mi riguarda = as far as I am concerned."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "celi-13-l1-e08",
+          "stage": "practise",
+          "instruction": "Scegli la formula giusta.",
+          "prompt": "Vuoi dire gentilmente che non sei del tutto d'accordo. Che cosa dici?",
+          "options": [
+            "Hai torto.",
+            "Capisco il tuo punto di vista, però non sono del tutto d'accordo.",
+            "Non è vero.",
+            "Sbagli, punto."
+          ],
+          "answer": 1,
+          "explanation": "Riconoscere l'altro punto di vista e poi aggiungere «però» suona cortese e naturale."
+        },
+        {
+          "type": "speak_repeat",
+          "id": "celi-13-l1-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti con intonazione naturale.",
+          "text": "A mio avviso, per quanto riguarda la scuola, il problema più importante è la mancanza di tempo.",
+          "translation": "In my opinion, as for school, the most important problem is the lack of time."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-13-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi e prova a usare le formule della lezione.",
+          "prompt": "«Lei pensa che i giovani oggi viaggino abbastanza? Che cosa ne pensa?»",
+          "keywords": [
+            "a mio avviso",
+            "per quanto riguarda",
+            "perché"
+          ],
+          "modelAnswer": "Dunque, a mio avviso i giovani oggi viaggiano molto, perché i voli costano meno di un tempo. Per quanto riguarda i viaggi lunghi, però, direi che molti non hanno abbastanza tempo o denaro. Dal mio punto di vista, viaggiare resta una delle cose più utili per imparare."
+        }
+      ]
+    },
+    {
+      "id": "celi-13-l2",
+      "title": "Connettori per argomentare",
+      "minutes": 10,
+      "goal": "Collegare le idee con connettori per aggiungere, contrapporre e concludere.",
+      "takeaway": "I connettori sono la colla del discorso: con quattro o cinque ben usati, una risposta breve diventa un ragionamento.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-13-l2-e01",
+          "stage": "learn",
+          "title": "Aggiungere, contrapporre, concludere",
+          "body": "Tre mosse bastano per un buon ragionamento.\n\n- **Aggiungere:** *inoltre*, *per di più*, *oltre a ciò*\n- **Contrapporre:** *tuttavia*, *d'altra parte*, *nonostante ciò*\n- **Concludere:** *quindi*, *in conclusione*, *tutto sommato*\n\nUn connettore per ogni passaggio: non di più.",
+          "examples": []
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l2-e02",
+          "stage": "learn",
+          "front": "tuttavia",
+          "back": "however, nevertheless",
+          "example": "Il lavoro è faticoso; tuttavia mi piace."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l2-e03",
+          "stage": "learn",
+          "front": "d'altra parte",
+          "back": "on the other hand",
+          "example": "D'altra parte, i costi sono molto alti."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l2-e04",
+          "stage": "learn",
+          "front": "per di più",
+          "back": "what is more, on top of that",
+          "example": "Il treno era in ritardo e, per di più, era pieno."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l2-e05",
+          "stage": "learn",
+          "front": "tutto sommato",
+          "back": "all things considered",
+          "example": "Tutto sommato, è stata una buona esperienza."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l2-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "L'idea è interessante; ___, costa troppo.",
+          "answers": [
+            "tuttavia",
+            "però"
+          ],
+          "explanation": "Tuttavia / però contrappongono: dopo il punto e virgola è molto comune."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l2-e07",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "Ho perso il treno e, ___, ho dimenticato il telefono.",
+          "answers": [
+            "per di più"
+          ],
+          "explanation": "Per di più aggiunge un fatto peggiore al precedente."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "celi-13-l2-e08",
+          "stage": "practise",
+          "instruction": "Scegli la formula giusta.",
+          "prompt": "Vuoi concludere il tuo intervento con un giudizio equilibrato. Che cosa dici?",
+          "options": [
+            "Inoltre,",
+            "Tutto sommato,",
+            "Per di più,",
+            "Nonostante ciò,"
+          ],
+          "answer": 1,
+          "explanation": "Tutto sommato introduce un giudizio finale dopo aver pesato pro e contro."
+        },
+        {
+          "type": "speak_repeat",
+          "id": "celi-13-l2-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti con intonazione naturale.",
+          "text": "Da un lato è comodo; d'altra parte, tutto sommato, costa troppo.",
+          "translation": "On the one hand it is convenient; on the other hand, all things considered, it costs too much."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-13-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi e prova a usare le formule della lezione.",
+          "prompt": "«Secondo Lei, è meglio vivere in città o in campagna? Spieghi i pro e i contro.»",
+          "keywords": [
+            "inoltre",
+            "tuttavia",
+            "tutto sommato"
+          ],
+          "modelAnswer": "In città si trova tutto: lavoro, servizi, cultura. Inoltre i trasporti funzionano meglio. Tuttavia c'è molto traffico e la vita costa di più. D'altra parte, in campagna si vive con più calma, ma è difficile spostarsi senza macchina. Tutto sommato, preferisco la città, almeno finché lavoro."
+        }
+      ]
+    },
+    {
+      "id": "celi-13-l3",
+      "title": "Prendere tempo e riparare la conversazione",
+      "minutes": 10,
+      "goal": "Chiedere di ripetere, prendere tempo e correggerti senza perdere il filo.",
+      "takeaway": "Anche chi parla bene si ferma: la differenza è avere formule per ripartire senza panico.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "celi-13-l3-e01",
+          "stage": "learn",
+          "title": "Quando ti blocchi",
+          "body": "All'esame, e nella vita, capita di non capire o di non trovare la parola. Non restare in silenzio: **ripara**.\n\n- Non capisci: *Scusi, può ripetere?*, *Non ho capito bene l'ultima parte.*\n- Prendi tempo: *Vediamo…*, *Dunque…*, *È una bella domanda.*\n- Manca la parola: *Come si dice…?*, *Cioè…*, *Voglio dire…*\n- Ti correggi: *Anzi,…*, *Meglio,…*",
+          "examples": []
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l3-e02",
+          "stage": "learn",
+          "front": "può ripetere, per favore?",
+          "back": "could you repeat that, please?",
+          "example": "Scusi, può ripetere, per favore? Non ho sentito bene."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l3-e03",
+          "stage": "learn",
+          "front": "è una bella domanda",
+          "back": "that's a good question",
+          "example": "È una bella domanda: devo pensarci un attimo."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l3-e04",
+          "stage": "learn",
+          "front": "voglio dire",
+          "back": "I mean",
+          "example": "Mi è piaciuto molto, voglio dire, è stato istruttivo."
+        },
+        {
+          "type": "flashcard",
+          "id": "celi-13-l3-e05",
+          "stage": "learn",
+          "front": "come si dice…?",
+          "back": "how do you say…?",
+          "example": "Come si dice «deadline» in italiano?"
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "Scusi, non ho capito bene: può ___, per favore?",
+          "answers": [
+            "ripetere"
+          ],
+          "explanation": "Può ripetere? È la richiesta più utile; usa il Lei con l'esaminatore."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-13-l3-e07",
+          "stage": "practise",
+          "instruction": "Completa la formula.",
+          "sentence": "È una bella ___: devo pensarci un attimo.",
+          "answers": [
+            "domanda"
+          ],
+          "explanation": "È una bella domanda: prendere tempo con garbo, senza silenzi lunghi."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "celi-13-l3-e08",
+          "stage": "practise",
+          "instruction": "Scegli la formula giusta.",
+          "prompt": "Non trovi una parola mentre parli. Che cosa fai?",
+          "options": [
+            "Resto zitto finché non la ricordo.",
+            "Dico «Come si dice…?» o spiego con altre parole: «Cioè…».",
+            "Cambio argomento senza dire niente.",
+            "Dico la parola in inglese e basta."
+          ],
+          "answer": 1,
+          "explanation": "Spiegare con altre parole (circonlocuzione) è una strategia premiata anche all'esame."
+        },
+        {
+          "type": "speak_repeat",
+          "id": "celi-13-l3-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti con intonazione naturale.",
+          "text": "Scusi, non ho capito bene l'ultima parte: può ripetere, per favore?",
+          "translation": "Sorry, I did not understand the last part well: could you repeat, please?"
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-13-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi, con almeno una formula per prendere tempo.",
+          "prompt": "«Che cosa pensa dei social network?» Prendi tempo con una formula, poi rispondi e correggiti una volta con «anzi».",
+          "keywords": [
+            "bella domanda",
+            "anzi",
+            "perché"
+          ],
+          "modelAnswer": "È una bella domanda: vediamo. Penso che i social siano utili per restare in contatto, anzi, per ritrovare vecchi amici. Il problema è che, voglio dire, si passa troppo tempo a guardare lo schermo. Direi che vanno usati con moderazione."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "a mio avviso",
+      "en": "in my opinion",
+      "example": "A mio avviso è una buona soluzione."
+    },
+    {
+      "it": "per quanto riguarda",
+      "en": "as for, regarding",
+      "example": "Per quanto riguarda il prezzo, è giusto."
+    },
+    {
+      "it": "dal mio punto di vista",
+      "en": "from my point of view",
+      "example": "Dal mio punto di vista non c'è problema."
+    },
+    {
+      "it": "tuttavia",
+      "en": "however",
+      "example": "È caro; tuttavia lo compro."
+    },
+    {
+      "it": "d'altra parte",
+      "en": "on the other hand",
+      "example": "D'altra parte, ha ragione lui."
+    },
+    {
+      "it": "per di più",
+      "en": "what is more",
+      "example": "Era tardi e, per di più, pioveva."
+    },
+    {
+      "it": "tutto sommato",
+      "en": "all things considered",
+      "example": "Tutto sommato, mi è piaciuto."
+    },
+    {
+      "it": "direi che",
+      "en": "I would say that",
+      "example": "Direi che hai ragione."
+    },
+    {
+      "it": "voglio dire",
+      "en": "I mean",
+      "example": "Voglio dire, non è facile."
+    },
+    {
+      "it": "è una bella domanda",
+      "en": "that's a good question",
+      "example": "È una bella domanda!"
+    }
+  ]
+}

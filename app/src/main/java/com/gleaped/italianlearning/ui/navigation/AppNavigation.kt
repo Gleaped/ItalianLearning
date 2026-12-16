@@ -227,6 +227,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onPractice = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.WEAK_LESSON_ID)) },
                         onProgress = { nav.navigate(Routes.PROGRESS) { launchSingleTop = true } },
                         onMix = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.MIX_LESSON_ID)) },
+                        onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
+                        onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
                         onExamSettings = { nav.navigateTopLevel(Routes.SETTINGS) },
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },

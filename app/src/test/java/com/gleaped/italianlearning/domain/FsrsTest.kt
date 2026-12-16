@@ -84,3 +84,20 @@ class FsrsTest {
         assertEquals(0.9, Fsrs.retrievability(10.0, 10.0), 1e-9)
     }
 }
+
+class FsrsRetentionTest {
+    @Test
+    fun higherRetentionGivesShorterFirstIntervalsAndLowerGivesLonger() {
+        val fresh = SrsState(dueEpochDay = 20_000L)
+        val base = Fsrs.review(fresh, Rating.EASY, 20_000L, 0.9).intervalDays
+        val high = Fsrs.review(fresh, Rating.EASY, 20_000L, 0.95).intervalDays
+        val low = Fsrs.review(fresh, Rating.EASY, 20_000L, 0.8).intervalDays
+        assertTrue("95% $high should be shorter than 90% $base", high < base)
+        assertTrue("80% $low should be longer than 90% $base", low > base)
+    }
+
+    @Test
+    fun scaleIsOneAtTheDefault() {
+        assertEquals(1.0, Fsrs.intervalScale(0.9), 1e-9)
+    }
+}

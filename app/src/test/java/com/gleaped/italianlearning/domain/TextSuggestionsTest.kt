@@ -1,0 +1,50 @@
+package com.gleaped.italianlearning.domain
+
+import com.gleaped.italianlearning.content.Course
+import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.content.Lesson
+import com.gleaped.italianlearning.content.Reading
+import com.gleaped.italianlearning.content.UnitRef
+import com.gleaped.italianlearning.domain.coverage.TextSuggestions
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class TextSuggestionsTest {
+    /** Letters-only words: the tokenizer ignores digits. */
+    private fun word(prefix: String, i: Int) = prefix + ('a' + i / 26) + ('a' + i % 26)
+
+    private val known = (0 until 100).map { word("k", it) }.toSet()
+
+    private fun passage(unknown: Int) =
+        (0 until (100 - unknown)).joinToString(" ") { word("k", it) } + " " + (0 until unknown).joinToString(" ") { word("x", it) }
+
+    private fun unit(id: String, vararg unknownCounts: Int) = CourseUnit(
+        id = id, level = "LET", title = id, objective = "", grammarFocus = "", remedialUnitIds = emptyList(),
+        lessons = unknownCounts.mapIndexed { i, u -> Lesson("$id-l$i", "Testo $i", 8, listOf(Reading(passage = passage(u)))) },
+        vocabulary = emptyList(),
+    )
+
+    private val course = Course(units = listOf(UnitRef("u1", "LET", 1, "u1"), UnitRef("u2", "LET", 2, "u2")))
+
+    @Test
+    fun picksTheTextClosestToThreePercentUnknown() {
+        val units = mapOf("u1" to unit("u1", 20, 3), "u2" to unit("u2", 0, 12))
+        val s = TextSuggestions.suggest(course, units, "LET", emptySet(), known)!!
+        assertEquals("u1-l1", s.lessonId)
+        assertEquals(97, s.percent)
+    }
+
+    @Test
+    fun skipsFinishedLessonsAndFallsBackToTheEasiest() {
+        val units = mapOf("u1" to unit("u1", 40, 30), "u2" to unit("u2", 50))
+        val s = TextSuggestions.suggest(course, units, "LET", setOf("u1-l1"), known)!!
+        assertEquals("u1-l0", s.lessonId)
+    }
+
+    @Test
+    fun nullWhenNothingLeft() {
+        val units = mapOf("u1" to unit("u1", 3))
+        assertNull(TextSuggestions.suggest(course, units, "LET", setOf("u1-l0"), known))
+    }
+}
