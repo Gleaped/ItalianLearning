@@ -11,9 +11,13 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class TextSuggestionsTest {
-    private val known = (1..100).map { "w$it" }.toSet()
+    /** Letters-only words: the tokenizer ignores digits. */
+    private fun word(prefix: String, i: Int) = prefix + ('a' + i / 26) + ('a' + i % 26)
 
-    private fun passage(unknown: Int) = (1..(100 - unknown)).joinToString(" ") { "w$it" } + " " + (1..unknown).joinToString(" ") { "x$it" }
+    private val known = (0 until 100).map { word("k", it) }.toSet()
+
+    private fun passage(unknown: Int) =
+        (0 until (100 - unknown)).joinToString(" ") { word("k", it) } + " " + (0 until unknown).joinToString(" ") { word("x", it) }
 
     private fun unit(id: String, vararg unknownCounts: Int) = CourseUnit(
         id = id, level = "LET", title = id, objective = "", grammarFocus = "", remedialUnitIds = emptyList(),

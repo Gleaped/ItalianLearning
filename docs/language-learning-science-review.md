@@ -85,3 +85,23 @@ Effort: S = one small PR, M = one solid PR plus some content, L = several PRs or
 - Whether to treat the learner as an English speaker. Italian is easier for Romance-language speakers, who scored higher on communicative competence in the Duolingo study.
 - Evidence on **written corrective feedback**, **sleep and session spacing**, **motivation and self-efficacy** and **learner errors specific to English speakers learning Italian** were not covered here.
 - A full read of the key papers (rather than abstracts), starting with Hamada 2020, the 2025 HVPT meta-analysis and Lyster & Saito 2010, before any number is quoted in the app or in a release note.
+
+## 7. Second round: motivation, written feedback, sleep, Italian learner errors
+
+| Finding | Strength | Source | What it means for the app |
+|---|---|---|---|
+| **Autonomous motivation tracks achievement, pressure does not.** Intrinsic and identified motivation correlate with L2 achievement (r = .26 and .16, combined .23). Introjected and external pressure show none (r = -.03), and controlled motivation goes with more anxiety (r = .16). | Correlational, multilevel meta-analysis | [SDT and language learning](https://pure.ewha.ac.kr/en/publications/self-determination-theory-and-language-learning-a-multilevel-meta/) | Keep choice and a gentle streak. Avoid guilt, loss-aversion and leaderboards. Offer a choice of daily plan items rather than a fixed gauntlet. |
+| **Written feedback: no single best method.** A 2024 review of 50 classroom studies calls the evidence on explicit vs implicit and focused vs unfocused feedback "inconclusive" and recommends flexible use. Focused feedback on three or four error types is a viable option, especially for lower levels. | Review, not a meta-analysis | [Language Teaching 2024](https://cambridge.org/core/product/928D49660B199C493E3ED93B2EC043C6/core-reader) | The writing checker should point at a few error types at a time rather than marking everything. |
+| **Sleep helps new words settle, but weak learning does not.** After only 5 exposures, new words did not integrate overnight; with 10 to 20 they did. Going to bed immediately after learning did not help. Small lab study with invented words. | Weak for apps | [PMC6502395](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502395) | Support spaced review and enough exposures per word. Do not prescribe study times. |
+| **AI is worse than people at spotting Italian learner errors.** Four large language models were less accurate than human annotators at finding article, preposition and ending errors in B1 learner texts (11 texts, 47 errors). Articles, prepositions and noun and verb endings are the frequent trouble areas. | Small study | [CLiC-it 2024](https://aclanthology.org/2024.clicit-1.44.pdf) | Keep any AI writing feedback optional and labelled as a suggestion. Weight the offline checker toward articles, prepositions and endings. |
+
+### What was built from the review (PR #45)
+
+Coverage meter and daily reading and listening suggestions, hint and second try, Parla daily speaking round, Ripasso a distanza and a delayed-retention figure, words-in counter, a Faster listening button, and two new units (Formule per parlare, Allenare l'orecchio).
+
+### Not built, and why
+
+- **Italian HVPT with 4 to 6 voices**: needs a multi-voice audio pack from the voice pipeline. The new unit is a first step using the phone's voices.
+- **C-test progress gauge**: needs a new exercise type and a validated item bank.
+- **FSRS retention setting and personal weights**: changes the stored interval convention, and gains in learning (not only prediction) are unproven.
+- **Typed recall for hard cards**: already covered by produce cards, which join the deck after two good reviews.
