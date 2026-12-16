@@ -26,6 +26,7 @@ import com.gleaped.italianlearning.speech.WhisperEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** Hand-wired dependencies; the app is small enough not to need a DI framework. */
 class AppContainer(context: Context) {
@@ -55,6 +56,13 @@ class AppContainer(context: Context) {
     val conversations: ConversationRepository by lazy { ConversationRepository(appContext) }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings) }
+
+    init {
+        // The review scheduler reads the learner's target recall chance from here.
+        appScope.launch {
+            settings.settings.collect { com.gleaped.italianlearning.domain.srs.Fsrs.desiredRetention = it.desiredRetentionPercent / 100.0 }
+        }
+    }
 }
 
 class ItalianoApp : Application() {

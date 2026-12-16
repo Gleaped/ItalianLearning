@@ -51,6 +51,8 @@ data class Settings(
     /** In role-plays the partner's line is heard before its text is shown. */
     val listenFirst: Boolean = true,
     val dailyNewCards: Int = 10,
+    /** Target chance of recalling a review card when it falls due, in percent (80 to 95). */
+    val desiredRetentionPercent: Int = 90,
     val unlockAllUnits: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val uiStyle: UiStyle = UiStyle.MAJORCA,
@@ -118,6 +120,7 @@ class SettingsRepository(context: Context) {
         val autoPlay = booleanPreferencesKey("auto_play_audio")
         val speechPractice = booleanPreferencesKey("speech_practice")
         val dailyNewCards = intPreferencesKey("daily_new_cards")
+        val desiredRetention = intPreferencesKey("desired_retention")
         val unlockAll = booleanPreferencesKey("unlock_all_units")
         val theme = stringPreferencesKey("theme_mode")
         val uiStyle = stringPreferencesKey("ui_style")
@@ -172,6 +175,7 @@ class SettingsRepository(context: Context) {
             voiceName = p[Keys.voiceName] ?: defaults.voiceName,
             listenFirst = p[Keys.listenFirst] ?: defaults.listenFirst,
             dailyNewCards = p[Keys.dailyNewCards] ?: defaults.dailyNewCards,
+            desiredRetentionPercent = (p[Keys.desiredRetention] ?: defaults.desiredRetentionPercent).coerceIn(80, 95),
             unlockAllUnits = p[Keys.unlockAll] ?: defaults.unlockAllUnits,
             uiStyle = p[Keys.uiStyle]?.let { name -> UiStyle.entries.firstOrNull { it.name == name } } ?: defaults.uiStyle,
             themeMode = p[Keys.theme]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: defaults.themeMode,
@@ -266,6 +270,8 @@ class SettingsRepository(context: Context) {
     suspend fun setVoiceName(value: String) = store.edit { it[Keys.voiceName] = value }
     suspend fun setListenFirst(value: Boolean) = store.edit { it[Keys.listenFirst] = value }
     suspend fun setDailyNewCards(value: Int) = store.edit { it[Keys.dailyNewCards] = value }
+
+    suspend fun setDesiredRetention(percent: Int) = store.edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }
     suspend fun setUnlockAll(value: Boolean) = store.edit { it[Keys.unlockAll] = value }
     suspend fun setUiStyle(value: UiStyle) = store.edit { it[Keys.uiStyle] = value.name }
     suspend fun setThemeMode(value: ThemeMode) = store.edit { it[Keys.theme] = value.name }
