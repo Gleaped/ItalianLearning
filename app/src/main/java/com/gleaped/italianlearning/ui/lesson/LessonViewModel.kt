@@ -400,11 +400,11 @@ class LessonViewModel(
         if (running.feedback != null) return
         val index = running.index
         val typed = canOverride(running.exercise) &&
-            running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond
+            running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond && running.exercise !is Conjugation
         if (SecondChance.offered(feedback.verdict == Verdict.WRONG, typed, running.inRetry, index in triedAgain)) {
             // Prompt first: hold the answer back and let the learner try once more.
             _state.value = running.copy(
-                feedback = Feedback(verdict = Verdict.WRONG, note = SecondChance.hint(feedback.expected), held = feedback),
+                feedback = Feedback(verdict = Verdict.WRONG, note = SecondChance.hint(hintTarget(running.exercise, feedback)), held = feedback),
             )
             return
         }
@@ -416,6 +416,10 @@ class LessonViewModel(
         }
         settle(running, settled)
     }
+
+    /** What the hint describes: the word for a gap, otherwise the whole expected answer. */
+    private fun hintTarget(exercise: Exercise, feedback: Feedback): String? =
+        if (exercise is GapFill) exercise.answers.firstOrNull() ?: feedback.expected else feedback.expected
 
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)

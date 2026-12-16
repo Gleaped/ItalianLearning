@@ -305,6 +305,7 @@ private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnsw
                 Spacer(Modifier.width(8.dp))
                 Text("Slowly")
             }
+            OutlinedButton(onClick = { tts.speak(audioText, dialogue = true, fast = true) }) { Text("Faster") }
         }
         when (status) {
             TtsStatus.NO_ITALIAN_VOICE, TtsStatus.UNAVAILABLE -> {
