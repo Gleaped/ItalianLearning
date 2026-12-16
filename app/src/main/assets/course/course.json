@@ -1197,6 +1197,15 @@
       "summary": "4 listening texts at A2 (about 72 words each), with questions.",
       "available": true,
       "module": "asc-a2"
+    },
+    {
+      "id": "celi-13",
+      "level": "CELI3",
+      "order": 13,
+      "title": "Formule per parlare",
+      "summary": "Ready-made phrases for the oral: open an answer, give an opinion, link ideas and recover when you get stuck. Spoken practice in every lesson.",
+      "available": true,
+      "module": "celi-m1"
     }
   ],
   "modules": [
