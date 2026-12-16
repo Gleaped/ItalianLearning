@@ -1215,6 +1215,15 @@
       "summary": "Hear and say single and double consonants and the sounds gn and gli, with many different words and sentences.",
       "available": true,
       "module": "a2-m3"
+    },
+    {
+      "id": "celi-14",
+      "level": "CELI3",
+      "order": 14,
+      "title": "C-test: controllo del livello",
+      "summary": "Three short fill-in-the-halves texts (B1, B2, C1). A quick check of your level to repeat every four weeks.",
+      "available": true,
+      "module": "celi-m1"
     }
   ],
   "modules": [

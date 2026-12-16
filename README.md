@@ -75,6 +75,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Parla*: a daily five-item speaking round from finished lessons.
   - *Ripasso a distanza*: asks questions first answered three or more weeks ago; Progress shows how many were still right.
   - *Words in*: Progress counts the words you read and hear, this week and in all.
+  - *Allenare l'orecchio* (A2, `sp-s1`): sound-contrast listening where each item is voiced by several speakers (`talkers`, needs the voice pack rendered again).
+  - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
+  - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.
 
