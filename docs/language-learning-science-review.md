@@ -97,7 +97,15 @@ Effort: S = one small PR, M = one solid PR plus some content, L = several PRs or
 
 ### What was built from the review (PR #45)
 
-Coverage meter and daily reading and listening suggestions, hint and second try, Parla daily speaking round, Ripasso a distanza and a delayed-retention figure, words-in counter, a Faster listening button, and two new units (Formule per parlare, Allenare l'orecchio).
+- **Coverage meter and daily texts.** Each unfinished library lesson shows "you know about N% of the words". A word counts as known if it appeared in a finished lesson or in A1 and A2, or if its lemma is among the commonest 1,500 (3,000 once B2 work starts, 6,000 for C1), using the dictionary's frequency ranks. Today suggests one reading and one listening text nearest 97%.
+- **Hint and second try** for wrong typed answers (not in timed papers or test-out checks). A right second try counts as "almost".
+- **Parla**, a daily five-item speaking round, and **Ripasso a distanza**, which re-asks questions first answered three or more weeks ago.
+- **Progress**: words read and heard, and accuracy on questions answered again three or more weeks later.
+- **Faster** button (1.25x) on listening exercises.
+- **Two new units**: *Formule per parlare* (CELI 3, oral phrases and connectors) and *Allenare l'orecchio* (A2, single and double consonants, gn and gli).
+- What's new note and README updated.
+
+Quality checks: unit tests for every new rule, content validator and Italian lint on the new units, CI build. Not tested on a phone.
 
 ### Not built, and why
 
