@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.ui.lesson
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.DailyMix
 import com.gleaped.italianlearning.domain.practice.SpeakingMix
+import com.gleaped.italianlearning.domain.progress.Retention
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import kotlin.random.Random
@@ -135,6 +136,9 @@ class LessonViewModel(
     /** True for the daily speaking round "Parla". */
     val isSpeak: Boolean = isPractice && lessonId == Practice.SPEAK_LESSON_ID
 
+    /** True for "Ripasso a distanza", questions first answered weeks ago. */
+    val isProbe: Boolean = isPractice && lessonId == Practice.PROBE_LESSON_ID
+
     /** True for "Test del modulo": exercises from a whole module, to test out of it. */
     private val checkModuleId: String? = if (isPractice) LevelCheck.moduleOf(lessonId) else null
     private val isCheck: Boolean = checkModuleId != null
@@ -165,6 +169,7 @@ class LessonViewModel(
             when {
                 isMix -> loadMix()
                 isSpeak -> loadSpeak()
+                isProbe -> loadProbe()
                 isCheck -> loadCheck()
                 isPractice -> loadPractice()
                 else -> loadLesson()
@@ -236,6 +241,35 @@ class LessonViewModel(
                 exercises = picked.map { it.exercise },
                 goal = "${picked.size} questions from across the module. Score 85% or more and its lessons are marked as known; " +
                     "you can still open any of them. Misses come back in Punti deboli.",
+            ),
+        )
+    }
+
+    private suspend fun loadProbe() {
+        val today = LocalDate.now().toEpochDay()
+        val content = container.content.load()
+        val attempts = container.learning.attemptsNow()
+        val eligible = Retention.eligibleKeys(attempts, today)
+        val picked = DailyMix.pick(
+            candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first())
+                .filter { it.key in eligible },
+            weakUnitIds = emptySet(),
+            recent = emptySet(),
+            random = Random(System.nanoTime()),
+        )
+        if (picked.isEmpty()) {
+            _state.value = LessonUiState.Error("Nothing is ready yet. This round asks questions you first answered three or more weeks ago.")
+            return
+        }
+        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        showRound(
+            Lesson(
+                id = Practice.PROBE_LESSON_ID,
+                title = Practice.PROBE_TITLE,
+                minutes = (picked.size + 1) / 2,
+                exercises = picked.map { it.exercise },
+                goal = "Questions you first answered three or more weeks ago. They show what has really stayed, " +
+                    "and what you miss comes back in Punti deboli.",
             ),
         )
     }

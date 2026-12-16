@@ -65,6 +65,7 @@ fun HomeScreen(
     onProgress: () -> Unit = {},
     onMix: () -> Unit = {},
     onSpeak: () -> Unit = {},
+    onProbe: () -> Unit = {},
     onExamSettings: () -> Unit = {},
     onOral: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -282,6 +283,14 @@ fun HomeScreen(
                     detail = "Ten verb forms in the tenses you choose, about 3 min",
                     onClick = onVerbs,
                 )
+                if (o.probeAvailable) {
+                    PlanRow(
+                        done = false,
+                        title = "Ripasso a distanza",
+                        detail = "Questions you first answered weeks ago, to see what has really stayed",
+                        onClick = onProbe,
+                    )
+                }
                 if (o.speakAvailable) {
                     PlanRow(
                         done = o.speakDoneToday,

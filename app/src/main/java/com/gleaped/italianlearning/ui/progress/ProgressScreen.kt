@@ -59,6 +59,8 @@ import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.domain.coverage.TextCoverage
 import com.gleaped.italianlearning.domain.progress.InputVolume
 import com.gleaped.italianlearning.domain.progress.Volume
+import com.gleaped.italianlearning.domain.progress.Accuracy
+import com.gleaped.italianlearning.domain.progress.Retention
 
 /** A weak topic with the unit's title and grammar focus for display. */
 data class WeakTopicRow(val topic: WeakTopic, val title: String, val focus: String)
@@ -69,6 +71,7 @@ data class ProgressUiState(
     val totalAnswers: Int,
     val readiness: Readiness,
     val volume: Volume,
+    val delayed: Accuracy,
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -87,6 +90,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             totalAnswers = attempts.size,
             readiness = ExamReadiness.estimate(skills),
             volume = volume,
+            delayed = Retention.delayed(attempts),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -181,6 +185,13 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
                 Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
             }
+
+            Text("What stays", style = MaterialTheme.typography.titleLarge)
+            Text(
+                s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
+                    ?: "Not enough yet. After a few weeks, Ripasso a distanza on Today asks old questions again and shows how much has stayed.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
 
             Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
             ReadinessTable(s.readiness)

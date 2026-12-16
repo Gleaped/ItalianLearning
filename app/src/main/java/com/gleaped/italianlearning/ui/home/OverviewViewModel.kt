@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.gleaped.italianlearning.domain.practice.DailyMix
 import com.gleaped.italianlearning.domain.practice.SpeakingMix
+import com.gleaped.italianlearning.domain.progress.Retention
 import com.gleaped.italianlearning.domain.srs.ReviewCounts
 import com.gleaped.italianlearning.domain.profile.WhatsNew
 import com.gleaped.italianlearning.domain.profile.WhatsNewNote
@@ -55,6 +56,8 @@ data class Overview(
     /** Enough lessons are finished for the daily speaking round. */
     val speakAvailable: Boolean = false,
     val speakDoneToday: Boolean = false,
+    /** Enough old questions are waiting for "Ripasso a distanza". */
+    val probeAvailable: Boolean = false,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
     /** Rough exam score estimate from the answers so far. */
@@ -124,6 +127,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             mixDoneToday = extra.lastMixDay == today,
             speakAvailable = completed.size >= SpeakingMix.MIN_LESSONS,
             speakDoneToday = extra.lastSpeakDay == today,
+            probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             readiness = ExamReadiness.estimate(SkillStats.bySkill(extra.attempts, today)),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.levelProgress()),

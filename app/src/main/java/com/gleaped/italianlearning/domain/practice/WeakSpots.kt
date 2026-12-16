@@ -116,4 +116,8 @@ object Practice {
     /** The daily speaking round, see [SpeakingMix]. */
     const val SPEAK_LESSON_ID = "speak"
     const val SPEAK_TITLE = "Parla"
+
+    /** Questions first answered weeks ago, asked again to see what stuck, see [com.gleaped.italianlearning.domain.progress.Retention]. */
+    const val PROBE_LESSON_ID = "probe"
+    const val PROBE_TITLE = "Ripasso a distanza"
 }
