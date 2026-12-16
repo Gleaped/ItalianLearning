@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.stateIn
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
+import com.gleaped.italianlearning.domain.coverage.KnownWords
 import com.gleaped.italianlearning.domain.coverage.TextCoverage
 import com.gleaped.italianlearning.domain.coverage.TextSuggestion
 import com.gleaped.italianlearning.domain.coverage.TextSuggestions
@@ -78,7 +79,10 @@ data class Overview(
 
 class OverviewViewModel(container: AppContainer) : ViewModel() {
 
-    private val contentFlow = flow { emit(container.content.load()) }
+    private val contentFlow = flow {
+        emit(container.content.load())
+        container.libraryRanks.ensureLoaded()
+    }
 
     private val reviewCounts = container.learning.reviewLoad(
         container.settings.settings.map { it.dailyNewCards }.distinctUntilChanged(),
@@ -92,6 +96,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         val lessonsToday: Int,
         val lastMixDay: Long,
         val lastSpeakDay: Long,
+        val ranks: Map<String, Int>,
     )
 
     private val extras = combine(
@@ -99,9 +104,11 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         container.learning.attempts,
         container.settings.lessonCheckpoint,
         container.learning.lessonsToday,
-        combine(container.settings.lastMixDay, container.settings.lastSpeakDay) { mix, speak -> mix to speak },
+        combine(container.settings.lastMixDay, container.settings.lastSpeakDay, container.libraryRanks.ranks) { mix, speak, ranks ->
+            Triple(mix, speak, ranks)
+        },
     ) { counts, attempts, checkpoint, lessonsToday, lastDays ->
-        Extras(counts, attempts, checkpoint, lessonsToday, lastDays.first, lastDays.second)
+        Extras(counts, attempts, checkpoint, lessonsToday, lastDays.first, lastDays.second, lastDays.third)
     }
 
     val overview: StateFlow<Overview?> = combine(
@@ -118,7 +125,11 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             val lesson = content.units[saved.unitId]?.lessons?.firstOrNull { it.id == saved.lessonId }
             lesson != null && saved.index in 1..lesson.exercises.size
         }
-        val known = knownFor(content, completed)
+        val known = KnownWords(
+            forms = knownFor(content, completed),
+            ranks = extra.ranks,
+            rankLimit = TextCoverage.rankLimit(content.units, completed),
+        )
         val courseProgress = CourseProgress(content.course, content.units, completed, settings.unlockAllUnits)
         Overview(
             content = content,

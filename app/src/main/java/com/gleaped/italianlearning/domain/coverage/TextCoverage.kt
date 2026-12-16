@@ -21,6 +21,18 @@ enum class CoverageBand(val label: String) {
     HARD("Hard"),
 }
 
+/**
+ * What the learner is taken to know: the word forms met in lessons, plus any form of a lemma
+ * whose frequency rank is at most [rankLimit] ([ranks] maps a normalised form to its best rank).
+ */
+data class KnownWords(
+    val forms: Set<String>,
+    val ranks: Map<String, Int> = emptyMap(),
+    val rankLimit: Int = 0,
+) {
+    fun knows(token: String): Boolean = token in forms || ranks[token]?.let { it <= rankLimit } == true
+}
+
 /** Share of a text's words the learner has already met. */
 data class Coverage(val known: Int, val total: Int) {
     val share: Double get() = if (total == 0) 1.0 else known.toDouble() / total
@@ -49,9 +61,28 @@ object TextCoverage {
     fun tokens(text: String): List<String> =
         wordPattern.findAll(text).map { WordNormalizer.normalize(it.value) }.filter { it.isNotEmpty() }.toList()
 
-    fun coverage(text: String, known: Set<String>): Coverage {
+    fun coverage(text: String, known: Set<String>): Coverage = coverage(text, KnownWords(known))
+
+    fun coverage(text: String, known: KnownWords): Coverage {
         val words = tokens(text)
-        return Coverage(words.count { it in known }, words.size)
+        return Coverage(words.count { known.knows(it) }, words.size)
+    }
+
+    /** The core levels in order, and how many of the commonest lemmas a learner who has finished each is assumed to know. */
+    private val LEVEL_ORDER = listOf("A1", "A2", "B1", "B2", "C1")
+    private val RANK_TIERS = listOf(600, 1500, 3000, 6000, 10000)
+
+    /**
+     * Frequency rank up to which words count as known without having been met in a lesson: the tier
+     * of the level before the highest one started (so B1 work assumes the commonest 1,500 lemmas),
+     * never below the commonest 1,500.
+     */
+    fun rankLimit(units: Map<String, CourseUnit>, completedLessonIds: Set<String>): Int {
+        val started = units.values
+            .filter { u -> u.lessons.any { it.id in completedLessonIds } }
+            .mapNotNull { LEVEL_ORDER.indexOf(it.level).takeIf { i -> i >= 0 } }
+            .maxOrNull() ?: 0
+        return RANK_TIERS[(started - 1).coerceAtLeast(1)]
     }
 
     /** All Italian-bearing text of one exercise that teaches or shows words. */

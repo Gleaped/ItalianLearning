@@ -21,6 +21,14 @@ object TextSuggestions {
         libraryLevel: String,
         completedLessonIds: Set<String>,
         known: Set<String>,
+    ): TextSuggestion? = suggest(course, units, libraryLevel, completedLessonIds, KnownWords(known))
+
+    fun suggest(
+        course: Course,
+        units: Map<String, CourseUnit>,
+        libraryLevel: String,
+        completedLessonIds: Set<String>,
+        known: KnownWords,
     ): TextSuggestion? {
         var best: TextSuggestion? = null
         var bestScore = Double.MAX_VALUE

@@ -100,6 +100,21 @@ class DictionaryRepository(context: Context) {
         }
     }
 
+    /** Best frequency rank for each normalised form in [norms] that the dictionary ranks; empty when it is not available. */
+    suspend fun ranks(norms: Collection<String>): Map<String, Int> {
+        val ready = availability() as? DictionaryAvailability.Ready ?: return emptyMap()
+        return withContext(Dispatchers.IO) {
+            try {
+                val out = HashMap<String, Int>()
+                for (norm in norms) ready.lookup.bestRank(norm)?.let { out[norm] = it }
+                out
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "rank lookup failed", e)
+                emptyMap()
+            }
+        }
+    }
+
     suspend fun entry(id: Long): LemmaRow? {
         val ready = availability() as? DictionaryAvailability.Ready ?: return null
         return withContext(Dispatchers.IO) {

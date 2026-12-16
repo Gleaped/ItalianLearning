@@ -66,4 +66,27 @@ class TextCoverageTest {
         val lesson = Lesson("l", "l", 5, listOf(Reading(passage = "uno due"), Reading(passage = "tre")))
         assertEquals("uno due\ntre", TextCoverage.passageOf(lesson))
     }
+
+    @Test
+    fun commonWordsCountAsKnownWithinTheRankLimit() {
+        val known = com.gleaped.italianlearning.domain.coverage.KnownWords(
+            forms = setOf("casa"),
+            ranks = mapOf("gatto" to 900, "elefante" to 5000),
+            rankLimit = 1500,
+        )
+        val c = TextCoverage.coverage("casa gatto elefante", known)
+        assertEquals(2, c.known)
+        assertEquals(3, c.total)
+    }
+
+    @Test
+    fun rankLimitFollowsTheHighestLevelStarted() {
+        val none = emptyMap<String, CourseUnit>()
+        assertEquals(1500, TextCoverage.rankLimit(none, emptySet()))
+        val b1 = mapOf("b1" to unit("b1", "B1", "b1-l1", "x"))
+        assertEquals(1500, TextCoverage.rankLimit(b1, setOf("b1-l1")))
+        val b2 = mapOf("b2" to unit("b2", "B2", "b2-l1", "x"))
+        assertEquals(3000, TextCoverage.rankLimit(b2, setOf("b2-l1")))
+        assertEquals(1500, TextCoverage.rankLimit(b2, emptySet()))
+    }
 }

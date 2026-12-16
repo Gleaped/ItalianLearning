@@ -36,6 +36,9 @@ class AppContainer(context: Context) {
     val content: ContentRepository by lazy { ContentRepository(appContext, settings) }
     val reference: ReferenceRepository by lazy { ReferenceRepository(appContext) }
     val dictionary: DictionaryRepository by lazy { DictionaryRepository(appContext) }
+    val libraryRanks: com.gleaped.italianlearning.data.dictionary.LibraryRanks by lazy {
+        com.gleaped.italianlearning.data.dictionary.LibraryRanks(appScope, content, dictionary)
+    }
     val learning: LearningRepository by lazy { LearningRepository(database) }
     val reminderScheduler: ReminderScheduler by lazy {
         ReminderScheduler(appContext, database.reminderDao(), settings)
