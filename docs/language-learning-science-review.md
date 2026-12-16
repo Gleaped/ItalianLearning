@@ -107,9 +107,13 @@ Effort: S = one small PR, M = one solid PR plus some content, L = several PRs or
 
 Quality checks: unit tests for every new rule, content validator and Italian lint on the new units, CI build. Not tested on a phone.
 
-### Not built, and why
+### Also built in the follow-up
 
-- **Italian HVPT with 4 to 6 voices**: needs a multi-voice audio pack from the voice pipeline. The new unit is a first step using the phone's voices.
-- **C-test progress gauge**: needs a new exercise type and a validated item bank.
-- **FSRS retention setting and personal weights**: changes the stored interval convention, and gains in learning (not only prediction) are unproven.
-- **Typed recall for hard cards**: already covered by produce cards, which join the deck after two good reviews.
+- **Several voices for sound training.** Kokoro has only two Italian voices, so the voice-pack script now renders four extra talkers as blends and speeds of those voices. A `listen_choose` exercise with `"talkers": 4` plays the next voice on every play. *Allenare l'orecchio* uses it in all four lessons. The audio only exists after the **Voice pack** workflow is run again; until then the phone's own voice reads these items.
+- **C-test** (`celi-14`): three texts (B1, B2, C1) with the second half of every other word removed. Results count under grammar and vocabulary in Progress.
+- **Target retention** in Settings (80 to 95%): scales review intervals. 90% is unchanged.
+
+### Still open
+
+- A dedicated C-test score history (today it only feeds the skill percentages).
+- Review-card typed recall for hard cards: already covered by produce cards.
