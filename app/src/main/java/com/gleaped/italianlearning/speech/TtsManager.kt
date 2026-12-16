@@ -93,6 +93,23 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         secondVoice = VoiceChoice.second(names, mainVoice?.name)?.let { n -> installed.firstOrNull { it.name == n } }
     }
 
+    /** Recorded-voice style ("" or "velluto"); see [styled]. */
+    @Volatile
+    var voiceStyle: String = ""
+
+    /** The recording of [text] in [voice], in the chosen style when the pack has it, else the standard voice. */
+    private fun fileFor(voicePack: VoicePack, text: String, voice: String): java.io.File? {
+        if (voiceStyle == "velluto") {
+            val styled = when (voice) {
+                AudioKey.VOICE_MAIN -> "g"
+                AudioKey.VOICE_SECOND -> "h"
+                else -> null
+            }
+            if (styled != null) voicePack.fileFor(text, styled)?.let { return it }
+        }
+        return voicePack.fileFor(text, voice)
+    }
+
     fun setRate(rate: Float) {
         baseRate = rate.coerceIn(0.5f, 1.5f)
     }
@@ -142,7 +159,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     private fun speakFromPack(text: String, slow: Boolean, second: Boolean, dialogue: Boolean, fast: Boolean = false): Boolean {
         val voicePack = pack ?: return false
         val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
-        val files = turns.mapIndexed { index, turn -> voicePack.fileFor(turn, AudioKey.voiceForTurn(index, second)) }
+        val files = turns.mapIndexed { index, turn -> fileFor(voicePack, turn, AudioKey.voiceForTurn(index, second)) }
         if (files.isEmpty() || files.any { it == null }) return false
         if (_status.value == TtsStatus.READY) tts.stop()
         packPlayer.play(
@@ -162,7 +179,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         if (spoken.isEmpty()) return
         val voice = if (second) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
         val played = runCatching {
-            val files = spoken.map { pack?.fileFor(it, voice) }
+            val files = spoken.map { pack?.let { p -> fileFor(p, it, voice) } }
             if (files.none { it == null }) {
                 if (_status.value == TtsStatus.READY) tts.stop()
                 packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))

@@ -133,6 +133,11 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         update { repo.setVoiceName(name) }
         testVoice()
     }
+    fun setVoiceStyle(v: String) {
+        update { repo.setVoiceStyle(v) }
+        container.tts.voiceStyle = v
+        testVoice()
+    }
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
     fun setExamDate(epochDay: Long) = update { repo.setExamDate(epochDay) }
@@ -483,6 +488,14 @@ fun SettingsScreen() {
             }) { Text("Install Italian voice") }
         }
         MoreOptions("More audio options") {
+            Text("Recorded voices", style = MaterialTheme.typography.bodyLarge)
+            VoiceRow("Standard", settings.voiceStyle.isEmpty()) { vm.setVoiceStyle("") }
+            VoiceRow("Velluto: warm, low and unhurried, a voice that is a pleasure to listen to", settings.voiceStyle == "velluto") { vm.setVoiceStyle("velluto") }
+            Text(
+                "Used wherever the natural-voice pack has the line (Settings, Natural voices). Velluto has a female and a male voice, for the main and second speaker.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             val voices by container.tts.voices.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { container.tts.refreshVoices() }
             if (voices.size > 1) {

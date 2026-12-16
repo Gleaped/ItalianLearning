@@ -48,6 +48,8 @@ data class Settings(
     val quietSpeechUntilMillis: Long = 0L,
     /** Name of the Italian voice chosen in Settings; blank = the best one installed. */
     val voiceName: String = "",
+    /** Recorded-voice style: "" = standard, "velluto" = the warm, low, unhurried voices. */
+    val voiceStyle: String = "",
     /** In role-plays the partner's line is heard before its text is shown. */
     val listenFirst: Boolean = true,
     val dailyNewCards: Int = 10,
@@ -139,6 +141,7 @@ class SettingsRepository(context: Context) {
         val onboarded = booleanPreferencesKey("onboarded")
         val lessonCheckpoint = stringPreferencesKey("lesson_checkpoint")
         val voiceName = stringPreferencesKey("voice_name")
+        val voiceStyle = stringPreferencesKey("voice_style")
         val listenFirst = booleanPreferencesKey("listen_first")
         val quietAfterPractice = booleanPreferencesKey("quiet_after_practice")
         val quietSpeechUntil = longPreferencesKey("quiet_speech_until")
@@ -173,6 +176,7 @@ class SettingsRepository(context: Context) {
             speechPracticeEnabled = p[Keys.speechPractice] ?: defaults.speechPracticeEnabled,
             quietSpeechUntilMillis = p[Keys.quietSpeechUntil] ?: 0L,
             voiceName = p[Keys.voiceName] ?: defaults.voiceName,
+            voiceStyle = p[Keys.voiceStyle] ?: defaults.voiceStyle,
             listenFirst = p[Keys.listenFirst] ?: defaults.listenFirst,
             dailyNewCards = p[Keys.dailyNewCards] ?: defaults.dailyNewCards,
             desiredRetentionPercent = (p[Keys.desiredRetention] ?: defaults.desiredRetentionPercent).coerceIn(80, 95),
@@ -268,6 +272,8 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun setVoiceName(value: String) = store.edit { it[Keys.voiceName] = value }
+
+    suspend fun setVoiceStyle(value: String) = store.edit { it[Keys.voiceStyle] = value }
     suspend fun setListenFirst(value: Boolean) = store.edit { it[Keys.listenFirst] = value }
     suspend fun setDailyNewCards(value: Int) = store.edit { it[Keys.dailyNewCards] = value }
 
