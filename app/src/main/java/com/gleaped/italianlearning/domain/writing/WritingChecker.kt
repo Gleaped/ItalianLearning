@@ -74,7 +74,7 @@ object WritingChecker {
         Rule(Regex(w("ho\\s+(?:andato|venuto|stato|uscito|arrivato|partito|tornato|rimasto|nato|caduto|entrato|salito|sceso)"), RegexOption.IGNORE_CASE), "Verbs of movement and state take “essere” in the passato prossimo: sono andato, sono stato."),
         Rule(Regex(w("i\\s+(?:amici|studenti|zaini|psicologi|studi|uffici|esami|alberi|alunni|ospedali|uomini|zii)"), RegexOption.IGNORE_CASE), "These plurals take “gli”, not “i” (gli amici, gli studenti)."),
         Rule(Regex(w("(?:il|un|la|una)\\s+(?:amici|studenti|ragazzi|libri|giorni|anni|amiche|ragazze|case|persone)"), RegexOption.IGNORE_CASE), "A plural noun needs a plural article (i ragazzi, le persone)."),
-        Rule(Regex(w("mi\\s+piace\\s+(?:i|le|gli|quei|queste|questi)\\s"), RegexOption.IGNORE_CASE), "A plural thing liked takes “piacciono”: mi piacciono i film."),
+        Rule(Regex(w("mi\\s+piace\\s+(?:i|le|gli|quei|queste|questi)"), RegexOption.IGNORE_CASE), "A plural thing liked takes “piacciono”: mi piacciono i film."),
         Rule(Regex(w("qual['’]è"), RegexOption.IGNORE_CASE), "“qual è” is written without an apostrophe."),
         Rule(Regex(w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
         Rule(Regex(w("un['’](?:amico|altro|anno|aereo|albergo|appuntamento|ufficio|uomo|albero|esempio|errore|orario|incontro|impiegato|ospedale)"), RegexOption.IGNORE_CASE), "A masculine noun takes “un”, without an apostrophe (un amico, un altro)."),
