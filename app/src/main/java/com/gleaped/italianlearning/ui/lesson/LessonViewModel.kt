@@ -399,7 +399,8 @@ class LessonViewModel(
         val running = _state.value as? LessonUiState.Running ?: return
         if (running.feedback != null) return
         val index = running.index
-        val typed = canOverride(running.exercise) &&
+        // Timed papers and test-out checks are scored as first attempts only.
+        val typed = canOverride(running.exercise) && !running.lesson.timed && !isCheck &&
             running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond && running.exercise !is Conjugation
         if (SecondChance.offered(feedback.verdict == Verdict.WRONG, typed, running.inRetry, index in triedAgain)) {
             // Prompt first: hold the answer back and let the learner try once more.
