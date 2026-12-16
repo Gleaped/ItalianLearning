@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.ui.home
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.gleaped.italianlearning.domain.practice.DailyMix
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import com.gleaped.italianlearning.domain.srs.ReviewCounts
 import com.gleaped.italianlearning.domain.profile.WhatsNew
 import com.gleaped.italianlearning.domain.profile.WhatsNewNote
@@ -51,6 +52,9 @@ data class Overview(
     /** Enough lessons are finished for the daily mix. */
     val mixAvailable: Boolean = false,
     val mixDoneToday: Boolean = false,
+    /** Enough lessons are finished for the daily speaking round. */
+    val speakAvailable: Boolean = false,
+    val speakDoneToday: Boolean = false,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
     /** Rough exam score estimate from the answers so far. */
@@ -76,6 +80,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         val checkpoint: LessonCheckpoint?,
         val lessonsToday: Int,
         val lastMixDay: Long,
+        val lastSpeakDay: Long,
     )
 
     private val extras = combine(
@@ -83,8 +88,10 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         container.learning.attempts,
         container.settings.lessonCheckpoint,
         container.learning.lessonsToday,
-        container.settings.lastMixDay,
-    ) { counts, attempts, checkpoint, lessonsToday, lastMixDay -> Extras(counts, attempts, checkpoint, lessonsToday, lastMixDay) }
+        combine(container.settings.lastMixDay, container.settings.lastSpeakDay) { mix, speak -> mix to speak },
+    ) { counts, attempts, checkpoint, lessonsToday, lastDays ->
+        Extras(counts, attempts, checkpoint, lessonsToday, lastDays.first, lastDays.second)
+    }
 
     val overview: StateFlow<Overview?> = combine(
         contentFlow,
@@ -115,6 +122,8 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             lessonsToday = extra.lessonsToday,
             mixAvailable = completed.size >= DailyMix.MIN_LESSONS,
             mixDoneToday = extra.lastMixDay == today,
+            speakAvailable = completed.size >= SpeakingMix.MIN_LESSONS,
+            speakDoneToday = extra.lastSpeakDay == today,
             examDateEpochDay = settings.examDateEpochDay,
             readiness = ExamReadiness.estimate(SkillStats.bySkill(extra.attempts, today)),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.levelProgress()),

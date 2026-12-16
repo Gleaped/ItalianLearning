@@ -112,4 +112,8 @@ object Practice {
     /** The daily mixed round, see [DailyMix]. */
     const val MIX_LESSON_ID = "mix"
     const val MIX_TITLE = "Mix del giorno"
+
+    /** The daily speaking round, see [SpeakingMix]. */
+    const val SPEAK_LESSON_ID = "speak"
+    const val SPEAK_TITLE = "Parla"
 }

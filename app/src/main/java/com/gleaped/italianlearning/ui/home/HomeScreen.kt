@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.gleaped.italianlearning.domain.practice.DailyMix
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,6 +64,7 @@ fun HomeScreen(
     onPractice: () -> Unit = {},
     onProgress: () -> Unit = {},
     onMix: () -> Unit = {},
+    onSpeak: () -> Unit = {},
     onExamSettings: () -> Unit = {},
     onOral: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -280,6 +282,18 @@ fun HomeScreen(
                     detail = "Ten verb forms in the tenses you choose, about 3 min",
                     onClick = onVerbs,
                 )
+                if (o.speakAvailable) {
+                    PlanRow(
+                        done = o.speakDoneToday,
+                        title = "Parla",
+                        detail = if (o.speakDoneToday) {
+                            "Done today. Tap to say a few more"
+                        } else {
+                            "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min"
+                        },
+                        onClick = onSpeak,
+                    )
+                }
                 if (o.mixAvailable) {
                     PlanRow(
                         done = o.mixDoneToday,

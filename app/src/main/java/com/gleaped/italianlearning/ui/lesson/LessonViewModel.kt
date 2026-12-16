@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.ui.lesson
 
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.DailyMix
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import kotlin.random.Random
@@ -131,6 +132,9 @@ class LessonViewModel(
     /** True for the "Mix del giorno" round: exercises from finished lessons, topics shuffled. */
     val isMix: Boolean = isPractice && lessonId == Practice.MIX_LESSON_ID
 
+    /** True for the daily speaking round "Parla". */
+    val isSpeak: Boolean = isPractice && lessonId == Practice.SPEAK_LESSON_ID
+
     /** True for "Test del modulo": exercises from a whole module, to test out of it. */
     private val checkModuleId: String? = if (isPractice) LevelCheck.moduleOf(lessonId) else null
     private val isCheck: Boolean = checkModuleId != null
@@ -160,6 +164,7 @@ class LessonViewModel(
             speechEnabled = settings.speechNow()
             when {
                 isMix -> loadMix()
+                isSpeak -> loadSpeak()
                 isCheck -> loadCheck()
                 isPractice -> loadPractice()
                 else -> loadLesson()
@@ -231,6 +236,32 @@ class LessonViewModel(
                 exercises = picked.map { it.exercise },
                 goal = "${picked.size} questions from across the module. Score 85% or more and its lessons are marked as known; " +
                     "you can still open any of them. Misses come back in Punti deboli.",
+            ),
+        )
+    }
+
+    private suspend fun loadSpeak() {
+        val today = LocalDate.now().toEpochDay()
+        val content = container.content.load()
+        val attempts = container.learning.attemptsNow()
+        val picked = SpeakingMix.pick(
+            candidates = SpeakingMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
+            recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
+            random = Random(System.nanoTime()),
+        )
+        if (picked.isEmpty()) {
+            _state.value = LessonUiState.Error("Parla draws on speaking exercises from lessons you have finished. Finish a lesson or two first.")
+            return
+        }
+        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        showRound(
+            Lesson(
+                id = Practice.SPEAK_LESSON_ID,
+                title = Practice.SPEAK_TITLE,
+                minutes = picked.size,
+                exercises = picked.map { it.exercise },
+                goal = "Five things to say aloud, from lessons you have finished. Speaking gets better by speaking, " +
+                    "so even a minute a day counts.",
             ),
         )
     }
@@ -478,6 +509,7 @@ class LessonViewModel(
                     },
                 )
                 if (isMix) container.settings.markMixDone(LocalDate.now().toEpochDay())
+                if (isSpeak) container.settings.markSpeakDone(LocalDate.now().toEpochDay())
                 if (isCheck) {
                     val ok = LevelCheck.passed(
                         scored.count { it.verdict == Verdict.CORRECT },
