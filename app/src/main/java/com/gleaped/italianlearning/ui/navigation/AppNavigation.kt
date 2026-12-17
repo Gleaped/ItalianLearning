@@ -102,6 +102,7 @@ object Routes {
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
+    const val DIARY = "diary"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -296,6 +297,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEndSession = { GuidedSessionHolder.stop() },
                         onEars = { nav.navigate(Routes.EARS) { launchSingleTop = true } },
                         onWalk = { nav.navigate(Routes.WALK) { launchSingleTop = true } },
+                        onDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -307,7 +309,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenPapers = { nav.navigate(Routes.PAPERS) { launchSingleTop = true } },
                         onDrillErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
+                        onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                     )
+                }
+                composable(Routes.DIARY) {
+                    com.gleaped.italianlearning.ui.diary.DiaryScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })

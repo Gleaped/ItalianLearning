@@ -85,6 +85,7 @@ fun HomeScreen(
     onEndSession: () -> Unit = {},
     onEars: () -> Unit = {},
     onWalk: () -> Unit = {},
+    onDiary: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -368,6 +369,11 @@ fun HomeScreen(
                     title = "In cammino",
                     detail = "Hands-free: hear the English, say the Italian aloud. For a walk or the commute, about 5 min",
                     onClick = onWalk,
+                PlanRow(
+                    done = false,
+                    title = "Diario",
+                    detail = "Today's question about your own life, in three sentences, about 5 min",
+                    onClick = onDiary,
                 )
                 o.readSuggestion?.let { r ->
                     PlanRow(

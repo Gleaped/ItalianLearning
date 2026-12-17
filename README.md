@@ -74,6 +74,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **In cammino** — a hands-free round for a walk or the commute (Today, More practice): the phone says an English
   cue, pauses while you say the Italian aloud, then says the answer twice. Twelve deck words, each three times at
   growing gaps (graduated-interval recall), about five minutes. Extra practice; the review schedule is not changed.
+- **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
+  one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
+  past days to reread, and entries kept in *I miei testi*.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
