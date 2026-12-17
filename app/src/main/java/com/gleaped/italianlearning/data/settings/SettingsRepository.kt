@@ -147,6 +147,7 @@ class SettingsRepository(context: Context) {
         val quietSpeechUntil = longPreferencesKey("quiet_speech_until")
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
+        val lastSessionDay = longPreferencesKey("last_session_day")
         val examDate = longPreferencesKey("exam_date_epoch_day")
         val whatsNewSeen = intPreferencesKey("whats_new_seen")
         val recapSeenWeek = longPreferencesKey("recap_seen_week")
@@ -244,6 +245,11 @@ class SettingsRepository(context: Context) {
     val lastSpeakDay: Flow<Long> = store.data.map { it[Keys.lastSpeakDay] ?: 0L }.distinctUntilChanged()
 
     suspend fun markSpeakDone(epochDay: Long) = store.edit { it[Keys.lastSpeakDay] = epochDay }
+
+    /** The day (epoch day) a guided session was last finished; 0 = never. */
+    val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
+
+    suspend fun markSessionDone(epochDay: Long) = store.edit { it[Keys.lastSessionDay] = epochDay }
 
     suspend fun setCoreWordsPerDay(value: Int) { store.edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
 

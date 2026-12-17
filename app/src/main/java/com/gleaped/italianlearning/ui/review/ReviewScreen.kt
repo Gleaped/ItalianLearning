@@ -241,7 +241,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun ReviewScreen(onDone: () -> Unit) {
+fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val container = LocalAppContainer.current
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -269,7 +269,7 @@ fun ReviewScreen(onDone: () -> Unit) {
                 },
                 style = MaterialTheme.typography.bodyLarge,
             )
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Back to Today") }
+            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(sessionNextLabel ?: "Back to Today") }
             if (state.canUndo) UndoButton(vm::undo)
             return@Column
         }
@@ -283,7 +283,7 @@ fun ReviewScreen(onDone: () -> Unit) {
                 Text("Continue")
             }
             OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Stop for now")
+                Text(sessionNextLabel ?: "Stop for now")
             }
             if (state.canUndo) UndoButton(vm::undo)
             return@Column
