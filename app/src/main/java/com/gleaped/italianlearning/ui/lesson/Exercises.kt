@@ -357,6 +357,11 @@ private fun GapFillView(e: GapFill, answered: Boolean, actions: ExerciseActions)
         e.hint?.let { Hint(it) }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        // Read the whole sentence aloud; the missing word is picked out of it.
+        SayInstead(answered, e.answers) { heard ->
+            input = heard
+            check()
+        }
     }
 }
 
@@ -473,6 +478,12 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        if (!e.fromItalian) {
+            SayInstead(answered, e.answers, allowSlip = true) { heard ->
+                input = heard
+                check()
+            }
+        }
     }
 }
 
@@ -548,6 +559,10 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
         LookupText(e.sentence, style = MaterialTheme.typography.titleLarge)
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "Corrected sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        SayInstead(answered, e.answers) { heard ->
+            input = heard
+            check()
+        }
     }
 }
 

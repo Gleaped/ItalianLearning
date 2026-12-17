@@ -149,6 +149,10 @@ fun TransformView(e: Transform, answered: Boolean, actions: ExerciseActions) {
         e.hint?.let { Hint(it) }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "New sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        SayInstead(answered, e.answers, allowSlip = true) { heard ->
+            input = heard
+            check()
+        }
     }
 }
 
