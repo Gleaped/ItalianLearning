@@ -23,8 +23,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   speak & repeat, speak & respond, role-play and free writing with a self-check.
 - **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today → Suggeriti).
 - **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
-- **Cosa so fare** — at the top of Progress, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
-- **Orecchio** — high-variability sound training (Today → Palestra): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
+- **Progress in four tabs** — *Abilità* (can-do, skills, words read and heard, vocabulary, what stays), *Errori*
+  (error profile, weakest grammar topics), *Esame* (CELI 3 estimate by part, real papers, speaking and repertoire) and
+  *Testi* (your texts, the Diario, Il tuo italiano cresce).
+- **Cosa so fare** — at the top of Progress → Abilità, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
+- **Orecchio** — high-variability sound training (Today, More practice): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
 - **Say it instead** — translations into Italian, transformations, *fix the mistake* and gap fills can be answered
   aloud: tap *🎤 Say it instead* once and the microphone stays ready on those exercises while the app is open. What is
   heard is checked by the same rules as typing; for a gap, read the whole sentence and the missing word is picked out.
@@ -92,7 +95,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Diario** — a question a day about your own life (Today → Palestra, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
-- **Il tuo italiano cresce** — what your own texts show (Progress → Writing): words per sentence, word variety,
+- **Il tuo italiano cresce** — what your own texts show (Progress → Testi): words per sentence, word variety,
   connectors per 100 words and nine structures (passato prossimo to periodo ipotetico, relativi, pronomi combinati),
   your first texts against your latest, month by month, and the date each structure or connector first appeared.
   Structures are found by their forms, so the counts are close rather than exact.
