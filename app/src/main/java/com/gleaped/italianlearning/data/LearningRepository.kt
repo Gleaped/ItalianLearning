@@ -314,6 +314,13 @@ class LearningRepository(private val db: AppDatabase) {
         return updated
     }
 
+    /** Makes the learner's own sentence the example of a word card and of its produce twin. */
+    suspend fun setOwnExample(cardId: String, sentence: String) {
+        val text = sentence.trim()
+        if (text.isEmpty()) return
+        srs.setExample(cardId, Cards.produceId(cardId), text)
+    }
+
     /**
      * Takes back a rating: puts [original] (the card as it was before [review]) back and
      * removes the review from today's activity count.
