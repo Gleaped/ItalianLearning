@@ -365,6 +365,7 @@ class LearningRepository(private val db: AppDatabase) {
                     firstEpochDay = c.firstReviewedEpochDay,
                 )
             }
+
     /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
     suspend fun secureWordFronts(days: Int): List<String> =
         srs.all().filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.intervalDays >= days }.map { it.front }

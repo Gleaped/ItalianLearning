@@ -65,6 +65,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
+- **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
+  voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni), *Da inglese a
+  italiano* (Trappole) and *Scrivere* (Diario). Today's list stays short.
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
 - **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair

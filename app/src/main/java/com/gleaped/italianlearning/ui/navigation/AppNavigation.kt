@@ -97,6 +97,7 @@ object Routes {
     const val ORAL_EXAM = "oral-exam"
     const val PAPERS = "papers"
     const val VERBS = "verbs"
+    const val GYM = "gym"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -296,18 +297,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
-                        onVerbs = { nav.navigate(Routes.VERBS) { launchSingleTop = true } },
+                        onGym = { nav.navigate(Routes.GYM) { launchSingleTop = true } },
                         onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
                         onResumeSession = { session?.current?.let { openStep(it) } },
                         onEndSession = { GuidedSessionHolder.stop() },
-                        onEars = { nav.navigate(Routes.EARS) { launchSingleTop = true } },
-                        onWalk = { nav.navigate(Routes.WALK) { launchSingleTop = true } },
-                        onDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
-                        onRadio = { nav.navigate(Routes.RADIO) { launchSingleTop = true } },
-                        onTraps = { nav.navigate(Routes.TRAPS) { launchSingleTop = true } },
-                        onNumbers = { nav.navigate(Routes.NUMBERS) { launchSingleTop = true } },
-                        onPronouns = { nav.navigate(Routes.PRONOUNS) { launchSingleTop = true } },
-                        onPrepositions = { nav.navigate(Routes.PREPOSITIONS) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -328,6 +321,21 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })
                 }
+                composable(Routes.GYM) {
+                    fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+                    com.gleaped.italianlearning.ui.practice.PracticeHubScreen(
+                        onBack = { nav.popBackStack() },
+                        onEars = { go(Routes.EARS) },
+                        onNumbers = { go(Routes.NUMBERS) },
+                        onRadio = { go(Routes.RADIO) },
+                        onWalk = { go(Routes.WALK) },
+                        onVerbs = { go(Routes.VERBS) },
+                        onPronouns = { go(Routes.PRONOUNS) },
+                        onPrepositions = { go(Routes.PREPOSITIONS) },
+                        onTraps = { go(Routes.TRAPS) },
+                        onDiary = { go(Routes.DIARY) },
+                    )
+                }
                 composable(Routes.VERBS) {
                     VerbDrillScreen(onBack = { nav.popBackStack() })
                 }
@@ -336,14 +344,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.WALK) {
                     com.gleaped.italianlearning.ui.practice.WalkScreen(onBack = { nav.popBackStack() })
+                }
                 composable(Routes.RADIO) {
                     com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
+                }
                 composable(Routes.TRAPS) {
                     com.gleaped.italianlearning.ui.practice.TrapsScreen(onBack = { nav.popBackStack() })
+                }
                 composable(Routes.NUMBERS) {
                     com.gleaped.italianlearning.ui.practice.NumbersScreen(onBack = { nav.popBackStack() })
+                }
                 composable(Routes.PRONOUNS) {
                     com.gleaped.italianlearning.ui.practice.PronounsScreen(onBack = { nav.popBackStack() })
+                }
                 composable(Routes.PREPOSITIONS) {
                     com.gleaped.italianlearning.ui.practice.PrepositionsScreen(onBack = { nav.popBackStack() })
                 }

@@ -79,18 +79,10 @@ fun HomeScreen(
     onOral: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
-    onVerbs: () -> Unit = {},
+    onGym: () -> Unit = {},
     onStartSession: (List<SessionStep>) -> Unit = {},
     onResumeSession: () -> Unit = {},
     onEndSession: () -> Unit = {},
-    onEars: () -> Unit = {},
-    onWalk: () -> Unit = {},
-    onDiary: () -> Unit = {},
-    onRadio: () -> Unit = {},
-    onTraps: () -> Unit = {},
-    onNumbers: () -> Unit = {},
-    onPronouns: () -> Unit = {},
-    onPrepositions: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -347,13 +339,13 @@ fun HomeScreen(
                 var showMore by rememberSaveable { mutableStateOf(false) }
                 val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
                 val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
-                val moreCount = listOf(true, topError != null, true, true, true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                val moreCount = listOf(true, topError != null, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
                 if (showMore) {
                 PlanRow(
                     done = false,
-                    title = "Coniuga",
-                    detail = "Ten verb forms in the tenses you choose, about 3 min",
-                    onClick = onVerbs,
+                    title = "Palestra",
+                    detail = "Nine short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, writing",
+                    onClick = onGym,
                 )
                 topError?.let { e ->
                     PlanRow(
@@ -363,54 +355,6 @@ fun HomeScreen(
                         onClick = onErrors,
                     )
                 }
-                PlanRow(
-                    done = false,
-                    title = "Orecchio",
-                    detail = "Hear a word, pick which of two it was: pala or palla? Six voices, about 3 min",
-                    onClick = onEars,
-                )
-                PlanRow(
-                    done = false,
-                    title = "In cammino",
-                    detail = "Hands-free: hear the English, say the Italian aloud. For a walk or the commute, about 5 min",
-                    onClick = onWalk,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Diario",
-                    detail = "Today's question about your own life, in three sentences, about 5 min",
-                    onClick = onDiary,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Radio",
-                    detail = "The recordings of lessons you've finished, back to back at natural speed. Just listen",
-                    onClick = onRadio,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Trappole",
-                    detail = "The mistakes English speakers make in Italian, met on purpose. About 3 min",
-                    onClick = onTraps,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Numeri al volo",
-                    detail = "Prices, times, dates and phone numbers said fast. You type the digits. About 3 min",
-                    onClick = onNumbers,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Pronomi",
-                    detail = "Rewrite sentences with pronouns, from lo to gliel'ha data and dammelo. About 3 min",
-                    onClick = onPronouns,
-                )
-                PlanRow(
-                    done = false,
-                    title = "Preposizioni",
-                    detail = "A Milano, in Spagna, dal medico, finire di: fill the gap. About 3 min",
-                    onClick = onPrepositions,
-                )
                 o.readSuggestion?.let { r ->
                     PlanRow(
                         done = false,
