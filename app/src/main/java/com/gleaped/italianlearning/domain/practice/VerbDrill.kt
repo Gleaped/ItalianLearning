@@ -100,16 +100,42 @@ object VerbDrill {
 
     private fun shortMeaning(gloss: String): String = BRACKETED.replace(gloss, "").trim().ifEmpty { gloss }
 
-    /** A round of [size] questions: different verbs, mixed tenses. */
-    fun round(verbs: List<LemmaRow>, set: TenseSet, size: Int = ROUND_SIZE, random: Random = Random.Default): List<VerbQuestion> {
-        val pool = verbs.take(POOL).shuffled(random)
+    /** At most this share of a round is forms missed before, so new ones still come. */
+    const val REVISIT_SHARE = 2
+
+    /** How a form is remembered: verb, tense and person. */
+    fun key(q: VerbQuestion): String = "${q.lemmaId}|${q.tense}|${q.person}"
+
+    /**
+     * A round of [size] questions: different verbs, mixed tenses. Forms missed before and due again
+     * ([memory], from [DrillMemory]) come first, up to half the round, if their tense is in [set].
+     */
+    fun round(
+        verbs: List<LemmaRow>,
+        set: TenseSet,
+        size: Int = ROUND_SIZE,
+        random: Random = Random.Default,
+        memory: Map<String, ItemMemory> = emptyMap(),
+        today: Long = 0,
+    ): List<VerbQuestion> {
+        val byId = verbs.associateBy { it.id }
         val out = ArrayList<VerbQuestion>()
+        val due = memory.filterValues { it.due <= today }.entries.sortedWith(compareBy({ it.value.box }, { it.value.due }))
+        for ((k, _) in due) {
+            if (out.size >= size / REVISIT_SHARE) break
+            val parts = k.split('|')
+            if (parts.size != 3) continue
+            val verb = parts[0].toLongOrNull()?.let { byId[it] } ?: continue
+            if (out.any { it.lemmaId == verb.id }) continue
+            questionsFor(verb, set.titles).firstOrNull { it.tense == parts[1] && it.person == parts[2] }?.let { out += it }
+        }
+        val pool = verbs.take(POOL).shuffled(random).filter { v -> out.none { it.lemmaId == v.id } }
         for (verb in pool) {
             if (out.size >= size) break
             val options = questionsFor(verb, set.titles)
             if (options.isNotEmpty()) out += options.random(random)
         }
-        return out
+        return out.shuffled(random)
     }
 
     /** Grades [typed] against the question; a missing accent is "almost", a leading subject pronoun is ignored. */

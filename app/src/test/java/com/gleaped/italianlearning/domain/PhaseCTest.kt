@@ -98,4 +98,20 @@ class PhaseCTest {
         assertEquals(2, round.size)
         assertEquals(setOf("andare", "venire"), round.map { it.infinitive }.toSet())
     }
+
+    @Test
+    fun aFormMissedBeforeComesBackWhenDue() {
+        val other = row(11, "venire", "verb", "to come", forms = """{"tables":[{"title":"Indicativo presente","columns":["",""],"rows":[["io","vengo"]]}]}""")
+        val missed = VerbDrill.questionsFor(andare, TenseSet.EVERYDAY.titles).first { it.person == "noi" }
+        val key = VerbDrill.key(missed)
+        val due = mapOf(key to com.gleaped.italianlearning.domain.practice.ItemMemory(0, 100, 1))
+        repeat(5) { seed ->
+            val round = VerbDrill.round(listOf(andare, other), TenseSet.EVERYDAY, size = 4, random = Random(seed), memory = due, today = 100)
+            assertTrue(round.any { VerbDrill.key(it) == key })
+            assertEquals(round.size, round.map { it.lemmaId }.toSet().size)
+        }
+        // Not yet due: the round is drawn as usual.
+        val notDue = mapOf(key to com.gleaped.italianlearning.domain.practice.ItemMemory(1, 101, 1))
+        assertEquals(2, VerbDrill.round(listOf(andare, other), TenseSet.EVERYDAY, size = 4, random = Random(1), memory = notDue, today = 100).size)
+    }
 }
