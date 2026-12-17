@@ -351,7 +351,7 @@ fun HomeScreen(
                 PlanRow(
                     done = false,
                     title = "Palestra",
-                    detail = "Nine short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, writing",
+                    detail = "Short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, tu and Lei, writing",
                     onClick = onGym,
                 )
                 topError?.let { e ->

@@ -1,0 +1,639 @@
+{
+ "pairs": [
+  {
+   "id": "l0",
+   "tu": "Come stai?",
+   "lei": [
+    "Come sta?"
+   ],
+   "why": "Present: the tu form -i becomes the third person: stai → sta.",
+   "level": "A1"
+  },
+  {
+   "id": "l1",
+   "tu": "Di dove sei?",
+   "lei": [
+    "Di dov'è?"
+   ],
+   "why": "Sei → è.",
+   "level": "A1"
+  },
+  {
+   "id": "l2",
+   "tu": "Come ti chiami?",
+   "lei": [
+    "Come si chiama?"
+   ],
+   "why": "Reflexive ti → si.",
+   "level": "A1"
+  },
+  {
+   "id": "l3",
+   "tu": "Hai fratelli?",
+   "lei": [
+    "Ha fratelli?"
+   ],
+   "why": "Hai → ha.",
+   "level": "A1"
+  },
+  {
+   "id": "l4",
+   "tu": "Parli inglese?",
+   "lei": [
+    "Parla inglese?"
+   ],
+   "why": "Parli → parla.",
+   "level": "A1"
+  },
+  {
+   "id": "l5",
+   "tu": "Dove abiti?",
+   "lei": [
+    "Dove abita?"
+   ],
+   "why": "Abiti → abita.",
+   "level": "A1"
+  },
+  {
+   "id": "l6",
+   "tu": "Che lavoro fai?",
+   "lei": [
+    "Che lavoro fa?"
+   ],
+   "why": "Fai → fa.",
+   "level": "A1"
+  },
+  {
+   "id": "l7",
+   "tu": "Vuoi un caffè?",
+   "lei": [
+    "Vuole un caffè?"
+   ],
+   "why": "Vuoi → vuole.",
+   "level": "A1"
+  },
+  {
+   "id": "l8",
+   "tu": "Puoi ripetere, per favore?",
+   "lei": [
+    "Può ripetere, per favore?"
+   ],
+   "why": "Puoi → può.",
+   "level": "A1"
+  },
+  {
+   "id": "l9",
+   "tu": "Sai dov'è la stazione?",
+   "lei": [
+    "Sa dov'è la stazione?"
+   ],
+   "why": "Sai → sa.",
+   "level": "A1"
+  },
+  {
+   "id": "l10",
+   "tu": "Ti piace l'Italia?",
+   "lei": [
+    "Le piace l'Italia?"
+   ],
+   "why": "Indirect ti → Le (capital L in letters).",
+   "level": "A2"
+  },
+  {
+   "id": "l11",
+   "tu": "Ti ringrazio.",
+   "lei": [
+    "La ringrazio."
+   ],
+   "why": "Direct ti → La.",
+   "level": "A2"
+  },
+  {
+   "id": "l12",
+   "tu": "Ti chiamo domani.",
+   "lei": [
+    "La chiamo domani."
+   ],
+   "why": "Direct object ti → La.",
+   "level": "A2"
+  },
+  {
+   "id": "l13",
+   "tu": "Ti scrivo una mail.",
+   "lei": [
+    "Le scrivo una mail."
+   ],
+   "why": "Indirect object (scrivere a qualcuno) ti → Le.",
+   "level": "A2"
+  },
+  {
+   "id": "l14",
+   "tu": "Ti posso aiutare?",
+   "lei": [
+    "La posso aiutare?",
+    "Posso aiutarLa?",
+    "Posso aiutarla?"
+   ],
+   "why": "Aiutare takes a direct object: ti → La.",
+   "level": "A2"
+  },
+  {
+   "id": "l15",
+   "tu": "Ti dispiace se apro la finestra?",
+   "lei": [
+    "Le dispiace se apro la finestra?"
+   ],
+   "why": "Dispiacere a qualcuno: ti → Le.",
+   "level": "A2"
+  },
+  {
+   "id": "l16",
+   "tu": "È il tuo cappotto?",
+   "lei": [
+    "È il Suo cappotto?",
+    "È il suo cappotto?"
+   ],
+   "why": "Tuo → Suo.",
+   "level": "A2"
+  },
+  {
+   "id": "l17",
+   "tu": "Questa è la tua borsa?",
+   "lei": [
+    "Questa è la Sua borsa?",
+    "Questa è la sua borsa?"
+   ],
+   "why": "Tua → Sua.",
+   "level": "A2"
+  },
+  {
+   "id": "l18",
+   "tu": "Come sta tua moglie?",
+   "lei": [
+    "Come sta Sua moglie?",
+    "Come sta sua moglie?"
+   ],
+   "why": "Tua → Sua, still no article with a single relative.",
+   "level": "A2"
+  },
+  {
+   "id": "l19",
+   "tu": "Mi dai il tuo numero?",
+   "lei": [
+    "Mi dà il Suo numero?",
+    "Mi dà il suo numero?"
+   ],
+   "why": "Dai → dà (with the accent), tuo → Suo.",
+   "level": "A2"
+  },
+  {
+   "id": "l20",
+   "tu": "Siediti!",
+   "lei": [
+    "Si sieda!"
+   ],
+   "why": "The Lei imperative is the congiuntivo: si sieda.",
+   "level": "A2"
+  },
+  {
+   "id": "l21",
+   "tu": "Entra pure!",
+   "lei": [
+    "Entri pure!"
+   ],
+   "why": "Entra → entri: -are verbs take -i.",
+   "level": "A2"
+  },
+  {
+   "id": "l22",
+   "tu": "Scusa!",
+   "lei": [
+    "Scusi!"
+   ],
+   "why": "Scusa → scusi.",
+   "level": "A1"
+  },
+  {
+   "id": "l23",
+   "tu": "Senti, una domanda.",
+   "lei": [
+    "Senta, una domanda."
+   ],
+   "why": "Senti → senta: -ere and -ire verbs take -a.",
+   "level": "A2"
+  },
+  {
+   "id": "l24",
+   "tu": "Guarda qui!",
+   "lei": [
+    "Guardi qui!"
+   ],
+   "why": "Guarda → guardi.",
+   "level": "A2"
+  },
+  {
+   "id": "l25",
+   "tu": "Aspetta un momento!",
+   "lei": [
+    "Aspetti un momento!"
+   ],
+   "why": "Aspetta → aspetti.",
+   "level": "A2"
+  },
+  {
+   "id": "l26",
+   "tu": "Prendi la seconda a destra.",
+   "lei": [
+    "Prenda la seconda a destra."
+   ],
+   "why": "Prendi → prenda.",
+   "level": "A2"
+  },
+  {
+   "id": "l27",
+   "tu": "Gira a sinistra.",
+   "lei": [
+    "Giri a sinistra."
+   ],
+   "why": "Gira → giri.",
+   "level": "A2"
+  },
+  {
+   "id": "l28",
+   "tu": "Vieni con me!",
+   "lei": [
+    "Venga con me!"
+   ],
+   "why": "Vieni → venga (from vengo).",
+   "level": "B1"
+  },
+  {
+   "id": "l29",
+   "tu": "Fai attenzione!",
+   "lei": [
+    "Faccia attenzione!"
+   ],
+   "why": "Fai → faccia.",
+   "level": "B1"
+  },
+  {
+   "id": "l30",
+   "tu": "Dimmi tutto.",
+   "lei": [
+    "Mi dica tutto.",
+    "Mi dica."
+   ],
+   "why": "Dimmi → mi dica: the pronoun moves before the verb.",
+   "level": "B1"
+  },
+  {
+   "id": "l31",
+   "tu": "Dammi la mano.",
+   "lei": [
+    "Mi dia la mano."
+   ],
+   "why": "Dammi → mi dia.",
+   "level": "B1"
+  },
+  {
+   "id": "l32",
+   "tu": "Vai sempre dritto.",
+   "lei": [
+    "Vada sempre dritto."
+   ],
+   "why": "Vai → vada.",
+   "level": "B1"
+  },
+  {
+   "id": "l33",
+   "tu": "Abbi pazienza!",
+   "lei": [
+    "Abbia pazienza!"
+   ],
+   "why": "Abbi → abbia.",
+   "level": "B1"
+  },
+  {
+   "id": "l34",
+   "tu": "Sii gentile.",
+   "lei": [
+    "Sia gentile."
+   ],
+   "why": "Sii → sia.",
+   "level": "B1"
+  },
+  {
+   "id": "l35",
+   "tu": "Non preoccuparti!",
+   "lei": [
+    "Non si preoccupi!"
+   ],
+   "why": "Negative tu imperative is the infinitive; for Lei it is non si preoccupi.",
+   "level": "B1"
+  },
+  {
+   "id": "l36",
+   "tu": "Non dimenticare il biglietto!",
+   "lei": [
+    "Non dimentichi il biglietto!"
+   ],
+   "why": "Non dimenticare → non dimentichi (-ch- keeps the hard sound).",
+   "level": "B1"
+  },
+  {
+   "id": "l37",
+   "tu": "Accomodati!",
+   "lei": [
+    "Si accomodi!"
+   ],
+   "why": "Accomodati → si accomodi.",
+   "level": "B1"
+  },
+  {
+   "id": "l38",
+   "tu": "Mettiti comodo.",
+   "lei": [
+    "Si metta comodo."
+   ],
+   "why": "Mettiti → si metta.",
+   "level": "B1"
+  },
+  {
+   "id": "l39",
+   "tu": "Rilassati.",
+   "lei": [
+    "Si rilassi."
+   ],
+   "why": "Rilassati → si rilassi.",
+   "level": "B1"
+  },
+  {
+   "id": "l40",
+   "tu": "Fammi sapere.",
+   "lei": [
+    "Mi faccia sapere."
+   ],
+   "why": "Fammi → mi faccia.",
+   "level": "B1"
+  },
+  {
+   "id": "l41",
+   "tu": "Lascia stare.",
+   "lei": [
+    "Lasci stare."
+   ],
+   "why": "Lascia → lasci.",
+   "level": "B1"
+  },
+  {
+   "id": "l42",
+   "tu": "Dove sei stato in vacanza?",
+   "lei": [
+    "Dov'è stato in vacanza?"
+   ],
+   "why": "Sei stato → è stato.",
+   "level": "A2"
+  },
+  {
+   "id": "l43",
+   "tu": "Hai già mangiato?",
+   "lei": [
+    "Ha già mangiato?"
+   ],
+   "why": "Hai mangiato → ha mangiato.",
+   "level": "A2"
+  },
+  {
+   "id": "l44",
+   "tu": "Ti sei divertito?",
+   "lei": [
+    "Si è divertito?"
+   ],
+   "why": "Ti sei → si è.",
+   "level": "B1"
+  },
+  {
+   "id": "l45",
+   "tu": "Ti sei trovato bene?",
+   "lei": [
+    "Si è trovato bene?"
+   ],
+   "why": "Ti sei → si è.",
+   "level": "B1"
+  },
+  {
+   "id": "l46",
+   "tu": "Cosa ne pensi?",
+   "lei": [
+    "Cosa ne pensa?"
+   ],
+   "why": "Pensi → pensa.",
+   "level": "A2"
+  },
+  {
+   "id": "l47",
+   "tu": "Ti va di venire?",
+   "lei": [
+    "Le va di venire?"
+   ],
+   "why": "Andare a qualcuno: ti va → Le va.",
+   "level": "B1"
+  },
+  {
+   "id": "l48",
+   "tu": "Ti serve qualcosa?",
+   "lei": [
+    "Le serve qualcosa?"
+   ],
+   "why": "Servire a qualcuno: ti → Le.",
+   "level": "A2"
+  },
+  {
+   "id": "l49",
+   "tu": "Ti è piaciuto il film?",
+   "lei": [
+    "Le è piaciuto il film?"
+   ],
+   "why": "Ti è piaciuto → Le è piaciuto.",
+   "level": "A2"
+  },
+  {
+   "id": "l50",
+   "tu": "Come ti trovi a Roma?",
+   "lei": [
+    "Come si trova a Roma?"
+   ],
+   "why": "Ti trovi → si trova.",
+   "level": "A2"
+  },
+  {
+   "id": "l51",
+   "tu": "Se vuoi, ti accompagno.",
+   "lei": [
+    "Se vuole, La accompagno.",
+    "Se vuole, l'accompagno.",
+    "Se vuole, la accompagno."
+   ],
+   "why": "Vuoi → vuole, ti → La.",
+   "level": "B1"
+  },
+  {
+   "id": "l52",
+   "tu": "Ti dispiacerebbe chiudere la porta?",
+   "lei": [
+    "Le dispiacerebbe chiudere la porta?"
+   ],
+   "why": "Conditional: dispiacerebbe stays, ti → Le.",
+   "level": "B1"
+  },
+  {
+   "id": "l53",
+   "tu": "Potresti aiutarmi?",
+   "lei": [
+    "Potrebbe aiutarmi?"
+   ],
+   "why": "Conditional potresti → potrebbe.",
+   "level": "B1"
+  },
+  {
+   "id": "l54",
+   "tu": "Vorresti qualcosa da bere?",
+   "lei": [
+    "Vorrebbe qualcosa da bere?"
+   ],
+   "why": "Vorresti → vorrebbe.",
+   "level": "B1"
+  },
+  {
+   "id": "l55",
+   "tu": "Sarebbe meglio se tu venissi domani.",
+   "lei": [
+    "Sarebbe meglio se Lei venisse domani.",
+    "Sarebbe meglio se venisse domani."
+   ],
+   "why": "Congiuntivo imperfetto: tu venissi → Lei venisse.",
+   "level": "B2"
+  },
+  {
+   "id": "l56",
+   "tu": "Spero che tu stia bene.",
+   "lei": [
+    "Spero che Lei stia bene.",
+    "Spero che stia bene."
+   ],
+   "why": "Congiuntivo presente: tu stia → Lei stia (same form; Lei makes it clear).",
+   "level": "B2"
+  },
+  {
+   "id": "l57",
+   "tu": "Credo che tu abbia ragione.",
+   "lei": [
+    "Credo che Lei abbia ragione.",
+    "Credo che abbia ragione."
+   ],
+   "why": "Tu abbia → Lei abbia.",
+   "level": "B2"
+  },
+  {
+   "id": "l58",
+   "tu": "Ti ringrazio per la tua risposta.",
+   "lei": [
+    "La ringrazio per la Sua risposta.",
+    "La ringrazio per la sua risposta."
+   ],
+   "why": "Ti → La, tua → Sua.",
+   "level": "B1"
+  },
+  {
+   "id": "l59",
+   "tu": "Ti scrivo per chiederti un'informazione.",
+   "lei": [
+    "Le scrivo per chiederLe un'informazione.",
+    "Le scrivo per chiederle un'informazione."
+   ],
+   "why": "Ti scrivo → Le scrivo; chiederti → chiederLe.",
+   "level": "B2"
+  },
+  {
+   "id": "l60",
+   "tu": "Ti mando in allegato il documento.",
+   "lei": [
+    "Le mando in allegato il documento.",
+    "Le invio in allegato il documento."
+   ],
+   "why": "Ti mando → Le mando.",
+   "level": "B1"
+  },
+  {
+   "id": "l61",
+   "tu": "Fammi sapere se hai bisogno.",
+   "lei": [
+    "Mi faccia sapere se ha bisogno."
+   ],
+   "why": "Fammi → mi faccia; hai → ha.",
+   "level": "B1"
+  },
+  {
+   "id": "l62",
+   "tu": "Aspetto una tua risposta.",
+   "lei": [
+    "Attendo una Sua risposta.",
+    "Aspetto una Sua risposta.",
+    "Attendo una sua risposta.",
+    "Aspetto una sua risposta."
+   ],
+   "why": "Tua → Sua; attendo is the usual formal verb.",
+   "level": "B2"
+  },
+  {
+   "id": "l63",
+   "tu": "Ti prego di scusarmi.",
+   "lei": [
+    "La prego di scusarmi."
+   ],
+   "why": "Pregare qualcuno: ti → La.",
+   "level": "B2"
+  },
+  {
+   "id": "l64",
+   "tu": "Ci vediamo da te?",
+   "lei": [
+    "Ci vediamo da Lei?",
+    "Ci vediamo da lei?"
+   ],
+   "why": "Da te → da Lei.",
+   "level": "A2"
+  },
+  {
+   "id": "l65",
+   "tu": "Questo è per te.",
+   "lei": [
+    "Questo è per Lei.",
+    "Questo è per lei."
+   ],
+   "why": "Te → Lei after a preposition.",
+   "level": "A1"
+  },
+  {
+   "id": "l66",
+   "tu": "Vengo con te.",
+   "lei": [
+    "Vengo con Lei.",
+    "Vengo con lei."
+   ],
+   "why": "Con te → con Lei.",
+   "level": "A1"
+  },
+  {
+   "id": "l67",
+   "tu": "Ciao, a presto!",
+   "lei": [
+    "Arrivederci, a presto!",
+    "Buongiorno, a presto!",
+    "ArrivederLa, a presto!"
+   ],
+   "why": "Ciao is for tu; with Lei say arrivederci or buongiorno.",
+   "level": "A1"
+  }
+ ]
+}

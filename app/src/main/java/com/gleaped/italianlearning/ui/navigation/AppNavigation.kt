@@ -98,6 +98,7 @@ object Routes {
     const val PAPERS = "papers"
     const val VERBS = "verbs"
     const val GYM = "gym"
+    const val FORMAL = "formal"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -339,7 +340,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onPrepositions = { go(Routes.PREPOSITIONS) },
                         onTraps = { go(Routes.TRAPS) },
                         onDiary = { go(Routes.DIARY) },
+                        onFormal = { go(Routes.FORMAL) },
                     )
+                }
+                composable(Routes.FORMAL) {
+                    com.gleaped.italianlearning.ui.practice.FormalScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.VERBS) {
                     VerbDrillScreen(
