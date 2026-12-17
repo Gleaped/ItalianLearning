@@ -47,6 +47,7 @@ fun PracticeHubScreen(
     onPrepositions: () -> Unit,
     onTraps: () -> Unit,
     onDiary: () -> Unit,
+    onFormal: () -> Unit = {},
 ) {
     val groups = listOf(
         DrillGroup(
@@ -67,9 +68,10 @@ fun PracticeHubScreen(
             ),
         ),
         DrillGroup(
-            "Da inglese a italiano", "Where English leads you astray",
+            "Da inglese a italiano", "Where English leads you astray, and the formal you English doesn't have",
             listOf(
                 Drill("Trappole", "False friends and English-shaped sentences, met on purpose", "3 min", onTraps),
+                Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!, La ringrazio", "3 min", onFormal),
             ),
         ),
         DrillGroup(

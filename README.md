@@ -67,7 +67,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
 - **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
   voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni), *Da inglese a
-  italiano* (Trappole) and *Scrivere* (Diario). Today's list stays short.
+  italiano* (Trappole, Dare del Lei) and *Scrivere* (Diario). Today's list stays short.
+- **Dare del Lei** — 68 sentences to turn from *tu* into the formal *Lei* and back: verb endings, the formal
+  imperative (*si sieda*, *mi dica*), *ti* → *La* / *Le*, *tuo* → *Suo*, and formal-letter phrases (Palestra).
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
 - **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair
