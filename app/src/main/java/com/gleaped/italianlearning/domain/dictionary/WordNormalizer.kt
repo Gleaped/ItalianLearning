@@ -52,4 +52,27 @@ object WordNormalizer {
             end + 1 < text.length && isWordChar(text[end + 1])
         return if (elided) "$word'" else word
     }
+
+    private const val MAX_SENTENCE = 220
+    private val sentenceEnds = setOf('.', '!', '?', '…', '\n', ';')
+
+    /**
+     * The sentence around character [offset] of [text], to keep with a word saved from it: a
+     * word met in a real sentence is easier to remember. Null when the text is a single word or
+     * the sentence is too long to be a useful card example.
+     */
+    fun sentenceAt(text: String, offset: Int): String? {
+        if (text.isBlank()) return null
+        val i = offset.coerceIn(0, text.length - 1)
+        var start = i
+        while (start > 0 && text[start - 1] !in sentenceEnds) start--
+        var end = i
+        while (end < text.length && text[end] !in sentenceEnds) end++
+        // Keep the closing punctuation (and a run of it, "?!"), but not a line break.
+        while (end < text.length && text[end] in sentenceEnds && text[end] != '\n') end++
+        val sentence = text.substring(start, end).trim().trimStart('-', '–', '—', ' ').trim()
+        if (sentence.length > MAX_SENTENCE) return null
+        if (sentence.split(Regex("\\s+")).count { w -> w.any { it.isLetter() } } < 3) return null
+        return sentence
+    }
 }

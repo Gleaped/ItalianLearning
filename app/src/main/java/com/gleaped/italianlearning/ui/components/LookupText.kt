@@ -29,7 +29,10 @@ import com.gleaped.italianlearning.domain.dictionary.WordNormalizer
  * Set by screens that offer long-press word lookup (lesson player, challenge). When null,
  * [LookupText] is a plain Text.
  */
-val LocalWordLookup = staticCompositionLocalOf<((String) -> Unit)?> { null }
+val LocalWordLookup = staticCompositionLocalOf<((WordLookupRequest) -> Unit)?> { null }
+
+/** A long-pressed word and the sentence it stood in, if there was one worth keeping. */
+data class WordLookupRequest(val word: String, val sentence: String? = null)
 
 @Composable
 fun LookupText(
@@ -78,10 +81,10 @@ fun LookupText(
                 val down = awaitFirstDown(requireUnconsumed = false)
                 val press = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture
                 val result = layout ?: return@awaitEachGesture
-                val word = WordNormalizer.wordAt(text.text, result.getOffsetForPosition(press.position))
-                    ?: return@awaitEachGesture
+                val offset = result.getOffsetForPosition(press.position)
+                val word = WordNormalizer.wordAt(text.text, offset) ?: return@awaitEachGesture
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                currentLookup(word)
+                currentLookup(WordLookupRequest(word, WordNormalizer.sentenceAt(text.text, offset)))
                 // Swallow the rest of this press so a parent click does not also fire.
                 press.consume()
                 do {
