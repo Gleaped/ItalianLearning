@@ -213,6 +213,15 @@ fun HomeScreen(
             }
         }
 
+        // With a session to do, the other choices fold away: one clear thing to start with.
+        val sessionFocus = !sessionDoneToday && (active != null || planned.isNotEmpty())
+        var showChoices by rememberSaveable { mutableStateOf(false) }
+        if (sessionFocus) {
+            TextButton(onClick = { showChoices = !showChoices }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showChoices) "Hide the other choices" else "Or choose for yourself")
+            }
+        }
+        if (!sessionFocus || showChoices) {
         // Next lesson
         val next = o.progress.nextLesson()
         // A lesson left part-way comes first: finishing it is the quickest win.
@@ -375,6 +384,7 @@ fun HomeScreen(
                     Text(if (showMore) "Show less" else "More practice ($moreCount)")
                 }
             }
+        }
         }
 
         SpeakingCard(onConversation = onConversation, onOralExam = onOralExam, onOral = onOral)
