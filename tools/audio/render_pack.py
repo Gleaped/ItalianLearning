@@ -125,7 +125,16 @@ class Lines:
         return sorted({v for _, v in self.items.values()})
 
 
-def collect_exercise(e, out: Lines):
+SPEAKING_TYPES = ("speak_repeat", "shadow", "speak_respond", "minimal_pair_say")
+
+
+def speaking_start(unit_id: str) -> int:
+    """Same as SpeakingVoices.start in the app."""
+    return int(key(unit_id, "speak")[0], 16) % 2
+
+
+def collect_exercise(e, out: Lines, speaker="a"):
+    """[speaker] voices a speaking item: they alternate between "a" and "b" (content/SpeakingVoices.kt)."""
     t = e.get("type")
     if t in ("listen_transcribe", "listen_choose", "listen_order", "gap_listen", "speed_ladder", "dialogue_dictation"):
         if "audioText" in e:
@@ -141,16 +150,16 @@ def collect_exercise(e, out: Lines):
         for s in e.get("sentences", []) or []:
             out.add(s)
     elif t in ("speak_repeat", "shadow"):
-        out.add(e.get("text"))
+        out.add(e.get("text"), speaker)
     elif t == "speak_respond":
-        out.add(e.get("prompt"))
-        out.add(e.get("modelAnswer"))
+        out.add(e.get("prompt"), speaker)
+        out.add(e.get("modelAnswer"), speaker)
     elif t == "minimal_pair":
         for s in e.get("sentences", []):
             out.add(s)
     elif t == "minimal_pair_say":
         for s in e.get("words", []) or []:
-            out.add(s)
+            out.add(s, speaker)
     elif t == "flashcard":
         out.add(for_card(e.get("front", "")))
         out.add(e.get("example"))
@@ -169,9 +178,16 @@ def collect_exercise(e, out: Lines):
 def collect_units(out: Lines):
     for f in sorted((ASSETS / "course" / "units").glob("*.json")):
         unit = json.loads(f.read_text(encoding="utf-8"))
+        # Speaking items alternate between the woman's and the man's voice through each unit, starting
+        # with either by the unit id so the course as a whole comes out about even.
+        speaking = speaking_start(unit.get("id", ""))
         for lesson in unit.get("lessons", []):
             for e in lesson.get("exercises", []):
-                collect_exercise(e, out)
+                if e.get("type") in SPEAKING_TYPES:
+                    collect_exercise(e, out, "b" if speaking % 2 == 1 else "a")
+                    speaking += 1
+                else:
+                    collect_exercise(e, out)
         for tip in unit.get("grammarTips", []):
             ex = tip.get("example") or {}
             out.add(ex.get("it"))
