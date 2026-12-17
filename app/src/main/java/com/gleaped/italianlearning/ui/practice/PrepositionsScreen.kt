@@ -41,6 +41,7 @@ import com.gleaped.italianlearning.domain.practice.PrepositionDrill
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.SayInstead
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -157,6 +158,13 @@ fun PrepositionsScreen(onBack: () -> Unit) {
                             onDone = check,
                             label = if (q.blanks.size == 1) "The missing word" else "Gap ${i + 1}",
                         )
+                    }
+                    // A single gap can be answered aloud; the recogniser's sentence is searched for the word.
+                    if (q.blanks.size == 1) {
+                        SayInstead(answered = marks != null, accepted = q.blanks[0]) { heard ->
+                            typed = listOf(heard, "")
+                            check()
+                        }
                     }
                     val m = marks
                     if (m == null) {
