@@ -79,6 +79,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   past days to reread, and entries kept in *I miei testi*.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
   in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
+- **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
+  model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with

@@ -722,6 +722,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled) CompareTake(e.text)
     }
 }
 
@@ -772,6 +773,7 @@ private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEn
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled) CompareTake(e.text)
     }
 }
 
@@ -812,6 +814,7 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled && target.isNotBlank()) CompareTake(target)
     }
 }
 
