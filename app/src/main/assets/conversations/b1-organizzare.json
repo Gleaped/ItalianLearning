@@ -1,0 +1,231 @@
+{
+  "id": "b1-organizzare",
+  "title": "Organizzare una cena tra amici",
+  "level": "B1",
+  "setting": "You and your friend Giulia want to organise a dinner for a friend's birthday.",
+  "goal": "Agree on the day, the place, who to invite and how to split the cost.",
+  "partner": "Giulia",
+  "minutes": 5,
+  "start": "greet",
+  "slots": {
+    "day": [
+      "venerdì",
+      "sabato",
+      "domenica",
+      "giovedì"
+    ]
+  },
+  "states": [
+    {
+      "id": "greet",
+      "say": [
+        "Allora, per il compleanno di Marco facciamo una cena? Che giorno ti va bene?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "venerdì",
+            "venerdi"
+          ],
+          "next": "place",
+          "reply": [
+            "Venerdì va benissimo."
+          ],
+          "capture": "day"
+        },
+        {
+          "match": [
+            "sabato"
+          ],
+          "next": "place",
+          "reply": [
+            "Sabato, perfetto."
+          ],
+          "capture": "day"
+        },
+        {
+          "match": [
+            "domenica"
+          ],
+          "next": "place",
+          "reply": [
+            "Domenica, d'accordo."
+          ],
+          "capture": "day"
+        },
+        {
+          "match": [
+            "giovedì",
+            "giovedi"
+          ],
+          "next": "place",
+          "reply": [
+            "Giovedì, va bene."
+          ],
+          "capture": "day"
+        }
+      ],
+      "reprompt": [
+        "Che giorno preferisci? Venerdì o sabato?"
+      ],
+      "hint": "Suggest a day: Che ne dici di sabato sera?",
+      "model": "Che ne dici di sabato sera?",
+      "otherwise": "place"
+    },
+    {
+      "id": "place",
+      "say": [
+        "E dove andiamo? Al ristorante o a casa di qualcuno?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "ristorante",
+            "pizzeria",
+            "trattoria",
+            "fuori"
+          ],
+          "next": "who",
+          "reply": [
+            "Al ristorante, così nessuno deve cucinare."
+          ]
+        },
+        {
+          "match": [
+            "casa",
+            "da me",
+            "da te",
+            "cucinare",
+            "cucino"
+          ],
+          "next": "who",
+          "reply": [
+            "A casa, più tranquillo."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Ristorante o casa?"
+      ],
+      "hint": "Propose a place and why: Secondo me è meglio a casa mia, così…",
+      "model": "Secondo me è meglio una pizzeria, così nessuno deve cucinare.",
+      "otherwise": "who"
+    },
+    {
+      "id": "who",
+      "say": [
+        "Chi invitiamo? Tutti gli amici dell'università o solo il gruppo stretto?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "tutti",
+            "solo",
+            "gruppo",
+            "amici",
+            "colleghi",
+            "famiglia",
+            "persone",
+            "dieci",
+            "otto",
+            "sei",
+            "pochi"
+          ],
+          "next": "cost"
+        }
+      ],
+      "reprompt": [
+        "Quante persone invitiamo?"
+      ],
+      "hint": "Say who: Inviterei solo il gruppo stretto, siamo in otto.",
+      "model": "Inviterei solo il gruppo stretto, così siamo in otto.",
+      "otherwise": "cost"
+    },
+    {
+      "id": "cost",
+      "say": [
+        "Ottimo. E per il regalo e la cena di Marco? Paghiamo noi?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "dividiamo",
+            "dividere",
+            "ognuno",
+            "a testa",
+            "insieme",
+            "euro",
+            "colletta",
+            "paghiamo",
+            "regalo",
+            "contribuire"
+          ],
+          "next": "confirm"
+        }
+      ],
+      "reprompt": [
+        "Come facciamo con i soldi?"
+      ],
+      "hint": "Propose how to split: Dividiamo tra tutti, così sono quindici euro a testa.",
+      "model": "Dividiamo tra tutti la sua cena e il regalo, così sono più o meno quindici euro a testa.",
+      "otherwise": "confirm"
+    },
+    {
+      "id": "confirm",
+      "say": [
+        "Perfetto, allora {day|quel giorno}. Scrivo io agli altri o lo fai tu?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "io",
+            "scrivo",
+            "faccio",
+            "ci penso",
+            "tu",
+            "pensaci",
+            "mandi",
+            "gruppo"
+          ],
+          "next": "bye"
+        }
+      ],
+      "reprompt": [
+        "Chi scrive agli altri?"
+      ],
+      "hint": "Say who does it: Scrivo io nel gruppo stasera.",
+      "model": "Scrivo io nel gruppo stasera.",
+      "otherwise": "bye",
+      "goal": true
+    },
+    {
+      "id": "bye",
+      "say": [
+        "Grande! Sarà una bella sorpresa. Ci sentiamo!"
+      ],
+      "end": true
+    }
+  ],
+  "phrases": [
+    {
+      "it": "Che ne dici di sabato sera?",
+      "en": "How about Saturday evening?"
+    },
+    {
+      "it": "Secondo me è meglio una pizzeria, così…",
+      "en": "I think a pizzeria is better, so…"
+    },
+    {
+      "it": "Inviterei solo il gruppo stretto.",
+      "en": "I'd invite just the close group."
+    },
+    {
+      "it": "Dividiamo tra tutti: quindici euro a testa.",
+      "en": "Let's split it: fifteen euros each."
+    },
+    {
+      "it": "Ci penso io.",
+      "en": "I'll take care of it."
+    }
+  ]
+}

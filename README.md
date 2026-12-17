@@ -57,6 +57,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
+- **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
+  warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
+  and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
