@@ -1,0 +1,275 @@
+[
+ {
+  "id": "l-ll",
+  "title": "l / ll",
+  "note": "A double consonant is held longer, and the vowel before it is shorter.",
+  "pairs": [
+   [
+    "pala",
+    "palla"
+   ],
+   [
+    "cola",
+    "colla"
+   ],
+   [
+    "polo",
+    "pollo"
+   ],
+   [
+    "vale",
+    "valle"
+   ],
+   [
+    "mole",
+    "molle"
+   ],
+   [
+    "bela",
+    "bella"
+   ]
+  ]
+ },
+ {
+  "id": "r-rr",
+  "title": "r / rr",
+  "note": "Double r is a longer roll: carro rolls, caro taps once.",
+  "pairs": [
+   [
+    "caro",
+    "carro"
+   ],
+   [
+    "coro",
+    "corro"
+   ],
+   [
+    "poro",
+    "porro"
+   ],
+   [
+    "sera",
+    "serra"
+   ],
+   [
+    "cori",
+    "corri"
+   ]
+  ]
+ },
+ {
+  "id": "n-nn",
+  "title": "n / nn",
+  "note": "Hold the n: nonno has a long n in the middle, nono a short one.",
+  "pairs": [
+   [
+    "nono",
+    "nonno"
+   ],
+   [
+    "pena",
+    "penna"
+   ],
+   [
+    "sono",
+    "sonno"
+   ],
+   [
+    "cane",
+    "canne"
+   ],
+   [
+    "note",
+    "nonne"
+   ]
+  ]
+ },
+ {
+  "id": "t-tt",
+  "title": "t / tt",
+  "note": "A double t is a short pause before the t: fat-to.",
+  "pairs": [
+   [
+    "fato",
+    "fatto"
+   ],
+   [
+    "sete",
+    "sette"
+   ],
+   [
+    "tuta",
+    "tutta"
+   ],
+   [
+    "moto",
+    "motto"
+   ],
+   [
+    "note",
+    "notte"
+   ]
+  ]
+ },
+ {
+  "id": "p-pp",
+  "title": "p / pp",
+  "note": "Double p: close the lips a moment longer before letting go.",
+  "pairs": [
+   [
+    "copia",
+    "coppia"
+   ],
+   [
+    "papa",
+    "pappa"
+   ],
+   [
+    "capello",
+    "cappello"
+   ],
+   [
+    "rupe",
+    "ruppe"
+   ]
+  ]
+ },
+ {
+  "id": "s-ss",
+  "title": "s / ss",
+  "note": "Single s between vowels is soft (like z in many regions); ss is sharp and long.",
+  "pairs": [
+   [
+    "casa",
+    "cassa"
+   ],
+   [
+    "rosa",
+    "rossa"
+   ],
+   [
+    "mese",
+    "messe"
+   ],
+   [
+    "base",
+    "basse"
+   ],
+   [
+    "posa",
+    "possa"
+   ]
+  ]
+ },
+ {
+  "id": "m-mm",
+  "title": "m / mm",
+  "note": "Hum the m a moment longer for the double.",
+  "pairs": [
+   [
+    "camino",
+    "cammino"
+   ],
+   [
+    "fumo",
+    "fummo"
+   ],
+   [
+    "coma",
+    "comma"
+   ]
+  ]
+ },
+ {
+  "id": "c-cc",
+  "title": "c / cc",
+  "note": "Double c: a short stop before the sound.",
+  "pairs": [
+   [
+    "eco",
+    "ecco"
+   ],
+   [
+    "aceto",
+    "accetto"
+   ],
+   [
+    "roca",
+    "rocca"
+   ]
+  ]
+ },
+ {
+  "id": "gn-n",
+  "title": "gn / n",
+  "note": "For gn the middle of the tongue presses the palate, as in canyon.",
+  "pairs": [
+   [
+    "sogno",
+    "sono"
+   ],
+   [
+    "segno",
+    "seno"
+   ],
+   [
+    "campagna",
+    "campana"
+   ]
+  ]
+ },
+ {
+  "id": "gli-l",
+  "title": "gli / l",
+  "note": "For gli the tongue spreads against the palate, as in million but softer.",
+  "pairs": [
+   [
+    "figli",
+    "fili"
+   ],
+   [
+    "voglio",
+    "volo"
+   ],
+   [
+    "meglio",
+    "melo"
+   ],
+   [
+    "scoglio",
+    "scolo"
+   ]
+  ]
+ },
+ {
+  "id": "accento",
+  "title": "Accento finale",
+  "note": "A stressed final vowel changes the word: parlo is now, parlò is past.",
+  "pairs": [
+   [
+    "parlo",
+    "parlò"
+   ],
+   [
+    "papa",
+    "papà"
+   ],
+   [
+    "meta",
+    "metà"
+   ],
+   [
+    "pero",
+    "però"
+   ],
+   [
+    "porto",
+    "portò"
+   ],
+   [
+    "lavoro",
+    "lavorò"
+   ]
+  ]
+ }
+]

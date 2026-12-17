@@ -160,6 +160,18 @@ def expand(text, slots):
     return sorted(results)
 
 
+def collect_sounds(out: Lines):
+    """Orecchio, the sound drill: every word of every minimal pair, voiced by all six talkers."""
+    f = ASSETS / "sounds" / "pairs.json"
+    if not f.exists():
+        return
+    for contrast in json.loads(f.read_text()):
+        for pair in contrast.get("pairs", []):
+            for word in pair:
+                for code in TALKER_CODES:
+                    out.add(word, code)
+
+
 def collect_conversations(out: Lines):
     for f in sorted((ASSETS / "conversations").glob("*.json")):
         sc = json.loads(f.read_text(encoding="utf-8"))
@@ -223,6 +235,7 @@ def main():
     collect_units(lines)
     collect_conversations(lines)
     collect_oral(lines)
+    collect_sounds(lines)
     items = sorted(lines.items.items())
     chars = sum(len(t) for _, (t, _) in items)
     print(f"{len(items)} lines, {chars} characters", file=sys.stderr)
