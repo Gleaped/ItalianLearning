@@ -10,7 +10,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 ## Features
 
 - **La sessione di oggi** — one button at the top of Today runs the day in order: review (warm-up retrieval), the next lesson, Punti deboli, then Parla. A slim bar shows the step, with Skip and End; a finished step counts even if you close it.
-- **Today** — greeting, the next lesson on your path, review cards due, your streak and progress per level.
+- **Today** — four calm layers, each with one job: the greeting and streak; *La sessione di oggi*, the one
+  thing to do now; *Scegli tu*, four fixed tiles (Ripasso, Lezione, Parlare, Palestra) for when you'd rather choose;
+  then *Suggeriti* (three picks for today, the rest behind "Show all") and *Il tuo percorso* (current level, exam
+  countdown, a one-line estimate). What's new and the weekly recap show one at a time.
 - **Course map** — levels A2R (Ripasso), B1, B2, C1 with units that unlock in order; "coming soon" units
   are shown but closed; refresher units are always open and linked from each unit ("Need a refresher?").
 - **Lesson player** — one exercise at a time with a progress bar, feedback and explanation after each answer,
@@ -18,10 +21,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
-- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today, More practice).
+- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today → Suggeriti).
 - **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
 - **Cosa so fare** — at the top of Progress, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
-- **Orecchio** — high-variability sound training (Today, More practice): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
+- **Orecchio** — high-variability sound training (Today → Palestra): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
 - **Say it instead** — translations into Italian, transformations, *fix the mistake* and gap fills can be answered
   aloud: tap *🎤 Say it instead* once and the microphone stays ready on those exercises while the app is open. What is
   heard is checked by the same rules as typing; for a gap, read the whole sentence and the missing word is picked out.
@@ -65,7 +68,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
-- **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
+- **Palestra** — every extra drill in one screen, grouped by skill (Today → Palestra): *Orecchio e
   voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Da inglese a
   italiano* (Trappole, Dare del Lei), *Lessico* (Collocazioni) and *Scrivere* (Diario). Today's list stays short.
 - **Palestra memory** — Preposizioni, Connettivi, Collocazioni and Dare del Lei remember every answer, like Trappole:
@@ -83,10 +86,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   phrases such as *non so se mi spiego*) from A2 to C1. Each role-play suggests three to try (*Prova a usare*) and
   ticks them off when you say them; writing checks count them too. Progress shows them by function, and a phrase
   used on three different days counts as yours.
-- **In cammino** — a hands-free round for a walk or the commute (Today, More practice): the phone says an English
+- **In cammino** — a hands-free round for a walk or the commute (Today → Palestra): the phone says an English
   cue, pauses while you say the Italian aloud, then says the answer twice. Twelve deck words, each three times at
   growing gaps (graduated-interval recall), about five minutes. Extra practice; the review schedule is not changed.
-- **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
+- **Diario** — a question a day about your own life (Today → Palestra, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
 - **Il tuo italiano cresce** — what your own texts show (Progress → Writing): words per sentence, word variety,
@@ -94,7 +97,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   your first texts against your latest, month by month, and the date each structure or connector first appeared.
   Structures are found by their forms, so the counts are close rather than exact.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
-  in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
+  in the natural voices, with no questions (Today → Palestra). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
 - **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
   model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
 - **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,
@@ -108,14 +111,14 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
 - **Trappole** — 119 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
   sayings (*ho fame*, *fare una foto*), prepositions, gender and auxiliaries. New ones are a choice between two
-  sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Today → More practice).
+  sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Today → Palestra).
 - **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and
-  phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → More practice).
+  phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → Palestra).
 - **Pronomi** — endless sentences to rewrite with pronouns: *lo*, *gli*, *ne*; *me lo*, *glielo*; the past with
-  agreement (*gliel'ha data*); on the infinitive and the imperative (*vuole darglielo*, *dammelo!*) (Today → More practice).
+  agreement (*gliel'ha data*); on the infinitive and the imperative (*vuole darglielo*, *dammelo!*) (Today → Palestra).
 - **Preposizioni** — 102 gap sentences on which preposition Italian takes (*a Milano*, *in Spagna*, *dal medico*,
   *cominciare a*, *finire di*, *dalle 9 alle 13*), each with its rule, plus endless joined forms (*degli*, *sull'*, *nello*)
-  (Today → More practice).
+  (Today → Palestra).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
