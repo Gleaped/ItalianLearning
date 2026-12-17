@@ -109,6 +109,7 @@ object Routes {
     const val PROGRESS = "progress"
     const val WRITING = "writing"
     const val DIARY = "diary"
+    const val GROWTH = "growth"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -312,6 +313,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenPapers = { nav.navigate(Routes.PAPERS) { launchSingleTop = true } },
                         onDrillErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
+                        onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
+                        onOpenGrowth = { nav.navigate(Routes.GROWTH) { launchSingleTop = true } },
+                    )
+                }
+                composable(Routes.GROWTH) {
+                    com.gleaped.italianlearning.ui.progress.GrowthScreen(
+                        onBack = { nav.popBackStack() },
                         onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                     )
                 }
