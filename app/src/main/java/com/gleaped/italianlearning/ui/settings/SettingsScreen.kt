@@ -829,7 +829,7 @@ private fun WhisperSection(
     )
     if (!state.supported) {
         Text(
-            "Whisper isn't available on this phone (it needs a 64-bit ARM phone), so Android's recogniser stays in use.",
+            "Whisper isn't available on this phone (it needs a 64-bit ARM processor from about 2018 or later), so Android's recogniser stays in use.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )

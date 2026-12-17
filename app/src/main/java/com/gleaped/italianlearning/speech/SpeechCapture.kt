@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -81,6 +82,11 @@ fun SpeechCapture(
     var level by remember { mutableStateOf(0f) }
     var offerOfflinePack by remember { mutableStateOf(false) }
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+
+    // Load the Whisper model while the learner reads the step, not after they have spoken.
+    LaunchedEffect(useWhisper, whisperModel) {
+        if (useWhisper) runCatching { whisper.warm(whisperModel) }
+    }
 
     DisposableEffect(Unit) {
         onDispose {

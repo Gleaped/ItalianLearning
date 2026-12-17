@@ -10,10 +10,15 @@ set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+# Without this ggml is built for plain ARMv8.0 and does fp16 and int8 maths the slow way. Every
+# Cortex-A55/A75 or newer core (Realme 7's Helio G95: 2x A76 + 6x A55) has dot-product and fp16
+# vector instructions, which roughly double to triple Whisper's speed. WhisperNative checks the CPU
+# before loading the library, so an older ARMv8.0 phone falls back to Android's recogniser.
+set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
 
 FetchContent_Declare(
     whispercpp
-    URL https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.7.5.tar.gz
+    URL https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
 )
 FetchContent_MakeAvailable(whispercpp)
 

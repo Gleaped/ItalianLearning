@@ -7,6 +7,7 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import com.gleaped.italianlearning.domain.speech.Endpointer
 import com.gleaped.italianlearning.domain.speech.WhisperText
+import com.gleaped.italianlearning.domain.speech.WhisperTuning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -138,17 +139,39 @@ class WhisperEngine(context: Context) {
     /** Transcribes Italian speech. Returns null if the model could not be loaded. */
     suspend fun transcribe(model: WhisperModel, samples: FloatArray): String? = withContext(Dispatchers.Default) {
         lock.withLock {
-            if (!WhisperNative.available) return@withLock null
-            if (loaded != model) {
-                releaseLocked()
-                val h = WhisperNative.init(file(model).absolutePath)
-                if (h == 0L) return@withLock null
-                handle = h
-                loaded = model
-            }
-            val threads = min(4, max(1, Runtime.getRuntime().availableProcessors() - 2))
-            WhisperText.clean(WhisperNative.transcribe(handle, samples, "it", threads))
+            if (!loadLocked(model)) return@withLock null
+            WhisperText.clean(
+                WhisperNative.transcribe(handle, samples, "it", threads, WhisperTuning.audioCtx(samples.size), WhisperTuning.PROMPT),
+            )
         }
+    }
+
+    /**
+     * Loads [model] ahead of time, so the first answer is not kept waiting while a file of up to
+     * 190 MB is read. Called when a speaking step appears; does nothing if the model is already loaded.
+     */
+    suspend fun warm(model: WhisperModel) = withContext(Dispatchers.Default) {
+        lock.withLock { loadLocked(model) }
+    }
+
+    private fun loadLocked(model: WhisperModel): Boolean {
+        if (!WhisperNative.available || model !in _state.value.installed) return false
+        if (loaded == model) return true
+        releaseLocked()
+        val h = WhisperNative.init(file(model).absolutePath)
+        if (h == 0L) return false
+        handle = h
+        loaded = model
+        return true
+    }
+
+    /** Big cores only; see [WhisperTuning.threads]. */
+    private val threads: Int by lazy {
+        val cores = Runtime.getRuntime().availableProcessors()
+        val freqs = (0 until cores).map { i ->
+            runCatching { File("/sys/devices/system/cpu/cpu$i/cpufreq/cpuinfo_max_freq").readText().trim().toLong() }.getOrDefault(0L)
+        }
+        WhisperTuning.threads(freqs, cores)
     }
 
     /** Frees the model's memory (about the size of the file). Called when the app is done with speech. */
