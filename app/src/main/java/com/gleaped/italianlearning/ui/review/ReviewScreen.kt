@@ -202,6 +202,19 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
+    /**
+     * The learner's own sentence becomes the card's example: in the queue at once (so the rating
+     * that follows keeps it) and in the deck.
+     */
+    fun saveOwnExample(card: SrsCardEntity, sentence: String) {
+        val text = sentence.trim()
+        if (text.isEmpty()) return
+        val s = _state.value
+        if (s.current?.id != card.id) return
+        _state.value = s.copy(queue = listOf(card.copy(example = text)) + s.queue.drop(1))
+        viewModelScope.launch { container.learning.setOwnExample(card.id, text) }
+    }
+
     fun rate(rating: Rating) {
         val s = _state.value
         if (!s.revealed) return
@@ -371,6 +384,9 @@ private fun RecogniseCard(
         }
     }
     if (state.revealed) {
+        // A word that keeps slipping gets a sentence of the learner's own: self-made, self-relevant
+        // examples are remembered far better than given ones.
+        if (Leeches.isLeech(card.lapses)) OwnSentence(card, onSave = { vm.saveOwnExample(card, it) })
         RatingChoices(onRate = vm::rate, whenBack = whenBack)
     } else {
         Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) { Text("Show answer") }
@@ -515,5 +531,42 @@ private fun ExampleLine(example: String?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(example, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         SpeakerButton(example)
+    }
+}
+
+/** "Write your own sentence" for a leech card; the sentence becomes the card's example. */
+@Composable
+private fun OwnSentence(card: SrsCardEntity, onSave: (String) -> Unit) {
+    var text by remember(card.id) { mutableStateOf("") }
+    var saved by remember(card.id) { mutableStateOf(false) }
+    if (saved) {
+        Text(
+            "Saved. Your sentence is this card's example from now on.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        return
+    }
+    AnswerField(
+        value = text,
+        onValueChange = { text = it },
+        enabled = true,
+        onDone = {},
+        label = "Your own sentence with “${SpeakableText.forCard(card.front)}”",
+        singleLine = false,
+        minLines = 2,
+    )
+    if (text.isNotBlank()) {
+        if (Cards.cloze(text, card.front) == null) {
+            Text(
+                "Tip: use the word itself in the sentence, so it shows when the card comes back.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(onClick = {
+            onSave(text)
+            saved = true
+        }) { Text("Keep this sentence as the example") }
     }
 }
