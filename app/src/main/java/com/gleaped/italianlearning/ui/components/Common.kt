@@ -126,10 +126,29 @@ fun highlightColor(): Color = if (isDarkSurface()) HighlightColors.dark else Hig
  * with inline bold, italic and ==highlight==. Words can be long-pressed to look them up.
  */
 @Composable
-fun RichText(body: String, modifier: Modifier = Modifier) {
+fun RichText(
+    body: String,
+    modifier: Modifier = Modifier,
+    /** When given, words the learner has not met yet are marked (reading passages). */
+    markUnknown: com.gleaped.italianlearning.domain.coverage.KnownWords? = null,
+) {
     val blocks = remember(body) { RuleMarkup.parse(body) }
     val accent = highlightColor()
     val style = MaterialTheme.typography.bodyLarge
+    val newWord = SpanStyle(
+        background = MaterialTheme.colorScheme.tertiaryContainer,
+        color = MaterialTheme.colorScheme.onTertiaryContainer,
+    )
+    fun inlineMarkup(text: String, highlight: Color): AnnotatedString {
+        val base = com.gleaped.italianlearning.ui.components.inlineMarkup(text, highlight)
+        val known = markUnknown ?: return base
+        val ranges = com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownRanges(base.text, known)
+        if (ranges.isEmpty()) return base
+        return buildAnnotatedString {
+            append(base)
+            ranges.forEach { addStyle(newWord, it.first, it.last + 1) }
+        }
+    }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         blocks.forEach { block ->
             when (block) {

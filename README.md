@@ -84,6 +84,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,
   thousand by thousand (dictionary frequency ranks, one per lemma), how many deck words are safely yours (kept three
   weeks or more), and rough vocabulary sizes for each CEFR level as markers.
+- **New words marked** — reading passages tint the words you haven't met yet (same rule as the coverage meter: met in
+  a lesson, or common enough for your stage), with a count; long-press one to look it up or save it. Switch it off
+  with the *Mark new words* chip.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
