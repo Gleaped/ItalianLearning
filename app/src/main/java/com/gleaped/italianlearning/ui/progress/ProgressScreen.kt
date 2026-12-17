@@ -155,6 +155,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            CanDoSection()
+
             Text("By skill", style = MaterialTheme.typography.titleLarge)
             Text(
                 if (s.totalAnswers == 0) {

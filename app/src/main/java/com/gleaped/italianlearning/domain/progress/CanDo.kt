@@ -1,0 +1,46 @@
+package com.gleaped.italianlearning.domain.progress
+
+import com.gleaped.italianlearning.content.Course
+import com.gleaped.italianlearning.content.CourseUnit
+
+/** One thing the learner can do in Italian, from a unit's objective. */
+data class CanDoItem(val unitId: String, val level: String, val text: String, val done: Boolean)
+
+/**
+ * "Cosa so fare": the course's unit objectives turned into can-do statements, ticked as units are
+ * finished. Feeling competent is one of the needs behind lasting, self-driven motivation, and
+ * can-do statements are how the CEFR itself describes progress. Pure Kotlin.
+ */
+object CanDo {
+    /** Library tracks count texts, not abilities, so they are left out. */
+    private val SKIP_LEVELS = setOf("ASC", "LET")
+
+    private val PREFIX = Regex(
+        "^(By the end( of (this|the) (unit|review))?,? |Alla fine (dell'unità|del percorso|del modulo),? )",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** "By the end you can greet people." -> "You can greet people." */
+    fun statement(objective: String): String? {
+        val first = objective.trim().split(Regex("(?<=[.!?])\\s+")).firstOrNull()?.trim().orEmpty()
+        if (first.isEmpty()) return null
+        val rest = PREFIX.replace(first, "").trim()
+        if (rest.isEmpty()) return null
+        val text = rest.replaceFirstChar { it.uppercase() }
+        return if (text.last() in ".!?") text else "$text."
+    }
+
+    /** Every unit with an objective, in course order; done when all its lessons are finished. */
+    fun items(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>): List<CanDoItem> {
+        val levelOrder = course.levels.map { it.id }
+        return course.units
+            .filter { it.available && it.level !in SKIP_LEVELS }
+            .sortedWith(compareBy({ levelOrder.indexOf(it.level).let { i -> if (i < 0) levelOrder.size else i } }, { it.order }))
+            .mapNotNull { ref ->
+                val unit = units[ref.id] ?: return@mapNotNull null
+                val text = statement(unit.objective) ?: return@mapNotNull null
+                val done = unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessonIds }
+                CanDoItem(unit.id, ref.level, text, done)
+            }
+    }
+}
