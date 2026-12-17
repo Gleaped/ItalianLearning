@@ -17,6 +17,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
+- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today, More practice).
 - **Answer checking** — case, extra spaces, final punctuation, commas, apostrophe style and a typed subject
   pronoun ("io ero") are forgiven; a missing or wrong accent counts as **almost** rather than wrong.
 - **Biblioteca (exam track)** — long reading texts (about 280 words) and long listening texts (150 to 200 words) with exam-style questions, for extensive practice.

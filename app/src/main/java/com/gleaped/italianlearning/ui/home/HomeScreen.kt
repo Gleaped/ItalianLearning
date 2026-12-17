@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gleaped.italianlearning.domain.practice.WeakSpots
+import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import java.time.LocalDate
 import java.time.LocalTime
@@ -69,6 +70,7 @@ fun HomeScreen(
     onMix: () -> Unit = {},
     onSpeak: () -> Unit = {},
     onProbe: () -> Unit = {},
+    onErrors: () -> Unit = {},
     onExamSettings: () -> Unit = {},
     onOral: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -294,7 +296,9 @@ fun HomeScreen(
                     )
                 }
                 var showMore by rememberSaveable { mutableStateOf(false) }
-                val moreCount = listOf(true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
+                val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
+                val moreCount = listOf(true, topError != null, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
                 if (showMore) {
                 PlanRow(
                     done = false,
@@ -302,6 +306,14 @@ fun HomeScreen(
                     detail = "Ten verb forms in the tenses you choose, about 3 min",
                     onClick = onVerbs,
                 )
+                topError?.let { e ->
+                    PlanRow(
+                        done = false,
+                        title = "I tuoi errori: ${e.kind.italian.lowercase()}",
+                        detail = "Your commonest slip lately (${e.percent}%). A short round on just that, about 5 min",
+                        onClick = onErrors,
+                    )
+                }
                 o.readSuggestion?.let { r ->
                     PlanRow(
                         done = false,

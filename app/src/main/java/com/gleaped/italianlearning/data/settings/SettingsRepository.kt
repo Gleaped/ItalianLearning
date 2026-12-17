@@ -2,6 +2,8 @@ package com.gleaped.italianlearning.data.settings
 
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import com.gleaped.italianlearning.domain.srs.CoreDeck
+import com.gleaped.italianlearning.domain.feedback.ErrorEntry
+import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -147,6 +149,7 @@ class SettingsRepository(context: Context) {
         val quietSpeechUntil = longPreferencesKey("quiet_speech_until")
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
+        val errorLog = stringPreferencesKey("error_log")
         val examDate = longPreferencesKey("exam_date_epoch_day")
         val whatsNewSeen = intPreferencesKey("whats_new_seen")
         val recapSeenWeek = longPreferencesKey("recap_seen_week")
@@ -244,6 +247,17 @@ class SettingsRepository(context: Context) {
     val lastSpeakDay: Flow<Long> = store.data.map { it[Keys.lastSpeakDay] ?: 0L }.distinctUntilChanged()
 
     suspend fun markSpeakDone(epochDay: Long) = store.edit { it[Keys.lastSpeakDay] = epochDay }
+
+    /** The learner's classified mistakes, oldest first (see [ErrorLog]). */
+    val errorLog: Flow<List<ErrorEntry>> = store.data.map { ErrorLog.parse(it[Keys.errorLog].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun logError(entry: ErrorEntry) = store.edit {
+        it[Keys.errorLog] = ErrorLog.serialize(ErrorLog.append(ErrorLog.parse(it[Keys.errorLog].orEmpty()), entry))
+    }
+
+    suspend fun dropLastError() = store.edit {
+        it[Keys.errorLog] = ErrorLog.serialize(ErrorLog.parse(it[Keys.errorLog].orEmpty()).dropLast(1))
+    }
 
     suspend fun setCoreWordsPerDay(value: Int) { store.edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
 

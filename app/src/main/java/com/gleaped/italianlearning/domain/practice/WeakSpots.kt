@@ -120,4 +120,8 @@ object Practice {
     /** Questions first answered weeks ago, asked again to see what stuck, see [com.gleaped.italianlearning.domain.progress.Retention]. */
     const val PROBE_LESSON_ID = "probe"
     const val PROBE_TITLE = "Ripasso a distanza"
+
+    /** A round on the learner's own commonest kind of mistake, see [com.gleaped.italianlearning.domain.feedback.ErrorLog]. */
+    const val ERRORS_LESSON_ID = "errors"
+    const val ERRORS_TITLE = "I tuoi errori"
 }

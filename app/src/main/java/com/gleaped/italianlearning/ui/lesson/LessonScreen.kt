@@ -104,7 +104,7 @@ fun LessonScreen(
             title = { Text("Leave this lesson?") },
             text = {
                 Text(
-                    if (vm.isMix || vm.isSpeak || vm.isProbe) {
+                    if (vm.isMix || vm.isSpeak || vm.isProbe || vm.isErrors) {
                         "This round won't be saved. A new round is ready whenever you like."
                     } else if (vm.isPractice) {
                         "This round won't be saved. The items stay in Punti deboli for next time."
@@ -469,6 +469,14 @@ fun FeedbackBody(feedback: Feedback) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(verdictTitle(feedback.verdict), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         feedback.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        // Named only once the answer is shown, so a second try is not given away.
+        feedback.errorKind?.takeIf { feedback.held == null }?.let { kind ->
+            Text(
+                "${kind.italian} · ${kind.tip}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+            )
+        }
         val showExpected = feedback.expected != null &&
             (feedback.verdict != com.gleaped.italianlearning.domain.grading.Verdict.CORRECT || feedback.expectedLabel != "Answer")
         val spoken = feedback.spoken

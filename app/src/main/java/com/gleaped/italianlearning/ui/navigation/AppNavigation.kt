@@ -228,6 +228,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onProgress = { nav.navigate(Routes.PROGRESS) { launchSingleTop = true } },
                         onMix = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.MIX_LESSON_ID)) },
                         onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
+                        onErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
                         onExamSettings = { nav.navigateTopLevel(Routes.SETTINGS) },
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
@@ -243,6 +244,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenWriting = { nav.navigate(Routes.WRITING) { launchSingleTop = true } },
                         onOpenOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onOpenPapers = { nav.navigate(Routes.PAPERS) { launchSingleTop = true } },
+                        onDrillErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                     )
                 }
                 composable(Routes.WRITING) {
