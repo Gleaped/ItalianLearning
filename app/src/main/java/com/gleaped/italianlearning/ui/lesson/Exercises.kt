@@ -347,7 +347,7 @@ private fun GapFillView(e: GapFill, answered: Boolean, actions: ExerciseActions)
     var input by remember { mutableStateOf("") }
     val check = {
         val r = Grader.gradeTyped(input, e.answers)
-        actions.answer(Feedback(r.verdict, expected = e.sentence.replace("___", r.expected), note = r.note))
+        actions.answer(Feedback(r.verdict, expected = e.sentence.replace("___", r.expected), note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LookupText(e.sentence.replace("___", "_____"), style = MaterialTheme.typography.titleLarge)
@@ -454,7 +454,9 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
     var input by remember { mutableStateOf("") }
     val check = {
         val r = Grader.gradeTyped(input, e.answers, allowSlip = true)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        // Only Italian answers say anything about Italian mistakes.
+        val italian = !e.fromItalian
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input.takeIf { italian }, target = r.expected.takeIf { italian }))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -536,7 +538,7 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
     var input by remember { mutableStateOf(e.sentence) }
     val check = {
         val r = Grader.gradeTyped(input, e.answers)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Find and fix the mistake:", style = MaterialTheme.typography.labelLarge)
