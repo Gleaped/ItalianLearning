@@ -17,6 +17,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
+- **Orecchio** — high-variability sound training (Today, More practice): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
 - **Answer checking** — case, extra spaces, final punctuation, commas, apostrophe style and a typed subject
   pronoun ("io ero") are forgiven; a missing or wrong accent counts as **almost** rather than wrong.
 - **Biblioteca (exam track)** — long reading texts (about 280 words) and long listening texts (150 to 200 words) with exam-style questions, for extensive practice.

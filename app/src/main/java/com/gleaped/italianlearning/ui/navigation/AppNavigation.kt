@@ -24,6 +24,7 @@ import com.gleaped.italianlearning.ui.oral.OralScreen
 import com.gleaped.italianlearning.ui.conversation.ConversationScreen
 import com.gleaped.italianlearning.ui.oral.OralExamScreen
 import com.gleaped.italianlearning.ui.practice.VerbDrillScreen
+import com.gleaped.italianlearning.ui.practice.SoundDrillScreen
 import com.gleaped.italianlearning.ui.progress.WritingScreen
 import android.net.Uri
 import androidx.annotation.DrawableRes
@@ -89,6 +90,7 @@ object Routes {
     const val ORAL_EXAM = "oral-exam"
     const val PAPERS = "papers"
     const val VERBS = "verbs"
+    const val EARS = "ears"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -234,6 +236,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
                         onVerbs = { nav.navigate(Routes.VERBS) { launchSingleTop = true } },
+                        onEars = { nav.navigate(Routes.EARS) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -250,6 +253,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.VERBS) {
                     VerbDrillScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.EARS) {
+                    SoundDrillScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })
