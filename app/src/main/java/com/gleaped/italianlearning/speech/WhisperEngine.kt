@@ -184,14 +184,41 @@ class WhisperEngine(context: Context) {
     }
 }
 
+/**
+ * The recording as it grows, so it can be transcribed while the learner is still speaking. The recorder
+ * writes [buffer] and then publishes how many samples are ready; readers copy only that many.
+ */
+class LiveAudio {
+    val buffer = FloatArray(WhisperRecorder.BUFFER_SAMPLES)
+
+    @Volatile var ready: Int = 0
+        private set
+
+    @Volatile var heardSpeech: Boolean = false
+        private set
+
+    fun publish(count: Int, speech: Boolean) {
+        ready = count
+        heardSpeech = speech
+    }
+
+    fun snapshot(): FloatArray = buffer.copyOf(ready)
+}
+
 /** Records the microphone at 16 kHz until the learner stops, goes quiet, or time runs out. */
 object WhisperRecorder {
     private const val RATE = 16_000
     private const val FRAME = RATE / 10
+    /** 31 s at 16 kHz: the endpointer stops at 30 s. */
+    const val BUFFER_SAMPLES = RATE * 31
 
     /** Returns null if the microphone could not be opened. [stopRequested] is polled every 100 ms. */
     @SuppressLint("MissingPermission") // the caller checks RECORD_AUDIO first
-    suspend fun record(onLevel: (Float) -> Unit, stopRequested: () -> Boolean): Recording? = withContext(Dispatchers.IO) {
+    suspend fun record(
+        onLevel: (Float) -> Unit,
+        stopRequested: () -> Boolean,
+        live: LiveAudio? = null,
+    ): Recording? = withContext(Dispatchers.IO) {
         val minBuffer = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (minBuffer <= 0) return@withContext null
         val recorder = try {
@@ -207,7 +234,7 @@ object WhisperRecorder {
             return@withContext null
         }
         val endpointer = Endpointer()
-        val all = FloatArray(RATE * 31)
+        val all = live?.buffer ?: FloatArray(BUFFER_SAMPLES)
         var count = 0
         val buffer = ShortArray(FRAME)
         try {
@@ -229,6 +256,7 @@ object WhisperRecorder {
                 val rms = sqrt(sum / FRAME)
                 onLevel(min(1f, (rms * 12).toFloat()))
                 val decision = endpointer.onFrame(rms)
+                live?.publish(count, endpointer.heardSpeech)
                 if (stopRequested() || decision != Endpointer.Decision.CONTINUE) break
             }
             finish(all, count, endpointer)
