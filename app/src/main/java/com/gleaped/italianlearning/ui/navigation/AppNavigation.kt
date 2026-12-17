@@ -169,6 +169,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         if (step.kind == StepKind.REVIEW) {
             if (onLesson) nav.popBackStack()
             nav.navigateTopLevel(Routes.REVIEW)
+        } else if (step.kind == StepKind.DRILL) {
+            if (onLesson) nav.popBackStack()
+            nav.navigate(step.route) { launchSingleTop = true }
         } else {
             nav.navigate(Routes.lesson(step.unitId, step.lessonId)) {
                 if (onLesson) popUpTo(Routes.LESSON) { inclusive = true }
@@ -178,6 +181,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
 
     /** The current step is done: open the next one, or end the session on Today. */
     fun advanceSession() {
+        // A finished drill leaves the back stack, so Back from the next step returns to Today.
+        if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
         val next = GuidedSessionHolder.advance()
         if (next != null) {
             openStep(next)
@@ -276,7 +281,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 Routes.LESSON -> backStack?.arguments?.let {
                     active.isCurrentLesson(it.getString("unitId").orEmpty(), it.getString("lessonId").orEmpty())
                 } == true
-                else -> false
+                else -> active.isCurrentDrill(currentRoute)
             }
             if (active != null && onStep) {
                 SessionStrip(active, onSkip = { advanceSession() }, onEnd = { GuidedSessionHolder.stop() })
@@ -337,7 +342,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.VERBS) {
-                    VerbDrillScreen(onBack = { nav.popBackStack() })
+                    VerbDrillScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.VERBS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.EARS) {
                     SoundDrillScreen(onBack = { nav.popBackStack() })
@@ -349,16 +358,32 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.TRAPS) {
-                    com.gleaped.italianlearning.ui.practice.TrapsScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.TrapsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.TRAPS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.NUMBERS) {
-                    com.gleaped.italianlearning.ui.practice.NumbersScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.NumbersScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.NUMBERS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.PRONOUNS) {
-                    com.gleaped.italianlearning.ui.practice.PronounsScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.PronounsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.PRONOUNS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.PREPOSITIONS) {
-                    com.gleaped.italianlearning.ui.practice.PrepositionsScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.PrepositionsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.PREPOSITIONS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })

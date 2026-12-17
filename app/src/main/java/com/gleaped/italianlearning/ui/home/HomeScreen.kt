@@ -150,7 +150,10 @@ fun HomeScreen(
             } else {
                 o.progress.nextLesson()?.let { (u, l) -> GuidedSession.NextLesson(u.id, l.id, l.title, l.minutes) }
             }
-            GuidedSession.plan(o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday)
+            GuidedSession.plan(
+                o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday,
+                drill = com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(LocalDate.now().toEpochDay()),
+            )
         }
         SessionCard(
             active = active,

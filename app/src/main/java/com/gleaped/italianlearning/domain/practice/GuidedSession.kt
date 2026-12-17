@@ -2,16 +2,35 @@ package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.srs.ReviewLoad
 
-enum class StepKind { REVIEW, LESSON, WEAK, SPEAK }
+enum class StepKind { REVIEW, LESSON, WEAK, DRILL, SPEAK }
 
-/** One step of the guided session. Every step but review runs in the lesson player as [unitId]/[lessonId]. */
+/**
+ * One step of the guided session. Review opens the deck, a drill opens its own screen at [route],
+ * and every other step runs in the lesson player as [unitId]/[lessonId].
+ */
 data class SessionStep(
     val kind: StepKind,
     val label: String,
     val minutes: Int,
     val unitId: String = "",
     val lessonId: String = "",
+    val route: String = "",
 )
+
+/** The Palestra drills that take turns as the session's short drill, one a day. Routes match the app's navigation. */
+enum class DailyDrill(val label: String, val route: String) {
+    TRAPS("Trappole", "traps"),
+    PRONOUNS("Pronomi", "pronouns"),
+    NUMBERS("Numeri al volo", "numbers"),
+    PREPOSITIONS("Preposizioni", "prepositions"),
+    VERBS("Coniuga", "verbs"),
+    ;
+
+    companion object {
+        /** Today's drill: they rotate, so over a week every one comes round (interleaved practice). */
+        fun forDay(epochDay: Long): DailyDrill = entries[Math.floorMod(epochDay, entries.size.toLong()).toInt()]
+    }
+}
 
 /**
  * "La sessione di oggi": one button that runs the day's practice in a sensible order, so the
@@ -28,6 +47,8 @@ object GuidedSession {
         weakDue: Int,
         speakAvailable: Boolean,
         speakDoneToday: Boolean,
+        /** The day's short drill, or null to leave it out (for example when the learner has turned it off). */
+        drill: DailyDrill? = null,
     ): List<SessionStep> = buildList {
         if (reviewReady > 0) {
             val cards = minOf(reviewReady, ReviewLoad.DAILY_CAP)
@@ -39,6 +60,10 @@ object GuidedSession {
         if (weakDue > 0) {
             val items = minOf(weakDue, WeakSpots.SESSION_SIZE)
             add(SessionStep(StepKind.WEAK, Practice.TITLE, ((items + 1) / 2).coerceAtLeast(1), Practice.UNIT_ID, Practice.WEAK_LESSON_ID))
+        }
+        // A short drill on one skill, after the lesson has warmed things up; it never needs content unlocked.
+        if (drill != null && (lesson != null || reviewReady > 0 || weakDue > 0)) {
+            add(SessionStep(StepKind.DRILL, drill.label, 3, route = drill.route))
         }
         if (speakAvailable && !speakDoneToday) {
             add(SessionStep(StepKind.SPEAK, Practice.SPEAK_TITLE, 3, Practice.UNIT_ID, Practice.SPEAK_LESSON_ID))
@@ -57,7 +82,10 @@ data class ActiveSession(val steps: List<SessionStep>, val index: Int = 0) {
 
     /** True when the lesson player is showing the current step. */
     fun isCurrentLesson(unitId: String, lessonId: String): Boolean =
-        current?.let { it.kind != StepKind.REVIEW && it.unitId == unitId && it.lessonId == lessonId } == true
+        current?.let { it.kind != StepKind.REVIEW && it.kind != StepKind.DRILL && it.unitId == unitId && it.lessonId == lessonId } == true
+
+    /** True when the drill screen at [route] is the current step. */
+    fun isCurrentDrill(route: String?): Boolean = current?.let { it.kind == StepKind.DRILL && it.route == route } == true
 
     val onReview: Boolean get() = current?.kind == StepKind.REVIEW
 }
