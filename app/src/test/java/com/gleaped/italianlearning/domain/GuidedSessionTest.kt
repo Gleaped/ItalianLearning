@@ -51,4 +51,37 @@ class GuidedSessionTest {
         assertNull(s.current)
         assertTrue(s.advance().finished)
     }
+
+    @Test
+    fun theDayDrillComesAfterPracticeAndBeforeSpeaking() {
+        val drill = com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000)
+        val steps = GuidedSession.plan(reviewReady = 12, lesson = lesson, weakDue = 4, speakAvailable = true, speakDoneToday = false, drill = drill)
+        assertEquals(
+            listOf(StepKind.REVIEW, StepKind.LESSON, StepKind.WEAK, StepKind.DRILL, StepKind.SPEAK),
+            steps.map { it.kind },
+        )
+        val step = steps.first { it.kind == StepKind.DRILL }
+        assertEquals(drill.route, step.route)
+        val active = com.gleaped.italianlearning.domain.practice.ActiveSession(steps, index = 3)
+        org.junit.Assert.assertTrue(active.isCurrentDrill(drill.route))
+        org.junit.Assert.assertFalse(active.isCurrentLesson("", ""))
+    }
+
+    @Test
+    fun drillsRotateThroughTheWeekAndNeedSomethingElseToJoin() {
+        val days = (0L until 5L).map { com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000 + it) }.toSet()
+        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.entries.toSet(), days)
+        val alone = GuidedSession.plan(0, null, 0, speakAvailable = true, speakDoneToday = false, drill = com.gleaped.italianlearning.domain.practice.DailyDrill.TRAPS)
+        assertEquals(listOf(StepKind.SPEAK), alone.map { it.kind })
+    }
+
+    @Test
+    fun theDrillTargetsTheCommonestMistakeEveryOtherDay() {
+        val d = com.gleaped.italianlearning.domain.practice.DailyDrill
+        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
+        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.PREPOSITIONS, d.choose(20_000, prep))
+        assertEquals(d.forDay(20_001), d.choose(20_001, prep))
+        assertEquals(d.forDay(20_000), d.choose(20_000, null))
+        assertEquals(d.forDay(20_000), d.choose(20_000, com.gleaped.italianlearning.domain.feedback.ErrorKind.MISSING))
+    }
 }

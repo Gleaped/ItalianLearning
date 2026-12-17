@@ -49,7 +49,12 @@ private enum class ProPhase { SETUP, ASKING, SUMMARY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PronounsScreen(onBack: () -> Unit) {
+fun PronounsScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     var phase by remember { mutableStateOf(ProPhase.SETUP) }
     var level by remember { mutableStateOf(PronounLevel.ONE) }
@@ -76,6 +81,14 @@ fun PronounsScreen(onBack: () -> Unit) {
 
     LaunchedEffect(phase) {
         if (phase == ProPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(true) {
+        if (onFinished != null && !autoStarted && true && phase == ProPhase.SETUP) {
+            autoStarted = true
+            start()
+        }
     }
 
     Scaffold(
@@ -189,7 +202,11 @@ fun PronounsScreen(onBack: () -> Unit) {
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = ProPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }

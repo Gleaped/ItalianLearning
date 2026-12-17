@@ -53,7 +53,12 @@ private enum class Phase { SETUP, LOADING, ASKING, SUMMARY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VerbDrillScreen(onBack: () -> Unit) {
+fun VerbDrillScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
     var phase by remember { mutableStateOf(Phase.SETUP) }
@@ -94,6 +99,14 @@ fun VerbDrillScreen(onBack: () -> Unit) {
 
     LaunchedEffect(phase) {
         if (phase == Phase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(true) {
+        if (onFinished != null && !autoStarted && true && phase == Phase.SETUP) {
+            autoStarted = true
+            startRound()
+        }
     }
 
     Scaffold(
@@ -220,7 +233,11 @@ fun VerbDrillScreen(onBack: () -> Unit) {
                     }
                     Button(onClick = { startRound() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = Phase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the tenses") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }

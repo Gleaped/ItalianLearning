@@ -53,7 +53,12 @@ private enum class PrepPhase { SETUP, ASKING, SUMMARY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PrepositionsScreen(onBack: () -> Unit) {
+fun PrepositionsScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var gaps by remember { mutableStateOf<List<PrepGap>>(emptyList()) }
@@ -89,6 +94,14 @@ fun PrepositionsScreen(onBack: () -> Unit) {
         right = 0
         answered = 0
         phase = PrepPhase.ASKING
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(gaps.isNotEmpty()) {
+        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && phase == PrepPhase.SETUP) {
+            autoStarted = true
+            start()
+        }
     }
 
     Scaffold(
@@ -228,7 +241,11 @@ fun PrepositionsScreen(onBack: () -> Unit) {
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = PrepPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the kind") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }

@@ -54,7 +54,12 @@ private enum class NumPhase { SETUP, ASKING, SUMMARY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NumbersScreen(onBack: () -> Unit) {
+fun NumbersScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val tts = container.tts
     var phase by remember { mutableStateOf(NumPhase.SETUP) }
@@ -85,6 +90,14 @@ fun NumbersScreen(onBack: () -> Unit) {
 
     LaunchedEffect(phase) {
         if (phase == NumPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(true) {
+        if (onFinished != null && !autoStarted && true && phase == NumPhase.SETUP) {
+            autoStarted = true
+            start()
+        }
     }
 
     Scaffold(
@@ -210,7 +223,11 @@ fun NumbersScreen(onBack: () -> Unit) {
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = NumPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }
