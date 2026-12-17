@@ -45,6 +45,8 @@ fun PracticeHubScreen(
     onVerbs: () -> Unit,
     onPronouns: () -> Unit,
     onPrepositions: () -> Unit,
+    onConnectors: () -> Unit = {},
+    onCollocations: () -> Unit = {},
     onTraps: () -> Unit,
     onDiary: () -> Unit,
 ) {
@@ -64,12 +66,19 @@ fun PracticeHubScreen(
                 Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs),
                 Drill("Pronomi", "Rewrite with pronouns: from lo to gliel'ha data and dammelo", "3 min", onPronouns),
                 Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions),
+                Drill("Connettivi", "Sebbene, purché, anzi, eppure: the words that hold an argument together", "3 min", onConnectors),
             ),
         ),
         DrillGroup(
             "Da inglese a italiano", "Where English leads you astray",
             listOf(
                 Drill("Trappole", "False friends and English-shaped sentences, met on purpose", "3 min", onTraps),
+            ),
+        ),
+        DrillGroup(
+            "Lessico", "Words as Italians put them together",
+            listOf(
+                Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, prendere una decisione, avere fretta", "3 min", onCollocations),
             ),
         ),
         DrillGroup(

@@ -105,6 +105,8 @@ object Routes {
     const val NUMBERS = "numbers"
     const val PRONOUNS = "pronouns"
     const val PREPOSITIONS = "prepositions"
+    const val CONNECTORS = "connectors"
+    const val COLLOCATIONS = "collocations"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -340,6 +342,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onVerbs = { go(Routes.VERBS) },
                         onPronouns = { go(Routes.PRONOUNS) },
                         onPrepositions = { go(Routes.PREPOSITIONS) },
+                        onConnectors = { go(Routes.CONNECTORS) },
+                        onCollocations = { go(Routes.COLLOCATIONS) },
                         onTraps = { go(Routes.TRAPS) },
                         onDiary = { go(Routes.DIARY) },
                     )
@@ -367,6 +371,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.PREPOSITIONS) {
                     com.gleaped.italianlearning.ui.practice.PrepositionsScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.CONNECTORS) {
+                    com.gleaped.italianlearning.ui.practice.ConnectorsScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.COLLOCATIONS) {
+                    com.gleaped.italianlearning.ui.practice.CollocationsScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })

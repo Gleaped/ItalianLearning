@@ -1,0 +1,724 @@
+{
+ "gaps": [
+  {
+   "id": "c0",
+   "s": "___ piovesse, siamo usciti lo stesso.",
+   "answer": "Sebbene",
+   "wrong": [
+    "Perché",
+    "Siccome",
+    "Quindi"
+   ],
+   "why": "Sebbene (although) takes the congiuntivo: sebbene piovesse.",
+   "level": "B2"
+  },
+  {
+   "id": "c1",
+   "s": "Non sono uscito ___ pioveva.",
+   "answer": "perché",
+   "wrong": [
+    "sebbene",
+    "eppure",
+    "affinché"
+   ],
+   "why": "Perché + indicative gives the reason.",
+   "level": "A2"
+  },
+  {
+   "id": "c2",
+   "s": "___ era tardi, abbiamo preso un taxi.",
+   "answer": "Siccome",
+   "wrong": [
+    "Benché",
+    "Affinché",
+    "Invece"
+   ],
+   "why": "Siccome (since, as) gives a known reason and comes first in the sentence.",
+   "level": "B1"
+  },
+  {
+   "id": "c3",
+   "s": "Ho studiato molto, ___ ho superato l'esame.",
+   "answer": "quindi",
+   "wrong": [
+    "però",
+    "anzi",
+    "sebbene"
+   ],
+   "why": "Quindi (so, therefore) introduces a consequence.",
+   "level": "A2"
+  },
+  {
+   "id": "c4",
+   "s": "Volevo venire, ___ ero troppo stanco.",
+   "answer": "però",
+   "wrong": [
+    "quindi",
+    "infatti",
+    "purché"
+   ],
+   "why": "Però (but, however) introduces a contrast.",
+   "level": "A2"
+  },
+  {
+   "id": "c5",
+   "s": "Era stanchissimo, ___ ha continuato a lavorare.",
+   "answer": "eppure",
+   "wrong": [
+    "infatti",
+    "perciò",
+    "dunque"
+   ],
+   "why": "Eppure (and yet) stresses a surprising contrast.",
+   "level": "B1"
+  },
+  {
+   "id": "c6",
+   "s": "Ti presto la macchina ___ tu me la riporti stasera.",
+   "answer": "purché",
+   "wrong": [
+    "perché",
+    "sebbene",
+    "finché"
+   ],
+   "why": "Purché (as long as) sets a condition and takes the congiuntivo.",
+   "level": "B2"
+  },
+  {
+   "id": "c7",
+   "s": "Te lo spiego di nuovo ___ tu capisca.",
+   "answer": "affinché",
+   "wrong": [
+    "anche se",
+    "siccome",
+    "quindi"
+   ],
+   "why": "Affinché (so that) states a purpose and takes the congiuntivo.",
+   "level": "B2"
+  },
+  {
+   "id": "c8",
+   "s": "Non è antipatico, ___ è molto gentile.",
+   "answer": "anzi",
+   "wrong": [
+    "però",
+    "quindi",
+    "comunque"
+   ],
+   "why": "Anzi (on the contrary, actually) corrects and goes further.",
+   "level": "B1"
+  },
+  {
+   "id": "c9",
+   "s": "Non ha studiato; ___, non ha nemmeno aperto il libro.",
+   "answer": "anzi",
+   "wrong": [
+    "quindi",
+    "perciò",
+    "eppure"
+   ],
+   "why": "Anzi strengthens what was just said: not only that, but more.",
+   "level": "B2"
+  },
+  {
+   "id": "c10",
+   "s": "Il ristorante è caro; ___, si mangia benissimo.",
+   "answer": "in compenso",
+   "wrong": [
+    "di conseguenza",
+    "inoltre",
+    "cioè"
+   ],
+   "why": "In compenso (on the other hand) balances a drawback with an advantage.",
+   "level": "B2"
+  },
+  {
+   "id": "c11",
+   "s": "Sono arrivato tardi. ___, il treno era in ritardo.",
+   "answer": "Infatti",
+   "wrong": [
+    "Invece",
+    "Tuttavia",
+    "Anzi"
+   ],
+   "why": "Infatti (indeed, in fact) confirms or explains what was just said.",
+   "level": "B1"
+  },
+  {
+   "id": "c12",
+   "s": "Pensavo fosse facile; ___ era difficilissimo.",
+   "answer": "invece",
+   "wrong": [
+    "infatti",
+    "inoltre",
+    "dunque"
+   ],
+   "why": "Invece (instead, whereas) marks something that went against expectations.",
+   "level": "A2"
+  },
+  {
+   "id": "c13",
+   "s": "Il progetto è interessante. ___, costa troppo.",
+   "answer": "Tuttavia",
+   "wrong": [
+    "Infatti",
+    "Inoltre",
+    "Perciò"
+   ],
+   "why": "Tuttavia (however) is a formal però, common in writing.",
+   "level": "B2"
+  },
+  {
+   "id": "c14",
+   "s": "La casa è grande e luminosa; ___, ha un bel giardino.",
+   "answer": "inoltre",
+   "wrong": [
+    "tuttavia",
+    "invece",
+    "cioè"
+   ],
+   "why": "Inoltre (moreover) adds another point.",
+   "level": "B1"
+  },
+  {
+   "id": "c15",
+   "s": "Arriverò lunedì, ___ tra tre giorni.",
+   "answer": "cioè",
+   "wrong": [
+    "anzi",
+    "eppure",
+    "tuttavia"
+   ],
+   "why": "Cioè (that is) explains or rephrases.",
+   "level": "A2"
+  },
+  {
+   "id": "c16",
+   "s": "___ tu non sei d'accordo, la decisione è presa.",
+   "answer": "Anche se",
+   "wrong": [
+    "Purché",
+    "Affinché",
+    "Quindi"
+   ],
+   "why": "Anche se (even if, although) takes the indicative.",
+   "level": "B1"
+  },
+  {
+   "id": "c17",
+   "s": "Non esco ___ non smette di piovere.",
+   "answer": "finché",
+   "wrong": [
+    "affinché",
+    "purché",
+    "benché"
+   ],
+   "why": "Finché (non) means until.",
+   "level": "B1"
+  },
+  {
+   "id": "c18",
+   "s": "___ ero in Italia, ho imparato molto.",
+   "answer": "Mentre",
+   "wrong": [
+    "Finché",
+    "Appena",
+    "Purché"
+   ],
+   "why": "Mentre (while) for two things at the same time.",
+   "level": "A2"
+  },
+  {
+   "id": "c19",
+   "s": "Ti chiamo ___ arrivo.",
+   "answer": "appena",
+   "wrong": [
+    "mentre",
+    "finché",
+    "sebbene"
+   ],
+   "why": "Appena (as soon as).",
+   "level": "A2"
+  },
+  {
+   "id": "c20",
+   "s": "___ partire, chiudi il gas.",
+   "answer": "Prima di",
+   "wrong": [
+    "Dopo di",
+    "Invece",
+    "Mentre"
+   ],
+   "why": "Prima di + infinitive (before doing).",
+   "level": "A2"
+  },
+  {
+   "id": "c21",
+   "s": "___ aver mangiato, siamo usciti.",
+   "answer": "Dopo",
+   "wrong": [
+    "Prima di",
+    "Senza",
+    "Mentre"
+   ],
+   "why": "Dopo + past infinitive (after having done).",
+   "level": "B1"
+  },
+  {
+   "id": "c22",
+   "s": "Ha parlato per un'ora ___ dire niente di nuovo.",
+   "answer": "senza",
+   "wrong": [
+    "prima di",
+    "per",
+    "invece"
+   ],
+   "why": "Senza + infinitive (without doing).",
+   "level": "B1"
+  },
+  {
+   "id": "c24",
+   "s": "La partita è stata rinviata ___ della pioggia.",
+   "answer": "a causa",
+   "wrong": [
+    "grazie",
+    "nonostante",
+    "invece"
+   ],
+   "why": "A causa di (because of) for a negative cause.",
+   "level": "B1"
+  },
+  {
+   "id": "c25",
+   "s": "Ho trovato lavoro ___ a un amico.",
+   "answer": "grazie",
+   "wrong": [
+    "a causa",
+    "nonostante",
+    "invece"
+   ],
+   "why": "Grazie a (thanks to) for a positive cause.",
+   "level": "B1"
+  },
+  {
+   "id": "c26",
+   "s": "___ il traffico, siamo arrivati in tempo.",
+   "answer": "Nonostante",
+   "wrong": [
+    "A causa del",
+    "Grazie al",
+    "Siccome"
+   ],
+   "why": "Nonostante (despite) + noun, or + congiuntivo.",
+   "level": "B2"
+  },
+  {
+   "id": "c27",
+   "s": "___ fosse malato, è venuto al lavoro.",
+   "answer": "Nonostante",
+   "wrong": [
+    "Siccome",
+    "Poiché",
+    "Dato che"
+   ],
+   "why": "Nonostante + congiuntivo (although).",
+   "level": "B2"
+  },
+  {
+   "id": "c28",
+   "s": "___ hai finito, puoi andare.",
+   "answer": "Dato che",
+   "wrong": [
+    "Benché",
+    "Affinché",
+    "Purché"
+   ],
+   "why": "Dato che (given that) + indicative gives a reason.",
+   "level": "B1"
+  },
+  {
+   "id": "c29",
+   "s": "Restiamo a casa, ___ fa freddo.",
+   "answer": "visto che",
+   "wrong": [
+    "benché",
+    "affinché",
+    "a meno che"
+   ],
+   "why": "Visto che (seeing that) + indicative.",
+   "level": "B1"
+  },
+  {
+   "id": "c30",
+   "s": "Vengo alla festa, ___ non debba lavorare.",
+   "answer": "a meno che",
+   "wrong": [
+    "visto che",
+    "perché",
+    "quindi"
+   ],
+   "why": "A meno che (non) (unless) takes the congiuntivo.",
+   "level": "B2"
+  },
+  {
+   "id": "c31",
+   "s": "___ vincessi alla lotteria, comprerei una casa al mare.",
+   "answer": "Se",
+   "wrong": [
+    "Quando",
+    "Siccome",
+    "Mentre"
+   ],
+   "why": "Se + congiuntivo imperfetto + condizionale: the unreal condition.",
+   "level": "B1"
+  },
+  {
+   "id": "c32",
+   "s": "Comprerò la macchina, ___ ne trovi una a buon prezzo.",
+   "answer": "a patto che",
+   "wrong": [
+    "dato che",
+    "perché",
+    "siccome"
+   ],
+   "why": "A patto che (on condition that) + congiuntivo.",
+   "level": "C1"
+  },
+  {
+   "id": "c33",
+   "s": "___ arrivare in tempo, siamo partiti all'alba.",
+   "answer": "Per",
+   "wrong": [
+    "Perché",
+    "Siccome",
+    "Mentre"
+   ],
+   "why": "Per + infinitive gives a purpose when the subject is the same.",
+   "level": "A2"
+  },
+  {
+   "id": "c34",
+   "s": "Parla piano ___ non svegliare il bambino.",
+   "answer": "per",
+   "wrong": [
+    "perché",
+    "affinché",
+    "cioè"
+   ],
+   "why": "Per + infinitive (in order to), same subject.",
+   "level": "A2"
+  },
+  {
+   "id": "c35",
+   "s": "Lavora tanto; ___ guadagna poco.",
+   "answer": "eppure",
+   "wrong": [
+    "quindi",
+    "perciò",
+    "infatti"
+   ],
+   "why": "Eppure: a surprising contrast.",
+   "level": "B1"
+  },
+  {
+   "id": "c36",
+   "s": "Ha piovuto tutta la notte, ___ le strade sono allagate.",
+   "answer": "perciò",
+   "wrong": [
+    "eppure",
+    "tuttavia",
+    "benché"
+   ],
+   "why": "Perciò (that's why) introduces a consequence.",
+   "level": "B1"
+  },
+  {
+   "id": "c37",
+   "s": "Non ho fame, ___ ho già mangiato.",
+   "answer": "dato che",
+   "wrong": [
+    "benché",
+    "affinché",
+    "a meno che"
+   ],
+   "why": "Dato che: the reason.",
+   "level": "B1"
+  },
+  {
+   "id": "c38",
+   "s": "___ ti dicevo, domani c'è sciopero.",
+   "answer": "Come",
+   "wrong": [
+    "Siccome",
+    "Mentre",
+    "Anzi"
+   ],
+   "why": "Come ti dicevo (as I was saying).",
+   "level": "B1"
+  },
+  {
+   "id": "c39",
+   "s": "Ci sono molte ragioni. ___, il prezzo è troppo alto.",
+   "answer": "Innanzitutto",
+   "wrong": [
+    "Infine",
+    "Invece",
+    "Eppure"
+   ],
+   "why": "Innanzitutto (first of all) opens a list of points.",
+   "level": "B2"
+  },
+  {
+   "id": "c40",
+   "s": "___, vorrei ringraziare tutti per la pazienza.",
+   "answer": "Infine",
+   "wrong": [
+    "Innanzitutto",
+    "Eppure",
+    "Anzi"
+   ],
+   "why": "Infine (finally) closes a list.",
+   "level": "B2"
+  },
+  {
+   "id": "c41",
+   "s": "Ha molti hobby: ___, la pesca e la fotografia.",
+   "answer": "per esempio",
+   "wrong": [
+    "anzi",
+    "tuttavia",
+    "perciò"
+   ],
+   "why": "Per esempio introduces examples.",
+   "level": "A2"
+  },
+  {
+   "id": "c42",
+   "s": "___, non sono d'accordo con te.",
+   "answer": "Secondo me",
+   "wrong": [
+    "Invece",
+    "Perciò",
+    "Finché"
+   ],
+   "why": "Secondo me (in my opinion) introduces an opinion.",
+   "level": "A2"
+  },
+  {
+   "id": "c43",
+   "s": "___ mi riguarda, preferisco il mare.",
+   "answer": "Per quanto",
+   "wrong": [
+    "Per quello",
+    "Siccome",
+    "Mentre"
+   ],
+   "why": "Per quanto mi riguarda (as far as I'm concerned).",
+   "level": "B2"
+  },
+  {
+   "id": "c44",
+   "s": "Il film era lungo; ___, mi è piaciuto.",
+   "answer": "comunque",
+   "wrong": [
+    "quindi",
+    "cioè",
+    "infatti"
+   ],
+   "why": "Comunque (anyway, all the same).",
+   "level": "B1"
+  },
+  {
+   "id": "c45",
+   "s": "Siamo stanchi; ___, ci fermiamo qui.",
+   "answer": "dunque",
+   "wrong": [
+    "eppure",
+    "tuttavia",
+    "nonostante"
+   ],
+   "why": "Dunque (so, therefore), a little more formal than quindi.",
+   "level": "B1"
+  },
+  {
+   "id": "c46",
+   "s": "È bravo, ___ un po' lento.",
+   "answer": "anche se",
+   "wrong": [
+    "siccome",
+    "affinché",
+    "perciò"
+   ],
+   "why": "Anche se (even if, although) + indicative.",
+   "level": "A2"
+  },
+  {
+   "id": "c47",
+   "s": "___ fosse il motivo, non doveva arrabbiarsi così.",
+   "answer": "Qualunque",
+   "wrong": [
+    "Qualsiasi cosa",
+    "Siccome",
+    "Perché"
+   ],
+   "why": "Qualunque fosse il motivo (whatever the reason was) takes the congiuntivo.",
+   "level": "C1"
+  },
+  {
+   "id": "c48",
+   "s": "___ tu dica, non cambio idea.",
+   "answer": "Qualunque cosa",
+   "wrong": [
+    "Siccome",
+    "Poiché",
+    "Quando"
+   ],
+   "why": "Qualunque cosa + congiuntivo (whatever you say).",
+   "level": "C1"
+  },
+  {
+   "id": "c49",
+   "s": "___ parli, nessuno ti ascolta.",
+   "answer": "Per quanto",
+   "wrong": [
+    "Siccome",
+    "Dato che",
+    "Quindi"
+   ],
+   "why": "Per quanto + congiuntivo (however much).",
+   "level": "C1"
+  },
+  {
+   "id": "c50",
+   "s": "Non solo è bello, ___ è anche intelligente.",
+   "answer": "ma",
+   "wrong": [
+    "perciò",
+    "quindi",
+    "eppure"
+   ],
+   "why": "Non solo… ma anche (not only… but also).",
+   "level": "B1"
+  },
+  {
+   "id": "c51",
+   "s": "Puoi venire ___ oggi ___ domani.",
+   "answer": "o|o",
+   "wrong": [
+    "sia|sia",
+    "né|né",
+    "non solo|ma"
+   ],
+   "why": "O… o (either… or).",
+   "level": "B1"
+  },
+  {
+   "id": "c52",
+   "s": "Non mi piacciono ___ il tè ___ il caffè.",
+   "answer": "né|né",
+   "wrong": [
+    "o|o",
+    "sia|sia",
+    "non|che"
+   ],
+   "why": "Né… né (neither… nor), with non before the verb.",
+   "level": "B1"
+  },
+  {
+   "id": "c53",
+   "s": "Vengono ___ Marco ___ Giulia.",
+   "answer": "sia|che",
+   "wrong": [
+    "né|né",
+    "o|o",
+    "non solo|anche"
+   ],
+   "why": "Sia… che (or sia… sia): both… and.",
+   "level": "B1"
+  },
+  {
+   "id": "c54",
+   "s": "È così stanco ___ si è addormentato sul divano.",
+   "answer": "che",
+   "wrong": [
+    "come",
+    "quanto",
+    "di"
+   ],
+   "why": "Così… che (so… that) gives a result.",
+   "level": "B1"
+  },
+  {
+   "id": "c55",
+   "s": "Te lo dico ___ tu lo sappia.",
+   "answer": "perché",
+   "wrong": [
+    "purché",
+    "sebbene",
+    "finché"
+   ],
+   "why": "Perché + congiuntivo also means so that.",
+   "level": "B2"
+  },
+  {
+   "id": "c56",
+   "s": "Ho deciso di restare, ___ fa freddo fuori.",
+   "answer": "tanto",
+   "wrong": [
+    "anzi",
+    "cioè",
+    "infatti"
+   ],
+   "why": "Tanto (colloquial: anyway, since) gives a casual reason.",
+   "level": "B2"
+  },
+  {
+   "id": "c57",
+   "s": "Ha accettato l'offerta, ___ era l'unica possibilità.",
+   "answer": "poiché",
+   "wrong": [
+    "benché",
+    "purché",
+    "finché"
+   ],
+   "why": "Poiché (since, because), formal, + indicative.",
+   "level": "B2"
+  },
+  {
+   "id": "c58",
+   "s": "___ ci siamo, perché non passiamo da tua madre?",
+   "answer": "Già che",
+   "wrong": [
+    "Anche se",
+    "Benché",
+    "Purché"
+   ],
+   "why": "Già che ci siamo (while we're at it).",
+   "level": "B2"
+  },
+  {
+   "id": "c59",
+   "s": "Il museo è chiuso il lunedì; ___, è aperto tutti i giorni.",
+   "answer": "per il resto",
+   "wrong": [
+    "perciò",
+    "anzi",
+    "eppure"
+   ],
+   "why": "Per il resto (otherwise, for the rest).",
+   "level": "B2"
+  },
+  {
+   "id": "c60",
+   "s": "Ho mangiato troppo, ___ mi sento male.",
+   "answer": "tant'è che",
+   "wrong": [
+    "benché",
+    "affinché",
+    "a meno che"
+   ],
+   "why": "Tant'è che (so much so that) gives a result, colloquial.",
+   "level": "C1"
+  }
+ ]
+}
