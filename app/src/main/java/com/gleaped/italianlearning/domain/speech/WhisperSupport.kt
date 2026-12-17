@@ -63,3 +63,56 @@ class Endpointer(
         const val MIN_SPEECH_MS = 300
     }
 }
+
+/** Speed settings for whisper.cpp on a phone CPU. Pure Kotlin so they can be unit-tested. */
+object WhisperTuning {
+    /** Whisper's encoder sees audio in 20 ms frames, 1500 of them for its full 30 s window. */
+    private const val SAMPLES_PER_FRAME = 320
+    private const val FULL_CTX = 1500
+
+    /**
+     * Encoder window for [sampleCount] samples at 16 kHz: the audio's own length plus about 2.5 s of
+     * margin, rounded up to a multiple of 64, and never under about 10 s. Encoding a 4 s answer this way
+     * costs around a third of the full 30 s window; much smaller windows start to cost accuracy.
+     */
+    fun audioCtx(sampleCount: Int): Int {
+        val frames = (sampleCount + SAMPLES_PER_FRAME - 1) / SAMPLES_PER_FRAME
+        val padded = ((frames + 128 + 63) / 64) * 64
+        val ctx = max(MIN_CTX, padded)
+        return if (ctx >= FULL_CTX) 0 else ctx
+    }
+
+    private const val MIN_CTX = 512
+
+    /**
+     * Threads for whisper.cpp from each core's maximum frequency. ggml splits every step evenly between
+     * threads, so a slow little core holds the fast ones back: use the big cores only (at least two,
+     * at most four). The Realme 7 has 2 fast Cortex-A76 cores and 6 Cortex-A55 cores, so it gets 2.
+     */
+    fun threads(maxFreqsKhz: List<Long>, availableProcessors: Int): Int {
+        val known = maxFreqsKhz.filter { it > 0 }
+        if (known.isEmpty() || known.distinct().size == 1) return availableProcessors.coerceIn(2, 4)
+        val slowest = known.min()
+        return known.count { it > slowest }.coerceIn(2, 4)
+    }
+
+    /**
+     * Whether the CPU has the ARMv8.2 dot-product and half-precision vector instructions the native
+     * library is built for, from the "Features" line of /proc/cpuinfo. Without them it would crash.
+     */
+    fun cpuSupported(cpuinfo: String): Boolean {
+        val features = cpuinfo.lineSequence()
+            .filter { it.trimStart().startsWith("Features", ignoreCase = true) }
+            .map { line -> line.substringAfter(':').trim().split(Regex("\\s+")).toSet() }
+            .toList()
+        if (features.isEmpty()) return false
+        // Every core must have them, since the thread can run on any core.
+        return features.all { "asimddp" in it && "asimdhp" in it }
+    }
+
+    /**
+     * A short Italian prompt that tells Whisper what kind of text to expect: Italian spelling with
+     * accents and apostrophes, and numbers written as words, the way the app's answers are written.
+     */
+    const val PROMPT = "Ciao! Sì, è vero: c'è un caffè. Ho ventitré anni e tre fratelli. Dov'è la stazione?"
+}
