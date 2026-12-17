@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning
 
+import com.gleaped.italianlearning.widget.TodayWidget
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -87,5 +88,7 @@ class MainActivity : ComponentActivity() {
         // The Whisper model takes memory about the size of its file; it is reloaded in a moment when next used.
         val container = (application as ItalianoApp).container
         container.appScope.launch { runCatching { container.whisper.release() } }
+        // Keep the home-screen widget in step with what was just practised.
+        TodayWidget.refresh(this)
     }
 }

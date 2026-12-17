@@ -59,6 +59,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   verbs, in the tenses you choose; the ones missed come round again.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
+- **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
+  one tap to start today's practice or open review. It refreshes when you leave the app and every half hour.
 - **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
   the lemma, part of speech, meaning and which form matched; open an entry for every gloss, an example, notes
   and every form as collapsible tables (verbs grouped by mood). Recent lookups, a speaker button and a *Fonti*

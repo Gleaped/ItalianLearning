@@ -3,4 +3,8 @@
     <string name="app_name">Italiano</string>
     <string name="channel_reminders_name">Practice reminders</string>
     <string name="channel_reminders_description">Gentle nudges at the times you choose in Settings.</string>
+    <string name="widget_title">Italiano · Oggi</string>
+    <string name="widget_start">Inizia</string>
+    <string name="widget_review">Ripasso</string>
+    <string name="widget_description">Today at a glance: whether your review cards are waiting, with one tap to start.</string>
 </resources>
