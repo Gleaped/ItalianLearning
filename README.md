@@ -93,6 +93,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Trappole** — 119 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
   sayings (*ho fame*, *fare una foto*), prepositions, gender and auxiliaries. New ones are a choice between two
   sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Today → More practice).
+- **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and
+  phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → More practice).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
