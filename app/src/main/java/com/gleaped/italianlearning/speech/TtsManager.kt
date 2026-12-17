@@ -6,6 +6,8 @@ import android.speech.tts.Voice
 import android.util.Log
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.domain.speech.SpeakableText
+import com.gleaped.italianlearning.domain.speech.RecordedVoice
+import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import com.gleaped.italianlearning.domain.speech.VoiceChoice
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -93,7 +95,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         secondVoice = VoiceChoice.second(names, mainVoice?.name)?.let { n -> installed.firstOrNull { it.name == n } }
     }
 
-    /** Recorded-voice style ("" or "velluto"); see [styled]. */
+    /** The chosen recorded voices, as stored in Settings (see [RecordedVoices.parse]); see [fileFor]. */
     @Volatile
     var voiceStyle: String = ""
 
@@ -108,17 +110,24 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return if (files.isEmpty() || files.any { it == null }) null else files.filterNotNull()
     }
 
-    /** The recording of [text] in [voice], in the chosen style when the pack has it, else the standard voice. */
+    /** The recording of [text] in [voice], in the chosen voice when its pack has it, else the default voice. */
     private fun fileFor(voicePack: VoicePack, text: String, voice: String): java.io.File? {
-        if (voiceStyle == "velluto") {
-            val styled = when (voice) {
-                AudioKey.VOICE_MAIN -> "g"
-                AudioKey.VOICE_SECOND -> "h"
-                else -> null
-            }
-            if (styled != null) voicePack.fileFor(text, styled)?.let { return it }
-        }
+        val code = RecordedVoices.parse(voiceStyle).codeFor(voice)
+        if (code != voice) voicePack.fileFor(text, code)?.let { return it }
         return voicePack.fileFor(text, voice)
+    }
+
+    /**
+     * Plays the sample line in [voice], straight from its recordings, so Settings lets the learner
+     * hear the real voice. False when that voice is not downloaded.
+     */
+    fun playSample(voice: RecordedVoice): Boolean {
+        val voicePack = pack ?: return false
+        val files = listOfNotNull(voicePack.fileFor(RecordedVoices.SAMPLE, voice.code))
+        if (files.isEmpty()) return false
+        if (_status.value == TtsStatus.READY) tts.stop()
+        packPlayer.play(files, speed = (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
+        return true
     }
 
     fun setRate(rate: Float) {

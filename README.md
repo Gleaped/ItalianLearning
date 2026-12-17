@@ -89,6 +89,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
+- **Il tuo italiano cresce** — what your own texts show (Progress → Writing): words per sentence, word variety,
+  connectors per 100 words and nine structures (passato prossimo to periodo ipotetico, relativi, pronomi combinati),
+  your first texts against your latest, month by month, and the date each structure or connector first appeared.
+  Structures are found by their forms, so the counts are close rather than exact.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
   in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
 - **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
@@ -135,7 +139,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Ripasso a distanza*: asks questions first answered three or more weeks ago; Progress shows how many were still right.
   - *Words in*: Progress counts the words you read and hear, this week and in all.
   - *Allenare l'orecchio* (A2, `sp-s1`): sound-contrast listening where each item is voiced by several speakers (`talkers`, needs the voice pack rendered again).
-  - *Velluto* voice style (Settings, More audio options): a warm, low, slower pair of recorded voices (`g`, `h`); needs the voice pack rendered again.
+  - *Recorded voices* (Settings, Audio & speaking): voices rendered with Qwen3-TTS, designed from written descriptions or pinned to a reference clip (`tools/audio/voices.json`, `tools/audio/refs/`). The woman's voice (main lines: Chiara `a`, Velluto `g`, Vivace `i`) and the man's voice (second speaker: Marco `b`, Velluto `h`, Vivace `j`) are chosen separately; `voicepack.zip` holds `a`, `b` and the talkers `c` to `f`, every other voice is its own download. Run the **Voice pack** workflow with `preview` to hear new voices (with options to choose from), `full` to render every line.
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
   - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.

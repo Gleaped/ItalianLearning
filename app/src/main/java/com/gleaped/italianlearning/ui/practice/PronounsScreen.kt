@@ -39,6 +39,7 @@ import com.gleaped.italianlearning.domain.practice.PronounLevel
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.SayInstead
 
 private enum class ProPhase { SETUP, ASKING, SUMMARY }
 
@@ -151,6 +152,10 @@ fun PronounsScreen(
                         }
                     }
                     AnswerField(value = typed, onValueChange = { typed = it }, enabled = result == null, onDone = check, label = "With pronouns…")
+                    SayInstead(answered = result != null, accepted = item.answers, allowSlip = true) { heard ->
+                        typed = heard
+                        check()
+                    }
                     val r = result
                     if (r == null) {
                         Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }

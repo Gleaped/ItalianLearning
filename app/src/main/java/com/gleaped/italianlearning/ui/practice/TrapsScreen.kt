@@ -51,6 +51,7 @@ import com.gleaped.italianlearning.domain.practice.Traps
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.SayInstead
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -242,6 +243,10 @@ fun TrapsScreen(
                                 onDone = check,
                                 label = "In italiano…",
                             )
+                            SayInstead(answered = verdict != null || judging, accepted = listOf(q.trap.right), allowSlip = true) { heard ->
+                                typed = heard
+                                check()
+                            }
                             if (verdict == null && !judging) {
                                 Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
                             }
