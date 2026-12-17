@@ -41,6 +41,12 @@ import com.gleaped.italianlearning.domain.practice.PrepositionDrill
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import androidx.compose.runtime.rememberCoroutineScope
+import java.time.LocalDate
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -71,8 +77,12 @@ fun PrepositionsScreen(
     var missed by remember { mutableStateOf<List<PrepQuestion>>(emptyList()) }
     var right by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val today = remember { LocalDate.now().toEpochDay() }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+        memory.load()
         gaps = withContext(Dispatchers.IO) {
             runCatching {
                 PrepositionDrill.parse(context.assets.open("practice/prepositions.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
@@ -84,7 +94,7 @@ fun PrepositionsScreen(
     }
 
     fun start() {
-        items = PrepositionDrill.round(gaps, mode)
+        items = PrepositionDrill.round(gaps, mode, memory = DrillMemory.of(MemoryDrill.PREPOSITIONS, memory.all.value), today = today)
         firstRun = items.size
         index = 0
         typed = listOf("", "")
@@ -140,6 +150,7 @@ fun PrepositionsScreen(
                             }
                         }
                     }
+                    DrillMemoryNote(MemoryDrill.PREPOSITIONS, gaps.size)
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
                 }
 
@@ -159,6 +170,7 @@ fun PrepositionsScreen(
                             if (index < firstRun) {
                                 answered++
                                 if (m.all { it }) right++ else missed = missed + q
+                                q.id?.let { id -> scope.launch { memory.record(MemoryDrill.PREPOSITIONS, id, m.all { it }, today) } }
                             }
                         }
                     }
@@ -222,6 +234,7 @@ fun PrepositionsScreen(
                 PrepPhase.SUMMARY -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
                     Text("$right of $answered right first time.", style = MaterialTheme.typography.bodyLarge)
+                    DrillMemorySummary(missed.count { it.id != null })
                     if (missed.isNotEmpty()) {
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { q ->

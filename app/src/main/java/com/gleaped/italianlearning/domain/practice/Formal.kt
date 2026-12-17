@@ -18,7 +18,7 @@ enum class FormalMode(val label: String, val description: String) {
     MIX("Misto", "Both directions"),
 }
 
-data class FormalQuestion(val prompt: String, val toLei: Boolean, val accepted: List<String>, val why: String) {
+data class FormalQuestion(val prompt: String, val toLei: Boolean, val accepted: List<String>, val why: String, val id: String = "") {
     val model: String get() = accepted.first()
 }
 
@@ -34,10 +34,18 @@ object FormalDrill {
     fun parse(text: String): List<FormalPair> = runCatching { json.decodeFromString(FormalFile.serializer(), text).pairs }.getOrDefault(emptyList())
 
     fun question(pair: FormalPair, toLei: Boolean): FormalQuestion =
-        if (toLei) FormalQuestion(pair.tu, true, pair.lei, pair.why) else FormalQuestion(pair.lei.first(), false, listOf(pair.tu), pair.why)
+        if (toLei) FormalQuestion(pair.tu, true, pair.lei, pair.why, pair.id) else FormalQuestion(pair.lei.first(), false, listOf(pair.tu), pair.why, pair.id)
 
-    fun round(pairs: List<FormalPair>, mode: FormalMode, random: Random = Random.Default, size: Int = ROUND): List<FormalQuestion> =
-        pairs.shuffled(random).take(size).map { pair ->
+    /** A round: the pairs due again first ([DrillMemory.pick]), then new ones. */
+    fun round(
+        pairs: List<FormalPair>,
+        mode: FormalMode,
+        random: Random = Random.Default,
+        size: Int = ROUND,
+        memory: Map<String, ItemMemory> = emptyMap(),
+        today: Long = 0,
+    ): List<FormalQuestion> =
+        DrillMemory.pick(pairs.shuffled(random), { it.id }, memory, today, size, random).map { pair ->
             val toLei = when (mode) {
                 FormalMode.TO_LEI -> true
                 FormalMode.TO_TU -> false

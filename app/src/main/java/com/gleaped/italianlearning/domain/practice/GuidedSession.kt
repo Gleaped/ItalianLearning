@@ -25,6 +25,9 @@ enum class DailyDrill(val label: String, val route: String) {
     NUMBERS("Numeri al volo", "numbers"),
     PREPOSITIONS("Preposizioni", "prepositions"),
     VERBS("Coniuga", "verbs"),
+    FORMAL("Dare del Lei", "formal"),
+    CONNECTORS("Connettivi", "connectors"),
+    COLLOCATIONS("Collocazioni", "collocations"),
     ;
 
     companion object {
@@ -40,12 +43,19 @@ enum class DailyDrill(val label: String, val route: String) {
             else -> null
         }
 
+        /** Items due again before a drill's memory outranks the rotation. */
+        const val REVISIT_MIN = 3
+
         /**
          * Today's drill, adapted: on even days the one that targets the learner's commonest recent
-         * mistake (if a drill trains it), otherwise the rotation, so practice stays interleaved.
+         * mistake (if a drill trains it); otherwise the drill with the most items due again
+         * ([revisit], at least [REVISIT_MIN]), so spaced practice happens on time; otherwise the
+         * rotation, so practice stays interleaved.
          */
-        fun choose(epochDay: Long, topError: ErrorKind?): DailyDrill =
-            forError(topError)?.takeIf { epochDay % 2 == 0L } ?: forDay(epochDay)
+        fun choose(epochDay: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap()): DailyDrill =
+            forError(topError)?.takeIf { epochDay % 2 == 0L }
+                ?: revisit.filterValues { it >= REVISIT_MIN }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
+                ?: forDay(epochDay)
     }
 }
 

@@ -10,4 +10,5 @@
     <include domain="file" path="conversations.json" />
     <include domain="file" path="phrases.txt" />
     <include domain="file" path="traps.txt" />
+    <include domain="file" path="drills.txt" />
 </full-backup-content>

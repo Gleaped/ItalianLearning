@@ -41,6 +41,12 @@ import com.gleaped.italianlearning.domain.practice.ConnectorGap
 import com.gleaped.italianlearning.domain.practice.ConnectorQuestion
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import androidx.compose.runtime.rememberCoroutineScope
+import java.time.LocalDate
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -54,6 +60,7 @@ private class GapChoiceConfig(
     val asset: String,
     val levels: List<Triple<String, String, String>>,
     val defaultLevel: String,
+    val memory: MemoryDrill,
 )
 
 private val CONNECTORS = GapChoiceConfig(
@@ -68,6 +75,7 @@ private val CONNECTORS = GapChoiceConfig(
         Triple("C1", "Tutti", "qualunque cosa, per quanto, a patto che, tant'è che"),
     ),
     defaultLevel = "B2",
+    memory = MemoryDrill.CONNECTORS,
 )
 
 private val COLLOCATIONS = GapChoiceConfig(
@@ -82,20 +90,29 @@ private val COLLOCATIONS = GapChoiceConfig(
         Triple("C1", "Tutte", "tenere conto, dare retta, mettere in dubbio, avere luogo"),
     ),
     defaultLevel = "B1",
+    memory = MemoryDrill.COLLOCATIONS,
 )
 
 /** "Connettivi": pick the word that holds the sentence together. */
 @Composable
-fun ConnectorsScreen(onBack: () -> Unit) = GapChoiceScreen(CONNECTORS, onBack)
+fun ConnectorsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Next") =
+    GapChoiceScreen(CONNECTORS, onBack, onFinished, finishLabel)
 
 /** "Collocazioni": pick the verb that goes with the words (fare, dare, prendere, avere…). */
 @Composable
-fun CollocationsScreen(onBack: () -> Unit) = GapChoiceScreen(COLLOCATIONS, onBack)
+fun CollocationsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Next") =
+    GapChoiceScreen(COLLOCATIONS, onBack, onFinished, finishLabel)
 
 /** A gap to fill by choosing one of four. The ones missed come round again at the end of the round. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
+private fun GapChoiceScreen(
+    config: GapChoiceConfig,
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)?,
+    finishLabel: String,
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var gaps by remember { mutableStateOf<List<ConnectorGap>>(emptyList()) }
@@ -108,8 +125,12 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
     var missed by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
     var right by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val today = remember { LocalDate.now().toEpochDay() }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+        memory.load()
         gaps = withContext(Dispatchers.IO) {
             runCatching {
                 ConnectorDrill.parse(context.assets.open(config.asset).bufferedReader(Charsets.UTF_8).use { it.readText() })
@@ -121,7 +142,7 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
     }
 
     fun start() {
-        items = ConnectorDrill.round(gaps, level)
+        items = ConnectorDrill.round(gaps, level, memory = DrillMemory.of(config.memory, memory.all.value), today = today)
         firstRun = items.size
         index = 0
         picked = null
@@ -129,6 +150,14 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
         right = 0
         answered = 0
         phase = ConPhase.ASKING
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(gaps.isNotEmpty()) {
+        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && phase == ConPhase.SETUP) {
+            autoStarted = true
+            start()
+        }
     }
 
     Scaffold(
@@ -164,6 +193,7 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
                             }
                         }
                     }
+                    DrillMemoryNote(config.memory, gaps.size)
                     Button(onClick = { start() }, enabled = gaps.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
                 }
 
@@ -192,6 +222,7 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
                                     if (index < firstRun) {
                                         answered++
                                         if (isRight) right++ else missed = missed + q
+                                        scope.launch { memory.record(config.memory, q.gap.id, isRight, today) }
                                     }
                                 }
                             },
@@ -239,6 +270,7 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
                 ConPhase.SUMMARY -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
                     Text("$right of $answered right first time.", style = MaterialTheme.typography.bodyLarge)
+                    DrillMemorySummary(missed.size)
                     if (missed.isNotEmpty()) {
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { q ->
@@ -250,7 +282,11 @@ private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = ConPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }

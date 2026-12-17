@@ -39,6 +39,13 @@ import com.gleaped.italianlearning.domain.practice.FormalDrill
 import com.gleaped.italianlearning.domain.practice.FormalMode
 import com.gleaped.italianlearning.domain.practice.FormalPair
 import com.gleaped.italianlearning.domain.practice.FormalQuestion
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import com.gleaped.italianlearning.ui.lesson.SayInstead
+import androidx.compose.runtime.rememberCoroutineScope
+import java.time.LocalDate
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
@@ -53,7 +60,12 @@ private enum class LeiPhase { SETUP, ASKING, SUMMARY }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FormalScreen(onBack: () -> Unit) {
+fun FormalScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var pairs by remember { mutableStateOf<List<FormalPair>>(emptyList()) }
@@ -68,8 +80,12 @@ fun FormalScreen(onBack: () -> Unit) {
     var missed by remember { mutableStateOf<List<FormalQuestion>>(emptyList()) }
     var right by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val today = remember { LocalDate.now().toEpochDay() }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
+        memory.load()
         pairs = withContext(Dispatchers.IO) {
             runCatching {
                 FormalDrill.parse(context.assets.open("practice/lei.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
@@ -78,7 +94,7 @@ fun FormalScreen(onBack: () -> Unit) {
     }
 
     fun start() {
-        items = FormalDrill.round(pairs, mode)
+        items = FormalDrill.round(pairs, mode, memory = DrillMemory.of(MemoryDrill.FORMAL, memory.all.value), today = today)
         note = null
         firstRun = items.size
         index = 0
@@ -88,6 +104,14 @@ fun FormalScreen(onBack: () -> Unit) {
         right = 0
         answered = 0
         phase = LeiPhase.ASKING
+    }
+
+    var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(pairs.isNotEmpty()) {
+        if (onFinished != null && !autoStarted && pairs.isNotEmpty() && phase == LeiPhase.SETUP) {
+            autoStarted = true
+            start()
+        }
     }
 
     LaunchedEffect(phase) {
@@ -131,6 +155,7 @@ fun FormalScreen(onBack: () -> Unit) {
                             }
                         }
                     }
+                    DrillMemoryNote(MemoryDrill.FORMAL, pairs.size)
                     Button(onClick = { start() }, enabled = pairs.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
                 }
 
@@ -153,10 +178,15 @@ fun FormalScreen(onBack: () -> Unit) {
                             if (index < firstRun) {
                                 answered++
                                 if (ok) right++ else missed = missed + item
+                                if (item.id.isNotEmpty()) scope.launch { memory.record(MemoryDrill.FORMAL, item.id, ok, today) }
                             }
                         }
                     }
                     AnswerField(value = typed, onValueChange = { typed = it }, enabled = result == null, onDone = check, label = if (item.toLei) "Con il Lei…" else "Con il tu…")
+                    SayInstead(answered = result != null, accepted = item.accepted, allowSlip = true) { heard ->
+                        typed = heard
+                        check()
+                    }
                     val r = result
                     if (r == null) {
                         Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
@@ -199,13 +229,18 @@ fun FormalScreen(onBack: () -> Unit) {
                 LeiPhase.SUMMARY -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
                     Text("$right of $answered right first time.", style = MaterialTheme.typography.bodyLarge)
+                    DrillMemorySummary(missed.size)
                     if (missed.isNotEmpty()) {
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { Text("${it.prompt} → ${it.model}", style = MaterialTheme.typography.bodyMedium) }
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
                     OutlinedButton(onClick = { phase = LeiPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the direction") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
         }
