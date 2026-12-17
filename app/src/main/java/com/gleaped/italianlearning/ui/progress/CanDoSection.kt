@@ -1,0 +1,70 @@
+package com.gleaped.italianlearning.ui.progress
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.content.CourseContent
+import com.gleaped.italianlearning.domain.progress.CanDo
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+
+/** "Cosa so fare": what the learner can now do in Italian, newest first, and what comes next. */
+@Composable
+fun CanDoSection() {
+    val container = LocalAppContainer.current
+    val content by produceState<CourseContent?>(null, container) { value = container.content.load() }
+    val completed by container.learning.completedLessonIds.collectAsStateWithLifecycle(emptySet())
+    val c = content ?: return
+    val items = CanDo.items(c.course, c.units, completed)
+    val done = items.filter { it.done }.asReversed()
+    val next = items.firstOrNull { !it.done }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Cosa so fare", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+            Text(
+                when (done.size) {
+                    0 -> "Finish a unit and what it taught you to do shows up here."
+                    1 -> "One thing you can now do in Italian:"
+                    else -> "${done.size} things you can now do in Italian. The latest:"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            (if (showAll) done else done.take(4)).forEach { item ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("✓", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Column(Modifier.weight(1f)) {
+                        Text(item.text, style = MaterialTheme.typography.bodyLarge)
+                        Text(item.level, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    }
+                }
+            }
+            if (done.size > 4) {
+                TextButton(onClick = { showAll = !showAll }) { Text(if (showAll) "Show fewer" else "Show all ${done.size}") }
+            }
+            next?.let {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("→", style = MaterialTheme.typography.titleMedium, modifier = Modifier.width(16.dp))
+                    Text("Next: ${it.text.replaceFirstChar { ch -> ch.lowercase() }}", style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
