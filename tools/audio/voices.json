@@ -1,0 +1,80 @@
+{
+  "_comment": "The recorded voices. A voice is either designed from its description with Qwen3-TTS VoiceDesign (a short reference clip of referenceText), or pinned to a reference clip kept in refs/ (a designed voice Richard liked). Every line is then spoken by cloning that clip, so a voice stays the same person across thousands of lines. Change a description or seed, or a pinned clip, and only that voice is designed and rendered again. 'women' voices speak the main lines, 'men' the second speaker; the learner picks one of each in Settings. Codes are part of each audio file's key (domain/speech/AudioKey.kt and VoiceCasts.kt), so never reuse a code for a different voice.",
+  "referenceText": "Buongiorno! Oggi facciamo un giro in centro: prendiamo un caffè al bar, compriamo il pane fresco e poi, se c'è tempo, passiamo dal mercato a vedere la frutta.",
+  "sample": "Ciao! Sono la voce delle tue lezioni di italiano. Ascoltiamo e parliamo insieme, un passo alla volta.",
+  "women": [
+    "a",
+    "g",
+    "i"
+  ],
+  "men": [
+    "b",
+    "h",
+    "j"
+  ],
+  "talkers": [
+    "c",
+    "d",
+    "e",
+    "f"
+  ],
+  "defaultPack": "voicepack.zip",
+  "voices": {
+    "a": {
+      "name": "Chiara",
+      "seed": 31,
+      "describe": "A native Italian woman in her mid thirties reading in natural, standard Italian at a calm conversational pace. Medium-low, mature, natural pitch, never high or girlish. Neutral accent, smooth even rhythm, pauses only at punctuation. Sincere, understated and realistic, like a professional audiobook narrator in a quiet studio, never theatrical.",
+      "reference": "refs/a.wav",
+      "_note": "Chosen Dec 17: option 2 of the round-2 design (seed 31, second candidate)."
+    },
+    "b": {
+      "name": "Marco",
+      "seed": 32,
+      "describe": "A native Italian man in his late thirties speaking natural, standard Italian. Medium pitch, clear, friendly and natural, neither deep nor high. Calm conversational pace, neutral accent, smooth even rhythm, realistic and understated, like a professional audiobook narrator in a quiet studio.",
+      "reference": "refs/b.wav"
+    },
+    "c": {
+      "name": "Nonno Pino",
+      "seed": 13,
+      "describe": "An elderly Italian man around seventy from southern Italy, speaking Italian with a slight southern accent. Low, slightly gravelly and husky voice, slow, calm and kind, like a grandfather telling a story.",
+      "reference": "refs/c.wav"
+    },
+    "d": {
+      "name": "Laura",
+      "seed": 14,
+      "describe": "A native Italian woman around fifty from Milan, speaking Italian briskly and efficiently. Medium pitch, slightly nasal northern timbre, fast confident pace, businesslike but friendly.",
+      "reference": "refs/d.wav"
+    },
+    "e": {
+      "name": "Giada",
+      "seed": 15,
+      "describe": "An Italian teenage girl about sixteen, speaking casual, quick Italian. High, light, breathy voice, energetic and a little giggly, fast pace with rising intonation.",
+      "reference": "refs/e.wav"
+    },
+    "f": {
+      "name": "Gennaro",
+      "seed": 16,
+      "describe": "A native Italian man in his forties from Naples, speaking Italian with a mild Neapolitan accent. Rich, resonant tenor, very expressive and animated, melodic intonation, medium-fast pace.",
+      "reference": "refs/f.wav"
+    },
+    "g": {
+      "name": "Velluto (lei)",
+      "reference": "refs/g.wav"
+    },
+    "h": {
+      "name": "Velluto (lui)",
+      "reference": "refs/h.wav"
+    },
+    "i": {
+      "name": "Vivace (lei)",
+      "seed": 33,
+      "describe": "A young native Italian woman in her mid twenties speaking lively, friendly Italian. Medium pitch with a warm, full, natural timbre, never high-pitched, thin or shrill. Upbeat and expressive but realistic, like a radio presenter chatting with a friend. Clean, natural, close-microphone studio recording.",
+      "reference": "refs/i.wav",
+      "_note": "Chosen Dec 17: option 3 of the round-2 design (seed 33, third candidate). Still not great: see the issue to redesign it."
+    },
+    "j": {
+      "name": "Vivace (lui)",
+      "reference": "refs/j.wav"
+    }
+  }
+}
