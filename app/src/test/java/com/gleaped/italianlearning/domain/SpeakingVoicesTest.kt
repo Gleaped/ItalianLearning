@@ -52,13 +52,15 @@ class SpeakingVoicesTest {
     }
 
     @Test
-    fun conversationPartnersAreAboutHalfWomen() {
+    fun conversationPartnersAreEvenlyWomenAndMen() {
         val dir = listOf(File("src/main/assets/conversations"), File("app/src/main/assets/conversations")).first { it.isDirectory }
         val json = Json { ignoreUnknownKeys = true; isLenient = true }
         val voices = dir.listFiles { f -> f.extension == "json" }.orEmpty()
             .map { json.decodeFromString(Scenario.serializer(), it.readText()).partnerVoice }
         assertTrue(voices.all { it == "man" || it == "woman" })
-        val share = voices.count { it == "woman" }.toDouble() / voices.size
-        assertTrue("women's share $share", share in 0.35..0.65)
+        // Richard's rule: scenes stay evenly split between women and men partners (at most one apart).
+        val women = voices.count { it == "woman" }
+        val men = voices.size - women
+        assertTrue("$women women and $men men partners: add or switch a scene to keep them even", kotlin.math.abs(women - men) <= 1)
     }
 }
