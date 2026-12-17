@@ -68,6 +68,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
   voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Da inglese a
   italiano* (Trappole, Dare del Lei), *Lessico* (Collocazioni) and *Scrivere* (Diario). Today's list stays short.
+- **Ripassa tutto** — when Palestra items are due again, the hub offers one button that runs the drills with the most
+  due one after another (up to four), each round taking its due items first, and ends back on the Palestra. It
+  doesn't count as the day's session and isn't offered while that session is running.
 - **Palestra memory** — Preposizioni, Connettivi, Collocazioni and Dare del Lei remember every answer, like Trappole:
   a missed item comes back the next day, a right one after 1, 3, 7, 21 and 60 days. Rounds take what is due first,
   the hub shows "N to revisit today" on each drill, and today's session picks the drill with the most items due.

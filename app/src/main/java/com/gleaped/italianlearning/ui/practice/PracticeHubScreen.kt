@@ -1,5 +1,13 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.GuidedSession
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,6 +66,8 @@ fun PracticeHubScreen(
     onTraps: () -> Unit,
     onDiary: () -> Unit,
     onFormal: () -> Unit = {},
+    /** Starts a chain of the drills with items due again. */
+    onRevisitAll: (List<SessionStep>) -> Unit = {},
 ) {
     val revisit = rememberDrillRevisits()
     val groups = listOf(
@@ -124,13 +134,31 @@ fun PracticeHubScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             val dueTotal = revisit.values.sum()
+            val running by GuidedSessionHolder.state.collectAsStateWithLifecycle()
             if (dueTotal > 0) {
-                Text(
-                    if (dueTotal == 1) "1 item is due again today. It comes first in its drill."
-                    else "$dueTotal items are due again today, across ${revisit.size} drill${if (revisit.size == 1) "" else "s"}. They come first in each round.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                val steps = GuidedSession.revisit(revisit)
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            if (dueTotal == 1) "1 item is due again today" else "$dueTotal items are due again today",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            steps.joinToString(" · ") { it.label } + ". Coming back to them on time is what makes them stick.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        // Not while the day's session is running: starting this would replace it.
+                        if (running == null) {
+                            Button(onClick = { onRevisitAll(steps) }, modifier = Modifier.fillMaxWidth()) {
+                                Text("Ripassa tutto · about ${GuidedSession.minutes(steps)} min")
+                            }
+                        }
+                    }
+                }
             }
             groups.forEach { group ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

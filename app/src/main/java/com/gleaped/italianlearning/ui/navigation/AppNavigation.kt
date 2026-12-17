@@ -187,10 +187,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     fun advanceSession() {
         // A finished drill leaves the back stack, so Back from the next step returns to Today.
         if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
+        val daily = session?.daily != false
         val next = GuidedSessionHolder.advance()
         if (next != null) {
             openStep(next)
-        } else {
+        } else if (daily) {
             scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
             if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
             nav.navigateTopLevel(Routes.TODAY)
@@ -353,6 +354,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onTraps = { go(Routes.TRAPS) },
                         onDiary = { go(Routes.DIARY) },
                         onFormal = { go(Routes.FORMAL) },
+                        // A revisit chain ends back here, on the Palestra.
+                        onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
                     )
                 }
                 composable(Routes.FORMAL) {

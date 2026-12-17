@@ -101,4 +101,16 @@ class GuidedSessionTest {
         assertEquals(formal, d.choose(20_000, null, mapOf(formal to 3)))
         assertEquals(dd.size, dd.map { it.route }.toSet().size)
     }
+
+    @Test
+    fun aRevisitChainTakesTheDrillsWithMostDueFirst() {
+        val dd = com.gleaped.italianlearning.domain.practice.DailyDrill.entries
+        val due = mapOf(dd[0] to 2, dd[1] to 9, dd[2] to 0, dd[3] to 5, dd[4] to 1, dd[5] to 4)
+        val steps = GuidedSession.revisit(due)
+        assertEquals(listOf(dd[1], dd[3], dd[5], dd[0]).map { it.route }, steps.map { it.route })
+        assertEquals(listOf(3, 2, 2, 2), steps.map { it.minutes })
+        assertTrue(steps.all { it.kind == StepKind.DRILL })
+        assertTrue(GuidedSession.revisit(emptyMap()).isEmpty())
+        assertFalse(ActiveSession(steps, daily = false).daily)
+    }
 }

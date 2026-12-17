@@ -10,9 +10,10 @@ object GuidedSessionHolder {
     private val _state = MutableStateFlow<ActiveSession?>(null)
     val state: StateFlow<ActiveSession?> = _state
 
-    fun start(steps: List<SessionStep>): SessionStep? {
+    /** [daily] is false for a Palestra revisit chain, which doesn't mark the day's session done. */
+    fun start(steps: List<SessionStep>, daily: Boolean = true): SessionStep? {
         if (steps.isEmpty()) return null
-        _state.value = ActiveSession(steps)
+        _state.value = ActiveSession(steps, daily = daily)
         return steps.first()
     }
 
