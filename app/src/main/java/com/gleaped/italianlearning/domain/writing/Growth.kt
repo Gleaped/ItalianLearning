@@ -72,6 +72,12 @@ object Growth {
     const val COMPARE = 3
     private const val WINDOW = 50
 
+    /**
+     * A word boundary that knows accented letters. Plain \b doesn't on Android without the Unicode
+     * flag, and Android rejects that flag (see AudioKeyTest), so boundaries are spelled out.
+     */
+    private const val B = "(?:(?<!\\p{L})(?=\\p{L})|(?<=\\p{L})(?!\\p{L}))"
+
     /** Connectors, longest first so "a meno che" is found before "che" would be. */
     val CONNECTORS: List<String> = listOf(
         "a meno che", "a patto che", "nonostante che", "dal momento che", "visto che", "dato che", "prima che",
@@ -88,19 +94,19 @@ object Growth {
     private val AUX = "(?:ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete|mi sono|ti sei|si è|ci siamo|vi siete|si sono)"
     private val PARTICIPLE = "\\p{L}+(?:ato|ata|ati|ate|uto|uta|uti|ute|ito|ita|iti|ite)|fatto|fatta|fatti|fatte|detto|detta|scritto|scritta|letto|letta|visto|vista|preso|presa|messo|messa|stato|stata|stati|state|venuto|venuta|nato|nata|morto|vissuto|rimasto|rimasta|aperto|chiuso|deciso|scelto|speso|perso|corso|risposto|chiesto|bevuto|vinto|offerto|successo"
     private val PATTERNS: Map<Structure, Regex> = mapOf(
-        Structure.PASSATO_PROSSIMO to Regex("(?U)\\b$AUX (?:già |appena |mai |sempre |anche |non )?(?:$PARTICIPLE)\\b"),
-        Structure.IMPERFETTO to Regex("(?U)\\b(?:ero|eri|era|eravamo|eravate|erano|\\p{L}{2,}(?:avo|avi|ava|avamo|avate|avano|evo|evi|eva|evamo|evate|evano|ivo|ivi|iva|ivamo|ivate|ivano))\\b"),
-        Structure.FUTURO to Regex("(?U)\\b\\p{L}{2,}(?:erò|erai|erà|eremo|erete|eranno|irò|irai|irà|iremo|irete|iranno|arò|arai|arà|aremo|arete|aranno|rò|rà|ranno)\\b"),
-        Structure.CONDIZIONALE to Regex("(?U)\\b\\p{L}{2,}(?:rei|resti|rebbe|remmo|reste|rebbero)\\b"),
+        Structure.PASSATO_PROSSIMO to Regex("${B}$AUX (?:già |appena |mai |sempre |anche |non )?(?:$PARTICIPLE)${B}"),
+        Structure.IMPERFETTO to Regex("${B}(?:ero|eri|era|eravamo|eravate|erano|\\p{L}{2,}(?:avo|avi|ava|avamo|avate|avano|evo|evi|eva|evamo|evate|evano|ivo|ivi|iva|ivamo|ivate|ivano))${B}"),
+        Structure.FUTURO to Regex("${B}\\p{L}{2,}(?:erò|erai|erà|eremo|erete|eranno|irò|irai|irà|iremo|irete|iranno|arò|arai|arà|aremo|arete|aranno|rò|rà|ranno)${B}"),
+        Structure.CONDIZIONALE to Regex("${B}\\p{L}{2,}(?:rei|resti|rebbe|remmo|reste|rebbero)${B}"),
         Structure.CONGIUNTIVO to Regex(
-            "(?U)\\b(?:che|se|sebbene|benché|purché|affinché|prima che|a meno che|nonostante|qualunque|chiunque)\\b(?: \\p{L}+){0,3} " +
+            "${B}(?:che|se|sebbene|benché|purché|affinché|prima che|a meno che|nonostante|qualunque|chiunque)${B}(?: \\p{L}+){0,3} " +
                 "(?:sia|siano|sia stato|abbia|abbiano|faccia|facciano|vada|vadano|possa|possano|debba|venga|vengano|stia|dia|sappia|voglia|vogliano|piaccia|" +
-                "fossi|fosse|fossimo|foste|fossero|avessi|avesse|avessimo|aveste|avessero|\\p{L}{2,}(?:assi|asse|assimo|assero|essi|esse|essimo|essero|issi|isse|issimo|issero))\\b",
+                "fossi|fosse|fossimo|foste|fossero|avessi|avesse|avessimo|aveste|avessero|\\p{L}{2,}(?:assi|asse|assimo|assero|essi|esse|essimo|essero|issi|isse|issimo|issero))${B}",
         ),
-        Structure.IPOTETICO to Regex("(?U)\\bse (?:\\p{L}+ ){0,3}(?:fossi|fosse|fossimo|fossero|avessi|avesse|avessimo|avessero|\\p{L}{2,}(?:assi|asse|essi|esse|issi|isse|assimo|essimo|issimo|assero|essero|issero))\\b.*\\b\\p{L}{2,}(?:rei|resti|rebbe|remmo|reste|rebbero)\\b"),
-        Structure.RELATIVO to Regex("(?U)\\b(?:in cui|a cui|di cui|con cui|per cui|da cui|su cui|il quale|la quale|i quali|le quali|del quale|della quale|nel quale|nella quale)\\b"),
-        Structure.PRONOMI_COMBINATI to Regex("(?U)\\b(?:glielo|gliela|glieli|gliele|gliene|me lo|me la|me li|me le|me ne|te lo|te la|te li|te le|te ne|ce lo|ce la|ce li|ce le|ce ne|ve lo|ve la|ve ne|se lo|se la|se ne)\\b|\\p{L}{2,}(?:melo|mela|meli|mele|telo|tela|glielo|gliela|cene|mene)\\b"),
-        Structure.GERUNDIO to Regex("(?U)\\b\\p{L}{3,}(?:ando|endo)(?:lo|la|li|le|ne|si|mi|ti|ci|vi)?\\b"),
+        Structure.IPOTETICO to Regex("${B}se (?:\\p{L}+ ){0,3}(?:fossi|fosse|fossimo|fossero|avessi|avesse|avessimo|avessero|\\p{L}{2,}(?:assi|asse|essi|esse|issi|isse|assimo|essimo|issimo|assero|essero|issero))${B}.*${B}\\p{L}{2,}(?:rei|resti|rebbe|remmo|reste|rebbero)${B}"),
+        Structure.RELATIVO to Regex("${B}(?:in cui|a cui|di cui|con cui|per cui|da cui|su cui|il quale|la quale|i quali|le quali|del quale|della quale|nel quale|nella quale)${B}"),
+        Structure.PRONOMI_COMBINATI to Regex("${B}(?:glielo|gliela|glieli|gliele|gliene|me lo|me la|me li|me le|me ne|te lo|te la|te li|te le|te ne|ce lo|ce la|ce li|ce le|ce ne|ve lo|ve la|ve ne|se lo|se la|se ne)${B}|\\p{L}{2,}(?:melo|mela|meli|mele|telo|tela|glielo|gliela|cene|mene)${B}"),
+        Structure.GERUNDIO to Regex("${B}\\p{L}{3,}(?:ando|endo)(?:lo|la|li|le|ne|si|mi|ti|ci|vi)?${B}"),
     )
     /** Words that end like a gerundio but aren't. */
     private val NOT_GERUNDIO = setOf("quando", "mando", "comando", "secondo", "mondo", "tondo", "fondo", "profondo", "stupendo", "tremendo", "orrendo", "dividendo", "locando")
