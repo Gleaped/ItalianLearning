@@ -61,7 +61,7 @@ data class Backup(
     val writing: List<SavedWriting> = emptyList(),
     /**
      * The smaller stores kept as files: exam papers, oral answers, flags, role-play history,
-     * phrase repertoire, traps. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
+     * phrase repertoire, traps, Palestra memory. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
      */
     val files: Map<String, String> = emptyMap(),
 )
@@ -72,7 +72,7 @@ object BackupCodec {
     const val VERSION = 1
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
-    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt")
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt")
 
     /** The side files of [backup] that may be written back, with names outside [SIDE_FILES] dropped. */
     fun restorableFiles(backup: Backup): Map<String, String> = backup.files.filterKeys { it in SIDE_FILES }

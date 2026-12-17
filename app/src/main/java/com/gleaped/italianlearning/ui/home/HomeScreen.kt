@@ -57,6 +57,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gleaped.italianlearning.domain.practice.WeakSpots
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.practice.GuidedSession
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -142,6 +143,7 @@ fun HomeScreen(
         val sessionDoneToday = lastSessionDay == LocalDate.now().toEpochDay()
         val active = session
         val sessionErrors by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
+        val revisit = rememberDrillRevisits()
         val planned = run {
             val saved = o.checkpoint
             val savedUnit = saved?.let { o.content.units[it.unitId] }
@@ -156,6 +158,7 @@ fun HomeScreen(
                 drill = com.gleaped.italianlearning.domain.practice.DailyDrill.choose(
                     LocalDate.now().toEpochDay(),
                     ErrorLog.profile(sessionErrors, LocalDate.now().toEpochDay()).firstOrNull()?.kind,
+                    revisit,
                 ),
             )
         }
@@ -351,7 +354,7 @@ fun HomeScreen(
                 PlanRow(
                     done = false,
                     title = "Palestra",
-                    detail = "Nine short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, writing",
+                    detail = "Short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, tu and Lei, writing",
                     onClick = onGym,
                 )
                 topError?.let { e ->

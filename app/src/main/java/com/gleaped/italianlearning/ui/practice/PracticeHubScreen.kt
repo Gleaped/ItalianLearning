@@ -23,9 +23,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.practice.DailyDrill
 
 /** One drill in the Palestra. */
-data class Drill(val title: String, val detail: String, val minutes: String, val onOpen: () -> Unit)
+data class Drill(
+    val title: String,
+    val detail: String,
+    val minutes: String,
+    val onOpen: () -> Unit,
+    /** The drill as Today knows it, when it remembers its items; its due count is shown. */
+    val daily: DailyDrill? = null,
+)
 
 /** A group of drills for one skill. */
 data class DrillGroup(val title: String, val subtitle: String, val drills: List<Drill>)
@@ -49,7 +57,9 @@ fun PracticeHubScreen(
     onCollocations: () -> Unit = {},
     onTraps: () -> Unit,
     onDiary: () -> Unit,
+    onFormal: () -> Unit = {},
 ) {
+    val revisit = rememberDrillRevisits()
     val groups = listOf(
         DrillGroup(
             "Orecchio e voce", "Catching Italian at speed, and saying it",
@@ -65,20 +75,21 @@ fun PracticeHubScreen(
             listOf(
                 Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs),
                 Drill("Pronomi", "Rewrite with pronouns: from lo to gliel'ha data and dammelo", "3 min", onPronouns),
-                Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions),
-                Drill("Connettivi", "Sebbene, purché, anzi, eppure: the words that hold an argument together", "3 min", onConnectors),
+                Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions, DailyDrill.PREPOSITIONS),
+                Drill("Connettivi", "Sebbene, purché, anzi, eppure: the words that hold an argument together", "3 min", onConnectors, DailyDrill.CONNECTORS),
             ),
         ),
         DrillGroup(
-            "Da inglese a italiano", "Where English leads you astray",
+            "Da inglese a italiano", "Where English leads you astray, and the formal you English doesn't have",
             listOf(
-                Drill("Trappole", "False friends and English-shaped sentences, met on purpose", "3 min", onTraps),
+                Drill("Trappole", "False friends and English-shaped sentences, met on purpose", "3 min", onTraps, DailyDrill.TRAPS),
+                Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!, La ringrazio", "3 min", onFormal, DailyDrill.FORMAL),
             ),
         ),
         DrillGroup(
             "Lessico", "Words as Italians put them together",
             listOf(
-                Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, prendere una decisione, avere fretta", "3 min", onCollocations),
+                Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, prendere una decisione, avere fretta", "3 min", onCollocations, DailyDrill.COLLOCATIONS),
             ),
         ),
         DrillGroup(
@@ -112,6 +123,15 @@ fun PracticeHubScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            val dueTotal = revisit.values.sum()
+            if (dueTotal > 0) {
+                Text(
+                    if (dueTotal == 1) "1 item is due again today. It comes first in its drill."
+                    else "$dueTotal items are due again today, across ${revisit.size} drill${if (revisit.size == 1) "" else "s"}. They come first in each round.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             groups.forEach { group ->
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(group.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -122,6 +142,10 @@ fun PracticeHubScreen(
                                 Column(Modifier.weight(1f)) {
                                     Text(drill.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                     Text(drill.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    val due = drill.daily?.let { revisit[it] } ?: 0
+                                    if (due > 0) {
+                                        Text("$due to revisit today", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                    }
                                 }
                                 Text(drill.minutes, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary, modifier = Modifier.padding(start = 12.dp))
                             }

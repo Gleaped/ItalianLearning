@@ -66,8 +66,13 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
 - **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
-  voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni), *Da inglese a
-  italiano* (Trappole) and *Scrivere* (Diario). Today's list stays short.
+  voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Da inglese a
+  italiano* (Trappole, Dare del Lei), *Lessico* (Collocazioni) and *Scrivere* (Diario). Today's list stays short.
+- **Palestra memory** — Preposizioni, Connettivi, Collocazioni and Dare del Lei remember every answer, like Trappole:
+  a missed item comes back the next day, a right one after 1, 3, 7, 21 and 60 days. Rounds take what is due first,
+  the hub shows "N to revisit today" on each drill, and today's session picks the drill with the most items due.
+- **Dare del Lei** — 68 sentences to turn from *tu* into the formal *Lei* and back: verb endings, the formal
+  imperative (*si sieda*, *mi dica*), *ti* → *La* / *Le*, *tuo* → *Suo*, and formal-letter phrases (Palestra).
 - **Connettivi** — 60 gap sentences on the connectors that B2–C1 writing and the CELI mark: *sebbene*, *purché*,
   *affinché*, *anzi*, *eppure*, *a meno che*, *né… né*; pick the one that fits and see its meaning and mood (Palestra).
 - **Collocazioni** — 67 verb + noun pairs that Italians say one way: *fare una passeggiata*, *dare un'occhiata*,
