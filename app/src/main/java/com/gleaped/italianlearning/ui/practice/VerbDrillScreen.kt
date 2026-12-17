@@ -42,6 +42,7 @@ import com.gleaped.italianlearning.domain.practice.VerbQuestion
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.SayInstead
 import kotlinx.coroutines.launch
 
 private enum class Phase { SETUP, LOADING, ASKING, SUMMARY }
@@ -171,6 +172,11 @@ fun VerbDrillScreen(onBack: () -> Unit) {
                     val v = verdict
                     if (v == null) {
                         Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
+                        // Conjugating aloud ("io vado") is the form the oral exam needs.
+                        SayInstead(answered = false, accepted = q.accepted) { heard ->
+                            typed = heard
+                            check()
+                        }
                     } else {
                         Text(
                             when (v) {
