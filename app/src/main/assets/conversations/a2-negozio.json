@@ -5,6 +5,7 @@
  "setting": "You want to buy a jacket in a clothes shop.",
  "goal": "Ask for a jacket in your size and colour, try it on and decide.",
  "partner": "la commessa",
+ "partnerVoice": "woman",
  "minutes": 6,
  "slots": {
   "colour": [

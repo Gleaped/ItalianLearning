@@ -59,6 +59,8 @@ object ContentParser {
 
     fun parseUnit(text: String): CourseUnit {
         val dto = json.decodeFromString(UnitDto.serializer(), text)
+        // Speaking items alternate between the woman's and the man's voice through the unit (see [SpeakingVoices]).
+        var speaking = SpeakingVoices.start(dto.id)
         return CourseUnit(
             id = dto.id,
             level = dto.level,
@@ -71,7 +73,11 @@ object ContentParser {
                     id = l.id,
                     title = l.title,
                     minutes = l.minutes,
-                    exercises = l.exercises.map(::parseExercise),
+                    exercises = l.exercises.map { obj ->
+                        val type = (obj["type"] as? JsonPrimitive)?.content.orEmpty()
+                        val e = parseExercise(obj)
+                        if (type in SpeakingVoices.TYPES) SpeakingVoices.assign(e, man = speaking++ % 2 == 1) else e
+                    },
                     goal = l.goal.trim(),
                     takeaway = l.takeaway.trim(),
                     timed = l.timed,

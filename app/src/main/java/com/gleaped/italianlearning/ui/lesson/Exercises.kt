@@ -290,7 +290,15 @@ internal fun shuffledOrder(size: Int): List<Int> = (0 until size).shuffled()
 // ---------------------------------------------------------------- listening helpers
 
 @Composable
-private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnswer: Boolean, slowByDefault: Boolean = false, talkers: Int = 1) {
+private fun ListenControls(
+    audioText: String,
+    autoPlay: Boolean,
+    revealAfterAnswer: Boolean,
+    slowByDefault: Boolean = false,
+    talkers: Int = 1,
+    /** Starts with the man's (second speaker's) voice. */
+    second: Boolean = false,
+) {
     val tts = LocalAppContainer.current.tts
     val status by tts.status.collectAsState()
     var revealed by remember { mutableStateOf(false) }
@@ -300,15 +308,15 @@ private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnsw
         val many = talkers.coerceIn(1, 6)
         if (many > 1) {
             talker = (talker + 1) % many
-            if (!tts.speakTalker(audioText, talker, slow)) tts.speak(audioText, slow, dialogue = true)
+            if (!tts.speakTalker(audioText, talker, slow)) tts.speak(audioText, slow, second = second, dialogue = true)
         } else {
-            tts.speak(audioText, slow, dialogue = true)
+            tts.speak(audioText, slow, second = second, dialogue = true)
         }
     }
     LaunchedEffect(audioText, status) {
         if (autoPlay && status == TtsStatus.READY) {
             if (talkers > 1 && tts.speakTalker(audioText, talker, slowByDefault)) Unit
-            else tts.speak(audioText, slowByDefault, dialogue = true)
+            else tts.speak(audioText, slowByDefault, second = second, dialogue = true)
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -323,7 +331,7 @@ private fun ListenControls(audioText: String, autoPlay: Boolean, revealAfterAnsw
                 Spacer(Modifier.width(8.dp))
                 Text("Slowly")
             }
-            OutlinedButton(onClick = { tts.speak(audioText, dialogue = true, fast = true) }) { Text("Faster") }
+            OutlinedButton(onClick = { tts.speak(audioText, second = second, dialogue = true, fast = true) }) { Text("Faster") }
         }
         when (status) {
             TtsStatus.NO_ITALIAN_VOICE, TtsStatus.UNAVAILABLE -> {
@@ -717,7 +725,7 @@ internal fun SpeakOrType(
 private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Say it aloud:", style = MaterialTheme.typography.labelLarge)
-        ItalianText(e.text, style = MaterialTheme.typography.headlineSmall)
+        ItalianText(e.text, style = MaterialTheme.typography.headlineSmall, second = e.manVoice)
         e.translation?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Spacer(Modifier.height(8.dp))
         SpeakOrType(
@@ -730,6 +738,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
                     Feedback(
                         verdict,
                         expected = e.text,
+                        secondVoice = e.manVoice,
                         note = heardNote(best, (score * 100).roundToInt()),
                         spoken = SpokenWords.mark(best, e.text),
                     ),
@@ -737,14 +746,14 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
             },
             onSkip = { actions.continueWith(null) },
         )
-        if (answered && speechEnabled) CompareTake(e.text)
+        if (answered && speechEnabled) CompareTake(e.text, second = e.manVoice)
     }
 }
 
 @Composable
 private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge)
+        ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, second = e.manVoice)
         if (e.keywords.isNotEmpty()) {
             Text(
                 "Try to use: " + e.keywords.joinToString(", "),
@@ -760,7 +769,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
                 val heard = alternatives.firstOrNull().orEmpty()
                 val note = heardNote(heard) +
                     if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else ""
-                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, note = note, expectedLabel = "Model answer"))
+                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer"))
             },
             onSkip = { actions.continueWith(null) },
         )
@@ -773,7 +782,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
 private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Listen, then say it straight after, copying the rhythm:", style = MaterialTheme.typography.labelLarge)
-        ListenControls(e.text, autoPlay = autoPlay, revealAfterAnswer = true)
+        ListenControls(e.text, autoPlay = autoPlay, revealAfterAnswer = true, second = e.manVoice)
         LookupText(e.text, style = MaterialTheme.typography.titleLarge)
         e.translation?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         SpeakOrType(
@@ -783,12 +792,12 @@ private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEn
                 val (verdict, score) = Grader.gradeSpeakRepeat(alternatives, e.text)
                 val best = alternatives.maxByOrNull { Grader.wordOverlap(it, e.text) }.orEmpty()
                 actions.answer(
-                    Feedback(verdict, expected = e.text, note = heardNote(best, (score * 100).roundToInt()), spoken = SpokenWords.mark(best, e.text)),
+                    Feedback(verdict, expected = e.text, secondVoice = e.manVoice, note = heardNote(best, (score * 100).roundToInt()), spoken = SpokenWords.mark(best, e.text)),
                 )
             },
             onSkip = { actions.continueWith(null) },
         )
-        if (answered && speechEnabled) CompareTake(e.text)
+        if (answered && speechEnabled) CompareTake(e.text, second = e.manVoice)
     }
 }
 
@@ -802,7 +811,7 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(w, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
                 e.translations.getOrNull(i)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                SpeakerButton(w)
+                SpeakerButton(w, second = e.manVoice)
             }
         }
         Text("Say: “$target”", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
@@ -825,11 +834,11 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
                     Verdict.WRONG -> "We heard “$other” instead of “$target”. Listen to both once more."
                     else -> "We couldn't tell which word you said. " + heardNote(alternatives.firstOrNull().orEmpty())
                 }
-                actions.answer(Feedback(verdict, expected = target, note = note))
+                actions.answer(Feedback(verdict, expected = target, secondVoice = e.manVoice, note = note))
             },
             onSkip = { actions.continueWith(null) },
         )
-        if (answered && speechEnabled && target.isNotBlank()) CompareTake(target)
+        if (answered && speechEnabled && target.isNotBlank()) CompareTake(target, second = e.manVoice)
     }
 }
 

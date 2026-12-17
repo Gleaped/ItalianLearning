@@ -157,7 +157,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
 
     fun partnerSays(lines: List<String>, slow: Boolean) {
         lines.filter { it.isNotBlank() }.forEach { messages.add(Message(Who.PARTNER, it)) }
-        tts.speakSequence(lines, slow = slow, second = true)
+        tts.speakSequence(lines, slow = slow, second = scenario.partnerVoice != "woman")
     }
 
     fun finish() {
@@ -225,6 +225,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
                 Bubble(
                     m,
                     partnerName = scenario.partner,
+                    partnerIsMan = scenario.partnerVoice != "woman",
                     hidden = m.who == Who.PARTNER && !showText && index !in revealed,
                     onReveal = { revealed.add(index) },
                 )
@@ -257,7 +258,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
 private fun tipText(c: Correction): String = "Si dice: “${c.better}”  (not “${c.said}”)"
 
 @Composable
-private fun Bubble(m: Message, partnerName: String, hidden: Boolean, onReveal: () -> Unit) {
+private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
     val partner = m.who == Who.PARTNER
     val you = m.who == Who.YOU
     Row(
@@ -289,7 +290,7 @@ private fun Bubble(m: Message, partnerName: String, hidden: Boolean, onReveal: (
                     } else {
                         Text(m.text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     }
-                    if (partner) SpeakerButton(m.text, second = true)
+                    if (partner) SpeakerButton(m.text, second = partnerIsMan)
                 }
                 m.sub?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }

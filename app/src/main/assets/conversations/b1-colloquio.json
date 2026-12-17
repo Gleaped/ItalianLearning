@@ -5,6 +5,7 @@
  "setting": "You have a job interview at a small company in Milan.",
  "goal": "Present yourself, talk about your experience and strengths, and ask a question.",
  "partner": "la responsabile",
+ "partnerVoice": "woman",
  "minutes": 8,
  "start": "greet",
  "states": [
