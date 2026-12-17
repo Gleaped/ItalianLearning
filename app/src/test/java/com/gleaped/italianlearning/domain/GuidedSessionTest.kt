@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.practice.ActiveSession
 import com.gleaped.italianlearning.domain.practice.GuidedSession
 import com.gleaped.italianlearning.domain.practice.Practice
 import com.gleaped.italianlearning.domain.practice.StepKind
+import com.gleaped.italianlearning.domain.srs.ReviewLoad
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -33,7 +34,8 @@ class GuidedSessionTest {
     @Test
     fun bigBacklogStaysShort() {
         val steps = GuidedSession.plan(reviewReady = 500, lesson = null, weakDue = 0, speakAvailable = false, speakDoneToday = false)
-        assertTrue(steps.single().minutes <= 7)
+        // Review time follows the daily cap, never the size of the backlog.
+        assertEquals((ReviewLoad.DAILY_CAP + 5) / 6, steps.single().minutes)
     }
 
     @Test
