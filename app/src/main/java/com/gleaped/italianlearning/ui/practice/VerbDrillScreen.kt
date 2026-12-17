@@ -1,5 +1,11 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.time.LocalDate
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -73,12 +79,17 @@ fun VerbDrillScreen(
     var correct by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
     var noDictionary by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val remembered by memory.all.collectAsStateWithLifecycle()
+    val today = remember { LocalDate.now().toEpochDay() }
+    LaunchedEffect(Unit) { memory.load() }
 
     fun startRound() {
         phase = Phase.LOADING
         scope.launch {
             if (verbs.isEmpty()) verbs = container.dictionary.verbs(VerbDrill.MAX_RANK, VerbDrill.POOL)
-            val round = VerbDrill.round(verbs, set)
+            val round = VerbDrill.round(verbs, set, memory = DrillMemory.of(MemoryDrill.VERBS, memory.load()), today = today)
             if (round.isEmpty()) {
                 noDictionary = true
                 phase = Phase.SETUP
@@ -153,6 +164,18 @@ fun VerbDrillScreen(
                             }
                         }
                     }
+                    val tracked = DrillMemory.of(MemoryDrill.VERBS, remembered)
+                    Text(
+                        if (tracked.isEmpty()) {
+                            "Any form you miss is remembered and comes back the next day, then at longer and longer gaps."
+                        } else {
+                            val due = DrillMemory.dueCount(tracked, today)
+                            "${tracked.size} forms you once missed are being brought back" +
+                                (if (due > 0) "; $due due today, they come first." else ".")
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Button(onClick = { startRound() }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
                 }
 
@@ -173,6 +196,12 @@ fun VerbDrillScreen(
                             answered++
                             if (v == Verdict.CORRECT) correct++
                             if (v == Verdict.WRONG && !retried) missed = missed + q
+                            // Only forms once missed are remembered: a miss starts one, later answers move it on.
+                            val key = VerbDrill.key(q)
+                            val known = DrillMemory.key(MemoryDrill.VERBS, key) in remembered
+                            if (!retried || index < questions.size - missed.size) {
+                                if (v == Verdict.WRONG || known) scope.launch { memory.record(MemoryDrill.VERBS, key, v != Verdict.WRONG, today) }
+                            }
                         }
                     }
                     AnswerField(
@@ -227,6 +256,7 @@ fun VerbDrillScreen(
                 Phase.SUMMARY -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
                     Text("$correct of $answered right first time.", style = MaterialTheme.typography.bodyLarge)
+                    if (missed.isNotEmpty()) DrillMemorySummary(missed.size)
                     if (missed.isNotEmpty()) {
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { Text("${it.infinitive}: ${it.tense}, ${it.person} ${it.form}", style = MaterialTheme.typography.bodyMedium) }
