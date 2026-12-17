@@ -178,6 +178,11 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     /** What the last backup or restore did, for a line under the buttons. */
     val backupMessage: StateFlow<String?> = _backupMessage.asStateFlow()
 
+    private val _restartNeeded = MutableStateFlow(false)
+
+    /** A restore wrote files that open stores have cached: the app restarts to load them. */
+    val restartNeeded: StateFlow<Boolean> = _restartNeeded.asStateFlow()
+
     private val _pendingRestore = MutableStateFlow<Backup?>(null)
 
     /** A backup file that was read and waits for the learner's confirmation. */
@@ -220,8 +225,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _pendingRestore.value = null
         update {
             _backupMessage.value = try {
-                container.backup.restore(backup)
-                "Restored: ${BackupCodec.summary(backup)}."
+                val restart = container.backup.restore(backup)
+                _restartNeeded.value = restart
+                "Restored: ${BackupCodec.summary(backup)}." + if (restart) " Restarting to load it all…" else ""
             } catch (e: Exception) {
                 "The backup could not be restored. Your progress was left as it was."
             }
@@ -245,6 +251,14 @@ private fun formatTime(context: Context, hour: Int, minute: Int): String =
 
 private fun showTimePicker(context: Context, hour: Int, minute: Int, onPicked: (Int, Int) -> Unit) {
     TimePickerDialog(context, { _, h, m -> onPicked(h, m) }, hour, minute, DateFormat.is24HourFormat(context)).show()
+}
+
+/** Relaunches the app in a fresh process, so every store reads the restored files. */
+private fun restartApp(context: Context) {
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+    val component = launch.component ?: return
+    context.startActivity(Intent.makeRestartActivityTask(component))
+    Runtime.getRuntime().exit(0)
 }
 
 private fun safeStart(context: Context, intent: Intent) {
@@ -296,6 +310,14 @@ fun SettingsScreen() {
     }
 
     val backupMessage by vm.backupMessage.collectAsStateWithLifecycle()
+    val restartNeeded by vm.restartNeeded.collectAsStateWithLifecycle()
+    val restartContext = LocalContext.current
+    LaunchedEffect(restartNeeded) {
+        if (restartNeeded) {
+            kotlinx.coroutines.delay(1500)
+            restartApp(restartContext)
+        }
+    }
     val pendingRestore by vm.pendingRestore.collectAsStateWithLifecycle()
     val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) vm.exportBackup(context.contentResolver, uri)

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 and lower: back up progress (database) and settings (DataStore). -->
+<!-- Android 11 and lower: back up progress (database), settings (DataStore) and the small stores kept as files. -->
 <full-backup-content>
     <include domain="database" path="." />
     <include domain="file" path="datastore/" />
+    <include domain="file" path="writing.json" />
+    <include domain="file" path="papers.json" />
+    <include domain="file" path="oral.json" />
+    <include domain="file" path="flags.json" />
+    <include domain="file" path="conversations.json" />
+    <include domain="file" path="phrases.txt" />
+    <include domain="file" path="traps.txt" />
 </full-backup-content>
