@@ -1,3 +1,6 @@
+import java.io.File
+import java.net.URI
+import java.security.MessageDigest
 import javax.inject.Inject
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -21,8 +24,8 @@ abstract class FetchSherpaOnnx : DefaultTask() {
     @TaskAction
     fun fetch() {
         val tarball = archive.get().asFile
-        fun digest(f: java.io.File): String {
-            val md = java.security.MessageDigest.getInstance("SHA-256")
+        fun digest(f: File): String {
+            val md = MessageDigest.getInstance("SHA-256")
             f.inputStream().use { input ->
                 val buffer = ByteArray(1 shl 16)
                 while (true) {
@@ -35,7 +38,7 @@ abstract class FetchSherpaOnnx : DefaultTask() {
         }
         if (!tarball.isFile || digest(tarball) != sha256.get()) {
             tarball.parentFile.mkdirs()
-            java.net.URI(url.get()).toURL().openStream().use { input -> tarball.outputStream().use { input.copyTo(it) } }
+            URI(url.get()).toURL().openStream().use { input -> tarball.outputStream().use { input.copyTo(it) } }
             val got = digest(tarball)
             check(got == sha256.get()) { "sherpa-onnx download has SHA-256 $got, expected ${sha256.get()}" }
         }
@@ -142,7 +145,8 @@ android {
 
     sourceSets {
         getByName("main") {
-            jniLibs.srcDir(fetchSherpaOnnx.flatMap { it.outputDir })
+            // Filled by fetchSherpaOnnx, which preBuild depends on.
+            jniLibs.directories.add(layout.buildDirectory.dir("sherpa-onnx/jniLibs").get().asFile.path)
         }
     }
 
