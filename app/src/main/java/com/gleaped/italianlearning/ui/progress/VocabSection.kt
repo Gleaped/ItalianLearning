@@ -1,0 +1,111 @@
+package com.gleaped.italianlearning.ui.progress
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.coverage.TextCoverage
+import com.gleaped.italianlearning.domain.progress.VocabProfile
+import com.gleaped.italianlearning.domain.progress.VocabSize
+import com.gleaped.italianlearning.domain.speech.SpeakableText
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import kotlinx.coroutines.flow.first
+
+private sealed interface VocabLoad {
+    data object Loading : VocabLoad
+    data object NoDictionary : VocabLoad
+    data class Ready(val profile: VocabProfile) : VocabLoad
+}
+
+/** The profile is worked out once per run of the app, and again when more lessons are finished. */
+private object VocabCache {
+    var key: Int = -1
+    var profile: VocabProfile? = null
+}
+
+/**
+ * "Il tuo vocabolario": how many of the commonest Italian words, thousand by thousand, the
+ * learner has met in the course, against rough sizes for each CEFR level.
+ */
+@Composable
+fun VocabSection() {
+    val container = LocalAppContainer.current
+    val load by produceState<VocabLoad>(VocabLoad.Loading) {
+        val completed = container.learning.completedLessonIds.first()
+        val secureFronts = container.learning.secureWordFronts(VocabSize.SECURE_DAYS)
+        val key = completed.size * 31 + secureFronts.size
+        VocabCache.profile?.takeIf { VocabCache.key == key }?.let {
+            value = VocabLoad.Ready(it)
+            return@produceState
+        }
+        val content = container.content.load()
+        val forms = TextCoverage.knownWords(content.course, content.units, completed)
+        val ranks = container.dictionary.ranks(forms)
+        if (ranks.isEmpty()) {
+            value = VocabLoad.NoDictionary
+            return@produceState
+        }
+        // A deck word counts by its main word: the longest one, so "il cane" is ranked as "cane".
+        val secureNorms = secureFronts.mapNotNull { front -> TextCoverage.tokens(SpeakableText.forCard(front)).maxByOrNull { it.length } }
+        val secureRanks = container.dictionary.ranks(secureNorms).values
+        val profile = VocabSize.profile(ranks.values, secureRanks)
+        VocabCache.key = key
+        VocabCache.profile = profile
+        value = VocabLoad.Ready(profile)
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Il tuo vocabolario", style = MaterialTheme.typography.titleLarge)
+        when (val l = load) {
+            VocabLoad.Loading -> Text("Counting…", style = MaterialTheme.typography.bodyMedium)
+            VocabLoad.NoDictionary -> Text(
+                "This needs the dictionary's frequency list, which isn't installed.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            is VocabLoad.Ready -> {
+                val p = l.profile
+                val level = VocabSize.levelFor(p.estimate)
+                val next = VocabSize.nextMark(p.estimate)
+                Text(
+                    "About ${"%,d".format(p.estimate)} of the ${"%,d".format(VocabSize.BAND * VocabSize.BANDS)} commonest words met in the course" +
+                        (level?.let { ", around the usual size for $it" } ?: "") + ".",
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                if (p.secure > 0) {
+                    Text(
+                        "${"%,d".format(p.secure)} of them are deck words you've kept for three weeks or more: those are safely yours.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                p.bands.forEach { b ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "${b.from / 1000 + 1}k",
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.width(36.dp),
+                        )
+                        LinearProgressIndicator(progress = { b.met / b.size.toFloat() }, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+                        Text("${b.percent}%", style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(40.dp))
+                    }
+                }
+                Text(
+                    (next?.let { "Next marker: about ${"%,d".format(it.second)} words for ${it.first}. " } ?: "") +
+                        "The first thousands matter most: they are most of every text. Level sizes are a rough guide from vocabulary-size studies, not an exam rule.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}

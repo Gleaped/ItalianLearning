@@ -71,4 +71,26 @@ class CardsTest {
         assertEquals(listOf(1, 9, 8), Cards.spread(listOf(1), listOf(9, 8)))
         assertTrue(Cards.spread(emptyList<Int>(), emptyList()).isEmpty())
     }
+
+    @Test
+    fun `spoken answers count when the form is said, also inside a longer phrase`() {
+        assertEquals(Verdict.CORRECT, Cards.gradeSpoken(listOf("il cane"), "il cane")?.verdict)
+        assertEquals(Verdict.CORRECT, Cards.gradeSpoken(listOf("Cane."), "il cane")?.verdict)
+        assertEquals(Verdict.CORRECT, Cards.gradeSpoken(listOf("allora il cane"), "il cane")?.verdict)
+        // Accents are the recogniser's business.
+        assertEquals(Verdict.CORRECT, Cards.gradeSpoken(listOf("perche"), "perché")?.verdict)
+    }
+
+    @Test
+    fun `spoken answers pick the right alternative or report what was heard`() {
+        val r = Cards.gradeSpoken(listOf("il pane", "il cane"), "il cane")
+        assertEquals(Verdict.CORRECT, r?.verdict)
+        assertEquals("il cane", r?.heard)
+        val wrong = Cards.gradeSpoken(listOf("il gatto", "il gatti"), "il cane")
+        assertEquals(Verdict.WRONG, wrong?.verdict)
+        assertEquals("il gatto", wrong?.heard)
+        assertNull(Cards.gradeSpoken(listOf("", " "), "il cane"))
+        // "canestro" is not "cane".
+        assertEquals(Verdict.WRONG, Cards.gradeSpoken(listOf("canestro"), "il cane")?.verdict)
+    }
 }

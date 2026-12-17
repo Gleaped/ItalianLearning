@@ -1,0 +1,239 @@
+{
+  "id": "b1-smarrimento",
+  "title": "Ho perso il portafoglio",
+  "level": "B1",
+  "setting": "You have lost something and go to the police station to report it.",
+  "goal": "Explain what you lost, where and when, and make the report.",
+  "partner": "l'agente",
+  "minutes": 6,
+  "slots": {
+    "item": [
+      "il portafoglio",
+      "la borsa",
+      "il telefono",
+      "lo zaino",
+      "il passaporto"
+    ]
+  },
+  "start": "greet",
+  "states": [
+    {
+      "id": "greet",
+      "say": [
+        "Buongiorno, mi dica. Come posso aiutarla?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "portafoglio",
+            "borsa",
+            "telefono",
+            "cellulare",
+            "zaino",
+            "passaporto",
+            "perso",
+            "rubato",
+            "smarrito",
+            "denuncia"
+          ],
+          "next": "where",
+          "reply": [
+            "Mi dispiace."
+          ],
+          "capture": "item"
+        }
+      ],
+      "reprompt": [
+        "Scusi, che cosa è successo?"
+      ],
+      "hint": "Say what happened: Ho perso il portafoglio.",
+      "model": "Buongiorno, ho perso il portafoglio.",
+      "otherwise": "where"
+    },
+    {
+      "id": "where",
+      "say": [
+        "Dove e quando l'ha perso, più o meno?",
+        "Si ricorda dove e quando?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "autobus",
+            "metro",
+            "treno",
+            "strada",
+            "ristorante",
+            "bar",
+            "parco",
+            "stazione",
+            "ieri",
+            "stamattina",
+            "sera",
+            "oggi",
+            "ore",
+            "verso"
+          ],
+          "next": "inside"
+        }
+      ],
+      "reprompt": [
+        "Dove? Sull'autobus, per strada?"
+      ],
+      "hint": "Say where and when: Credo sull'autobus, ieri sera.",
+      "model": "Credo sull'autobus, ieri sera verso le otto.",
+      "otherwise": "inside"
+    },
+    {
+      "id": "inside",
+      "say": [
+        "Che cosa c'era dentro?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "documenti",
+            "carta",
+            "patente",
+            "soldi",
+            "euro",
+            "identità",
+            "tessera",
+            "chiavi",
+            "bancomat",
+            "contanti",
+            "foto"
+          ],
+          "next": "block"
+        }
+      ],
+      "reprompt": [
+        "Documenti? Soldi? Carte?"
+      ],
+      "hint": "List what was inside: la carta d'identità, la patente, dei soldi.",
+      "model": "C'erano la carta d'identità, la patente e circa cinquanta euro.",
+      "otherwise": "block"
+    },
+    {
+      "id": "block",
+      "say": [
+        "Ha già bloccato le carte?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "no",
+            "non",
+            "ancora"
+          ],
+          "next": "advice"
+        },
+        {
+          "match": [
+            "sì",
+            "già",
+            "bloccate",
+            "bloccato",
+            "fatto"
+          ],
+          "next": "form",
+          "reply": [
+            "Ha fatto bene."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Le carte, le ha bloccate?"
+      ],
+      "hint": "Say yes (Sì, le ho già bloccate) or not yet (No, non ancora).",
+      "model": "Sì, le ho già bloccate stamattina.",
+      "otherwise": "form"
+    },
+    {
+      "id": "advice",
+      "say": [
+        "Allora lo faccia subito, chiamando il numero verde della banca. Intanto prepariamo la denuncia."
+      ],
+      "expect": [
+        {
+          "match": [
+            "va bene",
+            "d'accordo",
+            "perfetto",
+            "benissimo",
+            "grazie",
+            "capito",
+            "certo",
+            "ottimo",
+            "subito"
+          ],
+          "next": "form"
+        }
+      ],
+      "reprompt": [
+        "Chiami la banca il prima possibile, va bene?"
+      ],
+      "hint": "Agree: D'accordo, lo faccio subito.",
+      "model": "D'accordo, lo faccio subito.",
+      "otherwise": "form"
+    },
+    {
+      "id": "form",
+      "say": [
+        "Ecco il modulo. Mi serve un suo documento e un indirizzo dove possiamo contattarla."
+      ],
+      "expect": [
+        {
+          "match": [
+            "passaporto",
+            "documento",
+            "indirizzo",
+            "abito",
+            "via",
+            "ecco",
+            "albergo",
+            "hotel",
+            "alloggio"
+          ],
+          "next": "bye"
+        }
+      ],
+      "reprompt": [
+        "Un documento e un indirizzo, per favore."
+      ],
+      "hint": "Hand over a document and give an address: Ecco il passaporto. Abito in via…",
+      "model": "Ecco il passaporto. Abito in via Roma dodici.",
+      "otherwise": "bye",
+      "goal": true
+    },
+    {
+      "id": "bye",
+      "say": [
+        "Bene, ecco la sua copia della denuncia: le serve per rifare i documenti. Se qualcuno lo porta qui, la chiamiamo noi. Buona giornata."
+      ],
+      "end": true
+    }
+  ],
+  "phrases": [
+    {
+      "it": "Ho perso il portafoglio.",
+      "en": "I've lost my wallet."
+    },
+    {
+      "it": "Credo di averlo perso sull'autobus.",
+      "en": "I think I lost it on the bus."
+    },
+    {
+      "it": "C'erano i documenti e un po' di soldi.",
+      "en": "There were my documents and some money."
+    },
+    {
+      "it": "Ho già bloccato le carte.",
+      "en": "I've already blocked my cards."
+    },
+    {
+      "it": "Vorrei fare una denuncia.",
+      "en": "I'd like to make a report."
+    }
+  ]
+}

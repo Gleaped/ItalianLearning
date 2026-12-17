@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.domain.practice.ListeningStrategy
+import com.gleaped.italianlearning.content.ListenChoose
+import androidx.compose.runtime.mutableStateListOf
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.Practice
 import com.gleaped.italianlearning.domain.progress.ExamClock
@@ -82,6 +85,9 @@ fun LessonScreen(
     onReview: () -> Unit,
     onOpenRule: (topicId: String) -> Unit = {},
     onOpenWord: (lemmaId: Long) -> Unit = {},
+    sessionNextLabel: String? = null,
+    onSessionNext: () -> Unit = {},
+    onSessionPause: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: LessonViewModel = viewModel(factory = LessonViewModel.factory(container, unitId, lessonId))
@@ -104,7 +110,7 @@ fun LessonScreen(
             title = { Text("Leave this lesson?") },
             text = {
                 Text(
-                    if (vm.isMix || vm.isSpeak || vm.isProbe) {
+                    if (vm.isMix || vm.isSpeak || vm.isProbe || vm.isErrors) {
                         "This round won't be saved. A new round is ready whenever you like."
                     } else if (vm.isPractice) {
                         "This round won't be saved. The items stay in Punti deboli for next time."
@@ -136,7 +142,14 @@ fun LessonScreen(
             topBar = {
                 TopAppBar(
                     navigationIcon = {
-                        IconButton(onClick = { if (running) confirmExit = true else onClose() }) {
+                        IconButton(onClick = {
+                            when {
+                                running -> confirmExit = true
+                                // A finished step of a guided session counts as done, even when closed.
+                                state is LessonUiState.Finished && sessionNextLabel != null -> onSessionPause()
+                                else -> onClose()
+                            }
+                        }) {
                             Icon(Icons.Filled.Close, contentDescription = "Close lesson")
                         }
                     },
@@ -190,6 +203,9 @@ fun LessonScreen(
                         onClose = onClose,
                         onNext = { u, l -> onOpenLesson(u, l) },
                         onReview = onReview,
+                        sessionNextLabel = sessionNextLabel,
+                        onSessionNext = onSessionNext,
+                        onSessionPause = onSessionPause,
                     )
                 }
             }
@@ -208,6 +224,11 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
             ruleFor = ruleFor,
         )
     }
+    // The listening strategy cycle: questions first, then listen, then the transcript at the end.
+    val listenGroup = remember(s.lesson, s.index, s.inRetry) {
+        if (s.inRetry) null else ListeningStrategy.group(s.lesson.exercises, s.index)
+    }
+    val primed = remember(s.lesson.id) { mutableStateListOf<Int>() }
     key(s.step) {
         val scroll = rememberScrollState()
         LaunchedEffect(s.feedback != null) {
@@ -251,13 +272,25 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
             s.exercise.instruction?.takeIf { it.isNotBlank() }?.let {
                 Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
             }
-            ExerciseView(
-                exercise = s.exercise,
-                answered = s.feedback != null,
-                autoPlay = s.autoPlay,
-                speechEnabled = s.speechEnabled,
-                actions = actions,
-            )
+            val group = listenGroup
+            if (group != null && s.index == group.first && group.first !in primed && s.feedback == null) {
+                PreListenCard(
+                    questions = group.mapNotNull { (s.lesson.exercises[it] as? ListenChoose)?.question },
+                    onReady = { primed += group.first },
+                )
+            } else {
+                ExerciseView(
+                    exercise = s.exercise,
+                    answered = s.feedback != null,
+                    autoPlay = s.autoPlay,
+                    speechEnabled = s.speechEnabled,
+                    actions = actions,
+                    revealTranscript = group == null,
+                )
+                if (group != null && s.index == group.last && s.feedback != null) {
+                    TranscriptCard(group.mapNotNull { s.lesson.exercises[it] as? ListenChoose })
+                }
+            }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -469,6 +502,14 @@ fun FeedbackBody(feedback: Feedback) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(verdictTitle(feedback.verdict), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         feedback.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        // Named only once the answer is shown, so a second try is not given away.
+        feedback.errorKind?.takeIf { feedback.held == null }?.let { kind ->
+            Text(
+                "${kind.italian} · ${kind.tip}",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+            )
+        }
         val showExpected = feedback.expected != null &&
             (feedback.verdict != com.gleaped.italianlearning.domain.grading.Verdict.CORRECT || feedback.expectedLabel != "Answer")
         val spoken = feedback.spoken
@@ -541,6 +582,9 @@ private fun SummaryView(
     onClose: () -> Unit,
     onNext: (String, String) -> Unit,
     onReview: () -> Unit,
+    sessionNextLabel: String? = null,
+    onSessionNext: () -> Unit = {},
+    onSessionPause: () -> Unit = {},
 ) {
     val sum = s.summary
     val total = sum.correct + sum.almost + sum.wrong
@@ -615,6 +659,12 @@ private fun SummaryView(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
+        // In a guided session the session decides what comes next.
+        if (sessionNextLabel != null) {
+            Button(onClick = onSessionNext, modifier = Modifier.fillMaxWidth()) { Text(sessionNextLabel) }
+            TextButton(onClick = onSessionPause, modifier = Modifier.fillMaxWidth()) { Text("Take a break, carry on later") }
+            return@Column
+        }
         if (sum.nextUnitId != null && sum.nextLessonId != null) {
             Button(onClick = { onNext(sum.nextUnitId, sum.nextLessonId) }, modifier = Modifier.fillMaxWidth()) {
                 Text("Next: ${sum.nextLessonTitle ?: "lesson"}")

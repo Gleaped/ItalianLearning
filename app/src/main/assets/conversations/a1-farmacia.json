@@ -1,0 +1,326 @@
+{
+  "id": "a1-farmacia",
+  "title": "In farmacia",
+  "level": "A1",
+  "setting": "You feel unwell and go into a pharmacy.",
+  "goal": "Say what is wrong, understand how to take the medicine, and pay.",
+  "partner": "la farmacista",
+  "minutes": 4,
+  "slots": {
+    "problem": [
+      "mal di testa",
+      "mal di gola",
+      "il raffreddore",
+      "la tosse",
+      "mal di stomaco"
+    ]
+  },
+  "start": "greet",
+  "states": [
+    {
+      "id": "greet",
+      "say": [
+        "Buongiorno, mi dica.",
+        "Buongiorno! Come posso aiutarla?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "testa"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di testa, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "gola"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di gola, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "raffreddore",
+            "naso",
+            "starnuti"
+          ],
+          "next": "since",
+          "reply": [
+            "Un raffreddore, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "tosse"
+          ],
+          "next": "since",
+          "reply": [
+            "La tosse, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "stomaco",
+            "pancia"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di stomaco, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "vorrei",
+            "qualcosa",
+            "medicina",
+            "aiuto"
+          ],
+          "next": "what"
+        }
+      ],
+      "reprompt": [
+        "Scusi, che cosa si sente?",
+        "Come, scusi? Che problema ha?"
+      ],
+      "hint": "Say what hurts: Ho mal di testa / mal di gola / il raffreddore.",
+      "model": "Buongiorno, ho mal di testa.",
+      "otherwise": "what"
+    },
+    {
+      "id": "what",
+      "say": [
+        "Certo. Che cosa si sente? Mal di testa, mal di gola, raffreddore?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "testa"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di testa, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "gola"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di gola, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "raffreddore",
+            "naso",
+            "starnuti"
+          ],
+          "next": "since",
+          "reply": [
+            "Un raffreddore, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "tosse"
+          ],
+          "next": "since",
+          "reply": [
+            "La tosse, capisco."
+          ],
+          "capture": "problem"
+        },
+        {
+          "match": [
+            "stomaco",
+            "pancia"
+          ],
+          "next": "since",
+          "reply": [
+            "Mal di stomaco, capisco."
+          ],
+          "capture": "problem"
+        }
+      ],
+      "reprompt": [
+        "Mal di testa? Mal di gola? Tosse?"
+      ],
+      "hint": "Name the problem: Ho mal di gola.",
+      "model": "Ho mal di gola.",
+      "otherwise": "since"
+    },
+    {
+      "id": "since",
+      "say": [
+        "Da quanto tempo ha {problem|questo problema}?",
+        "E da quando ha {problem|questo problema}?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "giorni",
+            "giorno",
+            "ieri",
+            "settimana",
+            "stamattina",
+            "oggi",
+            "stanotte",
+            "ore"
+          ],
+          "next": "advice",
+          "reply": [
+            "Va bene."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Da quando? Da ieri, da due giorni?"
+      ],
+      "hint": "Say since when: Da ieri / Da due giorni.",
+      "model": "Da due giorni.",
+      "otherwise": "advice"
+    },
+    {
+      "id": "advice",
+      "say": [
+        "Allora le do queste pastiglie. Ne prenda una dopo i pasti, due volte al giorno. Va bene?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "quante",
+            "quando",
+            "come"
+          ],
+          "next": "explain"
+        },
+        {
+          "match": [
+            "va bene",
+            "d'accordo",
+            "perfetto",
+            "benissimo",
+            "grazie",
+            "capito",
+            "certo",
+            "ottimo",
+            "okay"
+          ],
+          "next": "pay"
+        }
+      ],
+      "reprompt": [
+        "Una pastiglia dopo i pasti, due volte al giorno. Va bene?"
+      ],
+      "hint": "Say that is fine (Va bene, grazie) or ask how to take them (Quando le prendo?).",
+      "model": "Va bene, grazie.",
+      "otherwise": "pay"
+    },
+    {
+      "id": "explain",
+      "say": [
+        "Una pastiglia dopo pranzo e una dopo cena. Non più di due al giorno."
+      ],
+      "expect": [
+        {
+          "match": [
+            "va bene",
+            "d'accordo",
+            "perfetto",
+            "benissimo",
+            "grazie",
+            "capito",
+            "certo",
+            "ottimo"
+          ],
+          "next": "pay"
+        }
+      ],
+      "reprompt": [
+        "Una dopo pranzo, una dopo cena. Chiaro?"
+      ],
+      "hint": "Say you understand: Ho capito, grazie.",
+      "model": "Ho capito, grazie.",
+      "otherwise": "pay"
+    },
+    {
+      "id": "pay",
+      "say": [
+        "Sono otto euro e cinquanta. Paga con la carta o in contanti?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "carta",
+            "bancomat"
+          ],
+          "next": "bye",
+          "reply": [
+            "Appoggi pure la carta qui."
+          ]
+        },
+        {
+          "match": [
+            "contanti",
+            "ecco",
+            "euro",
+            "tenga"
+          ],
+          "next": "bye",
+          "reply": [
+            "Grazie, ecco lo scontrino."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Con la carta o in contanti?"
+      ],
+      "hint": "Say how you pay: Con la carta / In contanti.",
+      "model": "Con la carta, grazie.",
+      "otherwise": "bye",
+      "goal": true
+    },
+    {
+      "id": "bye",
+      "say": [
+        "Grazie a lei. Si riguardi e buona giornata!"
+      ],
+      "end": true
+    }
+  ],
+  "phrases": [
+    {
+      "it": "Ho mal di testa.",
+      "en": "I have a headache."
+    },
+    {
+      "it": "Ho il raffreddore da due giorni.",
+      "en": "I've had a cold for two days."
+    },
+    {
+      "it": "Quante volte al giorno le prendo?",
+      "en": "How many times a day do I take them?"
+    },
+    {
+      "it": "Una pastiglia dopo i pasti.",
+      "en": "One tablet after meals."
+    },
+    {
+      "it": "Pago con la carta.",
+      "en": "I'll pay by card."
+    }
+  ]
+}

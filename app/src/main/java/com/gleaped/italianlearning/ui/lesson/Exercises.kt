@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -116,6 +117,8 @@ fun ExerciseView(
     autoPlay: Boolean,
     speechEnabled: Boolean,
     actions: ExerciseActions,
+    /** False inside a run of questions on one recording: the transcript waits until the last one. */
+    revealTranscript: Boolean = true,
 ) {
     when (exercise) {
         is GrammarNote -> GrammarNoteView(exercise, actions.ruleFor(exercise)) { actions.continueWith(null) }
@@ -128,7 +131,7 @@ fun ExerciseView(
         is MatchPairs -> MatchPairsView(exercise, answered, actions)
         is ErrorCorrection -> ErrorCorrectionView(exercise, answered, actions)
         is ListenTranscribe -> ListenTranscribeView(exercise, answered, autoPlay, actions)
-        is ListenChoose -> ChoiceView(exercise.question, exercise, exercise.options, exercise.answer, answered, actions, autoPlay)
+        is ListenChoose -> ChoiceView(exercise.question, exercise, exercise.options, exercise.answer, answered, actions, autoPlay, revealTranscript)
         is Reading -> ReadingView(exercise, answered, actions)
         is SpeakRepeat -> SpeakRepeatView(exercise, answered, speechEnabled, actions)
         is SpeakRespond -> SpeakRespondView(exercise, answered, speechEnabled, actions)
@@ -253,13 +256,14 @@ private fun ChoiceView(
     answered: Boolean,
     actions: ExerciseActions,
     autoPlay: Boolean = false,
+    revealTranscript: Boolean = true,
 ) {
     var selected by remember { mutableIntStateOf(-1) }
     // Shown in a fresh random order each time, so the position of the right answer says nothing.
     val order = remember(options) { shuffledOrder(options.size) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (listen != null) {
-            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered, talkers = listen.talkers)
+            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered && revealTranscript, talkers = listen.talkers)
         }
         if (prompt.isNotBlank()) {
             LookupText(prompt, style = MaterialTheme.typography.titleLarge)
@@ -347,13 +351,18 @@ private fun GapFillView(e: GapFill, answered: Boolean, actions: ExerciseActions)
     var input by remember { mutableStateOf("") }
     val check = {
         val r = Grader.gradeTyped(input, e.answers)
-        actions.answer(Feedback(r.verdict, expected = e.sentence.replace("___", r.expected), note = r.note))
+        actions.answer(Feedback(r.verdict, expected = e.sentence.replace("___", r.expected), note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LookupText(e.sentence.replace("___", "_____"), style = MaterialTheme.typography.titleLarge)
         e.hint?.let { Hint(it) }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        // Read the whole sentence aloud; the missing word is picked out of it.
+        SayInstead(answered, e.answers) { heard ->
+            input = heard
+            check()
+        }
     }
 }
 
@@ -454,7 +463,9 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
     var input by remember { mutableStateOf("") }
     val check = {
         val r = Grader.gradeTyped(input, e.answers, allowSlip = true)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        // Only Italian answers say anything about Italian mistakes.
+        val italian = !e.fromItalian
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input.takeIf { italian }, target = r.expected.takeIf { italian }))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -468,6 +479,12 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        if (!e.fromItalian) {
+            SayInstead(answered, e.answers, allowSlip = true) { heard ->
+                input = heard
+                check()
+            }
+        }
     }
 }
 
@@ -536,13 +553,17 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
     var input by remember { mutableStateOf(e.sentence) }
     val check = {
         val r = Grader.gradeTyped(input, e.answers)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Find and fix the mistake:", style = MaterialTheme.typography.labelLarge)
         LookupText(e.sentence, style = MaterialTheme.typography.titleLarge)
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "Corrected sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        SayInstead(answered, e.answers) { heard ->
+            input = heard
+            check()
+        }
     }
 }
 
@@ -568,11 +589,25 @@ private fun ListenTranscribeView(e: ListenTranscribe, answered: Boolean, autoPla
 private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions) {
     val picks = remember(e) { mutableStateListOf(*Array(e.questions.size) { -1 }) }
     val orders = remember(e) { e.questions.map { shuffledOrder(it.options.size) } }
+    val known = com.gleaped.italianlearning.ui.components.rememberKnownWords()
+    var markNew by remember { mutableStateOf(MarkNewWords.on) }
+    val newWords = remember(e, known) { known?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
+        if (newWords.isNotEmpty()) {
+            // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
+            FilterChip(
+                selected = markNew,
+                onClick = {
+                    markNew = !markNew
+                    MarkNewWords.on = markNew
+                },
+                label = { Text("Mark new words (${newWords.size})") },
+            )
+        }
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
-                RichText(e.passage)
+                RichText(e.passage, markUnknown = known?.takeIf { markNew })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
             }
         }
@@ -702,6 +737,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled) CompareTake(e.text)
     }
 }
 
@@ -752,6 +788,7 @@ private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEn
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled) CompareTake(e.text)
     }
 }
 
@@ -792,6 +829,7 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
             },
             onSkip = { actions.continueWith(null) },
         )
+        if (answered && speechEnabled && target.isNotBlank()) CompareTake(target)
     }
 }
 
@@ -1139,4 +1177,9 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
             })
         }
     }
+}
+
+/** Whether reading passages mark new words; the choice lasts while the app is open. */
+private object MarkNewWords {
+    var on = true
 }

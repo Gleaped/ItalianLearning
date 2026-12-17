@@ -55,8 +55,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gleaped.italianlearning.domain.practice.WeakSpots
+import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import java.time.LocalDate
+import com.gleaped.italianlearning.domain.practice.GuidedSession
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import com.gleaped.italianlearning.ui.session.SessionCard
 import java.time.LocalTime
 
 @Composable
@@ -69,11 +74,15 @@ fun HomeScreen(
     onMix: () -> Unit = {},
     onSpeak: () -> Unit = {},
     onProbe: () -> Unit = {},
+    onErrors: () -> Unit = {},
     onExamSettings: () -> Unit = {},
     onOral: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
-    onVerbs: () -> Unit = {},
+    onGym: () -> Unit = {},
+    onStartSession: (List<SessionStep>) -> Unit = {},
+    onResumeSession: () -> Unit = {},
+    onEndSession: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -127,9 +136,34 @@ fun HomeScreen(
             }
         }
 
+        // One button for the whole day: the session runs review, a lesson, weak spots and speaking in turn.
+        val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
+        val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
+        val sessionDoneToday = lastSessionDay == LocalDate.now().toEpochDay()
+        val active = session
+        val planned = run {
+            val saved = o.checkpoint
+            val savedUnit = saved?.let { o.content.units[it.unitId] }
+            val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
+            val lesson = if (savedUnit != null && savedLesson != null) {
+                GuidedSession.NextLesson(savedUnit.id, savedLesson.id, savedLesson.title, savedLesson.minutes)
+            } else {
+                o.progress.nextLesson()?.let { (u, l) -> GuidedSession.NextLesson(u.id, l.id, l.title, l.minutes) }
+            }
+            GuidedSession.plan(o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday)
+        }
+        SessionCard(
+            active = active,
+            planned = planned,
+            doneToday = sessionDoneToday,
+            onStart = { onStartSession(planned) },
+            onResume = onResumeSession,
+            onEnd = onEndSession,
+        )
+
         if (o.reviewEased && !o.practicedToday) {
             Text(
-                "Welcome back. Today is a light day: the rest of the backlog can wait.",
+                "Welcome back. Today is a light day: a short round is plenty and the rest can wait.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -181,6 +215,15 @@ fun HomeScreen(
             }
         }
 
+        // With a session to do, the other choices fold away: one clear thing to start with.
+        val sessionFocus = !sessionDoneToday && (active != null || planned.isNotEmpty())
+        var showChoices by rememberSaveable { mutableStateOf(false) }
+        if (sessionFocus) {
+            TextButton(onClick = { showChoices = !showChoices }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showChoices) "Hide the other choices" else "Or choose for yourself")
+            }
+        }
+        if (!sessionFocus || showChoices) {
         // Next lesson
         val next = o.progress.nextLesson()
         // A lesson left part-way comes first: finishing it is the quickest win.
@@ -294,14 +337,24 @@ fun HomeScreen(
                     )
                 }
                 var showMore by rememberSaveable { mutableStateOf(false) }
-                val moreCount = listOf(true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
+                val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
+                val moreCount = listOf(true, topError != null, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
                 if (showMore) {
                 PlanRow(
                     done = false,
-                    title = "Coniuga",
-                    detail = "Ten verb forms in the tenses you choose, about 3 min",
-                    onClick = onVerbs,
+                    title = "Palestra",
+                    detail = "Nine short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, writing",
+                    onClick = onGym,
                 )
+                topError?.let { e ->
+                    PlanRow(
+                        done = false,
+                        title = "I tuoi errori: ${e.kind.italian.lowercase()}",
+                        detail = "Your commonest slip lately (${e.percent}%). A short round on just that, about 5 min",
+                        onClick = onErrors,
+                    )
+                }
                 o.readSuggestion?.let { r ->
                     PlanRow(
                         done = false,
@@ -343,6 +396,7 @@ fun HomeScreen(
                     Text(if (showMore) "Show less" else "More practice ($moreCount)")
                 }
             }
+        }
         }
 
         SpeakingCard(onConversation = onConversation, onOralExam = onOralExam, onOral = onOral)

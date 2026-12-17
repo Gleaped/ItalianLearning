@@ -116,6 +116,9 @@ interface SrsDao {
     @Query("SELECT COUNT(*) FROM srs_cards WHERE id = :id")
     fun observeCount(id: String): Flow<Int>
 
+    @Query("UPDATE srs_cards SET example = :example WHERE id = :id OR id = :twinId")
+    suspend fun setExample(id: String, twinId: String, example: String)
+
     @Query("DELETE FROM srs_cards WHERE id = :id OR id = :twinId")
     suspend fun delete(id: String, twinId: String)
 

@@ -69,6 +69,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
+import com.gleaped.italianlearning.domain.srs.SpokenRecall
+import com.gleaped.italianlearning.speech.SpeechCapture
 
 data class ReviewUiState(
     val loading: Boolean = true,
@@ -200,6 +202,19 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
+    /**
+     * The learner's own sentence becomes the card's example: in the queue at once (so the rating
+     * that follows keeps it) and in the deck.
+     */
+    fun saveOwnExample(card: SrsCardEntity, sentence: String) {
+        val text = sentence.trim()
+        if (text.isEmpty()) return
+        val s = _state.value
+        if (s.current?.id != card.id) return
+        _state.value = s.copy(queue = listOf(card.copy(example = text)) + s.queue.drop(1))
+        viewModelScope.launch { container.learning.setOwnExample(card.id, text) }
+    }
+
     fun rate(rating: Rating) {
         val s = _state.value
         if (!s.revealed) return
@@ -241,7 +256,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun ReviewScreen(onDone: () -> Unit) {
+fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val container = LocalAppContainer.current
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -269,7 +284,7 @@ fun ReviewScreen(onDone: () -> Unit) {
                 },
                 style = MaterialTheme.typography.bodyLarge,
             )
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Back to Today") }
+            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(sessionNextLabel ?: "Back to Today") }
             if (state.canUndo) UndoButton(vm::undo)
             return@Column
         }
@@ -283,7 +298,7 @@ fun ReviewScreen(onDone: () -> Unit) {
                 Text("Continue")
             }
             OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Stop for now")
+                Text(sessionNextLabel ?: "Stop for now")
             }
             if (state.canUndo) UndoButton(vm::undo)
             return@Column
@@ -369,6 +384,9 @@ private fun RecogniseCard(
         }
     }
     if (state.revealed) {
+        // A word that keeps slipping gets a sentence of the learner's own: self-made, self-relevant
+        // examples are remembered far better than given ones.
+        if (Leeches.isLeech(card.lapses)) OwnSentence(card, onSave = { vm.saveOwnExample(card, it) })
         RatingChoices(onRate = vm::rate, whenBack = whenBack)
     } else {
         Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) { Text("Show answer") }
@@ -377,8 +395,9 @@ private fun RecogniseCard(
 }
 
 /**
- * Meaning shown, Italian produced. Typing is optional: the learner can also say the word and
- * tap "Show answer". A typed answer is checked, but the learner still rates how it went.
+ * Meaning shown, Italian produced. The learner can say it into the microphone (checked by the
+ * recogniser), type it (checked by the answer checker) or just say it to themselves and tap
+ * "Show answer". Either way the learner still rates how it went.
  */
 @Composable
 private fun ProduceCard(
@@ -388,6 +407,8 @@ private fun ProduceCard(
     whenBack: (Rating) -> String,
 ) {
     var typed by remember { mutableStateOf("") }
+    var spoken by remember { mutableStateOf<SpokenRecall?>(null) }
+    var micOff by remember { mutableStateOf(false) }
     val context = remember(card.id) { Cards.cloze(card.example, card.front) }
     Card(
         modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
@@ -413,7 +434,16 @@ private fun ProduceCard(
         }
     }
     if (state.revealed) {
-        if (typed.isNotBlank()) {
+        spoken?.let { s ->
+            Surface(color = verdictColor(s.verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    if (s.verdict == Verdict.CORRECT) "✓ You said: ${s.heard}" else "✗ I heard: ${s.heard}",
+                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+        }
+        if (spoken == null && typed.isNotBlank()) {
             val verdict = remember(typed) { Cards.gradeRecall(typed, card.front) }
             Surface(color = verdictColor(verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -429,12 +459,24 @@ private fun ProduceCard(
         }
         RatingChoices(onRate = vm::rate, whenBack = whenBack)
     } else {
+        if (state.speechEnabled && !micOff) {
+            // Saying it is the default: retrieval out loud is speaking practice too.
+            SpeechCapture(
+                enabled = true,
+                onResult = { heard ->
+                    spoken = Cards.gradeSpoken(heard, card.front)
+                    vm.reveal()
+                },
+                onUnavailable = { micOff = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         AnswerField(
             value = typed,
             onValueChange = { typed = it },
             enabled = true,
             onDone = vm::reveal,
-            label = "Type it, or just say it aloud",
+            label = if (state.speechEnabled && !micOff) "Or type it" else "Type it, or just say it aloud",
         )
         CheckButton(enabled = true, onClick = vm::reveal, label = if (typed.isBlank()) "Show answer" else "Check")
         if (state.canUndo) UndoButton(vm::undo)
@@ -489,5 +531,42 @@ private fun ExampleLine(example: String?) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(example, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         SpeakerButton(example)
+    }
+}
+
+/** "Write your own sentence" for a leech card; the sentence becomes the card's example. */
+@Composable
+private fun OwnSentence(card: SrsCardEntity, onSave: (String) -> Unit) {
+    var text by remember(card.id) { mutableStateOf("") }
+    var saved by remember(card.id) { mutableStateOf(false) }
+    if (saved) {
+        Text(
+            "Saved. Your sentence is this card's example from now on.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        return
+    }
+    AnswerField(
+        value = text,
+        onValueChange = { text = it },
+        enabled = true,
+        onDone = {},
+        label = "Your own sentence with “${SpeakableText.forCard(card.front)}”",
+        singleLine = false,
+        minLines = 2,
+    )
+    if (text.isNotBlank()) {
+        if (Cards.cloze(text, card.front) == null) {
+            Text(
+                "Tip: use the word itself in the sentence, so it shows when the card comes back.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(onClick = {
+            onSave(text)
+            saved = true
+        }) { Text("Keep this sentence as the example") }
     }
 }

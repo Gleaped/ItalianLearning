@@ -8,7 +8,7 @@ data class ReviewCounts(val due: Int, val fresh: Int, val eased: Boolean = false
  * a pile of hundreds. The rest simply wait, oldest first, and come back on the next days.
  */
 object ReviewLoad {
-    const val DAILY_CAP = 60
+    const val DAILY_CAP = 40
 
     /** How many more old cards today's session may show, given those already reviewed today. */
     fun allowance(reviewedToday: Int): Int = (DAILY_CAP - reviewedToday).coerceAtLeast(0)

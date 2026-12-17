@@ -9,6 +9,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
 ## Features
 
+- **La sessione di oggi** — one button at the top of Today runs the day in order: review (warm-up retrieval), the next lesson, Punti deboli, then Parla. A slim bar shows the step, with Skip and End; a finished step counts even if you close it.
 - **Today** — greeting, the next lesson on your path, review cards due, your streak and progress per level.
 - **Course map** — levels A2R (Ripasso), B1, B2, C1 with units that unlock in order; "coming soon" units
   are shown but closed; refresher units are always open and linked from each unit ("Need a refresher?").
@@ -17,6 +18,13 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
+- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today, More practice).
+- **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
+- **Cosa so fare** — at the top of Progress, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
+- **Orecchio** — high-variability sound training (Today, More practice): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
+- **Say it instead** — translations into Italian, transformations, *fix the mistake* and gap fills can be answered
+  aloud: tap *🎤 Say it instead* once and the microphone stays ready on those exercises while the app is open. What is
+  heard is checked by the same rules as typing; for a gap, read the whole sentence and the missing word is picked out.
 - **Answer checking** — case, extra spaces, final punctuation, commas, apostrophe style and a typed subject
   pronoun ("io ero") are forgiven; a missing or wrong accent counts as **almost** rather than wrong.
 - **Biblioteca (exam track)** — long reading texts (about 280 words) and long listening texts (150 to 200 words) with exam-style questions, for extensive practice.
@@ -28,6 +36,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   recogniser, you can always **type instead** or **skip**.
 - **Review** — spaced repetition (SM-2 with Again / Hard / Good / Easy) over unit vocabulary and lesson
   flashcards, with a daily limit for new cards.
+  *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
+  inside a longer phrase), or type it, or just think it and reveal.
 - **Reminders** — as many as you like, each with its own time and days of the week, individually switchable,
   plus a global pause. Friendly, varied copy (a short Italian phrase plus English, never guilt-tripping).
   If you haven't opened the app for 2+ days, reminders drop to at most one a day until you come back.
@@ -55,10 +65,48 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
+- **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
+  voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni), *Da inglese a
+  italiano* (Trappole) and *Scrivere* (Diario). Today's list stays short.
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
+- **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair
+  phrases such as *non so se mi spiego*) from A2 to C1. Each role-play suggests three to try (*Prova a usare*) and
+  ticks them off when you say them; writing checks count them too. Progress shows them by function, and a phrase
+  used on three different days counts as yours.
+- **In cammino** — a hands-free round for a walk or the commute (Today, More practice): the phone says an English
+  cue, pauses while you say the Italian aloud, then says the answer twice. Twelve deck words, each three times at
+  growing gaps (graduated-interval recall), about five minutes. Extra practice; the review schedule is not changed.
+- **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
+  one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
+  past days to reread, and entries kept in *I miei testi*.
+- **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
+  in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
+- **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
+  model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
+- **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,
+  thousand by thousand (dictionary frequency ranks, one per lemma), how many deck words are safely yours (kept three
+  weeks or more), and rough vocabulary sizes for each CEFR level as markers.
+- **New words marked** — reading passages tint the words you haven't met yet (same rule as the coverage meter: met in
+  a lesson, or common enough for your stage), with a count; long-press one to look it up or save it. Switch it off
+  with the *Mark new words* chip.
+- **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
+  warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
+  and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
+- **Trappole** — 119 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
+  sayings (*ho fame*, *fare una foto*), prepositions, gender and auxiliaries. New ones are a choice between two
+  sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Today → More practice).
+- **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and
+  phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → More practice).
+- **Pronomi** — endless sentences to rewrite with pronouns: *lo*, *gli*, *ne*; *me lo*, *glielo*; the past with
+  agreement (*gliel'ha data*); on the infinitive and the imperative (*vuole darglielo*, *dammelo!*) (Today → More practice).
+- **Preposizioni** — 102 gap sentences on which preposition Italian takes (*a Milano*, *in Spagna*, *dal medico*,
+  *cominciare a*, *finire di*, *dalle 9 alle 13*), each with its rule, plus endless joined forms (*degli*, *sull'*, *nello*)
+  (Today → More practice).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
+- **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
+  one tap to start today's practice or open review. It refreshes when you leave the app and every half hour.
 - **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
   the lemma, part of speech, meaning and which form matched; open an entry for every gloss, an example, notes
   and every form as collapsible tables (verbs grouped by mood). Recent lookups, a speaker button and a *Fonti*
@@ -66,6 +114,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   quick lookup sheet. Data: `assets/dictionary/dictionary.db` (read-only SQLite, copied to no-backup storage on
   first use and after an update that changes `meta.version`); without it the app works and says the dictionary
   isn't installed.
+  The sheet shows the sentence the word came from, and *Add to my deck with this sentence* keeps that sentence as
+  the card's example, so words are reviewed in the context where they were first met.
 - **Evidence-based practice (research review, 2026-12)** — based on a review of recent meta-analyses
   (`docs/language-learning-science-review.md`):
   - *Coverage meter and daily texts*: each unfinished library lesson shows how many of its words you already know,
@@ -80,6 +130,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
   - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
+  - *Conversazioni* (Today, Parlare): 18 spoken role-plays from A1 to C1. New: In farmacia (A1), Alla stazione and Al mercato (A2), Cercare casa and Ho perso il portafoglio (B1), Il vicino rumoroso (B2), Negoziare un aumento (C1). Their lines are in the voice pack.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.
 
 ## Install on your phone (Obtainium)

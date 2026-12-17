@@ -61,6 +61,17 @@ object TextCoverage {
     fun tokens(text: String): List<String> =
         wordPattern.findAll(text).map { WordNormalizer.normalize(it.value) }.filter { it.isNotEmpty() }.toList()
 
+    /** Character ranges of the words in [text] the learner has not met, for marking them in a passage. */
+    fun unknownRanges(text: String, known: KnownWords): List<IntRange> =
+        wordPattern.findAll(text)
+            .filter { m -> WordNormalizer.normalize(m.value).let { it.isNotEmpty() && !known.knows(it) } }
+            .map { it.range }
+            .toList()
+
+    /** The distinct words of [text] the learner has not met, in order of first use. */
+    fun unknownWords(text: String, known: KnownWords): List<String> =
+        tokens(text).filter { !known.knows(it) }.distinct()
+
     fun coverage(text: String, known: Set<String>): Coverage = coverage(text, KnownWords(known))
 
     fun coverage(text: String, known: KnownWords): Coverage {

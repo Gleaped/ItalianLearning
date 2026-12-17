@@ -31,6 +31,10 @@ import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.domain.practice.LevelCheck
 import com.gleaped.italianlearning.domain.practice.Practice
 import com.gleaped.italianlearning.domain.feedback.SecondChance
+import com.gleaped.italianlearning.domain.feedback.ErrorClassifier
+import com.gleaped.italianlearning.domain.feedback.ErrorEntry
+import com.gleaped.italianlearning.domain.feedback.ErrorKind
+import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.WeakSpot
 import com.gleaped.italianlearning.domain.practice.WeakSpots
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
@@ -63,6 +67,11 @@ data class Feedback(
      * here until the learner asks for them. [expected] is hidden meanwhile.
      */
     val held: Feedback? = null,
+    /** What the learner typed, and the accepted answer it is compared with, for naming the kind of mistake. */
+    val given: String? = null,
+    val target: String? = null,
+    /** Set by the lesson player on a wrong typed answer: what kind of slip it was. */
+    val errorKind: ErrorKind? = null,
 )
 
 data class LessonSummary(
@@ -136,6 +145,9 @@ class LessonViewModel(
     /** True for the daily speaking round "Parla". */
     val isSpeak: Boolean = isPractice && lessonId == Practice.SPEAK_LESSON_ID
 
+    /** True for "I tuoi errori", a round of exercises the learner got wrong in a typical way. */
+    val isErrors: Boolean = isPractice && lessonId == Practice.ERRORS_LESSON_ID
+
     /** True for "Ripasso a distanza", questions first answered weeks ago. */
     val isProbe: Boolean = isPractice && lessonId == Practice.PROBE_LESSON_ID
 
@@ -170,6 +182,7 @@ class LessonViewModel(
                 isMix -> loadMix()
                 isSpeak -> loadSpeak()
                 isProbe -> loadProbe()
+                isErrors -> loadErrors()
                 isCheck -> loadCheck()
                 isPractice -> loadPractice()
                 else -> loadLesson()
@@ -241,6 +254,35 @@ class LessonViewModel(
                 exercises = picked.map { it.exercise },
                 goal = "${picked.size} questions from across the module. Score 85% or more and its lessons are marked as known; " +
                     "you can still open any of them. Misses come back in Punti deboli.",
+            ),
+        )
+    }
+
+    private suspend fun loadErrors() {
+        val today = LocalDate.now().toEpochDay()
+        val log = container.settings.errorLog.first()
+        // The commonest kind of mistake first; the round is about that one habit.
+        val top = ErrorLog.profile(log, today).firstOrNull()?.kind
+        val keys = ErrorLog.drill(log, top).ifEmpty { ErrorLog.drill(log) }
+        val spots = keys.map { (lesson, index) -> WeakSpot(lesson, index, null, "", today) }
+        val picked = WeakSpots.resolve(spots, container.content.load().units)
+        if (picked.isEmpty()) {
+            _state.value = LessonUiState.Error("Nothing to practise yet. Mistakes in typed answers collect here as you go.")
+            return
+        }
+        origins = picked.map { it.first }
+        showRound(
+            Lesson(
+                id = Practice.ERRORS_LESSON_ID,
+                title = Practice.ERRORS_TITLE,
+                minutes = (picked.size + 1) / 2,
+                exercises = picked.map { it.second },
+                goal = if (top != null) {
+                    "Your commonest slip lately is ${top.english.lowercase()} (${top.italian.lowercase()}). " +
+                        "These are the questions where it happened. ${top.tip}"
+                } else {
+                    "Questions you got wrong lately, for another go."
+                },
             ),
         )
     }
@@ -424,13 +466,30 @@ class LessonViewModel(
 
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
+        val kind = errorKindOf(running, feedback)
         _state.value = running.copy(
             feedback = feedback.copy(
+                errorKind = kind,
                 explanation = feedback.explanation ?: running.exercise.explanation,
                 canOverride = feedback.verdict != Verdict.CORRECT && canOverride(running.exercise),
                 sayIt = sayable(running.exercise, feedback).takeIf { running.speechEnabled },
             ),
         )
+    }
+
+    /** Names and logs the kind of a wrong typed answer; timed papers and checks are left alone. */
+    private fun errorKindOf(running: LessonUiState.Running, feedback: Feedback): ErrorKind? {
+        if (feedback.verdict != Verdict.WRONG || running.inRetry || running.lesson.timed || isCheck) return null
+        val given = feedback.given ?: return null
+        val target = feedback.target ?: return null
+        val kind = ErrorClassifier.classify(given, target) ?: return null
+        // Practice rounds store the exercise under its home lesson, so a drill can find it again.
+        val home = if (isPractice) origins.getOrNull(running.index)?.let { it.lessonId to it.exerciseIndex } else lessonId to running.index
+        if (home != null && lessonId != Practice.ERRORS_LESSON_ID) {
+            val entry = ErrorEntry(kind, home.first, home.second, LocalDate.now().toEpochDay())
+            viewModelScope.launch { container.settings.logError(entry) }
+        }
+        return kind
     }
 
     /** "Try again": the same exercise, clean, with the answer still hidden. */
@@ -457,8 +516,10 @@ class LessonViewModel(
         val running = _state.value as? LessonUiState.Running ?: return
         val feedback = running.feedback?.takeIf { it.canOverride } ?: return
         record(running, Verdict.CORRECT)
+        // It was not a mistake after all: take it out of "I tuoi errori" again.
+        if (feedback.errorKind != null) viewModelScope.launch { container.settings.dropLastError() }
         _state.value = running.copy(
-            feedback = feedback.copy(verdict = Verdict.CORRECT, note = "Counted as correct.", canOverride = false),
+            feedback = feedback.copy(verdict = Verdict.CORRECT, note = "Counted as correct.", canOverride = false, errorKind = null),
         )
     }
 

@@ -1,0 +1,203 @@
+{
+  "id": "b2-vicino",
+  "title": "Il vicino rumoroso",
+  "level": "B2",
+  "setting": "Your upstairs neighbour plays loud music late at night. You knock on his door.",
+  "goal": "Raise the problem politely, explain why it matters, and agree on a solution.",
+  "partner": "Paolo, il vicino",
+  "minutes": 6,
+  "start": "greet",
+  "states": [
+    {
+      "id": "greet",
+      "say": [
+        "Sì? Ah, buonasera. Mi dica."
+      ],
+      "expect": [
+        {
+          "match": [
+            "rumore",
+            "musica",
+            "festa",
+            "feste",
+            "alta",
+            "volume",
+            "notte",
+            "dormire",
+            "disturbo",
+            "disturbare",
+            "sentire"
+          ],
+          "next": "react"
+        },
+        {
+          "match": [
+            "scusi",
+            "scusa",
+            "vicino",
+            "abito",
+            "sotto",
+            "piano"
+          ],
+          "next": "intro"
+        }
+      ],
+      "reprompt": [
+        "Sì? Ha bisogno di qualcosa?"
+      ],
+      "hint": "Introduce yourself and the topic politely: Scusi il disturbo, abito al piano di sotto…",
+      "model": "Buonasera, scusi il disturbo. Abito al piano di sotto e volevo parlarle della musica la sera.",
+      "otherwise": "intro"
+    },
+    {
+      "id": "intro",
+      "say": [
+        "Ah, piacere. Ci siamo visti in ascensore, vero? C'è qualche problema?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "rumore",
+            "musica",
+            "festa",
+            "feste",
+            "alta",
+            "volume",
+            "notte",
+            "dormire",
+            "disturbo",
+            "disturbare",
+            "sentire",
+            "problema"
+          ],
+          "next": "react"
+        }
+      ],
+      "reprompt": [
+        "C'è qualcosa che non va?"
+      ],
+      "hint": "Name the problem: il problema è la musica alta di notte.",
+      "model": "Sì, il problema è la musica alta di notte.",
+      "otherwise": "react"
+    },
+    {
+      "id": "react",
+      "say": [
+        "Ah… la musica. Mah, non mi sembra così alta. E poi non è mica tardi."
+      ],
+      "expect": [
+        {
+          "match": [
+            "mezzanotte",
+            "tardi",
+            "undici",
+            "dopo",
+            "lavoro",
+            "presto",
+            "sveglio",
+            "alzo",
+            "regolamento",
+            "condominio",
+            "bambino",
+            "bambini"
+          ],
+          "next": "admit"
+        }
+      ],
+      "reprompt": [
+        "Davvero si sente così tanto?"
+      ],
+      "hint": "Explain why it matters: va avanti fino a mezzanotte e mi alzo presto per lavoro.",
+      "model": "Capisco, ma spesso va avanti fino a mezzanotte e io mi alzo alle sei per lavoro.",
+      "otherwise": "admit"
+    },
+    {
+      "id": "admit",
+      "say": [
+        "Ah, non sapevo che si sentisse così tanto. Cosa proporrebbe?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "dopo",
+            "entro",
+            "dieci",
+            "undici",
+            "abbassare",
+            "abbassi",
+            "volume",
+            "cuffie",
+            "settimana",
+            "tappeto"
+          ],
+          "next": "deal"
+        }
+      ],
+      "reprompt": [
+        "Che soluzione vede?"
+      ],
+      "hint": "Propose something: Potrebbe abbassare il volume dopo le undici?",
+      "model": "Potrebbe abbassare il volume dopo le undici, almeno nei giorni feriali?",
+      "otherwise": "deal"
+    },
+    {
+      "id": "deal",
+      "say": [
+        "Va bene, mi sembra giusto. Dopo le undici abbasso, e nel fine settimana magari un po' più tardi, se per lei va bene."
+      ],
+      "expect": [
+        {
+          "match": [
+            "va bene",
+            "d'accordo",
+            "perfetto",
+            "benissimo",
+            "grazie",
+            "capito",
+            "certo",
+            "ottimo",
+            "giusto",
+            "comprensione"
+          ],
+          "next": "bye"
+        }
+      ],
+      "reprompt": [
+        "Allora siamo d'accordo?"
+      ],
+      "hint": "Agree and thank him: Perfetto, grazie per la comprensione.",
+      "model": "Perfetto, grazie per la comprensione.",
+      "otherwise": "bye",
+      "goal": true
+    },
+    {
+      "id": "bye",
+      "say": [
+        "Figuriamoci, anzi, grazie di avermelo detto di persona. Buona serata!"
+      ],
+      "end": true
+    }
+  ],
+  "phrases": [
+    {
+      "it": "Scusi il disturbo.",
+      "en": "Sorry to bother you."
+    },
+    {
+      "it": "Volevo parlarle di una cosa.",
+      "en": "I wanted to talk to you about something."
+    },
+    {
+      "it": "La musica si sente fino a mezzanotte.",
+      "en": "The music can be heard until midnight."
+    },
+    {
+      "it": "Potrebbe abbassare il volume dopo le undici?",
+      "en": "Could you turn the volume down after eleven?"
+    },
+    {
+      "it": "Grazie per la comprensione.",
+      "en": "Thanks for understanding."
+    }
+  ]
+}

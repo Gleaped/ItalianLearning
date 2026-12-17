@@ -24,6 +24,7 @@ import com.gleaped.italianlearning.ui.oral.OralScreen
 import com.gleaped.italianlearning.ui.conversation.ConversationScreen
 import com.gleaped.italianlearning.ui.oral.OralExamScreen
 import com.gleaped.italianlearning.ui.practice.VerbDrillScreen
+import com.gleaped.italianlearning.ui.practice.SoundDrillScreen
 import com.gleaped.italianlearning.ui.progress.WritingScreen
 import android.net.Uri
 import androidx.annotation.DrawableRes
@@ -71,6 +72,13 @@ import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.StepKind
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import com.gleaped.italianlearning.ui.session.SessionStrip
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 object Routes {
     const val TODAY = "today"
@@ -89,9 +97,18 @@ object Routes {
     const val ORAL_EXAM = "oral-exam"
     const val PAPERS = "papers"
     const val VERBS = "verbs"
+    const val GYM = "gym"
+    const val EARS = "ears"
+    const val WALK = "walk"
+    const val RADIO = "radio"
+    const val TRAPS = "traps"
+    const val NUMBERS = "numbers"
+    const val PRONOUNS = "pronouns"
+    const val PREPOSITIONS = "prepositions"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
+    const val DIARY = "diary"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -143,6 +160,40 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             .reviewCounts(container.settings.settings.map { it.dailyNewCards }.distinctUntilChanged())
             .map { it.first + it.second }
     }.collectAsStateWithLifecycle(0)
+    val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    /** Opens [step], replacing a lesson that is showing so Back returns to Today. */
+    fun openStep(step: SessionStep) {
+        val onLesson = nav.currentBackStackEntry?.destination?.route == Routes.LESSON
+        if (step.kind == StepKind.REVIEW) {
+            if (onLesson) nav.popBackStack()
+            nav.navigateTopLevel(Routes.REVIEW)
+        } else {
+            nav.navigate(Routes.lesson(step.unitId, step.lessonId)) {
+                if (onLesson) popUpTo(Routes.LESSON) { inclusive = true }
+            }
+        }
+    }
+
+    /** The current step is done: open the next one, or end the session on Today. */
+    fun advanceSession() {
+        val next = GuidedSessionHolder.advance()
+        if (next != null) {
+            openStep(next)
+        } else {
+            scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+            if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
+            nav.navigateTopLevel(Routes.TODAY)
+        }
+    }
+
+    /** Label of the button that moves on from the current step. */
+    fun nextLabel(): String {
+        val s = session ?: return ""
+        val next = s.steps.getOrNull(s.index + 1)
+        return if (next == null) "Finish the session" else "Next: ${next.label}"
+    }
 
     Scaffold(
         topBar = {
@@ -218,7 +269,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 // One keyboard inset for every screen (#5): content always ends at the keyboard's top.
                 .imePadding(),
         ) {
-            NavHost(navController = nav, startDestination = Routes.TODAY) {
+          Column(Modifier.fillMaxSize()) {
+            val active = session
+            val onStep = active != null && when (currentRoute) {
+                Routes.REVIEW -> active.onReview
+                Routes.LESSON -> backStack?.arguments?.let {
+                    active.isCurrentLesson(it.getString("unitId").orEmpty(), it.getString("lessonId").orEmpty())
+                } == true
+                else -> false
+            }
+            if (active != null && onStep) {
+                SessionStrip(active, onSkip = { advanceSession() }, onEnd = { GuidedSessionHolder.stop() })
+            }
+            NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
                         onStartLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
@@ -228,12 +291,16 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onProgress = { nav.navigate(Routes.PROGRESS) { launchSingleTop = true } },
                         onMix = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.MIX_LESSON_ID)) },
                         onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
+                        onErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
                         onExamSettings = { nav.navigateTopLevel(Routes.SETTINGS) },
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
-                        onVerbs = { nav.navigate(Routes.VERBS) { launchSingleTop = true } },
+                        onGym = { nav.navigate(Routes.GYM) { launchSingleTop = true } },
+                        onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
+                        onResumeSession = { session?.current?.let { openStep(it) } },
+                        onEndSession = { GuidedSessionHolder.stop() },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -243,13 +310,55 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenWriting = { nav.navigate(Routes.WRITING) { launchSingleTop = true } },
                         onOpenOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onOpenPapers = { nav.navigate(Routes.PAPERS) { launchSingleTop = true } },
+                        onDrillErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
+                        onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
+                        onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                     )
+                }
+                composable(Routes.DIARY) {
+                    com.gleaped.italianlearning.ui.diary.DiaryScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })
                 }
+                composable(Routes.GYM) {
+                    fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+                    com.gleaped.italianlearning.ui.practice.PracticeHubScreen(
+                        onBack = { nav.popBackStack() },
+                        onEars = { go(Routes.EARS) },
+                        onNumbers = { go(Routes.NUMBERS) },
+                        onRadio = { go(Routes.RADIO) },
+                        onWalk = { go(Routes.WALK) },
+                        onVerbs = { go(Routes.VERBS) },
+                        onPronouns = { go(Routes.PRONOUNS) },
+                        onPrepositions = { go(Routes.PREPOSITIONS) },
+                        onTraps = { go(Routes.TRAPS) },
+                        onDiary = { go(Routes.DIARY) },
+                    )
+                }
                 composable(Routes.VERBS) {
                     VerbDrillScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.EARS) {
+                    SoundDrillScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.WALK) {
+                    com.gleaped.italianlearning.ui.practice.WalkScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.RADIO) {
+                    com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.TRAPS) {
+                    com.gleaped.italianlearning.ui.practice.TrapsScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.NUMBERS) {
+                    com.gleaped.italianlearning.ui.practice.NumbersScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.PRONOUNS) {
+                    com.gleaped.italianlearning.ui.practice.PronounsScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.PREPOSITIONS) {
+                    com.gleaped.italianlearning.ui.practice.PrepositionsScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })
@@ -303,7 +412,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.REVIEW) {
-                    ReviewScreen(onDone = { nav.navigateTopLevel(Routes.TODAY) })
+                    val inSession = session?.onReview == true
+                    ReviewScreen(
+                        onDone = { if (inSession) advanceSession() else nav.navigateTopLevel(Routes.TODAY) },
+                        sessionNextLabel = if (inSession) nextLabel() else null,
+                    )
                 }
                 composable(Routes.SETTINGS) {
                     SettingsScreen()
@@ -358,9 +471,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         },
                         onOpenRule = { nav.navigate(Routes.grammarTopic(it)) },
                         onOpenWord = { nav.navigate(Routes.word(it)) },
+                        sessionNextLabel = if (session?.isCurrentLesson(unitId, lessonId) == true) nextLabel() else null,
+                        onSessionNext = { advanceSession() },
+                        onSessionPause = {
+                            // The step is done; the session waits on Today for the next one.
+                            if (GuidedSessionHolder.advance() == null) {
+                                scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+                            }
+                            nav.popBackStack()
+                        },
                     )
                 }
             }
+          }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {
                 val link = deepLink ?: return@LaunchedEffect

@@ -1,0 +1,1313 @@
+{
+ "traps": [
+  {
+   "id": "ff-attualmente",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "Actually, I'm Scottish.",
+   "right": "In realtà sono scozzese.",
+   "wrong": [
+    "Attualmente sono scozzese."
+   ],
+   "why": "Attualmente means “currently”. “Actually” is in realtà or in effetti."
+  },
+  {
+   "id": "ff-eventualmente",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "Eventually he found the keys.",
+   "right": "Alla fine ha trovato le chiavi.",
+   "wrong": [
+    "Eventualmente ha trovato le chiavi."
+   ],
+   "why": "Eventualmente means “if need be, possibly”. “Eventually” is alla fine or prima o poi."
+  },
+  {
+   "id": "ff-libreria",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I borrowed it from the library.",
+   "right": "L'ho preso in prestito in biblioteca.",
+   "wrong": [
+    "L'ho preso in prestito in libreria."
+   ],
+   "why": "A libreria is a bookshop (or a bookcase). A library is a biblioteca."
+  },
+  {
+   "id": "ff-parenti",
+   "kind": "FALSE_FRIEND",
+   "level": "A1",
+   "en": "My parents live in Leeds.",
+   "right": "I miei genitori vivono a Leeds.",
+   "wrong": [
+    "I miei parenti vivono a Leeds."
+   ],
+   "why": "Parenti are relatives in general. Parents are genitori."
+  },
+  {
+   "id": "ff-camera",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I left the camera at home.",
+   "right": "Ho lasciato la macchina fotografica a casa.",
+   "wrong": [
+    "Ho lasciato la camera a casa."
+   ],
+   "why": "A camera is a room (camera da letto, a bedroom). A camera is a macchina fotografica."
+  },
+  {
+   "id": "ff-fattoria",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "He works in a factory.",
+   "right": "Lavora in una fabbrica.",
+   "wrong": [
+    "Lavora in una fattoria."
+   ],
+   "why": "A fattoria is a farm. A factory is a fabbrica."
+  },
+  {
+   "id": "ff-sensibile",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "It's a sensible decision.",
+   "right": "È una decisione sensata.",
+   "wrong": [
+    "È una decisione sensibile."
+   ],
+   "why": "Sensibile means “sensitive”. Sensible is sensato or ragionevole."
+  },
+  {
+   "id": "ff-conservanti",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "Does it contain preservatives?",
+   "right": "Contiene conservanti?",
+   "wrong": [
+    "Contiene preservativi?"
+   ],
+   "why": "A preservativo is a condom. Preservatives in food are conservanti."
+  },
+  {
+   "id": "ff-annoiato",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "I'm really annoyed.",
+   "right": "Sono proprio seccato.",
+   "wrong": [
+    "Sono proprio annoiato."
+   ],
+   "why": "Annoiato means “bored”. Annoyed is seccato, infastidito or irritato."
+  },
+  {
+   "id": "ff-educata",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "She's very well educated.",
+   "right": "È molto istruita.",
+   "wrong": [
+    "È molto educata."
+   ],
+   "why": "Educato means “polite, well brought up”. Well educated is istruito or colto."
+  },
+  {
+   "id": "ff-magazzino",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I read it in a magazine.",
+   "right": "L'ho letto su una rivista.",
+   "wrong": [
+    "L'ho letto su un magazzino."
+   ],
+   "why": "A magazzino is a warehouse or storeroom. A magazine is a rivista."
+  },
+  {
+   "id": "ff-argomento",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "We had an argument.",
+   "right": "Abbiamo litigato.",
+   "wrong": [
+    "Abbiamo avuto un argomento."
+   ],
+   "why": "An argomento is a topic or subject. To have an argument is litigare (or una lite, una discussione)."
+  },
+  {
+   "id": "ff-pretendere",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "He's pretending to be asleep.",
+   "right": "Fa finta di dormire.",
+   "wrong": [
+    "Pretende di dormire."
+   ],
+   "why": "Pretendere means “to demand, to claim”. To pretend is fare finta or fingere."
+  },
+  {
+   "id": "ff-firma",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "The firm is based in Milan.",
+   "right": "L'azienda ha sede a Milano.",
+   "wrong": [
+    "La firma ha sede a Milano."
+   ],
+   "why": "A firma is a signature. A firm is un'azienda or una ditta."
+  },
+  {
+   "id": "ff-francobollo",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I need a stamp.",
+   "right": "Mi serve un francobollo.",
+   "wrong": [
+    "Mi serve una stampa."
+   ],
+   "why": "Stampa is printing, or a print (and la stampa is the press). A postage stamp is un francobollo."
+  },
+  {
+   "id": "ff-voce",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "There's a rumour going round.",
+   "right": "Gira una voce.",
+   "wrong": [
+    "Gira un rumore."
+   ],
+   "why": "A rumore is a noise. A rumour is una voce: gira voce che…"
+  },
+  {
+   "id": "ff-conveniente",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "The hotel is very convenient for the station.",
+   "right": "L'albergo è molto comodo per la stazione.",
+   "wrong": [
+    "L'albergo è molto conveniente per la stazione."
+   ],
+   "why": "Conveniente means good value or advantageous. Handy and convenient is comodo."
+  },
+  {
+   "id": "ff-simpatica",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "She was very sympathetic when I was ill.",
+   "right": "È stata molto comprensiva quando stavo male.",
+   "wrong": [
+    "È stata molto simpatica quando stavo male."
+   ],
+   "why": "Simpatico means likeable, nice. Sympathetic is comprensivo."
+  },
+  {
+   "id": "ff-mensa",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "We eat in the canteen.",
+   "right": "Mangiamo in mensa.",
+   "wrong": [
+    "Mangiamo in cantina."
+   ],
+   "why": "A cantina is a cellar (or a winery). A canteen is la mensa."
+  },
+  {
+   "id": "ff-rumorosi",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "The neighbours are noisy.",
+   "right": "I vicini sono rumorosi.",
+   "wrong": [
+    "I vicini sono noiosi."
+   ],
+   "why": "Noioso means boring. Noisy is rumoroso."
+  },
+  {
+   "id": "ff-registrare",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I recorded the meeting.",
+   "right": "Ho registrato la riunione.",
+   "wrong": [
+    "Ho ricordato la riunione."
+   ],
+   "why": "Ricordare means to remember. To record is registrare."
+  },
+  {
+   "id": "ff-conferenza",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "There's a lecture on Dante tonight.",
+   "right": "Stasera c'è una conferenza su Dante.",
+   "wrong": [
+    "Stasera c'è una lettura su Dante."
+   ],
+   "why": "A lettura is a reading. A public lecture is una conferenza; a university one is una lezione."
+  },
+  {
+   "id": "ff-accorgersi",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "I realised I'd lost my wallet.",
+   "right": "Mi sono accorto di aver perso il portafoglio.",
+   "wrong": [
+    "Ho realizzato di aver perso il portafoglio."
+   ],
+   "why": "Realizzare first means to make something real, to achieve it. To realise is accorgersi or rendersi conto."
+  },
+  {
+   "id": "ff-direttrice",
+   "kind": "FALSE_FRIEND",
+   "level": "B2",
+   "en": "She's the editor of a newspaper.",
+   "right": "È la direttrice di un giornale.",
+   "wrong": [
+    "È l'editrice di un giornale."
+   ],
+   "why": "An editore is a publisher. A newspaper's editor is il direttore (la direttrice)."
+  },
+  {
+   "id": "ff-marciapiede",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "Walk on the pavement.",
+   "right": "Cammina sul marciapiede.",
+   "wrong": [
+    "Cammina sul pavimento."
+   ],
+   "why": "Il pavimento is the floor inside a building. The pavement is il marciapiede."
+  },
+  {
+   "id": "ff-lusso",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "We stayed in a luxury hotel.",
+   "right": "Siamo stati in un albergo di lusso.",
+   "wrong": [
+    "Siamo stati in un albergo di lussuria."
+   ],
+   "why": "Lussuria is lust. Luxury is il lusso."
+  },
+  {
+   "id": "ff-diario",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I keep a diary.",
+   "right": "Tengo un diario.",
+   "wrong": [
+    "Tengo un'agenda."
+   ],
+   "why": "An agenda is a planner for appointments. A diary you write in is un diario."
+  },
+  {
+   "id": "ff-coraggiosa",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "She's very brave.",
+   "right": "È molto coraggiosa.",
+   "wrong": [
+    "È molto brava."
+   ],
+   "why": "Bravo means good at something, or well done. Brave is coraggioso."
+  },
+  {
+   "id": "ff-stoffa",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "What fabric is it?",
+   "right": "Di che stoffa è?",
+   "wrong": [
+    "Di che fabbrica è?"
+   ],
+   "why": "A fabbrica is a factory. Fabric is stoffa or tessuto."
+  },
+  {
+   "id": "ff-benzina",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "We need petrol.",
+   "right": "Ci serve la benzina.",
+   "wrong": [
+    "Ci serve il petrolio."
+   ],
+   "why": "Il petrolio is crude oil. Petrol is la benzina."
+  },
+  {
+   "id": "ff-eccitato",
+   "kind": "FALSE_FRIEND",
+   "level": "B1",
+   "en": "I'm excited about the trip.",
+   "right": "Non vedo l'ora di partire.",
+   "wrong": [
+    "Sono eccitato per il viaggio."
+   ],
+   "why": "Eccitato usually sounds sexual. Say non vedo l'ora, or sono emozionato."
+  },
+  {
+   "id": "ff-romanzo",
+   "kind": "FALSE_FRIEND",
+   "level": "A2",
+   "en": "I'm reading a novel.",
+   "right": "Sto leggendo un romanzo.",
+   "wrong": [
+    "Sto leggendo una novella."
+   ],
+   "why": "A novella is a short story. A novel is un romanzo."
+  },
+  {
+   "id": "c-anni",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I'm thirty.",
+   "right": "Ho trent'anni.",
+   "wrong": [
+    "Sono trent'anni."
+   ],
+   "why": "Age is something you have: ho trent'anni."
+  },
+  {
+   "id": "c-fame",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I'm hungry.",
+   "right": "Ho fame.",
+   "wrong": [
+    "Sono affamato."
+   ],
+   "why": "Hunger, thirst, heat and cold are things you have: ho fame, ho sete, ho caldo, ho freddo."
+  },
+  {
+   "id": "c-freddo",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I'm cold.",
+   "right": "Ho freddo.",
+   "wrong": [
+    "Sono freddo."
+   ],
+   "why": "Sono freddo means your manner is cold. Feeling cold is ho freddo."
+  },
+  {
+   "id": "c-ragione",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "You're right.",
+   "right": "Hai ragione.",
+   "wrong": [
+    "Sei giusto."
+   ],
+   "why": "Being right is having reason: hai ragione. Torto is the opposite: hai torto."
+  },
+  {
+   "id": "c-paura",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I'm afraid of dogs.",
+   "right": "Ho paura dei cani.",
+   "wrong": [
+    "Sono impaurito dei cani."
+   ],
+   "why": "Fear is something you have: ho paura di…"
+  },
+  {
+   "id": "c-decisione",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I have to make a decision.",
+   "right": "Devo prendere una decisione.",
+   "wrong": [
+    "Devo fare una decisione."
+   ],
+   "why": "Italian takes a decision: prendere una decisione."
+  },
+  {
+   "id": "c-domanda",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "Can I ask a question?",
+   "right": "Posso fare una domanda?",
+   "wrong": [
+    "Posso chiedere una domanda?"
+   ],
+   "why": "You make a question: fare una domanda. Chiedere is for asking for something or asking someone."
+  },
+  {
+   "id": "c-foto",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I'll take a photo.",
+   "right": "Faccio una foto.",
+   "wrong": [
+    "Prendo una foto."
+   ],
+   "why": "Photos are made: fare una foto (or scattare)."
+  },
+  {
+   "id": "c-doccia",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I'm having a shower.",
+   "right": "Faccio la doccia.",
+   "wrong": [
+    "Prendo la doccia."
+   ],
+   "why": "Showers and baths are made: fare la doccia, fare il bagno."
+  },
+  {
+   "id": "c-colazione",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "We have breakfast at eight.",
+   "right": "Facciamo colazione alle otto.",
+   "wrong": [
+    "Abbiamo colazione alle otto."
+   ],
+   "why": "Meals are made: fare colazione. For lunch and dinner use the verbs pranzare and cenare."
+  },
+  {
+   "id": "c-divertitevi",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "Have a good time!",
+   "right": "Divertitevi!",
+   "wrong": [
+    "Abbiate un buon tempo!"
+   ],
+   "why": "Have a good time is one verb: divertirsi. Divertiti! to one person."
+  },
+  {
+   "id": "c-attenzione",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "Pay attention!",
+   "right": "Fai attenzione!",
+   "wrong": [
+    "Paga attenzione!"
+   ],
+   "why": "Attention is made, not paid: fare attenzione, or stare attento."
+  },
+  {
+   "id": "c-voglia",
+   "kind": "SAYING",
+   "level": "B1",
+   "en": "I feel like a pizza.",
+   "right": "Ho voglia di una pizza.",
+   "wrong": [
+    "Mi sento come una pizza."
+   ],
+   "why": "Mi sento come una pizza means you feel you are a pizza. Wanting something is avere voglia di."
+  },
+  {
+   "id": "c-decidi",
+   "kind": "SAYING",
+   "level": "B1",
+   "en": "It's up to you.",
+   "right": "Decidi tu.",
+   "wrong": [
+    "È su di te."
+   ],
+   "why": "Say who decides: decidi tu, or dipende da te, or sta a te."
+  },
+  {
+   "id": "c-senso",
+   "kind": "SAYING",
+   "level": "B1",
+   "en": "That makes sense.",
+   "right": "Ha senso.",
+   "wrong": [
+    "Fa senso."
+   ],
+   "why": "Fa senso means “it's disgusting, it gives me the creeps”. Making sense is avere senso."
+  },
+  {
+   "id": "c-finito",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I'm finished.",
+   "right": "Ho finito.",
+   "wrong": [
+    "Sono finito."
+   ],
+   "why": "Sono finito means “I'm done for, I'm ruined”. Having finished something is ho finito."
+  },
+  {
+   "id": "c-ritardo",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "Sorry, I'm late.",
+   "right": "Scusa, sono in ritardo.",
+   "wrong": [
+    "Scusa, sono tardi."
+   ],
+   "why": "Tardi is an adverb (è tardi, it's late). A person is in ritardo."
+  },
+  {
+   "id": "c-scorso",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "Last year we went to Sicily.",
+   "right": "L'anno scorso siamo andati in Sicilia.",
+   "wrong": [
+    "L'ultimo anno siamo andati in Sicilia."
+   ],
+   "why": "L'ultimo anno is the final year of something. Last year is l'anno scorso (or l'anno passato)."
+  },
+  {
+   "id": "c-fa",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "Two years ago.",
+   "right": "Due anni fa.",
+   "wrong": [
+    "Fa due anni."
+   ],
+   "why": "Fa comes after the time: due anni fa, poco fa."
+  },
+  {
+   "id": "c-ci-vuole",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "It takes an hour.",
+   "right": "Ci vuole un'ora.",
+   "wrong": [
+    "Prende un'ora."
+   ],
+   "why": "Time needed is ci vuole (one thing) or ci vogliono (several): ci vogliono due ore."
+  },
+  {
+   "id": "c-passato",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I spent a week in Rome.",
+   "right": "Ho passato una settimana a Roma.",
+   "wrong": [
+    "Ho speso una settimana a Roma."
+   ],
+   "why": "Spendere is only for money. Time is passato or trascorso."
+  },
+  {
+   "id": "c-restituito",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I gave the book back.",
+   "right": "Ho restituito il libro.",
+   "wrong": [
+    "Ho ritornato il libro."
+   ],
+   "why": "Ritornare means to go back. Giving something back is restituire or ridare."
+  },
+  {
+   "id": "c-suono",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I play the guitar.",
+   "right": "Suono la chitarra.",
+   "wrong": [
+    "Gioco la chitarra."
+   ],
+   "why": "Instruments are suonati. Giocare is for games and sports."
+  },
+  {
+   "id": "c-gioco",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I play football.",
+   "right": "Gioco a calcio.",
+   "wrong": [
+    "Gioco calcio."
+   ],
+   "why": "Sports and games take a: gioco a calcio, a carte, a scacchi."
+  },
+  {
+   "id": "c-trovare",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I'm going to visit my grandmother.",
+   "right": "Vado a trovare la nonna.",
+   "wrong": [
+    "Vado a visitare la nonna."
+   ],
+   "why": "Visiting a person is andare a trovare. Visitare is for places, and for doctors examining you."
+  },
+  {
+   "id": "c-conosci",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "Do you know Marco?",
+   "right": "Conosci Marco?",
+   "wrong": [
+    "Sai Marco?"
+   ],
+   "why": "Conoscere is for people and places. Sapere is for facts and skills."
+  },
+  {
+   "id": "c-so",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "I can swim.",
+   "right": "So nuotare.",
+   "wrong": [
+    "Posso nuotare."
+   ],
+   "why": "A learned skill is sapere: so nuotare. Potere is being able or allowed right now."
+  },
+  {
+   "id": "c-lasciato",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I left my keys at home.",
+   "right": "Ho lasciato le chiavi a casa.",
+   "wrong": [
+    "Sono partito le chiavi a casa."
+   ],
+   "why": "Leaving something somewhere is lasciare. Partire is leaving on a journey, with no object."
+  },
+  {
+   "id": "c-io",
+   "kind": "SAYING",
+   "level": "A1",
+   "en": "Who is it? It's me.",
+   "right": "Chi è? Sono io.",
+   "wrong": [
+    "Chi è? È me."
+   ],
+   "why": "Italian says “I am I”: sono io, sei tu, siamo noi."
+  },
+  {
+   "id": "c-arrabbiato",
+   "kind": "SAYING",
+   "level": "B1",
+   "en": "He got angry.",
+   "right": "Si è arrabbiato.",
+   "wrong": [
+    "Ha diventato arrabbiato."
+   ],
+   "why": "Many “get” changes are one reflexive verb: arrabbiarsi, stancarsi, annoiarsi. Diventare takes essere anyway."
+  },
+  {
+   "id": "c-sposati",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "They got married in June.",
+   "right": "Si sono sposati a giugno.",
+   "wrong": [
+    "Hanno sposato a giugno."
+   ],
+   "why": "Getting married is sposarsi. Sposare alone needs an object: ha sposato Luca."
+  },
+  {
+   "id": "c-comprero",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I'm going to buy a car.",
+   "right": "Comprerò una macchina.",
+   "wrong": [
+    "Sto andando a comprare una macchina."
+   ],
+   "why": "Sto andando a… only means you are on your way. Plans use the present or the future: compro, comprerò."
+  },
+  {
+   "id": "c-usavo",
+   "kind": "SAYING",
+   "level": "A2",
+   "en": "I used to play tennis.",
+   "right": "Giocavo a tennis.",
+   "wrong": [
+    "Usavo giocare a tennis."
+   ],
+   "why": "“Used to” is the imperfetto: giocavo, abitavo, andavo."
+  },
+  {
+   "id": "s-piacciono",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "I like books.",
+   "right": "Mi piacciono i libri.",
+   "wrong": [
+    "Io piaccio i libri."
+   ],
+   "why": "With piacere the thing liked is the subject: i libri piacciono a me."
+  },
+  {
+   "id": "s-manchi",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "I miss you.",
+   "right": "Mi manchi.",
+   "wrong": [
+    "Ti manco."
+   ],
+   "why": "Mancare works like piacere: you are missing to me. Ti manco means “you miss me”."
+  },
+  {
+   "id": "s-piove",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "It's raining.",
+   "right": "Piove.",
+   "wrong": [
+    "Esso piove."
+   ],
+   "why": "Weather verbs have no subject: piove, nevica, tira vento."
+  },
+  {
+   "id": "s-fa-caldo",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "It's hot today.",
+   "right": "Oggi fa caldo.",
+   "wrong": [
+    "Oggi è caldo."
+   ],
+   "why": "Weather heat and cold take fare: fa caldo, fa freddo, fa bel tempo."
+  },
+  {
+   "id": "s-ci-sono",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "There are two cats.",
+   "right": "Ci sono due gatti.",
+   "wrong": [
+    "Ci è due gatti."
+   ],
+   "why": "C'è for one, ci sono for more than one."
+  },
+  {
+   "id": "s-nessuno",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "I didn't see anyone.",
+   "right": "Non ho visto nessuno.",
+   "wrong": [
+    "Ho visto nessuno."
+   ],
+   "why": "Italian keeps non before the verb with nessuno, niente, mai: non ho visto nessuno."
+  },
+  {
+   "id": "s-niente",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "I don't have anything.",
+   "right": "Non ho niente.",
+   "wrong": [
+    "Ho niente."
+   ],
+   "why": "Double negatives are correct and required: non ho niente."
+  },
+  {
+   "id": "s-mio-libro",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "Where's my book?",
+   "right": "Dov'è il mio libro?",
+   "wrong": [
+    "Dov'è mio libro?"
+   ],
+   "why": "Possessives take the article: il mio libro, la tua casa."
+  },
+  {
+   "id": "s-mia-madre",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "My mother is a teacher.",
+   "right": "Mia madre fa l'insegnante.",
+   "wrong": [
+    "La mia madre fa l'insegnante."
+   ],
+   "why": "Single family members drop the article: mia madre, tuo fratello. Plurals keep it: le mie sorelle."
+  },
+  {
+   "id": "s-il-caffe",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "I love coffee.",
+   "right": "Amo il caffè.",
+   "wrong": [
+    "Amo caffè."
+   ],
+   "why": "Things in general take the article: amo il caffè, odio la pioggia."
+  },
+  {
+   "id": "s-gente",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "People are friendly here.",
+   "right": "Qui la gente è simpatica.",
+   "wrong": [
+    "Qui la gente sono simpatici."
+   ],
+   "why": "La gente is singular and feminine: la gente è, la gente dice."
+  },
+  {
+   "id": "s-testa",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "My head hurts.",
+   "right": "Mi fa male la testa.",
+   "wrong": [
+    "La mia testa fa male."
+   ],
+   "why": "Pain is said with mi fa male (one thing) or mi fanno male (several), and no possessive."
+  },
+  {
+   "id": "s-bisogno",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "I need a coffee.",
+   "right": "Ho bisogno di un caffè.",
+   "wrong": [
+    "Ho bisogno un caffè."
+   ],
+   "why": "Avere bisogno always takes di."
+  },
+  {
+   "id": "s-sia",
+   "kind": "STRUCTURE",
+   "level": "B1",
+   "en": "I think it's true.",
+   "right": "Penso che sia vero.",
+   "wrong": [
+    "Penso che è vero."
+   ],
+   "why": "Penso che, credo che and other opinions take the congiuntivo in careful Italian."
+  },
+  {
+   "id": "s-venga",
+   "kind": "STRUCTURE",
+   "level": "B1",
+   "en": "I want you to come.",
+   "right": "Voglio che tu venga.",
+   "wrong": [
+    "Voglio te venire."
+   ],
+   "why": "“Want someone to” is volere che + congiuntivo."
+  },
+  {
+   "id": "s-prima-di",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "Before leaving, call me.",
+   "right": "Prima di partire, chiamami.",
+   "wrong": [
+    "Prima partendo, chiamami."
+   ],
+   "why": "After a preposition Italian uses the infinitive: prima di partire."
+  },
+  {
+   "id": "s-grazie-di",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "Thanks for coming.",
+   "right": "Grazie di essere venuto.",
+   "wrong": [
+    "Grazie per venendo."
+   ],
+   "why": "After grazie di or per: the past infinitive, essere venuto, aver aiutato."
+  },
+  {
+   "id": "s-nuotare",
+   "kind": "STRUCTURE",
+   "level": "A1",
+   "en": "I like swimming.",
+   "right": "Mi piace nuotare.",
+   "wrong": [
+    "Mi piace nuotando."
+   ],
+   "why": "The -ing activity is an infinitive in Italian: mi piace nuotare, leggere è bello."
+  },
+  {
+   "id": "s-senza",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "He left without saying anything.",
+   "right": "È uscito senza dire niente.",
+   "wrong": [
+    "È uscito senza dicendo niente."
+   ],
+   "why": "Senza takes the infinitive: senza dire, senza pensare."
+  },
+  {
+   "id": "s-da-quanto",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "How long have you been studying Italian?",
+   "right": "Da quanto tempo studi l'italiano?",
+   "wrong": [
+    "Per quanto tempo hai studiato l'italiano?"
+   ],
+   "why": "Something still going on is in the present with da: da quanto tempo studi…?"
+  },
+  {
+   "id": "s-da-tre-anni",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "I've lived here for three years.",
+   "right": "Vivo qui da tre anni.",
+   "wrong": [
+    "Ho vissuto qui per tre anni."
+   ],
+   "why": "If you still live here, it's the present with da. Ho vissuto per tre anni means it's over."
+  },
+  {
+   "id": "s-aspetto-da",
+   "kind": "STRUCTURE",
+   "level": "A2",
+   "en": "I've been waiting for an hour.",
+   "right": "Aspetto da un'ora.",
+   "wrong": [
+    "Ho aspettato per un'ora."
+   ],
+   "why": "Still waiting, so present tense with da: aspetto da un'ora."
+  },
+  {
+   "id": "p-casa",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I'm going home.",
+   "right": "Vado a casa.",
+   "wrong": [
+    "Vado alla casa."
+   ],
+   "why": "Home as a destination is a casa, with no article."
+  },
+  {
+   "id": "p-roma",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I'm going to Rome.",
+   "right": "Vado a Roma.",
+   "wrong": [
+    "Vado in Roma."
+   ],
+   "why": "Cities take a. Countries and regions take in."
+  },
+  {
+   "id": "p-italia",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I'm going to Italy.",
+   "right": "Vado in Italia.",
+   "wrong": [
+    "Vado a Italia."
+   ],
+   "why": "Countries, regions and large islands take in: in Italia, in Toscana, in Sicilia."
+  },
+  {
+   "id": "p-lunedi",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "See you on Monday.",
+   "right": "Ci vediamo lunedì.",
+   "wrong": [
+    "Ci vediamo su lunedì."
+   ],
+   "why": "Days need no preposition: lunedì. Il lunedì means every Monday."
+  },
+  {
+   "id": "p-nel",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I was born in 1990.",
+   "right": "Sono nato nel 1990.",
+   "wrong": [
+    "Sono nato in 1990."
+   ],
+   "why": "Years take the article: nel 1990, dal 2010."
+  },
+  {
+   "id": "p-da-marco",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "We're having dinner at Marco's.",
+   "right": "Ceniamo da Marco.",
+   "wrong": [
+    "Ceniamo a Marco."
+   ],
+   "why": "At someone's place, or at a shop or doctor, is da: da Marco, dal medico, dal panettiere."
+  },
+  {
+   "id": "p-dipende",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "It depends on you.",
+   "right": "Dipende da te.",
+   "wrong": [
+    "Dipende su te."
+   ],
+   "why": "Dipendere takes da."
+  },
+  {
+   "id": "p-penso-a",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "I'm thinking about you.",
+   "right": "Penso a te.",
+   "wrong": [
+    "Penso di te."
+   ],
+   "why": "Thinking about someone is pensare a. Pensare di is having an opinion, or planning to: penso di partire."
+  },
+  {
+   "id": "p-aspetto",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I'm waiting for the bus.",
+   "right": "Aspetto l'autobus.",
+   "wrong": [
+    "Aspetto per l'autobus."
+   ],
+   "why": "Aspettare takes a direct object: no per."
+  },
+  {
+   "id": "p-cerco",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I'm looking for my keys.",
+   "right": "Cerco le chiavi.",
+   "wrong": [
+    "Cerco per le chiavi."
+   ],
+   "why": "Cercare takes a direct object: no per."
+  },
+  {
+   "id": "p-ascolto",
+   "kind": "PREPOSITION",
+   "level": "A1",
+   "en": "I listen to the radio.",
+   "right": "Ascolto la radio.",
+   "wrong": [
+    "Ascolto alla radio."
+   ],
+   "why": "Ascoltare takes a direct object: no a."
+  },
+  {
+   "id": "p-chiedo-a",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "I'll ask Marco.",
+   "right": "Chiedo a Marco.",
+   "wrong": [
+    "Chiedo Marco."
+   ],
+   "why": "You ask something to someone: chiedere a qualcuno."
+  },
+  {
+   "id": "p-telefono",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "I'll phone Marta.",
+   "right": "Telefono a Marta.",
+   "wrong": [
+    "Telefono Marta."
+   ],
+   "why": "Telefonare takes a. In pronouns: le telefono."
+  },
+  {
+   "id": "p-aiuto",
+   "kind": "PREPOSITION",
+   "level": "A2",
+   "en": "I'm helping Marta.",
+   "right": "Aiuto Marta.",
+   "wrong": [
+    "Aiuto a Marta."
+   ],
+   "why": "Aiutare takes a direct object: la aiuto. (A is used before an infinitive: aiutare a fare.)"
+  },
+  {
+   "id": "p-pagato",
+   "kind": "PREPOSITION",
+   "level": "B1",
+   "en": "I paid for dinner.",
+   "right": "Ho pagato la cena.",
+   "wrong": [
+    "Ho pagato per la cena."
+   ],
+   "why": "Pagare takes what you pay for directly: ho pagato il conto, ho pagato io."
+  },
+  {
+   "id": "g-problema",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "It's a big problem.",
+   "right": "È un grosso problema.",
+   "wrong": [
+    "È una grossa problema."
+   ],
+   "why": "Words in -ma from Greek are masculine: il problema, il programma, il sistema, il tema."
+  },
+  {
+   "id": "g-programma",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "The programme is interesting.",
+   "right": "Il programma è interessante.",
+   "wrong": [
+    "La programma è interessante."
+   ],
+   "why": "Il programma is masculine despite the -a."
+  },
+  {
+   "id": "g-foto",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "The photo is lovely.",
+   "right": "La foto è bella.",
+   "wrong": [
+    "Il foto è bello."
+   ],
+   "why": "Shortened words keep the gender of the full word: la foto(grafia), la moto, la radio, la bici."
+  },
+  {
+   "id": "g-mani",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "My hands are cold.",
+   "right": "Ho le mani fredde.",
+   "wrong": [
+    "Ho le mani freddi."
+   ],
+   "why": "La mano is feminine, plural le mani: adjectives agree in -e."
+  },
+  {
+   "id": "g-uova",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "I bought six eggs.",
+   "right": "Ho comprato sei uova.",
+   "wrong": [
+    "Ho comprato sei uovi."
+   ],
+   "why": "Uovo has an irregular feminine plural: le uova. Also le braccia, le dita, le labbra."
+  },
+  {
+   "id": "g-braccia",
+   "kind": "GENDER",
+   "level": "A2",
+   "en": "My arms hurt.",
+   "right": "Mi fanno male le braccia.",
+   "wrong": [
+    "Mi fanno male i bracci."
+   ],
+   "why": "Il braccio becomes le braccia, like il dito, le dita."
+  },
+  {
+   "id": "g-capelli",
+   "kind": "GENDER",
+   "level": "A1",
+   "en": "My hair is wet.",
+   "right": "Ho i capelli bagnati.",
+   "wrong": [
+    "Ho il capello bagnato."
+   ],
+   "why": "Hair on your head is plural: i capelli. Un capello is a single hair."
+  },
+  {
+   "id": "g-citta",
+   "kind": "GENDER",
+   "level": "A2",
+   "en": "The cities are beautiful.",
+   "right": "Le città sono belle.",
+   "wrong": [
+    "Le citte sono belle."
+   ],
+   "why": "Words ending in an accented vowel don't change in the plural: la città, le città."
+  },
+  {
+   "id": "g-crisi",
+   "kind": "GENDER",
+   "level": "A2",
+   "en": "The crises of the last ten years.",
+   "right": "Le crisi degli ultimi dieci anni.",
+   "wrong": [
+    "Le crise degli ultimi dieci anni."
+   ],
+   "why": "Words in -i don't change: la crisi, le crisi; l'analisi, le analisi."
+  },
+  {
+   "id": "t-andato",
+   "kind": "TENSE",
+   "level": "A1",
+   "en": "I went to the cinema.",
+   "right": "Sono andato al cinema.",
+   "wrong": [
+    "Ho andato al cinema."
+   ],
+   "why": "Verbs of movement towards somewhere take essere: sono andato, sono venuto, sono arrivato."
+  },
+  {
+   "id": "t-rimasto",
+   "kind": "TENSE",
+   "level": "A1",
+   "en": "I stayed at home.",
+   "right": "Sono rimasto a casa.",
+   "wrong": [
+    "Ho rimasto a casa."
+   ],
+   "why": "Rimanere and restare take essere."
+  },
+  {
+   "id": "t-cominciato",
+   "kind": "TENSE",
+   "level": "A2",
+   "en": "The film has started.",
+   "right": "Il film è cominciato.",
+   "wrong": [
+    "Il film ha cominciato."
+   ],
+   "why": "Without an object, cominciare and finire take essere: il film è finito. With one, avere: ho cominciato il libro."
+  },
+  {
+   "id": "t-stato",
+   "kind": "TENSE",
+   "level": "A1",
+   "en": "I've been to Rome.",
+   "right": "Sono stato a Roma.",
+   "wrong": [
+    "Ho stato a Roma."
+   ],
+   "why": "Essere takes essere: sono stato."
+  },
+  {
+   "id": "t-alzato",
+   "kind": "TENSE",
+   "level": "A1",
+   "en": "I got up early.",
+   "right": "Mi sono alzato presto.",
+   "wrong": [
+    "Ho alzato presto."
+   ],
+   "why": "Reflexive verbs always take essere: mi sono alzato, ci siamo divertiti."
+  },
+  {
+   "id": "t-andata",
+   "kind": "TENSE",
+   "level": "A1",
+   "en": "She went out.",
+   "right": "È uscita.",
+   "wrong": [
+    "È uscito."
+   ],
+   "why": "With essere the participle agrees with the subject: lei è uscita, loro sono usciti."
+  },
+  {
+   "id": "t-abitavo",
+   "kind": "TENSE",
+   "level": "A2",
+   "en": "When I was a child I lived in Bath.",
+   "right": "Da bambino abitavo a Bath.",
+   "wrong": [
+    "Da bambino ho abitato a Bath."
+   ],
+   "why": "Background and habits in the past are imperfetto: abitavo, andavo, ero."
+  },
+  {
+   "id": "t-sapevo",
+   "kind": "TENSE",
+   "level": "A2",
+   "en": "I didn't know you were here.",
+   "right": "Non sapevo che eri qui.",
+   "wrong": [
+    "Non ho saputo che eri qui."
+   ],
+   "why": "Not knowing is a state: non sapevo. Ho saputo means “I found out”."
+  }
+ ]
+}

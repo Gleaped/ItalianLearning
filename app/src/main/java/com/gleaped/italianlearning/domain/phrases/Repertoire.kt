@@ -1,0 +1,166 @@
+package com.gleaped.italianlearning.domain.phrases
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.text.Normalizer
+import kotlin.random.Random
+
+/** What a phrase does in talk; the order here is the order shown in Progress. */
+enum class PhraseFunction(val key: String, val italian: String, val english: String) {
+    OPINION("opinion", "Dare un'opinione", "Giving an opinion"),
+    AGREE("agree", "Essere d'accordo", "Agreeing"),
+    DISAGREE("disagree", "Non essere d'accordo", "Disagreeing politely"),
+    HEDGE("hedge", "Sfumare", "Softening"),
+    STRUCTURE("structure", "Organizzare il discorso", "Structuring"),
+    EXAMPLE("example", "Spiegare ed esemplificare", "Explaining"),
+    CAUSE("cause", "Cause e conseguenze", "Cause and result"),
+    CONTRAST("contrast", "Contrasto", "Contrast"),
+    CONCLUDE("conclude", "Concludere", "Concluding"),
+    REPAIR("repair", "Prendere tempo, chiarire", "Buying time, clarifying"),
+    POLITE("polite", "Cortesia", "Politeness"),
+    REACT("react", "Reagire", "Reacting"),
+    ;
+
+    companion object {
+        fun of(key: String): PhraseFunction? = entries.firstOrNull { it.key == key }
+    }
+}
+
+@Serializable
+data class Phrase(
+    val id: String,
+    val it: String,
+    val en: String,
+    val function: String,
+    val level: String,
+    /** Ways of saying it that count; the first is [it]. Matched on whole words, accents and case ignored. */
+    val forms: List<String> = emptyList(),
+) {
+    val kind: PhraseFunction? get() = PhraseFunction.of(function)
+}
+
+@Serializable
+private data class PhraseFile(val phrases: List<Phrase> = emptyList())
+
+/** How often a phrase has come out in the learner's own words: on how many days, and the last one. */
+data class PhraseUse(val days: Int, val lastDay: Long)
+
+/**
+ * The learner's active phrase repertoire: the formulaic chunks (connectors, hedges, opinion and
+ * repair phrases) that make speech sound fluent, counted when they turn up in the learner's own
+ * role-play turns and writing. A phrase counts once per day, so "used on 3 days" means it has
+ * really become the learner's own.
+ */
+object Repertoire {
+    /** Days of use after which a phrase counts as part of the learner's own Italian. */
+    const val OWNED_DAYS = 3
+
+    private val json = Json { ignoreUnknownKeys = true }
+    private val marks = Regex("\\p{Mn}+")
+    private val nonWord = Regex("[^\\p{L}\\p{N}]+")
+    private val levelOrder = listOf("A1", "A2", "B1", "B2", "C1", "C2")
+
+    fun parse(text: String): List<Phrase> = json.decodeFromString(PhraseFile.serializer(), text).phrases
+
+    /** Lowercase, accents gone, apostrophes and punctuation as spaces: "Sono d'accordo!" -> [sono, d, accordo]. */
+    fun tokens(text: String): List<String> =
+        Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
+            .replace(marks, "")
+            .split(nonWord)
+            .filter { it.isNotEmpty() }
+
+    /** Ids of the phrases that appear in [text] as whole words, in bank order. */
+    fun found(text: String, bank: List<Phrase>): List<String> {
+        val words = tokens(text)
+        if (words.isEmpty()) return emptyList()
+        return bank.filter { p -> (listOf(p.it) + p.forms).any { contains(words, tokens(it)) } }.map { it.id }
+    }
+
+    private fun contains(words: List<String>, part: List<String>): Boolean {
+        if (part.isEmpty() || part.size > words.size) return false
+        for (start in 0..words.size - part.size) {
+            if (part.indices.all { words[start + it] == part[it] }) return true
+        }
+        return false
+    }
+
+    /** Adds one day of use for each of [ids]; a phrase already counted [today] is left as it is. */
+    fun record(uses: Map<String, PhraseUse>, ids: Collection<String>, today: Long): Map<String, PhraseUse> {
+        if (ids.isEmpty()) return uses
+        val out = uses.toMutableMap()
+        ids.forEach { id ->
+            val old = out[id]
+            if (old == null) {
+                out[id] = PhraseUse(1, today)
+            } else if (old.lastDay != today) {
+                out[id] = PhraseUse(old.days + 1, today)
+            }
+        }
+        return out
+    }
+
+    /** Of [ids], the phrases the learner had never used before. */
+    fun newToday(before: Map<String, PhraseUse>, ids: Collection<String>): List<String> = ids.filter { it !in before }
+
+    fun serialize(uses: Map<String, PhraseUse>): String =
+        uses.entries.sortedBy { it.key }.joinToString(";") { "${it.key}:${it.value.days}:${it.value.lastDay}" }
+
+    fun deserialize(raw: String?): Map<String, PhraseUse> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        return raw.split(';').mapNotNull { part ->
+            val bits = part.split(':')
+            if (bits.size != 3) return@mapNotNull null
+            val days = bits[1].toIntOrNull() ?: return@mapNotNull null
+            val last = bits[2].toLongOrNull() ?: return@mapNotNull null
+            if (bits[0].isBlank() || days <= 0) null else bits[0] to PhraseUse(days, last)
+        }.toMap()
+    }
+
+    private fun rank(level: String): Int = levelOrder.indexOf(level.uppercase()).let { if (it < 0) levelOrder.size else it }
+
+    /**
+     * Up to [count] phrases to try next: at or below [level], least used first, preferring
+     * phrases near the top of the learner's level and spreading across functions.
+     */
+    fun targets(
+        bank: List<Phrase>,
+        uses: Map<String, PhraseUse>,
+        level: String,
+        count: Int = 3,
+        random: Random = Random.Default,
+    ): List<Phrase> {
+        val top = rank(level).coerceAtMost(levelOrder.lastIndex)
+        val open = bank.filter { rank(it.level) <= top && (uses[it.id]?.days ?: 0) < OWNED_DAYS }
+        if (open.isEmpty()) return emptyList()
+        // Least used first; within that, phrases of the learner's own level before easier ones.
+        val ordered = open.shuffled(random).sortedWith(
+            compareBy<Phrase>({ uses[it.id]?.days ?: 0 }, { top - rank(it.level) }),
+        )
+        val out = ArrayList<Phrase>()
+        val usedKinds = HashSet<String>()
+        for (p in ordered) {
+            if (out.size == count) break
+            if (usedKinds.add(p.function)) out += p
+        }
+        for (p in ordered) {
+            if (out.size == count) break
+            if (p !in out) out += p
+        }
+        return out
+    }
+
+    /** Per function: phrases used at least once, phrases owned (used on [OWNED_DAYS] days), and how many there are. */
+    data class FunctionTally(val kind: PhraseFunction, val used: Int, val owned: Int, val total: Int)
+
+    fun tally(bank: List<Phrase>, uses: Map<String, PhraseUse>): List<FunctionTally> =
+        PhraseFunction.entries.mapNotNull { kind ->
+            val inKind = bank.filter { it.function == kind.key }
+            if (inKind.isEmpty()) return@mapNotNull null
+            FunctionTally(
+                kind,
+                used = inKind.count { it.id in uses },
+                owned = inKind.count { (uses[it.id]?.days ?: 0) >= OWNED_DAYS },
+                total = inKind.size,
+            )
+        }
+}

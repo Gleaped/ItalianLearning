@@ -128,7 +128,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}) {
+fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -155,6 +155,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            CanDoSection()
+
             Text("By skill", style = MaterialTheme.typography.titleLarge)
             Text(
                 if (s.totalAnswers == 0) {
@@ -186,6 +188,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
             }
 
+            VocabSection()
+
             Text("What stays", style = MaterialTheme.typography.titleLarge)
             Text(
                 s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
@@ -195,6 +199,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
 
             Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
             ReadinessTable(s.readiness)
+
+            ErrorProfileSection(onDrill = onDrillErrors)
 
             Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
             if (s.weak.isEmpty()) {
@@ -229,6 +235,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
             OralSummary()
             OutlinedButton(onClick = onOpenOral, modifier = Modifier.fillMaxWidth()) { Text("Prova orale: record and score yourself") }
 
+            RepertoireSection(onPractise = onOpenConversation)
+
             Text("Real practice papers", style = MaterialTheme.typography.titleLarge)
             Text(
                 "Score a past paper you did on paper and compare it with the pass marks.",
@@ -243,6 +251,7 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedButton(onClick = onOpenWriting, modifier = Modifier.fillMaxWidth()) { Text("I miei testi") }
+            OutlinedButton(onClick = onOpenDiary, modifier = Modifier.fillMaxWidth()) { Text("Diario: a few sentences a day") }
         }
     }
 }

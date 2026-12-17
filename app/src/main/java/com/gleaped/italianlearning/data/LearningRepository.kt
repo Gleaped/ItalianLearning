@@ -314,6 +314,13 @@ class LearningRepository(private val db: AppDatabase) {
         return updated
     }
 
+    /** Makes the learner's own sentence the example of a word card and of its produce twin. */
+    suspend fun setOwnExample(cardId: String, sentence: String) {
+        val text = sentence.trim()
+        if (text.isEmpty()) return
+        srs.setExample(cardId, Cards.produceId(cardId), text)
+    }
+
     /**
      * Takes back a rating: puts [original] (the card as it was before [review]) back and
      * removes the review from today's activity count.
@@ -344,6 +351,25 @@ class LearningRepository(private val db: AppDatabase) {
     suspend fun startedUnitIds(): Set<String> = progress.startedUnitIds().toSet()
 
     /** Cards a review session would offer right now: due reviews plus today's new-card allowance. */
+    /** Deck words for the hands-free round ([WalkRound]): word cards only, Italian ready to be spoken. */
+    suspend fun walkCards(): List<com.gleaped.italianlearning.domain.practice.WalkCard> =
+        srs.all()
+            .filter { Cards.kindOf(it.id) == CardKind.RECOGNISE }
+            .map { c ->
+                com.gleaped.italianlearning.domain.practice.WalkCard(
+                    id = c.id,
+                    italian = com.gleaped.italianlearning.domain.speech.SpeakableText.forCard(c.front),
+                    english = com.gleaped.italianlearning.domain.practice.WalkRound.prompt(c.back),
+                    dueEpochDay = c.dueEpochDay,
+                    lapses = c.lapses,
+                    firstEpochDay = c.firstReviewedEpochDay,
+                )
+            }
+
+    /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
+    suspend fun secureWordFronts(days: Int): List<String> =
+        srs.all().filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.intervalDays >= days }.map { it.front }
+
     suspend fun reviewReadyCount(dailyNewCards: Int): Int {
         val day = today()
         val allowance = (dailyNewCards - srs.newIntroducedOn(day)).coerceAtLeast(0)
