@@ -69,6 +69,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
+import com.gleaped.italianlearning.domain.srs.SpokenRecall
+import com.gleaped.italianlearning.speech.SpeechCapture
 
 data class ReviewUiState(
     val loading: Boolean = true,
@@ -377,8 +379,9 @@ private fun RecogniseCard(
 }
 
 /**
- * Meaning shown, Italian produced. Typing is optional: the learner can also say the word and
- * tap "Show answer". A typed answer is checked, but the learner still rates how it went.
+ * Meaning shown, Italian produced. The learner can say it into the microphone (checked by the
+ * recogniser), type it (checked by the answer checker) or just say it to themselves and tap
+ * "Show answer". Either way the learner still rates how it went.
  */
 @Composable
 private fun ProduceCard(
@@ -388,6 +391,8 @@ private fun ProduceCard(
     whenBack: (Rating) -> String,
 ) {
     var typed by remember { mutableStateOf("") }
+    var spoken by remember { mutableStateOf<SpokenRecall?>(null) }
+    var micOff by remember { mutableStateOf(false) }
     val context = remember(card.id) { Cards.cloze(card.example, card.front) }
     Card(
         modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
@@ -413,7 +418,16 @@ private fun ProduceCard(
         }
     }
     if (state.revealed) {
-        if (typed.isNotBlank()) {
+        spoken?.let { s ->
+            Surface(color = verdictColor(s.verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    if (s.verdict == Verdict.CORRECT) "✓ You said: ${s.heard}" else "✗ I heard: ${s.heard}",
+                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+        }
+        if (spoken == null && typed.isNotBlank()) {
             val verdict = remember(typed) { Cards.gradeRecall(typed, card.front) }
             Surface(color = verdictColor(verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -429,12 +443,24 @@ private fun ProduceCard(
         }
         RatingChoices(onRate = vm::rate, whenBack = whenBack)
     } else {
+        if (state.speechEnabled && !micOff) {
+            // Saying it is the default: retrieval out loud is speaking practice too.
+            SpeechCapture(
+                enabled = true,
+                onResult = { heard ->
+                    spoken = Cards.gradeSpoken(heard, card.front)
+                    vm.reveal()
+                },
+                onUnavailable = { micOff = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         AnswerField(
             value = typed,
             onValueChange = { typed = it },
             enabled = true,
             onDone = vm::reveal,
-            label = "Type it, or just say it aloud",
+            label = if (state.speechEnabled && !micOff) "Or type it" else "Type it, or just say it aloud",
         )
         CheckButton(enabled = true, onClick = vm::reveal, label = if (typed.isBlank()) "Show answer" else "Check")
         if (state.canUndo) UndoButton(vm::undo)

@@ -33,6 +33,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   recogniser, you can always **type instead** or **skip**.
 - **Review** — spaced repetition (SM-2 with Again / Hard / Good / Easy) over unit vocabulary and lesson
   flashcards, with a daily limit for new cards.
+  *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
+  inside a longer phrase), or type it, or just think it and reveal.
 - **Reminders** — as many as you like, each with its own time and days of the week, individually switchable,
   plus a global pause. Friendly, varied copy (a short Italian phrase plus English, never guilt-tripping).
   If you haven't opened the app for 2+ days, reminders drop to at most one a day until you come back.
