@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.practice
 
+import com.gleaped.italianlearning.domain.feedback.ErrorKind
 import com.gleaped.italianlearning.domain.srs.ReviewLoad
 
 enum class StepKind { REVIEW, LESSON, WEAK, DRILL, SPEAK }
@@ -29,6 +30,22 @@ enum class DailyDrill(val label: String, val route: String) {
     companion object {
         /** Today's drill: they rotate, so over a week every one comes round (interleaved practice). */
         fun forDay(epochDay: Long): DailyDrill = entries[Math.floorMod(epochDay, entries.size.toLong()).toInt()]
+
+        /** The drill that trains the skill behind a kind of mistake, where there is one. */
+        fun forError(kind: ErrorKind?): DailyDrill? = when (kind) {
+            ErrorKind.PREPOSITION, ErrorKind.ARTICLE -> PREPOSITIONS
+            ErrorKind.ENDING -> VERBS
+            ErrorKind.WORD_ORDER -> PRONOUNS
+            ErrorKind.WORD_CHOICE -> TRAPS
+            else -> null
+        }
+
+        /**
+         * Today's drill, adapted: on even days the one that targets the learner's commonest recent
+         * mistake (if a drill trains it), otherwise the rotation, so practice stays interleaved.
+         */
+        fun choose(epochDay: Long, topError: ErrorKind?): DailyDrill =
+            forError(topError)?.takeIf { epochDay % 2 == 0L } ?: forDay(epochDay)
     }
 }
 

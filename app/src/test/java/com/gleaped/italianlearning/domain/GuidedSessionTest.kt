@@ -74,4 +74,14 @@ class GuidedSessionTest {
         val alone = GuidedSession.plan(0, null, 0, speakAvailable = true, speakDoneToday = false, drill = com.gleaped.italianlearning.domain.practice.DailyDrill.TRAPS)
         assertEquals(listOf(StepKind.SPEAK), alone.map { it.kind })
     }
+
+    @Test
+    fun theDrillTargetsTheCommonestMistakeEveryOtherDay() {
+        val d = com.gleaped.italianlearning.domain.practice.DailyDrill
+        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
+        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.PREPOSITIONS, d.choose(20_000, prep))
+        assertEquals(d.forDay(20_001), d.choose(20_001, prep))
+        assertEquals(d.forDay(20_000), d.choose(20_000, null))
+        assertEquals(d.forDay(20_000), d.choose(20_000, com.gleaped.italianlearning.domain.feedback.ErrorKind.MISSING))
+    }
 }

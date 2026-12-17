@@ -141,6 +141,7 @@ fun HomeScreen(
         val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
         val sessionDoneToday = lastSessionDay == LocalDate.now().toEpochDay()
         val active = session
+        val sessionErrors by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
         val planned = run {
             val saved = o.checkpoint
             val savedUnit = saved?.let { o.content.units[it.unitId] }
@@ -152,7 +153,10 @@ fun HomeScreen(
             }
             GuidedSession.plan(
                 o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday,
-                drill = com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(LocalDate.now().toEpochDay()),
+                drill = com.gleaped.italianlearning.domain.practice.DailyDrill.choose(
+                    LocalDate.now().toEpochDay(),
+                    ErrorLog.profile(sessionErrors, LocalDate.now().toEpochDay()).firstOrNull()?.kind,
+                ),
             )
         }
         SessionCard(
