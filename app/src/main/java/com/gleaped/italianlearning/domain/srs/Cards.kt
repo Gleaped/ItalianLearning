@@ -83,6 +83,29 @@ object Cards {
     fun gradeRecall(typed: String, front: String): Verdict = Grader.gradeTyped(typed, acceptedRecall(front)).verdict
 
     /**
+     * A spoken answer: the best of the recogniser's [alternatives]. Speech often comes with a
+     * word around it ("allora, il cane"), so an accepted form said inside a longer phrase counts
+     * as right. Accents are the recogniser's spelling, not the learner's, so "almost" counts as right.
+     */
+    fun gradeSpoken(alternatives: List<String>, front: String): SpokenRecall? {
+        val heard = alternatives.filter { it.isNotBlank() }
+        if (heard.isEmpty()) return null
+        val accepted = acceptedRecall(front).map { AnswerNormalizer.tokens(it) }.filter { it.isNotEmpty() }
+        fun verdictOf(alt: String): Verdict {
+            if (gradeRecall(alt, front) != Verdict.WRONG) return Verdict.CORRECT
+            val words = AnswerNormalizer.tokens(alt)
+            return if (accepted.any { containsRun(words, it) }) Verdict.CORRECT else Verdict.WRONG
+        }
+        val graded = heard.map { SpokenRecall(it, verdictOf(it)) }
+        return graded.firstOrNull { it.verdict == Verdict.CORRECT } ?: graded.first()
+    }
+
+    private fun containsRun(words: List<String>, run: List<String>): Boolean {
+        if (run.size > words.size) return false
+        return (0..words.size - run.size).any { start -> run.indices.all { words[start + it] == run[it] } }
+    }
+
+    /**
      * [example] with the card's word replaced by a gap, as context for producing it; null when
      * the word does not occur in the example as written (for instance a conjugated verb).
      */
@@ -98,3 +121,6 @@ object Cards {
         return null
     }
 }
+
+/** What the recogniser heard for a review card, and whether it was the right Italian. */
+data class SpokenRecall(val heard: String, val verdict: Verdict)
