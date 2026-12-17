@@ -9,6 +9,7 @@ Scenes live in `app/src/main/assets/conversations/<id>.json`, rehearsal orals in
   "id": "a1-bar", "title": "Al bar", "level": "A1",
   "setting": "English sentence that sets the scene", "goal": "What the learner must achieve",
   "partner": "il barista", "minutes": 4,
+  "partnerVoice": "man",
   "slots": { "drink": ["un caffè", "un cappuccino"] },
   "start": "greet",
   "states": [
@@ -27,6 +28,7 @@ Scenes live in `app/src/main/assets/conversations/<id>.json`, rehearsal orals in
 
 - **Branches are tried in order and the first match wins**, so put specific answers before general ones ("no grazie" before "grazie").
 - `match` words match when equal, one letter off, or sharing a stem of 5+ letters; a phrase needs all its words, in any order. Accents and apostrophes are ignored.
+- `partnerVoice`: `"woman"` or `"man"` (default), matching the role, so the partner speaks in the learner's chosen woman's or man's recorded voice. Keep the scenes about half and half.
 - `{slot|default}` in any line is filled from what the learner said (`capture`), else the default. List every option under `slots`, so the voice pack can render each variant.
 - `otherwise` is where a learner who cannot answer after two tries is taken. Every state needs one unless it is an `end`.
 - Exactly the states reached by the learner's answers must reach a `goal` state and then an `end`.

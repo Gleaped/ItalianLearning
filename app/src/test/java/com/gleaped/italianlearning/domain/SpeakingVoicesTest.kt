@@ -6,6 +6,8 @@ import com.gleaped.italianlearning.content.Shadow
 import com.gleaped.italianlearning.content.SpeakRepeat
 import com.gleaped.italianlearning.content.SpeakRespond
 import com.gleaped.italianlearning.content.SpeakingVoices
+import com.gleaped.italianlearning.domain.conversation.Scenario
+import kotlinx.serialization.json.Json
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -47,5 +49,16 @@ class SpeakingVoicesTest {
         assertTrue(voices.size > 100)
         val share = voices.count { it }.toDouble() / voices.size
         assertTrue("man's share $share", share in 0.4..0.6)
+    }
+
+    @Test
+    fun conversationPartnersAreAboutHalfWomen() {
+        val dir = listOf(File("src/main/assets/conversations"), File("app/src/main/assets/conversations")).first { it.isDirectory }
+        val json = Json { ignoreUnknownKeys = true; isLenient = true }
+        val voices = dir.listFiles { f -> f.extension == "json" }.orEmpty()
+            .map { json.decodeFromString(Scenario.serializer(), it.readText()).partnerVoice }
+        assertTrue(voices.all { it == "man" || it == "woman" })
+        val share = voices.count { it == "woman" }.toDouble() / voices.size
+        assertTrue("women's share $share", share in 0.35..0.65)
     }
 }

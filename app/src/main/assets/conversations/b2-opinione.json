@@ -5,6 +5,7 @@
  "setting": "A colleague asks what you think about working from home.",
  "goal": "Give your opinion, give two reasons, react to an objection and propose a compromise.",
  "partner": "la collega",
+ "partnerVoice": "woman",
  "minutes": 9,
  "start": "greet",
  "states": [

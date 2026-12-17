@@ -230,10 +230,12 @@ def collect_conversations(out: Lines):
     for f in sorted((ASSETS / "conversations").glob("*.json")):
         sc = json.loads(f.read_text(encoding="utf-8"))
         slots = sc.get("slots", {})
+        # The partner speaks in the woman's voice when the role is a woman ("partnerVoice"), else the man's.
+        partner = "a" if sc.get("partnerVoice") == "woman" else "b"
         for st in sc.get("states", []):
             for line in st.get("say", []) + st.get("reprompt", []) + [m for b in st.get("expect", []) for m in b.get("reply", [])]:
                 for filled in expand(line, slots):
-                    out.add(filled, "b")
+                    out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"], "a")
         for ph in sc.get("phrases", []):
