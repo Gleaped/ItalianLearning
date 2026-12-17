@@ -129,6 +129,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}) {
+fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onOpenConversation: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -232,6 +233,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
             Text("Speaking practice", style = MaterialTheme.typography.titleLarge)
             OralSummary()
             OutlinedButton(onClick = onOpenOral, modifier = Modifier.fillMaxWidth()) { Text("Prova orale: record and score yourself") }
+
+            RepertoireSection(onPractise = onOpenConversation)
 
             Text("Real practice papers", style = MaterialTheme.typography.titleLarge)
             Text(

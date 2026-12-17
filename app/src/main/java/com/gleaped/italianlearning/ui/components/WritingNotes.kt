@@ -10,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.phrases.Phrase
+import com.gleaped.italianlearning.domain.phrases.Repertoire
 import com.gleaped.italianlearning.domain.writing.NoteKind
 import com.gleaped.italianlearning.domain.writing.WritingReport
 
@@ -18,9 +20,22 @@ import com.gleaped.italianlearning.domain.writing.WritingReport
  * the check knows spelling and a few frequent errors, not whether the grammar is right.
  */
 @Composable
-fun WritingNotes(text: String, modifier: Modifier = Modifier) {
+fun WritingNotes(
+    text: String,
+    modifier: Modifier = Modifier,
+    /** Count the repertoire phrases in [text] as used today; off when re-reading an old text. */
+    countPhrases: Boolean = true,
+) {
     val container = LocalAppContainer.current
     val report by produceState<WritingReport?>(null, text) { value = container.dictionary.checkWriting(text) }
+    val phrases by produceState(emptyList<Phrase>(), text, countPhrases) {
+        value = if (countPhrases) {
+            container.phrases.record(text).found
+        } else {
+            val bank = container.phrases.bank()
+            Repertoire.found(text, bank).mapNotNull { id -> bank.firstOrNull { it.id == id } }
+        }
+    }
     val r = report ?: return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Da rivedere", style = MaterialTheme.typography.titleMedium)
@@ -30,6 +45,13 @@ fun WritingNotes(text: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (phrases.isNotEmpty()) {
+            Text(
+                "Phrases from your repertoire: " + phrases.joinToString(", ") { it.it },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         if (r.notes.isEmpty()) {
             Text(
                 "Nothing stood out. The check finds spelling and frequent slips, not every grammar mistake, so read it through once more.",
