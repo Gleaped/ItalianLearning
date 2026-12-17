@@ -9,6 +9,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
 ## Features
 
+- **La sessione di oggi** — one button at the top of Today runs the day in order: review (warm-up retrieval), the next lesson, Punti deboli, then Parla. A slim bar shows the step, with Skip and End; a finished step counts even if you close it.
 - **Today** — greeting, the next lesson on your path, review cards due, your streak and progress per level.
 - **Course map** — levels A2R (Ripasso), B1, B2, C1 with units that unlock in order; "coming soon" units
   are shown but closed; refresher units are always open and linked from each unit ("Need a refresher?").

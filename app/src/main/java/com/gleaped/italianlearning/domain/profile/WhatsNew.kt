@@ -10,6 +10,7 @@ object WhatsNew {
         WhatsNewNote(2, "New: the Lettura and Ascolto libraries now reach B1 and B2, with over 100 reading texts and 120 recordings in all. Find them in the course map."),
         WhatsNewNote(3, "New: Today suggests a reading and a listening text at about the right level, wrong typed answers get a hint and a second try, and Parla is a daily round of speaking. Sound training uses several voices, Settings can raise how much you want to remember, and a C-test checks your level."),
         WhatsNewNote(4, "New: a second recorded voice style, Velluto, warm, low and unhurried. Choose it in Settings under More audio options, after the voice pack is downloaded again."),
+        WhatsNewNote(5, "New: La sessione di oggi. One tap on Today and the app takes you through review, your next lesson, the items you missed and a little speaking, in that order. Skip a step or stop whenever you like."),
     )
 
     /** The newest note the learner has not dismissed yet. */

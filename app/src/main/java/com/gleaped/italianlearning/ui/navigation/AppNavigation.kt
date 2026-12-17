@@ -71,6 +71,13 @@ import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.StepKind
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import com.gleaped.italianlearning.ui.session.SessionStrip
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 object Routes {
     const val TODAY = "today"
@@ -143,6 +150,40 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             .reviewCounts(container.settings.settings.map { it.dailyNewCards }.distinctUntilChanged())
             .map { it.first + it.second }
     }.collectAsStateWithLifecycle(0)
+    val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    /** Opens [step], replacing a lesson that is showing so Back returns to Today. */
+    fun openStep(step: SessionStep) {
+        val onLesson = nav.currentBackStackEntry?.destination?.route == Routes.LESSON
+        if (step.kind == StepKind.REVIEW) {
+            if (onLesson) nav.popBackStack()
+            nav.navigateTopLevel(Routes.REVIEW)
+        } else {
+            nav.navigate(Routes.lesson(step.unitId, step.lessonId)) {
+                if (onLesson) popUpTo(Routes.LESSON) { inclusive = true }
+            }
+        }
+    }
+
+    /** The current step is done: open the next one, or end the session on Today. */
+    fun advanceSession() {
+        val next = GuidedSessionHolder.advance()
+        if (next != null) {
+            openStep(next)
+        } else {
+            scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+            if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
+            nav.navigateTopLevel(Routes.TODAY)
+        }
+    }
+
+    /** Label of the button that moves on from the current step. */
+    fun nextLabel(): String {
+        val s = session ?: return ""
+        val next = s.steps.getOrNull(s.index + 1)
+        return if (next == null) "Finish the session" else "Next: ${next.label}"
+    }
 
     Scaffold(
         topBar = {
@@ -218,7 +259,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 // One keyboard inset for every screen (#5): content always ends at the keyboard's top.
                 .imePadding(),
         ) {
-            NavHost(navController = nav, startDestination = Routes.TODAY) {
+          Column(Modifier.fillMaxSize()) {
+            val active = session
+            val onStep = active != null && when (currentRoute) {
+                Routes.REVIEW -> active.onReview
+                Routes.LESSON -> backStack?.arguments?.let {
+                    active.isCurrentLesson(it.getString("unitId").orEmpty(), it.getString("lessonId").orEmpty())
+                } == true
+                else -> false
+            }
+            if (active != null && onStep) {
+                SessionStrip(active, onSkip = { advanceSession() }, onEnd = { GuidedSessionHolder.stop() })
+            }
+            NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
                         onStartLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
@@ -234,6 +287,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
                         onVerbs = { nav.navigate(Routes.VERBS) { launchSingleTop = true } },
+                        onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
+                        onResumeSession = { session?.current?.let { openStep(it) } },
+                        onEndSession = { GuidedSessionHolder.stop() },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -303,7 +359,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.REVIEW) {
-                    ReviewScreen(onDone = { nav.navigateTopLevel(Routes.TODAY) })
+                    val inSession = session?.onReview == true
+                    ReviewScreen(
+                        onDone = { if (inSession) advanceSession() else nav.navigateTopLevel(Routes.TODAY) },
+                        sessionNextLabel = if (inSession) nextLabel() else null,
+                    )
                 }
                 composable(Routes.SETTINGS) {
                     SettingsScreen()
@@ -358,9 +418,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         },
                         onOpenRule = { nav.navigate(Routes.grammarTopic(it)) },
                         onOpenWord = { nav.navigate(Routes.word(it)) },
+                        sessionNextLabel = if (session?.isCurrentLesson(unitId, lessonId) == true) nextLabel() else null,
+                        onSessionNext = { advanceSession() },
+                        onSessionPause = {
+                            // The step is done; the session waits on Today for the next one.
+                            if (GuidedSessionHolder.advance() == null) {
+                                scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+                            }
+                            nav.popBackStack()
+                        },
                     )
                 }
             }
+          }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {
                 val link = deepLink ?: return@LaunchedEffect

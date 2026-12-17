@@ -82,6 +82,9 @@ fun LessonScreen(
     onReview: () -> Unit,
     onOpenRule: (topicId: String) -> Unit = {},
     onOpenWord: (lemmaId: Long) -> Unit = {},
+    sessionNextLabel: String? = null,
+    onSessionNext: () -> Unit = {},
+    onSessionPause: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: LessonViewModel = viewModel(factory = LessonViewModel.factory(container, unitId, lessonId))
@@ -136,7 +139,14 @@ fun LessonScreen(
             topBar = {
                 TopAppBar(
                     navigationIcon = {
-                        IconButton(onClick = { if (running) confirmExit = true else onClose() }) {
+                        IconButton(onClick = {
+                            when {
+                                running -> confirmExit = true
+                                // A finished step of a guided session counts as done, even when closed.
+                                state is LessonUiState.Finished && sessionNextLabel != null -> onSessionPause()
+                                else -> onClose()
+                            }
+                        }) {
                             Icon(Icons.Filled.Close, contentDescription = "Close lesson")
                         }
                     },
@@ -190,6 +200,9 @@ fun LessonScreen(
                         onClose = onClose,
                         onNext = { u, l -> onOpenLesson(u, l) },
                         onReview = onReview,
+                        sessionNextLabel = sessionNextLabel,
+                        onSessionNext = onSessionNext,
+                        onSessionPause = onSessionPause,
                     )
                 }
             }
@@ -541,6 +554,9 @@ private fun SummaryView(
     onClose: () -> Unit,
     onNext: (String, String) -> Unit,
     onReview: () -> Unit,
+    sessionNextLabel: String? = null,
+    onSessionNext: () -> Unit = {},
+    onSessionPause: () -> Unit = {},
 ) {
     val sum = s.summary
     val total = sum.correct + sum.almost + sum.wrong
@@ -615,6 +631,12 @@ private fun SummaryView(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
+        // In a guided session the session decides what comes next.
+        if (sessionNextLabel != null) {
+            Button(onClick = onSessionNext, modifier = Modifier.fillMaxWidth()) { Text(sessionNextLabel) }
+            TextButton(onClick = onSessionPause, modifier = Modifier.fillMaxWidth()) { Text("Take a break, carry on later") }
+            return@Column
+        }
         if (sum.nextUnitId != null && sum.nextLessonId != null) {
             Button(onClick = { onNext(sum.nextUnitId, sum.nextLessonId) }, modifier = Modifier.fillMaxWidth()) {
                 Text("Next: ${sum.nextLessonTitle ?: "lesson"}")
