@@ -17,6 +17,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
+- **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
 - **Answer checking** — case, extra spaces, final punctuation, commas, apostrophe style and a typed subject
   pronoun ("io ero") are forgiven; a missing or wrong accent counts as **almost** rather than wrong.
 - **Biblioteca (exam track)** — long reading texts (about 280 words) and long listening texts (150 to 200 words) with exam-style questions, for extensive practice.

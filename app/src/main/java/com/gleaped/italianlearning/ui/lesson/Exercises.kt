@@ -116,6 +116,8 @@ fun ExerciseView(
     autoPlay: Boolean,
     speechEnabled: Boolean,
     actions: ExerciseActions,
+    /** False inside a run of questions on one recording: the transcript waits until the last one. */
+    revealTranscript: Boolean = true,
 ) {
     when (exercise) {
         is GrammarNote -> GrammarNoteView(exercise, actions.ruleFor(exercise)) { actions.continueWith(null) }
@@ -128,7 +130,7 @@ fun ExerciseView(
         is MatchPairs -> MatchPairsView(exercise, answered, actions)
         is ErrorCorrection -> ErrorCorrectionView(exercise, answered, actions)
         is ListenTranscribe -> ListenTranscribeView(exercise, answered, autoPlay, actions)
-        is ListenChoose -> ChoiceView(exercise.question, exercise, exercise.options, exercise.answer, answered, actions, autoPlay)
+        is ListenChoose -> ChoiceView(exercise.question, exercise, exercise.options, exercise.answer, answered, actions, autoPlay, revealTranscript)
         is Reading -> ReadingView(exercise, answered, actions)
         is SpeakRepeat -> SpeakRepeatView(exercise, answered, speechEnabled, actions)
         is SpeakRespond -> SpeakRespondView(exercise, answered, speechEnabled, actions)
@@ -253,13 +255,14 @@ private fun ChoiceView(
     answered: Boolean,
     actions: ExerciseActions,
     autoPlay: Boolean = false,
+    revealTranscript: Boolean = true,
 ) {
     var selected by remember { mutableIntStateOf(-1) }
     // Shown in a fresh random order each time, so the position of the right answer says nothing.
     val order = remember(options) { shuffledOrder(options.size) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (listen != null) {
-            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered, talkers = listen.talkers)
+            ListenControls(listen.audioText, autoPlay = autoPlay, revealAfterAnswer = answered && revealTranscript, talkers = listen.talkers)
         }
         if (prompt.isNotBlank()) {
             LookupText(prompt, style = MaterialTheme.typography.titleLarge)
