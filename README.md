@@ -66,6 +66,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   quick lookup sheet. Data: `assets/dictionary/dictionary.db` (read-only SQLite, copied to no-backup storage on
   first use and after an update that changes `meta.version`); without it the app works and says the dictionary
   isn't installed.
+  The sheet shows the sentence the word came from, and *Add to my deck with this sentence* keeps that sentence as
+  the card's example, so words are reviewed in the context where they were first met.
 - **Evidence-based practice (research review, 2026-12)** — based on a review of recent meta-analyses
   (`docs/language-learning-science-review.md`):
   - *Coverage meter and daily texts*: each unfinished library lesson shows how many of its words you already know,

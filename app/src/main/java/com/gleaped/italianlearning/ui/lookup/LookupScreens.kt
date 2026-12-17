@@ -80,6 +80,7 @@ import com.gleaped.italianlearning.ui.components.ChartTableView
 import com.gleaped.italianlearning.ui.components.ItalianText
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LocalWordLookup
+import com.gleaped.italianlearning.ui.components.WordLookupRequest
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -406,7 +407,7 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit) {
 
 /** Adds the word to the review deck, or shows that it is there (with a way to take it out). */
 @Composable
-private fun DeckButton(lemma: LemmaRow) {
+private fun DeckButton(lemma: LemmaRow, sentence: String? = null) {
     val container = LocalAppContainer.current
     val inDeck by remember(lemma.id) { container.learning.hasDictionaryWord(lemma.id) }.collectAsStateWithLifecycle(false)
     if (lemma.glosses.isEmpty()) return
@@ -426,10 +427,11 @@ private fun DeckButton(lemma: LemmaRow) {
         OutlinedButton(
             onClick = {
                 container.appScope.launch {
-                    container.learning.addDictionaryWord(lemma.id, lemma.lemma, lemma.glosses, lemma.exampleIt)
+                    // A word saved from a text keeps the sentence it was met in as its example.
+                    container.learning.addDictionaryWord(lemma.id, lemma.lemma, lemma.glosses, sentence ?: lemma.exampleIt)
                 }
             },
-        ) { Text("Add to my review deck") }
+        ) { Text(if (sentence != null) "Add to my deck with this sentence" else "Add to my review deck") }
     }
 }
 
@@ -549,15 +551,16 @@ private fun CollapsibleTable(table: ChartTable, expanded: Boolean, onToggle: () 
  */
 @Composable
 fun WordLookupHost(onOpenEntry: (Long) -> Unit, content: @Composable () -> Unit) {
-    var word by remember { mutableStateOf<String?>(null) }
-    val onLookup = remember { { w: String -> word = w } }
+    var request by remember { mutableStateOf<WordLookupRequest?>(null) }
+    val onLookup = remember { { r: WordLookupRequest -> request = r } }
     CompositionLocalProvider(LocalWordLookup provides onLookup) { content() }
-    word?.let { w ->
+    request?.let { r ->
         WordLookupSheet(
-            word = w,
-            onDismiss = { word = null },
+            word = r.word,
+            sentence = r.sentence,
+            onDismiss = { request = null },
             onOpenEntry = { id ->
-                word = null
+                request = null
                 onOpenEntry(id)
             },
         )
@@ -572,7 +575,7 @@ private sealed interface SheetLoad {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun WordLookupSheet(word: String, onDismiss: () -> Unit, onOpenEntry: (Long) -> Unit) {
+private fun WordLookupSheet(word: String, sentence: String?, onDismiss: () -> Unit, onOpenEntry: (Long) -> Unit) {
     val container = LocalAppContainer.current
     val load by produceState<SheetLoad>(SheetLoad.Loading, word) {
         val availability = container.dictionary.availability()
@@ -600,6 +603,14 @@ private fun WordLookupSheet(word: String, onDismiss: () -> Unit, onOpenEntry: (L
                 }
                 SheetLoad.NotInstalled -> NotInstalledMessage()
                 is SheetLoad.Ready -> {
+                    if (sentence != null && l.groups.isNotEmpty()) {
+                        Text(
+                            "“$sentence”",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontStyle = FontStyle.Italic,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     if (l.groups.isEmpty()) {
                         Text("Nessun risultato per “$word”.", style = MaterialTheme.typography.bodyLarge)
                     }
@@ -610,7 +621,7 @@ private fun WordLookupSheet(word: String, onDismiss: () -> Unit, onOpenEntry: (L
                                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
                             }
                             EntryBody(group.lemma, allGlosses = false)
-                            DeckButton(group.lemma)
+                            DeckButton(group.lemma, sentence)
                             TextButton(onClick = {
                                 container.appScope.launch { container.settings.addRecentLookup(group.lemma.lemma) }
                                 onOpenEntry(group.lemma.id)
