@@ -68,6 +68,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   phrases such as *non so se mi spiego*) from A2 to C1. Each role-play suggests three to try (*Prova a usare*) and
   ticks them off when you say them; writing checks count them too. Progress shows them by function, and a phrase
   used on three different days counts as yours.
+- **In cammino** — a hands-free round for a walk or the commute (Today, More practice): the phone says an English
+  cue, pauses while you say the Italian aloud, then says the answer twice. Twelve deck words, each three times at
+  growing gaps (graduated-interval recall), about five minutes. Extra practice; the review schedule is not changed.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
