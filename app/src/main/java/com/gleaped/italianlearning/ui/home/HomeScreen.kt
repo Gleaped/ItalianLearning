@@ -74,6 +74,7 @@ fun HomeScreen(
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
     onVerbs: () -> Unit = {},
+    onNumbers: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -294,13 +295,19 @@ fun HomeScreen(
                     )
                 }
                 var showMore by rememberSaveable { mutableStateOf(false) }
-                val moreCount = listOf(true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                val moreCount = listOf(true, true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
                 if (showMore) {
                 PlanRow(
                     done = false,
                     title = "Coniuga",
                     detail = "Ten verb forms in the tenses you choose, about 3 min",
                     onClick = onVerbs,
+                )
+                PlanRow(
+                    done = false,
+                    title = "Numeri al volo",
+                    detail = "Prices, times, dates and phone numbers said fast. You type the digits. About 3 min",
+                    onClick = onNumbers,
                 )
                 o.readSuggestion?.let { r ->
                     PlanRow(
