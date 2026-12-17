@@ -188,6 +188,8 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
             }
 
+            VocabSection()
+
             Text("What stays", style = MaterialTheme.typography.titleLarge)
             Text(
                 s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }

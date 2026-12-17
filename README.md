@@ -81,6 +81,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
 - **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
   model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
+- **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,
+  thousand by thousand (dictionary frequency ranks, one per lemma), how many deck words are safely yours (kept three
+  weeks or more), and rough vocabulary sizes for each CEFR level as markers.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
