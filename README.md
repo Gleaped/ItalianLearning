@@ -57,6 +57,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
+- **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
+  model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
