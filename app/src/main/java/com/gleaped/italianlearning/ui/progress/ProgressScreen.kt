@@ -134,18 +134,21 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
+fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("I tuoi progressi") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
+            // As a bottom-bar tab the app's own top bar shows; a back arrow only when opened on its own.
+            if (onBack != null) {
+                TopAppBar(
+                    title = { Text("I tuoi progressi") },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    },
+                )
+            }
         },
     ) { padding ->
         val s = state
@@ -211,7 +214,7 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                     Text("What stays", style = MaterialTheme.typography.titleLarge)
                     Text(
                         s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
-                            ?: "Not enough yet. After a few weeks, Ripasso a distanza on Today asks old questions again and shows how much has stayed.",
+                            ?: "Not enough yet. After a few weeks, Ripasso a distanza in Pratica asks old questions again and shows how much has stayed.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
 

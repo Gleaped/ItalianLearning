@@ -1,11 +1,7 @@
 package com.gleaped.italianlearning.ui.home
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.sp
 import com.gleaped.italianlearning.data.settings.UiStyle
 import com.gleaped.italianlearning.ui.theme.LocalUiStyle
 import com.gleaped.italianlearning.ui.theme.Majorca
@@ -30,7 +26,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -107,9 +102,9 @@ fun HomeScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        // Today is built in four calm layers, each with one job:
+        // Today is built in calm layers, each with one job:
         // 1) where you are (greeting and streak), 2) the one thing to do now (the session),
-        // 3) shortcuts if you'd rather choose, 4) a few suggestions and your path to the exam.
+        // 3) a few suggestions and your path to the exam. Everything else is a tab away.
         HomeHeader(greeting, o.streak, o.practicedToday, majorca)
 
         if (o.content.loadErrors.isNotEmpty()) {
@@ -190,39 +185,12 @@ fun HomeScreen(
                     } else {
                         Text("You're up to date!", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            "Every lesson is done. Review, the Palestra and the exam papers keep it all fresh.",
+                            "Every lesson is done. Ripasso, Pratica and the exam papers keep it all fresh.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         OutlinedButton(onClick = onCourse, modifier = Modifier.fillMaxWidth()) { Text("Open the course") }
                     }
                 }
-            }
-        }
-
-        // Shortcuts, for when you'd rather choose: four tiles, always in the same place.
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionTitle("Scegli tu", "Or pick one thing yourself")
-            val reviewReady = o.dueReviews + o.newCards
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HomeTile(
-                    "🃏", "Ripasso",
-                    when {
-                        reviewReady == 0 -> "All done"
-                        reviewReady > 20 -> "A few minutes is plenty"
-                        else -> "$reviewReady cards, about ${(reviewReady + 5) / 6} min"
-                    },
-                    TileStyle.TERRACOTTA, majorca, Modifier.weight(1f), onReview,
-                )
-                HomeTile(
-                    "📘",
-                    if (savedLesson != null) "Continua" else "Lezione",
-                    savedLesson?.title ?: next?.second?.title ?: "The course map",
-                    TileStyle.BLUE, majorca, Modifier.weight(1f), openLesson,
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                HomeTile("🗣", "Parlare", "Talk with a partner who answers", TileStyle.PLAIN, majorca, Modifier.weight(1f), onConversation)
-                HomeTile("🏋", "Palestra", "Short drills, one skill at a time", TileStyle.PLAIN, majorca, Modifier.weight(1f), onGym)
             }
         }
 
@@ -414,42 +382,6 @@ private fun estimateLine(r: Readiness): String? {
     return parts.joinToString(", ").replaceFirstChar { it.uppercase() } + ". A rough guide, not a prediction."
 }
 
-/** A shortcut tile: Majorca's ceramic tile, or a tonal card in the plain style. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun HomeTile(
-    icon: String,
-    title: String,
-    subtitle: String,
-    style: TileStyle,
-    majorca: Boolean,
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    if (majorca) {
-        MajorcaTile(icon, title, subtitle, style, modifier, onClick)
-        return
-    }
-    val container = when (style) {
-        TileStyle.PLAIN -> MaterialTheme.colorScheme.surfaceVariant
-        TileStyle.BLUE -> MaterialTheme.colorScheme.primaryContainer
-        TileStyle.TERRACOTTA -> MaterialTheme.colorScheme.tertiaryContainer
-    }
-    Card(
-        onClick = onClick,
-        colors = CardDefaults.cardColors(containerColor = container),
-        modifier = modifier.height(TILE_HEIGHT),
-    ) {
-        Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Bottom) {
-            Text(icon, fontSize = 24.sp, modifier = Modifier.padding(bottom = 4.dp).clearAndSetSemantics { })
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, maxLines = 2)
-        }
-    }
-}
-
-private val TILE_HEIGHT = 112.dp
-
 /** One line of today's plan: a tick or an open circle, what it is, and how much there is. */
 @Composable
 private fun PlanRow(done: Boolean, title: String, detail: String, onClick: (() -> Unit)?) {
@@ -475,41 +407,5 @@ private fun PlanRow(done: Boolean, title: String, detail: String, onClick: (() -
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-    }
-}
-
-private enum class TileStyle { PLAIN, BLUE, TERRACOTTA }
-
-/** A square "ceramic tile" shortcut: thick blue border, a faint dotted pattern and a big icon. */
-@Composable
-private fun MajorcaTile(
-    icon: String,
-    title: String,
-    subtitle: String,
-    style: TileStyle,
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    val bg = when (style) {
-        TileStyle.PLAIN -> Color.White
-        TileStyle.BLUE -> Majorca.Blue
-        TileStyle.TERRACOTTA -> Majorca.Terracotta
-    }
-    val fg = if (style == TileStyle.PLAIN) Majorca.Blue else Color.White
-    val border = if (style == TileStyle.TERRACOTTA) Majorca.TerracottaDark else Majorca.Blue
-    val shape = RoundedCornerShape(6.dp)
-    Column(
-        modifier = modifier
-            .height(TILE_HEIGHT)
-            .clip(shape)
-            .background(bg)
-            .border(BorderStroke(3.dp, border), shape)
-            .clickable(onClick = onClick)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.Bottom,
-    ) {
-        Text(icon, fontSize = 26.sp, modifier = Modifier.padding(bottom = 6.dp).clearAndSetSemantics { })
-        Text(title, color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(subtitle, color = fg.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall, maxLines = 2)
     }
 }
