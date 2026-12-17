@@ -97,6 +97,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → More practice).
 - **Pronomi** — endless sentences to rewrite with pronouns: *lo*, *gli*, *ne*; *me lo*, *glielo*; the past with
   agreement (*gliel'ha data*); on the infinitive and the imperative (*vuole darglielo*, *dammelo!*) (Today → More practice).
+- **Preposizioni** — 102 gap sentences on which preposition Italian takes (*a Milano*, *in Spagna*, *dal medico*,
+  *cominciare a*, *finire di*, *dalle 9 alle 13*), each with its rule, plus endless joined forms (*degli*, *sull'*, *nello*)
+  (Today → More practice).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with

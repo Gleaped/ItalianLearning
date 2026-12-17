@@ -90,6 +90,7 @@ fun HomeScreen(
     onTraps: () -> Unit = {},
     onNumbers: () -> Unit = {},
     onPronouns: () -> Unit = {},
+    onPrepositions: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -403,6 +404,12 @@ fun HomeScreen(
                     title = "Pronomi",
                     detail = "Rewrite sentences with pronouns, from lo to gliel'ha data and dammelo. About 3 min",
                     onClick = onPronouns,
+                )
+                PlanRow(
+                    done = false,
+                    title = "Preposizioni",
+                    detail = "A Milano, in Spagna, dal medico, finire di: fill the gap. About 3 min",
+                    onClick = onPrepositions,
                 )
                 o.readSuggestion?.let { r ->
                     PlanRow(
