@@ -25,6 +25,8 @@ data class TextProfile(
     val structures: Set<Structure>,
     /** Distinct words in a sliding 50-word window, averaged: variety that doesn't fall as texts get longer. */
     val variety: Double,
+    /** Frequent slips and register mix-ups the offline checker flags (spelling not counted). */
+    val slips: Int = 0,
 ) {
     val wordsPerSentence: Double get() = if (sentences == 0) 0.0 else words.toDouble() / sentences
 }
@@ -46,7 +48,15 @@ data class First(val what: String, val atMillis: Long, val prompt: String)
 /** Early texts against recent ones. */
 data class Comparison(val early: Snapshot, val recent: Snapshot)
 
-data class Snapshot(val texts: Int, val wordsPerSentence: Double, val variety: Double, val connectorsPer100: Double, val structures: Int)
+data class Snapshot(
+    val texts: Int,
+    val wordsPerSentence: Double,
+    val variety: Double,
+    val connectorsPer100: Double,
+    val structures: Int,
+    /** Slips the checker flags per 100 words: the accuracy side, where lower is better. */
+    val slipsPer100: Double = 0.0,
+)
 
 data class GrowthReport(
     val totalTexts: Int,
@@ -182,7 +192,8 @@ object Growth {
 
     fun profile(text: String): TextProfile {
         val w = words(text)
-        return TextProfile(w.size, sentences(text).coerceAtLeast(if (w.isEmpty()) 0 else 1), connectors(text), structures(text), variety(w))
+        val slips = WritingChecker.check(text, spelling = null).notes.count { it.kind == NoteKind.PATTERN || it.kind == NoteKind.REGISTER }
+        return TextProfile(w.size, sentences(text).coerceAtLeast(if (w.isEmpty()) 0 else 1), connectors(text), structures(text), variety(w), slips)
     }
 
     private fun month(millis: Long, zone: ZoneId) = YearMonth.from(Instant.ofEpochMilli(millis).atZone(zone))
@@ -196,6 +207,7 @@ object Growth {
             variety = profiles.map { it.variety }.average().takeIf { !it.isNaN() } ?: 0.0,
             connectorsPer100 = if (words == 0) 0.0 else profiles.sumOf { it.connectors.size } * 100.0 / words,
             structures = profiles.flatMap { it.structures }.toSet().size,
+            slipsPer100 = if (words == 0) 0.0 else profiles.sumOf { it.slips } * 100.0 / words,
         )
     }
 

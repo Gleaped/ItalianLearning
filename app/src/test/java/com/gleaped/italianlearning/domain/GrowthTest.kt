@@ -50,8 +50,8 @@ class GrowthTest {
         val day = 86_400_000L
         val jan = 1_767_225_600_000L // 2026-01-01 UTC
         val texts = listOf(
-            "Io sono Richard. Abito a Londra. Mi piace il caffè.",
-            "Ho mangiato la pasta. Poi sono andato al cinema.",
+            "Io sono Richard. Abito in Londra. Mi piace il caffè.",
+            "Ho mangiato la pasta. Poi ho andato al cinema.",
             "Lavoro in ufficio. È bello.",
             "Se avessi più tempo, studierei di più, sebbene sia stanco.",
             "Da bambino vivevo in una casa in cui c'era un giardino, perciò giocavo fuori.",
@@ -67,6 +67,8 @@ class GrowthTest {
         assertNotNull(c)
         assertTrue(c!!.recent.wordsPerSentence > c.early.wordsPerSentence)
         assertTrue(c.recent.structures > c.early.structures)
+        assertTrue(c.early.slipsPer100 > 0.0)
+        assertEquals(0.0, c.recent.slipsPer100, 1e-9)
         assertNull(Growth.report(texts.take(5)).comparison)
     }
 }

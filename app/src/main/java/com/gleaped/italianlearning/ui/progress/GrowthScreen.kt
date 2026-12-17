@@ -82,7 +82,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
         ) {
             Text(
                 "What your own texts show: how long your sentences are, how varied your words, which connectors and " +
-                    "structures you use, and when each one first appeared. Structures are found by their forms, so " +
+                    "structures you use, how often the checker flags a common slip, and when each one first appeared. Structures are found by their forms, so " +
                     "the counts are close rather than exact.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -111,6 +111,9 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
                         CompareRow("Word variety", c.early, c.recent) { "${(it.variety * 100).roundToInt()}%" to it.variety }
                         CompareRow("Connectors per 100 words", c.early, c.recent) { "%.1f".format(Locale.ITALIAN, it.connectorsPer100) to it.connectorsPer100 }
                         CompareRow("Structures used", c.early, c.recent) { "${it.structures}" to it.structures.toDouble() }
+                        CompareRow("Common slips per 100 words", c.early, c.recent, lowerIsBetter = true) {
+                            "%.1f".format(Locale.ITALIAN, it.slipsPer100) to it.slipsPer100
+                        }
                     }
                 }
             } else {
@@ -194,13 +197,22 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
 
 /** One measure, early against recent, with an arrow when it grew. */
 @Composable
-private fun CompareRow(label: String, early: Snapshot, recent: Snapshot, value: (Snapshot) -> Pair<String, Double>) {
-    val (a, av) = value(early)
-    val (b, bv) = value(recent)
+private fun CompareRow(
+    label: String,
+    early: Snapshot,
+    recent: Snapshot,
+    lowerIsBetter: Boolean = false,
+    value: (Snapshot) -> Pair<String, Double>,
+) {
+    val (a, av0) = value(early)
+    val (b, bv0) = value(recent)
+    // Compared so that "bigger" always means "better".
+    val av = if (lowerIsBetter) -av0 else av0
+    val bv = if (lowerIsBetter) -bv0 else bv0
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Text(
-            "$a → $b" + if (bv > av) " ↑" else "",
+            "$a → $b" + if (bv > av) (if (lowerIsBetter) " ↓" else " ↑") else "",
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (bv > av) FontWeight.SemiBold else FontWeight.Normal,
             color = if (bv > av) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
