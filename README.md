@@ -103,6 +103,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **New words marked** — reading passages tint the words you haven't met yet (same rule as the coverage meter: met in
   a lesson, or common enough for your stage), with a count; long-press one to look it up or save it. Switch it off
   with the *Mark new words* chip.
+- **Leggi e ascolta** — a chip on every reading passage: the passage is read aloud one sentence at a time while the
+  sentence being heard is highlighted and the rest waits dimmed. You set the pace (*Avanti*, *Ancora*, *Indietro*,
+  *Lento*); reading while listening links spelling to sound and helps you hear where words begin and end. The voice
+  pack renders each sentence too, so the natural voices read it once the pack is re-rendered.
 - **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
   warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).

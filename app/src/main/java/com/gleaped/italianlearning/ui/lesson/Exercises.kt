@@ -599,24 +599,33 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
     val orders = remember(e) { e.questions.map { shuffledOrder(it.options.size) } }
     val known = com.gleaped.italianlearning.ui.components.rememberKnownWords()
     var markNew by remember { mutableStateOf(MarkNewWords.on) }
+    var readAlong by remember(e) { mutableStateOf(false) }
     val newWords = remember(e, known) { known?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
-        if (newWords.isNotEmpty()) {
-            // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
-            FilterChip(
-                selected = markNew,
-                onClick = {
-                    markNew = !markNew
-                    MarkNewWords.on = markNew
-                },
-                label = { Text("Mark new words (${newWords.size})") },
-            )
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Reading while listening: one sentence at a time, highlighted as it is heard.
+            FilterChip(selected = readAlong, onClick = { readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
+            if (newWords.isNotEmpty() && !readAlong) {
+                // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
+                FilterChip(
+                    selected = markNew,
+                    onClick = {
+                        markNew = !markNew
+                        MarkNewWords.on = markNew
+                    },
+                    label = { Text("Mark new words (${newWords.size})") },
+                )
+            }
         }
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
-                RichText(e.passage, markUnknown = known?.takeIf { markNew })
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
+                if (readAlong) {
+                    ReadAlongPassage(e.passage)
+                } else {
+                    RichText(e.passage, markUnknown = known?.takeIf { markNew })
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
+                }
             }
         }
         e.questions.forEachIndexed { qi, q ->
