@@ -97,6 +97,17 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     @Volatile
     var voiceStyle: String = ""
 
+    /**
+     * The natural-voice recordings of [text] read as a dialogue (turns alternate voices), in the
+     * chosen style; null unless the pack has every turn. Used by players that sequence lines themselves.
+     */
+    fun packFiles(text: String): List<java.io.File>? {
+        val voicePack = pack ?: return null
+        val turns = SpeakableText.dialogueTurns(text)
+        val files = turns.mapIndexed { index, turn -> runCatching { fileFor(voicePack, turn, AudioKey.voiceForTurn(index, false)) }.getOrNull() }
+        return if (files.isEmpty() || files.any { it == null }) null else files.filterNotNull()
+    }
+
     /** The recording of [text] in [voice], in the chosen style when the pack has it, else the standard voice. */
     private fun fileFor(voicePack: VoicePack, text: String, voice: String): java.io.File? {
         if (voiceStyle == "velluto") {

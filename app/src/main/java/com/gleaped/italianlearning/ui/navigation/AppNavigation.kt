@@ -89,6 +89,7 @@ object Routes {
     const val ORAL_EXAM = "oral-exam"
     const val PAPERS = "papers"
     const val VERBS = "verbs"
+    const val RADIO = "radio"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -234,6 +235,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
                         onVerbs = { nav.navigate(Routes.VERBS) { launchSingleTop = true } },
+                        onRadio = { nav.navigate(Routes.RADIO) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -250,6 +252,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.VERBS) {
                     VerbDrillScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.RADIO) {
+                    com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })
