@@ -1,0 +1,121 @@
+package com.gleaped.italianlearning.speech
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.os.Handler
+import android.os.Looper
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import com.gleaped.italianlearning.domain.speech.SpeakableText
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.util.Locale
+
+/**
+ * Plays a list of recordings one after another with a pause between them: the natural-voice
+ * pack when it has a recording, else its own Italian TextToSpeech (dialogue turns in two pitches).
+ * [current] follows the line being played; [finished] turns true after the last.
+ */
+class RadioPlayer(context: Context, private val shared: TtsManager) {
+    private val handler = Handler(Looper.getMainLooper())
+    private val player = VoicePlayer()
+    private var generation = 0
+    private var lines: List<String> = emptyList()
+    private var slow = false
+    private var pauseMs = 1_400L
+    private var ttsReady = false
+
+    private val _current = MutableStateFlow(-1)
+    val current: StateFlow<Int> = _current.asStateFlow()
+    private val _playing = MutableStateFlow(false)
+    val playing: StateFlow<Boolean> = _playing.asStateFlow()
+    private val _finished = MutableStateFlow(false)
+    val finished: StateFlow<Boolean> = _finished.asStateFlow()
+
+    private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status -> onInit(status) }
+
+    private fun onInit(status: Int) {
+        if (status != TextToSpeech.SUCCESS) return
+        ttsReady = tts.setLanguage(Locale.forLanguageTag("it-IT")) >= TextToSpeech.LANG_AVAILABLE
+        tts.setAudioAttributes(
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
+        )
+        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) = lineDone(utteranceId)
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = lineDone(utteranceId)
+        })
+    }
+
+    fun play(lines: List<String>, from: Int, slow: Boolean, pauseMs: Long) {
+        stop()
+        if (from !in lines.indices) return
+        this.lines = lines
+        this.slow = slow
+        this.pauseMs = pauseMs
+        _finished.value = false
+        _playing.value = true
+        playAt(from, generation)
+    }
+
+    private fun playAt(index: Int, mine: Int) {
+        if (mine != generation) return
+        if (index > lines.lastIndex) {
+            _playing.value = false
+            _finished.value = true
+            return
+        }
+        _current.value = index
+        val text = lines[index]
+        val files = runCatching { shared.packFiles(text) }.getOrNull()
+        if (files != null) {
+            shared.stop()
+            player.play(files, speed = if (slow) 0.8f else 1.0f) { next(index, mine) }
+            return
+        }
+        if (!ttsReady) {
+            // No voice at all: show the text for a reading-speed moment, then move on.
+            handler.postDelayed({ next(index, mine) }, 400L + text.length * 60L)
+            return
+        }
+        tts.setSpeechRate(if (slow) 0.7f else 0.95f)
+        val turns = SpeakableText.dialogueTurns(text)
+        turns.forEachIndexed { t, turn ->
+            tts.setPitch(if (t % 2 == 1) 0.8f else 1.0f)
+            val id = if (t == turns.lastIndex) "r$mine-$index-end" else "r$mine-$index-$t"
+            tts.speak(turn, if (t == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
+        }
+        tts.setPitch(1.0f)
+    }
+
+    private fun lineDone(utteranceId: String?) {
+        val id = utteranceId ?: return
+        if (!id.endsWith("-end")) return
+        val parts = id.removePrefix("r").split('-')
+        val mine = parts.getOrNull(0)?.toIntOrNull() ?: return
+        val index = parts.getOrNull(1)?.toIntOrNull() ?: return
+        handler.post { next(index, mine) }
+    }
+
+    private fun next(index: Int, mine: Int) {
+        if (mine != generation) return
+        handler.postDelayed({ playAt(index + 1, mine) }, pauseMs)
+    }
+
+    /** Stops after the current line is cut short; [current] keeps its value for resuming. */
+    fun stop() {
+        generation++
+        handler.removeCallbacksAndMessages(null)
+        player.stop()
+        runCatching { tts.stop() }
+        _playing.value = false
+    }
+
+    fun shutdown() {
+        stop()
+        runCatching { tts.shutdown() }
+    }
+}

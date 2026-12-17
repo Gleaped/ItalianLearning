@@ -77,6 +77,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
+- **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
+  in the natural voices, with no questions (Today → More practice). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with

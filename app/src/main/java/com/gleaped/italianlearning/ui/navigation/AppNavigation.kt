@@ -99,6 +99,7 @@ object Routes {
     const val VERBS = "verbs"
     const val EARS = "ears"
     const val WALK = "walk"
+    const val RADIO = "radio"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -298,6 +299,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEars = { nav.navigate(Routes.EARS) { launchSingleTop = true } },
                         onWalk = { nav.navigate(Routes.WALK) { launchSingleTop = true } },
                         onDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
+                        onRadio = { nav.navigate(Routes.RADIO) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -326,6 +328,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.WALK) {
                     com.gleaped.italianlearning.ui.practice.WalkScreen(onBack = { nav.popBackStack() })
+                composable(Routes.RADIO) {
+                    com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })
