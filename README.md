@@ -80,6 +80,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
   - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
+  - *Conversazioni* (Today, Parlare): 18 spoken role-plays from A1 to C1. New: In farmacia (A1), Alla stazione and Al mercato (A2), Cercare casa and Ho perso il portafoglio (B1), Il vicino rumoroso (B2), Negoziare un aumento (C1). Their lines are in the voice pack.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.
 
 ## Install on your phone (Obtainium)
