@@ -1,0 +1,1139 @@
+{
+ "gaps": [
+  {
+   "id": "p0",
+   "s": "Abito ___ Milano.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Cities take a.",
+   "level": "A1"
+  },
+  {
+   "id": "p1",
+   "s": "Vado ___ Spagna quest'estate.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Countries take in.",
+   "level": "A1"
+  },
+  {
+   "id": "p2",
+   "s": "Sono ___ Roma, ma vivo a Londra.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Where you're from: essere di.",
+   "level": "A1"
+  },
+  {
+   "id": "p3",
+   "s": "Vengo ___ Inghilterra.",
+   "blanks": [
+    [
+     "dall'"
+    ]
+   ],
+   "why": "Coming from a country: da + article, dall'Inghilterra.",
+   "level": "A2"
+  },
+  {
+   "id": "p4",
+   "s": "Stasera vado ___ cinema.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Andare al cinema, al bar, al mare, al ristorante.",
+   "level": "A1"
+  },
+  {
+   "id": "p5",
+   "s": "Domani vado ___ montagna.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "In montagna, in campagna, in città, in centro.",
+   "level": "A1"
+  },
+  {
+   "id": "p6",
+   "s": "Ad agosto andiamo ___ mare.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Al mare, but in montagna.",
+   "level": "A1"
+  },
+  {
+   "id": "p7",
+   "s": "Devo andare ___ medico.",
+   "blanks": [
+    [
+     "dal"
+    ]
+   ],
+   "why": "To a person's place or practice: da + article, dal medico.",
+   "level": "A1"
+  },
+  {
+   "id": "p8",
+   "s": "Ci vediamo ___ Marco stasera.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "At someone's home: da Marco.",
+   "level": "A2"
+  },
+  {
+   "id": "p9",
+   "s": "Vado ___ piedi.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "A piedi, but in macchina, in treno, in bici.",
+   "level": "A1"
+  },
+  {
+   "id": "p10",
+   "s": "Vado ___ treno.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Means of transport take in: in treno, in aereo.",
+   "level": "A1"
+  },
+  {
+   "id": "p11",
+   "s": "Lavoro ___ banca.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "In banca, in ufficio, in farmacia, in biblioteca.",
+   "level": "A1"
+  },
+  {
+   "id": "p12",
+   "s": "Il gatto dorme ___ divano.",
+   "blanks": [
+    [
+     "sul"
+    ]
+   ],
+   "why": "Su + il = sul.",
+   "level": "A1"
+  },
+  {
+   "id": "p13",
+   "s": "Le chiavi sono ___ borsa.",
+   "blanks": [
+    [
+     "nella"
+    ]
+   ],
+   "why": "In + la = nella.",
+   "level": "A1"
+  },
+  {
+   "id": "p14",
+   "s": "Il negozio è aperto ___ 9 ___ 13.",
+   "blanks": [
+    [
+     "dalle"
+    ],
+    [
+     "alle"
+    ]
+   ],
+   "why": "From and to with hours: dalle… alle…",
+   "level": "A2"
+  },
+  {
+   "id": "p15",
+   "s": "Il treno parte ___ otto.",
+   "blanks": [
+    [
+     "alle"
+    ]
+   ],
+   "why": "Times take a + le: alle otto, all'una.",
+   "level": "A1"
+  },
+  {
+   "id": "p16",
+   "s": "Ci vediamo ___ una.",
+   "blanks": [
+    [
+     "all'"
+    ]
+   ],
+   "why": "L'una: a + l' = all'.",
+   "level": "A1"
+  },
+  {
+   "id": "p17",
+   "s": "Studio italiano ___ due anni.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Something still going on: da + time.",
+   "level": "A2"
+  },
+  {
+   "id": "p19",
+   "s": "Torno ___ dieci minuti.",
+   "blanks": [
+    [
+     "tra"
+    ]
+   ],
+   "why": "In ten minutes' time: tra (or fra) dieci minuti.",
+   "level": "A2"
+  },
+  {
+   "id": "p20",
+   "s": "È il libro ___ professore.",
+   "blanks": [
+    [
+     "del"
+    ]
+   ],
+   "why": "Belonging: di + il = del.",
+   "level": "A1"
+  },
+  {
+   "id": "p21",
+   "s": "È la macchina ___ mio padre.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Mio padre has no article, so plain di.",
+   "level": "A2"
+  },
+  {
+   "id": "p22",
+   "s": "Ho comprato un chilo ___ mele.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Quantities take di: un chilo di, un bicchiere di.",
+   "level": "A1"
+  },
+  {
+   "id": "p23",
+   "s": "Una tazza ___ tè, per favore.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Una tazza di tè (a cup of tea). Una tazza da tè is a teacup.",
+   "level": "A2"
+  },
+  {
+   "id": "p24",
+   "s": "Mi serve una tazza ___ caffè vuota.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "What something is for: da. Una tazza da caffè, occhiali da sole.",
+   "level": "B1"
+  },
+  {
+   "id": "p25",
+   "s": "Ho una casa ___ vendere.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Something to be done: da + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p26",
+   "s": "Non ho niente ___ fare.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Niente da fare, qualcosa da bere.",
+   "level": "A2"
+  },
+  {
+   "id": "p27",
+   "s": "Ho cominciato ___ studiare.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Cominciare a + infinitive.",
+   "level": "A2"
+  },
+  {
+   "id": "p28",
+   "s": "Ho finito ___ lavorare.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Finire di + infinitive.",
+   "level": "A2"
+  },
+  {
+   "id": "p29",
+   "s": "Ho deciso ___ partire.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Decidere di + infinitive.",
+   "level": "A2"
+  },
+  {
+   "id": "p30",
+   "s": "Provo ___ dormire.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Provare a + infinitive (try to).",
+   "level": "B1"
+  },
+  {
+   "id": "p31",
+   "s": "Cerco ___ capire.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Cercare di + infinitive (try to).",
+   "level": "B1"
+  },
+  {
+   "id": "p32",
+   "s": "Mi ha aiutato ___ traslocare.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Aiutare qualcuno a fare.",
+   "level": "B1"
+  },
+  {
+   "id": "p33",
+   "s": "Penso ___ te.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Thinking about someone: pensare a.",
+   "level": "A2"
+  },
+  {
+   "id": "p34",
+   "s": "Che ne pensi ___ questo film?",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Your opinion of something: pensare di.",
+   "level": "A2"
+  },
+  {
+   "id": "p35",
+   "s": "Mi fido ___ te.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Fidarsi di.",
+   "level": "B1"
+  },
+  {
+   "id": "p36",
+   "s": "Mi sono innamorato ___ Giulia.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Innamorarsi di.",
+   "level": "B1"
+  },
+  {
+   "id": "p37",
+   "s": "Ho bisogno ___ aiuto.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Avere bisogno di.",
+   "level": "A2"
+  },
+  {
+   "id": "p38",
+   "s": "Dipende ___ tempo.",
+   "blanks": [
+    [
+     "dal"
+    ]
+   ],
+   "why": "Dipendere da + il = dal.",
+   "level": "B1"
+  },
+  {
+   "id": "p39",
+   "s": "Sono stanco ___ aspettare.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Stanco di + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p40",
+   "s": "Sono bravo ___ cucinare.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Bravo a + infinitive (bravo in + subject: bravo in matematica).",
+   "level": "B1"
+  },
+  {
+   "id": "p41",
+   "s": "È bravissima ___ matematica.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Bravo in a subject.",
+   "level": "B1"
+  },
+  {
+   "id": "p42",
+   "s": "Parliamo ___ politica.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Parlare di.",
+   "level": "A2"
+  },
+  {
+   "id": "p43",
+   "s": "Gioco ___ tennis il sabato.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Giocare a + sport.",
+   "level": "A1"
+  },
+  {
+   "id": "p44",
+   "s": "Il sabato vado ___ palestra.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "In palestra, in piscina, in chiesa.",
+   "level": "A1"
+  },
+  {
+   "id": "p45",
+   "s": "Abito ___ terzo piano.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Floors: al primo piano, al terzo piano.",
+   "level": "A2"
+  },
+  {
+   "id": "p46",
+   "s": "Sono nato ___ 1985.",
+   "blanks": [
+    [
+     "nel"
+    ]
+   ],
+   "why": "Years: in + il = nel.",
+   "level": "A1"
+  },
+  {
+   "id": "p47",
+   "s": "Sono nato ___ maggio.",
+   "blanks": [
+    [
+     "a",
+     "in"
+    ]
+   ],
+   "why": "Months: a maggio or in maggio.",
+   "level": "A1"
+  },
+  {
+   "id": "p48",
+   "s": "Sono nata ___ 3 maggio.",
+   "blanks": [
+    [
+     "il"
+    ]
+   ],
+   "why": "Dates take the article only: il 3 maggio.",
+   "level": "A2"
+  },
+  {
+   "id": "p49",
+   "s": "___ estate fa caldo.",
+   "blanks": [
+    [
+     "d'"
+    ]
+   ],
+   "why": "D'estate, d'inverno (or in estate).",
+   "level": "A2"
+  },
+  {
+   "id": "p50",
+   "s": "Ti chiamo ___ sera.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Di sera, di mattina, di notte: in general. Stasera for this evening.",
+   "level": "A2"
+  },
+  {
+   "id": "p51",
+   "s": "Esco ___ casa alle otto.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Uscire di casa (or da casa).",
+   "level": "A2"
+  },
+  {
+   "id": "p52",
+   "s": "Torno ___ casa tardi.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "A casa, without an article.",
+   "level": "A1"
+  },
+  {
+   "id": "p53",
+   "s": "Il libro è ___ tavolo.",
+   "blanks": [
+    [
+     "sul"
+    ]
+   ],
+   "why": "Su + il = sul.",
+   "level": "A1"
+  },
+  {
+   "id": "p54",
+   "s": "Metti il latte ___ frigo.",
+   "blanks": [
+    [
+     "nel"
+    ]
+   ],
+   "why": "In + il = nel.",
+   "level": "A1"
+  },
+  {
+   "id": "p55",
+   "s": "Siamo andati ___ Stati Uniti.",
+   "blanks": [
+    [
+     "negli"
+    ]
+   ],
+   "why": "Plural countries: in + gli = negli Stati Uniti.",
+   "level": "B1"
+  },
+  {
+   "id": "p56",
+   "s": "Ho letto la notizia ___ giornale.",
+   "blanks": [
+    [
+     "sul"
+    ]
+   ],
+   "why": "On a newspaper or magazine: sul giornale.",
+   "level": "A2"
+  },
+  {
+   "id": "p57",
+   "s": "L'ho sentito ___ radio.",
+   "blanks": [
+    [
+     "alla"
+    ]
+   ],
+   "why": "Alla radio, alla televisione (in tv).",
+   "level": "A2"
+  },
+  {
+   "id": "p58",
+   "s": "Scrivo ___ penna.",
+   "blanks": [
+    [
+     "a",
+     "con la"
+    ]
+   ],
+   "why": "A penna, a matita: written with.",
+   "level": "B1"
+  },
+  {
+   "id": "p59",
+   "s": "Una torta ___ cioccolato.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Flavours and recipes: al cioccolato, alla carbonara.",
+   "level": "A2"
+  },
+  {
+   "id": "p60",
+   "s": "Gli spaghetti ___ vongole.",
+   "blanks": [
+    [
+     "alle"
+    ]
+   ],
+   "why": "Alle vongole: with clams.",
+   "level": "A2"
+  },
+  {
+   "id": "p61",
+   "s": "Una camicia ___ righe.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Patterns: a righe, a quadri, a fiori.",
+   "level": "B1"
+  },
+  {
+   "id": "p62",
+   "s": "Un tavolo ___ legno.",
+   "blanks": [
+    [
+     "di",
+     "in"
+    ]
+   ],
+   "why": "Material: di legno (or in legno).",
+   "level": "A2"
+  },
+  {
+   "id": "p63",
+   "s": "Il professore ___ storia.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Of a subject: di storia.",
+   "level": "A1"
+  },
+  {
+   "id": "p64",
+   "s": "Sono ___ casa tutto il giorno.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Essere a casa.",
+   "level": "A1"
+  },
+  {
+   "id": "p65",
+   "s": "Andiamo ___ Sicilia.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Regions and big islands: in Sicilia, in Toscana.",
+   "level": "A1"
+  },
+  {
+   "id": "p66",
+   "s": "Andiamo ___ Capri.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Small islands take a: a Capri, a Ischia.",
+   "level": "B1"
+  },
+  {
+   "id": "p67",
+   "s": "Lavoro ___ casa oggi.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Working from home: lavorare da casa.",
+   "level": "A2"
+  },
+  {
+   "id": "p68",
+   "s": "Grazie ___ regalo!",
+   "blanks": [
+    [
+     "del",
+     "per il"
+    ]
+   ],
+   "why": "Grazie di/per + il = del/per il.",
+   "level": "A2"
+  },
+  {
+   "id": "p69",
+   "s": "Ho paura ___ ragni.",
+   "blanks": [
+    [
+     "dei"
+    ]
+   ],
+   "why": "Avere paura di + i = dei.",
+   "level": "A2"
+  },
+  {
+   "id": "p71",
+   "s": "Siamo usciti ___ pioggia.",
+   "blanks": [
+    [
+     "sotto la"
+    ]
+   ],
+   "why": "Sotto la pioggia: in the rain.",
+   "level": "B1"
+  },
+  {
+   "id": "p72",
+   "s": "L'ho fatto ___ te.",
+   "blanks": [
+    [
+     "per"
+    ]
+   ],
+   "why": "For someone: per.",
+   "level": "A1"
+  },
+  {
+   "id": "p73",
+   "s": "Parto ___ Parigi domani.",
+   "blanks": [
+    [
+     "per"
+    ]
+   ],
+   "why": "Leaving for: partire per.",
+   "level": "A2"
+  },
+  {
+   "id": "p74",
+   "s": "Il treno ___ Firenze è in ritardo.",
+   "blanks": [
+    [
+     "per",
+     "da"
+    ]
+   ],
+   "why": "Per Firenze is going to Florence; da Firenze is coming from it.",
+   "level": "B1"
+  },
+  {
+   "id": "p75",
+   "s": "Sono ___ accordo.",
+   "blanks": [
+    [
+     "d'"
+    ]
+   ],
+   "why": "D'accordo, one fixed expression.",
+   "level": "A1"
+  },
+  {
+   "id": "p76",
+   "s": "Ti aspetto ___ stazione.",
+   "blanks": [
+    [
+     "in",
+     "alla"
+    ]
+   ],
+   "why": "In stazione or alla stazione.",
+   "level": "A2"
+  },
+  {
+   "id": "p77",
+   "s": "Vivo qui ___ 2019.",
+   "blanks": [
+    [
+     "dal"
+    ]
+   ],
+   "why": "Since a date: da + il = dal 2019.",
+   "level": "A2"
+  },
+  {
+   "id": "p78",
+   "s": "Ho studiato ___ tre ore.",
+   "blanks": [
+    [
+     "per"
+    ]
+   ],
+   "why": "A finished period: per (or no preposition).",
+   "level": "B1"
+  },
+  {
+   "id": "p79",
+   "s": "Siamo in vacanza ___ luglio ___ settembre.",
+   "blanks": [
+    [
+     "da"
+    ],
+    [
+     "a"
+    ]
+   ],
+   "why": "Da luglio a settembre: months need no article.",
+   "level": "B1"
+  },
+  {
+   "id": "p80",
+   "s": "È difficile ___ capire.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Easy or hard to do: facile da, difficile da + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p81",
+   "s": "È ora ___ andare.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "È ora di + infinitive.",
+   "level": "A2"
+  },
+  {
+   "id": "p82",
+   "s": "Sono contento ___ vederti.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Contento di + infinitive.",
+   "level": "A2"
+  },
+  {
+   "id": "p83",
+   "s": "Grazie ___ essere venuto.",
+   "blanks": [
+    [
+     "di",
+     "per"
+    ]
+   ],
+   "why": "Grazie di/per + past infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p84",
+   "s": "Invece ___ studiare, guarda la tv.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Invece di + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p85",
+   "s": "Ho dimenticato ___ chiudere la porta.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Dimenticare di.",
+   "level": "A2"
+  },
+  {
+   "id": "p86",
+   "s": "Continua ___ piovere.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Continuare a.",
+   "level": "B1"
+  },
+  {
+   "id": "p87",
+   "s": "Smetti ___ fumare!",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Smettere di.",
+   "level": "A2"
+  },
+  {
+   "id": "p88",
+   "s": "Riesco ___ capire quasi tutto.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Riuscire a.",
+   "level": "B1"
+  },
+  {
+   "id": "p89",
+   "s": "Mi sono abituato ___ alzarmi presto.",
+   "blanks": [
+    [
+     "ad"
+    ]
+   ],
+   "why": "Abituarsi a; before a vowel a often becomes ad.",
+   "level": "B1"
+  },
+  {
+   "id": "p90",
+   "s": "Ti insegno ___ nuotare.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Insegnare a qualcuno a fare.",
+   "level": "B1"
+  },
+  {
+   "id": "p91",
+   "s": "Il film è basato ___ un romanzo.",
+   "blanks": [
+    [
+     "su"
+    ]
+   ],
+   "why": "Basato su.",
+   "level": "B1"
+  },
+  {
+   "id": "p92",
+   "s": "Conto ___ di te.",
+   "blanks": [
+    [
+     "su"
+    ]
+   ],
+   "why": "Contare su (or su di before a pronoun).",
+   "level": "B1"
+  },
+  {
+   "id": "p93",
+   "s": "Sono arrivati ___ aeroporto.",
+   "blanks": [
+    [
+     "all'"
+    ]
+   ],
+   "why": "A + l' = all'aeroporto.",
+   "level": "A2"
+  },
+  {
+   "id": "p94",
+   "s": "Sono andati ___ zoo.",
+   "blanks": [
+    [
+     "allo"
+    ]
+   ],
+   "why": "A + lo = allo: allo zoo, allo stadio.",
+   "level": "A2"
+  },
+  {
+   "id": "p95",
+   "s": "Parlo ___ studenti.",
+   "blanks": [
+    [
+     "agli"
+    ]
+   ],
+   "why": "A + gli = agli.",
+   "level": "A2"
+  },
+  {
+   "id": "p96",
+   "s": "Il prezzo ___ biglietti è salito.",
+   "blanks": [
+    [
+     "dei"
+    ]
+   ],
+   "why": "Di + i = dei.",
+   "level": "A2"
+  },
+  {
+   "id": "p97",
+   "s": "La porta ___ ufficio è chiusa.",
+   "blanks": [
+    [
+     "dell'"
+    ]
+   ],
+   "why": "Di + l' = dell'.",
+   "level": "A2"
+  },
+  {
+   "id": "p98",
+   "s": "Le foto ___ zio Carlo.",
+   "blanks": [
+    [
+     "dello"
+    ]
+   ],
+   "why": "Di + lo = dello (zio starts with z).",
+   "level": "B1"
+  },
+  {
+   "id": "p99",
+   "s": "Il gatto è salito ___ albero.",
+   "blanks": [
+    [
+     "sull'"
+    ]
+   ],
+   "why": "Su + l' = sull'.",
+   "level": "B1"
+  },
+  {
+   "id": "p100",
+   "s": "Ho messo i libri ___ scaffali.",
+   "blanks": [
+    [
+     "sugli"
+    ]
+   ],
+   "why": "Su + gli = sugli.",
+   "level": "B1"
+  },
+  {
+   "id": "p101",
+   "s": "C'è qualcosa ___ scarpe.",
+   "blanks": [
+    [
+     "nelle"
+    ]
+   ],
+   "why": "In + le = nelle.",
+   "level": "B1"
+  },
+  {
+   "id": "p102",
+   "s": "Vado ___ parrucchiere.",
+   "blanks": [
+    [
+     "dal"
+    ]
+   ],
+   "why": "Shops and professionals: dal parrucchiere, dal panettiere.",
+   "level": "A2"
+  },
+  {
+   "id": "p103",
+   "s": "Vado ___ farmacia.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Shops named by place: in farmacia, in panetteria.",
+   "level": "A2"
+  }
+ ]
+}
