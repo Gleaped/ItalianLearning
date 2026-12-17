@@ -1,0 +1,163 @@
+package com.gleaped.italianlearning.screens
+
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.test.core.app.ApplicationProvider
+import com.gleaped.italianlearning.ItalianoApp
+import com.gleaped.italianlearning.MainActivity
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * Not a test of behaviour: a tour of the app's main screens that saves a PNG of each, so the UI
+ * can be looked at without a phone. Runs only with `./gradlew testDebugUnitTest -Pscreenshots=<dir>`
+ * (see app/build.gradle.kts); the Screenshots workflow does that and publishes the images.
+ *
+ * Each stop is best effort: a screen that can't be reached is skipped, so one renamed label
+ * never hides the rest of the tour.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class ScreenTourTest {
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private val outDir = File(System.getProperty("screenshots.dir") ?: "build/screenshots").apply { mkdirs() }
+    private var count = 0
+
+    @Test
+    fun tour() {
+        val app = ApplicationProvider.getApplicationContext<ItalianoApp>()
+        runBlocking { app.container.settings.skipOnboarding() }
+        settle()
+        shot("today")
+        scrollShot("today-lower")
+
+        tab("Corso", "Course")?.let { shot("course") }
+        tab("Pratica", "Today")?.let {
+            if (it == "Today") open("Palestra")
+            shot("practice")
+            scrollShot("practice-lower")
+        }
+        tab("Ripasso", "Review")?.let { shot("review") }
+        tab("Progressi")?.let {
+            shot("progress")
+            scrollShot("progress-lower")
+        }
+        // Settings: a tab on older builds, the gear in the top bar now.
+        if (tab("Settings") == null) clickDescription("Settings")
+        shot("settings")
+        back()
+        if (tab("Grammar") == null) {
+            tab("Corso")
+            open("Grammatica")
+        }
+        shot("grammar")
+        back()
+        tab("Oggi", "Today")
+        clickDescription("Look up a word")
+        shot("lookup")
+        back()
+        tab("Pratica")?.let {
+            open("Conversazione")
+            shot("conversation")
+            back()
+            open("Coniuga")
+            shot("drill-verbs")
+            back()
+        }
+        tab("Corso", "Course")
+        open("A2R")
+        shot("level")
+    }
+
+    /**
+     * Lets the screen load: data comes from Room and DataStore on real background threads, so this
+     * waits in real time too. The clock is driven by hand so spinners and other endless animations
+     * never keep the test from going idle.
+     */
+    private fun settle() {
+        rule.mainClock.autoAdvance = false
+        repeat(6) {
+            Thread.sleep(150)
+            rule.mainClock.advanceTimeBy(300)
+            rule.waitForIdle()
+        }
+    }
+
+    private fun shot(name: String) {
+        settle()
+        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        val file = File(outDir, "%02d-%s.png".format(++count, name))
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        println("Screen tour: saved ${file.absolutePath}")
+    }
+
+    /** Scrolls the first scrollable list or column down a screenful and shoots again. */
+    private fun scrollShot(name: String) {
+        runCatching {
+            rule.onRoot().performTouchInputSwipeUp()
+            shot(name)
+        }.onFailure { println("Screen tour: no scroll for $name (${it.message})") }
+    }
+
+    private fun SemanticsNodeInteraction.performTouchInputSwipeUp() {
+        performTouchInput { swipeUp(startY = bottom * 0.85f, endY = bottom * 0.15f, durationMillis = 400) }
+    }
+
+    /** Clicks the first bottom-bar item whose label is one of [labels]; returns the label used. */
+    private fun tab(vararg labels: String): String? {
+        for (label in labels) {
+            val nodes = rule.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes()
+            if (nodes.isNotEmpty()) {
+                rule.onAllNodes(hasText(label) and hasClickAction())[nodes.size - 1].performClick()
+                settle()
+                return label
+            }
+        }
+        println("Screen tour: no tab ${labels.joinToString("/")}")
+        return null
+    }
+
+    /** Clicks the first clickable node that contains [text], scrolling it into view if needed. */
+    private fun open(text: String) {
+        runCatching {
+            val matcher = hasText(text, substring = true) and hasClickAction()
+            val node = rule.onAllNodes(matcher)[0]
+            runCatching { node.performScrollTo() }
+            node.performClick()
+            settle()
+        }.onFailure { println("Screen tour: could not open $text (${it.message})") }
+    }
+
+    private fun clickDescription(description: String) {
+        runCatching {
+            rule.onAllNodes(hasContentDescription(description) and hasClickAction())[0].performClick()
+            settle()
+        }.onFailure { println("Screen tour: no button $description") }
+    }
+
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+}
