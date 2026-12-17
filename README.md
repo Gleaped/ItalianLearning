@@ -92,7 +92,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
-- **Il tuo italiano cresce** — what your own texts show (Progress → Writing): words per sentence, word variety,
+- **Il tuo italiano cresce** — what your own texts show (Progress → Testi): words per sentence, word variety,
   connectors per 100 words and nine structures (passato prossimo to periodo ipotetico, relativi, pronomi combinati),
   your first texts against your latest, month by month, and the date each structure or connector first appeared.
   Structures are found by their forms, so the counts are close rather than exact.
