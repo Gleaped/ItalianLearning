@@ -344,6 +344,10 @@ class LearningRepository(private val db: AppDatabase) {
     suspend fun startedUnitIds(): Set<String> = progress.startedUnitIds().toSet()
 
     /** Cards a review session would offer right now: due reviews plus today's new-card allowance. */
+    /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
+    suspend fun secureWordFronts(days: Int): List<String> =
+        srs.all().filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.intervalDays >= days }.map { it.front }
+
     suspend fun reviewReadyCount(dailyNewCards: Int): Int {
         val day = today()
         val allowance = (dailyNewCards - srs.newIntroducedOn(day)).coerceAtLeast(0)
