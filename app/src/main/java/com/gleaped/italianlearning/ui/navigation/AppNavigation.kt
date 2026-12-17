@@ -243,6 +243,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenWriting = { nav.navigate(Routes.WRITING) { launchSingleTop = true } },
                         onOpenOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onOpenPapers = { nav.navigate(Routes.PAPERS) { launchSingleTop = true } },
+                        onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.WRITING) {

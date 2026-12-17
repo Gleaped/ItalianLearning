@@ -189,7 +189,7 @@ private fun WritingCard(
                 }) { Text(if (rewriting) "Cancel" else "Rewrite") }
                 TextButton(onClick = { share(context, WritingLog.feedbackRequest(entry)) }) { Text("Ask for feedback") }
             }
-            if (checking) WritingNotes(entry.latest)
+            if (checking) WritingNotes(entry.latest, countPhrases = false)
             if (rewriting) {
                 Text(
                     "Rewrite it with the notes and the model answer in mind. Your first version is kept.",

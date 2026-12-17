@@ -47,6 +47,8 @@ import com.gleaped.italianlearning.domain.conversation.Correction
 import com.gleaped.italianlearning.domain.conversation.Debrief
 import com.gleaped.italianlearning.domain.conversation.SavedConversation
 import com.gleaped.italianlearning.domain.conversation.Scenario
+import com.gleaped.italianlearning.domain.phrases.Phrase
+import com.gleaped.italianlearning.domain.phrases.Repertoire
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
@@ -128,7 +130,7 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
     }
 }
 
-private enum class Who { PARTNER, YOU, TIP, HELP }
+private enum class Who { PARTNER, YOU, TIP, HELP, PHRASE }
 
 private class Message(val who: Who, val text: String, val sub: String? = null)
 
@@ -148,6 +150,9 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     var showText by remember { mutableStateOf(true) }
     var showHints by remember { mutableStateOf(true) }
     val revealed = remember(scenario, round) { mutableStateListOf<Int>() }
+    // Phrases from the learner's repertoire to try in this scene, and the ones they actually used.
+    var targets by remember(scenario, round) { mutableStateOf<List<Phrase>>(emptyList()) }
+    val used = remember(scenario, round) { mutableStateListOf<Phrase>() }
     val scroll = rememberScrollState()
 
     fun partnerSays(lines: List<String>, slow: Boolean) {
@@ -170,6 +175,10 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     LaunchedEffect(scenario, round) {
         partnerSays(engine.open().lines, slow = false)
     }
+    LaunchedEffect(scenario, round) {
+        container.phrases.load()
+        targets = Repertoire.targets(container.phrases.bank(), container.phrases.uses.value, scenario.level.ifBlank { "B1" })
+    }
     LaunchedEffect(messages.size, ended) {
         delay(80)
         scroll.animateScrollTo(scroll.maxValue)
@@ -179,6 +188,15 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
         if (ended) return
         val said = alternatives.firstOrNull { it.isNotBlank() }
         messages.add(Message(Who.YOU, if (skipped) "…" else said.orEmpty()))
+        if (!skipped && !said.isNullOrBlank()) {
+            scope.launch {
+                val caught = container.phrases.record(said)
+                caught.found.filter { f -> used.none { it.id == f.id } }.forEach { used.add(it) }
+                caught.firsts.forEach { p ->
+                    messages.add(Message(Who.PHRASE, "Nuova nel tuo repertorio: “${p.it}”", p.en))
+                }
+            }
+        }
         val r = engine.respond(alternatives, skipped)
         if (r.corrections.isNotEmpty()) {
             val c = r.corrections.first()
@@ -198,6 +216,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
         ) {
             Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
                 FilterChip(selected = showHints, onClick = { showHints = !showHints }, label = { Text("Hints") })
@@ -210,7 +229,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
                     onReveal = { revealed.add(index) },
                 )
             }
-            debrief?.let { DebriefCard(scenario, it, onAgain = { round++ }, onExit = onExit) }
+            debrief?.let { DebriefCard(scenario, it, used.toList(), onAgain = { round++ }, onExit = onExit) }
         }
         if (!ended) {
             HorizontalDivider()
@@ -252,6 +271,7 @@ private fun Bubble(m: Message, partnerName: String, hidden: Boolean, onReveal: (
                     Who.YOU -> MaterialTheme.colorScheme.primaryContainer
                     Who.TIP -> MaterialTheme.colorScheme.tertiaryContainer
                     Who.HELP -> MaterialTheme.colorScheme.secondaryContainer
+                    Who.PHRASE -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 },
             ),
             modifier = Modifier.fillMaxWidth(if (partner || you) 0.88f else 1f),
@@ -278,7 +298,7 @@ private fun Bubble(m: Message, partnerName: String, hidden: Boolean, onReveal: (
 }
 
 @Composable
-private fun DebriefCard(scenario: Scenario, d: Debrief, onAgain: () -> Unit, onExit: () -> Unit) {
+private fun DebriefCard(scenario: Scenario, d: Debrief, used: List<Phrase>, onAgain: () -> Unit, onExit: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -301,6 +321,19 @@ private fun DebriefCard(scenario: Scenario, d: Debrief, onAgain: () -> Unit, onE
                     }
                 }
             }
+            if (used.isNotEmpty()) {
+                Text("Your phrases in this scene", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    used.joinToString("  ·  ") { it.it },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    "Phrases like these make speech sound fluent. Each one counts once a day; after ${Repertoire.OWNED_DAYS} days it is yours.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (d.phrases.isNotEmpty()) {
                 Text("Useful phrases", style = MaterialTheme.typography.titleSmall)
                 d.phrases.forEach { p ->
@@ -315,6 +348,42 @@ private fun DebriefCard(scenario: Scenario, d: Debrief, onAgain: () -> Unit, onE
             }
             Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again (different replies)") }
             OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }
+        }
+    }
+}
+
+/** "Prova a usare": three phrases from the repertoire to work into this scene, ticked once said. */
+@Composable
+private fun PhraseTargets(targets: List<Phrase>, usedIds: Set<String>) {
+    var open by remember { mutableStateOf(true) }
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Prova a usare · ${targets.count { it.id in usedIds }}/${targets.size}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { open = !open }) { Text(if (open) "Hide" else "Show") }
+            }
+            if (open) {
+                targets.forEach { p ->
+                    val done = p.id in usedIds
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (done) "✓" else "•", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                p.it,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(p.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        SpeakerButton(p.it)
+                    }
+                }
+            }
         }
     }
 }

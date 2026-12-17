@@ -54,6 +54,9 @@ class AppContainer(context: Context) {
     val oral: OralRepository by lazy { OralRepository(appContext) }
     val oralPapers: OralPaperRepository by lazy { OralPaperRepository(appContext) }
     val conversations: ConversationRepository by lazy { ConversationRepository(appContext) }
+    val phrases: com.gleaped.italianlearning.data.phrases.PhraseRepository by lazy {
+        com.gleaped.italianlearning.data.phrases.PhraseRepository(appContext)
+    }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings) }
 
