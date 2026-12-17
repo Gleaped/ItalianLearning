@@ -598,6 +598,17 @@ def cmd_publish(args):
     packs = {}
     for k, f in files.items():
         packs.setdefault(pack_of(items[k][1]), []).append((k, f))
+    # Lines no longer in the course stay in their pack unless --prune: an app that is not yet
+    # updated may still ask for them (a line that moved to another voice, for example).
+    orphans = 0
+    if args.previous and not args.prune:
+        for d in Path(args.previous).iterdir():
+            if d.is_dir() and d.name.startswith("voicepack"):
+                for f in d.glob("*.m4a"):
+                    if f.stem not in items:
+                        packs.setdefault(d.name + ".zip", []).append((f.stem, f))
+                        orphans += 1
+    print(f"{orphans} lines kept for older app versions", file=sys.stderr)
     for pack in sorted({pack_of(v) for v in lines.voices()}):
         members = sorted(packs.get(pack, []))
         voices = {v: sigs[v] for v in lines.voices() if pack_of(v) == pack}
@@ -644,6 +655,7 @@ def main():
     p.add_argument("--previous")
     p.add_argument("--shards", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--prune", action="store_true", help="drop lines that are no longer in the course")
     args = ap.parse_args()
     if args.voices:
         unknown = [v for v in args.voices if v not in VOICE_DEFS]
