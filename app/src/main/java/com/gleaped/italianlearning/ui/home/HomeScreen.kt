@@ -89,6 +89,7 @@ fun HomeScreen(
     onRadio: () -> Unit = {},
     onTraps: () -> Unit = {},
     onNumbers: () -> Unit = {},
+    onPronouns: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -396,6 +397,12 @@ fun HomeScreen(
                     title = "Numeri al volo",
                     detail = "Prices, times, dates and phone numbers said fast. You type the digits. About 3 min",
                     onClick = onNumbers,
+                )
+                PlanRow(
+                    done = false,
+                    title = "Pronomi",
+                    detail = "Rewrite sentences with pronouns, from lo to gliel'ha data and dammelo. About 3 min",
+                    onClick = onPronouns,
                 )
                 o.readSuggestion?.let { r ->
                     PlanRow(

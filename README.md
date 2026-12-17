@@ -95,6 +95,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Today → More practice).
 - **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and
   phone numbers read out, typed as digits. Three levels, optional full speed, endless (Today → More practice).
+- **Pronomi** — endless sentences to rewrite with pronouns: *lo*, *gli*, *ne*; *me lo*, *glielo*; the past with
+  agreement (*gliel'ha data*); on the infinitive and the imperative (*vuole darglielo*, *dammelo!*) (Today → More practice).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with

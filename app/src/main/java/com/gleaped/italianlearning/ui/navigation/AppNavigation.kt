@@ -102,6 +102,7 @@ object Routes {
     const val RADIO = "radio"
     const val TRAPS = "traps"
     const val NUMBERS = "numbers"
+    const val PRONOUNS = "pronouns"
     const val WORD = "word/{lemmaId}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -304,6 +305,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onRadio = { nav.navigate(Routes.RADIO) { launchSingleTop = true } },
                         onTraps = { nav.navigate(Routes.TRAPS) { launchSingleTop = true } },
                         onNumbers = { nav.navigate(Routes.NUMBERS) { launchSingleTop = true } },
+                        onPronouns = { nav.navigate(Routes.PRONOUNS) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -338,6 +340,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.TrapsScreen(onBack = { nav.popBackStack() })
                 composable(Routes.NUMBERS) {
                     com.gleaped.italianlearning.ui.practice.NumbersScreen(onBack = { nav.popBackStack() })
+                composable(Routes.PRONOUNS) {
+                    com.gleaped.italianlearning.ui.practice.PronounsScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.PAPERS) {
                     PapersScreen(onBack = { nav.popBackStack() })
