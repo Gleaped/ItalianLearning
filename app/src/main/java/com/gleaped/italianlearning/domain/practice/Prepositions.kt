@@ -26,7 +26,14 @@ enum class PrepMode(val label: String, val description: String) {
 }
 
 /** One question: a sentence with blanks, each with its accepted answers. */
-data class PrepQuestion(val sentence: String, val blanks: List<List<String>>, val why: String, val model: String)
+data class PrepQuestion(
+    val sentence: String,
+    val blanks: List<List<String>>,
+    val why: String,
+    val model: String,
+    /** The curated gap it came from, so the Palestra can remember it; null for generated joins. */
+    val id: String? = null,
+)
 
 /**
  * "Preposizioni": which preposition a sentence takes (a Milano, in Spagna, dal medico, cominciare a,
@@ -78,16 +85,24 @@ object PrepositionDrill {
         gap.blanks.forEach { model = model.replaceFirst("___", it.first()) }
         // An elided form joins the next word: "all'" + "una" reads all'una.
         model = model.replace("' ", "'").replaceFirstChar { it.uppercase() }
-        return PrepQuestion(gap.s, gap.blanks, gap.why, model)
+        return PrepQuestion(gap.s, gap.blanks, gap.why, model, gap.id)
     }
 
-    fun round(gaps: List<PrepGap>, mode: PrepMode, random: Random = Random.Default, size: Int = ROUND): List<PrepQuestion> {
+    /** A round. Curated gaps come from [DrillMemory.pick]: the ones due first, then new ones. */
+    fun round(
+        gaps: List<PrepGap>,
+        mode: PrepMode,
+        random: Random = Random.Default,
+        size: Int = ROUND,
+        memory: Map<String, ItemMemory> = emptyMap(),
+        today: Long = 0,
+    ): List<PrepQuestion> {
         val joins = when (mode) {
             PrepMode.USE -> 0
             PrepMode.JOIN -> size
             PrepMode.MIX -> size * 3 / 10
         }.let { if (gaps.isEmpty()) size else it }
-        val fromGaps = gaps.shuffled(random).take(size - joins).map { gapQuestion(it) }
+        val fromGaps = DrillMemory.pick(gaps.shuffled(random), { it.id }, memory, today, size - joins, random).map { gapQuestion(it) }
         val seen = mutableSetOf<String>()
         val fromJoins = generateSequence { joinQuestion(random) }.filter { seen.add(it.sentence) }.take(joins).toList()
         return (fromGaps + fromJoins).shuffled(random)
