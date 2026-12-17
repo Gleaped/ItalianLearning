@@ -1,35 +1,21 @@
 {
-  "_comment": "The recorded voices. Each voice is designed once from its description with Qwen3-TTS VoiceDesign (a short reference clip), then every line is spoken by cloning that clip, so a voice stays the same person across thousands of lines. Change a description, the reference text or the seed and that voice is designed and rendered again; the others are kept. Codes are part of each audio file's key (domain/speech/AudioKey.kt and VoiceCasts.kt), so never reuse a code for a different role.",
+  "_comment": "The recorded voices. A voice is either designed from its description with Qwen3-TTS VoiceDesign (a short reference clip of referenceText), or pinned to a reference clip kept in refs/ (a designed voice Richard liked). Every line is then spoken by cloning that clip, so a voice stays the same person across thousands of lines. Change a description or seed, or a pinned clip, and only that voice is designed and rendered again. 'women' voices speak the main lines, 'men' the second speaker; the learner picks one of each in Settings. Codes are part of each audio file's key (domain/speech/AudioKey.kt and VoiceCasts.kt), so never reuse a code for a different voice.",
   "referenceText": "Buongiorno! Oggi facciamo un giro in centro: prendiamo un caffè al bar, compriamo il pane fresco e poi, se c'è tempo, passiamo dal mercato a vedere la frutta.",
   "sample": "Ciao! Sono la voce delle tue lezioni di italiano. Ascoltiamo e parliamo insieme, un passo alla volta.",
-  "casts": {
-    "standard": {
-      "pack": "voicepack.zip",
-      "main": "a",
-      "second": "b"
-    },
-    "velluto": {
-      "pack": "voicepack-velluto.zip",
-      "main": "g",
-      "second": "h"
-    },
-    "vivace": {
-      "pack": "voicepack-vivace.zip",
-      "main": "i",
-      "second": "j"
-    }
-  },
-  "talkersPack": "voicepack.zip",
+  "women": ["a", "g", "i"],
+  "men": ["b", "h", "j"],
+  "talkers": ["c", "d", "e", "f"],
+  "defaultPack": "voicepack.zip",
   "voices": {
     "a": {
       "name": "Chiara",
-      "seed": 11,
-      "describe": "A native Italian woman in her early thirties from Florence, speaking clear, standard Italian like a friendly language teacher. Medium-high pitch, bright and warm timbre, relaxed natural pace, crisp articulation, a gentle smile in the voice."
+      "seed": 31,
+      "describe": "A native Italian woman in her mid thirties reading in natural, standard Italian at a calm conversational pace. Medium-low, mature, natural pitch, never high or girlish. Neutral accent, smooth even rhythm, pauses only at punctuation. Sincere, understated and realistic, like a professional audiobook narrator in a quiet studio, never theatrical."
     },
     "b": {
       "name": "Marco",
-      "seed": 12,
-      "describe": "A native Italian man in his mid thirties from Bologna, speaking natural standard Italian in a relaxed, friendly conversational tone. Medium-low baritone, warm and steady, moderate pace, clearly articulated."
+      "seed": 32,
+      "describe": "A native Italian man in his late thirties speaking natural, standard Italian. Medium pitch, clear, friendly and natural, neither deep nor high. Calm conversational pace, neutral accent, smooth even rhythm, realistic and understated, like a professional audiobook narrator in a quiet studio."
     },
     "c": {
       "name": "Nonno Pino",
@@ -52,24 +38,21 @@
       "describe": "A native Italian man in his forties from Naples, speaking Italian with a mild Neapolitan accent. Rich, resonant tenor, very expressive and animated, melodic intonation, medium-fast pace."
     },
     "g": {
-      "name": "Velluto, lei",
-      "seed": 17,
-      "describe": "A native Italian woman in her forties with a low, smooth, velvety contralto voice. Soft, warm and intimate, like a late-night radio host. Slow, unhurried pace with long relaxed vowels and gentle pauses, calm and soothing."
+      "name": "Velluto (lei)",
+      "reference": "refs/g.wav"
     },
     "h": {
-      "name": "Velluto, lui",
-      "seed": 18,
-      "describe": "A native Italian man in his forties with a deep, warm bass voice. Smooth and resonant, calm and reassuring, like a late-night jazz radio host. Slow, unhurried pace, soft delivery, rich low tones."
+      "name": "Velluto (lui)",
+      "reference": "refs/h.wav"
     },
     "i": {
-      "name": "Vivace, lei",
-      "seed": 19,
-      "describe": "A young native Italian woman in her early twenties from Rome, speaking lively, cheerful Italian. Bright, clear, energetic high voice, smiling, quick and playful rhythm, very expressive intonation."
+      "name": "Vivace (lei)",
+      "seed": 33,
+      "describe": "A young native Italian woman in her mid twenties speaking lively, friendly Italian. Medium pitch with a warm, full, natural timbre, never high-pitched, thin or shrill. Upbeat and expressive but realistic, like a radio presenter chatting with a friend. Clean, natural, close-microphone studio recording."
     },
     "j": {
-      "name": "Vivace, lui",
-      "seed": 20,
-      "describe": "A young native Italian man in his mid twenties from Rome, upbeat and enthusiastic. Clear light tenor, energetic and friendly, quick natural pace, lively expressive intonation, as if chatting with a friend."
+      "name": "Vivace (lui)",
+      "reference": "refs/j.wav"
     }
   }
 }

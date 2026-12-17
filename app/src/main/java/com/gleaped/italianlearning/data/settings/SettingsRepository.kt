@@ -52,7 +52,7 @@ data class Settings(
     val quietSpeechUntilMillis: Long = 0L,
     /** Name of the Italian voice chosen in Settings; blank = the best one installed. */
     val voiceName: String = "",
-    /** Recorded-voice cast (domain/speech/VoiceCasts): "" = Chiara e Marco, "velluto", "vivace". */
+    /** Recorded voices, "main,second" codes (domain/speech/RecordedVoices.parse); "" = Chiara and Marco. */
     val voiceStyle: String = "",
     /** In role-plays the partner's line is heard before its text is shown. */
     val listenFirst: Boolean = true,

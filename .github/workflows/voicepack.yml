@@ -6,7 +6,7 @@ name: Voice pack
 #   mode = preview: designs any voice whose description in tools/audio/voices.json changed and
 #          publishes voice-preview.zip (each voice reading two short lines) to listen to first.
 #   mode = full:    the same, then renders every line in parallel shards and publishes
-#          voicepack.zip (standard cast + sound-training talkers) and one zip per other cast.
+#          voicepack.zip (default woman and man + sound-training talkers) and one zip per other voice.
 #
 # Lines already rendered with the same voice are kept, so a run after a content change only
 # renders what is new. A shard that runs out of time stops cleanly; run "full" again and it
@@ -19,9 +19,12 @@ on:
         type: choice
         options: [preview, full]
         default: preview
-      casts:
-        description: "Voice casts to render (tools/audio/voices.json)"
-        default: "standard,velluto,vivace"
+      voices:
+        description: "Optional voices to render, comma-separated codes (blank = all in tools/audio/voices.json)"
+        default: ""
+      candidates:
+        description: "Options designed for each new or changed voice, to choose from in the preview"
+        default: "3"
       shards:
         description: "Parallel render jobs (at most 20 run at once)"
         default: "20"
@@ -66,14 +69,14 @@ jobs:
           if gh release download voicepack -p voice-refs.zip -D build; then unzip -o -q build/voice-refs.zip -d build/refs; fi
       - name: Design voices and render the preview
         run: |
-          python3 tools/audio/render_pack.py design --refs build/refs --preview build/preview \
-            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+          python3 tools/audio/render_pack.py design --refs build/refs --preview build/preview --candidates "${{ inputs.candidates }}" \
+            --voices "${{ inputs.voices }}" --base-model "${{ inputs.base_model }}"
       - name: Publish the voices and the preview
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd build/refs && zip -q ../voice-refs.zip *.wav refs.json)
-          (cd build/preview && zip -q ../voice-preview.zip *)
+          (cd build/preview && zip -qr ../voice-preview.zip .)
           gh release view voicepack >/dev/null 2>&1 || gh release create voicepack --prerelease --title "Natural voices" --notes "Audio packs downloaded by the app from Settings. Not an app release."
           gh release upload voicepack build/voice-refs.zip build/voice-preview.zip --clobber
       - uses: actions/upload-artifact@v4
@@ -116,7 +119,7 @@ jobs:
         run: |
           python3 tools/audio/render_pack.py render --refs build/refs --previous build/previous \
             --out build/shard --shard "${{ matrix.shard }}/${{ inputs.shards }}" --deadline-minutes 315 \
-            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+            --voices "${{ inputs.voices }}" --base-model "${{ inputs.base_model }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -146,7 +149,7 @@ jobs:
       - name: Build the packs
         run: |
           python3 tools/audio/render_pack.py publish --previous build/previous --shards build/shards --out build/packs \
-            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+            --voices "${{ inputs.voices }}" --base-model "${{ inputs.base_model }}"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

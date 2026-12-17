@@ -4,8 +4,8 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.media.PlaybackParams
 import com.gleaped.italianlearning.domain.speech.AudioKey
-import com.gleaped.italianlearning.domain.speech.VoiceCast
-import com.gleaped.italianlearning.domain.speech.VoiceCasts
+import com.gleaped.italianlearning.domain.speech.RecordedVoice
+import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,11 +21,11 @@ data class VoicePackState(
     val installed: Boolean = false,
     val files: Int = 0,
     val megabytes: Int = 0,
-    /** Casts (VoiceCast.id) whose current recordings are installed. */
-    val casts: Set<String> = emptySet(),
+    /** Voice codes whose current recordings are installed. */
+    val voices: Set<String> = emptySet(),
     /** True when only recordings from before the current voices are installed. */
     val outdated: Boolean = false,
-    /** The cast being downloaded, or null. */
+    /** The pack being downloaded, or null. */
     val downloading: String? = null,
     /** 0 to 100 while downloading. */
     val percent: Int = 0,
@@ -33,7 +33,7 @@ data class VoicePackState(
 )
 
 /**
- * Natural-voice audio rendered ahead of time (tools/audio) and downloaded per cast. Each pack
+ * Natural-voice audio rendered ahead of time (tools/audio) and downloaded per voice. Each pack
  * lives in its own folder of the app's private storage, works offline afterwards and is
  * optional: any line the packs lack is read by the phone's own voice instead.
  */
@@ -60,30 +60,30 @@ class VoicePack(context: Context) {
         return known[AudioKey.key(text, voice) + ".m4a"]
     }
 
-    fun has(cast: VoiceCast): Boolean = cast.id in _state.value.casts
+    fun has(voice: RecordedVoice): Boolean = voice.code in _state.value.voices
 
     fun refresh() {
-        val files = VoiceCasts.all.map { it.pack }.distinct()
+        val files = RecordedVoices.all.map { it.pack }.distinct()
             .flatMap { pack -> dirFor(pack).listFiles { f -> AudioKey.isPackFile(f.name) }.orEmpty().toList() }
         known = files.associateBy { it.name }
-        val casts = VoiceCasts.all.filter { fileFor(VoiceCasts.SAMPLE, it.main) != null }.map { it.id }.toSet()
+        val voices = RecordedVoices.all.filter { fileFor(RecordedVoices.SAMPLE, it.code) != null }.map { it.code }.toSet()
         _state.value = _state.value.copy(
             installed = files.isNotEmpty(),
             files = files.size,
             megabytes = (files.sumOf { it.length() } / (1024 * 1024)).toInt(),
-            casts = casts,
-            outdated = files.isNotEmpty() && casts.isEmpty(),
+            voices = voices,
+            outdated = files.isNotEmpty() && voices.isEmpty(),
         )
     }
 
-    /** Downloads and unpacks the recordings of [cast]. Returns true on success; the reason is in [state] otherwise. */
-    suspend fun download(cast: VoiceCast): Boolean = withContext(Dispatchers.IO) {
-        _state.value = _state.value.copy(downloading = cast.id, percent = 0, error = null)
+    /** Downloads and unpacks the pack holding [voice]. Returns true on success; the reason is in [state] otherwise. */
+    suspend fun download(voice: RecordedVoice): Boolean = withContext(Dispatchers.IO) {
+        _state.value = _state.value.copy(downloading = voice.pack, percent = 0, error = null)
         val zip = File(cache, "voicepack-download.zip")
-        val dir = dirFor(cast.pack)
+        val dir = dirFor(voice.pack)
         val fresh = File(root, dir.name + ".new")
         try {
-            fetch(VoiceCasts.BASE_URL + cast.pack, zip)
+            fetch(RecordedVoices.BASE_URL + voice.pack, zip)
             fresh.deleteRecursively()
             fresh.mkdirs()
             var count = 0
@@ -142,14 +142,8 @@ class VoicePack(context: Context) {
         }
     }
 
-    /** Removes one cast's recordings. The standard pack also holds the sound-training talkers. */
-    fun delete(cast: VoiceCast) {
-        dirFor(cast.pack).deleteRecursively()
-        refresh()
-    }
-
     fun deleteAll() {
-        VoiceCasts.all.forEach { dirFor(it.pack).deleteRecursively() }
+        RecordedVoices.all.map { it.pack }.distinct().forEach { dirFor(it).deleteRecursively() }
         refresh()
     }
 }

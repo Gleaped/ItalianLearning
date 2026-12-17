@@ -17,10 +17,11 @@ Steps (the Voice pack workflow runs them; each also works locally, CPU is fine b
   python3 tools/audio/render_pack.py render  --refs build/refs --previous build/previous --out build/shard-0 --shard 0/20
   python3 tools/audio/render_pack.py publish --refs build/refs --previous build/previous --shards build/shards --out build/packs
 
-Packs (voices.json "casts"): voicepack.zip holds the standard cast (a, b) and the sound-training
-talkers (c to f); each other cast has its own zip with its main and second voice, downloaded
-only when the learner picks that cast. Every zip carries manifest.json with each voice's
-signature, so a later run re-renders only voices whose design changed and lines that are new.
+Packs: voicepack.zip holds the default woman and man (a, b) and the sound-training talkers (c to f);
+every other voice is its own zip (voicepack-<code>.zip), downloaded only when the learner picks it.
+Settings lets the learner choose the woman's voice (main lines) and the man's voice (second speaker)
+separately. Every zip carries manifest.json with each voice's signature, so a later run re-renders
+only voices whose design changed and lines that are new.
 """
 import argparse
 import hashlib
@@ -47,8 +48,9 @@ SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
 
 CONFIG = json.loads(VOICES_FILE.read_text(encoding="utf-8"))
-CASTS = CONFIG["casts"]
 VOICE_DEFS = CONFIG["voices"]
+WOMEN, MEN, TALKERS = CONFIG["women"], CONFIG["men"], CONFIG["talkers"]
+REFS_DIR = VOICES_FILE.parent
 SAMPLE = CONFIG["sample"]
 REFERENCE_TEXT = CONFIG["referenceText"]
 
@@ -77,34 +79,34 @@ def dialogue_turns(text: str):
 
 
 def pack_of(voice: str) -> str:
-    for cast in CASTS.values():
-        if voice in (cast["main"], cast["second"]):
-            return cast["pack"]
-    return CONFIG["talkersPack"]
-
-
-def signature(voice: str, base_model: str) -> str:
-    d = VOICE_DEFS[voice]
-    blob = json.dumps(
-        [RENDER_VERSION, DESIGN_MODEL, base_model, d["describe"], d["seed"], REFERENCE_TEXT], ensure_ascii=False
-    )
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
+    """The default woman and man and the talkers share one pack; every other voice is its own download."""
+    if voice in (WOMEN[0], MEN[0]) or voice in TALKERS:
+        return CONFIG["defaultPack"]
+    return f"voicepack-{voice}.zip"
 
 
 def design_signature(voice: str) -> str:
+    """What makes the voice: its pinned reference clip, or its description and seed."""
     d = VOICE_DEFS[voice]
+    if d.get("reference"):
+        return "ref-" + hashlib.sha256((REFS_DIR / d["reference"]).read_bytes()).hexdigest()[:12]
     blob = json.dumps([DESIGN_MODEL, d["describe"], d["seed"], REFERENCE_TEXT], ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
 
 
-class Lines:
-    """Every line to voice: key -> (text, voice). Main and second-speaker lines get a twin in each chosen cast."""
+def signature(voice: str, base_model: str) -> str:
+    blob = json.dumps([RENDER_VERSION, base_model, design_signature(voice), REFERENCE_TEXT], ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
 
-    def __init__(self, casts=None):
-        chosen = [CASTS[c] for c in (casts or CASTS)]
+
+class Lines:
+    """Every line to voice: key -> (text, voice). Main lines get a twin in every woman's voice, second-speaker lines in every man's."""
+
+    def __init__(self, only=None):
+        keep = lambda v: only is None or v in only or v in (WOMEN[0], MEN[0])
         self.twins = {
-            "a": [c["main"] for c in chosen if c["main"] != "a"],
-            "b": [c["second"] for c in chosen if c["second"] != "b"],
+            "a": [v for v in WOMEN if v != "a" and keep(v)],
+            "b": [v for v in MEN if v != "b" and keep(v)],
         }
         self.items = {}
 
@@ -239,8 +241,8 @@ def collect_oral(out: Lines):
         walk(data)
 
 
-def collect_all(casts=None) -> Lines:
-    lines = Lines(casts)
+def collect_all(only=None) -> Lines:
+    lines = Lines(only)
     collect_units(lines)
     collect_conversations(lines)
     collect_oral(lines)
@@ -414,7 +416,7 @@ def kept_files(previous: Path, items, sigs):
 
 
 def cmd_list(args):
-    lines = collect_all(args.casts)
+    lines = collect_all(args.voices)
     from collections import Counter
 
     count, chars = Counter(), Counter()
@@ -432,23 +434,35 @@ def cmd_design(args):
     refs.mkdir(parents=True, exist_ok=True)
     index_file = refs / "refs.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else {}
-    voices = collect_all(args.casts).voices()
+    voices = collect_all(args.voices).voices()
     todo = [v for v in voices if index.get(v) != design_signature(v) or not (refs / f"{v}.wav").exists()]
+    candidates_dir = Path(args.preview or refs) / "candidates"
+    candidates = []
     print(f"designing {len(todo)} of {len(voices)} voices: {' '.join(todo)}", file=sys.stderr)
     if todo:
         import soundfile as sf
 
-        model = load_model(DESIGN_MODEL)
+        model = None
         for v in todo:
             d = VOICE_DEFS[v]
-            for attempt in range(4):
-                seed(d["seed"] * 101 + attempt)
-                wavs, sr = model.generate_voice_design(
-                    text=REFERENCE_TEXT, instruct=d["describe"], language=LANGUAGE, max_new_tokens=max_tokens([REFERENCE_TEXT])
-                )
-                if plausible(wavs[0], sr, REFERENCE_TEXT):
-                    break
-            sf.write(refs / f"{v}.wav", trim(wavs[0], sr), sr)
+            if d.get("reference"):
+                (refs / f"{v}.wav").write_bytes((REFS_DIR / d["reference"]).read_bytes())
+            else:
+                model = model or load_model(DESIGN_MODEL)
+                # Candidate 1 is the voice; with --candidates N, N-1 alternatives (other seeds) go to the preview to choose from.
+                for k in range(1, max(1, args.candidates) + 1):
+                    for attempt in range(4):
+                        seed((d["seed"] + 1000 * (k - 1)) * 101 + attempt)
+                        wavs, sr = model.generate_voice_design(
+                            text=REFERENCE_TEXT, instruct=d["describe"], language=LANGUAGE, max_new_tokens=max_tokens([REFERENCE_TEXT])
+                        )
+                        if plausible(wavs[0], sr, REFERENCE_TEXT):
+                            break
+                    target = refs / f"{v}.wav" if k == 1 else candidates_dir / f"{v}-{k}.wav"
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    sf.write(target, trim(wavs[0], sr), sr)
+                    if k > 1:
+                        candidates.append((v, k, target))
             index[v] = design_signature(v)
             index_file.write_text(json.dumps(index, indent=1))
             print(f"designed {v} ({d['name']})", file=sys.stderr)
@@ -467,12 +481,24 @@ def cmd_design(args):
                 if wavs[0] is not None:
                     (preview / f"{v}-{name}-{label}.m4a").write_bytes(encode(finish([wavs[0]], sr), sr))
             (preview / f"{v}-{name}-reference.wav").write_bytes((refs / f"{v}.wav").read_bytes())
+        # Alternatives for redesigned voices: the same sample line in each candidate voice.
+        for v, k, ref in candidates:
+            import soundfile as sf
+
+            audio, sr0 = sf.read(ref, dtype="float32")
+            prompt = cloner.model.create_voice_clone_prompt(ref_audio=(audio, sr0), ref_text=REFERENCE_TEXT, x_vector_only_mode=False)
+            name = re.sub(r"[^a-z]+", "-", VOICE_DEFS[v]["name"].lower()).strip("-")
+            cloner.prompts[f"{v}-{k}"] = prompt
+            wavs, sr = cloner.speak(f"{v}-{k}", [SAMPLE])
+            if wavs[0] is not None:
+                (candidates_dir / f"{v}-{name}-option{k}-sample.m4a").write_bytes(encode(finish([wavs[0]], sr), sr))
+            ref.rename(candidates_dir / f"{v}-{name}-option{k}-reference.wav")
         print(f"preview in {preview}", file=sys.stderr)
 
 
 def cmd_render(args):
     refs = Path(args.refs)
-    lines = collect_all(args.casts)
+    lines = collect_all(args.voices)
     items = lines.items
     sigs = {v: signature(v, args.base_model) for v in lines.voices()}
     kept = kept_files(Path(args.previous) if args.previous else None, items, sigs)
@@ -542,7 +568,7 @@ def cmd_render(args):
 
 
 def cmd_publish(args):
-    lines = collect_all(args.casts)
+    lines = collect_all(args.voices)
     items = lines.items
     sigs = {v: signature(v, args.base_model) for v in lines.voices()}
     files = kept_files(Path(args.previous) if args.previous else None, items, sigs)
@@ -573,8 +599,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p):
-        p.add_argument("--casts", type=lambda s: [c for c in s.split(",") if c], default=None,
-                       help="comma-separated casts from voices.json (default: all)")
+        p.add_argument("--voices", type=lambda s: [c for c in s.split(",") if c] or None, default=None,
+                       help="comma-separated optional voices to include (default: all in voices.json)")
         p.add_argument("--base-model", default=DEFAULT_BASE_MODEL)
 
     p = sub.add_parser("list")
@@ -584,6 +610,7 @@ def main():
     p.add_argument("--refs", required=True)
     p.add_argument("--preview")
     p.add_argument("--demo-text")
+    p.add_argument("--candidates", type=int, default=1, help="design N options for each new voice, to choose from")
     p = sub.add_parser("render")
     common(p)
     p.add_argument("--refs", required=True)
@@ -600,10 +627,10 @@ def main():
     p.add_argument("--shards", required=True)
     p.add_argument("--out", required=True)
     args = ap.parse_args()
-    if args.casts:
-        unknown = [c for c in args.casts if c not in CASTS]
+    if args.voices:
+        unknown = [v for v in args.voices if v not in VOICE_DEFS]
         if unknown:
-            ap.error(f"unknown casts: {unknown}")
+            ap.error(f"unknown voices: {unknown}")
     {"list": cmd_list, "design": cmd_design, "render": cmd_render, "publish": cmd_publish}[args.cmd](args)
 
 

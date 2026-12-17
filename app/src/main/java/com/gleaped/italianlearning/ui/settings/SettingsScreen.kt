@@ -60,7 +60,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.LinearProgressIndicator
-import com.gleaped.italianlearning.domain.speech.VoiceCasts
+import com.gleaped.italianlearning.domain.speech.RecordedVoice
+import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -133,11 +134,16 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         update { repo.setVoiceName(name) }
         testVoice()
     }
-    /** Chooses a recorded-voice cast and plays its sample when it is downloaded. */
-    fun setVoiceStyle(v: String) {
-        update { repo.setVoiceStyle(v) }
-        container.tts.voiceStyle = v
-        container.tts.playSample(VoiceCasts.byId(v))
+    /**
+     * Chooses [voice] as the woman's (main) or the man's (second speaker) recorded voice, keeping
+     * the other one, and plays its sample when it is downloaded.
+     */
+    fun setRecordedVoice(current: String, voice: RecordedVoice, woman: Boolean) {
+        val choice = RecordedVoices.parse(current)
+        val style = RecordedVoices.format(if (woman) choice.copy(main = voice.code) else choice.copy(second = voice.code))
+        update { repo.setVoiceStyle(style) }
+        container.tts.voiceStyle = style
+        container.tts.playSample(voice)
     }
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
@@ -167,7 +173,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         updateReminder(r.copy(daysMask = days.toMask()))
     }
 
-    fun testVoice() = container.tts.speak(VoiceCasts.SAMPLE)
+    fun testVoice() = container.tts.speak(RecordedVoices.SAMPLE)
 
     fun resetProgress() = update {
         container.learning.resetProgress()
@@ -482,7 +488,7 @@ fun SettingsScreen() {
             valueRange = 0.5f..1.3f,
             steps = 7,
         )
-        RecordedVoicesSection(container, settings.voiceStyle, vm::setVoiceStyle)
+        RecordedVoicesSection(container, settings.voiceStyle) { voice, woman -> vm.setRecordedVoice(settings.voiceStyle, voice, woman) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = vm::testVoice) { Text("Test voice") }
             OutlinedButton(onClick = {
@@ -716,51 +722,61 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
 }
 
 /**
- * The recorded voices: one row per cast, to hear it, choose it and download it. Choosing a cast
- * that is not downloaded yet starts its download; lines it lacks use the standard cast, then the phone.
+ * The recorded voices: the woman's voice (main lines) and the man's voice (second speaker) are
+ * chosen separately, each row to hear, choose and download a voice. Choosing a voice that is not
+ * downloaded yet starts its download; lines it lacks use the default voice, then the phone.
  */
 @Composable
-private fun RecordedVoicesSection(container: AppContainer, selected: String, onSelect: (String) -> Unit) {
+private fun RecordedVoicesSection(container: AppContainer, style: String, onSelect: (RecordedVoice, Boolean) -> Unit) {
     val state by container.voicePack.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val choice = RecordedVoices.parse(style)
     Text("Recorded voices", style = MaterialTheme.typography.bodyLarge)
     Text(
         if (state.outdated) {
-            "New, far more natural voices are available. Download a cast again to replace the old recordings."
+            "New, far more natural voices are available. Download them again to replace the old recordings."
         } else {
-            "Real Italian voices for every lesson line, dialogue and role-play. Each cast is a woman and a man, for the " +
-                "main and second speaker. Download once on Wi-Fi, then they work offline."
+            "Real Italian voices for every lesson line, dialogue and role-play. Pick a woman's voice for the main " +
+                "lines and a man's voice for the other speaker. Each downloads once on Wi-Fi, then works offline."
         },
         style = MaterialTheme.typography.bodySmall,
         color = if (state.outdated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    VoiceCasts.all.forEach { cast ->
-        val installed = cast.id in state.casts
-        val downloading = state.downloading == cast.id
-        Row(
-            Modifier.fillMaxWidth().selectable(selected = selected == cast.id, role = Role.RadioButton) {
-                onSelect(cast.id)
-                if (!installed && state.downloading == null) scope.launch { if (container.voicePack.download(cast)) container.tts.playSample(cast) }
-            },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RadioButton(selected = selected == cast.id, onClick = null, modifier = Modifier.padding(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(cast.name, style = MaterialTheme.typography.bodyLarge)
-                Text(cast.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (downloading) {
-                    LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+    fun download(voice: RecordedVoice) {
+        scope.launch { if (container.voicePack.download(voice)) container.tts.playSample(voice) }
+    }
+
+    @Composable
+    fun group(title: String, voices: List<RecordedVoice>, chosen: String, woman: Boolean) {
+        Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+        voices.forEach { voice ->
+            val installed = voice.code in state.voices
+            val downloading = state.downloading == voice.pack
+            Row(
+                Modifier.fillMaxWidth().selectable(selected = chosen == voice.code, role = Role.RadioButton) {
+                    onSelect(voice, woman)
+                    if (!installed && state.downloading == null) download(voice)
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = chosen == voice.code, onClick = null, modifier = Modifier.padding(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(voice.name, style = MaterialTheme.typography.bodyLarge)
+                    Text(voice.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (downloading) {
+                        LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                    }
                 }
-            }
-            when {
-                installed -> TextButton(onClick = { container.tts.playSample(cast) }) { Text("Listen") }
-                !downloading -> TextButton(
-                    enabled = state.downloading == null,
-                    onClick = { scope.launch { if (container.voicePack.download(cast)) container.tts.playSample(cast) } },
-                ) { Text("Download") }
+                when {
+                    installed -> TextButton(onClick = { container.tts.playSample(voice) }) { Text("Listen") }
+                    !downloading -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
+                }
             }
         }
     }
+
+    group("Woman's voice (main lines)", RecordedVoices.women, choice.main, woman = true)
+    group("Man's voice (second speaker)", RecordedVoices.men, choice.second, woman = false)
     if (state.installed) {
         Text(
             "${state.files} recorded lines, ${state.megabytes} MB.",
