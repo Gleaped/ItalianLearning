@@ -87,6 +87,7 @@ fun HomeScreen(
     onWalk: () -> Unit = {},
     onDiary: () -> Unit = {},
     onRadio: () -> Unit = {},
+    onTraps: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -382,6 +383,12 @@ fun HomeScreen(
                     title = "Radio",
                     detail = "The recordings of lessons you've finished, back to back at natural speed. Just listen",
                     onClick = onRadio,
+                )
+                PlanRow(
+                    done = false,
+                    title = "Trappole",
+                    detail = "The mistakes English speakers make in Italian, met on purpose. About 3 min",
+                    onClick = onTraps,
                 )
                 o.readSuggestion?.let { r ->
                     PlanRow(
