@@ -42,4 +42,16 @@ class ConnectorsTest {
         val a2 = gaps.count { it.level == "A1" || it.level == "A2" }
         assertEquals(minOf(a2, 10), round.count { it.gap.level == "A1" || it.gap.level == "A2" })
     }
+
+    @Test
+    fun collocationBankIsWellFormedAndUnambiguous() {
+        val coll = ConnectorDrill.parse(File("src/main/assets/practice/collocations.json").readText())
+        assertTrue(coll.size >= 60)
+        assertEquals(coll.size, coll.map { it.s }.toSet().size)
+        coll.forEach { g ->
+            assertEquals(g.s, 1, g.s.split("___").size - 1)
+            assertTrue(g.s, g.wrong.size == 3 && g.answer !in g.wrong)
+        }
+        assertEquals("Fare una passeggiata", ConnectorDrill.question(coll.first { it.s == "___ una passeggiata" }).model)
+    }
 }

@@ -1,0 +1,808 @@
+{
+ "gaps": [
+  {
+   "id": "k0",
+   "s": "___ una passeggiata",
+   "answer": "fare",
+   "wrong": [
+    "tenere",
+    "dare",
+    "mettere"
+   ],
+   "why": "Fare una passeggiata (take a walk).",
+   "level": "A1"
+  },
+  {
+   "id": "k1",
+   "s": "___ colazione",
+   "answer": "fare",
+   "wrong": [
+    "avere",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Fare colazione (have breakfast).",
+   "level": "A1"
+  },
+  {
+   "id": "k2",
+   "s": "___ la doccia",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "avere",
+    "dare"
+   ],
+   "why": "Fare la doccia (have a shower).",
+   "level": "A1"
+  },
+  {
+   "id": "k3",
+   "s": "___ una foto",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "avere",
+    "dare"
+   ],
+   "why": "Fare una foto (take a photo).",
+   "level": "A1"
+  },
+  {
+   "id": "k4",
+   "s": "___ una domanda",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "avere",
+    "tenere"
+   ],
+   "why": "Fare una domanda (ask a question).",
+   "level": "A1"
+  },
+  {
+   "id": "k5",
+   "s": "___ la spesa",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "tenere",
+    "avere"
+   ],
+   "why": "Fare la spesa (do the food shopping).",
+   "level": "A1"
+  },
+  {
+   "id": "k6",
+   "s": "___ due chiacchiere",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "avere",
+    "tenere"
+   ],
+   "why": "Fare due chiacchiere (have a chat).",
+   "level": "A2"
+  },
+  {
+   "id": "k7",
+   "s": "___ finta",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "tenere",
+    "dare"
+   ],
+   "why": "Fare finta (pretend).",
+   "level": "A2"
+  },
+  {
+   "id": "k8",
+   "s": "___ la fila",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "dare",
+    "mettere"
+   ],
+   "why": "Fare la fila (queue).",
+   "level": "A2"
+  },
+  {
+   "id": "k9",
+   "s": "___ un favore",
+   "answer": "fare",
+   "wrong": [
+    "avere",
+    "tenere",
+    "mettere"
+   ],
+   "why": "Fare un favore (do a favour).",
+   "level": "A2"
+  },
+  {
+   "id": "k10",
+   "s": "___ attenzione",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare attenzione (pay attention).",
+   "level": "A2"
+  },
+  {
+   "id": "k11",
+   "s": "___ benzina",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "avere",
+    "mettere"
+   ],
+   "why": "Fare benzina (fill up with petrol).",
+   "level": "A2"
+  },
+  {
+   "id": "k12",
+   "s": "___ un salto da qualcuno",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Fare un salto (pop round).",
+   "level": "B1"
+  },
+  {
+   "id": "k13",
+   "s": "___ una figuraccia",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "dare"
+   ],
+   "why": "Fare una figuraccia (embarrass yourself).",
+   "level": "B1"
+  },
+  {
+   "id": "k14",
+   "s": "___ a meno di qualcosa",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "tenere",
+    "avere"
+   ],
+   "why": "Fare a meno di (do without).",
+   "level": "B1"
+  },
+  {
+   "id": "k15",
+   "s": "___ caso a qualcosa",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "avere",
+    "prendere"
+   ],
+   "why": "Fare caso a (notice).",
+   "level": "B2"
+  },
+  {
+   "id": "k16",
+   "s": "___ un esame (lo studente)",
+   "answer": "dare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Lo studente dà un esame (or fa un esame).",
+   "level": "B1"
+  },
+  {
+   "id": "k17",
+   "s": "___ una mano",
+   "answer": "dare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Dare una mano (lend a hand).",
+   "level": "A2"
+  },
+  {
+   "id": "k18",
+   "s": "___ un'occhiata",
+   "answer": "dare",
+   "wrong": [
+    "avere",
+    "fare",
+    "tenere"
+   ],
+   "why": "Dare un'occhiata (have a look).",
+   "level": "A2"
+  },
+  {
+   "id": "k19",
+   "s": "___ fastidio",
+   "answer": "dare",
+   "wrong": [
+    "tenere",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Dare fastidio (bother, annoy).",
+   "level": "A2"
+  },
+  {
+   "id": "k20",
+   "s": "___ ragione a qualcuno",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "prendere",
+    "avere"
+   ],
+   "why": "Dare ragione (agree that someone is right).",
+   "level": "B1"
+  },
+  {
+   "id": "k21",
+   "s": "___ retta a qualcuno",
+   "answer": "dare",
+   "wrong": [
+    "mettere",
+    "avere",
+    "prendere"
+   ],
+   "why": "Dare retta (listen to, heed).",
+   "level": "B2"
+  },
+  {
+   "id": "k22",
+   "s": "___ del tu",
+   "answer": "dare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "avere"
+   ],
+   "why": "Dare del tu / del Lei (use tu / Lei).",
+   "level": "A2"
+  },
+  {
+   "id": "k23",
+   "s": "___ la colpa a qualcuno",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "avere",
+    "prendere"
+   ],
+   "why": "Dare la colpa (blame).",
+   "level": "B1"
+  },
+  {
+   "id": "k24",
+   "s": "___ per scontato",
+   "answer": "dare",
+   "wrong": [
+    "mettere",
+    "tenere",
+    "prendere"
+   ],
+   "why": "Dare per scontato (take for granted).",
+   "level": "B2"
+  },
+  {
+   "id": "k25",
+   "s": "___ una festa",
+   "answer": "dare",
+   "wrong": [
+    "tenere",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Dare una festa (or fare una festa).",
+   "level": "A2"
+  },
+  {
+   "id": "k26",
+   "s": "___ un consiglio",
+   "answer": "dare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Dare un consiglio (give advice).",
+   "level": "A2"
+  },
+  {
+   "id": "k27",
+   "s": "___ il treno",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "avere",
+    "mettere"
+   ],
+   "why": "Prendere il treno (take the train).",
+   "level": "A1"
+  },
+  {
+   "id": "k28",
+   "s": "___ un caffè",
+   "answer": "prendere",
+   "wrong": [
+    "avere",
+    "dare",
+    "tenere"
+   ],
+   "why": "Prendere un caffè (have a coffee).",
+   "level": "A1"
+  },
+  {
+   "id": "k29",
+   "s": "___ una decisione",
+   "answer": "prendere",
+   "wrong": [
+    "tenere",
+    "dare",
+    "fare"
+   ],
+   "why": "Prendere una decisione (make a decision).",
+   "level": "A2"
+  },
+  {
+   "id": "k30",
+   "s": "___ appunti",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "mettere"
+   ],
+   "why": "Prendere appunti (take notes).",
+   "level": "A2"
+  },
+  {
+   "id": "k31",
+   "s": "___ in giro qualcuno",
+   "answer": "prendere",
+   "wrong": [
+    "dare",
+    "tenere",
+    "fare"
+   ],
+   "why": "Prendere in giro (tease, make fun of).",
+   "level": "B1"
+  },
+  {
+   "id": "k32",
+   "s": "___ freddo",
+   "answer": "prendere",
+   "wrong": [
+    "mettere",
+    "avere",
+    "tenere"
+   ],
+   "why": "Prendere freddo (catch a chill).",
+   "level": "B1"
+  },
+  {
+   "id": "k33",
+   "s": "___ il sole",
+   "answer": "prendere",
+   "wrong": [
+    "avere",
+    "mettere",
+    "tenere"
+   ],
+   "why": "Prendere il sole (sunbathe).",
+   "level": "A2"
+  },
+  {
+   "id": "k34",
+   "s": "___ sul serio",
+   "answer": "prendere",
+   "wrong": [
+    "dare",
+    "mettere",
+    "fare"
+   ],
+   "why": "Prendere sul serio (take seriously).",
+   "level": "B1"
+  },
+  {
+   "id": "k35",
+   "s": "___ parte a qualcosa",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "tenere"
+   ],
+   "why": "Prendere parte (take part).",
+   "level": "B1"
+  },
+  {
+   "id": "k36",
+   "s": "___ fame",
+   "answer": "avere",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Avere fame (be hungry).",
+   "level": "A1"
+  },
+  {
+   "id": "k37",
+   "s": "___ ragione",
+   "answer": "avere",
+   "wrong": [
+    "prendere",
+    "fare",
+    "dare"
+   ],
+   "why": "Avere ragione (be right).",
+   "level": "A1"
+  },
+  {
+   "id": "k38",
+   "s": "___ fretta",
+   "answer": "avere",
+   "wrong": [
+    "dare",
+    "prendere",
+    "fare"
+   ],
+   "why": "Avere fretta (be in a hurry).",
+   "level": "A2"
+  },
+  {
+   "id": "k39",
+   "s": "___ voglia di qualcosa",
+   "answer": "avere",
+   "wrong": [
+    "prendere",
+    "tenere",
+    "mettere"
+   ],
+   "why": "Avere voglia di (feel like).",
+   "level": "A2"
+  },
+  {
+   "id": "k40",
+   "s": "___ bisogno di qualcosa",
+   "answer": "avere",
+   "wrong": [
+    "dare",
+    "tenere",
+    "mettere"
+   ],
+   "why": "Avere bisogno di (need).",
+   "level": "A2"
+  },
+  {
+   "id": "k41",
+   "s": "___ sonno",
+   "answer": "avere",
+   "wrong": [
+    "dare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Avere sonno (be sleepy).",
+   "level": "A1"
+  },
+  {
+   "id": "k42",
+   "s": "___ paura",
+   "answer": "avere",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "dare"
+   ],
+   "why": "Avere paura (be afraid).",
+   "level": "A1"
+  },
+  {
+   "id": "k43",
+   "s": "___ luogo",
+   "answer": "avere",
+   "wrong": [
+    "tenere",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Avere luogo (take place).",
+   "level": "B2"
+  },
+  {
+   "id": "k44",
+   "s": "___ a che fare con qualcosa",
+   "answer": "avere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "tenere"
+   ],
+   "why": "Avere a che fare con (have to do with).",
+   "level": "B1"
+  },
+  {
+   "id": "k45",
+   "s": "___ in ordine",
+   "answer": "mettere",
+   "wrong": [
+    "prendere",
+    "dare",
+    "tenere"
+   ],
+   "why": "Mettere in ordine (tidy up).",
+   "level": "A2"
+  },
+  {
+   "id": "k46",
+   "s": "___ d'accordo due persone",
+   "answer": "mettere",
+   "wrong": [
+    "fare",
+    "prendere",
+    "dare"
+   ],
+   "why": "Mettere d'accordo (get people to agree).",
+   "level": "B2"
+  },
+  {
+   "id": "k47",
+   "s": "___ in dubbio",
+   "answer": "mettere",
+   "wrong": [
+    "prendere",
+    "avere",
+    "tenere"
+   ],
+   "why": "Mettere in dubbio (question, doubt).",
+   "level": "B2"
+  },
+  {
+   "id": "k48",
+   "s": "___ in pratica",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "tenere"
+   ],
+   "why": "Mettere in pratica (put into practice).",
+   "level": "B1"
+  },
+  {
+   "id": "k49",
+   "s": "___ a posto",
+   "answer": "mettere",
+   "wrong": [
+    "prendere",
+    "dare",
+    "avere"
+   ],
+   "why": "Mettere a posto (put away, fix).",
+   "level": "B1"
+  },
+  {
+   "id": "k50",
+   "s": "___ la sveglia",
+   "answer": "mettere",
+   "wrong": [
+    "avere",
+    "tenere",
+    "prendere"
+   ],
+   "why": "Mettere la sveglia (set the alarm).",
+   "level": "A2"
+  },
+  {
+   "id": "k51",
+   "s": "___ conto di qualcosa",
+   "answer": "tenere",
+   "wrong": [
+    "mettere",
+    "dare",
+    "avere"
+   ],
+   "why": "Tenere conto di (take into account).",
+   "level": "B2"
+  },
+  {
+   "id": "k52",
+   "s": "___ d'occhio",
+   "answer": "tenere",
+   "wrong": [
+    "avere",
+    "mettere",
+    "fare"
+   ],
+   "why": "Tenere d'occhio (keep an eye on).",
+   "level": "B1"
+  },
+  {
+   "id": "k53",
+   "s": "___ a qualcosa",
+   "answer": "tenere",
+   "wrong": [
+    "prendere",
+    "avere",
+    "fare"
+   ],
+   "why": "Tenerci a (care about): ci tengo molto.",
+   "level": "B1"
+  },
+  {
+   "id": "k54",
+   "s": "___ una promessa",
+   "answer": "mantenere",
+   "wrong": [
+    "fare",
+    "avere",
+    "prendere"
+   ],
+   "why": "Mantenere una promessa (keep a promise).",
+   "level": "B2"
+  },
+  {
+   "id": "k55",
+   "s": "___ pazienza",
+   "answer": "portare",
+   "wrong": [
+    "tenere",
+    "dare",
+    "mettere"
+   ],
+   "why": "Avere pazienza; portare pazienza (bear with it).",
+   "level": "B1"
+  },
+  {
+   "id": "k56",
+   "s": "___ fortuna",
+   "answer": "portare",
+   "wrong": [
+    "fare",
+    "tenere",
+    "mettere"
+   ],
+   "why": "Portare fortuna (bring luck).",
+   "level": "B1"
+  },
+  {
+   "id": "k57",
+   "s": "___ a termine",
+   "answer": "portare",
+   "wrong": [
+    "dare",
+    "tenere",
+    "fare"
+   ],
+   "why": "Portare a termine (complete).",
+   "level": "B2"
+  },
+  {
+   "id": "k58",
+   "s": "___ il treno (arrivi tardi)",
+   "answer": "perdere",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "tenere"
+   ],
+   "why": "Perdere il treno (miss the train).",
+   "level": "A2"
+  },
+  {
+   "id": "k59",
+   "s": "___ tempo",
+   "answer": "perdere",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "tenere"
+   ],
+   "why": "Perdere tempo (waste time).",
+   "level": "A2"
+  },
+  {
+   "id": "k60",
+   "s": "___ la pazienza",
+   "answer": "perdere",
+   "wrong": [
+    "prendere",
+    "avere",
+    "dare"
+   ],
+   "why": "Perdere la pazienza (lose patience).",
+   "level": "B1"
+  },
+  {
+   "id": "k61",
+   "s": "___ di vista",
+   "answer": "perdere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Perdere di vista (lose touch with).",
+   "level": "B1"
+  },
+  {
+   "id": "k62",
+   "s": "___ l'idea",
+   "answer": "rendere",
+   "wrong": [
+    "prendere",
+    "tenere",
+    "dare"
+   ],
+   "why": "Rendere l'idea (get the idea across).",
+   "level": "B2"
+  },
+  {
+   "id": "k63",
+   "s": "___ attento",
+   "answer": "stare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "fare"
+   ],
+   "why": "Stare attento (be careful).",
+   "level": "A2"
+  },
+  {
+   "id": "k64",
+   "s": "___ zitto",
+   "answer": "stare",
+   "wrong": [
+    "tenere",
+    "fare",
+    "prendere"
+   ],
+   "why": "Stare zitto (keep quiet).",
+   "level": "A2"
+  },
+  {
+   "id": "k65",
+   "s": "___ per fare qualcosa",
+   "answer": "stare",
+   "wrong": [
+    "fare",
+    "dare",
+    "prendere"
+   ],
+   "why": "Stare per (be about to).",
+   "level": "B1"
+  },
+  {
+   "id": "k66",
+   "s": "___ a cuore",
+   "answer": "stare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "fare"
+   ],
+   "why": "Stare a cuore (matter to): mi sta a cuore.",
+   "level": "B2"
+  }
+ ]
+}

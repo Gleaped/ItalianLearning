@@ -46,24 +46,61 @@ import kotlinx.coroutines.withContext
 
 private enum class ConPhase { SETUP, ASKING, SUMMARY }
 
-private val LEVELS = listOf(
-    Triple("B1", "Fino al B1", "perché, siccome, invece, infatti, mentre, appena"),
-    Triple("B2", "Fino al B2", "sebbene, purché, affinché, tuttavia, nonostante, a meno che"),
-    Triple("C1", "Tutti", "qualunque cosa, per quanto, a patto che, tant'è che"),
+/** What a gap-and-choice drill shows: its title, an introduction, its bank and its levels (code, title, examples). */
+private class GapChoiceConfig(
+    val title: String,
+    val heading: String,
+    val intro: String,
+    val asset: String,
+    val levels: List<Triple<String, String, String>>,
+    val defaultLevel: String,
 )
 
-/**
- * "Connettivi": pick the word that holds the sentence together. The ones missed come round again
- * at the end of the round.
- */
+private val CONNECTORS = GapChoiceConfig(
+    title = "Connettivi",
+    heading = "The words that hold it together",
+    intro = "Sebbene, purché, anzi, eppure, infatti: connectors are what make Italian sound joined-up, and the " +
+        "CELI writing marks them. Pick the one that fits; each answer says what it means and which mood it takes.",
+    asset = "practice/connectors.json",
+    levels = listOf(
+        Triple("B1", "Fino al B1", "perché, siccome, invece, infatti, mentre, appena"),
+        Triple("B2", "Fino al B2", "sebbene, purché, affinché, tuttavia, nonostante, a meno che"),
+        Triple("C1", "Tutti", "qualunque cosa, per quanto, a patto che, tant'è che"),
+    ),
+    defaultLevel = "B2",
+)
+
+private val COLLOCATIONS = GapChoiceConfig(
+    title = "Collocazioni",
+    heading = "Words that go together",
+    intro = "Italian makes a walk (fare una passeggiata), gives a look (dare un'occhiata), takes a decision " +
+        "(prendere una decisione) and has hunger (avere fame). Pick the verb that goes with the words.",
+    asset = "practice/collocations.json",
+    levels = listOf(
+        Triple("A2", "Fino all'A2", "fare colazione, prendere il treno, avere fretta"),
+        Triple("B1", "Fino al B1", "fare a meno di, dare ragione, prendere in giro"),
+        Triple("C1", "Tutte", "tenere conto, dare retta, mettere in dubbio, avere luogo"),
+    ),
+    defaultLevel = "B1",
+)
+
+/** "Connettivi": pick the word that holds the sentence together. */
+@Composable
+fun ConnectorsScreen(onBack: () -> Unit) = GapChoiceScreen(CONNECTORS, onBack)
+
+/** "Collocazioni": pick the verb that goes with the words (fare, dare, prendere, avere…). */
+@Composable
+fun CollocationsScreen(onBack: () -> Unit) = GapChoiceScreen(COLLOCATIONS, onBack)
+
+/** A gap to fill by choosing one of four. The ones missed come round again at the end of the round. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ConnectorsScreen(onBack: () -> Unit) {
+private fun GapChoiceScreen(config: GapChoiceConfig, onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var gaps by remember { mutableStateOf<List<ConnectorGap>>(emptyList()) }
     var phase by remember { mutableStateOf(ConPhase.SETUP) }
-    var level by remember { mutableStateOf("B2") }
+    var level by remember { mutableStateOf(config.defaultLevel) }
     var items by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
@@ -75,7 +112,7 @@ fun ConnectorsScreen(onBack: () -> Unit) {
     LaunchedEffect(Unit) {
         gaps = withContext(Dispatchers.IO) {
             runCatching {
-                ConnectorDrill.parse(context.assets.open("practice/connectors.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+                ConnectorDrill.parse(context.assets.open(config.asset).bufferedReader(Charsets.UTF_8).use { it.readText() })
             }.getOrDefault(emptyList())
         }
     }
@@ -97,7 +134,7 @@ fun ConnectorsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Connettivi") },
+                title = { Text(config.title) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
@@ -114,13 +151,9 @@ fun ConnectorsScreen(onBack: () -> Unit) {
         ) {
             when (phase) {
                 ConPhase.SETUP -> {
-                    Text("The words that hold it together", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Sebbene, purché, anzi, eppure, infatti: connectors are what make Italian sound joined-up, and the " +
-                            "CELI writing marks them. Pick the one that fits; each answer says what it means and which mood it takes.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    LEVELS.forEach { (code, title, detail) ->
+                    Text(config.heading, style = MaterialTheme.typography.titleLarge)
+                    Text(config.intro, style = MaterialTheme.typography.bodyMedium)
+                    config.levels.forEach { (code, title, detail) ->
                         Card(onClick = { level = code }, modifier = Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {

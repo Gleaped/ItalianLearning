@@ -46,6 +46,7 @@ fun PracticeHubScreen(
     onPronouns: () -> Unit,
     onPrepositions: () -> Unit,
     onConnectors: () -> Unit = {},
+    onCollocations: () -> Unit = {},
     onTraps: () -> Unit,
     onDiary: () -> Unit,
 ) {
@@ -72,6 +73,12 @@ fun PracticeHubScreen(
             "Da inglese a italiano", "Where English leads you astray",
             listOf(
                 Drill("Trappole", "False friends and English-shaped sentences, met on purpose", "3 min", onTraps),
+            ),
+        ),
+        DrillGroup(
+            "Lessico", "Words as Italians put them together",
+            listOf(
+                Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, prendere una decisione, avere fretta", "3 min", onCollocations),
             ),
         ),
         DrillGroup(
