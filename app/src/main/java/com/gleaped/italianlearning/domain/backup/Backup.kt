@@ -59,12 +59,23 @@ data class Backup(
     val cards: List<BackupCard> = emptyList(),
     val days: List<BackupDay> = emptyList(),
     val writing: List<SavedWriting> = emptyList(),
+    /**
+     * The smaller stores kept as files: exam papers, oral answers, flags, role-play history,
+     * phrase repertoire, traps. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
+     */
+    val files: Map<String, String> = emptyMap(),
 )
 
 /** The backup file format. Pure Kotlin. */
 object BackupCodec {
     const val APP = "italiano"
     const val VERSION = 1
+
+    /** The private files that are part of the learner's progress (the voice pack and models are not). */
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt")
+
+    /** The side files of [backup] that may be written back, with names outside [SIDE_FILES] dropped. */
+    fun restorableFiles(backup: Backup): Map<String, String> = backup.files.filterKeys { it in SIDE_FILES }
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -89,7 +100,7 @@ object BackupCodec {
         count(backup.lessons.size, "lesson"),
         count(backup.cards.size, "card"),
         count(backup.writing.size, "text"),
-    ).joinToString(", ")
+    ).joinToString(", ") + if (restorableFiles(backup).isNotEmpty()) ", exam papers, role-plays and drills" else ""
 
     private fun count(n: Int, noun: String) = if (n == 1) "1 $noun" else "$n ${noun}s"
 

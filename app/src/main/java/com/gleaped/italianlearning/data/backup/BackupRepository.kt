@@ -9,16 +9,22 @@ import com.gleaped.italianlearning.data.db.SrsCardEntity
 import com.gleaped.italianlearning.data.settings.SettingsRepository
 import com.gleaped.italianlearning.data.writing.WritingRepository
 import com.gleaped.italianlearning.domain.backup.Backup
+import com.gleaped.italianlearning.domain.backup.BackupCodec
 import com.gleaped.italianlearning.domain.backup.BackupCard
 import com.gleaped.italianlearning.domain.backup.BackupDay
 import com.gleaped.italianlearning.domain.backup.BackupLesson
 import com.gleaped.italianlearning.domain.backup.BackupResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /** Copies the learner's progress into a [Backup] and puts one back. */
 class BackupRepository(
     private val db: AppDatabase,
     private val writing: WritingRepository,
     private val settings: SettingsRepository,
+    /** The app's private files folder, where the side stores live. */
+    private val filesDir: File,
 ) {
     suspend fun export(nowMillis: Long): Backup {
         writing.load()
@@ -39,11 +45,19 @@ class BackupRepository(
             },
             days = progress.allActivity().map { BackupDay(it.epochDay, it.lessonsCompleted, it.cardsReviewed) },
             writing = writing.entries.value,
+            files = withContext(Dispatchers.IO) {
+                BackupCodec.SIDE_FILES.mapNotNull { name ->
+                    runCatching { File(filesDir, name).takeIf { it.isFile }?.readText() }.getOrNull()?.let { name to it }
+                }.toMap()
+            },
         )
     }
 
-    /** Replaces the progress on this phone with [backup]. Either all of it is restored or none. */
-    suspend fun restore(backup: Backup) {
+    /**
+     * Replaces the progress on this phone with [backup]. The database part is all or nothing.
+     * Returns true when side files were written: the stores that cache them need an app restart.
+     */
+    suspend fun restore(backup: Backup): Boolean {
         val progress = db.progressDao()
         val srs = db.srsDao()
         db.withTransaction {
@@ -91,5 +105,18 @@ class BackupRepository(
         }
         writing.replaceAll(backup.writing)
         settings.clearLessonCheckpoint()
+        val files = BackupCodec.restorableFiles(backup)
+        withContext(Dispatchers.IO) {
+            files.forEach { (name, text) ->
+                val target = File(filesDir, name)
+                val tmp = File(filesDir, "$name.tmp")
+                tmp.writeText(text)
+                if (!tmp.renameTo(target)) {
+                    target.writeText(text)
+                    tmp.delete()
+                }
+            }
+        }
+        return files.isNotEmpty()
     }
 }
