@@ -1,0 +1,205 @@
+package com.gleaped.italianlearning.ui.diary
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.domain.writing.Diary
+import com.gleaped.italianlearning.domain.writing.SavedWriting
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.LookupText
+import com.gleaped.italianlearning.ui.components.SpeakerButton
+import com.gleaped.italianlearning.ui.components.WritingNotes
+import com.gleaped.italianlearning.ui.lesson.AnswerField
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/**
+ * "Diario": a question a day about the learner's own life, answered in a few sentences, with
+ * the offline writing check afterwards and the past entries to reread.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DiaryScreen(onBack: () -> Unit) {
+    val container = LocalAppContainer.current
+    val scope = rememberCoroutineScope()
+    val entries by container.writing.entries.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.writing.load() }
+    val today = remember { LocalDate.now().toEpochDay() }
+    val diary = entries.filter { Diary.isDiary(it) }
+    val todayEntry = diary.firstOrNull { Diary.dayOf(it) == today }
+
+    var level by rememberSaveable { mutableStateOf("B1") }
+    var shift by rememberSaveable { mutableIntStateOf(0) }
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var draft by rememberSaveable { mutableStateOf("") }
+    val prompt = Diary.promptFor(today, level, shift)
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Diario") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                },
+            )
+        },
+    ) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            val streak = Diary.streak(diary, today)
+            Text(
+                if (streak >= 2) "$streak giorni di fila. A few sentences a day about your own life." else "A few sentences a day about your own life.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (todayEntry != null && !editing) {
+                Text("Oggi", style = MaterialTheme.typography.titleLarge)
+                EntryCard(todayEntry, expanded = true)
+                WritingNotes(todayEntry.latest)
+                OutlinedButton(
+                    onClick = {
+                        draft = todayEntry.text
+                        editing = true
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Edit today's entry") }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Diary.LEVELS.forEach { l ->
+                        FilterChip(selected = level == l, onClick = { level = l }, label = { Text(l) })
+                    }
+                }
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row {
+                            LookupText(prompt.italian, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                            SpeakerButton(prompt.italian)
+                        }
+                        Text(prompt.english, style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic)
+                        Text("Prova: ${prompt.focus}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+                if (draft.isBlank()) {
+                    TextButton(onClick = { shift++ }) { Text("Un'altra domanda") }
+                }
+                AnswerField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    enabled = true,
+                    onDone = {},
+                    label = "Scrivi qui",
+                    singleLine = false,
+                    minLines = 5,
+                )
+                val sentences = Diary.sentenceCount(draft)
+                Text(
+                    if (sentences >= Diary.TARGET_SENTENCES) {
+                        "$sentences sentences. Bravo!"
+                    } else {
+                        "$sentences of ${Diary.TARGET_SENTENCES} sentences"
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(
+                    onClick = {
+                        val text = draft.trim()
+                        scope.launch {
+                            container.writing.save(
+                                SavedWriting(
+                                    id = Diary.idFor(today),
+                                    exerciseId = Diary.idFor(today),
+                                    prompt = todayEntry?.prompt?.takeIf { editing } ?: prompt.italian,
+                                    text = text,
+                                    savedAtMillis = System.currentTimeMillis(),
+                                ),
+                            )
+                            editing = false
+                            draft = ""
+                        }
+                    },
+                    enabled = sentences >= 1,
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Save and check") }
+            }
+
+            val past = diary.filter { Diary.dayOf(it) != today }.take(14)
+            if (past.isNotEmpty()) {
+                HorizontalDivider()
+                Text("Giorni passati", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Rereading your own Italian a few days later is a quick way to spot what you would now say differently.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                past.forEach { EntryCard(it, expanded = false) }
+            }
+        }
+    }
+}
+
+private val dayFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ITALIAN)
+
+@Composable
+private fun EntryCard(entry: SavedWriting, expanded: Boolean) {
+    var open by remember { mutableStateOf(expanded) }
+    Card(onClick = { open = !open }, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Diary.dayOf(entry)?.let { day ->
+                Text(
+                    LocalDate.ofEpochDay(day).format(dayFormat).replaceFirstChar { it.uppercase() },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Text(entry.prompt, style = MaterialTheme.typography.titleSmall)
+            if (open) {
+                LookupText(entry.latest, style = MaterialTheme.typography.bodyLarge)
+            } else {
+                Text(entry.latest, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
+            }
+        }
+    }
+}

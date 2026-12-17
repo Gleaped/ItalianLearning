@@ -128,7 +128,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}) {
+fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onOpenDiary: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -243,6 +243,7 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedButton(onClick = onOpenWriting, modifier = Modifier.fillMaxWidth()) { Text("I miei testi") }
+            OutlinedButton(onClick = onOpenDiary, modifier = Modifier.fillMaxWidth()) { Text("Diario: a few sentences a day") }
         }
     }
 }

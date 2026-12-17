@@ -57,6 +57,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
+- **Diario** — a question a day about your own life (Today → More practice, or Progress), at A2 to C1, each inviting
+  one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
+  past days to reread, and entries kept in *I miei testi*.
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
 - **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
