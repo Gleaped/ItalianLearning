@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.domain.practice.ListeningStrategy
+import com.gleaped.italianlearning.content.ListenChoose
+import androidx.compose.runtime.mutableStateListOf
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.Practice
 import com.gleaped.italianlearning.domain.progress.ExamClock
@@ -221,6 +224,11 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
             ruleFor = ruleFor,
         )
     }
+    // The listening strategy cycle: questions first, then listen, then the transcript at the end.
+    val listenGroup = remember(s.lesson, s.index, s.inRetry) {
+        if (s.inRetry) null else ListeningStrategy.group(s.lesson.exercises, s.index)
+    }
+    val primed = remember(s.lesson.id) { mutableStateListOf<Int>() }
     key(s.step) {
         val scroll = rememberScrollState()
         LaunchedEffect(s.feedback != null) {
@@ -264,13 +272,25 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
             s.exercise.instruction?.takeIf { it.isNotBlank() }?.let {
                 Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
             }
-            ExerciseView(
-                exercise = s.exercise,
-                answered = s.feedback != null,
-                autoPlay = s.autoPlay,
-                speechEnabled = s.speechEnabled,
-                actions = actions,
-            )
+            val group = listenGroup
+            if (group != null && s.index == group.first && group.first !in primed && s.feedback == null) {
+                PreListenCard(
+                    questions = group.mapNotNull { (s.lesson.exercises[it] as? ListenChoose)?.question },
+                    onReady = { primed += group.first },
+                )
+            } else {
+                ExerciseView(
+                    exercise = s.exercise,
+                    answered = s.feedback != null,
+                    autoPlay = s.autoPlay,
+                    speechEnabled = s.speechEnabled,
+                    actions = actions,
+                    revealTranscript = group == null,
+                )
+                if (group != null && s.index == group.last && s.feedback != null) {
+                    TranscriptCard(group.mapNotNull { s.lesson.exercises[it] as? ListenChoose })
+                }
+            }
             Spacer(Modifier.height(24.dp))
         }
     }
