@@ -1,0 +1,52 @@
+package com.gleaped.italianlearning.domain.practice
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlin.random.Random
+
+/** One connector gap: [s] has ___ for each blank; [answer] and each of [wrong] fill them, blanks joined by |. */
+@Serializable
+data class ConnectorGap(val id: String, val s: String, val answer: String, val wrong: List<String>, val why: String, val level: String)
+
+@Serializable
+private data class ConnectorFile(val gaps: List<ConnectorGap>)
+
+data class ConnectorQuestion(val gap: ConnectorGap, val options: List<String>) {
+    /** The sentence with the right connector in place. */
+    val model: String get() = fill(gap.s, gap.answer)
+
+    companion object {
+        fun fill(sentence: String, choice: String): String {
+            var out = sentence
+            choice.split('|').forEach { out = out.replaceFirst("___", it) }
+            return out.replaceFirstChar { it.uppercase() }
+        }
+
+        /** How an option reads on its button: "o … o". */
+        fun label(choice: String): String = choice.split('|').joinToString(" … ")
+    }
+}
+
+/**
+ * "Connettivi": the words that hold an argument together (sebbene, purché, anzi, eppure, infatti,
+ * a meno che…), the backbone of B2–C1 writing and the CELI. Pick the one that fits the gap;
+ * each answer explains the meaning and the mood it takes.
+ */
+object ConnectorDrill {
+    const val ROUND = 10
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun parse(text: String): List<ConnectorGap> = runCatching { json.decodeFromString(ConnectorFile.serializer(), text).gaps }.getOrDefault(emptyList())
+
+    fun question(gap: ConnectorGap, random: Random = Random.Default): ConnectorQuestion =
+        ConnectorQuestion(gap, (listOf(gap.answer) + gap.wrong).distinct().shuffled(random))
+
+    /** A round: gaps at or below [maxLevel] first, shuffled, then harder ones if there aren't enough. */
+    fun round(gaps: List<ConnectorGap>, maxLevel: String = "C1", random: Random = Random.Default, size: Int = ROUND): List<ConnectorQuestion> {
+        val order = listOf("A1", "A2", "B1", "B2", "C1")
+        val cap = order.indexOf(maxLevel).let { if (it < 0) order.size else it }
+        val (fit, above) = gaps.partition { order.indexOf(it.level) <= cap }
+        return (fit.shuffled(random) + above.shuffled(random)).take(size).map { question(it, random) }
+    }
+}

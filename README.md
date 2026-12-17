@@ -68,6 +68,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Palestra** — every extra drill in one screen, grouped by skill (Today → More practice → Palestra): *Orecchio e
   voce* (Orecchio, Numeri al volo, Radio, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni), *Da inglese a
   italiano* (Trappole) and *Scrivere* (Diario). Today's list stays short.
+- **Connettivi** — 60 gap sentences on the connectors that B2–C1 writing and the CELI mark: *sebbene*, *purché*,
+  *affinché*, *anzi*, *eppure*, *a meno che*, *né… né*; pick the one that fits and see its meaning and mood (Palestra).
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
 - **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair

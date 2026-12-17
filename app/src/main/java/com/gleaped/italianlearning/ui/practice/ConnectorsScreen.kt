@@ -1,0 +1,225 @@
+package com.gleaped.italianlearning.ui.practice
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.practice.ConnectorDrill
+import com.gleaped.italianlearning.domain.practice.ConnectorGap
+import com.gleaped.italianlearning.domain.practice.ConnectorQuestion
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.SpeakerButton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private enum class ConPhase { SETUP, ASKING, SUMMARY }
+
+private val LEVELS = listOf(
+    Triple("B1", "Fino al B1", "perché, siccome, invece, infatti, mentre, appena"),
+    Triple("B2", "Fino al B2", "sebbene, purché, affinché, tuttavia, nonostante, a meno che"),
+    Triple("C1", "Tutti", "qualunque cosa, per quanto, a patto che, tant'è che"),
+)
+
+/**
+ * "Connettivi": pick the word that holds the sentence together. The ones missed come round again
+ * at the end of the round.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ConnectorsScreen(onBack: () -> Unit) {
+    val container = LocalAppContainer.current
+    val context = LocalContext.current
+    var gaps by remember { mutableStateOf<List<ConnectorGap>>(emptyList()) }
+    var phase by remember { mutableStateOf(ConPhase.SETUP) }
+    var level by remember { mutableStateOf("B2") }
+    var items by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
+    var firstRun by remember { mutableIntStateOf(0) }
+    var index by remember { mutableIntStateOf(0) }
+    var picked by remember { mutableStateOf<String?>(null) }
+    var missed by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
+    var right by remember { mutableIntStateOf(0) }
+    var answered by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(Unit) {
+        gaps = withContext(Dispatchers.IO) {
+            runCatching {
+                ConnectorDrill.parse(context.assets.open("practice/connectors.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+            }.getOrDefault(emptyList())
+        }
+    }
+    LaunchedEffect(phase) {
+        if (phase == ConPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
+    }
+
+    fun start() {
+        items = ConnectorDrill.round(gaps, level)
+        firstRun = items.size
+        index = 0
+        picked = null
+        missed = emptyList()
+        right = 0
+        answered = 0
+        phase = ConPhase.ASKING
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Connettivi") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                },
+            )
+        },
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            when (phase) {
+                ConPhase.SETUP -> {
+                    Text("The words that hold it together", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Sebbene, purché, anzi, eppure, infatti: connectors are what make Italian sound joined-up, and the " +
+                            "CELI writing marks them. Pick the one that fits; each answer says what it means and which mood it takes.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    LEVELS.forEach { (code, title, detail) ->
+                        Card(onClick = { level = code }, modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(title, style = MaterialTheme.typography.titleMedium)
+                                    Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                if (level == code) Text("✓", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+                    }
+                    Button(onClick = { start() }, enabled = gaps.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                }
+
+                ConPhase.ASKING -> {
+                    val q = items[index.coerceIn(0, items.size - 1)]
+                    LinearProgressIndicator(progress = { index.toFloat() / items.size }, modifier = Modifier.fillMaxWidth())
+                    Text(
+                        if (index >= firstRun) "Riproviamo" else "${index + 1} of $firstRun",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(q.gap.s.replace("___", "_____"), style = MaterialTheme.typography.headlineSmall)
+                    q.options.forEach { option ->
+                        val scheme = MaterialTheme.colorScheme
+                        val isRight = option == q.gap.answer
+                        val border = when {
+                            picked == null -> BorderStroke(1.dp, scheme.outlineVariant)
+                            isRight -> BorderStroke(2.dp, scheme.primary)
+                            option == picked -> BorderStroke(2.dp, scheme.error)
+                            else -> BorderStroke(1.dp, scheme.outlineVariant)
+                        }
+                        OutlinedCard(
+                            onClick = {
+                                if (picked == null) {
+                                    picked = option
+                                    if (index < firstRun) {
+                                        answered++
+                                        if (isRight) right++ else missed = missed + q
+                                    }
+                                }
+                            },
+                            border = border,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(ConnectorQuestion.label(option), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                if (picked != null && isRight) Text("✓", style = MaterialTheme.typography.titleLarge, color = scheme.primary)
+                                if (picked == option && !isRight) Text("✗", style = MaterialTheme.typography.titleLarge, color = scheme.error)
+                            }
+                        }
+                    }
+                    if (picked != null) {
+                        val ok = picked == q.gap.answer
+                        Text(
+                            if (ok) "Giusto!" else "Not quite.",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(q.model, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                            SpeakerButton(q.model)
+                        }
+                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
+                            Text(q.gap.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
+                        }
+                        Button(
+                            onClick = {
+                                picked = null
+                                when {
+                                    index + 1 < items.size -> index++
+                                    index + 1 == firstRun && missed.isNotEmpty() -> {
+                                        items = items + missed.map { ConnectorDrill.question(it.gap) }
+                                        index++
+                                    }
+                                    else -> phase = ConPhase.SUMMARY
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("Continue") }
+                    }
+                }
+
+                ConPhase.SUMMARY -> {
+                    Text("Round finished", style = MaterialTheme.typography.titleLarge)
+                    Text("$right of $answered right first time.", style = MaterialTheme.typography.bodyLarge)
+                    if (missed.isNotEmpty()) {
+                        Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
+                        missed.forEach { q ->
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(q.model, style = MaterialTheme.typography.bodyLarge)
+                                Text(q.gap.why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
+                    OutlinedButton(onClick = { phase = ConPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
+                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                }
+            }
+        }
+    }
+}
