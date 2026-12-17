@@ -342,8 +342,7 @@ fun HomeScreen(
                 var showMore by rememberSaveable { mutableStateOf(false) }
                 val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
                 val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
-                val moreCount = listOf(true, topError != null, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
-                val moreCount = listOf(true, true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
+                val moreCount = listOf(true, topError != null, true, true, true, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
                 if (showMore) {
                 PlanRow(
                     done = false,
@@ -364,11 +363,13 @@ fun HomeScreen(
                     title = "Orecchio",
                     detail = "Hear a word, pick which of two it was: pala or palla? Six voices, about 3 min",
                     onClick = onEars,
+                )
                 PlanRow(
                     done = false,
                     title = "In cammino",
                     detail = "Hands-free: hear the English, say the Italian aloud. For a walk or the commute, about 5 min",
                     onClick = onWalk,
+                )
                 PlanRow(
                     done = false,
                     title = "Diario",
