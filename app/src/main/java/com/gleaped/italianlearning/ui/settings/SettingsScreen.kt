@@ -60,7 +60,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.LinearProgressIndicator
-import com.gleaped.italianlearning.speech.VoicePack
+import com.gleaped.italianlearning.domain.speech.VoiceCasts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -133,10 +133,11 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         update { repo.setVoiceName(name) }
         testVoice()
     }
+    /** Chooses a recorded-voice cast and plays its sample when it is downloaded. */
     fun setVoiceStyle(v: String) {
         update { repo.setVoiceStyle(v) }
         container.tts.voiceStyle = v
-        testVoice()
+        container.tts.playSample(VoiceCasts.byId(v))
     }
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
@@ -166,7 +167,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         updateReminder(r.copy(daysMask = days.toMask()))
     }
 
-    fun testVoice() = container.tts.speak("Ciao! Questa è la voce italiana.")
+    fun testVoice() = container.tts.speak(VoiceCasts.SAMPLE)
 
     fun resetProgress() = update {
         container.learning.resetProgress()
@@ -481,6 +482,7 @@ fun SettingsScreen() {
             valueRange = 0.5f..1.3f,
             steps = 7,
         )
+        RecordedVoicesSection(container, settings.voiceStyle, vm::setVoiceStyle)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = vm::testVoice) { Text("Test voice") }
             OutlinedButton(onClick = {
@@ -488,18 +490,15 @@ fun SettingsScreen() {
             }) { Text("Install Italian voice") }
         }
         MoreOptions("More audio options") {
-            Text("Recorded voices", style = MaterialTheme.typography.bodyLarge)
-            VoiceRow("Standard", settings.voiceStyle.isEmpty()) { vm.setVoiceStyle("") }
-            VoiceRow("Velluto: warm, low and unhurried, a voice that is a pleasure to listen to", settings.voiceStyle == "velluto") { vm.setVoiceStyle("velluto") }
+            Text("Phone voice", style = MaterialTheme.typography.bodyLarge)
             Text(
-                "Used wherever the natural-voice pack has the line (Settings, Natural voices). Velluto has a female and a male voice, for the main and second speaker.",
+                "Reads anything the recorded voices do not have.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             val voices by container.tts.voices.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { container.tts.refreshVoices() }
             if (voices.size > 1) {
-                Text("Voice", style = MaterialTheme.typography.bodyLarge)
                 val chosen = voices.firstOrNull { it.name == settings.voiceName }
                 VoiceRow("Automatic (best installed)", chosen == null) { vm.setVoice("") }
                 voices.forEach { v -> VoiceRow(v.label, chosen == v) { vm.setVoice(v.name) } }
@@ -516,7 +515,6 @@ fun SettingsScreen() {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            NaturalVoicesSection(container)
             SwitchRow("Play audio automatically", "Listening exercises and role-plays start playing on their own.", settings.autoPlayAudio, vm::setAutoPlay)
             SwitchRow(
                 "Listen before reading",
@@ -717,34 +715,59 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
     }
 }
 
-/** Download, status and removal of the natural-voice pack. */
+/**
+ * The recorded voices: one row per cast, to hear it, choose it and download it. Choosing a cast
+ * that is not downloaded yet starts its download; lines it lacks use the standard cast, then the phone.
+ */
 @Composable
-private fun NaturalVoicesSection(container: AppContainer) {
+private fun RecordedVoicesSection(container: AppContainer, selected: String, onSelect: (String) -> Unit) {
     val state by container.voicePack.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    Text("Natural voices", style = MaterialTheme.typography.bodyLarge)
+    Text("Recorded voices", style = MaterialTheme.typography.bodyLarge)
+    Text(
+        if (state.outdated) {
+            "New, far more natural voices are available. Download a cast again to replace the old recordings."
+        } else {
+            "Real Italian voices for every lesson line, dialogue and role-play. Each cast is a woman and a man, for the " +
+                "main and second speaker. Download once on Wi-Fi, then they work offline."
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = if (state.outdated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    VoiceCasts.all.forEach { cast ->
+        val installed = cast.id in state.casts
+        val downloading = state.downloading == cast.id
+        Row(
+            Modifier.fillMaxWidth().selectable(selected = selected == cast.id, role = Role.RadioButton) {
+                onSelect(cast.id)
+                if (!installed && state.downloading == null) scope.launch { if (container.voicePack.download(cast)) container.tts.playSample(cast) }
+            },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RadioButton(selected = selected == cast.id, onClick = null, modifier = Modifier.padding(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(cast.name, style = MaterialTheme.typography.bodyLarge)
+                Text(cast.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (downloading) {
+                    LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                }
+            }
+            when {
+                installed -> TextButton(onClick = { container.tts.playSample(cast) }) { Text("Listen") }
+                !downloading -> TextButton(
+                    enabled = state.downloading == null,
+                    onClick = { scope.launch { if (container.voicePack.download(cast)) container.tts.playSample(cast) } },
+                ) { Text("Download") }
+            }
+        }
+    }
     if (state.installed) {
         Text(
-            "Installed: ${state.files} recorded lines, ${state.megabytes} MB. They play offline and sound the same on every phone. " +
-                "Anything not recorded is read by the phone's own voice.",
+            "${state.files} recorded lines, ${state.megabytes} MB.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { container.tts.speak("Buongiorno! Questa è una voce naturale.") }) { Text("Hear it") }
-            OutlinedButton(onClick = { container.voicePack.delete() }) { Text("Remove") }
-        }
-    } else {
-        Text(
-            "Download recorded voices for the lessons, once. They need storage and a Wi-Fi connection to fetch, then work offline.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (state.downloading) {
-            LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth())
-        } else {
-            Button(onClick = { scope.launch { container.voicePack.download(VoicePack.URL) } }) { Text("Download natural voices") }
-        }
+        OutlinedButton(onClick = { container.voicePack.deleteAll() }) { Text("Remove recorded voices") }
     }
     state.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
 }

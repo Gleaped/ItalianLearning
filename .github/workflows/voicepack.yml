@@ -1,18 +1,53 @@
 name: Voice pack
 
-# Renders the natural Italian voices once and publishes them as a pre-release asset that the
-# app downloads from Settings. Run it by hand after lessons or conversations change; lines
-# already rendered are rebuilt only when their text changes, because the file name is a hash.
+# Renders the recorded Italian voices with Qwen3-TTS and publishes them as assets of the
+# "voicepack" pre-release, which the app downloads from Settings.
+#
+#   mode = preview: designs any voice whose description in tools/audio/voices.json changed and
+#          publishes voice-preview.zip (each voice reading two short lines) to listen to first.
+#   mode = full:    the same, then renders every line in parallel shards and publishes
+#          voicepack.zip (standard cast + sound-training talkers) and one zip per other cast.
+#
+# Lines already rendered with the same voice are kept, so a run after a content change only
+# renders what is new. A shard that runs out of time stops cleanly; run "full" again and it
+# carries on where it stopped.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview (voices only) or full (every line)"
+        type: choice
+        options: [preview, full]
+        default: preview
+      casts:
+        description: "Voice casts to render (tools/audio/voices.json)"
+        default: "standard,velluto,vivace"
+      shards:
+        description: "Parallel render jobs (at most 20 run at once)"
+        default: "20"
+      base_model:
+        description: "Qwen3-TTS model that speaks the lines (1.7B sounds better, is about 2x slower)"
+        type: choice
+        options: [Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-Base]
+        default: Qwen/Qwen3-TTS-12Hz-0.6B-Base
 
 permissions:
   contents: write
 
+concurrency:
+  group: voicepack
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
 jobs:
-  render:
+  voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 150
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,23 +55,99 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install kokoro-onnx soundfile numpy
-      - name: Download the model
-        run: |
-          curl -sSL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-          curl -sSL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-      - name: Restore earlier audio
-        uses: actions/cache@v4
-        with:
-          path: build/voicepack
-          key: voicepack-${{ github.run_id }}
-          restore-keys: voicepack-
-      - name: Render
-        run: python3 tools/audio/render_pack.py --out build/voicepack --zip
-      - name: Publish
+          sudo apt-get update && sudo apt-get install -y ffmpeg sox
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts soundfile numpy
+      - name: Earlier voices
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view voicepack >/dev/null 2>&1 || gh release create voicepack --prerelease --title "Natural voices" --notes "Audio pack downloaded by the app from Settings. Not an app release."
-          gh release upload voicepack build/voicepack.zip --clobber
+          mkdir -p build/refs
+          if gh release download voicepack -p voice-refs.zip -D build; then unzip -o -q build/voice-refs.zip -d build/refs; fi
+      - name: Design voices and render the preview
+        run: |
+          python3 tools/audio/render_pack.py design --refs build/refs --preview build/preview \
+            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+      - name: Publish the voices and the preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd build/refs && zip -q ../voice-refs.zip *.wav refs.json)
+          (cd build/preview && zip -q ../voice-preview.zip *)
+          gh release view voicepack >/dev/null 2>&1 || gh release create voicepack --prerelease --title "Natural voices" --notes "Audio packs downloaded by the app from Settings. Not an app release."
+          gh release upload voicepack build/voice-refs.zip build/voice-preview.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-refs
+          path: build/refs
+          retention-days: 3
+      - id: plan
+        run: python3 -c "import json; print('shards=' + json.dumps(list(range(int('${{ inputs.shards }}')))))" >> "$GITHUB_OUTPUT"
+
+  render:
+    if: inputs.mode == 'full'
+    needs: voices
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJson(needs.voices.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg sox
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts soundfile numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-refs
+          path: build/refs
+      - name: Earlier packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/audio/fetch_previous.sh build/previous
+      - name: Render
+        run: |
+          python3 tools/audio/render_pack.py render --refs build/refs --previous build/previous \
+            --out build/shard --shard "${{ matrix.shard }}/${{ inputs.shards }}" --deadline-minutes 315 \
+            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: build/shard
+          retention-days: 3
+          if-no-files-found: ignore
+
+  publish:
+    if: always() && inputs.mode == 'full' && needs.voices.result == 'success'
+    needs: [voices, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Earlier packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/audio/fetch_previous.sh build/previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: build/shards
+      - name: Build the packs
+        run: |
+          python3 tools/audio/render_pack.py publish --previous build/previous --shards build/shards --out build/packs \
+            --casts "${{ inputs.casts }}" --base-model "${{ inputs.base_model }}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload voicepack build/packs/*.zip --clobber

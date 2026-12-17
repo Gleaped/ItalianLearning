@@ -1,50 +1,56 @@
 #!/usr/bin/env python3
-"""Renders the natural-voice pack: one small .m4a per spoken line of the course.
+"""Renders the natural-voice packs: one small .m4a per spoken line of the course, per voice.
 
 The app looks lines up by a key (SHA-256 of "voice|text", first 16 hex digits, see
 domain/speech/AudioKey.kt), so every text collected here must be spoken by the app exactly as
-written. A line the pack lacks is read by the phone's own voice, so gaps are harmless.
+written. A line a pack lacks is read by the phone's own voice, so gaps are harmless.
 
-Usage:
-  pip install kokoro-onnx soundfile numpy      (needs ffmpeg and espeak-ng data via espeakng-loader)
-  python3 tools/audio/render_pack.py --model kokoro-v1.0.onnx --voices voices-v1.0.bin --out build/voicepack
-Add --list to only count the lines, --limit N to render a few, --zip to build voicepack.zip.
+Engine: Qwen3-TTS (Apache-2.0), which speaks Italian natively. Every voice in voices.json is
+first *designed* from a written description (VoiceDesign model, one short reference clip per
+voice), then every line is spoken by *cloning* that clip (Base model), so each voice stays the
+same person across thousands of lines and the voices really sound like different people.
 
-Voices: "a" = if_sara (main), "b" = im_nicola (second speaker, partner, examiner).
-Kokoro-82M is Apache-2.0 licensed.
+Steps (the Voice pack workflow runs them; each also works locally, CPU is fine but slow):
+  pip install qwen-tts soundfile numpy        (and ffmpeg)
+  python3 tools/audio/render_pack.py list
+  python3 tools/audio/render_pack.py design  --refs build/refs --preview build/preview
+  python3 tools/audio/render_pack.py render  --refs build/refs --previous build/previous --out build/shard-0 --shard 0/20
+  python3 tools/audio/render_pack.py publish --refs build/refs --previous build/previous --shards build/shards --out build/packs
+
+Packs (voices.json "casts"): voicepack.zip holds the standard cast (a, b) and the sound-training
+talkers (c to f); each other cast has its own zip with its main and second voice, downloaded
+only when the learner picks that cast. Every zip carries manifest.json with each voice's
+signature, so a later run re-renders only voices whose design changed and lines that are new.
 """
 import argparse
 import hashlib
 import io
 import itertools
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "app" / "src" / "main" / "assets"
-# Voice tuning: each role is a weighted blend of Kokoro voice styles plus a speaking speed.
-# Bump TUNING whenever these change so that audio rendered with older settings is thrown away.
-TUNING = "2"
-VOICES = {
-    "a": ({"if_sara": 0.7, "af_bella": 0.3}, 0.95),
-    "b": ({"im_nicola": 0.65, "if_sara": 0.35}, 1.0),
-    # Extra talkers for sound training (listen_choose with "talkers": N uses the first N of a to f).
-    # Kokoro has only two Italian voices, so these are blends and speeds that sound like different people.
-    "c": ({"im_nicola": 0.8, "am_michael": 0.2}, 1.05),
-    "d": ({"if_sara": 0.5, "im_nicola": 0.5}, 0.9),
-    "e": ({"if_sara": 0.6, "af_sky": 0.4}, 1.1),
-    "f": ({"im_nicola": 0.5, "am_adam": 0.5}, 0.95),
-}
+VOICES_FILE = Path(__file__).resolve().parent / "voices.json"
+# Bump when the rendering itself changes (chunking, loudness, encoding) to re-render every voice.
+RENDER_VERSION = "q1"
+DESIGN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+DEFAULT_BASE_MODEL = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+LANGUAGE = "Italian"
+SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
-# "Velluto" style (app: Settings, Recorded voices): the same lines in warm, low, slower voices.
-# g replaces the main voice, h the second speaker. Tasteful and never explicit.
-VOICES["g"] = ({"if_sara": 0.55, "af_nicole": 0.45}, 0.86)
-VOICES["h"] = ({"im_nicola": 0.65, "am_onyx": 0.35}, 0.88)
-STYLE_CODES = {"a": "g", "b": "h"}
+
+CONFIG = json.loads(VOICES_FILE.read_text(encoding="utf-8"))
+CASTS = CONFIG["casts"]
+VOICE_DEFS = CONFIG["voices"]
+SAMPLE = CONFIG["sample"]
+REFERENCE_TEXT = CONFIG["referenceText"]
 
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
@@ -70,21 +76,51 @@ def dialogue_turns(text: str):
     return parts or [text]
 
 
-class Lines:
-    def __init__(self):
-        self.items = {}  # key -> (text, voice)
+def pack_of(voice: str) -> str:
+    for cast in CASTS.values():
+        if voice in (cast["main"], cast["second"]):
+            return cast["pack"]
+    return CONFIG["talkersPack"]
 
-    def add(self, text, voice="a"):
+
+def signature(voice: str, base_model: str) -> str:
+    d = VOICE_DEFS[voice]
+    blob = json.dumps(
+        [RENDER_VERSION, DESIGN_MODEL, base_model, d["describe"], d["seed"], REFERENCE_TEXT], ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
+
+
+def design_signature(voice: str) -> str:
+    d = VOICE_DEFS[voice]
+    blob = json.dumps([DESIGN_MODEL, d["describe"], d["seed"], REFERENCE_TEXT], ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
+
+
+class Lines:
+    """Every line to voice: key -> (text, voice). Main and second-speaker lines get a twin in each chosen cast."""
+
+    def __init__(self, casts=None):
+        chosen = [CASTS[c] for c in (casts or CASTS)]
+        self.twins = {
+            "a": [c["main"] for c in chosen if c["main"] != "a"],
+            "b": [c["second"] for c in chosen if c["second"] != "b"],
+        }
+        self.items = {}
+
+    def add(self, text, voice="a", twins=True):
         if isinstance(text, str) and text.strip():
             self.items.setdefault(key(text, voice), (norm(text), voice))
-            # Every main or second-speaker line also gets its Velluto twin.
-            styled = STYLE_CODES.get(voice)
-            if styled:
-                self.items.setdefault(key(text, styled), (norm(text), styled))
+            if twins:
+                for styled in self.twins.get(voice, []):
+                    self.items.setdefault(key(text, styled), (norm(text), styled))
 
     def add_dialogue(self, text, second=False):
         for i, turn in enumerate(dialogue_turns(text)):
             self.add(turn, "b" if second != (i % 2 == 1) else "a")
+
+    def voices(self):
+        return sorted({v for _, v in self.items.values()})
 
 
 def collect_exercise(e, out: Lines):
@@ -94,7 +130,7 @@ def collect_exercise(e, out: Lines):
             out.add_dialogue(e["audioText"])
             # Sound training: the same line voiced by several talkers (see TALKER_CODES).
             for code in TALKER_CODES[1 : max(1, min(int(e.get("talkers", 1) or 1), 6))]:
-                out.add(e["audioText"], code)
+                out.add(e["audioText"], code, twins=False)
         for part in e.get("lines", []) or []:
             if isinstance(part, str):
                 out.add(part)
@@ -169,7 +205,7 @@ def collect_sounds(out: Lines):
         for pair in contrast.get("pairs", []):
             for word in pair:
                 for code in TALKER_CODES:
-                    out.add(word, code)
+                    out.add(word, code, twins=False)
 
 
 def collect_conversations(out: Lines):
@@ -203,8 +239,82 @@ def collect_oral(out: Lines):
         walk(data)
 
 
+def collect_all(casts=None) -> Lines:
+    lines = Lines(casts)
+    collect_units(lines)
+    collect_conversations(lines)
+    collect_oral(lines)
+    collect_sounds(lines)
+    # The sample each voice plays in Settings, so the learner hears the real recording before choosing.
+    for v in lines.voices():
+        lines.add(SAMPLE, v, twins=False)
+    return lines
+
+
+# ---------------------------------------------------------------- audio helpers
+
+SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+MAX_CHUNK = 220
+
+
+def chunks(text: str):
+    """Long texts are spoken sentence by sentence (joined later): the model stays steadier and batches better."""
+    if len(text) <= MAX_CHUNK:
+        return [text]
+    out, cur = [], ""
+    for s in SENTENCE_END.split(text):
+        if cur and len(cur) + 1 + len(s) > MAX_CHUNK:
+            out.append(cur)
+            cur = s
+        else:
+            cur = f"{cur} {s}".strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def plausible(samples, sr, text) -> bool:
+    """Catches the rare runaway or truncated generation: the length must fit the text."""
+    seconds = len(samples) / sr
+    expected = max(len(text), 2) / 14.0
+    return 0.25 * expected - 0.15 <= seconds <= 2.8 * expected + 2.0
+
+
+def trim(samples, sr):
+    import numpy as np
+
+    if len(samples) == 0:
+        return samples
+    a = np.abs(samples)
+    level = max(float(a.max()) * 0.02, 1e-4)
+    loud = np.nonzero(a > level)[0]
+    if len(loud) == 0:
+        return samples
+    pad = int(0.06 * sr)
+    return samples[max(0, loud[0] - pad) : min(len(samples), loud[-1] + pad)]
+
+
+def finish(parts, sr):
+    """Joins a line's chunks with a short pause, adds a little lead-in and evens out loudness."""
+    import numpy as np
+
+    gap = np.zeros(int(0.32 * sr), dtype=np.float32)
+    pieces = []
+    for i, p in enumerate(parts):
+        if i:
+            pieces.append(gap)
+        pieces.append(trim(np.asarray(p, dtype=np.float32), sr))
+    audio = np.concatenate([np.zeros(int(0.05 * sr), dtype=np.float32), *pieces, np.zeros(int(0.1 * sr), dtype=np.float32)])
+    rms = float(np.sqrt(np.mean(audio**2))) if len(audio) else 0.0
+    if rms > 1e-5:
+        audio = audio * (10 ** (-19 / 20) / rms)
+    peak = float(np.abs(audio).max()) if len(audio) else 0.0
+    if peak > 0.95:
+        audio = audio * (0.95 / peak)
+    return audio
+
+
 def encode(samples, sr) -> bytes:
-    import os
     import soundfile as sf
     import tempfile
 
@@ -214,74 +324,287 @@ def encode(samples, sr) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         target = os.path.join(tmp, "line.m4a")
         subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-c:a", "aac", "-b:a", "32k", "-ac", "1", target],
+            ["ffmpeg", "-loglevel", "error", "-y", "-i", "pipe:0", "-ar", str(SAMPLE_RATE_OUT), "-c:a", "aac", "-b:a", "40k", "-ac", "1", target],
             input=wav.getvalue(), capture_output=True, check=True,
         )
         with open(target, "rb") as f:
             return f.read()
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="kokoro-v1.0.onnx")
-    ap.add_argument("--voices", default="voices-v1.0.bin")
-    ap.add_argument("--out", default="build/voicepack")
-    ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--list", action="store_true")
-    ap.add_argument("--zip", action="store_true")
-    args = ap.parse_args()
+# ---------------------------------------------------------------- model
 
-    lines = Lines()
-    collect_units(lines)
-    collect_conversations(lines)
-    collect_oral(lines)
-    collect_sounds(lines)
-    items = sorted(lines.items.items())
-    chars = sum(len(t) for _, (t, _) in items)
-    print(f"{len(items)} lines, {chars} characters", file=sys.stderr)
-    if args.list:
-        return
+
+def load_model(model_id):
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    torch.set_num_threads(max(1, os.cpu_count() or 1))
+    if torch.cuda.is_available():
+        return Qwen3TTSModel.from_pretrained(model_id, device_map="cuda:0", dtype=torch.bfloat16)
+    return Qwen3TTSModel.from_pretrained(model_id, device_map="cpu", dtype=torch.float32)
+
+
+def seed(n):
+    import random
+    import numpy as np
+    import torch
+
+    random.seed(n)
+    np.random.seed(n % (2**32))
+    torch.manual_seed(n)
+
+
+def max_tokens(texts):
+    # The codec makes 12 tokens a second; allow for slow voices and pauses, but stop a runaway.
+    longest = max(len(t) for t in texts)
+    return int(12 * (longest / 7.0 + 5))
+
+
+class Cloner:
+    """Speaks text in the designed voices, from their reference clips."""
+
+    def __init__(self, base_model, refs: Path):
+        self.model = load_model(base_model)
+        self.refs = refs
+        self.prompts = {}
+
+    def prompt(self, voice):
+        if voice not in self.prompts:
+            import soundfile as sf
+
+            audio, sr = sf.read(self.refs / f"{voice}.wav", dtype="float32")
+            self.prompts[voice] = self.model.create_voice_clone_prompt(
+                ref_audio=(audio, sr), ref_text=REFERENCE_TEXT, x_vector_only_mode=False
+            )
+        return self.prompts[voice]
+
+    def speak(self, voice, texts, salt=0):
+        """One batch of [texts] in [voice]; returns (list of float arrays or None where implausible, sr)."""
+        seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}".encode()).hexdigest()[:8], 16))
+        wavs, sr = self.model.generate_voice_clone(
+            text=list(texts),
+            language=[LANGUAGE] * len(texts),
+            voice_clone_prompt=self.prompt(voice) * len(texts),
+            max_new_tokens=max_tokens(texts),
+        )
+        return [w if plausible(w, sr, t) else None for w, t in zip(wavs, texts)], sr
+
+
+# ---------------------------------------------------------------- previous packs
+
+
+def kept_files(previous: Path, items, sigs):
+    """Files of earlier packs still valid: the line is still in the course and its voice is unchanged."""
+    kept = {}
+    if not previous or not previous.exists():
+        return kept
+    for manifest in previous.glob("*/manifest.json"):
+        try:
+            old = json.loads(manifest.read_text()).get("voices", {})
+        except ValueError:
+            continue
+        for f in manifest.parent.glob("*.m4a"):
+            item = items.get(f.stem)
+            if item and old.get(item[1]) == sigs.get(item[1]):
+                kept[f.stem] = f
+    return kept
+
+
+# ---------------------------------------------------------------- commands
+
+
+def cmd_list(args):
+    lines = collect_all(args.casts)
+    from collections import Counter
+
+    count, chars = Counter(), Counter()
+    for _, (t, v) in lines.items.items():
+        count[v] += 1
+        chars[v] += len(t)
+    for v in sorted(count):
+        print(f"{v} {VOICE_DEFS[v]['name']:<14} {count[v]:>6} lines {chars[v]:>8} characters  -> {pack_of(v)}")
+    print(f"{len(lines.items)} lines, {sum(chars.values())} characters", file=sys.stderr)
+
+
+def cmd_design(args):
+    """Designs a reference clip for every voice whose description changed, then renders the Settings sample of each."""
+    refs = Path(args.refs)
+    refs.mkdir(parents=True, exist_ok=True)
+    index_file = refs / "refs.json"
+    index = json.loads(index_file.read_text()) if index_file.exists() else {}
+    voices = collect_all(args.casts).voices()
+    todo = [v for v in voices if index.get(v) != design_signature(v) or not (refs / f"{v}.wav").exists()]
+    print(f"designing {len(todo)} of {len(voices)} voices: {' '.join(todo)}", file=sys.stderr)
+    if todo:
+        import soundfile as sf
+
+        model = load_model(DESIGN_MODEL)
+        for v in todo:
+            d = VOICE_DEFS[v]
+            for attempt in range(4):
+                seed(d["seed"] * 101 + attempt)
+                wavs, sr = model.generate_voice_design(
+                    text=REFERENCE_TEXT, instruct=d["describe"], language=LANGUAGE, max_new_tokens=max_tokens([REFERENCE_TEXT])
+                )
+                if plausible(wavs[0], sr, REFERENCE_TEXT):
+                    break
+            sf.write(refs / f"{v}.wav", trim(wavs[0], sr), sr)
+            index[v] = design_signature(v)
+            index_file.write_text(json.dumps(index, indent=1))
+            print(f"designed {v} ({d['name']})", file=sys.stderr)
+        del model
+    if args.preview:
+        preview = Path(args.preview)
+        preview.mkdir(parents=True, exist_ok=True)
+        cloner = Cloner(args.base_model, refs)
+        demo = args.demo_text or "Scusi, sa dov'è la stazione? Devo prendere il treno delle cinque per Firenze, ma mi sono perso."
+        for v in voices:
+            name = re.sub(r"[^a-z]+", "-", VOICE_DEFS[v]["name"].lower()).strip("-")
+            for label, text in (("sample", SAMPLE), ("demo", demo)):
+                wavs, sr = cloner.speak(v, [text])
+                if wavs[0] is None:
+                    wavs, sr = cloner.speak(v, [text], salt=1)
+                if wavs[0] is not None:
+                    (preview / f"{v}-{name}-{label}.m4a").write_bytes(encode(finish([wavs[0]], sr), sr))
+            (preview / f"{v}-{name}-reference.wav").write_bytes((refs / f"{v}.wav").read_bytes())
+        print(f"preview in {preview}", file=sys.stderr)
+
+
+def cmd_render(args):
+    refs = Path(args.refs)
+    lines = collect_all(args.casts)
+    items = lines.items
+    sigs = {v: signature(v, args.base_model) for v in lines.voices()}
+    kept = kept_files(Path(args.previous) if args.previous else None, items, sigs)
+    index, total = (int(x) for x in args.shard.split("/"))
+    order = {v: i for i, v in enumerate("abcdefghijklmnopqrstuvwxyz")}
+    todo = [
+        (k, t, v) for k, (t, v) in items.items()
+        if k not in kept and int(k[:8], 16) % total == index
+    ]
+    todo.sort(key=lambda x: (order.get(x[2], 99), x[0]))
     if args.limit:
-        items = items[: args.limit]
-
+        todo = todo[: args.limit]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    manifest = out / "manifest.json"
-    try:
-        old_tuning = json.loads(manifest.read_text()).get("tuning")
-    except (OSError, ValueError):
-        old_tuning = None
-    if old_tuning != TUNING:
-        for f in out.glob("*.m4a"):
-            f.unlink()
-        print("voice tuning changed: re-rendering everything", file=sys.stderr)
-    todo = [(k, t, v) for k, (t, v) in items if not (out / f"{k}.m4a").exists()]
-    print(f"{len(todo)} to render", file=sys.stderr)
-    if todo:
-        from kokoro_onnx import Kokoro
-
-        kokoro = Kokoro(args.model, args.voices)
-        styles = {
-            role: (sum(kokoro.get_voice_style(name) * weight for name, weight in mix.items()), speed)
-            for role, (mix, speed) in VOICES.items()
-        }
-        for i, (k, text, voice) in enumerate(todo, 1):
+    print(f"shard {index}/{total}: {len(kept)} lines kept from earlier packs, {len(todo)} to render "
+          f"({sum(len(t) for _, t, _ in todo)} characters)", file=sys.stderr)
+    if not todo:
+        return
+    deadline = time.time() + args.deadline_minutes * 60
+    cloner = Cloner(args.base_model, refs)
+    started, done_chars, skipped = time.time(), 0, 0
+    for voice, group in itertools.groupby(todo, key=lambda x: x[2]):
+        group = list(group)
+        pieces = {}  # (key, index) -> samples
+        jobs = [(k, i, c) for k, t, _ in group for i, c in enumerate(chunks(t))]
+        need = {k: len(chunks(t)) for k, t, _ in group}
+        jobs.sort(key=lambda j: len(j[2]))
+        sr = SAMPLE_RATE_OUT
+        pos = 0
+        while pos < len(jobs):
+            if time.time() > deadline:
+                print("deadline reached: the next run carries on from here", file=sys.stderr)
+                break
+            # Batches of similar length; fewer items when the lines are long.
+            size = max(1, min(args.batch, int(args.batch_chars / max(1, len(jobs[pos][2])))))
+            batch = jobs[pos : pos + size]
+            pos += size
             try:
-                style, speed = styles[voice]
-                samples, sr = kokoro.create(text, voice=style, speed=speed, lang="it")
-                (out / f"{k}.m4a").write_bytes(encode(samples, sr))
-            except Exception as ex:  # one bad line must not stop the pack
-                print(f"skipped {text!r}: {ex}", file=sys.stderr)
-            if i % 100 == 0:
-                print(f"{i}/{len(todo)}", file=sys.stderr)
-    files = sorted(out.glob("*.m4a"))
-    (out / "manifest.json").write_text(json.dumps({"count": len(files), "tuning": TUNING}))
-    if args.zip:
-        zpath = out.parent / "voicepack.zip"
-        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED) as z:
-            for f in files:
-                z.write(f, f.name)
-        print(f"{zpath}: {zpath.stat().st_size / 1e6:.1f} MB, {len(files)} files", file=sys.stderr)
+                wavs, sr = cloner.speak(voice, [c for _, _, c in batch])
+            except Exception as ex:  # one bad batch must not stop the pack
+                print(f"batch failed ({ex}); retrying one by one", file=sys.stderr)
+                wavs = [None] * len(batch)
+            for (k, i, c), w in zip(batch, wavs):
+                attempt = 1
+                while w is None and attempt <= 2:
+                    try:
+                        w = cloner.speak(voice, [c], salt=attempt)[0][0]
+                    except Exception as ex:
+                        print(f"failed {c!r}: {ex}", file=sys.stderr)
+                    attempt += 1
+                if w is None:
+                    skipped += 1
+                    print(f"skipped {c!r} in {voice}", file=sys.stderr)
+                    need.pop(k, None)
+                    continue
+                pieces[(k, i)] = w
+                done_chars += len(c)
+                if k in need and all((k, j) in pieces for j in range(need[k])):
+                    parts = [pieces.pop((k, j)) for j in range(need.pop(k))]
+                    (out / f"{k}.m4a").write_bytes(encode(finish(parts, sr), sr))
+            elapsed = time.time() - started
+            print(f"{voice}: {pos}/{len(jobs)} chunks, {done_chars / max(elapsed, 1):.1f} characters/s", file=sys.stderr)
+        else:
+            continue
+        break
+    print(f"shard done: {len(list(out.glob('*.m4a')))} files, {skipped} skipped", file=sys.stderr)
+
+
+def cmd_publish(args):
+    lines = collect_all(args.casts)
+    items = lines.items
+    sigs = {v: signature(v, args.base_model) for v in lines.voices()}
+    files = kept_files(Path(args.previous) if args.previous else None, items, sigs)
+    for f in Path(args.shards).glob("**/*.m4a"):
+        if f.stem in items:
+            files[f.stem] = f
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    packs = {}
+    for k, f in files.items():
+        packs.setdefault(pack_of(items[k][1]), []).append((k, f))
+    for pack in sorted({pack_of(v) for v in lines.voices()}):
+        members = sorted(packs.get(pack, []))
+        voices = {v: sigs[v] for v in lines.voices() if pack_of(v) == pack}
+        wanted = sum(1 for _, v in items.values() if pack_of(v) == pack)
+        manifest = {"voices": voices, "count": len(members), "wanted": wanted,
+                    "names": {v: VOICE_DEFS[v]["name"] for v in voices}}
+        with zipfile.ZipFile(out / pack, "w", zipfile.ZIP_STORED) as z:
+            for k, f in members:
+                z.write(f, f"{k}.m4a")
+            z.writestr("manifest.json", json.dumps(manifest, indent=1))
+        size = (out / pack).stat().st_size / 1e6
+        print(f"{pack}: {len(members)}/{wanted} lines, {size:.1f} MB", file=sys.stderr)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def common(p):
+        p.add_argument("--casts", type=lambda s: [c for c in s.split(",") if c], default=None,
+                       help="comma-separated casts from voices.json (default: all)")
+        p.add_argument("--base-model", default=DEFAULT_BASE_MODEL)
+
+    p = sub.add_parser("list")
+    common(p)
+    p = sub.add_parser("design")
+    common(p)
+    p.add_argument("--refs", required=True)
+    p.add_argument("--preview")
+    p.add_argument("--demo-text")
+    p = sub.add_parser("render")
+    common(p)
+    p.add_argument("--refs", required=True)
+    p.add_argument("--previous")
+    p.add_argument("--out", required=True)
+    p.add_argument("--shard", default="0/1")
+    p.add_argument("--deadline-minutes", type=float, default=330)
+    p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--batch-chars", type=int, default=700)
+    p.add_argument("--limit", type=int, default=0)
+    p = sub.add_parser("publish")
+    common(p)
+    p.add_argument("--previous")
+    p.add_argument("--shards", required=True)
+    p.add_argument("--out", required=True)
+    args = ap.parse_args()
+    if args.casts:
+        unknown = [c for c in args.casts if c not in CASTS]
+        if unknown:
+            ap.error(f"unknown casts: {unknown}")
+    {"list": cmd_list, "design": cmd_design, "render": cmd_render, "publish": cmd_publish}[args.cmd](args)
 
 
 if __name__ == "__main__":

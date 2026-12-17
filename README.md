@@ -126,7 +126,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Ripasso a distanza*: asks questions first answered three or more weeks ago; Progress shows how many were still right.
   - *Words in*: Progress counts the words you read and hear, this week and in all.
   - *Allenare l'orecchio* (A2, `sp-s1`): sound-contrast listening where each item is voiced by several speakers (`talkers`, needs the voice pack rendered again).
-  - *Velluto* voice style (Settings, More audio options): a warm, low, slower pair of recorded voices (`g`, `h`); needs the voice pack rendered again.
+  - *Recorded voices* (Settings, Audio & speaking): three casts rendered with Qwen3-TTS from written voice descriptions (`tools/audio/voices.json`): *Chiara e Marco* (standard, `a`, `b`, plus talkers `c` to `f`), *Velluto* (`g`, `h`) and *Vivace* (`i`, `j`). Each cast is its own download; Settings plays each cast's real sample line. Run the **Voice pack** workflow with `preview` to hear new voices, `full` to render every line.
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks.
   - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.

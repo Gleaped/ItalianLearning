@@ -1,0 +1,75 @@
+{
+  "_comment": "The recorded voices. Each voice is designed once from its description with Qwen3-TTS VoiceDesign (a short reference clip), then every line is spoken by cloning that clip, so a voice stays the same person across thousands of lines. Change a description, the reference text or the seed and that voice is designed and rendered again; the others are kept. Codes are part of each audio file's key (domain/speech/AudioKey.kt and VoiceCasts.kt), so never reuse a code for a different role.",
+  "referenceText": "Buongiorno! Oggi facciamo un giro in centro: prendiamo un caffè al bar, compriamo il pane fresco e poi, se c'è tempo, passiamo dal mercato a vedere la frutta.",
+  "sample": "Ciao! Sono la voce delle tue lezioni di italiano. Ascoltiamo e parliamo insieme, un passo alla volta.",
+  "casts": {
+    "standard": {
+      "pack": "voicepack.zip",
+      "main": "a",
+      "second": "b"
+    },
+    "velluto": {
+      "pack": "voicepack-velluto.zip",
+      "main": "g",
+      "second": "h"
+    },
+    "vivace": {
+      "pack": "voicepack-vivace.zip",
+      "main": "i",
+      "second": "j"
+    }
+  },
+  "talkersPack": "voicepack.zip",
+  "voices": {
+    "a": {
+      "name": "Chiara",
+      "seed": 11,
+      "describe": "A native Italian woman in her early thirties from Florence, speaking clear, standard Italian like a friendly language teacher. Medium-high pitch, bright and warm timbre, relaxed natural pace, crisp articulation, a gentle smile in the voice."
+    },
+    "b": {
+      "name": "Marco",
+      "seed": 12,
+      "describe": "A native Italian man in his mid thirties from Bologna, speaking natural standard Italian in a relaxed, friendly conversational tone. Medium-low baritone, warm and steady, moderate pace, clearly articulated."
+    },
+    "c": {
+      "name": "Nonno Pino",
+      "seed": 13,
+      "describe": "An elderly Italian man around seventy from southern Italy, speaking Italian with a slight southern accent. Low, slightly gravelly and husky voice, slow, calm and kind, like a grandfather telling a story."
+    },
+    "d": {
+      "name": "Laura",
+      "seed": 14,
+      "describe": "A native Italian woman around fifty from Milan, speaking Italian briskly and efficiently. Medium pitch, slightly nasal northern timbre, fast confident pace, businesslike but friendly."
+    },
+    "e": {
+      "name": "Giada",
+      "seed": 15,
+      "describe": "An Italian teenage girl about sixteen, speaking casual, quick Italian. High, light, breathy voice, energetic and a little giggly, fast pace with rising intonation."
+    },
+    "f": {
+      "name": "Gennaro",
+      "seed": 16,
+      "describe": "A native Italian man in his forties from Naples, speaking Italian with a mild Neapolitan accent. Rich, resonant tenor, very expressive and animated, melodic intonation, medium-fast pace."
+    },
+    "g": {
+      "name": "Velluto, lei",
+      "seed": 17,
+      "describe": "A native Italian woman in her forties with a low, smooth, velvety contralto voice. Soft, warm and intimate, like a late-night radio host. Slow, unhurried pace with long relaxed vowels and gentle pauses, calm and soothing."
+    },
+    "h": {
+      "name": "Velluto, lui",
+      "seed": 18,
+      "describe": "A native Italian man in his forties with a deep, warm bass voice. Smooth and resonant, calm and reassuring, like a late-night jazz radio host. Slow, unhurried pace, soft delivery, rich low tones."
+    },
+    "i": {
+      "name": "Vivace, lei",
+      "seed": 19,
+      "describe": "A young native Italian woman in her early twenties from Rome, speaking lively, cheerful Italian. Bright, clear, energetic high voice, smiling, quick and playful rhythm, very expressive intonation."
+    },
+    "j": {
+      "name": "Vivace, lui",
+      "seed": 20,
+      "describe": "A young native Italian man in his mid twenties from Rome, upbeat and enthusiastic. Clear light tenor, energetic and friendly, quick natural pace, lively expressive intonation, as if chatting with a friend."
+    }
+  }
+}

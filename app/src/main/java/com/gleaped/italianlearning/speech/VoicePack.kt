@@ -4,6 +4,8 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.media.PlaybackParams
 import com.gleaped.italianlearning.domain.speech.AudioKey
+import com.gleaped.italianlearning.domain.speech.VoiceCast
+import com.gleaped.italianlearning.domain.speech.VoiceCasts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,60 +16,74 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.zip.ZipInputStream
 
-/** What the learner sees of the natural-voice pack in Settings. */
+/** What the learner sees of the natural-voice packs in Settings. */
 data class VoicePackState(
     val installed: Boolean = false,
     val files: Int = 0,
     val megabytes: Int = 0,
-    val downloading: Boolean = false,
+    /** Casts (VoiceCast.id) whose current recordings are installed. */
+    val casts: Set<String> = emptySet(),
+    /** True when only recordings from before the current voices are installed. */
+    val outdated: Boolean = false,
+    /** The cast being downloaded, or null. */
+    val downloading: String? = null,
     /** 0 to 100 while downloading. */
     val percent: Int = 0,
     val error: String? = null,
 )
 
 /**
- * Natural-voice audio rendered ahead of time (tools/audio) and downloaded once. It lives in the
- * app's private storage, works offline afterwards and is optional: any line it lacks is read by
- * the phone's own voice instead.
+ * Natural-voice audio rendered ahead of time (tools/audio) and downloaded per cast. Each pack
+ * lives in its own folder of the app's private storage, works offline afterwards and is
+ * optional: any line the packs lack is read by the phone's own voice instead.
  */
 class VoicePack(context: Context) {
-    private val dir = File(context.applicationContext.filesDir, "voicepack")
+    private val root = context.applicationContext.filesDir
     private val cache = context.applicationContext.cacheDir
 
     private val _state = MutableStateFlow(VoicePackState())
     val state: StateFlow<VoicePackState> = _state.asStateFlow()
 
     @Volatile
-    private var known: Set<String> = emptySet()
+    private var known: Map<String, File> = emptyMap()
 
     init {
         refresh()
     }
 
-    /** The audio file of [text] in [voice], or null when the pack has none. */
+    /** The standard pack keeps its old folder name, so an installed pack keeps working after the update. */
+    private fun dirFor(pack: String): File = File(root, pack.removeSuffix(".zip"))
+
+    /** The audio file of [text] in [voice], or null when no pack has it. */
     fun fileFor(text: String, voice: String): File? {
         if (known.isEmpty()) return null
-        val name = AudioKey.key(text, voice) + ".m4a"
-        return if (name in known) File(dir, name) else null
+        return known[AudioKey.key(text, voice) + ".m4a"]
     }
 
+    fun has(cast: VoiceCast): Boolean = cast.id in _state.value.casts
+
     fun refresh() {
-        val files = dir.listFiles { f -> AudioKey.isPackFile(f.name) }.orEmpty()
-        known = files.map { it.name }.toSet()
+        val files = VoiceCasts.all.map { it.pack }.distinct()
+            .flatMap { pack -> dirFor(pack).listFiles { f -> AudioKey.isPackFile(f.name) }.orEmpty().toList() }
+        known = files.associateBy { it.name }
+        val casts = VoiceCasts.all.filter { fileFor(VoiceCasts.SAMPLE, it.main) != null }.map { it.id }.toSet()
         _state.value = _state.value.copy(
             installed = files.isNotEmpty(),
             files = files.size,
             megabytes = (files.sumOf { it.length() } / (1024 * 1024)).toInt(),
+            casts = casts,
+            outdated = files.isNotEmpty() && casts.isEmpty(),
         )
     }
 
-    /** Downloads and unpacks the pack from [url]. Returns true on success; the reason is in [state] otherwise. */
-    suspend fun download(url: String): Boolean = withContext(Dispatchers.IO) {
-        _state.value = _state.value.copy(downloading = true, percent = 0, error = null)
-        val zip = File(cache, "voicepack.zip")
-        val fresh = File(dir.parentFile, "voicepack.new")
+    /** Downloads and unpacks the recordings of [cast]. Returns true on success; the reason is in [state] otherwise. */
+    suspend fun download(cast: VoiceCast): Boolean = withContext(Dispatchers.IO) {
+        _state.value = _state.value.copy(downloading = cast.id, percent = 0, error = null)
+        val zip = File(cache, "voicepack-download.zip")
+        val dir = dirFor(cast.pack)
+        val fresh = File(root, dir.name + ".new")
         try {
-            fetch(url, zip)
+            fetch(VoiceCasts.BASE_URL + cast.pack, zip)
             fresh.deleteRecursively()
             fresh.mkdirs()
             var count = 0
@@ -85,12 +101,12 @@ class VoicePack(context: Context) {
             dir.deleteRecursively()
             if (!fresh.renameTo(dir)) error("The voices could not be saved.")
             refresh()
-            _state.value = _state.value.copy(downloading = false, percent = 100)
+            _state.value = _state.value.copy(downloading = null, percent = 100)
             true
         } catch (e: Exception) {
             fresh.deleteRecursively()
             _state.value = _state.value.copy(
-                downloading = false,
+                downloading = null,
                 error = "Could not download the voices (${e.message ?: "no connection"}). Try again on Wi-Fi.",
             )
             false
@@ -105,6 +121,7 @@ class VoicePack(context: Context) {
         connection.readTimeout = 30_000
         connection.instanceFollowRedirects = true
         try {
+            if (connection.responseCode == 404) error("these voices are not published yet")
             if (connection.responseCode != 200) error("server answered ${connection.responseCode}")
             val total = connection.contentLengthLong
             var done = 0L
@@ -125,14 +142,15 @@ class VoicePack(context: Context) {
         }
     }
 
-    fun delete() {
-        dir.deleteRecursively()
+    /** Removes one cast's recordings. The standard pack also holds the sound-training talkers. */
+    fun delete(cast: VoiceCast) {
+        dirFor(cast.pack).deleteRecursively()
         refresh()
     }
 
-    companion object {
-        /** The pack is published as an asset of a pre-release, so Obtainium keeps following app releases only. */
-        const val URL = "https://github.com/Gleaped/ItalianLearning/releases/download/voicepack/voicepack.zip"
+    fun deleteAll() {
+        VoiceCasts.all.forEach { dirFor(it.pack).deleteRecursively() }
+        refresh()
     }
 }
 
