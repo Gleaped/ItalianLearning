@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -568,11 +569,25 @@ private fun ListenTranscribeView(e: ListenTranscribe, answered: Boolean, autoPla
 private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions) {
     val picks = remember(e) { mutableStateListOf(*Array(e.questions.size) { -1 }) }
     val orders = remember(e) { e.questions.map { shuffledOrder(it.options.size) } }
+    val known = com.gleaped.italianlearning.ui.components.rememberKnownWords()
+    var markNew by remember { mutableStateOf(MarkNewWords.on) }
+    val newWords = remember(e, known) { known?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
+        if (newWords.isNotEmpty()) {
+            // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
+            FilterChip(
+                selected = markNew,
+                onClick = {
+                    markNew = !markNew
+                    MarkNewWords.on = markNew
+                },
+                label = { Text("Mark new words (${newWords.size})") },
+            )
+        }
         OutlinedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
-                RichText(e.passage)
+                RichText(e.passage, markUnknown = known?.takeIf { markNew })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
             }
         }
@@ -1139,4 +1154,9 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
             })
         }
     }
+}
+
+/** Whether reading passages mark new words; the choice lasts while the app is open. */
+private object MarkNewWords {
+    var on = true
 }
