@@ -2,8 +2,10 @@ package com.gleaped.italianlearning.speech
 
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -66,10 +68,17 @@ fun SpeechCapture(
     val tts = container.tts
     val whisper = container.whisper
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    val parakeet = container.parakeet
     val whisperState by whisper.state.collectAsState()
+    val parakeetState by parakeet.state.collectAsState()
+    val chooseParakeet = settings.whisperModel == ParakeetEngine.ID
     val whisperModel = WhisperModel.of(settings.whisperModel)
-    // Whisper is used only when switched on in Settings and its model is on the phone; otherwise Android's recogniser.
-    val useWhisper = settings.whisperEnabled && whisperState.supported && whisperModel in whisperState.installed
+    // An on-device recogniser is used only when switched on in Settings and its model is on the phone;
+    // otherwise Android's recogniser.
+    val useParakeet = settings.whisperEnabled && chooseParakeet && parakeetState.supported && parakeetState.installed
+    val useWhisper = useParakeet || (
+        settings.whisperEnabled && !chooseParakeet && whisperState.supported && whisperModel in whisperState.installed
+        )
     val scope = rememberCoroutineScope()
     val whisperStop = remember { AtomicBoolean(false) }
     var whisperJob by remember { mutableStateOf<Job?>(null) }
@@ -84,8 +93,11 @@ fun SpeechCapture(
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
 
     // Load the Whisper model while the learner reads the step, not after they have spoken.
-    LaunchedEffect(useWhisper, whisperModel) {
-        if (useWhisper) runCatching { whisper.warm(whisperModel) }
+    LaunchedEffect(useWhisper, useParakeet, whisperModel) {
+        when {
+            useParakeet -> runCatching { parakeet.warm() }
+            useWhisper -> runCatching { whisper.warm(whisperModel) }
+        }
     }
 
     DisposableEffect(Unit) {
@@ -101,7 +113,10 @@ fun SpeechCapture(
             currentOnUnavailable(SpeechUnavailable.NO_RECOGNIZER)
             return
         }
-        val r = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { created ->
+        // The phone's on-device recogniser (Android 12+) answers sooner than one that may go to a server.
+        // If it lacks Italian or fails, the ordinary recogniser is used from then on.
+        val onDevice = OnDeviceRecognition.usable(context)
+        val r = recognizer ?: OnDeviceRecognition.create(context, onDevice).also { created ->
             created.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
                     status = "Parla pure… (speak now)"
@@ -120,6 +135,13 @@ fun SpeechCapture(
                 override fun onError(error: Int) {
                     listening = false
                     level = 0f
+                    if (onDevice && OnDeviceRecognition.shouldFallBack(error)) {
+                        OnDeviceRecognition.failed = true
+                        recognizer?.destroy()
+                        recognizer = null
+                        start()
+                        return
+                    }
                     when (error) {
                         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
                             currentOnUnavailable(SpeechUnavailable.PERMISSION_DENIED)
@@ -202,9 +224,13 @@ fun SpeechCapture(
                 }
                 transcribing = true
                 status = "Sto trascrivendo… (transcribing)"
-                val text = whisper.transcribe(whisperModel, recording.samples)
+                val text = if (useParakeet) parakeet.transcribe(recording.samples) else whisper.transcribe(whisperModel, recording.samples)
                 if (text.isNullOrBlank()) {
-                    status = if (text == null) "Whisper could not start. Turn it off in Settings or try again." else "Didn't catch that. Tap the mic and try again."
+                    status = if (text == null) {
+                        "The on-device recogniser could not start. Turn it off in Settings or try again."
+                    } else {
+                        "Didn't catch that. Tap the mic and try again."
+                    }
                 } else {
                     status = null
                     currentOnResult(listOf(text))
@@ -282,3 +308,29 @@ fun SpeechCapture(
 // SpeechRecognizer.ERROR_LANGUAGE_* were added in API 31; values inlined so minSdk 26 is fine.
 private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
 private const val ERROR_LANGUAGE_UNAVAILABLE = 13
+
+/** Prefers the phone's on-device recogniser where there is one, until it fails once in this run of the app. */
+private object OnDeviceRecognition {
+    @Volatile var failed = false
+
+    fun usable(context: Context): Boolean =
+        !failed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
+
+    fun create(context: Context, onDevice: Boolean): SpeechRecognizer =
+        if (onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+        } else {
+            SpeechRecognizer.createSpeechRecognizer(context)
+        }
+
+    /** Errors that mean the on-device recogniser cannot do Italian here, rather than that nothing was said. */
+    fun shouldFallBack(error: Int): Boolean = error in setOf(
+        ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE,
+        SpeechRecognizer.ERROR_SERVER,
+        ERROR_SERVER_DISCONNECTED, ERROR_CANNOT_CHECK_SUPPORT,
+    )
+}
+
+private const val ERROR_SERVER_DISCONNECTED = 11
+private const val ERROR_CANNOT_CHECK_SUPPORT = 14
