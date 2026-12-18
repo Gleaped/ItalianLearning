@@ -80,10 +80,12 @@ class ScreenTourTest {
         tab("Pratica")?.let {
             open("Coniuga")
             shot("drill-verbs")
+            open("Start")
+            shot("drill-verbs-question")
             back()
         }
         tab("Corso", "Course")
-        open("A2R")
+        open("A1 –")
         shot("level")
 
         // The day's session: its first step with the session strip, then a card turned over.
@@ -98,7 +100,19 @@ class ScreenTourTest {
         tab("Oggi", "Today")
         open("Leggere")
         shot("lesson")
-        scrollShot("lesson-lower")
+        open("Cominciamo")
+        shot("lesson-step1")
+        scrollShot("lesson-step1-lower")
+
+        // A lesson from the course: the first unit of A1, its first lesson.
+        back()
+        tab("Corso", "Course")
+        open("A1 –")
+        open(" lessons")
+        shot("unit")
+        open("exercises ·")
+        open("Cominciamo")
+        shot("grammar-lesson-step1")
     }
 
     /**
