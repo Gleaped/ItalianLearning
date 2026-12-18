@@ -270,7 +270,8 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                 )
             }
             s.exercise.instruction?.takeIf { it.isNotBlank() }?.let {
-                Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
+                // Plain and quiet: the exercise below is what the eye should land on.
+                Text(it, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val group = listenGroup
             if (group != null && s.index == group.first && group.first !in primed && s.feedback == null) {

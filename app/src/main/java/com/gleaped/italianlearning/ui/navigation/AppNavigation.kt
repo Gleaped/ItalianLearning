@@ -166,7 +166,6 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     val backStack by nav.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val currentTopLevel = topLevel.firstOrNull { it.route == currentRoute }
-    val showBottomBar = currentTopLevel != null
     val plainTitle = plainScreens[currentRoute]
     val container = LocalAppContainer.current
     // Cards a review session would offer now, shown as a badge on the Review tab.
@@ -177,6 +176,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     }.collectAsStateWithLifecycle(0)
     val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+
+    // On a step of the day's session (the review, a lesson or a drill) the session strip shows.
+    val onStep = session?.let { active ->
+        when (currentRoute) {
+            Routes.REVIEW -> active.onReview
+            Routes.LESSON -> backStack?.arguments?.let {
+                active.isCurrentLesson(it.getString("unitId").orEmpty(), it.getString("lessonId").orEmpty())
+            } == true
+            else -> active.isCurrentDrill(currentRoute)
+        }
+    } == true
+    // The tabs hide during a session step, so the step and its strip are all there is to look at.
+    val showBottomBar = currentTopLevel != null && !onStep
 
     /** Opens [step], replacing a lesson that is showing so Back returns to Today. */
     fun openStep(step: SessionStep) {
@@ -306,13 +318,6 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         ) {
           Column(Modifier.fillMaxSize()) {
             val active = session
-            val onStep = active != null && when (currentRoute) {
-                Routes.REVIEW -> active.onReview
-                Routes.LESSON -> backStack?.arguments?.let {
-                    active.isCurrentLesson(it.getString("unitId").orEmpty(), it.getString("lessonId").orEmpty())
-                } == true
-                else -> active.isCurrentDrill(currentRoute)
-            }
             if (active != null && onStep) {
                 SessionStrip(active, onSkip = { advanceSession() }, onEnd = { GuidedSessionHolder.stop() })
             }

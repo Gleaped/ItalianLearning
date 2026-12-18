@@ -92,6 +92,7 @@ class ScreenTourTest {
         tab("Corso", "Course")
         open("A1 –")
         shot("level")
+        back()
 
         // The day's session: its first step with the session strip, then a card turned over.
         tab("Oggi", "Today")
