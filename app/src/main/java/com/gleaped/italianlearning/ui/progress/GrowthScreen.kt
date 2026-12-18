@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,7 +18,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -173,7 +173,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
                                 "%.1f words a sentence · %d connectors · %d structures".format(Locale.ITALIAN, m.wordsPerSentence, m.connectors, m.structures),
                             style = MaterialTheme.typography.bodySmall,
                         )
-                        LinearProgressIndicator(progress = { (m.wordsPerSentence / longest).toFloat() }, modifier = Modifier.fillMaxWidth())
+                        ProgressBar(progress = { (m.wordsPerSentence / longest).toFloat() }, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }

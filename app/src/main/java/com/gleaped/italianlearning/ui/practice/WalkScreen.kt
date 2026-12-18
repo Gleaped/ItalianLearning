@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -141,7 +141,7 @@ fun WalkScreen(onBack: () -> Unit) {
                     }
                     val index = current.coerceIn(0, prompts.lastIndex)
                     val progress = if (finished) 1f else if (current < 0) 0f else (current + 1f) / prompts.size
-                    LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { progress }, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(24.dp))
                     when {
                         finished -> {

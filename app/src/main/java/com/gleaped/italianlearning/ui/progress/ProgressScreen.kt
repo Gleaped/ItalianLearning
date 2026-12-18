@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -23,7 +24,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -190,7 +190,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    s.skills.forEach { SkillRow(it) }
+                    // Empty rows of dashes say nothing; the line above already explains.
+                    if (s.totalAnswers > 0) s.skills.forEach { SkillRow(it) }
                     Text(
                         "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
                         style = MaterialTheme.typography.bodySmall,
@@ -310,7 +311,7 @@ private fun SkillRow(score: SkillScore) {
             }
             Text(overall?.let { "$it%" } ?: "–", style = MaterialTheme.typography.headlineSmall)
         }
-        LinearProgressIndicator(
+        ProgressBar(
             progress = { (overall ?: 0) / 100f },
             // The figures are in the text; the bar only repeats them.
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },

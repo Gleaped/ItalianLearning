@@ -85,6 +85,20 @@ class ScreenTourTest {
         tab("Corso", "Course")
         open("A2R")
         shot("level")
+
+        // The day's session: its first step with the session strip, then a card turned over.
+        tab("Oggi", "Today")
+        open("Inizia")
+        shot("session-step")
+        open("Show answer")
+        shot("review-answer")
+        back()
+
+        // A lesson: the reading suggestion opens one.
+        tab("Oggi", "Today")
+        open("Leggere")
+        shot("lesson")
+        scrollShot("lesson-lower")
     }
 
     /**

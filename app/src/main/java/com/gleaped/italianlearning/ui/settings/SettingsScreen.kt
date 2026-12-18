@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.settings
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import android.content.ContentResolver
 import android.net.Uri
 import com.gleaped.italianlearning.domain.backup.Backup
@@ -60,7 +61,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.material3.LinearProgressIndicator
 import com.gleaped.italianlearning.domain.speech.RecordedVoice
 import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import androidx.compose.runtime.getValue
@@ -788,7 +788,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
                     Text(voice.name, style = MaterialTheme.typography.bodyLarge)
                     Text(voice.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (downloading) {
-                        LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                        ProgressBar(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                     }
                 }
                 when {
@@ -877,7 +877,7 @@ private fun WhisperSection(
         when {
             parakeetState.downloading -> {
                 Text("Downloading and unpacking… ${parakeetState.percent}%", style = MaterialTheme.typography.bodySmall)
-                LinearProgressIndicator(progress = { parakeetState.percent / 100f }, modifier = Modifier.fillMaxWidth())
+                ProgressBar(progress = { parakeetState.percent / 100f }, modifier = Modifier.fillMaxWidth())
             }
             parakeetState.installed -> {
                 Text("Ready: Parakeet is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
@@ -905,7 +905,7 @@ private fun WhisperSection(
     }
     when {
         whisperState.downloading != null ->
-            LinearProgressIndicator(progress = { whisperState.percent / 100f }, modifier = Modifier.fillMaxWidth())
+            ProgressBar(progress = { whisperState.percent / 100f }, modifier = Modifier.fillMaxWidth())
         whisperModel in whisperState.installed -> {
             Text("Ready: Whisper ${whisperModel.label} is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { scope.launch { container.whisper.delete(whisperModel) } }) { Text("Remove Whisper ${whisperModel.label}") }

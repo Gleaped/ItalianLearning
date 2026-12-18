@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.gleaped.italianlearning.data.settings.UiStyle
@@ -26,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -117,15 +117,6 @@ fun HomeScreen(
             }
         }
 
-        // At most one notice at a time, so news never crowds out the day's work.
-        val recap by vm.recap.collectAsStateWithLifecycle()
-        val news = o.whatsNew
-        val week = recap
-        when {
-            news != null -> Notice("What's new", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
-            week != null -> Notice("Your week", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
-        }
-
         // The one thing to do now: the guided session runs review, a lesson, weak spots, a drill and speaking in turn.
         val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
         val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
@@ -192,6 +183,15 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+
+        // At most one notice at a time, below the day's work so it never pushes the session down.
+        val recap by vm.recap.collectAsStateWithLifecycle()
+        val news = o.whatsNew
+        val week = recap
+        when {
+            news != null -> Notice("What's new", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
+            week != null -> Notice("Your week", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
         }
 
         // A few suggestions picked for today, most useful first; the rest one tap away.
@@ -328,7 +328,7 @@ private fun PathCard(
                         Text(current.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                         Text("${current.completed} of ${current.total} lessons", style = MaterialTheme.typography.bodySmall)
                     }
-                    LinearProgressIndicator(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
                 }
             }
             if (o.examDateEpochDay <= 0L) {

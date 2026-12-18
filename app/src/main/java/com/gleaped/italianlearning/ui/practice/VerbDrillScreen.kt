@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
@@ -23,7 +24,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -183,7 +183,7 @@ fun VerbDrillScreen(
 
                 Phase.ASKING -> {
                     val q = questions[index.coerceIn(0, questions.size - 1)]
-                    LinearProgressIndicator(progress = { index.toFloat() / questions.size }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { index.toFloat() / questions.size }, modifier = Modifier.fillMaxWidth())
                     Text(if (retried && index >= questions.size - missed.size) "Riproviamo" else "${index + 1} of ${questions.size}",
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(q.infinitive, style = MaterialTheme.typography.headlineMedium)
