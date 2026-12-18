@@ -133,6 +133,19 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // The screen tour (ScreenTourTest) runs the real app under Robolectric and needs its assets.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // The tour is slow and only for looking at the UI: it runs with -Pscreenshots=<dir> alone.
+            val dir = project.findProperty("screenshots") as String?
+            if (dir == null) {
+                test.filter.excludeTestsMatching("*ScreenTourTest")
+            } else {
+                test.systemProperty("screenshots.dir", dir)
+                test.filter.includeTestsMatching("*ScreenTourTest")
+                test.maxHeapSize = "3g"
+            }
+        }
     }
 
     lint {
@@ -195,4 +208,8 @@ dependencies {
     implementation(libs.commons.compress)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
