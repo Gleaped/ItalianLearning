@@ -98,10 +98,29 @@ object GuidedSession {
     }
 
     fun minutes(steps: List<SessionStep>): Int = steps.sumOf { it.minutes }
+
+    /** Drills in a revisit chain, at most. */
+    const val REVISIT_DRILLS = 4
+
+    /**
+     * "Ripassa tutto": one drill after another, every Palestra drill with items due again, most due
+     * first, so spaced practice is one tap instead of a tour of the Palestra. Each round takes its
+     * due items first. About a minute for every three items, at least two and at most five a drill.
+     */
+    fun revisit(due: Map<DailyDrill, Int>): List<SessionStep> =
+        due.filterValues { it > 0 }.entries
+            .sortedWith(compareByDescending<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { it.key.ordinal })
+            .take(REVISIT_DRILLS)
+            .map { (drill, n) -> SessionStep(StepKind.DRILL, drill.label, ((n + 2) / 3).coerceIn(2, 5), route = drill.route) }
 }
 
 /** A guided session under way: its steps and the one being done now. */
-data class ActiveSession(val steps: List<SessionStep>, val index: Int = 0) {
+data class ActiveSession(
+    val steps: List<SessionStep>,
+    val index: Int = 0,
+    /** True for the day's session, which marks the day done; false for a Palestra revisit chain. */
+    val daily: Boolean = true,
+) {
     val current: SessionStep? get() = steps.getOrNull(index)
     val finished: Boolean get() = index >= steps.size
 

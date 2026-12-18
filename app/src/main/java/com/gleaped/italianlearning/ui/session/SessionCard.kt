@@ -42,7 +42,7 @@ fun SessionCard(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
                 active != null -> {
-                    Text("La sessione di oggi", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                    Text(if (active.daily) "La sessione di oggi" else "Ripassa tutto", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                     StepList(active.steps, doneCount = active.index)
                     Button(onClick = onResume, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text("Carry on: ${active.current?.label.orEmpty()}")
