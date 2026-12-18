@@ -40,7 +40,11 @@ import com.gleaped.italianlearning.domain.practice.Dictogloss
 import com.gleaped.italianlearning.domain.practice.GlossResult
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.lesson.AnswerField
-import com.gleaped.italianlearning.ui.lesson.MarkedSentence
+import com.gleaped.italianlearning.ui.components.LookupText
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import java.time.LocalDate
 
 /**
@@ -49,7 +53,7 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun DictoglossScreen(onBack: () -> Unit) {
+fun DictoglossScreen(onBack: () -> Unit, onOpenWord: (Long) -> Unit = {}) {
     val container = LocalAppContainer.current
     val tts = container.tts
     DisposableEffect(Unit) { onDispose { tts.stop() } }
@@ -69,85 +73,102 @@ fun DictoglossScreen(onBack: () -> Unit) {
         tts.speakSequence(t.sentences, second = false)
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Ricostruisci") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
-            )
-        },
-    ) { padding ->
-        Column(
-            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            if (texts == null) {
-                CircularProgressIndicator()
-                return@Column
-            }
-            if (result == null && plays == 0) {
-                Text(
-                    "Listen to a short text twice, without the words in front of you. Then write it back as fully as you can: " +
-                        "rebuilding it shows exactly which small words and endings slipped past your ear.",
-                    style = MaterialTheme.typography.bodyMedium,
+    com.gleaped.italianlearning.ui.lookup.WordLookupHost(onOpenEntry = onOpenWord) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text("Ricostruisci") },
+                    navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
                 )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Dictogloss.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { level = l; shift = 0 }, label = { Text(l) }) }
+            },
+        ) { padding ->
+            Column(
+                Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                if (texts == null) {
+                    CircularProgressIndicator()
+                    return@Column
                 }
-            }
-            if (text == null) {
-                Text("No texts at this level yet.", style = MaterialTheme.typography.bodyMedium)
-                return@Column
-            }
-            Text(text.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            val r = result
-            if (r == null) {
-                Text(
-                    when (plays) {
-                        0 -> "First listening: just follow the story."
-                        1 -> "Second listening: catch the details, the little words and the endings."
-                        else -> "Now write it back. Your own words are fine where you can't remember the exact ones."
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                if (plays < Dictogloss.PLAYS) {
-                    Button(onClick = { plays++; play() }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (plays == 0) "Listen" else "Listen again")
-                    }
-                    if (plays == 0) TextButton(onClick = { shift++ }) { Text("Another text") }
-                } else {
-                    AnswerField(
-                        value = attempt,
-                        onValueChange = { attempt = it },
-                        enabled = true,
-                        onDone = {},
-                        label = "The text, as you remember it",
-                        singleLine = false,
-                        minLines = 5,
+                if (result == null && plays == 0) {
+                    Text(
+                        "Listen to a short text twice, without the words in front of you. Then write it back as fully as you can: " +
+                            "rebuilding it shows exactly which small words and endings slipped past your ear.",
+                        style = MaterialTheme.typography.bodyMedium,
                     )
-                    Button(
-                        onClick = {
-                            tts.stop()
-                            result = Dictogloss.score(attempt, text)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Dictogloss.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { level = l; shift = 0 }, label = { Text(l) }) }
+                    }
+                }
+                if (text == null) {
+                    Text("No texts at this level yet.", style = MaterialTheme.typography.bodyMedium)
+                    return@Column
+                }
+                Text(text.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                val r = result
+                if (r == null) {
+                    Text(
+                        when (plays) {
+                            0 -> "First listening: just follow the story."
+                            1 -> "Second listening: catch the details, the little words and the endings."
+                            else -> "Now write it back. Your own words are fine where you can't remember the exact ones."
                         },
-                        enabled = attempt.isNotBlank(),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Compare") }
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (plays < Dictogloss.PLAYS) {
+                        Button(onClick = { plays++; play() }, modifier = Modifier.fillMaxWidth()) {
+                            Text(if (plays == 0) "Listen" else "Listen again")
+                        }
+                        if (plays == 0) TextButton(onClick = { shift++ }) { Text("Another text") }
+                    } else {
+                        AnswerField(
+                            value = attempt,
+                            onValueChange = { attempt = it },
+                            enabled = true,
+                            onDone = {},
+                            label = "The text, as you remember it",
+                            singleLine = false,
+                            minLines = 5,
+                        )
+                        Button(
+                            onClick = {
+                                tts.stop()
+                                result = Dictogloss.score(attempt, text)
+                            },
+                            enabled = attempt.isNotBlank(),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { Text("Compare") }
+                    }
+                } else {
+                    Text("${r.percent}% of the key words came back (${r.keyCaught} of ${r.keyTotal})", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "The original, with what didn't come back in bold and underlined:",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        // Long-press a word to look it up or keep it in the deck with this sentence.
+                        val missed = SpanStyle(fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
+                        LookupText(
+                            buildAnnotatedString {
+                                r.words.forEachIndexed { i, w ->
+                                    if (i > 0) append(" ")
+                                    if (w.heard) append(w.text) else withStyle(missed) { append(w.text) }
+                                }
+                            },
+                            modifier = Modifier.padding(12.dp),
+                        )
+                    }
+                    Text(
+                        "Long-press a word to look it up or save it.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text("You wrote:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(attempt, style = MaterialTheme.typography.bodyMedium)
+                    OutlinedButton(onClick = { play() }, modifier = Modifier.fillMaxWidth()) { Text("Listen with the text") }
+                    Button(onClick = { shift++ }, modifier = Modifier.fillMaxWidth()) { Text("Another text") }
                 }
-            } else {
-                Text("${r.percent}% of the key words came back (${r.keyCaught} of ${r.keyTotal})", style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "The original, with what didn't come back in bold and underlined:",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    MarkedSentence(r.words, modifier = Modifier.padding(12.dp))
-                }
-                Text("You wrote:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(attempt, style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = { play() }, modifier = Modifier.fillMaxWidth()) { Text("Listen with the text") }
-                Button(onClick = { shift++ }, modifier = Modifier.fillMaxWidth()) { Text("Another text") }
             }
         }
     }

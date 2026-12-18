@@ -403,7 +403,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.DICTOGLOSS) {
-                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() }, onOpenWord = { nav.navigate(Routes.word(it)) })
                 }
                 composable(Routes.FLUENCY) {
                     com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })
