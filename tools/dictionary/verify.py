@@ -14,7 +14,15 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "app", "src", "main", "assets",
-                                                         "dictionary", "dictionary.db")
+                                                         "dictionary", "dictionary.db.gz")
+if DB.endswith(".gz"):
+    import gzip
+    import shutil
+    import tempfile
+    _fd, _tmp = tempfile.mkstemp(suffix=".db")
+    with gzip.open(DB, "rb") as _src, os.fdopen(_fd, "wb") as _dst:
+        shutil.copyfileobj(_src, _dst, 1 << 20)
+    DB = _tmp
 
 
 def norm(s):
@@ -222,7 +230,35 @@ meta = dict(db.execute("SELECT key, value FROM meta"))
 for k in ("version", "built_at", "sources", "entry_count"):
     check(bool(meta.get(k)), f"meta.{k} missing")
 check(int(db.execute("SELECT count(*) FROM lemma").fetchone()[0]) >= 8000, "fewer than 8000 lemmas")
-check(db.execute("SELECT count(*) FROM lemma WHERE lemma != lower(lemma)").fetchone()[0] == 0, "uppercase lemma")
+# capitalised headwords are proper nouns, abbreviations and the like, never ordinary words
+check(db.execute("SELECT count(*) FROM lemma WHERE lemma != lower(lemma) AND freq_rank IS NOT NULL").fetchone()[0] == 0,
+      "uppercase ranked lemma")
+
+# 8. version 3: the whole language and the detail behind each entry ---------------------------
+check(int(db.execute("SELECT count(*) FROM lemma").fetchone()[0]) >= 120000, "fewer than 120000 lemmas")
+# ids of ranked words never move (saved review cards point at them)
+for w, lid in (("casa", 104), ("andare", 43), ("pennichella", 31324), ("sgabuzzino", 18439)):
+    got = db.execute("SELECT id FROM lemma WHERE lemma = ?", (w,)).fetchone()
+    check(got is not None and got[0] == lid, f"id of {w}: {got} (expected {lid})")
+# congiuntivo imperfetto, voi: one s
+for v, voi in (("avere", "aveste"), ("parlare", "parlaste"), ("fare", "faceste"), ("finire", "finiste")):
+    check(cell(tables(v, "verb")[0], "Congiuntivo imperfetto", "voi") == voi, f"{v} cong. imperfetto voi")
+check(db.execute("SELECT count(*) FROM form WHERE form LIKE '%sste'").fetchone()[0] == 0, "*-sste forms")
+for form, lemma in (("in bocca al lupo", "in bocca al lupo"), ("abalienato", "abalienare"), ("roma", "Roma"),
+                    ("carte di credito", "carta di credito"), ("diegetiche", "diegetico")):
+    lemmas = [g[0] for g in lookup(form)]
+    check(lemma in lemmas, f"lookup {form!r}: expected {lemma}, got {lemmas[:5]}")
+row = db.execute("SELECT d.ipa, d.senses_json, d.synonyms, d.examples_json FROM lemma_detail d JOIN lemma l "
+                 "ON l.id = d.lemma_id WHERE l.lemma = 'casa' AND l.pos = 'noun'").fetchone()
+check(row is not None and row[0] and len(json.loads(row[1])) >= 3 and row[3], f"casa detail: {row and row[:1]}")
+syn = db.execute("SELECT d.synonyms FROM lemma_detail d JOIN lemma l ON l.id = d.lemma_id WHERE l.lemma = 'sgabuzzino'").fetchone()
+check(syn is not None and "ripostiglio" in (syn[0] or ""), f"sgabuzzino synonyms: {syn}")
+phr = [r[0] for r in db.execute("SELECT p.lemma FROM phrase x JOIN lemma w ON w.id = x.lemma_id "
+                                 "JOIN lemma p ON p.id = x.phrase_id WHERE w.lemma = 'lupo'")]
+check("in bocca al lupo" in phr, f"phrases with lupo: {phr[:5]}")
+git = db.execute("SELECT gloss_it FROM lemma WHERE lemma = 'sgabuzzino'").fetchone()
+check(git is not None and "stanza" in (git[0] or ""), f"sgabuzzino gloss_it: {git}")
+check(db.execute("SELECT count(*) FROM lemma WHERE example_it IS NOT NULL").fetchone()[0] >= 15000, "too few examples")
 check(db.execute("SELECT count(*) FROM form WHERE form_norm != lower(form_norm)").fetchone()[0] == 0, "form_norm not lowercase")
 
 print(f"{passes} passed, {len(fails)} failed")

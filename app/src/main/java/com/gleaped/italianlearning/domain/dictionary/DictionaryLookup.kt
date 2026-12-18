@@ -20,6 +20,12 @@ interface DictionaryStore {
 
     /** The most frequent verbs, with their forms tables, up to rank [maxRank]. */
     fun verbsUpTo(maxRank: Int, limit: Int): List<LemmaRow> = emptyList()
+
+    /** The `lemma_detail` row of [id]; null when there is none (or the database predates version 3). */
+    fun detail(id: Long): LemmaDetail? = null
+
+    /** Idioms and set phrases that contain the word [id], most frequent first. */
+    fun phrasesWith(id: Long, limit: Int): List<LemmaRow> = emptyList()
 }
 
 /** The SQL behind [DictionaryStore], kept here (pure Kotlin) so it is reviewed and tested with the planner. */
@@ -48,6 +54,15 @@ object DictionarySql {
             "ORDER BY l.freq_rank LIMIT ?"
 
     const val LEMMA_BY_ID = "SELECT $LEMMA_COLS FROM lemma l WHERE l.id = ?"
+
+    /** Args: lemma id. Columns: ipa, labels, senses_json, synonyms, antonyms, etymology, examples_json. */
+    const val DETAIL =
+        "SELECT ipa, labels, senses_json, synonyms, antonyms, etymology, examples_json FROM lemma_detail WHERE lemma_id = ?"
+
+    /** Uses phrase_lemma_idx. Args: lemma id, limit. Columns: [LEMMA_COLS]. */
+    const val PHRASES_WITH =
+        "SELECT $LEMMA_COLS FROM phrase p JOIN lemma l ON l.id = p.phrase_id WHERE p.lemma_id = ? " +
+            "ORDER BY l.freq_rank IS NULL, l.freq_rank, length(l.lemma), l.lemma LIMIT ?"
 
     const val META = "SELECT key, value FROM meta"
 
@@ -103,6 +118,24 @@ class DictionaryLookup(private val store: DictionaryStore) {
 
     fun entry(id: Long): LemmaRow? = store.lemma(id)
 
+    fun detail(id: Long): LemmaDetail? = store.detail(id)
+
+    fun phrasesWith(id: Long, limit: Int = MAX_PHRASES): List<LemmaRow> = store.phrasesWith(id, limit)
+
+    /**
+     * The entry a word names (a synonym, a base verb): the lemma spelled exactly like it, else the
+     * best exact form match; null when the dictionary does not have it.
+     */
+    fun entryFor(word: String): LemmaRow? {
+        val norm = WordNormalizer.normalize(word)
+        if (norm.isEmpty()) return null
+        val rows = store.formsByNorm(norm, EXACT_LIMIT).map { it.second }
+        val typed = WordNormalizer.lowerKeepAccents(word)
+        return rows.firstOrNull { WordNormalizer.lowerKeepAccents(it.lemma) == typed }
+            ?: rows.firstOrNull { WordNormalizer.normalize(it.lemma) == norm }
+            ?: rows.firstOrNull()
+    }
+
     /** The best (lowest) frequency rank of any lemma that has [norm] as a form, or null when none has a rank. */
     fun bestRank(norm: String): Int? = store.formsByNorm(norm, 5).firstNotNullOfOrNull { it.second.freqRank }
 
@@ -110,6 +143,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
         const val MAX_GROUPS = 30
         const val EXACT_LIMIT = 60
         const val PREFIX_LIMIT = 40
+        const val MAX_PHRASES = 40
         /** Prefix matches start at this many letters, so one letter does not list half the dictionary. */
         const val MIN_PREFIX = 2
 

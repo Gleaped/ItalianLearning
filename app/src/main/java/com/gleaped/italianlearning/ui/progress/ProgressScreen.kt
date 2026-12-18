@@ -189,7 +189,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    s.skills.forEach { SkillRow(it) }
+                    // Empty rows of dashes say nothing; the line above already explains.
+                    if (s.totalAnswers > 0) s.skills.forEach { SkillRow(it) }
                     Text(
                         "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
                         style = MaterialTheme.typography.bodySmall,

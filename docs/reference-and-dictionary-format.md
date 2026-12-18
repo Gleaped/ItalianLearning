@@ -38,10 +38,12 @@
 - `level` is one of A2, B1, B2, C1.
 - `relatedUnitIds` must be unit ids from `course/course.json`.
 
-## Dictionary: `app/src/main/assets/dictionary/dictionary.db`
+## Dictionary: `app/src/main/assets/dictionary/dictionary.db.gz`
 
 A read-only SQLite database built by `tools/dictionary/build.py` (committed with its inputs or download steps).
-The app copies it from assets on first use (or when `meta.version` changes) and opens it read-only.
+Since version 3 the asset is gzipped (the plain file, about 170 MB, is over GitHub's file limit) and
+`dictionary.version` beside it holds `meta.version` on one line. The app unpacks it on first use (or when
+`meta.version` changes; the version file lets it skip unpacking when it has not) and opens it read-only.
 
 ```sql
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -87,3 +89,27 @@ condizionale passato) with the right auxiliary. Nouns list singular/plural; adje
 
 Lookup: normalise the query the same way as `form_norm`; match `form.form_norm` exactly first, then prefix
 matches on `lemma.lemma`; group results by lemma, ordered by `freq_rank`.
+
+### Version 3 additions
+
+```sql
+-- pos also takes: name (proper noun) | phrase (idiom, set phrase) | proverb | affix | abbr | num
+-- freq_rank is NULL for words a frequency list does not attest: rare, technical, literary and
+-- regional words, idioms, proper nouns. Lemma ids never change between builds (review cards use them).
+-- gloss_en is '' for a word only the Italian Wiktionary describes; gloss_it then holds its meaning.
+CREATE TABLE lemma_detail (
+  lemma_id INTEGER PRIMARY KEY REFERENCES lemma(id),
+  ipa TEXT,            -- "/ˈka.sa/"
+  labels TEXT,         -- register labels every sense carries, comma-separated: "literary, regional"
+  senses_json TEXT,    -- [{"p": pos, "g": gloss, "l": [labels], "ex": [[italian, english?], ...]}, ...]
+  synonyms TEXT,       -- "abitazione|dimora"
+  antonyms TEXT,
+  etymology TEXT,
+  examples_json TEXT   -- [[italian, english], ...] (Tatoeba; Italian-only Wiktionary examples otherwise)
+);
+CREATE TABLE phrase (lemma_id INTEGER NOT NULL, phrase_id INTEGER NOT NULL);  -- word -> idiom containing it
+CREATE INDEX phrase_lemma_idx ON phrase(lemma_id);
+```
+
+`example_it` / `example_en` hold the best example sentence. Variant spellings ("alternative form of") and
+clitic compounds Wiktionary lists ("fargli") are extra `form` rows of their main entry.

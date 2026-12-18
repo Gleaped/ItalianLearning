@@ -356,7 +356,8 @@ def conjugate(inf: str, base: str | None = None, prefix: str = "", isc: bool = F
     if "cimpf" in spec:
         cimpf = wrap(spec["cimpf"])
     else:
-        cimpf = [P + stem + E["cimpf"] + e for e in CIMPF_END]
+        # voi drops one s: parlaste, aveste (not *parlasste)
+        cimpf = [P + stem + (E["cimpf"][:-1] if i == 4 else E["cimpf"]) + e for i, e in enumerate(CIMPF_END)]
     # imperativo
     if "imp" in spec and spec["imp"] is None:
         imp = None

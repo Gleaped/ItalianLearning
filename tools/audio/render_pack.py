@@ -168,6 +168,9 @@ def collect_exercise(e, out: Lines, speaker="a"):
             out.add(ex.get("it"))
     elif t == "reading":
         out.add(e.get("passage"))
+        # "Leggi e ascolta" plays the passage sentence by sentence (ReadAlong.sentences in the app).
+        for s in SENTENCE_END.split((e.get("passage") or "").strip()):
+            out.add(s.strip())
     elif t == "roleplay":
         for turn in e.get("turns", []):
             out.add(turn.get("text"), "b" if turn.get("speaker") != "you" else "a")

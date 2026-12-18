@@ -78,6 +78,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   a distanza), *Leggere e ascoltare* (today's reading and listening picks, Radio), then the Palestra drills: *Orecchio e
   voce* (Orecchio, Numeri al volo, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Parole e
   stile* (Trappole, Dare del Lei, Collocazioni) and *Scrivere ed esame* (Diario, Prove ufficiali).
+- **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
+  first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
+  second try isn't counted as right first time, and the item still comes back soon.
 - **Palestra memory** — Preposizioni, Connettivi, Collocazioni and Dare del Lei remember every answer, like Trappole:
   a missed item comes back the next day, a right one after 1, 3, 7, 21 and 60 days. Rounds take what is due first,
   the hub shows "N to revisit today" on each drill, and today's session picks the drill with the most items due.
@@ -113,6 +116,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **New words marked** — reading passages tint the words you haven't met yet (same rule as the coverage meter: met in
   a lesson, or common enough for your stage), with a count; long-press one to look it up or save it. Switch it off
   with the *Mark new words* chip.
+- **Leggi e ascolta** — a chip on every reading passage: the passage is read aloud one sentence at a time while the
+  sentence being heard is highlighted and the rest waits dimmed. You set the pace (*Avanti*, *Ancora*, *Indietro*,
+  *Lento*); reading while listening links spelling to sound and helps you hear where words begin and end. The voice
+  pack renders each sentence too, so the natural voices read it once the pack is re-rendered.
 - **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
   warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
@@ -130,13 +137,17 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
   one tap to start today's practice or open review. It refreshes when you leave the app and every half hour.
-- **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
-  the lemma, part of speech, meaning and which form matched; open an entry for every gloss, an example, notes
-  and every form as collapsible tables (verbs grouped by mood). Recent lookups, a speaker button and a *Fonti*
-  sheet with the data sources and licences. In lessons and challenges, **long-press any Italian word** for a
-  quick lookup sheet. Data: `assets/dictionary/dictionary.db` (read-only SQLite, copied to no-backup storage on
-  first use and after an update that changes `meta.version`); without it the app works and says the dictionary
-  isn't installed.
+- **Dictionary** — the search icon in the top bar opens an offline Italian–English dictionary of about 133,000
+  headwords: every Italian entry in the English and Italian Wiktionaries, including rare, technical, literary and
+  regional words, idioms and set phrases (*in bocca al lupo*), proverbs, proper nouns and abbreviations. Type any
+  form ("andò", "belle", "carte di credito") and see the lemma, part of speech, meaning and which form matched;
+  open an entry for its pronunciation (IPA), usage labels, every sense with its examples, an Italian definition,
+  example sentences with translations, synonyms and antonyms (tap one to open it), the idioms that contain the word,
+  every form as collapsible tables (verbs grouped by mood) and its etymology. Recent lookups, a speaker button and a
+  *Fonti* sheet with the data sources and licences. In lessons and challenges, **long-press any Italian word** for
+  a quick lookup sheet. Data: `assets/dictionary/dictionary.db.gz` (read-only SQLite, gzipped; unpacked to
+  no-backup storage on first use and after an update that changes `meta.version`, which `dictionary.version`
+  beside it repeats); without it the app works and says the dictionary isn't installed.
   The sheet shows the sentence the word came from, and *Add to my deck with this sentence* keeps that sentence as
   the card's example, so words are reviewed in the context where they were first met.
 - **Evidence-based practice (research review, 2026-12)** — based on a review of recent meta-analyses

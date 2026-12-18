@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -73,6 +74,9 @@ fun PrepositionsScreen(
     var items by remember { mutableStateOf<List<PrepQuestion>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
+    // Prompt first: a wrong typed answer gets a hint and one more go before the answer shows.
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(index) { hint = null }
     var typed by remember { mutableStateOf(listOf("", "")) }
     var marks by remember { mutableStateOf<List<Boolean>?>(null) }
     var missed by remember { mutableStateOf<List<PrepQuestion>>(emptyList()) }
@@ -95,6 +99,7 @@ fun PrepositionsScreen(
     }
 
     fun start() {
+        hint = null
         items = PrepositionDrill.round(gaps, mode, memory = DrillMemory.of(MemoryDrill.PREPOSITIONS, memory.all.value), today = today)
         firstRun = items.size
         index = 0
@@ -167,11 +172,18 @@ fun PrepositionsScreen(
                     val check = {
                         if (marks == null && typed.take(q.blanks.size).all { it.isNotBlank() }) {
                             val m = PrepositionDrill.check(typed, q)
-                            marks = m
-                            if (index < firstRun) {
-                                answered++
-                                if (m.all { it }) right++ else missed = missed + q
-                                q.id?.let { id -> scope.launch { memory.record(MemoryDrill.PREPOSITIONS, id, m.all { it }, today) } }
+                            val ok = m.all { it }
+                            if (!ok && hint == null && index < firstRun) {
+                                val gap = m.indexOfFirst { !it }
+                                hint = (if (q.blanks.size > 1) "Gap ${gap + 1}: " else "") + SecondChance.hint(q.blanks[gap].first())
+                            } else {
+                                val firstTry = hint == null
+                                marks = m
+                                if (index < firstRun) {
+                                    answered++
+                                    if (!ok) missed = missed + q else if (firstTry) right++
+                                    q.id?.let { id -> scope.launch { memory.record(MemoryDrill.PREPOSITIONS, id, ok && firstTry, today) } }
+                                }
                             }
                         }
                     }
@@ -183,6 +195,9 @@ fun PrepositionsScreen(
                             onDone = check,
                             label = if (q.blanks.size == 1) "The missing word" else "Gap ${i + 1}",
                         )
+                    }
+                    hint?.takeIf { marks == null }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary)
                     }
                     // A single gap can be answered aloud; the recogniser's sentence is searched for the word.
                     if (q.blanks.size == 1) {

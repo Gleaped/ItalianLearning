@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,6 +76,9 @@ fun FormalScreen(
     var items by remember { mutableStateOf<List<FormalQuestion>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
+    // Prompt first: a wrong typed answer gets a hint and one more go before the answer shows.
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(index) { hint = null }
     var typed by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Boolean?>(null) }
     var missed by remember { mutableStateOf<List<FormalQuestion>>(emptyList()) }
@@ -94,6 +98,7 @@ fun FormalScreen(
     }
 
     fun start() {
+        hint = null
         items = FormalDrill.round(pairs, mode, memory = DrillMemory.of(MemoryDrill.FORMAL, memory.all.value), today = today)
         note = null
         firstRun = items.size
@@ -173,16 +178,25 @@ fun FormalScreen(
                         if (result == null && typed.isNotBlank()) {
                             val (v, n) = FormalDrill.check(typed, item)
                             val ok = v != Verdict.WRONG
-                            note = n
-                            result = ok
-                            if (index < firstRun) {
-                                answered++
-                                if (ok) right++ else missed = missed + item
-                                if (item.id.isNotEmpty()) scope.launch { memory.record(MemoryDrill.FORMAL, item.id, ok, today) }
+                            if (!ok && hint == null && index < firstRun) {
+                                hint = SecondChance.hint(item.model)
+                            } else {
+                                val firstTry = hint == null
+                                note = n
+                                result = ok
+                                if (index < firstRun) {
+                                    answered++
+                                    if (!ok) missed = missed + item else if (firstTry) right++
+                                    // Right only on the second try still comes back soon.
+                                    if (item.id.isNotEmpty()) scope.launch { memory.record(MemoryDrill.FORMAL, item.id, ok && firstTry, today) }
+                                }
                             }
                         }
                     }
                     AnswerField(value = typed, onValueChange = { typed = it }, enabled = result == null, onDone = check, label = if (item.toLei) "Con il Lei…" else "Con il tu…")
+                    hint?.takeIf { result == null }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary)
+                    }
                     SayInstead(answered = result != null, accepted = item.accepted, allowSlip = true) { heard ->
                         typed = heard
                         check()

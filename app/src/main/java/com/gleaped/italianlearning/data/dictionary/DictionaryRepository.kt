@@ -6,12 +6,14 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.util.Log
 import androidx.core.content.pm.PackageInfoCompat
+import com.gleaped.italianlearning.domain.dictionary.DetailParser
 import com.gleaped.italianlearning.domain.dictionary.DictionaryInstallPlan
 import com.gleaped.italianlearning.domain.dictionary.DictionaryLookup
 import com.gleaped.italianlearning.domain.dictionary.DictionarySql
 import com.gleaped.italianlearning.domain.dictionary.DictionaryStore
 import com.gleaped.italianlearning.domain.dictionary.FormMatch
 import com.gleaped.italianlearning.domain.dictionary.InstallAction
+import com.gleaped.italianlearning.domain.dictionary.LemmaDetail
 import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.dictionary.LookupGroup
 import com.gleaped.italianlearning.domain.writing.WritingChecker
@@ -22,6 +24,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.util.zip.GZIPInputStream
 
 sealed interface DictionaryAvailability {
     data class Ready(val lookup: DictionaryLookup, val meta: Map<String, String>) : DictionaryAvailability {
@@ -127,6 +130,34 @@ class DictionaryRepository(context: Context) {
         }
     }
 
+    /** Pronunciation, every sense, synonyms, etymology and examples of [id]; null when unavailable. */
+    suspend fun detail(id: Long): LemmaDetail? {
+        val ready = availability() as? DictionaryAvailability.Ready ?: return null
+        return withContext(Dispatchers.IO) {
+            try {
+                ready.lookup.detail(id)
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "detail $id failed", e)
+                null
+            }
+        }
+    }
+
+    suspend fun phrasesWith(id: Long): List<LemmaRow> = withStore { it.phrasesWith(id) }
+
+    /** The entry a word names (a synonym, a base verb); null when the dictionary does not have it. */
+    suspend fun entryFor(word: String): LemmaRow? {
+        val ready = availability() as? DictionaryAvailability.Ready ?: return null
+        return withContext(Dispatchers.IO) {
+            try {
+                ready.lookup.entryFor(word)
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "entryFor failed", e)
+                null
+            }
+        }
+    }
+
     // ------------------------------------------------------------ install
 
     private fun openOrInstall(): DictionaryAvailability {
@@ -150,6 +181,11 @@ class DictionaryRepository(context: Context) {
                     stampFile.writeText(stamp)
                 }
                 InstallAction.COPY_AND_COMPARE -> {
+                    // The version file beside the asset spares unpacking ~170 MB on every app update.
+                    if (assetVersionFile() == installedVersion && installedVersion != null) {
+                        stampFile.writeText(stamp)
+                        return openReady(target)
+                    }
                     val tmp = copyAsset(dir)
                     val assetVersion = readVersion(tmp)
                     if (DictionaryInstallPlan.shouldReplace(installedVersion, assetVersion)) {
@@ -160,13 +196,7 @@ class DictionaryRepository(context: Context) {
                     stampFile.writeText(stamp)
                 }
             }
-            val db = SQLiteDatabase.openDatabase(
-                target.path,
-                null,
-                SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
-            )
-            val store = SqliteDictionaryStore(db)
-            DictionaryAvailability.Ready(DictionaryLookup(store), store.meta())
+            openReady(target)
         } catch (e: IOException) {
             Log.w(TAG, "dictionary copy failed", e)
             DictionaryAvailability.Broken
@@ -176,10 +206,35 @@ class DictionaryRepository(context: Context) {
         }
     }
 
-    private fun assetExists(): Boolean = try {
-        appContext.assets.list(ASSET_DIR)?.contains(DB_NAME) == true
+    private fun openReady(target: File): DictionaryAvailability {
+        val db = SQLiteDatabase.openDatabase(
+            target.path,
+            null,
+            SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
+        )
+        val store = SqliteDictionaryStore(db)
+        return DictionaryAvailability.Ready(DictionaryLookup(store), store.meta())
+    }
+
+    /** The shipped database: gzipped since version 3 (the plain file is too large for the repository). */
+    private fun assetName(): String? = try {
+        val names = appContext.assets.list(ASSET_DIR).orEmpty()
+        when {
+            DB_GZ_NAME in names -> DB_GZ_NAME
+            DB_NAME in names -> DB_NAME
+            else -> null
+        }
     } catch (_: IOException) {
-        false
+        null
+    }
+
+    private fun assetExists(): Boolean = assetName() != null
+
+    /** meta.version of the shipped database, from the one-line file beside it; null when absent. */
+    private fun assetVersionFile(): String? = try {
+        appContext.assets.open("$ASSET_DIR/$VERSION_NAME").bufferedReader().use { it.readLine()?.trim() }
+    } catch (_: IOException) {
+        null
     }
 
     /** Changes with every install or update of the APK. */
@@ -190,8 +245,11 @@ class DictionaryRepository(context: Context) {
 
     private fun copyAsset(dir: File): File {
         val tmp = File(dir, "$DB_NAME.tmp")
-        appContext.assets.open("$ASSET_DIR/$DB_NAME").use { input ->
-            tmp.outputStream().use { output -> input.copyTo(output, 64 * 1024) }
+        val name = assetName() ?: throw IOException("no dictionary asset")
+        val raw = appContext.assets.open("$ASSET_DIR/$name")
+        val input = if (name.endsWith(".gz")) GZIPInputStream(raw, 64 * 1024) else raw
+        input.use { stream ->
+            tmp.outputStream().use { output -> stream.copyTo(output, 64 * 1024) }
         }
         return tmp
     }
@@ -218,6 +276,8 @@ class DictionaryRepository(context: Context) {
         const val TAG = "DictionaryRepository"
         const val ASSET_DIR = "dictionary"
         const val DB_NAME = "dictionary.db"
+        const val DB_GZ_NAME = "dictionary.db.gz"
+        const val VERSION_NAME = "dictionary.version"
         const val STAMP_NAME = "installed.stamp"
     }
 }
@@ -253,6 +313,20 @@ private class SqliteDictionaryStore(private val db: SQLiteDatabase) : Dictionary
     override fun lemma(id: Long): LemmaRow? =
         db.rawQuery(DictionarySql.LEMMA_BY_ID, arrayOf(id.toString())).use { c ->
             if (c.moveToFirst()) c.lemmaAt(0) else null
+        }
+
+    override fun detail(id: Long): LemmaDetail? =
+        db.rawQuery(DictionarySql.DETAIL, arrayOf(id.toString())).use { c ->
+            if (!c.moveToFirst()) {
+                null
+            } else {
+                DetailParser.parse(c.str(0), c.str(1), c.str(2), c.str(3), c.str(4), c.str(5), c.str(6))
+            }
+        }
+
+    override fun phrasesWith(id: Long, limit: Int): List<LemmaRow> =
+        db.rawQuery(DictionarySql.PHRASES_WITH, arrayOf(id.toString(), limit.toString())).use { c ->
+            buildList { while (c.moveToNext()) add(c.lemmaAt(0)) }
         }
 
     override fun meta(): Map<String, String> =

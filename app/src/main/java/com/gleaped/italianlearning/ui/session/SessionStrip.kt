@@ -1,6 +1,5 @@
 package com.gleaped.italianlearning.ui.session
 
-import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,7 +16,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.practice.ActiveSession
 
-/** A slim bar above a session step: where you are in the session, with a way to move on or stop. */
+/**
+ * A slim bar above a session step: where you are in the session, with a way to move on or stop.
+ * No progress bar of its own: "2 of 4" says it, and the step below usually has its own bar.
+ */
 @Composable
 fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
@@ -33,10 +35,6 @@ fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit) 
                 TextButton(onClick = onSkip) { Text("Skip") }
                 TextButton(onClick = onEnd) { Text("End") }
             }
-            ProgressBar(
-                progress = { session.index.toFloat() / session.steps.size.coerceAtLeast(1) },
-                modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
-            )
         }
     }
 }

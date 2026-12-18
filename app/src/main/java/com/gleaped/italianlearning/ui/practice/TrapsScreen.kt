@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -80,6 +81,9 @@ fun TrapsScreen(
     var kind by remember { mutableStateOf<TrapKind?>(null) }
     var questions by remember { mutableStateOf<List<TrapQuestion>>(emptyList()) }
     var index by remember { mutableIntStateOf(0) }
+    // Prompt first: a wrong typed answer gets a hint and one more go before the answer shows.
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(index) { hint = null }
     var picked by remember { mutableStateOf<String?>(null) }
     var typed by remember { mutableStateOf("") }
     var verdict by remember { mutableStateOf<Verdict?>(null) }
@@ -99,6 +103,7 @@ fun TrapsScreen(
     }
 
     fun start() {
+        hint = null
         questions = Traps.round(bank, states, today, kind)
         firstRun = questions.size
         index = 0
@@ -112,15 +117,16 @@ fun TrapsScreen(
         phase = if (questions.isEmpty()) TrapPhase.SETUP else TrapPhase.ASKING
     }
 
-    fun settle(q: TrapQuestion, ok: Boolean) {
+    fun settle(q: TrapQuestion, ok: Boolean, firstTry: Boolean = true) {
         verdict = if (ok) Verdict.CORRECT else Verdict.WRONG
         judging = false
         val retry = index >= firstRun
         if (!retry) {
             answered++
-            if (ok) avoided++ else missed = missed + q
+            if (!ok) missed = missed + q else if (firstTry) avoided++
             scope.launch {
-                repo.record(q.trap.id, ok, today)
+                // Right only on the second try still comes back soon.
+                repo.record(q.trap.id, ok && firstTry, today)
                 states = repo.states()
             }
         }
@@ -232,7 +238,8 @@ fun TrapsScreen(
                                 if (verdict == null && !judging && typed.isNotBlank()) {
                                     when (val v = Traps.gradeWritten(typed, q.trap)) {
                                         null -> judging = true
-                                        else -> settle(q, v != Verdict.WRONG)
+                                        Verdict.WRONG -> if (hint == null && index < firstRun) hint = SecondChance.hint(q.trap.right) else settle(q, false)
+                                        else -> settle(q, true, firstTry = hint == null)
                                     }
                                 }
                             }
@@ -243,6 +250,9 @@ fun TrapsScreen(
                                 onDone = check,
                                 label = "In italiano…",
                             )
+                            hint?.takeIf { verdict == null && !judging }?.let {
+                                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary)
+                            }
                             SayInstead(answered = verdict != null || judging, accepted = listOf(q.trap.right), allowSlip = true) { heard ->
                                 typed = heard
                                 check()

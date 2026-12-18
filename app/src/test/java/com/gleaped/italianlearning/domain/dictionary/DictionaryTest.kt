@@ -223,3 +223,81 @@ class FormsParserTest {
         assertEquals("Congiuntivo", FormsParser.moodOf("congiuntivo trapassato"))
     }
 }
+
+class LemmaDetailTest {
+    @Test
+    fun parsesEveryColumn() {
+        val d = DetailParser.parse(
+            ipa = "/ˈka.za/",
+            labels = "literary, regional",
+            sensesJson = """[{"p":"noun","g":"house","l":["countable"],"ex":[["casa mia","my house"]]},""" +
+                """{"p":"intj","g":"home!"},{"g":""}]""",
+            synonyms = "abitazione|dimora||abitazione",
+            antonyms = null,
+            etymology = " From Latin casa. ",
+            examplesJson = """[["Sono a casa.","I'm at home."],["Vado a casa"]]""",
+        )
+        assertEquals("/ˈka.za/", d.ipa)
+        assertEquals(listOf("literary", "regional"), d.labels)
+        assertEquals(2, d.senses.size)
+        assertEquals(Example("casa mia", "my house"), d.senses[0].examples.single())
+        assertEquals("intj", d.senses[1].pos)
+        assertEquals(listOf("abitazione", "dimora"), d.synonyms)
+        assertTrue(d.antonyms.isEmpty())
+        assertEquals("From Latin casa.", d.etymology)
+        assertEquals(listOf(Example("Sono a casa.", "I'm at home."), Example("Vado a casa", null)), d.examples)
+        assertFalse(d.isEmpty)
+    }
+
+    @Test
+    fun brokenJsonGivesEmptyParts() {
+        val d = DetailParser.parse(null, null, "{not json", null, null, "", "[[")
+        assertTrue(d.senses.isEmpty())
+        assertTrue(d.examples.isEmpty())
+        assertTrue(d.isEmpty)
+    }
+
+    @Test
+    fun posTagOnlyWhenItDiffers() {
+        assertNull(DetailParser.posTag("noun", "noun"))
+        assertNull(DetailParser.posTag(null, "noun"))
+        assertEquals("aggettivo", DetailParser.posTag("adj", "noun"))
+        assertEquals("locuzione", DetailParser.posTag("phrase", "noun"))
+    }
+
+    @Test
+    fun italianDefinitionStandsInForMissingEnglish() {
+        val row = LemmaRow(9, "diegetico", "adj", null, "", "che è insito nell'ambito narrativo", null, null, null, null, "{}")
+        assertEquals(listOf("che è insito nell'ambito narrativo"), row.glosses)
+        assertTrue(row.glossesAreItalian)
+        assertTrue(row.isRare)
+        val both = row.copy(glossEn = "diegetic", freqRank = 40000)
+        assertEquals(listOf("diegetic"), both.glosses)
+        assertFalse(both.glossesAreItalian)
+        assertFalse(both.isRare)
+        assertEquals("nome proprio f.", row.copy(pos = "name", gender = "f").posLabel)
+    }
+
+    @Test
+    fun entryForPrefersTheLemmaSpelledLikeTheWord() {
+        val parlare = LemmaRow(1, "parlare", "verb", null, "speak", null, null, null, 100, null, "{}")
+        val parlato = LemmaRow(2, "parlato", "noun", "m", "speech", null, null, null, 9000, null, "{}")
+        val store = object : DictionaryStore {
+            override fun formsByNorm(norm: String, limit: Int) = when (norm) {
+                "parlato" -> listOf(FormMatch("parlato", "participio passato", 1) to parlare, FormMatch("parlato", "singolare", 2) to parlato)
+                "parlo" -> listOf(FormMatch("parlo", "indicativo presente, io", 1) to parlare)
+                else -> emptyList()
+            }
+            override fun lemmasInRange(lower: String, upper: String, limit: Int) = emptyList<LemmaRow>()
+            override fun lemma(id: Long) = null
+            override fun meta() = emptyMap<String, String>()
+        }
+        val lookup = DictionaryLookup(store)
+        assertEquals("parlato", lookup.entryFor("parlato")?.lemma)
+        assertEquals("parlare", lookup.entryFor("parlo")?.lemma)
+        assertNull(lookup.entryFor("xyz"))
+        assertNull(lookup.entryFor(" "))
+        assertNull(lookup.detail(1))
+        assertTrue(lookup.phrasesWith(1).isEmpty())
+    }
+}
