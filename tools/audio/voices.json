@@ -59,7 +59,8 @@
     },
     "g": {
       "name": "Velluto (lei)",
-      "reference": "refs/g.wav"
+      "seed": 51,
+      "describe": "A native Italian woman in her late thirties with a low, smooth, velvety contralto. Soft, slightly breathy and intimate, speaking close to the microphone as if to one person she adores. Warm, slow and unhurried, with long relaxed vowels, gentle pauses and a hint of a smile. Captivating, alluring and tender, like a late-night radio host. Clean close-microphone studio recording, no reverb."
     },
     "h": {
       "name": "Velluto (lui)",
