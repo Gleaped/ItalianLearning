@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
@@ -218,6 +219,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         style = MaterialTheme.typography.bodyMedium,
                     )
 
+                    CTestSection(onTake = { onOpenUnit(com.gleaped.italianlearning.domain.progress.CTestHistory.UNIT_ID) })
+
                 }
                 1 -> {
                     ErrorProfileSection(onDrill = onDrillErrors)
@@ -392,5 +395,46 @@ private fun OralSummary() {
         OralCriterion.entries.forEach { c ->
             averages[c]?.let { Text("${c.italian}: ${"%.1f".format(it)} of ${OralCriterion.MAX_SCORE}", style = MaterialTheme.typography.bodyLarge) }
         }
+    }
+}
+
+/**
+ * C-test scores over time: a quick gauge of general level, taken every four weeks, that shows
+ * growth between mock papers.
+ */
+@Composable
+private fun CTestSection(onTake: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val repo = remember { com.gleaped.italianlearning.data.progress.CTestRepository.get(context) }
+    LaunchedEffect(repo) { repo.load() }
+    val scores by repo.scores.collectAsStateWithLifecycle()
+    val all = scores ?: return
+    val today = java.time.LocalDate.now().toEpochDay()
+    val levels = com.gleaped.italianlearning.domain.progress.CTestHistory.levels(all)
+    val wait = com.gleaped.italianlearning.domain.progress.CTestHistory.daysUntilRetake(all, today)
+    Text("C-test", style = MaterialTheme.typography.titleLarge)
+    Text(
+        "Three short texts with half of every other word missing. Taken every four weeks, the score tracks your general level between mock papers.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    if (levels.isEmpty()) {
+        Text("Not taken yet. It takes about ten minutes.", style = MaterialTheme.typography.bodyMedium)
+    }
+    levels.forEach { l ->
+        val change = l.change?.let { c -> if (c > 0) ", up $c points" else if (c < 0) ", down ${-c} points" else ", same as last time" }.orEmpty()
+        val date = java.time.LocalDate.ofEpochDay(l.latest.epochDay)
+            .format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.ITALIAN))
+        Text("${l.level}: ${l.latest.percent}% ($date$change)", style = MaterialTheme.typography.bodyLarge)
+    }
+    when {
+        wait == null || wait == 0L -> androidx.compose.material3.OutlinedButton(onClick = onTake) {
+            Text(if (wait == null) "Take the C-test" else "Take it again")
+        }
+        else -> Text(
+            if (wait == 1L) "Next take in 1 day." else "Next take in $wait days.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
