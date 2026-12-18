@@ -45,4 +45,10 @@ object SpokenWords {
         alternatives.maxByOrNull { alt -> mark(alt, target).count { it.heard } }.orEmpty()
 
     fun allHeard(words: List<SpokenWord>): Boolean = words.all { it.heard }
+
+    /** Whether [heard] already holds every word of [target], so listening can stop. */
+    fun coversAll(heard: String, target: String): Boolean {
+        val marked = mark(heard, target)
+        return marked.isNotEmpty() && allHeard(marked)
+    }
 }

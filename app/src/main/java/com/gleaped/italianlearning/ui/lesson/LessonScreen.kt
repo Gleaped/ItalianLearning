@@ -398,6 +398,7 @@ private fun SayIt(text: String) {
     SpeechCapture(
         enabled = true,
         onResult = { alternatives -> words = SpokenWords.mark(SpokenWords.best(alternatives, text), text) },
+        expected = text,
         onUnavailable = { unavailable = true },
     )
 }

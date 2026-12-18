@@ -197,9 +197,14 @@ class LiveAudio {
     @Volatile var heardSpeech: Boolean = false
         private set
 
-    fun publish(count: Int, speech: Boolean) {
+    /** How long it has been quiet since the last speech. */
+    @Volatile var quietMillis: Int = 0
+        private set
+
+    fun publish(count: Int, speech: Boolean, quietMs: Int) {
         ready = count
         heardSpeech = speech
+        quietMillis = quietMs
     }
 
     fun snapshot(): FloatArray = buffer.copyOf(ready)
@@ -256,7 +261,7 @@ object WhisperRecorder {
                 val rms = sqrt(sum / FRAME)
                 onLevel(min(1f, (rms * 12).toFloat()))
                 val decision = endpointer.onFrame(rms)
-                live?.publish(count, endpointer.heardSpeech)
+                live?.publish(count, endpointer.heardSpeech, endpointer.trailingQuietFrames * 100)
                 if (stopRequested() || decision != Endpointer.Decision.CONTINUE) break
             }
             finish(all, count, endpointer)
