@@ -21,7 +21,7 @@ concurrency:
 jobs:
   tour:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -33,12 +33,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Screen tour
+        timeout-minutes: 12
         run: ./gradlew --stacktrace testDebugUnitTest -Pscreenshots="$RUNNER_TEMP/shots" -i | grep --line-buffered -E "Screen tour|FAILED|Exception|tests completed" || true
 
       - name: Screen tour, dark theme
+        if: always()
+        timeout-minutes: 12
         run: ./gradlew --stacktrace testDebugUnitTest -Pscreenshots="$RUNNER_TEMP/shots/dark" -PscreenshotsTheme=dark -i | grep --line-buffered -E "Screen tour|FAILED|Exception|tests completed" || true
 
       - name: Publish to screenshots branch
+        if: always()
         env:
           SRC_BRANCH: ${{ github.ref_name }}
           SRC_SHA: ${{ github.sha }}

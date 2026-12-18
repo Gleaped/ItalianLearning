@@ -102,9 +102,10 @@ class ScreenTourTest {
         }
         tab("Corso", "Course")
         open("Grammatica")
-        open("Presente")
+        open("Presente", scroll = false)
         scrollShot("grammar-topic-end")
-        open("Mettiti alla prova")
+        repeat(3) { runCatching { rule.onRoot().performTouchInputSwipeUp(); settle() } }
+        open("Mettiti alla prova", scroll = false)
         shot("rule-check")
         back()
         toTopLevel()
