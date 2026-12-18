@@ -1,7 +1,32 @@
 # Offline Italian→English dictionary
 
-`build.py` produces `app/src/main/assets/dictionary/dictionary.db`, the read-only SQLite database
-described in `docs/reference-and-dictionary-format.md` (Dictionary section). `verify.py` spot-checks it.
+`build.py` produces `app/src/main/assets/dictionary/dictionary.db.gz` (and `dictionary.version`), the gzipped
+read-only SQLite database described in `docs/reference-and-dictionary-format.md` (Dictionary section).
+`verify.py` spot-checks it.
+
+## Version 3: the whole language
+
+With `--kaikki`, `--itwiki` and `--tatoeba`, `expand.py` adds everything else the English and Italian
+Wiktionaries know about Italian to the ~43,000 ranked headwords below: about 133,000 headwords in all, among
+them rare, technical, literary, regional and archaic words, ~4,000 idioms and set phrases, proverbs, ~17,000
+proper nouns, abbreviations and affixes. They have no `freq_rank`, so they sort after ranked words everywhere.
+Every entry gets a `lemma_detail` row (IPA, usage labels, every sense with labels and examples, synonyms,
+antonyms, etymology), `gloss_it` from the Italian Wiktionary, up to three Tatoeba example sentences with their
+translations, and `phrase` rows linking each word to the idioms that contain it. Variant spellings and the clitic
+compounds Wiktionary lists become lookup forms of their main entry.
+
+Lemma ids are read from the previous database (`--previous`, default: the committed asset) and kept, so review
+cards saved from the dictionary keep pointing at the right word; new entries are numbered after the highest id.
+
+Extra sources (also in `meta.sources`):
+
+| Source | Used for | Licence |
+|---|---|---|
+| English Wiktionary, Italian section, as the wiktextract JSONL at kaikki.org (`kaikki.org-dictionary-Italian.jsonl.gz`) | headwords, senses, labels, examples, IPA, synonyms, etymology | CC BY-SA 4.0 / GFDL |
+| Italian Wiktionary wiktextract JSONL at kaikki.org (`downloads/it/it-extract.jsonl.gz`) | Italian definitions, synonyms, Italian-only headwords | CC BY-SA 4.0 / GFDL |
+| Tatoeba per-language exports (`ita_sentences`, `ita-eng_links`, `eng_sentences`) | example sentences | CC BY 2.0 FR |
+
+Because of the Wiktionary text, the database is shared under **CC BY-SA 4.0**.
 
 ## What is in it
 
@@ -51,8 +76,18 @@ sha256sum $D/raw/it-en-wiktionary.tsv
 # 2. pinned dependencies
 python3 -m venv $D/venv && $D/venv/bin/pip install -r tools/dictionary/requirements.txt
 
-# 3. build (about 30 s) and verify
-$D/venv/bin/python -I tools/dictionary/build.py --wiktionary $D/raw/it-en-wiktionary.tsv
+# 3. version 3 sources (snapshots used for version 3: kaikki files of 2026-10-30, Tatoeba of 2026-12-17)
+curl -sSfo $D/raw/kaikki.org-dictionary-Italian.jsonl.gz https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl.gz
+curl -sSfo $D/raw/it-extract.jsonl.gz https://kaikki.org/dictionary/downloads/it/it-extract.jsonl.gz
+for f in ita/ita_sentences ita/ita-eng_links eng/eng_sentences; do
+  curl -sSfo $D/raw/$(basename $f).tsv.bz2 https://downloads.tatoeba.org/exports/per_language/$f.tsv.bz2; done
+sha256sum $D/raw/*.gz $D/raw/*.bz2
+# edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63  kaikki.org-dictionary-Italian.jsonl.gz
+# 9f35d5ac30f2fbab4774eb3e81ec6394806bd2723f802b405e7e9901185d5229  it-extract.jsonl.gz
+
+# 4. build (about 4 minutes; 30 s without the version 3 sources) and verify
+$D/venv/bin/python -I tools/dictionary/build.py --wiktionary $D/raw/it-en-wiktionary.tsv \
+  --kaikki $D/raw/kaikki.org-dictionary-Italian.jsonl.gz --itwiki $D/raw/it-extract.jsonl.gz --tatoeba $D/raw
 python3 tools/dictionary/verify.py
 ```
 
@@ -92,11 +127,12 @@ Raise `DB_VERSION` in `build.py` whenever the contents change, so the app re-cop
 
 ## Known gaps
 
-- No proper nouns (place names, people). Foreign words appear only when Wiktionary has an Italian
-  entry for them (`film`, `computer`).
+- Foreign words and proper nouns appear only when Wiktionary has an Italian entry for them.
+- Rare pronominal verbs (`abbacinarsi`) have no chart of their own: their notes point at the base verb.
+- Tatoeba examples cover about 17,000 entries; a word whose forms are ambiguous with a more frequent
+  word gets none rather than a wrong one. Rare words have Wiktionary examples where it gives any.
 - Glosses are Wiktionary's English senses, cleaned automatically. A few top words have hand-written
   glosses (`GLOSS_OVERRIDE`). Some long senses are cut with "…", and some rare first senses remain.
-  `gloss_it` and the example fields are empty.
 - Verbs that take either auxiliary get one extra passato prossimo table with the other auxiliary; the
   other compound tenses show only the main one. Impersonal and weather verbs are conjugated for every
   person.

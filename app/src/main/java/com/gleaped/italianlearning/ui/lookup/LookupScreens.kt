@@ -48,6 +48,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -74,6 +75,7 @@ import com.gleaped.italianlearning.AppContainer
 import com.gleaped.italianlearning.content.reference.ChartTable
 import com.gleaped.italianlearning.data.dictionary.DictionaryAvailability
 import com.gleaped.italianlearning.domain.dictionary.FormsParser
+import com.gleaped.italianlearning.domain.dictionary.LemmaDetail
 import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.dictionary.LookupGroup
 import com.gleaped.italianlearning.ui.components.ChartTableView
@@ -356,17 +358,36 @@ private fun SourcesSheet(sources: String?, onDismiss: () -> Unit) {
 private sealed interface EntryLoad {
     data object Loading : EntryLoad
     data object Missing : EntryLoad
-    data class Ready(val lemma: LemmaRow, val sources: String?) : EntryLoad
+    data class Ready(
+        val lemma: LemmaRow,
+        val sources: String?,
+        val detail: LemmaDetail? = null,
+        val phrases: List<LemmaRow> = emptyList(),
+    ) : EntryLoad
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit) {
+fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Unit = {}) {
     val container = LocalAppContainer.current
     val load by produceState<EntryLoad>(EntryLoad.Loading, lemmaId) {
         val availability = container.dictionary.availability()
         val lemma = container.dictionary.entry(lemmaId)
-        value = if (lemma == null) EntryLoad.Missing else EntryLoad.Ready(lemma, (availability as? DictionaryAvailability.Ready)?.sources)
+        value = if (lemma == null) {
+            EntryLoad.Missing
+        } else {
+            EntryLoad.Ready(
+                lemma,
+                (availability as? DictionaryAvailability.Ready)?.sources,
+                container.dictionary.detail(lemmaId),
+                container.dictionary.phrasesWith(lemmaId),
+            )
+        }
+    }
+    val scope = rememberCoroutineScope()
+    // A synonym or antonym is a word, not an id: find its entry, then open it.
+    val openWord: (String) -> Unit = { word ->
+        scope.launch { container.dictionary.entryFor(word)?.let { onOpenEntry(it.id) } }
     }
     var showSources by remember { mutableStateOf(false) }
     Scaffold(
@@ -394,9 +415,18 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit) {
                         .padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    EntryBody(l.lemma, allGlosses = true)
+                    val detail = l.detail?.takeUnless { it.isEmpty }
+                    EntryBody(l.lemma, allGlosses = true, detail = detail)
                     DeckButton(l.lemma)
+                    if (detail != null) {
+                        SensesSection(l.lemma, detail)
+                        ExamplesSection(l.lemma, detail)
+                        RelatedWordsSection("Sinonimi", detail.synonyms, openWord)
+                        RelatedWordsSection("Contrari", detail.antonyms, openWord)
+                    }
+                    PhrasesSection(l.phrases, onOpenEntry)
                     FormsSection(l.lemma)
+                    EtymologySection(detail?.etymology)
                     SourcesLine(l.sources) { showSources = true }
                 }
             }
@@ -437,13 +467,13 @@ private fun DeckButton(lemma: LemmaRow, sentence: String? = null) {
 
 /** Headword, glosses, Italian definition, example and notes. */
 @Composable
-private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean) {
+private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(lemma.lemma, style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    lemma.posLabel,
+                    listOfNotNull(lemma.posLabel, detail?.ipa).joinToString("  ·  "),
                     style = MaterialTheme.typography.labelLarge,
                     fontStyle = FontStyle.Italic,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -451,8 +481,17 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean) {
             }
             SpeakerButton(lemma.lemma)
         }
-        val glosses = if (allGlosses) lemma.glosses else lemma.glosses.take(3)
-        if (glosses.size == 1) {
+        LabelChips(detail?.labels.orEmpty())
+        // On the full entry the numbered "Significati" list replaces the short summary.
+        val fullSenses = allGlosses && detail != null && detail.senses.isNotEmpty()
+        val glosses = when {
+            fullSenses -> emptyList()
+            allGlosses -> lemma.glosses
+            else -> lemma.glosses.take(3)
+        }
+        if (glosses.isEmpty()) {
+            // nothing: the senses follow below
+        } else if (glosses.size == 1) {
             Text(glosses.single(), style = MaterialTheme.typography.bodyLarge)
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -464,7 +503,7 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean) {
                 }
             }
         }
-        lemma.glossIt?.takeIf { it.isNotBlank() }?.let {
+        lemma.glossIt?.takeIf { it.isNotBlank() && !lemma.glossesAreItalian }?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         lemma.exampleIt?.takeIf { it.isNotBlank() }?.let { ex ->
