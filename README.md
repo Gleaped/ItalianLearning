@@ -80,6 +80,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   a distanza), *Leggere e ascoltare* (today's reading and listening picks, Radio), then the Palestra drills: *Orecchio e
   voce* (Orecchio, Numeri al volo, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Parole e
   stile* (Trappole, Dare del Lei, Collocazioni) and *Scrivere ed esame* (Diario, Prove ufficiali).
+- **Scioltezza** — in Pratica → Parlare: tell the same story (a Diario question at your level) three times, in 2:00,
+  1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
+  of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within
+  minutes. Only the numbers are kept (`fluency.txt`, in backups); you can listen to your last round before leaving.
 - **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
   first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
   second try isn't counted as right first time, and the item still comes back soon.
