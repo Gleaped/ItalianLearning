@@ -5,6 +5,7 @@
  "setting": "You phone a small hotel to book a room.",
  "goal": "Book a room for the nights you want, ask about breakfast and give your name.",
  "partner": "la receptionist",
+ "partnerVoice": "woman",
  "minutes": 7,
  "slots": {
   "room": [

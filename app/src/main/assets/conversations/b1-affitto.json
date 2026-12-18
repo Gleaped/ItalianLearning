@@ -5,6 +5,7 @@
   "setting": "You phone the owner of a flat you saw advertised online.",
   "goal": "Ask about the rent and the rooms, and book a viewing.",
   "partner": "la signora Bianchi",
+  "partnerVoice": "woman",
   "minutes": 6,
   "start": "greet",
   "states": [

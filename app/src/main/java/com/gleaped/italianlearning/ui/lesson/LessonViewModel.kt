@@ -52,6 +52,8 @@ import kotlinx.coroutines.launch
 data class Feedback(
     val verdict: Verdict,
     val expected: String? = null,
+    /** [expected] is read in the man's voice: the item was spoken by him (speaking items alternate voices). */
+    val secondVoice: Boolean = false,
     val note: String? = null,
     val explanation: String? = null,
     /** Label for [expected]: "Answer", "Model answer"… */

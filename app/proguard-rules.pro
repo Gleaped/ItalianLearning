@@ -28,3 +28,14 @@
 
 # ---- Whisper JNI bridge: the native side looks these methods up by name ----
 -keep class com.gleaped.italianlearning.speech.WhisperNative { *; }
+
+# ---- sherpa-onnx (Parakeet): the JNI library reads these classes' fields and methods by name ----
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+
+# ---- commons-compress: only the bzip2 and tar readers are used; its optional codecs are absent ----
+-dontwarn org.tukaani.xz.**
+-dontwarn com.github.luben.zstd.**
+-dontwarn org.brotli.dec.**
+-dontwarn org.objectweb.asm.**
+-dontwarn org.osgi.**
+-dontwarn io.airlift.compress.**

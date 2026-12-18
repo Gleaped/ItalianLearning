@@ -67,10 +67,12 @@ fun ItalianText(
     style: TextStyle = MaterialTheme.typography.bodyLarge,
     /** What the speaker button reads, when it differs from what is shown. */
     speak: String = text,
+    /** Read in the man's (second speaker's) voice. */
+    second: Boolean = false,
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         LookupText(text = text, style = style, modifier = Modifier.weight(1f))
-        SpeakerButton(speak)
+        SpeakerButton(speak, second = second)
     }
 }
 

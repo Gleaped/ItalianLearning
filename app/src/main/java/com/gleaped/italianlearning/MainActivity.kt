@@ -87,7 +87,10 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         // The Whisper model takes memory about the size of its file; it is reloaded in a moment when next used.
         val container = (application as ItalianoApp).container
-        container.appScope.launch { runCatching { container.whisper.release() } }
+        container.appScope.launch {
+            runCatching { container.whisper.release() }
+            runCatching { container.parakeet.release() }
+        }
         // Keep the home-screen widget in step with what was just practised.
         TodayWidget.refresh(this)
     }

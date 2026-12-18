@@ -207,6 +207,8 @@ data class SpeakRepeat(
     override val stage: String? = null,
     val text: String,
     val translation: String? = null,
+    /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
+    val manVoice: Boolean = false,
 ) : Exercise
 
 @Serializable
@@ -219,6 +221,8 @@ data class SpeakRespond(
     val prompt: String,
     val keywords: List<String> = emptyList(),
     val modelAnswer: String = "",
+    /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
+    val manVoice: Boolean = false,
 ) : Exercise
 
 @Serializable
@@ -347,6 +351,8 @@ data class Shadow(
     /** The sentence to hear and then say along with the voice. */
     val text: String,
     val translation: String? = null,
+    /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
+    val manVoice: Boolean = false,
 ) : Exercise
 
 @Serializable
@@ -361,6 +367,8 @@ data class MinimalPairSay(
     /** Index into [words] of the one to say. */
     val target: Int,
     val translations: List<String> = emptyList(),
+    /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
+    val manVoice: Boolean = false,
 ) : Exercise
 
 @Serializable

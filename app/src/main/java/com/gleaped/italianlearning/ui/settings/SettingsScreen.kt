@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -95,6 +96,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.util.Locale
+import com.gleaped.italianlearning.speech.ParakeetEngine
 import com.gleaped.italianlearning.speech.WhisperModel
 import kotlin.math.roundToInt
 
@@ -126,7 +128,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setSpeechPractice(v: Boolean) = update { repo.setSpeechPractice(v) }
     fun setListenFirst(v: Boolean) = update { repo.setListenFirst(v) }
     fun setWhisper(v: Boolean) = update { repo.setWhisperEnabled(v) }
-    fun setWhisperModel(m: WhisperModel) = update { repo.setWhisperModel(m.id) }
+    fun setWhisperModel(id: String) = update { repo.setWhisperModel(id) }
 
     /** Chooses the Italian voice (blank = best installed) and plays a sample of it. */
     fun setVoice(name: String) {
@@ -556,7 +558,7 @@ fun SettingsScreen() {
                 settings.speechPracticeEnabled,
                 vm::setSpeechPractice,
             )
-            WhisperSection(container, settings.whisperEnabled, WhisperModel.of(settings.whisperModel), vm::setWhisper, vm::setWhisperModel)
+            WhisperSection(container, settings.whisperEnabled, settings.whisperModel, vm::setWhisper, vm::setWhisperModel)
         }
 
         HorizontalDivider()
@@ -814,53 +816,108 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
 private fun WhisperSection(
     container: AppContainer,
     enabled: Boolean,
-    model: WhisperModel,
+    modelId: String,
     onEnabled: (Boolean) -> Unit,
-    onModel: (WhisperModel) -> Unit,
+    onModel: (String) -> Unit,
 ) {
-    val state by container.whisper.state.collectAsStateWithLifecycle()
+    val whisperState by container.whisper.state.collectAsStateWithLifecycle()
+    val parakeetState by container.parakeet.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     SwitchRow(
-        "Whisper speech recognition",
-        "An optional recogniser that runs on this phone, offline, instead of Android's. It tends to follow longer answers better. " +
-            "It needs a one-off model download, then your voice never leaves the phone. Off = Android's recogniser.",
+        "On-device speech recognition",
+        "A recogniser that runs on this phone, offline, instead of Android's. It needs a one-off model download, " +
+            "then your voice never leaves the phone. Off = Android's recogniser.",
         enabled,
         onEnabled,
     )
-    if (!state.supported) {
+    if (!whisperState.supported && !parakeetState.supported) {
         Text(
-            "Whisper isn't available on this phone (it needs a 64-bit ARM phone), so Android's recogniser stays in use.",
+            "On-device recognition isn't available on this phone (it needs a 64-bit ARM phone), so Android's recogniser stays in use.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )
         return
     }
     if (!enabled) return
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        WhisperModel.entries.forEach { m ->
-            FilterChip(selected = m == model, onClick = { onModel(m) }, label = { Text("${m.label} (about ${m.approxMb} MB)") })
+    val parakeetChosen = modelId == ParakeetEngine.ID
+    val whisperModel = WhisperModel.of(modelId)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        if (whisperState.supported) {
+            WhisperModel.entries.forEach { m ->
+                FilterChip(
+                    selected = !parakeetChosen && m == whisperModel,
+                    onClick = { onModel(m.id) },
+                    label = { Text("Whisper ${m.label} (${m.approxMb} MB)") },
+                )
+            }
+        }
+        if (parakeetState.supported) {
+            FilterChip(
+                selected = parakeetChosen,
+                onClick = { onModel(ParakeetEngine.ID) },
+                label = { Text("${ParakeetEngine.LABEL} (${ParakeetEngine.APPROX_MB} MB)") },
+            )
         }
     }
     Text(
-        if (model == WhisperModel.BASE) "Base is quick and a good start." else "Small is more accurate but slower and uses more memory; it suits a recent phone.",
+        when {
+            parakeetChosen -> "Parakeet is by far the most accurate in Italian and quick on a recent phone. " +
+                "It is a large download (about 490 MB, best on Wi-Fi) and uses about 1 GB of memory while a speaking step is open."
+            whisperModel == WhisperModel.BASE -> "Whisper Base is a small download and quick, but it mishears more Italian."
+            else -> "Whisper Small is more accurate than Base but slower and uses more memory."
+        },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    if (parakeetChosen) {
+        if (!parakeetState.supported) {
+            Text(parakeetState.unsupportedReason.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            return
+        }
+        when {
+            parakeetState.downloading -> {
+                Text("Downloading and unpacking… ${parakeetState.percent}%", style = MaterialTheme.typography.bodySmall)
+                LinearProgressIndicator(progress = { parakeetState.percent / 100f }, modifier = Modifier.fillMaxWidth())
+            }
+            parakeetState.installed -> {
+                Text("Ready: Parakeet is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = { scope.launch { container.parakeet.delete() } }) { Text("Remove Parakeet model") }
+            }
+            else -> {
+                Text(
+                    "Not active yet: the Parakeet model has to be downloaded first. Android's recogniser is used until then.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Button(onClick = { scope.launch { container.parakeet.download() } }) { Text("Download Parakeet model") }
+            }
+        }
+        parakeetState.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        return
+    }
+    if (!whisperState.supported) {
+        Text(
+            "Whisper needs a 64-bit ARM processor from about 2018 or later. Choose Parakeet, or Android's recogniser stays in use.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+        )
+        return
+    }
     when {
-        state.downloading != null ->
-            LinearProgressIndicator(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth())
-        model in state.installed -> {
-            Text("Ready: ${model.label} is installed. Speaking steps now use Whisper.", style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = { scope.launch { container.whisper.delete(model) } }) { Text("Remove ${model.label} model") }
+        whisperState.downloading != null ->
+            LinearProgressIndicator(progress = { whisperState.percent / 100f }, modifier = Modifier.fillMaxWidth())
+        whisperModel in whisperState.installed -> {
+            Text("Ready: Whisper ${whisperModel.label} is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = { scope.launch { container.whisper.delete(whisperModel) } }) { Text("Remove Whisper ${whisperModel.label}") }
         }
         else -> {
             Text(
-                "Not active yet: the ${model.label} model has to be downloaded first. Android's recogniser is used until then.",
+                "Not active yet: the Whisper ${whisperModel.label} model has to be downloaded first. Android's recogniser is used until then.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(onClick = { scope.launch { container.whisper.download(model) } }) { Text("Download ${model.label} model") }
+            Button(onClick = { scope.launch { container.whisper.download(whisperModel) } }) { Text("Download Whisper ${whisperModel.label}") }
         }
     }
-    state.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+    whisperState.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
 }

@@ -11,6 +11,8 @@ enum class MemoryDrill(val key: String) {
     CONNECTORS("conn"),
     COLLOCATIONS("coll"),
     FORMAL("lei"),
+    /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
+    VERBS("verb"),
 }
 
 /**

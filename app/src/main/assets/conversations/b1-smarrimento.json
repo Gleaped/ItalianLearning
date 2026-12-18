@@ -5,6 +5,7 @@
   "setting": "You have lost something and go to the police station to report it.",
   "goal": "Explain what you lost, where and when, and make the report.",
   "partner": "l'agente",
+  "partnerVoice": "woman",
   "minutes": 6,
   "slots": {
     "item": [

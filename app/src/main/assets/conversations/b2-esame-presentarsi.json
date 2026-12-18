@@ -5,6 +5,7 @@
   "setting": "The CELI 3 oral starts with a few minutes of conversation with the examiner about you.",
   "goal": "Introduce yourself, say why you study Italian, talk about your work or studies, and your plans, in full sentences.",
   "partner": "l'esaminatrice",
+  "partnerVoice": "woman",
   "minutes": 6,
   "start": "greet",
   "states": [
