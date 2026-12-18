@@ -68,6 +68,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   offline check found: unknown words and missing accents (against the dictionary), frequent errors (*qual'è*,
   *un'amico*, *penso che è*…), mixed formal and informal address, repeated words, very long or short sentences and
   few linking words. It is a list of things to look at, not a mark. *Rewrite* keeps the first text and saves a second draft.
+  The list is focused: three points first (usage before spelling, register and style; the same note on several words
+  becomes one), with the rest one tap away, because a few points at a time get acted on.
 - **Prova orale** — from Today or Progress: three exam-style speaking tasks, each with preparation time, then the phone
   records your answer, you listen back, read a model answer and score yourself on the four oral criteria. Recordings
   are deleted when you leave; your scores and their averages are kept under Progress.
