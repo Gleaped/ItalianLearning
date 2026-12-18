@@ -311,6 +311,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce quando tocca a te.",
           "scenario": "You are at the post office to send a parcel. The clerk asks for the form and some details.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

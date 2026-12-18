@@ -249,6 +249,7 @@
           "id": "b1-12-l2-e07",
           "stage": "use",
           "scenario": "The washing machine in your rented flat has broken. You call the letting agency to report the problem and ask for help.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

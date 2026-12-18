@@ -892,6 +892,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce quando tocca a te.",
           "scenario": "Monday morning. Your neighbour Paola meets you on the stairs and asks about your weekend. Tell her where you went, what the weather was like and what happened.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

@@ -879,6 +879,7 @@
           "stage": "use",
           "instruction": "Organizzi una gita con un'amica. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You and your friend Sara are planning a day trip to Florence on Saturday.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

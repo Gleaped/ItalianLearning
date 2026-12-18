@@ -739,6 +739,7 @@
           "stage": "use",
           "instruction": "Role-play: rispondi ad alta voce quando tocca a te.",
           "scenario": "Ieri sera non sei andato alla cena di compleanno della tua amica Chiara: hai avuto un problema al lavoro e non l'hai avvisata. Lei ti telefona.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

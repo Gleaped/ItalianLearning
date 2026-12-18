@@ -982,6 +982,8 @@ private data class RoleplayLine(
     val marks: List<SpokenWord>? = null,
     /** A partner's line is first only heard; false until its text may be shown. */
     val revealed: Boolean = true,
+    /** A partner's line in the man's voice; false for a woman partner. */
+    val man: Boolean = true,
 )
 
 @Composable
@@ -1001,8 +1003,9 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
     LaunchedEffect(turn) {
         val t = e.turns.getOrNull(turn) ?: return@LaunchedEffect
         if (t.isNpc) {
-            transcript.add(RoleplayLine(true, t.text, revealed = false))
-            if (autoPlay) tts.speak(t.text, second = true)
+            val man = e.manVoice(t)
+            transcript.add(RoleplayLine(true, t.text, revealed = false, man = man))
+            if (autoPlay) tts.speak(t.text, second = man)
             awaitingNext = true
         }
     }
@@ -1092,7 +1095,7 @@ private fun ChatBubble(line: RoleplayLine, hidden: Boolean, onReveal: () -> Unit
                     } else {
                         LookupText(line.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     }
-                    if (line.npc) SpeakerButton(line.text, second = true)
+                    if (line.npc) SpeakerButton(line.text, second = line.man)
                 }
                 line.sub?.let { sub ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

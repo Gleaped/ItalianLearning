@@ -814,6 +814,7 @@
           "id": "b1-07-l5-e08",
           "instruction": "Sei al ristorante con Chiara. Aspettate Davide, che è in ritardo. Rispondi ad alta voce.",
           "scenario": "You're at a restaurant with your friend Chiara, waiting for Davide, who is late. Make guesses about where he is and decide what to do.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",
@@ -866,7 +867,8 @@
             },
             {
               "speaker": "npc",
-              "text": "Scusate, scusate! C'era un incidente sulla tangenziale!"
+              "text": "Scusate, scusate! C'era un incidente sulla tangenziale!",
+              "voice": "man"
             }
           ],
           "explanation": "You made guesses about the present (sarà, avrà fame) and the past (avrà trovato traffico).",

@@ -589,6 +589,7 @@
           "id": "celi-03-l3-e12",
           "instruction": "All'ufficio del Comune: chiedi informazioni. Rispondi ad alta voce.",
           "scenario": "You've just moved into a new flat and go to the Comune's front office (URP) to ask about rubbish collection and the waste tax. Use the nouns you've just practised.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

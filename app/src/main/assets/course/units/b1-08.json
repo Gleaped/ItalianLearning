@@ -117,6 +117,7 @@
           "id": "b1-08-l1-e07",
           "instruction": "Telefoni al CUP per prenotare una visita. Rispondi ad alta voce.",
           "scenario": "You call the CUP (the regional booking centre) to book an eye examination. You have a referral from your doctor (l'impegnativa).",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

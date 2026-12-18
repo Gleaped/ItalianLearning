@@ -480,6 +480,7 @@
           "stage": "use",
           "instruction": "Parla con Elena. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You and your friend Elena are organising a dinner at your place on Saturday. Decide who brings what, using natural spoken word order.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

@@ -726,6 +726,7 @@
           "stage": "use",
           "instruction": "Parla al club del libro. Rispondi ad alta voce quando tocca a te.",
           "scenario": "At a book club, a member asks about the novel you have just read. Retell the opening using the passato remoto for events and the imperfetto for the background.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

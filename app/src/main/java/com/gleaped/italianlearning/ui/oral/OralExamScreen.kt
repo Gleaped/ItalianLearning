@@ -293,6 +293,9 @@ private fun MaterialCard(task: ExamTask, extra: @Composable () -> Unit = {}) {
 
 private enum class Stage { LISTEN, SPEAK, FOLLOW_LISTEN, FOLLOW_SPEAK }
 
+/** The examiner is Elena, a woman (the papers' greeting says so), so she speaks in the woman's voice. Mirrored in tools/audio/render_pack.py. */
+private const val EXAMINER_IS_MAN = false
+
 /** The examination itself, task by task. Calls [onTake] after each recorded answer and [onFinished] at the end. */
 @Composable
 private fun ExamRun(
@@ -321,7 +324,7 @@ private fun ExamRun(
 
     LaunchedEffect(Unit) {
         greeting = paper.greeting.randomOrNull(random).orEmpty()
-        if (greeting.isNotBlank()) tts.speakSequence(listOf(greeting), second = true)
+        if (greeting.isNotBlank()) tts.speakSequence(listOf(greeting), second = EXAMINER_IS_MAN)
         delay(2500)
         index = 0
     }
@@ -330,7 +333,7 @@ private fun ExamRun(
         val t = paper.tasks.getOrNull(index) ?: return@LaunchedEffect
         stage = Stage.LISTEN
         spoken = t.examiner.random(random)
-        tts.speakSequence(listOf(spoken), second = true)
+        tts.speakSequence(listOf(spoken), second = EXAMINER_IS_MAN)
     }
     // While recording: a second counter and the microphone level, for the pauses.
     LaunchedEffect(recording, meterKey) {
@@ -375,7 +378,7 @@ private fun ExamRun(
                 // After the last task.
                 LaunchedEffect(Unit) {
                     closing = paper.closing.randomOrNull(random).orEmpty()
-                    if (closing.isNotBlank()) tts.speakSequence(listOf(closing), second = true)
+                    if (closing.isNotBlank()) tts.speakSequence(listOf(closing), second = EXAMINER_IS_MAN)
                 }
                 if (closing.isNotBlank()) ExaminerLine(closing)
                 Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text("Listen back and score") }
@@ -409,7 +412,7 @@ private fun ExamRun(
                 } else {
                     question = follow
                     stage = Stage.FOLLOW_LISTEN
-                    tts.speakSequence(listOf(follow), second = true)
+                    tts.speakSequence(listOf(follow), second = EXAMINER_IS_MAN)
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("I've finished") }
 
@@ -425,7 +428,7 @@ private fun ExamRun(
         }
         if (stage == Stage.LISTEN || stage == Stage.FOLLOW_LISTEN) {
             TextButton(onClick = {
-                tts.speakSequence(listOf(if (stage == Stage.LISTEN) spoken else question), slow = true, second = true)
+                tts.speakSequence(listOf(if (stage == Stage.LISTEN) spoken else question), slow = true, second = EXAMINER_IS_MAN)
             }) { Text("Ask me again, slowly") }
         }
     }
@@ -439,7 +442,7 @@ private fun ExaminerLine(text: String) {
                 Text("L'esaminatrice", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(text, style = MaterialTheme.typography.bodyLarge)
             }
-            SpeakerButton(text, second = true)
+            SpeakerButton(text, second = EXAMINER_IS_MAN)
         }
     }
 }

@@ -809,6 +809,7 @@
           "stage": "use",
           "instruction": "Play the scene out loud.",
           "scenario": "At a bar you order breakfast.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

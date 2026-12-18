@@ -77,7 +77,7 @@ Accents are required but a missing accent is reported as "almost" rather than wr
 | `reading` | `title`, `passage`, `questions`: [{`question`, `options`, `answer`}] | Reads and answers |
 | `speak_repeat` | `text`, `translation?` | Says the sentence aloud; speech recognition scores word overlap |
 | `speak_respond` | `prompt` (question or situation), `keywords`: [string], `modelAnswer` | Answers aloud; scored on keywords used, model answer shown |
-| `roleplay` | `scenario`, `turns`: [{`speaker`: `npc` or `you`, `text` (npc line, or model answer for you), `hint?`, `keywords?`}] | NPC lines are spoken; on "you" turns the learner speaks |
+| `roleplay` | `scenario`, `partnerVoice?` (`woman` or `man`, default `man`), `turns`: [{`speaker`: `npc` or `you`, `text` (npc line, or model answer for you), `hint?`, `keywords?`, `voice?` (`woman`/`man`, for a second partner)}] | NPC lines are spoken in the partner's recorded voice; on "you" turns the learner speaks. Set `partnerVoice` to match the role and keep women and men even across the course (`SpeakingVoicesTest`) |
 | `free_write` | `prompt`, `minWords`, `checklist`: [string], `modelAnswer` | Writes freely, then self-checks against the checklist and model |
 
 ## Grammar tips (notification challenges)

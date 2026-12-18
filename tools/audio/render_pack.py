@@ -53,6 +53,25 @@ WOMEN, MEN, TALKERS = CONFIG["women"], CONFIG["men"], CONFIG["talkers"]
 REFS_DIR = VOICES_FILE.parent
 SAMPLE = CONFIG["sample"]
 REFERENCE_TEXT = CONFIG["referenceText"]
+# Unit files write {name} for the learner and the app swaps in their name. A line that only greets
+# them by name is recorded without it, so it plays for any name (NameInAudio.kt in the app).
+NAME_PLACEHOLDER = "{name}"
+NAME_AFTER_COMMA = re.compile(r",[ \t]*\{name\}[ \t]*(?=[,.!?])")
+NAME_AFTER_GREETING = re.compile(
+    r"\b(Ciao|ciao|Buongiorno|buongiorno|Buonasera|buonasera|Grazie|grazie|mille|Scusa|scusa)[ \t]+\{name\}(?=[ \t]*[,.!?])"
+)
+NAME_SIGN_OFF = re.compile(r"(?:,[ \t]*|[ \t]*\n\s*)\{name\}(?:[ \t]+Smith)?\s*$")
+
+
+def spoken_without_name(text: str):
+    """NameInAudio.spoken: the recorded text of a line written with {name}, or None when the name
+    carries the meaning ("Mi chiamo {name}.") and the phone's voice must read it."""
+    if NAME_PLACEHOLDER not in text:
+        return text
+    text = NAME_SIGN_OFF.sub("", text)
+    text = NAME_AFTER_COMMA.sub("", text)
+    text = NAME_AFTER_GREETING.sub(r"\1", text)
+    return None if NAME_PLACEHOLDER in text else text
 
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
@@ -111,6 +130,8 @@ class Lines:
         self.items = {}
 
     def add(self, text, voice="a", twins=True):
+        if isinstance(text, str):
+            text = spoken_without_name(text)
         if isinstance(text, str) and text.strip():
             self.items.setdefault(key(text, voice), (norm(text), voice))
             if twins:
@@ -172,28 +193,68 @@ def collect_exercise(e, out: Lines, speaker="a"):
         for s in SENTENCE_END.split((e.get("passage") or "").strip()):
             out.add(s.strip())
     elif t == "roleplay":
+        # The partner speaks in the voice of the role ("partnerVoice", or a turn's own "voice"); the
+        # learner's model lines in the woman's voice. Same as Roleplay.manVoice in the app.
         for turn in e.get("turns", []):
-            out.add(turn.get("text"), "b" if turn.get("speaker") != "you" else "a")
+            if turn.get("speaker") == "you":
+                out.add(turn.get("text"), "a")
+            else:
+                out.add(turn.get("text"), "a" if (turn.get("voice") or e.get("partnerVoice")) == "woman" else "b")
     elif t == "free_write":
         out.add(e.get("modelAnswer"))
+    collect_say_it(e, out)
+
+
+class SayIt:
+    """Adds lines as LessonViewModel.sayable speaks them: through SpeakableText.forCard."""
+
+    def __init__(self, lines):
+        self.lines = lines
+
+    def add(self, text, voice="a"):
+        if isinstance(text, str) and text.strip():
+            self.lines.add(for_card(text), voice)
+
+
+def collect_say_it(e, out: Lines):
+    """After a typed answer the lesson offers "Listen and say it" with the correct sentence
+    (LessonViewModel.sayable): the gap filled in, or whichever accepted answer matched, with any
+    bracketed cue left out."""
+    out = SayIt(out)
+    t = e.get("type")
+    answers = [a for a in e.get("answers", []) or [] if isinstance(a, str) and a.strip()]
+    if t == "gap_fill":
+        for a in answers:
+            out.add(e.get("sentence", "").replace("___", a))
+    elif t in ("transform", "error_correction", "listen_transcribe"):
+        for a in answers:
+            out.add(a)
+    elif t == "translate" and e.get("direction", "en_it") != "it_en":
+        for a in answers:
+            out.add(a)
+    elif t == "sentence_build":
+        out.add(" ".join(e.get("tiles", [])))
 
 
 def collect_units(out: Lines):
     for f in sorted((ASSETS / "course" / "units").glob("*.json")):
-        unit = json.loads(f.read_text(encoding="utf-8"))
-        # Speaking items alternate between the woman's and the man's voice through each unit, starting
-        # with either by the unit id so the course as a whole comes out about even.
-        speaking = speaking_start(unit.get("id", ""))
-        for lesson in unit.get("lessons", []):
-            for e in lesson.get("exercises", []):
-                if e.get("type") in SPEAKING_TYPES:
-                    collect_exercise(e, out, "b" if speaking % 2 == 1 else "a")
-                    speaking += 1
-                else:
-                    collect_exercise(e, out)
-        for tip in unit.get("grammarTips", []):
-            ex = tip.get("example") or {}
-            out.add(ex.get("it"))
+        collect_unit(json.loads(f.read_text(encoding="utf-8")), out)
+
+
+def collect_unit(unit, out: Lines):
+    # Speaking items alternate between the woman's and the man's voice through each unit, starting
+    # with either by the unit id so the course as a whole comes out about even.
+    speaking = speaking_start(unit.get("id", ""))
+    for lesson in unit.get("lessons", []):
+        for e in lesson.get("exercises", []):
+            if e.get("type") in SPEAKING_TYPES:
+                collect_exercise(e, out, "b" if speaking % 2 == 1 else "a")
+                speaking += 1
+            else:
+                collect_exercise(e, out)
+    for tip in unit.get("grammarTips", []):
+        ex = tip.get("example") or {}
+        out.add(ex.get("it"))
 
 
 def expand(text, slots):
@@ -203,7 +264,7 @@ def expand(text, slots):
         if m.group(1) not in names:
             names.append(m.group(1))
     if not names:
-        return [text]
+        return [tidy_filled(text)]
     domains = []
     for n in names:
         d = SLOT.search(text)
@@ -213,8 +274,17 @@ def expand(text, slots):
     for combo in itertools.islice(itertools.product(*domains), 200):
         values = dict(zip(names, combo))
         filled = SLOT.sub(lambda m: values.get(m.group(1), m.group(2) or ""), text)
-        results.add(" ".join(filled.split()))
-    return sorted(results)
+        results.add(filled)
+    return sorted({tidy_filled(r) for r in results})
+
+
+def tidy_filled(text: str) -> str:
+    """Exactly what ConversationEngine.fill does after filling: one space, no space before
+    punctuation, trimmed, first letter capitalised. Every partner line goes through it, so the
+    audio must be keyed on the tidied text or the app never finds it."""
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text).strip()
+    return text[:1].upper() + text[1:]
 
 
 def collect_sounds(out: Lines):
@@ -241,6 +311,8 @@ def collect_conversations(out: Lines):
                     out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"], "a")
+        # ConversationEngine.DEFAULT_REPROMPT, said when a state has no reprompt of its own.
+        out.add("Come, scusi?", partner)
         for ph in sc.get("phrases", []):
             out.add(ph.get("it"), "a")
 
@@ -257,9 +329,61 @@ def collect_oral(out: Lines):
                 for v in o:
                     walk(v, examiner)
             elif isinstance(o, str) and examiner:
-                out.add(o, "b")
+                # The examiner is Elena, so the woman's voice (EXAMINER_IS_MAN in OralExamScreen.kt).
+                out.add(o, "a")
 
         walk(data)
+        for task in data.get("tasks", []):
+            out.add(task.get("modelAnswer"), "a")
+
+
+def capitalise(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def collect_practice(out: Lines):
+    """The Pratica drills' model sentences, each with its own speaker button."""
+    practice = ASSETS / "practice"
+    # Connettivi and Collocazioni: ConnectorQuestion.model.
+    for name in ("connectors.json", "collocations.json"):
+        f = practice / name
+        if f.exists():
+            for g in json.loads(f.read_text(encoding="utf-8")).get("gaps", []):
+                s = g.get("s", "")
+                for part in g.get("answer", "").split("|"):
+                    s = s.replace("___", part, 1)
+                out.add(capitalise(s))
+    # Preposizioni: PrepositionDrill.gapQuestion.
+    f = practice / "prepositions.json"
+    if f.exists():
+        for g in json.loads(f.read_text(encoding="utf-8")).get("gaps", []):
+            s = g.get("s", "")
+            for blank in g.get("blanks", []):
+                if blank:
+                    s = s.replace("___", blank[0], 1)
+            out.add(capitalise(s.replace("' ", "'")))
+    # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
+    f = practice / "lei.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")).get("pairs", []):
+            out.add(p.get("tu"))
+            if p.get("lei"):
+                out.add(p["lei"][0])
+    # Trappole: the right sentence.
+    f = ASSETS / "traps" / "traps.json"
+    if f.exists():
+        for t in json.loads(f.read_text(encoding="utf-8")).get("traps", []):
+            out.add(t.get("right"))
+    # Le tue frasi (Progressi): each phrase of the repertoire.
+    f = ASSETS / "phrases" / "repertoire.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")).get("phrases", []):
+            out.add(p.get("it"))
+    # Diario: the day's prompt, written in Kotlin.
+    diary = ROOT / "app/src/main/java/com/gleaped/italianlearning/domain/writing/Diary.kt"
+    if diary.exists():
+        for m in re.finditer(r'DiaryPrompt\("[^"]*", "((?:[^"\\]|\\.)*)"', diary.read_text(encoding="utf-8")):
+            out.add(m.group(1).replace('\\"', '"'))
 
 
 def collect_all(only=None) -> Lines:
@@ -268,6 +392,7 @@ def collect_all(only=None) -> Lines:
     collect_conversations(lines)
     collect_oral(lines)
     collect_sounds(lines)
+    collect_practice(lines)
     # The sample each voice plays in Settings, so the learner hears the real recording before choosing.
     for v in lines.voices():
         lines.add(SAMPLE, v, twins=False)

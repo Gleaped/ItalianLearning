@@ -648,6 +648,7 @@
           "id": "b1-06-l4-e08",
           "instruction": "Un amico ti chiede un consiglio. Rispondi ad alta voce quando tocca a te.",
           "scenario": "Your friend Sara has lost her wallet with her ID card and bank cards. Give her advice.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",
@@ -842,6 +843,7 @@
           "id": "b1-06-l5-e09",
           "instruction": "Telefoni a un'agenzia immobiliare. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You call an estate agency about a flat to rent you saw online.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

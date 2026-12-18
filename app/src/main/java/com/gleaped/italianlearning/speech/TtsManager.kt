@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import android.util.Log
 import com.gleaped.italianlearning.domain.speech.AudioKey
+import com.gleaped.italianlearning.domain.speech.NameInAudio
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.speech.RecordedVoice
 import com.gleaped.italianlearning.domain.speech.RecordedVoices
@@ -99,6 +100,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     @Volatile
     var voiceStyle: String = ""
 
+    /** The learner's name as lessons show it (LearnerName.clean), to find the recordings of lines that greet them. */
+    @Volatile
+    var learnerName: String = ""
+
     /**
      * The natural-voice recordings of [text] read as a dialogue (turns alternate voices), in the
      * chosen style; null unless the pack has every turn. Used by players that sequence lines themselves.
@@ -112,6 +117,15 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     /** The recording of [text] in [voice], in the chosen voice when its pack has it, else the default voice. */
     private fun fileFor(voicePack: VoicePack, text: String, voice: String): java.io.File? {
+        recordingOf(voicePack, text, voice)?.let { return it }
+        // A line that greets the learner by name is recorded without the name (NameInAudio).
+        for (form in NameInAudio.recordedForms(text, learnerName)) {
+            recordingOf(voicePack, form, voice)?.let { return it }
+        }
+        return null
+    }
+
+    private fun recordingOf(voicePack: VoicePack, text: String, voice: String): java.io.File? {
         val code = RecordedVoices.parse(voiceStyle).codeFor(voice)
         if (code != voice) voicePack.fileFor(text, code)?.let { return it }
         return voicePack.fileFor(text, voice)

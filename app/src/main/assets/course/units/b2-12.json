@@ -311,6 +311,7 @@
           "stage": "use",
           "instruction": "Parla con l'ufficio. Usa il Lei e rispondi ad alta voce.",
           "scenario": "Hai presentato la domanda di residenza un mese fa e non è successo niente. Chiama l'anagrafe, spiega e fai una richiesta cortese.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

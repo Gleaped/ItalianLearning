@@ -931,6 +931,7 @@
           "type": "roleplay",
           "instruction": "4. Role-play: la prenotazione sbagliata.",
           "scenario": "Role card: You booked a hotel room for two nights, but on arrival the receptionist says there is no booking in your name. Find a solution.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

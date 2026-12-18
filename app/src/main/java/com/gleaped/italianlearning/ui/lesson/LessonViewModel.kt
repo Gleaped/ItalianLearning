@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.domain.progress.Retention
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import kotlin.random.Random
+import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.speech.SpokenWord
 import com.gleaped.italianlearning.content.SentenceBuild
 import androidx.lifecycle.ViewModel
@@ -701,6 +702,8 @@ class LessonViewModel(
             is Translate -> feedback.expected.takeIf { !exercise.fromItalian }
             else -> null
         }?.takeIf { it.isNotBlank() }
+            // A cue in brackets, "(piovere)", is for the eye: it is neither said nor recorded (render_pack.py).
+            ?.let { SpeakableText.forCard(it) }
 
         /** Typed and spoken answers, where a correct answer can be marked wrong. */
         fun canOverride(exercise: Exercise): Boolean = when (exercise) {

@@ -334,6 +334,7 @@
           "id": "cg-07-l2-e09",
           "stage": "use",
           "scenario": "Ieri sera {name} ha saltato la cena di Anna senza avvisare. Anna chiama il giorno dopo. Spiega e scusati con ipotesi del passato.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

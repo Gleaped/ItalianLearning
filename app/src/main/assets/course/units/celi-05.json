@@ -588,6 +588,7 @@
           "id": "celi-05-l3-e08",
           "instruction": "Role-play 2. Rispondi ad alta voce.",
           "scenario": "Role card: You rent a flat. The boiler has broken and you have had no hot water for three days. Phone the landlord, Signora Galli, explain the situation, ask for a quick repair and agree on a time for the plumber.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",
