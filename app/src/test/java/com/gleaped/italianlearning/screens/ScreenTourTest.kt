@@ -91,11 +91,6 @@ class ScreenTourTest {
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
         tab("Pratica")?.let {
-            open("Scioltezza")
-            shot("drill-fluency")
-            back()
-        }
-        tab("Pratica")?.let {
             open("Ricostruisci")
             shot("drill-dictogloss")
             open("Listen")
@@ -111,6 +106,11 @@ class ScreenTourTest {
         shot("rule-check")
         back()
         toTopLevel()
+        tab("Pratica")?.let {
+            open("Scioltezza")
+            shot("drill-fluency")
+            back()
+        }
         tab("Corso", "Course")
         open("A1 –")
         shot("level")
@@ -193,6 +193,7 @@ class ScreenTourTest {
 
     /** Clicks the first clickable node that contains [text], scrolling it into view if needed. */
     private fun open(text: String) {
+        println("Screen tour: opening $text")
         runCatching {
             val matcher = hasText(text, substring = true) and hasClickAction()
             val node = rule.onAllNodes(matcher)[0]
@@ -222,6 +223,7 @@ class ScreenTourTest {
     }
 
     private fun back() {
+        println("Screen tour: back")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
     }
