@@ -153,6 +153,9 @@ class LessonViewModel(
     /** True for "Ripasso a distanza", questions first answered weeks ago. */
     val isProbe: Boolean = isPractice && lessonId == Practice.PROBE_LESSON_ID
 
+    /** "Mettiti alla prova": questions on one grammar rule, from its reference page. */
+    private val ruleTopicId: String? = if (isPractice) com.gleaped.italianlearning.domain.practice.RuleCheck.topicOf(lessonId) else null
+
     /** True for "Test del modulo": exercises from a whole module, to test out of it. */
     private val checkModuleId: String? = if (isPractice) LevelCheck.moduleOf(lessonId) else null
     private val isCheck: Boolean = checkModuleId != null
@@ -185,6 +188,7 @@ class LessonViewModel(
                 isSpeak -> loadSpeak()
                 isProbe -> loadProbe()
                 isErrors -> loadErrors()
+                ruleTopicId != null -> loadRule(ruleTopicId)
                 isCheck -> loadCheck()
                 isPractice -> loadPractice()
                 else -> loadLesson()
@@ -340,6 +344,36 @@ class LessonViewModel(
                 exercises = picked.map { it.exercise },
                 goal = "Five things to say aloud, from lessons you have finished. Speaking gets better by speaking, " +
                     "so even a minute a day counts.",
+            ),
+        )
+    }
+
+    private suspend fun loadRule(topicId: String) {
+        val today = LocalDate.now().toEpochDay()
+        val topic = container.reference.load()?.topic(topicId)
+        val content = container.content.load()
+        val attempts = container.learning.attemptsNow()
+        val picked = topic?.let {
+            com.gleaped.italianlearning.domain.practice.RuleCheck.pick(
+                candidates = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(content.units.values, it.relatedUnitIds),
+                recent = attempts.filter { a -> a.epochDay > today - DailyMix.RECENT_DAYS }.map { a -> a.lessonId to a.exerciseIndex }.toSet(),
+                random = Random(System.nanoTime()),
+            )
+        }.orEmpty()
+        if (topic == null || picked.isEmpty()) {
+            _state.value = LessonUiState.Error("There are no questions on this rule yet.")
+            return
+        }
+        // Stored like the mix: a miss here opens a weak spot for that exercise.
+        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        showRound(
+            Lesson(
+                id = com.gleaped.italianlearning.domain.practice.RuleCheck.lessonId(topicId),
+                title = topic.title,
+                minutes = (picked.size + 1) / 2,
+                exercises = picked.map { it.exercise },
+                goal = "A few questions on ${topic.title.lowercase()}, straight after the rule. " +
+                    "Recalling a rule fixes it far better than reading it again.",
             ),
         )
     }
