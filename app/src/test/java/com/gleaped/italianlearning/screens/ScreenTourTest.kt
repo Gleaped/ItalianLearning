@@ -91,7 +91,9 @@ class ScreenTourTest {
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
         tab("Pratica")?.let {
-            open("Ricostruisci")
+            // performScrollTo can loop forever on this list; swipe the row into view instead.
+            rule.onRoot().performTouchInputSwipeUp()
+            open("Ricostruisci", scroll = false)
             shot("drill-dictogloss")
             open("Listen")
             open("Listen again")
@@ -107,7 +109,7 @@ class ScreenTourTest {
         back()
         toTopLevel()
         tab("Pratica")?.let {
-            open("Scioltezza")
+            open("Scioltezza", scroll = false)
             shot("drill-fluency")
             back()
         }
@@ -192,11 +194,11 @@ class ScreenTourTest {
     }
 
     /** Clicks the first clickable node that contains [text], scrolling it into view if needed. */
-    private fun open(text: String) {
+    private fun open(text: String, scroll: Boolean = true) {
         println("Screen tour: opening $text")
         val watchdog = stuckReport(text)
         try {
-            openNow(text)
+            openNow(text, scroll)
         } finally {
             watchdog.cancel()
         }
@@ -221,11 +223,11 @@ class ScreenTourTest {
         }
     }
 
-    private fun openNow(text: String) {
+    private fun openNow(text: String, scroll: Boolean) {
         runCatching {
             val matcher = hasText(text, substring = true) and hasClickAction()
             val node = rule.onAllNodes(matcher)[0]
-            runCatching { node.performScrollTo() }
+            if (scroll) runCatching { node.performScrollTo() }
             node.performClick()
             settle()
         }.onFailure { println("Screen tour: could not open $text (${it.message})") }
