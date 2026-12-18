@@ -862,7 +862,7 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
 }
 
 /**
- * The recorded voices: the woman's voice (main lines) and the man's voice (second speaker) are
+ * The recorded voices: the woman's voice and the man's voice (who share the lines about evenly) are
  * chosen separately, each row to hear, choose and download a voice. Choosing a voice that is not
  * downloaded yet starts its download; lines it lacks use the default voice, then the phone.
  */
@@ -876,8 +876,8 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
         if (state.outdated) {
             "New, far more natural voices are available. Download them again to replace the old recordings."
         } else {
-            "Real Italian voices for every lesson line, dialogue and role-play. Pick a woman's voice for the main " +
-                "lines and a man's voice for the other speaker. Each downloads once on Wi-Fi, then works offline."
+            "Real Italian voices for every lesson line, dialogue and role-play. Lines are spoken by a woman or a man, " +
+                "about half each, so choose the woman's and the man's voice you like best. Each downloads once on Wi-Fi, then works offline."
         },
         style = MaterialTheme.typography.bodySmall,
         color = if (state.outdated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -915,8 +915,8 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
         }
     }
 
-    group("Woman's voice (main lines)", RecordedVoices.women, choice.main, woman = true)
-    group("Man's voice (second speaker)", RecordedVoices.men, choice.second, woman = false)
+    group("Woman's voice", RecordedVoices.women, choice.main, woman = true)
+    group("Man's voice", RecordedVoices.men, choice.second, woman = false)
     if (state.installed) {
         Text(
             "${state.files} recorded lines, ${state.megabytes} MB.",
