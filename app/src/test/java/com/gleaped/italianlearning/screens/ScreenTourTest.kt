@@ -120,10 +120,10 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
-        // Leave the lesson (Back asks first), then the unit, to get the bottom bar back.
+        // Leave the lesson (Back asks first), then step back until the bottom bar shows again.
         back()
         open("Leave")
-        back()
+        toTopLevel()
         tab("Pratica")?.let {
             open("Scioltezza")
             shot("drill-fluency")
@@ -212,6 +212,17 @@ class ScreenTourTest {
             rule.onAllNodes(hasContentDescription(description) and hasClickAction())[0].performClick()
             settle()
         }.onFailure { println("Screen tour: no button $description") }
+    }
+
+    /**
+     * Presses Back until a bottom-bar tab is showing, at most three times. Never presses it on a
+     * top-level screen, where Back would close the app and stall the tour.
+     */
+    private fun toTopLevel() {
+        repeat(3) {
+            if (rule.onAllNodes(hasText("Pratica") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) return
+            back()
+        }
     }
 
     private fun back() {
