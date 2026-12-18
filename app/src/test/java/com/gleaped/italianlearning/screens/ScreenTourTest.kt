@@ -89,6 +89,28 @@ class ScreenTourTest {
             shot("drill-verbs-question")
             back()
         }
+        // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
+        tab("Pratica")?.let {
+            open("Scioltezza")
+            shot("drill-fluency")
+            back()
+        }
+        tab("Pratica")?.let {
+            open("Ricostruisci")
+            shot("drill-dictogloss")
+            open("Listen")
+            open("Listen again")
+            shot("drill-dictogloss-write")
+            back()
+        }
+        tab("Corso", "Course")
+        open("Grammatica")
+        open("Presente")
+        scrollShot("grammar-topic-end")
+        open("Mettiti alla prova")
+        shot("rule-check")
+        back()
+        toTopLevel()
         tab("Corso", "Course")
         open("A1 –")
         shot("level")
@@ -119,32 +141,6 @@ class ScreenTourTest {
         open("Cominciamo")
         shot("grammar-lesson-step1")
 
-        // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
-        // Leave the lesson (Back asks first), then step back until the bottom bar shows again.
-        back()
-        open("Leave")
-        toTopLevel()
-        tab("Pratica")?.let {
-            open("Scioltezza")
-            shot("drill-fluency")
-            back()
-        }
-        tab("Pratica")?.let {
-            open("Ricostruisci")
-            shot("drill-dictogloss")
-            open("Listen")
-            open("Listen again")
-            shot("drill-dictogloss-write")
-            back()
-        }
-        tab("Corso", "Course")
-        open("Grammatica")
-        open("Presente")
-        scrollShot("grammar-topic-end")
-        open("Mettiti alla prova")
-        shot("rule-check")
-        open("Cominciamo")
-        shot("rule-check-step1")
     }
 
     /**
