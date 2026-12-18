@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
@@ -89,6 +90,31 @@ class ScreenTourTest {
             shot("drill-verbs-question")
             back()
         }
+        // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
+        tab("Pratica")?.let {
+            // Near the top of Pratica (the tab keeps its scroll); performScrollTo can loop forever here.
+            repeat(2) { runCatching { rule.onRoot().performTouchInput { swipeDown(startY = bottom * 0.2f, endY = bottom * 0.85f, durationMillis = 400) }; settle() } }
+            open("Ricostruisci", scroll = false)
+            shot("drill-dictogloss")
+            open("Listen")
+            open("Listen again")
+            shot("drill-dictogloss-write")
+            back()
+        }
+        tab("Corso", "Course")
+        open("Grammatica")
+        open("Presente", scroll = false)
+        scrollShot("grammar-topic-end")
+        repeat(3) { runCatching { rule.onRoot().performTouchInputSwipeUp(); settle() } }
+        open("Mettiti alla prova", scroll = false)
+        shot("rule-check")
+        back()
+        toTopLevel()
+        tab("Pratica")?.let {
+            open("Scioltezza", scroll = false)
+            shot("drill-fluency")
+            back()
+        }
         tab("Corso", "Course")
         open("A1 –")
         shot("level")
@@ -119,6 +145,7 @@ class ScreenTourTest {
         open("exercises ·")
         open("Cominciamo")
         shot("grammar-lesson-step1")
+
     }
 
     /**
@@ -170,14 +197,44 @@ class ScreenTourTest {
     }
 
     /** Clicks the first clickable node that contains [text], scrolling it into view if needed. */
-    private fun open(text: String) {
+    private fun open(text: String, scroll: Boolean = true) {
+        println("Screen tour: opening $text")
+        val watchdog = stuckReport(text)
+        try {
+            openNow(text, scroll)
+        } finally {
+            watchdog.cancel()
+        }
+    }
+
+    /** If a step takes over a minute, prints where the test thread is stuck, once. */
+    private fun stuckReport(step: String): java.util.Timer {
+        val testThread = Thread.currentThread()
+        return java.util.Timer(true).apply {
+            schedule(
+                object : java.util.TimerTask() {
+                    override fun run() {
+                        println("Screen tour: STUCK at $step")
+                        Thread.getAllStackTraces().filterKeys { it == testThread || it.name.contains("main", ignoreCase = true) }.forEach { (t, frames) ->
+                            println("Screen tour: thread ${t.name}")
+                            frames.take(40).forEach { println("Screen tour:   at $it") }
+                        }
+                    }
+                },
+                60_000,
+            )
+        }
+    }
+
+    private fun openNow(text: String, scroll: Boolean) {
         runCatching {
             val matcher = hasText(text, substring = true) and hasClickAction()
             val node = rule.onAllNodes(matcher)[0]
-            runCatching { node.performScrollTo() }
+            if (scroll) runCatching { node.performScrollTo() }
             node.performClick()
             settle()
         }.onFailure { println("Screen tour: could not open $text (${it.message})") }
+        println("Screen tour: opened $text")
     }
 
     private fun clickDescription(description: String) {
@@ -187,7 +244,19 @@ class ScreenTourTest {
         }.onFailure { println("Screen tour: no button $description") }
     }
 
+    /**
+     * Presses Back until a bottom-bar tab is showing, at most three times. Never presses it on a
+     * top-level screen, where Back would close the app and stall the tour.
+     */
+    private fun toTopLevel() {
+        repeat(3) {
+            if (rule.onAllNodes(hasText("Pratica") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) return
+            back()
+        }
+    }
+
     private fun back() {
+        println("Screen tour: back")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
     }
