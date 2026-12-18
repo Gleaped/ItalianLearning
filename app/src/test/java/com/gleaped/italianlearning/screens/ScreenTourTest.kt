@@ -118,6 +118,30 @@ class ScreenTourTest {
         open("exercises ·")
         open("Cominciamo")
         shot("grammar-lesson-step1")
+
+        // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
+        back()
+        tab("Pratica")?.let {
+            open("Scioltezza")
+            shot("drill-fluency")
+            back()
+        }
+        tab("Pratica")?.let {
+            open("Ricostruisci")
+            shot("drill-dictogloss")
+            open("Listen")
+            open("Listen again")
+            shot("drill-dictogloss-write")
+            back()
+        }
+        tab("Corso", "Course")
+        open("Grammatica")
+        open("Presente")
+        scrollShot("grammar-topic-end")
+        open("Mettiti alla prova")
+        shot("rule-check")
+        open("Cominciamo")
+        shot("rule-check-step1")
     }
 
     /**
