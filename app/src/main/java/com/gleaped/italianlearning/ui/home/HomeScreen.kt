@@ -1,12 +1,7 @@
 package com.gleaped.italianlearning.ui.home
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.sp
 import com.gleaped.italianlearning.data.settings.UiStyle
 import com.gleaped.italianlearning.ui.theme.LocalUiStyle
 import com.gleaped.italianlearning.ui.theme.Majorca
@@ -98,34 +93,19 @@ fun HomeScreen(
         in 12..17 -> "Buon pomeriggio!"
         else -> "Buonasera!"
     }
+    val majorca = LocalUiStyle.current == UiStyle.MAJORCA
+    val scope = rememberCoroutineScope()
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        val majorca = LocalUiStyle.current == UiStyle.MAJORCA
-        if (majorca) {
-            Column {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .background(Majorca.Blue, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
-                        .padding(horizontal = 20.dp, vertical = 16.dp),
-                ) {
-                    Text(greeting, style = MaterialTheme.typography.headlineMedium, color = Majorca.Cream)
-                    Text(
-                        if (o.streak > 0) "${o.streak} giorni di fila" else "Ogni giorno conta",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Majorca.Cream.copy(alpha = 0.85f),
-                    )
-                }
-                Box(Modifier.fillMaxWidth().height(6.dp).background(Majorca.Terracotta))
-            }
-        } else {
-            Text(greeting, style = MaterialTheme.typography.headlineMedium)
-        }
+        // Today is built in calm layers, each with one job:
+        // 1) where you are (greeting and streak), 2) the one thing to do now (the session),
+        // 3) a few suggestions and your path to the exam. Everything else is a tab away.
+        HomeHeader(greeting, o.streak, o.practicedToday, majorca)
 
         if (o.content.loadErrors.isNotEmpty()) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
@@ -137,21 +117,31 @@ fun HomeScreen(
             }
         }
 
-        // One button for the whole day: the session runs review, a lesson, weak spots and speaking in turn.
+        // At most one notice at a time, so news never crowds out the day's work.
+        val recap by vm.recap.collectAsStateWithLifecycle()
+        val news = o.whatsNew
+        val week = recap
+        when {
+            news != null -> Notice("What's new", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
+            week != null -> Notice("Your week", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
+        }
+
+        // The one thing to do now: the guided session runs review, a lesson, weak spots, a drill and speaking in turn.
         val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
         val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
         val sessionDoneToday = lastSessionDay == LocalDate.now().toEpochDay()
         val active = session
         val sessionErrors by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
         val revisit = rememberDrillRevisits()
+        val saved = o.checkpoint
+        val savedUnit = saved?.let { o.content.units[it.unitId] }
+        val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
+        val next = o.progress.nextLesson()
         val planned = run {
-            val saved = o.checkpoint
-            val savedUnit = saved?.let { o.content.units[it.unitId] }
-            val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
             val lesson = if (savedUnit != null && savedLesson != null) {
                 GuidedSession.NextLesson(savedUnit.id, savedLesson.id, savedLesson.title, savedLesson.minutes)
             } else {
-                o.progress.nextLesson()?.let { (u, l) -> GuidedSession.NextLesson(u.id, l.id, l.title, l.minutes) }
+                next?.let { (u, l) -> GuidedSession.NextLesson(u.id, l.id, l.title, l.minutes) }
             }
             GuidedSession.plan(
                 o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday,
@@ -162,6 +152,7 @@ fun HomeScreen(
                 ),
             )
         }
+        val sessionShown = active != null || planned.isNotEmpty() || sessionDoneToday
         SessionCard(
             active = active,
             planned = planned,
@@ -170,7 +161,6 @@ fun HomeScreen(
             onResume = onResumeSession,
             onEnd = onEndSession,
         )
-
         if (o.reviewEased && !o.practicedToday) {
             Text(
                 "Welcome back. Today is a light day: a short round is plenty and the rest can wait.",
@@ -178,355 +168,218 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-
-        val recap by vm.recap.collectAsStateWithLifecycle()
-        recap?.let { week ->
-            val scope = rememberCoroutineScope()
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Your week", style = MaterialTheme.typography.titleSmall)
-                    Text(week.text, style = MaterialTheme.typography.bodyMedium)
-                    TextButton(onClick = { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }) { Text("OK") }
-                }
-            }
-        }
-
-        o.whatsNew?.let { note ->
-            val scope = rememberCoroutineScope()
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("What's new", style = MaterialTheme.typography.titleSmall)
-                    Text(note.text, style = MaterialTheme.typography.bodyMedium)
-                    TextButton(onClick = { scope.launch { container.settings.markWhatsNewSeen(note.id) } }) { Text("Got it") }
-                }
-            }
-        }
-
-        if (majorca) {
-            val nextLesson = o.progress.nextLesson()
-            val reviewCount = o.dueReviews + o.newCards
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    MajorcaTile(
-                        "🃏", "Ripasso", if (reviewCount == 0) "tutto fatto" else if (reviewCount > 20) "con calma" else "$reviewCount carte",
-                        TileStyle.TERRACOTTA, Modifier.weight(1f), onReview,
-                    )
-                    MajorcaTile(
-                        "📘", "Lezione", nextLesson?.second?.title ?: "il corso",
-                        TileStyle.BLUE, Modifier.weight(1f),
-                    ) {
-                        if (nextLesson != null) onStartLesson(nextLesson.first.id, nextLesson.second.id) else onCourse()
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    MajorcaTile("🗣", "Parlare", "una missione", TileStyle.PLAIN, Modifier.weight(1f), onConversation)
-                    MajorcaTile("📈", "Progressi", "per abilità", TileStyle.PLAIN, Modifier.weight(1f), onProgress)
-                }
-            }
-        }
-
-        // With a session to do, the other choices fold away: one clear thing to start with.
-        val sessionFocus = !sessionDoneToday && (active != null || planned.isNotEmpty())
-        var showChoices by rememberSaveable { mutableStateOf(false) }
-        if (sessionFocus) {
-            TextButton(onClick = { showChoices = !showChoices }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (showChoices) "Hide the other choices" else "Or choose for yourself")
-            }
-        }
-        if (!sessionFocus || showChoices) {
-        // Next lesson
-        val next = o.progress.nextLesson()
-        // A lesson left part-way comes first: finishing it is the quickest win.
-        val saved = o.checkpoint
-        val savedUnit = saved?.let { o.content.units[it.unitId] }
-        val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
-        ElevatedCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (saved != null && savedUnit != null && savedLesson != null) {
-                    val total = savedLesson.exercises.size
-                    Text("Continue your lesson", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    Text(savedLesson.title, style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "${savedUnit.title} · step ${minOf(saved.index + 1, total)} of $total",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Button(onClick = { onStartLesson(savedUnit.id, savedLesson.id) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Continue lesson")
-                    }
-                } else if (next != null) {
-                    val (unit, lesson) = next
-                    Text("Next lesson", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    Text(lesson.title, style = MaterialTheme.typography.titleLarge)
-                    Text("${unit.title} · ${unit.level} · about ${lesson.minutes} min", style = MaterialTheme.typography.bodyMedium)
-                    Button(onClick = { onStartLesson(unit.id, lesson.id) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Start lesson")
-                    }
-                } else {
-                    Text("You're up to date!", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "All available lessons are done. New units will appear as content is added — meanwhile, review or revisit a refresher.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    OutlinedButton(onClick = onCourse, modifier = Modifier.fillMaxWidth()) { Text("Open course map") }
-                }
-            }
-        }
-
-        // Today's plan: what is worth doing today, ticked off as it gets done.
-        val reviewReady = o.dueReviews + o.newCards
-        val lessonTarget: (() -> Unit)? = when {
-            saved != null && savedUnit != null && savedLesson != null -> ({ onStartLesson(savedUnit.id, savedLesson.id) })
+        val openLesson: () -> Unit = when {
+            savedUnit != null && savedLesson != null -> ({ onStartLesson(savedUnit.id, savedLesson.id) })
             next != null -> ({ onStartLesson(next.first.id, next.second.id) })
-            else -> null
+            else -> onCourse
         }
+        if (!sessionShown) {
+            // No session to offer (nothing due, nothing new): the next lesson is the one thing to do.
+            ElevatedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (next != null) {
+                        Text("Next lesson", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(next.second.title, style = MaterialTheme.typography.titleLarge)
+                        Text("${next.first.title} · ${next.first.level} · about ${next.second.minutes} min", style = MaterialTheme.typography.bodyMedium)
+                        Button(onClick = openLesson, modifier = Modifier.fillMaxWidth()) { Text("Start lesson") }
+                    } else {
+                        Text("You're up to date!", style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            "Every lesson is done. Ripasso, Pratica and the exam papers keep it all fresh.",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        OutlinedButton(onClick = onCourse, modifier = Modifier.fillMaxWidth()) { Text("Open the course") }
+                    }
+                }
+            }
+        }
+
+        // A few suggestions picked for today, most useful first; the rest one tap away.
+        val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
+        val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
         val weakRound = minOf(o.weakDue, WeakSpots.SESSION_SIZE)
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
-                Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Il piano di oggi", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    Text(
-                        when {
-                            o.streak > 1 -> "${o.streak} days in a row"
-                            o.streak == 1 -> "1 day so far"
-                            else -> ""
-                        },
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                Text(
-                    when {
-                        o.practicedToday -> "You have practised today. Anything more is a bonus."
-                        o.streak > 0 -> "Any one of these keeps your streak going."
-                        else -> "Any one of these counts as practice for today."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
-                )
-                // The card above already offers the next lesson; here it only shows once done.
-                if (o.lessonsToday > 0) {
-                    PlanRow(
-                        done = true,
-                        title = "A lesson",
-                        detail = if (o.lessonsToday == 1) "Done: 1 lesson today" else "Done: ${o.lessonsToday} lessons today",
-                        onClick = lessonTarget,
-                    )
-                }
-                PlanRow(
-                    done = reviewReady == 0,
-                    title = "Review cards",
-                    detail = when {
-                        reviewReady == 0 -> "Nothing waiting right now"
-                        reviewReady > 20 -> "A few minutes is plenty today, the rest can wait"
-                        o.reviewEased -> "${o.dueReviews} for today, the rest can wait. About ${(reviewReady + 5) / 6} min"
-                        o.newCards > 0 -> "${o.dueReviews} due and ${o.newCards} new, about ${(reviewReady + 5) / 6} min"
-                        else -> "${o.dueReviews} due, about ${(reviewReady + 5) / 6} min"
-                    },
-                    onClick = onReview,
-                )
-                if (o.weakDue > 0) {
-                    PlanRow(
-                        done = false,
-                        title = "Punti deboli",
-                        detail = (if (o.weakDue == 1) "1 item you missed is" else "${o.weakDue} items you missed are") +
-                            " ready for another go, about ${(weakRound + 1) / 2} min",
-                        onClick = onPractice,
-                    )
-                }
-                if (o.speakAvailable) {
-                    PlanRow(
-                        done = o.speakDoneToday,
-                        title = "Parla",
-                        detail = if (o.speakDoneToday) {
-                            "Done today. Tap to say a few more"
-                        } else {
-                            "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min"
-                        },
-                        onClick = onSpeak,
-                    )
-                }
-                var showMore by rememberSaveable { mutableStateOf(false) }
-                val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
-                val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
-                val moreCount = listOf(true, topError != null, o.readSuggestion != null, o.listenSuggestion != null, o.probeAvailable, o.mixAvailable).count { it }
-                if (showMore) {
-                PlanRow(
-                    done = false,
-                    title = "Palestra",
-                    detail = "Short drills by skill: ears, numbers, verbs, pronouns, prepositions, English traps, tu and Lei, writing",
-                    onClick = onGym,
-                )
-                topError?.let { e ->
-                    PlanRow(
-                        done = false,
-                        title = "I tuoi errori: ${e.kind.italian.lowercase()}",
-                        detail = "Your commonest slip lately (${e.percent}%). A short round on just that, about 5 min",
-                        onClick = onErrors,
-                    )
-                }
-                o.readSuggestion?.let { r ->
-                    PlanRow(
-                        done = false,
-                        title = "Leggere: ${r.title}",
-                        detail = "About ${r.percent}% of the words are ones you know. Reading a little every day pays off.",
-                        onClick = { onStartLesson(r.unitId, r.lessonId) },
-                    )
-                }
-                o.listenSuggestion?.let { l ->
-                    PlanRow(
-                        done = false,
-                        title = "Ascoltare: ${l.title}",
-                        detail = "About ${l.percent}% of the words are ones you know.",
-                        onClick = { onStartLesson(l.unitId, l.lessonId) },
-                    )
-                }
-                if (o.probeAvailable) {
-                    PlanRow(
-                        done = false,
-                        title = "Ripasso a distanza",
-                        detail = "Questions you first answered weeks ago, to see what has really stayed",
-                        onClick = onProbe,
-                    )
-                }
-                if (o.mixAvailable) {
-                    PlanRow(
-                        done = o.mixDoneToday,
-                        title = "Mix del giorno",
-                        detail = if (o.mixDoneToday) {
-                            "Done today. Tap for another mix"
-                        } else {
-                            "${DailyMix.SIZE} mixed questions from lessons you have finished, about ${DailyMix.SIZE / 2} min"
-                        },
-                        onClick = onMix,
-                    )
-                }
-                }
-                TextButton(onClick = { showMore = !showMore }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (showMore) "Show less" else "More practice ($moreCount)")
-                }
+        val suggestions = buildList<Suggestion> {
+            if (o.weakDue > 0) {
+                add(Suggestion("Punti deboli", (if (o.weakDue == 1) "1 item you missed is" else "${o.weakDue} items you missed are") + " ready for another go, about ${(weakRound + 1) / 2} min", onPractice))
+            }
+            if (o.speakAvailable && !o.speakDoneToday) {
+                add(Suggestion("Parla", "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min", onSpeak))
+            }
+            topError?.let { e ->
+                add(Suggestion("I tuoi errori: ${e.kind.italian.lowercase()}", "Your commonest slip lately (${e.percent}%). A short round on just that", onErrors))
+            }
+            o.readSuggestion?.let { r ->
+                add(Suggestion("Leggere: ${r.title}", "You know about ${r.percent}% of the words", { onStartLesson(r.unitId, r.lessonId) }))
+            }
+            o.listenSuggestion?.let { l ->
+                add(Suggestion("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", { onStartLesson(l.unitId, l.lessonId) }))
+            }
+            if (o.probeAvailable) add(Suggestion("Ripasso a distanza", "Questions from weeks ago: what has really stayed?", onProbe))
+            if (o.mixAvailable && !o.mixDoneToday) {
+                add(Suggestion("Mix del giorno", "${DailyMix.SIZE} mixed questions from finished lessons, about ${DailyMix.SIZE / 2} min", onMix))
             }
         }
-        }
-
-        SpeakingCard(onConversation = onConversation, onOralExam = onOralExam, onOral = onOral)
-
-        ExamCard(o, onProgress = onProgress, onSettings = onExamSettings, onOral = onOral)
-
-        OutlinedButton(onClick = onProgress, modifier = Modifier.fillMaxWidth()) {
-            Text("Progress by skill and my writing")
-        }
-
-        // Level progress
-        Text("Your levels", style = MaterialTheme.typography.titleMedium)
-        val foundation = o.content.course.levels.filter { it.alwaysOpen }.map { it.id }.toSet()
-        o.progress.levelProgress().filter { lp -> lp.total > 0 && (lp.levelId !in foundation || lp.completed > 0) }.forEach { lp ->
+        if (suggestions.isNotEmpty()) {
+            var showAll by rememberSaveable { mutableStateOf(false) }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth()) {
-                    Text(lp.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    Text(
-                        if (lp.total == 0) "coming soon" else "${lp.completed}/${lp.total} lessons",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                SectionTitle("Suggeriti", "Picked for today")
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                        (if (showAll) suggestions else suggestions.take(SUGGESTIONS_SHOWN)).forEach { sug ->
+                            PlanRow(done = false, title = sug.title, detail = sug.detail, onClick = sug.onClick)
+                        }
+                        if (suggestions.size > SUGGESTIONS_SHOWN) {
+                            TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
+                                Text(if (showAll) "Show fewer" else "Show all ${suggestions.size}")
+                            }
+                        }
+                    }
                 }
-                LinearProgressIndicator(progress = { lp.fraction }, modifier = Modifier.fillMaxWidth())
             }
         }
-        Spacer(Modifier.height(16.dp))
+
+        // Where you are on the way: the current level, the exam, and the way into Progress.
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            SectionTitle("Il tuo percorso", "Your level and the exam")
+            PathCard(o, onCourse = onCourse, onProgress = onProgress, onSettings = onExamSettings, onOralExam = onOralExam, onOral = onOral)
+        }
+        Spacer(Modifier.height(8.dp))
     }
 }
 
-/** Entry to the speaking practice: free conversation scenes and the exam oral rehearsal. */
+/** How many suggestions show before "Show all". */
+private const val SUGGESTIONS_SHOWN = 3
+
+private class Suggestion(val title: String, val detail: String, val onClick: () -> Unit)
+
+/** The greeting and, under it, the streak in words. */
 @Composable
-private fun SpeakingCard(onConversation: () -> Unit, onOralExam: () -> Unit, onOral: () -> Unit) {
+private fun HomeHeader(greeting: String, streak: Int, practicedToday: Boolean, majorca: Boolean) {
+    val line = when {
+        streak > 1 && practicedToday -> "$streak giorni di fila. Today counts already."
+        streak > 1 -> "$streak giorni di fila"
+        practicedToday -> "You've practised today"
+        else -> "Ogni giorno conta"
+    }
+    if (majorca) {
+        Column {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(Majorca.Blue, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+            ) {
+                Text(greeting, style = MaterialTheme.typography.headlineMedium, color = Majorca.Cream)
+                Text(line, style = MaterialTheme.typography.bodyMedium, color = Majorca.Cream.copy(alpha = 0.85f))
+            }
+            Box(Modifier.fillMaxWidth().height(6.dp).background(Majorca.Terracotta))
+        }
+    } else {
+        Column {
+            Text(greeting, style = MaterialTheme.typography.headlineMedium)
+            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** A section heading: Italian title, English line under it. */
+@Composable
+private fun SectionTitle(title: String, subtitle: String) {
+    Column {
+        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** One dismissible notice (what's new, the weekly recap). */
+@Composable
+private fun Notice(title: String, text: String, dismiss: String, onDismiss: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Parliamo!", style = MaterialTheme.typography.titleMedium)
-            Text(
-                "Talk with a partner who answers what you say, from your first day to the exam oral.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onConversation) { Text("Conversazione") }
-                OutlinedButton(onClick = onOralExam) { Text("Esame orale") }
-            }
-            TextButton(onClick = onOral) { Text("Quick speaking rounds") }
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp, top = 2.dp))
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(dismiss) }
         }
     }
 }
 
-/** Countdown to the exam, the weekly pace that keeps to it, and a rough score against the pass marks. */
+/** The current level with its bar, the exam countdown and a rough estimate, and links to Progress and the oral. */
 @Composable
-private fun ExamCard(o: Overview, onProgress: () -> Unit, onSettings: () -> Unit, onOral: () -> Unit) {
+private fun PathCard(
+    o: Overview,
+    onCourse: () -> Unit,
+    onProgress: () -> Unit,
+    onSettings: () -> Unit,
+    onOralExam: () -> Unit,
+    onOral: () -> Unit,
+) {
     val today = LocalDate.now().toEpochDay()
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Esame CELI 3", style = MaterialTheme.typography.titleMedium)
+    val foundation = o.content.course.levels.filter { it.alwaysOpen }.map { it.id }.toSet()
+    val levels = o.progress.levelProgress().filter { lp -> lp.total > 0 && lp.levelId !in foundation }
+    val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (current != null) {
+                Column(
+                    Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(onClick = onCourse),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Row {
+                        Text(current.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Text("${current.completed} of ${current.total} lessons", style = MaterialTheme.typography.bodySmall)
+                    }
+                    LinearProgressIndicator(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
+                }
+            }
             if (o.examDateEpochDay <= 0L) {
-                Text(
-                    "Set the day of your exam to see a countdown and how many lessons a week keep you on course. It is optional.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                TextButton(onClick = onSettings) { Text("Set exam date") }
+                Text("CELI 3: set the exam day for a countdown and a weekly pace.", style = MaterialTheme.typography.bodyMedium)
             } else {
                 val left = ExamPlan.daysLeft(o.examDateEpochDay, today)
+                val pace = ExamPlan.lessonsPerWeek(o.remainingLessons, left)
                 Text(
                     when {
-                        left > 1 -> "$left days to go"
-                        left == 1 -> "The exam is tomorrow"
-                        left == 0 -> "The exam is today. In bocca al lupo!"
-                        else -> "The exam date has passed. You can set a new one in Settings."
+                        left > 1 -> "CELI 3 in $left days" + (pace?.let { " · about $it lessons a week" } ?: "")
+                        left == 1 -> "CELI 3 tomorrow. In bocca al lupo!"
+                        left == 0 -> "CELI 3 today. In bocca al lupo!"
+                        else -> "The exam date has passed; set a new one in Settings."
                     },
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
                 )
-                val pace = ExamPlan.lessonsPerWeek(o.remainingLessons, left)
-                val paceLine = when {
-                    left < 0 -> null
-                    o.remainingLessons == 0 -> "You have finished every lesson up to B2. Keep going with reviews and the mock papers."
-                    pace == null -> null
-                    else -> "${o.remainingLessons} lessons to finish B2: about $pace a week gets you there."
-                }
-                paceLine?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             }
-            ReadinessLines(o.readiness)
-            Row {
-                TextButton(onClick = onProgress) { Text("Estimate by part") }
-                TextButton(onClick = onOral) { Text("Prova orale") }
+            estimateLine(o.readiness)?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onProgress) { Text("Progressi") }
+                TextButton(onClick = onOralExam) { Text("Esame orale") }
+                if (o.examDateEpochDay <= 0L) {
+                    TextButton(onClick = onSettings) { Text("Set date") }
+                } else {
+                    TextButton(onClick = onOral) { Text("Prova orale") }
+                }
             }
         }
     }
 }
 
-@Composable
-private fun ReadinessLines(r: Readiness) {
-    val written = r.written
-    val oral = r.oral
-    if (written == null && oral == null) {
-        Text(
-            "A score estimate appears once you have answered enough in each skill.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        return
-    }
-    fun line(label: String, points: Int?, max: Int, pass: Int): String {
-        if (points == null) return "$label: not enough answers yet"
+/** One line: a rough score against the pass marks, or null before there are enough answers. */
+private fun estimateLine(r: Readiness): String? {
+    fun part(label: String, points: Int?, max: Int, pass: Int): String? {
+        if (points == null) return null
         val where = when (ExamReadiness.standing(points, pass, max)) {
-            Standing.ABOVE -> "above the pass mark"
-            Standing.NEAR -> "close to the pass mark"
-            Standing.BELOW -> "below the pass mark"
+            Standing.ABOVE -> "above"
+            Standing.NEAR -> "near"
+            Standing.BELOW -> "below"
         }
-        return "$label: about $points of $max, $where ($pass)"
+        return "$label about $points/$max ($where the pass mark of $pass)"
     }
-    Text(line("Written", written, ExamReadiness.WRITTEN_MAX, ExamReadiness.WRITTEN_PASS), style = MaterialTheme.typography.bodyMedium)
-    Text(line("Oral", oral, ExamReadiness.ORAL_MAX, ExamReadiness.ORAL_PASS), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        "A rough guide from your lesson answers, not a prediction.",
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    val parts = listOfNotNull(
+        part("Written", r.written, ExamReadiness.WRITTEN_MAX, ExamReadiness.WRITTEN_PASS),
+        part("oral", r.oral, ExamReadiness.ORAL_MAX, ExamReadiness.ORAL_PASS),
     )
+    if (parts.isEmpty()) return null
+    return parts.joinToString(", ").replaceFirstChar { it.uppercase() } + ". A rough guide, not a prediction."
 }
 
 /** One line of today's plan: a tick or an open circle, what it is, and how much there is. */
@@ -554,41 +407,5 @@ private fun PlanRow(done: Boolean, title: String, detail: String, onClick: (() -
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-    }
-}
-
-private enum class TileStyle { PLAIN, BLUE, TERRACOTTA }
-
-/** A square "ceramic tile" shortcut: thick blue border, a faint dotted pattern and a big icon. */
-@Composable
-private fun MajorcaTile(
-    icon: String,
-    title: String,
-    subtitle: String,
-    style: TileStyle,
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    val bg = when (style) {
-        TileStyle.PLAIN -> Color.White
-        TileStyle.BLUE -> Majorca.Blue
-        TileStyle.TERRACOTTA -> Majorca.Terracotta
-    }
-    val fg = if (style == TileStyle.PLAIN) Majorca.Blue else Color.White
-    val border = if (style == TileStyle.TERRACOTTA) Majorca.TerracottaDark else Majorca.Blue
-    val shape = RoundedCornerShape(6.dp)
-    Column(
-        modifier = modifier
-            .aspectRatio(1.1f)
-            .clip(shape)
-            .background(bg)
-            .border(BorderStroke(3.dp, border), shape)
-            .clickable(onClick = onClick)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.Bottom,
-    ) {
-        Text(icon, fontSize = 30.sp, modifier = Modifier.padding(bottom = 6.dp).clearAndSetSemantics { })
-        Text(title, color = fg, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        Text(subtitle, color = fg.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall, maxLines = 2)
     }
 }

@@ -1,5 +1,11 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Tab
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -128,18 +134,21 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
+fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("I tuoi progressi") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
+            // As a bottom-bar tab the app's own top bar shows; a back arrow only when opened on its own.
+            if (onBack != null) {
+                TopAppBar(
+                    title = { Text("I tuoi progressi") },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    },
+                )
+            }
         },
     ) { padding ->
         val s = state
@@ -147,115 +156,139 @@ fun ProgressScreen(onBack: () -> Unit, onOpenUnit: (String) -> Unit, onOpenWriti
             Box(Modifier.fillMaxSize().padding(padding)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
             return@Scaffold
         }
+        // Four tabs instead of one long scroll, so each question has its own place:
+        // how am I doing, what do I get wrong, am I ready for the exam, what have I written.
+        var tab by rememberSaveable { mutableIntStateOf(0) }
+        val scroll = rememberScrollState()
+        LaunchedEffect(tab) { scroll.scrollTo(0) }
+        Column(Modifier.fillMaxSize().padding(padding)) {
+        TabRow(selectedTabIndex = tab) {
+            PROGRESS_TABS.forEachIndexed { i, label ->
+                Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label) })
+            }
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            CanDoSection()
+            when (tab) {
+                0 -> {
+                    CanDoSection()
 
-            Text("By skill", style = MaterialTheme.typography.titleLarge)
-            Text(
-                if (s.totalAnswers == 0) {
-                    "Nothing to show yet. Finish a lesson and your answers will be counted here."
-                } else {
-                    "How often your answers were right, from ${s.totalAnswers} answers in lessons. " +
-                        "An \"almost\" counts half. Recent means the last ${SkillStats.RECENT_DAYS} days."
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            s.skills.forEach { SkillRow(it) }
-            Text(
-                "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+                    Text("By skill", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        if (s.totalAnswers == 0) {
+                            "Nothing to show yet. Finish a lesson and your answers will be counted here."
+                        } else {
+                            "How often your answers were right, from ${s.totalAnswers} answers in lessons. " +
+                                "An \"almost\" counts half. Recent means the last ${SkillStats.RECENT_DAYS} days."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    s.skills.forEach { SkillRow(it) }
+                    Text(
+                        "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
 
-            Text("Italian in, words", style = MaterialTheme.typography.titleLarge)
-            Text(
-                "Reading gains build up over months of steady practice, so the app counts how much Italian goes in, not only how many answers are right.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (s.volume.isEmpty) {
-                Text("Nothing yet. Reading and listening exercises add to these counts.", style = MaterialTheme.typography.bodyMedium)
-            } else {
-                Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
-                Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
-            }
-
-            VocabSection()
-
-            Text("What stays", style = MaterialTheme.typography.titleLarge)
-            Text(
-                s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
-                    ?: "Not enough yet. After a few weeks, Ripasso a distanza on Today asks old questions again and shows how much has stayed.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-
-            Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
-            ReadinessTable(s.readiness)
-
-            ErrorProfileSection(onDrill = onDrillErrors)
-
-            Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
-            if (s.weak.isEmpty()) {
-                Text(
-                    "No weak topics right now. A unit appears here when its recent grammar answers drop below ${SkillStats.WEAK_BELOW_PERCENT}%.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            s.weak.forEach { row ->
-                Card(onClick = { onOpenUnit(row.topic.unitId) }, modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(row.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                            Text("${row.topic.percent}%", style = MaterialTheme.typography.titleMedium)
-                        }
-                        if (row.focus.isNotBlank()) {
-                            Text(
-                                row.focus,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        Text("Last ${row.topic.answers} answers. Tap to open the unit.", style = MaterialTheme.typography.bodySmall)
+                    Text("Italian in, words", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Reading gains build up over months of steady practice, so the app counts how much Italian goes in, not only how many answers are right.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (s.volume.isEmpty) {
+                        Text("Nothing yet. Reading and listening exercises add to these counts.", style = MaterialTheme.typography.bodyMedium)
+                    } else {
+                        Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
                     }
+
+                    VocabSection()
+
+                    Text("What stays", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
+                            ?: "Not enough yet. After a few weeks, Ripasso a distanza in Pratica asks old questions again and shows how much has stayed.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+
+                }
+                1 -> {
+                    ErrorProfileSection(onDrill = onDrillErrors)
+
+                    Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
+                    if (s.weak.isEmpty()) {
+                        Text(
+                            "No weak topics right now. A unit appears here when its recent grammar answers drop below ${SkillStats.WEAK_BELOW_PERCENT}%.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    s.weak.forEach { row ->
+                        Card(onClick = { onOpenUnit(row.topic.unitId) }, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(row.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                    Text("${row.topic.percent}%", style = MaterialTheme.typography.titleMedium)
+                                }
+                                if (row.focus.isNotBlank()) {
+                                    Text(
+                                        row.focus,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 3,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                Text("Last ${row.topic.answers} answers. Tap to open the unit.", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+
+                }
+                2 -> {
+                    Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
+                    ReadinessTable(s.readiness)
+
+                    Text("Real practice papers", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Score a past paper you did on paper and compare it with the pass marks.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedButton(onClick = onOpenPapers, modifier = Modifier.fillMaxWidth()) { Text("Prove ufficiali: log a paper") }
+
+                    Text("Speaking practice", style = MaterialTheme.typography.titleLarge)
+                    OralSummary()
+                    OutlinedButton(onClick = onOpenOral, modifier = Modifier.fillMaxWidth()) { Text("Prova orale: record and score yourself") }
+
+                    RepertoireSection(onPractise = onOpenConversation)
+
+                }
+                else -> {
+                    Text("Writing", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Every text you finish in a writing exercise is kept, with the model answer and your own scores.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedButton(onClick = onOpenWriting, modifier = Modifier.fillMaxWidth()) { Text("I miei testi") }
+                    OutlinedButton(onClick = onOpenDiary, modifier = Modifier.fillMaxWidth()) { Text("Diario: a few sentences a day") }
+                    OutlinedButton(onClick = onOpenGrowth, modifier = Modifier.fillMaxWidth()) { Text("Il tuo italiano cresce: how your writing has grown") }
                 }
             }
-
-            Text("Speaking practice", style = MaterialTheme.typography.titleLarge)
-            OralSummary()
-            OutlinedButton(onClick = onOpenOral, modifier = Modifier.fillMaxWidth()) { Text("Prova orale: record and score yourself") }
-
-            RepertoireSection(onPractise = onOpenConversation)
-
-            Text("Real practice papers", style = MaterialTheme.typography.titleLarge)
-            Text(
-                "Score a past paper you did on paper and compare it with the pass marks.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            OutlinedButton(onClick = onOpenPapers, modifier = Modifier.fillMaxWidth()) { Text("Prove ufficiali: log a paper") }
-
-            Text("Writing", style = MaterialTheme.typography.titleLarge)
-            Text(
-                "Every text you finish in a writing exercise is kept, with the model answer and your own scores.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            OutlinedButton(onClick = onOpenWriting, modifier = Modifier.fillMaxWidth()) { Text("I miei testi") }
-            OutlinedButton(onClick = onOpenDiary, modifier = Modifier.fillMaxWidth()) { Text("Diario: a few sentences a day") }
-            OutlinedButton(onClick = onOpenGrowth, modifier = Modifier.fillMaxWidth()) { Text("Il tuo italiano cresce: how your writing has grown") }
+        }
         }
     }
 }
+
+/** The Progress tabs, in order. */
+private val PROGRESS_TABS = listOf("Abilità", "Errori", "Esame", "Testi")
 
 @Composable
 private fun SkillRow(score: SkillScore) {
