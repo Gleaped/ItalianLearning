@@ -120,6 +120,9 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
+        // Leave the lesson (Back asks first), then the unit, to get the bottom bar back.
+        back()
+        open("Leave")
         back()
         tab("Pratica")?.let {
             open("Scioltezza")
