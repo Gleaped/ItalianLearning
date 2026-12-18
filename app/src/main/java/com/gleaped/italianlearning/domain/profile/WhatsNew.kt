@@ -12,6 +12,7 @@ object WhatsNew {
         WhatsNewNote(4, "New: a second recorded voice style, Velluto, warm, low and unhurried. Choose it in Settings under More audio options, after the voice pack is downloaded again."),
         WhatsNewNote(5, "New: La sessione di oggi. One tap on Today and the app takes you through review, your next lesson, the items you missed and a little speaking, in that order. Skip a step or stop whenever you like."),
         WhatsNewNote(6, "New: completely new recorded voices, made with a modern Italian speech model. Choose the woman's voice and the man's voice separately, listen to each and download the ones you like in Settings, Audio & speaking."),
+        WhatsNewNote(7, "New: simpler navigation. The tabs are now Oggi, Corso, Pratica, Ripasso and Progressi. Pratica holds speaking, your weak spots and every drill; Settings is the gear at the top, and Grammatica opens from the top of Corso."),
     )
 
     /** The newest note the learner has not dismissed yet. */

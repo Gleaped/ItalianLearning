@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -128,13 +129,20 @@ data class PendingDeepLink(val target: ReminderTarget, val id: Long)
 /** [label] is the bottom-bar label, [title] the top app bar title. */
 private data class TopLevel(val route: String, val label: String, val title: String, @param:DrawableRes val icon: Int)
 
-// Five destinations: Material's maximum for a navigation bar.
+// Five destinations, one per kind of thing to do: today's session, the course, extra practice,
+// review cards and progress. Grammar lives in the course; Settings is the gear in the top bar.
 private val topLevel = listOf(
-    TopLevel(Routes.TODAY, "Today", "Oggi", R.drawable.ic_today),
-    TopLevel(Routes.COURSE, "Course", "Il corso", R.drawable.ic_map),
-    TopLevel(Routes.GRAMMAR, "Grammar", "Grammatica", R.drawable.ic_book),
-    TopLevel(Routes.REVIEW, "Review", "Ripasso", R.drawable.ic_cards),
-    TopLevel(Routes.SETTINGS, "Settings", "Impostazioni", R.drawable.ic_settings),
+    TopLevel(Routes.TODAY, "Oggi", "Oggi", R.drawable.ic_today),
+    TopLevel(Routes.COURSE, "Corso", "Il corso", R.drawable.ic_map),
+    TopLevel(Routes.GYM, "Pratica", "Pratica", R.drawable.ic_practice),
+    TopLevel(Routes.REVIEW, "Ripasso", "Ripasso", R.drawable.ic_cards),
+    TopLevel(Routes.PROGRESS, "Progressi", "I tuoi progressi", R.drawable.ic_progress),
+)
+
+/** Screens without their own top bar that are not tabs: the shared top bar gives them a title and Back. */
+private val plainScreens = mapOf(
+    Routes.SETTINGS to "Impostazioni",
+    Routes.GRAMMAR to "Grammatica",
 )
 
 private fun NavHostController.navigateTopLevel(route: String) {
@@ -157,6 +165,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     val currentRoute = backStack?.destination?.route
     val currentTopLevel = topLevel.firstOrNull { it.route == currentRoute }
     val showBottomBar = currentTopLevel != null
+    val plainTitle = plainScreens[currentRoute]
     val container = LocalAppContainer.current
     // Cards a review session would offer now, shown as a badge on the Review tab.
     val reviewReady by remember(container) {
@@ -206,14 +215,27 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
 
     Scaffold(
         topBar = {
-            if (currentTopLevel != null) {
+            val title = currentTopLevel?.title ?: plainTitle
+            if (title != null) {
                 val majorca = LocalUiStyle.current == UiStyle.MAJORCA
                 Column {
                     TopAppBar(
-                        title = { Text(currentTopLevel.title) },
+                        title = { Text(title) },
+                        navigationIcon = {
+                            if (currentTopLevel == null) {
+                                IconButton(onClick = { nav.popBackStack() }) {
+                                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                                }
+                            }
+                        },
                         actions = {
                             IconButton(onClick = { nav.navigate(Routes.LOOKUP) { launchSingleTop = true } }) {
                                 Icon(Icons.Filled.Search, contentDescription = "Look up a word")
+                            }
+                            if (currentTopLevel != null) {
+                                IconButton(onClick = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } }) {
+                                    Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings")
+                                }
                             }
                         },
                         colors = if (majorca) {
@@ -244,8 +266,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             selected = currentRoute == item.route,
                             onClick = { nav.navigateTopLevel(item.route) },
                             icon = {
+                                // A quiet dot, not a count: a big number reads as a pile to get through.
                                 if (item.route == Routes.REVIEW && reviewReady > 0) {
-                                    BadgedBox(badge = { Badge { Text(if (reviewReady > 99) "99+" else "$reviewReady") } }) {
+                                    BadgedBox(badge = { Badge() }) {
                                         Icon(painterResource(item.icon), contentDescription = null)
                                     }
                                 } else {
@@ -297,16 +320,16 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onReview = { nav.navigateTopLevel(Routes.REVIEW) },
                         onCourse = { nav.navigateTopLevel(Routes.COURSE) },
                         onPractice = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.WEAK_LESSON_ID)) },
-                        onProgress = { nav.navigate(Routes.PROGRESS) { launchSingleTop = true } },
+                        onProgress = { nav.navigateTopLevel(Routes.PROGRESS) },
                         onMix = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.MIX_LESSON_ID)) },
                         onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
                         onErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
-                        onExamSettings = { nav.navigateTopLevel(Routes.SETTINGS) },
+                        onExamSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
-                        onGym = { nav.navigate(Routes.GYM) { launchSingleTop = true } },
+                        onGym = { nav.navigateTopLevel(Routes.GYM) },
                         onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
                         onResumeSession = { session?.current?.let { openStep(it) } },
                         onEndSession = { GuidedSessionHolder.stop() },
@@ -314,7 +337,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.PROGRESS) {
                     ProgressScreen(
-                        onBack = { nav.popBackStack() },
+                        onBack = null,
+                        onExamSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) },
                         onOpenWriting = { nav.navigate(Routes.WRITING) { launchSingleTop = true } },
                         onOpenOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
@@ -339,8 +363,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.GYM) {
                     fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+                    fun lesson(id: String) = nav.navigate(Routes.lesson(Practice.UNIT_ID, id))
                     com.gleaped.italianlearning.ui.practice.PracticeHubScreen(
-                        onBack = { nav.popBackStack() },
+                        onBack = null,
+                        onConversation = { go(Routes.CONVERSATION) },
+                        onOralExam = { go(Routes.ORAL_EXAM) },
+                        onOral = { go(Routes.ORAL) },
+                        onSpeak = { lesson(Practice.SPEAK_LESSON_ID) },
+                        onWeak = { lesson(Practice.WEAK_LESSON_ID) },
+                        onErrors = { lesson(Practice.ERRORS_LESSON_ID) },
+                        onMix = { lesson(Practice.MIX_LESSON_ID) },
+                        onProbe = { lesson(Practice.PROBE_LESSON_ID) },
+                        onOpenLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
+                        onPapers = { go(Routes.PAPERS) },
                         onEars = { go(Routes.EARS) },
                         onNumbers = { go(Routes.NUMBERS) },
                         onRadio = { go(Routes.RADIO) },
@@ -434,6 +469,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.COURSE) {
                     CourseMapScreen(
+                        onOpenGrammar = { nav.navigate(Routes.GRAMMAR) { launchSingleTop = true } },
                         onOpenLevel = { nav.navigate(Routes.level(it)) },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) },
                     )
