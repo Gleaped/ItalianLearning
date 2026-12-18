@@ -78,6 +78,7 @@ fun PracticeHubScreen(
     onTraps: () -> Unit,
     onDiary: () -> Unit,
     onFormal: () -> Unit = {},
+    onFluency: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
     onOral: () -> Unit = {},
@@ -111,6 +112,7 @@ fun PracticeHubScreen(
                 ),
             )
         }
+        add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
         add(Drill("Esame orale", "The CELI 3 oral, rehearsed with an examiner", "15 min", onOralExam))
         add(Drill("Prova orale", "Record an exam task, listen back and score yourself", "5 min", onOral))
     }
