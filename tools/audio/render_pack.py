@@ -548,12 +548,13 @@ def kept_files(previous: Path, items, sigs):
         return kept
     for manifest in previous.glob("*/manifest.json"):
         try:
-            old = json.loads(manifest.read_text()).get("voices", {})
+            data = json.loads(manifest.read_text())
         except ValueError:
             continue
+        old, stale = data.get("voices", {}), set(data.get("stale", []))
         for f in manifest.parent.glob("*.m4a"):
             item = items.get(f.stem)
-            if item and old.get(item[1]) == sigs.get(item[1]):
+            if item and f.stem not in stale and old.get(item[1]) == sigs.get(item[1]):
                 kept[f.stem] = f
     return kept
 
@@ -721,6 +722,15 @@ def cmd_publish(args):
     for f in Path(args.shards).glob("**/*.m4a"):
         if f.stem in items:
             files[f.stem] = f
+    # While a new voice or model is rendered over several runs, a line not yet redone keeps its older
+    # recording so the app still plays it; "stale" in the manifest makes the next run redo it.
+    stale = set()
+    if args.previous:
+        for f in Path(args.previous).glob("voicepack*/*.m4a"):
+            if f.stem in items and f.stem not in files:
+                files[f.stem] = f
+                stale.add(f.stem)
+    print(f"{len(stale)} lines keep an older recording until they are rendered again", file=sys.stderr)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     packs = {}
@@ -742,7 +752,8 @@ def cmd_publish(args):
         voices = {v: sigs[v] for v in lines.voices() if pack_of(v) == pack}
         wanted = sum(1 for _, v in items.values() if pack_of(v) == pack)
         manifest = {"voices": voices, "count": len(members), "wanted": wanted,
-                    "names": {v: VOICE_DEFS[v]["name"] for v in voices}}
+                    "names": {v: VOICE_DEFS[v]["name"] for v in voices},
+                    "stale": sorted(k for k, _ in members if k in stale)}
         with zipfile.ZipFile(out / pack, "w", zipfile.ZIP_STORED) as z:
             for k, f in members:
                 z.write(f, f"{k}.m4a")
