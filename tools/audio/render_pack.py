@@ -42,7 +42,7 @@ VOICES_FILE = Path(__file__).resolve().parent / "voices.json"
 # Bump when the rendering itself changes (chunking, loudness, encoding) to re-render every voice.
 RENDER_VERSION = "q1"
 DESIGN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
-DEFAULT_BASE_MODEL = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+DEFAULT_BASE_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 LANGUAGE = "Italian"
 SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
