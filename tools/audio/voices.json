@@ -67,10 +67,10 @@
     },
     "i": {
       "name": "Vivace (lei)",
-      "seed": 33,
-      "describe": "A young native Italian woman in her mid twenties speaking lively, friendly Italian. Medium pitch with a warm, full, natural timbre, never high-pitched, thin or shrill. Upbeat and expressive but realistic, like a radio presenter chatting with a friend. Clean, natural, close-microphone studio recording.",
+      "seed": 41,
+      "describe": "A native Italian woman in her late twenties from Rome, friendly and lively. Warm, rounded mid-range voice with natural chest resonance, never high, thin, nasal or metallic. A smile in the voice, natural expressive intonation, relaxed medium-fast pace, like a podcast host talking with a friend. Clean close-microphone studio recording, no reverb, no echo.",
       "reference": "refs/i.wav",
-      "_note": "Chosen Dec 17: option 3 of the round-2 design (seed 33, third candidate). Still not great: see the issue to redesign it."
+      "_note": "Chosen Dec 18: option 1 of the round-3 redesign (issue 83)."
     },
     "j": {
       "name": "Vivace (lui)",
