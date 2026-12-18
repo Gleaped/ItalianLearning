@@ -53,10 +53,25 @@ WOMEN, MEN, TALKERS = CONFIG["women"], CONFIG["men"], CONFIG["talkers"]
 REFS_DIR = VOICES_FILE.parent
 SAMPLE = CONFIG["sample"]
 REFERENCE_TEXT = CONFIG["referenceText"]
-# Unit files write {name} for the learner and the app swaps in their name before it speaks a line,
-# so those lines are recorded once per name here: the app's default (DEFAULT_LEARNER_NAME) and the names listed.
-LEARNER_NAMES = CONFIG.get("learnerNames", ["Alex"])
+# Unit files write {name} for the learner and the app swaps in their name. A line that only greets
+# them by name is recorded without it, so it plays for any name (NameInAudio.kt in the app).
 NAME_PLACEHOLDER = "{name}"
+NAME_AFTER_COMMA = re.compile(r",[ \t]*\{name\}[ \t]*(?=[,.!?])")
+NAME_AFTER_GREETING = re.compile(
+    r"\b(Ciao|ciao|Buongiorno|buongiorno|Buonasera|buonasera|Grazie|grazie|mille|Scusa|scusa)[ \t]+\{name\}(?=[ \t]*[,.!?])"
+)
+NAME_SIGN_OFF = re.compile(r"(?:,[ \t]*|[ \t]*\n\s*)\{name\}(?:[ \t]+Smith)?\s*$")
+
+
+def spoken_without_name(text: str):
+    """NameInAudio.spoken: the recorded text of a line written with {name}, or None when the name
+    carries the meaning ("Mi chiamo {name}.") and the phone's voice must read it."""
+    if NAME_PLACEHOLDER not in text:
+        return text
+    text = NAME_SIGN_OFF.sub("", text)
+    text = NAME_AFTER_COMMA.sub("", text)
+    text = NAME_AFTER_GREETING.sub(r"\1", text)
+    return None if NAME_PLACEHOLDER in text else text
 
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
@@ -115,6 +130,8 @@ class Lines:
         self.items = {}
 
     def add(self, text, voice="a", twins=True):
+        if isinstance(text, str):
+            text = spoken_without_name(text)
         if isinstance(text, str) and text.strip():
             self.items.setdefault(key(text, voice), (norm(text), voice))
             if twins:
@@ -219,18 +236,9 @@ def collect_say_it(e, out: Lines):
         out.add(" ".join(e.get("tiles", [])))
 
 
-def unit_variants(f: Path):
-    """The unit as the app parses it: {name} replaced by each learner name (LearnerName.substitute)."""
-    raw = f.read_text(encoding="utf-8")
-    if NAME_PLACEHOLDER not in raw:
-        return [json.loads(raw)]
-    return [json.loads(raw.replace(NAME_PLACEHOLDER, n)) for n in LEARNER_NAMES]
-
-
 def collect_units(out: Lines):
     for f in sorted((ASSETS / "course" / "units").glob("*.json")):
-        for unit in unit_variants(f):
-            collect_unit(unit, out)
+        collect_unit(json.loads(f.read_text(encoding="utf-8")), out)
 
 
 def collect_unit(unit, out: Lines):

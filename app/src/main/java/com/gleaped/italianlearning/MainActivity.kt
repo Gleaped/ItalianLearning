@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.gleaped.italianlearning.data.settings.Settings
+import com.gleaped.italianlearning.domain.profile.LearnerName
 import com.gleaped.italianlearning.reminders.DeepLinks
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.navigation.AppNavigation
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
             val settings = loaded ?: Settings(onboarded = true)
             LaunchedEffect(settings.speechRate) { container.tts.setRate(settings.speechRate) }
             LaunchedEffect(settings.voiceStyle) { container.tts.voiceStyle = settings.voiceStyle }
+            LaunchedEffect(settings.displayName) { container.tts.learnerName = LearnerName.clean(settings.displayName) }
             LaunchedEffect(settings.voiceName) { container.tts.setPreferredVoice(settings.voiceName) }
             CompositionLocalProvider(LocalAppContainer provides container) {
                 ItalianoTheme(themeMode = settings.themeMode, textSize = settings.textSize, uiStyle = settings.uiStyle) {

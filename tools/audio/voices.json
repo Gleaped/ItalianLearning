@@ -19,10 +19,6 @@
     "f"
   ],
   "defaultPack": "voicepack.zip",
-  "learnerNames": [
-    "Alex",
-    "Richard"
-  ],
   "voices": {
     "a": {
       "name": "Chiara",
