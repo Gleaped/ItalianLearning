@@ -655,6 +655,7 @@ internal fun SpeakOrType(
     speechEnabled: Boolean,
     onResponses: (List<String>) -> Unit,
     onSkip: () -> Unit,
+    expected: String? = null,
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -669,6 +670,7 @@ internal fun SpeakOrType(
             SpeechCapture(
                 enabled = !answered,
                 onResult = onResponses,
+                expected = expected,
                 onUnavailable = { reason ->
                     unavailableReason = when (reason) {
                         com.gleaped.italianlearning.speech.SpeechUnavailable.PERMISSION_DENIED ->
@@ -731,6 +733,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
         SpeakOrType(
             answered = answered,
             speechEnabled = speechEnabled,
+            expected = e.text,
             onResponses = { alternatives ->
                 val (verdict, score) = Grader.gradeSpeakRepeat(alternatives, e.text)
                 val best = alternatives.maxByOrNull { Grader.wordOverlap(it, e.text) }.orEmpty()
@@ -788,6 +791,7 @@ private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEn
         SpeakOrType(
             answered = answered,
             speechEnabled = speechEnabled,
+            expected = e.text,
             onResponses = { alternatives ->
                 val (verdict, score) = Grader.gradeSpeakRepeat(alternatives, e.text)
                 val best = alternatives.maxByOrNull { Grader.wordOverlap(it, e.text) }.orEmpty()
@@ -1023,6 +1027,7 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
                 SpeakOrType(
                     answered = false,
                     speechEnabled = speechEnabled,
+                    expected = current.text.takeIf { current.keywords.isEmpty() },
                     onResponses = { alternatives ->
                         val exact = current.keywords.isEmpty()
                         val verdict = if (exact) {

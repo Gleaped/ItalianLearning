@@ -72,4 +72,13 @@ class SpokenNumbersTest {
         assertFalse(WhisperTuning.cpuSupported(a53))
         assertFalse(WhisperTuning.cpuSupported(""))
     }
+
+    @Test
+    fun listeningEndsOnlyOnceTheWholeSentenceIsIn() {
+        assertTrue(SpokenWords.coversAll("vorrei un caffè per favore", "Vorrei un caffè, per favore."))
+        assertFalse(SpokenWords.coversAll("vorrei un caffè", "Vorrei un caffè, per favore."))
+        assertTrue(SpokenWords.coversAll("ho 3 gatti", "Ho tre gatti."))
+        assertFalse(SpokenWords.coversAll("", "Ciao"))
+        assertFalse(SpokenWords.coversAll("ciao", ""))
+    }
 }

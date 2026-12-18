@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.gleaped.italianlearning.R
+import com.gleaped.italianlearning.domain.speech.SpokenWords
 
 /** Why speech could not be used; the caller then offers typing or skipping. */
 enum class SpeechUnavailable { PERMISSION_DENIED, NO_RECOGNIZER, LANGUAGE_UNAVAILABLE }
@@ -64,6 +65,11 @@ fun SpeechCapture(
     onResult: (List<String>) -> Unit,
     onUnavailable: (SpeechUnavailable) -> Unit,
     modifier: Modifier = Modifier,
+    /**
+     * The sentence the learner is meant to say, when there is one. Once every word of it has been heard
+     * and the learner pauses, listening ends at once instead of waiting out the silence.
+     */
+    expected: String? = null,
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -87,6 +93,8 @@ fun SpeechCapture(
     var transcribing by remember { mutableStateOf(false) }
     val currentOnResult by rememberUpdatedState(onResult)
     val currentOnUnavailable by rememberUpdatedState(onUnavailable)
+    val currentExpected by rememberUpdatedState(expected)
+    val earlyStop = remember { AtomicBoolean(false) }
     var listening by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var partial by remember { mutableStateOf("") }
@@ -179,6 +187,12 @@ fun SpeechCapture(
                 override fun onPartialResults(partialResults: Bundle?) {
                     // The words appear as they are recognised, so the learner sees at once that the phone hears them.
                     partial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                    // The whole sentence has been said: finish now rather than wait for Android's silence timeout.
+                    val target = currentExpected
+                    if (target != null && partial.isNotBlank() && !earlyStop.get() && SpokenWords.coversAll(partial, target)) {
+                        earlyStop.set(true)
+                        recognizer?.stopListening()
+                    }
                 }
 
                 override fun onEvent(eventType: Int, params: Bundle?) = Unit
@@ -200,6 +214,7 @@ fun SpeechCapture(
         partial = ""
         offerOfflinePack = false
         status = "Ascolto…"
+        earlyStop.set(false)
         r.startListening(intent)
     }
 
@@ -207,6 +222,7 @@ fun SpeechCapture(
         // The microphone must not pick up the app's own voice.
         tts.stop()
         whisperStop.set(false)
+        earlyStop.set(false)
         listening = true
         transcribing = false
         partial = ""
@@ -227,6 +243,13 @@ fun SpeechCapture(
                 while (isActive && !recordingDone) {
                     delay(LIVE_STEP_MS)
                     waited += LIVE_STEP_MS
+                    // Every word of the sentence is in and the learner has paused: stop listening now.
+                    val target = currentExpected
+                    if (target != null && live.quietMillis >= EARLY_STOP_QUIET_MS &&
+                        liveText?.let { SpokenWords.coversAll(it, target) } == true
+                    ) {
+                        earlyStop.set(true)
+                    }
                     if (waited < LIVE_INTERVAL_MS) continue
                     waited = 0L
                     val ready = live.ready
@@ -241,7 +264,7 @@ fun SpeechCapture(
                 }
             }
             try {
-                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() }, live = live)
+                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() || earlyStop.get() }, live = live)
                 recordingDone = true
                 level = 0f
                 if (recording == null) {
@@ -255,7 +278,10 @@ fun SpeechCapture(
                 transcribing = true
                 status = "Sto trascrivendo… (transcribing)"
                 liveJob.join()
-                val covered = liveText?.takeIf { liveCount >= recording.samples.size }
+                // The last live pass is the answer if it heard all the speech, or if it already held the whole sentence.
+                val covered = liveText?.takeIf { text ->
+                    liveCount >= recording.samples.size || (earlyStop.get() && currentExpected?.let { SpokenWords.coversAll(text, it) } == true)
+                }
                 val text = covered ?: engine(recording.samples)
                 if (text.isNullOrBlank()) {
                     status = if (text == null) {
@@ -342,6 +368,7 @@ fun SpeechCapture(
 private const val LIVE_INTERVAL_MS = 900L
 private const val LIVE_STEP_MS = 100L
 private const val LIVE_TOO_SLOW_MS = 1_500L
+private const val EARLY_STOP_QUIET_MS = 400
 
 // SpeechRecognizer.ERROR_LANGUAGE_* were added in API 31; values inlined so minSdk 26 is fine.
 private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
