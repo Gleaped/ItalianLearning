@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,7 +23,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -307,7 +307,7 @@ private fun SkillRow(score: SkillScore) {
             }
             Text(overall?.let { "$it%" } ?: "–", style = MaterialTheme.typography.headlineSmall)
         }
-        LinearProgressIndicator(
+        ProgressBar(
             progress = { (overall ?: 0) / 100f },
             // The figures are in the text; the bar only repeats them.
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },

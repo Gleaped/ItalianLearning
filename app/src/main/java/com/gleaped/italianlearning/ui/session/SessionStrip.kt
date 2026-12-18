@@ -1,11 +1,11 @@
 package com.gleaped.italianlearning.ui.session
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -33,7 +33,7 @@ fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit) 
                 TextButton(onClick = onSkip) { Text("Skip") }
                 TextButton(onClick = onEnd) { Text("End") }
             }
-            LinearProgressIndicator(
+            ProgressBar(
                 progress = { session.index.toFloat() / session.steps.size.coerceAtLeast(1) },
                 modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
             )

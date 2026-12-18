@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import android.Manifest
 import android.content.Context
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.font.FontStyle
 import android.provider.Settings
@@ -317,7 +317,7 @@ fun SpeechCapture(
             textAlign = TextAlign.Center,
         )
         if (listening && !transcribing) {
-            LinearProgressIndicator(progress = { level }, modifier = Modifier.fillMaxWidth(0.5f))
+            ProgressBar(progress = { level }, modifier = Modifier.fillMaxWidth(0.5f))
             if (partial.isNotBlank()) {
                 Text(
                     text = "“$partial”",

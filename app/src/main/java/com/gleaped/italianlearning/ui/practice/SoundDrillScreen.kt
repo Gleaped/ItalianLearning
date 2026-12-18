@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,7 +20,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -124,7 +124,7 @@ fun SoundDrillScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("$minutes of ${SoundDrill.GOAL_MINUTES} minutes trained", style = MaterialTheme.typography.labelLarge)
-                    LinearProgressIndicator(
+                    ProgressBar(
                         progress = { (minutes.toFloat() / SoundDrill.GOAL_MINUTES).coerceIn(0f, 1f) },
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -151,7 +151,7 @@ fun SoundDrillScreen(onBack: () -> Unit) {
                     LaunchedEffect(index, trials) { play(trial.word, trial.talker) }
                     val contrast = contrasts.firstOrNull { it.id == trial.contrastId }
                     Text("${index + 1} of ${trials.size} · ${contrast?.title.orEmpty()}", style = MaterialTheme.typography.labelLarge)
-                    LinearProgressIndicator(progress = { index.toFloat() / trials.size }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { index.toFloat() / trials.size }, modifier = Modifier.fillMaxWidth())
                     FilledTonalButton(onClick = { play(trial.word, trial.talker) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                         Text("Ascolta di nuovo")
                     }

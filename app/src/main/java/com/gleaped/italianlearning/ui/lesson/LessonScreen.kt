@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.practice.ListeningStrategy
 import com.gleaped.italianlearning.content.ListenChoose
 import androidx.compose.runtime.mutableStateListOf
@@ -34,7 +35,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -160,7 +160,7 @@ fun LessonScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.weight(1f))
+                                ProgressBar(progress = { s.progress }, modifier = Modifier.weight(1f))
                                 s.clock?.let { ExamCountdown(it) }
                             }
                             is LessonUiState.Finished -> Text(s.lesson.title)

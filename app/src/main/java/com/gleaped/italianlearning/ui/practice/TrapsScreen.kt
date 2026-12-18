@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -187,7 +187,7 @@ fun TrapsScreen(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     if (bank.isNotEmpty()) {
-                        LinearProgressIndicator(progress = { disarmed.toFloat() / bank.size }, modifier = Modifier.fillMaxWidth())
+                        ProgressBar(progress = { disarmed.toFloat() / bank.size }, modifier = Modifier.fillMaxWidth())
                     }
                     KindCard("All the traps", "A mix of every kind", kind == null, bank, states) { kind = null }
                     TrapKind.entries.forEach { k ->
@@ -199,7 +199,7 @@ fun TrapsScreen(
                 TrapPhase.ASKING -> {
                     val q = questions[index.coerceIn(0, questions.size - 1)]
                     val retry = index >= firstRun
-                    LinearProgressIndicator(progress = { index.toFloat() / questions.size }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { index.toFloat() / questions.size }, modifier = Modifier.fillMaxWidth())
                     Text(
                         (if (retry) "Riproviamo" else "${index + 1} of $firstRun") + "  ·  " + q.trap.trapKind.label,
                         style = MaterialTheme.typography.labelMedium,

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.course
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +28,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -119,7 +119,7 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit,
                         Text(level.description, style = MaterialTheme.typography.bodyMedium)
                     }
                     if (p != null && p.total > 0) {
-                        LinearProgressIndicator(progress = { p.fraction }, modifier = Modifier.fillMaxWidth())
+                        ProgressBar(progress = { p.fraction }, modifier = Modifier.fillMaxWidth())
                     }
                     Text(
                         when {

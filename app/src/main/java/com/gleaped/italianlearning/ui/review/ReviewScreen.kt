@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
@@ -304,7 +304,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
             return@Column
         }
         val total = state.reviewed + state.queue.size
-        LinearProgressIndicator(
+        ProgressBar(
             progress = { if (total == 0) 0f else state.reviewed.toFloat() / total },
             modifier = Modifier.fillMaxWidth(),
         )

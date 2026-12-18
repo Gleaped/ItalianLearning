@@ -1,12 +1,12 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -59,7 +59,7 @@ fun RepertoireSection(onPractise: () -> Unit) {
         Repertoire.tally(bank, uses).forEach { t ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(t.kind.italian, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                LinearProgressIndicator(
+                ProgressBar(
                     progress = { if (t.total == 0) 0f else t.used.toFloat() / t.total },
                     modifier = Modifier.width(96.dp).padding(horizontal = 8.dp),
                 )

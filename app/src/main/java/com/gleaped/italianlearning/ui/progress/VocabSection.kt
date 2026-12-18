@@ -1,11 +1,11 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -95,7 +95,7 @@ fun VocabSection() {
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.width(36.dp),
                         )
-                        LinearProgressIndicator(progress = { b.met / b.size.toFloat() }, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+                        ProgressBar(progress = { b.met / b.size.toFloat() }, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
                         Text("${b.percent}%", style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(40.dp))
                     }
                 }
