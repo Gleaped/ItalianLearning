@@ -27,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -223,10 +224,12 @@ fun HomeScreen(
             var showAll by rememberSaveable { mutableStateOf(false) }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SectionTitle("Suggeriti", "Picked for today")
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
-                        (if (showAll) suggestions else suggestions.take(SUGGESTIONS_SHOWN)).forEach { sug ->
-                            PlanRow(done = false, title = sug.title, detail = sug.detail, onClick = sug.onClick)
+                // The same look as the rows in Pratica: one card, short rows split by thin lines.
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column {
+                        (if (showAll) suggestions else suggestions.take(SUGGESTIONS_SHOWN)).forEachIndexed { i, sug ->
+                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                            SuggestionRow(title = sug.title, detail = sug.detail, onClick = sug.onClick)
                         }
                         if (suggestions.size > SUGGESTIONS_SHOWN) {
                             TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
@@ -382,30 +385,27 @@ private fun estimateLine(r: Readiness): String? {
     return parts.joinToString(", ").replaceFirstChar { it.uppercase() } + ". A rough guide, not a prediction."
 }
 
-/** One line of today's plan: a tick or an open circle, what it is, and how much there is. */
+/** One suggestion: what it is and why, with a chevron to show it opens. */
 @Composable
-private fun PlanRow(done: Boolean, title: String, detail: String, onClick: (() -> Unit)?) {
+private fun SuggestionRow(title: String, detail: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 4.dp, vertical = 10.dp),
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            if (done) "✓" else "○",
-            style = MaterialTheme.typography.titleLarge,
-            color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            // The detail line already says whether it is done.
-            modifier = Modifier.clearAndSetSemantics { },
-        )
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
             if (detail.isNotBlank()) {
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        Text(
+            "›",
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 12.dp).clearAndSetSemantics { },
+        )
     }
 }
