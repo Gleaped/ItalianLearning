@@ -101,6 +101,7 @@ object Routes {
     const val GYM = "gym"
     const val FORMAL = "formal"
     const val FLUENCY = "fluency"
+    const val DICTOGLOSS = "dictogloss"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -393,7 +394,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         // A revisit chain ends back here, on the Palestra.
                         onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
                         onFluency = { go(Routes.FLUENCY) },
+                        onDictogloss = { go(Routes.DICTOGLOSS) },
                     )
+                }
+                composable(Routes.DICTOGLOSS) {
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.FLUENCY) {
                     com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })

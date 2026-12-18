@@ -87,6 +87,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
   of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within
   minutes. Only the numbers are kept (`fluency.txt`, in backups); you can listen to your last round before leaving.
+- **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
+  passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
+  words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the
+  small words and endings that listening alone lets slip.
 - **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
   first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
   second try isn't counted as right first time, and the item still comes back soon.

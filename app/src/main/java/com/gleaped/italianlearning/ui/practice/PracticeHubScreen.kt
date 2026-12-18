@@ -79,6 +79,7 @@ fun PracticeHubScreen(
     onDiary: () -> Unit,
     onFormal: () -> Unit = {},
     onFluency: () -> Unit = {},
+    onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
     onOral: () -> Unit = {},
@@ -142,6 +143,7 @@ fun PracticeHubScreen(
     val readListen = buildList {
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "About ${r.percent}% of the words are ones you know", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "About ${l.percent}% of the words are ones you know", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
+        add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings of lessons you've finished, back to back", "10 min", onRadio))
     }
     val groups = listOf(
