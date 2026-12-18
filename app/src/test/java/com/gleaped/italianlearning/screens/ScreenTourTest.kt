@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
@@ -91,7 +92,8 @@ class ScreenTourTest {
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
         tab("Pratica")?.let {
-            // In view at the top of Pratica; performScrollTo can loop forever on this list.
+            // Near the top of Pratica (the tab keeps its scroll); performScrollTo can loop forever here.
+            repeat(2) { runCatching { rule.onRoot().performTouchInput { swipeDown(startY = bottom * 0.2f, endY = bottom * 0.85f, durationMillis = 400) }; settle() } }
             open("Ricostruisci", scroll = false)
             shot("drill-dictogloss")
             open("Listen")
