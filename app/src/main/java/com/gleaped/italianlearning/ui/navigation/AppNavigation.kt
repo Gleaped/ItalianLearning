@@ -73,6 +73,7 @@ import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
+import com.gleaped.italianlearning.ui.settings.SettingsSection
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
@@ -86,6 +87,7 @@ object Routes {
     const val COURSE = "course"
     const val REVIEW = "review"
     const val SETTINGS = "settings"
+    const val SETTINGS_SECTION = "settings/{section}"
     const val UNIT = "unit/{unitId}"
     const val LEVEL = "level/{levelId}"
     const val LESSON = "lesson/{unitId}/{lessonId}"
@@ -123,6 +125,7 @@ object Routes {
     fun challenge(unitId: String, tipId: String) = "challenge/${Uri.encode(unitId)}/${Uri.encode(tipId)}"
     fun grammarTopic(id: String) = "grammar/topic/${Uri.encode(id)}"
     fun word(lemmaId: Long) = "word/$lemmaId"
+    fun settingsSection(id: String) = "settings/${Uri.encode(id)}"
 }
 
 /** A notification target waiting to be opened; [id] makes repeated taps distinct. */
@@ -167,6 +170,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     val currentRoute = backStack?.destination?.route
     val currentTopLevel = topLevel.firstOrNull { it.route == currentRoute }
     val plainTitle = plainScreens[currentRoute]
+        ?: if (currentRoute == Routes.SETTINGS_SECTION) SettingsSection.of(backStack?.arguments?.getString("section"))?.title else null
     val container = LocalAppContainer.current
     // Cards a review session would offer now, shown as a badge on the Review tab.
     val reviewReady by remember(container) {
@@ -333,7 +337,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
                         onErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
                         onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
-                        onExamSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
+                        onExamSettings = { nav.navigate(Routes.settingsSection(SettingsSection.PROFILE.id)) { launchSingleTop = true } },
                         onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
                         onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
@@ -346,7 +350,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.PROGRESS) {
                     ProgressScreen(
                         onBack = null,
-                        onExamSettings = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } },
+                        onExamSettings = { nav.navigate(Routes.settingsSection(SettingsSection.PROFILE.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) },
                         onOpenWriting = { nav.navigate(Routes.WRITING) { launchSingleTop = true } },
                         onOpenOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
@@ -535,7 +539,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.SETTINGS) {
-                    SettingsScreen()
+                    SettingsScreen(onOpenSection = { nav.navigate(Routes.settingsSection(it)) { launchSingleTop = true } })
+                }
+                composable(Routes.SETTINGS_SECTION) { entry ->
+                    SettingsScreen(section = entry.arguments?.getString("section"))
                 }
                 composable(Routes.UNIT) { entry ->
                     val unitId = entry.arguments?.getString("unitId").orEmpty()

@@ -72,6 +72,13 @@ class ScreenTourTest {
         // Settings: a tab on older builds, the gear in the top bar now.
         if (tab("Settings") == null) clickDescription("Settings")
         shot("settings")
+        // Settings is a menu of pages now; show two of them.
+        for ((page, name) in listOf("Voci e audio" to "settings-audio", "Promemoria" to "settings-reminders")) {
+            if (runCatching { open(page, scroll = false) }.isSuccess) {
+                shot(name)
+                back()
+            }
+        }
         back()
         if (tab("Grammar") == null) {
             tab("Corso")

@@ -13,6 +13,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Navigation** — five tabs, one per kind of thing to do: *Oggi*, *Corso*, *Pratica*, *Ripasso* and *Progressi*.
   Settings is the gear and word lookup the magnifier in the top bar; *Grammatica* opens from the top of *Corso*.
   The Ripasso tab shows a quiet dot, not a count, when cards are waiting.
+- **Settings** — a short menu of seven pages, each row saying how it is set now: *Tu e l'esame* (name, exam day),
+  *Promemoria*, *Voci e audio* (recorded voices, speed, playback; the phone voice folded away), *Parlare* (microphone and
+  recogniser), *Studio* (new cards, retention, core words, unlock all), *Aspetto* and *Dati e backup*.
 - **Today** — calm layers, each with one job: the greeting and streak; *La sessione di oggi*, the one
   thing to do now; then *Suggeriti* (three picks for today, the rest behind "Show all") and *Il tuo percorso* (current level, exam
   countdown, a one-line estimate). What's new and the weekly recap show one at a time.
@@ -176,10 +179,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Ripasso a distanza*: asks questions first answered three or more weeks ago; Progress shows how many were still right.
   - *Words in*: Progress counts the words you read and hear, this week and in all.
   - *Allenare l'orecchio* (A2, `sp-s1`): sound-contrast listening where each item is voiced by several speakers (`talkers`, needs the voice pack rendered again).
-  - *Recorded voices* (Settings, Audio & speaking): voices rendered with Qwen3-TTS, designed from written descriptions or pinned to a reference clip (`tools/audio/voices.json`, `tools/audio/refs/`). The woman's voice (main lines: Chiara `a`, Velluto `g`, Vivace `i`) and the man's voice (second speaker: Marco `b`, Velluto `h`, Vivace `j`) are chosen separately; `voicepack.zip` holds `a`, `b` and the talkers `c` to `f`, every other voice is its own download. Run the **Voice pack** workflow with `preview` to hear new voices (with options to choose from), `full` to render every line.
+  - *Recorded voices* (Settings → Voci e audio): voices rendered with Qwen3-TTS, designed from written descriptions or pinned to a reference clip (`tools/audio/voices.json`, `tools/audio/refs/`). The woman's voice (main lines: Chiara `a`, Velluto `g`, Vivace `i`) and the man's voice (second speaker: Marco `b`, Velluto `h`, Vivace `j`) are chosen separately; `voicepack.zip` holds `a`, `b` and the talkers `c` to `f`, every other voice is its own download. Run the **Voice pack** workflow with `preview` to hear new voices (with options to choose from), `full` to render every line.
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks. Progressi →
     Abilità keeps each score by level (B1, B2, C1) with the change since last time, and offers a retake after four weeks.
-  - *Target retention*: Settings, More learning options, 80 to 95 percent; higher brings cards back sooner.
+  - *Target retention*: Settings → Studio, 80 to 95 percent; higher brings cards back sooner.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
   - *Conversazioni* (Pratica → Parlare): 18 spoken role-plays from A1 to C1. New: In farmacia (A1), Alla stazione and Al mercato (A2), Cercare casa and Ho perso il portafoglio (B1), Il vicino rumoroso (B2), Negoziare un aumento (C1). Their lines are in the voice pack.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.
