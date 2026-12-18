@@ -204,6 +204,7 @@ class ScreenTourTest {
             node.performClick()
             settle()
         }.onFailure { println("Screen tour: could not open $text (${it.message})") }
+        println("Screen tour: opened $text")
     }
 
     private fun clickDescription(description: String) {
