@@ -78,9 +78,6 @@ class ScreenTourTest {
         shot("lookup")
         back()
         tab("Pratica")?.let {
-            open("Conversazione")
-            shot("conversation")
-            back()
             open("Coniuga")
             shot("drill-verbs")
             back()
