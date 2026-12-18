@@ -4,7 +4,7 @@
 Usage: python3 tools/qa/lint_italian.py [--baseline FILE] [--write-baseline FILE] [--coverage] [unit-id ...]
 
 Checks learner-facing Italian text in every unit:
-  spell      every word must be a known form in assets/dictionary/dictionary.db or tools/qa/allowlist.txt
+  spell      every word must be a known form in assets/dictionary/dictionary.db.gz or tools/qa/allowlist.txt
   coverage   share of words above the unit's level tier by corpus frequency (warning, with --coverage)
   duplicate  the same Italian sentence in two lessons of one unit
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 COURSE = ROOT / "app/src/main/assets/course"
-DB = ROOT / "app/src/main/assets/dictionary/dictionary.db"
+DB = ROOT / "app/src/main/assets/dictionary/dictionary.db.gz"   # gzipped SQLite (version 3)
 ALLOW = Path(__file__).with_name("allowlist.txt")
 WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿ]+)*", re.UNICODE)
 # Highest frequency rank (lemma, from wordfreq) that is expected at each level.
@@ -90,8 +90,19 @@ def known_word(w, known, extra):
     return False
 
 
+def open_db():
+    """The dictionary ships gzipped: unpack it to a temporary file and open that."""
+    import gzip
+    import shutil
+    import tempfile
+    tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
+    with gzip.open(DB, "rb") as src, tmp:
+        shutil.copyfileobj(src, tmp, 1 << 20)
+    return sqlite3.connect(tmp.name), tmp.name
+
+
 def load_known():
-    con = sqlite3.connect(DB)
+    con, tmp_path = open_db()
     known = {norm(r[0]) for r in con.execute("select form from form")}
     known |= {r[0].lower() for r in con.execute("select lemma from lemma")}
     rank = {}
@@ -99,6 +110,7 @@ def load_known():
                                 "where l.freq_rank is not null group by f.form"):
         rank[norm(form)] = fr
     con.close()
+    Path(tmp_path).unlink(missing_ok=True)
     extra = set()
     if ALLOW.exists():
         extra = {norm(l.strip()) for l in ALLOW.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
