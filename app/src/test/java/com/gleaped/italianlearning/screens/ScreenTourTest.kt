@@ -194,6 +194,34 @@ class ScreenTourTest {
     /** Clicks the first clickable node that contains [text], scrolling it into view if needed. */
     private fun open(text: String) {
         println("Screen tour: opening $text")
+        val watchdog = stuckReport(text)
+        try {
+            openNow(text)
+        } finally {
+            watchdog.cancel()
+        }
+    }
+
+    /** If a step takes over a minute, prints where the test thread is stuck, once. */
+    private fun stuckReport(step: String): java.util.Timer {
+        val testThread = Thread.currentThread()
+        return java.util.Timer(true).apply {
+            schedule(
+                object : java.util.TimerTask() {
+                    override fun run() {
+                        println("Screen tour: STUCK at $step")
+                        Thread.getAllStackTraces().filterKeys { it == testThread || it.name.contains("main", ignoreCase = true) }.forEach { (t, frames) ->
+                            println("Screen tour: thread ${t.name}")
+                            frames.take(40).forEach { println("Screen tour:   at $it") }
+                        }
+                    }
+                },
+                60_000,
+            )
+        }
+    }
+
+    private fun openNow(text: String) {
         runCatching {
             val matcher = hasText(text, substring = true) and hasClickAction()
             val node = rule.onAllNodes(matcher)[0]
