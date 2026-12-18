@@ -323,7 +323,7 @@ fun UnitScreen(
                         Text("Grammar: ${unit.grammarFocus}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (locked) {
-                        Text("Finish the previous unit to unlock these lessons (or enable “Unlock all units” in Settings).", color = MaterialTheme.colorScheme.secondary)
+                        Text("Finish the previous unit to unlock these lessons (or turn on “Unlock all units” in Settings → Studio).", color = MaterialTheme.colorScheme.secondary)
                     }
                 }
             }

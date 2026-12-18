@@ -299,7 +299,7 @@ fun SpeechCapture(
                 }
                 if (text.isNullOrBlank()) {
                     status = if (text == null) {
-                        "The on-device recogniser could not start. Turn it off in Settings or try again."
+                        "The on-device recogniser could not start. Turn it off in Settings → Parlare, or try again."
                     } else {
                         "Didn't catch that. Tap the mic and try again."
                     }

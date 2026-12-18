@@ -10,6 +10,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.time.LocalDate
+import java.time.format.FormatStyle
+import java.time.format.DateTimeFormatter
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
@@ -288,9 +294,29 @@ private val DAY_LABELS = mapOf(
     DayOfWeek.SUNDAY to "Sun",
 )
 
+/** The pages of Settings. The first screen lists them, each with a line saying how it is set now. */
+enum class SettingsSection(val id: String, val title: String) {
+    PROFILE("profile", "Tu e l'esame"),
+    REMINDERS("reminders", "Promemoria"),
+    AUDIO("audio", "Voci e audio"),
+    SPEAKING("speaking", "Parlare"),
+    STUDY("study", "Studio"),
+    LOOK("look", "Aspetto"),
+    DATA("data", "Dati e backup"),
+    ;
+
+    companion object {
+        fun of(id: String?): SettingsSection? = entries.firstOrNull { it.id == id }
+    }
+}
+
+/**
+ * Settings: a short menu of seven pages instead of one long scroll. [section] is the page to show,
+ * or null for the menu; [onOpenSection] opens a page by its id.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(section: String? = null, onOpenSection: (String) -> Unit = {}) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(container))
@@ -298,8 +324,136 @@ fun SettingsScreen() {
     val reminders by vm.reminders.collectAsStateWithLifecycle()
     val settings = settingsOrNull ?: return
 
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        when (SettingsSection.of(section)) {
+            null -> SettingsMenu(settings, reminders, onOpenSection)
+            SettingsSection.PROFILE -> ProfileSettings(vm, settings)
+            SettingsSection.REMINDERS -> ReminderSettings(vm, settings, reminders)
+            SettingsSection.AUDIO -> AudioSettings(vm, settings, container)
+            SettingsSection.SPEAKING -> SpeakingSettings(vm, settings, container)
+            SettingsSection.STUDY -> StudySettings(vm, settings)
+            SettingsSection.LOOK -> LookSettings(vm, settings)
+            SettingsSection.DATA -> DataSettings(vm)
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** The first screen: one row per page, with how it is set now, then the privacy note and version. */
+@Composable
+private fun SettingsMenu(settings: Settings, reminders: List<ReminderEntity>, onOpen: (String) -> Unit) {
+    val context = LocalContext.current
+    val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
+    fun summary(section: SettingsSection): String = when (section) {
+        SettingsSection.PROFILE -> listOf(
+            settings.userName.ifBlank { "No name set" },
+            if (settings.examDateEpochDay > 0) "exam " + LocalDate.ofEpochDay(settings.examDateEpochDay).format(dateFormat) else "no exam date",
+        ).joinToString(" · ")
+        SettingsSection.REMINDERS -> {
+            val on = reminders.count { it.enabled }
+            when {
+                reminders.isEmpty() -> "None yet"
+                settings.remindersPaused -> "Paused"
+                on == 1 -> "1 reminder on"
+                else -> "$on reminders on"
+            }
+        }
+        SettingsSection.AUDIO -> "Speed ${(settings.speechRate * 100).roundToInt()}% · recorded voices · playback"
+        SettingsSection.SPEAKING -> when {
+            !settings.speechPracticeEnabled -> "Microphone off: you type instead"
+            settings.whisperEnabled -> "On-device recogniser"
+            else -> "Android's recogniser"
+        }
+        SettingsSection.STUDY -> "${settings.dailyNewCards} new cards a day · remember ${settings.desiredRetentionPercent}%"
+        SettingsSection.LOOK -> listOf(
+            if (settings.uiStyle == UiStyle.MAJORCA) "Maiolica" else "Classic",
+            when (settings.themeMode) {
+                ThemeMode.SYSTEM -> "System"
+                ThemeMode.LIGHT -> "Light"
+                ThemeMode.DARK -> "Dark"
+            },
+            "text ${settings.textSize.label}",
+        ).joinToString(" · ")
+        SettingsSection.DATA -> "Save or restore a backup, reset"
+    }
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        SettingsSection.entries.forEachIndexed { i, section ->
+            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { onOpen(section.id) }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(section.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    Text(
+                        summary(section),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Text(
+                    "›",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 12.dp).clearAndSetSemantics { },
+                )
+            }
+        }
+    }
+    Text(
+        "Italiano works fully offline. Nothing leaves your phone: no account, no tracking.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Text(
+        "Version ${appVersion(context)}",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@Composable
+private fun ProfileSettings(vm: SettingsViewModel, settings: Settings) {
+    SectionTitle("Your name")
+    Text(
+        "Used when people in the lessons talk to you.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    var nameDraft by remember(settings.userName) { mutableStateOf(settings.userName) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = nameDraft,
+            onValueChange = { nameDraft = it.take(LearnerName.MAX_LENGTH) },
+            singleLine = true,
+            label = { Text("Name") },
+            modifier = Modifier.weight(1f),
+        )
+        Button(
+            onClick = { vm.setUserName(nameDraft) },
+            enabled = LearnerName.clean(nameDraft) != settings.userName,
+        ) { Text("Save") }
+    }
+    SectionTitle("CELI 3 exam")
+    ExamDateSection(examEpochDay = settings.examDateEpochDay, onChange = vm::setExamDate)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReminderSettings(vm: SettingsViewModel, settings: Settings, reminders: List<ReminderEntity>) {
+    val context = LocalContext.current
     var notificationsAllowed by remember { mutableStateOf(Notifications.canPost(context)) }
-    var confirmReset by remember { mutableStateOf(false) }
 
     val addWithPicker = {
         showTimePicker(context, 19, 0) { h, m -> vm.addReminder(h, m) }
@@ -318,6 +472,273 @@ fun SettingsScreen() {
         }
     }
 
+    SwitchRow(
+        title = "Pause all reminders",
+        subtitle = "Keeps your reminders but stops notifications until you switch this off.",
+        checked = settings.remindersPaused,
+        onChange = vm::setPaused,
+    )
+    if (reminders.isNotEmpty() && !notificationsAllowed) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+            Column(Modifier.padding(12.dp)) {
+                Text("Notifications are turned off for Italiano, so reminders can't appear.")
+                TextButton(onClick = {
+                    val intent = Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(AndroidSettings.EXTRA_APP_PACKAGE, context.packageName)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    safeStart(context, intent)
+                }) { Text("Open notification settings") }
+            }
+        }
+    }
+    if (reminders.isEmpty()) {
+        Text(
+            "No reminders yet. Add one or more gentle nudges at times that suit you.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    reminders.forEach { r ->
+        val days = r.toSpec().days
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = {
+                        showTimePicker(context, r.hour, r.minute) { h, m -> vm.updateReminder(r.copy(hour = h, minute = m)) }
+                    }) {
+                        Text(formatTime(context, r.hour, r.minute), style = MaterialTheme.typography.headlineSmall)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Switch(checked = r.enabled, onCheckedChange = { vm.updateReminder(r.copy(enabled = it)) })
+                    IconButton(onClick = { vm.deleteReminder(r) }) {
+                        Icon(Icons.Filled.Delete, contentDescription = "Delete reminder")
+                    }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DayOfWeek.entries.forEach { day ->
+                        FilterChip(
+                            selected = day in days,
+                            onClick = { vm.toggleDay(r, day) },
+                            label = { Text(DAY_LABELS.getValue(day)) },
+                        )
+                    }
+                }
+                if (days.isEmpty()) {
+                    Text("Pick at least one day.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
+    }
+    FilledTonalButton(onClick = onAddReminder, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.Filled.Add, contentDescription = null)
+        Spacer(Modifier.padding(4.dp))
+        Text("Add reminder")
+    }
+    Text(
+        "If you haven't opened the app for a couple of days, reminders quieten down to at most one a day until you're back.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    SwitchRow(
+        "Quiet once I've practised",
+        "No more reminders on a day when you have already done a lesson or a review.",
+        settings.quietAfterPractice,
+        vm::setQuietAfterPractice,
+    )
+    Text("What reminders can be about", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
+    SwitchRow(
+        "Grammar tips & challenges",
+        "A rule from a unit you've started, with a quick challenge to try.",
+        settings.reminderGrammar,
+        vm::setReminderGrammar,
+    )
+    SwitchRow(
+        "Vocabulary review",
+        "When review cards are ready.",
+        settings.reminderReview,
+        vm::setReminderReview,
+    )
+    SwitchRow(
+        "Next lesson",
+        "Your next lesson on the path.",
+        settings.reminderNextLesson,
+        vm::setReminderNextLesson,
+    )
+    if (!settings.reminderGrammar && !settings.reminderReview && !settings.reminderNextLesson) {
+        Text(
+            "With all three off, reminders use a short friendly nudge instead.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+
+}
+
+@Composable
+private fun AudioSettings(vm: SettingsViewModel, settings: Settings, container: AppContainer) {
+    val context = LocalContext.current
+    // The voices first, then how they play, then the phone's own voice, folded away.
+    RecordedVoicesSection(container, settings.voiceStyle) { voice, woman -> vm.setRecordedVoice(settings.voiceStyle, voice, woman) }
+    HorizontalDivider()
+    SectionTitle("Playback")
+    Text("Speech speed: ${(settings.speechRate * 100).roundToInt()}%", style = MaterialTheme.typography.bodyLarge)
+    Slider(
+        value = settings.speechRate,
+        onValueChange = vm::setSpeechRate,
+        valueRange = 0.5f..1.3f,
+        steps = 7,
+    )
+    SwitchRow("Play audio automatically", "Listening exercises and role-plays start playing on their own.", settings.autoPlayAudio, vm::setAutoPlay)
+    SwitchRow(
+        "Listen before reading",
+        "In role-plays you hear the other person's line first. Its text appears when you answer, or when you tap Show text.",
+        settings.listenFirst,
+        vm::setListenFirst,
+    )
+    HorizontalDivider()
+    // The recorded voices cover the course; the phone's own voice is a fallback most people never change.
+    MoreOptions("Phone voice") {
+        Text(
+            "Reads anything the recorded voices do not have.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = vm::testVoice) { Text("Test voice") }
+            OutlinedButton(onClick = {
+                safeStart(context, Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }) { Text("Install Italian voice") }
+        }
+        val voices by container.tts.voices.collectAsStateWithLifecycle()
+        LaunchedEffect(Unit) { container.tts.refreshVoices() }
+        if (voices.size > 1) {
+            val chosen = voices.firstOrNull { it.name == settings.voiceName }
+            VoiceRow("Automatic (best installed)", chosen == null) { vm.setVoice("") }
+            voices.forEach { v -> VoiceRow(v.label, chosen == v) { vm.setVoice(v.name) } }
+            Text(
+                "Tap a voice to hear it. In dialogues the other speaker uses a different voice.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Text(
+                "Only one Italian voice is installed, so in dialogues the other speaker is the same voice at a lower pitch. " +
+                    "More voices can be added in Android's text-to-speech settings.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** The microphone and which recogniser hears you. */
+@Composable
+private fun SpeakingSettings(vm: SettingsViewModel, settings: Settings, container: AppContainer) {
+    SwitchRow(
+        "Speaking practice",
+        "Use the microphone for speaking exercises. Off = type your answers instead.",
+        settings.speechPracticeEnabled,
+        vm::setSpeechPractice,
+    )
+    if (settings.speechPracticeEnabled) {
+        HorizontalDivider()
+        WhisperSection(container, settings.whisperEnabled, settings.whisperModel, vm::setWhisper, vm::setWhisperModel)
+    }
+}
+
+@Composable
+private fun StudySettings(vm: SettingsViewModel, settings: Settings) {
+    Text("New review cards per day: ${settings.dailyNewCards}", style = MaterialTheme.typography.bodyLarge)
+    Slider(
+        value = settings.dailyNewCards.toFloat(),
+        onValueChange = { vm.setDailyNewCards(it.roundToInt()) },
+        valueRange = 0f..40f,
+        steps = 7,
+    )
+    Text("Remember at least ${settings.desiredRetentionPercent}% when a card comes back", style = MaterialTheme.typography.bodyLarge)
+    Slider(
+        value = settings.desiredRetentionPercent.toFloat(),
+        onValueChange = { vm.setDesiredRetention(it.roundToInt()) },
+        valueRange = 80f..95f,
+        steps = 14,
+    )
+    Text(
+        "Higher means cards return sooner, so more reviews a day and fewer forgotten words. 90% suits most people; " +
+            "go to 93 or 95 in the weeks before an exam.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Text(
+        if (settings.coreWordsPerDay == 0) "Core words: off" else "Core words added each day: ${settings.coreWordsPerDay}",
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    Slider(
+        value = settings.coreWordsPerDay.toFloat(),
+        onValueChange = { vm.setCoreWords(it.roundToInt()) },
+        valueRange = 0f..CoreDeck.MAX_PER_DAY.toFloat(),
+        steps = CoreDeck.MAX_PER_DAY - 1,
+    )
+    Text(
+        "Each day the most frequent nouns, verbs, adjectives and adverbs the course has not taught yet join your review cards, " +
+            "starting from words you probably know. They are offered within the new cards per day above, so raise that number to meet them sooner.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    SwitchRow("Unlock all units", "Skip ahead freely instead of finishing units in order.", settings.unlockAllUnits, vm::setUnlockAll)
+}
+
+@Composable
+private fun LookSettings(vm: SettingsViewModel, settings: Settings) {
+    SectionTitle("Design")
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        UiStyle.entries.forEach { style ->
+            FilterChip(
+                selected = settings.uiStyle == style,
+                onClick = { vm.setUiStyle(style) },
+                label = { Text(if (style == UiStyle.MAJORCA) "Maiolica" else "Classic") },
+            )
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ThemeMode.entries.forEach { mode ->
+            FilterChip(
+                selected = settings.themeMode == mode,
+                onClick = { vm.setTheme(mode) },
+                label = {
+                    Text(
+                        when (mode) {
+                            ThemeMode.SYSTEM -> "System"
+                            ThemeMode.LIGHT -> "Light"
+                            ThemeMode.DARK -> "Dark"
+                        },
+                    )
+                },
+            )
+        }
+    }
+
+    SectionTitle("Text size")
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextSize.entries.forEach { size ->
+            FilterChip(
+                selected = settings.textSize == size,
+                onClick = { vm.setTextSize(size) },
+                label = { Text(size.label) },
+            )
+        }
+    }
+    Text(
+        "Esempio: Penso che sia una buona idea.",
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DataSettings(vm: SettingsViewModel) {
+    val context = LocalContext.current
+    var confirmReset by remember { mutableStateOf(false) }
     val backupMessage by vm.backupMessage.collectAsStateWithLifecycle()
     val restartNeeded by vm.restartNeeded.collectAsStateWithLifecycle()
     val restartContext = LocalContext.current
@@ -363,337 +784,32 @@ fun SettingsScreen() {
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
         )
     }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        // ---------------- You
-        SectionTitle("Your name")
-        var nameDraft by remember(settings.userName) { mutableStateOf(settings.userName) }
-        Text(
-            "Used when people in the lessons talk to you.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedTextField(
-                value = nameDraft,
-                onValueChange = { nameDraft = it.take(LearnerName.MAX_LENGTH) },
-                singleLine = true,
-                label = { Text("Name") },
-                modifier = Modifier.weight(1f),
-            )
-            Button(
-                onClick = { vm.setUserName(nameDraft) },
-                enabled = LearnerName.clean(nameDraft) != settings.userName,
-            ) { Text("Save") }
-        }
-        HorizontalDivider()
-
-        // ---------------- Exam
-        SectionTitle("CELI 3 exam")
-        ExamDateSection(examEpochDay = settings.examDateEpochDay, onChange = vm::setExamDate)
-        HorizontalDivider()
-
-        // ---------------- Reminders
-        SectionTitle("Reminders")
-        SwitchRow(
-            title = "Pause all reminders",
-            subtitle = "Keeps your reminders but stops notifications until you switch this off.",
-            checked = settings.remindersPaused,
-            onChange = vm::setPaused,
-        )
-        if (reminders.isNotEmpty() && !notificationsAllowed) {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("Notifications are turned off for Italiano, so reminders can't appear.")
-                    TextButton(onClick = {
-                        val intent = Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS)
-                            .putExtra(AndroidSettings.EXTRA_APP_PACKAGE, context.packageName)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        safeStart(context, intent)
-                    }) { Text("Open notification settings") }
-                }
+    Text(
+        "A backup is one file with your lessons, review cards, streak and saved writing. Keep it somewhere safe, " +
+            "or use it to move to a new phone.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = {
+            try {
+                saveBackup.launch(BackupCodec.fileName(LocalDate.now()))
+            } catch (e: ActivityNotFoundException) {
+                // No file picker on this device; nothing to do.
             }
-        }
-        if (reminders.isEmpty()) {
-            Text(
-                "No reminders yet. Add one or more gentle nudges at times that suit you.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        reminders.forEach { r ->
-            val days = r.toSpec().days
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = {
-                            showTimePicker(context, r.hour, r.minute) { h, m -> vm.updateReminder(r.copy(hour = h, minute = m)) }
-                        }) {
-                            Text(formatTime(context, r.hour, r.minute), style = MaterialTheme.typography.headlineSmall)
-                        }
-                        Spacer(Modifier.weight(1f))
-                        Switch(checked = r.enabled, onCheckedChange = { vm.updateReminder(r.copy(enabled = it)) })
-                        IconButton(onClick = { vm.deleteReminder(r) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete reminder")
-                        }
-                    }
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        DayOfWeek.entries.forEach { day ->
-                            FilterChip(
-                                selected = day in days,
-                                onClick = { vm.toggleDay(r, day) },
-                                label = { Text(DAY_LABELS.getValue(day)) },
-                            )
-                        }
-                    }
-                    if (days.isEmpty()) {
-                        Text("Pick at least one day.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                    }
-                }
+        }) { Text("Save a backup") }
+        OutlinedButton(onClick = {
+            try {
+                openBackup.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
+            } catch (e: ActivityNotFoundException) {
+                // No file picker on this device; nothing to do.
             }
-        }
-        FilledTonalButton(onClick = onAddReminder, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.Add, contentDescription = null)
-            Spacer(Modifier.padding(4.dp))
-            Text("Add reminder")
-        }
-        Text(
-            "If you haven't opened the app for a couple of days, reminders quieten down to at most one a day until you're back.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        SwitchRow(
-            "Quiet once I've practised",
-            "No more reminders on a day when you have already done a lesson or a review.",
-            settings.quietAfterPractice,
-            vm::setQuietAfterPractice,
-        )
-        Text("What reminders can be about", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-        SwitchRow(
-            "Grammar tips & challenges",
-            "A rule from a unit you've started, with a quick challenge to try.",
-            settings.reminderGrammar,
-            vm::setReminderGrammar,
-        )
-        SwitchRow(
-            "Vocabulary review",
-            "When review cards are ready.",
-            settings.reminderReview,
-            vm::setReminderReview,
-        )
-        SwitchRow(
-            "Next lesson",
-            "Your next lesson on the path.",
-            settings.reminderNextLesson,
-            vm::setReminderNextLesson,
-        )
-        if (!settings.reminderGrammar && !settings.reminderReview && !settings.reminderNextLesson) {
-            Text(
-                "With all three off, reminders use a short friendly nudge instead.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        HorizontalDivider()
-
-        // ---------------- Audio and speech
-        SectionTitle("Audio & speaking")
-        Text("Speech speed: ${(settings.speechRate * 100).roundToInt()}%", style = MaterialTheme.typography.bodyLarge)
-        Slider(
-            value = settings.speechRate,
-            onValueChange = vm::setSpeechRate,
-            valueRange = 0.5f..1.3f,
-            steps = 7,
-        )
-        RecordedVoicesSection(container, settings.voiceStyle) { voice, woman -> vm.setRecordedVoice(settings.voiceStyle, voice, woman) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = vm::testVoice) { Text("Test voice") }
-            OutlinedButton(onClick = {
-                safeStart(context, Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }) { Text("Install Italian voice") }
-        }
-        MoreOptions("More audio options") {
-            Text("Phone voice", style = MaterialTheme.typography.bodyLarge)
-            Text(
-                "Reads anything the recorded voices do not have.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            val voices by container.tts.voices.collectAsStateWithLifecycle()
-            LaunchedEffect(Unit) { container.tts.refreshVoices() }
-            if (voices.size > 1) {
-                val chosen = voices.firstOrNull { it.name == settings.voiceName }
-                VoiceRow("Automatic (best installed)", chosen == null) { vm.setVoice("") }
-                voices.forEach { v -> VoiceRow(v.label, chosen == v) { vm.setVoice(v.name) } }
-                Text(
-                    "Tap a voice to hear it. In dialogues the other speaker uses a different voice.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                Text(
-                    "Only one Italian voice is installed, so in dialogues the other speaker is the same voice at a lower pitch. " +
-                        "More voices can be added in Android's text-to-speech settings.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            SwitchRow("Play audio automatically", "Listening exercises and role-plays start playing on their own.", settings.autoPlayAudio, vm::setAutoPlay)
-            SwitchRow(
-                "Listen before reading",
-                "In role-plays you hear the other person's line first. Its text appears when you answer, or when you tap Show text.",
-                settings.listenFirst,
-                vm::setListenFirst,
-            )
-            SwitchRow(
-                "Speaking practice",
-                "Use the microphone for speaking exercises. Off = type your answers instead.",
-                settings.speechPracticeEnabled,
-                vm::setSpeechPractice,
-            )
-            WhisperSection(container, settings.whisperEnabled, settings.whisperModel, vm::setWhisper, vm::setWhisperModel)
-        }
-
-        HorizontalDivider()
-
-        // ---------------- Learning
-        SectionTitle("Learning")
-        Text("New review cards per day: ${settings.dailyNewCards}", style = MaterialTheme.typography.bodyLarge)
-        Slider(
-            value = settings.dailyNewCards.toFloat(),
-            onValueChange = { vm.setDailyNewCards(it.roundToInt()) },
-            valueRange = 0f..40f,
-            steps = 7,
-        )
-        MoreOptions("More learning options") {
-            Text("Remember at least ${settings.desiredRetentionPercent}% when a card comes back", style = MaterialTheme.typography.bodyLarge)
-            Slider(
-                value = settings.desiredRetentionPercent.toFloat(),
-                onValueChange = { vm.setDesiredRetention(it.roundToInt()) },
-                valueRange = 80f..95f,
-                steps = 14,
-            )
-            Text(
-                "Higher means cards return sooner, so more reviews a day and fewer forgotten words. 90% suits most people; " +
-                    "go to 93 or 95 in the weeks before an exam.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                if (settings.coreWordsPerDay == 0) "Core words: off" else "Core words added each day: ${settings.coreWordsPerDay}",
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Slider(
-                value = settings.coreWordsPerDay.toFloat(),
-                onValueChange = { vm.setCoreWords(it.roundToInt()) },
-                valueRange = 0f..CoreDeck.MAX_PER_DAY.toFloat(),
-                steps = CoreDeck.MAX_PER_DAY - 1,
-            )
-            Text(
-                "Each day the most frequent nouns, verbs, adjectives and adverbs the course has not taught yet join your review cards, " +
-                    "starting from words you probably know. They are offered within the new cards per day above, so raise that number to meet them sooner.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            SwitchRow("Unlock all units", "Skip ahead freely instead of finishing units in order.", settings.unlockAllUnits, vm::setUnlockAll)
-        }
-
-        HorizontalDivider()
-
-        // ---------------- Appearance
-        SectionTitle("Appearance")
-        Text("Design", style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            UiStyle.entries.forEach { style ->
-                FilterChip(
-                    selected = settings.uiStyle == style,
-                    onClick = { vm.setUiStyle(style) },
-                    label = { Text(if (style == UiStyle.MAJORCA) "Maiolica" else "Classic") },
-                )
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ThemeMode.entries.forEach { mode ->
-                FilterChip(
-                    selected = settings.themeMode == mode,
-                    onClick = { vm.setTheme(mode) },
-                    label = {
-                        Text(
-                            when (mode) {
-                                ThemeMode.SYSTEM -> "System"
-                                ThemeMode.LIGHT -> "Light"
-                                ThemeMode.DARK -> "Dark"
-                            },
-                        )
-                    },
-                )
-            }
-        }
-
-        Text("Text size", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextSize.entries.forEach { size ->
-                FilterChip(
-                    selected = settings.textSize == size,
-                    onClick = { vm.setTextSize(size) },
-                    label = { Text(size.label) },
-                )
-            }
-        }
-        Text(
-            "Esempio: Penso che sia una buona idea.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        HorizontalDivider()
-
-        SectionTitle("Data")
-        Text(
-            "A backup is one file with your lessons, review cards, streak and saved writing. Keep it somewhere safe, " +
-                "or use it to move to a new phone.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = {
-                try {
-                    saveBackup.launch(BackupCodec.fileName(LocalDate.now()))
-                } catch (e: ActivityNotFoundException) {
-                    // No file picker on this device; nothing to do.
-                }
-            }) { Text("Save a backup") }
-            OutlinedButton(onClick = {
-                try {
-                    openBackup.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
-                } catch (e: ActivityNotFoundException) {
-                    // No file picker on this device; nothing to do.
-                }
-            }) { Text("Restore a backup") }
-        }
-        backupMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-        MoreOptions("Advanced") {
-            FlagsSection()
-            OutlinedButton(onClick = { confirmReset = true }) { Text("Reset progress…") }
-        }
-        Text(
-            "Italiano works fully offline. Nothing leaves your phone: no account, no tracking.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            "Version ${appVersion(context)}",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(24.dp))
+        }) { Text("Restore a backup") }
+    }
+    backupMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    MoreOptions("Advanced") {
+        FlagsSection()
+        OutlinedButton(onClick = { confirmReset = true }) { Text("Reset progress…") }
     }
 }
 
@@ -755,7 +871,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
     val state by container.voicePack.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val choice = RecordedVoices.parse(style)
-    Text("Recorded voices", style = MaterialTheme.typography.bodyLarge)
+    SectionTitle("Recorded voices")
     Text(
         if (state.outdated) {
             "New, far more natural voices are available. Download them again to replace the old recordings."
