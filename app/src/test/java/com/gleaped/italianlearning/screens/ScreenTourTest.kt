@@ -16,6 +16,7 @@ import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
+import com.gleaped.italianlearning.data.settings.ThemeMode
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -47,7 +48,11 @@ class ScreenTourTest {
     @Test
     fun tour() {
         val app = ApplicationProvider.getApplicationContext<ItalianoApp>()
-        runBlocking { app.container.settings.skipOnboarding() }
+        runBlocking {
+            app.container.settings.skipOnboarding()
+            // -PscreenshotsTheme=dark runs the same tour in the dark theme.
+            if (System.getProperty("screenshots.theme") == "dark") app.container.settings.setThemeMode(ThemeMode.DARK)
+        }
         settle()
         shot("today")
         scrollShot("today-lower")

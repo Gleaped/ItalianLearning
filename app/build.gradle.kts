@@ -142,6 +142,7 @@ android {
                 test.filter.excludeTestsMatching("*ScreenTourTest")
             } else {
                 test.systemProperty("screenshots.dir", dir)
+                test.systemProperty("screenshots.theme", (project.findProperty("screenshotsTheme") as String?) ?: "light")
                 test.filter.includeTestsMatching("*ScreenTourTest")
                 test.maxHeapSize = "3g"
             }

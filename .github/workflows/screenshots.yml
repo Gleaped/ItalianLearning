@@ -35,6 +35,9 @@ jobs:
       - name: Screen tour
         run: ./gradlew --stacktrace testDebugUnitTest -Pscreenshots="$RUNNER_TEMP/shots" -i | grep -E "Screen tour|FAILED|Exception|tests completed" || true
 
+      - name: Screen tour, dark theme
+        run: ./gradlew --stacktrace testDebugUnitTest -Pscreenshots="$RUNNER_TEMP/shots/dark" -PscreenshotsTheme=dark -i | grep -E "Screen tour|FAILED|Exception|tests completed" || true
+
       - name: Publish to screenshots branch
         env:
           SRC_BRANCH: ${{ github.ref_name }}
