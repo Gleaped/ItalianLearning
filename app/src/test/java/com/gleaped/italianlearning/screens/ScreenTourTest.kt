@@ -91,8 +91,7 @@ class ScreenTourTest {
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
         tab("Pratica")?.let {
-            // performScrollTo can loop forever on this list; swipe the row into view instead.
-            rule.onRoot().performTouchInputSwipeUp()
+            // In view at the top of Pratica; performScrollTo can loop forever on this list.
             open("Ricostruisci", scroll = false)
             shot("drill-dictogloss")
             open("Listen")
