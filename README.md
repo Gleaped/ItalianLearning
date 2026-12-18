@@ -137,13 +137,17 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   review, the next lesson and the dictionary.
 - **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
   one tap to start today's practice or open review. It refreshes when you leave the app and every half hour.
-- **Dictionary** — the search icon in the top bar opens an offline lookup: type any form ("andò", "belle") and see
-  the lemma, part of speech, meaning and which form matched; open an entry for every gloss, an example, notes
-  and every form as collapsible tables (verbs grouped by mood). Recent lookups, a speaker button and a *Fonti*
-  sheet with the data sources and licences. In lessons and challenges, **long-press any Italian word** for a
-  quick lookup sheet. Data: `assets/dictionary/dictionary.db` (read-only SQLite, copied to no-backup storage on
-  first use and after an update that changes `meta.version`); without it the app works and says the dictionary
-  isn't installed.
+- **Dictionary** — the search icon in the top bar opens an offline Italian–English dictionary of about 133,000
+  headwords: every Italian entry in the English and Italian Wiktionaries, including rare, technical, literary and
+  regional words, idioms and set phrases (*in bocca al lupo*), proverbs, proper nouns and abbreviations. Type any
+  form ("andò", "belle", "carte di credito") and see the lemma, part of speech, meaning and which form matched;
+  open an entry for its pronunciation (IPA), usage labels, every sense with its examples, an Italian definition,
+  example sentences with translations, synonyms and antonyms (tap one to open it), the idioms that contain the word,
+  every form as collapsible tables (verbs grouped by mood) and its etymology. Recent lookups, a speaker button and a
+  *Fonti* sheet with the data sources and licences. In lessons and challenges, **long-press any Italian word** for
+  a quick lookup sheet. Data: `assets/dictionary/dictionary.db.gz` (read-only SQLite, gzipped; unpacked to
+  no-backup storage on first use and after an update that changes `meta.version`, which `dictionary.version`
+  beside it repeats); without it the app works and says the dictionary isn't installed.
   The sheet shows the sentence the word came from, and *Add to my deck with this sentence* keeps that sentence as
   the card's example, so words are reviewed in the context where they were first met.
 - **Evidence-based practice (research review, 2026-12)** — based on a review of recent meta-analyses

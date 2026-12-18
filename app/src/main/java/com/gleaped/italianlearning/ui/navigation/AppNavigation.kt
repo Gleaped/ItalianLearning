@@ -505,6 +505,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     WordEntryScreen(
                         lemmaId = entry.arguments?.getString("lemmaId")?.toLongOrNull() ?: -1L,
                         onBack = { nav.popBackStack() },
+                        onOpenEntry = { nav.navigate(Routes.word(it)) },
                     )
                 }
                 composable(Routes.REVIEW) {

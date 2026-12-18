@@ -29,18 +29,23 @@ sys.path.insert(0, HERE)
 import italian_morph as M  # noqa: E402
 from italian_morph import norm  # noqa: E402
 
-DB_VERSION = "2"
+DB_VERSION = "3"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-DEFAULT_OUT = os.path.join(REPO, "app", "src", "main", "assets", "dictionary", "dictionary.db")
+# The app ships the database gzipped (the plain file is over GitHub's 100 MB limit) next to a
+# one-line version file, and unpacks it on first use.
+DEFAULT_OUT = os.path.join(REPO, "app", "src", "main", "assets", "dictionary", "dictionary.db.gz")
 
 SOURCES = (
-    "English glosses and part of speech: Wiktionary (en.wiktionary.org), via the Italian–English "
-    "extract of Vuizur/Wiktionary-Dictionaries (built from kaikki.org/wiktextract data); "
-    "licensed CC BY-SA 3.0 and GFDL. Changes: senses filtered, shortened and merged; forms regenerated. "
+    "English senses, usage labels, examples, pronunciation, synonyms and etymology: English Wiktionary "
+    "(en.wiktionary.org). Italian definitions and more synonyms: Italian Wiktionary (it.wiktionary.org). "
+    "Both through the wiktextract extracts published by kaikki.org (Tatu Ylonen) and the Italian–English "
+    "extract of Vuizur/Wiktionary-Dictionaries; licensed CC BY-SA 4.0 (older text CC BY-SA 3.0) and GFDL. "
+    "Changes: senses filtered, shortened and merged; forms regenerated. "
+    "Example sentences: Tatoeba (tatoeba.org), CC BY 2.0 FR. "
     "Word frequencies: wordfreq 3.1.1 by Robyn Speer (data CC BY-SA 4.0). "
     "Conjugation, plurals, genders and function-word charts: written for this app (rule-based "
     "with irregular tables, checked against Wiktionary inflection lists). "
-    "This dictionary database is shared under CC BY-SA 3.0."
+    "This dictionary database is shared under CC BY-SA 4.0."
 )
 
 POS_MAP = {"noun": "noun", "verb": "verb", "adj": "adj", "adv": "adv", "pron": "pron", "prep": "prep",
@@ -598,7 +603,18 @@ def main():
     ap.add_argument("--enclitic-top", type=int, default=800,
                     help="verbs (by rank) that also get infinitive/gerund/imperative + clitic lookup forms")
     ap.add_argument("--report", default=None, help="write a TSV of selected lemmas and verb coverage here")
+    ap.add_argument("--kaikki", default=None,
+                    help="kaikki.org-dictionary-Italian.jsonl.gz: adds every other Italian headword and the detail table")
+    ap.add_argument("--itwiki", default=None, help="it-extract.jsonl.gz (Italian Wiktionary): Italian definitions")
+    ap.add_argument("--tatoeba", default=None,
+                    help="directory with ita_sentences.tsv.bz2, ita-eng_links.tsv.bz2, eng_sentences.tsv.bz2")
+    ap.add_argument("--previous", default=DEFAULT_OUT,
+                    help="earlier dictionary.db whose lemma ids are kept (saved review cards point at them)")
     args = ap.parse_args()
+    previous_ids = read_previous_ids(args.previous)
+    final_out = args.out
+    if final_out.endswith(".gz"):
+        args.out = final_out[:-3] + ".building"
 
     import wordfreq  # noqa: imported here so --help works without it
     # frequencies keyed by the exact lowercase form (accents matter: e/è, da/dà, si/sì);
@@ -789,6 +805,72 @@ def main():
     print(f"selected lemmas: {len(selected)} (min score {selected[args.lemmas - 1]['score'] if len(selected) >= args.lemmas else 0:.2e})",
           file=sys.stderr)
 
+    # ---- the rest of the language ---------------------------------------------------------
+    for i, b in enumerate(selected, 1):
+        b["rank"] = i
+    en = it = None
+    allb = list(selected)
+    if args.kaikki:
+        import expand as X
+        import lexicon_sources as LS
+        en = LS.load_wiktextract(args.kaikki, "en")
+        it = LS.load_wiktextract(args.itwiki, "it") if args.itwiki else ({}, {}, {}, {})
+        print(f"wiktextract headwords: en {len(en[0])}, it {len(it[0])}", file=sys.stderr)
+        extras = X.build_extras(sys.modules[__name__], selected, entries, en, it, aux_map, gender_map, known_verbs)
+        for b in extras:
+            b["rank"] = None
+        allb += extras
+        X.add_variants(allb, en, it)
+
+    # ---- ids: kept from the previous database, new entries numbered after its highest id -----
+    used = set()
+    for b in allb:
+        lid = previous_ids.get((b["lemma"], b["pos"]))
+        if lid is None or lid in used:
+            lid = previous_ids.get((b["lemma"], None))
+        if lid is not None and lid not in used:
+            b["id"] = lid
+            used.add(lid)
+    next_id = max(list(previous_ids.values()) + [0]) + 1
+    for b in sorted([b for b in allb if "id" not in b],
+                    key=lambda b: (b["rank"] is None, b["rank"] or 0, b["lemma"], b["pos"])):
+        b["id"] = next_id
+        next_id += 1
+    kept = sum(1 for b in allb if b["id"] in set(previous_ids.values()))
+    print(f"ids kept from previous database: {kept} of {len(set(previous_ids.values()))}", file=sys.stderr)
+
+    # ---- forms --------------------------------------------------------------------------------
+    for b in allb:
+        tagmap = {}
+        is_verb_top = b["pos"] == "verb" and b["rank"] is not None and b["rank"] <= args.enclitic_top
+        for w, t in b["pairs"]:
+            w = w.strip()
+            if not w or (not is_verb_top and " + " in t and t.startswith(("infinito +", "gerundio +", "imperativo"))):
+                continue
+            tagmap.setdefault(w, [])
+            if t not in tagmap[w]:
+                tagmap[w].append(t)
+        b["form_rows"] = [(w, norm(w), b["id"], compact_tags(ts)) for w, ts in tagmap.items()]
+
+    # ---- detail, examples, phrases ------------------------------------------------------------
+    details, examples, phrase_rows = {}, {}, []
+    if en is not None:
+        index = X.FormIndex([(b["id"], b, b["rank"], {r[1] for r in b["form_rows"]}) for b in allb])
+        known = {b["lemma"]: b["rank"] for b in allb}
+        for b in allb:
+            details[b["id"]] = X.detail_for(b, en, it, known)
+        phrase_rows = X.phrase_links([(b["id"], b) for b in allb], index)
+        if args.tatoeba:
+            sents = LS.load_tatoeba(os.path.join(args.tatoeba, "ita_sentences.tsv.bz2"),
+                                    os.path.join(args.tatoeba, "ita-eng_links.tsv.bz2"),
+                                    os.path.join(args.tatoeba, "eng_sentences.tsv.bz2"))
+            phrases = {}
+            for b in allb:
+                if " " in b["lemma"]:
+                    phrases.setdefault(tuple(X.tokens(b["lemma"])), b["id"])
+            examples = X.assign_examples(sents, index, phrases)
+            print(f"tatoeba pairs: {len(sents)}, entries with examples: {len(examples)}", file=sys.stderr)
+
     # ---- write DB ------------------------------------------------------------------------
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     if os.path.exists(args.out):
@@ -802,49 +884,103 @@ CREATE TABLE lemma (
 CREATE INDEX lemma_lemma ON lemma(lemma);
 CREATE TABLE form (form TEXT NOT NULL, form_norm TEXT NOT NULL, lemma_id INTEGER NOT NULL REFERENCES lemma(id), tags TEXT NOT NULL);
 CREATE INDEX form_norm_idx ON form(form_norm);
+CREATE TABLE lemma_detail (
+  lemma_id INTEGER PRIMARY KEY REFERENCES lemma(id), ipa TEXT, labels TEXT, senses_json TEXT,
+  synonyms TEXT, antonyms TEXT, etymology TEXT, examples_json TEXT);
+CREATE TABLE phrase (lemma_id INTEGER NOT NULL REFERENCES lemma(id), phrase_id INTEGER NOT NULL REFERENCES lemma(id));
+CREATE INDEX phrase_lemma_idx ON phrase(lemma_id);
 """)
     n_forms = 0
     report = []
-    for rank, b in enumerate(selected, 1):
-        lid = rank
+    for b in sorted(allb, key=lambda b: b["id"]):
+        lid, rank = b["id"], b["rank"]
         senses = []
         prim = b["blocks"][0]
         senses += prim[1][:4]
         for P, gs in b["blocks"][1:3]:
-            ab = POS_ABBR.get(P, "")
+            ab = POS_ABBR.get(P) or (X.POS_ABBR_EXTRA.get(P, "") if en is not None else "")
             senses += [f"({ab}) {g}" if ab else g for g in gs[:2]]
-        gloss = " ; ".join(senses) if senses else "—"
+        d = details.get(lid) or {}
+        gloss = " ; ".join(senses) if senses else ("" if d.get("gloss_it") else "—")
         notes = "; ".join(dict.fromkeys(b["notes"])) or None
+        ex = examples.get(lid) or []
+        ex_it, ex_en = (ex[0][0], ex[0][1]) if ex else (None, None)
+        if not ex_it:
+            for s in d.get("senses", []):
+                pair = next((x for x in s["ex"] if len(x) == 2 and len(x[0]) < 120), None)
+                if pair:
+                    ex_it, ex_en = pair
+                    break
         db.execute("INSERT INTO lemma VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                   (lid, b["lemma"], b["pos"], b["gender"], gloss, None, None, None, rank, notes,
+                   (lid, b["lemma"], b["pos"], b["gender"], gloss, d.get("gloss_it"), ex_it, ex_en, rank, notes,
                     json.dumps(dict(tables=b["tables"]), ensure_ascii=False, separators=(",", ":"))))
-        tagmap = {}
-        is_verb_top = b["pos"] == "verb" and rank <= args.enclitic_top
-        for w, t in b["pairs"]:
-            w = w.strip()
-            if not w or (not is_verb_top and " + " in t and t.startswith(("infinito +", "gerundio +", "imperativo"))):
-                continue
-            tagmap.setdefault(w, [])
-            if t not in tagmap[w]:
-                tagmap[w].append(t)
-        rows = []
-        for w, ts in tagmap.items():
-            rows.append((w, norm(w), lid, compact_tags(ts)))
-        db.executemany("INSERT INTO form VALUES (?,?,?,?)", rows)
-        n_forms += len(rows)
-        report.append((rank, b["lemma"], b["pos"], b["gender"] or "", f"{b['cov']:.3f}" if b["cov"] is not None else "",
-                       notes or ""))
+        if d:
+            js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")) if v else None  # noqa: E731
+            sj = [{k: v for k, v in s.items() if v} for s in d["senses"]]
+            db.execute("INSERT INTO lemma_detail VALUES (?,?,?,?,?,?,?,?)",
+                       (lid, d["ipa"], ", ".join(d["labels"]) or None, js(sj), "|".join(d["syn"]) or None,
+                        "|".join(d["ant"]) or None, d["etym"], js(ex[:3] if ex else [[x] for x in d["it_ex"]])))
+        db.executemany("INSERT INTO form VALUES (?,?,?,?)", b["form_rows"])
+        n_forms += len(b["form_rows"])
+        report.append((rank or "", b["lemma"], b["pos"], b["gender"] or "",
+                       f"{b['cov']:.3f}" if b["cov"] is not None else "", notes or ""))
+    db.executemany("INSERT INTO phrase VALUES (?,?)", phrase_rows)
     meta = dict(version=DB_VERSION, built_at=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                sources=SOURCES, entry_count=str(len(selected)), form_count=str(n_forms))
+                sources=SOURCES, entry_count=str(len(allb)), ranked_count=str(len(selected)), form_count=str(n_forms))
     db.executemany("INSERT INTO meta VALUES (?,?)", list(meta.items()))
     db.commit()
     db.execute("VACUUM")
     db.close()
-    print(f"lemmas {len(selected)}, forms {n_forms}, size {os.path.getsize(args.out) / 1e6:.1f} MB", file=sys.stderr)
+    print(f"lemmas {len(allb)} ({len(selected)} ranked), forms {n_forms}, phrases {len(phrase_rows)}, "
+          f"size {os.path.getsize(args.out) / 1e6:.1f} MB", file=sys.stderr)
+    if final_out != args.out:
+        import gzip
+        import shutil
+        with open(args.out, "rb") as src, open(final_out, "wb") as raw:
+            # mtime=0 and no file name: the same database always gives the same bytes
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as dst:
+                shutil.copyfileobj(src, dst, 1 << 20)
+        os.remove(args.out)
+        with open(os.path.join(os.path.dirname(final_out), "dictionary.version"), "w", encoding="utf-8") as fh:
+            fh.write(DB_VERSION + "\n")
+        print(f"gzipped: {final_out} ({os.path.getsize(final_out) / 1e6:.1f} MB)", file=sys.stderr)
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:
             for r in report:
                 fh.write("\t".join(map(str, r)) + "\n")
+
+
+def read_previous_ids(path):
+    """(lemma, pos) -> id and (lemma, None) -> id from an earlier dictionary.db; empty when there is none."""
+    out = {}
+    if path and not os.path.exists(path) and path.endswith(".gz") and os.path.exists(path[:-3]):
+        path = path[:-3]          # the plain .db that version 2 shipped
+    if not path or not os.path.exists(path):
+        return out
+    tmp = None
+    if path.endswith(".gz"):
+        import gzip
+        import shutil
+        import tempfile
+        fd, tmp = tempfile.mkstemp(suffix=".db")
+        with gzip.open(path, "rb") as src, os.fdopen(fd, "wb") as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        path = tmp
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        rows = db.execute("SELECT id, lemma, pos FROM lemma").fetchall()
+    finally:
+        db.close()
+        if tmp:
+            os.remove(tmp)
+    count = defaultdict(int)
+    for _, lemma, _ in rows:
+        count[lemma] += 1
+    for lid, lemma, pos in rows:
+        out[(lemma, pos)] = lid
+        if count[lemma] == 1:
+            out[(lemma, None)] = lid
+    return out
 
 
 ENCL_TAG = re.compile(r"^(infinito|gerundio|imperativo \w+) \+ ")

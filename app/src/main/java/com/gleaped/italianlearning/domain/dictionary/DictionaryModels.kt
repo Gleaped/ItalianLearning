@@ -18,8 +18,20 @@ data class LemmaRow(
     val notes: String?,
     val formsJson: String,
 ) {
-    /** Senses, most common first ("go ; walk" → ["go", "walk"]). */
-    val glosses: List<String> get() = glossEn.split(" ; ", ";").map { it.trim() }.filter { it.isNotEmpty() }
+    /**
+     * Senses, most common first ("go ; walk" → ["go", "walk"]). A word only the Italian Wiktionary
+     * describes has no English gloss: its Italian definitions stand in.
+     */
+    val glosses: List<String>
+        get() = split(glossEn).filter { it != "—" }.ifEmpty { split(glossIt) }
+
+    /** True when [glosses] are Italian definitions because there is no English gloss. */
+    val glossesAreItalian: Boolean get() = split(glossEn).none { it != "—" } && split(glossIt).isNotEmpty()
+
+    /** No frequency rank: a rare, technical, literary or regional word, an idiom or a name. */
+    val isRare: Boolean get() = freqRank == null
+
+    private fun split(s: String?): List<String> = s.orEmpty().split(" ; ", ";").map { it.trim() }.filter { it.isNotEmpty() }
 
     val firstGloss: String get() = glosses.firstOrNull().orEmpty()
 
@@ -41,6 +53,8 @@ data class LemmaRow(
             "verb" to "verbo", "noun" to "nome", "adj" to "aggettivo", "adv" to "avverbio",
             "pron" to "pronome", "prep" to "preposizione", "conj" to "congiunzione",
             "det" to "determinante", "interj" to "interiezione", "other" to "altro",
+            "name" to "nome proprio", "phrase" to "locuzione", "proverb" to "proverbio", "affix" to "affisso",
+            "abbr" to "abbreviazione", "num" to "numerale",
         )
     }
 }
