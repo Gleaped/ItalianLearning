@@ -189,3 +189,30 @@ internal fun EtymologySection(etymology: String?) {
         )
     }
 }
+
+/**
+ * A pronominal verb without its own chart ("abbacinarsi") points at its base verb, whose chart
+ * applies with the pronoun in front (mi abbacino, ti abbacini…).
+ */
+@Composable
+internal fun BaseVerbLink(lemma: LemmaRow, onOpenWord: (String) -> Unit) {
+    val base = lemma.baseVerb ?: return
+    if (lemma.pos != "verb") return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SectionTitle("Coniugazione")
+        if (lemma.formsJson.contains("\"rows\"")) {
+            Text(
+                "Pronominal form of $base.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Text(
+                "Conjugated like $base, with the pronoun in front (mi, ti, si, ci, vi, si).",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(onClick = { onOpenWord(base) }) { Text("Open $base") }
+    }
+}

@@ -276,6 +276,8 @@ class LemmaDetailTest {
         assertFalse(both.glossesAreItalian)
         assertFalse(both.isRare)
         assertEquals("nome proprio f.", row.copy(pos = "name", gender = "f").posLabel)
+        assertNull(row.baseVerb)
+        assertEquals("abbagliare", row.copy(notes = "aux: essere; pronominal form of abbagliare").baseVerb)
     }
 
     @Test
