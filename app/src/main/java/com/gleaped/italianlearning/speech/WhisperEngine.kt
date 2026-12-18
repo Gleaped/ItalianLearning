@@ -24,15 +24,21 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** The Whisper models the learner can choose between; both are 5-bit quantised multilingual models. */
+/** The Whisper models the learner can choose between; all are 5-bit quantised multilingual models. */
 enum class WhisperModel(val id: String, val label: String, val fileName: String, val approxMb: Int) {
     BASE("base", "Base", "ggml-base-q5_1.bin", 60),
-    SMALL("small", "Small", "ggml-small-q5_1.bin", 190);
+    SMALL("small", "Small", "ggml-small-q5_1.bin", 190),
+
+    /** large-v3-turbo: close to Whisper's best accuracy; suits a recent phone. */
+    TURBO("turbo", "Turbo", "ggml-large-v3-turbo-q5_0.bin", 574);
 
     val url: String get() = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/$fileName"
 
     companion object {
         fun of(id: String): WhisperModel = entries.firstOrNull { it.id == id } ?: BASE
+
+        /** Most accurate first, for re-checking a transcript. */
+        val byAccuracy: List<WhisperModel> get() = listOf(TURBO, SMALL, BASE)
     }
 }
 

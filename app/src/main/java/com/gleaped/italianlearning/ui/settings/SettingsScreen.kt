@@ -861,10 +861,13 @@ private fun WhisperSection(
     }
     Text(
         when {
-            parakeetChosen -> "Parakeet is by far the most accurate in Italian and quick on a recent phone. " +
-                "It is a large download (about 490 MB, best on Wi-Fi) and uses about 1 GB of memory while a speaking step is open."
+            parakeetChosen -> "Parakeet is the fastest. It guesses the language by itself, so with an accent it can drift into " +
+                "English or other languages. If a Whisper model is also downloaded, answers that don't look Italian are " +
+                "checked again with Whisper, which always listens for Italian. About 490 MB to download."
             whisperModel == WhisperModel.BASE -> "Whisper Base is a small download and quick, but it mishears more Italian."
-            else -> "Whisper Small is more accurate than Base but slower and uses more memory."
+            whisperModel == WhisperModel.SMALL -> "Whisper Small is more accurate than Base but slower and uses more memory."
+            else -> "Whisper Turbo is the most accurate and always listens for Italian. It is slower than Parakeet " +
+                "(a second or two per answer on a recent phone) and needs about 574 MB."
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.gleaped.italianlearning.R
+import com.gleaped.italianlearning.domain.speech.LanguageCheck
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 
 /** Why speech could not be used; the caller then offers typing or skipping. */
@@ -282,7 +283,20 @@ fun SpeechCapture(
                 val covered = liveText?.takeIf { text ->
                     liveCount >= recording.samples.size || (earlyStop.get() && currentExpected?.let { SpokenWords.coversAll(text, it) } == true)
                 }
-                val text = covered ?: engine(recording.samples)
+                var text = covered ?: engine(recording.samples)
+                // Parakeet picks the language itself; an answer that doesn't look Italian is heard again by
+                // Whisper, told it is Italian, when a Whisper model is on the phone.
+                if (useParakeet && !text.isNullOrBlank()) {
+                    val target = currentExpected
+                    val recheck = WhisperModel.byAccuracy.firstOrNull { whisperState.supported && it in whisperState.installed }
+                    if (recheck != null && (target == null || !SpokenWords.coversAll(text, target))) {
+                        val known = container.dictionary.ranks(LanguageCheck.forms(text)).keys
+                        if (LanguageCheck.looksForeign(text, known)) {
+                            status = "Riascolto in italiano… (checking in Italian)"
+                            text = whisper.transcribe(recheck, recording.samples)?.takeIf { it.isNotBlank() } ?: text
+                        }
+                    }
+                }
                 if (text.isNullOrBlank()) {
                     status = if (text == null) {
                         "The on-device recogniser could not start. Turn it off in Settings or try again."
