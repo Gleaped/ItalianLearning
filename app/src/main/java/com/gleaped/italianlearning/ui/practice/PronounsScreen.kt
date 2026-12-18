@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,6 +62,9 @@ fun PronounsScreen(
     var items by remember { mutableStateOf<List<PronounItem>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
+    // Prompt first: a wrong typed answer gets a hint and one more go before the answer shows.
+    var hint by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(index) { hint = null }
     var typed by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Boolean?>(null) }
     var missed by remember { mutableStateOf<List<PronounItem>>(emptyList()) }
@@ -68,6 +72,7 @@ fun PronounsScreen(
     var answered by remember { mutableIntStateOf(0) }
 
     fun start() {
+        hint = null
         items = PronounDrill.round(level)
         firstRun = items.size
         index = 0
@@ -144,14 +149,22 @@ fun PronounsScreen(
                     val check = {
                         if (result == null && typed.isNotBlank()) {
                             val ok = PronounDrill.check(typed, item)
-                            result = ok
-                            if (index < firstRun) {
-                                answered++
-                                if (ok) right++ else missed = missed + item
+                            if (!ok && hint == null && index < firstRun) {
+                                hint = SecondChance.hint(item.model)
+                            } else {
+                                val firstTry = hint == null
+                                result = ok
+                                if (index < firstRun) {
+                                    answered++
+                                    if (!ok) missed = missed + item else if (firstTry) right++
+                                }
                             }
                         }
                     }
                     AnswerField(value = typed, onValueChange = { typed = it }, enabled = result == null, onDone = check, label = "With pronouns…")
+                    hint?.takeIf { result == null }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary)
+                    }
                     SayInstead(answered = result != null, accepted = item.answers, allowSlip = true) { heard ->
                         typed = heard
                         check()

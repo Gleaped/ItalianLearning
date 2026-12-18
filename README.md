@@ -78,6 +78,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   a distanza), *Leggere e ascoltare* (today's reading and listening picks, Radio), then the Palestra drills: *Orecchio e
   voce* (Orecchio, Numeri al volo, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Parole e
   stile* (Trappole, Dare del Lei, Collocazioni) and *Scrivere ed esame* (Diario, Prove ufficiali).
+- **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
+  first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
+  second try isn't counted as right first time, and the item still comes back soon.
 - **Palestra memory** — Preposizioni, Connettivi, Collocazioni and Dare del Lei remember every answer, like Trappole:
   a missed item comes back the next day, a right one after 1, 3, 7, 21 and 60 days. Rounds take what is due first,
   the hub shows "N to revisit today" on each drill, and today's session picks the drill with the most items due.
