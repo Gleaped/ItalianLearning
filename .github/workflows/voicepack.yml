@@ -116,10 +116,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/audio/fetch_previous.sh build/previous
       - name: Render
+        env:
+          # PyTorch on CPU fragments glibc's heap over hours of batches of different lengths; fewer arenas keep it flat.
+          MALLOC_ARENA_MAX: "2"
         run: |
+          # The 1.7B model takes most of the runner's 16 GB: smaller batches, or the runner runs out of memory
+          # and dies, taking the whole shard's work with it (Dec 18: 6 of 20 shards lost at 8 lines a batch).
+          case "${{ inputs.base_model }}" in *1.7B*) batch="--batch 4 --batch-chars 360" ;; *) batch="" ;; esac
           python3 tools/audio/render_pack.py render --refs build/refs --previous build/previous \
             --out build/shard --shard "${{ matrix.shard }}/${{ inputs.shards }}" --deadline-minutes 315 \
-            --voices "${{ inputs.voices }}" --base-model "${{ inputs.base_model }}"
+            --voices "${{ inputs.voices }}" --base-model "${{ inputs.base_model }}" $batch
       - uses: actions/upload-artifact@v4
         if: always()
         with:
