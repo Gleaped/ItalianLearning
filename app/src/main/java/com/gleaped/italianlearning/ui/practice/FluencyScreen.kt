@@ -21,7 +21,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -52,6 +51,7 @@ import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.writing.Diary
 import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.ProgressBar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -186,7 +186,7 @@ fun FluencyScreen(onBack: () -> Unit) {
                 FluencyPhase.SPEAKING -> {
                     Text("Round ${round + 1} of 3", style = MaterialTheme.typography.titleMedium)
                     Text(ExamClock.format(limit - elapsed), style = MaterialTheme.typography.displayMedium)
-                    LinearProgressIndicator(progress = { elapsed.toFloat() / limit }, modifier = Modifier.fillMaxWidth())
+                    ProgressBar(progress = { elapsed.toFloat() / limit }, modifier = Modifier.fillMaxWidth())
                     Text(
                         if (round == 0) "Speak in full sentences. If a word won't come, say it another way and keep going."
                         else "Same story, less time. Keep it all in, just faster.",
