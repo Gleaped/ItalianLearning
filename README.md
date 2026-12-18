@@ -78,6 +78,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   a distanza), *Leggere e ascoltare* (today's reading and listening picks, Radio), then the Palestra drills: *Orecchio e
   voce* (Orecchio, Numeri al volo, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Parole e
   stile* (Trappole, Dare del Lei, Collocazioni) and *Scrivere ed esame* (Diario, Prove ufficiali).
+- **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
+  first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
+  second try isn't counted as right first time, and the item still comes back soon.
 - **Ripassa tutto** — when Palestra items are due again, Pratica offers one button that runs the drills with the most
   due one after another (up to four), each round taking its due items first, and ends back on Pratica. It
   doesn't count as the day's session and isn't offered while that session is running.
@@ -116,6 +119,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **New words marked** — reading passages tint the words you haven't met yet (same rule as the coverage meter: met in
   a lesson, or common enough for your stage), with a count; long-press one to look it up or save it. Switch it off
   with the *Mark new words* chip.
+- **Leggi e ascolta** — a chip on every reading passage: the passage is read aloud one sentence at a time while the
+  sentence being heard is highlighted and the rest waits dimmed. You set the pace (*Avanti*, *Ancora*, *Indietro*,
+  *Lento*); reading while listening links spelling to sound and helps you hear where words begin and end. The voice
+  pack renders each sentence too, so the natural voices read it once the pack is re-rendered.
 - **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
   warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).

@@ -38,6 +38,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -210,9 +212,37 @@ fun SpeechCapture(
         partial = ""
         offerOfflinePack = false
         status = "Ascolto…"
+        val engine: suspend (FloatArray) -> String? =
+            if (useParakeet) { samples -> parakeet.transcribe(samples) } else { samples -> whisper.transcribe(whisperModel, samples) }
         whisperJob = scope.launch {
+            // While the learner speaks, the words so far are transcribed about once a second and shown,
+            // like Android's recogniser does. If the last of these already covers everything said, it is
+            // the answer, so there is no wait once the learner stops.
+            val live = LiveAudio()
+            var liveText: String? = null
+            var liveCount = 0
+            var recordingDone = false
+            val liveJob = launch {
+                var waited = 0L
+                while (isActive && !recordingDone) {
+                    delay(LIVE_STEP_MS)
+                    waited += LIVE_STEP_MS
+                    if (waited < LIVE_INTERVAL_MS) continue
+                    waited = 0L
+                    val ready = live.ready
+                    if (!live.heardSpeech || ready <= liveCount) continue
+                    val started = System.currentTimeMillis()
+                    val text = engine(live.snapshot()) ?: break
+                    liveText = text
+                    liveCount = ready
+                    if (text.isNotBlank() && !recordingDone) partial = text
+                    // On a phone too slow to keep up, live passes would only delay the final answer.
+                    if (System.currentTimeMillis() - started > LIVE_TOO_SLOW_MS) break
+                }
+            }
             try {
-                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() })
+                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() }, live = live)
+                recordingDone = true
                 level = 0f
                 if (recording == null) {
                     status = "The microphone could not be opened. Try again or type instead."
@@ -224,7 +254,9 @@ fun SpeechCapture(
                 }
                 transcribing = true
                 status = "Sto trascrivendo… (transcribing)"
-                val text = if (useParakeet) parakeet.transcribe(recording.samples) else whisper.transcribe(whisperModel, recording.samples)
+                liveJob.join()
+                val covered = liveText?.takeIf { liveCount >= recording.samples.size }
+                val text = covered ?: engine(recording.samples)
                 if (text.isNullOrBlank()) {
                     status = if (text == null) {
                         "The on-device recogniser could not start. Turn it off in Settings or try again."
@@ -236,6 +268,7 @@ fun SpeechCapture(
                     currentOnResult(listOf(text))
                 }
             } finally {
+                liveJob.cancel()
                 listening = false
                 transcribing = false
                 level = 0f
@@ -304,6 +337,11 @@ fun SpeechCapture(
         }
     }
 }
+
+/** How often an on-device recogniser re-reads the growing recording to show the words so far. */
+private const val LIVE_INTERVAL_MS = 900L
+private const val LIVE_STEP_MS = 100L
+private const val LIVE_TOO_SLOW_MS = 1_500L
 
 // SpeechRecognizer.ERROR_LANGUAGE_* were added in API 31; values inlined so minSdk 26 is fine.
 private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
