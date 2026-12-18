@@ -483,6 +483,7 @@
           "stage": "use",
           "instruction": "Telefoni a un albergo. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You phone a small hotel in Verona to book a room.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

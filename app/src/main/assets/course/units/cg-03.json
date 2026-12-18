@@ -482,6 +482,7 @@
           "stage": "use",
           "instruction": "Parla con un'amica prima di un esame.",
           "scenario": "Un'amica, Giulia, ha l'esame di guida domani ed è nervosa. Rassicurala con «spero che…».",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",
@@ -835,6 +836,7 @@
           "stage": "use",
           "instruction": "Dai consigli a un'amica.",
           "scenario": "Un'amica si trasferisce domenica e ti chiede consigli. Usa «È importante che…», «Bisogna che…», «È meglio che…».",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

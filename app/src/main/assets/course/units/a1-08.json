@@ -297,6 +297,7 @@
           "stage": "use",
           "instruction": "Parla con la vicina.",
           "scenario": "You meet a new neighbour in the lift.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

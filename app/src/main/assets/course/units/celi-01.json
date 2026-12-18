@@ -718,6 +718,7 @@
           "id": "celi-01-l3-e10",
           "instruction": "Parla con un'amica dell'intervista che hai letto. Rispondi ad alta voce.",
           "scenario": "Your friend Chiara saw you reading about the Repair Café. Summarise the article briefly and give your opinion – good practice for the oral exam, where you summarise a text.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

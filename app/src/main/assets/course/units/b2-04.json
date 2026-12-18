@@ -452,6 +452,7 @@
           "stage": "use",
           "instruction": "Role-play: rispondi ad alta voce quando tocca a te. Usa il Lei.",
           "scenario": "Chiami l'assistenza clienti dell'agenzia Case al Mare per trattare il rimborso dopo il tuo reclamo.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

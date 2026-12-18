@@ -629,7 +629,8 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Conti: Secondo me due giorni da casa sono il minimo, ci farebbero risparmiare tempo e soldi."
+              "text": "Conti: Secondo me due giorni da casa sono il minimo, ci farebbero risparmiare tempo e soldi.",
+              "voice": "man"
             },
             {
               "speaker": "you",
@@ -642,7 +643,8 @@
             },
             {
               "speaker": "npc",
-              "text": "Neri: Non è che io sia contraria in assoluto, ma ho paura che lavorando da casa ci si parli sempre meno."
+              "text": "Neri: Non è che io sia contraria in assoluto, ma ho paura che lavorando da casa ci si parli sempre meno.",
+              "voice": "woman"
             },
             {
               "speaker": "you",
@@ -655,7 +657,13 @@
             },
             {
               "speaker": "npc",
-              "text": "Neri: Esatto. Conti: Beh, su questo posso essere d'accordo, anche a me mancherebbero le riunioni in presenza."
+              "text": "Neri: Esatto.",
+              "voice": "woman"
+            },
+            {
+              "speaker": "npc",
+              "text": "Conti: Beh, su questo posso essere d'accordo, anche a me mancherebbero le riunioni in presenza.",
+              "voice": "man"
             },
             {
               "speaker": "you",
@@ -668,7 +676,13 @@
             },
             {
               "speaker": "npc",
-              "text": "Conti: Mi sembra una buona idea. Neri: Anche a me, direi."
+              "text": "Conti: Mi sembra una buona idea.",
+              "voice": "man"
+            },
+            {
+              "speaker": "npc",
+              "text": "Neri: Anche a me, direi.",
+              "voice": "woman"
             },
             {
               "speaker": "you",

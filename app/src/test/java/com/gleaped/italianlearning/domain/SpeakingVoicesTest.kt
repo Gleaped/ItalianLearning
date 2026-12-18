@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.content.ContentParser
 import com.gleaped.italianlearning.content.MinimalPairSay
+import com.gleaped.italianlearning.content.Roleplay
 import com.gleaped.italianlearning.content.Shadow
 import com.gleaped.italianlearning.content.SpeakRepeat
 import com.gleaped.italianlearning.content.SpeakRespond
@@ -62,5 +63,32 @@ class SpeakingVoicesTest {
         val women = voices.count { it == "woman" }
         val men = voices.size - women
         assertTrue("$women women and $men men partners: add or switch a scene to keep them even", kotlin.math.abs(women - men) <= 1)
+    }
+
+    @Test
+    fun rolePlayPartnersAreEvenlyWomenAndMen() {
+        val dir = listOf(File("src/main/assets/course/units"), File("app/src/main/assets/course/units")).first { it.isDirectory }
+        val roleplays = dir.listFiles { f -> f.extension == "json" }.orEmpty()
+            .flatMap { f -> ContentParser.parseUnit(f.readText()).lessons.flatMap { it.exercises } }
+            .filterIsInstance<Roleplay>()
+        assertTrue(roleplays.size > 50)
+        val voices = roleplays.flatMap { listOf(it.partnerVoice) + it.turns.mapNotNull { t -> t.voice } }
+        assertTrue("voices are woman or man: $voices", voices.all { it == "man" || it == "woman" })
+        val women = roleplays.count { it.partnerVoice == "woman" }
+        val men = roleplays.size - women
+        assertTrue("$women women and $men men role-play partners: set partnerVoice to keep them even", kotlin.math.abs(women - men) <= 2)
+    }
+
+    @Test
+    fun rolePlayTurnCanOverrideTheSceneVoice() {
+        val unit = ContentParser.parseUnit(
+            """{"id":"u-test","lessons":[{"id":"l1","exercises":[
+              {"type":"roleplay","partnerVoice":"woman","turns":[
+                {"speaker":"npc","text":"Ciao!"},
+                {"speaker":"you","text":"Ciao!"},
+                {"speaker":"npc","text":"Eccomi!","voice":"man"}]}]}]}""",
+        )
+        val rp = unit.lessons.single().exercises.single() as Roleplay
+        assertEquals(listOf(false, true), rp.turns.filter { it.isNpc }.map { rp.manVoice(it) })
     }
 }

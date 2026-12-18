@@ -30,7 +30,15 @@ data class SavedOral(
 )
 
 /** A speaking task for the oral practice. */
-data class OralPrompt(val unitId: String, val exerciseId: String?, val instruction: String?, val prompt: String, val modelAnswer: String)
+data class OralPrompt(
+    val unitId: String,
+    val exerciseId: String?,
+    val instruction: String?,
+    val prompt: String,
+    val modelAnswer: String,
+    /** The model answer is recorded in the voice the lesson gives this item (see content/SpeakingVoices.kt). */
+    val manVoice: Boolean = false,
+)
 
 /** The list of scored answers, its storage format and the choice of prompts. Pure Kotlin. */
 object OralLog {
@@ -71,7 +79,7 @@ object OralLog {
         fun addFrom(unitId: String, keep: (com.gleaped.italianlearning.content.Lesson) -> Boolean) {
             units[unitId]?.lessons?.filter(keep)?.forEach { lesson ->
                 lesson.exercises.filterIsInstance<SpeakRespond>().filter { it.modelAnswer.isNotBlank() }.forEach {
-                    out += OralPrompt(unitId, it.id, it.instruction, it.prompt, it.modelAnswer)
+                    out += OralPrompt(unitId, it.id, it.instruction, it.prompt, it.modelAnswer, it.manVoice)
                 }
             }
         }

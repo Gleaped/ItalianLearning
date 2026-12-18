@@ -597,6 +597,7 @@
           "type": "roleplay",
           "id": "c1-06-l4-e08",
           "scenario": "Hai dimenticato la cena per il compleanno di Chiara. Lei è offesa. Chiedi scusa, spiega e cerca di fare pace.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

@@ -345,6 +345,7 @@
           "stage": "use",
           "instruction": "Parla con un'amica.",
           "scenario": "At a café table, a phone is on the table.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

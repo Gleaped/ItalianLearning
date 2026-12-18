@@ -769,6 +769,7 @@
           "id": "c1-05-l5-e09",
           "instruction": "A una festa conosci una persona nuova. Rispondi ad alta voce quando tocca a te.",
           "scenario": "At Luca's housewarming party you're standing next to someone you don't know. Break the ice and chat, using a few idioms naturally.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

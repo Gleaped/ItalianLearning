@@ -343,6 +343,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce quando tocca a te.",
           "scenario": "Yesterday you went to the pharmacy for a syrup, but they did not have it. Go back today.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

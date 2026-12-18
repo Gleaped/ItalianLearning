@@ -285,6 +285,7 @@
           "stage": "use",
           "instruction": "Play the scene out loud.",
           "scenario": "At a party you meet a new person.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

@@ -793,6 +793,7 @@
           "stage": "use",
           "instruction": "Parla ad alta voce quando tocca a te.",
           "scenario": "A friendly neighbour (you use Lei with each other) asks where you lived before.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

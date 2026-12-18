@@ -231,6 +231,8 @@ data class RoleplayTurn(
     val text: String,
     val hint: String? = null,
     val keywords: List<String> = emptyList(),
+    /** "woman" or "man" for a partner line whose speaker differs from the scene's [Roleplay.partnerVoice]. */
+    val voice: String? = null,
 ) {
     val isNpc: Boolean get() = !speaker.equals(SPEAKER_YOU, ignoreCase = true)
 
@@ -248,8 +250,13 @@ data class Roleplay(
     override val explanation: String? = null,
     override val stage: String? = null,
     val scenario: String = "",
+    /** "woman" or "man": whose recorded voice speaks the partner's lines. Women and men stay even across the course. */
+    val partnerVoice: String = "man",
     val turns: List<RoleplayTurn>,
-) : Exercise
+) : Exercise {
+    /** True when [turn] is spoken in the man's voice (the second speaker). */
+    fun manVoice(turn: RoleplayTurn): Boolean = (turn.voice ?: partnerVoice) != "woman"
+}
 
 @Serializable
 @SerialName("free_write")

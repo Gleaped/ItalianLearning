@@ -861,10 +861,12 @@
           "stage": "use",
           "instruction": "Sei il mediatore tra due colleghi. Rispondi ad alta voce quando tocca a te.",
           "scenario": "Due colleghi, Sara e Giorgio, discutono: tutti e due vogliono le ferie nelle prime due settimane di agosto, ma l'ufficio non può restare vuoto. Ascolta, riformula, trova un punto comune e proponi un compromesso.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",
-              "text": "Sara: Io ho già prenotato il volo, non posso cambiare le date!"
+              "text": "Sara: Io ho già prenotato il volo, non posso cambiare le date!",
+              "voice": "woman"
             },
             {
               "speaker": "you",
@@ -877,7 +879,13 @@
             },
             {
               "speaker": "npc",
-              "text": "Sara: Esatto, parto il primo agosto. Giorgio: Sì, ma io ho i bambini a casa da scuola proprio in quelle settimane!"
+              "text": "Sara: Esatto, parto il primo agosto.",
+              "voice": "woman"
+            },
+            {
+              "speaker": "npc",
+              "text": "Giorgio: Sì, ma io ho i bambini a casa da scuola proprio in quelle settimane!",
+              "voice": "man"
             },
             {
               "speaker": "you",
@@ -890,7 +898,8 @@
             },
             {
               "speaker": "npc",
-              "text": "Giorgio: Beh, sì, una settimana mi basterebbe, se poi posso prenderne un'altra a fine mese."
+              "text": "Giorgio: Beh, sì, una settimana mi basterebbe, se poi posso prenderne un'altra a fine mese.",
+              "voice": "man"
             },
             {
               "speaker": "you",
@@ -903,7 +912,13 @@
             },
             {
               "speaker": "npc",
-              "text": "Sara: Per me va bene. Giorgio: Anche per me, direi."
+              "text": "Sara: Per me va bene.",
+              "voice": "woman"
+            },
+            {
+              "speaker": "npc",
+              "text": "Giorgio: Anche per me, direi.",
+              "voice": "man"
             },
             {
               "speaker": "you",

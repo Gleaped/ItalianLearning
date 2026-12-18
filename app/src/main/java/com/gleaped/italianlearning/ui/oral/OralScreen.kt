@@ -180,7 +180,7 @@ fun OralScreen(onBack: () -> Unit) {
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp)) {
                                 LookupText(current.modelAnswer, style = MaterialTheme.typography.bodyLarge)
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(current.modelAnswer) }
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(current.modelAnswer, second = current.manVoice) }
                             }
                         }
                     }

@@ -635,6 +635,7 @@
           "stage": "use",
           "instruction": "Un'amica ti telefona la sera. Rispondi ad alta voce quando tocca a te.",
           "scenario": "Your friend Chiara calls in the evening to ask how your day went.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

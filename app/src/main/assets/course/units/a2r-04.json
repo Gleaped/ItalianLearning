@@ -141,6 +141,7 @@
           "stage": "use",
           "instruction": "Sei in un negozio di abbigliamento. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You want to try on and buy a blue jacket you saw in the shop window.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

@@ -710,6 +710,7 @@
           "stage": "use",
           "instruction": "Aiuti un amico a sistemare casa. Rispondi ad alta voce quando tocca a te.",
           "scenario": "A friend is moving into a new flat and you are helping.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

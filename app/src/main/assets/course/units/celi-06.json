@@ -1174,6 +1174,7 @@
           "id": "celi-06-l4-e08",
           "instruction": "4. Role-play: il corso di yoga (3–4 minuti).",
           "scenario": "Role card: You paid in advance for a ten-lesson yoga course. After two lessons the timetable changed and you can no longer attend. Talk to the gym manager and find a solution.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

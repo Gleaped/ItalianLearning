@@ -638,6 +638,7 @@
           "stage": "use",
           "instruction": "Chiedi la strada a un passante. Rispondi ad alta voce quando tocca a te.",
           "scenario": "You've just arrived in a new town and need to find the railway station.",
+          "partnerVoice": "woman",
           "turns": [
             {
               "speaker": "npc",

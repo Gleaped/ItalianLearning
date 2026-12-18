@@ -671,6 +671,7 @@
         {
           "type": "roleplay",
           "scenario": "Al lavoro: {name} non è venuto alla riunione perché ha frainteso la data. Spiega il malinteso a una collega.",
+          "partnerVoice": "woman",
           "instruction": "Parla con la collega.",
           "turns": [
             {
