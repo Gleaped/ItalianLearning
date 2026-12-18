@@ -59,6 +59,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   audio, common mistakes and links to the units that practise it. Grammar notes in lessons show a quiet
   *Vedi la regola* link to the matching topic. Content: `assets/grammar/reference.json`
   ([format](docs/reference-and-dictionary-format.md)).
+- **Mettiti alla prova** — at the end of every Grammatica topic: six questions on that rule, drawn from the units that
+  practise it (lessons done or not), the units taking turns. Recalling a rule straight after reading it fixes it far
+  better than reading again; a miss opens a weak spot like any practice round.
 - **Exam countdown and readiness** — set the day of your CELI 3 exam in Settings and Today shows the days left, the
   lessons a week that finish B2 in time, and a rough score per exam part against the official pass marks (84/140
   written, 33/60 oral, 117/200 overall). Progress shows the estimate part by part.

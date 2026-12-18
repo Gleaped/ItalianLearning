@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -225,7 +226,7 @@ private fun TopicRow(topic: ReferenceTopic, onClick: () -> Unit) {
 /** One rule: summary, explanation, charts, examples, pitfalls and the units that practise it. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String) -> Unit) {
+fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String) -> Unit, onPractise: (String) -> Unit = {}) {
     val container = LocalAppContainer.current
     val load = rememberReference()
     val topic = (load as? ReferenceLoad.Ready)?.reference?.topic(topicId)
@@ -301,6 +302,12 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                                     }
                                 }
                             }
+                        }
+                    }
+                    // Retrieval straight after reading: a few questions from the units that practise the rule.
+                    if (topic.relatedUnitIds.isNotEmpty()) {
+                        Button(onClick = { onPractise(topic.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("Mettiti alla prova · ${com.gleaped.italianlearning.domain.practice.RuleCheck.SIZE} questions")
                         }
                     }
                     val related = topic.relatedUnitIds.filter { it in unitTitles }

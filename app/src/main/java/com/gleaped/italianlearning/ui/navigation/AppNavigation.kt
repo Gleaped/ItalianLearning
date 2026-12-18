@@ -501,6 +501,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         topicId = entry.arguments?.getString("topicId").orEmpty(),
                         onBack = { nav.popBackStack() },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) },
+                        onPractise = { nav.navigate(Routes.lesson(Practice.UNIT_ID, com.gleaped.italianlearning.domain.practice.RuleCheck.lessonId(it))) },
                     )
                 }
                 composable(Routes.LOOKUP) {
