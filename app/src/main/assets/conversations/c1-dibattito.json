@@ -5,6 +5,7 @@
  "setting": "At a dinner, a friend argues that mass tourism is ruining Italian cities.",
  "goal": "Take a position, give a nuanced argument, concede a point and propose a measure.",
  "partner": "l'amica Giulia",
+ "partnerVoice": "woman",
  "minutes": 10,
  "start": "greet",
  "states": [

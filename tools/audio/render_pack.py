@@ -125,7 +125,16 @@ class Lines:
         return sorted({v for _, v in self.items.values()})
 
 
-def collect_exercise(e, out: Lines):
+SPEAKING_TYPES = ("speak_repeat", "shadow", "speak_respond", "minimal_pair_say")
+
+
+def speaking_start(unit_id: str) -> int:
+    """Same as SpeakingVoices.start in the app."""
+    return int(key(unit_id, "speak")[0], 16) % 2
+
+
+def collect_exercise(e, out: Lines, speaker="a"):
+    """[speaker] voices a speaking item: they alternate between "a" and "b" (content/SpeakingVoices.kt)."""
     t = e.get("type")
     if t in ("listen_transcribe", "listen_choose", "listen_order", "gap_listen", "speed_ladder", "dialogue_dictation"):
         if "audioText" in e:
@@ -141,16 +150,16 @@ def collect_exercise(e, out: Lines):
         for s in e.get("sentences", []) or []:
             out.add(s)
     elif t in ("speak_repeat", "shadow"):
-        out.add(e.get("text"))
+        out.add(e.get("text"), speaker)
     elif t == "speak_respond":
-        out.add(e.get("prompt"))
-        out.add(e.get("modelAnswer"))
+        out.add(e.get("prompt"), speaker)
+        out.add(e.get("modelAnswer"), speaker)
     elif t == "minimal_pair":
         for s in e.get("sentences", []):
             out.add(s)
     elif t == "minimal_pair_say":
         for s in e.get("words", []) or []:
-            out.add(s)
+            out.add(s, speaker)
     elif t == "flashcard":
         out.add(for_card(e.get("front", "")))
         out.add(e.get("example"))
@@ -169,9 +178,16 @@ def collect_exercise(e, out: Lines):
 def collect_units(out: Lines):
     for f in sorted((ASSETS / "course" / "units").glob("*.json")):
         unit = json.loads(f.read_text(encoding="utf-8"))
+        # Speaking items alternate between the woman's and the man's voice through each unit, starting
+        # with either by the unit id so the course as a whole comes out about even.
+        speaking = speaking_start(unit.get("id", ""))
         for lesson in unit.get("lessons", []):
             for e in lesson.get("exercises", []):
-                collect_exercise(e, out)
+                if e.get("type") in SPEAKING_TYPES:
+                    collect_exercise(e, out, "b" if speaking % 2 == 1 else "a")
+                    speaking += 1
+                else:
+                    collect_exercise(e, out)
         for tip in unit.get("grammarTips", []):
             ex = tip.get("example") or {}
             out.add(ex.get("it"))
@@ -214,10 +230,12 @@ def collect_conversations(out: Lines):
     for f in sorted((ASSETS / "conversations").glob("*.json")):
         sc = json.loads(f.read_text(encoding="utf-8"))
         slots = sc.get("slots", {})
+        # The partner speaks in the woman's voice when the role is a woman ("partnerVoice"), else the man's.
+        partner = "a" if sc.get("partnerVoice") == "woman" else "b"
         for st in sc.get("states", []):
             for line in st.get("say", []) + st.get("reprompt", []) + [m for b in st.get("expect", []) for m in b.get("reply", [])]:
                 for filled in expand(line, slots):
-                    out.add(filled, "b")
+                    out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"], "a")
         for ph in sc.get("phrases", []):
@@ -580,6 +598,17 @@ def cmd_publish(args):
     packs = {}
     for k, f in files.items():
         packs.setdefault(pack_of(items[k][1]), []).append((k, f))
+    # Lines no longer in the course stay in their pack unless --prune: an app that is not yet
+    # updated may still ask for them (a line that moved to another voice, for example).
+    orphans = 0
+    if args.previous and not args.prune:
+        for d in Path(args.previous).iterdir():
+            if d.is_dir() and d.name.startswith("voicepack"):
+                for f in d.glob("*.m4a"):
+                    if f.stem not in items:
+                        packs.setdefault(d.name + ".zip", []).append((f.stem, f))
+                        orphans += 1
+    print(f"{orphans} lines kept for older app versions", file=sys.stderr)
     for pack in sorted({pack_of(v) for v in lines.voices()}):
         members = sorted(packs.get(pack, []))
         voices = {v: sigs[v] for v in lines.voices() if pack_of(v) == pack}
@@ -626,6 +655,7 @@ def main():
     p.add_argument("--previous")
     p.add_argument("--shards", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--prune", action="store_true", help="drop lines that are no longer in the course")
     args = ap.parse_args()
     if args.voices:
         unknown = [v for v in args.voices if v not in VOICE_DEFS]

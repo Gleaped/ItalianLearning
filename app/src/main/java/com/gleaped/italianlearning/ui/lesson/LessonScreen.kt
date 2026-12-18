@@ -516,7 +516,7 @@ fun FeedbackBody(feedback: Feedback) {
         if (spoken != null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MarkedSentence(spoken, Modifier.weight(1f), MaterialTheme.typography.titleMedium)
-                SpeakerButton(feedback.expected ?: spoken.joinToString(" ") { it.text })
+                SpeakerButton(feedback.expected ?: spoken.joinToString(" ") { it.text }, second = feedback.secondVoice)
             }
             if (!SpokenWords.allHeard(spoken)) {
                 Text("The underlined words were not heard. Listen and say them again.", style = MaterialTheme.typography.bodySmall)
@@ -527,7 +527,7 @@ fun FeedbackBody(feedback: Feedback) {
                     Text(feedback.expectedLabel, style = MaterialTheme.typography.labelMedium)
                     LookupText(feedback.expected.orEmpty(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                 }
-                SpeakerButton(feedback.expected.orEmpty())
+                SpeakerButton(feedback.expected.orEmpty(), second = feedback.secondVoice)
             }
         }
         feedback.explanation?.takeIf { it.isNotBlank() }?.let {

@@ -5,6 +5,7 @@
   "setting": "You have asked your manager for a meeting to discuss your pay.",
   "goal": "Make the case for a raise, make a proposal, and reach an agreement.",
   "partner": "la dottoressa Ferri",
+  "partnerVoice": "woman",
   "minutes": 7,
   "start": "greet",
   "states": [

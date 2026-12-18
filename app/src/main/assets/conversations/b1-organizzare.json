@@ -5,6 +5,7 @@
   "setting": "You and your friend Giulia want to organise a dinner for a friend's birthday.",
   "goal": "Agree on the day, the place, who to invite and how to split the cost.",
   "partner": "Giulia",
+  "partnerVoice": "woman",
   "minutes": 5,
   "start": "greet",
   "slots": {

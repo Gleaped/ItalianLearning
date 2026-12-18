@@ -19,6 +19,8 @@ data class Scenario(
     val goal: String = "",
     /** The partner's name or role in Italian, shown above their lines. */
     val partner: String = "",
+    /** "woman" when the partner is a woman (the woman's recorded voice speaks their lines), else the man's voice. */
+    val partnerVoice: String = "man",
     val minutes: Int = 5,
     /** Words the learner may say that the partner remembers and repeats later: slot name to options. */
     val slots: Map<String, List<String>> = emptyMap(),

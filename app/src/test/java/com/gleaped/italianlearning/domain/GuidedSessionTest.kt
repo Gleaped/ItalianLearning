@@ -69,7 +69,7 @@ class GuidedSessionTest {
 
     @Test
     fun drillsRotateThroughTheWeekAndNeedSomethingElseToJoin() {
-        val days = (0L until 5L).map { com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000 + it) }.toSet()
+        val days = (0L until com.gleaped.italianlearning.domain.practice.DailyDrill.entries.size.toLong()).map { com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000 + it) }.toSet()
         assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.entries.toSet(), days)
         val alone = GuidedSession.plan(0, null, 0, speakAvailable = true, speakDoneToday = false, drill = com.gleaped.italianlearning.domain.practice.DailyDrill.TRAPS)
         assertEquals(listOf(StepKind.SPEAK), alone.map { it.kind })
@@ -83,5 +83,22 @@ class GuidedSessionTest {
         assertEquals(d.forDay(20_001), d.choose(20_001, prep))
         assertEquals(d.forDay(20_000), d.choose(20_000, null))
         assertEquals(d.forDay(20_000), d.choose(20_000, com.gleaped.italianlearning.domain.feedback.ErrorKind.MISSING))
+    }
+
+    @Test
+    fun itemsDueAgainOutrankTheRotationButNotTheMistake() {
+        val d = com.gleaped.italianlearning.domain.practice.DailyDrill
+        val dd = com.gleaped.italianlearning.domain.practice.DailyDrill.entries
+        val formal = com.gleaped.italianlearning.domain.practice.DailyDrill.FORMAL
+        val coll = com.gleaped.italianlearning.domain.practice.DailyDrill.COLLOCATIONS
+        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
+        // Odd day: the drill with most due wins, if at least REVISIT_MIN.
+        assertEquals(coll, d.choose(20_001, prep, mapOf(formal to 4, coll to 6)))
+        assertEquals(d.forDay(20_001), d.choose(20_001, null, mapOf(formal to 2)))
+        // Even day with a mistake a drill trains: the mistake still comes first.
+        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.PREPOSITIONS, d.choose(20_000, prep, mapOf(coll to 9)))
+        // Even day without one: the due items.
+        assertEquals(formal, d.choose(20_000, null, mapOf(formal to 3)))
+        assertEquals(dd.size, dd.map { it.route }.toSet().size)
     }
 }

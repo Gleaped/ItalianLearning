@@ -1,0 +1,51 @@
+package com.gleaped.italianlearning.ui.practice
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.data.traps.TrapRepository
+import com.gleaped.italianlearning.domain.practice.DailyDrill
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import java.time.LocalDate
+
+/** The Palestra drill that keeps each remembered drill's items. */
+val MemoryDrill.daily: DailyDrill
+    get() = when (this) {
+        MemoryDrill.PREPOSITIONS -> DailyDrill.PREPOSITIONS
+        MemoryDrill.CONNECTORS -> DailyDrill.CONNECTORS
+        MemoryDrill.COLLOCATIONS -> DailyDrill.COLLOCATIONS
+        MemoryDrill.FORMAL -> DailyDrill.FORMAL
+        MemoryDrill.VERBS -> DailyDrill.VERBS
+    }
+
+/**
+ * How many items each Palestra drill has due again today: the remembered drills plus Trappole,
+ * which keeps its own memory. Recomputed whenever an answer is recorded.
+ */
+@Composable
+fun rememberDrillRevisits(): Map<DailyDrill, Int> {
+    val context = LocalContext.current
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val traps = remember { TrapRepository.get(context) }
+    val all by memory.all.collectAsStateWithLifecycle()
+    var trapsDue by remember { mutableStateOf(0) }
+    val today = remember { LocalDate.now().toEpochDay() }
+    LaunchedEffect(Unit) {
+        memory.load()
+        trapsDue = traps.states().values.count { it.due <= today }
+    }
+    return buildMap {
+        MemoryDrill.entries.forEach { d ->
+            val due = DrillMemory.dueCount(DrillMemory.of(d, all), today)
+            if (due > 0) put(d.daily, due)
+        }
+        if (trapsDue > 0) put(DailyDrill.TRAPS, trapsDue)
+    }
+}

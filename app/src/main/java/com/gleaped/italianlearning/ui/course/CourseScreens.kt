@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.course
 
+import com.gleaped.italianlearning.R
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,7 +70,7 @@ private fun rememberOverview(): Overview? {
 
 /** Course tab: one card per level (#7); a level opens its modules and units. */
 @Composable
-fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit) {
+fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit, onOpenGrammar: () -> Unit = {}) {
     val o = rememberOverview()
     if (o == null) {
         Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
@@ -83,6 +85,23 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit)
         contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // The grammar reference sits with the course it explains, one tap from the levels.
+        item(key = "grammar") {
+            OutlinedCard(onClick = onOpenGrammar, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_book), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                        Text("Grammatica", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Every rule and table, with a search",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         items(levels, key = { it.id }) { level ->
             val p = progress[level.id]
             val refs = course.units.filter { it.level == level.id }

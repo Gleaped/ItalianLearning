@@ -7,6 +7,7 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import com.gleaped.italianlearning.domain.speech.Endpointer
 import com.gleaped.italianlearning.domain.speech.WhisperText
+import com.gleaped.italianlearning.domain.speech.WhisperTuning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -138,17 +139,39 @@ class WhisperEngine(context: Context) {
     /** Transcribes Italian speech. Returns null if the model could not be loaded. */
     suspend fun transcribe(model: WhisperModel, samples: FloatArray): String? = withContext(Dispatchers.Default) {
         lock.withLock {
-            if (!WhisperNative.available) return@withLock null
-            if (loaded != model) {
-                releaseLocked()
-                val h = WhisperNative.init(file(model).absolutePath)
-                if (h == 0L) return@withLock null
-                handle = h
-                loaded = model
-            }
-            val threads = min(4, max(1, Runtime.getRuntime().availableProcessors() - 2))
-            WhisperText.clean(WhisperNative.transcribe(handle, samples, "it", threads))
+            if (!loadLocked(model)) return@withLock null
+            WhisperText.clean(
+                WhisperNative.transcribe(handle, samples, "it", threads, WhisperTuning.audioCtx(samples.size), WhisperTuning.PROMPT),
+            )
         }
+    }
+
+    /**
+     * Loads [model] ahead of time, so the first answer is not kept waiting while a file of up to
+     * 190 MB is read. Called when a speaking step appears; does nothing if the model is already loaded.
+     */
+    suspend fun warm(model: WhisperModel) = withContext(Dispatchers.Default) {
+        lock.withLock { loadLocked(model) }
+    }
+
+    private fun loadLocked(model: WhisperModel): Boolean {
+        if (!WhisperNative.available || model !in _state.value.installed) return false
+        if (loaded == model) return true
+        releaseLocked()
+        val h = WhisperNative.init(file(model).absolutePath)
+        if (h == 0L) return false
+        handle = h
+        loaded = model
+        return true
+    }
+
+    /** Big cores only; see [WhisperTuning.threads]. */
+    private val threads: Int by lazy {
+        val cores = Runtime.getRuntime().availableProcessors()
+        val freqs = (0 until cores).map { i ->
+            runCatching { File("/sys/devices/system/cpu/cpu$i/cpufreq/cpuinfo_max_freq").readText().trim().toLong() }.getOrDefault(0L)
+        }
+        WhisperTuning.threads(freqs, cores)
     }
 
     /** Frees the model's memory (about the size of the file). Called when the app is done with speech. */
@@ -161,14 +184,41 @@ class WhisperEngine(context: Context) {
     }
 }
 
+/**
+ * The recording as it grows, so it can be transcribed while the learner is still speaking. The recorder
+ * writes [buffer] and then publishes how many samples are ready; readers copy only that many.
+ */
+class LiveAudio {
+    val buffer = FloatArray(WhisperRecorder.BUFFER_SAMPLES)
+
+    @Volatile var ready: Int = 0
+        private set
+
+    @Volatile var heardSpeech: Boolean = false
+        private set
+
+    fun publish(count: Int, speech: Boolean) {
+        ready = count
+        heardSpeech = speech
+    }
+
+    fun snapshot(): FloatArray = buffer.copyOf(ready)
+}
+
 /** Records the microphone at 16 kHz until the learner stops, goes quiet, or time runs out. */
 object WhisperRecorder {
     private const val RATE = 16_000
     private const val FRAME = RATE / 10
+    /** 31 s at 16 kHz: the endpointer stops at 30 s. */
+    const val BUFFER_SAMPLES = RATE * 31
 
     /** Returns null if the microphone could not be opened. [stopRequested] is polled every 100 ms. */
     @SuppressLint("MissingPermission") // the caller checks RECORD_AUDIO first
-    suspend fun record(onLevel: (Float) -> Unit, stopRequested: () -> Boolean): Recording? = withContext(Dispatchers.IO) {
+    suspend fun record(
+        onLevel: (Float) -> Unit,
+        stopRequested: () -> Boolean,
+        live: LiveAudio? = null,
+    ): Recording? = withContext(Dispatchers.IO) {
         val minBuffer = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (minBuffer <= 0) return@withContext null
         val recorder = try {
@@ -184,7 +234,7 @@ object WhisperRecorder {
             return@withContext null
         }
         val endpointer = Endpointer()
-        val all = FloatArray(RATE * 31)
+        val all = live?.buffer ?: FloatArray(BUFFER_SAMPLES)
         var count = 0
         val buffer = ShortArray(FRAME)
         try {
@@ -206,6 +256,7 @@ object WhisperRecorder {
                 val rms = sqrt(sum / FRAME)
                 onLevel(min(1f, (rms * 12).toFloat()))
                 val decision = endpointer.onFrame(rms)
+                live?.publish(count, endpointer.heardSpeech)
                 if (stopRequested() || decision != Endpointer.Decision.CONTINUE) break
             }
             finish(all, count, endpointer)

@@ -2,8 +2,10 @@ package com.gleaped.italianlearning.speech
 
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -25,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +38,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -65,10 +70,17 @@ fun SpeechCapture(
     val tts = container.tts
     val whisper = container.whisper
     val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    val parakeet = container.parakeet
     val whisperState by whisper.state.collectAsState()
+    val parakeetState by parakeet.state.collectAsState()
+    val chooseParakeet = settings.whisperModel == ParakeetEngine.ID
     val whisperModel = WhisperModel.of(settings.whisperModel)
-    // Whisper is used only when switched on in Settings and its model is on the phone; otherwise Android's recogniser.
-    val useWhisper = settings.whisperEnabled && whisperState.supported && whisperModel in whisperState.installed
+    // An on-device recogniser is used only when switched on in Settings and its model is on the phone;
+    // otherwise Android's recogniser.
+    val useParakeet = settings.whisperEnabled && chooseParakeet && parakeetState.supported && parakeetState.installed
+    val useWhisper = useParakeet || (
+        settings.whisperEnabled && !chooseParakeet && whisperState.supported && whisperModel in whisperState.installed
+        )
     val scope = rememberCoroutineScope()
     val whisperStop = remember { AtomicBoolean(false) }
     var whisperJob by remember { mutableStateOf<Job?>(null) }
@@ -81,6 +93,14 @@ fun SpeechCapture(
     var level by remember { mutableStateOf(0f) }
     var offerOfflinePack by remember { mutableStateOf(false) }
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+
+    // Load the Whisper model while the learner reads the step, not after they have spoken.
+    LaunchedEffect(useWhisper, useParakeet, whisperModel) {
+        when {
+            useParakeet -> runCatching { parakeet.warm() }
+            useWhisper -> runCatching { whisper.warm(whisperModel) }
+        }
+    }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -95,7 +115,10 @@ fun SpeechCapture(
             currentOnUnavailable(SpeechUnavailable.NO_RECOGNIZER)
             return
         }
-        val r = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { created ->
+        // The phone's on-device recogniser (Android 12+) answers sooner than one that may go to a server.
+        // If it lacks Italian or fails, the ordinary recogniser is used from then on.
+        val onDevice = OnDeviceRecognition.usable(context)
+        val r = recognizer ?: OnDeviceRecognition.create(context, onDevice).also { created ->
             created.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
                     status = "Parla pure… (speak now)"
@@ -114,6 +137,13 @@ fun SpeechCapture(
                 override fun onError(error: Int) {
                     listening = false
                     level = 0f
+                    if (onDevice && OnDeviceRecognition.shouldFallBack(error)) {
+                        OnDeviceRecognition.failed = true
+                        recognizer?.destroy()
+                        recognizer = null
+                        start()
+                        return
+                    }
                     when (error) {
                         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
                             currentOnUnavailable(SpeechUnavailable.PERMISSION_DENIED)
@@ -182,9 +212,37 @@ fun SpeechCapture(
         partial = ""
         offerOfflinePack = false
         status = "Ascolto…"
+        val engine: suspend (FloatArray) -> String? =
+            if (useParakeet) { samples -> parakeet.transcribe(samples) } else { samples -> whisper.transcribe(whisperModel, samples) }
         whisperJob = scope.launch {
+            // While the learner speaks, the words so far are transcribed about once a second and shown,
+            // like Android's recogniser does. If the last of these already covers everything said, it is
+            // the answer, so there is no wait once the learner stops.
+            val live = LiveAudio()
+            var liveText: String? = null
+            var liveCount = 0
+            var recordingDone = false
+            val liveJob = launch {
+                var waited = 0L
+                while (isActive && !recordingDone) {
+                    delay(LIVE_STEP_MS)
+                    waited += LIVE_STEP_MS
+                    if (waited < LIVE_INTERVAL_MS) continue
+                    waited = 0L
+                    val ready = live.ready
+                    if (!live.heardSpeech || ready <= liveCount) continue
+                    val started = System.currentTimeMillis()
+                    val text = engine(live.snapshot()) ?: break
+                    liveText = text
+                    liveCount = ready
+                    if (text.isNotBlank() && !recordingDone) partial = text
+                    // On a phone too slow to keep up, live passes would only delay the final answer.
+                    if (System.currentTimeMillis() - started > LIVE_TOO_SLOW_MS) break
+                }
+            }
             try {
-                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() })
+                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() }, live = live)
+                recordingDone = true
                 level = 0f
                 if (recording == null) {
                     status = "The microphone could not be opened. Try again or type instead."
@@ -196,14 +254,21 @@ fun SpeechCapture(
                 }
                 transcribing = true
                 status = "Sto trascrivendo… (transcribing)"
-                val text = whisper.transcribe(whisperModel, recording.samples)
+                liveJob.join()
+                val covered = liveText?.takeIf { liveCount >= recording.samples.size }
+                val text = covered ?: engine(recording.samples)
                 if (text.isNullOrBlank()) {
-                    status = if (text == null) "Whisper could not start. Turn it off in Settings or try again." else "Didn't catch that. Tap the mic and try again."
+                    status = if (text == null) {
+                        "The on-device recogniser could not start. Turn it off in Settings or try again."
+                    } else {
+                        "Didn't catch that. Tap the mic and try again."
+                    }
                 } else {
                     status = null
                     currentOnResult(listOf(text))
                 }
             } finally {
+                liveJob.cancel()
                 listening = false
                 transcribing = false
                 level = 0f
@@ -273,6 +338,37 @@ fun SpeechCapture(
     }
 }
 
+/** How often an on-device recogniser re-reads the growing recording to show the words so far. */
+private const val LIVE_INTERVAL_MS = 900L
+private const val LIVE_STEP_MS = 100L
+private const val LIVE_TOO_SLOW_MS = 1_500L
+
 // SpeechRecognizer.ERROR_LANGUAGE_* were added in API 31; values inlined so minSdk 26 is fine.
 private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12
 private const val ERROR_LANGUAGE_UNAVAILABLE = 13
+
+/** Prefers the phone's on-device recogniser where there is one, until it fails once in this run of the app. */
+private object OnDeviceRecognition {
+    @Volatile var failed = false
+
+    fun usable(context: Context): Boolean =
+        !failed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
+
+    fun create(context: Context, onDevice: Boolean): SpeechRecognizer =
+        if (onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+        } else {
+            SpeechRecognizer.createSpeechRecognizer(context)
+        }
+
+    /** Errors that mean the on-device recogniser cannot do Italian here, rather than that nothing was said. */
+    fun shouldFallBack(error: Int): Boolean = error in setOf(
+        ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE,
+        SpeechRecognizer.ERROR_SERVER,
+        ERROR_SERVER_DISCONNECTED, ERROR_CANNOT_CHECK_SUPPORT,
+    )
+}
+
+private const val ERROR_SERVER_DISCONNECTED = 11
+private const val ERROR_CANNOT_CHECK_SUPPORT = 14
