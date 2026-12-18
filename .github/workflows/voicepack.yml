@@ -29,10 +29,10 @@ on:
         description: "Parallel render jobs (at most 20 run at once)"
         default: "20"
       base_model:
-        description: "Qwen3-TTS model that speaks the lines (1.7B sounds better, is about 2x slower)"
+        description: "Qwen3-TTS model that speaks the lines (1.7B, chosen Dec 18, sounds better; 0.6B is about 2x faster)"
         type: choice
-        options: [Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-Base]
-        default: Qwen/Qwen3-TTS-12Hz-0.6B-Base
+        options: [Qwen/Qwen3-TTS-12Hz-1.7B-Base, Qwen/Qwen3-TTS-12Hz-0.6B-Base]
+        default: Qwen/Qwen3-TTS-12Hz-1.7B-Base
 
 permissions:
   contents: write
