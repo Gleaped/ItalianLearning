@@ -932,9 +932,16 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
 private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActions) {
     val parts = remember(e) { e.text.split("___") }
     val inputs = remember(e) { mutableStateListOf(*Array(e.gaps.size) { "" }) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val check = {
         val results = e.gaps.mapIndexed { i, g -> Grader.gradeTyped(inputs.getOrElse(i) { "" }, g.answers, allowSlip = true).verdict }
         val right = results.count { it == Verdict.CORRECT }
+        // A C-test text: its score joins the history in Progress, so growth shows between takes.
+        com.gleaped.italianlearning.domain.progress.CTestHistory.levelOf(e.id)?.let { level ->
+            val score = com.gleaped.italianlearning.domain.progress.CTestScore(java.time.LocalDate.now().toEpochDay(), level, right, results.size)
+            scope.launch { com.gleaped.italianlearning.data.progress.CTestRepository.get(context).record(score) }
+        }
         actions.answer(
             Feedback(
                 Grader.combine(results),
