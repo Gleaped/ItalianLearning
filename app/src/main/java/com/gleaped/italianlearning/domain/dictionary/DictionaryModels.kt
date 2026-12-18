@@ -28,6 +28,10 @@ data class LemmaRow(
     /** True when [glosses] are Italian definitions because there is no English gloss. */
     val glossesAreItalian: Boolean get() = split(glossEn).none { it != "—" } && split(glossIt).isNotEmpty()
 
+    /** The base verb of a pronominal verb ("abbagliarsi" → "abbagliare"), from its notes; null otherwise. */
+    val baseVerb: String?
+        get() = notes?.let { PRONOMINAL_OF.find(it)?.groupValues?.get(1) }
+
     /** No frequency rank: a rare, technical, literary or regional word, an idiom or a name. */
     val isRare: Boolean get() = freqRank == null
 
@@ -49,6 +53,8 @@ data class LemmaRow(
         }
 
     companion object {
+        private val PRONOMINAL_OF = Regex("pronominal form of (\\S+)")
+
         val POS_LABELS = mapOf(
             "verb" to "verbo", "noun" to "nome", "adj" to "aggettivo", "adv" to "avverbio",
             "pron" to "pronome", "prep" to "preposizione", "conj" to "congiunzione",

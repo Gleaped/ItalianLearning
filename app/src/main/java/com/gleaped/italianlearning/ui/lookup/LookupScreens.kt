@@ -426,6 +426,7 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Un
                     }
                     PhrasesSection(l.phrases, onOpenEntry)
                     FormsSection(l.lemma)
+                    BaseVerbLink(l.lemma, openWord)
                     EtymologySection(detail?.etymology)
                     SourcesLine(l.sources) { showSources = true }
                 }
