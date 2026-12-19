@@ -37,6 +37,16 @@ object AudioKey {
         return digest.take(8).joinToString("") { "%02x".format(it) }
     }
 
+    /**
+     * The voice of a line no feature gives a speaker (a flashcard, an example, a reading): the man's
+     * when the first hex digit of key(text, "auto") is odd, else the woman's. So those lines split
+     * evenly between the two voices. Mirrored in tools/audio/render_pack.py (auto_voice).
+     */
+    fun autoVoice(text: String): String =
+        if (key(text, AUTO).first().digitToInt(16) % 2 == 1) VOICE_SECOND else VOICE_MAIN
+
+    private const val AUTO = "auto"
+
     /** The voice of turn [index] of a dialogue that starts with [second] or the main voice. */
     fun voiceForTurn(index: Int, second: Boolean): String =
         if (second != (index % 2 == 1)) VOICE_SECOND else VOICE_MAIN

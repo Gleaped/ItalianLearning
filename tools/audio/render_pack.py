@@ -86,6 +86,11 @@ def key(text: str, voice: str) -> str:
     return hashlib.sha256(f"{voice}|{norm(text)}".encode("utf-8")).hexdigest()[:16]
 
 
+def auto_voice(text: str) -> str:
+    """AudioKey.autoVoice: the man's voice when the first hex digit of key(text, "auto") is odd."""
+    return "b" if int(key(text, "auto")[0], 16) % 2 == 1 else "a"
+
+
 def for_card(text: str) -> str:
     stripped = BRACKETED.sub(" ", text)
     tidy = re.sub(r"\s+([,.;:!?])", r"\1", " ".join(stripped.split()))
@@ -129,18 +134,25 @@ class Lines:
         }
         self.items = {}
 
-    def add(self, text, voice="a", twins=True):
+    def add(self, text, voice=None, twins=True):
+        """[voice] None: a line no feature gives a speaker, voiced by auto_voice so they split evenly."""
         if isinstance(text, str):
             text = spoken_without_name(text)
         if isinstance(text, str) and text.strip():
+            voice = voice or auto_voice(text)
             self.items.setdefault(key(text, voice), (norm(text), voice))
             if twins:
                 for styled in self.twins.get(voice, []):
                     self.items.setdefault(key(text, styled), (norm(text), styled))
 
-    def add_dialogue(self, text, second=False):
-        for i, turn in enumerate(dialogue_turns(text)):
-            self.add(turn, "b" if second != (i % 2 == 1) else "a")
+    def add_dialogue(self, text, second=None):
+        """Turns alternate, starting with the woman unless [second]; a lone line with no set speaker goes by auto_voice."""
+        turns = dialogue_turns(text)
+        if len(turns) == 1 and second is None:
+            self.add(turns[0])
+            return
+        for i, turn in enumerate(turns):
+            self.add(turn, "b" if bool(second) != (i % 2 == 1) else "a")
 
     def voices(self):
         return sorted({v for _, v in self.items.values()})
@@ -197,7 +209,7 @@ def collect_exercise(e, out: Lines, speaker="a"):
         # learner's model lines in the woman's voice. Same as Roleplay.manVoice in the app.
         for turn in e.get("turns", []):
             if turn.get("speaker") == "you":
-                out.add(turn.get("text"), "a")
+                out.add(turn.get("text"))  # the learner's model line: no set speaker
             else:
                 out.add(turn.get("text"), "a" if (turn.get("voice") or e.get("partnerVoice")) == "woman" else "b")
     elif t == "free_write":
@@ -211,7 +223,7 @@ class SayIt:
     def __init__(self, lines):
         self.lines = lines
 
-    def add(self, text, voice="a"):
+    def add(self, text, voice=None):
         if isinstance(text, str) and text.strip():
             self.lines.add(for_card(text), voice)
 
@@ -310,11 +322,11 @@ def collect_conversations(out: Lines):
                 for filled in expand(line, slots):
                     out.add(filled, partner)
             if st.get("model"):
-                out.add(st["model"], "a")
+                out.add(st["model"])
         # ConversationEngine.DEFAULT_REPROMPT, said when a state has no reprompt of its own.
         out.add("Come, scusi?", partner)
         for ph in sc.get("phrases", []):
-            out.add(ph.get("it"), "a")
+            out.add(ph.get("it"))
 
 
 def collect_oral(out: Lines):
@@ -334,7 +346,7 @@ def collect_oral(out: Lines):
 
         walk(data)
         for task in data.get("tasks", []):
-            out.add(task.get("modelAnswer"), "a")
+            out.add(task.get("modelAnswer"))
 
 
 def capitalise(text: str) -> str:

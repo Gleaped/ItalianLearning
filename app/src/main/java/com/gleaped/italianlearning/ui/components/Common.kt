@@ -46,8 +46,8 @@ fun SpeakerButton(
     text: String,
     modifier: Modifier = Modifier,
     slow: Boolean = false,
-    /** Use the other speaker's voice (the partner in a role-play). */
-    second: Boolean = false,
+    /** True: the man's voice; false: the woman's; null: no set speaker, the line's text chooses (half each). */
+    second: Boolean? = null,
 ) {
     val tts = LocalAppContainer.current.tts
     IconButton(onClick = { tts.speak(text, slow, second = second) }, modifier = modifier) {
@@ -67,8 +67,8 @@ fun ItalianText(
     style: TextStyle = MaterialTheme.typography.bodyLarge,
     /** What the speaker button reads, when it differs from what is shown. */
     speak: String = text,
-    /** Read in the man's (second speaker's) voice. */
-    second: Boolean = false,
+    /** True: the man's voice; false: the woman's; null: the line's text chooses. */
+    second: Boolean? = null,
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         LookupText(text = text, style = style, modifier = Modifier.weight(1f))

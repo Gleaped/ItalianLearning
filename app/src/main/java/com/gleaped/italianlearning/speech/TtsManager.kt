@@ -111,19 +111,32 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     fun packFiles(text: String): List<java.io.File>? {
         val voicePack = pack ?: return null
         val turns = SpeakableText.dialogueTurns(text)
-        val files = turns.mapIndexed { index, turn -> runCatching { fileFor(voicePack, turn, AudioKey.voiceForTurn(index, false)) }.getOrNull() }
+        val files = turns.mapIndexed { index, turn -> runCatching { fileFor(voicePack, turn, turnVoice(index, turns.size, null)) }.getOrNull() }
         return if (files.isEmpty() || files.any { it == null }) null else files.filterNotNull()
     }
 
-    /** The recording of [text] in [voice], in the chosen voice when its pack has it, else the default voice. */
-    private fun fileFor(voicePack: VoicePack, text: String, voice: String): java.io.File? {
-        recordingOf(voicePack, text, voice)?.let { return it }
-        // A line that greets the learner by name is recorded without the name (NameInAudio).
-        for (form in NameInAudio.recordedForms(text, learnerName)) {
-            recordingOf(voicePack, form, voice)?.let { return it }
+    /**
+     * The recording of [text] in [voice], in the chosen voice when its pack has it, else the default voice.
+     * [voice] null: the line has no set speaker, and its voice follows from the recorded text ([AudioKey.autoVoice]).
+     */
+    private fun fileFor(voicePack: VoicePack, text: String, voice: String?): java.io.File? {
+        val forms = listOf(text) + NameInAudio.recordedForms(text, learnerName)
+        for (form in forms) {
+            recordingOf(voicePack, form, voice ?: AudioKey.autoVoice(form))?.let { return it }
+        }
+        // Packs made before lines were split between the voices hold such a line in the woman's voice only.
+        if (voice == null) {
+            for (form in forms) {
+                val other = if (AudioKey.autoVoice(form) == AudioKey.VOICE_MAIN) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
+                recordingOf(voicePack, form, other)?.let { return it }
+            }
         }
         return null
     }
+
+    /** The voice of turn [index]: a lone line with no set speaker goes by [AudioKey.autoVoice]; a dialogue alternates. */
+    private fun turnVoice(index: Int, turns: Int, second: Boolean?): String? =
+        if (second == null && turns == 1) null else AudioKey.voiceForTurn(index, second ?: false)
 
     private fun recordingOf(voicePack: VoicePack, text: String, voice: String): java.io.File? {
         val code = RecordedVoices.parse(voiceStyle).codeFor(voice)
@@ -149,10 +162,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     }
 
     /**
-     * Speaks [text]. With [second], the other speaker's voice is used (role-play partner).
+     * Speaks [text]. With [second] true the man's voice is used, false the woman's; null (no set
+     * speaker) lets the line's text choose, so such lines split evenly ([AudioKey.autoVoice]).
      * With [dialogue], lines separated by a dash are read by alternating voices.
      */
-    fun speak(text: String, slow: Boolean = false, second: Boolean = false, dialogue: Boolean = false, fast: Boolean = false) {
+    fun speak(text: String, slow: Boolean = false, second: Boolean? = null, dialogue: Boolean = false, fast: Boolean = false) {
         // The recordings are a bonus: any failure there falls through to the phone's voice.
         if (runCatching { speakFromPack(text, slow, second, dialogue, fast) }.getOrDefault(false)) return
         when (_status.value) {
@@ -162,7 +176,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
                 tts.setSpeechRate(if (slow) baseRate * 0.7f else if (fast) baseRate * FAST_FACTOR else baseRate)
                 val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
                 turns.forEachIndexed { index, turn ->
-                    useVoice(second = second != (index % 2 == 1))
+                    useVoice(second = (turnVoice(index, turns.size, second) ?: AudioKey.autoVoice(turn)) == AudioKey.VOICE_SECOND)
                     val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
                     val r = tts.speak(turn, mode, null, "it-${text.hashCode()}-$index")
                     if (r == TextToSpeech.ERROR) Log.w("TtsManager", "speak failed")
@@ -190,10 +204,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      * A text that is only partly in the pack is read by the phone's voice as a whole, so one
      * sentence never switches voice halfway.
      */
-    private fun speakFromPack(text: String, slow: Boolean, second: Boolean, dialogue: Boolean, fast: Boolean = false): Boolean {
+    private fun speakFromPack(text: String, slow: Boolean, second: Boolean?, dialogue: Boolean, fast: Boolean = false): Boolean {
         val voicePack = pack ?: return false
         val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
-        val files = turns.mapIndexed { index, turn -> fileFor(voicePack, turn, AudioKey.voiceForTurn(index, second)) }
+        val files = turns.mapIndexed { index, turn -> fileFor(voicePack, turn, turnVoice(index, turns.size, second)) }
         if (files.isEmpty() || files.any { it == null }) return false
         if (_status.value == TtsStatus.READY) tts.stop()
         packPlayer.play(
@@ -205,13 +219,18 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     /**
      * Speaks several lines one after another, all in the main or all in the second voice: the
-     * partner's reaction and next question, for example. Natural-voice recordings are used only
-     * when the pack has every line; otherwise the phone's voice reads them all.
+     * partner's reaction and next question, for example; [second] null gives each line its own
+     * voice ([AudioKey.autoVoice]). Natural-voice recordings are used only when the pack has every
+     * line; otherwise the phone's voice reads them all.
      */
-    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean = true) {
+    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true) {
         val spoken = lines.filter { it.isNotBlank() }
         if (spoken.isEmpty()) return
-        val voice = if (second) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
+        val voice = when (second) {
+            null -> null
+            true -> AudioKey.VOICE_SECOND
+            false -> AudioKey.VOICE_MAIN
+        }
         val played = runCatching {
             val files = spoken.map { pack?.let { p -> fileFor(p, it, voice) } }
             if (files.none { it == null }) {
@@ -226,7 +245,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         if (_status.value != TtsStatus.READY) return
         packPlayer.stop()
         tts.setSpeechRate(if (slow) baseRate * 0.7f else baseRate)
-        useVoice(second)
+        useVoice(second ?: (AudioKey.autoVoice(spoken.first()) == AudioKey.VOICE_SECOND))
         spoken.forEachIndexed { index, line ->
             val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             tts.speak(line, mode, null, "seq-${line.hashCode()}-$index")

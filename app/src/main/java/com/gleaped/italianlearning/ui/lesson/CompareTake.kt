@@ -31,7 +31,7 @@ import com.gleaped.italianlearning.ui.components.LocalAppContainer
  * you: vowel length, double consonants, the melody of the sentence.
  */
 @Composable
-fun CompareTake(text: String, second: Boolean = false) {
+fun CompareTake(text: String, second: Boolean? = null) {
     val context = LocalContext.current
     val tts = LocalAppContainer.current.tts
     val recorder = remember(text) { AnswerRecorder(context, "compare-take.m4a") }
