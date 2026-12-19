@@ -30,4 +30,14 @@ class AudioKeyTest {
             .map { it.name }.toList()
         assertFalse("Android rejects (?U): $bad", bad.isNotEmpty())
     }
+
+    @Test
+    fun linesWithNoSetSpeakerSplitBetweenTheVoicesLikeTheRenderScript() {
+        // Same answers as auto_voice in tools/audio/render_pack.py.
+        assertEquals("b", AudioKey.autoVoice("Buongiorno!"))
+        assertEquals("b", AudioKey.autoVoice("Vorrei un caffè, per favore."))
+        assertEquals("a", AudioKey.autoVoice("Il treno parte alle otto."))
+        assertEquals("a", AudioKey.autoVoice("Mi piace leggere."))
+        assertEquals(AudioKey.autoVoice("Dove abiti?"), AudioKey.autoVoice("  Dove   abiti? "))
+    }
 }

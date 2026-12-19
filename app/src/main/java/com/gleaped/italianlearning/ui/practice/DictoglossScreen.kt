@@ -70,7 +70,7 @@ fun DictoglossScreen(onBack: () -> Unit, onOpenWord: (Long) -> Unit = {}) {
 
     fun play() {
         val t = text ?: return
-        tts.speakSequence(t.sentences, second = false)
+        tts.speakSequence(t.sentences, second = null)
     }
 
     com.gleaped.italianlearning.ui.lookup.WordLookupHost(onOpenEntry = onOpenWord) {

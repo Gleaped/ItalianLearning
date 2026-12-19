@@ -296,8 +296,8 @@ private fun ListenControls(
     revealAfterAnswer: Boolean,
     slowByDefault: Boolean = false,
     talkers: Int = 1,
-    /** Starts with the man's (second speaker's) voice. */
-    second: Boolean = false,
+    /** Starts with the man's voice (true) or the woman's (false); null lets a lone line's text choose. */
+    second: Boolean? = null,
 ) {
     val tts = LocalAppContainer.current.tts
     val status by tts.status.collectAsState()
