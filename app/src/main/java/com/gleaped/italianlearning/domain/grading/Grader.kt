@@ -18,6 +18,7 @@ object Grader {
     private val SUBJECT_PRONOUNS = setOf("io", "tu", "lui", "lei", "noi", "voi", "loro", "egli", "ella", "esso", "essa", "essi", "esse")
 
     const val ACCENT_NOTE = "Almost! Check the accents."
+    const val APOSTROPHE_NOTE = "Almost! Check the apostrophe."
 
     /** Sentences shorter than this get no spelling tolerance: in a short answer every letter is the point. */
     private const val MIN_WORDS_FOR_SLIP = 3
@@ -33,7 +34,15 @@ object Grader {
      * "almost" rather than wrong. A slip never touches the last three letters of the word,
      * because Italian endings carry the grammar being practised (parlano / parlino).
      */
-    fun gradeTyped(input: String, accepted: List<String>, allowSlip: Boolean = false): GradeResult {
+    fun gradeTyped(
+        input: String,
+        accepted: List<String>,
+        allowSlip: Boolean = false,
+        /** What else counts as the same answer; see [SameAnswer]. */
+        freedom: Freedom = Freedom.NONE,
+        /** The sentence the learner was asked to change: handing it back is never "another way to say it". */
+        unchanged: String? = null,
+    ): GradeResult {
         val answers = accepted.filter { it.isNotBlank() }
         if (answers.isEmpty()) return GradeResult(Verdict.CORRECT, "")
         val user = AnswerNormalizer.normalize(input)
@@ -44,21 +53,53 @@ object Grader {
             ?.let { return GradeResult(Verdict.CORRECT, it) }
         // 2. Punctuation-only differences are fine too.
         val userBare = AnswerNormalizer.withoutPunctuation(input)
-        answers.firstOrNull { AnswerNormalizer.withoutPunctuation(it) == userBare }
-            ?.let { return GradeResult(Verdict.CORRECT, it) }
-        // 3. Only accents differ -> almost.
+        // The sentence handed back as it stood is not a fix, even when only punctuation was wrong ("qual'è").
+        if (unchanged != null && AnswerNormalizer.normalize(unchanged) == user) return GradeResult(Verdict.WRONG, closest(input, answers))
+        val bare = answers.filter { AnswerNormalizer.withoutPunctuation(it) == userBare }
+        if (bare.isNotEmpty()) {
+            // An apostrophe is spelling, not punctuation: "un amica" is a mistake teachers mark.
+            val keys = AnswerDiff.words(input).map { it.key }
+            val exact = if (freedom == Freedom.ENGLISH) bare.first() else bare.firstOrNull { a -> AnswerDiff.words(a).map { it.key } == keys }
+            return if (exact != null) GradeResult(Verdict.CORRECT, exact) else GradeResult(Verdict.ALMOST, bare.first(), APOSTROPHE_NOTE)
+        }
+        // 3. Another way to write an accepted answer ("io vado" for "vado").
+        // Not when the task is that very difference (the sentence to fix would pass as it stands).
+        val strict = freedom == Freedom.NONE || (unchanged != null && answers.any { SameAnswer.match(unchanged, it, freedom) != null })
+        val same = if (strict) emptyList() else answers.mapNotNull { a -> SameAnswer.match(input, a, freedom)?.let { a to it } }
+        same.firstOrNull { !it.second.accentsOff }?.let { (a, m) -> return GradeResult(Verdict.CORRECT, a, m.note) }
+        // 4. Only accents differ -> almost.
         val userNoAccents = AnswerNormalizer.stripAccents(userBare)
         answers.firstOrNull { AnswerNormalizer.stripAccents(AnswerNormalizer.withoutPunctuation(it)) == userNoAccents }
             ?.let { return GradeResult(Verdict.ALMOST, it, ACCENT_NOTE) }
-        // 4. One typing slip in a sentence -> almost.
+        same.firstOrNull()?.let { (a, _) -> return GradeResult(Verdict.ALMOST, a, ACCENT_NOTE) }
+        // 5. One typing slip in a sentence -> almost.
         if (allowSlip) {
             for (answer in answers) {
                 val word = slipWord(userBare, AnswerNormalizer.withoutPunctuation(answer)) ?: continue
                 return GradeResult(Verdict.ALMOST, answer, spellingNote(word))
             }
         }
-        return GradeResult(Verdict.WRONG, answers.first())
+        return GradeResult(Verdict.WRONG, closest(input, answers))
     }
+
+    /**
+     * The accepted answer nearest to what the learner wrote, so the correction shows their own
+     * sentence put right rather than a different one. The first (the usual wording) when none is near.
+     */
+    fun closest(input: String, answers: List<String>): String {
+        if (answers.size < 2) return answers.firstOrNull().orEmpty()
+        val diffs = answers.map { it to AnswerDiff.of(input, it) }
+        val best = diffs.minByOrNull { it.second.distance } ?: return answers.first()
+        if (best.second.changedShare > NEAR_SHARE) return answers.first()
+        // "ti" is no nearer to "vi" than to "le": between little words the course's own order decides.
+        val little = best.second.changes.all { c -> (c.given + c.expected).all { it.key.length <= LITTLE_WORD } }
+        if (little) diffs.firstOrNull { it.second.sameShape(best.second) }?.let { return it.first }
+        return best.first
+    }
+
+    /** Answers with more than this share of their words changed are not versions of the same sentence. */
+    private const val NEAR_SHARE = 0.6
+    private const val LITTLE_WORD = 3
 
     /**
      * The word of [expected] that [user] misspells, when the two sentences (already normalised,

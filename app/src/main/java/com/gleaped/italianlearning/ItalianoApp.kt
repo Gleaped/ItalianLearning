@@ -41,6 +41,10 @@ class AppContainer(context: Context) {
     val libraryRanks: com.gleaped.italianlearning.data.dictionary.LibraryRanks by lazy {
         com.gleaped.italianlearning.data.dictionary.LibraryRanks(appScope, content, dictionary)
     }
+    /** The error notebook: every typed mistake with its reason. */
+    val mistakes: com.gleaped.italianlearning.data.practice.MistakeRepository by lazy {
+        com.gleaped.italianlearning.data.practice.MistakeRepository.get(appContext)
+    }
     val learning: LearningRepository by lazy { LearningRepository(database) }
     val reminderScheduler: ReminderScheduler by lazy {
         ReminderScheduler(appContext, database.reminderDao(), settings)

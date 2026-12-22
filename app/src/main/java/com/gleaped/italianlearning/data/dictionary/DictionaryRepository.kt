@@ -16,6 +16,9 @@ import com.gleaped.italianlearning.domain.dictionary.InstallAction
 import com.gleaped.italianlearning.domain.dictionary.LemmaDetail
 import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.dictionary.LookupGroup
+import com.gleaped.italianlearning.domain.grading.AnswerDiff
+import com.gleaped.italianlearning.domain.tutor.Correction
+import com.gleaped.italianlearning.domain.tutor.MistakeExplainer
 import com.gleaped.italianlearning.domain.writing.WritingChecker
 import com.gleaped.italianlearning.domain.writing.WritingReport
 import kotlinx.coroutines.Dispatchers
@@ -81,6 +84,22 @@ class DictionaryRepository(context: Context) {
             } catch (e: SQLiteException) {
                 Log.w(TAG, "writing check failed", e)
                 WritingChecker.check(text, null)
+            }
+        }
+    }
+
+    /**
+     * Why the learner's answer in [diff] was wrong (see [MistakeExplainer]). Without the dictionary
+     * the rules that need no word knowledge still apply.
+     */
+    suspend fun explain(diff: AnswerDiff): List<Correction> {
+        val ready = availability() as? DictionaryAvailability.Ready
+        return withContext(Dispatchers.IO) {
+            try {
+                MistakeExplainer { word -> ready?.lookup?.readings(word).orEmpty() }.explain(diff)
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "explaining failed", e)
+                emptyList()
             }
         }
     }

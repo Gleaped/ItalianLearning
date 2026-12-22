@@ -1,16 +1,21 @@
 package com.gleaped.italianlearning.screens
 
 import android.graphics.Bitmap
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
@@ -18,6 +23,11 @@ import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
 import com.gleaped.italianlearning.data.settings.ThemeMode
+import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.lesson.LessonScreen
+import com.gleaped.italianlearning.ui.progress.ProgressScreen
+import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -95,6 +105,9 @@ class ScreenTourTest {
             shot("drill-verbs")
             open("Start")
             shot("drill-verbs-question")
+            type("parlerebbe")
+            open("Check")
+            shot("drill-verbs-wrong")
             back()
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
@@ -144,15 +157,70 @@ class ScreenTourTest {
         scrollShot("lesson-step1-lower")
 
         // A lesson from the course: the first unit of A1, its first lesson.
-        back()
+        leaveLesson()
         tab("Corso", "Course")
         open("A1 –")
         open(" lessons")
         shot("unit")
-        open("exercises ·")
+        open("Ciao e buongiorno", scroll = false)
         open("Cominciamo")
         shot("grammar-lesson-step1")
 
+        mistakes(app)
+    }
+
+    /** One typed mistake, from the hint to the notebook: the lesson opens right at the exercise. */
+    private fun mistakes(app: ItalianoApp) {
+        runBlocking {
+            app.container.settings.saveLessonCheckpoint(LessonCheckpoint(MISTAKE_UNIT, MISTAKE_LESSON, MISTAKE_INDEX, emptyMap()))
+        }
+        show(app) { LessonScreen(unitId = MISTAKE_UNIT, lessonId = MISTAKE_LESSON, onClose = {}, onOpenLesson = { _, _ -> }, onReview = {}) }
+        open("Continua dal passo")
+        shot("mistake-exercise")
+        type(MISTAKE)
+        open("Check")
+        settle()
+        shot("mistake-second-try")
+        open("Show the answer")
+        settle()
+        shot("mistake-explained")
+        show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
+        open("Errori", scroll = false)
+        shot("mistake-notebook")
+        scrollShot("mistake-notebook-lower")
+    }
+
+    private fun show(app: ItalianoApp, content: @Composable () -> Unit) {
+        val dark = System.getProperty("screenshots.theme") == "dark"
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalAppContainer provides app.container) {
+                    ItalianoTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) { content() }
+                }
+            }
+        }
+        settle()
+    }
+
+    /** Types into the first text field on screen. */
+    private fun type(text: String) {
+        runCatching {
+            rule.onAllNodes(hasSetTextAction())[0].performTextReplacement(text)
+            settle()
+        }.onFailure { println("Screen tour: could not type (${it.message})") }
+    }
+
+    /** Back in a lesson asks first. */
+    private fun leaveLesson() {
+        back()
+        open("Leave", scroll = false)
+    }
+
+    private companion object {
+        const val MISTAKE_UNIT = "b1-01"
+        const val MISTAKE_LESSON = "b1-01-l3"
+        const val MISTAKE_INDEX = 7
+        const val MISTAKE = "Quando ho arrivato in ufficio, la porta era chiuso"
     }
 
     /**

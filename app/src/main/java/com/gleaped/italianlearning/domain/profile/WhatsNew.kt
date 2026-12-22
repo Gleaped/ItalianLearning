@@ -14,6 +14,7 @@ object WhatsNew {
         WhatsNewNote(6, "New: completely new recorded voices, made with a modern Italian speech model. Choose the woman's voice and the man's voice separately, listen to each and download the ones you like in Settings, Audio & speaking."),
         WhatsNewNote(7, "New: simpler navigation. The tabs are now Oggi, Corso, Pratica, Ripasso and Progressi. Pratica holds speaking, your weak spots and every drill; Settings is the gear at the top, and Grammatica opens from the top of Corso."),
         WhatsNewNote(8, "New: Settings is a short menu of seven pages, each saying how it is set now: your name and exam, reminders, voices and audio, speaking, study, look, and backups."),
+        WhatsNewNote(9, "New: the app now explains your own mistake. It marks the word that went wrong, says what you wrote, what was needed and why, and accepts more ways to say the same thing. Every mistake is kept with its reason in Progressi, Errori."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -324,7 +324,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
         }
         val today = LocalDate.now().toEpochDay()
         val whenBack: (Rating) -> String = { r ->
-            if (r == Rating.AGAIN) "in this session" else Sm2.describeInterval(com.gleaped.italianlearning.domain.srs.Fsrs.review(card.toState(), r, today).intervalDays)
+            if (r == Rating.AGAIN) "in this session" else Sm2.describeInterval(com.gleaped.italianlearning.domain.srs.Fsrs.review(card.toState(), r, today).let { (it.dueEpochDay - today).toInt() })
         }
         // Each showing of a card starts clean, also when "Again" brings it back in this session.
         key(card.id, state.reviewed) {

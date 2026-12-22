@@ -33,6 +33,7 @@ import com.gleaped.italianlearning.content.FindTrigger
 import com.gleaped.italianlearning.content.MinimalPair
 import com.gleaped.italianlearning.content.SortBuckets
 import com.gleaped.italianlearning.content.Transform
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.ui.components.ItalianText
@@ -136,8 +137,8 @@ fun FindTriggerView(e: FindTrigger, answered: Boolean, actions: ExerciseActions)
 fun TransformView(e: Transform, answered: Boolean, actions: ExerciseActions) {
     var input by remember(e) { mutableStateOf("") }
     val check = {
-        val r = Grader.gradeTyped(input, e.answers, allowSlip = true)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        val r = Grader.gradeTyped(input, e.answers, allowSlip = true, freedom = Freedom.FORM, unchanged = e.source)
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         OutlinedCard(Modifier.fillMaxWidth()) {
@@ -149,7 +150,7 @@ fun TransformView(e: Transform, answered: Boolean, actions: ExerciseActions) {
         e.hint?.let { Hint(it) }
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "New sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
-        SayInstead(answered, e.answers, allowSlip = true) { heard ->
+        SayInstead(answered, e.answers, allowSlip = true, freedom = Freedom.FORM) { heard ->
             input = heard
             check()
         }

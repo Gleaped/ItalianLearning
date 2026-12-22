@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.grading.SpokenAnswer
 import com.gleaped.italianlearning.speech.SpeechCapture
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 
 /**
@@ -32,7 +33,7 @@ object SpeakAnswers {
  * turned into an answer ([SpokenAnswer.pick]), put in the field and checked like typing.
  */
 @Composable
-fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = false, onHeard: (String) -> Unit) {
+fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = false, freedom: Freedom = Freedom.NONE, onHeard: (String) -> Unit) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     if (answered || settings?.speechNow() != true) return
@@ -46,7 +47,7 @@ fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = f
         if (SpeakAnswers.preferred) {
             SpeechCapture(
                 enabled = true,
-                onResult = { heard -> SpokenAnswer.pick(heard, accepted, allowSlip)?.let(onHeard) },
+                onResult = { heard -> SpokenAnswer.pick(heard, accepted, allowSlip, freedom)?.let(onHeard) },
                 onUnavailable = { unavailable = true },
             )
             TextButton(onClick = { SpeakAnswers.preferred = false }) { Text("Type instead") }

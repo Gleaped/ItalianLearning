@@ -14,6 +14,8 @@ import kotlin.math.roundToInt
  *  - stability  = [SrsState.intervalDays]  (at 90 % target retention the interval equals stability)
  *  - difficulty = stored in [SrsState.easiness] as a NEGATIVE number (-1 .. -10)
  *  - last review day = dueEpochDay - intervalDays
+ *  - a card just forgotten (repetitions 0, lapses above 0) is due tomorrow whatever its stability, so
+ *    its last review day is dueEpochDay - 1. What is left of its stability waits in intervalDays.
  * A positive easiness is a card last scheduled by SM-2; its difficulty is converted on the next review,
  * so existing decks carry over without a migration.
  */
@@ -74,18 +76,24 @@ object Fsrs {
         // The stored interval is stability times the target-retention scale, so stability is the interval over it.
         val s = max(0.1, state.intervalDays / scale)
         val d = difficultyOf(state)
-        val last = state.dueEpochDay - state.intervalDays
+        val relearning = state.repetitions == 0 && state.lapses > 0
+        val last = state.dueEpochDay - if (relearning) 1 else state.intervalDays
         val elapsed = max(0L, todayEpochDay - last).toDouble()
         val r = retrievability(elapsed, s)
         // Difficulty drifts toward the mean-reverted target; Good leaves it roughly where it was.
         val d1 = (w[7] * initialDifficulty(Rating.GOOD) + (1 - w[7]) * (d - w[6] * (rating.grade - 3))).coerceIn(1.0, 10.0)
         if (rating == Rating.AGAIN) {
             // A lapse always comes back tomorrow; the review screen re-queues it within the session too.
+            // But a word known for months is not a new word: part of its stability survives, and the
+            // next pass carries on from there instead of climbing up from one day again.
+            val left = w[11] * d.pow(-w[12]) * ((s + 1).pow(w[13]) - 1) * exp(w[14] * (1 - r))
             return state.copy(
-                easiness = -d1, repetitions = 0, intervalDays = 1, dueEpochDay = todayEpochDay + 1,
+                easiness = -d1, repetitions = 0, intervalDays = intervalFor(min(s, left) * scale), dueEpochDay = todayEpochDay + 1,
                 lapses = state.lapses + 1,
             )
         }
+        // Passed again minutes after it was forgotten: that shows little, so it still comes back tomorrow.
+        if (relearning && elapsed == 0.0) return state.copy(dueEpochDay = todayEpochDay + 1)
         val hard = if (rating == Rating.HARD) w[15] else 1.0
         val easy = if (rating == Rating.EASY) w[16] else 1.0
         val s1 = s * (1 + exp(w[8]) * (11 - d) * s.pow(-w[9]) * (exp(w[10] * (1 - r)) - 1) * hard * easy)

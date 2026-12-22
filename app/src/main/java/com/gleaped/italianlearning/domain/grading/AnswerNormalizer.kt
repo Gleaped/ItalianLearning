@@ -50,6 +50,10 @@ object AnswerNormalizer {
     fun withoutPunctuation(input: String): String =
         WHITESPACE.replace(NON_WORD.replace(normalize(input), " "), " ").trim()
 
+    /** One word for comparing: lowercase, accents kept, any apostrophe written `'`. */
+    fun keyOf(word: String): String =
+        APOSTROPHES.replace(Normalizer.normalize(word, Normalizer.Form.NFC).lowercase(Locale.ITALIAN), "'")
+
     /** Accent-insensitive word tokens, for speech scoring. Apostrophes split words ("c'era" -> c, era). */
     fun tokens(input: String): List<String> {
         val cleaned = stripAccents(withoutPunctuation(input))
