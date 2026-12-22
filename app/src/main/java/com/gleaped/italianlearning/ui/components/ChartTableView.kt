@@ -40,7 +40,13 @@ private const val SMALLEST_SCALE = 0.85f
  * side by side does the table scroll sideways.
  */
 @Composable
-fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: Boolean = true) {
+fun ChartTableView(
+    table: ChartTable,
+    modifier: Modifier = Modifier,
+    showTitle: Boolean = true,
+    /** The cells to point out, such as the form a word was looked up by. */
+    marked: (String) -> Boolean = { false },
+) {
     val width = table.width
     if (width == 0 || table.rows.isEmpty()) return
     Column(modifier = modifier.fillMaxWidth()) {
@@ -105,6 +111,7 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                                 firstIsLabel = table.columns.firstOrNull()?.isBlank() == true && width > 1,
                                 style = cellStyle,
                                 widths = widths,
+                                marked = marked,
                             )
                         }
                     }
@@ -137,7 +144,7 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
 }
 
 @Composable
-private fun TableRow(cells: List<String>, background: Color, firstIsLabel: Boolean, style: TextStyle, widths: List<Dp>) {
+private fun TableRow(cells: List<String>, background: Color, firstIsLabel: Boolean, style: TextStyle, widths: List<Dp>, marked: (String) -> Boolean = { false }) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -146,12 +153,19 @@ private fun TableRow(cells: List<String>, background: Color, firstIsLabel: Boole
     ) {
         cells.forEachIndexed { i, cell ->
             val label = firstIsLabel && i == 0
+            val mark = !label && marked(cell)
             Text(
                 text = inlineMarkup(cell, highlightColor()),
                 style = style,
-                color = if (label) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                fontWeight = if (mark) FontWeight.Bold else null,
+                color = when {
+                    label -> MaterialTheme.colorScheme.onSurfaceVariant
+                    mark -> MaterialTheme.colorScheme.onTertiaryContainer
+                    else -> MaterialTheme.colorScheme.onSurface
+                },
                 modifier = Modifier
                     .width(widths.getOrElse(i) { 72.dp })
+                    .background(if (mark) MaterialTheme.colorScheme.tertiaryContainer else Color.Transparent)
                     .padding(horizontal = CellPadding / 2, vertical = 8.dp),
             )
         }

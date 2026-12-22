@@ -205,6 +205,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Target retention*: Settings → Studio, 80 to 95 percent; higher brings cards back sooner.
   - *Third simulation* (CELI 3, `celi-15`): a complete paper with the exam's own tasks and item counts (two cloze texts,
     seven rewrites, ten gaps by ear), marked part by part like the first two.
+  - *Any word, anywhere*: long-press an Italian word on any screen to look it up; *Tutte le forme* opens the tables at the form
+    you met, and a verb's page has *Allena questo verbo* (a round on its forms) and your own slips with it.
   - *Who is talking*: a line whose words show the speaker ("Mi chiamo Elisa", "sono arrivato", "Grazie, dottore") gets the
     matching voice (`domain/speech/SpeakerGender.kt`, mirrored in `render_pack.py`); every other line stays split evenly.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.

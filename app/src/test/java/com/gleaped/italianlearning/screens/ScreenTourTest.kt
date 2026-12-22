@@ -117,6 +117,15 @@ class ScreenTourTest {
         type("house")
         Thread.sleep(1500)
         shot("lookup-english")
+        // Found by one of its forms, the entry opens at that form.
+        type("andò")
+        Thread.sleep(1500)
+        open("andare")
+        shot("lookup-form")
+        open("Allena questo verbo")
+        shot("drill-one-verb")
+        back()
+        back()
         back()
         tab("Pratica")?.let {
             open("Allenamento")

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.layout.Arrangement
@@ -146,7 +148,7 @@ fun PrepositionsScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     PrepMode.entries.forEach { option ->
-                        Card(onClick = { mode = option }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { mode = option }, modifier = Modifier.fillMaxWidth().semantics { selected = mode == option }) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(option.label, style = MaterialTheme.typography.titleMedium)
@@ -216,7 +218,7 @@ fun PrepositionsScreen(
                     } else {
                         val ok = m.all { it }
                         Text(
-                            if (ok) "Giusto!" else "Not quite.",
+                            if (ok) "Giusto!" else "Non proprio.",
                             style = MaterialTheme.typography.titleMedium,
                             color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )

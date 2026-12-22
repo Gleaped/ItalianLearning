@@ -78,6 +78,7 @@ import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
 import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
+import com.gleaped.italianlearning.ui.lookup.WordLookupHost
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
@@ -108,6 +109,7 @@ object Routes {
     const val ORAL_EXAM = "oral-exam"
     const val PAPERS = "papers"
     const val VERBS = "verbs"
+    const val VERB = "verb/{lemmaId}"
     const val GYM = "gym"
     const val GYM_DOOR = "gym/{door}"
     const val FORMAL = "formal"
@@ -122,7 +124,7 @@ object Routes {
     const val PREPOSITIONS = "prepositions"
     const val CONNECTORS = "connectors"
     const val COLLOCATIONS = "collocations"
-    const val WORD = "word/{lemmaId}?forms={forms}"
+    const val WORD = "word/{lemmaId}?form={form}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
     const val DIARY = "diary"
@@ -136,7 +138,9 @@ object Routes {
     fun grammarTopic(id: String) = "grammar/topic/${Uri.encode(id)}"
     fun practiceDoor(id: String) = "gym/${Uri.encode(id)}"
     fun word(lemmaId: Long) = "word/$lemmaId"
-    fun wordForms(lemmaId: Long) = "word/$lemmaId?forms=true"
+    /** The entry with its forms first, the tables that hold [form] open. */
+    fun wordForms(lemmaId: Long, form: String) = "word/$lemmaId?form=${Uri.encode(form)}"
+    fun verbs(lemmaId: Long) = "verb/$lemmaId"
     fun settingsSection(id: String) = "settings/${Uri.encode(id)}"
 }
 
@@ -367,6 +371,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             if (active != null && onStep) {
                 SessionStrip(active, onSkip = { advanceSession(skipped = true) }, onEnd = { endSession() })
             }
+            // Long-press an Italian word on any screen to look it up.
+            WordLookupHost {
             NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
@@ -455,7 +461,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     }
                 }
                 composable(Routes.DICTOGLOSS) {
-                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() }, onOpenWord = { nav.navigate(Routes.wordForms(it)) })
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.FLUENCY) {
                     com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })
@@ -472,6 +478,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.VERBS) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.VERB) { entry ->
+                    VerbDrillScreen(
+                        onBack = { nav.popBackStack() },
+                        lemmaId = entry.arguments?.getString("lemmaId")?.toLongOrNull(),
                     )
                 }
                 composable(Routes.EARS) {
@@ -575,18 +587,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.LOOKUP) {
                     LookupScreen(
                         onBack = { nav.popBackStack() },
-                        onOpenEntry = { nav.navigate(Routes.word(it)) },
+                        onOpenEntry = { id, form -> nav.navigate(if (form == null) Routes.word(id) else Routes.wordForms(id, form)) },
                     )
                 }
                 composable(
                     Routes.WORD,
-                    arguments = listOf(navArgument("forms") { nullable = true; defaultValue = null }),
+                    arguments = listOf(navArgument("form") { nullable = true; defaultValue = null }),
                 ) { entry ->
                     WordEntryScreen(
                         lemmaId = entry.arguments?.getString("lemmaId")?.toLongOrNull() ?: -1L,
-                        toForms = entry.arguments?.getString("forms") == "true",
+                        form = entry.arguments?.getString("form"),
                         onBack = { nav.popBackStack() },
                         onOpenEntry = { nav.navigate(Routes.word(it)) },
+                        onDrill = { nav.navigate(Routes.verbs(it)) },
                     )
                 }
                 composable(Routes.REVIEW) {
@@ -631,7 +644,6 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                                 popUpTo(Routes.CHALLENGE) { inclusive = true }
                             }
                         },
-                        onOpenWord = { nav.navigate(Routes.wordForms(it)) },
                     )
                 }
                 composable(Routes.LESSON) { entry ->
@@ -651,7 +663,6 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             nav.navigateTopLevel(Routes.REVIEW)
                         },
                         onOpenRule = { nav.navigate(Routes.grammarTopic(it)) },
-                        onOpenWord = { nav.navigate(Routes.wordForms(it)) },
                         sessionNextLabel = if (session?.isCurrentLesson(unitId, lessonId) == true) nextLabel() else null,
                         onSessionNext = { advanceSession() },
                         onSessionPause = {
@@ -664,6 +675,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         },
                     )
                 }
+            }
             }
           }
             // After NavHost in the same composition, so the graph is set before navigating.

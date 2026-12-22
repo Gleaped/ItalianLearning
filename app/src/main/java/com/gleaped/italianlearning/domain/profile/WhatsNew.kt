@@ -25,6 +25,7 @@ object WhatsNew {
         WhatsNewNote(17, "New: after a spoken answer in a lesson, you may get one more question about what you said. It is never marked. Lessons also practise ninety unit words that no exercise used before, and Cosa so fare shows what still holds weeks later."),
         WhatsNewNote(18, "New: a third CELI 3 simulation, with exactly the exam's tasks and numbers: two texts to complete, seven sentences to rebuild and ten sentences to complete by ear."),
         WhatsNewNote(19, "New: in the lesson recordings where two people talk, each now has their own voice, and someone who says sono andata sounds like a woman. Download the newer recordings in Settings, Voci e audio, to hear it."),
+        WhatsNewNote(20, "New: hold a finger on an Italian word on any screen, in a conversation too, and see what it means. All its forms open at the one you met. A verb's page has a round on that verb alone and shows your own slips with it. After a listening question you see the words that held the answer."),
     )
 
     /** The newest note the learner has not dismissed yet. */
