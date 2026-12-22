@@ -396,7 +396,7 @@ private sealed interface EntryLoad {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Unit = {}) {
+fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Unit = {}, toForms: Boolean = false) {
     val container = LocalAppContainer.current
     val load by produceState<EntryLoad>(EntryLoad.Loading, lemmaId) {
         val availability = container.dictionary.availability()
@@ -446,6 +446,8 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Un
                     val detail = l.detail?.takeUnless { it.isEmpty }
                     EntryBody(l.lemma, allGlosses = true, detail = detail)
                     DeckButton(l.lemma)
+                    // Asked for "Tutte le forme": they come straight after the word.
+                    if (toForms) FormsSection(l.lemma)
                     if (detail != null) {
                         SensesSection(l.lemma, detail)
                         ExamplesSection(l.lemma, detail)
@@ -453,7 +455,7 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Un
                         RelatedWordsSection("Contrari", detail.antonyms, openWord)
                     }
                     PhrasesSection(l.phrases, onOpenEntry)
-                    FormsSection(l.lemma)
+                    if (!toForms) FormsSection(l.lemma)
                     BaseVerbLink(l.lemma, openWord)
                     EtymologySection(detail?.etymology)
                     SourcesLine(l.sources) { showSources = true }

@@ -43,6 +43,8 @@ private val LightColors = lightColorScheme(
     secondaryContainer = Color(0xFFFFDBCE),
     onSecondaryContainer = Color(0xFF380D00),
     tertiary = Color(0xFF5F5C2E),
+    tertiaryContainer = Color(0xFFFBEBC2),
+    onTertiaryContainer = Color(0xFF5A4200),
     background = Cream,
     onBackground = Ink,
     surface = Cream,
@@ -62,6 +64,8 @@ private val DarkColors = darkColorScheme(
     secondaryContainer = Color(0xFF8A3A16),
     onSecondaryContainer = Color(0xFFFFDBCE),
     tertiary = Color(0xFFC9C58F),
+    tertiaryContainer = Color(0xFF4A3A0C),
+    onTertiaryContainer = Color(0xFFF6E3AE),
     background = Color(0xFF15130F),
     onBackground = Color(0xFFEBE1D8),
     surface = Color(0xFF15130F),
@@ -78,6 +82,8 @@ object Majorca {
     val Terracotta = Color(0xFFE07A3F)
     val TerracottaDark = Color(0xFFA8481A)
     val BlueSoft = Color(0xFFBBD0E6)
+    /** Lemon glaze, for the small dot that says cards are ready. */
+    val Lemon = Color(0xFFF2C14E)
 }
 
 private val MajorcaLight = lightColorScheme(
@@ -85,11 +91,13 @@ private val MajorcaLight = lightColorScheme(
     onPrimary = Majorca.Cream,
     primaryContainer = Color(0xFFD3E2F2),
     onPrimaryContainer = Color(0xFF062038),
-    secondary = Color(0xFFB65A24),
+    secondary = Color(0xFF9C4015),
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFFFDCC6),
     onSecondaryContainer = Color(0xFF3A1500),
     tertiary = Majorca.TerracottaDark,
+    tertiaryContainer = Color(0xFFFBEBC2),
+    onTertiaryContainer = Color(0xFF6B4E00),
     background = Majorca.Cream,
     onBackground = Majorca.Blue,
     surface = Majorca.Cream,
@@ -97,9 +105,9 @@ private val MajorcaLight = lightColorScheme(
     surfaceVariant = Color(0xFFE6DDCB),
     onSurfaceVariant = Color(0xFF2E4A68),
     outline = Majorca.Blue,
-    outlineVariant = Color(0xFF8FA6BF),
+    outlineVariant = Color(0xFF5F7A96),
     surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFFBF7EF),
+    surfaceContainerLow = Color(0xFFFFFDF8),
     surfaceContainer = Color(0xFFFFFFFF),
     surfaceContainerHigh = Color(0xFFEFE6D5),
     surfaceContainerHighest = Color(0xFFE6DDCB),
@@ -116,6 +124,8 @@ private val MajorcaDark = darkColorScheme(
     secondaryContainer = Color(0xFF8A3E12),
     onSecondaryContainer = Color(0xFFFFDCC6),
     tertiary = Color(0xFFFFB68A),
+    tertiaryContainer = Color(0xFF4A3A0C),
+    onTertiaryContainer = Color(0xFFF6E3AE),
     background = Color(0xFF0A1A2B),
     onBackground = Color(0xFFEFE6D5),
     surface = Color(0xFF0A1A2B),
@@ -123,7 +133,7 @@ private val MajorcaDark = darkColorScheme(
     surfaceVariant = Color(0xFF223A55),
     onSurfaceVariant = Color(0xFFC3D3E4),
     outline = Color(0xFF9CC3EA),
-    outlineVariant = Color(0xFF3E5876),
+    outlineVariant = Color(0xFF6F8DAE),
     surfaceContainerLowest = Color(0xFF07131F),
     surfaceContainerLow = Color(0xFF0F2438),
     surfaceContainer = Color(0xFF132C45),
@@ -149,7 +159,7 @@ object FeedbackColors {
     val correctDark = Color(0xFF1F4D36)
     val almostLight = Color(0xFFFFF0C2)
     val almostDark = Color(0xFF574A12)
-    val wrongLight = Color(0xFFFFDAD4)
+    val wrongLight = Color(0xFFF8DDD3)
     val wrongDark = Color(0xFF6B2219)
 }
 
@@ -166,7 +176,7 @@ val Hyperlegible = FontFamily(
 
 /** Accent used for ==highlighted== endings and trigger words in rule cards. */
 object HighlightColors {
-    val light = Color(0xFFB4532A)
+    val light = Color(0xFF9C4015)
     val dark = Color(0xFFFFB59A)
 }
 

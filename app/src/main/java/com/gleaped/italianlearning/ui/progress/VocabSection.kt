@@ -1,5 +1,10 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,13 +48,14 @@ fun VocabSection() {
     val load by produceState<VocabLoad>(VocabLoad.Loading) {
         val completed = container.learning.completedLessonIds.first()
         val secureFronts = container.learning.secureWordFronts(VocabSize.SECURE_DAYS)
-        val key = completed.size * 31 + secureFronts.size
+        val start = container.settings.current().startLevel
+        val key = (completed.size * 31 + secureFronts.size) * 31 + start.index
         VocabCache.profile?.takeIf { VocabCache.key == key }?.let {
             value = VocabLoad.Ready(it)
             return@produceState
         }
         val content = container.content.load()
-        val forms = TextCoverage.knownWords(content.course, content.units, completed)
+        val forms = TextCoverage.knownWords(content.course, content.units, completed, start)
         val ranks = container.dictionary.ranks(forms)
         if (ranks.isEmpty()) {
             value = VocabLoad.NoDictionary
@@ -88,7 +94,9 @@ fun VocabSection() {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                p.bands.forEach { b ->
+                var open by rememberSaveable { mutableStateOf(false) }
+                TextButton(onClick = { open = !open }, contentPadding = PaddingValues(0.dp)) { Text(if (open) "Meno" else "Nel dettaglio") }
+                if (open) p.bands.forEach { b ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             "${b.from / 1000 + 1}k",
@@ -99,7 +107,7 @@ fun VocabSection() {
                         Text("${b.percent}%", style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(40.dp))
                     }
                 }
-                Text(
+                if (open) Text(
                     (next?.let { "Next marker: about ${"%,d".format(it.second)} words for ${it.first}. " } ?: "") +
                         "The first thousands matter most: they are most of every text. Level sizes are a rough guide from vocabulary-size studies, not an exam rule.",
                     style = MaterialTheme.typography.bodySmall,

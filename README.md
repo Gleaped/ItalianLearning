@@ -35,10 +35,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Quaderno degli errori** — every such mistake is kept with its right sentence and its reason (Progressi → Errori), with
   the rules that caught you out more than once this month linked to their Grammatica page. In backups.
 - **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
-- **Progress in four tabs** — *Abilità* (can-do, skills, words read and heard, vocabulary, what stays), *Errori*
+- **Progress in four tabs** — *So fare* (can-do, skills, words read and heard, vocabulary, what stays), *Errori*
   (error profile, weakest grammar topics), *Esame* (CELI 3 estimate by part, real papers, speaking and repertoire) and
   *Testi* (your texts, the Diario, Il tuo italiano cresce).
-- **Cosa so fare** — at the top of Progress → Abilità, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
+- **Cosa so fare** — at the top of Progress → So fare, each finished unit's objective becomes a can-do statement ("You can greet people…"), newest first, with the next one to aim for.
 - **Orecchio** — high-variability sound training (Pratica): hear a word in one of six voices and pick which of a minimal pair it was (*pala / palla*, *sogno / sono*, *parlo / parlò*). 11 contrasts, 49 pairs (`assets/sounds/pairs.json`), weaker contrasts come up more, minutes counted toward the 400 the studies used. The voice pack renders every word in all six voices.
 - **Say it instead** — translations into Italian, transformations, *fix the mistake* and gap fills can be answered
   aloud: tap *🎤 Say it instead* once and the microphone stays ready on those exercises while the app is open. What is
@@ -90,11 +90,13 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
-- **Pratica** — everything beyond today's session in one tab, each group one card of short rows: *Parlare*
-  (Conversazione, Parla, Esame orale, Prova orale), *Rinforzare* (Punti deboli, I tuoi errori, Mix del giorno, Ripasso
-  a distanza), *Leggere e ascoltare* (today's reading and listening picks, Radio), then the Palestra drills: *Orecchio e
-  voce* (Orecchio, Numeri al volo, In cammino), *Grammatica* (Coniuga, Pronomi, Preposizioni, Connettivi), *Parole e
-  stile* (Trappole, Dare del Lei, Collocazioni) and *Scrivere ed esame* (Diario, Prove ufficiali).
+- **Pratica** — for after today's session, "Quando ne hai voglia": a few doors, *Parlare*, *Leggere e ascoltare*,
+  *I tuoi errori*, *Allenamento* (the mixed round and every single-skill drill), *Scrivere*, and *Esame* from B1 or
+  once an exam date is set. Each opens with one recommended round, then its list. Diario, Ricostruisci, Scioltezza,
+  Connettivi and Collocazioni start at the learner's own level.
+- **One reason at a time** — the answer panel shows the verdict, the right sentence and one reason; *Perché?* or
+  *Altro* opens the other reasons, the explanation and the rule. In A1 and A2 each Italian instruction has its
+  English beneath (`domain/lesson/InstructionHelp.kt`); from B1 the Italian stands alone.
 - **Scioltezza** — in Pratica → Parlare: tell the same story (a Diario question at your level) three times, in 2:00,
   1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
   of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within

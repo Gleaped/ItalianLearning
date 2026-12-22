@@ -1,11 +1,14 @@
 package com.gleaped.italianlearning.ui.progress
 
+import kotlinx.coroutines.flow.first
+import com.gleaped.italianlearning.domain.progress.CourseProgress
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Tab
 import androidx.compose.foundation.layout.Arrangement
@@ -79,6 +82,7 @@ data class ProgressUiState(
     val readiness: Readiness,
     val volume: Volume,
     val delayed: Accuracy,
+    val examMatters: Boolean,
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -91,6 +95,9 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         val today = LocalDate.now().toEpochDay()
         val skills = SkillStats.bySkill(attempts, today)
         val volume = volumeOf(attempts, today)
+        val settings = container.settings.current()
+        val content = container.content.load()
+        val level = CourseProgress(content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel).learnerLevel()
         ProgressUiState(
             skills = skills,
             weak = weak,
@@ -98,6 +105,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             readiness = ExamReadiness.fromMocks(attempts, ExamReadiness.mockLessonIds(container.content.load().units.values), today),
             volume = volume,
             delayed = Retention.delayed(attempts),
+            examMatters = StartLevel.examMatters(level, settings.examDateEpochDay),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -159,13 +167,16 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
         }
         // Four tabs instead of one long scroll, so each question has its own place:
         // how am I doing, what do I get wrong, am I ready for the exam, what have I written.
-        var tab by rememberSaveable { mutableIntStateOf(0) }
+        // The exam has its place only for someone it matters to.
+        val tabs = ProgressTab.entries.filter { it != ProgressTab.EXAM || s.examMatters }
+        var picked by rememberSaveable { mutableStateOf(ProgressTab.CAN_DO) }
+        val tab = picked.takeIf { it in tabs } ?: ProgressTab.CAN_DO
         val scroll = rememberScrollState()
         LaunchedEffect(tab) { scroll.scrollTo(0) }
         Column(Modifier.fillMaxSize().padding(padding)) {
-        TabRow(selectedTabIndex = tab) {
-            PROGRESS_TABS.forEachIndexed { i, label ->
-                Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label) })
+        TabRow(selectedTabIndex = tabs.indexOf(tab)) {
+            tabs.forEach { t ->
+                Tab(selected = tab == t, onClick = { picked = t }, text = { Text(t.label) })
             }
         }
         Column(
@@ -176,66 +187,41 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (tab) {
-                0 -> {
+                ProgressTab.CAN_DO -> {
                     CanDoSection()
 
-                    Text("By skill", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        if (s.totalAnswers == 0) {
-                            "Nothing to show yet. Finish a lesson and your answers will be counted here."
-                        } else {
-                            "How often your answers were right, from ${s.totalAnswers} answers in lessons. " +
-                                "An \"almost\" counts half. Recent means the last ${SkillStats.RECENT_DAYS} days."
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    // Empty rows of dashes say nothing; the line above already explains.
-                    if (s.totalAnswers > 0) s.skills.forEach { SkillRow(it) }
-                    Text(
-                        "Writing and speaking are scored from your own checklist and the speech recogniser, so read them as a rough guide.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    VocabSection()
 
-                    Text("Italian in, words", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "Reading gains build up over months of steady practice, so the app counts how much Italian goes in, not only how many answers are right.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (s.volume.isEmpty) {
-                        Text("Nothing yet. Reading and listening exercises add to these counts.", style = MaterialTheme.typography.bodyMedium)
-                    } else {
+                    // Only what has something to say: empty sections would just be homework.
+                    if (s.totalAnswers > 0) {
+                        Text("Abilità", style = MaterialTheme.typography.titleLarge)
+                        s.skills.filter { it.overall.percent != null }.forEach { SkillRow(it) }
+                        Text(
+                            "How often your lesson answers were right. Writing and speaking are a rough guide.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+
+                    if (!s.volume.isEmpty) {
+                        Text("Quanto italiano", style = MaterialTheme.typography.titleLarge)
                         Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
                         Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
                     }
 
-                    VocabSection()
+                    s.delayed.percent?.let {
+                        Text("Quello che resta", style = MaterialTheme.typography.titleLarge)
+                        Text("Asked again three weeks later or more, you get $it% right.", style = MaterialTheme.typography.bodyLarge)
+                    }
 
-                    Text("What stays", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        s.delayed.percent?.let { "Questions answered again three or more weeks after the first time: $it% right (from ${s.delayed.answers} answers)." }
-                            ?: "Not enough yet. After a few weeks, Ripasso a distanza in Pratica asks old questions again and shows how much has stayed.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-
-                    CTestSection(onTake = { onOpenUnit(com.gleaped.italianlearning.domain.progress.CTestHistory.UNIT_ID) })
-
+                    if (s.examMatters) CTestSection(onTake = { onOpenUnit(com.gleaped.italianlearning.domain.progress.CTestHistory.UNIT_ID) })
                 }
-                1 -> {
+                ProgressTab.ERRORS -> {
                     ErrorProfileSection(onDrill = onDrillErrors)
 
                     NotebookSection(onOpenRule = onOpenRule)
 
-                    Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
-                    if (s.weak.isEmpty()) {
-                        Text(
-                            "No weak topics right now. A unit appears here when its recent grammar answers drop below ${SkillStats.WEAK_BELOW_PERCENT}%.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    if (s.weak.isNotEmpty()) Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
                     s.weak.forEach { row ->
                         Card(onClick = { onOpenUnit(row.topic.unitId) }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -258,7 +244,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                     }
 
                 }
-                2 -> {
+                ProgressTab.EXAM -> {
                     Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
                     ReadinessTable(s.readiness)
 
@@ -276,7 +262,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                     RepertoireSection(onPractise = onOpenConversation)
 
                 }
-                else -> {
+                ProgressTab.TEXTS -> {
                     Text("Writing", style = MaterialTheme.typography.titleLarge)
                     Text(
                         "Every text you finish in a writing exercise is kept, with the model answer and your own scores.",
@@ -293,8 +279,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
     }
 }
 
-/** The Progress tabs, in order. */
-private val PROGRESS_TABS = listOf("Abilità", "Errori", "Esame", "Testi")
+/** The Progress tabs, in order: what I can do, what slips, the exam, what I have written. */
+private enum class ProgressTab(val label: String) { CAN_DO("So fare"), ERRORS("Errori"), EXAM("Esame"), TEXTS("Testi") }
 
 @Composable
 private fun SkillRow(score: SkillScore) {

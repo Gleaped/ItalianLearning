@@ -1,5 +1,12 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
+import com.gleaped.italianlearning.domain.profile.StartLevel
+import com.gleaped.italianlearning.domain.feedback.FeedbackReasons
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -281,10 +288,9 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                     type = ExerciseTypes.of(s.exercise),
                 )
             }
-            s.exercise.instruction?.takeIf { it.isNotBlank() }?.let {
-                // Plain and quiet: the exercise below is what the eye should land on.
-                Text(it, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            // Mixed rounds have no level of their own, so they follow the learner's.
+            val learner = rememberLearnerLevel()
+            InstructionText(s.exercise, s.unit.level.takeIf { it in StartLevel.LEVEL_ORDER } ?: learner)
             val group = listenGroup
             if (group != null && s.index == group.first && group.first !in primed && s.feedback == null) {
                 PreListenCard(
@@ -340,14 +346,14 @@ private fun FeedbackPanel(
     onShowAnswer: () -> Unit = {},
     ruleOf: (topicId: String) -> RuleLink? = { null },
 ) {
-    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.4f).dp
+    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.36f).dp
     Surface(color = verdictColor(feedback.verdict), tonalElevation = 2.dp) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback, ruleOf) }
             feedback.sayIt?.let { SayIt(it) }
@@ -517,7 +523,15 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
     val compared = feedback.compared
     val wrong = SpanStyle(color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(verdictTitle(feedback.verdict), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(
+            verdictTitle(feedback.verdict),
+            style = MaterialTheme.typography.titleMedium,
+            // Read out when it appears, and a place to jump to.
+            modifier = Modifier.semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+        )
         feedback.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         // The learner's own words come first, with the wrong ones marked.
         if (compared != null) {
@@ -562,19 +576,30 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
                 SpeakerButton(feedback.expected.orEmpty(), second = feedback.secondVoice)
             }
         }
-        if (feedback.held == null) {
-            feedback.corrections.forEach { LookupText(it.why, style = MaterialTheme.typography.bodyMedium) }
+        // One reason at a glance; the others, the explanation and the rule wait behind "Perché?".
+        val reasons = FeedbackReasons.of(
+            whys = if (feedback.held == null) feedback.corrections.map { it.why } else emptyList(),
+            explanation = feedback.explanation,
+            right = feedback.verdict == com.gleaped.italianlearning.domain.grading.Verdict.CORRECT,
+        )
+        val rule = if (feedback.held == null) feedback.corrections.firstNotNullOfOrNull { c -> c.topicId?.let(ruleOf) } else null
+        var more by remember(feedback.verdict, feedback.expected, feedback.given) { mutableStateOf(false) }
+        reasons.shown?.let { LookupText(it, style = MaterialTheme.typography.bodyMedium) }
+        if (!more && (reasons.more.isNotEmpty() || rule != null)) {
+            TextButton(
+                onClick = { more = true },
+                contentPadding = PaddingValues(0.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+            ) { Text(if (reasons.shown == null) "Perché?" else "Altro", textDecoration = TextDecoration.Underline) }
         }
-        feedback.explanation?.takeIf { it.isNotBlank() }?.let {
-            LookupText(it, style = MaterialTheme.typography.bodyMedium)
-        }
-        if (feedback.held == null) {
-            feedback.corrections.firstNotNullOfOrNull { c -> c.topicId?.let(ruleOf) }?.let { rule ->
+        if (more) {
+            reasons.more.forEach { LookupText(it, style = MaterialTheme.typography.bodyMedium) }
+            rule?.let {
                 TextButton(
-                    onClick = rule.open,
+                    onClick = it.open,
                     contentPadding = PaddingValues(0.dp),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-                ) { Text("The rule: ${rule.title}", textDecoration = TextDecoration.Underline) }
+                ) { Text("The rule: ${it.title}", textDecoration = TextDecoration.Underline) }
             }
         }
     }

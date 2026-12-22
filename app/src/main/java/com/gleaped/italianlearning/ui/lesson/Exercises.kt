@@ -491,10 +491,6 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input.takeIf { italian }, target = r.expected.takeIf { italian }))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            if (e.fromItalian) "Translate into English" else "Translate into Italian",
-            style = MaterialTheme.typography.labelLarge,
-        )
         if (e.fromItalian) {
             ItalianText(e.source, style = MaterialTheme.typography.titleLarge)
         } else {
@@ -579,7 +575,6 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
         actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Find and fix the mistake:", style = MaterialTheme.typography.labelLarge)
         LookupText(e.sentence, style = MaterialTheme.typography.titleLarge)
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "Corrected sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
@@ -762,7 +757,6 @@ internal fun SpeakOrType(
 @Composable
 private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Say it aloud:", style = MaterialTheme.typography.labelLarge)
         ItalianText(e.text, style = MaterialTheme.typography.headlineSmall, second = e.manVoice)
         e.translation?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Spacer(Modifier.height(8.dp))
@@ -820,7 +814,6 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
 @Composable
 private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Listen, then say it straight after, copying the rhythm:", style = MaterialTheme.typography.labelLarge)
         ListenControls(e.text, autoPlay = autoPlay, revealAfterAnswer = true, second = e.manVoice)
         LookupText(e.text, style = MaterialTheme.typography.titleLarge)
         e.translation?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -846,7 +839,6 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
     val target = e.words.getOrElse(e.target) { "" }
     val other = e.words.firstOrNull { it != target }.orEmpty()
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Two words, one sound apart. Hear both, then say the first one only:", style = MaterialTheme.typography.labelLarge)
         e.words.forEachIndexed { i, w ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(w, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
@@ -937,7 +929,6 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ListenControls(e.audioText, autoPlay = autoPlay, revealAfterAnswer = answered)
-        Text("Listen and write the missing words:", style = MaterialTheme.typography.labelLarge)
         Text(
             parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
             style = MaterialTheme.typography.bodyLarge,

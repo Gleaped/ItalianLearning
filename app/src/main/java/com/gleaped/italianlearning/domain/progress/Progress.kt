@@ -100,6 +100,9 @@ class CourseProgress(
         return if (isUnitComplete(previous.id)) UnitStatus.UNLOCKED else UnitStatus.LOCKED
     }
 
+    /** The level of the next lesson, or the last level once every lesson is done. */
+    fun learnerLevel(): String = nextLesson()?.first?.level?.takeIf { it in StartLevel.LEVEL_ORDER } ?: StartLevel.LEVEL_ORDER.last()
+
     /** First incomplete lesson on the study path that is unlocked. */
     fun nextLesson(): kotlin.Pair<CourseUnit, Lesson>? {
         for (ref in studyPath) {
