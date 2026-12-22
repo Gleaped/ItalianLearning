@@ -30,6 +30,9 @@ import com.gleaped.italianlearning.domain.layout.ColumnWidths
 private val CellPadding = 12.dp
 private val RowPadding = 4.dp
 
+/** A table a little too wide is set this much smaller at most, rather than scrolled for its last few letters. */
+private const val SMALLEST_SCALE = 0.85f
+
 /**
  * A compact chart: optional header row, zebra rows, cells that wrap between words, never inside one
  * ("cercar/e" is no use to a learner). Each column is at least as wide as its longest word; the
@@ -52,10 +55,10 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val measurer = rememberTextMeasurer()
                 val density = LocalDensity.current
-                val headerStyle = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
-                val cellStyle = MaterialTheme.typography.bodyMedium
+                val fullHeader = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+                val fullCell = MaterialTheme.typography.bodyMedium
                 val room = maxWidth - RowPadding * 2
-                val widths = remember(table, room, density, cellStyle) {
+                val (scale, widths) = remember(table, room, density, fullCell) {
                     val longestWord = FloatArray(width)
                     val fullText = FloatArray(width)
                     fun measure(column: Int, cell: String, style: TextStyle) {
@@ -65,11 +68,22 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                         }
                         fullText[column] = maxOf(fullText[column], measurer.measure(text, style, softWrap = false).size.width.toFloat())
                     }
-                    if (table.hasHeader) table.columns.take(width).forEachIndexed { i, c -> measure(i, c, headerStyle) }
+                    if (table.hasHeader) table.columns.take(width).forEachIndexed { i, c -> measure(i, c, fullHeader) }
                     // Bold marks widen a word a little, so every word is measured as if bold.
-                    table.rows.indices.forEach { r -> table.cells(r).take(width).forEachIndexed { i, c -> measure(i, c, cellStyle.copy(fontWeight = FontWeight.Bold)) } }
-                    with(density) { ColumnWidths.of(longestWord.map { it + CellPadding.toPx() + 1f }, fullText.map { it + CellPadding.toPx() + 1f }, room.toPx()).map { it.toDp() } }
+                    table.rows.indices.forEach { r -> table.cells(r).take(width).forEachIndexed { i, c -> measure(i, c, fullCell.copy(fontWeight = FontWeight.Bold)) } }
+                    with(density) {
+                        // Set smaller, letters do not shrink exactly in step, so a little is kept in hand.
+                        val padding = CellPadding.toPx() + 2f
+                        val roomPx = room.toPx()
+                        val textRoom = roomPx - padding * width
+                        val text = longestWord.sum()
+                        val fit = if (text <= textRoom) 1f else (textRoom / text * 0.98f).takeIf { it >= SMALLEST_SCALE } ?: 1f
+                        val columns = ColumnWidths.of(longestWord.map { it * fit * (if (fit < 1f) 1.02f else 1f) + padding }, fullText.map { it * fit + padding }, roomPx)
+                        fit to columns.map { it.toDp() }
+                    }
                 }
+                val headerStyle = fullHeader.copy(fontSize = fullHeader.fontSize * scale)
+                val cellStyle = fullCell.copy(fontSize = fullCell.fontSize * scale)
                 val total = widths.fold(0.dp) { a, b -> a + b } + RowPadding * 2
                 val scroll = total > maxWidth + 1.dp
                 val body = @Composable {
@@ -77,9 +91,9 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                         if (table.hasHeader) {
                             TableRow(
                                 cells = table.columns + List((width - table.columns.size).coerceAtLeast(0)) { "" },
-                                header = true,
                                 background = MaterialTheme.colorScheme.surfaceVariant,
                                 firstIsLabel = false,
+                                style = headerStyle,
                                 widths = widths,
                             )
                         }
@@ -87,9 +101,9 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                             if (i > 0 || table.hasHeader) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             TableRow(
                                 cells = table.cells(i),
-                                header = false,
                                 background = if (i % 2 == 1) MaterialTheme.colorScheme.surfaceContainerLow else Color.Transparent,
                                 firstIsLabel = table.columns.firstOrNull()?.isBlank() == true && width > 1,
+                                style = cellStyle,
                                 widths = widths,
                             )
                         }
@@ -114,7 +128,7 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
 }
 
 @Composable
-private fun TableRow(cells: List<String>, header: Boolean, background: Color, firstIsLabel: Boolean, widths: List<Dp>) {
+private fun TableRow(cells: List<String>, background: Color, firstIsLabel: Boolean, style: TextStyle, widths: List<Dp>) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -125,8 +139,7 @@ private fun TableRow(cells: List<String>, header: Boolean, background: Color, fi
             val label = firstIsLabel && i == 0
             Text(
                 text = inlineMarkup(cell, highlightColor()),
-                style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
-                fontWeight = if (header) FontWeight.SemiBold else null,
+                style = style,
                 color = if (label) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .width(widths.getOrElse(i) { 72.dp })

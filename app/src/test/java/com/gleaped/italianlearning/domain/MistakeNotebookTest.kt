@@ -28,5 +28,12 @@ class MistakeNotebookTest {
         assertEquals(listOf("congiuntivo-uso" to 2), patterns.map { it.topicId to it.count })
     }
 
+    @Test fun slipsOfOneAnswerStandTogether() {
+        val first = mistake(1, null)
+        val second = first.copy(why = "Another reason.")
+        val later = first.copy(epochDay = 2)
+        assertEquals(listOf(listOf(later), listOf(first, second)), MistakeNotebook.answers(listOf(first, second, later)))
+    }
+
     @Test fun isBackedUp() = assertTrue("mistakes.txt" in BackupCodec.SIDE_FILES)
 }

@@ -162,7 +162,7 @@ class ScreenTourTest {
         open("A1 –")
         open(" lessons")
         shot("unit")
-        open("exercises ·")
+        open("Ciao e buongiorno", scroll = false)
         open("Cominciamo")
         shot("grammar-lesson-step1")
 

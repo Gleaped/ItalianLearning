@@ -516,7 +516,7 @@ private fun RuleRecallSheet(notes: List<GrammarNote>, onDismiss: () -> Unit) {
 fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { null }) {
     val compared = feedback.compared
     val wrong = SpanStyle(color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(verdictTitle(feedback.verdict), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         feedback.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
         // The learner's own words come first, with the wrong ones marked.

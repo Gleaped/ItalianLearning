@@ -61,22 +61,22 @@ fun NotebookSection(onOpenRule: (topicId: String) -> Unit) {
         }
     }
     var showAll by rememberSaveable { mutableStateOf(false) }
-    val newestFirst = all.asReversed()
+    val newestFirst = MistakeNotebook.answers(all)
     val shown = if (showAll) newestFirst else newestFirst.take(RECENT)
     Text("Latest", style = MaterialTheme.typography.titleSmall)
     OutlinedCard(Modifier.fillMaxWidth()) {
-        shown.forEachIndexed { i, mistake ->
+        shown.forEachIndexed { i, slips ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                ItalianText(mistake.sentence, style = MaterialTheme.typography.bodyLarge)
-                Text(mistake.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (mistake.fixed) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                ItalianText(slips.first().sentence, style = MaterialTheme.typography.bodyLarge)
+                slips.forEach { Text(it.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (slips.all { it.fixed }) {
                     Text("You put it right yourself on the second try.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
     }
-    if (all.size > RECENT) {
-        TextButton(onClick = { showAll = !showAll }) { Text(if (showAll) "Show fewer" else "Show all ${all.size}") }
+    if (newestFirst.size > RECENT) {
+        TextButton(onClick = { showAll = !showAll }) { Text(if (showAll) "Show fewer" else "Show all ${newestFirst.size}") }
     }
 }

@@ -74,6 +74,17 @@ object MistakeNotebook {
             .map { (topic, list) -> MistakePattern(topic, list.size, list.last()) }
             .sortedWith(compareByDescending<MistakePattern> { it.count }.thenByDescending { it.latest.epochDay })
 
+    /** The notebook newest first, the slips made in one answer together. */
+    fun answers(all: List<NotedMistake>): List<List<NotedMistake>> {
+        val out = ArrayList<MutableList<NotedMistake>>()
+        for (m in all) {
+            val last = out.lastOrNull()
+            if (last != null && last.last().let { it.sentence == m.sentence && it.epochDay == m.epochDay } && last.none { it.why == m.why }) last += m
+            else out += mutableListOf(m)
+        }
+        return out.asReversed()
+    }
+
     private const val FIELDS = 8
     private val BREAKS = Regex("[\\t\\r\\n]+")
 }
