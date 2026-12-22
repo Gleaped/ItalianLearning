@@ -155,6 +155,19 @@
             "vicino"
           ],
           "modelAnswer": "Ho un amico che si chiama Marco. È una persona che ascolta sempre e che ha sempre tempo per gli altri. È il tipo di amico che chiama anche quando sei lontano."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-10-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Nel ___ c'erano i documenti.",
+          "answers": [
+            "portafoglio",
+            "portafogli"
+          ],
+          "hint": "wallet · p…",
+          "explanation": "il portafoglio = wallet"
         }
       ]
     },
@@ -621,6 +634,31 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-10-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La ___ è dietro il divano.",
+          "answers": [
+            "presa"
+          ],
+          "hint": "socket · p…",
+          "explanation": "la presa = socket"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-10-l4-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Affittasi ___ singola in zona università.",
+          "answers": [
+            "stanza",
+            "camera"
+          ],
+          "hint": "room · s…",
+          "explanation": "la stanza singola = single room"
         }
       ]
     }

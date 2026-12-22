@@ -320,6 +320,18 @@
             "Ho usato almeno un imperfetto."
           ],
           "modelAnswer": "Il mio vicino mi ha detto che aveva già chiamato l'amministratore. Mi ha spiegato che era uscito presto e che aveva lasciato un biglietto."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-06-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Si ricordi di portare le ___ bancarie.",
+          "answers": [
+            "coordinate"
+          ],
+          "hint": "(bank) details · c…",
+          "explanation": "le coordinate bancarie = bank details"
         }
       ]
     },

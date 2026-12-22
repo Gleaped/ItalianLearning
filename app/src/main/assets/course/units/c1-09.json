@@ -362,6 +362,18 @@
               "answer": 0
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-09-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho qualche ___ sul progetto.",
+          "answers": [
+            "perplessità"
+          ],
+          "hint": "reservations, doubts · p…",
+          "explanation": "avere qualche perplessità = to have some reservations"
         }
       ]
     },
@@ -732,6 +744,18 @@
             "avrei"
           ],
           "modelAnswer": "Capisco la sua esigenza, in linea di principio sono d'accordo. Però avrei qualche perplessità sul sabato: molti colleghi hanno impegni in famiglia. Sarebbe forse il caso di trovare un orario durante la settimana."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-09-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Tirando le ___, conviene aspettare.",
+          "answers": [
+            "somme"
+          ],
+          "hint": "(to) sum up · s…",
+          "explanation": "tirare le somme = to sum up, to draw conclusions"
         }
       ]
     },

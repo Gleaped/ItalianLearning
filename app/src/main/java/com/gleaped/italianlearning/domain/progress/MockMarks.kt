@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.progress
 
+import com.gleaped.italianlearning.content.ClozeText
 import com.gleaped.italianlearning.content.Exercise
 import com.gleaped.italianlearning.content.FreeWrite
 import com.gleaped.italianlearning.content.Lesson
@@ -33,7 +34,8 @@ object MockMarks {
         // The text itself comes with a warm-up question; the four open answers are what is marked.
         "A.3" -> (e as? FreeWrite)?.let { ExamPart.READING to 12 }
         "B.1", "B.2" -> ExamPart.WRITING to 20
-        "C.1", "C.3" -> ExamPart.LANGUAGE to 1
+        // A whole text to complete carries a mark for every gap.
+        "C.1", "C.3" -> ExamPart.LANGUAGE to ((e as? ClozeText)?.gaps?.size ?: 1)
         "C.2" -> ExamPart.LANGUAGE to 2
         "D.1" -> ExamPart.LISTENING to 3
         "D.2" -> ExamPart.LISTENING to 1

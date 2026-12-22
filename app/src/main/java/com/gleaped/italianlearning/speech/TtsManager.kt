@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import android.speech.tts.UtteranceProgressListener
 import android.os.Looper
 import android.os.Handler
@@ -146,9 +147,17 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      */
     fun packFiles(text: String): List<java.io.File>? {
         val voicePack = pack ?: return null
-        val turns = SpeakableText.dialogueTurns(text)
-        val files = turns.mapIndexed { index, turn -> runCatching { fileFor(voicePack, turn, turnVoice(index, turns.size, null)) }.getOrNull() }
-        return if (files.isEmpty() || files.any { it == null }) null else files.filterNotNull()
+        return runCatching { turnFiles(voicePack, SpeakableText.dialogueTurns(text), null) }.getOrNull()
+    }
+
+    /** One recording for each of [turns], or null unless the pack has them all. */
+    private fun turnFiles(voicePack: VoicePack, turns: List<String>, second: Boolean?): List<java.io.File>? {
+        fun starting(man: Boolean?): List<java.io.File>? =
+            turns.mapIndexed { index, turn -> fileFor(voicePack, turn, turnVoice(index, turns, man)) ?: return null }
+        starting(second)?.let { return it }
+        if (second != null || turns.size == 1) return null
+        // A pack made by an older app may start with the other voice, or hold the whole text as one line.
+        return starting(!SpeakerGender.startsSecond(turns)) ?: fileFor(voicePack, turns.joinToString(" "), null)?.let { listOf(it) }
     }
 
     /**
@@ -170,9 +179,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return null
     }
 
-    /** The voice of turn [index]: a lone line with no set speaker goes by [AudioKey.autoVoice]; a dialogue alternates. */
-    private fun turnVoice(index: Int, turns: Int, second: Boolean?): String? =
-        if (second == null && turns == 1) null else AudioKey.voiceForTurn(index, second ?: false)
+    /** The voice of turn [index]: a lone line with no set speaker goes by [AudioKey.autoVoice]; a dialogue alternates, from [SpeakerGender.startsSecond]. */
+    private fun turnVoice(index: Int, turns: List<String>, second: Boolean?): String? =
+        if (second == null && turns.size == 1) null else AudioKey.voiceForTurn(index, second ?: SpeakerGender.startsSecond(turns))
 
     private fun recordingOf(voicePack: VoicePack, text: String, voice: String): java.io.File? {
         val code = RecordedVoices.parse(voiceStyle).codeFor(voice)
@@ -212,7 +221,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
                 tts.setSpeechRate(if (slow) baseRate * 0.7f else if (fast) baseRate * FAST_FACTOR else baseRate)
                 val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
                 turns.forEachIndexed { index, turn ->
-                    useVoice(second = (turnVoice(index, turns.size, second) ?: AudioKey.autoVoice(turn)) == AudioKey.VOICE_SECOND)
+                    useVoice(second = (turnVoice(index, turns, second) ?: AudioKey.autoVoice(turn)) == AudioKey.VOICE_SECOND)
                     val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
                     val r = tts.speak(turn, mode, null, "it-${text.hashCode()}-$index")
                     if (r == TextToSpeech.ERROR) Log.w("TtsManager", "speak failed")
@@ -243,11 +252,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     private fun speakFromPack(text: String, slow: Boolean, second: Boolean?, dialogue: Boolean, fast: Boolean = false): Boolean {
         val voicePack = pack ?: return false
         val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
-        val files = turns.mapIndexed { index, turn -> fileFor(voicePack, turn, turnVoice(index, turns.size, second)) }
-        if (files.isEmpty() || files.any { it == null }) return false
+        val files = turnFiles(voicePack, turns, second) ?: return false
         if (_status.value == TtsStatus.READY) tts.stop()
         packPlayer.play(
-            files.filterNotNull(),
+            files,
             speed = (if (slow) 0.75f else if (fast) FAST_FACTOR else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f),
         )
         return true

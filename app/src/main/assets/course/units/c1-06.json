@@ -193,6 +193,18 @@
             "non ce la faccio"
           ],
           "modelAnswer": "Con l'italiano me la cavo abbastanza bene. Con la burocrazia, invece, a volte non ce la faccio senza aiuto."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-06-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Oggi sono un po' giù di ___.",
+          "answers": [
+            "morale"
+          ],
+          "hint": "(to feel) down · m…",
+          "explanation": "essere giù di morale = to feel down"
         }
       ]
     },
@@ -324,6 +336,18 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "explanation": "Ricontrolla l'accordo: ce l'ho fatta, me la sono cavata.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-06-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho preso il treno per un ___.",
+          "answers": [
+            "pelo"
+          ],
+          "hint": "by a whisker, narrowly · p…",
+          "explanation": "per un pelo = by a whisker, narrowly"
         }
       ]
     },
@@ -458,6 +482,18 @@
             "non ce l'ho con te"
           ],
           "modelAnswer": "Dai, non te la prendere, stavo solo scherzando! Non ce l'ho con te, anzi, ci tengo molto alla nostra amicizia."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-06-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi ha visto, ma ha fatto ___ di niente.",
+          "answers": [
+            "finta"
+          ],
+          "hint": "(to) pretend · f…",
+          "explanation": "fare finta di niente = to act as if nothing happened"
         }
       ]
     },
@@ -655,6 +691,18 @@
           "instruction": "Parla con la tua amica Chiara. Rispondi ad alta voce quando tocca a te.",
           "explanation": "Dimenticarsene funziona come andarsene: me ne sono dimenticato. Capisco che te la sia presa: capire che + congiuntivo passato.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-06-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non porto ___ a nessuno.",
+          "answers": [
+            "rancore"
+          ],
+          "hint": "resentment, grudge · r…",
+          "explanation": "il rancore = resentment, grudge"
         }
       ]
     },

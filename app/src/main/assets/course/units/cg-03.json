@@ -141,6 +141,18 @@
           ],
           "modelAnswer": "Penso che la cucina italiana sia molto varia. Secondo me la pasta è ottima, ma credo che la cucina del sud sia più piccante.",
           "explanation": "Penso / credo che take the congiuntivo; secondo me takes the indicativo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-03-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ che sia vero.",
+          "answers": [
+            "Dubito"
+          ],
+          "hint": "to doubt, io · d…",
+          "explanation": "dubitare = to doubt"
         }
       ]
     },

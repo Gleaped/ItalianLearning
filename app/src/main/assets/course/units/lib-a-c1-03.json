@@ -32,7 +32,7 @@
             "Di una guerra moderna"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il romanzo che presentiamo stasera racconta la storia di una famiglia siciliana tra le due guerre.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "Ogni capitolo da un personaggio diverso"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La struttura è insolita: ogni capitolo è narrato da un personaggio diverso, e il lettore deve ricomporre la verità da versioni spesso opposte.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "La lunghezza"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Alcuni critici hanno lamentato un finale troppo aperto; a me pare, invece, che l'ambiguità sia il cuore del libro.»"
         },
         {
           "type": "listen_choose",
@@ -74,7 +74,7 @@
             "All'autore"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prima di passare la parola all'autore, voglio ricordare che l'incontro è organizzato in collaborazione con la biblioteca, e che il ricavato delle vendite sarà devoluto al restauro del teatro.»"
         },
         {
           "type": "flashcard",
@@ -119,7 +119,7 @@
             "Monarchia o repubblica"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Nel millenovecentoquarantasei gli italiani furono chiamati a scegliere tra monarchia e repubblica.»"
         },
         {
           "type": "listen_choose",
@@ -133,7 +133,7 @@
             "In massa per la repubblica"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il referendum, che si tenne il due giugno, segnò una frattura profonda: il nord votò in massa per la repubblica, mentre il sud rimase in larga parte fedele ai Savoia.»"
         },
         {
           "type": "listen_choose",
@@ -147,7 +147,7 @@
             "Votarono a livello nazionale"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per la prima volta le donne poterono votare a livello nazionale, e questo fu un passaggio storico, tanto che molti ricordano ancora le lunghe file davanti ai seggi.»"
         },
         {
           "type": "listen_choose",
@@ -161,7 +161,7 @@
             "Lasciò il paese senza resistere"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il re Umberto secondo lasciò il paese senza opporre resistenza, evitando una guerra civile.»"
         },
         {
           "type": "flashcard",
@@ -207,7 +207,7 @@
             "Per vendere la casa di famiglia"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La trama, apparentemente semplice, segue un uomo che torna nel paese natale per vendere la casa di famiglia.»"
         },
         {
           "type": "listen_choose",
@@ -221,7 +221,7 @@
             "La casa"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ma il vero protagonista è il silenzio: pochissimi dialoghi, lunghe inquadrature fisse, una colonna sonora essenziale.»"
         },
         {
           "type": "listen_choose",
@@ -235,7 +235,7 @@
             "La musica"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Qualcuno troverà il ritmo troppo lento, e capisco chi esce dalla sala deluso.»"
         },
         {
           "type": "listen_choose",
@@ -249,7 +249,7 @@
             "Ai bambini"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Lo consiglio a chi ha pazienza, e a chi non cerca una storia consolatoria.»"
         },
         {
           "type": "flashcard",
@@ -295,7 +295,7 @@
             "Per argomentazione"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Invece la poesia lavora per suggestione: le immagini, il suono, il ritmo dicono ciò che la prosa non riesce a dire.»"
         },
         {
           "type": "listen_choose",
@@ -309,7 +309,7 @@
             "Di un viaggio"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prendiamo questi versi: parlano di una sera d'estate, ma in realtà evocano la fine di un amore.»"
         },
         {
           "type": "listen_choose",
@@ -323,7 +323,7 @@
             "Lunghe descrizioni"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Notate come le parole brevi, le pause, creino un senso di sospensione.»"
         },
         {
           "type": "listen_choose",
@@ -337,7 +337,7 @@
             "Tradurli"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Provate a rileggerli a voce alta, lentamente, e ascoltate cosa vi restituiscono.»"
         },
         {
           "type": "flashcard",

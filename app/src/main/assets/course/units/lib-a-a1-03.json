@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-03-l1-e2",
           "stage": "practise",
-          "audioText": "Scusi, come arrivo al museo? Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
+          "audioText": "Scusi, come arrivo al museo? — Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
           "question": "Quale metropolitana prende?",
           "options": [
             "La linea rossa",
@@ -32,13 +32,13 @@
             "L'autobus"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l1-e3",
           "stage": "practise",
-          "audioText": "Scusi, come arrivo al museo? Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
+          "audioText": "Scusi, come arrivo al museo? — Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
           "question": "Quanto pagano gli studenti?",
           "options": [
             "Dodici euro",
@@ -46,13 +46,13 @@
             "Dieci euro"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Costa dodici euro, ma per gli studenti l'ingresso costa sei euro.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l1-e4",
           "stage": "practise",
-          "audioText": "Scusi, come arrivo al museo? Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
+          "audioText": "Scusi, come arrivo al museo? — Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo. Poi cammini per cinque minuti in via Torino. Il museo è a sinistra, dopo la chiesa. Costa dodici euro, ma per gli studenti l'ingresso costa sei euro. Il museo è aperto dal martedì alla domenica, dalle dieci alle diciotto. Il lunedì è chiuso.",
           "question": "Quando è chiuso il museo?",
           "options": [
             "La domenica",
@@ -60,7 +60,7 @@
             "Il martedì"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il lunedì è chiuso.»"
         },
         {
           "type": "flashcard",
@@ -98,7 +98,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-03-l2-e2",
           "stage": "practise",
-          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. Grazie, buonanotte.",
+          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. — Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. — Grazie, buonanotte.",
           "question": "Quante notti rimane il signor Verdi?",
           "options": [
             "Tre",
@@ -106,13 +106,13 @@
             "Cinque"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Una camera singola per tre notti.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l2-e3",
           "stage": "practise",
-          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. Grazie, buonanotte.",
+          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. — Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. — Grazie, buonanotte.",
           "question": "Qual è il numero della camera?",
           "options": [
             "Duecentoventi",
@@ -120,13 +120,13 @@
             "Duecentodieci"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sì, signor Verdi: camera duecentodieci, al secondo piano.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l2-e4",
           "stage": "practise",
-          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. Grazie, buonanotte.",
+          "audioText": "Buonasera, ho una prenotazione a nome Verdi. Una camera singola per tre notti. — Sì, signor Verdi: camera duecentodieci, al secondo piano. La colazione è dalle sette alle dieci, nella sala al piano terra. Il Wi-Fi è gratuito e la password è scritta sulla chiave. Se ha bisogno di qualcosa, chiami la reception. — Grazie, buonanotte.",
           "question": "Fino a che ora è la colazione?",
           "options": [
             "Fino alle sette",
@@ -134,7 +134,7 @@
             "Fino alle dieci"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La colazione è dalle sette alle dieci, nella sala al piano terra.»"
         },
         {
           "type": "flashcard",
@@ -181,7 +181,7 @@
             "Neve"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al Nord il cielo è nuvoloso, con pioggia nel pomeriggio.»"
         },
         {
           "type": "listen_choose",
@@ -195,7 +195,7 @@
             "Venti"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al Centro c'è il sole, con quindici gradi a Roma.»"
         },
         {
           "type": "listen_choose",
@@ -209,7 +209,7 @@
             "Nel fine settimana"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Nel fine settimana il tempo migliora in tutta Italia.»"
         },
         {
           "type": "flashcard",
@@ -247,7 +247,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-03-l4-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. Capisco. Ha tosse? No, ma ho mal di gola. Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. Grazie, dottore, arrivederci.",
+          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. — Capisco. Ha tosse? — No, ma ho mal di gola. — Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. — Grazie, dottore, arrivederci.",
           "question": "Da quanto tempo ha la febbre?",
           "options": [
             "Da una settimana",
@@ -255,13 +255,13 @@
             "Da due giorni"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Non sto bene: ho mal di testa e un po' di febbre da due giorni.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l4-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. Capisco. Ha tosse? No, ma ho mal di gola. Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. Grazie, dottore, arrivederci.",
+          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. — Capisco. Ha tosse? — No, ma ho mal di gola. — Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. — Grazie, dottore, arrivederci.",
           "question": "Quante pastiglie prende al giorno?",
           "options": [
             "Tre",
@@ -269,13 +269,13 @@
             "Due"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prenda una pastiglia la mattina e una la sera.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-03-l4-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. Capisco. Ha tosse? No, ma ho mal di gola. Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. Grazie, dottore, arrivederci.",
+          "audioText": "Buongiorno, dottore. Non sto bene: ho mal di testa e un po' di febbre da due giorni. — Capisco. Ha tosse? — No, ma ho mal di gola. — Allora è un'influenza. Deve stare a letto e bere molta acqua. Prenda una pastiglia la mattina e una la sera. Se la febbre sale, mi richiami. Torni da me tra una settimana. — Grazie, dottore, arrivederci.",
           "question": "Quando torna dal dottore?",
           "options": [
             "Tra una settimana",
@@ -283,7 +283,7 @@
             "Tra un mese"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Torni da me tra una settimana.»"
         },
         {
           "type": "flashcard",

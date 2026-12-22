@@ -170,6 +170,18 @@
           "modelAnswer": "È facile: l'umido si mette nel bidone marrone e la carta si porta giù il martedì sera. Il vetro invece si butta nelle campane in fondo alla strada.",
           "explanation": "Explain procedures with si: si mette, si porta, si butta.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-05-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La farmacia è subito dopo l'___.",
+          "answers": [
+            "incrocio"
+          ],
+          "hint": "crossroads, junction · i…",
+          "explanation": "l'incrocio (m.) = crossroads, junction"
         }
       ]
     },
@@ -336,6 +348,19 @@
           ],
           "explanation": "Official notices are full of si impersonale: si raccoglie, si espone, si possono…",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-05-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ la strada sulle strisce!",
+          "answers": [
+            "Attraversa",
+            "Attraversi"
+          ],
+          "hint": "to cross · a…",
+          "explanation": "attraversare = to cross"
         }
       ]
     },
@@ -665,6 +690,18 @@
           ],
           "modelAnswer": "Ciao Paolo, grazie mille per l'aiuto! Le chiavi sono dalla portinaia: passa a prenderle quando vuoi. Le piante in salotto annaffiale due volte, martedì e venerdì, ma non dare troppa acqua al cactus. La posta è nella cassetta: prendila e lasciala sul tavolo in cucina. Il giovedì sera porta giù la plastica, per favore. Se c'è qualche problema, chiamami o mandami un messaggio. Fammi sapere se ti serve qualcosa. A presto!",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-05-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Dove si ___ il vetro?",
+          "answers": [
+            "butta"
+          ],
+          "hint": "to throw away · b…",
+          "explanation": "buttare (via) = to throw (away)"
         }
       ]
     },

@@ -874,6 +874,19 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-03-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Scusi, c'è stato un ___.",
+          "answers": [
+            "malinteso",
+            "equivoco"
+          ],
+          "hint": "misunderstanding · m…",
+          "explanation": "il malinteso = misunderstanding"
         }
       ]
     }

@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-01-l1-e2",
           "stage": "practise",
-          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. Quindi lo consiglierebbe a tutti? Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
+          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? — Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. — Quindi lo consiglierebbe a tutti? — Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
           "question": "Come sono stati i risultati rispetto alle attese?",
           "options": [
             "Peggiori del previsto",
@@ -32,13 +32,13 @@
             "Migliori del previsto"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Devo dire che sono stati superiori alle aspettative.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l1-e3",
           "stage": "practise",
-          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. Quindi lo consiglierebbe a tutti? Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
+          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? — Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. — Quindi lo consiglierebbe a tutti? — Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
           "question": "Che cosa è successo alle assenze per malattia?",
           "options": [
             "Sono aumentate",
@@ -46,13 +46,13 @@
             "Sono rimaste uguali"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l1-e4",
           "stage": "practise",
-          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. Quindi lo consiglierebbe a tutti? Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
+          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? — Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. — Quindi lo consiglierebbe a tutti? — Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
           "question": "Perché sono stati introdotti due giorni di presenza?",
           "options": [
             "Per ridurre i costi",
@@ -60,13 +60,13 @@
             "Per non isolare il gruppo"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l1-e5",
           "stage": "practise",
-          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. Quindi lo consiglierebbe a tutti? Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
+          "audioText": "Allora, dottoressa Bianchi, lei dirige un'azienda che da tre anni ha adottato il lavoro agile. Quali sono i risultati? — Devo dire che sono stati superiori alle aspettative. All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto. Certo, non è tutto rose e fiori. Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo. Inoltre, non tutte le mansioni si prestano a questa formula. Per chi lavora a contatto con il pubblico, per esempio, è impensabile. — Quindi lo consiglierebbe a tutti? — Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.",
           "question": "Qual è la posizione finale della dottoressa?",
           "options": [
             "Va adottato da tutti",
@@ -74,7 +74,7 @@
             "Va adattato a ogni azienda"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.»"
         },
         {
           "type": "flashcard",
@@ -112,7 +112,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e2",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Che cosa sostiene il primo interlocutore sui dialetti?",
           "options": [
             "Sono scomparsi",
@@ -120,13 +120,13 @@
             "Sono inferiori all'italiano"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sono lingue vive, con una storia letteraria che risale al Medioevo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e3",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Qual è la preoccupazione sui giovani?",
           "options": [
             "Parlano troppi dialetti",
@@ -134,13 +134,13 @@
             "Non parlano più il dialetto"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e4",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Che rischio vede il secondo interlocutore?",
           "options": [
             "Troppi costi",
@@ -148,13 +148,13 @@
             "Confusione tra lingue"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e5",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Quale soluzione propongono alla fine?",
           "options": [
             "Corsi obbligatori",
@@ -162,7 +162,7 @@
             "Abolire i dialetti"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.»"
         },
         {
           "type": "flashcard",
@@ -200,7 +200,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-01-l3-e2",
           "stage": "practise",
-          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. Entro venerdì, glielo assicuro.",
+          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. — Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. — Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. — Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. — La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. — Entro venerdì, glielo assicuro.",
           "question": "Perché il cliente telefona?",
           "options": [
             "Per aprire un contratto",
@@ -208,13 +208,13 @@
             "Per cambiare numero"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l3-e3",
           "stage": "practise",
-          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. Entro venerdì, glielo assicuro.",
+          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. — Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. — Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. — Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. — La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. — Entro venerdì, glielo assicuro.",
           "question": "Che cosa ha causato il ritardo?",
           "options": [
             "Il fascicolo è finito nel reparto sbagliato",
@@ -222,13 +222,13 @@
             "Le ferie del personale"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l3-e4",
           "stage": "practise",
-          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. Entro venerdì, glielo assicuro.",
+          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. — Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. — Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. — Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. — La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. — Entro venerdì, glielo assicuro.",
           "question": "Che cosa promette Elisa?",
           "options": [
             "Un rimborso immediato",
@@ -236,13 +236,13 @@
             "Una risposta scritta in quarantotto ore"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l3-e5",
           "stage": "practise",
-          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. Entro venerdì, glielo assicuro.",
+          "audioText": "Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa. — Capisco il suo disagio, signor Greco, e le chiedo scusa a nome dell'azienda. Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo. — Sa, non è la prima volta che mi capita: l'anno scorso ho dovuto telefonare cinque volte per un rimborso. — Mi dispiace molto. Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore. Se non la riceve, mi richiami direttamente e chieda di me. Mi chiamo Elisa. — La ringrazio, ma preferirei un'indicazione più precisa sul rimborso. — Entro venerdì, glielo assicuro.",
           "question": "Entro quando verrà indicato il rimborso?",
           "options": [
             "Entro un mese",
@@ -250,7 +250,7 @@
             "Entro stasera"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Entro venerdì, glielo assicuro.»"
         },
         {
           "type": "flashcard",
@@ -297,7 +297,7 @@
             "È rimasta stabile"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'inflazione ha rallentato per il terzo mese consecutivo…»"
         },
         {
           "type": "listen_choose",
@@ -311,7 +311,7 @@
             "I tassi di interesse"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'inflazione ha rallentato per il terzo mese consecutivo, attestandosi al due virgola cinque per cento, ma i prezzi dei prodotti alimentari continuano a salire.»"
         },
         {
           "type": "listen_choose",
@@ -325,7 +325,7 @@
             "Tra i giovani"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sul fronte del lavoro, il tasso di disoccupazione scende leggermente, ma resta alto tra i giovani, dove supera il venti per cento.»"
         },
         {
           "type": "listen_choose",
@@ -339,7 +339,7 @@
             "Eccellenti"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il governo ha annunciato incentivi per le imprese che assumono under trenta, misura che i sindacati giudicano utile ma insufficiente.»"
         },
         {
           "type": "flashcard",

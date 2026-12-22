@@ -188,6 +188,18 @@
           ],
           "explanation": "Condizionale to ask, ce l'ho / gliela to refer back, futuro to confirm. The operator's instructions were Lei imperatives: porti, arrivi.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-08-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Prima si fa lo ___ alla cassa.",
+          "answers": [
+            "scontrino"
+          ],
+          "hint": "receipt (shop, bar) · s…",
+          "explanation": "lo scontrino = receipt (shop, bar)"
         }
       ]
     },

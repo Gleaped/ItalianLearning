@@ -152,6 +152,18 @@
             "ero"
           ],
           "modelAnswer": "Sabato ho fatto la spesa e poi ho cucinato per degli amici. Faceva freddo, così siamo rimasti a casa tutta la sera."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2-04-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Dammi una ___ con la valigia.",
+          "answers": [
+            "mano"
+          ],
+          "hint": "a hand, some help · m…",
+          "explanation": "dammi una mano = give me a hand"
         }
       ]
     },
@@ -291,6 +303,19 @@
             "alla"
           ],
           "modelAnswer": "Ieri mi sono svegliato presto e sono andato al lavoro in treno. Nel pomeriggio ho incontrato un collega, poi la sera mi sono riposato sul divano."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2-04-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non ___, ci penso io.",
+          "answers": [
+            "preoccuparti",
+            "ti preoccupare"
+          ],
+          "hint": "to worry, tu · p…",
+          "explanation": "non preoccuparti = don't worry"
         }
       ]
     },
@@ -417,6 +442,18 @@
             "Ho usato migliore o meglio correttamente."
           ],
           "modelAnswer": "Quest'estate posso andare al mare in Sardegna o in montagna in Trentino. Il mare è più bello, ma la Sardegna è più cara e più lontana. In montagna fa meno caldo e gli alberghi costano pochissimo. Per me è meglio la montagna: prenoterò una settimana a luglio e farò lunghe passeggiate."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2-04-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___, è tardi!",
+          "answers": [
+            "Sbrigati"
+          ],
+          "hint": "to hurry up, tu · s…",
+          "explanation": "sbrigarsi = to hurry up"
         }
       ]
     },

@@ -36,7 +36,7 @@
             "Settant'anni"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Settantacinque anni, non ci credo, non li dimostri per niente.»"
         },
         {
           "type": "listen_choose",
@@ -51,7 +51,7 @@
             "Deve lavorare"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ehm, ti chiamo perché stamattina non sono riuscita a venire: ho l'esame alle dieci, e sono ancora in università.»"
         },
         {
           "type": "listen_choose",
@@ -66,7 +66,7 @@
             "Di mele"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Però vengo stasera, verso le sei, e porto la torta che ti piace, quella al cioccolato con le nocciole.»"
         },
         {
           "type": "listen_choose",
@@ -81,7 +81,7 @@
             "La pizza"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Non ti stancare in cucina, per favore: ordiniamo la pizza.»"
         },
         {
           "type": "flashcard",
@@ -129,7 +129,7 @@
             "Al mare"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Io e Laura abbiamo deciso di fare la festa il ventitré maggio, un sabato, in una cascina vicino al fiume.»"
         },
         {
           "type": "listen_choose",
@@ -144,7 +144,7 @@
             "Alle tre di notte"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La cerimonia è alle quattro del pomeriggio, ehm, nel giardino, e poi c'è la cena.»"
         },
         {
           "type": "listen_choose",
@@ -159,7 +159,7 @@
             "Un contributo per il viaggio di nozze"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ti prego, non portare regali grandi: abbiamo già tutto in casa, e preferiamo un contributo per il viaggio di nozze.»"
         },
         {
           "type": "listen_choose",
@@ -174,7 +174,7 @@
             "Entro una settimana"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per la cascina ci sono pochi posti, quindi ti chiedo di confermare entro la fine del mese.»"
         },
         {
           "type": "flashcard",
@@ -222,7 +222,7 @@
             "In palestra"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'incontro è alle diciassette e trenta, nell'aula magna, e non nelle classi, perché ci sono tanti argomenti.»"
         },
         {
           "type": "listen_choose",
@@ -237,7 +237,7 @@
             "Il numero dei bambini"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Dovete sapere che quest'anno la mensa cambia fornitore: il menù sarà più vario, con più verdura e meno fritti.»"
         },
         {
           "type": "listen_choose",
@@ -252,7 +252,7 @@
             "Mandare una delega firmata"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Chi non può venire può mandare una delega firmata a un altro genitore.»"
         },
         {
           "type": "listen_choose",
@@ -267,7 +267,7 @@
             "Per il progetto di lettura"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Infine, cercano due volontari per aiutare nell'organizzazione della festa di fine anno.»"
         },
         {
           "type": "flashcard",
@@ -315,7 +315,7 @@
             "Dodici"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Quando avevo dieci anni, abitavamo in campagna, in una casa senza riscaldamento.»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "Mezzo chilometro"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Mio padre si alzava alle cinque per andare dalle mucche, e io lo aiutavo prima di andare a scuola, che era lontana: facevo quattro chilometri a piedi, con qualsiasi tempo.»"
         },
         {
           "type": "listen_choose",
@@ -345,7 +345,7 @@
             "Si sono persi nel bosco"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sono tornato con un amico, e ci siamo persi nel bosco, perché la neve copriva la strada.»"
         },
         {
           "type": "listen_choose",
@@ -360,7 +360,7 @@
             "La luna"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Abbiamo camminato per due ore, finché abbiamo visto una luce: era la lanterna di mia madre, che ci aspettava davanti alla porta.»"
         },
         {
           "type": "flashcard",
@@ -408,7 +408,7 @@
             "L'albergo costa meno"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Quella buona è che l'albergo ci ha dato una camera con vista sul mare, senza costi in più.»"
         },
         {
           "type": "listen_choose",
@@ -423,7 +423,7 @@
             "Alle otto e venti"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Quella meno buona è che il volo di andata è stato spostato: non parte più alle otto, ma alle dieci e venti, ehm, quindi arriverete a Bari verso mezzogiorno.»"
         },
         {
           "type": "listen_choose",
@@ -438,7 +438,7 @@
             "Una prenotazione dell'albergo"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Vi ricordo che serve la patente e una carta di credito, non basta il bancomat.»"
         },
         {
           "type": "listen_choose",
@@ -453,7 +453,7 @@
             "Entro dieci giorni"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il saldo, cioè il resto da pagare, è di ottocento euro, e va versato entro dieci giorni.»"
         },
         {
           "type": "flashcard",
@@ -501,7 +501,7 @@
             "Alle otto"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il furgone arriva alle otto, e speriamo di finire per l'ora di pranzo.»"
         },
         {
           "type": "listen_choose",
@@ -516,7 +516,7 @@
             "L'ascensore"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ci servono due o tre persone per portare il divano, che è molto pesante, ehm, e la libreria, che dobbiamo smontare.»"
         },
         {
           "type": "listen_choose",
@@ -531,7 +531,7 @@
             "Al terzo piano non c'è l'ascensore"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La casa nuova è al terzo piano e l'ascensore è piccolo: il divano non ci entra, quindi lo portiamo dalle scale.»"
         },
         {
           "type": "listen_choose",
@@ -546,7 +546,7 @@
             "Un divano"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se hai un carrello, portalo, ci salva la vita.»"
         },
         {
           "type": "flashcard",

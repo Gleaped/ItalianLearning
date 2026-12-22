@@ -32,7 +32,7 @@
             "Venerdì"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sabato sera faccio una cena a casa mia.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "Pesce"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Cucino io: pasta al pomodoro e pollo con patate.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Il pane"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Puoi portare il vino?»"
         },
         {
           "type": "flashcard",
@@ -107,7 +107,7 @@
             "A Bologna"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno per Bologna…»"
         },
         {
           "type": "listen_choose",
@@ -121,7 +121,7 @@
             "Dal sei"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno per Bologna delle dieci e trenta parte dal binario sei.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Dieci minuti"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno ha venti minuti di ritardo.»"
         },
         {
           "type": "flashcard",
@@ -174,7 +174,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-04-l3-e2",
           "stage": "practise",
-          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. Subito. Altro? Sì, un bicchiere d'acqua. Sono due euro e cinquanta. Ecco a lei. Grazie, buona giornata! Anche a lei!",
+          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. — Subito. Altro? — Sì, un bicchiere d'acqua. — Sono due euro e cinquanta. — Ecco a lei. — Grazie, buona giornata! — Anche a lei!",
           "question": "Che cosa ordina il cliente?",
           "options": [
             "Un caffè e un cornetto",
@@ -182,13 +182,13 @@
             "Un panino"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Vorrei un caffè e un cornetto, per favore.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-04-l3-e3",
           "stage": "practise",
-          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. Subito. Altro? Sì, un bicchiere d'acqua. Sono due euro e cinquanta. Ecco a lei. Grazie, buona giornata! Anche a lei!",
+          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. — Subito. Altro? — Sì, un bicchiere d'acqua. — Sono due euro e cinquanta. — Ecco a lei. — Grazie, buona giornata! — Anche a lei!",
           "question": "Che cosa chiede in più?",
           "options": [
             "Un succo",
@@ -196,13 +196,13 @@
             "Un bicchiere d'acqua"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sì, un bicchiere d'acqua.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-04-l3-e4",
           "stage": "practise",
-          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. Subito. Altro? Sì, un bicchiere d'acqua. Sono due euro e cinquanta. Ecco a lei. Grazie, buona giornata! Anche a lei!",
+          "audioText": "Buongiorno! Vorrei un caffè e un cornetto, per favore. — Subito. Altro? — Sì, un bicchiere d'acqua. — Sono due euro e cinquanta. — Ecco a lei. — Grazie, buona giornata! — Anche a lei!",
           "question": "Quanto costa?",
           "options": [
             "Tre euro",
@@ -210,7 +210,7 @@
             "Due euro e cinquanta"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sono due euro e cinquanta.»"
         },
         {
           "type": "flashcard",
@@ -257,7 +257,7 @@
             "Domani alle quattro"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Arrivo domani alle quattro…»"
         },
         {
           "type": "listen_choose",
@@ -271,7 +271,7 @@
             "In treno"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Arrivo domani alle quattro con il treno.»"
         },
         {
           "type": "listen_choose",
@@ -285,7 +285,7 @@
             "Una valigia grande"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ho una valigia grande.»"
         },
         {
           "type": "flashcard",

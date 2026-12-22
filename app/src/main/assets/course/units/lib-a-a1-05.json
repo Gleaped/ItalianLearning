@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e2",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Che colore cerca?",
           "options": [
             "Marrone",
@@ -32,13 +32,13 @@
             "Nero"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Cerco un paio di scarpe nere.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e3",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Che numero porta?",
           "options": [
             "Quarantadue",
@@ -46,13 +46,13 @@
             "Quaranta"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Che numero porta? Il quarantadue.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e4",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Quanto è lo sconto?",
           "options": [
             "Dieci per cento",
@@ -60,7 +60,7 @@
             "Venti per cento"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Oggi c'è lo sconto del venti per cento.»"
         },
         {
           "type": "flashcard",
@@ -107,7 +107,7 @@
             "In bicicletta"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Bevo un caffè e vado al lavoro in bicicletta.»"
         },
         {
           "type": "listen_choose",
@@ -121,7 +121,7 @@
             "Al bar"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La sera vado in palestra e poi torno a casa.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Alla mezzanotte"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Guardo un po' di televisione e dormo alle undici.»"
         },
         {
           "type": "flashcard",
@@ -174,7 +174,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Che cosa chiede il turista?",
           "options": [
             "Un taxi",
@@ -182,13 +182,13 @@
             "Una mappa"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Buongiorno, vorrei una mappa della città.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Dov'è il museo?",
           "options": [
             "A sinistra",
@@ -196,13 +196,13 @@
             "A destra, vicino alla chiesa"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il museo è a destra, vicino alla chiesa.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Quanto costa per gli studenti?",
           "options": [
             "Otto euro",
@@ -210,7 +210,7 @@
             "Quattro euro"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per gli studenti costa solo quattro euro.»"
         },
         {
           "type": "flashcard",
@@ -257,7 +257,7 @@
             "Fino alle sei"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Oggi lavoro fino alle sei, poi vado a fare la spesa.»"
         },
         {
           "type": "listen_choose",
@@ -271,7 +271,7 @@
             "Lunedì"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Domenica vengo a pranzo da voi.»"
         },
         {
           "type": "listen_choose",
@@ -285,7 +285,7 @@
             "Un collega"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Posso portare la mia amica Elisa?»"
         },
         {
           "type": "flashcard",

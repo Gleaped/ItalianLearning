@@ -814,13 +814,13 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e03",
           "instruction": "D.1 – Testo 1 (1/5). Ascolta e rispondi.",
-          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sara Conti, che ha fondato un servizio di consegne in bicicletta. Sara, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente.",
-          "question": "Che lavoro faceva Sara prima?",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente.",
+          "question": "Che lavoro faceva Sandro prima?",
           "options": [
             "Faceva consegne a domicilio",
             "Lavorava nella pubblicità",
-            "La vigile urbana",
-            "La commessa"
+            "Il vigile urbano",
+            "Il commesso"
           ],
           "answer": 1
         },
@@ -842,8 +842,8 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e05",
           "instruction": "D.1 – Testo 1 (3/5). Ascolta e rispondi.",
-          "audioText": "— E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgogliosa è che tutti hanno un contratto regolare.",
-          "question": "Di che cosa è più orgogliosa Sara?",
+          "audioText": "— E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare.",
+          "question": "Di che cosa è più orgoglioso Sandro?",
           "options": [
             "Del numero di clienti",
             "Della velocità delle consegne",
@@ -857,7 +857,7 @@
           "id": "celi-06-l3-e06",
           "instruction": "D.1 – Testo 1 (4/5). Ascolta e rispondi.",
           "audioText": "— Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura.",
-          "question": "Qual è, secondo Sara, la difficoltà principale?",
+          "question": "Qual è, secondo Sandro, la difficoltà principale?",
           "options": [
             "Il prezzo delle biciclette",
             "Il maltempo nei mesi freddi",
@@ -871,7 +871,7 @@
           "id": "celi-06-l3-e07",
           "instruction": "D.1 – Testo 1 (5/5). Ascolta e rispondi.",
           "audioText": "— Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
-          "question": "Che cosa chiede Sara al Comune?",
+          "question": "Che cosa chiede Sandro al Comune?",
           "options": [
             "Contributi per comprare biciclette",
             "Di vietare i furgoni nella zona pedonale dopo una certa ora",

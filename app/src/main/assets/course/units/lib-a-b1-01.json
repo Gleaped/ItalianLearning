@@ -36,7 +36,7 @@
             "Deve spostare l'appuntamento"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Allora, abbiamo controllato i freni e purtroppo bisogna cambiare le pastiglie.»"
         },
         {
           "type": "listen_choose",
@@ -51,7 +51,7 @@
             "Circa cinquanta euro"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Le pastiglie costano centoventi euro, più il lavoro, quindi in totale circa centocinquanta euro.»"
         },
         {
           "type": "listen_choose",
@@ -66,7 +66,7 @@
             "Mercoledì pomeriggio"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La macchina sarà pronta domani, giovedì, dopo le diciassette, cioè, diciamo verso le diciassette e trenta.»"
         },
         {
           "type": "listen_choose",
@@ -81,7 +81,7 @@
             "Il libretto della macchina"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Però, mi raccomando, porti con sé il libretto, perché ci serve per la revisione.»"
         },
         {
           "type": "flashcard",
@@ -129,7 +129,7 @@
             "Un'ora"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno regionale per Bologna delle nove e quaranta, in partenza dal binario sette, viaggia con circa venti minuti di ritardo.»"
         },
         {
           "type": "listen_choose",
@@ -144,7 +144,7 @@
             "Mancano i passeggeri"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Si informano i signori viaggiatori che il treno per Firenze delle dieci e dieci è stato soppresso a causa di un guasto sulla linea.»"
         },
         {
           "type": "listen_choose",
@@ -159,7 +159,7 @@
             "Quello delle dieci e cinquanta dal binario tre"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «I passeggeri possono prendere il treno delle dieci e cinquanta dal binario tre, senza pagare nessun supplemento.»"
         },
         {
           "type": "listen_choose",
@@ -174,7 +174,7 @@
             "Sul binario sette"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per qualsiasi informazione, rivolgetevi allo sportello al piano terra, vicino all'uscita.»"
         },
         {
           "type": "flashcard",
@@ -222,7 +222,7 @@
             "Fa molto caldo"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al nord, allora, avremo una mattinata con nebbia in pianura, soprattutto in Veneto e in Lombardia, poi nel pomeriggio il cielo sarà abbastanza sereno, con temperature intorno ai dodici gradi.»"
         },
         {
           "type": "listen_choose",
@@ -237,7 +237,7 @@
             "Nevica sulle montagne"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al centro, invece, il tempo peggiora: dalla sera arriveranno piogge, anche forti, sulla Toscana e sul Lazio, e la temperatura scenderà a nove gradi.»"
         },
         {
           "type": "listen_choose",
@@ -252,7 +252,7 @@
             "Diciotto"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al sud, mah, ci sarà ancora il sole, con massime di diciotto gradi, ma soffierà un vento forte da nord, quindi attenzione sul mare, che sarà molto mosso.»"
         },
         {
           "type": "listen_choose",
@@ -267,7 +267,7 @@
             "Con vento molto forte"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per il fine settimana, il maltempo si sposterà verso est e sabato torneranno il sole e temperature più miti.»"
         },
         {
           "type": "flashcard",
@@ -315,7 +315,7 @@
             "Biglietti per il teatro"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Vieni al mercatino del libro usato di via Garibaldi!»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "Da cinque a dieci euro"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Questo sabato e domenica, dalle dieci alle venti, trovi più di cinquemila libri, ehm, romanzi, fumetti, libri per bambini, a prezzi veramente bassi: da uno a cinque euro.»"
         },
         {
           "type": "listen_choose",
@@ -345,7 +345,7 @@
             "Uno sconto di dieci euro"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se porti dieci libri da casa tua, ricevi uno sconto di tre euro sui tuoi acquisti.»"
         },
         {
           "type": "listen_choose",
@@ -360,7 +360,7 @@
             "Il laboratorio di disegno per bambini"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'ingresso è gratuito e per i bambini c'è un laboratorio di disegno ogni ora, ma bisogna prenotare.»"
         },
         {
           "type": "flashcard",
@@ -408,7 +408,7 @@
             "Per suo figlio"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Buongiorno, ehm, vorrei prenotare una visita per mio padre.»"
         },
         {
           "type": "listen_choose",
@@ -423,7 +423,7 @@
             "Mercoledì alle undici"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Mercoledì alle nove e mezza va benissimo.»"
         },
         {
           "type": "listen_choose",
@@ -438,7 +438,7 @@
             "Settanta euro"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sessanta euro, e dura quaranta minuti circa.»"
         },
         {
           "type": "listen_choose",
@@ -453,7 +453,7 @@
             "Le analisi e l'impegnativa"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Deve portare le analisi e, se ce l'ha, l'impegnativa del medico.»"
         },
         {
           "type": "flashcard",
@@ -501,7 +501,7 @@
             "Il tempo non è bello"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Pensavo di andare al lago, però il tempo non è bello.»"
         },
         {
           "type": "listen_choose",
@@ -516,7 +516,7 @@
             "Restano al lago"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sì, ma sabato sera c'è già la cena da Marco.»"
         },
         {
           "type": "listen_choose",
@@ -531,7 +531,7 @@
             "Alle cinque"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Allora facciamo il cinema nel pomeriggio, alle quattro?»"
         },
         {
           "type": "listen_choose",
@@ -546,7 +546,7 @@
             "Il pane"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Poi però devo tornare presto, perché devo passare a comprare il vino per la cena.»"
         },
         {
           "type": "flashcard",

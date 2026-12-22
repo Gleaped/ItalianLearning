@@ -793,6 +793,30 @@
               "text": "Perfetto, grazie mille! Allora a stasera."
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-04-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho ___ la nuova carta d'identità.",
+          "answers": [
+            "richiesto"
+          ],
+          "hint": "to apply for, to request · r…",
+          "explanation": "richiedere = to apply for, to request"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-04-l4-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Devo ___ due cose in posta.",
+          "answers": [
+            "sbrigare"
+          ],
+          "hint": "to deal with, to get done · s…",
+          "explanation": "sbrigare = to deal with, to get done"
         }
       ]
     }

@@ -164,6 +164,18 @@
           ],
           "modelAnswer": "Domani dopo il lavoro andrò in palestra e poi cucinerò qualcosa con calma. Stasera guarderò un film.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-07-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ se domani farà bel tempo.",
+          "answers": [
+            "Chissà"
+          ],
+          "hint": "I wonder · c…",
+          "explanation": "chissà = who knows / I wonder"
         }
       ]
     },
@@ -337,6 +349,18 @@
           "modelAnswer": "Sabato mattina farò la spesa al mercato e poi pulirò casa. Domenica, se farà bel tempo, andrò in bici al lago con degli amici.",
           "explanation": "Plans in the future tense, plus a condition with se + future.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-07-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Hai visto le ___ del tempo?",
+          "answers": [
+            "previsioni"
+          ],
+          "hint": "forecast · p…",
+          "explanation": "la previsione = forecast, prediction"
         }
       ]
     },

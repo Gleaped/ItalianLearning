@@ -170,6 +170,18 @@
           "instruction": "Rispondi a voce.",
           "id": "cg-06-l1-e08",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-06-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Che ___ quella partita!",
+          "answers": [
+            "delusione"
+          ],
+          "hint": "disappointment · d…",
+          "explanation": "la delusione = disappointment"
         }
       ]
     },
@@ -876,6 +888,18 @@
           "instruction": "Scrivi l'email.",
           "id": "cg-06-l5-e08",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-06-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ che sia già partito.",
+          "answers": [
+            "Suppongo"
+          ],
+          "hint": "to suppose, io · s…",
+          "explanation": "supporre = to suppose"
         }
       ]
     }

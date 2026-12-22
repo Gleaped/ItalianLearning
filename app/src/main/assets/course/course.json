@@ -1224,6 +1224,15 @@
       "summary": "Three short fill-in-the-halves texts (B1, B2, C1). A quick check of your level to repeat every four weeks.",
       "available": true,
       "module": "celi-m1"
+    },
+    {
+      "id": "celi-15",
+      "level": "CELI3",
+      "order": 15,
+      "title": "Simulazione d'esame 3",
+      "summary": "A third timed mock with exactly the exam's tasks and numbers: two cloze texts, seven sentences to rebuild, ten sentences to complete by ear, and the oral.",
+      "available": true,
+      "module": "celi-m1"
     }
   ],
   "modules": [

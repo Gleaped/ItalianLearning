@@ -168,6 +168,18 @@
             "cinque"
           ],
           "modelAnswer": "Uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-05-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Un chilo di ___.",
+          "answers": [
+            "arance"
+          ],
+          "hint": "oranges · a…",
+          "explanation": "l'arancia = orange"
         }
       ]
     },

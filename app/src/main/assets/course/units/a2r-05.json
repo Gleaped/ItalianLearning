@@ -185,6 +185,18 @@
             "mi alzo"
           ],
           "modelAnswer": "Di solito mi sveglio alle sette, ma mi alzo alle sette e un quarto. Mi faccio la doccia, mi vesto e faccio colazione. Esco di casa verso le otto."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi faccio la ___ la sera.",
+          "answers": [
+            "doccia"
+          ],
+          "hint": "shower · d…",
+          "explanation": "farsi la doccia = to have a shower"
         }
       ]
     },
@@ -313,6 +325,19 @@
             "presto"
           ],
           "modelAnswer": "Sì, domani devo alzarmi alle cinque perché ho il treno per Milano."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non ___, è solo un ritardo.",
+          "answers": [
+            "arrabbiarti",
+            "ti arrabbiare"
+          ],
+          "hint": "to get angry, tu · a…",
+          "explanation": "arrabbiarsi = to get angry"
         }
       ]
     },
@@ -678,6 +703,19 @@
               "text": "Perfetto, a domani!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi sono ___ dell'appuntamento.",
+          "answers": [
+            "dimenticato",
+            "dimenticata"
+          ],
+          "hint": "to forget · d…",
+          "explanation": "dimenticarsi di = to forget"
         }
       ]
     }

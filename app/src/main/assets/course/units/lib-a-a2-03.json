@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quante persone sono?",
           "options": [
             "Due",
@@ -32,13 +32,13 @@
             "Sei"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Siamo in quattro: due adulti e due bambini.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quanto costa la settimana in Puglia?",
           "options": [
             "Milleduecento euro a persona",
@@ -46,13 +46,13 @@
             "Duemila euro in tutto"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quanto è lo sconto per i bambini sotto i dieci anni?",
           "options": [
             "Il dieci per cento",
@@ -60,13 +60,13 @@
             "Il venti per cento"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e5",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Che cosa è gratis prenotando entro il quindici maggio?",
           "options": [
             "Il traghetto",
@@ -74,7 +74,7 @@
             "La colazione"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prenotando entro il quindici maggio, il viaggio in traghetto è gratis.»"
         },
         {
           "type": "flashcard",
@@ -121,7 +121,7 @@
             "Un parco"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A Milano è stato inaugurato il nuovo museo del design: è aperto da oggi e il biglietto costa dodici euro.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Gli studenti universitari"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per i ragazzi sotto i diciotto anni l'ingresso è gratuito.»"
         },
         {
           "type": "listen_choose",
@@ -149,7 +149,7 @@
             "C'è stata una festa"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A Firenze, invece, un forte temporale ha causato alcuni allagamenti nel centro, ma non ci sono feriti.»"
         },
         {
           "type": "listen_choose",
@@ -163,7 +163,7 @@
             "Domenica pomeriggio"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La prossima gara è sabato alle venti e trenta.»"
         },
         {
           "type": "flashcard",
@@ -208,7 +208,7 @@
             "Un dolce"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Oggi prepariamo una zuppa di verdure, perfetta per le sere d'inverno.»"
         },
         {
           "type": "listen_choose",
@@ -222,7 +222,7 @@
             "Un'ora"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Fate bollire per trenta minuti.»"
         },
         {
           "type": "listen_choose",
@@ -236,7 +236,7 @@
             "Vino"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Alla fine aggiungete sale, pepe e un po' di formaggio grattugiato.»"
         },
         {
           "type": "listen_choose",
@@ -250,7 +250,7 @@
             "Con pane tostato"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Servite la zuppa calda con una fetta di pane tostato.»"
         },
         {
           "type": "flashcard",
@@ -297,7 +297,7 @@
             "Alle quindici"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il pullman parte alle otto e un quarto dal cortile della scuola, quindi arrivate con un po' di anticipo.»"
         },
         {
           "type": "listen_choose",
@@ -311,7 +311,7 @@
             "Un panino, acqua e un quaderno"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Portate un panino, una bottiglia d'acqua e un quaderno per gli appunti.»"
         },
         {
           "type": "listen_choose",
@@ -325,7 +325,7 @@
             "Tutta la giornata"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La visita guidata comincia alle dieci e dura due ore.»"
         },
         {
           "type": "listen_choose",
@@ -339,7 +339,7 @@
             "Alle quindici"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il ritorno a scuola è previsto per le quindici.»"
         },
         {
           "type": "flashcard",

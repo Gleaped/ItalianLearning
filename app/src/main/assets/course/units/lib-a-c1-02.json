@@ -32,7 +32,7 @@
             "Su un palazzo"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Siamo davanti alla basilica, costruita nel dodicesimo secolo sulle rovine di un tempio romano.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "Barocco"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «All'interno, invece, la decorazione è molto più tarda, barocca, perché nel Seicento la chiesa fu completamente rinnovata.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Un mosaico"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Vi prego di fare attenzione al pavimento: sotto la navata centrale sono stati scoperti, durante un restauro, i resti di un mosaico.»"
         },
         {
           "type": "listen_choose",
@@ -74,7 +74,7 @@
             "Sul campanile"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ora, se volete seguirmi, passiamo al chiostro, uno dei luoghi più silenziosi della città.»"
         },
         {
           "type": "flashcard",
@@ -121,7 +121,7 @@
             "Soleggiato"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al nord, la giornata inizierà con nebbia fitta nelle pianure, che si dissolverà verso mezzogiorno lasciando spazio a un cielo parzialmente nuvoloso.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "In Sicilia"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Al centro sono attese piogge sparse, più intense sulla costa tirrenica, dove non si escludono temporali in serata.»"
         },
         {
           "type": "listen_choose",
@@ -149,7 +149,7 @@
             "Normale"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il sud vivrà una giornata soleggiata, con temperature insolitamente alte per la stagione, fino a ventidue gradi a Palermo.»"
         },
         {
           "type": "listen_choose",
@@ -163,7 +163,7 @@
             "Una tempesta di neve"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Nel fine settimana è previsto un brusco calo termico a causa dell'arrivo di una perturbazione dal nord Europa.»"
         },
         {
           "type": "flashcard",
@@ -209,7 +209,7 @@
             "Un'osteria"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Mio nonno gestiva un'osteria in un paesino dell'Appennino.»"
         },
         {
           "type": "listen_choose",
@@ -223,7 +223,7 @@
             "Era vietato"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Non c'era un menù: la nonna cucinava quel che aveva, e i clienti, per lo più contadini, mangiavano ciò che trovavano nel piatto.»"
         },
         {
           "type": "listen_choose",
@@ -237,7 +237,7 @@
             "Per un incendio"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Negli anni Settanta, con l'emigrazione verso le città, l'osteria cominciò a svuotarsi, e il nonno la chiuse.»"
         },
         {
           "type": "listen_choose",
@@ -251,7 +251,7 @@
             "Un bar moderno"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Oggi al suo posto c'è un bar moderno, ma ogni volta che ci passo mi sembra ancora di sentire quel profumo.»"
         },
         {
           "type": "flashcard",
@@ -298,7 +298,7 @@
             "In primavera"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ogni anno, a metà agosto, il nostro paese celebra la festa del patrono con una processione che attraversa le vie del centro storico.»"
         },
         {
           "type": "listen_choose",
@@ -312,7 +312,7 @@
             "Fiori"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Le famiglie espongono alle finestre coperte ricamate, e le strade si riempiono di bancarelle.»"
         },
         {
           "type": "listen_choose",
@@ -326,7 +326,7 @@
             "Giovani lontani e costi alti"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Negli ultimi anni, tuttavia, la festa ha rischiato di scomparire: molti giovani lavorano altrove e i costi di organizzazione sono saliti.»"
         },
         {
           "type": "listen_choose",
@@ -340,7 +340,7 @@
             "Aumentare i prezzi"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'obiettivo è tramandarle senza trasformarle in uno spettacolo per turisti.»"
         },
         {
           "type": "flashcard",

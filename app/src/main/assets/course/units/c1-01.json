@@ -861,6 +861,18 @@
             "Ho chiesto qualcosa di preciso, con tono fermo ma cortese."
           ],
           "modelAnswer": "Oggetto: reclamo per ritardo nella consegna e prodotto danneggiato – ordine n. 30577\n\nSpett.le Servizio Clienti,\n\nin data 4 ottobre ho acquistato sul Vostro sito una lavatrice, con consegna prevista entro cinque giorni lavorativi. Il prodotto mi è stato consegnato soltanto il 28 ottobre, con oltre tre settimane di ritardo. Inoltre, all'apertura dell'imballo, ho constatato che lo sportello era rotto, come risulta dalle fotografie allegate.\n\nChiedo pertanto la sostituzione del prodotto o, in alternativa, il rimborso integrale dell'importo pagato. Qualora non riceva risposta entro quindici giorni dal ricevimento della presente, mi rivolgerò a un'associazione di consumatori.\n\nIn attesa di un Vostro cortese riscontro, porgo distinti saluti.\n\n{name}"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-01-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ci scusiamo per il ___.",
+          "answers": [
+            "disagio"
+          ],
+          "hint": "inconvenience · d…",
+          "explanation": "il disagio = inconvenience"
         }
       ]
     }

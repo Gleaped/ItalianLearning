@@ -175,6 +175,18 @@
           ],
           "modelAnswer": "Stasera mangerei volentieri una pizza, ma preferirei qualcosa di leggero. Forse prenderei solo un po' di pasta e una macedonia.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-06-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho lasciato un messaggio in ___.",
+          "answers": [
+            "segreteria"
+          ],
+          "hint": "voicemail · s…",
+          "explanation": "la segreteria (telefonica) = voicemail; also: office, front desk"
         }
       ]
     },
@@ -482,6 +494,18 @@
           "modelAnswer": "Buongiorno, vorrei sapere a che ora parte il prossimo treno per Firenze. E potrebbe dirmi se è diretto o se devo cambiare?",
           "explanation": "Vorrei sapere…, Potrebbe dirmi…?, Mi saprebbe dire…?",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-06-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Potrei lasciare un ___ per il dottore?",
+          "answers": [
+            "messaggio"
+          ],
+          "hint": "message · m…",
+          "explanation": "lasciare un messaggio = to leave a message"
         }
       ]
     },

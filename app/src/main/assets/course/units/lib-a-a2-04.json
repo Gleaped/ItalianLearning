@@ -32,7 +32,7 @@
             "Ha la febbre"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Mio marito è caduto dalle scale e si è fatto male a una gamba.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "In piazza Garibaldi"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Siamo in via Roma, numero otto, al secondo piano.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Non si sa"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «No, non ha battuto la testa.»"
         },
         {
           "type": "listen_choose",
@@ -74,7 +74,7 @@
             "Tra dieci minuti"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'ambulanza arriva tra dieci minuti?»"
         },
         {
           "type": "flashcard",
@@ -121,7 +121,7 @@
             "A Roma centro"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sull'autostrada A uno, tra Bologna e Firenze, ci sono code per un incidente: il traffico è rallentato per otto chilometri.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Di tornare indietro"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Si consiglia di uscire a Barberino e di seguire la strada statale.»"
         },
         {
           "type": "listen_choose",
@@ -149,7 +149,7 @@
             "Fino a mezzogiorno"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A Roma il Grande Raccordo Anulare è bloccato nel tratto est per lavori in corso, fino alle undici.»"
         },
         {
           "type": "listen_choose",
@@ -163,7 +163,7 @@
             "Una mappa"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Attenzione al ghiaccio sulle strade di montagna: viaggiate con catene a bordo e prudenza.»"
         },
         {
           "type": "flashcard",
@@ -201,7 +201,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanto costa l'affitto?",
           "options": [
             "Quattrocento euro al mese",
@@ -209,13 +209,13 @@
             "Trecento euro al mese"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'affitto è quattrocento euro al mese, spese incluse.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanti coinquilini ci sono?",
           "options": [
             "Quattro",
@@ -223,13 +223,13 @@
             "Nessuno"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ci sono altri due coinquilini: uno studente e una ragazza che lavora.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Fino a che ora si possono portare ospiti?",
           "options": [
             "Fino alle dieci",
@@ -237,13 +237,13 @@
             "Fino a mezzanotte"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Può portare gli ospiti, ma non dopo mezzanotte.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e5",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanto è la caparra?",
           "options": [
             "Ottocento euro",
@@ -251,7 +251,7 @@
             "Duecento euro"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se le interessa, deve lasciare una caparra di ottocento euro.»"
         },
         {
           "type": "flashcard",
@@ -298,7 +298,7 @@
             "La città"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Per noi è stato un anno ricco di cambiamenti: mia moglie ha cambiato lavoro, i bambini hanno cominciato la scuola media e noi ci siamo trasferiti in una casa più grande, con un giardino.»"
         },
         {
           "type": "listen_choose",
@@ -312,7 +312,7 @@
             "In montagna"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A Natale saremo a casa dei nonni, in Toscana…»"
         },
         {
           "type": "listen_choose",
@@ -326,7 +326,7 @@
             "Pesce"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A Natale saremo a casa dei nonni, in Toscana, dove prepareremo il tradizionale pranzo con i tortellini in brodo.»"
         },
         {
           "type": "listen_choose",
@@ -340,7 +340,7 @@
             "Una festa in giardino"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Speriamo di vedervi presto: in primavera facciamo una grande festa nel nuovo giardino.»"
         },
         {
           "type": "flashcard",

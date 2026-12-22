@@ -33,6 +33,24 @@ object Retention {
         }.keys
     }
 
+    /** Units whose exercises were still answered well weeks later: enough of them, and mostly right. */
+    fun heldUnits(attempts: List<AttemptRecord>, unitOf: (lessonId: String) -> String?): Set<String> {
+        val first = HashMap<Pair<String, Int>, Long>()
+        for (a in attempts) {
+            val key = a.lessonId to a.exerciseIndex
+            first[key] = minOf(first[key] ?: a.epochDay, a.epochDay)
+        }
+        return attempts.filter { it.epochDay - first.getValue(it.lessonId to it.exerciseIndex) >= MIN_GAP_DAYS }
+            .groupBy { unitOf(it.lessonId) }
+            .filter { (unit, later) ->
+                unit != null && later.size >= HELD_ANSWERS && later.count { it.verdict == Verdict.CORRECT } * 100 >= later.size * HELD_PERCENT
+            }
+            .keys.filterNotNull().toSet()
+    }
+
+    private const val HELD_ANSWERS = 3
+    private const val HELD_PERCENT = 70
+
     /** Accuracy over answers given at least [MIN_GAP_DAYS] after the exercise was first answered. */
     fun delayed(attempts: List<AttemptRecord>): Accuracy {
         val first = HashMap<Pair<String, Int>, Long>()

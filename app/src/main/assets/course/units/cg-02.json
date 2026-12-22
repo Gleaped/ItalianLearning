@@ -684,6 +684,18 @@
               "text": "Grazie {name}, ti scrivo domani!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-02-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Spero che il treno parta in ___.",
+          "answers": [
+            "orario"
+          ],
+          "hint": "on time · o…",
+          "explanation": "in orario = on time"
         }
       ]
     },

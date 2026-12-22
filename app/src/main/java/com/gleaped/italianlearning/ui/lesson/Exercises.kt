@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.domain.practice.FollowUp
 import com.gleaped.italianlearning.data.writing.Drafts
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -122,6 +123,8 @@ fun ExerciseView(
     actions: ExerciseActions,
     /** False inside a run of questions on one recording: the transcript waits until the last one. */
     revealTranscript: Boolean = true,
+    /** False on a timed paper, where nothing is added to the answer. */
+    followUp: Boolean = true,
 ) {
     when (exercise) {
         is GrammarNote -> GrammarNoteView(exercise, actions.ruleFor(exercise)) { actions.continueWith(null) }
@@ -137,7 +140,7 @@ fun ExerciseView(
         is ListenChoose -> ChoiceView(exercise.question, exercise, exercise.options, exercise.answer, answered, actions, autoPlay, revealTranscript)
         is Reading -> ReadingView(exercise, answered, actions)
         is SpeakRepeat -> SpeakRepeatView(exercise, answered, speechEnabled, actions)
-        is SpeakRespond -> SpeakRespondView(exercise, answered, speechEnabled, actions)
+        is SpeakRespond -> SpeakRespondView(exercise, answered, speechEnabled, followUp, actions)
         is Roleplay -> RoleplayView(exercise, answered, autoPlay, speechEnabled, actions)
         is FreeWrite -> FreeWriteView(exercise, answered, actions)
         is ChooseMood -> ChooseMoodView(exercise, answered, actions)
@@ -784,7 +787,8 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
 }
 
 @Composable
-private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: Boolean, actions: ExerciseActions) {
+private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: Boolean, followUp: Boolean, actions: ExerciseActions) {
+    var question by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, second = e.manVoice)
         if (e.keywords.isNotEmpty()) {
@@ -802,10 +806,41 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
                 val heard = alternatives.firstOrNull().orEmpty()
                 val note = heardNote(heard) +
                     if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else ""
+                if (followUp) question = FollowUp.after(heard)
                 actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer"))
             },
             onSkip = { actions.continueWith(null) },
         )
+        question?.takeIf { answered }?.let { FollowUpCard(it, e.manVoice, speechEnabled) }
+    }
+}
+
+/** One more question about what the learner just said, as a listener or an examiner would ask. Optional and never marked. */
+@Composable
+private fun FollowUpCard(question: String, manVoice: Boolean, speechEnabled: Boolean) {
+    var reply by remember(question) { mutableStateOf<String?>(null) }
+    var closed by remember(question) { mutableStateOf(false) }
+    if (closed) return
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ItalianText(question, style = MaterialTheme.typography.titleMedium, second = manVoice)
+            val said = reply
+            if (said == null) {
+                SpeakOrType(
+                    answered = false,
+                    speechEnabled = speechEnabled,
+                    onResponses = { reply = it.firstOrNull().orEmpty() },
+                    onSkip = { closed = true },
+                )
+            } else {
+                Text("“$said”", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "You kept the conversation going. This one isn't marked.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 
@@ -924,6 +959,7 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
                 expected = e.answers.joinToString(", "),
                 expectedLabel = "Missing words",
                 note = "$right of ${results.size} words right",
+                share = right.toDouble() / results.size,
             ),
         )
     }
@@ -966,6 +1002,7 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
                 expected = e.gaps.joinToString(", ") { it.answers.firstOrNull().orEmpty() },
                 expectedLabel = "Missing words",
                 note = "$right of ${results.size} gaps right",
+                share = right.toDouble() / results.size,
             ),
         )
     }

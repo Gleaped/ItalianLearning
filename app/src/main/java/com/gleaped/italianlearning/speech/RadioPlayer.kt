@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.domain.speech.AudioKey
+import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import android.content.Context
 import android.media.AudioAttributes
 import android.os.Handler
@@ -83,8 +85,9 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         }
         tts.setSpeechRate(if (slow) 0.7f else 0.95f)
         val turns = SpeakableText.dialogueTurns(text)
+        val second = turns.size > 1 && SpeakerGender.startsSecond(turns)
         turns.forEachIndexed { t, turn ->
-            tts.setPitch(if (t % 2 == 1) 0.8f else 1.0f)
+            tts.setPitch(if (AudioKey.voiceForTurn(t, second) == AudioKey.VOICE_SECOND) 0.8f else 1.0f)
             val id = if (t == turns.lastIndex) "r$mine-$index-end" else "r$mine-$index-$t"
             tts.speak(turn, if (t == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
         }

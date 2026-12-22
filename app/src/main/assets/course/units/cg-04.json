@@ -141,6 +141,18 @@
           ],
           "modelAnswer": "Spero che tu abbia visitato tanti posti e che tu abbia mangiato bene!",
           "explanation": "Spero che + abbia + participio looks back at what the other person did."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-04-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi dispiace che tu abbia ___ il treno.",
+          "answers": [
+            "perso"
+          ],
+          "hint": "to miss · p…",
+          "explanation": "perdere il treno = to miss the train"
         }
       ]
     },

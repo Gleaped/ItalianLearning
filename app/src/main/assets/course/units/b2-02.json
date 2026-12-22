@@ -182,6 +182,18 @@
             "prendi"
           ],
           "modelAnswer": "Se arrivi in treno, prendi l'autobus 12 per il centro. Se la sera hai fame, ti consiglio la trattoria vicino alla stazione. E se hai bisogno di qualcosa, chiamami pure."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-02-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ne vale la ___, anche se costa di più.",
+          "answers": [
+            "pena"
+          ],
+          "hint": "(to be) worth it · p…",
+          "explanation": "valerne la pena = to be worth it"
         }
       ]
     },
@@ -522,6 +534,18 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-02-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Se mi trasferissi in paese, diventerei un ___.",
+          "answers": [
+            "pendolare"
+          ],
+          "hint": "commuter · p…",
+          "explanation": "il pendolare = commuter"
         }
       ]
     },
@@ -699,6 +723,19 @@
               "answer": 0
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-02-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Possiamo ___ una macchina per il weekend.",
+          "answers": [
+            "noleggiare",
+            "affittare"
+          ],
+          "hint": "to rent, to hire · n…",
+          "explanation": "noleggiare = to rent, hire (car, bike)"
         }
       ]
     },
@@ -832,6 +869,18 @@
             "Registro informale coerente."
           ],
           "modelAnswer": "Ciao Andrea,\nche bella notizia! Capisco però che tu abbia qualche dubbio. Da un lato, se accettassi, faresti un'esperienza importante in una grande azienda e conosceresti un sacco di gente nuova. Dall'altro, se lo stipendio è solo un po' più alto, a Milano rischi di spendere quasi tutto per l'affitto. Se trovassi una stanza in un appartamento condiviso, forse ce la faresti, ma non so se ne avresti voglia.\nSe fossi in te, prima di decidere chiederei all'azienda se è possibile lavorare da remoto almeno due giorni alla settimana: in quel caso potresti vivere fuori città e pagare molto meno. Se ti dicono di no, proverei a trattare sullo stipendio. Altrimenti, sinceramente, resterei dove sei.\nFammi sapere cosa decidi!\nUn abbraccio,\n{name}"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-02-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ prendere l'abbonamento mensile.",
+          "answers": [
+            "Conviene"
+          ],
+          "hint": "to be worth it · c…",
+          "explanation": "convenire (conviene) = to be worth it, be better"
         }
       ]
     }
