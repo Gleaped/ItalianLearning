@@ -36,7 +36,7 @@
             "Per chi vende pomodori"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Benvenuti a un nuovo episodio di Mani nella terra, il podcast per chi ama l'orto, anche se ha solo un balcone.»"
         },
         {
           "type": "listen_choose",
@@ -51,7 +51,7 @@
             "Solo la mattina"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Primo: i pomodori vogliono sole, almeno sei ore al giorno, quindi mettete i vasi a sud.»"
         },
         {
           "type": "listen_choose",
@@ -66,7 +66,7 @@
             "Alla fine dell'estate"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il freddo di aprile fa male alle piantine, quindi aspettate maggio.»"
         },
         {
           "type": "listen_choose",
@@ -81,7 +81,7 @@
             "Conservare i semi per l'anno dopo"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Alla fine dell'estate, lasciate seccare un pomodoro e conservate i semi per l'anno dopo.»"
         },
         {
           "type": "flashcard",
@@ -129,7 +129,7 @@
             "Ha vinto uno a zero"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Nel calcio, la squadra di Montebello ha vinto tre a due contro Riva Alta, con il gol decisivo negli ultimi minuti.»"
         },
         {
           "type": "listen_choose",
@@ -144,7 +144,7 @@
             "Il Pontevecchio"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sconfitta invece per il Pontevecchio, che ha perso uno a zero in casa, davanti a più di mille tifosi.»"
         },
         {
           "type": "listen_choose",
@@ -159,7 +159,7 @@
             "Il vento forte"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La corsa però è stata rovinata dalla pioggia, e molti ciclisti si sono ritirati.»"
         },
         {
           "type": "listen_choose",
@@ -174,7 +174,7 @@
             "Niente"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Un ultimo avviso: il torneo di tennis del circolo comincia sabato prossimo, e ci si può iscrivere fino a giovedì, pagando venti euro.»"
         },
         {
           "type": "flashcard",
@@ -222,7 +222,7 @@
             "Circa milleduecento minuti"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio.»"
         },
         {
           "type": "listen_choose",
@@ -237,7 +237,7 @@
             "Chiuso per lavori"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni.»"
         },
         {
           "type": "listen_choose",
@@ -252,7 +252,7 @@
             "A una fontana a metà strada"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua.»"
         },
         {
           "type": "listen_choose",
@@ -267,7 +267,7 @@
             "Il parcheggio è piccolo"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali.»"
         },
         {
           "type": "flashcard",
@@ -315,7 +315,7 @@
             "Una"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Allora, prendete tre mele, non troppo mature, e tagliatele a fette sottili.»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "In pezzi"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «In una ciotola mescolate due uova con centocinquanta grammi di zucchero, finché diventano chiare, quindi aggiungete cento grammi di burro sciolto, ma non caldo, mi raccomando.»"
         },
         {
           "type": "listen_choose",
@@ -345,7 +345,7 @@
             "Centottanta minuti"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Mettete tutto in una teglia, sopra le mele, e cuocete per quaranta minuti a centottanta gradi.»"
         },
         {
           "type": "listen_choose",
@@ -360,7 +360,7 @@
             "Altrimenti la torta si rompe"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Prima di tagliare la torta, aspettate dieci minuti, altrimenti si rompe.»"
         },
         {
           "type": "flashcard",
@@ -408,7 +408,7 @@
             "La sala è occupata da un corso di disegno"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «… perché la sala è occupata da un corso di disegno.»"
         },
         {
           "type": "listen_choose",
@@ -423,7 +423,7 @@
             "Alle ventuno"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ci vediamo giovedì sera, alle venti e trenta, e non alle venti come al solito, perché la sala è occupata da un corso di disegno.»"
         },
         {
           "type": "listen_choose",
@@ -438,7 +438,7 @@
             "Il cibo salato"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Come sempre, ognuno porta qualcosa da bere o da mangiare, ma questa volta niente dolci, perché ne abbiamo già troppi!»"
         },
         {
           "type": "listen_choose",
@@ -453,7 +453,7 @@
             "Ci sarà una cena"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ah, una novità: il mese prossimo l'autrice del libro verrà a trovarci, quindi preparate tante domande.»"
         },
         {
           "type": "flashcard",
@@ -501,7 +501,7 @@
             "Giovedì sera"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Venerdì sera apre la festa con una cena in piazza, ehm, il menù è semplice: zuppa, castagne arrostite e vino nuovo.»"
         },
         {
           "type": "listen_choose",
@@ -516,7 +516,7 @@
             "Una gara di corsa"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il sabato c'è il mercato dei prodotti locali e, nel pomeriggio, una sfilata di trattori antichi per i bambini.»"
         },
         {
           "type": "listen_choose",
@@ -531,7 +531,7 @@
             "Niente"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'ingresso è libero, ma per il pranzo bisogna prenotare entro giovedì: costa quindici euro, ridotto a otto per i bambini.»"
         },
         {
           "type": "listen_choose",
@@ -546,7 +546,7 @@
             "Al campo sportivo"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il parcheggio vicino alla piazza è piccolo, quindi vi consigliamo di lasciare l'auto al campo sportivo, dove parte una navetta gratuita ogni quindici minuti.»"
         },
         {
           "type": "flashcard",

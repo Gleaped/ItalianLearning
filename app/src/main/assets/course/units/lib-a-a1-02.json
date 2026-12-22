@@ -32,7 +32,7 @@
             "Alle sei e mezza"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La mattina mi alzo alle sei e mezza, faccio la doccia e bevo un tè.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "A piedi"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Alle otto prendo la metropolitana per andare in ufficio.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Cucina e guarda la televisione"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La sera torno a casa, cucino e guardo la televisione.»"
         },
         {
           "type": "flashcard",
@@ -107,7 +107,7 @@
             "Sei"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera.»"
         },
         {
           "type": "listen_choose",
@@ -121,7 +121,7 @@
             "Alle otto e mezza"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Luca Rossi"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Bianchi, Luca Bianchi.»"
         },
         {
           "type": "flashcard",
@@ -182,7 +182,7 @@
             "Un euro e novanta"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Un chilo di mele costa un euro e novanta.»"
         },
         {
           "type": "listen_choose",
@@ -196,7 +196,7 @@
             "La pasta"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se compri tre bottiglie di acqua, la quarta è gratis.»"
         },
         {
           "type": "listen_choose",
@@ -210,7 +210,7 @@
             "Fino a domenica"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'offerta vale fino a domenica.»"
         },
         {
           "type": "flashcard",
@@ -257,7 +257,7 @@
             "Trenta"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Compie trent'anni!»"
         },
         {
           "type": "listen_choose",
@@ -271,7 +271,7 @@
             "I palloncini"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Io preparo una torta al cioccolato e Marco porta le bevande.»"
         },
         {
           "type": "listen_choose",
@@ -285,7 +285,7 @@
             "Un vestito"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il regalo è una borsa rossa, perché Sara ama il colore rosso.»"
         },
         {
           "type": "flashcard",

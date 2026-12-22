@@ -32,7 +32,7 @@
             "Migliori del previsto"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Devo dire che sono stati superiori alle aspettative.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "Sono rimaste uguali"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «All'inizio temevamo un calo della produttività, invece è successo il contrario: i dipendenti si sentono più responsabilizzati e le assenze per malattia sono diminuite di un quinto.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Per non isolare il gruppo"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Lavorare da casa rischia di isolare le persone, e abbiamo dovuto introdurre due giorni di presenza obbligatoria per mantenere coeso il gruppo.»"
         },
         {
           "type": "listen_choose",
@@ -74,7 +74,7 @@
             "Va adattato a ogni azienda"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Non indistintamente: va calibrato sulle esigenze di ciascuna azienda.»"
         },
         {
           "type": "flashcard",
@@ -112,7 +112,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e2",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Che cosa sostiene il primo interlocutore sui dialetti?",
           "options": [
             "Sono scomparsi",
@@ -120,13 +120,13 @@
             "Sono inferiori all'italiano"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sono lingue vive, con una storia letteraria che risale al Medioevo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e3",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Qual è la preoccupazione sui giovani?",
           "options": [
             "Parlano troppi dialetti",
@@ -134,13 +134,13 @@
             "Non parlano più il dialetto"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e4",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Che rischio vede il secondo interlocutore?",
           "options": [
             "Troppi costi",
@@ -148,13 +148,13 @@
             "Confusione tra lingue"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-01-l2-e5",
           "stage": "practise",
-          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
+          "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Quale soluzione propongono alla fine?",
           "options": [
             "Corsi obbligatori",
@@ -162,7 +162,7 @@
             "Abolire i dialetti"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.»"
         },
         {
           "type": "flashcard",
@@ -208,7 +208,7 @@
             "Per cambiare numero"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa.»"
         },
         {
           "type": "listen_choose",
@@ -222,7 +222,7 @@
             "Le ferie del personale"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Purtroppo il suo fascicolo è stato assegnato al reparto sbagliato e questo ha causato il ritardo.»"
         },
         {
           "type": "listen_choose",
@@ -236,7 +236,7 @@
             "Una risposta scritta in quarantotto ore"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Faccio così: segnalo la pratica come urgente e le garantisco una risposta scritta entro quarantotto ore.»"
         },
         {
           "type": "listen_choose",
@@ -250,7 +250,7 @@
             "Entro stasera"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Entro venerdì, glielo assicuro.»"
         },
         {
           "type": "flashcard",
@@ -297,7 +297,7 @@
             "È rimasta stabile"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'inflazione ha rallentato per il terzo mese consecutivo…»"
         },
         {
           "type": "listen_choose",
@@ -311,7 +311,7 @@
             "I tassi di interesse"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'inflazione ha rallentato per il terzo mese consecutivo, attestandosi al due virgola cinque per cento, ma i prezzi dei prodotti alimentari continuano a salire.»"
         },
         {
           "type": "listen_choose",
@@ -325,7 +325,7 @@
             "Tra i giovani"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Sul fronte del lavoro, il tasso di disoccupazione scende leggermente, ma resta alto tra i giovani, dove supera il venti per cento.»"
         },
         {
           "type": "listen_choose",
@@ -339,7 +339,7 @@
             "Eccellenti"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il governo ha annunciato incentivi per le imprese che assumono under trenta, misura che i sindacati giudicano utile ma insufficiente.»"
         },
         {
           "type": "flashcard",

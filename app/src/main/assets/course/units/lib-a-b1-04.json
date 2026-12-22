@@ -36,7 +36,7 @@
             "Per riparare una perdita nel bagno"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La chiamo perché domani mattina viene l'idraulico per riparare la perdita nel bagno.»"
         },
         {
           "type": "listen_choose",
@@ -51,7 +51,7 @@
             "Al proprietario"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se lei non è a casa, può lasciare le chiavi alla portinaia, la signora Rosa, che sta al piano terra.»"
         },
         {
           "type": "listen_choose",
@@ -66,7 +66,7 @@
             "È arrivato in anticipo"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Poi, un'altra cosa: l'affitto di questo mese è arrivato con tre giorni di ritardo.»"
         },
         {
           "type": "listen_choose",
@@ -81,7 +81,7 @@
             "L'idraulico"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Infine, la caldaia va controllata entro la fine del mese: il tecnico telefonerà direttamente a lei per fissare l'appuntamento.»"
         },
         {
           "type": "flashcard",
@@ -129,7 +129,7 @@
             "Contabile"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La chiamo per la sua candidatura come addetta alla segreteria.»"
         },
         {
           "type": "listen_choose",
@@ -144,7 +144,7 @@
             "Venti minuti"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il colloquio dura circa quarantacinque minuti e sarà con la responsabile, la dottoressa Serra.»"
         },
         {
           "type": "listen_choose",
@@ -159,7 +159,7 @@
             "Un test scritto a mano"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Durante il colloquio le chiederemo anche di fare un breve test al computer.»"
         },
         {
           "type": "listen_choose",
@@ -174,7 +174,7 @@
             "Venerdì mattina"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se giovedì non va bene, possiamo spostare a venerdì mattina, ma solo prima di mezzogiorno.»"
         },
         {
           "type": "flashcard",
@@ -222,7 +222,7 @@
             "Ha un'altra riunione"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Ti lascio un messaggio perché oggi non riesco a venire in ufficio: mia figlia ha la febbre e devo portarla dal pediatra.»"
         },
         {
           "type": "listen_choose",
@@ -237,7 +237,7 @@
             "Di scrivere ai clienti"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Purtroppo alle undici ho una riunione con i clienti di Torino e non posso partecipare. Puoi sostituirmi tu?»"
         },
         {
           "type": "listen_choose",
@@ -252,7 +252,7 @@
             "All'inizio di aprile"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Devi solo spiegare i prezzi e dire che la consegna è prevista per la fine di marzo.»"
         },
         {
           "type": "listen_choose",
@@ -267,7 +267,7 @@
             "Le ricevute per i rimborsi"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Inoltre domani c'è la scadenza per i rimborsi spese, quindi mandami le tue ricevute entro stasera.»"
         },
         {
           "type": "flashcard",
@@ -315,7 +315,7 @@
             "Un chilo di mele"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Da lunedì a domenica trovi la pasta a ottanta centesimi al pacco, l'olio d'oliva a sei euro e novanta la bottiglia e due scatole di pomodori pelati al prezzo di una.»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "Il lunedì e il martedì"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «La frutta e la verdura fresca hanno lo sconto del venti per cento, ma solo il mercoledì e il giovedì.»"
         },
         {
           "type": "listen_choose",
@@ -345,7 +345,7 @@
             "Se si spendono più di quaranta euro"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Inoltre, per chi spende più di quaranta euro, la consegna a domicilio è gratuita.»"
         },
         {
           "type": "listen_choose",
@@ -360,7 +360,7 @@
             "Cinque punti"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Con la tessera del supermercato, ogni dieci euro di spesa ricevi un punto, e con cento punti puoi avere un buono da cinque euro.»"
         },
         {
           "type": "flashcard",
@@ -408,7 +408,7 @@
             "Giovedì alle diciotto"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il film d'animazione per tutta la famiglia, La luna di Pietro, si vede solo sabato e domenica alle quindici.»"
         },
         {
           "type": "listen_choose",
@@ -423,7 +423,7 @@
             "Tre euro"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il mercoledì il prezzo è ridotto a cinque euro per tutti.»"
         },
         {
           "type": "listen_choose",
@@ -438,7 +438,7 @@
             "Un documentario in italiano"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il lunedì è la serata del cinema d'autore: un film in lingua originale con i sottotitoli in italiano, alle venti e quarantacinque.»"
         },
         {
           "type": "listen_choose",
@@ -453,7 +453,7 @@
             "I ragazzi sotto i diciotto anni"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il biglietto costa otto euro, sei per i ragazzi sotto i diciotto anni e per chi ha la tessera del cinema.»"
         },
         {
           "type": "flashcard",
@@ -501,7 +501,7 @@
             "Compie quarant'anni"
           ],
           "answer": 3,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Cari vicini, vi scrivo questo biglietto perché sabato sera faccio una piccola festa per i miei quarant'anni, al terzo piano, interno otto.»"
         },
         {
           "type": "listen_choose",
@@ -516,7 +516,7 @@
             "Fino all'alba"
           ],
           "answer": 0,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Gli invitati saranno circa venti, e la musica non sarà alta, ma forse ci sarà un po' di rumore fino a mezzanotte.»"
         },
         {
           "type": "listen_choose",
@@ -531,7 +531,7 @@
             "Bussare al portone"
           ],
           "answer": 1,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Se vi dà fastidio, suonate pure il campanello: abbasseremo subito il volume.»"
         },
         {
           "type": "listen_choose",
@@ -546,7 +546,7 @@
             "Il vicino del terzo piano"
           ],
           "answer": 2,
-          "explanation": "La risposta è detta nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Un'altra cosa: la settimana scorsa ho trovato nella cassetta della posta un pacco per la signora del secondo piano.»"
         },
         {
           "type": "flashcard",

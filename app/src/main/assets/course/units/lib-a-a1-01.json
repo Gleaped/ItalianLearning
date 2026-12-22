@@ -32,7 +32,7 @@
             "Alle cinque"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il film comincia alle nove, ma ci vediamo alle otto e mezza davanti al cinema Odeon.»"
         },
         {
           "type": "listen_choose",
@@ -46,7 +46,7 @@
             "Cinque euro"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il biglietto costa otto euro.»"
         },
         {
           "type": "listen_choose",
@@ -60,7 +60,7 @@
             "Vanno al bar"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Dopo il film possiamo mangiare una pizza.»"
         },
         {
           "type": "flashcard",
@@ -107,7 +107,7 @@
             "Lunedì alle otto"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto.»"
         },
         {
           "type": "listen_choose",
@@ -121,7 +121,7 @@
             "Sei"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «L'aula è la numero sette, al secondo piano.»"
         },
         {
           "type": "listen_choose",
@@ -135,7 +135,7 @@
             "Il computer"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Porti un quaderno e una penna.»"
         },
         {
           "type": "flashcard",
@@ -182,7 +182,7 @@
             "Dal binario dieci"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno regionale per Firenze parte dal binario quattro alle quattordici e venti.»"
         },
         {
           "type": "listen_choose",
@@ -196,7 +196,7 @@
             "Quattro minuti"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il treno ha dieci minuti di ritardo.»"
         },
         {
           "type": "listen_choose",
@@ -210,7 +210,7 @@
             "Al bar"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il biglietto si compra alla biglietteria o alla macchinetta automatica.»"
         },
         {
           "type": "flashcard",
@@ -257,7 +257,7 @@
             "Una camicia bianca"
           ],
           "answer": 1,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Cerco una giacca nera, taglia quarantotto.»"
         },
         {
           "type": "listen_choose",
@@ -271,7 +271,7 @@
             "Cinquanta euro"
           ],
           "answer": 0,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Quella a novanta euro è in saldo: costa il venti per cento in meno.»"
         },
         {
           "type": "listen_choose",
@@ -285,7 +285,7 @@
             "In fondo a destra"
           ],
           "answer": 2,
-          "explanation": "La risposta è nel testo: riascolta la parte con il numero, il nome o il motivo."
+          "explanation": "Si sente: «Il camerino è là, in fondo a destra.»"
         },
         {
           "type": "flashcard",
