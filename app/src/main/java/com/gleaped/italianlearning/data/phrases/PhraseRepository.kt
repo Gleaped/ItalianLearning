@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.phrases
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.PhraseUse
@@ -43,7 +44,7 @@ class PhraseRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _uses.value = withContext(Dispatchers.IO) {
-            Repertoire.deserialize(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            Repertoire.deserialize(SideFile.read(file))
         }
         loaded = true
     }
@@ -59,14 +60,7 @@ class PhraseRepository(context: Context) {
         val firsts = Repertoire.newToday(before, ids).toSet()
         _uses.value = next
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(Repertoire.serialize(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(Repertoire.serialize(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, Repertoire.serialize(next))
         }
         val byId = all.associateBy { it.id }
         PhraseCatch(ids.mapNotNull { byId[it] }, ids.filter { it in firsts }.mapNotNull { byId[it] })

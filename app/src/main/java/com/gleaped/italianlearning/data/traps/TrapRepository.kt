@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.traps
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.practice.Trap
 import com.gleaped.italianlearning.domain.practice.TrapState
@@ -31,14 +32,7 @@ class TrapRepository private constructor(context: Context) {
         val all = current + (id to next)
         states = all
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(Traps.serialize(all))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(Traps.serialize(all))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, Traps.serialize(all))
         }
         next
     }
@@ -49,7 +43,7 @@ class TrapRepository private constructor(context: Context) {
     }.also { bank = it }
 
     private suspend fun loadStates(): Map<String, TrapState> = states ?: withContext(Dispatchers.IO) {
-        Traps.deserialize(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+        Traps.deserialize(SideFile.read(file))
     }.also { states = it }
 
     companion object {

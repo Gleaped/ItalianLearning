@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.practice
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.ItemMemory
@@ -37,14 +38,7 @@ class DrillMemoryRepository private constructor(context: Context) {
         val updated = current + (key to next)
         _all.value = updated
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(DrillMemory.serialize(updated))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(DrillMemory.serialize(updated))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, DrillMemory.serialize(updated))
         }
         next
     }
@@ -52,7 +46,7 @@ class DrillMemoryRepository private constructor(context: Context) {
     private suspend fun ensureLoaded(): Map<String, ItemMemory> {
         if (!loaded) {
             _all.value = withContext(Dispatchers.IO) {
-                DrillMemory.deserialize(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+                DrillMemory.deserialize(SideFile.read(file))
             }
             loaded = true
         }

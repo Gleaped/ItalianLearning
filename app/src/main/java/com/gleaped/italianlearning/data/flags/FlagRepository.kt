@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.flags
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.flags.ExerciseFlag
 import com.gleaped.italianlearning.domain.flags.FlagLog
@@ -27,7 +28,7 @@ class FlagRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _flags.value = withContext(Dispatchers.IO) {
-            FlagLog.decode(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            FlagLog.decode(SideFile.read(file))
         }
         loaded = true
     }
@@ -42,14 +43,7 @@ class FlagRepository(context: Context) {
         if (next == _flags.value) return@withLock
         _flags.value = next
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(FlagLog.encode(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(FlagLog.encode(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, FlagLog.encode(next))
         }
     }
 }

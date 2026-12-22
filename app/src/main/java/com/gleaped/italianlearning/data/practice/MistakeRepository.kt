@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.practice
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.feedback.MistakeNotebook
 import com.gleaped.italianlearning.domain.feedback.NotedMistake
@@ -36,19 +37,12 @@ class MistakeRepository private constructor(context: Context) {
         val all = edit(load())
         cache = all
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, "$FILE.tmp")
-                tmp.writeText(MistakeNotebook.serialize(all))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(MistakeNotebook.serialize(all))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, MistakeNotebook.serialize(all))
         }
     }
 
     private suspend fun load(): List<NotedMistake> = cache ?: withContext(Dispatchers.IO) {
-        MistakeNotebook.parse(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+        MistakeNotebook.parse(SideFile.read(file))
     }.also { cache = it }
 
     companion object {

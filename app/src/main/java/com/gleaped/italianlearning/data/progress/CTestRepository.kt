@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.progress
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.progress.CTestHistory
 import com.gleaped.italianlearning.domain.progress.CTestScore
@@ -24,19 +25,12 @@ class CTestRepository private constructor(context: Context) {
         val all = CTestHistory.add(loadLocked(), score)
         _scores.value = all
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, "$FILE.tmp")
-                tmp.writeText(CTestHistory.serialize(all))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(CTestHistory.serialize(all))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, CTestHistory.serialize(all))
         }
     }
 
     private suspend fun loadLocked(): List<CTestScore> = _scores.value ?: withContext(Dispatchers.IO) {
-        CTestHistory.parse(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+        CTestHistory.parse(SideFile.read(file))
     }.also { _scores.value = it }
 
     companion object {

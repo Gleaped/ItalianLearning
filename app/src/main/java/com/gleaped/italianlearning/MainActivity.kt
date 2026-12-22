@@ -44,6 +44,13 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         // Warm the content cache in the background so the course map opens instantly.
         lifecycleScope.launch { container.content.load() }
+        // Once a week, a while after opening so it is in nobody's way, the app keeps a copy of everything.
+        if (savedInstanceState == null) {
+            container.appScope.launch {
+                delay(20_000)
+                container.snapshots.takeIfDue()
+            }
+        }
         // Left open past midnight, the app moves on to the new day by itself.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

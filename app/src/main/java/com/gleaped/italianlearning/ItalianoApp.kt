@@ -67,6 +67,9 @@ class AppContainer(context: Context) {
     }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir) }
+    val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {
+        com.gleaped.italianlearning.data.backup.SnapshotStore(appContext.filesDir, backup)
+    }
 
     init {
         // The review scheduler reads the learner's target recall chance from here.
