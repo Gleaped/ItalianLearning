@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.gleaped.italianlearning.domain.practice.DailyMix
@@ -44,6 +45,8 @@ data class Overview(
     val content: CourseContent,
     val progress: CourseProgress,
     val completedLessons: Set<String>,
+    /** Where the learner joined the course. */
+    val startLevel: StartLevel = StartLevel.DEFAULT,
     val streak: Int,
     val practicedToday: Boolean,
     /** Days since the last practice; 0 when practised today or never. */
@@ -128,15 +131,16 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             lesson != null && saved.index in 1..lesson.exercises.size
         }
         val known = KnownWords(
-            forms = knownFor(content, completed),
+            forms = knownFor(content, completed, settings.startLevel),
             ranks = extra.ranks,
-            rankLimit = TextCoverage.rankLimit(content.units, completed),
+            rankLimit = TextCoverage.rankLimit(content.units, completed, settings.startLevel),
         )
-        val courseProgress = CourseProgress(content.course, content.units, completed, settings.unlockAllUnits)
+        val courseProgress = CourseProgress(content.course, content.units, completed, settings.unlockAllUnits, settings.startLevel)
         Overview(
             content = content,
             progress = courseProgress,
             completedLessons = completed,
+            startLevel = settings.startLevel,
             streak = Streak.current(days, today),
             practicedToday = today in days,
             daysAway = days.maxOrNull()?.let { (today - it).toInt().coerceAtLeast(0) } ?: 0,
@@ -155,18 +159,18 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             readiness = ExamReadiness.fromMocks(extra.attempts, ExamReadiness.mockLessonIds(content.units.values), today),
-            remainingLessons = ExamPlan.remainingLessons(courseProgress.levelProgress()),
+            remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    private var knownCache: Pair<Set<String>, Set<String>>? = null
+    private var knownCache: Triple<Set<String>, StartLevel, Set<String>>? = null
 
     /** The words met so far; rebuilt only when a lesson has been finished since last time. */
-    private fun knownFor(content: CourseContent, completed: Set<String>): Set<String> {
-        knownCache?.let { (key, words) -> if (key == completed) return words }
-        val words = TextCoverage.knownWords(content.course, content.units, completed)
-        knownCache = completed to words
+    private fun knownFor(content: CourseContent, completed: Set<String>, start: StartLevel): Set<String> {
+        knownCache?.let { (key, level, words) -> if (key == completed && level == start) return words }
+        val words = TextCoverage.knownWords(content.course, content.units, completed, start)
+        knownCache = Triple(completed, start, words)
         return words
     }
 

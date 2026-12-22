@@ -60,10 +60,22 @@ class ScreenTourTest {
     fun tour() {
         val app = ApplicationProvider.getApplicationContext<ItalianoApp>()
         runBlocking {
-            app.container.settings.skipOnboarding()
             // -PscreenshotsTheme=dark runs the same tour in the dark theme.
             if (System.getProperty("screenshots.theme") == "dark") app.container.settings.setThemeMode(ThemeMode.DARK)
         }
+        settle()
+        // The first run: name, level, voices.
+        shot("welcome-name")
+        open("Skip")
+        open("Me la cavo")
+        shot("welcome-level")
+        open("Not sure?")
+        shot("welcome-check")
+        open("I'll choose myself")
+        open("Avanti")
+        shot("welcome-voices")
+        open("Later")
+        runBlocking { app.container.settings.skipWelcome() }
         settle()
         shot("today")
         scrollShot("today-lower")
@@ -99,6 +111,9 @@ class ScreenTourTest {
         tab("Oggi", "Today")
         clickDescription("Look up a word")
         shot("lookup")
+        type("house")
+        Thread.sleep(1500)
+        shot("lookup-english")
         back()
         tab("Pratica")?.let {
             open("Coniuga")

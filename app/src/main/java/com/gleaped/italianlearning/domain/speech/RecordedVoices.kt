@@ -13,6 +13,10 @@ data class RecordedVoice(
     val description: String,
     /** The release asset that holds this voice's recordings. */
     val pack: String,
+    /** Two or three words for the welcome page. */
+    val short: String,
+    /** Rough size of the download. */
+    val approxMb: Int,
 )
 
 /** The learner's choice: [main] speaks the main lines, [second] the other speaker. */
@@ -35,20 +39,27 @@ object RecordedVoices {
     const val DEFAULT_PACK = "voicepack.zip"
 
     val women: List<RecordedVoice> = listOf(
-        RecordedVoice(AudioKey.VOICE_MAIN, "Chiara", "Calm, natural standard Italian, like an audiobook narrator. Comes with the sound-training voices.", DEFAULT_PACK),
-        RecordedVoice("g", "Velluto", "Low and velvety, slow and soothing, like late-night radio.", "voicepack-g.zip"),
-        RecordedVoice("i", "Vivace", "Young, warm and lively, like a radio presenter chatting with a friend.", "voicepack-i.zip"),
+        RecordedVoice(AudioKey.VOICE_MAIN, "Chiara", "Calm, natural standard Italian, like an audiobook narrator. Comes with the sound-training voices.", DEFAULT_PACK, "Calm and clear", 400),
+        RecordedVoice("g", "Velluto", "Low and velvety, slow and soothing, like late-night radio.", "voicepack-g.zip", "Low and velvety", 280),
+        RecordedVoice("i", "Vivace", "Young, warm and lively, like a radio presenter chatting with a friend.", "voicepack-i.zip", "Warm and lively", 250),
     )
 
     val men: List<RecordedVoice> = listOf(
-        RecordedVoice(AudioKey.VOICE_SECOND, "Marco", "Clear, friendly standard Italian at a calm pace. Comes with the sound-training voices.", DEFAULT_PACK),
-        RecordedVoice("h", "Velluto", "Deep and rich, calm and unhurried.", "voicepack-h.zip"),
-        RecordedVoice("j", "Vivace", "Young, upbeat and expressive, like chatting with a friend.", "voicepack-j.zip"),
+        RecordedVoice(AudioKey.VOICE_SECOND, "Marco", "Clear, friendly standard Italian at a calm pace. Comes with the sound-training voices.", DEFAULT_PACK, "Clear and friendly", 400),
+        RecordedVoice("h", "Velluto", "Deep and rich, calm and unhurried.", "voicepack-h.zip", "Deep and rich", 140),
+        RecordedVoice("j", "Vivace", "Young, upbeat and expressive, like chatting with a friend.", "voicepack-j.zip", "Upbeat and expressive", 130),
     )
 
     val all: List<RecordedVoice> = women + men
 
     val DEFAULT = VoiceChoiceCodes(AudioKey.VOICE_MAIN, AudioKey.VOICE_SECOND)
+
+    /** The voices of [choice], one per pack: a woman and a man who share a pack need it once. */
+    fun packsOf(choice: VoiceChoiceCodes): List<RecordedVoice> =
+        all.filter { it.code == choice.main || it.code == choice.second }.distinctBy { it.pack }
+
+    /** Rough size of everything [choice] needs. */
+    fun megabytes(choice: VoiceChoiceCodes): Int = packsOf(choice).sumOf { it.approxMb }
 
     /**
      * Reads the stored voice style: "main,second" codes, or the names used before the voices

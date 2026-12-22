@@ -9,10 +9,27 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The app's voice table and the render script's voices.json must agree, or recordings are never found. */
 class RecordedVoicesTest {
+    /** The welcome page lets people hear every voice before downloading anything. */
+    @Test
+    fun everyVoiceHasASampleInsideTheApp() {
+        RecordedVoices.all.forEach { voice ->
+            val file = java.io.File("src/main/assets/voices/${AudioKey.key(RecordedVoices.SAMPLE, voice.code)}.m4a")
+            assertTrue(voice.name, file.isFile && file.length() > 1000)
+        }
+    }
+
+    @Test
+    fun aSharedPackIsDownloadedOnce() {
+        assertEquals(1, RecordedVoices.packsOf(RecordedVoices.DEFAULT).size)
+        assertEquals(2, RecordedVoices.packsOf(VoiceChoiceCodes("g", "h")).size)
+        assertTrue(RecordedVoices.megabytes(VoiceChoiceCodes("g", "h")) > 0)
+    }
+
     private val config = run {
         val file = listOf(File("../tools/audio/voices.json"), File("tools/audio/voices.json")).first { it.isFile }
         Json.parseToJsonElement(file.readText()).jsonObject

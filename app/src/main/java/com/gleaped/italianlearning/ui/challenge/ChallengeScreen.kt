@@ -131,8 +131,8 @@ class ChallengeViewModel(
         viewModelScope.launch {
             val all = container.content.load()
             val completed = container.learning.completedLessonIds.first()
-            val unlockAll = container.settings.current().unlockAllUnits
-            val progress = CourseProgress(all.course, all.units, completed, unlockAll)
+            val settings = container.settings.current()
+            val progress = CourseProgress(all.course, all.units, completed, settings.unlockAllUnits, settings.startLevel)
             val ref = all.course.units.firstOrNull { it.id == unitId }
             val unit = all.units[unitId]
             if (ref != null && unit != null && progress.status(ref) == UnitStatus.UNLOCKED) {

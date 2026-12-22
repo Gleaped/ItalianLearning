@@ -301,9 +301,9 @@ fun UnitScreen(
             value = if (isLibrary) {
                 withContext(Dispatchers.Default) {
                     KnownWords(
-                        forms = TextCoverage.knownWords(o.content.course, o.content.units, o.completedLessons),
+                        forms = TextCoverage.knownWords(o.content.course, o.content.units, o.completedLessons, o.startLevel),
                         ranks = ranks,
-                        rankLimit = TextCoverage.rankLimit(o.content.units, o.completedLessons),
+                        rankLimit = TextCoverage.rankLimit(o.content.units, o.completedLessons, o.startLevel),
                     )
                 }
             } else {

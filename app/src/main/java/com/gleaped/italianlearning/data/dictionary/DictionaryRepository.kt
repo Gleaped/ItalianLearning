@@ -72,6 +72,9 @@ class DictionaryRepository(context: Context) {
         }
     }
 
+    /** Italian words for an English one. */
+    suspend fun fromEnglish(query: String): List<LemmaRow> = withStore { it.fromEnglish(query) }
+
     /**
      * Checks a written text (see [WritingChecker]). When the dictionary is not available the
      * report still has the pattern checks, but no spelling notes.
@@ -328,6 +331,13 @@ private class SqliteDictionaryStore(private val db: SQLiteDatabase) : Dictionary
         db.rawQuery(DictionarySql.VERBS_UP_TO, arrayOf(maxRank.toString(), limit.toString())).use { c ->
             buildList { while (c.moveToNext()) add(c.lemmaAt(0)) }
         }
+
+    override fun byMeaning(text: String, limit: Int): List<LemmaRow> {
+        val literal = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        return db.rawQuery(DictionarySql.BY_MEANING, arrayOf("%$literal%", limit.toString())).use { c ->
+            buildList { while (c.moveToNext()) add(c.lemmaAt(0)) }
+        }
+    }
 
     override fun lemma(id: Long): LemmaRow? =
         db.rawQuery(DictionarySql.LEMMA_BY_ID, arrayOf(id.toString())).use { c ->

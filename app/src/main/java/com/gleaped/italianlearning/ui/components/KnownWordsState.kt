@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.components
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -13,7 +14,7 @@ import kotlinx.coroutines.withContext
 
 /** The words met so far, rebuilt only when a lesson has been finished since last time. */
 private object KnownWordsCache {
-    var key: Set<String>? = null
+    var key: Pair<Set<String>, StartLevel>? = null
     var forms: Set<String> = emptySet()
     var rankLimit: Int = 0
 }
@@ -29,12 +30,13 @@ fun rememberKnownWords(): KnownWords? {
     LaunchedEffect(Unit) { container.libraryRanks.ensureLoaded() }
     val base by produceState<Pair<Set<String>, Int>?>(null) {
         val completed = container.learning.completedLessonIds.first()
+        val start = container.settings.current().startLevel
         value = withContext(Dispatchers.Default) {
-            if (KnownWordsCache.key != completed) {
+            if (KnownWordsCache.key != completed to start) {
                 val content = container.content.load()
-                KnownWordsCache.forms = TextCoverage.knownWords(content.course, content.units, completed)
-                KnownWordsCache.rankLimit = TextCoverage.rankLimit(content.units, completed)
-                KnownWordsCache.key = completed
+                KnownWordsCache.forms = TextCoverage.knownWords(content.course, content.units, completed, start)
+                KnownWordsCache.rankLimit = TextCoverage.rankLimit(content.units, completed, start)
+                KnownWordsCache.key = completed to start
             }
             KnownWordsCache.forms to KnownWordsCache.rankLimit
         }

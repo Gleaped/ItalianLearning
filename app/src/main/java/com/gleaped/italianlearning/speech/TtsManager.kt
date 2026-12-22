@@ -145,12 +145,12 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     }
 
     /**
-     * Plays the sample line in [voice], straight from its recordings, so Settings lets the learner
-     * hear the real voice. False when that voice is not downloaded.
+     * Plays the sample line in [voice], so the learner hears the real voice before choosing or
+     * downloading it. False when there is no recording of it.
      */
     fun playSample(voice: RecordedVoice): Boolean {
         val voicePack = pack ?: return false
-        val files = listOfNotNull(voicePack.fileFor(RecordedVoices.SAMPLE, voice.code))
+        val files = listOfNotNull(voicePack.sampleOf(voice))
         if (files.isEmpty()) return false
         if (_status.value == TtsStatus.READY) tts.stop()
         packPlayer.play(files, speed = (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
