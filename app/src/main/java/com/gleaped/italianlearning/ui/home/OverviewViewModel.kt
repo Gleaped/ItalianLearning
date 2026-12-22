@@ -51,6 +51,8 @@ data class Overview(
     /** Where the learner joined the course. */
     val startLevel: StartLevel = StartLevel.DEFAULT,
     val streak: Int,
+    /** Days with some practice, as epoch days. */
+    val activeDays: Set<Long> = emptySet(),
     val practicedToday: Boolean,
     /** Days since the last practice; 0 when practised today or never. */
     val daysAway: Int = 0,
@@ -150,6 +152,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             completedLessons = completed,
             startLevel = settings.startLevel,
             streak = Streak.current(days, today),
+            activeDays = days.toSet(),
             practicedToday = today in days,
             daysAway = days.maxOrNull()?.let { (today - it).toInt().coerceAtLeast(0) } ?: 0,
             dueReviews = counts.due,
