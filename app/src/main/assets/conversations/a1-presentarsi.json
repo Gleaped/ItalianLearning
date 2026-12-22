@@ -7,6 +7,10 @@
  "partner": "Marco",
  "minutes": 4,
  "start": "hello",
+ "again": [
+  "Ciao! Ci siamo già visti, vero? Io sono Marco. E tu, come ti chiami?",
+  "Ehi, che bello rivederti! Ricordami una cosa: come ti chiami?"
+ ],
  "states": [
   {
    "id": "hello",

@@ -170,7 +170,12 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
     var round by remember { mutableIntStateOf(0) }
     val partnerIsMan = scenario.partnerVoice != "woman"
     val engine = remember(scenario, round) {
-        ConversationEngine(scenario, lines = lines, canSay = { tts.hasVoiceFor(it, second = partnerIsMan) })
+        ConversationEngine(
+            scenario,
+            lines = lines,
+            canSay = { tts.hasVoiceFor(it, second = partnerIsMan) },
+            metBefore = container.conversations.entries.value.any { it.scenarioId == scenario.id },
+        )
     }
     val messages = remember(scenario, round) { mutableStateListOf<Message>() }
     var ended by remember(scenario, round) { mutableStateOf(false) }

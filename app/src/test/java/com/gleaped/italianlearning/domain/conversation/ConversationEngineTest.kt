@@ -28,6 +28,20 @@ class ConversationEngineTest {
     }
 
     @Test
+    fun aPartnerMetBeforeOpensLikeSomeoneWhoRemembers() {
+        for ((name, s) in scenarios()) {
+            assertTrue("$name has an opening for a second meeting", s.again.isNotEmpty())
+            val first = s.states.first { it.id == s.start }.say
+            assertTrue(name, ConversationEngine(s, Random(1)).open().lines.single() in first)
+            val again = ConversationEngine(s, Random(1), metBefore = true)
+            val line = again.open().lines.single()
+            assertTrue(name, line in s.again)
+            assertEquals("$name repeats what it said", listOf(line), again.respond(listOf("Può ripetere, per favore?")).lines)
+            assertTrue("$name: not recorded yet", ConversationEngine(s, Random(1), canSay = { it !in s.again }, metBefore = true).open().lines.single() in first)
+        }
+    }
+
+    @Test
     fun theModelAnswerOfEveryMomentIsUnderstoodAndReachesTheGoal() {
         for ((name, s) in scenarios()) {
             val e = ConversationEngine(s, Random(1))

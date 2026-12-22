@@ -8,6 +8,9 @@
   "partnerVoice": "woman",
   "minutes": 6,
   "start": "greet",
+  "again": [
+    "Pronto, sono Laura Bianchi. Ma la sua voce la conosco! Mi dica."
+  ],
   "states": [
     {
       "id": "greet",

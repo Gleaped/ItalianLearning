@@ -8,6 +8,9 @@
   "partnerVoice": "woman",
   "minutes": 6,
   "start": "greet",
+  "again": [
+    "Buongiorno, si accomodi. Cominciamo come l'altra volta: mi parli un po' di lei. Come si chiama e di dov'è?"
+  ],
   "states": [
     {
       "id": "greet",

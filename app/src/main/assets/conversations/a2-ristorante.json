@@ -20,6 +20,9 @@
   ]
  },
  "start": "greet",
+ "again": [
+  "Buonasera! Che piacere, siete tornati! Avete prenotato un tavolo?"
+ ],
  "states": [
   {
    "id": "greet",

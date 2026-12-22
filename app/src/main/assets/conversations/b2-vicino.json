@@ -7,6 +7,9 @@
   "partner": "Paolo, il vicino",
   "minutes": 6,
   "start": "greet",
+  "again": [
+    "Sì? Ah, buonasera, ci rivediamo! Mi dica."
+  ],
   "states": [
     {
       "id": "greet",

@@ -7,6 +7,9 @@
   "partner": "il giornalista",
   "minutes": 7,
   "start": "greet",
+  "again": [
+    "Buongiorno! Radio Città. Ma noi ci siamo già parlati! Due minuti per un'altra opinione? Il turismo di massa nelle città d'arte, secondo lei, è più una risorsa o un problema?"
+  ],
   "states": [
     {
       "id": "greet",

@@ -8,6 +8,9 @@
  "partnerVoice": "woman",
  "minutes": 8,
  "start": "greet",
+ "again": [
+  "Buongiorno, si accomodi. Ci siamo già incontrati, mi pare. Mi parli di nuovo un po' di lei."
+ ],
  "states": [
   {
    "id": "greet",

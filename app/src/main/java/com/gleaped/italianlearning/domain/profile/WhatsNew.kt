@@ -26,6 +26,7 @@ object WhatsNew {
         WhatsNewNote(18, "New: a third CELI 3 simulation, with exactly the exam's tasks and numbers: two texts to complete, seven sentences to rebuild and ten sentences to complete by ear."),
         WhatsNewNote(19, "New: in the lesson recordings where two people talk, each now has their own voice, and someone who says sono andata sounds like a woman. Download the newer recordings in Settings, Voci e audio, to hear it."),
         WhatsNewNote(20, "New: hold a finger on an Italian word on any screen, in a conversation too, and see what it means. All its forms open at the one you met. A verb's page has a round on that verb alone and shows your own slips with it. After a listening question you see the words that held the answer."),
+        WhatsNewNote(21, "New: the people in Conversazione remember you. Go back to a scene you have finished and Marco, Giulia or the waiter greets you as someone they know."),
     )
 
     /** The newest note the learner has not dismissed yet. */

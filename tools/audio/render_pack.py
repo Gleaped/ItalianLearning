@@ -410,6 +410,9 @@ def collect_conversations(out: Lines):
                     out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"])
+        # The opening when the two have talked before.
+        for line in sc.get("again", []):
+            out.add(line, partner)
         # Answers to the learner's own questions.
         for faq in sc.get("faq", []):
             for line in faq.get("say", []):

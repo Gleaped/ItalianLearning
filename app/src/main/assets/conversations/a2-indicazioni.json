@@ -7,6 +7,9 @@
  "partner": "un passante",
  "minutes": 5,
  "start": "ask",
+ "again": [
+  "Buongiorno! Ma noi ci siamo già visti, vero? Posso aiutarla?"
+ ],
  "states": [
   {
    "id": "ask",

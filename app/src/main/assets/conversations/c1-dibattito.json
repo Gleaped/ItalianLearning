@@ -8,6 +8,9 @@
  "partnerVoice": "woman",
  "minutes": 10,
  "start": "greet",
+ "again": [
+  "Riprendiamo la nostra discussione? Io resto convinta che il turismo di massa stia distruggendo le nostre città. Tu che ne pensi?"
+ ],
  "states": [
   {
    "id": "greet",

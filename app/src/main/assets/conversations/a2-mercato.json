@@ -20,6 +20,10 @@
     ]
   },
   "start": "greet",
+  "again": [
+    "Buongiorno! Che bello rivederla. Cosa le do oggi?",
+    "Eccola di nuovo! La frutta è ancora più buona dell'altra volta. Che cosa desidera?"
+  ],
   "states": [
     {
       "id": "greet",

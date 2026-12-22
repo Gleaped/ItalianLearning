@@ -8,6 +8,9 @@
   "partnerVoice": "woman",
   "minutes": 5,
   "start": "greet",
+  "again": [
+    "Eccoci di nuovo a organizzare! Allora, per il compleanno di Marco facciamo una cena? Che giorno ti va bene?"
+  ],
   "slots": {
     "day": [
       "venerdì",

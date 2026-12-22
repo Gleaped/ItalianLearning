@@ -7,6 +7,9 @@
   "partner": "Luca",
   "minutes": 6,
   "start": "greet",
+  "again": [
+    "Ciao… meno male che ci sei. L'altra volta parlare con te mi ha fatto bene, ma oggi sono di nuovo stanchissimo."
+  ],
   "states": [
     {
       "id": "greet",

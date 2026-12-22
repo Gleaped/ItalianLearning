@@ -22,6 +22,9 @@
   ]
  },
  "start": "greet",
+ "again": [
+  "Hotel Belvedere, buongiorno! Che piacere risentirla. Come posso aiutarla?"
+ ],
  "states": [
   {
    "id": "greet",

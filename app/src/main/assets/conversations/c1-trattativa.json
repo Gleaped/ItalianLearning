@@ -8,6 +8,9 @@
   "partnerVoice": "woman",
   "minutes": 7,
   "start": "greet",
+  "again": [
+    "Prego, si accomodi. Immagino che voglia riprendere il discorso dell'altra volta. Voleva parlarmi?"
+  ],
   "states": [
     {
       "id": "greet",

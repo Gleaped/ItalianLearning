@@ -61,6 +61,7 @@ object ScenarioCheck {
                 b.capture?.let { if (it !in s.slots) out += "${st.id}: capture $it is not a slot" }
             }
         }
+        if (s.again.any { it.isBlank() || '{' in it }) out += "again: a line is empty or has a slot, and nothing has been said yet to fill it"
         s.faq.forEachIndexed { i, f -> if (f.match.isEmpty() || f.say.isEmpty() || f.say.any { it.isBlank() }) out += "faq $i needs words and an answer" }
         val reachable = HashSet<String>()
         fun walk(id: String) {
