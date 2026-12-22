@@ -3,6 +3,8 @@
     <string name="app_name">Italiano</string>
     <string name="channel_reminders_name">Practice reminders</string>
     <string name="channel_reminders_description">Gentle nudges at the times you choose in Settings.</string>
+    <string name="channel_listening_name">Listening with the screen off</string>
+    <string name="channel_listening_description">The pause button while Radio or In cammino plays.</string>
     <string name="widget_title">Italiano · Oggi</string>
     <string name="widget_start">Inizia</string>
     <string name="widget_review">Ripasso</string>

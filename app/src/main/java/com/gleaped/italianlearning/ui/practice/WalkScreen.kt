@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.practice.WalkCard
@@ -55,53 +54,47 @@ import java.time.LocalDate
 fun WalkScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
-    val voice = remember { HandsFreeVoice(context) }
+    val voice = remember { HandsFreeVoice(context, container.tts) }
     DisposableEffect(Unit) {
         container.tts.stop()
         onDispose { voice.shutdown() }
     }
     val status by voice.status.collectAsState()
     val current by voice.current.collectAsState()
+    val playing by voice.playing.collectAsState()
     val finished by voice.finished.collectAsState()
 
     var cards by remember { mutableStateOf<List<WalkCard>?>(null) }
     var round by remember { mutableIntStateOf(0) }
-    var playing by remember { mutableStateOf(false) }
-    var pausedAt by remember { mutableIntStateOf(0) }
     var rate by remember { mutableStateOf(0.9f) }
     LaunchedEffect(round) {
+        voice.reset()
         rate = container.settings.current().speechRate
         val all = container.learning.walkCards()
         // A fresh round leaves out the words of the last one, so "another round" is new material.
         val previous = cards?.map { it.id }?.toSet().orEmpty()
         val fresh = all.filter { it.id !in previous }
         cards = WalkRound.choose(fresh.ifEmpty { all }, LocalDate.now().toEpochDay())
-        playing = false
-        pausedAt = 0
     }
     val chosen = cards
     val steps = remember(chosen) { WalkRound.sequence(chosen?.size ?: 0) }
     val prompts = remember(chosen, steps) {
         chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian) } }.orEmpty()
     }
-    LaunchedEffect(finished) {
-        if (finished) {
-            playing = false
-            container.learning.recordExtraPractice(prompts.size)
-        }
-    }
-
-    // The round is listened to, not looked at, but the screen must stay on for it to keep playing.
-    val view = LocalView.current
-    DisposableEffect(playing) {
-        view.keepScreenOn = playing
-        onDispose { view.keepScreenOn = false }
+    // Collected, not read as state: a round often ends with the screen off.
+    LaunchedEffect(prompts) {
+        voice.finished.collect { done -> if (done) container.learning.recordExtraPractice(prompts.size) }
     }
 
     fun start(from: Int) {
         voice.play(prompts, from, rate, WalkRound.ANSWER_PAUSE_MS, WalkRound.REPEAT_PAUSE_MS, WalkRound.AFTER_PAUSE_MS)
-        playing = true
     }
+    ScreenOffListening(
+        title = "In cammino",
+        playing = voice.playing,
+        onPlay = { start(if (voice.finished.value) 0 else voice.current.value.coerceAtLeast(0)) },
+        onPause = { voice.stop() },
+    )
 
     Scaffold(
         topBar = {
@@ -175,21 +168,17 @@ fun WalkScreen(onBack: () -> Unit) {
                     if (!finished) {
                         if (playing) {
                             OutlinedButton(
-                                onClick = {
-                                    pausedAt = current.coerceAtLeast(0)
-                                    voice.stop()
-                                    playing = false
-                                },
+                                onClick = { voice.stop() },
                                 modifier = Modifier.fillMaxWidth(),
                             ) { Text("Pause") }
                         } else {
-                            Button(onClick = { start(pausedAt) }, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (pausedAt > 0) "Resume" else "Start")
+                            Button(onClick = { start(current.coerceAtLeast(0)) }, modifier = Modifier.fillMaxWidth()) {
+                                Text(if (current > 0) "Resume" else "Start")
                             }
                         }
                     }
                     Text(
-                        "Extra practice: your review schedule is not changed. Keep the app open with the screen on while it plays.",
+                        "Extra practice: your review schedule is not changed. You can turn the screen off: pause and go on from the lock screen or your earbuds.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

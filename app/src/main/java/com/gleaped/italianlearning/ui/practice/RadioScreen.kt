@@ -36,7 +36,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.ListenChoose
@@ -86,12 +85,19 @@ fun RadioScreen(onBack: () -> Unit) {
         }
     }
     val episode = remember(all, episodeNo) { all?.let { Radio.episode(it) }.orEmpty() }
-    LaunchedEffect(finished) { if (finished) container.learning.recordExtraPractice(episode.size) }
-    val view = LocalView.current
-    DisposableEffect(playing) {
-        view.keepScreenOn = playing
-        onDispose { view.keepScreenOn = false }
+    // Collected, not read as state: an episode often ends with the screen off.
+    LaunchedEffect(episode) {
+        radio.finished.collect { done -> if (done) container.learning.recordExtraPractice(episode.size) }
     }
+    ScreenOffListening(
+        title = "Radio",
+        playing = radio.playing,
+        onPlay = {
+            val from = if (radio.finished.value) 0 else radio.current.value.coerceAtLeast(0)
+            radio.play(episode.map { it.text }, from, slow, Radio.PAUSE_MS)
+        },
+        onPause = { radio.stop() },
+    )
 
     Scaffold(
         topBar = {
@@ -118,7 +124,7 @@ fun RadioScreen(onBack: () -> Unit) {
                 ) {
                     Text(
                         "${episode.size} recordings from lessons you've finished, at natural speed, about ${Radio.minutes(episode)} min. " +
-                            "No questions: just listen. Hearing what you already understand, again and again, is how listening gets fast.",
+                            "No questions: just listen, with the screen off if you like. Hearing what you already understand, again and again, is how listening gets fast.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -148,7 +154,10 @@ fun RadioScreen(onBack: () -> Unit) {
                     }
                     if (finished) {
                         Text("Fine della puntata.", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                        Button(onClick = { episodeNo++ }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
+                        Button(onClick = {
+                            radio.reset()
+                            episodeNo++
+                        }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
                         OutlinedButton(onClick = { radio.play(episode.map { it.text }, 0, slow, Radio.PAUSE_MS) }, modifier = Modifier.fillMaxWidth()) {
                             Text("Play it again")
                         }

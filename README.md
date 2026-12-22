@@ -137,7 +137,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   used on three different days counts as yours.
 - **In cammino** — a hands-free round for a walk or the commute (Pratica): the phone says an English
   cue, pauses while you say the Italian aloud, then says the answer twice. Twelve deck words, each three times at
-  growing gaps (graduated-interval recall), about five minutes. Extra practice; the review schedule is not changed.
+  growing gaps (graduated-interval recall), about five minutes, in the natural voices where a word has a recording.
+  It goes on with the screen off, with pause and play on the lock screen and the earbuds. Extra practice; the review schedule is not changed.
 - **Diario** — a question a day about your own life (Pratica, or Progress), at A2 to C1, each inviting
   one structure ("Com'era la tua vita dieci anni fa?" → imperfetto). Three sentences, then the offline writing check;
   past days to reread, and entries kept in *I miei testi*.
@@ -146,7 +147,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   your first texts against your latest, month by month, and the date each structure or connector first appeared.
   Structures are found by their forms, so the counts are close rather than exact.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
-  in the natural voices, with no questions (Pratica). Text hidden unless you ask; *Slower*, *Again*, *Skip*.
+  in the natural voices, with no questions (Pratica). Text hidden unless you ask; *Slower*, *Again*, *Skip*. It goes on with the screen off.
 - **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
   model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
 - **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,
