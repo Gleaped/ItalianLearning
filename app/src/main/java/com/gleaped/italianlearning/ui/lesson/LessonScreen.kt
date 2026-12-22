@@ -307,6 +307,7 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                     speechEnabled = s.speechEnabled,
                     actions = actions,
                     revealTranscript = group == null,
+                    followUp = !s.lesson.timed,
                 )
                 if (group != null && s.index == group.last && s.feedback != null) {
                     TranscriptCard(group.mapNotNull { s.lesson.exercises[it] as? ListenChoose })

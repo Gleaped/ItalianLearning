@@ -761,6 +761,18 @@
             "Il tono è amichevole: ho salutato e ringraziato."
           ],
           "modelAnswer": "Ciao Andrea! Scusa se ti disturbo. Ti ricordi il libro di cucina che ti ho prestato? Me lo puoi restituire questa settimana? Mi serve per una cena sabato. E il caricabatterie ce l'hai ancora tu? Anche quello mi serve. Le chiavi del garage invece non sono urgenti: se vuoi, lasciale alla portinaia e me le dà lei. Se preferisci, passo io a prendere tutto giovedì sera. Grazie mille, a presto!"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-03-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Glielo ___ o lo porta via così?",
+          "answers": [
+            "incarto"
+          ],
+          "hint": "to wrap, io · i…",
+          "explanation": "incartare = to wrap"
         }
       ]
     }

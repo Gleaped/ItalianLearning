@@ -286,6 +286,18 @@
           "modelAnswer": "Mah, insomma. Lavoro tantissimo e ieri ho fatto le ore piccole per finire un progetto. In più sono al verde fino a fine mese. Non vedo l'ora che arrivino le vacanze!",
           "explanation": "Gli idiomi rendono la risposta viva e naturale, ma non esagerare: due o tre bastano.",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-05-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non vedo l'___ di partire.",
+          "answers": [
+            "ora"
+          ],
+          "hint": "(I) can't wait · o…",
+          "explanation": "non vedere l'ora di / che = to look forward to, can't wait"
         }
       ]
     },

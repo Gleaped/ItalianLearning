@@ -149,6 +149,19 @@
             "ma"
           ],
           "modelAnswer": "Sarei andato volentieri al cinema con i colleghi, ma ho dovuto finire una consegna. Avrei anche guardato la partita, ma ero troppo stanco."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-03-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi sono ___ di non aver accettato.",
+          "answers": [
+            "pentito",
+            "pentita"
+          ],
+          "hint": "to regret · p…",
+          "explanation": "pentirsi (di) = to regret, repent"
         }
       ]
     },
@@ -294,6 +307,18 @@
             "avrei voluto"
           ],
           "modelAnswer": "Avrei dovuto cominciare a studiare l'italiano prima di trasferirmi. Avrei voluto anche viaggiare di più quando ero più giovane, ma lavoravo troppo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-03-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il ministero ha ___ la notizia.",
+          "answers": [
+            "smentito"
+          ],
+          "hint": "to deny (officially) · s…",
+          "explanation": "smentire = to deny (officially)"
         }
       ]
     },
@@ -604,6 +629,18 @@
               "answer": 2
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-03-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi aveva ___ che avrebbe chiamato.",
+          "answers": [
+            "promesso"
+          ],
+          "hint": "to promise · p…",
+          "explanation": "promettere (promesso) = to promise"
         }
       ]
     },
@@ -781,6 +818,30 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-03-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Domani c'è ___ dei treni.",
+          "answers": [
+            "sciopero"
+          ],
+          "hint": "strike · s…",
+          "explanation": "lo sciopero = strike"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-03-l5-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ti offro un caffè per farmi ___.",
+          "answers": [
+            "perdonare"
+          ],
+          "hint": "to forgive · p…",
+          "explanation": "farsi perdonare = to make it up to someone"
         }
       ]
     }

@@ -311,6 +311,16 @@ def collect_sounds(out: Lines):
                     out.add(word, code, twins=False)
 
 
+# Same as FollowUp.ALL in the app (FollowUpTest checks it).
+FOLLOW_UPS = [
+    "E perché?",
+    "Mi interessa. Un esempio?",
+    "E com'è andata a finire?",
+    "E chi la pensa diversamente, che cosa direbbe?",
+    "E che effetto fa?",
+]
+
+
 def collect_conversations(out: Lines):
     for f in sorted((ASSETS / "conversations").glob("*.json")):
         sc = json.loads(f.read_text(encoding="utf-8"))
@@ -337,6 +347,10 @@ def collect_conversations(out: Lines):
         for line in group:
             out.add(line, "a")
             out.add(line, "b")
+    # The questions after a spoken answer in a lesson (domain/practice/FollowUp.kt), in both voices.
+    for line in FOLLOW_UPS:
+        out.add(line, "a")
+        out.add(line, "b")
     # The goodbyes at the end of the day's session (SessionEndScreen.kt).
     out.add("A domani!", "b")
     out.add("Arrivederci!", "a")

@@ -169,6 +169,19 @@
             "parlò"
           ],
           "modelAnswer": "Il ragazzo entrò, salutò tutti e parlò a lungo con il nonno."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-02-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La ___ si svolge a Palermo.",
+          "answers": [
+            "vicenda",
+            "storia"
+          ],
+          "hint": "story, events · v…",
+          "explanation": "la vicenda = story, events"
         }
       ]
     },
@@ -343,6 +356,18 @@
             "Ho scritto gli accenti (ì, ò) quando servono."
           ],
           "modelAnswer": "Mio bisnonno fu un contadino della Toscana. Ebbe sette figli e fu un uomo molto generoso. Ebbe una vita dura, ma non si lamentò mai."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-02-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La ___ del romanzo è molto complessa.",
+          "answers": [
+            "trama"
+          ],
+          "hint": "plot · t…",
+          "explanation": "la trama = plot"
         }
       ]
     },
@@ -781,6 +806,18 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-02-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il ___ è un medico napoletano.",
+          "answers": [
+            "protagonista"
+          ],
+          "hint": "main character · p…",
+          "explanation": "il protagonista = main character"
         }
       ]
     },
@@ -939,6 +976,18 @@
             "Ho usato connettivi: all'improvviso, poco dopo, alla fine."
           ],
           "modelAnswer": "Era una sera di ottobre e pioveva da ore. Il paese sembrava addormentato e nelle strade non c'era nessuno. Paolo tornava a casa dal lavoro, stanco e un po' triste, quando all'improvviso vide una luce accesa nella vecchia stazione, chiusa da anni. Si fermò, incuriosito, e si avvicinò alla finestra. Dentro c'era un uomo anziano che leggeva un giornale ingiallito. Paolo bussò al vetro. L'uomo alzò gli occhi, sorrise e gli fece cenno di entrare. «Ti aspettavo», disse soltanto. Paolo non capì, ma entrò lo stesso. Quella sera la sua vita cambiò per sempre."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-02-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La chiesa risale al XII ___.",
+          "answers": [
+            "secolo"
+          ],
+          "hint": "century · s…",
+          "explanation": "il secolo = century"
         }
       ]
     }

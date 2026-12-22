@@ -898,6 +898,30 @@
             "Ho chiuso con una domanda o un saluto."
           ],
           "modelAnswer": "Ciao Luca! Il mio quartiere è tranquillo e comodo. Per la spesa grande vado al supermercato: ci vado il venerdì sera e a piedi ci metto un quarto d'ora. La frutta però la compro al mercato, perché è più buona. Ci vado il sabato mattina e di solito ne prendo due o tre chili. C'è anche un forno sotto casa: ieri ci ho comprato del pane e ne ho già mangiato metà! E nel tuo quartiere come ti trovi?"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-02-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Al ___ della frutta c'è sempre la fila.",
+          "answers": [
+            "banco"
+          ],
+          "hint": "stall, counter · b…",
+          "explanation": "il banco = stall, counter"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-02-l5-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Compro la verdura dal ___ sotto casa.",
+          "answers": [
+            "fruttivendolo"
+          ],
+          "hint": "greengrocer · f…",
+          "explanation": "il fruttivendolo = greengrocer"
         }
       ]
     }

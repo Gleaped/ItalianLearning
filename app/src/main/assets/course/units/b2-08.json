@@ -160,6 +160,18 @@
             "pendolari"
           ],
           "modelAnswer": "La linea ferroviaria sarà chiusa per tre settimane per dei lavori. I treni verranno sostituiti da autobus. I pendolari hanno protestato perché non erano stati consultati."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-08-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il ___ sarà pronto venerdì.",
+          "answers": [
+            "referto"
+          ],
+          "hint": "medical report, test results · r…",
+          "explanation": "il referto = medical report, test results"
         }
       ]
     },
@@ -290,6 +302,18 @@
             "di portare"
           ],
           "modelAnswer": "Mi hanno chiamato dal centro prelievi e mi hanno detto che la prenotazione era stata spostata a venerdì. Mi hanno detto di venire a digiuno e di portare la tessera sanitaria."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-08-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Hanno firmato una ___ contro il progetto.",
+          "answers": [
+            "petizione"
+          ],
+          "hint": "petition · p…",
+          "explanation": "la petizione = petition"
         }
       ]
     },
@@ -426,6 +450,19 @@
             "penso che"
           ],
           "modelAnswer": "Pensavo che la città fosse più piccola. Adesso penso che sia molto bella ma cara."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-08-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Alcune corse sono state ___.",
+          "answers": [
+            "soppresse",
+            "cancellate"
+          ],
+          "hint": "to cancel (a train or bus) · s…",
+          "explanation": "sopprimere (una corsa) = to cancel (a train or bus service)"
         }
       ]
     },
@@ -579,6 +616,18 @@
             "Ho scritto in modo informale."
           ],
           "modelAnswer": "Caro Luca, nel mio quartiere hanno chiuso la strada principale. Il comune ha spiegato che la strada sarebbe stata riaperta dopo un mese. Pensavo che fosse una cosa rapida, ma i lavori sono molto lunghi."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-08-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Abbiamo raccolto mille ___.",
+          "answers": [
+            "firme"
+          ],
+          "hint": "signatures · f…",
+          "explanation": "raccogliere firme = to collect signatures"
         }
       ]
     }

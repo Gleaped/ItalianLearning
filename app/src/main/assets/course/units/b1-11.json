@@ -313,6 +313,18 @@
             "non avevo mai"
           ],
           "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stato/a in Italia, ma avevo già visto molti film italiani."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-11-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___, è stata una giornata storta.",
+          "answers": [
+            "Insomma"
+          ],
+          "hint": "in short, basically · i…",
+          "explanation": "insomma = in short, basically"
         }
       ]
     },
@@ -459,6 +471,18 @@
             "appena"
           ],
           "modelAnswer": "Prima di uscire ho bevuto un caffè. Appena sono arrivato/a in ufficio ho letto le email. Dopo aver finito la riunione sono andato a pranzo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-11-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho perso la ___ a Roma.",
+          "answers": [
+            "coincidenza"
+          ],
+          "hint": "(train) connection · c…",
+          "explanation": "la coincidenza = (train) connection; coincidence"
         }
       ]
     },

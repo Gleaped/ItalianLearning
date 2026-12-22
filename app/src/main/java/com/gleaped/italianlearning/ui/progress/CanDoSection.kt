@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.domain.progress.Retention
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +36,11 @@ fun CanDoSection() {
     val c = content ?: return
     val items = CanDo.items(c.course, c.units, completed)
     val done = items.filter { it.done }.asReversed()
+    val attempts by container.learning.attempts.collectAsStateWithLifecycle(emptyList())
+    val held = remember(attempts, c) {
+        val unitOf = c.units.values.flatMap { u -> u.lessons.map { it.id to u.id } }.toMap()
+        Retention.heldUnits(attempts, unitOf::get)
+    }
     val next = items.firstOrNull { !it.done }
     var showAll by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
@@ -52,7 +59,7 @@ fun CanDoSection() {
                     Text("✓", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     Column(Modifier.weight(1f)) {
                         Text(item.text, style = MaterialTheme.typography.bodyLarge)
-                        Text(item.level, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text(if (item.unitId in held) "${item.level} · still right three weeks later" else item.level, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
             }

@@ -160,6 +160,18 @@
               "answer": 2
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-04-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "L'agenzia ha deciso di venirci ___.",
+          "answers": [
+            "incontro"
+          ],
+          "hint": "to meet (us) halfway · i…",
+          "explanation": "venire incontro a qualcuno = to meet someone halfway"
         }
       ]
     },
@@ -336,6 +348,18 @@
             "Tra 120 e 180 parole."
           ],
           "modelAnswer": "Oggetto: Reclamo per il soggiorno dal 3 al 10 agosto – prenotazione n. 4521\n\nGentili Signori,\nVi scrivo in merito al soggiorno presso l'appartamento «Bilocale vista mare», prenotato tramite la Vostra agenzia per la settimana dal 3 al 10 agosto.\nPurtroppo l'appartamento non corrispondeva alla descrizione dell'annuncio. La spiaggia, che secondo l'annuncio era «a due passi», si trovava a quasi un chilometro. Inoltre il condizionatore del soggiorno non funzionava e il tecnico è arrivato solo dopo tre giorni. Pensavo che la zona fosse tranquilla e mi aspettavo che i servizi descritti fossero disponibili.\nRitengo giusto che mi sia riconosciuto un rimborso. Vi sarei grato se poteste rimborsarmi almeno il 40% della somma versata.\nIn attesa di un Vostro cortese riscontro, porgo distinti saluti.\n{name}"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-04-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non ___ il rimborso totale.",
+          "answers": [
+            "pretendo"
+          ],
+          "hint": "to demand, to expect, io · p…",
+          "explanation": "pretendere = to demand, expect (strongly)"
         }
       ]
     },
@@ -507,6 +531,18 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-04-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ci scusiamo per i ___.",
+          "answers": [
+            "disagi"
+          ],
+          "hint": "inconvenience, plural · d…",
+          "explanation": "il disagio = inconvenience, discomfort"
         }
       ]
     },
@@ -652,6 +688,18 @@
             "Almeno 100 parole."
           ],
           "modelAnswer": "Ciao Laura,\nti racconto com'è finita la storia della casa al mare! Pensavamo che fosse a due passi dalla spiaggia e che la zona fosse tranquillissima. Invece il mare era a un chilometro e sotto le finestre c'era un bar aperto fino alle due. In più il tecnico, che doveva venire il giorno dopo, è arrivato dopo tre giorni!\nAvrei voluto restare e rilassarmi, ma non era possibile. Al ritorno ho scritto un reclamo. All'inizio mi hanno offerto solo il venti per cento, ma alla fine ci siamo accordati sul trenta. Se fossi in te, controllerei sempre le recensioni prima di prenotare!\nUn abbraccio,\n{name}"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-04-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi rendo ___ che non è colpa Sua.",
+          "answers": [
+            "conto"
+          ],
+          "hint": "to realise · c…",
+          "explanation": "rendersi conto (che) = to realise (that)"
         }
       ]
     }

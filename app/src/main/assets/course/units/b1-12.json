@@ -146,6 +146,32 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Era tardi, ___ sono tornato a casa.",
+          "answers": [
+            "quindi",
+            "perciò",
+            "così"
+          ],
+          "hint": "so, therefore · q…",
+          "explanation": "quindi = so, therefore"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l1-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il pezzo di ___ è arrivato.",
+          "answers": [
+            "ricambio"
+          ],
+          "hint": "spare (part) · r…",
+          "explanation": "il pezzo di ricambio = spare part"
         }
       ]
     },
@@ -291,6 +317,30 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non è lontano, ___, è vicinissimo.",
+          "answers": [
+            "anzi"
+          ],
+          "hint": "on the contrary · a…",
+          "explanation": "anzi = actually, on the contrary"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l2-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho pagato la ___ della luce.",
+          "answers": [
+            "bolletta"
+          ],
+          "hint": "utility bill · b…",
+          "explanation": "la bolletta = utility bill"
         }
       ]
     },
@@ -400,6 +450,30 @@
             "al tuo posto"
           ],
           "modelAnswer": "Penso che sia un'idea interessante. Secondo me le persone lavorano meglio quando sono riposate. Però dubito che tutte le aziende siano pronte."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Io prendo il treno, lui ___ va in macchina.",
+          "answers": [
+            "invece"
+          ],
+          "hint": "instead, on the other hand · i…",
+          "explanation": "invece = instead, on the other hand"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l3-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "L'avviso è in ___.",
+          "answers": [
+            "bacheca"
+          ],
+          "hint": "noticeboard · b…",
+          "explanation": "la bacheca = noticeboard"
         }
       ]
     },
@@ -522,6 +596,30 @@
             "Ho usato un pronome relativo (che, cui)."
           ],
           "modelAnswer": "Caro Marco, ieri sono andato in banca per aprire un conto. Quando sono arrivato, lo sportello era già chiuso, ma una signora gentile mi ha detto che il direttore mi avrebbe ricevuto. Ho aspettato un'ora. Penso che il servizio non sia sempre efficiente, ma l'impiegato con cui ho parlato era molto cortese. Mi ha dato il modulo di cui avevo bisogno e domani lo riporterò compilato. Appena avrò il conto, ti scriverò. Un abbraccio!"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Abbiamo un ___ all'impianto elettrico.",
+          "answers": [
+            "guasto"
+          ],
+          "hint": "breakdown, fault · g…",
+          "explanation": "il guasto = breakdown, fault"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-12-l4-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho rinnovato il permesso di ___.",
+          "answers": [
+            "soggiorno"
+          ],
+          "hint": "residence, stay · s…",
+          "explanation": "il permesso di soggiorno = residence permit"
         }
       ]
     }

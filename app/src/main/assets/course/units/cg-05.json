@@ -896,6 +896,18 @@
           "instruction": "Scrivi la lettera.",
           "id": "cg-05-l5-e08",
           "stage": "use"
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-05-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Chiedo un ___ per i lavori.",
+          "answers": [
+            "preventivo"
+          ],
+          "hint": "quote, estimate · p…",
+          "explanation": "il preventivo = quote, estimate"
         }
       ]
     }

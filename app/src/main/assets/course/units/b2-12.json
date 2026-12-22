@@ -344,6 +344,30 @@
               "text": "La pratica è in lavorazione. La richiameremo noi."
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-12-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La ___ centrale è in piazza Duomo.",
+          "answers": [
+            "sede"
+          ],
+          "hint": "office, headquarters · s…",
+          "explanation": "la sede = office, headquarters, premises"
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-12-l2-w02",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho preso in ___ tre libri.",
+          "answers": [
+            "prestito"
+          ],
+          "hint": "(to take) on loan · p…",
+          "explanation": "prendere in prestito = to borrow"
         }
       ]
     },
@@ -505,6 +529,18 @@
             "avrei"
           ],
           "modelAnswer": "Se vincessi un viaggio, andrei in Giappone. Se avessi studiato di più a scuola, oggi parlerei meglio le lingue."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-12-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non ___ questa scelta.",
+          "answers": [
+            "condivido"
+          ],
+          "hint": "to agree with, io · c…",
+          "explanation": "condividere (una scelta) = to agree with, to share (a decision)"
         }
       ]
     },
@@ -639,6 +675,18 @@
             "Ho fatto una proposta con se + imperfetto."
           ],
           "modelAnswer": "Egregio direttore, le scrivo in merito alla chiusura della biblioteca di quartiere. La decisione è stata presa dal comune, che ha dichiarato che la struttura sarebbe stata chiusa per mancanza di fondi. Benché capisca le difficoltà, penso che sia una perdita. Se fosse possibile, propongo di ridurre gli orari. In attesa di un suo riscontro, porgo distinti saluti."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-12-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "I ___ sono passati per il controllo della residenza.",
+          "answers": [
+            "vigili"
+          ],
+          "hint": "local police · v…",
+          "explanation": "i vigili (la polizia municipale) = local police"
         }
       ]
     }

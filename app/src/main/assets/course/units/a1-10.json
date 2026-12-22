@@ -129,6 +129,18 @@
             "lavoro"
           ],
           "modelAnswer": "Mi chiamo {name}. Sono di Manchester e abito a Torino. Lavoro in un ufficio."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-10-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La farmacia è a ___.",
+          "answers": [
+            "sinistra"
+          ],
+          "hint": "left · s…",
+          "explanation": "a sinistra = on the left"
         }
       ]
     },

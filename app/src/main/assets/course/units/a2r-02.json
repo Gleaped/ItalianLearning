@@ -146,6 +146,18 @@
             "da bambino"
           ],
           "modelAnswer": "Da bambino abitavo in una piccola città con i miei genitori e mia sorella."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-02-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il mio ___ era molto tranquillo.",
+          "answers": [
+            "quartiere"
+          ],
+          "hint": "neighbourhood · q…",
+          "explanation": "il quartiere = neighbourhood"
         }
       ]
     },
@@ -488,6 +500,18 @@
             "Ho controllato le desinenze (-vo, -va, -vamo…)."
           ],
           "modelAnswer": "Da bambino giocavo a calcio ogni giorno. Il sabato andavo al mercato con mia madre. Di solito mangiavamo dai nonni la domenica e spesso restavamo lì fino a sera."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-02-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non mi ___ mai.",
+          "answers": [
+            "annoiavo"
+          ],
+          "hint": "to get bored, io · a…",
+          "explanation": "annoiarsi = to get bored"
         }
       ]
     },
@@ -850,6 +874,18 @@
               "text": "Allora qui deve provare il parco dietro la chiesa. Le piacerà!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-02-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Giocavamo in ___ dopo la scuola.",
+          "answers": [
+            "cortile"
+          ],
+          "hint": "courtyard · c…",
+          "explanation": "il cortile = courtyard"
         }
       ]
     }

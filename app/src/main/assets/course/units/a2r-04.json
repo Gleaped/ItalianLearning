@@ -192,6 +192,18 @@
               ]
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-04-l1-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ecco il ___, buona giornata.",
+          "answers": [
+            "resto"
+          ],
+          "hint": "change (money) · r…",
+          "explanation": "il resto = change (money)"
         }
       ]
     },
@@ -500,6 +512,18 @@
               "text": "Perfetto, grazie!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-04-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Mi fa uno ___?",
+          "answers": [
+            "sconto"
+          ],
+          "hint": "discount · s…",
+          "explanation": "lo sconto = discount"
         }
       ]
     },

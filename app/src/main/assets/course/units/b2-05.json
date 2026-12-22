@@ -343,6 +343,18 @@
               "answer": 1
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-05-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il comune ha pubblicato un ___.",
+          "answers": [
+            "comunicato"
+          ],
+          "hint": "official statement, press release · c…",
+          "explanation": "il comunicato = official statement, press release"
         }
       ]
     },
@@ -476,6 +488,18 @@
             "vengono"
           ],
           "modelAnswer": "Nel mio ufficio la posta viene ritirata alle nove e le riunioni vengono fissate il lunedì. Il portone viene chiuso alle otto di sera."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-05-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Non lasciate bagagli ___.",
+          "answers": [
+            "incustoditi"
+          ],
+          "hint": "unattended · i…",
+          "explanation": "incustodito = unattended"
         }
       ]
     },
@@ -634,6 +658,18 @@
               "answer": 2
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-05-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Qui la raccolta ___ è obbligatoria.",
+          "answers": [
+            "differenziata"
+          ],
+          "hint": "separate (waste collection) · d…",
+          "explanation": "la raccolta differenziata = recycling (separate collection)"
         }
       ]
     },

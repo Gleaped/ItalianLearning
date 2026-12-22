@@ -307,6 +307,18 @@
             "essendo"
           ],
           "modelAnswer": "Pur essendo molto stanca, sono andata a correre. Pur avendo l'ombrello, mi sono bagnata comunque."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-10-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Legga il ___ di consegna prima di firmarlo.",
+          "answers": [
+            "verbale"
+          ],
+          "hint": "(handover) report · v…",
+          "explanation": "il verbale di consegna = handover report"
         }
       ]
     },
@@ -446,6 +458,18 @@
             "Ho usato dopo o prima di."
           ],
           "modelAnswer": "Una volta compilato il modulo, bisogna inviarlo online. Ricevuta la conferma, si prenota un appuntamento. Presentati i documenti, si ritira la tessera."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-10-l3-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Il tecnico ha controllato la ___.",
+          "answers": [
+            "caldaia"
+          ],
+          "hint": "boiler · c…",
+          "explanation": "la caldaia = boiler"
         }
       ]
     },

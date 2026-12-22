@@ -680,6 +680,19 @@
             "Ho scelto bene tra piaceva e è piaciuto."
           ],
           "modelAnswer": "Ciao Marco! Il viaggio a Torino è stato bellissimo: mi sono piaciuti molto i musei e la cena in centro mi è piaciuta moltissimo. La prossima volta mi piacerebbe vedere anche le montagne. Vorrei restare un giorno in più!"
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2-02-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "La ___ mi è piaciuta.",
+          "answers": [
+            "mostra",
+            "esposizione"
+          ],
+          "hint": "exhibition · m…",
+          "explanation": "la mostra = exhibition"
         }
       ]
     }

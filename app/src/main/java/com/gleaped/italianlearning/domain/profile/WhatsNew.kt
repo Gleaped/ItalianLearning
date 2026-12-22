@@ -22,6 +22,7 @@ object WhatsNew {
         WhatsNewNote(14, "New: calmer screens. After an answer you see one reason, and Perché? or Altro opens the rest. Pratica is now a few doors, each with one round to start with. Progressi begins with what you can do, and in A1 and A2 every instruction has its English beneath."),
         WhatsNewNote(15, "New: a simulated paper is marked like the real CELI, part by part, and that is what the estimate now uses. After a reading you can tell it back in your own words and compare. Grammar cards in Ripasso ask a different sentence each time."),
         WhatsNewNote(16, "New: a backup now holds your settings too, and the app keeps a weekly safety copy of its own (Settings, Dati e backup). Voice downloads carry on after a lost connection, and Voci e audio says when newer recordings are ready."),
+        WhatsNewNote(17, "New: after a spoken answer in a lesson, you may get one more question about what you said. It is never marked. Lessons also practise ninety unit words that no exercise used before, and Cosa so fare shows what still holds weeks later."),
     )
 
     /** The newest note the learner has not dismissed yet. */

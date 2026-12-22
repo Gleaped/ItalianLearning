@@ -97,6 +97,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Simulated papers marked like the CELI** — each task carries its real marks (A.1 three an answer, B twenty a
   text, C.2 two a sentence) and each part is turned into the exam's points (`domain/progress/MockMarks.kt`,
   `mocks.txt`, in backups). The estimate uses the latest mark of each part and your own scores from a full *Esame orale*.
+- **One more question**: after a spoken answer in a lesson, a question about what was said (`domain/practice/FollowUp.kt`): the
+  reason, an example, the ending or the other side. Never marked, and not on timed papers.
 - **Racconta il testo** — after a reading from B1 up, tell it back for about a minute, listen to yourself and compare
   with the text. Recorded on the phone only, deleted on leaving, never scored.
 - **Grammar cards ask a new sentence** — after the first time, a grammar card in Ripasso takes another question from

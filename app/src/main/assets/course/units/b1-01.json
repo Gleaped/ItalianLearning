@@ -951,6 +951,18 @@
               "text": "Niente di speciale, sono rimasta a casa a riposarmi. Buona settimana!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-01-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Avevo un ___ dal dentista alle dieci.",
+          "answers": [
+            "appuntamento"
+          ],
+          "hint": "appointment · a…",
+          "explanation": "l'appuntamento (m.) = appointment"
         }
       ]
     }

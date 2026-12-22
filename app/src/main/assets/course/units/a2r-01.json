@@ -693,6 +693,19 @@
             "Ho usato anche un verbo con avere (ho fatto, ho preso…)."
           ],
           "modelAnswer": "Stamattina mi sono svegliato/a alle sei e mezza. Mi sono lavato/a e mi sono vestito/a, poi ho fatto colazione con un caffè e due biscotti. Sono uscito/a di casa alle sette e ho preso l'autobus per andare al lavoro."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-01-l4-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Domenica mi sono ___.",
+          "answers": [
+            "riposata",
+            "riposato"
+          ],
+          "hint": "to rest · r…",
+          "explanation": "riposarsi = to rest"
         }
       ]
     },

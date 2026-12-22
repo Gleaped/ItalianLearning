@@ -374,6 +374,18 @@
             }
           ],
           "instruction": "Recita la conversazione."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cg-07-l2-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Meno ___ che hai chiamato.",
+          "answers": [
+            "male"
+          ],
+          "hint": "thank goodness · m…",
+          "explanation": "meno male = thank goodness"
         }
       ]
     },

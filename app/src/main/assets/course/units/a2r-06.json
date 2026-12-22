@@ -924,6 +924,18 @@
               "text": "Perfetto, allora stasera comprerò io i biglietti!"
             }
           ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-06-l5-w01",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "___ andrò dal medico.",
+          "answers": [
+            "Dopodomani"
+          ],
+          "hint": "the day after tomorrow · d…",
+          "explanation": "dopodomani = the day after tomorrow"
         }
       ]
     }
