@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.data.settings
 
+import com.gleaped.italianlearning.domain.backup.PreferenceCodec
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.profile.WhatsNew
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -123,7 +126,11 @@ data class ReminderState(
     val openedUnitIds: Set<String> = emptySet(),
 )
 
-private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    // A damaged file would otherwise stop the app at every start: begin again with the defaults.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 class SettingsRepository(context: Context) {
     private val store = context.applicationContext.settingsStore
@@ -185,6 +192,39 @@ class SettingsRepository(context: Context) {
 
     suspend fun saveLessonCheckpoint(checkpoint: LessonCheckpoint) =
         store.edit { it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encode(checkpoint) }
+
+    /** Every setting and counter that belongs to the learner rather than to this phone, for a backup. */
+    suspend fun exportForBackup(): Map<String, String> =
+        store.data.first().asMap().entries
+            .filter { it.key.name !in PHONE_ONLY }
+            .mapNotNull { (key, value) -> PreferenceCodec.encode(value)?.let { key.name to it } }
+            .toMap()
+
+    /** Puts back what [exportForBackup] saved; names this version does not know are ignored. */
+    suspend fun importFromBackup(saved: Map<String, String>) {
+        if (saved.isEmpty()) return
+        store.edit { p ->
+            saved.forEach { (name, raw) ->
+                if (name in PHONE_ONLY) return@forEach
+                when (val value = PreferenceCodec.decode(raw)) {
+                    is Boolean -> p[booleanPreferencesKey(name)] = value
+                    is Int -> p[intPreferencesKey(name)] = value
+                    is Long -> p[longPreferencesKey(name)] = value
+                    is Float -> p[floatPreferencesKey(name)] = value
+                    is String -> p[stringPreferencesKey(name)] = value
+                    is Set<*> -> p[stringSetPreferencesKey(name)] = value.filterIsInstance<String>().toSet()
+                }
+            }
+        }
+    }
+
+    /** What a reset clears besides the progress itself: counters and logs, not choices. */
+    suspend fun clearLearnerData() = store.edit { p ->
+        listOf(
+            Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
+            Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
+        ).forEach { p.remove(it) }
+    }
 
     suspend fun clearLessonCheckpoint() = store.edit { it.remove(Keys.lessonCheckpoint) }
 
@@ -395,6 +435,12 @@ class SettingsRepository(context: Context) {
     }
 
     private companion object {
+        /** Tied to this phone or this moment, so neither saved in a backup nor taken from one. */
+        val PHONE_ONLY = setOf(
+            "last_opened_millis", "last_reminder_fired_millis", "quiet_speech_until", "lesson_checkpoint",
+            "voice_name", "whisper_enabled", "whisper_model",
+        )
+
         fun decodeHistory(raw: String?): List<String> =
             raw?.split('\n')?.filter { it.isNotBlank() } ?: emptyList()
 

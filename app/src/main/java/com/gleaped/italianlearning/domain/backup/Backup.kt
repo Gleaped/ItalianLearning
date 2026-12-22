@@ -47,7 +47,7 @@ data class BackupDay(val epochDay: Long, val lessonsCompleted: Int, val cardsRev
 
 /**
  * Everything the learner has built up: finished lessons, every answer, the review deck with its
- * schedule, the days practised and the saved writing. Settings and reminders are not included.
+ * schedule, the days practised, the saved writing and the settings. Reminder times are not included.
  */
 @Serializable
 data class Backup(
@@ -64,6 +64,8 @@ data class Backup(
      * phrase repertoire, traps, Palestra memory, C-test scores, Scioltezza results, the error notebook. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
      */
     val files: Map<String, String> = emptyMap(),
+    /** Settings and the learner's counters, by name (see [PreferenceCodec]). What belongs to one phone is left out. */
+    val settings: Map<String, String> = emptyMap(),
 )
 
 /** The backup file format. Pure Kotlin. */
@@ -73,6 +75,9 @@ object BackupCodec {
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
     val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt")
+
+    /** The side files a reset clears: scores and drill memory. What the learner wrote or said, and reports, stay. */
+    val PROGRESS_FILES = listOf("phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt")
 
     /** The side files of [backup] that may be written back, with names outside [SIDE_FILES] dropped. */
     fun restorableFiles(backup: Backup): Map<String, String> = backup.files.filterKeys { it in SIDE_FILES }

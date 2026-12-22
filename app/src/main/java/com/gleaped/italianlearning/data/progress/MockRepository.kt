@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.progress
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.progress.MockMarks
 import com.gleaped.italianlearning.domain.progress.MockResult
@@ -24,19 +25,12 @@ class MockRepository private constructor(context: Context) {
         val all = MockMarks.add(loadLocked(), marks)
         _results.value = all
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, "$FILE.tmp")
-                tmp.writeText(MockMarks.serialize(all))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(MockMarks.serialize(all))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, MockMarks.serialize(all))
         }
     }
 
     private suspend fun loadLocked(): List<MockResult> = _results.value ?: withContext(Dispatchers.IO) {
-        MockMarks.parse(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+        MockMarks.parse(SideFile.read(file))
     }.also { _results.value = it }
 
     companion object {

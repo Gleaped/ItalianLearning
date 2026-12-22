@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.conversation
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import com.gleaped.italianlearning.domain.conversation.PartnerLines
 import android.content.Context
 import com.gleaped.italianlearning.domain.conversation.ConversationLog
@@ -56,7 +57,7 @@ class ConversationRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _entries.value = withContext(Dispatchers.IO) {
-            ConversationLog.decode(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            ConversationLog.decode(SideFile.read(file))
         }
         loaded = true
     }
@@ -66,14 +67,7 @@ class ConversationRepository(context: Context) {
         val next = ConversationLog.add(_entries.value, entry)
         _entries.value = next
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(ConversationLog.encode(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(ConversationLog.encode(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, ConversationLog.encode(next))
         }
     }
 

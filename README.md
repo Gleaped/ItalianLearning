@@ -15,7 +15,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   The Ripasso tab shows a quiet dot, not a count, when cards are waiting.
 - **Settings** — a short menu of seven pages, each row saying how it is set now: *Tu e l'esame* (name, exam day),
   *Promemoria*, *Voci e audio* (recorded voices, speed, playback; the phone voice folded away), *Parlare* (microphone and
-  recogniser), *Studio* (new cards, retention, core words, unlock all), *Aspetto* and *Dati e backup*.
+  recogniser), *Studio* (new cards, retention, core words, unlock all), *Aspetto* and *Dati e backup* (a backup carries settings too; the app keeps weekly safety copies in `copies/`).
 - **Today** — calm layers, each with one job: the greeting and streak; *La sessione di oggi*, the one
   thing to do now; then *Suggeriti* (three picks for today, the rest behind "Show all") and *Il tuo percorso* (current level, exam
   countdown, a one-line estimate). What's new and the weekly recap show one at a time.

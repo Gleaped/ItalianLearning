@@ -7,14 +7,15 @@ import android.media.PlaybackParams
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.domain.speech.RecordedVoice
 import com.gleaped.italianlearning.domain.speech.RecordedVoices
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.zip.ZipInputStream
 
 /** What the learner sees of the natural-voice packs in Settings. */
@@ -26,6 +27,8 @@ data class VoicePackState(
     val voices: Set<String> = emptySet(),
     /** True when only recordings from before the current voices are installed. */
     val outdated: Boolean = false,
+    /** Installed packs that have newer recordings on the server. */
+    val updates: Set<String> = emptySet(),
     /** The pack being downloaded, or null. */
     val downloading: String? = null,
     /** 0 to 100 while downloading. */
@@ -49,8 +52,12 @@ class VoicePack(context: Context) {
     @Volatile
     private var known: Map<String, File> = emptyMap()
 
+    @Volatile
+    private var cancelled = false
+
     init {
-        refresh()
+        // A full set of voices is tens of thousands of files: listed in the background, not at the first frame.
+        CoroutineScope(Dispatchers.IO).launch { refresh() }
     }
 
     /** The standard pack keeps its old folder name, so an installed pack keeps working after the update. */
@@ -74,7 +81,10 @@ class VoicePack(context: Context) {
 
     /** Downloads what [choice] needs and is not there yet, one pack after another. */
     suspend fun downloadAll(choice: VoiceChoiceCodes) {
-        RecordedVoices.packsOf(choice).filterNot(::has).forEach { download(it) }
+        withContext(Dispatchers.IO) { refresh() }
+        for (voice in RecordedVoices.packsOf(choice).filterNot(::has)) {
+            if (!download(voice) && cancelled) return
+        }
     }
 
     fun has(voice: RecordedVoice): Boolean = voice.code in _state.value.voices
@@ -84,23 +94,25 @@ class VoicePack(context: Context) {
             .flatMap { pack -> dirFor(pack).listFiles { f -> AudioKey.isPackFile(f.name) }.orEmpty().toList() }
         known = files.associateBy { it.name }
         val voices = RecordedVoices.all.filter { fileFor(RecordedVoices.SAMPLE, it.code) != null }.map { it.code }.toSet()
-        _state.value = _state.value.copy(
+        _state.update { it.copy(
             installed = files.isNotEmpty(),
             files = files.size,
             megabytes = (files.sumOf { it.length() } / (1024 * 1024)).toInt(),
             voices = voices,
             outdated = files.isNotEmpty() && voices.isEmpty(),
-        )
+        ) }
     }
 
     /** Downloads and unpacks the pack holding [voice]. Returns true on success; the reason is in [state] otherwise. */
     suspend fun download(voice: RecordedVoice): Boolean = withContext(Dispatchers.IO) {
-        _state.value = _state.value.copy(downloading = voice.pack, percent = 0, error = null)
-        val zip = File(cache, "voicepack-download.zip")
+        cancelled = false
+        _state.update { it.copy(downloading = voice.pack, percent = 0, error = null) }
+        val zip = File(cache, "download-" + voice.pack)
         val dir = dirFor(voice.pack)
         val fresh = File(root, dir.name + ".new")
         try {
-            fetch(RecordedVoices.BASE_URL + voice.pack, zip)
+            val download = ResumableDownload(RecordedVoices.BASE_URL + voice.pack, zip)
+            download.run(onPercent = { p -> if (p != _state.value.percent) _state.update { it.copy(percent = p) } }, cancelled = { cancelled })
             fresh.deleteRecursively()
             fresh.mkdirs()
             var count = 0
@@ -115,53 +127,55 @@ class VoicePack(context: Context) {
                 }
             }
             if (count == 0) error("The download held no audio.")
+            if (download.etag.isNotEmpty()) File(fresh, VERSION_FILE).writeText(download.etag)
             dir.deleteRecursively()
             if (!fresh.renameTo(dir)) error("The voices could not be saved.")
             refresh()
-            _state.value = _state.value.copy(downloading = null, percent = 100)
+            _state.update { it.copy(downloading = null, percent = 100, updates = it.updates - voice.pack) }
             true
         } catch (e: Exception) {
             fresh.deleteRecursively()
-            _state.value = _state.value.copy(
-                downloading = null,
-                error = "Could not download the voices (${e.message ?: "no connection"}). Try again on Wi-Fi.",
-            )
+            val stopped = cancelled
+            _state.update {
+                it.copy(
+                    downloading = null,
+                    error = if (stopped) "Stopped. It carries on from here next time." else "Could not download the voices (${e.message ?: "no connection"}). Try again on Wi-Fi: it carries on from where it stopped.",
+                )
+            }
             false
         } finally {
             zip.delete()
         }
     }
 
-    private fun fetch(url: String, target: File) {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 20_000
-        connection.readTimeout = 30_000
-        connection.instanceFollowRedirects = true
-        try {
-            if (connection.responseCode == 404) error("these voices are not published yet")
-            if (connection.responseCode != 200) error("server answered ${connection.responseCode}")
-            val total = connection.contentLengthLong
-            var done = 0L
-            connection.inputStream.use { input ->
-                target.outputStream().use { out ->
-                    val buffer = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = input.read(buffer)
-                        if (n < 0) break
-                        out.write(buffer, 0, n)
-                        done += n
-                        if (total > 0) _state.value = _state.value.copy(percent = (done * 100 / total).toInt())
-                    }
-                }
-            }
-        } finally {
-            connection.disconnect()
-        }
+    /** Asks the server whether newer recordings exist for the packs on this phone. Quiet when offline. */
+    suspend fun checkUpdates() = withContext(Dispatchers.IO) {
+        val newer = RecordedVoices.all.filter(::has).map { it.pack }.distinct().filter { pack ->
+            val remote = ResumableDownload.look(RecordedVoices.BASE_URL + pack) ?: return@filter false
+            val dir = dirFor(pack)
+            val mine = runCatching { File(dir, VERSION_FILE).readText() }.getOrNull()
+            // Packs from before the version was kept go by date.
+            if (mine != null) remote.etag.isNotEmpty() && remote.etag != mine else remote.modifiedMillis > dir.lastModified()
+        }.toSet()
+        _state.update { it.copy(updates = newer) }
+    }
+
+    /** Stops the download under way; what has arrived is kept for next time. */
+    fun cancelDownload() {
+        cancelled = true
     }
 
     fun deleteAll() {
-        RecordedVoices.all.map { it.pack }.distinct().forEach { dirFor(it).deleteRecursively() }
+        RecordedVoices.all.map { it.pack }.distinct().forEach { pack ->
+            dirFor(pack).deleteRecursively()
+            listOf(".part", ".etag").forEach { File(cache, "download-$pack$it").delete() }
+        }
         refresh()
+    }
+
+    private companion object {
+        /** Kept in each pack's folder: the server's tag of the recordings in it. */
+        const val VERSION_FILE = "version.txt"
     }
 }
 

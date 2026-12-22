@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.exam
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.exam.PaperLog
 import com.gleaped.italianlearning.domain.exam.SavedPaper
@@ -27,7 +28,7 @@ class PaperRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _papers.value = withContext(Dispatchers.IO) {
-            PaperLog.decode(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            PaperLog.decode(SideFile.read(file))
         }
         loaded = true
     }
@@ -45,14 +46,7 @@ class PaperRepository(context: Context) {
     private suspend fun persist(next: List<SavedPaper>) {
         _papers.value = next
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(PaperLog.encode(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(PaperLog.encode(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, PaperLog.encode(next))
         }
     }
 }

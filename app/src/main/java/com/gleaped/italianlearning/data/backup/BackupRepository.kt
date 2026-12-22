@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.backup
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import androidx.room.withTransaction
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.db.AppDatabase
@@ -45,12 +46,18 @@ class BackupRepository(
             },
             days = progress.allActivity().map { BackupDay(it.epochDay, it.lessonsCompleted, it.cardsReviewed) },
             writing = writing.entries.value,
+            settings = settings.exportForBackup(),
             files = withContext(Dispatchers.IO) {
                 BackupCodec.SIDE_FILES.mapNotNull { name ->
                     runCatching { File(filesDir, name).takeIf { it.isFile }?.readText() }.getOrNull()?.let { name to it }
                 }.toMap()
             },
         )
+    }
+
+    /** Empties what the drills remember as part of a reset; the app restarts afterwards, because open stores have cached them. */
+    suspend fun clearFiles() = withContext(Dispatchers.IO) {
+        BackupCodec.PROGRESS_FILES.forEach { File(filesDir, it).delete() }
     }
 
     /**
@@ -105,16 +112,11 @@ class BackupRepository(
         }
         writing.replaceAll(backup.writing)
         settings.clearLessonCheckpoint()
+        settings.importFromBackup(backup.settings)
         val files = BackupCodec.restorableFiles(backup)
         withContext(Dispatchers.IO) {
             files.forEach { (name, text) ->
-                val target = File(filesDir, name)
-                val tmp = File(filesDir, "$name.tmp")
-                tmp.writeText(text)
-                if (!tmp.renameTo(target)) {
-                    target.writeText(text)
-                    tmp.delete()
-                }
+                if (!SideFile.write(File(filesDir, name), text)) error("$name could not be saved")
             }
         }
         return files.isNotEmpty()

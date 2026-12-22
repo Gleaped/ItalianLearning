@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.oral
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.oral.OralLog
 import com.gleaped.italianlearning.domain.oral.SavedOral
@@ -27,7 +28,7 @@ class OralRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _entries.value = withContext(Dispatchers.IO) {
-            OralLog.decode(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            OralLog.decode(SideFile.read(file))
         }
         loaded = true
     }
@@ -37,14 +38,7 @@ class OralRepository(context: Context) {
         val next = OralLog.add(_entries.value, entry)
         _entries.value = next
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(OralLog.encode(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(OralLog.encode(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, OralLog.encode(next))
         }
     }
 }

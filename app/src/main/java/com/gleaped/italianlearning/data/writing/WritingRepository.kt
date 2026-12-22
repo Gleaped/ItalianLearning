@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.writing
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.domain.writing.WritingLog
@@ -30,7 +31,7 @@ class WritingRepository(context: Context) {
     private suspend fun ensureLoaded() {
         if (loaded) return
         _entries.value = withContext(Dispatchers.IO) {
-            WritingLog.decode(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+            WritingLog.decode(SideFile.read(file))
         }
         loaded = true
     }
@@ -50,14 +51,7 @@ class WritingRepository(context: Context) {
         _entries.value = next
         withContext(Dispatchers.IO) {
             // Written to a temporary file first, so a crash cannot leave half a file behind.
-            runCatching {
-                val tmp = File(file.parentFile, file.name + ".tmp")
-                tmp.writeText(WritingLog.encode(next))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(WritingLog.encode(next))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, WritingLog.encode(next))
         }
     }
 }

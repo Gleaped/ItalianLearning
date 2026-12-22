@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.practice
 
+import com.gleaped.italianlearning.domain.backup.SideFile
 import android.content.Context
 import com.gleaped.italianlearning.domain.practice.Fluency
 import com.gleaped.italianlearning.domain.practice.FluencySession
@@ -21,19 +22,12 @@ class FluencyRepository private constructor(context: Context) {
         val all = (load() + session).takeLast(LIMIT)
         cache = all
         withContext(Dispatchers.IO) {
-            runCatching {
-                val tmp = File(file.parentFile, "$FILE.tmp")
-                tmp.writeText(Fluency.serialize(all))
-                if (!tmp.renameTo(file)) {
-                    file.writeText(Fluency.serialize(all))
-                    tmp.delete()
-                }
-            }
+            SideFile.write(file, Fluency.serialize(all))
         }
     }
 
     private suspend fun load(): List<FluencySession> = cache ?: withContext(Dispatchers.IO) {
-        Fluency.parse(runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull())
+        Fluency.parse(SideFile.read(file))
     }.also { cache = it }
 
     companion object {

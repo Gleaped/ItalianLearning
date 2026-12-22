@@ -187,9 +187,28 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun testVoice() = container.tts.speak(RecordedVoices.SAMPLE)
 
+    /** The safety copies on this phone, newest first. */
+    private val _copies = MutableStateFlow<List<java.io.File>>(emptyList())
+    val copies: StateFlow<List<java.io.File>> = _copies.asStateFlow()
+
+    fun loadCopies() = update { _copies.value = container.snapshots.all() }
+
+    fun readCopy(file: java.io.File) = update {
+        val backup = container.snapshots.read(file)
+        if (backup == null) _backupMessage.value = "That copy could not be read." else _pendingRestore.value = backup
+    }
+
     fun resetProgress() = update {
+        // One last copy first, in case it was a slip of the thumb.
+        if (!container.snapshots.take()) {
+            _backupMessage.value = "Nothing was reset, because the safety copy could not be saved. Free some space and try again."
+            return@update
+        }
+        container.backup.clearFiles()
         container.learning.resetProgress()
         repo.clearLessonCheckpoint()
+        repo.clearLearnerData()
+        _restartNeeded.value = true
     }
 
     private val _backupMessage = MutableStateFlow<String?>(null)
@@ -211,7 +230,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _backupMessage.value = try {
             val backup = container.backup.export(System.currentTimeMillis())
             withContext(Dispatchers.IO) {
-                val out = resolver.openOutputStream(uri) ?: error("no stream")
+                val out = resolver.openOutputStream(uri, "wt") ?: error("no stream")
                 out.use { it.write(BackupCodec.encode(backup).toByteArray(Charsets.UTF_8)) }
             }
             "Backup saved: ${BackupCodec.summary(backup)}."
@@ -244,6 +263,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _pendingRestore.value = null
         update {
             _backupMessage.value = try {
+                check(container.snapshots.take()) { "no safety copy" }
                 val restart = container.backup.restore(backup)
                 _restartNeeded.value = restart
                 "Restored: ${BackupCodec.summary(backup)}." + if (restart) " Restarting to load it all…" else ""
@@ -784,7 +804,7 @@ private fun DataSettings(vm: SettingsViewModel) {
             text = {
                 Text(
                     "The backup holds ${BackupCodec.summary(backup)}. It replaces the lessons, review cards, streak and " +
-                        "saved writing on this phone. Reminders and settings are kept.",
+                        "saved writing on this phone, and your settings come back with it. What is here now is kept as a safety copy first.",
                 )
             },
             confirmButton = { TextButton(onClick = vm::confirmRestore) { Text("Restore") } },
@@ -796,7 +816,7 @@ private fun DataSettings(vm: SettingsViewModel) {
         AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text("Reset all progress?") },
-            text = { Text("This clears completed lessons, review cards and your streak. Reminders and settings are kept. This cannot be undone.") },
+            text = { Text("This clears completed lessons, review cards, your streak, and the scores and memory of the drills. Your writing, conversations, settings and reminders stay, and a safety copy is kept here first.") },
             confirmButton = {
                 TextButton(onClick = {
                     confirmReset = false
@@ -807,7 +827,7 @@ private fun DataSettings(vm: SettingsViewModel) {
         )
     }
     Text(
-        "A backup is one file with your lessons, review cards, streak and saved writing. Keep it somewhere safe, " +
+        "A backup is one file with your lessons, review cards, streak, saved writing and settings. Keep it somewhere safe, " +
             "or use it to move to a new phone.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -829,6 +849,24 @@ private fun DataSettings(vm: SettingsViewModel) {
         }) { Text("Restore a backup") }
     }
     backupMessage?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+    val copies by vm.copies.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.loadCopies() }
+    if (copies.isNotEmpty()) {
+        MoreOptions("Safety copies") {
+            Text(
+                "The app keeps a few copies of its own, one a week. They are on this phone only, so save a backup as well.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            copies.forEach { file ->
+                val day = com.gleaped.italianlearning.data.backup.SnapshotStore.dayOf(file)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(day?.format(java.time.format.DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ITALIAN)) ?: file.name, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { vm.readCopy(file) }) { Text("Restore") }
+                }
+            }
+        }
+    }
     MoreOptions("Advanced") {
         FlagsSection()
         OutlinedButton(onClick = { confirmReset = true }) { Text("Reset progress…") }
@@ -932,13 +970,23 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
                 IconButton(onClick = { container.tts.playSample(voice) }) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = "Listen to ${voice.name}")
                 }
-                if (!installed && !downloading) {
-                    TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
+                when {
+                    downloading -> TextButton(onClick = { container.voicePack.cancelDownload() }) { Text("Stop") }
+                    !installed -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
+                    voice.pack in state.updates -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Update") }
                 }
             }
         }
     }
 
+    LaunchedEffect(state.voices) { container.voicePack.checkUpdates() }
+    if (state.updates.isNotEmpty()) {
+        Text(
+            "New recordings are ready: more of the app now speaks in these voices. Update when you are on Wi-Fi.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
     group("Woman's voice", RecordedVoices.women, choice.main, woman = true)
     group("Man's voice", RecordedVoices.men, choice.second, woman = false)
     if (state.installed) {

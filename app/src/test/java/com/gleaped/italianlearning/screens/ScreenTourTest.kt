@@ -184,7 +184,7 @@ class ScreenTourTest {
 
         // The closing screen, after a session with one step done.
         runCatching {
-            GuidedSessionHolder.start(listOf(SessionStep(StepKind.LESSON, "", 1), SessionStep(StepKind.LESSON, "", 1)))
+            GuidedSessionHolder.start(listOf(SessionStep(StepKind.REVIEW, "Ripasso", 2), SessionStep(StepKind.LESSON, "Com'era? L'imperfetto", 8)))
             GuidedSessionHolder.note { it.withSaid("Vorrei un tavolo per due, per favore").withLearned("lo scontrino: receipt").withLine("Quanto costa questo maglione?") }
             GuidedSessionHolder.advance()
             leaveLesson()
