@@ -37,6 +37,8 @@ data class DayInput(
     val listening: PlanItem? = null,
     val weakDue: Int = 0,
     val drill: DailyDrill? = null,
+    /** Enough finished lessons for a round of older questions with the rules shuffled ([DailyMix]). */
+    val mixAvailable: Boolean = false,
     val speakAvailable: Boolean = false,
     val speakDoneToday: Boolean = false,
     val scene: PlanItem? = null,
@@ -47,7 +49,7 @@ data class DayInput(
 
 /**
  * The day's one plan, at most four steps: old cards as a warm-up, something new, one thing that
- * changes from session to session (a text, a recording or a drill), and speaking to use it all.
+ * changes from session to session (a text, a recording, a drill or older questions), and speaking to use it all.
  * Pure Kotlin.
  */
 object DayPlan {
@@ -103,7 +105,13 @@ object DayPlan {
             }
             else -> d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
         }
-        val turns = listOf(read, listen, drill)
+        // What earlier lessons taught comes back mixed up; otherwise a rule is met in its own unit and then dropped.
+        val older = if (d.mixAvailable) {
+            SessionStep(StepKind.MIX, Practice.MIX_TITLE, (DailyMix.SIZE + 1) / 2, Practice.UNIT_ID, Practice.MIX_LESSON_ID)
+        } else {
+            null
+        }
+        val turns = listOf(read, listen, drill, older)
         val first = Math.floorMod(d.round, turns.size)
         return turns.indices.mapNotNull { turns[(first + it) % turns.size] }
     }

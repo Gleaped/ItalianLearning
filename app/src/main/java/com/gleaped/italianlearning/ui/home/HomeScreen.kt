@@ -181,6 +181,7 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         weakDue = o.weakDue,
         drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
             .takeIf { o.speakAvailable },
+        mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         speakDoneToday = o.speakDoneToday,
         scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level),

@@ -2,7 +2,7 @@ package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.feedback.ErrorKind
 
-enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, EXAM, SPEAK, TALK }
+enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK }
 
 /**
  * One step of the guided session. Review opens the deck, a drill or a conversation opens its own

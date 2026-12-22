@@ -164,6 +164,15 @@ class LastBatchTest {
     }
 
     @Test
+    fun `questions not seen for weeks come first in the mix`() {
+        val candidates = DailyMix.candidates(units, setOf("u2-l1"))
+        repeat(20) { seed ->
+            val picked = DailyMix.pick(candidates, emptySet(), emptySet(), Random(seed), size = 1, old = setOf("u2-l1" to 3))
+            assertEquals("b4", picked.single().exercise.id)
+        }
+    }
+
+    @Test
     fun `a small pool gives a short mix and an empty one gives nothing`() {
         val candidates = DailyMix.candidates(units, setOf("u3-l1"))
         assertEquals(3, DailyMix.pick(candidates, emptySet(), emptySet(), Random(1)).size)
