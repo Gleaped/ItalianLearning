@@ -490,7 +490,7 @@
     {
       "id": "b2-03-l4",
       "title": "Secondo fonti non confermate…",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can recognise news that is reported but not confirmed.",
       "takeaway": "Journalists use the condizionale for unconfirmed news: sarebbe entrato = reportedly got in.",
       "exercises": [
@@ -641,6 +641,19 @@
           ],
           "hint": "to promise · p…",
           "explanation": "promettere (promesso) = to promise"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-03-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Racconta a un amico la notizia del furto in gioielleria. Non è ancora confermata: usa il condizionale.",
+          "keywords": [
+            "secondo",
+            "sarebbero",
+            "avrebbero"
+          ],
+          "modelAnswer": "Secondo le prime ricostruzioni, i ladri sarebbero entrati da una finestra sul retro e avrebbero disattivato l'allarme. Il bottino sarebbe di circa cinquantamila euro."
         }
       ]
     },

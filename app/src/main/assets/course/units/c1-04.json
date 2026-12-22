@@ -769,6 +769,18 @@
             "Non ho usato espressioni colloquiali né dislocazioni tipiche del parlato."
           ],
           "modelAnswer": "Oggetto: reclamo per ritardo e danni durante il trasloco del 10 novembre\n\nSpett.le Traslochi Rapidi S.r.l.,\n\nVi scrivo in merito al trasloco effettuato dalla Vostra ditta il 10 novembre dalla mia precedente abitazione di via Garibaldi 12 alla nuova di via Verdi 3. Gli operai, attesi per le ore 8, sono arrivati con oltre tre ore di ritardo, senza alcun preavviso. Inoltre, durante il trasporto, uno specchio del bagno è stato gravemente danneggiato, come risulta dalle fotografie allegate.\n\nChiedo pertanto il risarcimento del danno, quantificato in 180 euro sulla base del preventivo allegato. Qualora non riceva un riscontro entro quindici giorni dalla presente, mi rivolgerò a un'associazione di consumatori.\n\nIn attesa di una Vostra cortese risposta, porgo distinti saluti.\n\n{name}"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-04-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi.",
+          "prompt": "Durante il trasloco la ditta ha rotto uno specchio. Racconta il fatto a un amico, in modo informale.",
+          "keywords": [
+            "trasloco",
+            "specchio"
+          ],
+          "modelAnswer": "Senti questa! Ieri ho fatto il trasloco e quelli della ditta sono arrivati con due ore di ritardo. Poi, mentre salivano le scale, hanno fatto cadere lo specchio di mia nonna. Un disastro! Adesso gli scrivo e mi faccio rimborsare."
         }
       ]
     }

@@ -699,7 +699,7 @@
     {
       "id": "a1-07-l5",
       "title": "Devo uscire",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can say what you must do and when you go out.",
       "takeaway": "Devo + infinitive = I must; esco, esci, esce, usciamo, uscite, escono.",
       "exercises": [
@@ -883,6 +883,17 @@
             "un altro verbo irregolare dell'unità"
           ],
           "modelAnswer": "Domani devo lavorare fino alle cinque. Esco di casa alle otto. Poi vado in banca e faccio la spesa. Devo anche cucinare."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-07-l5-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Che cosa devi fare domani?",
+          "keywords": [
+            "devo"
+          ],
+          "modelAnswer": "Domani devo lavorare fino alle cinque. Poi devo fare la spesa."
         }
       ]
     }

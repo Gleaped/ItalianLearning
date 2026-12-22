@@ -360,7 +360,7 @@
     {
       "id": "cg-02-l3",
       "title": "Da potere a sapere: possa, voglia, debba, sappia",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can use possa, voglia, debba and sappia after penso che, credo che and spero che.",
       "takeaway": "Modal verbs have their own stems: possa, voglia, debba (or deva), sappia; noi and voi are regular.",
       "exercises": [
@@ -507,6 +507,18 @@
             "You added a subject where it was unclear"
           ],
           "modelAnswer": "Spero che Luca possa venire alla festa. Credo che voglia cambiare lavoro. Penso che sappia già cosa fare, ma che debba parlare con il capo."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-02-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Un amico non risponde ai tuoi messaggi da due giorni. Secondo te, perché?",
+          "keywords": [
+            "penso che",
+            "credo che"
+          ],
+          "modelAnswer": "Credo che debba lavorare molto in questi giorni. Penso che non voglia parlare con nessuno, oppure che non sappia che cosa dire. Spero che possa chiamarmi presto."
         }
       ]
     },

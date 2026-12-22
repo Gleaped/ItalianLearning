@@ -31,6 +31,7 @@ object WhatsNew {
         WhatsNewNote(23, "New: Radio and In cammino keep playing with the screen off, and you can pause them from the lock screen or your earbuds. In cammino now answers in the natural recorded voices. After a long break, reminders come less and less often, and on a day you have practised they stay quiet."),
         WhatsNewNote(24, "New: read what you said. After the oral exam, a speaking task or retelling a text, the app can write your answer down and show the linking words and structures you used. It needs one of the on-device recognisers from Settings, Parlare, and nothing leaves the phone."),
         WhatsNewNote(25, "New: every fourth session brings back questions from older lessons, with the rules mixed up and the ones you have not seen for weeks first."),
+        WhatsNewNote(26, "New: tap a line in Cosa so fare to hear what it sounds like, and at the end of a session hear how tomorrow's lesson starts. Twenty-four more lessons now end with something to say aloud."),
     )
 
     /** The newest note the learner has not dismissed yet. */

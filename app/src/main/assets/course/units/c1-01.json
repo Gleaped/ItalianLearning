@@ -703,7 +703,7 @@
     {
       "id": "c1-01-l5",
       "title": "Scrivere un reclamo",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can write a clear, firm and polite complaint.",
       "takeaway": "Subject, facts with dates, problem, request (pertanto), deadline (qualora), formal closing.",
       "exercises": [
@@ -873,6 +873,19 @@
           ],
           "hint": "inconvenience · d…",
           "explanation": "il disagio = inconvenience"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-01-l5-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi.",
+          "prompt": "Chiama il servizio clienti: hai ricevuto una lavatrice con lo sportello rotto. Spiega il problema e chiedi una soluzione, con cortesia e fermezza.",
+          "keywords": [
+            "ho ordinato",
+            "chiedo",
+            "vorrei"
+          ],
+          "modelAnswer": "Buongiorno, chiamo per un reclamo. Il tre marzo ho ordinato una lavatrice, che è arrivata con tre settimane di ritardo e con lo sportello rotto. Chiedo pertanto la sostituzione entro dieci giorni. Vorrei inoltre una conferma scritta, per cortesia."
         }
       ]
     }

@@ -322,7 +322,7 @@
     {
       "id": "a2-04-l3",
       "title": "Progetti e confronti",
-      "minutes": 9,
+      "minutes": 10,
       "goal": "You can talk about plans and compare options.",
       "takeaway": "Futuro for plans; di before nouns and che between adjectives, verbs or places; meglio with verbs.",
       "exercises": [
@@ -454,6 +454,18 @@
           ],
           "hint": "to hurry up, tu · s…",
           "explanation": "sbrigarsi = to hurry up"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2-04-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Mare o montagna? Di' dove andrai in vacanza e perché.",
+          "keywords": [
+            "andrò",
+            "più"
+          ],
+          "modelAnswer": "Quest'estate andrò al mare. La montagna è più tranquilla, ma il mare è più divertente per i bambini. Resteremo lì due settimane."
         }
       ]
     },

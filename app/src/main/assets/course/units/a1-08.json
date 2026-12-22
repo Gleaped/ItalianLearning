@@ -330,7 +330,7 @@
     {
       "id": "a1-08-l3",
       "title": "Il tempo libero",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can name free-time activities and say which ones you like.",
       "takeaway": "Mi piace + infinitive, even for two actions; giocare a, suonare + article.",
       "exercises": [
@@ -512,6 +512,17 @@
             "Spelled the verbs correctly"
           ],
           "modelAnswer": "Mi piace leggere e cucinare. Mi piace molto camminare. Non mi piace giocare a calcio."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-08-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Che cosa ti piace fare nel tempo libero?",
+          "keywords": [
+            "mi piace"
+          ],
+          "modelAnswer": "Nel tempo libero mi piace leggere e fare una passeggiata. Mi piace anche cucinare."
         }
       ]
     },
