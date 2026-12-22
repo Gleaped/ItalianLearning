@@ -111,6 +111,20 @@ class CourseProgress(
         return null
     }
 
+    /**
+     * The next exam-preparation lesson that fits in a day's session: papers done against the clock
+     * and long ones are for a day set aside.
+     */
+    fun nextExamLesson(maxMinutes: Int = EXAM_STEP_MINUTES): kotlin.Pair<CourseUnit, Lesson>? {
+        val examLevels = course.levels.filter { it.isExam }.map { it.id }.toSet()
+        return course.units.filter { it.level in examLevels && it.available }
+            .sortedBy { it.order }
+            .mapNotNull { units[it.id] }
+            .firstNotNullOfOrNull { unit ->
+                unit.lessons.firstOrNull { it.id !in completedLessons && !it.timed && it.minutes <= maxMinutes }?.let { unit to it }
+            }
+    }
+
     data class LevelProgress(val levelId: String, val title: String, val completed: Int, val total: Int, val plannedUnits: Int, val availableUnits: Int) {
         val fraction: Float get() = if (total == 0) 0f else completed.toFloat() / total
     }
@@ -129,5 +143,9 @@ class CourseProgress(
             plannedUnits = refs.size,
             availableUnits = refs.count { it.available && units[it.id] != null },
         )
+    }
+
+    private companion object {
+        const val EXAM_STEP_MINUTES = 15
     }
 }

@@ -1,8 +1,14 @@
 package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.domain.practice.ActiveSession
+import com.gleaped.italianlearning.domain.practice.DailyDrill
+import com.gleaped.italianlearning.domain.practice.DayInput
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.GuidedSession
+import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.Practice
+import com.gleaped.italianlearning.domain.practice.SessionLength
+import com.gleaped.italianlearning.domain.practice.SessionLog
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.domain.srs.ReviewLoad
 import org.junit.Assert.assertEquals
@@ -12,67 +18,131 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GuidedSessionTest {
-    private val lesson = GuidedSession.NextLesson("a1-01", "l2", "Al bar", 8)
+    private val lesson = PlanItem("l2", "Al bar", 8, unitId = "a1-01")
+    private val scene = PlanItem("a1-bar", "Al bar", 4)
+    private val reading = PlanItem("r1", "In stazione", 5, unitId = "lib-r")
+    private val listening = PlanItem("s1", "Alla radio", 5, unitId = "lib-a")
+    private val exam = PlanItem("celi-1", "Parte A", 10, unitId = "celi-01")
+
+    private fun day(round: Int, level: String = "B1") = DayInput(
+        round = round, level = level, reviewReady = 12, lesson = lesson, reading = reading, listening = listening,
+        drill = DailyDrill.TRAPS, speakAvailable = true, scene = scene, examWork = exam,
+    )
 
     @Test
-    fun fullDayRunsInOrder() {
-        val steps = GuidedSession.plan(reviewReady = 30, lesson = lesson, weakDue = 4, speakAvailable = true, speakDoneToday = false)
-        assertEquals(listOf(StepKind.REVIEW, StepKind.LESSON, StepKind.WEAK, StepKind.SPEAK), steps.map { it.kind })
-        assertEquals(5 + 8 + 2 + 3, GuidedSession.minutes(steps))
-        assertEquals("l2", steps[1].lessonId)
+    fun theShortSessionAlternatesTheLessonWithCardsAndSpeaking() {
+        assertEquals(listOf(StepKind.LESSON), DayPlan.plan(SessionLength.SHORT, day(0)).map { it.kind })
+        assertEquals(listOf(StepKind.REVIEW, StepKind.SPEAK), DayPlan.plan(SessionLength.SHORT, day(1)).map { it.kind })
+        // Nothing to keep up yet: the lesson again.
+        val firstDays = DayInput(round = 1, level = "A1", lesson = lesson)
+        assertEquals(listOf(StepKind.LESSON), DayPlan.plan(SessionLength.SHORT, firstDays).map { it.kind })
+    }
+
+    @Test
+    fun theMiddleStepTakesTurnsAndNothingHasMoreThanFourSteps() {
+        val kinds = (0..5).map { DayPlan.plan(SessionLength.NORMAL, day(it)).map { s -> s.kind } }
+        assertTrue(kinds.all { it.size == DayPlan.MAX_STEPS && it[0] == StepKind.REVIEW && it[1] == StepKind.LESSON })
+        assertEquals(StepKind.TEXT, kinds[0][2])
+        assertEquals(StepKind.TEXT, kinds[1][2])
+        assertEquals(StepKind.DRILL, kinds[2][2])
+        // Speaking alternates between the round and a conversation.
+        assertEquals(listOf(StepKind.SPEAK, StepKind.TALK), kinds.map { it[3] }.take(2))
+        val talk = DayPlan.plan(SessionLength.FULL, day(0)).last()
+        assertEquals(StepKind.TALK, talk.kind)
+        assertEquals("a1-bar", talk.scene)
+    }
+
+    @Test
+    fun theNormalSessionStaysNearItsFifteenMinutes() {
+        val long = day(0).copy(reviewReady = 500, lesson = lesson.copy(minutes = 12), reading = reading.copy(minutes = 9))
+        val steps = DayPlan.plan(SessionLength.NORMAL, long)
+        assertTrue(steps.toString(), steps.none { it.kind == StepKind.TEXT })
+        // Review time follows the daily cap, never the size of the backlog.
+        assertEquals((ReviewLoad.DAILY_CAP + 5) / 6, steps.first().minutes)
+    }
+
+    @Test
+    fun missedItemsTakeTheDrillsPlace() {
+        val steps = DayPlan.plan(SessionLength.NORMAL, day(2).copy(weakDue = 5))
         assertEquals(Practice.WEAK_LESSON_ID, steps[2].lessonId)
     }
 
     @Test
-    fun skipsWhatIsNotThere() {
-        val steps = GuidedSession.plan(reviewReady = 0, lesson = null, weakDue = 0, speakAvailable = true, speakDoneToday = true)
-        assertTrue(steps.isEmpty())
-        val one = GuidedSession.plan(reviewReady = 0, lesson = lesson, weakDue = 0, speakAvailable = false, speakDoneToday = false)
-        assertEquals(listOf(StepKind.LESSON), one.map { it.kind })
+    fun examWorkNeedsADateAndNeverComesBeforeB1() {
+        fun exams(d: (Int) -> DayInput) = (0 until 12).count { r -> DayPlan.plan(SessionLength.NORMAL, d(r)).any { it.kind == StepKind.EXAM } }
+        assertEquals(0, exams { day(it) })
+        assertEquals(4, exams { day(it).copy(examDaysLeft = 200) })
+        assertEquals(6, exams { day(it).copy(examDaysLeft = 60) })
+        assertEquals(0, exams { day(it, level = "A2").copy(examDaysLeft = 60) })
+        assertEquals(0, exams { day(it).copy(examDaysLeft = -3) })
     }
 
     @Test
-    fun bigBacklogStaysShort() {
-        val steps = GuidedSession.plan(reviewReady = 500, lesson = null, weakDue = 0, speakAvailable = false, speakDoneToday = false)
-        // Review time follows the daily cap, never the size of the backlog.
-        assertEquals((ReviewLoad.DAILY_CAP + 5) / 6, steps.single().minutes)
+    fun theFirstDayIsJustTheLesson() {
+        val first = DayInput(round = 0, level = "A1", lesson = lesson, scene = scene)
+        for (length in SessionLength.entries) assertEquals(listOf(StepKind.LESSON), DayPlan.plan(length, first).map { it.kind })
+        assertTrue(DayPlan.plan(SessionLength.FULL, DayInput(round = 0, level = "C1")).isEmpty())
     }
 
     @Test
-    fun sessionAdvancesAndEnds() {
-        val steps = GuidedSession.plan(reviewReady = 6, lesson = lesson, weakDue = 0, speakAvailable = false, speakDoneToday = false)
-        var s = ActiveSession(steps)
+    fun aLongTimeAwaySuggestsTheShortSession() {
+        assertEquals(SessionLength.SHORT, SessionLength.suggested(SessionLength.FULL, 7))
+        assertEquals(SessionLength.FULL, SessionLength.suggested(SessionLength.FULL, 6))
+        assertEquals(SessionLength.NORMAL, SessionLength.of(null))
+    }
+
+    @Test
+    fun theNextSceneIsTheLeastPlayedAtTheLevel() {
+        fun s(id: String, level: String) = com.gleaped.italianlearning.domain.conversation.Scenario(
+            id = id, title = id, level = level, start = "a", states = emptyList(),
+        )
+        val scenes = listOf(s("bar", "A1"), s("shop", "A2"), s("job", "B1"), s("debate", "C1"))
+        assertEquals("job", DayPlan.sceneFor(scenes, emptyMap(), "B1")?.id)
+        assertEquals("shop", DayPlan.sceneFor(scenes, mapOf("job" to 1), "B1")?.id)
+        assertEquals("bar", DayPlan.sceneFor(scenes, emptyMap(), "A1")?.id)
+        assertNull(DayPlan.sceneFor(emptyList(), emptyMap(), "A1"))
+    }
+
+    @Test
+    fun beginnersOnlyGetDrillsTheyCanDo() {
+        for (d in 20_000L..20_010L) {
+            assertEquals(DailyDrill.NUMBERS, DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")))
+            assertTrue(DailyDrill.choose(d, null, emptyMap(), DailyDrill.suited("A2")) in DailyDrill.suited("A2"))
+        }
+    }
+
+    @Test
+    fun sessionAdvancesAndRemembersWhatWasDone() {
+        var s = ActiveSession(DayPlan.plan(SessionLength.NORMAL, day(0).copy(reading = null, listening = null, drill = null, speakAvailable = false)))
         assertTrue(s.onReview)
         assertFalse(s.isCurrentLesson("a1-01", "l2"))
-        s = s.advance()
+        assertFalse(s.isCurrentLesson("", ""))
+        s = s.advance(skipped = true)
         assertTrue(s.isCurrentLesson("a1-01", "l2"))
         s = s.advance()
         assertTrue(s.finished)
+        assertEquals(setOf(1), s.completed)
+        assertFalse(s.whole)
         assertNull(s.current)
-        assertTrue(s.advance().finished)
+        assertEquals(s, s.advance())
+        val talk = ActiveSession(DayPlan.plan(SessionLength.FULL, day(0)), index = 3)
+        assertTrue(talk.isCurrentDrill(DayPlan.TALK_ROUTE))
+        assertFalse(talk.isCurrentDrill(""))
     }
 
     @Test
-    fun theDayDrillComesAfterPracticeAndBeforeSpeaking() {
-        val drill = com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000)
-        val steps = GuidedSession.plan(reviewReady = 12, lesson = lesson, weakDue = 4, speakAvailable = true, speakDoneToday = false, drill = drill)
-        assertEquals(
-            listOf(StepKind.REVIEW, StepKind.LESSON, StepKind.WEAK, StepKind.DRILL, StepKind.SPEAK),
-            steps.map { it.kind },
-        )
-        val step = steps.first { it.kind == StepKind.DRILL }
-        assertEquals(drill.route, step.route)
-        val active = com.gleaped.italianlearning.domain.practice.ActiveSession(steps, index = 3)
-        org.junit.Assert.assertTrue(active.isCurrentDrill(drill.route))
-        org.junit.Assert.assertFalse(active.isCurrentLesson("", ""))
+    fun theSessionLogKeepsWholeSentencesOnce() {
+        val log = SessionLog().withSaid("sì grazie").withSaid("vorrei un caffè, per favore").withSaid("Vorrei un caffè, per favore")
+            .withSaid("Ho lavorato in un negozio per due anni").withSaid("Mi piace molto")
+        assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni", "Mi piace molto"), log.said)
+        assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni"), log.best())
+        assertTrue(SessionLog().withLearned(" ").learned.isEmpty())
     }
 
     @Test
-    fun drillsRotateThroughTheWeekAndNeedSomethingElseToJoin() {
-        val days = (0L until com.gleaped.italianlearning.domain.practice.DailyDrill.entries.size.toLong()).map { com.gleaped.italianlearning.domain.practice.DailyDrill.forDay(20_000 + it) }.toSet()
-        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.entries.toSet(), days)
-        val alone = GuidedSession.plan(0, null, 0, speakAvailable = true, speakDoneToday = false, drill = com.gleaped.italianlearning.domain.practice.DailyDrill.TRAPS)
-        assertEquals(listOf(StepKind.SPEAK), alone.map { it.kind })
+    fun drillsRotateThroughTheWeek() {
+        val days = DailyDrill.entries.indices.map { DailyDrill.forDay(20_000L + it) }.toSet()
+        assertEquals(DailyDrill.entries.toSet(), days)
     }
 
     @Test

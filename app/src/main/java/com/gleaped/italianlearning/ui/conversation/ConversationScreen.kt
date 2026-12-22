@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import androidx.compose.ui.platform.LocalContext
 import com.gleaped.italianlearning.speech.SpeechFocus
 import com.gleaped.italianlearning.domain.conversation.Response
@@ -68,15 +69,24 @@ import kotlinx.coroutines.launch
 /** The conversation practice: pick a scene, then talk with a partner who reacts to what you say. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ConversationScreen(onBack: () -> Unit) {
+fun ConversationScreen(
+    onBack: () -> Unit,
+    /** Opens this scene at once: the conversation step of the day's session. */
+    startScene: String? = null,
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     var scenarios by remember { mutableStateOf<List<Scenario>?>(null) }
     var lines by remember { mutableStateOf(PartnerLines()) }
     var chosen by remember { mutableStateOf<Scenario?>(null) }
+    val first = remember { startScene }
     LaunchedEffect(Unit) {
         container.conversations.loadLog()
         lines = container.conversations.partnerLines()
-        scenarios = container.conversations.scenarios()
+        val all = container.conversations.scenarios()
+        chosen = all.firstOrNull { it.id == first }
+        scenarios = all
     }
     DisposableEffect(Unit) { onDispose { container.tts.stop() } }
 
@@ -87,7 +97,7 @@ fun ConversationScreen(onBack: () -> Unit) {
                 navigationIcon = {
                     IconButton(onClick = {
                         container.tts.stop()
-                        if (chosen != null) chosen = null else onBack()
+                        if (chosen != null && first == null) chosen = null else onBack()
                     }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
             )
@@ -97,7 +107,7 @@ fun ConversationScreen(onBack: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                chosen != null -> ScenePlayer(scenario = chosen!!, lines = lines, onExit = { chosen = null })
+                chosen != null -> ScenePlayer(scenario = chosen!!, lines = lines, onExit = { chosen = null }, onFinished = onFinished, finishLabel = finishLabel)
                 else -> ScenarioList(list, onChoose = { chosen = it })
             }
         }
@@ -150,7 +160,7 @@ private class Message(val who: Who, val text: String, val sub: String? = null)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> Unit) {
+private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> Unit, onFinished: (() -> Unit)?, finishLabel: String) {
     val container = LocalAppContainer.current
     val tts = container.tts
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -266,6 +276,9 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
         paused = false
         val said = alternatives.firstOrNull { it.isNotBlank() }
         val r = engine.respond(alternatives, skipped)
+        if (r.kind == Response.Kind.MATCHED && r.corrections.isEmpty() && said != null) {
+            GuidedSessionHolder.note { it.withSaid(said) }
+        }
         // A slip gets one quiet line under the answer; its explanation waits until the end.
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
         if (!skipped && !said.isNullOrBlank()) {
@@ -336,7 +349,7 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
                     onReveal = { revealed.add(index) },
                 )
             }
-            debrief?.let { DebriefCard(scenario, it, used.toList(), onAgain = { round++ }, onExit = onExit) }
+            debrief?.let { DebriefCard(scenario, it, used.toList(), onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel) }
         }
         if (!ended) {
             HorizontalDivider()
@@ -419,7 +432,15 @@ private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidde
 }
 
 @Composable
-private fun DebriefCard(scenario: Scenario, d: Debrief, used: List<Phrase>, onAgain: () -> Unit, onExit: () -> Unit) {
+private fun DebriefCard(
+    scenario: Scenario,
+    d: Debrief,
+    used: List<Phrase>,
+    onAgain: () -> Unit,
+    onExit: () -> Unit,
+    onFinished: (() -> Unit)?,
+    finishLabel: String,
+) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -477,6 +498,11 @@ private fun DebriefCard(scenario: Scenario, d: Debrief, used: List<Phrase>, onAg
                         SpeakerButton(p.it)
                     }
                 }
+            }
+            if (onFinished != null) {
+                Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                TextButton(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
+                return@Column
             }
             Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
             OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }

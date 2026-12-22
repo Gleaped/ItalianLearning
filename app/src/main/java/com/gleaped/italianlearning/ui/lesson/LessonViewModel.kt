@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.content.Shadow
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import android.os.SystemClock
 import com.gleaped.italianlearning.domain.practice.DailyMix
 import com.gleaped.italianlearning.domain.practice.SpeakingMix
@@ -562,8 +564,38 @@ class LessonViewModel(
     private fun hintTarget(exercise: Exercise, feedback: Feedback): String? =
         if (exercise is GapFill) exercise.answers.firstOrNull() ?: feedback.expected else feedback.expected
 
+    /** Notes what went well for the session's closing screen. */
+    private fun noteSuccess(running: LessonUiState.Running, feedback: Feedback) {
+        val exercise = running.exercise
+        val spokenLine = when (exercise) {
+            is SpeakRepeat -> exercise.text
+            is Shadow -> exercise.text
+            else -> null
+        }
+        GuidedSessionHolder.note { log ->
+            var next = log
+            if (spokenLine != null) next = next.withLine(spokenLine)
+            if (feedback.verdict == Verdict.CORRECT) {
+                val own = when {
+                    exercise is SpeakRepeat -> exercise.text
+                    exercise is Translate && !exercise.fromItalian -> feedback.given ?: feedback.expected
+                    exercise is SentenceBuild -> feedback.expected ?: feedback.given
+                    else -> null
+                }
+                if (own != null) next = next.withSaid(own)
+                // Right today after being missed: in this lesson's second round, or in one of the rounds made of misses.
+                val italian = exercise !is Translate || !exercise.fromItalian
+                if (italian && (running.inRetry || (isPractice && (isErrors || lessonId == Practice.WEAK_LESSON_ID)))) {
+                    (feedback.expected ?: feedback.target)?.let { next = next.withLearned(it) }
+                }
+            }
+            next
+        }
+    }
+
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
+        noteSuccess(running, feedback)
         val diff = feedback.compared ?: compare(feedback)
         val first = firstTries[running.index].takeIf { !running.inRetry && feedback.verdict != Verdict.WRONG }
         // The mistake to remember: this answer, or the first try when the second one put it right.

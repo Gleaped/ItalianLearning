@@ -1,13 +1,12 @@
 package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.feedback.ErrorKind
-import com.gleaped.italianlearning.domain.srs.ReviewLoad
 
-enum class StepKind { REVIEW, LESSON, WEAK, DRILL, SPEAK }
+enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, EXAM, SPEAK, TALK }
 
 /**
- * One step of the guided session. Review opens the deck, a drill opens its own screen at [route],
- * and every other step runs in the lesson player as [unitId]/[lessonId].
+ * One step of the guided session. Review opens the deck, a drill or a conversation opens its own
+ * screen at [route], and every other step runs in the lesson player as [unitId]/[lessonId].
  */
 data class SessionStep(
     val kind: StepKind,
@@ -16,6 +15,8 @@ data class SessionStep(
     val unitId: String = "",
     val lessonId: String = "",
     val route: String = "",
+    /** The conversation scene, for [StepKind.TALK]. */
+    val scene: String = "",
 )
 
 /** The Palestra drills that take turns as the session's short drill, one a day. Routes match the app's navigation. */
@@ -43,6 +44,13 @@ enum class DailyDrill(val label: String, val route: String) {
             else -> null
         }
 
+        /** The drills a learner at [level] can already do; the others need B1 grammar. */
+        fun suited(level: String): Set<DailyDrill> = when (level) {
+            "A1" -> setOf(NUMBERS)
+            "A2" -> setOf(NUMBERS, VERBS, PREPOSITIONS)
+            else -> entries.toSet()
+        }
+
         /** Items due again before a drill's memory outranks the rotation. */
         const val REVISIT_MIN = 3
 
@@ -52,51 +60,16 @@ enum class DailyDrill(val label: String, val route: String) {
          * ([revisit], at least [REVISIT_MIN]), so spaced practice happens on time; otherwise the
          * rotation, so practice stays interleaved.
          */
-        fun choose(epochDay: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap()): DailyDrill =
-            forError(topError)?.takeIf { epochDay % 2 == 0L }
-                ?: revisit.filterValues { it >= REVISIT_MIN }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
-                ?: forDay(epochDay)
+        fun choose(epochDay: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap(), allowed: Set<DailyDrill> = entries.toSet()): DailyDrill =
+            forError(topError)?.takeIf { epochDay % 2 == 0L && it in allowed }
+                ?: revisit.filter { it.value >= REVISIT_MIN && it.key in allowed }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
+                ?: forDay(epochDay).takeIf { it in allowed }
+                ?: allowed.sorted()[Math.floorMod(epochDay, allowed.size.toLong()).toInt()]
     }
 }
 
-/**
- * "La sessione di oggi": one button that runs the day's practice in a sensible order, so the
- * learner never has to choose. Retrieval first as a warm-up (old cards), then something new
- * (the next lesson), then the items missed lately, and speaking last to use what came up.
- */
+/** What a list of steps has in common, whoever put it together ([DayPlan] or a revisit chain). */
 object GuidedSession {
-    /** The next lesson to offer: its unit and lesson ids, title and length in minutes. */
-    data class NextLesson(val unitId: String, val lessonId: String, val title: String, val minutes: Int)
-
-    fun plan(
-        reviewReady: Int,
-        lesson: NextLesson?,
-        weakDue: Int,
-        speakAvailable: Boolean,
-        speakDoneToday: Boolean,
-        /** The day's short drill, or null to leave it out (for example when the learner has turned it off). */
-        drill: DailyDrill? = null,
-    ): List<SessionStep> = buildList {
-        if (reviewReady > 0) {
-            val cards = minOf(reviewReady, ReviewLoad.DAILY_CAP)
-            add(SessionStep(StepKind.REVIEW, "Ripasso", ((cards + 5) / 6).coerceAtLeast(1)))
-        }
-        if (lesson != null) {
-            add(SessionStep(StepKind.LESSON, lesson.title, lesson.minutes.coerceAtLeast(1), lesson.unitId, lesson.lessonId))
-        }
-        if (weakDue > 0) {
-            val items = minOf(weakDue, WeakSpots.SESSION_SIZE)
-            add(SessionStep(StepKind.WEAK, Practice.TITLE, ((items + 1) / 2).coerceAtLeast(1), Practice.UNIT_ID, Practice.WEAK_LESSON_ID))
-        }
-        // A short drill on one skill, after the lesson has warmed things up; it never needs content unlocked.
-        if (drill != null && (lesson != null || reviewReady > 0 || weakDue > 0)) {
-            add(SessionStep(StepKind.DRILL, drill.label, 3, route = drill.route))
-        }
-        if (speakAvailable && !speakDoneToday) {
-            add(SessionStep(StepKind.SPEAK, Practice.SPEAK_TITLE, 3, Practice.UNIT_ID, Practice.SPEAK_LESSON_ID))
-        }
-    }
-
     fun minutes(steps: List<SessionStep>): Int = steps.sumOf { it.minutes }
 
     /** Drills in a revisit chain, at most. */
@@ -120,18 +93,25 @@ data class ActiveSession(
     val index: Int = 0,
     /** True for the day's session, which marks the day done; false for a Palestra revisit chain. */
     val daily: Boolean = true,
+    /** The steps that were done rather than skipped. */
+    val completed: Set<Int> = emptySet(),
+    val log: SessionLog = SessionLog(),
 ) {
     val current: SessionStep? get() = steps.getOrNull(index)
     val finished: Boolean get() = index >= steps.size
 
-    fun advance(): ActiveSession = copy(index = (index + 1).coerceAtMost(steps.size))
+    /** Every step was done. */
+    val whole: Boolean get() = completed.size == steps.size
+
+    fun advance(skipped: Boolean = false): ActiveSession =
+        if (finished) this else copy(index = index + 1, completed = if (skipped) completed else completed + index)
 
     /** True when the lesson player is showing the current step. */
     fun isCurrentLesson(unitId: String, lessonId: String): Boolean =
-        current?.let { it.kind != StepKind.REVIEW && it.kind != StepKind.DRILL && it.unitId == unitId && it.lessonId == lessonId } == true
+        current?.let { it.unitId.isNotEmpty() && it.unitId == unitId && it.lessonId == lessonId } == true
 
-    /** True when the drill screen at [route] is the current step. */
-    fun isCurrentDrill(route: String?): Boolean = current?.let { it.kind == StepKind.DRILL && it.route == route } == true
+    /** True when the drill or conversation screen at [route] is the current step. */
+    fun isCurrentDrill(route: String?): Boolean = current?.let { it.route.isNotEmpty() && it.route == route } == true
 
     val onReview: Boolean get() = current?.kind == StepKind.REVIEW
 }

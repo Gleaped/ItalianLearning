@@ -26,14 +26,14 @@ fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit) 
         Column(Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    "Sessione · ${session.index + 1} of ${session.steps.size} · ${session.current?.label.orEmpty()}",
+                    "${session.index + 1} di ${session.steps.size} · ${session.current?.label.orEmpty()}",
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onSkip) { Text("Skip") }
-                TextButton(onClick = onEnd) { Text("End") }
+                TextButton(onClick = onSkip) { Text("Salta") }
+                TextButton(onClick = onEnd) { Text("Basta") }
             }
         }
     }
