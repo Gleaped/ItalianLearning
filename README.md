@@ -206,6 +206,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Third simulation* (CELI 3, `celi-15`): a complete paper with the exam's own tasks and item counts (two cloze texts,
     seven rewrites, ten gaps by ear), marked part by part like the first two.
   - *Partners who remember you*: a scene you have finished before opens with a different greeting (`again` in the scene file).
+  - *La tua voce nel tempo* (Progressi): the same question answered aloud every few weeks, first and latest side by side. Kept
+    in the app's private files, never in a backup, deletable one by one.
   - *Any word, anywhere*: long-press an Italian word on any screen to look it up; *Tutte le forme* opens the tables at the form
     you met, and a verb's page has *Allena questo verbo* (a round on its forms) and your own slips with it.
   - *Who is talking*: a line whose words show the speaker ("Mi chiamo Elisa", "sono arrivato", "Grazie, dottore") gets the

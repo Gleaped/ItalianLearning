@@ -431,6 +431,8 @@ def collect_conversations(out: Lines):
     for line in FOLLOW_UPS:
         out.add(line, "a")
         out.add(line, "b")
+    # The question of "La tua voce nel tempo" (domain/progress/VoiceTimeline.kt).
+    out.add("Raccontami di te: chi sei, che cosa fai e che cosa ti piace?")
     # The goodbyes at the end of the day's session (SessionEndScreen.kt).
     out.add("A domani!", "b")
     out.add("Arrivederci!", "a")

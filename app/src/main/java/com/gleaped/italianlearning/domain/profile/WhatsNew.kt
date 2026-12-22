@@ -27,6 +27,7 @@ object WhatsNew {
         WhatsNewNote(19, "New: in the lesson recordings where two people talk, each now has their own voice, and someone who says sono andata sounds like a woman. Download the newer recordings in Settings, Voci e audio, to hear it."),
         WhatsNewNote(20, "New: hold a finger on an Italian word on any screen, in a conversation too, and see what it means. All its forms open at the one you met. A verb's page has a round on that verb alone and shows your own slips with it. After a listening question you see the words that held the answer."),
         WhatsNewNote(21, "New: the people in Conversazione remember you. Go back to a scene you have finished and Marco, Giulia or the waiter greets you as someone they know."),
+        WhatsNewNote(22, "New: La tua voce nel tempo, in Progressi. Answer one question aloud today and again in a few weeks, then hear the two side by side. The recordings stay on this phone."),
     )
 
     /** The newest note the learner has not dismissed yet. */
