@@ -37,13 +37,18 @@ object ExamReadiness {
     const val ORAL_PASS = 33
     const val OVERALL_PASS = 117
 
-    fun estimate(scores: List<SkillScore>): Readiness {
-        val parts = ExamPart.entries.map { part ->
+    fun estimate(scores: List<SkillScore>): Readiness = total(partsOf(scores))
+
+    private fun partsOf(scores: List<SkillScore>): List<PartEstimate> {
+        return ExamPart.entries.map { part ->
             val score = scores.firstOrNull { it.skill == part.skill }
             // Recent answers say more about now than the whole history.
             val percent = score?.recent?.percent ?: score?.overall?.percent
             PartEstimate(part, percent?.let { (part.max * it / 100.0).roundToInt() })
         }
+    }
+
+    private fun total(parts: List<PartEstimate>): Readiness {
         val written = parts.filter { it.part.written }
         val writtenPoints = if (written.all { it.points != null }) written.sumOf { it.points ?: 0 } else null
         val oralPoints = parts.firstOrNull { !it.part.written }?.points
@@ -57,6 +62,26 @@ object ExamReadiness {
     /** The estimate from simulated papers alone: ordinary lesson answers are too easy to say anything about the exam. */
     fun fromMocks(attempts: List<AttemptRecord>, mockLessonIds: Set<String>, todayEpochDay: Long): Readiness =
         estimate(SkillStats.bySkill(attempts.filter { it.lessonId in mockLessonIds }, todayEpochDay))
+
+    /**
+     * The estimate from marked papers: the latest mark of each part, and the learner's own scores
+     * for a full oral ([oralPoints]). Papers taken before marks were kept still count, by accuracy.
+     */
+    fun fromPapers(
+        results: List<MockResult>,
+        oralPoints: Int?,
+        attempts: List<AttemptRecord>,
+        mockLessonIds: Set<String>,
+        todayEpochDay: Long,
+    ): Readiness {
+        val older = fromMocks(attempts, mockLessonIds, todayEpochDay)
+        return total(
+            older.parts.map { old ->
+                val marked = if (old.part == ExamPart.ORAL) oralPoints else results.lastOrNull { it.part == old.part }?.points
+                if (marked != null) PartEstimate(old.part, marked) else old
+            },
+        )
+    }
 
     /** Within about 7% of the maximum either side of the pass mark counts as near. */
     fun standing(points: Int, pass: Int, max: Int): Standing {

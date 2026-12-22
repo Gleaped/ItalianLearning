@@ -72,7 +72,7 @@ object BackupCodec {
     const val VERSION = 1
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
-    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt")
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt")
 
     /** The side files of [backup] that may be written back, with names outside [SIDE_FILES] dropped. */
     fun restorableFiles(backup: Backup): Map<String, String> = backup.files.filterKeys { it in SIDE_FILES }

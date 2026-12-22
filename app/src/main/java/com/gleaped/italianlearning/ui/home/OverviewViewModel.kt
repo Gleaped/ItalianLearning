@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.domain.oral.OralLog
 import com.gleaped.italianlearning.content.Lesson
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -168,7 +169,13 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             nextExam = courseProgress.nextExamLesson(),
             learnerLevel = courseProgress.learnerLevel(),
             examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
-            readiness = ExamReadiness.fromMocks(extra.attempts, ExamReadiness.mockLessonIds(content.units.values), today),
+            readiness = ExamReadiness.fromPapers(
+                results = container.mocks.load(),
+                oralPoints = container.oral.run { load(); OralLog.rehearsalPoints(entries.value) },
+                attempts = extra.attempts,
+                mockLessonIds = ExamReadiness.mockLessonIds(content.units.values),
+                todayEpochDay = today,
+            ),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),
         )

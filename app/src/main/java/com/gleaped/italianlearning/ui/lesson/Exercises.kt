@@ -656,7 +656,7 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
             CheckButton(enabled = !answered && picks.none { it < 0 }, onClick = {
                 val verdicts = e.questions.mapIndexed { i, q -> if (picks[i] == q.answer) Verdict.CORRECT else Verdict.WRONG }
                 val right = verdicts.count { it == Verdict.CORRECT }
-                actions.answer(Feedback(Grader.combine(verdicts), note = "$right of ${verdicts.size} correct"))
+                actions.answer(Feedback(Grader.combine(verdicts), note = "$right of ${verdicts.size} correct", share = right.toDouble() / verdicts.size))
             })
         }
     }
@@ -1229,7 +1229,8 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
                 drafts.keep(e.id, "")
                 val short = if (words < e.minWords) "Aim for at least ${e.minWords} words next time. " else ""
                 val note = short + "Your text is saved under Progress, I miei testi."
-                actions.answer(Feedback(verdict, note = note))
+                val ticked = if (e.checklist.isEmpty()) 1.0 else checked.count { it }.toDouble() / e.checklist.size
+                actions.answer(Feedback(verdict, note = note, share = if (words < e.minWords) ticked / 2 else ticked))
             })
         }
     }

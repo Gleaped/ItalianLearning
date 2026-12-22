@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.domain.progress.MockMarks
+import com.gleaped.italianlearning.domain.progress.MockResult
 import com.gleaped.italianlearning.content.Shadow
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import android.os.SystemClock
@@ -90,6 +92,8 @@ data class Feedback(
     val compared: AnswerDiff? = null,
     /** Set by the lesson player, a moment later: what each wrong word was and why it had to be another. */
     val corrections: List<Correction> = emptyList(),
+    /** How much of a many-part exercise was right, 0 to 1, for the marks of a simulated paper; null = as [verdict] says. */
+    val share: Double? = null,
 )
 
 data class LessonSummary(
@@ -142,6 +146,9 @@ sealed interface LessonUiState {
         val examLimitSeconds: Int? = null,
         /** A module check only: whether it was passed, and so the module's lessons marked as known. */
         val checkPassed: Boolean? = null,
+        /** Simulated papers only: the marks of each part, on the exam's own scale. */
+        val marks: List<MockResult> = emptyList(),
+        val speechEnabled: Boolean = true,
     ) : LessonUiState
 }
 
@@ -180,6 +187,9 @@ class LessonViewModel(
 
     /** First-attempt results, one per exercise; the re-ask round does not change them. */
     private val outcomes = mutableListOf<ExerciseOutcome>()
+
+    /** How much of each many-part exercise was right, by index. After a pause the verdict stands in for it. */
+    private val shares = HashMap<Int, Double>()
     private var autoPlay = true
     private var speechEnabled = true
     private var steps = 0
@@ -449,6 +459,7 @@ class LessonViewModel(
         val intro = _state.value as? LessonUiState.Intro ?: return
         val saved = checkpoint.takeIf { resume }
         outcomes.clear()
+        shares.clear()
         retryQueue.clear()
         retryCount.clear()
         triedAgain.clear()
@@ -595,6 +606,7 @@ class LessonViewModel(
 
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
+        if (!running.inRetry) feedback.share?.let { shares[running.index] = it }
         noteSuccess(running, feedback)
         val diff = feedback.compared ?: compare(feedback)
         val first = firstTries[running.index].takeIf { !running.inRetry && feedback.verdict != Verdict.WRONG }
@@ -760,6 +772,7 @@ class LessonViewModel(
             val scored = outcomes.filter { o -> running.lesson.exercises.getOrNull(o.index)?.scored == true }
             var next: kotlin.Pair<CourseUnit, Lesson>? = null
             var checkPassed: Boolean? = null
+            var marks: List<MockResult> = emptyList()
             if (isPractice) {
                 container.learning.recordPractice(
                     outcomes.mapNotNull { o ->
@@ -781,6 +794,12 @@ class LessonViewModel(
                 }
             } else {
                 container.learning.completeLesson(running.unit, running.lesson.id, outcomes.toList())
+                marks = MockMarks.mark(
+                    running.lesson,
+                    LocalDate.now().toEpochDay(),
+                    outcomes.associate { it.index to (shares[it.index] ?: MockMarks.share(it.verdict)) },
+                )
+                if (marks.isNotEmpty()) container.mocks.record(marks)
                 checkpoint = null
                 container.settings.clearLessonCheckpoint()
                 val content = container.content.load()
@@ -810,6 +829,8 @@ class LessonViewModel(
                 examSeconds = examSeconds,
                 examLimitSeconds = clock?.limitSeconds,
                 checkPassed = checkPassed,
+                marks = marks,
+                speechEnabled = running.speechEnabled,
             )
         }
     }

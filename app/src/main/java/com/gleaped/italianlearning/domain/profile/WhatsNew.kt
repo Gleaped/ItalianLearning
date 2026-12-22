@@ -20,6 +20,7 @@ object WhatsNew {
         WhatsNewNote(12, "New: the partner in Conversazione listens better. Bad news is no longer praised, your own questions get an answer, and longer opinions are accepted in your words. Say come si dice, un momento or non lo so whenever you need to. Hands-free, in the scene, opens the microphone for you."),
         WhatsNewNote(13, "New: Oggi now has one plan. Choose Breve, Normale or Completa, about 5, 15 or 25 minutes, and it ends with a clear goodbye and what you said well. When it says Per oggi è fatta, you really are done."),
         WhatsNewNote(14, "New: calmer screens. After an answer you see one reason, and Perché? or Altro opens the rest. Pratica is now a few doors, each with one round to start with. Progressi begins with what you can do, and in A1 and A2 every instruction has its English beneath."),
+        WhatsNewNote(15, "New: a simulated paper is marked like the real CELI, part by part, and that is what the estimate now uses. After a reading you can tell it back in your own words and compare. Grammar cards in Ripasso ask a different sentence each time."),
     )
 
     /** The newest note the learner has not dismissed yet. */
