@@ -10,7 +10,7 @@ object ReminderMessages {
 
     private val regular = listOf(
         ReminderMessage("Un caffè e un po' d'italiano? ☕", "A coffee and a little Italian? A short lesson is ready when you are."),
-        ReminderMessage("Pronto per due minuti?", "Ready for two minutes? Even one exercise counts."),
+        ReminderMessage("Ti va di fare due minuti?", "Fancy two minutes? Even one exercise counts."),
         ReminderMessage("Piano piano si va lontano", "Slowly, slowly you go far. Your next lesson is waiting."),
         ReminderMessage("Ciao! Facciamo un po' di pratica?", "Hi! Fancy a bit of practice?"),
         ReminderMessage("Qualche parola nuova?", "A few new words? Your review cards are here whenever you like."),
@@ -22,14 +22,14 @@ object ReminderMessages {
     )
 
     private val welcomeBack = listOf(
-        ReminderMessage("Bentornato quando vuoi", "Welcome back whenever you like. Your lessons are right where you left them."),
+        ReminderMessage("Quando vuoi, siamo qui", "Whenever you like. Your lessons are right where you left them."),
         ReminderMessage("Nessuna fretta", "No rush at all. A tiny lesson is here when you feel like it."),
-        ReminderMessage("Ci sei? Ti aspettiamo con calma", "Still there? We'll wait calmly. One small step is enough."),
+        ReminderMessage("Con calma, quando ti va", "In your own time. One small step is enough."),
         ReminderMessage("Un passo alla volta", "One step at a time. Just open a lesson and see how it feels."),
     )
 
     private val alreadyPracticed = listOf(
-        ReminderMessage("Bravo, oggi hai già studiato!", "Well done, you've already practised today. Fancy a quick review too?"),
+        ReminderMessage("Ben fatto, oggi hai già studiato!", "Well done, you've already practised today. Fancy a quick review too?"),
         ReminderMessage("Ottimo lavoro oggi", "Great work today. A few review cards, if you're in the mood."),
     )
 

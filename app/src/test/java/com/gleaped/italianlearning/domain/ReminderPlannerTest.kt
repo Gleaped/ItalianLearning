@@ -1,8 +1,10 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.reminders.ReminderComposer
 import com.gleaped.italianlearning.domain.reminders.ReminderMessages
 import com.gleaped.italianlearning.domain.reminders.ReminderPlanner
 import com.gleaped.italianlearning.domain.reminders.ReminderSpec
+import com.gleaped.italianlearning.domain.reminders.WidgetText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -78,6 +80,30 @@ class ReminderPlannerTest {
         assertEquals(at(5, 8, 30), next(listOf(morning, evening), at(4, 9, 0), lastOpened, lastFired = at(4, 8, 30)))
         // Nothing fired today yet -> evening still allowed.
         assertEquals(at(4, 19, 0), next(listOf(morning, evening), at(4, 9, 0), lastOpened, lastFired = at(3, 8, 30)))
+    }
+
+    @Test
+    fun remindersThinOutTheLongerTheAppStaysClosed() {
+        val firedToday = at(20, 8, 30)
+        // Away for twelve days: every third day.
+        assertEquals(at(23, 8, 30), next(listOf(morning, evening), at(20, 9, 0), at(8, 12, 0), firedToday))
+        // Away for more than a month: once a week, also for a reminder on a single weekday.
+        val longAgo = at(1, 12, 0, month = 10)
+        assertEquals(at(27, 8, 30), next(listOf(morning, evening), at(20, 9, 0), longAgo, firedToday))
+        val fridays = ReminderSpec(6, 8, 30, setOf(FRIDAY))
+        assertEquals(at(27, 8, 30), next(listOf(fridays), at(20, 9, 0), longAgo, firedToday))
+        assertFalse(ReminderPlanner.shouldNotify(at(22, 8, 30), longAgo.toInstant(), firedToday.toInstant(), false))
+        // Opening the app brings the usual rhythm back.
+        assertEquals(at(20, 19, 0), next(listOf(morning, evening), at(20, 9, 0), at(20, 8, 45), firedToday))
+    }
+
+    @Test
+    fun messagesFitEveryLearner() {
+        // No word that would have to agree with a man or a woman.
+        val gendered = Regex("\\b(bravo|brava|pronto|pronta|bentornato|bentornata|benvenuto|benvenuta)\\b")
+        val lines = ReminderMessages.all.map { it.title } + ReminderComposer.allFixedTitles +
+            listOf(0, 1, 12, 300).flatMap { n -> listOf(true, false).map { WidgetText.of(n, it).first } }
+        lines.forEach { assertFalse(it, gendered.containsMatchIn(it.lowercase())) }
     }
 
     @Test
