@@ -71,8 +71,8 @@ object ExamReadiness {
 
 /** The countdown and the weekly pace towards an exam date. Pure Kotlin. */
 object ExamPlan {
-    /** The levels that make up the path to CELI 3 (B2). */
-    val PATH_LEVELS = setOf("B1", "B2")
+    /** The levels that make up the path to CELI 3 (B2); those below the learner's start are left out by the caller. */
+    val PATH_LEVELS = setOf("A1", "A2", "B1", "B2")
 
     /** Days from [todayEpochDay] to the exam; negative once it has passed. */
     fun daysLeft(examEpochDay: Long, todayEpochDay: Long): Int = (examEpochDay - todayEpochDay).toInt()

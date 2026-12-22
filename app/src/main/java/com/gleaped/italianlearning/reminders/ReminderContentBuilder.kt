@@ -70,10 +70,7 @@ class ReminderContentBuilder(
         if (eligible.none { it in withTips }) {
             // Nobody started yet (or started units have no tips): look for the first unit with tips,
             // parsing units one by one in course order until one has some.
-            val levelIndex = course.levels.mapIndexed { i, l -> l.id to i }.toMap()
-            val remedial = course.levels.filter { it.alwaysOpen }.map { it.id }.toSet()
-            val ordered = course.units.filter { it.available }
-                .sortedWith(compareBy({ if (it.level in remedial) 1 else 0 }, { levelIndex[it.level] ?: Int.MAX_VALUE }, { it.order }))
+            val ordered = CourseProgress(course, emptyMap(), emptySet(), startLevel = settings.current().startLevel).studyPath.filter { it.available }
             for (ref in ordered) {
                 val unit = content.unit(ref.id) ?: continue
                 if (unit.grammarTips.isNotEmpty()) {
@@ -99,7 +96,7 @@ class ReminderContentBuilder(
     private suspend fun nextLesson(unlockAll: Boolean, seed: Long, inactive: Boolean, practicedToday: Boolean): ReminderContent? {
         val all = content.load()
         val completed = learning.completedLessonIds.first()
-        val (unit, lesson) = CourseProgress(all.course, all.units, completed, unlockAll).nextLesson() ?: return null
+        val (unit, lesson) = CourseProgress(all.course, all.units, completed, unlockAll, settings.current().startLevel).nextLesson() ?: return null
         return ReminderComposer.nextLesson(lesson.title, unit.title, lesson.minutes, seed, inactive, practicedToday)
     }
 }

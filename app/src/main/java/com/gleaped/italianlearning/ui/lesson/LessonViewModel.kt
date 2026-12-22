@@ -753,13 +753,13 @@ class LessonViewModel(
                 container.settings.clearLessonCheckpoint()
                 val content = container.content.load()
                 val completed = container.learning.completedLessonIds.first() + running.lesson.id
-                val unlockAll = container.settings.current().unlockAllUnits
+                val settings = container.settings.current()
                 // Prefer the next lesson in this unit (works for remedial units too), then the main path.
                 val inUnit = running.unit.lessons.firstOrNull { it.id !in completed }
                 next = if (inUnit != null) {
                     running.unit to inUnit
                 } else {
-                    CourseProgress(content.course, content.units, completed, unlockAll).nextLesson()
+                    CourseProgress(content.course, content.units, completed, settings.unlockAllUnits, settings.startLevel).nextLesson()
                 }
             }
             _state.value = LessonUiState.Finished(

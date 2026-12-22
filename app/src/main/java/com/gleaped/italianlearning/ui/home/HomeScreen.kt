@@ -324,8 +324,7 @@ private fun PathCard(
     onOral: () -> Unit,
 ) {
     val today = LocalDate.now().toEpochDay()
-    val foundation = o.content.course.levels.filter { it.alwaysOpen }.map { it.id }.toSet()
-    val levels = o.progress.levelProgress().filter { lp -> lp.total > 0 && lp.levelId !in foundation }
+    val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

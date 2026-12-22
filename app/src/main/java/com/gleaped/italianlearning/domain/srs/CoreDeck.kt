@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.srs
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 
 /**
@@ -13,6 +14,14 @@ object CoreDeck {
 
     /** Words more frequent than this rank are taken as known at B1 and not offered. */
     const val START_RANK = 250
+
+    /** Where the core words begin for a learner who started at [level]: past what that level already knows. */
+    fun startRank(level: StartLevel): Int = when (level) {
+        StartLevel.A1 -> 0
+        StartLevel.A2 -> 120
+        StartLevel.B1 -> START_RANK
+        StartLevel.B2 -> 1500
+    }
 
     /** Rank after which no more words are offered. */
     const val END_RANK = 6000

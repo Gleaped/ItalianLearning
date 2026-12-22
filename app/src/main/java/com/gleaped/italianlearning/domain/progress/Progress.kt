@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.content.Course
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Lesson
 import com.gleaped.italianlearning.content.UnitRef
+import com.gleaped.italianlearning.domain.profile.StartLevel
 
 /**
  * Streak = days practised in a row, ending today (or yesterday, if today is still open).
@@ -48,12 +49,15 @@ enum class UnitStatus { UNLOCKED, LOCKED, COMING_SOON }
  *  - main-path units (B1 → B2 → C1, by order) open one after another: a unit is
  *    open when every lesson of the previous available unit is complete
  *  - `available: false` units are "coming soon"
+ *  - the learner joins at [startLevel]: path units of lower levels are open too, and the next
+ *    lesson comes from the first unfinished unit from there on, A1 and A2 included
  */
 class CourseProgress(
     private val course: Course,
     private val units: Map<String, CourseUnit>,
     private val completedLessons: Set<String>,
     private val unlockAll: Boolean = false,
+    private val startLevel: StartLevel = StartLevel.DEFAULT,
 ) {
     private val remedialLevels: Set<String> = course.levels.filter { it.alwaysOpen }.map { it.id }.toSet()
     private val pathLevels: Set<String> = course.levels.filter { !it.alwaysOpen && !it.isExam }.map { it.id }.toSet()
@@ -63,6 +67,17 @@ class CourseProgress(
     val mainPath: List<UnitRef> = course.units
         .filter { it.level in pathLevels }
         .sortedWith(compareBy({ levelOrder[it.level] ?: Int.MAX_VALUE }, { it.order }))
+
+    /** The core levels from [startLevel] up, in order: where the next lesson comes from. */
+    private val studyLevels: List<String> = StartLevel.LEVEL_ORDER.drop(startLevel.index)
+
+    /** Every core unit from the chosen level up, in study order. */
+    val studyPath: List<UnitRef> = course.units
+        .filter { it.level in studyLevels }
+        .sortedWith(compareBy({ studyLevels.indexOf(it.level) }, { it.order }))
+
+    private fun isBelowStart(ref: UnitRef): Boolean =
+        ref.level in StartLevel.LEVEL_ORDER && ref.level !in studyLevels
 
     fun isRemedial(ref: UnitRef): Boolean = ref.level in remedialLevels
 
@@ -76,17 +91,18 @@ class CourseProgress(
 
     fun status(ref: UnitRef): UnitStatus {
         if (!ref.available || units[ref.id] == null) return UnitStatus.COMING_SOON
-        if (unlockAll || isRemedial(ref) || isOffPath(ref)) return UnitStatus.UNLOCKED
+        if (unlockAll || isRemedial(ref) || isOffPath(ref) || isBelowStart(ref)) return UnitStatus.UNLOCKED
         val index = mainPath.indexOfFirst { it.id == ref.id }
         if (index <= 0) return UnitStatus.UNLOCKED
         val previous = mainPath.subList(0, index).lastOrNull { it.available && units[it.id] != null }
             ?: return UnitStatus.UNLOCKED
+        if (isBelowStart(previous)) return UnitStatus.UNLOCKED
         return if (isUnitComplete(previous.id)) UnitStatus.UNLOCKED else UnitStatus.LOCKED
     }
 
-    /** First incomplete lesson on the main path that is unlocked. */
+    /** First incomplete lesson on the study path that is unlocked. */
     fun nextLesson(): kotlin.Pair<CourseUnit, Lesson>? {
-        for (ref in mainPath) {
+        for (ref in studyPath) {
             if (status(ref) != UnitStatus.UNLOCKED) continue
             val unit = units[ref.id] ?: continue
             val lesson = unit.lessons.firstOrNull { it.id !in completedLessons } ?: continue
@@ -98,6 +114,9 @@ class CourseProgress(
     data class LevelProgress(val levelId: String, val title: String, val completed: Int, val total: Int, val plannedUnits: Int, val availableUnits: Int) {
         val fraction: Float get() = if (total == 0) 0f else completed.toFloat() / total
     }
+
+    /** Progress in the core levels the learner is working through, from the chosen level up. */
+    fun studyProgress(): List<LevelProgress> = levelProgress().filter { it.levelId in studyLevels && it.total > 0 }
 
     fun levelProgress(): List<LevelProgress> = course.levels.map { level ->
         val refs = course.units.filter { it.level == level.id }

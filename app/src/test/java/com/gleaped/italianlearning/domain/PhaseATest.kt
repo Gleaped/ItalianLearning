@@ -83,7 +83,9 @@ class PhaseATest {
             CourseProgress.LevelProgress("B2", "B2", 0, 51, 11, 11),
             CourseProgress.LevelProgress("C1", "C1", 0, 47, 10, 10),
         )
-        assertEquals(48 + 51, ExamPlan.remainingLessons(levels))
+        // Someone who joined at B1 has B1 and B2 ahead; someone who joined at A2 has A2 too.
+        assertEquals(48 + 51, ExamPlan.remainingLessons(levels.drop(1)))
+        assertEquals(43 + 48 + 51, ExamPlan.remainingLessons(levels))
     }
 
     @Test

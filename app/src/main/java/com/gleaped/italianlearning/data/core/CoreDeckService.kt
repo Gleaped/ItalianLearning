@@ -27,6 +27,8 @@ class CoreDeckService(
         if (lastDay == today || nextRank >= CoreDeck.END_RANK) return 0
         if (learning.waitingNewCardCount() >= CoreDeck.MAX_WAITING) return 0
         if (learning.coreWordsShouldWait()) return 0
+        // The first thing a new learner meets is a lesson, not a stack of cards.
+        if (learning.startedUnitIds().isEmpty()) return 0
 
         // The words the course teaches are left to the lessons.
         val known = CoreDeck.knownWords(content.load().units.values.flatMap { unit -> unit.vocabulary.map { it.it } })

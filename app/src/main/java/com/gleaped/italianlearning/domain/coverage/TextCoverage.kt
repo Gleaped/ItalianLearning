@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.coverage
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.content.Course
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Exercise
@@ -83,17 +84,21 @@ object TextCoverage {
     private val LEVEL_ORDER = listOf("A1", "A2", "B1", "B2", "C1")
     private val RANK_TIERS = listOf(600, 1500, 3000, 6000, 10000)
 
+    /** Someone starting from zero still recognises the very commonest words after a lesson or two. */
+    private const val BEGINNER_RANKS = 60
+
     /**
      * Frequency rank up to which words count as known without having been met in a lesson: the tier
      * of the level before the highest one started (so B1 work assumes the commonest 1,500 lemmas),
-     * never below the commonest 1,500.
+     * never below what the level the learner chose to start at assumes.
      */
-    fun rankLimit(units: Map<String, CourseUnit>, completedLessonIds: Set<String>): Int {
+    fun rankLimit(units: Map<String, CourseUnit>, completedLessonIds: Set<String>, start: StartLevel = StartLevel.DEFAULT): Int {
         val started = units.values
             .filter { u -> u.lessons.any { it.id in completedLessonIds } }
             .mapNotNull { LEVEL_ORDER.indexOf(it.level).takeIf { i -> i >= 0 } }
             .maxOrNull() ?: 0
-        return RANK_TIERS[(started - 1).coerceAtLeast(1)]
+        val level = maxOf(started, start.index)
+        return if (level == 0) BEGINNER_RANKS else RANK_TIERS[level - 1]
     }
 
     /** All Italian-bearing text of one exercise that teaches or shows words. */
@@ -129,11 +134,17 @@ object TextCoverage {
     }
 
     /**
-     * The words the learner has met: all foundation-level and refresher units, plus finished lessons
-     * of every other unit. Library units (reading and listening texts) only count once finished.
+     * The words the learner has met: all units below the level they started at (and refreshers), plus
+     * finished lessons of every other unit. Library units (reading and listening texts) only count once finished.
      */
-    fun knownWords(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>): Set<String> {
-        val foundation = course.levels.filter { it.remedial || it.id in BASE_LEVELS }.map { it.id }.toSet()
+    fun knownWords(
+        course: Course,
+        units: Map<String, CourseUnit>,
+        completedLessonIds: Set<String>,
+        start: StartLevel = StartLevel.DEFAULT,
+    ): Set<String> {
+        val below = StartLevel.LEVEL_ORDER.take(start.index)
+        val foundation = course.levels.filter { (it.remedial && start.index >= StartLevel.B1.index) || it.id in below }.map { it.id }.toSet()
         val out = HashSet<String>()
         units.values.forEach { unit ->
             if (unit.level in foundation) {
@@ -145,7 +156,4 @@ object TextCoverage {
         }
         return out
     }
-
-    /** Levels whose every word counts as known. */
-    val BASE_LEVELS: Set<String> = setOf("A1", "A2")
 }

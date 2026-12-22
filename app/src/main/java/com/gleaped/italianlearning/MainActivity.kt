@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning
 
+import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import com.gleaped.italianlearning.widget.TodayWidget
 import android.content.Intent
 import android.content.res.Configuration
@@ -65,8 +66,12 @@ class MainActivity : ComponentActivity() {
                 ItalianoTheme(themeMode = settings.themeMode, textSize = settings.textSize, uiStyle = settings.uiStyle) {
                     if (loaded != null && !settings.onboarded) {
                         WelcomeScreen(
-                            onSave = { name -> lifecycleScope.launch { container.settings.setUserName(name) } },
-                            onSkip = { lifecycleScope.launch { container.settings.skipOnboarding() } },
+                            onFinish = { chosen ->
+                                container.appScope.launch {
+                                    container.settings.finishWelcome(chosen.name, chosen.startLevel, chosen.voiceStyle)
+                                    if (chosen.downloadVoices) container.voicePack.downloadAll(RecordedVoices.parse(chosen.voiceStyle))
+                                }
+                            },
                         )
                     } else {
                         AppNavigation(

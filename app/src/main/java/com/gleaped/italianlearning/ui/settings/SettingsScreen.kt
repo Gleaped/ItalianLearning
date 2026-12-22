@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.settings
 
+import androidx.compose.material.icons.filled.PlayArrow
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import android.content.ContentResolver
 import android.net.Uri
@@ -157,6 +159,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
     fun setExamDate(epochDay: Long) = update { repo.setExamDate(epochDay) }
     fun setCoreWords(v: Int) = update { repo.setCoreWordsPerDay(v) }
+    fun setStartLevel(v: StartLevel) = update { repo.setStartLevel(v) }
     fun setUnlockAll(v: Boolean) = update { repo.setUnlockAll(v) }
     fun setUiStyle(v: UiStyle) = update { repo.setUiStyle(v) }
     fun setTheme(v: ThemeMode) = update { repo.setThemeMode(v) }
@@ -269,7 +272,7 @@ private fun showTimePicker(context: Context, hour: Int, minute: Int, onPicked: (
 }
 
 /** Relaunches the app in a fresh process, so every store reads the restored files. */
-private fun restartApp(context: Context) {
+internal fun restartApp(context: Context) {
     val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
     val component = launch.component ?: return
     context.startActivity(Intent.makeRestartActivityTask(component))
@@ -370,7 +373,7 @@ private fun SettingsMenu(settings: Settings, reminders: List<ReminderEntity>, on
             settings.whisperEnabled -> "On-device recogniser"
             else -> "Android's recogniser"
         }
-        SettingsSection.STUDY -> "${settings.dailyNewCards} new cards a day · remember ${settings.desiredRetentionPercent}%"
+        SettingsSection.STUDY -> "From ${settings.startLevel.id} · ${settings.dailyNewCards} new cards a day · remember ${settings.desiredRetentionPercent}%"
         SettingsSection.LOOK -> listOf(
             if (settings.uiStyle == UiStyle.MAJORCA) "Maiolica" else "Classic",
             when (settings.themeMode) {
@@ -648,6 +651,18 @@ private fun SpeakingSettings(vm: SettingsViewModel, settings: Settings, containe
 
 @Composable
 private fun StudySettings(vm: SettingsViewModel, settings: Settings) {
+    SectionTitle("Starting level")
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StartLevel.entries.forEach { level ->
+            FilterChip(selected = settings.startLevel == level, onClick = { vm.setStartLevel(level) }, label = { Text(level.id) })
+        }
+    }
+    Text(
+        "${settings.startLevel.english}: ${settings.startLevel.example.replaceFirstChar { it.lowercase() }.replace("i can", "I can")}. " +
+            "Your next lesson comes from here on. Lower levels stay open, and nothing you have done is lost.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
     Text("New review cards per day: ${settings.dailyNewCards}", style = MaterialTheme.typography.bodyLarge)
     Slider(
         value = settings.dailyNewCards.toFloat(),
@@ -907,9 +922,11 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
                         ProgressBar(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                     }
                 }
-                when {
-                    installed -> TextButton(onClick = { container.tts.playSample(voice) }) { Text("Listen") }
-                    !downloading -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
+                IconButton(onClick = { container.tts.playSample(voice) }) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = "Listen to ${voice.name}")
+                }
+                if (!installed && !downloading) {
+                    TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
                 }
             }
         }

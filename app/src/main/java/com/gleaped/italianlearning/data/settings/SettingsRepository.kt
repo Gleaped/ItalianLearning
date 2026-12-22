@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.data.settings
 
+import com.gleaped.italianlearning.domain.profile.WhatsNew
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import com.gleaped.italianlearning.domain.srs.CoreDeck
 import com.gleaped.italianlearning.domain.feedback.ErrorEntry
@@ -60,6 +62,8 @@ data class Settings(
     /** Target chance of recalling a review card when it falls due, in percent (80 to 95). */
     val desiredRetentionPercent: Int = 90,
     val unlockAllUnits: Boolean = false,
+    /** Where the learner joined the course; it can be changed at any time. */
+    val startLevel: StartLevel = StartLevel.DEFAULT,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val uiStyle: UiStyle = UiStyle.MAJORCA,
     val remindersPaused: Boolean = false,
@@ -128,6 +132,7 @@ class SettingsRepository(context: Context) {
         val dailyNewCards = intPreferencesKey("daily_new_cards")
         val desiredRetention = intPreferencesKey("desired_retention")
         val unlockAll = booleanPreferencesKey("unlock_all_units")
+        val startLevel = stringPreferencesKey("start_level")
         val theme = stringPreferencesKey("theme_mode")
         val uiStyle = stringPreferencesKey("ui_style")
         val remindersPaused = booleanPreferencesKey("reminders_paused")
@@ -189,6 +194,7 @@ class SettingsRepository(context: Context) {
             dailyNewCards = p[Keys.dailyNewCards] ?: defaults.dailyNewCards,
             desiredRetentionPercent = (p[Keys.desiredRetention] ?: defaults.desiredRetentionPercent).coerceIn(80, 95),
             unlockAllUnits = p[Keys.unlockAll] ?: defaults.unlockAllUnits,
+            startLevel = StartLevel.of(p[Keys.startLevel]),
             uiStyle = p[Keys.uiStyle]?.let { name -> UiStyle.entries.firstOrNull { it.name == name } } ?: defaults.uiStyle,
             themeMode = p[Keys.theme]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: defaults.themeMode,
             remindersPaused = p[Keys.remindersPaused] ?: defaults.remindersPaused,
@@ -284,7 +290,8 @@ class SettingsRepository(context: Context) {
     /** Where the core deck stands: the frequency rank to continue after, and the day it last added words. */
     suspend fun coreDeckState(): Pair<Int, Long> {
         val p = store.data.first()
-        return (p[Keys.coreNextRank] ?: CoreDeck.START_RANK) to (p[Keys.coreLastDay] ?: 0L)
+        val start = CoreDeck.startRank(StartLevel.of(p[Keys.startLevel]))
+        return maxOf(p[Keys.coreNextRank] ?: 0, start) to (p[Keys.coreLastDay] ?: 0L)
     }
 
     suspend fun saveCoreDeckState(nextRank: Int, day: Long) {
@@ -312,6 +319,7 @@ class SettingsRepository(context: Context) {
     suspend fun setDailyNewCards(value: Int) = store.edit { it[Keys.dailyNewCards] = value }
 
     suspend fun setDesiredRetention(percent: Int) = store.edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }
+    suspend fun setStartLevel(value: StartLevel) = store.edit { it[Keys.startLevel] = value.id }
     suspend fun setUnlockAll(value: Boolean) = store.edit { it[Keys.unlockAll] = value }
     suspend fun setUiStyle(value: UiStyle) = store.edit { it[Keys.uiStyle] = value.name }
     suspend fun setThemeMode(value: ThemeMode) = store.edit { it[Keys.theme] = value.name }
@@ -330,7 +338,18 @@ class SettingsRepository(context: Context) {
         it[Keys.onboarded] = true
     }
 
-    suspend fun skipOnboarding() = store.edit { it[Keys.onboarded] = true }
+    /** Ends the first-run welcome with everything chosen in it; a blank [name] leaves the name unset. */
+    suspend fun finishWelcome(name: String, startLevel: StartLevel, voiceStyle: String) = store.edit {
+        LearnerName.clean(name).takeIf { n -> n.isNotEmpty() }?.let { n -> it[Keys.userName] = n }
+        it[Keys.startLevel] = startLevel.id
+        it[Keys.voiceStyle] = voiceStyle
+        it[Keys.onboarded] = true
+        // Nothing is new to someone who has just arrived.
+        it[Keys.whatsNewSeen] = WhatsNew.notes.maxOf { note -> note.id }
+    }
+
+    /** Ends the first-run welcome without choices (a backup was restored instead). */
+    suspend fun skipWelcome() = store.edit { it[Keys.onboarded] = true }
 
     /** Records a posted reminder: advances the rotation and, for a grammar tip, its history. */
     suspend fun recordReminder(nowMillis: Long, tipId: String?) = store.edit { p ->

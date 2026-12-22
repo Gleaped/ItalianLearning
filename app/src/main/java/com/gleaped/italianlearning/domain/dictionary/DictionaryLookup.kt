@@ -21,6 +21,9 @@ interface DictionaryStore {
     /** The most frequent verbs, with their forms tables, up to rank [maxRank]. */
     fun verbsUpTo(maxRank: Int, limit: Int): List<LemmaRow> = emptyList()
 
+    /** Lemmas whose English meaning contains [text], most frequent first. */
+    fun byMeaning(text: String, limit: Int): List<LemmaRow> = emptyList()
+
     /** The `lemma_detail` row of [id]; null when there is none (or the database predates version 3). */
     fun detail(id: Long): LemmaDetail? = null
 
@@ -52,6 +55,10 @@ object DictionarySql {
     const val VERBS_UP_TO =
         "SELECT $LEMMA_COLS FROM lemma l WHERE l.pos = 'verb' AND l.freq_rank IS NOT NULL AND l.freq_rank <= ? " +
             "ORDER BY l.freq_rank LIMIT ?"
+
+    /** Args: LIKE pattern, limit. A scan of the whole table, which takes well under a tenth of a second. */
+    const val BY_MEANING =
+        "SELECT $LEMMA_COLS FROM lemma l WHERE l.freq_rank IS NOT NULL AND l.gloss_en LIKE ? ESCAPE '\\' ORDER BY l.freq_rank LIMIT ?"
 
     const val LEMMA_BY_ID = "SELECT $LEMMA_COLS FROM lemma l WHERE l.id = ?"
 
@@ -116,6 +123,13 @@ class DictionaryLookup(private val store: DictionaryStore) {
         return rank(plan, exact, prefix).take(maxGroups)
     }
 
+    /** Italian words for the English [query] ("house", "to go"), best first; see [EnglishSearch]. */
+    fun fromEnglish(query: String, limit: Int = MAX_FROM_ENGLISH): List<LemmaRow> {
+        val word = EnglishSearch.term(query)
+        if (word.length < MIN_PREFIX) return emptyList()
+        return EnglishSearch.rank(word, store.byMeaning(word, MEANING_LIMIT)).take(limit)
+    }
+
     /** Every entry [word] is a form of, with what the form is, commonest first. */
     fun readings(word: String): List<com.gleaped.italianlearning.domain.tutor.Reading> =
         com.gleaped.italianlearning.domain.tutor.Reading.of(word, store.formsByNorm(WordNormalizer.normalize(word), READINGS_LIMIT))
@@ -149,6 +163,8 @@ class DictionaryLookup(private val store: DictionaryStore) {
         private const val READINGS_LIMIT = 24
         const val PREFIX_LIMIT = 40
         const val MAX_PHRASES = 40
+        const val MAX_FROM_ENGLISH = 12
+        private const val MEANING_LIMIT = 400
         /** Prefix matches start at this many letters, so one letter does not list half the dictionary. */
         const val MIN_PREFIX = 2
 

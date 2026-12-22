@@ -67,6 +67,22 @@ class DictionaryLookupTest {
     )
 
     /** Fake that behaves like the SQL: exact form_norm, then a lemma range scan ordered by freq. */
+    private fun meaning(id: Long, lemma: String, gloss: String, rank: Int) = LemmaRow(id, lemma, "noun", null, gloss, null, null, null, rank, null, "")
+
+    @Test fun englishFindsTheItalianWord() {
+        val rows = listOf(
+            meaning(1, "ditta", "company, firm, house", 1700),
+            meaning(2, "casa", "house ; home", 90),
+            meaning(3, "casalingo", "house-loving, homely", 4000),
+            meaning(4, "alloggiare", "to house, to lodge", 6000),
+            meaning(5, "ascia", "household axe", 9000),
+        )
+        assertEquals("casa", EnglishSearch.rank("house", rows).first().lemma)
+        assertTrue(EnglishSearch.rank("house", rows).none { it.lemma == "ascia" })
+        assertEquals("go", EnglishSearch.term("  To go "))
+        assertEquals("tomato", EnglishSearch.term("tomato"))
+    }
+
     private inner class FakeStore : DictionaryStore {
         val calls = mutableListOf<String>()
         override fun formsByNorm(norm: String, limit: Int): List<Pair<FormMatch, LemmaRow>> {

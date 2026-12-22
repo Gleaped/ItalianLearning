@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.domain.speech.VoiceChoiceCodes
 import android.content.Context
 import android.media.MediaPlayer
 import android.media.PlaybackParams
@@ -40,6 +41,7 @@ data class VoicePackState(
 class VoicePack(context: Context) {
     private val root = context.applicationContext.filesDir
     private val cache = context.applicationContext.cacheDir
+    private val assets = context.applicationContext.assets
 
     private val _state = MutableStateFlow(VoicePackState())
     val state: StateFlow<VoicePackState> = _state.asStateFlow()
@@ -58,6 +60,21 @@ class VoicePack(context: Context) {
     fun fileFor(text: String, voice: String): File? {
         if (known.isEmpty()) return null
         return known[AudioKey.key(text, voice) + ".m4a"]
+    }
+
+    /** The sample line in [voice]: from its pack, else the short copy inside the app, so it can be heard before the download. */
+    fun sampleOf(voice: RecordedVoice): File? = fileFor(RecordedVoices.SAMPLE, voice.code) ?: runCatching {
+        val name = AudioKey.key(RecordedVoices.SAMPLE, voice.code) + ".m4a"
+        val copy = File(cache, "sample-$name")
+        if (!copy.isFile || copy.length() == 0L) {
+            assets.open("voices/$name").use { input -> copy.outputStream().use { input.copyTo(it) } }
+        }
+        copy
+    }.getOrNull()
+
+    /** Downloads what [choice] needs and is not there yet, one pack after another. */
+    suspend fun downloadAll(choice: VoiceChoiceCodes) {
+        RecordedVoices.packsOf(choice).filterNot(::has).forEach { download(it) }
     }
 
     fun has(voice: RecordedVoice): Boolean = voice.code in _state.value.voices

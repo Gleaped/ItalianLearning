@@ -93,7 +93,16 @@ import kotlinx.coroutines.launch
 sealed interface DictionaryUi {
     data object Loading : DictionaryUi
     data object NotInstalled : DictionaryUi
-    data class Ready(val query: String, val results: List<LookupGroup>, val searching: Boolean) : DictionaryUi
+    data class Ready(
+        val query: String,
+        val results: List<LookupGroup>,
+        val searching: Boolean,
+        /** Italian words whose English meaning is the query. */
+        val fromEnglish: List<LemmaRow> = emptyList(),
+    ) : DictionaryUi {
+        /** The query is itself an Italian form, so the Italian results come first. */
+        val isItalian: Boolean get() = results.any { it.matches.isNotEmpty() }
+    }
 }
 
 class LookupViewModel(private val container: AppContainer) : ViewModel() {
@@ -125,7 +134,8 @@ class LookupViewModel(private val container: AppContainer) : ViewModel() {
                 ui = (ui as? DictionaryUi.Ready)?.copy(searching = true) ?: DictionaryUi.Ready(q, emptyList(), true)
                 delay(SEARCH_DEBOUNCE_MS)
                 val results = container.dictionary.search(q)
-                ui = DictionaryUi.Ready(q, results, searching = false)
+                val english = container.dictionary.fromEnglish(q).filter { row -> results.none { it.lemma.id == row.id } }
+                ui = DictionaryUi.Ready(q, results, searching = false, fromEnglish = english)
             }
         }
     }
@@ -187,7 +197,7 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
                 value = vm.query,
                 onValueChange = vm::updateQuery,
                 singleLine = true,
-                placeholder = { Text("Cerca una parola: andò, casa, bello…") },
+                placeholder = { Text("Italian or English: andò, casa, house…") },
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = {
                     if (vm.query.isNotEmpty()) {
@@ -221,7 +231,7 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
                         if (recent.isEmpty()) {
                             item {
                                 Text(
-                                    "Type any form of a word: a conjugated verb, a plural, a feminine adjective.",
+                                    "Type a word in Italian or English. Any Italian form works: a conjugated verb, a plural, a feminine adjective.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
@@ -248,7 +258,7 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
                                 )
                             }
                         }
-                    } else if (ui.results.isEmpty() && !ui.searching && ui.query == vm.query) {
+                    } else if (ui.results.isEmpty() && ui.fromEnglish.isEmpty() && !ui.searching && ui.query == vm.query) {
                         item {
                             Text(
                                 "Nessun risultato per “${vm.query.trim()}”.",
@@ -258,13 +268,31 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
                             )
                         }
                     } else {
-                        items(ui.results, key = { it.lemma.id }) { group ->
-                            ResultRow(group) {
-                                vm.recordLookup(group.lemma.lemma)
-                                focus.clearFocus()
-                                onOpenEntry(group.lemma.id)
+                        val open: (LemmaRow) -> Unit = { lemma ->
+                            vm.recordLookup(lemma.lemma)
+                            focus.clearFocus()
+                            onOpenEntry(lemma.id)
+                        }
+                        val english = ui.fromEnglish.map { LookupGroup(it, emptyList()) }
+                        // Headings only when both kinds are there; the likelier one comes first.
+                        val both = english.isNotEmpty() && ui.results.isNotEmpty()
+                        val italianPart = Triple("From Italian", "it", ui.results)
+                        val englishPart = Triple("From English", "en", english)
+                        (if (ui.isItalian) listOf(italianPart, englishPart) else listOf(englishPart, italianPart)).forEach { (title, id, groups) ->
+                            if (both) {
+                                item(key = "head-$id") {
+                                    Text(
+                                        title,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp),
+                                    )
+                                }
                             }
-                            HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                            items(groups, key = { "$id-${it.lemma.id}" }) { group ->
+                                ResultRow(group) { open(group.lemma) }
+                                HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                            }
                         }
                     }
                     item { SourcesLine(vm.sources) { showSources = true } }
