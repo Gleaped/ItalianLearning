@@ -323,5 +323,33 @@
       "it": "Pago con la carta.",
       "en": "I'll pay by card."
     }
+  ],
+  "faq": [
+    {
+      "match": [
+        "carta",
+        "bancomat"
+      ],
+      "say": [
+        "Sì, può pagare con la carta."
+      ]
+    },
+    {
+      "match": [
+        "ricetta"
+      ],
+      "say": [
+        "No, per queste non serve la ricetta."
+      ]
+    },
+    {
+      "match": [
+        "quanto costa",
+        "quanto costano"
+      ],
+      "say": [
+        "Costano otto euro e cinquanta."
+      ]
+    }
   ]
 }

@@ -448,5 +448,34 @@
    "it": "A che nome?",
    "en": "Under what name?"
   }
+ ],
+ "faq": [
+  {
+   "match": [
+    "parcheggio"
+   ],
+   "say": [
+    "Sì, c'è un parcheggio gratuito per i clienti."
+   ]
+  },
+  {
+   "match": [
+    "wifi",
+    "internet"
+   ],
+   "say": [
+    "Sì, il wifi è gratuito in tutte le camere."
+   ]
+  },
+  {
+   "match": [
+    "animali",
+    "cane",
+    "gatto"
+   ],
+   "say": [
+    "Sì, gli animali piccoli sono i benvenuti."
+   ]
+  }
  ]
 }

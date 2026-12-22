@@ -56,10 +56,12 @@ object ScenarioCheck {
             st.otherwise?.let { if (it !in ids) out += "${st.id}: otherwise $it is not a state" }
             for (b in st.expect) {
                 if (b.next !in ids) out += "${st.id}: next ${b.next} is not a state"
+                if (b.reply.any { it.isBlank() }) out += "${st.id}: an empty reply"
                 if (b.match.isEmpty()) out += "${st.id}: a branch has no words to match"
                 b.capture?.let { if (it !in s.slots) out += "${st.id}: capture $it is not a slot" }
             }
         }
+        s.faq.forEachIndexed { i, f -> if (f.match.isEmpty() || f.say.isEmpty() || f.say.any { it.isBlank() }) out += "faq $i needs words and an answer" }
         val reachable = HashSet<String>()
         fun walk(id: String) {
             if (!reachable.add(id)) return

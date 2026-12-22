@@ -1,8 +1,18 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import androidx.compose.ui.platform.LocalContext
+import com.gleaped.italianlearning.speech.SpeechFocus
+import com.gleaped.italianlearning.domain.conversation.Response
+import com.gleaped.italianlearning.domain.conversation.PartnerLines
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.conversation.ConversationEngine
 import com.gleaped.italianlearning.domain.conversation.ConversationLog
-import com.gleaped.italianlearning.domain.conversation.Correction
 import com.gleaped.italianlearning.domain.conversation.Debrief
 import com.gleaped.italianlearning.domain.conversation.SavedConversation
 import com.gleaped.italianlearning.domain.conversation.Scenario
@@ -62,9 +71,11 @@ import kotlinx.coroutines.launch
 fun ConversationScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
     var scenarios by remember { mutableStateOf<List<Scenario>?>(null) }
+    var lines by remember { mutableStateOf(PartnerLines()) }
     var chosen by remember { mutableStateOf<Scenario?>(null) }
     LaunchedEffect(Unit) {
         container.conversations.loadLog()
+        lines = container.conversations.partnerLines()
         scenarios = container.conversations.scenarios()
     }
     DisposableEffect(Unit) { onDispose { container.tts.stop() } }
@@ -86,7 +97,7 @@ fun ConversationScreen(onBack: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                chosen != null -> ScenePlayer(scenario = chosen!!, onExit = { chosen = null })
+                chosen != null -> ScenePlayer(scenario = chosen!!, lines = lines, onExit = { chosen = null })
                 else -> ScenarioList(list, onChoose = { chosen = it })
             }
         }
@@ -103,8 +114,8 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Talk with a partner who answers what you actually say. Speak or type; if you get stuck, the partner helps and you can ask for a hint. " +
-                "Corrections come at the end, so the conversation keeps flowing.",
+            "Talk with a partner who answers what you say. Ask questions too: “Come si dice…?”, “Un momento” and “Può ripetere?” all work. " +
+                "Corrections come at the end.",
             style = MaterialTheme.typography.bodyMedium,
         )
         if (scenarios.isEmpty()) Text("No scenes were found.", style = MaterialTheme.typography.bodyLarge)
@@ -130,15 +141,16 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
     }
 }
 
-private enum class Who { PARTNER, YOU, TIP, HELP, PHRASE }
+private enum class Who { PARTNER, YOU, HELP, PHRASE }
 
 /** Shown for a turn the learner passed on. */
 private const val SKIPPED = "…"
 
 private class Message(val who: Who, val text: String, val sub: String? = null)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
+private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> Unit) {
     val container = LocalAppContainer.current
     val tts = container.tts
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -146,7 +158,10 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     var round by remember { mutableIntStateOf(0) }
-    val engine = remember(scenario, round) { ConversationEngine(scenario) }
+    val partnerIsMan = scenario.partnerVoice != "woman"
+    val engine = remember(scenario, round) {
+        ConversationEngine(scenario, lines = lines, canSay = { tts.hasVoiceFor(it, second = partnerIsMan) })
+    }
     val messages = remember(scenario, round) { mutableStateListOf<Message>() }
     var ended by remember(scenario, round) { mutableStateOf(false) }
     var debrief by remember(scenario, round) { mutableStateOf<Debrief?>(null) }
@@ -158,10 +173,65 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     val used = remember(scenario, round) { mutableStateListOf<Phrase>() }
     val scroll = rememberScrollState()
 
-    fun partnerSays(lines: List<String>, slow: Boolean) {
-        lines.filter { it.isNotBlank() }.forEach { messages.add(Message(Who.PARTNER, it)) }
-        tts.speakSequence(lines, slow = slow, second = scenario.partnerVoice != "woman")
+    // Hands-free: the microphone opens after each line of the partner, until the learner goes quiet.
+    val handsFree = settings?.handsFree == true && speech
+    val handsFreeNow by rememberUpdatedState(handsFree && !ended)
+    var listenNow by remember(scenario, round) { mutableIntStateOf(0) }
+    var silences by remember(scenario, round) { mutableIntStateOf(0) }
+    var paused by remember(scenario, round) { mutableStateOf(false) }
+    var lastLine by remember(scenario, round) { mutableStateOf("") }
+
+    fun speakThenListen(spoken: List<String>, slow: Boolean, readingMillis: Long = 0L) {
+        tts.speakSequence(spoken, slow = slow, second = partnerIsMan) {
+            scope.launch {
+                delay(MIC_DELAY_MS + readingMillis)
+                if (handsFreeNow && !paused) listenNow++
+            }
+        }
     }
+
+    fun partnerSays(said: List<String>, slow: Boolean, readingMillis: Long = 0L) {
+        val spoken = said.filter { it.isNotBlank() }
+        spoken.forEach { messages.add(Message(Who.PARTNER, it)) }
+        spoken.lastOrNull()?.let { lastLine = it }
+        speakThenListen(spoken, slow, readingMillis)
+    }
+
+    fun pause() {
+        tts.stop()
+        paused = true
+    }
+
+    /** Nothing was said: say it again slowly, then show help, then wait for the learner. */
+    fun silence() {
+        if (!handsFreeNow || paused) return
+        silences++
+        when (silences) {
+            1 -> speakThenListen(listOf(lastLine), slow = true)
+            2 -> {
+                val (hint, model) = engine.help()
+                messages.add(Message(Who.HELP, hint ?: "Answer in your own words.", model?.let { "Try: $it" }))
+                speakThenListen(emptyList(), slow = false, readingMillis = READING_MS)
+            }
+            else -> paused = true
+        }
+    }
+
+    val context = LocalContext.current
+    // Listening takes the sound too, so only a loss while the partner speaks means a call or another app.
+    val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) pause() } }
+    val view = LocalView.current
+    DisposableEffect(handsFree, ended, paused) {
+        val running = handsFree && !ended && !paused
+        if (running) focus.take()
+        view.keepScreenOn = running
+        onDispose {
+            view.keepScreenOn = false
+            focus.release()
+        }
+    }
+    // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }
 
     fun finish() {
         ended = true
@@ -192,8 +262,12 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
 
     fun learnerSaid(alternatives: List<String>, skipped: Boolean) {
         if (ended) return
+        silences = 0
+        paused = false
         val said = alternatives.firstOrNull { it.isNotBlank() }
-        messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty()))
+        val r = engine.respond(alternatives, skipped)
+        // A slip gets one quiet line under the answer; its explanation waits until the end.
+        messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
         if (!skipped && !said.isNullOrBlank()) {
             scope.launch {
                 val caught = container.phrases.record(said)
@@ -203,14 +277,27 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
                 }
             }
         }
-        val r = engine.respond(alternatives, skipped)
-        if (r.corrections.isNotEmpty()) {
-            val c = r.corrections.first()
-            messages.add(Message(Who.TIP, tipText(c), c.note))
+        r.asked?.let { asked ->
+            scope.launch {
+                val meaning = r.kind == Response.Kind.MEANING
+                val found = if (meaning) {
+                    listOfNotNull(container.dictionary.entryFor(asked))
+                } else {
+                    container.dictionary.fromEnglish(asked).take(ANSWERS_SHOWN)
+                }
+                messages.add(
+                    if (found.isEmpty()) {
+                        Message(Who.HELP, "“$asked” is not in the dictionary. Try another word.")
+                    } else {
+                        Message(Who.HELP, found.joinToString("\n") { "${it.lemma}: ${it.glossEn.substringBefore(" ; ")}" })
+                    },
+                )
+            }
         }
-        partnerSays(r.lines, slow = r.slow)
-        if (r.hint != null && showHints) {
-            messages.add(Message(Who.HELP, r.hint, r.model?.let { "Try: $it" }))
+        val helpShown = r.hint != null && showHints
+        partnerSays(r.lines, slow = r.slow, readingMillis = if (helpShown || r.asked != null) READING_MS else 0L)
+        if (helpShown) {
+            messages.add(Message(Who.HELP, r.hint.orEmpty(), r.model?.let { "Try: $it" }))
         }
         if (r.ended) finish()
     }
@@ -223,9 +310,22 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
             Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
                 FilterChip(selected = showHints, onClick = { showHints = !showHints }, label = { Text("Hints") })
+                if (speech) {
+                    FilterChip(
+                        selected = handsFree,
+                        onClick = {
+                            val on = !handsFree
+                            container.appScope.launch { container.settings.setHandsFree(on) }
+                            paused = false
+                            silences = 0
+                            if (on && !ended && !tts.isSpeaking) listenNow++
+                        },
+                        label = { Text("Hands-free") },
+                    )
+                }
             }
             messages.forEachIndexed { index, m ->
                 Bubble(
@@ -241,12 +341,21 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
         if (!ended) {
             HorizontalDivider()
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (handsFree && paused) {
+                    Text(
+                        "In pausa. Tap the mic when you are ready.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                }
                 SpeakOrType(
                     answered = false,
                     speechEnabled = speech,
                     onResponses = { learnerSaid(it, skipped = false) },
                     onSkip = { learnerSaid(emptyList(), skipped = true) },
                     clearAfterAnswer = true,
+                    listenNow = if (handsFree) listenNow else 0,
+                    onSilence = { silence() },
                 )
                 if (showHints) {
                     TextButton(
@@ -262,7 +371,12 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     }
 }
 
-private fun tipText(c: Correction): String = "Si dice: “${c.better}”  (not “${c.said}”)"
+/** The microphone opens this long after the partner's last word, so it does not hear the echo. */
+private const val MIC_DELAY_MS = 250L
+
+/** Extra time to read a hint before the microphone opens. */
+private const val READING_MS = 3_000L
+private const val ANSWERS_SHOWN = 3
 
 @Composable
 private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
@@ -277,7 +391,6 @@ private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidde
                 containerColor = when (m.who) {
                     Who.PARTNER -> MaterialTheme.colorScheme.surfaceVariant
                     Who.YOU -> MaterialTheme.colorScheme.primaryContainer
-                    Who.TIP -> MaterialTheme.colorScheme.tertiaryContainer
                     Who.HELP -> MaterialTheme.colorScheme.secondaryContainer
                     Who.PHRASE -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 },
@@ -310,22 +423,33 @@ private fun DebriefCard(scenario: Scenario, d: Debrief, used: List<Phrase>, onAg
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                if (d.goalReached) "Obiettivo raggiunto!" else "Scene finished",
+                when {
+                    d.goalReached -> "Obiettivo raggiunto!"
+                    d.understood > 0 -> "Scena finita"
+                    else -> "This one was hard. Try it once more, slowly."
+                },
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                "Goal: ${scenario.goal}\nUnderstood first time: ${d.understood}   Needed help: ${d.missed}",
+                "Goal: ${scenario.goal}\nAnswered at the first try: ${d.understood}\nNeeded help: ${d.missed}",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            if (d.corrections.isEmpty()) {
-                Text("No common slips spotted. Bravo!", style = MaterialTheme.typography.bodyMedium)
-            } else {
+            if (d.corrections.isNotEmpty()) {
                 Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                 d.corrections.forEach { c ->
                     Column {
                         Text("“${c.said}” → “${c.better}”", style = MaterialTheme.typography.bodyLarge)
                         Text(c.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            if (d.practise.isNotEmpty()) {
+                Text("To say next time", style = MaterialTheme.typography.titleSmall)
+                d.practise.forEach { model ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        LookupText(model, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        SpeakerButton(model)
                     }
                 }
             }
@@ -354,7 +478,7 @@ private fun DebriefCard(scenario: Scenario, d: Debrief, used: List<Phrase>, onAg
                     }
                 }
             }
-            Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again (different replies)") }
+            Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
             OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }
         }
     }

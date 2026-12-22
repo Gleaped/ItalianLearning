@@ -83,7 +83,9 @@
       ],
       "hint": "Say where and when: Credo sull'autobus, ieri sera.",
       "model": "Credo sull'autobus, ieri sera verso le otto.",
-      "otherwise": "inside"
+      "otherwise": "inside",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "inside",
@@ -113,7 +115,9 @@
       ],
       "hint": "List what was inside: la carta d'identità, la patente, dei soldi.",
       "model": "C'erano la carta d'identità, la patente e circa cinquanta euro.",
-      "otherwise": "block"
+      "otherwise": "block",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "block",
@@ -235,6 +239,17 @@
     {
       "it": "Vorrei fare una denuncia.",
       "en": "I'd like to make a report."
+    }
+  ],
+  "faq": [
+    {
+      "match": [
+        "quanto tempo",
+        "quando"
+      ],
+      "say": [
+        "Se si trova qualcosa, di solito ci vogliono pochi giorni."
+      ]
     }
   ]
 }

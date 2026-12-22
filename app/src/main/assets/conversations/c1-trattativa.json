@@ -97,7 +97,8 @@
       ],
       "hint": "Give reasons: results, responsibility, experience.",
       "model": "Negli ultimi due anni ho raggiunto tutti gli obiettivi e ho assunto la responsabilità di un progetto importante.",
-      "otherwise": "budget"
+      "otherwise": "budget",
+      "open": true
     },
     {
       "id": "budget",
@@ -128,7 +129,8 @@
       ],
       "hint": "Make a concrete proposal: Le propongo un aumento del cinque per cento.",
       "model": "Lo capisco. Le propongo un aumento del cinque per cento, in linea con la media di mercato.",
-      "otherwise": "counter"
+      "otherwise": "counter",
+      "open": true
     },
     {
       "id": "counter",
@@ -257,6 +259,16 @@
     {
       "it": "Mi sembra un buon compromesso.",
       "en": "That seems a fair compromise."
+    }
+  ],
+  "faq": [
+    {
+      "match": [
+        "quando"
+      ],
+      "say": [
+        "Potremmo partire già dal mese prossimo."
+      ]
     }
   ]
 }

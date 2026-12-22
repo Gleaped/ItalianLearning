@@ -38,7 +38,8 @@
    ],
    "hint": "Introduce yourself: Mi chiamo… Ho… anni… Sono…",
    "model": "Mi chiamo Marco, ho trent'anni e sono ingegnere.",
-   "otherwise": "experience"
+   "otherwise": "experience",
+   "open": true
   },
   {
    "id": "experience",
@@ -83,7 +84,11 @@
    ],
    "hint": "Talk about your experience: Ho lavorato per tre anni in…",
    "model": "Ho lavorato per tre anni in un'azienda di software.",
-   "otherwise": "strength"
+   "otherwise": "strength",
+   "open": true,
+   "followUp": [
+    "Per esempio?"
+   ]
   },
   {
    "id": "strength",
@@ -120,7 +125,12 @@
    ],
    "hint": "Name a strength: Sono preciso e lavoro bene in squadra.",
    "model": "Sono molto organizzato e lavoro bene in squadra.",
-   "otherwise": "why"
+   "otherwise": "why",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "Per esempio?"
+   ]
   },
   {
    "id": "why",
@@ -153,7 +163,8 @@
    ],
    "hint": "Say why: Perché l'azienda è interessante e voglio imparare.",
    "model": "Perché la vostra azienda è molto innovativa e vorrei crescere professionalmente.",
-   "otherwise": "question"
+   "otherwise": "question",
+   "open": true
   },
   {
    "id": "question",
@@ -162,6 +173,15 @@
     "Prima di finire: vuole sapere qualcosa sul lavoro?"
    ],
    "expect": [
+    {
+     "match": [
+      "no",
+      "niente",
+      "nessuna",
+      "tutto chiaro"
+     ],
+     "next": "close"
+    },
     {
      "match": [
       "domanda",
@@ -178,17 +198,8 @@
      ],
      "next": "close",
      "reply": [
-      "Buona domanda, le rispondo subito."
+      "Buona domanda, ne parleremo nel prossimo incontro."
      ]
-    },
-    {
-     "match": [
-      "no",
-      "niente",
-      "nessuna",
-      "tutto chiaro"
-     ],
-     "next": "close"
     }
    ],
    "reprompt": [
@@ -196,7 +207,8 @@
    ],
    "hint": "Ask a question: Quali sono gli orari di lavoro?",
    "model": "Quali sono gli orari di lavoro?",
-   "otherwise": "close"
+   "otherwise": "close",
+   "invitesQuestions": true
   },
   {
    "id": "close",
@@ -250,6 +262,65 @@
   {
    "it": "Mi piacerebbe crescere professionalmente.",
    "en": "I would like to grow professionally."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "posso iniziare",
+    "cominciare",
+    "inizio",
+    "iniziare"
+   ],
+   "say": [
+    "Si comincia il primo del mese prossimo."
+   ]
+  },
+  {
+   "match": [
+    "stipendio",
+    "guadagno"
+   ],
+   "say": [
+    "Lo stipendio è di millecinquecento euro al mese."
+   ]
+  },
+  {
+   "match": [
+    "orario",
+    "orari",
+    "ore"
+   ],
+   "say": [
+    "L'orario è dalle nove alle sei, dal lunedì al venerdì."
+   ]
+  },
+  {
+   "match": [
+    "squadra",
+    "colleghi",
+    "persone"
+   ],
+   "say": [
+    "Nella squadra siamo in otto."
+   ]
+  },
+  {
+   "match": [
+    "contratto"
+   ],
+   "say": [
+    "Il contratto è di un anno, rinnovabile."
+   ]
+  },
+  {
+   "match": [
+    "casa",
+    "remoto"
+   ],
+   "say": [
+    "Si può lavorare da casa due giorni alla settimana."
+   ]
   }
  ]
 }

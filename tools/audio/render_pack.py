@@ -318,15 +318,25 @@ def collect_conversations(out: Lines):
         # The partner speaks in the woman's voice when the role is a woman ("partnerVoice"), else the man's.
         partner = "a" if sc.get("partnerVoice") == "woman" else "b"
         for st in sc.get("states", []):
-            for line in st.get("say", []) + st.get("reprompt", []) + [m for b in st.get("expect", []) for m in b.get("reply", [])]:
+            for line in st.get("say", []) + st.get("reprompt", []) + st.get("followUp", []) + [m for b in st.get("expect", []) for m in b.get("reply", [])]:
                 for filled in expand(line, slots):
                     out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"])
+        # Answers to the learner's own questions.
+        for faq in sc.get("faq", []):
+            for line in faq.get("say", []):
+                for filled in expand(line, slots):
+                    out.add(filled, partner)
         # ConversationEngine.DEFAULT_REPROMPT, said when a state has no reprompt of its own.
         out.add("Come, scusi?", partner)
         for ph in sc.get("phrases", []):
             out.add(ph.get("it"))
+    # The short lines every partner shares (PartnerLines.kt), in both voices.
+    for group in json.loads((ASSETS / "partner" / "lines.json").read_text(encoding="utf-8")).values():
+        for line in group:
+            out.add(line, "a")
+            out.add(line, "b")
 
 
 def collect_oral(out: Lines):

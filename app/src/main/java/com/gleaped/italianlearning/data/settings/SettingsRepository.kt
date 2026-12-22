@@ -58,6 +58,8 @@ data class Settings(
     val voiceStyle: String = "",
     /** In role-plays the partner's line is heard before its text is shown. */
     val listenFirst: Boolean = true,
+    /** In Conversazione the microphone opens by itself after the partner has spoken. */
+    val handsFree: Boolean = false,
     val dailyNewCards: Int = 10,
     /** Target chance of recalling a review card when it falls due, in percent (80 to 95). */
     val desiredRetentionPercent: Int = 90,
@@ -152,6 +154,7 @@ class SettingsRepository(context: Context) {
         val voiceName = stringPreferencesKey("voice_name")
         val voiceStyle = stringPreferencesKey("voice_style")
         val listenFirst = booleanPreferencesKey("listen_first")
+        val handsFree = booleanPreferencesKey("hands_free")
         val quietAfterPractice = booleanPreferencesKey("quiet_after_practice")
         val quietSpeechUntil = longPreferencesKey("quiet_speech_until")
         val lastMixDay = longPreferencesKey("last_mix_day")
@@ -191,6 +194,7 @@ class SettingsRepository(context: Context) {
             voiceName = p[Keys.voiceName] ?: defaults.voiceName,
             voiceStyle = p[Keys.voiceStyle] ?: defaults.voiceStyle,
             listenFirst = p[Keys.listenFirst] ?: defaults.listenFirst,
+            handsFree = p[Keys.handsFree] ?: defaults.handsFree,
             dailyNewCards = p[Keys.dailyNewCards] ?: defaults.dailyNewCards,
             desiredRetentionPercent = (p[Keys.desiredRetention] ?: defaults.desiredRetentionPercent).coerceIn(80, 95),
             unlockAllUnits = p[Keys.unlockAll] ?: defaults.unlockAllUnits,
@@ -316,6 +320,7 @@ class SettingsRepository(context: Context) {
 
     suspend fun setVoiceStyle(value: String) = store.edit { it[Keys.voiceStyle] = value }
     suspend fun setListenFirst(value: Boolean) = store.edit { it[Keys.listenFirst] = value }
+    suspend fun setHandsFree(value: Boolean) = store.edit { it[Keys.handsFree] = value }
     suspend fun setDailyNewCards(value: Int) = store.edit { it[Keys.dailyNewCards] = value }
 
     suspend fun setDesiredRetention(percent: Int) = store.edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }

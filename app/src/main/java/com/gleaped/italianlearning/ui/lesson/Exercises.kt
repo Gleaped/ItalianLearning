@@ -682,6 +682,9 @@ internal fun SpeakOrType(
     expected: String? = null,
     /** True where one answer follows another (a conversation): the box is empty again for the next one. */
     clearAfterAnswer: Boolean = false,
+    /** See SpeechCapture: each new number opens the microphone. */
+    listenNow: Int = 0,
+    onSilence: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -702,6 +705,8 @@ internal fun SpeakOrType(
                 enabled = !answered,
                 onResult = onResponses,
                 expected = expected,
+                listenNow = listenNow,
+                onSilence = onSilence,
                 onUnavailable = { reason ->
                     unavailableReason = when (reason) {
                         com.gleaped.italianlearning.speech.SpeechUnavailable.PERMISSION_DENIED ->

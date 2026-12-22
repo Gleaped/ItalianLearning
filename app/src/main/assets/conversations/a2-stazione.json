@@ -254,5 +254,33 @@
       "it": "Devo convalidare il biglietto?",
       "en": "Do I have to validate the ticket?"
     }
+  ],
+  "faq": [
+    {
+      "match": [
+        "binario"
+      ],
+      "say": [
+        "Dal binario sette."
+      ]
+    },
+    {
+      "match": [
+        "quanto costa",
+        "quanto costano"
+      ],
+      "say": [
+        "Il biglietto costa trentadue euro."
+      ]
+    },
+    {
+      "match": [
+        "cambiare",
+        "diretto"
+      ],
+      "say": [
+        "No, è un treno diretto."
+      ]
+    }
   ]
 }

@@ -10,6 +10,9 @@ import kotlin.random.Random
 class ConversationEngine(
     val scenario: Scenario,
     private val random: Random = Random.Default,
+    private val lines: PartnerLines = PartnerLines(),
+    /** Whether an optional line can be spoken in the partner's own voice; lines that cannot are left out. */
+    private val canSay: (String) -> Boolean = { true },
 ) {
     private val states = scenario.states.associateBy { it.id }
 
@@ -19,10 +22,16 @@ class ConversationEngine(
     /** What the learner has said that a slot remembers, e.g. dish to "il tiramisù". */
     val slots: MutableMap<String, String> = linkedMapOf()
 
-    private var understood = 0
-    private var missed = 0
+    private var firstTry = 0
+    private var answered = 0
+    private var neededHelp = 0
+    private var passedOver = 0
     private var triesHere = 0
-    private var goalReached = current.goal
+    private val stuckAt = LinkedHashSet<String>()
+    private var asidesHere = 0
+    private var followedUpHere = false
+    private var followUps = 0
+    private var goalSeen = current.goal
     private var lastSaid = ""
     private val lastChoice = HashMap<String, Int>()
     private val found = LinkedHashMap<String, Correction>()
@@ -40,74 +49,205 @@ class ConversationEngine(
      * [skipped] means the learner gave up on this turn, which counts as stuck at once.
      */
     fun respond(alternatives: List<String>, skipped: Boolean = false): Response {
-        val heardAll = alternatives.map { IntentMatch.tokens(it) }.filter { it.isNotEmpty() }
+        val guesses = alternatives.map { Heard.of(it) }.filterNot { it.isEmpty }.take(MAX_GUESSES)
         val corrections = alternatives.firstOrNull()?.let { LearnerErrors.find(it) }.orEmpty()
             .also { list -> list.forEach { found.putIfAbsent(it.id, it) } }
+        if (skipped || guesses.isEmpty()) return notUnderstood(guesses, skipped, corrections)
 
+        // Asking about the language itself comes before anything the words could match.
+        askedAbout(alternatives.first())?.let { (kind, word) ->
+            return Response(listOfNotNull(optional(lines.howToSay, "how")), kind, corrections, asked = word)
+        }
         // A polite request to say it again beats any answer that merely contains "per favore".
-        if (!skipped && heardAll.isNotEmpty() && asksToRepeat(heardAll)) {
-            return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, slow = true)
-        }
+        if (asksToRepeat(guesses)) return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, slow = true)
 
-        val hit = if (skipped) null else bestBranch(heardAll)
+        val hit = bestBranch(guesses)
+        // A question of the learner's own, unless it is just what this moment is waiting for.
+        answerTo(guesses, hit)?.let { answer ->
+            val next = current.otherwise?.takeIf { current.invitesQuestions }?.let { states[it] }
+            if (next != null) return enter(next, listOf(answer), corrections)
+            if (asidesHere++ < MAX_ASIDES) return Response(listOf(answer) + lastQuestion(), Response.Kind.ANSWERED, corrections)
+        }
+        if (hit == null || hit.denied || onlyStalls(hit)) aside(guesses, corrections)?.let { return it }
         if (hit != null) {
-            val (branch, heard) = hit
-            understood++
-            branch.capture?.let { name -> capture(name, heard)?.let { slots[name] = it } }
-            val lines = ArrayList<String>()
-            pick(branch.reply, "r:${current.id}:${branch.next}")?.let { lines += fill(it) }
-            val next = states.getValue(branch.next)
-            current = next
-            triesHere = 0
-            if (next.goal) goalReached = true
-            lines += say(next)
-            return Response(lines, Response.Kind.MATCHED, corrections, ended = next.end)
+            if (current.open && tooShort(hit.heard) && !hit.heard.isRefusal) followUp(corrections)?.let { return it }
+            return goOn(hit, corrections)
         }
-
-        missed++
-        triesHere = if (skipped) maxOf(triesHere + 1, MAX_TRIES) else triesHere + 1
-        val otherwise = current.otherwise?.let { states[it] }
-        if (triesHere >= MAX_TRIES && otherwise != null) {
-            current = otherwise
-            triesHere = 0
-            if (otherwise.goal) goalReached = true
-            return Response(
-                listOf(say(otherwise)), Response.Kind.MOVED_ON, corrections,
-                hint = null, ended = otherwise.end,
-            )
+        if (current.open) {
+            val answer = guesses.firstOrNull { it.isItalian && (it.contentWords >= current.minContent || (followedUpHere && it.contentWords > 0)) }
+            val next = current.otherwise?.let { states[it] }
+            if (answer != null && next != null) return accept(answer, next, corrections)
+            if (guesses.any { it.isItalian && it.contentWords > 0 }) followUp(corrections)?.let { return it }
         }
-        val repair = pick(current.reprompt, "p:${current.id}")?.let { fill(it) } ?: DEFAULT_REPROMPT
-        lastSaid = repair
-        val stuck = triesHere >= MAX_TRIES
-        return Response(
-            listOf(repair), Response.Kind.REPAIR, corrections,
-            hint = if (stuck) current.hint else null,
-            model = if (stuck) current.model?.let { fill(it) } else null,
-            slow = triesHere >= 1,
-        )
+        return notUnderstood(guesses, skipped, corrections)
     }
 
     /** The help for the current moment, for a learner who asks for it. */
     fun help(): Pair<String?, String?> = current.hint to current.model?.let { fill(it) }
 
     fun debrief(): Debrief = Debrief(
-        goalReached = goalReached,
-        understood = understood,
-        missed = missed,
+        goalReached = goalSeen && answered > 0 && answered >= passedOver,
+        understood = firstTry,
+        missed = neededHelp + passedOver,
         corrections = found.values.toList(),
+        practise = stuckAt.toList(),
         phrases = scenario.phrases,
     )
 
-    // ------------------------------------------------------------------ internals
+    // ------------------------------------------------------------------ turns
 
-    /** The first branch, in the order the author wrote them, that any of the guesses carries. */
-    private fun bestBranch(heardAll: List<List<String>>): Pair<Branch, List<String>>? {
-        for (branch in current.expect) {
-            for (heard in heardAll.take(MAX_GUESSES)) {
-                if (IntentMatch.best(heard, branch.match) > 0) return branch to heard
+    /** The answer was understood through [hit]: react to it and go to the next moment. */
+    private fun goOn(hit: Hit, corrections: List<Correction>): Response {
+        val branch = hit.branch
+        branch.capture?.let { name -> capture(name, hit.heard.affirmed)?.let { slots[name] = it } }
+        val reply = pick(branch.reply, "r:${current.id}:${branch.next}")?.let { fill(it) }
+        val reaction = when {
+            reply == null -> null
+            // Never "Mi fa piacere!" to someone who did not like it.
+            hit.denied -> optional(lines.neutral, "neutral")
+            hit.heard.isNegative && PRAISE.containsMatchIn(reply) -> optional(lines.sorry, "sorry") ?: optional(lines.neutral, "neutral")
+            else -> reply
+        }
+        return enter(states.getValue(branch.next), listOfNotNull(reaction), corrections)
+    }
+
+    /** A real answer to an open question that no branch lists. */
+    private fun accept(answer: Heard, next: ConvState, corrections: List<Correction>): Response {
+        val options = if (answer.isNegative) lines.neutral else lines.interest
+        return enter(next, listOfNotNull(optional(options, "interest")), corrections, dropDoubleReaction = true)
+    }
+
+    private fun enter(next: ConvState, reaction: List<String>, corrections: List<Correction>, dropDoubleReaction: Boolean = false): Response {
+        answered++
+        if (triesHere == 0) firstTry++ else neededHelp++
+        moveTo(next)
+        val line = say(next)
+        // "Capisco. Capisco. Su quali basi…" sounds like a machine: a next line that reacts by itself is enough.
+        val kept = if (dropDoubleReaction && REACTS.containsMatchIn(line)) emptyList() else reaction
+        return Response(kept + line, Response.Kind.MATCHED, corrections, ended = next.end)
+    }
+
+    private fun moveTo(next: ConvState) {
+        current = next
+        triesHere = 0
+        asidesHere = 0
+        followedUpHere = false
+        if (next.goal) goalSeen = true
+    }
+
+    /** "Non lo so" is not a "no", even where the scene listens for "non", unless the scene lists it as an answer. */
+    private fun onlyStalls(hit: Hit): Boolean {
+        val stalls = DONT_KNOW + WAIT_REQUESTS
+        return hit.heard.tokens.size <= SHORT_STALL && matchesAny(hit.heard, stalls) && hit.branch.match.none { it in stalls }
+    }
+
+    private fun tooShort(heard: Heard): Boolean = heard.contentWords < current.minContent && heard.tokens.size < current.minContent + 2
+
+    /** Asks for a little more, once per moment and at most [MAX_FOLLOW_UPS] times per scene. */
+    private fun followUp(corrections: List<Correction>): Response? {
+        if (followedUpHere || followUps >= MAX_FOLLOW_UPS) return null
+        val line = optional(current.followUp.ifEmpty { lines.followUp }, "f:${current.id}") ?: return null
+        followedUpHere = true
+        followUps++
+        return Response(listOf(line), Response.Kind.FOLLOW_UP, corrections)
+    }
+
+    /** The partner's answer when the learner asked something the scene knows about. */
+    private fun answerTo(guesses: List<Heard>, hit: Hit?): String? {
+        val faq = scenario.faq.firstOrNull { f -> guesses.any { g -> g.isQuestion && IntentMatch.best(g.tokens, f.match) > 0 } }
+        // "Quanto costa?" when the bill is on the table is an answer the scene expects, not an aside.
+        if (faq != null && !current.invitesQuestions && hit != null && !hit.denied) {
+            val asked = faq.match.flatMap(IntentMatch::tokens).toSet()
+            if (hit.branch.match.flatMap(IntentMatch::tokens).any { it in asked }) return null
+        }
+        return faq?.let { pick(it.say, "q:${it.match.first()}") }
+    }
+
+    /** Turns that are not an answer: a question, "un momento", "non lo so". Null when it is none of these. */
+    private fun aside(guesses: List<Heard>, corrections: List<Correction>): Response? {
+        if (asidesHere >= MAX_ASIDES) return null
+        val heard = guesses.first()
+        val response = when {
+            heard.tokens.size <= SHORT_ASIDE && matchesAny(heard, WAIT_REQUESTS) ->
+                Response(listOfNotNull(optional(lines.wait, "wait")), Response.Kind.WAIT, corrections)
+            heard.tokens.size <= SHORT_ASIDE && matchesAny(heard, DONT_KNOW) -> Response(
+                listOfNotNull(optional(lines.noProblem, "noProblem")) + lastQuestion(), Response.Kind.WAIT, corrections,
+                hint = current.hint, model = current.model?.let { fill(it) }, slow = true,
+            )
+            '?' in heard.text && heard.isItalian && !current.open -> Response(
+                listOfNotNull(optional(lines.dontKnow, "dontKnow")) + lastQuestion(), Response.Kind.ANSWERED, corrections,
+            )
+            else -> null
+        }
+        if (response != null) asidesHere++
+        return response
+    }
+
+    private fun lastQuestion(): List<String> = listOf(lastSaid).filter { it.isNotBlank() }
+
+    private fun notUnderstood(guesses: List<Heard>, skipped: Boolean, corrections: List<Correction>): Response {
+        triesHere = if (skipped) MAX_TRIES else triesHere + 1
+        if (triesHere >= HELP_FROM) current.model?.let { stuckAt += fill(it) }
+        val otherwise = current.otherwise?.let { states[it] }
+        if (triesHere >= MAX_TRIES && otherwise != null) {
+            passedOver++
+            moveTo(otherwise)
+            val bridge = if (skipped) null else optional(lines.moveOn, "moveOn")
+            return Response(listOfNotNull(bridge) + say(otherwise), Response.Kind.MOVED_ON, corrections, ended = otherwise.end)
+        }
+        val english = guesses.firstOrNull()?.isEnglish == true
+        val repair = (if (english) optional(lines.inItalian, "english") else null)
+            ?: pick(current.reprompt, "p:${current.id}")?.let { fill(it) }
+            ?: DEFAULT_REPROMPT
+        if (!english) lastSaid = repair
+        // From the second miss on, or at once after an answer in English, the help is on the screen.
+        val stuck = english || triesHere >= HELP_FROM
+        return Response(
+            listOf(repair), Response.Kind.REPAIR, corrections,
+            hint = if (stuck) current.hint else null,
+            model = if (stuck) current.model?.let { fill(it) } else null,
+            slow = true,
+        )
+    }
+
+    // ------------------------------------------------------------------ understanding
+
+    /** [denied]: the learner said the opposite of what the branch looks for. */
+    private class Hit(val branch: Branch, val heard: Heard, val score: Double, val denied: Boolean)
+
+    /**
+     * The branch most of whose words were said; the author's order breaks ties. A branch matched only
+     * by denied words ("non sono puntuale") is used when nothing else fits, and never fills a slot.
+     */
+    private fun bestBranch(guesses: List<Heard>): Hit? {
+        for (heard in guesses) {
+            val hits = current.expect.mapNotNull { b ->
+                val words = weigh(heard, b.match)
+                if (words == 0.0) return@mapNotNull null
+                // Naming the thing itself ("un cappuccino") says more than any number of polite words.
+                val names = b.capture?.let { capture(it, heard.affirmed) } != null
+                Hit(b, heard, words + (if (names) NAMED else 0.0), denied = false)
             }
+            hits.maxByOrNull { it.score }?.let { return it }
+        }
+        for (heard in guesses) {
+            current.expect.firstOrNull { it.capture == null && IntentMatch.best(heard.tokens, it.match) > 0 }
+                ?.let { return Hit(it, heard, 0.0, denied = true) }
         }
         return null
+    }
+
+    /** How many different words of the answer the [patterns] account for: denied words left out, polite ones counting little. */
+    private fun weigh(heard: Heard, patterns: List<String>): Double {
+        val used = HashSet<String>()
+        for (pattern in patterns) {
+            val words = IntentMatch.tokens(pattern)
+            // A pattern that is itself a denial ("non posso") may use every word.
+            val pool = if (words.any { it == "non" || it == "senza" }) heard.tokens else heard.affirmed
+            val matched = words.map { w -> pool.firstOrNull { IntentMatch.wordMatches(it, w) } }
+            if (matched.isNotEmpty() && matched.none { it == null }) matched.forEach { used += it!! }
+        }
+        return used.sumOf { if (it in POLITE) 0.1 else 1.0 }
     }
 
     private fun capture(name: String, heard: List<String>): String? {
@@ -117,10 +257,25 @@ class ConversationEngine(
             .filter { it.second > 0 }
             .maxByOrNull { it.second }
             ?.first
+            // "un tè" is remembered from "vorrei del tè" too: the noun is what counts.
+            ?: options.firstOrNull { o -> IntentMatch.tokens(o).lastOrNull()?.let { noun -> heard.any { IntentMatch.wordMatches(it, noun) } } == true }
     }
 
-    private fun asksToRepeat(heardAll: List<List<String>>): Boolean =
-        heardAll.any { heard -> REPEAT_REQUESTS.any { IntentMatch.score(heard, it) > 0 } }
+    private fun matchesAny(heard: Heard, patterns: List<String>): Boolean = IntentMatch.best(heard.tokens, patterns) > 0
+
+    private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { matchesAny(it, REPEAT_REQUESTS) }
+
+    /** "Come si dice receipt?" and "che cosa significa scontrino?": what is asked, and the word. */
+    private fun askedAbout(text: String): Pair<Response.Kind, String>? {
+        HOW_TO_SAY.find(text)?.let { return Response.Kind.HOW_TO_SAY to it.groupValues[1].trim() }
+        MEANING.find(text)?.let { return Response.Kind.MEANING to it.groupValues[1].trim() }
+        return null
+    }
+
+    // ------------------------------------------------------------------ lines
+
+    /** One of the general [options] that can be spoken in the partner's voice, or null when none can. */
+    private fun optional(options: List<String>, key: String): String? = pick(options.filter(canSay), "o:$key")
 
     /** A line of the partner for [state], with slots filled; remembered for a request to repeat. */
     private fun say(state: ConvState): String {
@@ -147,13 +302,31 @@ class ConversationEngine(
         .replaceFirstChar { it.uppercase() }
 
     companion object {
-        const val MAX_TRIES = 2
+        /** Misses after which the partner moves on. */
+        const val MAX_TRIES = 3
+
+        /** The miss from which the help is shown. */
+        private const val HELP_FROM = 2
         private const val MAX_GUESSES = 3
+        private const val MAX_FOLLOW_UPS = 2
+        private const val MAX_ASIDES = 3
+        private const val SHORT_ASIDE = 6
+        private const val SHORT_STALL = 4
+        private const val NAMED = 5.0
+        private val POLITE = setOf("vorrei", "prendo", "per", "favore", "grazie", "si", "bene", "va", "ma", "io")
         const val DEFAULT_REPROMPT = "Come, scusi?"
         private val SLOT = Regex("\\{(\\w+)(?:\\|([^}]*))?\\}")
+        private val PRAISE = Regex("piacere|ottim|perfett|benissimo|molto bene|meno male|bello|bella|grande|brav", RegexOption.IGNORE_CASE)
+        private val REACTS = Regex("^(?:interessante|capisco|bene|benissimo|va bene|molto bene|piacere|grazie|perfetto|certo|sì|ah|però|ottimo)(?!\\p{L})", RegexOption.IGNORE_CASE)
+        private val HOW_TO_SAY = Regex("come\\s+si\\s+dice\\s+[\"“«]?(.+?)[\"”»]?(?:\\s+in\\s+italiano)?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
+        private val MEANING = Regex("(?:che\\s+)?(?:cosa\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
         private val REPEAT_REQUESTS = listOf(
             "può ripetere", "puoi ripetere", "ripeti", "ripetere", "non ho capito", "più piano",
             "più lentamente", "lentamente", "un'altra volta", "ancora una volta",
         )
+        private val WAIT_REQUESTS = listOf(
+            "un momento", "un attimo", "aspetti", "aspetta", "mi faccia pensare", "fammi pensare", "ci devo pensare", "ci penso un attimo",
+        )
+        private val DONT_KNOW = listOf("non lo so", "non so", "non saprei", "boh", "non so cosa dire", "non so come dire")
     }
 }

@@ -90,8 +90,123 @@ class ConversationEngineTest {
         assertEquals(Response.Kind.REPAIR, first.kind)
         assertEquals(null, first.hint)
         val second = e.respond(listOf("blorp"))
-        assertEquals(Response.Kind.MOVED_ON, second.kind)
+        assertEquals(Response.Kind.REPAIR, second.kind)
+        assertNotNull(second.hint)
+        assertNotNull(second.model)
+        val third = e.respond(listOf("blorp"))
+        assertEquals(Response.Kind.MOVED_ON, third.kind)
         assertEquals("what", e.current.id)
+    }
+
+    private fun scene(id: String) = ConversationEngine(scenarios().first { it.second.id == id }.second, Random(11)).also { it.open() }
+
+    /** Answers with the models until the scene is at [state]. */
+    private fun ConversationEngine.goTo(state: String) = apply {
+        var guard = 0
+        while (current.id != state && !ended && guard++ < 20) respond(listOf(current.model!!))
+        assertEquals(state, current.id)
+    }
+
+    @Test
+    fun badNewsIsNeverPraised() {
+        val food = scene("a2-ristorante").goTo("ask").respond(listOf("No, è freddo e non mi piace"))
+        assertFalse(food.lines.toString(), food.lines.any { "piacere" in it })
+        val work = scene("b1-colloquio").goTo("strength").respond(listOf("Non sono puntuale"))
+        assertFalse(work.lines.toString(), work.lines.any { "Ottimo" in it })
+    }
+
+    @Test
+    fun aDeniedWordChoosesTheOtherAnswer() {
+        val first = scene("b1-colloquio").goTo("experience").respond(listOf("Non ho mai lavorato"))
+        assertTrue(first.lines.toString(), first.lines.first().contains("primo lavoro"))
+        val table = scene("a2-ristorante").respond(listOf("No, non abbiamo prenotato"))
+        assertTrue(table.lines.toString(), table.lines.first().contains("Nessun problema"))
+        val snack = scene("a1-bar").goTo("food").respond(listOf("No, vorrei un panino"))
+        assertFalse(snack.lines.toString(), snack.lines.any { "solo da bere" in it })
+        val tea = scene("a1-bar")
+        tea.respond(listOf("Non voglio il caffè, vorrei un tè"))
+        assertEquals("un tè", tea.slots["drink"])
+    }
+
+    @Test
+    fun nonsenseDoesNotReachTheGoal() {
+        for ((name, s) in scenarios()) {
+            val e = ConversationEngine(s, Random(12))
+            e.open()
+            var turns = 0
+            while (!e.ended && turns++ < 80) e.respond(listOf("banana"))
+            assertFalse(name, e.debrief().goalReached)
+        }
+    }
+
+    @Test
+    fun anOpenQuestionTakesAnyRealAnswerAndAsksForMoreAfterAShortOne() {
+        val e = scene("c1-intervista")
+        assertEquals(Response.Kind.MATCHED, e.respond(listOf("Io adoro i turisti, portano allegria")).kind)
+        assertEquals(Response.Kind.MATCHED, e.respond(listOf("A Barcellona la gente protesta ogni estate")).kind)
+        val short = scene("c1-intervista").respond(listOf("Risorsa"))
+        assertEquals(Response.Kind.FOLLOW_UP, short.kind)
+    }
+
+    @Test
+    fun askingAboutTheLanguageOrForAMomentIsNotAMiss() {
+        val e = scene("a2-ristorante")
+        val how = e.respond(listOf("Come si dice receipt in italiano?"))
+        assertEquals(Response.Kind.HOW_TO_SAY, how.kind)
+        assertEquals("receipt", how.asked)
+        assertEquals("scontrino", e.respond(listOf("Che cosa significa scontrino?")).asked)
+        assertEquals(Response.Kind.WAIT, e.respond(listOf("Un momento, per favore")).kind)
+        val stuck = e.respond(listOf("Non lo so"))
+        assertEquals(Response.Kind.WAIT, stuck.kind)
+        assertNotNull(stuck.model)
+        assertEquals(0, e.debrief().missed)
+        assertEquals("greet", e.current.id)
+    }
+
+    @Test
+    fun theLearnersOwnQuestionsAreAnswered() {
+        val menu = scene("a2-ristorante").goTo("table").respond(listOf("Avete qualcosa senza carne?"))
+        assertEquals(Response.Kind.ANSWERED, menu.kind)
+        assertTrue(menu.lines.first(), "senza carne" in menu.lines.first())
+        assertEquals("the question comes back", 2, menu.lines.size)
+        val price = scene("a1-bar").respond(listOf("Quanto costa un caffè?"))
+        assertEquals(Response.Kind.ANSWERED, price.kind)
+        // Invited questions move the interview on.
+        val job = scene("b1-colloquio").goTo("question")
+        val answer = job.respond(listOf("Quando posso iniziare?"))
+        assertEquals(Response.Kind.MATCHED, answer.kind)
+        assertTrue(answer.lines.first(), "mese" in answer.lines.first())
+        assertEquals("close", job.current.id)
+        // At the till the price is what the scene expects.
+        val pay = scene("a1-bar").goTo("pay").respond(listOf("Quant'è? Quanto costa?"))
+        assertEquals(Response.Kind.MATCHED, pay.kind)
+    }
+
+    @Test
+    fun anAnswerInEnglishGetsHelpAtOnce() {
+        val r = scene("a1-bar").respond(listOf("I would like to have the coffee please"))
+        // "coffee" is no Italian word, so the partner asks for Italian and shows how.
+        assertEquals(Response.Kind.REPAIR, r.kind)
+        assertNotNull(r.model)
+    }
+
+    @Test
+    fun aLineThatCannotBeSpokenIsLeftOut() {
+        val s = scenarios().first { it.second.id == "c1-intervista" }.second
+        val e = ConversationEngine(s, Random(13), canSay = { false })
+        e.open()
+        val r = e.respond(listOf("Risorsa"))
+        assertEquals(Response.Kind.MATCHED, r.kind)
+        assertEquals(1, r.lines.size)
+    }
+
+    @Test
+    fun theSharedLinesAreShortAndComplete() {
+        val lines = PartnerLines.parse(File("src/main/assets/partner/lines.json").readText())
+        assertTrue(lines.all.all { it.isNotBlank() && it.length < 45 })
+        assertEquals(lines.all.toSet(), lines.all.toSet() + PartnerLines().run { neutral + interest + followUp.take(1) })
+        // Nobody is addressed as tu or Lei, so one set fits every scene.
+        assertTrue(lines.all.none { Regex("(?i)\\b(scusi|scusa|dimmi|mi dica|preoccuparti|preoccupi)\\b").containsMatchIn(it) })
     }
 
     @Test

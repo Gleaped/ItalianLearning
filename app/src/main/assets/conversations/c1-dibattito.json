@@ -68,7 +68,11 @@
    ],
    "hint": "Take a position: Non credo che sia così semplice… / Sono in parte d'accordo, ma…",
    "model": "Sono in parte d'accordo, ma penso che il problema sia più complesso.",
-   "otherwise": "nuance1"
+   "otherwise": "nuance1",
+   "open": true,
+   "followUp": [
+    "Come mai?"
+   ]
   },
   {
    "id": "agree1",
@@ -103,7 +107,9 @@
    ],
    "hint": "Name a cause: Gli affitti brevi e le crociere.",
    "model": "Direi che la causa principale sono gli affitti brevi, che spingono via i residenti.",
-   "otherwise": "measure"
+   "otherwise": "measure",
+   "open": true,
+   "minContent": 2
   },
   {
    "id": "disagree1",
@@ -148,7 +154,8 @@
    ],
    "hint": "Defend your view: Il turismo porta anche lavoro e ricchezza…",
    "model": "Il turismo porta lavoro e ricchezza a molte famiglie, quindi non è tutto negativo.",
-   "otherwise": "concede"
+   "otherwise": "concede",
+   "open": true
   },
   {
    "id": "nuance1",
@@ -197,7 +204,8 @@
    ],
    "hint": "Explain: Molte persone vivono di turismo, quindi serve un equilibrio.",
    "model": "Molte famiglie vivono di turismo, quindi serve un equilibrio tra vantaggi e danni.",
-   "otherwise": "concede"
+   "otherwise": "concede",
+   "open": true
   },
   {
    "id": "concede",
@@ -236,7 +244,11 @@
    ],
    "hint": "Propose a measure: Introdurrei un ticket d'ingresso e un tetto agli affitti brevi.",
    "model": "Introdurrei un ticket d'ingresso e limiterei gli affitti brevi.",
-   "otherwise": "agree2"
+   "otherwise": "agree2",
+   "open": true,
+   "followUp": [
+    "Per esempio?"
+   ]
   },
   {
    "id": "measure",
@@ -274,7 +286,11 @@
    ],
    "hint": "Propose a measure.",
    "model": "Introdurrei un tetto agli affitti brevi e un ticket d'ingresso.",
-   "otherwise": "agree2"
+   "otherwise": "agree2",
+   "open": true,
+   "followUp": [
+    "Per esempio?"
+   ]
   },
   {
    "id": "agree2",

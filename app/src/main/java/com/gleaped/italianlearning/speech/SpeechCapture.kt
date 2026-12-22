@@ -71,6 +71,10 @@ fun SpeechCapture(
      * and the learner pauses, listening ends at once instead of waiting out the silence.
      */
     expected: String? = null,
+    /** Hands-free: each new number (from 1) opens the microphone as if it had been tapped. */
+    listenNow: Int = 0,
+    /** Nothing was said while listening. */
+    onSilence: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -95,6 +99,7 @@ fun SpeechCapture(
     val currentOnResult by rememberUpdatedState(onResult)
     val currentOnUnavailable by rememberUpdatedState(onUnavailable)
     val currentExpected by rememberUpdatedState(expected)
+    val currentOnSilence by rememberUpdatedState(onSilence)
     val earlyStop = remember { AtomicBoolean(false) }
     var listening by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
@@ -166,8 +171,10 @@ fun SpeechCapture(
                             status = "Speech recognition isn't available offline. Try typing instead."
                             offerOfflinePack = true
                         }
-                        SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
+                        SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                             status = "Didn't catch that. Tap the mic and try again."
+                            currentOnSilence()
+                        }
                         else -> status = "Something went wrong. Try again or type instead."
                     }
                 }
@@ -274,6 +281,7 @@ fun SpeechCapture(
                 }
                 if (!recording.heardSpeech) {
                     status = "Didn't catch that. Tap the mic and try again."
+                    currentOnSilence()
                     return@launch
                 }
                 transcribing = true
@@ -322,6 +330,18 @@ fun SpeechCapture(
         if (granted) begin() else currentOnUnavailable(SpeechUnavailable.PERMISSION_DENIED)
     }
 
+    fun tapToSpeak() {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            begin()
+        } else {
+            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    LaunchedEffect(listenNow) {
+        if (listenNow > 0 && enabled && !listening && !transcribing) tapToSpeak()
+    }
+
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -331,10 +351,8 @@ fun SpeechCapture(
             onClick = {
                 if (listening) {
                     if (useWhisper) whisperStop.set(true) else recognizer?.stopListening()
-                } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                    begin()
                 } else {
-                    permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    tapToSpeak()
                 }
             },
             enabled = enabled && !transcribing,
