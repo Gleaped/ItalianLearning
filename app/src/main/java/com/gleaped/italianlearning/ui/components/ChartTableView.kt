@@ -14,21 +14,27 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.reference.ChartTable
+import com.gleaped.italianlearning.domain.layout.ColumnWidths
 
-/** Below this width per column, cells get a fixed width and the table scrolls sideways. */
-private val MinColumnWidth = 72.dp
+/** Space around the text of a cell, left and right together, and the row's own edge. */
+private val CellPadding = 12.dp
+private val RowPadding = 4.dp
 
 /**
- * A compact chart: optional header row, zebra rows, cells that wrap rather than scroll.
- * Only when columns would get narrower than [MinColumnWidth] (very large font scales on a
- * small phone) does the table switch to fixed-width columns with horizontal scrolling.
+ * A compact chart: optional header row, zebra rows, cells that wrap between words, never inside one
+ * ("cercar/e" is no use to a learner). Each column is at least as wide as its longest word; the
+ * room left over goes to the columns with the longest text. Only when the longest words do not fit
+ * side by side does the table scroll sideways.
  */
 @Composable
 fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: Boolean = true) {
@@ -44,18 +50,37 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
         }
         OutlinedCard(Modifier.fillMaxWidth()) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val fontScale = LocalDensity.current.fontScale
-                val minColumn = MinColumnWidth * fontScale.coerceAtLeast(1f)
-                val scroll = maxWidth / width < minColumn
-                val columnWidth: Dp? = if (scroll) minColumn + 24.dp else null
+                val measurer = rememberTextMeasurer()
+                val density = LocalDensity.current
+                val headerStyle = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+                val cellStyle = MaterialTheme.typography.bodyMedium
+                val room = maxWidth - RowPadding * 2
+                val widths = remember(table, room, density, cellStyle) {
+                    val longestWord = FloatArray(width)
+                    val fullText = FloatArray(width)
+                    fun measure(column: Int, cell: String, style: TextStyle) {
+                        val text = inlineMarkup(cell).text
+                        text.split(' ', '\n').filter { it.isNotEmpty() }.forEach {
+                            longestWord[column] = maxOf(longestWord[column], measurer.measure(it, style, softWrap = false).size.width.toFloat())
+                        }
+                        fullText[column] = maxOf(fullText[column], measurer.measure(text, style, softWrap = false).size.width.toFloat())
+                    }
+                    if (table.hasHeader) table.columns.take(width).forEachIndexed { i, c -> measure(i, c, headerStyle) }
+                    // Bold marks widen a word a little, so every word is measured as if bold.
+                    table.rows.indices.forEach { r -> table.cells(r).take(width).forEachIndexed { i, c -> measure(i, c, cellStyle.copy(fontWeight = FontWeight.Bold)) } }
+                    with(density) { ColumnWidths.of(longestWord.map { it + CellPadding.toPx() + 1f }, fullText.map { it + CellPadding.toPx() + 1f }, room.toPx()).map { it.toDp() } }
+                }
+                val total = widths.fold(0.dp) { a, b -> a + b } + RowPadding * 2
+                val scroll = total > maxWidth + 1.dp
                 val body = @Composable {
-                    Column(if (scroll) Modifier.width(columnWidth!! * width) else Modifier.fillMaxWidth()) {
+                    Column(if (scroll) Modifier.width(total) else Modifier.fillMaxWidth()) {
                         if (table.hasHeader) {
                             TableRow(
                                 cells = table.columns + List((width - table.columns.size).coerceAtLeast(0)) { "" },
                                 header = true,
                                 background = MaterialTheme.colorScheme.surfaceVariant,
                                 firstIsLabel = false,
+                                widths = widths,
                             )
                         }
                         table.rows.indices.forEach { i ->
@@ -65,6 +90,7 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                                 header = false,
                                 background = if (i % 2 == 1) MaterialTheme.colorScheme.surfaceContainerLow else Color.Transparent,
                                 firstIsLabel = table.columns.firstOrNull()?.isBlank() == true && width > 1,
+                                widths = widths,
                             )
                         }
                     }
@@ -88,12 +114,12 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
 }
 
 @Composable
-private fun TableRow(cells: List<String>, header: Boolean, background: Color, firstIsLabel: Boolean) {
+private fun TableRow(cells: List<String>, header: Boolean, background: Color, firstIsLabel: Boolean, widths: List<Dp>) {
     Row(
         Modifier
             .fillMaxWidth()
             .background(background)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = RowPadding),
     ) {
         cells.forEachIndexed { i, cell ->
             val label = firstIsLabel && i == 0
@@ -103,9 +129,8 @@ private fun TableRow(cells: List<String>, header: Boolean, background: Color, fi
                 fontWeight = if (header) FontWeight.SemiBold else null,
                 color = if (label) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
-                    // The person/label column is a little narrower than the form columns.
-                    .weight(if (label) 0.75f else 1f)
-                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                    .width(widths.getOrElse(i) { 72.dp })
+                    .padding(horizontal = CellPadding / 2, vertical = 8.dp),
             )
         }
     }

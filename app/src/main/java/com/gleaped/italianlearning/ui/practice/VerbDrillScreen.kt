@@ -41,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.grading.AnswerDiff
+import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.practice.TenseSet
 import com.gleaped.italianlearning.domain.practice.VerbDrill
@@ -78,6 +80,8 @@ fun VerbDrillScreen(
     var retried by remember { mutableStateOf(false) }
     var correct by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
+    /** What the wrong form was, and why another was needed. */
+    var reason by remember { mutableStateOf<String?>(null) }
     var noDictionary by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val memory = remember { DrillMemoryRepository.get(context) }
@@ -99,6 +103,7 @@ fun VerbDrillScreen(
                 index = 0
                 typed = ""
                 verdict = null
+                reason = null
                 missed = emptyList()
                 retried = false
                 correct = 0
@@ -194,6 +199,15 @@ fun VerbDrillScreen(
                             val v = VerbDrill.grade(typed, q)
                             verdict = v
                             answered++
+                            if (v == Verdict.WRONG) {
+                                // The pronoun is not part of what was asked.
+                                val written = Grader.stripLeadingPronoun(typed)
+                                val target = Grader.closest(written, q.accepted.filter { '/' !in it }.ifEmpty { listOf(q.form) })
+                                scope.launch {
+                                    val why = container.dictionary.explain(AnswerDiff.of(written, target)).firstOrNull()?.why
+                                    if (questions.getOrNull(index) == q && verdict != null) reason = why
+                                }
+                            }
                             if (v == Verdict.CORRECT) correct++
                             if (v == Verdict.WRONG && !retried) missed = missed + q
                             // Only forms once missed are remembered: a miss starts one, later answers move it on.
@@ -233,10 +247,12 @@ fun VerbDrillScreen(
                             Text("${q.person} ${q.form}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                             SpeakerButton(q.form.substringBefore('/').trim())
                         }
+                        reason?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
                         Button(
                             onClick = {
                                 typed = ""
                                 verdict = null
+                                reason = null
                                 if (index + 1 < questions.size) {
                                     index++
                                 } else if (!retried && missed.isNotEmpty()) {

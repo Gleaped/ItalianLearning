@@ -48,13 +48,33 @@ class FsrsTest {
     }
 
     @Test
-    fun forgettingResetsToTomorrowAndKeepsHistory() {
+    fun forgettingComesBackTomorrowAndKeepsHistory() {
         var s = Fsrs.review(SrsState(dueEpochDay = today), Rating.GOOD, today)
         s = Fsrs.review(s, Rating.GOOD, s.dueEpochDay)
         val lapsed = Fsrs.review(s, Rating.AGAIN, s.dueEpochDay)
         assertEquals(0, lapsed.repetitions)
-        assertEquals(1, lapsed.intervalDays)
+        assertEquals(s.dueEpochDay + 1, lapsed.dueEpochDay)
+        assertTrue(lapsed.intervalDays < s.intervalDays)
         assertEquals(1, lapsed.lapses)
+    }
+
+    @Test
+    fun aWordKnownForMonthsDoesNotStartFromZero() {
+        val known = SrsState(easiness = -5.0, repetitions = 6, intervalDays = 120, dueEpochDay = today, lapses = 0)
+        val lapsed = Fsrs.review(known, Rating.AGAIN, today)
+        assertEquals(today + 1, lapsed.dueEpochDay)
+        val back = Fsrs.review(lapsed, Rating.GOOD, today + 1)
+        assertTrue("${back.intervalDays}", back.intervalDays in 7..30)
+        // A word only just learned still starts close to the beginning.
+        val young = Fsrs.review(known.copy(repetitions = 1, intervalDays = 3), Rating.AGAIN, today)
+        assertTrue(Fsrs.review(young, Rating.GOOD, today + 1).intervalDays < back.intervalDays)
+    }
+
+    @Test
+    fun passingAgainMinutesLaterStillComesBackTomorrow() {
+        val known = SrsState(easiness = -5.0, repetitions = 6, intervalDays = 120, dueEpochDay = today, lapses = 0)
+        val lapsed = Fsrs.review(known, Rating.AGAIN, today)
+        assertEquals(today + 1, Fsrs.review(lapsed, Rating.EASY, today).dueEpochDay)
     }
 
     @Test

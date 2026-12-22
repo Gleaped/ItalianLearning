@@ -1,5 +1,10 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.practice.ListeningStrategy
 import com.gleaped.italianlearning.content.ListenChoose
@@ -174,7 +179,14 @@ fun LessonScreen(
                 val s = state
                 when {
                     s is LessonUiState.Running && s.feedback != null ->
-                        FeedbackPanel(s.feedback, onContinue = vm::next, onOverride = vm::overrideCorrect, onTryAgain = vm::tryAgain, onShowAnswer = vm::showAnswer)
+                        FeedbackPanel(
+                            s.feedback,
+                            onContinue = vm::next,
+                            onOverride = vm::overrideCorrect,
+                            onTryAgain = vm::tryAgain,
+                            onShowAnswer = vm::showAnswer,
+                            ruleOf = { id -> reference?.topic(id)?.let { topic -> RuleLink(topic.title) { onOpenRule(topic.id) } } },
+                        )
                     s is LessonUiState.Running -> PrimaryActionBar(primaryAction)
                     s is LessonUiState.Intro -> StartBar(
                         resumeStep = s.resumeStep,
@@ -326,6 +338,7 @@ private fun FeedbackPanel(
     onOverride: () -> Unit,
     onTryAgain: () -> Unit = {},
     onShowAnswer: () -> Unit = {},
+    ruleOf: (topicId: String) -> RuleLink? = { null },
 ) {
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.4f).dp
     Surface(color = verdictColor(feedback.verdict), tonalElevation = 2.dp) {
@@ -336,7 +349,7 @@ private fun FeedbackPanel(
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback) }
+            Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback, ruleOf) }
             feedback.sayIt?.let { SayIt(it) }
             if (feedback.held != null) {
                 Button(onClick = onTryAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
@@ -500,12 +513,25 @@ private fun RuleRecallSheet(notes: List<GrammarNote>, onDismiss: () -> Unit) {
 
 /** Verdict, note, expected answer and explanation; shared by lessons and challenges. */
 @Composable
-fun FeedbackBody(feedback: Feedback) {
+fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { null }) {
+    val compared = feedback.compared
+    val wrong = SpanStyle(color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(verdictTitle(feedback.verdict), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         feedback.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-        // Named only once the answer is shown, so a second try is not given away.
-        feedback.errorKind?.takeIf { feedback.held == null }?.let { kind ->
+        // The learner's own words come first, with the wrong ones marked.
+        if (compared != null) {
+            Column {
+                Text("You wrote", style = MaterialTheme.typography.labelMedium)
+                LookupText(marked(compared.given, compared.givenMarks, wrong), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        // Held for a second try: point at the problem, keep the answer back.
+        if (feedback.held != null) {
+            feedback.corrections.map { it.nudge }.distinct().forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        }
+        // The bare kind of slip, only where nothing better can be said about it.
+        feedback.errorKind?.takeIf { feedback.held == null && feedback.verdict == com.gleaped.italianlearning.domain.grading.Verdict.WRONG && compared == null }?.let { kind ->
             Text(
                 "${kind.italian} · ${kind.tip}",
                 style = MaterialTheme.typography.bodyMedium,
@@ -527,15 +553,37 @@ fun FeedbackBody(feedback: Feedback) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(feedback.expectedLabel, style = MaterialTheme.typography.labelMedium)
-                    LookupText(feedback.expected.orEmpty(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    if (compared != null) {
+                        LookupText(marked(compared.expected, compared.expectedMarks, SpanStyle(fontWeight = FontWeight.Bold)), style = MaterialTheme.typography.bodyLarge)
+                    } else {
+                        LookupText(feedback.expected.orEmpty(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    }
                 }
                 SpeakerButton(feedback.expected.orEmpty(), second = feedback.secondVoice)
             }
         }
+        if (feedback.held == null) {
+            feedback.corrections.forEach { LookupText(it.why, style = MaterialTheme.typography.bodyMedium) }
+        }
         feedback.explanation?.takeIf { it.isNotBlank() }?.let {
             LookupText(it, style = MaterialTheme.typography.bodyMedium)
         }
+        if (feedback.held == null) {
+            feedback.corrections.firstNotNullOfOrNull { c -> c.topicId?.let(ruleOf) }?.let { rule ->
+                TextButton(
+                    onClick = rule.open,
+                    contentPadding = PaddingValues(0.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                ) { Text("The rule: ${rule.title}", textDecoration = TextDecoration.Underline) }
+            }
+        }
     }
+}
+
+/** [text] with the words at [ranges] in [style]. */
+private fun marked(text: String, ranges: List<IntRange>, style: SpanStyle): AnnotatedString = buildAnnotatedString {
+    append(text)
+    ranges.forEach { addStyle(style, it.first, it.last + 1) }
 }
 
 /** Time used against the limit, and the score against a practice target. */

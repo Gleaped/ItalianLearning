@@ -36,6 +36,13 @@ import com.gleaped.italianlearning.domain.feedback.ErrorClassifier
 import com.gleaped.italianlearning.domain.feedback.ErrorEntry
 import com.gleaped.italianlearning.domain.feedback.ErrorKind
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
+import com.gleaped.italianlearning.domain.feedback.MistakeNotebook
+import com.gleaped.italianlearning.domain.feedback.NotedMistake
+import com.gleaped.italianlearning.domain.grading.AnswerDiff
+import com.gleaped.italianlearning.domain.tutor.Correction
+import com.gleaped.italianlearning.domain.tutor.MistakeExplainer
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.withTimeoutOrNull
 import com.gleaped.italianlearning.domain.practice.WeakSpot
 import com.gleaped.italianlearning.domain.practice.WeakSpots
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
@@ -75,6 +82,12 @@ data class Feedback(
     val target: String? = null,
     /** Set by the lesson player on a wrong typed answer: what kind of slip it was. */
     val errorKind: ErrorKind? = null,
+    /** A dictation: [given] and [target] are compared for show, but a mishearing says nothing about grammar. */
+    val dictation: Boolean = false,
+    /** Set by the lesson player: the learner's answer lined up with the expected one, when they are close enough to compare. */
+    val compared: AnswerDiff? = null,
+    /** Set by the lesson player, a moment later: what each wrong word was and why it had to be another. */
+    val corrections: List<Correction> = emptyList(),
 )
 
 data class LessonSummary(
@@ -178,12 +191,19 @@ class LessonViewModel(
     private val retryCount = HashMap<Int, Int>()
     /** Exercises that have had their second try in this run. */
     private val triedAgain = HashSet<Int>()
+    /** The first, wrong answers of those exercises: putting one right does not mean the slip never happened. */
+    private val firstTries = HashMap<Int, Feedback>()
+    /** Explains and logs the answer on screen; [noted] is what it put in the notebook. */
+    private var settling: Job? = null
+    private var noted: List<NotedMistake> = emptyList()
 
     init {
         viewModelScope.launch {
             val settings = container.settings.current()
             autoPlay = settings.autoPlayAudio
             speechEnabled = settings.speechNow()
+            // Opened ahead, so the first mistake is explained without a wait.
+            launch { container.dictionary.availability() }
             when {
                 isMix -> loadMix()
                 isSpeak -> loadSpeak()
@@ -430,6 +450,7 @@ class LessonViewModel(
         retryQueue.clear()
         retryCount.clear()
         triedAgain.clear()
+        firstTries.clear()
         clock = intro.lesson.takeIf { it.timed }?.let {
             ExamClock(it.minutes * 60, saved?.elapsedSeconds ?: 0, SystemClock.elapsedRealtime())
         }
@@ -483,9 +504,7 @@ class LessonViewModel(
             running.exercise !is SpeakRepeat && running.exercise !is SpeakRespond && running.exercise !is Conjugation
         if (SecondChance.offered(feedback.verdict == Verdict.WRONG, typed, running.inRetry, index in triedAgain)) {
             // Prompt first: hold the answer back and let the learner try once more.
-            _state.value = running.copy(
-                feedback = Feedback(verdict = Verdict.WRONG, note = SecondChance.hint(hintTarget(running.exercise, feedback)), held = feedback),
-            )
+            hold(running, feedback)
             return
         }
         val second = index in triedAgain && !running.inRetry
@@ -497,36 +516,99 @@ class LessonViewModel(
         settle(running, settled)
     }
 
+    /** The learner's answer beside the expected one; null when there is nothing to compare or they are too far apart. */
+    private fun compare(feedback: Feedback): AnswerDiff? {
+        if (feedback.verdict == Verdict.CORRECT) return null
+        return AnswerDiff.of(feedback.given ?: return null, feedback.target ?: return null).takeIf(MistakeExplainer::comparable)
+    }
+
+    /** What went wrong in [diff]; for a dictation only what concerns the spelling. */
+    private suspend fun explain(diff: AnswerDiff?, dictation: Boolean): List<Correction> {
+        if (diff == null) return emptyList()
+        // On the very first use the dictionary may still be unpacking: better no reason than a long wait.
+        val all = withTimeoutOrNull(EXPLAIN_MILLIS) { container.dictionary.explain(diff) }.orEmpty()
+        return if (dictation) all.filter { it.kind == ErrorKind.SPELLING } else all
+    }
+
+    /** Keeps the answer back and points at the word that is wrong, or gives a general hint when it can't. */
+    private fun hold(running: LessonUiState.Running, feedback: Feedback) {
+        val index = running.index
+        val diff = compare(feedback)
+        val held = feedback.copy(compared = diff)
+        val hint = SecondChance.hint(hintTarget(running.exercise, feedback))
+        firstTries[index] = held
+        _state.value = running.copy(
+            feedback = Feedback(verdict = Verdict.WRONG, note = hint.takeIf { diff == null }, held = held, compared = diff),
+        )
+        if (diff == null) return
+        viewModelScope.launch {
+            val corrections = explain(diff, feedback.dictation)
+            firstTries[index] = held.copy(corrections = corrections)
+            showOn(running.step) { shown ->
+                if (shown.held == null) shown
+                else shown.copy(note = hint.takeIf { corrections.isEmpty() }, corrections = corrections, held = held.copy(corrections = corrections))
+            }
+        }
+    }
+
+    /** Changes the feedback on screen, unless the learner has moved on from [step]. */
+    private fun showOn(step: Int, change: (Feedback) -> Feedback) {
+        val now = _state.value as? LessonUiState.Running ?: return
+        val shown = now.feedback ?: return
+        if (now.step == step) _state.value = now.copy(feedback = change(shown))
+    }
+
     /** What the hint describes: the word for a gap, otherwise the whole expected answer. */
     private fun hintTarget(exercise: Exercise, feedback: Feedback): String? =
         if (exercise is GapFill) exercise.answers.firstOrNull() ?: feedback.expected else feedback.expected
 
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
         record(running, feedback.verdict)
-        val kind = errorKindOf(running, feedback)
+        val diff = feedback.compared ?: compare(feedback)
+        val first = firstTries[running.index].takeIf { !running.inRetry && feedback.verdict != Verdict.WRONG }
+        // The mistake to remember: this answer, or the first try when the second one put it right.
+        val slip = if (feedback.verdict == Verdict.WRONG) feedback.copy(compared = diff) else first
+        val home = homeOf(running)
+        val kind = if (home != null && slip != null) kindOf(slip) else null
         _state.value = running.copy(
             feedback = feedback.copy(
                 errorKind = kind,
+                compared = diff,
                 explanation = feedback.explanation ?: running.exercise.explanation,
                 canOverride = feedback.verdict != Verdict.CORRECT && canOverride(running.exercise),
                 sayIt = sayable(running.exercise, feedback).takeIf { running.speechEnabled },
             ),
         )
+        noted = emptyList()
+        settling = viewModelScope.launch {
+            val reasons = feedback.corrections.ifEmpty { explain(diff, feedback.dictation) }
+            val slipReasons = if (slip === first && first != null) first.corrections.ifEmpty { explain(first.compared, first.dictation) } else reasons
+            val named = if (home == null || slip == null || slip.dictation) null else slipReasons.firstOrNull()?.kind ?: kind
+            val notes = if (named == null || slip == null) emptyList() else slipReasons.map { MistakeNotebook.note(it, slip.target.orEmpty(), LocalDate.now().toEpochDay(), fixed = slip === first) }
+            val shownReasons = if (bookExplains(running.exercise, feedback)) emptyList() else reasons.ifEmpty { slipReasons }
+            showOn(running.step) { if (it.verdict == feedback.verdict) it.copy(errorKind = named, corrections = shownReasons) else it }
+            if (named == null || home == null) return@launch
+            noted = notes
+            container.settings.logError(ErrorEntry(named, home.first, home.second, LocalDate.now().toEpochDay()))
+            container.mistakes.add(notes)
+        }
     }
 
-    /** Names and logs the kind of a wrong typed answer; timed papers and checks are left alone. */
-    private fun errorKindOf(running: LessonUiState.Running, feedback: Feedback): ErrorKind? {
-        if (feedback.verdict != Verdict.WRONG || running.inRetry || running.lesson.timed || isCheck) return null
-        val given = feedback.given ?: return null
-        val target = feedback.target ?: return null
-        val kind = ErrorClassifier.classify(given, target) ?: return null
+    /** "Fix the mistake", handed back as it was: the exercise's own explanation is about exactly this slip. */
+    private fun bookExplains(exercise: Exercise, feedback: Feedback): Boolean =
+        exercise is ErrorCorrection && !exercise.explanation.isNullOrBlank() && feedback.given?.trim() == exercise.sentence.trim()
+
+    /** Lesson and exercise a mistake is logged under; null when it is not (re-ask rounds, timed papers, checks, the errors round). */
+    private fun homeOf(running: LessonUiState.Running): Pair<String, Int>? {
+        if (running.inRetry || running.lesson.timed || isCheck || isErrors) return null
         // Practice rounds store the exercise under its home lesson, so a drill can find it again.
-        val home = if (isPractice) origins.getOrNull(running.index)?.let { it.lessonId to it.exerciseIndex } else lessonId to running.index
-        if (home != null && lessonId != Practice.ERRORS_LESSON_ID) {
-            val entry = ErrorEntry(kind, home.first, home.second, LocalDate.now().toEpochDay())
-            viewModelScope.launch { container.settings.logError(entry) }
-        }
-        return kind
+        return if (isPractice) origins.getOrNull(running.index)?.let { it.lessonId to it.exerciseIndex } else lessonId to running.index
+    }
+
+    /** The kind of a wrong typed answer as far as the words alone show it. */
+    private fun kindOf(slip: Feedback): ErrorKind? {
+        if (slip.dictation) return null
+        return ErrorClassifier.classify(slip.given ?: return null, slip.target ?: return null) ?: slip.corrections.firstOrNull()?.kind
     }
 
     /** "Try again": the same exercise, clean, with the answer still hidden. */
@@ -554,9 +636,18 @@ class LessonViewModel(
         val feedback = running.feedback?.takeIf { it.canOverride } ?: return
         record(running, Verdict.CORRECT)
         // It was not a mistake after all: take it out of "I tuoi errori" again.
-        if (feedback.errorKind != null) viewModelScope.launch { container.settings.dropLastError() }
+        if (feedback.errorKind != null) {
+            viewModelScope.launch {
+                // Logged a moment after the answer: let that finish, then undo it.
+                settling?.join()
+                container.settings.dropLastError()
+                container.mistakes.remove(noted)
+            }
+        } else {
+            settling?.cancel()
+        }
         _state.value = running.copy(
-            feedback = feedback.copy(verdict = Verdict.CORRECT, note = "Counted as correct.", canOverride = false, errorKind = null),
+            feedback = feedback.copy(verdict = Verdict.CORRECT, note = "Counted as correct.", canOverride = false, errorKind = null, compared = null, corrections = emptyList()),
         )
     }
 
@@ -694,6 +785,7 @@ class LessonViewModel(
     companion object {
         /** How often a missed item is re-asked in the end-of-lesson round if it is missed again. */
         const val MAX_RETRIES = 2
+        private const val EXPLAIN_MILLIS = 1500L
 
         /** The Italian answer to repeat aloud after a written exercise, if it has one. */
         fun sayable(exercise: Exercise, feedback: Feedback): String? = when (exercise) {

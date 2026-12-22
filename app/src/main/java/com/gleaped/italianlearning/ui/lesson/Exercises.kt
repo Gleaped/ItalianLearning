@@ -83,6 +83,7 @@ import com.gleaped.italianlearning.content.SpeakRespond
 import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.content.Unsupported
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.speech.SpeakableText
@@ -354,12 +355,24 @@ private fun ListenControls(
 
 // ---------------------------------------------------------------- gap_fill
 
+private val CUE = Regex("\\s*\\([^)]*\\)")
+
 @Composable
 private fun GapFillView(e: GapFill, answered: Boolean, actions: ExerciseActions) {
     var input by remember { mutableStateOf("") }
     val check = {
-        val r = Grader.gradeTyped(input, e.answers)
-        actions.answer(Feedback(r.verdict, expected = e.sentence.replace("___", r.expected), note = r.note, given = input, target = r.expected))
+        val r = Grader.gradeTyped(input, e.answers, freedom = Freedom.FORM)
+        // The whole sentence is compared, without a cue in brackets: what the gap needs depends on the words around it.
+        val plain = e.sentence.replace(CUE, "")
+        actions.answer(
+            Feedback(
+                r.verdict,
+                expected = e.sentence.replace("___", r.expected),
+                note = r.note,
+                given = plain.replace("___", input.trim()),
+                target = plain.replace("___", r.expected),
+            ),
+        )
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LookupText(e.sentence.replace("___", "_____"), style = MaterialTheme.typography.titleLarge)
@@ -367,7 +380,7 @@ private fun GapFillView(e: GapFill, answered: Boolean, actions: ExerciseActions)
         AnswerField(input, { input = it }, enabled = !answered, onDone = check)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         // Read the whole sentence aloud; the missing word is picked out of it.
-        SayInstead(answered, e.answers) { heard ->
+        SayInstead(answered, e.answers, freedom = Freedom.FORM) { heard ->
             input = heard
             check()
         }
@@ -470,7 +483,7 @@ private fun SentenceBuildView(e: SentenceBuild, answered: Boolean, actions: Exer
 private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActions) {
     var input by remember { mutableStateOf("") }
     val check = {
-        val r = Grader.gradeTyped(input, e.answers, allowSlip = true)
+        val r = Grader.gradeTyped(input, e.answers, allowSlip = true, freedom = if (e.fromItalian) Freedom.ENGLISH else Freedom.MEANING)
         // Only Italian answers say anything about Italian mistakes.
         val italian = !e.fromItalian
         actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input.takeIf { italian }, target = r.expected.takeIf { italian }))
@@ -488,7 +501,7 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         if (!e.fromItalian) {
-            SayInstead(answered, e.answers, allowSlip = true) { heard ->
+            SayInstead(answered, e.answers, allowSlip = true, freedom = Freedom.MEANING) { heard ->
                 input = heard
                 check()
             }
@@ -560,7 +573,7 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
 private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: ExerciseActions) {
     var input by remember { mutableStateOf(e.sentence) }
     val check = {
-        val r = Grader.gradeTyped(input, e.answers)
+        val r = Grader.gradeTyped(input, e.answers, freedom = Freedom.FORM, unchanged = e.sentence)
         actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -568,7 +581,7 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
         LookupText(e.sentence, style = MaterialTheme.typography.titleLarge)
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "Corrected sentence", singleLine = false, minLines = 2)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
-        SayInstead(answered, e.answers) { heard ->
+        SayInstead(answered, e.answers, freedom = Freedom.FORM) { heard ->
             input = heard
             check()
         }
@@ -582,7 +595,7 @@ private fun ListenTranscribeView(e: ListenTranscribe, answered: Boolean, autoPla
     var input by remember { mutableStateOf("") }
     val check = {
         val r = Grader.gradeTyped(input, e.answers, allowSlip = true)
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note))
+        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input, target = r.expected, dictation = true))
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ListenControls(e.audioText, autoPlay = autoPlay, revealAfterAnswer = false, slowByDefault = e.slow)

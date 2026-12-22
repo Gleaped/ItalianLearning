@@ -26,7 +26,14 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   grammar notes, flashcards, multiple choice, gap fill, conjugation tables, sentence building, translation
   (both directions), match pairs, error correction, listen & transcribe, listen & choose, reading,
   speak & repeat, speak & respond, role-play and free writing with a self-check.
-- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. The feedback names the kind with a one-line tip; Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today → Suggeriti).
+- **I tuoi errori** — every wrong typed answer (gap fills, translations into Italian, error correction) is sorted by kind: article, preposition, ending, word order, spelling, missing or extra word, word choice. A slip put right on the second try counts too. Progress shows your profile over 30 days, and a round re-asks the questions where your commonest slip happened (Today → Suggeriti).
+- **Why it was wrong** — after a wrong typed answer the app shows what you wrote with the wrong words marked, the
+  closest right answer with the changed words in bold, and the reason: *"After “Penso che” the verb goes in the
+  congiuntivo: “sia”, not “è”"*, *"“vai” is for tu. With io it is “vado”"*. It works offline for any answer, because the
+  dictionary knows what every form of every word is (`domain/tutor/MistakeExplainer.kt`); nobody wrote the reasons one by
+  one. Before the second try it only points at the problem and keeps the answer back. Coniuga explains wrong forms the same way.
+- **Quaderno degli errori** — every such mistake is kept with its right sentence and its reason (Progressi → Errori), with
+  the rules that caught you out more than once this month linked to their Grammatica page. In backups.
 - **Listening strategy cycle** — when several questions share one recording (the Ascolto library, exam listening), the lesson first shows all the questions to read and predict (*Prima di ascoltare*), keeps the transcript hidden until the last question, then shows it with the sentence of each answer marked and a button to listen again while reading.
 - **Progress in four tabs** — *Abilità* (can-do, skills, words read and heard, vocabulary, what stays), *Errori*
   (error profile, weakest grammar topics), *Esame* (CELI 3 estimate by part, real papers, speaking and repertoire) and
@@ -36,8 +43,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Say it instead** — translations into Italian, transformations, *fix the mistake* and gap fills can be answered
   aloud: tap *🎤 Say it instead* once and the microphone stays ready on those exercises while the app is open. What is
   heard is checked by the same rules as typing; for a gap, read the whole sentence and the missing word is picked out.
-- **Answer checking** — case, extra spaces, final punctuation, commas, apostrophe style and a typed subject
-  pronoun ("io ero") are forgiven; a missing or wrong accent counts as **almost** rather than wrong.
+- **Answer checking** — case, extra spaces, final punctuation, commas and apostrophe style are forgiven, and so are
+  other ways to write the same answer: with or without the subject pronoun ("io ero"), *ad / a*, *tra / fra*, common
+  synonyms and movable time words in translations, English contractions. A missing or wrong accent or apostrophe
+  ("un amica") counts as **almost** rather than wrong. Dictations stay word for word.
 - **Biblioteca (exam track)** — long reading texts (about 280 words) and long listening texts (150 to 200 words) with exam-style questions, for extensive practice.
 - **Real practice papers** — enter your points for each part of a past paper you did on paper (Progress, "Prove ufficiali") and see them against the pass marks (84/140 written, 33/60 oral, 117/200 overall).
 - **Test out of a module** — on the course map, a 20-question check from across a module; 85% marks its lessons as known (and puts its words in the review deck). Advice, never a lock.
@@ -45,7 +54,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   speaker button next to Italian text; speech recognition (`it-IT`, offline preferred) for speaking exercises.
   The microphone permission is asked the first time you tap the mic. If you decline, or the device has no
   recogniser, you can always **type instead** or **skip**.
-- **Review** — spaced repetition (SM-2 with Again / Hard / Good / Easy) over unit vocabulary and lesson
+- **Review** — spaced repetition (FSRS with Again / Hard / Good / Easy; a word forgotten after months comes back tomorrow, then carries on from part of its old interval instead of from zero) over unit vocabulary and lesson
   flashcards, with a daily limit for new cards.
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.

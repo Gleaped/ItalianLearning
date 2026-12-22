@@ -14,12 +14,12 @@ object SpokenAnswer {
      * gap's word inside the whole sentence, or "allora" before it), as the learner said it;
      * else the first alternative, so a wrong answer is shown as heard. Null when nothing was heard.
      */
-    fun pick(alternatives: List<String>, accepted: List<String>, allowSlip: Boolean = false): String? {
+    fun pick(alternatives: List<String>, accepted: List<String>, allowSlip: Boolean = false, freedom: Freedom = Freedom.NONE): String? {
         // Recognisers may write "ho 3 gatti"; the spelled-out reading is tried first, then the digits.
         val said = alternatives.map { it.trim() }.filter { it.isNotEmpty() }
         val heard = said.flatMap { ItalianNumbers.spellOut(it) + it }.distinct()
         if (said.isEmpty()) return null
-        heard.firstOrNull { Grader.gradeTyped(it, accepted, allowSlip).verdict == Verdict.CORRECT }?.let { return it }
+        heard.firstOrNull { Grader.gradeTyped(it, accepted, allowSlip, freedom).verdict == Verdict.CORRECT }?.let { return it }
         for (alt in heard) {
             val words = AnswerNormalizer.tokens(alt)
             val inside = accepted
@@ -28,7 +28,7 @@ object SpokenAnswer {
                 .firstOrNull { containsRun(words, AnswerNormalizer.tokens(it)) }
             if (inside != null) return inside
         }
-        heard.firstOrNull { Grader.gradeTyped(it, accepted, allowSlip).verdict == Verdict.ALMOST }?.let { return it }
+        heard.firstOrNull { Grader.gradeTyped(it, accepted, allowSlip, freedom).verdict == Verdict.ALMOST }?.let { return it }
         // A wrong answer is shown as the recogniser wrote it.
         return said.first()
     }

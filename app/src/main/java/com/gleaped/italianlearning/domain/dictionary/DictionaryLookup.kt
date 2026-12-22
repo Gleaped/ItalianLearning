@@ -116,6 +116,10 @@ class DictionaryLookup(private val store: DictionaryStore) {
         return rank(plan, exact, prefix).take(maxGroups)
     }
 
+    /** Every entry [word] is a form of, with what the form is, commonest first. */
+    fun readings(word: String): List<com.gleaped.italianlearning.domain.tutor.Reading> =
+        com.gleaped.italianlearning.domain.tutor.Reading.of(word, store.formsByNorm(WordNormalizer.normalize(word), READINGS_LIMIT))
+
     fun entry(id: Long): LemmaRow? = store.lemma(id)
 
     fun detail(id: Long): LemmaDetail? = store.detail(id)
@@ -142,6 +146,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
     companion object {
         const val MAX_GROUPS = 30
         const val EXACT_LIMIT = 60
+        private const val READINGS_LIMIT = 24
         const val PREFIX_LIMIT = 40
         const val MAX_PHRASES = 40
         /** Prefix matches start at this many letters, so one letter does not list half the dictionary. */
