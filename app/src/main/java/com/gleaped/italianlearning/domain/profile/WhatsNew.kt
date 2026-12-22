@@ -29,6 +29,7 @@ object WhatsNew {
         WhatsNewNote(21, "New: the people in Conversazione remember you. Go back to a scene you have finished and Marco, Giulia or the waiter greets you as someone they know."),
         WhatsNewNote(22, "New: La tua voce nel tempo, in Progressi. Answer one question aloud today and again in a few weeks, then hear the two side by side. The recordings stay on this phone."),
         WhatsNewNote(23, "New: Radio and In cammino keep playing with the screen off, and you can pause them from the lock screen or your earbuds. In cammino now answers in the natural recorded voices. After a long break, reminders come less and less often."),
+        WhatsNewNote(24, "New: read what you said. After the oral exam, a speaking task or retelling a text, the app can write your answer down and show the linking words and structures you used. It needs one of the on-device recognisers from Settings, Parlare, and nothing leaves the phone."),
     )
 
     /** The newest note the learner has not dismissed yet. */

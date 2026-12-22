@@ -148,6 +148,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   Structures are found by their forms, so the counts are close rather than exact.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
   in the natural voices, with no questions (Pratica). Text hidden unless you ask; *Slower*, *Again*, *Skip*. It goes on with the screen off.
+- **Leggi quello che hai detto** — after the oral exam, a speaking task or retelling a text, the phone writes your
+  recording down and names the linking words, the structures and up to three sure slips. Works offline, with Whisper or
+  Parakeet installed (Settings, Parlare).
 - **Registra e confronta** — after a *speak & repeat*, shadowing or say-the-word item, record yourself and play the
   model and your take side by side, to hear what the recogniser can't judge: double consonants, vowel length, melody.
 - **Il tuo vocabolario** — in Progress: how many of the 8,000 commonest Italian words you have met in the course,

@@ -559,7 +559,7 @@ private fun ReminderSettings(vm: SettingsViewModel, settings: Settings, reminder
         Text("Add reminder")
     }
     Text(
-        "If you haven't opened the app for a couple of days, reminders quieten down to at most one a day until you're back.",
+        "If you haven't opened the app for a couple of days, reminders come at most once a day, then every third day, then once a week, until you're back.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

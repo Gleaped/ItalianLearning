@@ -1,6 +1,9 @@
 package com.gleaped.italianlearning.data
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.flowOn
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Flashcard
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
@@ -196,7 +199,7 @@ class LearningRepository(private val db: AppDatabase) {
     }
 
     /** Every stored exercise answer, oldest first; the source for [WeakSpots]. */
-    val attempts: Flow<List<AttemptRecord>> = progress.observeResults().map { it.toAttempts() }
+    val attempts: Flow<List<AttemptRecord>> = progress.observeResults().conflate().map { it.toAttempts() }.flowOn(Dispatchers.Default)
 
     suspend fun attemptsNow(): List<AttemptRecord> = progress.results().toAttempts()
 

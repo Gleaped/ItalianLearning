@@ -63,6 +63,24 @@ class PracticeTest {
     }
 
     @Test
+    fun `an exercise that a content update moved is still the same weak spot`() {
+        fun gap(id: String) = com.gleaped.italianlearning.content.GapFill(id = id, sentence = "___", answers = listOf("x"))
+        fun answer(verdict: Verdict, day: Long, index: Int) = AttemptRecord("l1", index, "gap", ExerciseTypes.GAP_FILL, verdict, day)
+        val open = WeakSpots.open(listOf(answer(Verdict.WRONG, 100, 0), answer(Verdict.CORRECT, 101, 1)))
+        assertEquals(104L, open.single().dueEpochDay)
+        assertEquals(1, open.single().exerciseIndex)
+
+        // Two exercises were added before it since the last answer.
+        val unit = com.gleaped.italianlearning.content.CourseUnit(
+            id = "u1", level = "A1", title = "U", objective = "", grammarFocus = "", remedialUnitIds = emptyList(), vocabulary = emptyList(),
+            lessons = listOf(com.gleaped.italianlearning.content.Lesson("l1", "L", minutes = 5, exercises = listOf(gap("a"), gap("b"), gap("c"), gap("gap")))),
+        )
+        val (spot, exercise) = WeakSpots.resolve(open, mapOf("u1" to unit)).single()
+        assertEquals(3, spot.exerciseIndex)
+        assertEquals("gap", exercise.id)
+    }
+
+    @Test
     fun `due spots are listed longest overdue first`() {
         val attempts = listOf(
             attempt(Verdict.WRONG, 105, index = 1),

@@ -172,6 +172,7 @@ fun OralScreen(onBack: () -> Unit) {
                 Step.REVIEW -> if (current != null) {
                     TaskHeader(index, list.size, current)
                     PlaybackPanel(recorder)
+                    WrittenDown(recorder, take = index, seconds = null)
                     var showModel by remember(index) { mutableStateOf(false) }
                     OutlinedButton(onClick = { showModel = !showModel }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (showModel) "Hide the model answer" else "Show a model answer")

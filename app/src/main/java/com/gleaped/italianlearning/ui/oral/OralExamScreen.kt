@@ -466,7 +466,9 @@ private fun Review(
                 Text(task.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 mine.forEach { take ->
                     Text(take.question ?: "Your answer", style = MaterialTheme.typography.labelLarge)
-                    PlayTake(recorderFor(take.key))
+                    val recorder = recorderFor(take.key)
+                    PlayTake(recorder)
+                    if (recorder != null) WrittenDown(recorder, take = take.key, seconds = take.fluency?.seconds)
                     take.fluency?.let { f ->
                         OralFeedback.comments(f, task).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                     }

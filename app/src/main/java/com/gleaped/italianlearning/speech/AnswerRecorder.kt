@@ -20,6 +20,9 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
     var hasRecording: Boolean = false
         private set
 
+    /** The recording itself, while there is one. */
+    val recording: File? get() = file.takeIf { hasRecording }
+
     /** Starts recording; false when the microphone could not be opened. */
     fun start(): Boolean {
         stopPlayback()
