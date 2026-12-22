@@ -110,7 +110,16 @@ fun ChartTableView(table: ChartTable, modifier: Modifier = Modifier, showTitle: 
                     }
                 }
                 if (scroll) {
-                    Row(Modifier.horizontalScroll(rememberScrollState())) { body() }
+                    Column {
+                        // A clean cut between two columns would hide that there are more.
+                        Text(
+                            "Swipe sideways to see every column",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                        Row(Modifier.horizontalScroll(rememberScrollState())) { body() }
+                    }
                 } else {
                     body()
                 }
