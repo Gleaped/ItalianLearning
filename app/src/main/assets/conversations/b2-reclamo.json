@@ -101,7 +101,8 @@
    ],
    "hint": "Describe the fault: Non si accende / perde acqua / fa un rumore strano. And say you have the receipt.",
    "model": "Non si accende più e ho ancora lo scontrino.",
-   "otherwise": "want"
+   "otherwise": "want",
+   "open": true
   },
   {
    "id": "receipt",
@@ -383,6 +384,26 @@
   {
    "it": "Spero che il problema si risolva presto.",
    "en": "I hope the problem will be solved soon."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto tempo",
+    "quanto ci vuole",
+    "quando"
+   ],
+   "say": [
+    "Di solito ci vogliono pochi giorni."
+   ]
+  },
+  {
+   "match": [
+    "garanzia"
+   ],
+   "say": [
+    "Sì, la garanzia dura due anni."
+   ]
   }
  ]
 }

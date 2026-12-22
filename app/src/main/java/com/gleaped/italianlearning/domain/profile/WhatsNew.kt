@@ -17,6 +17,7 @@ object WhatsNew {
         WhatsNewNote(9, "New: the app now explains your own mistake. It marks the word that went wrong, says what you wrote, what was needed and why, and accepts more ways to say the same thing. Every mistake is kept with its reason in Progressi, Errori."),
         WhatsNewNote(10, "New: turning the phone or an incoming call no longer loses what you were writing or saying. Conversations, the diary and listening now count as practice too. When reviews pile up, new cards slow down by themselves, and the exam estimate waits for a real simulation instead of guessing from lessons."),
         WhatsNewNote(11, "New: the course can now start at A1, A2, B1 or B2, so it suits someone beginning from zero too. Choose the starting level in Settings, Studio. The dictionary also understands English: type house and it finds casa. Every voice can be heard before downloading it."),
+        WhatsNewNote(12, "New: the partner in Conversazione listens better. Bad news is no longer praised, your own questions get an answer, and longer opinions are accepted in your words. Say come si dice, un momento or non lo so whenever you need to. Hands-free, in the scene, opens the microphone for you."),
     )
 
     /** The newest note the learner has not dismissed yet. */

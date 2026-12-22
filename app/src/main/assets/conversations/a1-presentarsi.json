@@ -61,7 +61,9 @@
    ],
    "hint": "Say where you are from: Sono di… / Vengo da…",
    "model": "Sono di Londra, e tu?",
-   "otherwise": "job"
+   "otherwise": "job",
+   "open": true,
+   "minContent": 1
   },
   {
    "id": "job",
@@ -92,7 +94,9 @@
    ],
    "hint": "Say what you do: Sono… / Studio… / Lavoro in…",
    "model": "Sono insegnante.",
-   "otherwise": "nice"
+   "otherwise": "nice",
+   "open": true,
+   "minContent": 1
   },
   {
    "id": "nice",

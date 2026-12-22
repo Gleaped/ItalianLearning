@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.conversation
 
+import com.gleaped.italianlearning.domain.conversation.PartnerLines
 import android.content.Context
 import com.gleaped.italianlearning.domain.conversation.ConversationLog
 import com.gleaped.italianlearning.domain.conversation.SavedConversation
@@ -41,6 +42,13 @@ class ConversationRepository(context: Context) {
                 }.getOrNull()?.takeIf { ScenarioCheck.problems(it).isEmpty() }
             }.sortedWith(compareBy({ LEVELS.indexOf(it.level).let { i -> if (i < 0) LEVELS.size else i } }, { it.title }))
         }.also { scenarios = it }
+    }
+
+    /** The short lines every partner shares (assets/partner/lines.json). */
+    suspend fun partnerLines(): PartnerLines = withContext(Dispatchers.IO) {
+        runCatching {
+            PartnerLines.parse(appContext.assets.open("partner/lines.json").bufferedReader().use { it.readText() })
+        }.getOrDefault(PartnerLines())
     }
 
     suspend fun loadLog() = mutex.withLock { ensureLoaded() }

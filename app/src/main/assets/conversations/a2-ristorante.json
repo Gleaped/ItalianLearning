@@ -407,5 +407,45 @@
    "it": "È buonissimo!",
    "en": "It's delicious!"
   }
+ ],
+ "faq": [
+  {
+   "match": [
+    "senza carne",
+    "vegetariano",
+    "vegetariana",
+    "vegetariani"
+   ],
+   "say": [
+    "Sì, la pizza e la pasta al pomodoro sono senza carne."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Certo, può pagare con la carta."
+   ]
+  },
+  {
+   "match": [
+    "bagno",
+    "toilette"
+   ],
+   "say": [
+    "Il bagno è in fondo a sinistra."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto costano"
+   ],
+   "say": [
+    "I primi costano dodici euro."
+   ]
+  }
  ]
 }

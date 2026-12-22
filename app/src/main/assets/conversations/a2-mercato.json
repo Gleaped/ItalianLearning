@@ -237,5 +237,27 @@
       "it": "Ecco cinque euro.",
       "en": "Here's five euros."
     }
+  ],
+  "faq": [
+    {
+      "match": [
+        "quanto costano",
+        "quanto costa",
+        "quanto viene",
+        "quanto vengono"
+      ],
+      "say": [
+        "Due euro e dieci al chilo."
+      ]
+    },
+    {
+      "match": [
+        "carta",
+        "bancomat"
+      ],
+      "say": [
+        "Sì, accetto anche la carta."
+      ]
+    }
   ]
 }

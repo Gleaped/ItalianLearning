@@ -49,7 +49,11 @@
    ],
    "hint": "Say what you think: Penso che sia… / Credo che… / Secondo me…",
    "model": "Credo che sia una buona idea, perché si risparmia tempo.",
-   "otherwise": "why"
+   "otherwise": "why",
+   "open": true,
+   "followUp": [
+    "Come mai?"
+   ]
   },
   {
    "id": "depends",
@@ -80,12 +84,13 @@
    ],
    "hint": "Say what it depends on.",
    "model": "Dipende dal tipo di lavoro e da come ci si organizza.",
-   "otherwise": "why"
+   "otherwise": "why",
+   "open": true,
+   "minContent": 2
   },
   {
    "id": "why",
    "say": [
-    "E perché lo pensi? Quali sono i vantaggi, secondo te?",
     "Quali motivi hai per pensarlo?"
    ],
    "expect": [
@@ -118,7 +123,8 @@
    ],
    "hint": "Give a reason: Perché si risparmia tempo e ci si concentra meglio.",
    "model": "Perché si evita il traffico e si può lavorare con più concentrazione.",
-   "otherwise": "objection"
+   "otherwise": "objection",
+   "open": true
   },
   {
    "id": "objection",
@@ -169,7 +175,8 @@
    ],
    "hint": "React: Hai ragione, ma si possono fare riunioni in ufficio una volta a settimana.",
    "model": "Hai ragione, ma credo che si possano organizzare delle riunioni in presenza.",
-   "otherwise": "compromise"
+   "otherwise": "compromise",
+   "open": true
   },
   {
    "id": "compromise",
@@ -208,7 +215,11 @@
    ],
    "hint": "Propose: Potremmo lavorare due giorni in ufficio e tre a casa.",
    "model": "Proporrei di alternare: due giorni in ufficio e tre a casa.",
-   "otherwise": "agree"
+   "otherwise": "agree",
+   "open": true,
+   "followUp": [
+    "In che senso?"
+   ]
   },
   {
    "id": "agree",

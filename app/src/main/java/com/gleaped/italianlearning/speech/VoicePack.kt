@@ -170,6 +170,8 @@ class VoicePlayer {
     private var player: MediaPlayer? = null
     private var generation = 0
 
+    val isPlaying: Boolean get() = player != null
+
     /** Plays [files] in order at [speed] (1.0 is normal); [onDone] runs after the last, not after a [stop]. */
     fun play(files: List<File>, speed: Float = 1.0f, onDone: () -> Unit = {}) {
         stop()

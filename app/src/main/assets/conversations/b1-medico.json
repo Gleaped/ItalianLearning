@@ -345,5 +345,32 @@
    "it": "Devo prendere questa medicina?",
    "en": "Do I have to take this medicine?"
   }
+ ],
+ "faq": [
+  {
+   "match": [
+    "lavorare",
+    "tornare al lavoro"
+   ],
+   "say": [
+    "Meglio restare a casa per due giorni."
+   ]
+  },
+  {
+   "match": [
+    "grave"
+   ],
+   "say": [
+    "No, non è niente di grave."
+   ]
+  },
+  {
+   "match": [
+    "ricetta"
+   ],
+   "say": [
+    "Sì, le preparo subito la ricetta."
+   ]
+  }
  ]
 }

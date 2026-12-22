@@ -36,7 +36,12 @@
       ],
       "hint": "Give a nuanced position: Secondo me è una risorsa, ma solo se è gestito bene.",
       "model": "A mio avviso è entrambe le cose: una risorsa economica, certo, ma anche un problema per chi ci vive.",
-      "otherwise": "example"
+      "otherwise": "example",
+      "open": true,
+      "minContent": 2,
+      "followUp": [
+        "Come mai?"
+      ]
     },
     {
       "id": "example",
@@ -67,7 +72,11 @@
       ],
       "hint": "Give an example: Basti pensare a Venezia, dove…",
       "model": "Basti pensare a Venezia, dove gli affitti brevi hanno fatto salire i prezzi e molti residenti se ne sono andati.",
-      "otherwise": "concede"
+      "otherwise": "concede",
+      "open": true,
+      "followUp": [
+        "Per esempio?"
+      ]
     },
     {
       "id": "concede",
@@ -97,7 +106,8 @@
       ],
       "hint": "Concede, then add your point: È vero, tuttavia…",
       "model": "È vero, non lo nego. Tuttavia, i guadagni dovrebbero servire anche a chi ci abita, non solo ai monumenti.",
-      "otherwise": "solution"
+      "otherwise": "solution",
+      "open": true
     },
     {
       "id": "solution",
@@ -128,7 +138,11 @@
       ],
       "hint": "Propose with the conditional: Bisognerebbe limitare gli affitti brevi e…",
       "model": "Bisognerebbe limitare gli affitti brevi e distribuire meglio i flussi, per esempio con un sistema di prenotazione.",
-      "otherwise": "conclude"
+      "otherwise": "conclude",
+      "open": true,
+      "followUp": [
+        "Per esempio?"
+      ]
     },
     {
       "id": "conclude",
@@ -157,7 +171,8 @@
       "hint": "Conclude: In fin dei conti, il turismo è una ricchezza solo se…",
       "model": "In fin dei conti, il turismo è una ricchezza solo se rispetta chi ci vive.",
       "otherwise": "bye",
-      "goal": true
+      "goal": true,
+      "open": true
     },
     {
       "id": "bye",

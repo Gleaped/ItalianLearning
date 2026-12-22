@@ -362,5 +362,26 @@
    "it": "Ci devo pensare.",
    "en": "I need to think about it."
   }
+ ],
+ "faq": [
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Certo, può pagare con la carta."
+   ]
+  },
+  {
+   "match": [
+    "cambiare",
+    "cambio",
+    "restituire"
+   ],
+   "say": [
+    "Sì, può cambiarla entro trenta giorni con lo scontrino."
+   ]
+  }
  ]
 }

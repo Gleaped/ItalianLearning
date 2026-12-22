@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.speech
 
+import android.speech.tts.UtteranceProgressListener
+import android.os.Looper
+import android.os.Handler
 import android.content.Context
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
@@ -30,6 +33,11 @@ data class VoiceOption(val name: String, val label: String)
  */
 class TtsManager(context: Context, private val pack: VoicePack? = null) {
     private val packPlayer = VoicePlayer()
+    private val main = Handler(Looper.getMainLooper())
+
+    /** The last utterance of a phone-voice sequence, and what to run once it has been said. */
+    @Volatile
+    private var afterSequence: Pair<String, () -> Unit>? = null
     private val _status = MutableStateFlow(TtsStatus.INITIALISING)
     val status: StateFlow<TtsStatus> = _status.asStateFlow()
 
@@ -61,9 +69,37 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         } else {
             TtsStatus.READY
         }
+        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) = sequenceEnded(utteranceId)
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = sequenceEnded(utteranceId)
+        })
         refreshVoices()
         pending?.let { (text, slow) -> speak(text, slow) }
         pending = null
+    }
+
+    /** Called on the engine's own thread; a sequence cut short by [stop] never gets here. */
+    private fun sequenceEnded(utteranceId: String?) {
+        main.post {
+            val waiting = afterSequence
+            if (waiting != null && waiting.first == utteranceId) {
+                afterSequence = null
+                waiting.second()
+            }
+        }
+    }
+
+    /**
+     * Whether [text] can be spoken in the same voice as the recorded lines around it: always true
+     * when no recordings are installed, since the phone's voice then reads everything.
+     */
+    fun hasVoiceFor(text: String, second: Boolean): Boolean {
+        val voicePack = pack?.takeIf { it.state.value.installed } ?: return true
+        val voice = if (second) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
+        return runCatching { fileFor(voicePack, text, voice) }.getOrNull() != null
     }
 
     /** Re-reads the installed voices; called when Settings opens, as voices can be added at any time. */
@@ -221,11 +257,16 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      * Speaks several lines one after another, all in the main or all in the second voice: the
      * partner's reaction and next question, for example; [second] null gives each line its own
      * voice ([AudioKey.autoVoice]). Natural-voice recordings are used only when the pack has every
-     * line; otherwise the phone's voice reads them all.
+     * line; otherwise the phone's voice reads them all. [onDone] runs on the main thread after the last
+     * line, also when nothing could be spoken, but not when the speech is stopped.
      */
-    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true) {
+    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true, onDone: () -> Unit = {}) {
         val spoken = lines.filter { it.isNotBlank() }
-        if (spoken.isEmpty()) return
+        afterSequence = null
+        if (spoken.isEmpty()) {
+            onDone()
+            return
+        }
         val voice = when (second) {
             null -> null
             true -> AudioKey.VOICE_SECOND
@@ -235,20 +276,26 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             val files = spoken.map { pack?.let { p -> fileFor(p, it, voice) } }
             if (files.none { it == null }) {
                 if (_status.value == TtsStatus.READY) tts.stop()
-                packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
+                packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f), onDone = onDone)
                 true
             } else {
                 false
             }
         }.getOrDefault(false)
         if (played) return
-        if (_status.value != TtsStatus.READY) return
+        if (_status.value != TtsStatus.READY) {
+            onDone()
+            return
+        }
         packPlayer.stop()
         tts.setSpeechRate(if (slow) baseRate * 0.7f else baseRate)
         useVoice(second ?: (AudioKey.autoVoice(spoken.first()) == AudioKey.VOICE_SECOND))
         spoken.forEachIndexed { index, line ->
             val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            tts.speak(line, mode, null, "seq-${line.hashCode()}-$index")
+            val id = "seq-${line.hashCode()}-$index"
+            if (index == spoken.lastIndex) afterSequence = id to onDone
+            val r = tts.speak(line, mode, null, id)
+            if (r == TextToSpeech.ERROR && index == spoken.lastIndex) sequenceEnded(id)
         }
     }
 
@@ -260,7 +307,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         tts.setPitch(if (second && other == null) SECOND_SPEAKER_PITCH else 1.0f)
     }
 
+    val isSpeaking: Boolean
+        get() = packPlayer.isPlaying || (_status.value == TtsStatus.READY && tts.isSpeaking)
+
     fun stop() {
+        afterSequence = null
         packPlayer.stop()
         if (_status.value == TtsStatus.READY) tts.stop()
     }

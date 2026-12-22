@@ -135,6 +135,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setAutoPlay(v: Boolean) = update { repo.setAutoPlay(v) }
     fun setSpeechPractice(v: Boolean) = update { repo.setSpeechPractice(v) }
     fun setListenFirst(v: Boolean) = update { repo.setListenFirst(v) }
+    fun setHandsFree(v: Boolean) = update { repo.setHandsFree(v) }
     fun setWhisper(v: Boolean) = update { repo.setWhisperEnabled(v) }
     fun setWhisperModel(id: String) = update { repo.setWhisperModel(id) }
 
@@ -644,6 +645,12 @@ private fun SpeakingSettings(vm: SettingsViewModel, settings: Settings, containe
         vm::setSpeechPractice,
     )
     if (settings.speechPracticeEnabled) {
+        SwitchRow(
+            "Hands-free conversations",
+            "In Conversazione the microphone opens by itself after the partner has spoken.",
+            settings.handsFree,
+            vm::setHandsFree,
+        )
         HorizontalDivider()
         WhisperSection(container, settings.whisperEnabled, settings.whisperModel, vm::setWhisper, vm::setWhisperModel)
     }

@@ -34,7 +34,9 @@
       ],
       "hint": "Say your name and where you're from: Mi chiamo… e sono di…",
       "model": "Buongiorno. Mi chiamo Marco e sono inglese, di Leeds, ma vivo a Londra da dieci anni.",
-      "otherwise": "why"
+      "otherwise": "why",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "why",
@@ -68,7 +70,11 @@
       ],
       "hint": "Give a reason with perché: Studio l'italiano perché…",
       "model": "Ho deciso di studiare l'italiano perché amo la cultura italiana e vado spesso in Italia per lavoro.",
-      "otherwise": "how"
+      "otherwise": "how",
+      "open": true,
+      "followUp": [
+        "Come mai?"
+      ]
     },
     {
       "id": "how",
@@ -100,7 +106,8 @@
       ],
       "hint": "Say since when and how: Lo studio da due anni, con un'app e…",
       "model": "Lo studio da circa due anni, ogni giorno con un'app, e guardo film italiani con i sottotitoli.",
-      "otherwise": "work"
+      "otherwise": "work",
+      "open": true
     },
     {
       "id": "work",
@@ -133,7 +140,9 @@
       ],
       "hint": "Describe your job: Lavoro come… / Mi occupo di…",
       "model": "Lavoro come ingegnere in un'azienda che produce software, e mi occupo soprattutto di progetti internazionali.",
-      "otherwise": "plans"
+      "otherwise": "plans",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "plans",
@@ -164,7 +173,8 @@
       ],
       "hint": "Talk about plans with vorrei / mi piacerebbe / spero di…",
       "model": "Mi piacerebbe trasferirmi in Italia tra qualche anno, e spero che questo certificato mi aiuti a trovare lavoro.",
-      "otherwise": "close"
+      "otherwise": "close",
+      "open": true
     },
     {
       "id": "close",

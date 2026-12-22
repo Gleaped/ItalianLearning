@@ -86,7 +86,8 @@
       ],
       "hint": "Give advice: Se fossi in te, parlerei con il capo. / Dovresti prendere qualche giorno di ferie.",
       "model": "Se fossi in te, prima di licenziarmi parlerei con il capo. Dovresti anche prendere qualche giorno di ferie.",
-      "otherwise": "doubt"
+      "otherwise": "doubt",
+      "open": true
     },
     {
       "id": "advise",
@@ -119,7 +120,8 @@
       ],
       "hint": "Give advice: Se fossi in te… / Dovresti…",
       "model": "Se fossi in te, parlerei con il capo e chiederei di ridurre gli straordinari.",
-      "otherwise": "doubt"
+      "otherwise": "doubt",
+      "open": true
     },
     {
       "id": "doubt",
@@ -153,7 +155,8 @@
       ],
       "hint": "Reassure him: Non credo che si arrabbi se glielo spieghi con calma.",
       "model": "Non credo che si arrabbi, se glielo spieghi con calma. E comunque la tua salute è più importante.",
-      "otherwise": "decide"
+      "otherwise": "decide",
+      "open": true
     },
     {
       "id": "decide",

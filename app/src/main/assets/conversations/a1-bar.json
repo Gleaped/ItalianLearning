@@ -162,7 +162,7 @@
      ],
      "next": "pay",
      "reply": [
-      "Un cornetto, ottima scelta!"
+      "Ottima scelta!"
      ]
     }
    ],
@@ -264,6 +264,35 @@
   {
    "it": "Buona giornata!",
    "en": "Have a good day!"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Sì, puoi pagare con la carta."
+   ]
+  },
+  {
+   "match": [
+    "bagno",
+    "toilette"
+   ],
+   "say": [
+    "Il bagno è in fondo a destra."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto costano"
+   ],
+   "say": [
+    "Il caffè costa un euro e venti."
+   ]
   }
  ]
 }

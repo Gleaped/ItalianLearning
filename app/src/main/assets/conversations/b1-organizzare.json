@@ -140,7 +140,9 @@
       ],
       "hint": "Say who: Inviterei solo il gruppo stretto, siamo in otto.",
       "model": "Inviterei solo il gruppo stretto, così siamo in otto.",
-      "otherwise": "cost"
+      "otherwise": "cost",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "cost",
@@ -169,7 +171,9 @@
       ],
       "hint": "Propose how to split: Dividiamo tra tutti, così sono quindici euro a testa.",
       "model": "Dividiamo tra tutti la sua cena e il regalo, così sono più o meno quindici euro a testa.",
-      "otherwise": "confirm"
+      "otherwise": "confirm",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "confirm",

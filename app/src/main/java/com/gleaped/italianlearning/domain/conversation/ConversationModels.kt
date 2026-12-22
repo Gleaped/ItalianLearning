@@ -27,9 +27,15 @@ data class Scenario(
     /** The id of the state the conversation opens in. */
     val start: String,
     val states: List<ConvState>,
+    /** Questions the learner may ask at any moment, with the partner's answer; the pending question is then asked again. */
+    val faq: List<Faq> = emptyList(),
     /** Useful phrases shown at the end. */
     val phrases: List<ItEn> = emptyList(),
 )
+
+/** A question the learner may ask, and what the partner answers. */
+@Serializable
+data class Faq(val match: List<String>, val say: List<String>)
 
 /** One moment of the conversation: what the partner says, and what the learner may answer. */
 @Serializable
@@ -44,8 +50,18 @@ data class ConvState(
     val hint: String? = null,
     /** A model answer in Italian, shown with the hint. */
     val model: String? = null,
-    /** Where the conversation goes when the learner cannot answer after two tries. */
+    /** Where the conversation goes when the learner cannot answer after three tries, and after an [open] answer. */
     val otherwise: String? = null,
+    /**
+     * True when any real answer will do (an opinion, an experience): at least [minContent] words of
+     * content in Italian are accepted even if no branch lists them. A shorter one is met once with [followUp].
+     */
+    val open: Boolean = false,
+    val minContent: Int = 3,
+    /** True when the partner has just invited questions: once one is answered, the scene goes on. */
+    val invitesQuestions: Boolean = false,
+    /** What the partner asks after a very short answer to an [open] question; empty = a general line. */
+    val followUp: List<String> = emptyList(),
     /** True for the last moment: the partner says goodbye and the conversation ends. */
     val end: Boolean = false,
     /** True for the state that means the learner reached the goal of the scene. */
@@ -80,15 +96,49 @@ data class Response(
     val ended: Boolean = false,
     /** True when the partner should speak slowly, as after a request to repeat. */
     val slow: Boolean = false,
+    /** The word the learner asked about, for [Kind.HOW_TO_SAY] (English) and [Kind.MEANING] (Italian). */
+    val asked: String? = null,
 ) {
-    enum class Kind { MATCHED, REPEAT, REPAIR, MOVED_ON }
+    enum class Kind {
+        /** Understood: the conversation goes on. */
+        MATCHED,
+
+        /** Understood but very short: the partner asks for more. */
+        FOLLOW_UP,
+
+        /** The learner asked something and the partner answered. */
+        ANSWERED,
+
+        /** The learner asked for a repeat. */
+        REPEAT,
+
+        /** The learner asked for time, or said they do not know. */
+        WAIT,
+
+        /** The learner asked how to say [asked] in Italian. */
+        HOW_TO_SAY,
+
+        /** The learner asked what [asked] means. */
+        MEANING,
+
+        /** Not understood: the partner asks again. */
+        REPAIR,
+
+        /** Not understood three times: the partner moves on. */
+        MOVED_ON,
+    }
 }
 
 /** The result of one scene, for the debrief and the progress log. */
 data class Debrief(
+    /** The goal was reached by the learner's own answers: at least half of them were understood. */
     val goalReached: Boolean,
+    /** Questions answered at the first try. */
     val understood: Int,
+    /** Questions that needed another try, help or were passed over. */
     val missed: Int,
     val corrections: List<Correction>,
+    /** Model answers of the questions that needed help, to hear again. */
+    val practise: List<String> = emptyList(),
     val phrases: List<ItEn>,
 )

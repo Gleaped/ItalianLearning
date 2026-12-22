@@ -109,7 +109,8 @@
       ],
       "hint": "Explain why it matters: va avanti fino a mezzanotte e mi alzo presto per lavoro.",
       "model": "Capisco, ma spesso va avanti fino a mezzanotte e io mi alzo alle sei per lavoro.",
-      "otherwise": "admit"
+      "otherwise": "admit",
+      "open": true
     },
     {
       "id": "admit",
@@ -138,7 +139,9 @@
       ],
       "hint": "Propose something: Potrebbe abbassare il volume dopo le undici?",
       "model": "Potrebbe abbassare il volume dopo le undici, almeno nei giorni feriali?",
-      "otherwise": "deal"
+      "otherwise": "deal",
+      "open": true,
+      "minContent": 2
     },
     {
       "id": "deal",
