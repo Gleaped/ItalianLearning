@@ -94,7 +94,11 @@ fun SoundDrillScreen(onBack: () -> Unit) {
     fun endRound() {
         finished = true
         val spent = ((SystemClock.elapsedRealtime() - started) / 1000).coerceIn(0, 30L * trials.size)
-        scope.launch { container.settings.addSoundSeconds(spent) }
+        val answers = trials.size
+        container.appScope.launch {
+            container.settings.addSoundSeconds(spent)
+            container.learning.recordExtraPractice(answers)
+        }
     }
 
     Scaffold(

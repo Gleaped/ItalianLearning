@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain.progress
 
+import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.domain.practice.AttemptRecord
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -25,8 +27,8 @@ data class Readiness(val parts: List<PartEstimate>, val written: Int?, val oral:
 
 /**
  * Turns the accuracy per skill into points on the CELI 3 scale, to compare with the pass marks:
- * 84 of 140 written, 33 of 60 oral, 117 of 200 overall. It is a guide only: lesson answers are
- * easier than exam tasks, and writing and speaking scores come from the learner's own checks.
+ * 84 of 140 written, 33 of 60 oral, 117 of 200 overall. It is a guide only, taken from simulated
+ * papers ([fromMocks]); writing and speaking scores come from the learner's own checks.
  */
 object ExamReadiness {
     const val WRITTEN_MAX = 140
@@ -47,6 +49,14 @@ object ExamReadiness {
         val oralPoints = parts.firstOrNull { !it.part.written }?.points
         return Readiness(parts, writtenPoints, oralPoints)
     }
+
+    /** The lessons that simulate a paper of the exam: the timed ones. */
+    fun mockLessonIds(units: Collection<CourseUnit>): Set<String> =
+        units.flatMap { it.lessons }.filter { it.timed }.map { it.id }.toSet()
+
+    /** The estimate from simulated papers alone: ordinary lesson answers are too easy to say anything about the exam. */
+    fun fromMocks(attempts: List<AttemptRecord>, mockLessonIds: Set<String>, todayEpochDay: Long): Readiness =
+        estimate(SkillStats.bySkill(attempts.filter { it.lessonId in mockLessonIds }, todayEpochDay))
 
     /** Within about 7% of the maximum either side of the pass mark counts as near. */
     fun standing(points: Int, pass: Int, max: Int): Standing {

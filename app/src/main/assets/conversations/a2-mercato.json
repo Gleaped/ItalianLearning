@@ -161,7 +161,7 @@
     {
       "id": "extra",
       "say": [
-        "Benissimo, glielo metto nel sacchetto. Altro?"
+        "Benissimo, le metto tutto nel sacchetto. Altro?"
       ],
       "expect": [
         {

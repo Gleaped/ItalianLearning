@@ -16,7 +16,8 @@ class CoreDeckService(
 ) {
     /**
      * Adds up to the daily number of the next core words. Does nothing when the setting is off,
-     * when it already ran today, or when plenty of new cards are waiting. Returns how many were added.
+     * when it already ran today, when plenty of new cards are waiting,
+     * or while reviews are piling up. Returns how many were added.
      */
     suspend fun topUp(): Int {
         val perDay = settings.current().coreWordsPerDay
@@ -25,6 +26,7 @@ class CoreDeckService(
         val (nextRank, lastDay) = settings.coreDeckState()
         if (lastDay == today || nextRank >= CoreDeck.END_RANK) return 0
         if (learning.waitingNewCardCount() >= CoreDeck.MAX_WAITING) return 0
+        if (learning.coreWordsShouldWait()) return 0
 
         // The words the course teaches are left to the lessons.
         val known = CoreDeck.knownWords(content.load().units.values.flatMap { unit -> unit.vocabulary.map { it.it } })

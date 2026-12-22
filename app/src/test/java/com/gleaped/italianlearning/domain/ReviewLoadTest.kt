@@ -23,6 +23,24 @@ class ReviewLoadTest {
         assertEquals(0, ReviewLoad.allowance(500))
     }
 
+    @Test fun newCardsSlowDownWhenReviewsPileUp() {
+        assertEquals(10, ReviewLoad.newAllowance(ReviewLoad.DAILY_CAP, 0, 10))
+        assertEquals(5, ReviewLoad.newAllowance(ReviewLoad.DAILY_CAP + 1, 0, 10))
+        assertEquals(2, ReviewLoad.newAllowance(300, 0, 10))
+        assertEquals(1, ReviewLoad.newAllowance(300, 0, 1))
+        assertEquals(0, ReviewLoad.newAllowance(300, 0, 0))
+    }
+
+    @Test fun reviewingDoesNotMakeNewCardsAppear() {
+        assertEquals(ReviewLoad.newAllowance(60, 0, 10), ReviewLoad.newAllowance(20, 40, 10))
+        assertEquals(0, ReviewLoad.newLeft(20, 40, 10, introducedToday = 6))
+    }
+
+    @Test fun coreWordsWaitFirst() {
+        assertFalse(ReviewLoad.pauseCoreWords(30, 0))
+        assertTrue(ReviewLoad.pauseCoreWords(25, 10))
+    }
+
     @Test fun finishingTheCapMeansNothingElseIsEased() {
         assertFalse(ReviewLoad.eased(0, ReviewLoad.DAILY_CAP))
     }

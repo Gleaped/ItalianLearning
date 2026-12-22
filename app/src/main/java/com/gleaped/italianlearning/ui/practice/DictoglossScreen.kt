@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -133,7 +134,9 @@ fun DictoglossScreen(onBack: () -> Unit, onOpenWord: (Long) -> Unit = {}) {
                         Button(
                             onClick = {
                                 tts.stop()
-                                result = Dictogloss.score(attempt, text)
+                                val scored = Dictogloss.score(attempt, text)
+                                result = scored
+                                container.appScope.launch { container.learning.recordExtraPractice(scored.keyCaught.coerceAtLeast(1)) }
                             },
                             enabled = attempt.isNotBlank(),
                             modifier = Modifier.fillMaxWidth(),

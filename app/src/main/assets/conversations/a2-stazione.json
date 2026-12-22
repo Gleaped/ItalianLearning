@@ -228,7 +228,7 @@
     {
       "id": "bye",
       "say": [
-        "Dal binario sette. Se il biglietto è di carta, lo convalidi prima di salire. Buon viaggio!"
+        "Dal binario sette. Se ha preso il regionale con il biglietto di carta, lo convalidi prima di salire. Buon viaggio!"
       ],
       "end": true
     }

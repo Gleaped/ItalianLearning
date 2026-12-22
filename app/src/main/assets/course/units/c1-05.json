@@ -777,7 +777,7 @@
             },
             {
               "speaker": "you",
-              "text": "Sì, bellissima! Rompo il ghiaccio: io sono {name}, conosco Luca dall'università. E tu?",
+              "text": "Sì, bellissima! Allora rompo io il ghiaccio: sono {name}, conosco Luca dall'università. E tu?",
               "hint": "Introduce yourself – use rompere il ghiaccio.",
               "keywords": [
                 "rompo il ghiaccio",

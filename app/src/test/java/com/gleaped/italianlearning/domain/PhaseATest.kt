@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.flags.ExerciseFlag
 import com.gleaped.italianlearning.domain.flags.FlagLog
 import com.gleaped.italianlearning.domain.progress.Accuracy
 import com.gleaped.italianlearning.domain.progress.CourseProgress
+import com.gleaped.italianlearning.domain.progress.ExamPart
 import com.gleaped.italianlearning.domain.progress.ExamPlan
 import com.gleaped.italianlearning.domain.progress.ExamReadiness
 import com.gleaped.italianlearning.domain.progress.Skill
@@ -39,6 +40,16 @@ class PhaseATest {
         assertEquals(102, full.written)
         assertEquals(30, full.oral)
         assertEquals(132, full.overall)
+    }
+
+    @Test
+    fun readinessComesFromSimulatedPapersOnly() {
+        fun answers(lesson: String) = (0 until 10).map {
+            com.gleaped.italianlearning.domain.practice.AttemptRecord(lesson, it, null, "gap_fill", com.gleaped.italianlearning.domain.grading.Verdict.CORRECT, 100L)
+        }
+        val mocks = setOf("celi-06-l2")
+        assertTrue(ExamReadiness.fromMocks(answers("b1-01-l1"), mocks, 100).parts.all { it.points == null })
+        assertEquals(20, ExamReadiness.fromMocks(answers("celi-06-l2"), mocks, 100).parts.first { it.part == ExamPart.LANGUAGE }.points)
     }
 
     @Test

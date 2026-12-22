@@ -125,7 +125,7 @@
           "cue": "Unisci le frasi con che.",
           "answers": [
             "Ho un vicino che suona la batteria.",
-            "Il vicino che suona la batteria è mio."
+            "Il mio vicino è uno che suona la batteria."
           ],
           "explanation": "Che replaces the repeated noun and joins the two sentences.",
           "hint": "Ho un vicino ___ …"

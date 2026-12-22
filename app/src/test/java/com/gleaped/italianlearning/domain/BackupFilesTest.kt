@@ -16,6 +16,18 @@ class BackupFilesTest {
         assertTrue(BackupCodec.summary(back).endsWith("exam papers, role-plays and drills"))
     }
 
+    /** The phone's own backup must carry the same files as the backup made in Settings. */
+    @Test
+    fun androidBackupCoversEverySideFile() {
+        val rules = java.io.File("src/main/res/xml/backup_rules.xml").readText()
+        val extraction = java.io.File("src/main/res/xml/data_extraction_rules.xml").readText()
+        BackupCodec.SIDE_FILES.forEach { name ->
+            val line = "path=\"$name\""
+            assertTrue(name, line in rules)
+            assertEquals(name, 2, extraction.split(line).size - 1)
+        }
+    }
+
     @Test
     fun oldBackupsWithoutFilesStillRead() {
         val old = """{"app":"italiano","version":1,"exportedAtMillis":1,"lessons":[],"results":[],"cards":[],"days":[],"writing":[]}"""

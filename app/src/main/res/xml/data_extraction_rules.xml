@@ -12,6 +12,9 @@
         <include domain="file" path="phrases.txt" />
         <include domain="file" path="traps.txt" />
         <include domain="file" path="drills.txt" />
+        <include domain="file" path="ctest.txt" />
+        <include domain="file" path="fluency.txt" />
+        <include domain="file" path="mistakes.txt" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
@@ -24,5 +27,8 @@
         <include domain="file" path="phrases.txt" />
         <include domain="file" path="traps.txt" />
         <include domain="file" path="drills.txt" />
+        <include domain="file" path="ctest.txt" />
+        <include domain="file" path="fluency.txt" />
+        <include domain="file" path="mistakes.txt" />
     </device-transfer>
 </data-extraction-rules>

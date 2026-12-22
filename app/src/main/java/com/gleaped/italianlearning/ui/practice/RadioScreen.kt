@@ -86,6 +86,7 @@ fun RadioScreen(onBack: () -> Unit) {
         }
     }
     val episode = remember(all, episodeNo) { all?.let { Radio.episode(it) }.orEmpty() }
+    LaunchedEffect(finished) { if (finished) container.learning.recordExtraPractice(episode.size) }
     val view = LocalView.current
     DisposableEffect(playing) {
         view.keepScreenOn = playing

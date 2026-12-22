@@ -95,7 +95,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             skills = skills,
             weak = weak,
             totalAnswers = attempts.size,
-            readiness = ExamReadiness.estimate(skills),
+            readiness = ExamReadiness.fromMocks(attempts, ExamReadiness.mockLessonIds(container.content.load().units.values), today),
             volume = volume,
             delayed = Retention.delayed(attempts),
         )
@@ -327,8 +327,13 @@ private fun SkillRow(score: SkillScore) {
 private fun ReadinessTable(r: Readiness) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            "Your lesson accuracy turned into points on the exam's own scale. Lesson answers are easier than exam tasks, " +
-                "and writing and speaking depend on your own scoring, so read this as a guide, not a forecast.",
+            if (r.parts.all { it.points == null }) {
+                "This fills in once you do a Simulazione d'esame in the course, under CELI 3. " +
+                    "Lesson answers are easier than exam tasks, so they are not counted here."
+            } else {
+                "From your answers in the simulated exams, on the exam's own scale. " +
+                    "Writing and speaking are your own marks, so read this as a guide, not a forecast."
+            },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

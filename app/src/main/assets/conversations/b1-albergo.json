@@ -304,7 +304,7 @@
   {
    "id": "discount",
    "say": [
-    "Per tre notti posso farle il dieci per cento di sconto. Che ne dice?"
+    "Posso farle il dieci per cento di sconto. Che ne dice?"
    ],
    "expect": [
     {
@@ -356,7 +356,7 @@
     "Come si chiama, per favore?"
    ],
    "hint": "Give your name: Mi chiamo… / A nome…",
-   "model": "Mi chiamo Richard Wolff.",
+   "model": "Mi chiamo Marco Rossi.",
    "otherwise": "confirm"
   },
   {
