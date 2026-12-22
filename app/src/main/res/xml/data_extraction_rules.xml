@@ -15,6 +15,7 @@
         <include domain="file" path="ctest.txt" />
         <include domain="file" path="fluency.txt" />
         <include domain="file" path="mistakes.txt" />
+        <include domain="file" path="mocks.txt" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
@@ -30,5 +31,6 @@
         <include domain="file" path="ctest.txt" />
         <include domain="file" path="fluency.txt" />
         <include domain="file" path="mistakes.txt" />
+        <include domain="file" path="mocks.txt" />
     </device-transfer>
 </data-extraction-rules>

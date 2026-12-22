@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.content.Reading
+import com.gleaped.italianlearning.domain.progress.MockResult
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.feedback.FeedbackReasons
@@ -611,9 +613,9 @@ private fun marked(text: String, ranges: List<IntRange>, style: SpanStyle): Anno
     ranges.forEach { addStyle(style, it.first, it.last + 1) }
 }
 
-/** Time used against the limit, and the score against a practice target. */
+/** Time used against the limit, and the points of each part. */
 @Composable
-private fun ExamResult(usedSeconds: Int, limitSeconds: Int, percent: Int?) {
+private fun ExamResult(usedSeconds: Int, limitSeconds: Int, percent: Int?, marks: List<MockResult>) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = MaterialTheme.shapes.large,
@@ -627,23 +629,14 @@ private fun ExamResult(usedSeconds: Int, limitSeconds: Int, percent: Int?) {
                     if (over > 0) " (${ExamClock.format(over)} over)" else "",
                 style = MaterialTheme.typography.bodyLarge,
             )
-            if (percent != null) {
-                Text(
-                    "Score on the marked items: $percent%",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    if (percent >= ExamClock.TARGET_PERCENT) {
-                        "That is above the practice target of ${ExamClock.TARGET_PERCENT}%."
-                    } else {
-                        "The practice target is ${ExamClock.TARGET_PERCENT}%. Punti deboli will bring back what you missed."
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+            marks.forEach { m ->
+                Text("${m.part.italian}, ${m.part.english.lowercase()}: ${m.points} of ${m.part.max}", style = MaterialTheme.typography.bodyLarge)
+            }
+            if (marks.isEmpty() && percent != null) {
+                Text("Score on the marked items: $percent%", style = MaterialTheme.typography.bodyLarge)
             }
             Text(
-                "The target is a guide for practice, not the official pass mark. Writing and speaking are not marked here: " +
-                    "compare yours with the model answers.",
+                "Marked by task, as the CELI does, and turned into its points. Writing counts what you ticked yourself, so read it as a guide.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -709,8 +702,13 @@ private fun SummaryView(
             Text("${sum.skipped} skipped", style = MaterialTheme.typography.bodySmall)
         }
         if (s.examSeconds != null && s.examLimitSeconds != null) {
-            ExamResult(s.examSeconds, s.examLimitSeconds, ExamClock.percent(sum.correct, sum.almost, sum.wrong))
+            ExamResult(s.examSeconds, s.examLimitSeconds, ExamClock.percent(sum.correct, sum.almost, sum.wrong), s.marks)
         }
+        // The long turn: a text just read is worth telling.
+        val told = remember(s.lesson) { s.lesson.exercises.filterIsInstance<Reading>().firstOrNull() }
+        val learner = rememberLearnerLevel()
+        val ready = learner != null && StartLevel.LEVEL_ORDER.indexOf(learner) >= StartLevel.LEVEL_ORDER.indexOf("B1")
+        if (told != null && ready && !s.practice && !s.lesson.timed && s.speechEnabled) RetellCard(told)
         s.checkPassed?.let { passed ->
             Text(
                 if (passed) {

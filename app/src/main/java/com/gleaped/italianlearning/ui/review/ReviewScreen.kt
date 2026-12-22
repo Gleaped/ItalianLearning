@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.domain.practice.FreshChallenge
 import com.gleaped.italianlearning.ui.lesson.InstructionText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -129,9 +130,10 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
             for (card in queue) {
                 if (Cards.kindOf(card.id) != CardKind.GRAMMAR) continue
                 val tipId = Cards.tipIdOf(card.id, card.sourceUnitId) ?: continue
-                val tip = runCatching { container.content.unit(card.sourceUnitId) }.getOrNull()
-                    ?.grammarTips?.firstOrNull { it.id == tipId } ?: continue
-                tips[card.id] = tip
+                val unit = runCatching { container.content.unit(card.sourceUnitId) }.getOrNull() ?: continue
+                val tip = unit.grammarTips.firstOrNull { it.id == tipId } ?: continue
+                // Another sentence on the same rule each time, so the card tests the rule and not the sentence.
+                tips[card.id] = tip.copy(challenge = FreshChallenge.pick(tip, FreshChallenge.pool(unit, tip), card.repetitions))
             }
             val waiting = (container.learning.waitingNewCardCount() - queue.count { it.firstReviewedEpochDay == null })
                 .coerceAtLeast(0)

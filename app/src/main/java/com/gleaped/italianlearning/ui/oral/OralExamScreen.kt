@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.oral
 
+import com.gleaped.italianlearning.domain.oral.OralLog
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -233,7 +234,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                                 val given = scores.toMap()
                                 if (given.isNotEmpty()) {
                                     val now = System.currentTimeMillis()
-                                    scope.launch { container.oral.save(SavedOral("$now-${p.id}", "Esame orale: ${p.title}", given, now)) }
+                                    scope.launch { container.oral.save(SavedOral("$now-${p.id}", OralLog.REHEARSAL + p.title, given, now)) }
                                 }
                                 val answers = takes.size
                                 container.appScope.launch { container.learning.recordExtraPractice(answers) }

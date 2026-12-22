@@ -14,4 +14,5 @@
     <include domain="file" path="ctest.txt" />
     <include domain="file" path="fluency.txt" />
     <include domain="file" path="mistakes.txt" />
+    <include domain="file" path="mocks.txt" />
 </full-backup-content>

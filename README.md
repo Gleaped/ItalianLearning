@@ -94,6 +94,13 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   *I tuoi errori*, *Allenamento* (the mixed round and every single-skill drill), *Scrivere*, and *Esame* from B1 or
   once an exam date is set. Each opens with one recommended round, then its list. Diario, Ricostruisci, Scioltezza,
   Connettivi and Collocazioni start at the learner's own level.
+- **Simulated papers marked like the CELI** — each task carries its real marks (A.1 three an answer, B twenty a
+  text, C.2 two a sentence) and each part is turned into the exam's points (`domain/progress/MockMarks.kt`,
+  `mocks.txt`, in backups). The estimate uses the latest mark of each part and your own scores from a full *Esame orale*.
+- **Racconta il testo** — after a reading from B1 up, tell it back for about a minute, listen to yourself and compare
+  with the text. Recorded on the phone only, deleted on leaving, never scored.
+- **Grammar cards ask a new sentence** — after the first time, a grammar card in Ripasso takes another question from
+  the lesson that teaches its rule (`domain/practice/FreshChallenge.kt`).
 - **One reason at a time** — the answer panel shows the verdict, the right sentence and one reason; *Perché?* or
   *Altro* opens the other reasons, the explanation and the rule. In A1 and A2 each Italian instruction has its
   English beneath (`domain/lesson/InstructionHelp.kt`); from B1 the Italian stands alone.

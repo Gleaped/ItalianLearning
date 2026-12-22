@@ -93,6 +93,13 @@ object OralLog {
     fun pick(candidates: List<OralPrompt>, count: Int = ROUND_SIZE, random: Random = Random.Default): List<OralPrompt> =
         candidates.distinctBy { it.prompt }.shuffled(random).take(count)
 
+    /** Points out of 60 from the learner's own scores in the latest full rehearsal; null before the first. */
+    fun rehearsalPoints(entries: List<SavedOral>): Int? =
+        entries.filter { it.prompt.startsWith(REHEARSAL) }.maxByOrNull { it.savedAtMillis }?.let { OralFeedback.estimate(it.scores) }
+
+    /** How the entry of a full rehearsal begins, to tell it from a single task. */
+    const val REHEARSAL = "Esame orale: "
+
     /** The average score per criterion over the latest [last] answers that scored it; absent without data. */
     fun averages(entries: List<SavedOral>, last: Int = 10): Map<OralCriterion, Double> {
         val recent = entries.take(last)

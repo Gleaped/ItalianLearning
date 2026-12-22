@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning
 
+import com.gleaped.italianlearning.data.progress.MockRepository
 import com.gleaped.italianlearning.data.backup.BackupRepository
 import android.app.Application
 import android.content.Context
@@ -58,6 +59,7 @@ class AppContainer(context: Context) {
     val coreDeck: CoreDeckService by lazy { CoreDeckService(settings, content, dictionary, learning) }
     val flags: FlagRepository by lazy { FlagRepository(appContext) }
     val oral: OralRepository by lazy { OralRepository(appContext) }
+    val mocks: MockRepository by lazy { MockRepository.get(appContext) }
     val oralPapers: OralPaperRepository by lazy { OralPaperRepository(appContext) }
     val conversations: ConversationRepository by lazy { ConversationRepository(appContext) }
     val phrases: com.gleaped.italianlearning.data.phrases.PhraseRepository by lazy {
