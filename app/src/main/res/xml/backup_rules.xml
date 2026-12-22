@@ -11,4 +11,7 @@
     <include domain="file" path="phrases.txt" />
     <include domain="file" path="traps.txt" />
     <include domain="file" path="drills.txt" />
+    <include domain="file" path="ctest.txt" />
+    <include domain="file" path="fluency.txt" />
+    <include domain="file" path="mistakes.txt" />
 </full-backup-content>

@@ -337,7 +337,7 @@
           "type": "gap_fill",
           "id": "a1-02-l3-e01",
           "stage": "warmup",
-          "instruction": "Type the missing word.",
+          "instruction": "Type the missing word: a student.",
           "sentence": "___ studente",
           "answers": [
             "uno"
@@ -456,7 +456,7 @@
           "type": "gap_fill",
           "id": "a1-02-l3-e07",
           "stage": "practise",
-          "instruction": "Type the missing word.",
+          "instruction": "Type the missing word: the ice cream.",
           "sentence": "___ gelato",
           "answers": [
             "il",
@@ -503,7 +503,7 @@
           "type": "gap_fill",
           "id": "a1-02-l4-e01",
           "stage": "warmup",
-          "instruction": "Type the missing word.",
+          "instruction": "Type the missing word: the friend (a woman).",
           "sentence": "___ amica",
           "answers": [
             "l'",
@@ -534,7 +534,7 @@
           "id": "a1-02-l4-e03",
           "stage": "learn",
           "title": "Uno, due, tre…",
-          "body": "Numbers come before the noun.\n\n| 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|\n| ==un== / ==una== | ==due== | ==tre== | ==quattro== | ==cinque== |\n\n> After 1 you always use the plural noun.",
+          "body": "Numbers come before the noun.\n\n| 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|\n| ==un== / ==una== | ==due== | ==tre== | ==quattro== | ==cinque== |\n\n> From two upwards the noun is plural: un caffè, due caffè, due pizze.",
           "examples": [
             {
               "it": "Tre cornetti, per favore.",

@@ -46,6 +46,8 @@ data class Overview(
     val completedLessons: Set<String>,
     val streak: Int,
     val practicedToday: Boolean,
+    /** Days since the last practice; 0 when practised today or never. */
+    val daysAway: Int = 0,
     val dueReviews: Int,
     val newCards: Int,
     /** More cards are waiting than today's cap lets through; the rest come back on later days. */
@@ -69,7 +71,7 @@ data class Overview(
     val listenSuggestion: TextSuggestion? = null,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
-    /** Rough exam score estimate from the answers so far. */
+    /** Rough exam score estimate from the simulated exams done so far. */
     val readiness: Readiness = Readiness(emptyList(), null, null),
     /** Lessons still to do on the way to B2. */
     val remainingLessons: Int = 0,
@@ -137,6 +139,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             completedLessons = completed,
             streak = Streak.current(days, today),
             practicedToday = today in days,
+            daysAway = days.maxOrNull()?.let { (today - it).toInt().coerceAtLeast(0) } ?: 0,
             dueReviews = counts.due,
             newCards = counts.fresh,
             reviewEased = counts.eased,
@@ -151,7 +154,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             listenSuggestion = TextSuggestions.suggest(content.course, content.units, "ASC", completed, known),
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
-            readiness = ExamReadiness.estimate(SkillStats.bySkill(extra.attempts, today)),
+            readiness = ExamReadiness.fromMocks(extra.attempts, ExamReadiness.mockLessonIds(content.units.values), today),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.levelProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),
         )

@@ -76,9 +76,9 @@ interface SrsDao {
 
     /**
      * New vocabulary cards: words the learner added from the dictionary ("d:" ids) first, then
-     * oldest first. Grammar cards ("g:" ids) have their own share.
+     * the lessons' words, oldest first, then core words ("c:" ids). Grammar cards ("g:" ids) have their own share.
      */
-    @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id NOT LIKE 'g:%' ORDER BY (id LIKE 'd:%') DESC, rowid LIMIT :limit")
+    @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id NOT LIKE 'g:%' ORDER BY (id LIKE 'd:%') DESC, (id LIKE 'c:%'), rowid LIMIT :limit")
     suspend fun newCards(limit: Int): List<SrsCardEntity>
 
     @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id LIKE 'g:%' ORDER BY rowid LIMIT :limit")

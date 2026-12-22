@@ -97,7 +97,10 @@ fun FluencyScreen(onBack: () -> Unit) {
         if (round >= Fluency.ROUND_SECONDS.lastIndex) {
             phase = FluencyPhase.DONE
             val session = FluencySession(today, results.toList())
-            scope.launch { repo.add(session) }
+            container.appScope.launch {
+                repo.add(session)
+                container.learning.recordExtraPractice(session.rounds.size)
+            }
         } else {
             phase = FluencyPhase.BETWEEN
         }

@@ -523,6 +523,7 @@
           "source": "It takes me half an hour.",
           "answers": [
             "Ci metto mezz'ora.",
+            "Mi ci vuole mezz'ora.",
             "Io ci metto mezz'ora.",
             "Ci metto mezz'ora."
           ],
@@ -782,7 +783,7 @@
           "passage": "Ciao Marco! Finalmente mi sono sistemata nel nuovo appartamento. Il quartiere è bellissimo e c'è tutto. Il mercato rionale è a due passi: ci vado il martedì e il venerdì, perché la frutta è freschissima e costa poco. Ieri ne ho comprati tre chili, ma ne ho già mangiata metà! Per il pane invece c'è un forno in fondo alla strada: ci ho trovato una focaccia buonissima. L'unico problema è il supermercato: è lontano e a piedi ci vogliono venti minuti. Per fortuna la mia vicina ha la macchina e ogni tanto mi ci porta. Quando vieni a trovarmi? Ne parliamo al telefono stasera?",
           "questions": [
             {
-              "question": "Quando va al mercato Elena?",
+              "question": "Quando va al mercato chi scrive?",
               "options": [
                 "Ogni giorno",
                 "Due volte a settimana",

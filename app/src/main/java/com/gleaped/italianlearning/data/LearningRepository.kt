@@ -19,7 +19,10 @@ import com.gleaped.italianlearning.domain.srs.ReviewLoad
 import com.gleaped.italianlearning.domain.srs.Fsrs
 import com.gleaped.italianlearning.domain.srs.Sm2
 import com.gleaped.italianlearning.domain.srs.SrsState
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import com.gleaped.italianlearning.domain.practice.AttemptRecord
 import com.gleaped.italianlearning.domain.practice.WeakSpot
@@ -36,11 +39,20 @@ data class ExerciseOutcome(
     val verdict: Verdict?,
 )
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class LearningRepository(private val db: AppDatabase) {
     private val progress = db.progressDao()
     private val srs = db.srsDao()
 
     private fun today(): Long = LocalDate.now().toEpochDay()
+
+    /** The day the counts below are for. A screen left open past midnight moves on with [refreshDay]. */
+    private val day = MutableStateFlow(today())
+
+    /** Moves the counts to the current date; does nothing while the day is the same. */
+    fun refreshDay() {
+        day.value = today()
+    }
 
     val completedLessonIds: Flow<Set<String>> =
         progress.observeLessons().map { list -> list.map { it.lessonId }.toSet() }
@@ -48,11 +60,11 @@ class LearningRepository(private val db: AppDatabase) {
     val activeDays: Flow<List<Long>> =
         progress.observeActivity().map { list -> list.filter { it.lessonsCompleted > 0 || it.cardsReviewed > 0 }.map { it.epochDay } }
 
-    fun dueReviewCount(): Flow<Int> = srs.observeDueReviewCount(today())
+    fun dueReviewCount(): Flow<Int> = day.flatMapLatest { srs.observeDueReviewCount(it) }
     fun newCardCount(): Flow<Int> = srs.observeNewCount()
 
     /** New cards first reviewed today; they use up the daily new-card allowance. */
-    fun newIntroducedTodayCount(): Flow<Int> = srs.observeNewIntroducedOn(today())
+    fun newIntroducedTodayCount(): Flow<Int> = day.flatMapLatest { srs.observeNewIntroducedOn(it) }
 
     /**
      * What a review session offers right now, as (due reviews, new cards). New cards already
@@ -67,11 +79,11 @@ class LearningRepository(private val db: AppDatabase) {
         newCardCount(),
         newIntroducedTodayCount(),
         dailyNewCards,
-        srs.observeReviewedOldOn(today()),
+        day.flatMapLatest { srs.observeReviewedOldOn(it) },
     ) { due, fresh, introducedToday, perDay, reviewedToday ->
         ReviewCounts(
             due = ReviewLoad.shown(due, reviewedToday),
-            fresh = minOf(fresh, (perDay - introducedToday).coerceAtLeast(0)),
+            fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday)),
             eased = ReviewLoad.eased(due, reviewedToday),
         )
     }
@@ -82,13 +94,18 @@ class LearningRepository(private val db: AppDatabase) {
     }
 
     /** Lessons finished today. */
-    val lessonsToday: Flow<Int> = progress.observeActivity().map { list ->
-        val day = today()
+    val lessonsToday: Flow<Int> = combine(progress.observeActivity(), day) { list, day ->
         list.firstOrNull { it.epochDay == day }?.lessonsCompleted ?: 0
     }
 
     /** New cards still waiting in the deck, whether or not today's allowance has room for them. */
     suspend fun waitingNewCardCount(): Int = srs.newCount()
+
+    /** True while reviews have piled up enough that core words should wait (see [ReviewLoad.pauseCoreWords]). */
+    suspend fun coreWordsShouldWait(): Boolean {
+        val day = today()
+        return ReviewLoad.pauseCoreWords(srs.dueReviewCount(day), srs.reviewedOldOn(day))
+    }
     fun totalCardCount(): Flow<Int> = srs.observeTotal()
 
     suspend fun completeLesson(unit: CourseUnit, lessonId: String, outcomes: List<ExerciseOutcome>) {
@@ -279,8 +296,10 @@ class LearningRepository(private val db: AppDatabase) {
     /** Due reviews plus today's allowance of new cards. */
     suspend fun reviewQueue(dailyNewCards: Int): List<SrsCardEntity> {
         val day = today()
-        val due = srs.dueReviews(day).take(ReviewLoad.allowance(srs.reviewedOldOn(day)))
-        val allowance = (dailyNewCards - srs.newIntroducedOn(day)).coerceAtLeast(0)
+        val waiting = srs.dueReviews(day)
+        val reviewedToday = srs.reviewedOldOn(day)
+        val due = waiting.take(ReviewLoad.allowance(reviewedToday))
+        val allowance = ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))
         if (allowance == 0) return due
         // About a quarter of the day's new cards are grammar, so rules are not stuck behind the vocabulary.
         val grammar = srs.newGrammarCards((allowance + 3) / 4)
@@ -304,7 +323,8 @@ class LearningRepository(private val db: AppDatabase) {
         )
         srs.update(updated)
         // A word known twice running gets its produce twin: meaning shown, Italian asked.
-        if (Cards.kindOf(card.id) == CardKind.RECOGNISE && next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS) {
+        // Core words are for understanding, so they stay one card each.
+        if (!CoreDeck.isCoreCard(card.id) && Cards.kindOf(card.id) == CardKind.RECOGNISE && next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS) {
             // It starts tomorrow as an ordinary review: the word is not new, only the direction is.
             val twin = newCard(Cards.produceId(card.id), card.front, card.back, card.example, card.sourceUnitId)
                 .copy(dueEpochDay = day + 1, firstReviewedEpochDay = day)
@@ -330,7 +350,7 @@ class LearningRepository(private val db: AppDatabase) {
         recordActivity(lessons = 0, cards = -1)
     }
 
-    /** Counts a finished practice round that is not a lesson or the deck (the verb drill) as activity for the day. */
+    /** Counts practice that is not a lesson or the deck (a drill, a conversation, a diary entry) as activity for the day. */
     suspend fun recordExtraPractice(answers: Int) {
         if (answers > 0) recordActivity(lessons = 0, cards = answers)
     }
@@ -372,8 +392,10 @@ class LearningRepository(private val db: AppDatabase) {
 
     suspend fun reviewReadyCount(dailyNewCards: Int): Int {
         val day = today()
-        val allowance = (dailyNewCards - srs.newIntroducedOn(day)).coerceAtLeast(0)
-        return srs.dueReviewCount(day) + minOf(srs.newCount(), allowance)
+        val due = srs.dueReviewCount(day)
+        val reviewedToday = srs.reviewedOldOn(day)
+        val fresh = ReviewLoad.newLeft(due, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))
+        return ReviewLoad.shown(due, reviewedToday) + minOf(srs.newCount(), fresh)
     }
 
     suspend fun practicedToday(): Boolean {

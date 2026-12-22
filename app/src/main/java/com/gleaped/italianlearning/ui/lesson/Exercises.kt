@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.data.writing.Drafts
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import androidx.compose.material3.Slider
@@ -678,6 +680,8 @@ internal fun SpeakOrType(
     onResponses: (List<String>) -> Unit,
     onSkip: () -> Unit,
     expected: String? = null,
+    /** True where one answer follows another (a conversation): the box is empty again for the next one. */
+    clearAfterAnswer: Boolean = false,
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -687,6 +691,11 @@ internal fun SpeakOrType(
     val typing = chosenTyping || quiet
     var unavailableReason by remember { mutableStateOf<String?>(null) }
     var input by remember { mutableStateOf("") }
+    fun submitTyped() {
+        val typed = input
+        if (clearAfterAnswer) input = ""
+        onResponses(listOf(typed))
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (!typing) {
             SpeechCapture(
@@ -721,12 +730,12 @@ internal fun SpeakOrType(
                 value = input,
                 onValueChange = { input = it },
                 enabled = !answered,
-                onDone = { onResponses(listOf(input)) },
+                onDone = { if (input.isNotBlank()) submitTyped() },
                 label = "Type your answer in Italian",
                 singleLine = false,
                 minLines = 2,
             )
-            CheckButton(enabled = !answered && input.isNotBlank(), onClick = { onResponses(listOf(input)) })
+            CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() })
         }
         if (!answered) {
             SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true)
@@ -1134,7 +1143,8 @@ private fun ChatBubble(line: RoleplayLine, hidden: Boolean, onReveal: () -> Unit
 
 @Composable
 private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActions) {
-    var text by remember(e) { mutableStateOf("") }
+    val drafts = LocalContext.current.let { context -> remember { Drafts(context) } }
+    var text by remember(e) { mutableStateOf(drafts.read(e.id)) }
     var selfCheck by remember(e) { mutableStateOf(false) }
     val checked = remember(e) { mutableStateListOf(*Array(e.checklist.size) { false }) }
     val scores = remember(e) { mutableStateMapOf<String, Int>() }
@@ -1144,7 +1154,10 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
         Text(e.prompt, style = MaterialTheme.typography.titleLarge)
         AnswerField(
             value = text,
-            onValueChange = { text = it },
+            onValueChange = {
+                text = it
+                drafts.keep(e.id, it)
+            },
             enabled = !selfCheck && !answered,
             onDone = {},
             label = "Scrivi qui",
@@ -1217,6 +1230,7 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
                 )
                 // Outlives this screen, so the text is kept even if the lesson is closed straight away.
                 container.appScope.launch { container.writing.save(saved) }
+                drafts.keep(e.id, "")
                 val short = if (words < e.minWords) "Aim for at least ${e.minWords} words next time. " else ""
                 val note = short + "Your text is saved under Progress, I miei testi."
                 actions.answer(Feedback(verdict, note = note))

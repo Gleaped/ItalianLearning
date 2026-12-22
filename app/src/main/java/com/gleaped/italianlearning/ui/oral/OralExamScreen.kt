@@ -235,6 +235,8 @@ fun OralExamScreen(onBack: () -> Unit) {
                                     val now = System.currentTimeMillis()
                                     scope.launch { container.oral.save(SavedOral("$now-${p.id}", "Esame orale: ${p.title}", given, now)) }
                                 }
+                                val answers = takes.size
+                                container.appScope.launch { container.learning.recordExtraPractice(answers) }
                                 phase = Phase.DONE
                             },
                         )

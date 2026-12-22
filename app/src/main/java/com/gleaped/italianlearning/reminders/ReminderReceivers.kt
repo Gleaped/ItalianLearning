@@ -42,21 +42,25 @@ class ReminderReceiver : BroadcastReceiver() {
         if (intent.action != ReminderScheduler.ACTION_FIRE) return
         runAsync {
             val now = ZonedDateTime.now()
-            val s = container.settings.current()
-            val lastOpened = s.lastOpenedMillis.takeIf { it > 0 }?.let(Instant::ofEpochMilli)
-            val lastFired = s.lastReminderFiredMillis.takeIf { it > 0 }?.let(Instant::ofEpochMilli)
-            val practicedToday = container.learning.practicedToday()
-            if (ReminderPlanner.shouldNotify(now, lastOpened, lastFired, s.remindersPaused, s.quietAfterPractice, practicedToday)) {
-                val inactive = ReminderPlanner.isInactiveAt(now.toInstant(), lastOpened)
-                val reminder = container.reminderContent.build(
-                    seed = now.toLocalDate().toEpochDay() * 31 + now.hour,
-                    inactive = inactive,
-                    practicedToday = practicedToday,
-                )
-                Notifications.showReminder(context, reminder)
-                container.settings.recordReminder(now.toInstant().toEpochMilli(), reminder.tipId)
+            try {
+                val s = container.settings.current()
+                val lastOpened = s.lastOpenedMillis.takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+                val lastFired = s.lastReminderFiredMillis.takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+                val practicedToday = container.learning.practicedToday()
+                if (ReminderPlanner.shouldNotify(now, lastOpened, lastFired, s.remindersPaused, s.quietAfterPractice, practicedToday)) {
+                    val inactive = ReminderPlanner.isInactiveAt(now.toInstant(), lastOpened)
+                    val reminder = container.reminderContent.build(
+                        seed = now.toLocalDate().toEpochDay() * 31 + now.hour,
+                        inactive = inactive,
+                        practicedToday = practicedToday,
+                    )
+                    Notifications.showReminder(context, reminder)
+                    container.settings.recordReminder(now.toInstant().toEpochMilli(), reminder.tipId)
+                }
+            } finally {
+                // Whatever went wrong above, tomorrow's reminder must still come.
+                container.reminderScheduler.reschedule(now)
             }
-            container.reminderScheduler.reschedule(now)
         }
     }
 }

@@ -77,7 +77,7 @@
    "s": "Ti presto la macchina ___ tu me la riporti stasera.",
    "answer": "purché",
    "wrong": [
-    "perché",
+    "eppure",
     "sebbene",
     "finché"
    ],
@@ -221,7 +221,7 @@
    "s": "___ ero in Italia, ho imparato molto.",
    "answer": "Mentre",
    "wrong": [
-    "Finché",
+    "Durante",
     "Appena",
     "Purché"
    ],
@@ -305,9 +305,9 @@
    "s": "___ il traffico, siamo arrivati in tempo.",
    "answer": "Nonostante",
    "wrong": [
-    "A causa del",
-    "Grazie al",
-    "Siccome"
+    "Siccome",
+    "Anche se",
+    "Benché"
    ],
    "why": "Nonostante (despite) + noun, or + congiuntivo.",
    "level": "B2"
@@ -667,7 +667,7 @@
    "wrong": [
     "anzi",
     "cioè",
-    "infatti"
+    "sebbene"
    ],
    "why": "Tanto (colloquial: anyway, since) gives a casual reason.",
    "level": "B2"

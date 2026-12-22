@@ -634,7 +634,7 @@
           "type": "choose_mood",
           "id": "cg-07-l4-e05",
           "stage": "practise",
-          "sentence": "Magari ___ più attenzione a scuola!",
+          "sentence": "Magari ___ più attenzione a scuola da piccolo!",
           "verb": "fare",
           "answer": 1,
           "forms": [

@@ -450,7 +450,8 @@
           "instruction": "Completa con il futuro semplice.",
           "sentence": "Va bene, allora la ___ (richiamare) domani mattina.",
           "answers": [
-            "richiamerò"
+            "richiamerò",
+            "richiamo"
           ],
           "hint": "richiamare – io",
           "explanation": "La richiamerò = I'll call you back (Lei). A promise: futuro.",

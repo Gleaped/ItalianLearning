@@ -30,7 +30,7 @@
      ],
      "next": "since",
      "reply": [
-      "Capisco, la testa fa male."
+      "Capisco, ha mal di testa."
      ],
      "capture": "symptom"
     },
@@ -41,7 +41,7 @@
      ],
      "next": "since",
      "reply": [
-      "Capisco, la gola fa male."
+      "Capisco, ha mal di gola."
      ],
      "capture": "symptom"
     },
@@ -135,7 +135,7 @@
      ],
      "next": "other",
      "reply": [
-      "Capisco, da poco quindi."
+      "Capisco."
      ]
     }
    ],

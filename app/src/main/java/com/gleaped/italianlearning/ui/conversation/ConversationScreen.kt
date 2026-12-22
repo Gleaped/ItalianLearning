@@ -132,6 +132,9 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
 
 private enum class Who { PARTNER, YOU, TIP, HELP, PHRASE }
 
+/** Shown for a turn the learner passed on. */
+private const val SKIPPED = "…"
+
 private class Message(val who: Who, val text: String, val sub: String? = null)
 
 @Composable
@@ -165,10 +168,13 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
         val d = engine.debrief()
         debrief = d
         val now = System.currentTimeMillis()
-        scope.launch {
+        val answers = messages.count { it.who == Who.YOU && it.text != SKIPPED }
+        // Outlives this screen, so leaving at once still counts the talk.
+        container.appScope.launch {
             container.conversations.save(
                 SavedConversation(scenario.id, d.goalReached, d.understood, d.missed, d.corrections.size, now),
             )
+            container.learning.recordExtraPractice(answers)
         }
     }
 
@@ -187,7 +193,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
     fun learnerSaid(alternatives: List<String>, skipped: Boolean) {
         if (ended) return
         val said = alternatives.firstOrNull { it.isNotBlank() }
-        messages.add(Message(Who.YOU, if (skipped) "…" else said.orEmpty()))
+        messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty()))
         if (!skipped && !said.isNullOrBlank()) {
             scope.launch {
                 val caught = container.phrases.record(said)
@@ -240,6 +246,7 @@ private fun ScenePlayer(scenario: Scenario, onExit: () -> Unit) {
                     speechEnabled = speech,
                     onResponses = { learnerSaid(it, skipped = false) },
                     onSkip = { learnerSaid(emptyList(), skipped = true) },
+                    clearAfterAnswer = true,
                 )
                 if (showHints) {
                     TextButton(

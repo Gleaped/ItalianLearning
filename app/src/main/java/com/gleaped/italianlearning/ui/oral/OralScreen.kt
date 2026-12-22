@@ -217,6 +217,7 @@ fun OralScreen(onBack: () -> Unit) {
                                     container.oral.save(SavedOral("$now-${current.exerciseId.orEmpty()}", current.prompt, given, now))
                                 }
                             }
+                            container.appScope.launch { container.learning.recordExtraPractice(1) }
                             scores.clear()
                             recorder.stopPlayback()
                             if (last) {

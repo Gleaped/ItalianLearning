@@ -2,6 +2,7 @@ package com.gleaped.italianlearning
 
 import com.gleaped.italianlearning.widget.TodayWidget
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -12,7 +13,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.gleaped.italianlearning.data.settings.Settings
 import com.gleaped.italianlearning.domain.profile.LearnerName
 import com.gleaped.italianlearning.reminders.DeepLinks
@@ -21,7 +24,10 @@ import com.gleaped.italianlearning.ui.navigation.AppNavigation
 import com.gleaped.italianlearning.ui.navigation.PendingDeepLink
 import com.gleaped.italianlearning.ui.onboarding.WelcomeScreen
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.ZonedDateTime
 
 class MainActivity : ComponentActivity() {
 
@@ -37,6 +43,17 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         // Warm the content cache in the background so the course map opens instantly.
         lifecycleScope.launch { container.content.load() }
+        // Left open past midnight, the app moves on to the new day by itself.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    container.learning.refreshDay()
+                    val now = ZonedDateTime.now()
+                    val midnight = now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
+                    delay(Duration.between(now, midnight).toMillis() + 1_000)
+                }
+            }
+        }
         setContent {
             val loaded by container.settings.settings.collectAsStateWithLifecycle<Settings?>(initialValue = null)
             val settings = loaded ?: Settings(onboarded = true)
@@ -60,6 +77,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** The app redraws itself when the phone is turned or goes dark, so nothing being written or said is lost. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // The status bar icons follow light and dark mode.
+        enableEdgeToEdge()
     }
 
     override fun onNewIntent(intent: Intent) {

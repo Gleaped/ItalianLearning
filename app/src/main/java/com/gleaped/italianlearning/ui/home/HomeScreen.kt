@@ -155,7 +155,11 @@ fun HomeScreen(
         )
         if (o.reviewEased && !o.practicedToday) {
             Text(
-                "Welcome back. Today is a light day: a short round is plenty and the rest can wait.",
+                if (o.daysAway >= REAL_GAP_DAYS) {
+                    "Welcome back. Today is a light day: a short round is plenty and the rest can wait."
+                } else {
+                    "A shorter round of cards today. The rest can wait."
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -249,6 +253,9 @@ fun HomeScreen(
         Spacer(Modifier.height(8.dp))
     }
 }
+
+/** Days without practice after which Today says welcome back. */
+private const val REAL_GAP_DAYS = 3
 
 /** How many suggestions show before "Show all". */
 private const val SUGGESTIONS_SHOWN = 3
@@ -366,7 +373,7 @@ private fun PathCard(
     }
 }
 
-/** One line: a rough score against the pass marks, or null before there are enough answers. */
+/** One line: a rough score against the pass marks, or null until a simulated exam has been done. */
 private fun estimateLine(r: Readiness): String? {
     fun part(label: String, points: Int?, max: Int, pass: Int): String? {
         if (points == null) return null

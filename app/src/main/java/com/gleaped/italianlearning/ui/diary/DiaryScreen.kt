@@ -146,7 +146,9 @@ fun DiaryScreen(onBack: () -> Unit) {
                 Button(
                     onClick = {
                         val text = draft.trim()
+                        val firstToday = todayEntry == null
                         scope.launch {
+                            if (firstToday) container.learning.recordExtraPractice(sentences)
                             container.writing.save(
                                 SavedWriting(
                                     id = Diary.idFor(today),

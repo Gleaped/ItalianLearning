@@ -84,7 +84,12 @@ fun WalkScreen(onBack: () -> Unit) {
     val prompts = remember(chosen, steps) {
         chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian) } }.orEmpty()
     }
-    LaunchedEffect(finished) { if (finished) playing = false }
+    LaunchedEffect(finished) {
+        if (finished) {
+            playing = false
+            container.learning.recordExtraPractice(prompts.size)
+        }
+    }
 
     // The round is listened to, not looked at, but the screen must stay on for it to keep playing.
     val view = LocalView.current
