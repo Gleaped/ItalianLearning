@@ -23,10 +23,13 @@ import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
 import com.gleaped.italianlearning.data.settings.ThemeMode
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -163,16 +166,31 @@ class ScreenTourTest {
         shot("review-answer")
         back()
 
-        // A lesson: the reading suggestion opens one.
+        // Moving on from the review opens the lesson step; one step done, the session can close.
         tab("Oggi", "Today")
-        open("Leggere")
+        open("Continua")
+        open("Salta")
         shot("lesson")
         open("Cominciamo")
         shot("lesson-step1")
         scrollShot("lesson-step1-lower")
 
+        // The closing screen, after a session with one step done.
+        runCatching {
+            GuidedSessionHolder.start(listOf(SessionStep(StepKind.LESSON, "", 1), SessionStep(StepKind.LESSON, "", 1)))
+            GuidedSessionHolder.note { it.withSaid("Vorrei un tavolo per due, per favore").withLearned("lo scontrino: receipt").withLine("Quanto costa questo maglione?") }
+            GuidedSessionHolder.advance()
+            leaveLesson()
+            tab("Oggi", "Today")
+            shot("today-under-way")
+            open("Basta per oggi")
+            shot("session-end")
+            open("A domani")
+            shot("today-done")
+        }
+
         // A lesson from the course: the first unit of A1, its first lesson.
-        leaveLesson()
+        toTopLevel()
         tab("Corso", "Course")
         open("A1 –")
         open(" lessons")

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.content.Lesson
+import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -74,6 +76,8 @@ data class Overview(
     val listenSuggestion: TextSuggestion? = null,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
+    /** The next short exam-preparation lesson. */
+    val nextExam: Pair<CourseUnit, Lesson>? = null,
     /** Rough exam score estimate from the simulated exams done so far. */
     val readiness: Readiness = Readiness(emptyList(), null, null),
     /** Lessons still to do on the way to B2. */
@@ -158,6 +162,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             listenSuggestion = TextSuggestions.suggest(content.course, content.units, "ASC", completed, known),
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
+            nextExam = courseProgress.nextExamLesson(),
             readiness = ExamReadiness.fromMocks(extra.attempts, ExamReadiness.mockLessonIds(content.units.values), today),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),

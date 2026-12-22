@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.settings
 
+import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.profile.WhatsNew
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
@@ -160,6 +161,9 @@ class SettingsRepository(context: Context) {
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
         val lastSessionDay = longPreferencesKey("last_session_day")
+        val sessionCount = intPreferencesKey("session_count")
+        val sessionLength = stringPreferencesKey("session_length")
+        val reminderAsked = booleanPreferencesKey("reminder_asked")
         val errorLog = stringPreferencesKey("error_log")
         val soundScores = stringPreferencesKey("sound_scores")
         val soundSeconds = longPreferencesKey("sound_seconds")
@@ -266,7 +270,24 @@ class SettingsRepository(context: Context) {
     /** The day (epoch day) a guided session was last finished; 0 = never. */
     val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
 
-    suspend fun markSessionDone(epochDay: Long) = store.edit { it[Keys.lastSessionDay] = epochDay }
+    /** How many guided sessions have been finished; what alternates between sessions goes by this. */
+    val sessionCount: Flow<Int> = store.data.map { it[Keys.sessionCount] ?: 0 }.distinctUntilChanged()
+
+    suspend fun markSessionDone(epochDay: Long) = store.edit {
+        it[Keys.lastSessionDay] = epochDay
+        it[Keys.sessionCount] = (it[Keys.sessionCount] ?: 0) + 1
+    }
+
+    /** The length the learner chose last for the day's session. */
+    val sessionLength: Flow<SessionLength> = store.data.map { SessionLength.of(it[Keys.sessionLength]) }.distinctUntilChanged()
+
+    suspend fun setSessionLength(value: SessionLength) = store.edit { it[Keys.sessionLength] = value.name }
+
+    /** Whether the reminder offered after the first session has been answered. */
+    val reminderAsked: Flow<Boolean> = store.data.map { it[Keys.reminderAsked] ?: false }.distinctUntilChanged()
+
+    suspend fun markReminderAsked() = store.edit { it[Keys.reminderAsked] = true }
+
     /** The learner's classified mistakes, oldest first (see [ErrorLog]). */
     val errorLog: Flow<List<ErrorEntry>> = store.data.map { ErrorLog.parse(it[Keys.errorLog].orEmpty()) }.distinctUntilChanged()
 

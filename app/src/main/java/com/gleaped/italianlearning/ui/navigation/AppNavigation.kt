@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.navigation
 
+import com.gleaped.italianlearning.ui.session.SessionEndScreen
+import com.gleaped.italianlearning.domain.practice.ActiveSession
+import androidx.compose.ui.text.style.TextOverflow
+import java.time.LocalTime
 import androidx.compose.material3.Badge
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.TopAppBarDefaults
@@ -118,6 +122,7 @@ object Routes {
     const val WRITING = "writing"
     const val DIARY = "diary"
     const val GROWTH = "growth"
+    const val SESSION_END = "session-end"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -150,6 +155,15 @@ private val plainScreens = mapOf(
     Routes.GRAMMAR to "Grammatica",
 )
 
+private fun greeting(name: String): String {
+    val hello = when (LocalTime.now().hour) {
+        in 5..11 -> "Buongiorno"
+        in 12..17 -> "Buon pomeriggio"
+        else -> "Buonasera"
+    }
+    return if (name.isEmpty()) hello else "$hello, $name"
+}
+
 private fun NavHostController.navigateTopLevel(route: String) {
     navigate(route) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
@@ -180,6 +194,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     }.collectAsStateWithLifecycle(0)
     val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val userName by remember(container) { container.settings.settings.map { it.userName.trim() }.distinctUntilChanged() }
+        .collectAsStateWithLifecycle("")
 
     // On a step of the day's session (the review, a lesson or a drill) the session strip shows.
     val onStep = session?.let { active ->
@@ -210,36 +226,47 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         }
     }
 
-    /** The current step is done: open the next one, or end the session on Today. */
-    fun advanceSession() {
+    /** The day's session is over: say so on its closing screen, unless nothing was done. */
+    fun closeSession(ended: ActiveSession?) {
+        if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
+        if (ended == null || !ended.daily) return
+        nav.navigateTopLevel(Routes.TODAY)
+        if (ended.completed.isEmpty()) return
+        scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+        nav.navigate(Routes.SESSION_END) { launchSingleTop = true }
+    }
+
+    /** The current step is done or [skipped]: open the next one, or close the session. */
+    fun advanceSession(skipped: Boolean = false) {
         // A finished drill leaves the back stack, so Back from the next step returns to Today.
         if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
         val daily = session?.daily != false
-        val next = GuidedSessionHolder.advance()
-        if (next != null) {
-            openStep(next)
-        } else if (daily) {
-            scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
-            if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
-            nav.navigateTopLevel(Routes.TODAY)
-        }
+        val next = GuidedSessionHolder.advance(skipped)
+        if (next != null) openStep(next) else if (daily) closeSession(GuidedSessionHolder.ended)
+    }
+
+    /** "Basta per oggi": the steps done so far count, and the rest is let go. */
+    fun endSession() {
+        if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
+        closeSession(GuidedSessionHolder.stop())
     }
 
     /** Label of the button that moves on from the current step. */
     fun nextLabel(): String {
         val s = session ?: return ""
         val next = s.steps.getOrNull(s.index + 1)
-        return if (next == null) "Finish the session" else "Next: ${next.label}"
+        return if (next == null) "Fine" else "Avanti: ${next.label}"
     }
 
     Scaffold(
         topBar = {
-            val title = currentTopLevel?.title ?: plainTitle
+            // Today greets the learner where other screens show their name.
+            val title = if (currentRoute == Routes.TODAY) greeting(userName) else currentTopLevel?.title ?: plainTitle
             if (title != null) {
                 val majorca = LocalUiStyle.current == UiStyle.MAJORCA
                 Column {
                     TopAppBar(
-                        title = { Text(title) },
+                        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         navigationIcon = {
                             if (currentTopLevel == null) {
                                 IconButton(onClick = { nav.popBackStack() }) {
@@ -323,28 +350,26 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
           Column(Modifier.fillMaxSize()) {
             val active = session
             if (active != null && onStep) {
-                SessionStrip(active, onSkip = { advanceSession() }, onEnd = { GuidedSessionHolder.stop() })
+                SessionStrip(active, onSkip = { advanceSession(skipped = true) }, onEnd = { endSession() })
             }
             NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
-                        onStartLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
-                        onReview = { nav.navigateTopLevel(Routes.REVIEW) },
                         onCourse = { nav.navigateTopLevel(Routes.COURSE) },
-                        onPractice = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.WEAK_LESSON_ID)) },
                         onProgress = { nav.navigateTopLevel(Routes.PROGRESS) },
-                        onMix = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.MIX_LESSON_ID)) },
-                        onProbe = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.PROBE_LESSON_ID)) },
-                        onErrors = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.ERRORS_LESSON_ID)) },
-                        onSpeak = { nav.navigate(Routes.lesson(Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)) },
                         onExamSettings = { nav.navigate(Routes.settingsSection(SettingsSection.PROFILE.id)) { launchSingleTop = true } },
-                        onOral = { nav.navigate(Routes.ORAL) { launchSingleTop = true } },
-                        onConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
-                        onOralExam = { nav.navigate(Routes.ORAL_EXAM) { launchSingleTop = true } },
-                        onGym = { nav.navigateTopLevel(Routes.GYM) },
                         onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
                         onResumeSession = { session?.current?.let { openStep(it) } },
-                        onEndSession = { GuidedSessionHolder.stop() },
+                        onEndSession = { endSession() },
+                    )
+                }
+                composable(Routes.SESSION_END) {
+                    SessionEndScreen(
+                        onClose = { nav.popBackStack() },
+                        onMore = {
+                            nav.popBackStack()
+                            nav.navigateTopLevel(Routes.GYM)
+                        },
                     )
                 }
                 composable(Routes.PROGRESS) {
@@ -485,7 +510,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     OralScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.CONVERSATION) {
-                    ConversationScreen(onBack = { nav.popBackStack() })
+                    val step = session?.current?.takeIf { session?.isCurrentDrill(Routes.CONVERSATION) == true }
+                    ConversationScreen(
+                        onBack = { nav.popBackStack() },
+                        startScene = step?.scene,
+                        onFinished = if (step != null) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.ORAL_EXAM) {
                     OralExamScreen(onBack = { nav.popBackStack() })
@@ -600,9 +631,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onSessionPause = {
                             // The step is done; the session waits on Today for the next one.
                             if (GuidedSessionHolder.advance() == null) {
-                                scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+                                closeSession(GuidedSessionHolder.ended)
+                            } else {
+                                nav.popBackStack()
                             }
-                            nav.popBackStack()
                         },
                     )
                 }

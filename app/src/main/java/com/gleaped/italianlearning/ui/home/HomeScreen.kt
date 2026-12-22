@@ -1,20 +1,9 @@
 package com.gleaped.italianlearning.ui.home
 
-import com.gleaped.italianlearning.ui.components.ProgressBar
-import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
-import com.gleaped.italianlearning.data.settings.UiStyle
-import com.gleaped.italianlearning.ui.theme.LocalUiStyle
-import com.gleaped.italianlearning.ui.theme.Majorca
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import com.gleaped.italianlearning.domain.practice.DailyMix
-import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,26 +11,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import com.gleaped.italianlearning.domain.progress.ExamPlan
-import com.gleaped.italianlearning.domain.progress.ExamReadiness
-import com.gleaped.italianlearning.domain.progress.Readiness
-import com.gleaped.italianlearning.domain.progress.Standing
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,33 +33,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.gleaped.italianlearning.domain.practice.WeakSpots
+import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.content.Lesson
+import com.gleaped.italianlearning.domain.conversation.Scenario
+import com.gleaped.italianlearning.domain.coverage.TextSuggestion
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
-import com.gleaped.italianlearning.ui.components.LocalAppContainer
-import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
-import java.time.LocalDate
-import com.gleaped.italianlearning.domain.practice.GuidedSession
+import com.gleaped.italianlearning.domain.practice.DailyDrill
+import com.gleaped.italianlearning.domain.practice.DayInput
+import com.gleaped.italianlearning.domain.practice.DayPlan
+import com.gleaped.italianlearning.domain.practice.PlanItem
+import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.progress.ExamPlan
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
-import java.time.LocalTime
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 @Composable
 fun HomeScreen(
-    onStartLesson: (unitId: String, lessonId: String) -> Unit,
-    onReview: () -> Unit,
     onCourse: () -> Unit,
-    onPractice: () -> Unit = {},
     onProgress: () -> Unit = {},
-    onMix: () -> Unit = {},
-    onSpeak: () -> Unit = {},
-    onProbe: () -> Unit = {},
-    onErrors: () -> Unit = {},
     onExamSettings: () -> Unit = {},
-    onOral: () -> Unit = {},
-    onConversation: () -> Unit = {},
-    onOralExam: () -> Unit = {},
-    onGym: () -> Unit = {},
     onStartSession: (List<SessionStep>) -> Unit = {},
     onResumeSession: () -> Unit = {},
     onEndSession: () -> Unit = {},
@@ -89,13 +70,8 @@ fun HomeScreen(
         Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
         return
     }
-    val greeting = when (LocalTime.now().hour) {
-        in 5..11 -> "Buongiorno!"
-        in 12..17 -> "Buon pomeriggio!"
-        else -> "Buonasera!"
-    }
-    val majorca = LocalUiStyle.current == UiStyle.MAJORCA
     val scope = rememberCoroutineScope()
+    val today = LocalDate.now().toEpochDay()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -103,10 +79,9 @@ fun HomeScreen(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        // Today is built in calm layers, each with one job:
-        // 1) where you are (greeting and streak), 2) the one thing to do now (the session),
-        // 3) a few suggestions and your path to the exam. Everything else is a tab away.
-        HomeHeader(greeting, o.streak, o.practicedToday, majorca)
+        // Today answers one question, "what do I do now?": a line of welcome, the session, and the
+        // way so far. Everything else is a tab away.
+        Welcome(o)
 
         if (o.content.loadErrors.isNotEmpty()) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
@@ -118,186 +93,116 @@ fun HomeScreen(
             }
         }
 
-        // The one thing to do now: the guided session runs review, a lesson, weak spots, a drill and speaking in turn.
         val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
         val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
-        val sessionDoneToday = lastSessionDay == LocalDate.now().toEpochDay()
-        val active = session
-        val sessionErrors by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
-        val revisit = rememberDrillRevisits()
-        val saved = o.checkpoint
-        val savedUnit = saved?.let { o.content.units[it.unitId] }
-        val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
-        val next = o.progress.nextLesson()
-        val planned = run {
-            val lesson = if (savedUnit != null && savedLesson != null) {
-                GuidedSession.NextLesson(savedUnit.id, savedLesson.id, savedLesson.title, savedLesson.minutes)
-            } else {
-                next?.let { (u, l) -> GuidedSession.NextLesson(u.id, l.id, l.title, l.minutes) }
-            }
-            GuidedSession.plan(
-                o.dueReviews + o.newCards, lesson, o.weakDue, o.speakAvailable, o.speakDoneToday,
-                drill = com.gleaped.italianlearning.domain.practice.DailyDrill.choose(
-                    LocalDate.now().toEpochDay(),
-                    ErrorLog.profile(sessionErrors, LocalDate.now().toEpochDay()).firstOrNull()?.kind,
-                    revisit,
-                ),
-            )
-        }
-        val sessionShown = active != null || planned.isNotEmpty() || sessionDoneToday
+        val round by container.settings.sessionCount.collectAsStateWithLifecycle(0)
+        val lastLength by container.settings.sessionLength.collectAsStateWithLifecycle(SessionLength.NORMAL)
+        var chosen by rememberSaveable { mutableStateOf<SessionLength?>(null) }
+        val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway)
+        val input = dayInput(o, round, today)
+        val planned = remember(input, length) { DayPlan.plan(length, input) }
         SessionCard(
-            active = active,
+            active = session,
             planned = planned,
-            doneToday = sessionDoneToday,
+            length = length,
+            onLength = {
+                chosen = it
+                scope.launch { container.settings.setSessionLength(it) }
+            },
+            doneToday = lastSessionDay == today,
+            tomorrow = input.lesson?.title,
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
         )
-        if (o.reviewEased && !o.practicedToday) {
-            Text(
-                if (o.daysAway >= REAL_GAP_DAYS) {
-                    "Welcome back. Today is a light day: a short round is plenty and the rest can wait."
-                } else {
-                    "A shorter round of cards today. The rest can wait."
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        val openLesson: () -> Unit = when {
-            savedUnit != null && savedLesson != null -> ({ onStartLesson(savedUnit.id, savedLesson.id) })
-            next != null -> ({ onStartLesson(next.first.id, next.second.id) })
-            else -> onCourse
-        }
-        if (!sessionShown) {
-            // No session to offer (nothing due, nothing new): the next lesson is the one thing to do.
-            ElevatedCard(Modifier.fillMaxWidth()) {
+        if (session == null && planned.isEmpty() && lastSessionDay != today) {
+            OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (next != null) {
-                        Text("Next lesson", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                        Text(next.second.title, style = MaterialTheme.typography.titleLarge)
-                        Text("${next.first.title} · ${next.first.level} · about ${next.second.minutes} min", style = MaterialTheme.typography.bodyMedium)
-                        Button(onClick = openLesson, modifier = Modifier.fillMaxWidth()) { Text("Start lesson") }
-                    } else {
-                        Text("You're up to date!", style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            "Every lesson is done. Ripasso, Pratica and the exam papers keep it all fresh.",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        OutlinedButton(onClick = onCourse, modifier = Modifier.fillMaxWidth()) { Text("Open the course") }
-                    }
+                    Text("Sei in pari", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "You're up to date. Pratica and the course stay open whenever you feel like more.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedButton(onClick = onCourse, modifier = Modifier.fillMaxWidth()) { Text("Apri il corso") }
                 }
             }
         }
 
-        // At most one notice at a time, below the day's work so it never pushes the session down.
+        // Where you are on the way: the current level and, with a date, the exam.
+        PathCard(o, onProgress = onProgress, onSettings = onExamSettings)
+
+        // At most one short notice, last, and never on the first day.
         val recap by vm.recap.collectAsStateWithLifecycle()
         val news = o.whatsNew
         val week = recap
         when {
-            news != null -> Notice("What's new", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
-            week != null -> Notice("Your week", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
-        }
-
-        // A few suggestions picked for today, most useful first; the rest one tap away.
-        val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
-        val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
-        val weakRound = minOf(o.weakDue, WeakSpots.SESSION_SIZE)
-        val suggestions = buildList<Suggestion> {
-            if (o.weakDue > 0) {
-                add(Suggestion("Punti deboli", (if (o.weakDue == 1) "1 item you missed is" else "${o.weakDue} items you missed are") + " ready for another go, about ${(weakRound + 1) / 2} min", onPractice))
-            }
-            if (o.speakAvailable && !o.speakDoneToday) {
-                add(Suggestion("Parla", "${SpeakingMix.SIZE} things to say aloud, about ${SpeakingMix.SIZE} min", onSpeak))
-            }
-            topError?.let { e ->
-                add(Suggestion("I tuoi errori: ${e.kind.italian.lowercase()}", "Your commonest slip lately (${e.percent}%). A short round on just that", onErrors))
-            }
-            o.readSuggestion?.let { r ->
-                add(Suggestion("Leggere: ${r.title}", "You know about ${r.percent}% of the words", { onStartLesson(r.unitId, r.lessonId) }))
-            }
-            o.listenSuggestion?.let { l ->
-                add(Suggestion("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", { onStartLesson(l.unitId, l.lessonId) }))
-            }
-            if (o.probeAvailable) add(Suggestion("Ripasso a distanza", "Questions from weeks ago: what has really stayed?", onProbe))
-            if (o.mixAvailable && !o.mixDoneToday) {
-                add(Suggestion("Mix del giorno", "${DailyMix.SIZE} mixed questions from finished lessons, about ${DailyMix.SIZE / 2} min", onMix))
-            }
-        }
-        if (suggestions.isNotEmpty()) {
-            var showAll by rememberSaveable { mutableStateOf(false) }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SectionTitle("Suggeriti", "Picked for today")
-                // The same look as the rows in Pratica: one card, short rows split by thin lines.
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    Column {
-                        (if (showAll) suggestions else suggestions.take(SUGGESTIONS_SHOWN)).forEachIndexed { i, sug ->
-                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                            SuggestionRow(title = sug.title, detail = sug.detail, onClick = sug.onClick)
-                        }
-                        if (suggestions.size > SUGGESTIONS_SHOWN) {
-                            TextButton(onClick = { showAll = !showAll }, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (showAll) "Show fewer" else "Show all ${suggestions.size}")
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Where you are on the way: the current level, the exam, and the way into Progress.
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SectionTitle("Il tuo percorso", "Your level and the exam")
-            PathCard(o, onCourse = onCourse, onProgress = onProgress, onSettings = onExamSettings, onOralExam = onOralExam, onOral = onOral)
+            o.completedLessons.isEmpty() -> Unit
+            news != null -> Notice("Novità", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
+            week != null -> Notice("La tua settimana", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
         }
         Spacer(Modifier.height(8.dp))
     }
 }
 
-/** Days without practice after which Today says welcome back. */
-private const val REAL_GAP_DAYS = 3
-
-/** How many suggestions show before "Show all". */
-private const val SUGGESTIONS_SHOWN = 3
-
-private class Suggestion(val title: String, val detail: String, val onClick: () -> Unit)
-
-/** The greeting and, under it, the streak in words. */
+/** Everything the day's plan can draw on. */
 @Composable
-private fun HomeHeader(greeting: String, streak: Int, practicedToday: Boolean, majorca: Boolean) {
-    val line = when {
-        streak > 1 && practicedToday -> "$streak giorni di fila. Today counts already."
-        streak > 1 -> "$streak giorni di fila"
-        practicedToday -> "You've practised today"
-        else -> "Ogni giorno conta"
+private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
+    val container = LocalAppContainer.current
+    val saved = o.checkpoint
+    val savedUnit = saved?.let { o.content.units[it.unitId] }
+    val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
+    val next = o.progress.nextLesson()
+    val level = next?.first?.level ?: "C1"
+    // B2 is what the exam asks for, so its papers come before C1.
+    val lesson = when {
+        savedUnit != null && savedLesson != null -> savedUnit to savedLesson
+        level == "C1" && o.nextExam != null -> o.nextExam
+        else -> next
     }
-    if (majorca) {
-        Column {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .background(Majorca.Blue, RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-            ) {
-                Text(greeting, style = MaterialTheme.typography.headlineMedium, color = Majorca.Cream)
-                Text(line, style = MaterialTheme.typography.bodyMedium, color = Majorca.Cream.copy(alpha = 0.85f))
-            }
-            Box(Modifier.fillMaxWidth().height(6.dp).background(Majorca.Terracotta))
-        }
-    } else {
-        Column {
-            Text(greeting, style = MaterialTheme.typography.headlineMedium)
-            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+    fun item(unit: CourseUnit, l: Lesson) = PlanItem(l.id, l.title, l.minutes, unit.id)
+    fun text(t: TextSuggestion?): PlanItem? = t?.let { sug ->
+        val minutes = o.content.units[sug.unitId]?.lessons?.firstOrNull { it.id == sug.lessonId }?.minutes ?: TEXT_MINUTES
+        PlanItem(sug.lessonId, sug.title, minutes, sug.unitId)
     }
+    val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
+    val revisit = rememberDrillRevisits()
+    val played by container.conversations.entries.collectAsStateWithLifecycle()
+    val scenes by produceState<List<Scenario>>(emptyList()) {
+        container.conversations.loadLog()
+        value = container.conversations.scenarios()
+    }
+    return DayInput(
+        round = round,
+        level = level,
+        reviewReady = o.dueReviews + o.newCards,
+        lesson = lesson?.let { (u, l) -> item(u, l) },
+        reading = text(o.readSuggestion).takeIf { o.speakAvailable },
+        listening = text(o.listenSuggestion).takeIf { o.speakAvailable },
+        weakDue = o.weakDue,
+        drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
+            .takeIf { o.speakAvailable },
+        speakAvailable = o.speakAvailable,
+        speakDoneToday = o.speakDoneToday,
+        scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level),
+        examWork = o.nextExam?.let { (u, l) -> item(u, l) },
+        examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
+    )
 }
 
-/** A section heading: Italian title, English line under it. */
+/** Minutes assumed for a library text whose lesson gives none. */
+private const val TEXT_MINUTES = 5
+
+/** One line under the greeting: a welcome back, the days in a row, or a word of calm. */
 @Composable
-private fun SectionTitle(title: String, subtitle: String) {
+private fun Welcome(o: Overview) {
+    val (italian, english) = when {
+        o.daysAway >= SessionLength.LONG_GAP_DAYS -> "Che bello rivederti" to "Nothing to catch up on. A short one today."
+        o.streak > 1 -> "${o.streak} giorni di fila" to "${o.streak} days in a row"
+        else -> "Un passo alla volta" to "One step at a time"
+    }
     Column {
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(italian, style = MaterialTheme.typography.titleLarge)
+        Text(english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -313,105 +218,29 @@ private fun Notice(title: String, text: String, dismiss: String, onDismiss: () -
     }
 }
 
-/** The current level with its bar, the exam countdown and a rough estimate, and links to Progress and the oral. */
+/** The current level with its bar, and the exam: days left once there is a date, a question from B1 until then. */
 @Composable
-private fun PathCard(
-    o: Overview,
-    onCourse: () -> Unit,
-    onProgress: () -> Unit,
-    onSettings: () -> Unit,
-    onOralExam: () -> Unit,
-    onOral: () -> Unit,
-) {
-    val today = LocalDate.now().toEpochDay()
+private fun PathCard(o: Overview, onProgress: () -> Unit, onSettings: () -> Unit) {
+    val left = ExamPlan.daysLeft(o.examDateEpochDay, LocalDate.now().toEpochDay())
     val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    OutlinedCard(onClick = onProgress, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Il tuo percorso", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             if (current != null) {
-                Column(
-                    Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(onClick = onCourse),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Row {
-                        Text(current.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        Text("${current.completed} of ${current.total} lessons", style = MaterialTheme.typography.bodySmall)
-                    }
-                    ProgressBar(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
-                }
+                Text(current.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                ProgressBar(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
             }
-            if (o.examDateEpochDay <= 0L) {
-                Text("CELI 3: set the exam day for a countdown and a weekly pace.", style = MaterialTheme.typography.bodyMedium)
-            } else {
-                val left = ExamPlan.daysLeft(o.examDateEpochDay, today)
-                val pace = ExamPlan.lessonsPerWeek(o.remainingLessons, left)
-                Text(
-                    when {
-                        left > 1 -> "CELI 3 in $left days" + (pace?.let { " · about $it lessons a week" } ?: "")
-                        left == 1 -> "CELI 3 tomorrow. In bocca al lupo!"
-                        left == 0 -> "CELI 3 today. In bocca al lupo!"
-                        else -> "The exam date has passed; set a new one in Settings."
-                    },
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
-                )
-            }
-            estimateLine(o.readiness)?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onProgress) { Text("Progressi") }
-                TextButton(onClick = onOralExam) { Text("Esame orale") }
-                if (o.examDateEpochDay <= 0L) {
-                    TextButton(onClick = onSettings) { Text("Set date") }
-                } else {
-                    TextButton(onClick = onOral) { Text("Prova orale") }
-                }
+            when {
+                o.examDateEpochDay > 0L && left > 1 -> Text("CELI 3 tra $left giorni", style = MaterialTheme.typography.bodyLarge)
+                o.examDateEpochDay > 0L && left == 1 -> Text("CELI 3 domani. In bocca al lupo!", style = MaterialTheme.typography.bodyLarge)
+                o.examDateEpochDay > 0L && left == 0 -> Text("CELI 3 oggi. In bocca al lupo!", style = MaterialTheme.typography.bodyLarge)
+                current == null || current.levelId in BEGINNER_LEVELS -> Unit
+                else -> TextButton(onClick = onSettings, contentPadding = PaddingValues(0.dp)) { Text("Hai una data d'esame? Set it here") }
             }
         }
     }
 }
 
-/** One line: a rough score against the pass marks, or null until a simulated exam has been done. */
-private fun estimateLine(r: Readiness): String? {
-    fun part(label: String, points: Int?, max: Int, pass: Int): String? {
-        if (points == null) return null
-        val where = when (ExamReadiness.standing(points, pass, max)) {
-            Standing.ABOVE -> "above"
-            Standing.NEAR -> "near"
-            Standing.BELOW -> "below"
-        }
-        return "$label about $points/$max ($where the pass mark of $pass)"
-    }
-    val parts = listOfNotNull(
-        part("Written", r.written, ExamReadiness.WRITTEN_MAX, ExamReadiness.WRITTEN_PASS),
-        part("oral", r.oral, ExamReadiness.ORAL_MAX, ExamReadiness.ORAL_PASS),
-    )
-    if (parts.isEmpty()) return null
-    return parts.joinToString(", ").replaceFirstChar { it.uppercase() } + ". A rough guide, not a prediction."
-}
-
-/** One suggestion: what it is and why, with a chevron to show it opens. */
-@Composable
-private fun SuggestionRow(title: String, detail: String, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-            if (detail.isNotBlank()) {
-                Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        Text(
-            "›",
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 12.dp).clearAndSetSemantics { },
-        )
-    }
-}
+/** Before B1 an exam is too far off to mention. */
+private val BEGINNER_LEVELS = setOf("A1", "A2")

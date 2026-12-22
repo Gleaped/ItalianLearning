@@ -337,6 +337,9 @@ def collect_conversations(out: Lines):
         for line in group:
             out.add(line, "a")
             out.add(line, "b")
+    # The goodbyes at the end of the day's session (SessionEndScreen.kt).
+    out.add("A domani!", "b")
+    out.add("Arrivederci!", "a")
 
 
 def collect_oral(out: Lines):

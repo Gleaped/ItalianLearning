@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -227,6 +228,10 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         _state.value = s.copy(revealed = false, grammarDone = false, grammarFeedback = null)
         viewModelScope.launch {
             val updated = container.learning.review(card, rating)
+            // A word that used to slip and came back today is worth showing at the end of the session.
+            if (card.lapses > 0 && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
+                GuidedSessionHolder.note { it.withLearned("${card.front}: ${card.back}") }
+            }
             val rest = s.queue.drop(1)
             // Cards marked "Again" come back at the end of this session.
             val queue = if (rating == Rating.AGAIN) rest + updated else rest
