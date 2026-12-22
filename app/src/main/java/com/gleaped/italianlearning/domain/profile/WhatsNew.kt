@@ -23,6 +23,8 @@ object WhatsNew {
         WhatsNewNote(15, "New: a simulated paper is marked like the real CELI, part by part, and that is what the estimate now uses. After a reading you can tell it back in your own words and compare. Grammar cards in Ripasso ask a different sentence each time."),
         WhatsNewNote(16, "New: a backup now holds your settings too, and the app keeps a weekly safety copy of its own (Settings, Dati e backup). Voice downloads carry on after a lost connection, and Voci e audio says when newer recordings are ready."),
         WhatsNewNote(17, "New: after a spoken answer in a lesson, you may get one more question about what you said. It is never marked. Lessons also practise ninety unit words that no exercise used before, and Cosa so fare shows what still holds weeks later."),
+        WhatsNewNote(18, "New: a third CELI 3 simulation, with exactly the exam's tasks and numbers: two texts to complete, seven sentences to rebuild and ten sentences to complete by ear."),
+        WhatsNewNote(19, "New: in the lesson recordings where two people talk, each now has their own voice, and someone who says sono andata sounds like a woman. Download the newer recordings in Settings, Voci e audio, to hear it."),
     )
 
     /** The newest note the learner has not dismissed yet. */

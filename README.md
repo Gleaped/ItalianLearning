@@ -203,6 +203,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *C-test* (CELI 3, `celi-14`): three fill-in-the-halves texts to check your level every few weeks. Progressi →
     Abilità keeps each score by level (B1, B2, C1) with the change since last time, and offers a retake after four weeks.
   - *Target retention*: Settings → Studio, 80 to 95 percent; higher brings cards back sooner.
+  - *Third simulation* (CELI 3, `celi-15`): a complete paper with the exam's own tasks and item counts (two cloze texts,
+    seven rewrites, ten gaps by ear), marked part by part like the first two.
+  - *Who is talking*: a line whose words show the speaker ("Mi chiamo Elisa", "sono arrivato", "Grazie, dottore") gets the
+    matching voice (`domain/speech/SpeakerGender.kt`, mirrored in `render_pack.py`); every other line stays split evenly.
   - *Formule per parlare* (CELI 3, `celi-13`): phrases and connectors for the oral, with spoken practice.
   - *Conversazioni* (Pratica → Parlare): 18 spoken role-plays from A1 to C1. New: In farmacia (A1), Alla stazione and Al mercato (A2), Cercare casa and Ho perso il portafoglio (B1), Il vicino rumoroso (B2), Negoziare un aumento (C1). Their lines are in the voice pack.
 - **CELI 3 exam track** — exam-preparation units after C1 on the course map, always open.

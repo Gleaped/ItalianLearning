@@ -99,7 +99,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l2-e2",
           "stage": "practise",
-          "audioText": "Pronto? Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
+          "audioText": "Pronto? — Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
           "question": "Quando comincia il corso?",
           "options": [
             "Lunedì alle diciotto",
@@ -113,7 +113,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l2-e3",
           "stage": "practise",
-          "audioText": "Pronto? Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
+          "audioText": "Pronto? — Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
           "question": "Qual è il numero dell'aula?",
           "options": [
             "Sette",
@@ -127,7 +127,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l2-e4",
           "stage": "practise",
-          "audioText": "Pronto? Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
+          "audioText": "Pronto? — Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
           "question": "Che cosa deve portare il signor Rossi?",
           "options": [
             "Un libro",
@@ -249,7 +249,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l4-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, posso aiutarla? Cerco una giacca nera, taglia quarantotto. Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. Va bene, provo la giacca da novanta euro. Può pagare con la carta o in contanti.",
+          "audioText": "Buongiorno, posso aiutarla? — Cerco una giacca nera, taglia quarantotto. — Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. — Va bene, provo la giacca da novanta euro. — Può pagare con la carta o in contanti.",
           "question": "Che cosa cerca il cliente?",
           "options": [
             "Un paio di scarpe",
@@ -263,7 +263,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l4-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, posso aiutarla? Cerco una giacca nera, taglia quarantotto. Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. Va bene, provo la giacca da novanta euro. Può pagare con la carta o in contanti.",
+          "audioText": "Buongiorno, posso aiutarla? — Cerco una giacca nera, taglia quarantotto. — Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. — Va bene, provo la giacca da novanta euro. — Può pagare con la carta o in contanti.",
           "question": "Quanto costa la giacca in saldo?",
           "options": [
             "Novanta euro",
@@ -277,7 +277,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-01-l4-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, posso aiutarla? Cerco una giacca nera, taglia quarantotto. Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. Va bene, provo la giacca da novanta euro. Può pagare con la carta o in contanti.",
+          "audioText": "Buongiorno, posso aiutarla? — Cerco una giacca nera, taglia quarantotto. — Abbiamo questa a centoventi euro e quest'altra a novanta. Quella a novanta euro è in saldo: costa il venti per cento in meno. Il camerino è là, in fondo a destra. — Va bene, provo la giacca da novanta euro. — Può pagare con la carta o in contanti.",
           "question": "Dov'è il camerino?",
           "options": [
             "Vicino alla cassa",

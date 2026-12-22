@@ -201,7 +201,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanto costa l'affitto?",
           "options": [
             "Quattrocento euro al mese",
@@ -215,7 +215,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanti coinquilini ci sono?",
           "options": [
             "Quattro",
@@ -229,7 +229,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Fino a che ora si possono portare ospiti?",
           "options": [
             "Fino alle dieci",
@@ -243,7 +243,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-04-l3-e5",
           "stage": "practise",
-          "audioText": "Buongiorno, sono qui per la stanza in affitto. Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
+          "audioText": "Buongiorno, sono qui per la stanza in affitto. — Sì, entri pure. La stanza è al primo piano ed è molto luminosa. L'affitto è quattrocento euro al mese, spese incluse. Ci sono altri due coinquilini: uno studente e una ragazza che lavora. La cucina è in comune, mentre il bagno è condiviso con loro. Può portare gli ospiti, ma non dopo mezzanotte. Se le interessa, deve lasciare una caparra di ottocento euro. Può pensarci fino a domani sera, poi la stanza va a un altro.",
           "question": "Quanto è la caparra?",
           "options": [
             "Ottocento euro",

@@ -86,8 +86,83 @@ def key(text: str, voice: str) -> str:
     return hashlib.sha256(f"{voice}|{norm(text)}".encode("utf-8")).hexdigest()[:16]
 
 
+# SpeakerGender.kt, pattern for pattern: who is talking, as far as the words themselves tell.
+MEN_NAMES = set(
+    "Alessandro Andrea Antonio Battista Carlo Cesare Daniele Davide Elia Ettore Fabio Francesco Franco "
+    "Gabriele Giorgio Giovanni Giuseppe Lorenzo Luca Luigi Marco Mario Matteo Mattia Michele Nicola Paolo "
+    "Pietro Raffaele Roberto Sandro Simone Stefano Tommaso".split()
+)
+WOMEN_NAMES = set(
+    "Adele Alessandra Alice Anna Beatrice Caterina Chiara Elena Elisa Franca Francesca Giulia Irene Laura "
+    "Lucia Maria Marta Martina Matilde Paola Roberta Sara Silvia Sofia Teresa Valentina".split()
+)
+WOMAN_TITLES = {"signora", "signorina", "dottoressa", "professoressa", "ingegnera", "avvocata", "assessora"}
+INTRODUCTION = re.compile(
+    r"\b(?:[Ss]ono|[Mm]i chiamo) ([A-Z][a-zàèéìòù]+)(?![a-zàèéìòù])(?! e )"
+)
+OWN_ROLE = re.compile(
+    r"\b[Ss]ono (la|il) (?:figlia|figlio|madre|padre|mamma|papà|mediatrice|moglie|marito)(?![a-zàèéìòù])"
+)
+AGREEMENT = re.compile(
+    r"\b(?:sono|ero|sarei|sarò|fossi)\s+"
+    r"(?:(?:appena|sempre|già|ancora|così|proprio|davvero|mai|molto|più|stat[oa])\s+)?"
+    r"(?:andat|arrivat|tornat|partit|rimast|stat|uscit|venut|entrat|nat|cresciut|salit|sces|diventat|riuscit|iscritt|"
+    r"trasferit|svegliat|alzat|vestit|sentit|divertit|sbagliat|accort|pentit|abituat|laureat|sposat|innamorat|"
+    r"addormentat|dimenticat|preoccupat|arrabbiat|fermat|sedut|pers|mess|fatt|res|stanc|sicur|content|pront|convint|"
+    r"emozionat|stupit|sorpres|caut)([oa])(?![a-zàèéìòù])",
+    re.IGNORECASE,
+)
+TITLE = re.compile(
+    r"(?:^|[.!?,:] |[Bb]uongiorno |[Bb]uonasera |[Gg]razie |[Cc]on la |[Cc]on il |[Cc]on l')"
+    r"([Ss]ignora|[Ss]ignorina|[Dd]ottoressa|[Pp]rofessoressa|[Ii]ngegnera|[Aa]vvocata|[Aa]ssessora|"
+    r"[Ss]ignor|[Dd]ottore|[Dd]ottor|[Pp]rofessore|[Pp]rofessor)(?=[,.?!]| [A-Z])"
+)
+CALLED = re.compile(
+    r"(?:^|[.!?,] |[Aa]llora |[Cc]iao |[Gg]razie |[Cc]on |[Cc]on noi )([A-Z][a-z]+)(?=[,.?!]| [A-Z][a-z]+,)"
+)
+BY_ENDING = {"o": "b", "il": "b", "a": "a", "la": "a"}
+
+
+def own_voice(text: str):
+    """SpeakerGender.ownVoice: the voice the speaker needs, or None when the words do not say."""
+    for match in INTRODUCTION.finditer(text):
+        name = match.group(1)
+        voice = "b" if name in MEN_NAMES else "a" if name in WOMEN_NAMES else BY_ENDING.get(name[-1])
+        if voice:
+            return voice
+    role = OWN_ROLE.search(text)
+    if role:
+        return BY_ENDING[role.group(1).lower()]
+    endings = {m.group(1).lower() for m in AGREEMENT.finditer(text)}
+    return BY_ENDING[endings.pop()] if len(endings) == 1 else None
+
+
+def addressed_voice(text: str):
+    """SpeakerGender.addressedVoice: the voice of the person the text is said to, or None."""
+    title = TITLE.search(text)
+    name = next((m for m in CALLED.finditer(text) if m.group(1) in WOMEN_NAMES or m.group(1) in MEN_NAMES), None)
+    if title and (name is None or title.start() <= name.start()):
+        return "a" if title.group(1).lower() in WOMAN_TITLES else "b"
+    if name:
+        return "a" if name.group(1) in WOMEN_NAMES else "b"
+    return None
+
+
+def starts_second(turns) -> bool:
+    """SpeakerGender.startsSecond: whether the man starts a dialogue nobody gave voices."""
+    for i, turn in enumerate(turns):
+        speaker = own_voice(turn) or {"a": "b", "b": "a"}.get(addressed_voice(turn))
+        if speaker:
+            return (speaker == "b") != (i % 2 == 1)
+    return False
+
+
 def auto_voice(text: str) -> str:
-    """AudioKey.autoVoice: the man's voice when the first hex digit of key(text, "auto") is odd."""
+    """AudioKey.autoVoice: the speaker's own voice when the words say it, else the man's when the
+    first hex digit of key(text, "auto") is odd."""
+    own = own_voice(norm(text))
+    if own:
+        return own
     return "b" if int(key(text, "auto")[0], 16) % 2 == 1 else "a"
 
 
@@ -146,11 +221,13 @@ class Lines:
                     self.items.setdefault(key(text, styled), (norm(text), styled))
 
     def add_dialogue(self, text, second=None):
-        """Turns alternate, starting with the woman unless [second]; a lone line with no set speaker goes by auto_voice."""
+        """Turns alternate, starting as starts_second finds unless [second] is set; a lone line with no set speaker goes by auto_voice."""
         turns = dialogue_turns(text)
         if len(turns) == 1 and second is None:
             self.add(turns[0])
             return
+        if second is None:
+            second = starts_second(turns)
         for i, turn in enumerate(turns):
             self.add(turn, "b" if bool(second) != (i % 2 == 1) else "a")
 

@@ -38,12 +38,13 @@ object AudioKey {
     }
 
     /**
-     * The voice of a line no feature gives a speaker (a flashcard, an example, a reading): the man's
-     * when the first hex digit of key(text, "auto") is odd, else the woman's. So those lines split
-     * evenly between the two voices. Mirrored in tools/audio/render_pack.py (auto_voice).
+     * The voice of a line no feature gives a speaker (a flashcard, an example, a reading). When the
+     * words say who is talking ("Mi chiamo Elisa", "sono arrivato"), that voice ([SpeakerGender]).
+     * Otherwise the man's when the first hex digit of key(text, "auto") is odd, else the woman's, so
+     * those lines split evenly. Mirrored in tools/audio/render_pack.py (auto_voice).
      */
     fun autoVoice(text: String): String =
-        if (key(text, AUTO).first().digitToInt(16) % 2 == 1) VOICE_SECOND else VOICE_MAIN
+        SpeakerGender.ownVoice(normalise(text)) ?: if (key(text, AUTO).first().digitToInt(16) % 2 == 1) VOICE_SECOND else VOICE_MAIN
 
     private const val AUTO = "auto"
 

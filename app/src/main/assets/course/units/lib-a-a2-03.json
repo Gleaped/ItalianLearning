@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quante persone sono?",
           "options": [
             "Due",
@@ -38,7 +38,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quanto costa la settimana in Puglia?",
           "options": [
             "Milleduecento euro a persona",
@@ -52,7 +52,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Quanto è lo sconto per i bambini sotto i dieci anni?",
           "options": [
             "Il dieci per cento",
@@ -66,7 +66,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-03-l1-e5",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. Mi faccia pensare e domani le rispondo.",
+          "audioText": "Buongiorno, vorrei organizzare una vacanza al mare per luglio. Siamo in quattro: due adulti e due bambini. — Abbiamo diverse proposte: Sardegna, Puglia o Calabria. In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona. In Sardegna i prezzi sono più alti. Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento. Prenotando entro il quindici maggio, il viaggio in traghetto è gratis. — Mi faccia pensare e domani le rispondo.",
           "question": "Che cosa è gratis prenotando entro il quindici maggio?",
           "options": [
             "Il traghetto",

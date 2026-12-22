@@ -121,7 +121,8 @@ class ScreenTourTest {
         tab("Pratica")?.let {
             open("Allenamento")
             shot("practice-door")
-            open("Coniuga")
+            // The verb drill is the round the door starts with.
+            open("Comincia")
             shot("drill-verbs")
             open("Start")
             shot("drill-verbs-question")
@@ -346,6 +347,8 @@ class ScreenTourTest {
     private fun openNow(text: String, scroll: Boolean) {
         runCatching {
             val matcher = hasText(text, substring = true) and hasClickAction()
+            // A screen that is still reading its data gets a moment to show the button.
+            repeat(3) { if (rule.onAllNodes(matcher).fetchSemanticsNodes().isEmpty()) settle() }
             val node = rule.onAllNodes(matcher)[0]
             if (scroll) runCatching { node.performScrollTo() }
             node.performClick()

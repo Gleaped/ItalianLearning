@@ -290,7 +290,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-01-l4-e2",
           "stage": "practise",
-          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. Mille grazie, è stato molto gentile. Si figuri, buona giornata!",
+          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. — Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. — Mille grazie, è stato molto gentile. — Si figuri, buona giornata!",
           "question": "Dove deve andare la persona?",
           "options": [
             "Alla stazione",
@@ -304,7 +304,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-01-l4-e3",
           "stage": "practise",
-          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. Mille grazie, è stato molto gentile. Si figuri, buona giornata!",
+          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. — Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. — Mille grazie, è stato molto gentile. — Si figuri, buona giornata!",
           "question": "Dove deve girare a sinistra?",
           "options": [
             "In via Mazzini",
@@ -318,7 +318,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-01-l4-e4",
           "stage": "practise",
-          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. Mille grazie, è stato molto gentile. Si figuri, buona giornata!",
+          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. — Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. — Mille grazie, è stato molto gentile. — Si figuri, buona giornata!",
           "question": "Dov'è l'ospedale?",
           "options": [
             "Davanti al semaforo",
@@ -332,7 +332,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-01-l4-e5",
           "stage": "practise",
-          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. Mille grazie, è stato molto gentile. Si figuri, buona giornata!",
+          "audioText": "Scusi, può aiutarmi? Devo andare all'ospedale, ma non conosco bene la zona. — Certo. Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini. Continui per trecento metri e vedrà la chiesa. L'ospedale è dietro la chiesa, a destra. Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti. — Mille grazie, è stato molto gentile. — Si figuri, buona giornata!",
           "question": "Quanto dura il viaggio in autobus?",
           "options": [
             "Dieci minuti",

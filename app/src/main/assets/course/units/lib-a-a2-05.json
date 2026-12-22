@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l1-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? Quanto costa? Ottanta euro a notte, colazione inclusa. D'accordo, la prendo. Mi lascia un nome e un numero di telefono? Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. La aspettiamo allora, signor Rossi.",
+          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. — Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? — Quanto costa? — Ottanta euro a notte, colazione inclusa. — D'accordo, la prendo. — Mi lascia un nome e un numero di telefono? — Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. — La aspettiamo allora, signor Rossi.",
           "question": "Per quante notti prenota?",
           "options": [
             "Due",
@@ -38,7 +38,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l1-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? Quanto costa? Ottanta euro a notte, colazione inclusa. D'accordo, la prendo. Mi lascia un nome e un numero di telefono? Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. La aspettiamo allora, signor Rossi.",
+          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. — Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? — Quanto costa? — Ottanta euro a notte, colazione inclusa. — D'accordo, la prendo. — Mi lascia un nome e un numero di telefono? — Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. — La aspettiamo allora, signor Rossi.",
           "question": "Com'è la camera?",
           "options": [
             "Con vista sul cortile",
@@ -52,7 +52,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l1-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? Quanto costa? Ottanta euro a notte, colazione inclusa. D'accordo, la prendo. Mi lascia un nome e un numero di telefono? Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. La aspettiamo allora, signor Rossi.",
+          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. — Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? — Quanto costa? — Ottanta euro a notte, colazione inclusa. — D'accordo, la prendo. — Mi lascia un nome e un numero di telefono? — Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. — La aspettiamo allora, signor Rossi.",
           "question": "Quanto costa a notte?",
           "options": [
             "Cento euro",
@@ -66,7 +66,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l1-e5",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? Quanto costa? Ottanta euro a notte, colazione inclusa. D'accordo, la prendo. Mi lascia un nome e un numero di telefono? Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. La aspettiamo allora, signor Rossi.",
+          "audioText": "Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre. — Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile. Va bene lo stesso? — Quanto costa? — Ottanta euro a notte, colazione inclusa. — D'accordo, la prendo. — Mi lascia un nome e un numero di telefono? — Sono Rossi, come il colore. Il numero è tre quattro sette, uno due tre, quattro cinque sei. — La aspettiamo allora, signor Rossi.",
           "question": "Che cosa è incluso?",
           "options": [
             "La cena",
@@ -201,7 +201,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l3-e2",
           "stage": "practise",
-          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. Rifaresti questa esperienza? Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
+          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? — Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. — Rifaresti questa esperienza? — Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
           "question": "Perché Giulia è andata all'estero?",
           "options": [
             "Per migliorare l'inglese",
@@ -215,7 +215,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l3-e3",
           "stage": "practise",
-          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. Rifaresti questa esperienza? Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
+          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? — Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. — Rifaresti questa esperienza? — Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
           "question": "Dove è stata?",
           "options": [
             "A Londra",
@@ -229,7 +229,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l3-e4",
           "stage": "practise",
-          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. Rifaresti questa esperienza? Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
+          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? — Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. — Rifaresti questa esperienza? — Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
           "question": "Che cosa era difficile all'inizio?",
           "options": [
             "Il cibo",
@@ -243,7 +243,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-05-l3-e5",
           "stage": "practise",
-          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. Rifaresti questa esperienza? Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
+          "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? — Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. — Rifaresti questa esperienza? — Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
           "question": "Che cosa è migliorato dopo?",
           "options": [
             "Ha trovato casa",

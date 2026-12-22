@@ -31,6 +31,10 @@ class ExamDepthTest {
         assertEquals(mapOf(ExamPart.LISTENING to 40), maxima("celi-06", 2))
         assertEquals(mapOf(ExamPart.READING to 49, ExamPart.WRITING to 40), maxima("celi-09", 0))
         assertTrue(maxima("celi-06", 3).isEmpty())
+        // The third paper has the exam's own numbers, with whole texts to complete.
+        assertEquals(mapOf(ExamPart.READING to 49, ExamPart.WRITING to 40), maxima("celi-15", 0))
+        assertEquals(mapOf(ExamPart.LANGUAGE to 42), maxima("celi-15", 1))
+        assertEquals(mapOf(ExamPart.LISTENING to 40), maxima("celi-15", 2))
     }
 
     @Test

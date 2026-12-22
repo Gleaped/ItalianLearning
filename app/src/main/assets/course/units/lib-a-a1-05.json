@@ -24,7 +24,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e2",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Che colore cerca?",
           "options": [
             "Marrone",
@@ -38,7 +38,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e3",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Che numero porta?",
           "options": [
             "Quarantadue",
@@ -52,7 +52,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l1-e4",
           "stage": "practise",
-          "audioText": "Buonasera. Cerco un paio di scarpe nere. Che numero porta? Il quarantadue. Ecco questo modello: costa ottanta euro. Sono belle, ma un po' care. Oggi c'è lo sconto del venti per cento. Allora le prendo. Paga in contanti o con la carta?",
+          "audioText": "Buonasera. Cerco un paio di scarpe nere. — Che numero porta? — Il quarantadue. — Ecco questo modello: costa ottanta euro. — Sono belle, ma un po' care. — Oggi c'è lo sconto del venti per cento. — Allora le prendo. — Paga in contanti o con la carta?",
           "question": "Quanto è lo sconto?",
           "options": [
             "Dieci per cento",
@@ -174,7 +174,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e2",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Che cosa chiede il turista?",
           "options": [
             "Un taxi",
@@ -188,7 +188,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e3",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Dov'è il museo?",
           "options": [
             "A sinistra",
@@ -202,7 +202,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l3-e4",
           "stage": "practise",
-          "audioText": "Buongiorno, vorrei una mappa della città. Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. Grazie mille!",
+          "audioText": "Buongiorno, vorrei una mappa della città. — Certo, ecco. Siamo qui, in piazza Garibaldi. Il museo è a destra, vicino alla chiesa. È aperto dalle nove alle cinque. Il biglietto costa otto euro. Per gli studenti costa solo quattro euro. — Grazie mille!",
           "question": "Quanto costa per gli studenti?",
           "options": [
             "Otto euro",

@@ -1,0 +1,1244 @@
+{
+  "id": "celi-15",
+  "level": "CELI3",
+  "title": "Simulazione d'esame 3",
+  "objective": "Alla fine dell'unità hai fatto una terza simulazione del CELI 3, con lo stesso numero e tipo di prove dell'esame, e sai quali parti ti danno punti sicuri e quali vanno ancora allenate.",
+  "grammarFocus": "Tutte le prove dell'esame, con testi e registrazioni nuovi: due testi da completare con 23 spazi, 7 frasi da ricostruire, 10 frasi da completare all'ascolto. I punti si contano come all'esame.",
+  "remedialUnitIds": [
+    "celi-01",
+    "celi-02",
+    "celi-03",
+    "celi-04",
+    "celi-05"
+  ],
+  "lessons": [
+    {
+      "id": "celi-15-l1",
+      "title": "Fascicolo 1 – Lettura e scrittura (2 h 15 min)",
+      "minutes": 135,
+      "timed": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "celi-15-l1-e01",
+          "instruction": "Prima di cominciare: organizza il tempo.",
+          "prompt": "Ti restano 20 minuti e devi ancora scrivere la lettera B.2. Che cosa ti conviene fare?",
+          "options": [
+            "Ricontrollare le risposte della A.1",
+            "Scrivere subito la lettera, seguendo tutti i punti della traccia",
+            "Copiare in bella la composizione B.1",
+            "Scrivere solo l'inizio della lettera con molta cura"
+          ],
+          "answer": 1,
+          "explanation": "La B.2 vale fino a 20 punti: una lettera semplice ma completa vale molto più di una lettera perfetta a metà."
+        },
+        {
+          "type": "grammar_note",
+          "id": "celi-15-l1-e02",
+          "title": "Istruzioni della simulazione 3",
+          "body": "Hai **2 ore e 15 minuti**, senza dizionario.\n\n- **A.1** – due testi, 9 domande (3 punti l'una)\n- **A.2** – due testi a confronto, 10 affermazioni (1 punto l'una)\n- **A.3** – un testo, 4 domande aperte (fino a 3 punti l'una)\n- **B.1** – composizione di 120–180 parole\n- **B.2** – lettera o e-mail di 80–100 parole\n\nIl numero e il tipo delle prove sono quelli dell'esame.",
+          "examples": [
+            {
+              "it": "Leggo prima le domande, poi il testo.",
+              "en": "I read the questions first, then the text."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "celi-15-l1-e03",
+          "instruction": "A.1 – Testo 1. Leggi l'articolo e scegli la risposta giusta (5 domande).",
+          "title": "L'officina del sabato",
+          "passage": "Il sabato mattina, nei laboratori dell'istituto tecnico «Volta», non si fa lezione: si aggiusta. Dalle nove all'una chiunque può entrare con un tostapane che non si accende, una lampada rotta o una bicicletta con i freni consumati, e trovare uno studente pronto a dare un'occhiata. L'officina, nata tre anni fa come semplice esercitazione, è diventata uno degli appuntamenti più amati del quartiere.\n\nL'idea è del professor Nardi, che insegna elettronica. «I ragazzi sapevano tutto dei circuiti disegnati alla lavagna, ma non avevano mai aperto un elettrodomestico», spiega. All'inizio la preside temeva che qualcuno si facesse male e ha chiesto che ci fosse sempre un adulto per ogni tavolo. Così sono stati coinvolti alcuni artigiani in pensione, che oggi affiancano gli studenti e insegnano loro trucchi che non si trovano nei manuali.\n\nIl servizio non costa nulla: chi vuole può lasciare un'offerta, con cui la scuola compra i pezzi di ricambio. Circa sette oggetti su dieci tornano a funzionare. Per gli altri, i ragazzi scrivono una scheda che spiega il guasto, in modo che il proprietario possa decidere se rivolgersi a un professionista.\n\nA sorprendere gli insegnanti, però, non è stato il numero delle riparazioni. «Alcuni studenti che in classe non aprivano bocca», dice Nardi, «qui parlano con gli sconosciuti, fanno domande, spiegano con pazienza.» Due di loro, dopo il diploma, hanno aperto insieme un piccolo negozio. E altre tre scuole della provincia hanno già chiesto di visitare l'officina per organizzarne una propria.",
+          "questions": [
+            {
+              "question": "Perché il professor Nardi ha avuto questa idea?",
+              "options": [
+                "La scuola aveva bisogno di soldi",
+                "Gli studenti conoscevano la teoria ma non la pratica",
+                "Il quartiere aveva chiesto un'officina",
+                "Gli artigiani cercavano dei giovani da assumere"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa ha chiesto la preside?",
+              "options": [
+                "Che l'officina fosse aperta solo agli studenti",
+                "Che i clienti firmassero un documento",
+                "Che qualcuno controllasse ogni gruppo di lavoro",
+                "Che si riparassero solo oggetti piccoli"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa succede quando un oggetto non si può riparare?",
+              "options": [
+                "Il proprietario riceve una spiegazione del problema",
+                "La scuola lo compra per usarne i pezzi",
+                "Un professionista lo ripara gratis",
+                "Il proprietario deve lasciare un'offerta"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa ha sorpreso di più gli insegnanti?",
+              "options": [
+                "Quanti oggetti vengono riparati",
+                "Quanti studenti aprono un negozio",
+                "L'interesse delle altre scuole",
+                "Come sono cambiati i ragazzi più timidi"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa vogliono fare altre scuole?",
+              "options": [
+                "Mandare i loro oggetti da riparare",
+                "Creare un'officina simile",
+                "Assumere il professor Nardi",
+                "Comprare i pezzi di ricambio insieme"
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "Circuiti alla lavagna → teoria; un adulto per ogni tavolo → qualcuno che controlla; una scheda che spiega il guasto → una spiegazione del problema; non aprivano bocca → timidi."
+        },
+        {
+          "type": "reading",
+          "id": "celi-15-l1-e04",
+          "instruction": "A.1 – Testo 2. Leggi e scegli la risposta giusta (4 domande).",
+          "title": "Il ritorno dei mercati",
+          "passage": "Per anni sembravano destinati a scomparire, schiacciati dalla concorrenza dei supermercati. Invece i mercati rionali stanno vivendo una seconda giovinezza. Secondo un'indagine condotta in dodici città, negli ultimi cinque anni i clienti sotto i quarant'anni sono raddoppiati, mentre il numero totale dei banchi è rimasto più o meno lo stesso.\n\nA cambiare, spiegano gli autori, è stato soprattutto l'orario: dove il mercato resta aperto anche nel tardo pomeriggio, chi lavora può finalmente andarci. Conta anche la possibilità di mangiare qualcosa sul posto, magari cucinato con i prodotti del banco accanto. Il prezzo, al contrario, non è tra i primi motivi della scelta: molti intervistati ammettono che al supermercato spenderebbero meno, ma apprezzano i consigli dei venditori e la frutta sfusa, senza imballaggi.\n\nNon mancano le voci critiche. Alcuni clienti storici si lamentano che, tra aperitivi e musica dal vivo, sia diventato difficile fare la spesa in tranquillità.",
+          "questions": [
+            {
+              "question": "Che cosa è aumentato negli ultimi cinque anni?",
+              "options": [
+                "Il numero dei banchi",
+                "I supermercati in centro",
+                "I clienti giovani",
+                "I prezzi della frutta"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché è importante l'orario?",
+              "options": [
+                "Permette di fare la spesa anche a chi lavora",
+                "Rende la frutta più fresca",
+                "Fa risparmiare i venditori",
+                "Evita la musica durante il giorno"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa dicono molti intervistati del prezzo?",
+              "options": [
+                "È il motivo principale della loro scelta",
+                "È uguale a quello del supermercato",
+                "È sceso negli ultimi anni",
+                "Sanno di pagare di più, ma lo accettano"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Di che cosa si lamentano alcuni clienti?",
+              "options": [
+                "Della qualità dei prodotti",
+                "Della confusione",
+                "Degli orari troppo brevi",
+                "Dei consigli dei venditori"
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "Sotto i quarant'anni → giovani; al supermercato spenderebbero meno → sanno di pagare di più; difficile fare la spesa in tranquillità → confusione."
+        },
+        {
+          "type": "reading",
+          "id": "celi-15-l1-e05",
+          "instruction": "A.2 – Leggi i due testi. A quale testo si riferisce ogni affermazione? (10 affermazioni)",
+          "title": "Città o paese?",
+          "passage": "TESTO 1 – Marta, 41 anni\nFino a tre anni fa vivevo a Bologna e lavoravo in uno studio di architettura. Poi mio marito ha ricevuto un'offerta da un'azienda agricola in montagna e ci siamo trasferiti in un paese di seicento abitanti. Io, sinceramente, non ne ero convinta: avevo paura di annoiarmi e di perdere i clienti. Per i primi mesi ho rimpianto la città quasi ogni giorno. Adesso lavoro da casa e scendo a Bologna due volte al mese. Quello che mi pesa di più è la distanza dall'ospedale: con due bambini piccoli ci penso spesso. Però i miei figli vanno a scuola a piedi da soli, e questo in città non sarebbe stato possibile. Se mi chiedessero di tornare indietro, oggi direi di no.\n\nTESTO 2 – Luca, 35 anni\nSono cresciuto in un paese in collina e ho sempre sognato di viverci da adulto. Dopo l'università ci sono tornato e ho aperto un piccolo albergo nella casa dei nonni. Ho resistito sei anni. D'estate era bellissimo, ma da novembre a marzo vedevo sempre le stesse dieci persone e l'albergo era vuoto. Alla fine ho ceduto l'attività a mia cugina, che la gestisce meglio di me, e mi sono trasferito a Torino. Abito in un appartamento minuscolo e pago un affitto altissimo, ma la sera posso scegliere tra tre cinema e ho ripreso a suonare in un gruppo. Al paese torno volentieri, per le feste. Chi racconta la campagna come un paradiso, secondo me, non ci ha mai passato un inverno.",
+          "questions": [
+            {
+              "question": "Ha cambiato casa per il lavoro di un'altra persona.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Ha realizzato un desiderio che aveva da tempo, ma poi ha cambiato idea.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Ha lasciato la sua attività a una parente.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "È preoccupata per la lontananza di un servizio importante.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Trovava difficile il periodo invernale.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "All'inizio sentiva la mancanza della vita di prima.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Ha ricominciato a coltivare una passione.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Apprezza l'autonomia che hanno i suoi bambini.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Oggi vive in uno spazio molto piccolo.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Non tornerebbe alla vita precedente.",
+              "options": [
+                "Testo 1",
+                "Testo 2"
+              ],
+              "answer": 0
+            }
+          ],
+          "explanation": "Un'offerta al marito → il lavoro di un'altra persona; ho ceduto l'attività a mia cugina → una parente; ho rimpianto la città → sentiva la mancanza; ho ripreso a suonare → una passione."
+        },
+        {
+          "type": "reading",
+          "id": "celi-15-l1-e06",
+          "instruction": "A.3 – Leggi il testo. (Rispondi poi alle 4 domande aperte nell'esercizio successivo.)",
+          "title": "La sala d'attesa che legge",
+          "passage": "Nella stazione di Valdora, dove i treni si fermano solo quattro volte al giorno, da qualche mese c'è una sala d'attesa diversa dalle altre. Al posto dei distributori automatici ci sono scaffali pieni di libri, una lampada accesa e un quaderno. Chi aspetta il treno può prendere un libro, portarlo con sé e lasciarlo in qualsiasi altra stazione della linea.\n\nL'iniziativa è partita da Ada Ferri, che per trent'anni ha venduto i biglietti proprio qui. Quando la biglietteria è stata chiusa e sostituita da una macchina, la sala è rimasta vuota e qualcuno ha cominciato a rovinarla. Ada, ormai in pensione, ha chiesto alle ferrovie di poterla usare e ha portato i primi cento libri da casa sua. Gli altri sono arrivati da soli: oggi sono più di duemila.\n\nIl quaderno è la parte che le piace di più. I viaggiatori ci scrivono un pensiero, un consiglio di lettura, a volte un saluto a qualcuno che non conoscono. «Un ragazzo ha scritto che aveva perso il treno e, per colpa di un romanzo, anche quello dopo», racconta ridendo.\n\nNaturalmente non tutti i libri tornano. Ada non se ne preoccupa: «Un libro che non torna è un libro che qualcuno ha voluto tenere». Quello che le manca, piuttosto, è una mano: ha settantadue anni e apre la sala ogni mattina alle sei. Per questo sta cercando dei volontari che, almeno nel fine settimana, possano darle il cambio.",
+          "questions": [
+            {
+              "question": "Quante volte al giorno si ferma il treno a Valdora?",
+              "options": [
+                "Due",
+                "Quattro",
+                "Sei",
+                "Dodici"
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "Questa domanda è solo di controllo: la prova A.3 vera è nell'esercizio seguente."
+        },
+        {
+          "type": "free_write",
+          "id": "celi-15-l1-e07",
+          "instruction": "A.3 – Rispondi alle 4 domande sul testo «La sala d'attesa che legge» con frasi brevi e complete.",
+          "prompt": "1. Che cosa può fare con un libro chi aspetta il treno?\n2. Perché Ada Ferri ha chiesto di poter usare la sala?\n3. A che cosa serve il quaderno?\n4. Che cosa cerca Ada adesso, e perché?",
+          "minWords": 45,
+          "checklist": [
+            "Ho risposto a tutte e 4 le domande (fino a 3 punti ciascuna).",
+            "Nella domanda 2 ho spiegato che cosa era successo alla sala.",
+            "Nella domanda 4 ho indicato sia che cosa cerca sia il motivo.",
+            "Ho scritto frasi complete, con parole mie quando possibile.",
+            "Ho controllato persone e tempi verbali."
+          ],
+          "modelAnswer": "1. Può prenderlo, portarlo via e lasciarlo in un'altra stazione della stessa linea.\n2. Perché, dopo la chiusura della biglietteria, la sala era vuota e qualcuno la stava rovinando.\n3. I viaggiatori ci scrivono pensieri, consigli di lettura o saluti per persone che non conoscono.\n4. Cerca dei volontari per il fine settimana, perché ha settantadue anni e apre la sala da sola ogni mattina alle sei.",
+          "explanation": "3 punti se la risposta è completa e corretta, 2 se è parzialmente corretta, 1 se è incompleta."
+        },
+        {
+          "type": "free_write",
+          "id": "celi-15-l1-e08",
+          "instruction": "B.1 – Scegli UNA delle due tracce e scrivi una composizione (120–180 parole).",
+          "prompt": "Traccia 1: Racconta di una volta in cui hai imparato a fare qualcosa di pratico (cucinare un piatto, riparare un oggetto, coltivare una pianta). Chi ti ha aiutato? Che cosa ti è rimasto di quell'esperienza?\n\nTraccia 2: «Si vive meglio in un piccolo paese che in una grande città.» Sei d'accordo? Esprimi la tua opinione con argomenti ed esempi.",
+          "minWords": 120,
+          "checklist": [
+            "Ho svolto tutti i punti della traccia scelta, con introduzione, sviluppo e conclusione (coerenza e coesione, 5).",
+            "Ho usato connettivi vari: all'inizio, poi, tuttavia, infine (oppure innanzitutto, inoltre, d'altra parte).",
+            "Ho usato strutture varie e corrette: tempi del passato, congiuntivo, relative (competenza grammaticale, 5).",
+            "Il lessico è preciso e non ripetitivo; ho controllato l'ortografia (competenza lessicale, 5).",
+            "Il registro è adatto e coerente (competenza sociolinguistica, 5).",
+            "Ho scritto tra 120 e 180 parole."
+          ],
+          "modelAnswer": "(Traccia 1) Fino a qualche anno fa non sapevo cucinare quasi niente. Quando andavo a trovare la mia vicina Pina, che ha ottant'anni, la guardavo preparare le lasagne e pensavo che fosse una specie di magia.\n\nUn giorno le ho chiesto se potesse insegnarmi. All'inizio è stato un disastro: la pasta si rompeva e il sugo sapeva di bruciato. Pina, però, non si arrabbiava mai. Mi diceva che anche lei, da giovane, aveva buttato via molti chili di farina. Ci vedevamo ogni domenica mattina e, mentre impastavamo, mi raccontava la storia della sua famiglia.\n\nDopo due mesi ho invitato i miei amici a cena e ho preparato tutto da solo. Quando Pina ha assaggiato le mie lasagne, ha detto soltanto: «Manca un po' di sale». È stato il complimento più bello.\n\nDi quell'esperienza mi è rimasta la ricetta, certo, ma soprattutto la pazienza. Se non avessi bussato a quella porta, oggi avrei un'amica in meno.",
+          "explanation": "Il modello alterna imperfetto e passato prossimo, usa una domanda indiretta al congiuntivo e chiude con un periodo ipotetico."
+        },
+        {
+          "type": "free_write",
+          "id": "celi-15-l1-e09",
+          "instruction": "B.2 – Scegli UNA delle tre tracce e scrivi una lettera o e-mail (80–100 parole).",
+          "prompt": "Traccia 1: Hai letto che Ada Ferri cerca volontari per la sala della stazione. Scrivile: presentati, spiega perché ti piace il progetto, indica quando sei libero e fai una domanda.\n\nTraccia 2: Un'amica italiana sta pensando di trasferirsi dalla città in un piccolo paese. Scrivile: reagisci alla notizia, indica un vantaggio e uno svantaggio e invitala a parlarne insieme.\n\nTraccia 3: Hai portato il computer a riparare, ma dopo tre settimane non hai ancora ricevuto notizie. Scrivi al negozio: ricorda la data della consegna, esprimi il tuo disappunto e chiedi quando sarà pronto.",
+          "minWords": 80,
+          "checklist": [
+            "Ho svolto tutti i punti della traccia scelta (coerenza e coesione, 5).",
+            "Ho scelto il registro giusto (tu o Lei) e l'ho mantenuto, con apertura e chiusura adatte (competenza sociolinguistica, 6).",
+            "Il lessico è adeguato alla situazione (competenza lessicale, 5).",
+            "Ho controllato verbi, accordi e preposizioni (competenza grammaticale, 4).",
+            "Ho scritto tra 80 e 100 parole."
+          ],
+          "modelAnswer": "(Traccia 3) Gentili signori,\nil 4 marzo ho consegnato al vostro negozio il mio computer portatile, che non si accendeva più. Mi era stato detto che la riparazione avrebbe richiesto una settimana al massimo. Ne sono passate tre e non ho ancora ricevuto nessuna notizia, nonostante abbia telefonato due volte.\nCapisco che possano esserci dei ritardi, ma avrei preferito essere avvisato. Il computer mi serve per lavorare e la situazione comincia a crearmi dei problemi.\nVi chiedo quindi di comunicarmi entro venerdì quando potrò ritirarlo.\nIn attesa di una vostra risposta, porgo distinti saluti.\n{name}",
+          "explanation": "Registro formale, data precisa, disappunto espresso con cortesia (avrei preferito) e richiesta con una scadenza."
+        }
+      ]
+    },
+    {
+      "id": "celi-15-l2",
+      "title": "Fascicolo 2 – Competenza linguistica (45 min)",
+      "minutes": 45,
+      "timed": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "celi-15-l2-e01",
+          "instruction": "Prima di cominciare.",
+          "prompt": "In un testo da completare, che cosa conviene fare per prima cosa?",
+          "options": [
+            "Riempire subito il primo spazio",
+            "Leggere tutto il testo senza scrivere",
+            "Contare le parole",
+            "Cominciare dall'ultimo spazio"
+          ],
+          "answer": 1,
+          "explanation": "Il senso generale ti dice tempo, persona e registro: molte parole si trovano solo guardando la frase dopo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "celi-15-l2-e02",
+          "title": "Istruzioni della simulazione 3",
+          "body": "Hai **45 minuti**.\n\n- **C.1** – due testi, 23 spazi: **una sola parola** per spazio (1 punto l'uno)\n- **C.2** – 7 frasi da ricostruire (2 punti l'una)\n- **C.3** – 5 parole da formare (1 punto l'una)\n\nTotale: 42 punti grezzi.",
+          "examples": [
+            {
+              "it": "Una parola sola, anche con l'apostrofo: l'ho.",
+              "en": "One word only, even with an apostrophe: l'ho."
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-15-l2-e03",
+          "instruction": "C.1 – Testo 1. Completa ogni spazio con una sola parola (12 spazi).",
+          "title": "Un corso di ceramica",
+          "text": "Cara Silvia,\nti scrivo per raccontarti del corso di ceramica ___ ho cominciato a gennaio. Quando mi sono iscritta, non ___ mai toccato l'argilla in vita mia, perciò temevo di ___ la peggiore del gruppo. Invece siamo tutti principianti e l'insegnante, ___ lavora in questo campo da trent'anni, ha una pazienza infinita. La prima ciotola che ho fatto ___ così storta che non stava in piedi; la seconda ___ regalata a mia madre, che per gentilezza la usa ___ le chiavi.\nCi vediamo ___ giovedì sera, dalle sette ___ nove, e poi di solito andiamo a mangiare qualcosa insieme. Se tu ___ più vicino, ti convincerei a venire con me! A giugno faremo una piccola mostra: mi piacerebbe che ci ___ anche tu. Fammi sapere ___ sei libera il primo fine settimana del mese.\nUn abbraccio,\nIrene",
+          "gaps": [
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "avevo"
+              ]
+            },
+            {
+              "answers": [
+                "essere"
+              ]
+            },
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "era",
+                "è"
+              ]
+            },
+            {
+              "answers": [
+                "l'ho",
+                "l’ho"
+              ]
+            },
+            {
+              "answers": [
+                "per"
+              ]
+            },
+            {
+              "answers": [
+                "ogni",
+                "il"
+              ]
+            },
+            {
+              "answers": [
+                "alle"
+              ]
+            },
+            {
+              "answers": [
+                "abitassi",
+                "vivessi",
+                "stessi"
+              ]
+            },
+            {
+              "answers": [
+                "fossi",
+                "venissi"
+              ]
+            },
+            {
+              "answers": [
+                "se"
+              ]
+            }
+          ],
+          "explanation": "mi sono iscritta → trapassato per ciò che viene prima (non avevo mai toccato); se tu + congiuntivo imperfetto; mi piacerebbe che + congiuntivo imperfetto; fammi sapere se."
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-15-l2-e04",
+          "instruction": "C.1 – Testo 2. Completa ogni spazio con una sola parola (11 spazi).",
+          "title": "Il pane di ieri",
+          "text": "In molte case italiane il pane vecchio non si butta: ___ trasforma. È un'abitudine ___ viene da lontano, ___ sprecare il cibo era impensabile e in cucina bisognava arrangiarsi. Così ___ nate ricette semplici ma saporite, ___ la ribollita toscana, i canederli dell'Alto Adige o la panzanella, ___ si prepara soprattutto d'estate.\nNegli ultimi anni questi piatti sono tornati ___ moda, anche nei ristoranti eleganti. Alcuni cuochi pensano che il pane del giorno prima ___ addirittura migliore di ___ fresco, perché assorbe meglio i sapori. C'è perfino ___ produce birra con il pane avanzato. Insomma, quello che una volta si faceva per necessità, oggi lo si fa ___ scelta.",
+          "gaps": [
+            {
+              "answers": [
+                "si"
+              ]
+            },
+            {
+              "answers": [
+                "che",
+                "la quale"
+              ]
+            },
+            {
+              "answers": [
+                "quando"
+              ]
+            },
+            {
+              "answers": [
+                "sono"
+              ]
+            },
+            {
+              "answers": [
+                "come"
+              ]
+            },
+            {
+              "answers": [
+                "che",
+                "la quale"
+              ]
+            },
+            {
+              "answers": [
+                "di"
+              ]
+            },
+            {
+              "answers": [
+                "sia"
+              ]
+            },
+            {
+              "answers": [
+                "quello"
+              ]
+            },
+            {
+              "answers": [
+                "chi"
+              ]
+            },
+            {
+              "answers": [
+                "per"
+              ]
+            }
+          ],
+          "explanation": "si trasforma (forma passiva); nascere vuole essere; tornare di moda; pensano che sia; c'è chi + verbo singolare; per necessità / per scelta."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e05",
+          "instruction": "C.2 (1/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "nonostante / piovere / noi / uscire lo stesso (ieri) → ___",
+          "answers": [
+            "Nonostante piovesse, siamo usciti lo stesso.",
+            "Nonostante piovesse siamo usciti lo stesso.",
+            "Siamo usciti lo stesso nonostante piovesse.",
+            "Nonostante piovesse, ieri siamo usciti lo stesso.",
+            "Ieri siamo usciti lo stesso nonostante piovesse.",
+            "Ieri, nonostante piovesse, siamo usciti lo stesso.",
+            "Nonostante piovesse, noi siamo usciti lo stesso.",
+            "Nonostante piovesse, siamo uscite lo stesso."
+          ],
+          "explanation": "Nonostante + congiuntivo: ieri, quindi imperfetto (piovesse)."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e06",
+          "instruction": "C.2 (2/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "io / prestarti il libro / a condizione che / tu / restituirmelo entro lunedì → ___",
+          "answers": [
+            "Ti presto il libro a condizione che tu me lo restituisca entro lunedì.",
+            "Ti presto il libro, a condizione che tu me lo restituisca entro lunedì.",
+            "Ti presto il libro a condizione che me lo restituisca entro lunedì.",
+            "Ti presterò il libro a condizione che tu me lo restituisca entro lunedì.",
+            "Io ti presto il libro a condizione che tu me lo restituisca entro lunedì."
+          ],
+          "explanation": "A condizione che + congiuntivo presente; i pronomi vanno prima del verbo: me lo restituisca."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e07",
+          "instruction": "C.2 (3/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "essere tardi / noi / decidere di prendere un taxi (dato che) → ___",
+          "answers": [
+            "Dato che era tardi, abbiamo deciso di prendere un taxi.",
+            "Dato che era tardi abbiamo deciso di prendere un taxi.",
+            "Abbiamo deciso di prendere un taxi dato che era tardi.",
+            "Abbiamo deciso di prendere un taxi, dato che era tardi.",
+            "Dato che era tardi, noi abbiamo deciso di prendere un taxi."
+          ],
+          "explanation": "Dato che + indicativo: è un motivo reale."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e08",
+          "instruction": "C.2 (4/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "prima di / partire / Carla / chiudere il gas (passato) → ___",
+          "answers": [
+            "Prima di partire, Carla ha chiuso il gas.",
+            "Prima di partire Carla ha chiuso il gas.",
+            "Carla ha chiuso il gas prima di partire.",
+            "Carla, prima di partire, ha chiuso il gas."
+          ],
+          "explanation": "Stesso soggetto: prima di + infinito."
+        },
+        {
+          "type": "sentence_build",
+          "id": "celi-15-l2-e09",
+          "instruction": "C.2 (5/7). Ricostruisci la frase.",
+          "translation": "If I had known you were ill, I would have called you.",
+          "tiles": [
+            "Se",
+            "avessi",
+            "saputo",
+            "che",
+            "eri",
+            "malato",
+            "ti",
+            "avrei",
+            "chiamato"
+          ],
+          "distractors": [
+            "avrò",
+            "sapessi"
+          ],
+          "explanation": "Passato irreale: se + congiuntivo trapassato, condizionale passato."
+        },
+        {
+          "type": "sentence_build",
+          "id": "celi-15-l2-e10",
+          "instruction": "C.2 (6/7). Ricostruisci la frase.",
+          "translation": "The colleague I told you about has changed offices.",
+          "tiles": [
+            "Il",
+            "collega",
+            "di",
+            "cui",
+            "ti",
+            "ho",
+            "parlato",
+            "ha",
+            "cambiato",
+            "ufficio"
+          ],
+          "distractors": [
+            "che",
+            "quale"
+          ],
+          "explanation": "Parlare di qualcuno: di cui."
+        },
+        {
+          "type": "sentence_build",
+          "id": "celi-15-l2-e11",
+          "instruction": "C.2 (7/7). Ricostruisci la frase.",
+          "translation": "I'd like you to explain it to me once more.",
+          "tiles": [
+            "Vorrei",
+            "che",
+            "me",
+            "lo",
+            "spiegassi",
+            "ancora",
+            "una",
+            "volta"
+          ],
+          "distractors": [
+            "spieghi",
+            "mi"
+          ],
+          "explanation": "Vorrei che + congiuntivo imperfetto; me lo, non mi lo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e12",
+          "instruction": "C.3 (1/5). Completa con una parola della stessa famiglia.",
+          "sentence": "Grazie per la tua ___: senza di te non ce l'avrei fatta. (GENTILE)",
+          "answers": [
+            "gentilezza"
+          ],
+          "explanation": "gentile → gentilezza."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e13",
+          "instruction": "C.3 (2/5). Completa con una parola della stessa famiglia.",
+          "sentence": "È un quartiere molto ___: ci sono bar, teatri e gente a tutte le ore. (VITA)",
+          "answers": [
+            "vivace",
+            "vitale"
+          ],
+          "explanation": "vita → vivace / vitale."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e14",
+          "instruction": "C.3 (3/5). Completa con una parola della stessa famiglia.",
+          "sentence": "La ___ della biglietteria ha creato problemi agli anziani. (CHIUDERE)",
+          "answers": [
+            "chiusura"
+          ],
+          "explanation": "chiudere → chiusura."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e15",
+          "instruction": "C.3 (4/5). Completa con una parola della stessa famiglia.",
+          "sentence": "Trovo ___ che nessuno ci abbia avvisati. (ACCETTARE)",
+          "answers": [
+            "inaccettabile"
+          ],
+          "explanation": "accettare → accettabile → inaccettabile: il senso è negativo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "celi-15-l2-e16",
+          "instruction": "C.3 (5/5). Completa con una parola della stessa famiglia.",
+          "sentence": "Ha parlato così ___ che non abbiamo capito quasi niente. (VELOCE)",
+          "answers": [
+            "velocemente"
+          ],
+          "explanation": "veloce → velocemente: serve un avverbio."
+        }
+      ]
+    },
+    {
+      "id": "celi-15-l3",
+      "title": "Fascicolo 3 – Ascolto (25 min)",
+      "minutes": 25,
+      "timed": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "celi-15-l3-e01",
+          "instruction": "Prima di cominciare.",
+          "prompt": "Nella D.2 devi scrivere la parola che senti. Che cosa ti aiuta di più prima dell'ascolto?",
+          "options": [
+            "Capire che tipo di parola manca (nome, verbo, numero)",
+            "Tradurre la frase",
+            "Imparare la frase a memoria",
+            "Leggere solo l'ultima frase"
+          ],
+          "answer": 0,
+          "explanation": "Se sai che manca un nome femminile o un verbo al futuro, riconosci la parola appena la senti."
+        },
+        {
+          "type": "grammar_note",
+          "id": "celi-15-l3-e02",
+          "title": "Istruzioni della simulazione 3",
+          "body": "Hai **25 minuti**.\n\n- **D.1** – due registrazioni, 10 domande (3 punti l'una)\n- **D.2** – 10 frasi: scrivi la parola esatta che senti (1 punto l'una)\n\nCome allenamento, prova ad ascoltare ogni registrazione non più di due volte.",
+          "examples": [
+            {
+              "it": "Leggo le domande prima di ascoltare.",
+              "en": "I read the questions before listening."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e03",
+          "instruction": "D.1 – Testo 1 (1/5). Ascolta e rispondi.",
+          "audioText": "Buongiorno e benvenuti alla nostra rubrica sui consumi. Oggi parliamo di un'abitudine che sta cambiando: il pranzo dei lavoratori. Fino a dieci anni fa la maggior parte degli impiegati mangiava in mensa o al bar. Oggi quasi la metà porta il pranzo da casa. Il motivo principale non è, come si potrebbe pensare, il risparmio, ma il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto. Le aziende si stanno adeguando: molte hanno trasformato le vecchie mense in cucine comuni, con frigoriferi, microonde e tavoli grandi. Un'azienda di Padova è andata oltre: una volta alla settimana un dipendente cucina per tutti, e in cambio esce due ore prima. L'esperimento, partito con quindici persone, ne coinvolge ormai ottanta. C'è però anche un rischio: secondo i medici del lavoro, chi porta il pranzo da casa tende a mangiare davanti al computer. Il loro consiglio è semplice: almeno mezz'ora di pausa, lontano dalla scrivania e, se possibile, all'aperto.",
+          "question": "Perché molti portano il pranzo da casa?",
+          "options": [
+            "Per spendere meno",
+            "Perché le mense hanno chiuso",
+            "Per mangiare in modo più sano",
+            "Per finire prima di lavorare"
+          ],
+          "answer": 2,
+          "explanation": "Nel testo: «il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e04",
+          "instruction": "D.1 – Testo 1 (2/5). Ascolta e rispondi.",
+          "audioText": "Buongiorno e benvenuti alla nostra rubrica sui consumi. Oggi parliamo di un'abitudine che sta cambiando: il pranzo dei lavoratori. Fino a dieci anni fa la maggior parte degli impiegati mangiava in mensa o al bar. Oggi quasi la metà porta il pranzo da casa. Il motivo principale non è, come si potrebbe pensare, il risparmio, ma il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto. Le aziende si stanno adeguando: molte hanno trasformato le vecchie mense in cucine comuni, con frigoriferi, microonde e tavoli grandi. Un'azienda di Padova è andata oltre: una volta alla settimana un dipendente cucina per tutti, e in cambio esce due ore prima. L'esperimento, partito con quindici persone, ne coinvolge ormai ottanta. C'è però anche un rischio: secondo i medici del lavoro, chi porta il pranzo da casa tende a mangiare davanti al computer. Il loro consiglio è semplice: almeno mezz'ora di pausa, lontano dalla scrivania e, se possibile, all'aperto.",
+          "question": "Che cosa hanno fatto molte aziende?",
+          "options": [
+            "Hanno creato spazi per scaldare e mangiare il proprio cibo",
+            "Hanno aperto un bar interno",
+            "Hanno allungato la pausa",
+            "Hanno aumentato gli stipendi"
+          ],
+          "answer": 0,
+          "explanation": "Nel testo: «hanno trasformato le vecchie mense in cucine comuni.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e05",
+          "instruction": "D.1 – Testo 1 (3/5). Ascolta e rispondi.",
+          "audioText": "Buongiorno e benvenuti alla nostra rubrica sui consumi. Oggi parliamo di un'abitudine che sta cambiando: il pranzo dei lavoratori. Fino a dieci anni fa la maggior parte degli impiegati mangiava in mensa o al bar. Oggi quasi la metà porta il pranzo da casa. Il motivo principale non è, come si potrebbe pensare, il risparmio, ma il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto. Le aziende si stanno adeguando: molte hanno trasformato le vecchie mense in cucine comuni, con frigoriferi, microonde e tavoli grandi. Un'azienda di Padova è andata oltre: una volta alla settimana un dipendente cucina per tutti, e in cambio esce due ore prima. L'esperimento, partito con quindici persone, ne coinvolge ormai ottanta. C'è però anche un rischio: secondo i medici del lavoro, chi porta il pranzo da casa tende a mangiare davanti al computer. Il loro consiglio è semplice: almeno mezz'ora di pausa, lontano dalla scrivania e, se possibile, all'aperto.",
+          "question": "Che cosa riceve chi cucina nell'azienda di Padova?",
+          "options": [
+            "Un premio in denaro",
+            "Il pranzo gratis per un mese",
+            "Un giorno di ferie",
+            "Un orario più breve quel giorno"
+          ],
+          "answer": 3,
+          "explanation": "Nel testo: «in cambio esce due ore prima.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e06",
+          "instruction": "D.1 – Testo 1 (4/5). Ascolta e rispondi.",
+          "audioText": "Buongiorno e benvenuti alla nostra rubrica sui consumi. Oggi parliamo di un'abitudine che sta cambiando: il pranzo dei lavoratori. Fino a dieci anni fa la maggior parte degli impiegati mangiava in mensa o al bar. Oggi quasi la metà porta il pranzo da casa. Il motivo principale non è, come si potrebbe pensare, il risparmio, ma il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto. Le aziende si stanno adeguando: molte hanno trasformato le vecchie mense in cucine comuni, con frigoriferi, microonde e tavoli grandi. Un'azienda di Padova è andata oltre: una volta alla settimana un dipendente cucina per tutti, e in cambio esce due ore prima. L'esperimento, partito con quindici persone, ne coinvolge ormai ottanta. C'è però anche un rischio: secondo i medici del lavoro, chi porta il pranzo da casa tende a mangiare davanti al computer. Il loro consiglio è semplice: almeno mezz'ora di pausa, lontano dalla scrivania e, se possibile, all'aperto.",
+          "question": "Com'è andato l'esperimento di Padova?",
+          "options": [
+            "È finito dopo poche settimane",
+            "Partecipano sempre più persone",
+            "Ha avuto problemi con i medici",
+            "È rimasto uguale"
+          ],
+          "answer": 1,
+          "explanation": "Nel testo: «partito con quindici persone, ne coinvolge ormai ottanta.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e07",
+          "instruction": "D.1 – Testo 1 (5/5). Ascolta e rispondi.",
+          "audioText": "Buongiorno e benvenuti alla nostra rubrica sui consumi. Oggi parliamo di un'abitudine che sta cambiando: il pranzo dei lavoratori. Fino a dieci anni fa la maggior parte degli impiegati mangiava in mensa o al bar. Oggi quasi la metà porta il pranzo da casa. Il motivo principale non è, come si potrebbe pensare, il risparmio, ma il desiderio di mangiare meglio e di sapere che cosa c'è nel piatto. Le aziende si stanno adeguando: molte hanno trasformato le vecchie mense in cucine comuni, con frigoriferi, microonde e tavoli grandi. Un'azienda di Padova è andata oltre: una volta alla settimana un dipendente cucina per tutti, e in cambio esce due ore prima. L'esperimento, partito con quindici persone, ne coinvolge ormai ottanta. C'è però anche un rischio: secondo i medici del lavoro, chi porta il pranzo da casa tende a mangiare davanti al computer. Il loro consiglio è semplice: almeno mezz'ora di pausa, lontano dalla scrivania e, se possibile, all'aperto.",
+          "question": "Che cosa consigliano i medici?",
+          "options": [
+            "Di mangiare in mensa",
+            "Di pranzare più tardi",
+            "Di non mangiare dove si lavora",
+            "Di portare cibi freddi"
+          ],
+          "answer": 2,
+          "explanation": "Nel testo: «almeno mezz'ora di pausa, lontano dalla scrivania.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e08",
+          "instruction": "D.1 – Testo 2 (1/5). Ascolta e rispondi.",
+          "audioText": "Oggi abbiamo con noi Pietro Sala, che di mestiere accorda pianoforti. Pietro, è un lavoro che si impara a scuola? — In parte sì, ho frequentato un corso di due anni a Cremona. Ma il mestiere vero me l'ha insegnato un vecchio accordatore che accompagnavo nelle case. Diceva sempre che prima si ascolta la persona, poi lo strumento. — In che senso? — Vede, un pianista professionista vuole un suono brillante, mentre chi suona per rilassarsi la sera spesso lo preferisce più morbido. Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno. — Qual è stato il pianoforte più difficile? — Quello di una scuola di montagna: era rimasto per anni accanto a una stufa. Mi avevano detto di buttarlo. Ci ho lavorato quattro giorni e non mi sono fatto pagare, ma adesso i bambini lo usano ogni mattina. — E Lei, suona? — Male! Mia figlia, invece, studia al conservatorio. Ogni tanto mi chiama perché dice che il suo pianoforte è scordato, ma io credo che sia una scusa per vedermi.",
+          "question": "Da chi ha imparato davvero il mestiere Pietro?",
+          "options": [
+            "Dagli insegnanti di Cremona",
+            "Da un collega più anziano",
+            "Da suo padre",
+            "Da un pianista"
+          ],
+          "answer": 1,
+          "explanation": "Nel testo: «me l'ha insegnato un vecchio accordatore.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e09",
+          "instruction": "D.1 – Testo 2 (2/5). Ascolta e rispondi.",
+          "audioText": "Oggi abbiamo con noi Pietro Sala, che di mestiere accorda pianoforti. Pietro, è un lavoro che si impara a scuola? — In parte sì, ho frequentato un corso di due anni a Cremona. Ma il mestiere vero me l'ha insegnato un vecchio accordatore che accompagnavo nelle case. Diceva sempre che prima si ascolta la persona, poi lo strumento. — In che senso? — Vede, un pianista professionista vuole un suono brillante, mentre chi suona per rilassarsi la sera spesso lo preferisce più morbido. Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno. — Qual è stato il pianoforte più difficile? — Quello di una scuola di montagna: era rimasto per anni accanto a una stufa. Mi avevano detto di buttarlo. Ci ho lavorato quattro giorni e non mi sono fatto pagare, ma adesso i bambini lo usano ogni mattina. — E Lei, suona? — Male! Mia figlia, invece, studia al conservatorio. Ogni tanto mi chiama perché dice che il suo pianoforte è scordato, ma io credo che sia una scusa per vedermi.",
+          "question": "Che cosa fa Pietro prima di accordare un pianoforte?",
+          "options": [
+            "Chiede al cliente quale suono preferisce",
+            "Suona un pezzo difficile",
+            "Pulisce lo strumento",
+            "Fa ascoltare altri pianoforti"
+          ],
+          "answer": 0,
+          "explanation": "Nel testo: «Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e10",
+          "instruction": "D.1 – Testo 2 (3/5). Ascolta e rispondi.",
+          "audioText": "Oggi abbiamo con noi Pietro Sala, che di mestiere accorda pianoforti. Pietro, è un lavoro che si impara a scuola? — In parte sì, ho frequentato un corso di due anni a Cremona. Ma il mestiere vero me l'ha insegnato un vecchio accordatore che accompagnavo nelle case. Diceva sempre che prima si ascolta la persona, poi lo strumento. — In che senso? — Vede, un pianista professionista vuole un suono brillante, mentre chi suona per rilassarsi la sera spesso lo preferisce più morbido. Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno. — Qual è stato il pianoforte più difficile? — Quello di una scuola di montagna: era rimasto per anni accanto a una stufa. Mi avevano detto di buttarlo. Ci ho lavorato quattro giorni e non mi sono fatto pagare, ma adesso i bambini lo usano ogni mattina. — E Lei, suona? — Male! Mia figlia, invece, studia al conservatorio. Ogni tanto mi chiama perché dice che il suo pianoforte è scordato, ma io credo che sia una scusa per vedermi.",
+          "question": "Perché il pianoforte della scuola era rovinato?",
+          "options": [
+            "Era molto vecchio",
+            "I bambini lo avevano rotto",
+            "Era stato all'aperto",
+            "Era stato troppo vicino al calore"
+          ],
+          "answer": 3,
+          "explanation": "Nel testo: «era rimasto per anni accanto a una stufa.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e11",
+          "instruction": "D.1 – Testo 2 (4/5). Ascolta e rispondi.",
+          "audioText": "Oggi abbiamo con noi Pietro Sala, che di mestiere accorda pianoforti. Pietro, è un lavoro che si impara a scuola? — In parte sì, ho frequentato un corso di due anni a Cremona. Ma il mestiere vero me l'ha insegnato un vecchio accordatore che accompagnavo nelle case. Diceva sempre che prima si ascolta la persona, poi lo strumento. — In che senso? — Vede, un pianista professionista vuole un suono brillante, mentre chi suona per rilassarsi la sera spesso lo preferisce più morbido. Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno. — Qual è stato il pianoforte più difficile? — Quello di una scuola di montagna: era rimasto per anni accanto a una stufa. Mi avevano detto di buttarlo. Ci ho lavorato quattro giorni e non mi sono fatto pagare, ma adesso i bambini lo usano ogni mattina. — E Lei, suona? — Male! Mia figlia, invece, studia al conservatorio. Ogni tanto mi chiama perché dice che il suo pianoforte è scordato, ma io credo che sia una scusa per vedermi.",
+          "question": "Che cosa ha fatto Pietro per la scuola?",
+          "options": [
+            "Ha comprato un pianoforte nuovo",
+            "Ha dato lezioni ai bambini",
+            "Ha lavorato gratis",
+            "Ha consigliato di buttare lo strumento"
+          ],
+          "answer": 2,
+          "explanation": "Nel testo: «non mi sono fatto pagare.»"
+        },
+        {
+          "type": "listen_choose",
+          "id": "celi-15-l3-e12",
+          "instruction": "D.1 – Testo 2 (5/5). Ascolta e rispondi.",
+          "audioText": "Oggi abbiamo con noi Pietro Sala, che di mestiere accorda pianoforti. Pietro, è un lavoro che si impara a scuola? — In parte sì, ho frequentato un corso di due anni a Cremona. Ma il mestiere vero me l'ha insegnato un vecchio accordatore che accompagnavo nelle case. Diceva sempre che prima si ascolta la persona, poi lo strumento. — In che senso? — Vede, un pianista professionista vuole un suono brillante, mentre chi suona per rilassarsi la sera spesso lo preferisce più morbido. Se non glielo chiedo, rischio di fare un lavoro perfetto che però non piace a nessuno. — Qual è stato il pianoforte più difficile? — Quello di una scuola di montagna: era rimasto per anni accanto a una stufa. Mi avevano detto di buttarlo. Ci ho lavorato quattro giorni e non mi sono fatto pagare, ma adesso i bambini lo usano ogni mattina. — E Lei, suona? — Male! Mia figlia, invece, studia al conservatorio. Ogni tanto mi chiama perché dice che il suo pianoforte è scordato, ma io credo che sia una scusa per vedermi.",
+          "question": "Secondo Pietro, perché la figlia lo chiama?",
+          "options": [
+            "Perché non sa accordare il pianoforte",
+            "Perché ha voglia di stare con lui",
+            "Perché ha bisogno di soldi",
+            "Perché vuole suonare con lui"
+          ],
+          "answer": 1,
+          "explanation": "Nel testo: «credo che sia una scusa per vedermi.»"
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e13",
+          "instruction": "D.2 (1/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "La biblioteca comunale resterà chiusa per lavori fino al dieci settembre.",
+          "text": "La biblioteca comunale resterà chiusa per ___ fino al dieci settembre.",
+          "answers": [
+            "lavori"
+          ],
+          "explanation": "La parola è «lavori»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e14",
+          "instruction": "D.2 (2/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Per iscriversi è sufficiente compilare il modulo sul sito.",
+          "text": "Per iscriversi è sufficiente compilare il ___ sul sito.",
+          "answers": [
+            "modulo"
+          ],
+          "explanation": "La parola è «modulo»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e15",
+          "instruction": "D.2 (3/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "La visita guidata è compresa nel prezzo del biglietto.",
+          "text": "La visita guidata è ___ nel prezzo del biglietto.",
+          "answers": [
+            "compresa"
+          ],
+          "explanation": "La parola è «compresa»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e16",
+          "instruction": "D.2 (4/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Si prega di conservare lo scontrino per eventuali cambi.",
+          "text": "Si prega di ___ lo scontrino per eventuali cambi.",
+          "answers": [
+            "conservare"
+          ],
+          "explanation": "La parola è «conservare»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e17",
+          "instruction": "D.2 (5/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Le temperature scenderanno a partire da giovedì.",
+          "text": "Le temperature ___ a partire da giovedì.",
+          "answers": [
+            "scenderanno"
+          ],
+          "explanation": "La parola è «scenderanno»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e18",
+          "instruction": "D.2 (6/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Il corso è rivolto a chi ha già una conoscenza di base della lingua.",
+          "text": "Il corso è rivolto a chi ha già una conoscenza di ___ della lingua.",
+          "answers": [
+            "base"
+          ],
+          "explanation": "La parola è «base»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e19",
+          "instruction": "D.2 (7/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "In caso di assenza, bisogna avvisare la segreteria.",
+          "text": "In caso di ___, bisogna avvisare la segreteria.",
+          "answers": [
+            "assenza"
+          ],
+          "explanation": "La parola è «assenza»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e20",
+          "instruction": "D.2 (8/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Abbiamo dovuto rimandare la gita a causa del maltempo.",
+          "text": "Abbiamo dovuto ___ la gita a causa del maltempo.",
+          "answers": [
+            "rimandare"
+          ],
+          "explanation": "La parola è «rimandare»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e21",
+          "instruction": "D.2 (9/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "I posti sono limitati, quindi è consigliata la prenotazione.",
+          "text": "I posti sono limitati, quindi è ___ la prenotazione.",
+          "answers": [
+            "consigliata"
+          ],
+          "explanation": "La parola è «consigliata»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-15-l3-e22",
+          "instruction": "D.2 (10/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Il nuovo ponte sarà inaugurato alla presenza del sindaco.",
+          "text": "Il nuovo ponte sarà ___ alla presenza del sindaco.",
+          "answers": [
+            "inaugurato"
+          ],
+          "explanation": "La parola è «inaugurato»."
+        }
+      ]
+    },
+    {
+      "id": "celi-15-l4",
+      "title": "Prova orale (15 min + 15 min di preparazione)",
+      "minutes": 15,
+      "timed": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "celi-15-l4-e01",
+          "instruction": "Prima di cominciare.",
+          "prompt": "Durante l'orale non ricordi una parola. Che cosa ti conviene fare?",
+          "options": [
+            "Fermarti e aspettare",
+            "Dirla in inglese",
+            "Spiegarla con altre parole",
+            "Cambiare argomento"
+          ],
+          "answer": 2,
+          "explanation": "«È quella cosa che serve per…»: girare intorno a una parola è una strategia che gli esaminatori apprezzano."
+        },
+        {
+          "type": "grammar_note",
+          "id": "celi-15-l4-e02",
+          "title": "Istruzioni della simulazione 3",
+          "body": "Leggi i materiali e prenditi **15 minuti di preparazione**: annota parole chiave, non frasi intere. Poi parla per circa **15 minuti**, senza fermarti.\n\n**Materiali:**\n- **Foto:** un mercato all'aperto in autunno: in primo piano un'anziana sceglie delle mele, il venditore le porge un sacchetto; a destra un ragazzo fotografa i banchi con il telefono; sullo sfondo, una piazza con gli ombrelloni aperti.\n- **Testo:** «Sempre più scuole italiane propongono la settimana corta: lezioni dal lunedì al venerdì e sabato libero. Le famiglie apprezzano il fine settimana intero, e le scuole risparmiano sul riscaldamento. Le giornate, però, diventano più lunghe, e alcuni insegnanti notano che all'ultima ora i ragazzi non riescono più a concentrarsi.»\n- **Role-play:** Hai prenotato una camera tranquilla in un albergo, ma ti hanno dato una stanza sulla strada, molto rumorosa. Parla con il portiere e trova una soluzione.",
+          "examples": [
+            {
+              "it": "Come si dice… è quella cosa che serve per aprire le bottiglie.",
+              "en": "What's it called… it's that thing you use to open bottles."
+            }
+          ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-15-l4-e03",
+          "instruction": "1. Presentazione (1–2 minuti).",
+          "prompt": "«Buongiorno. Si presenti: ci parli di sé, delle sue giornate e del suo rapporto con l'italiano.»",
+          "keywords": [
+            "mi chiamo",
+            "di solito",
+            "italiano"
+          ],
+          "modelAnswer": "Buongiorno, mi chiamo {name}. Vivo in una città di medie dimensioni e lavoro in un ufficio, ma di solito il pomeriggio riesco a dedicare un po' di tempo a me. Ho cominciato a studiare italiano per caso, dopo una vacanza in Umbria, e non ho più smesso. Oggi leggo libri in italiano e parlo ogni settimana con un'amica di Perugia. Vorrei che un giorno questa lingua diventasse parte del mio lavoro.",
+          "explanation": "Chi sei, le tue giornate, l'italiano: tre punti, tre blocchi di frasi."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-15-l4-e04",
+          "instruction": "2. Foto: descrivi e commenta (2–3 minuti).",
+          "prompt": "Descrivi la foto del mercato (vedi i materiali): scena, dettagli, ipotesi.",
+          "keywords": [
+            "in primo piano",
+            "sullo sfondo",
+            "credo che"
+          ],
+          "modelAnswer": "La foto mostra un mercato all'aperto, credo che sia autunno perché sui banchi ci sono mele e zucche. In primo piano si vede una signora anziana che sceglie la frutta con attenzione, mentre il venditore le porge un sacchetto. Sembra che si conoscano da tempo. A destra c'è un ragazzo che fotografa i banchi: forse è un turista. Sullo sfondo si vede una piazza con degli ombrelloni aperti. È una scena tranquilla, che mi fa pensare al mercato del mio quartiere.",
+          "explanation": "Scena, dettagli, ipotesi e un collegamento personale."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-15-l4-e05",
+          "instruction": "2b. Rispondi all'esaminatore.",
+          "prompt": "«Lei preferisce fare la spesa al mercato o al supermercato? Pensa che i mercati abbiano un futuro?»",
+          "keywords": [
+            "preferisco",
+            "perché",
+            "penso che"
+          ],
+          "modelAnswer": "Dipende dal tempo che ho. Durante la settimana vado al supermercato, perché è aperto fino a tardi. Il sabato, invece, preferisco il mercato: la frutta è più buona e si scambiano due parole. Penso che i mercati abbiano un futuro, a patto che cambino gli orari. Se fossero aperti anche la sera, ci andrebbero molte più persone.",
+          "explanation": "Opinione, motivo, condizione: a patto che + congiuntivo."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-15-l4-e06",
+          "instruction": "3. Testo: riassumi (2 minuti).",
+          "prompt": "Riassumi con parole tue il testo sulla settimana corta a scuola (vedi i materiali).",
+          "keywords": [
+            "il testo parla",
+            "sabato",
+            "però"
+          ],
+          "modelAnswer": "Il testo parla della settimana corta, che si sta diffondendo nelle scuole italiane: si va a scuola dal lunedì al venerdì e il sabato si resta a casa. Ci sono dei vantaggi sia per le famiglie, che hanno due giorni liberi, sia per le scuole, che spendono meno per il riscaldamento. C'è però anche uno svantaggio: le giornate sono più lunghe e, secondo alcuni insegnanti, alla fine i ragazzi sono stanchi e distratti.",
+          "explanation": "Sia… sia, il contrasto con però, e nessuna frase copiata."
+        },
+        {
+          "type": "speak_respond",
+          "id": "celi-15-l4-e07",
+          "instruction": "3b. Rispondi all'esaminatore.",
+          "prompt": "«Com'era la sua settimana a scuola? Secondo Lei, che cosa sarebbe meglio per i ragazzi?»",
+          "keywords": [
+            "andavo",
+            "secondo me",
+            "sarebbe"
+          ],
+          "modelAnswer": "Quando ero piccolo andavo a scuola dal lunedì al venerdì, dalle nove alle tre, e mi trovavo bene. Secondo me il sabato libero è importante, perché i ragazzi hanno bisogno di riposarsi e di fare altre cose. Sarebbe meglio, però, che le ultime ore fossero dedicate allo sport o alla musica, così nessuno si addormenterebbe sul banco.",
+          "explanation": "Imperfetto per le abitudini, poi un'opinione con il condizionale."
+        },
+        {
+          "type": "roleplay",
+          "id": "celi-15-l4-e08",
+          "instruction": "4. Role-play: la camera rumorosa (3–4 minuti).",
+          "scenario": "Role card: You booked a quiet room, but the hotel gave you one facing a very noisy street. Talk to the receptionist and find a solution.",
+          "partnerVoice": "man",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buonasera, tutto bene con la camera?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buonasera. Veramente no: avevo prenotato una camera tranquilla, ma quella che mi avete dato è sulla strada e c'è molto rumore.",
+              "hint": "Explain the problem politely.",
+              "keywords": [
+                "prenotato",
+                "tranquilla",
+                "rumore"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mi dispiace. Purtroppo stasera l'albergo è quasi pieno."
+            },
+            {
+              "speaker": "you",
+              "text": "Capisco, ma nella prenotazione l'avevo scritto chiaramente. Non ci sarebbe una camera sul cortile, anche più piccola?",
+              "hint": "Insist politely and suggest an alternative.",
+              "keywords": [
+                "prenotazione",
+                "cortile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ne ho una al terzo piano, ma è senza balcone e l'ascensore è guasto."
+            },
+            {
+              "speaker": "you",
+              "text": "Il balcone non mi serve, purché si possa dormire. Qualcuno potrebbe aiutarmi con le valigie?",
+              "hint": "Accept on a condition and ask for help.",
+              "keywords": [
+                "purché",
+                "valigie"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Certo, ci penso io. E per il disturbo, la colazione di domani la offriamo noi."
+            },
+            {
+              "speaker": "you",
+              "text": "È molto gentile, La ringrazio. Allora aspetto qui, faccia con calma.",
+              "hint": "Thank and close.",
+              "keywords": [
+                "ringrazio"
+              ]
+            }
+          ],
+          "explanation": "Hai insistito con cortesia, proposto un'alternativa e chiuso ringraziando?"
+        },
+        {
+          "type": "free_write",
+          "id": "celi-15-l4-e09",
+          "instruction": "Autovalutazione dell'orale.",
+          "prompt": "Scrivi una breve autovalutazione (almeno 40 parole): dai a te stesso un punteggio da 1 a 5 per ciascuno dei quattro criteri e indica una cosa da migliorare per ognuno.",
+          "minWords": 40,
+          "checklist": [
+            "Competenza lessicale: parole precise e varie? (1–5)",
+            "Competenza grammaticale: strutture varie con pochi errori? (1–5)",
+            "Competenza sociolinguistica: Lei, partecipazione attiva? (1–5)",
+            "Competenza fonetica: pronuncia chiara, doppie, intonazione? (1–5)",
+            "Ho moltiplicato il totale per 3 e l'ho confrontato con il minimo di 33/60."
+          ],
+          "modelAnswer": "Lessico: 3. Ho descritto bene la foto, ma mi mancavano le parole per parlare della scuola.\nGrammatica: 4. Ho usato purché e a patto che, con un solo errore.\nSociolinguistica: 4. Nel role-play ho insistito senza essere scortese.\nFonetica: 3. Devo parlare più lentamente e curare le doppie.\nTotale: 14 × 3 = 42/60, sopra il minimo di 33.",
+          "explanation": "Confronta questa autovalutazione con quella delle prime due simulazioni: che cosa è migliorato?"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "il guasto",
+      "en": "fault, breakdown",
+      "example": "La scheda spiega il guasto."
+    },
+    {
+      "it": "il pezzo di ricambio",
+      "en": "spare part",
+      "example": "La scuola compra i pezzi di ricambio."
+    },
+    {
+      "it": "sfuso",
+      "en": "loose, unpackaged",
+      "example": "Al mercato compro la frutta sfusa."
+    },
+    {
+      "it": "rimpiangere",
+      "en": "to miss, to regret",
+      "example": "Per mesi ho rimpianto la città."
+    },
+    {
+      "it": "cedere",
+      "en": "to hand over, to give up",
+      "example": "Ho ceduto l'attività a mia cugina."
+    },
+    {
+      "it": "dare il cambio",
+      "en": "to take over from someone",
+      "example": "Cerca volontari che possano darle il cambio."
+    },
+    {
+      "it": "arrangiarsi",
+      "en": "to make do, to manage",
+      "example": "In cucina bisognava arrangiarsi."
+    },
+    {
+      "it": "adeguarsi",
+      "en": "to adapt",
+      "example": "Le aziende si stanno adeguando."
+    },
+    {
+      "it": "accordare",
+      "en": "to tune",
+      "example": "Di mestiere accorda pianoforti."
+    },
+    {
+      "it": "il disappunto",
+      "en": "annoyance, displeasure",
+      "example": "Vorrei esprimere il mio disappunto."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "celi-15-t1",
+      "rule": "A patto che, purché + congiuntivo",
+      "tip": "Per mettere una condizione usa a patto che, purché o a condizione che, sempre con il congiuntivo.",
+      "example": {
+        "it": "Accetto, purché si possa dormire.",
+        "en": "I accept, as long as one can sleep."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Vengo anch'io, purché non ___ (essere) troppo tardi.",
+        "answers": [
+          "sia"
+        ]
+      }
+    },
+    {
+      "id": "celi-15-t2",
+      "rule": "C'è chi + verbo singolare",
+      "tip": "C'è chi significa «alcune persone», ma il verbo è al singolare.",
+      "example": {
+        "it": "C'è chi produce birra con il pane.",
+        "en": "Some people make beer with bread."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "C'è chi ___ (preferire) il mercato al supermercato.",
+        "answers": [
+          "preferisce"
+        ]
+      }
+    },
+    {
+      "id": "celi-15-t3",
+      "rule": "Parole derivate: attento al senso",
+      "tip": "Nella C.3 la frase può chiedere un contrario: controlla se il senso è negativo e aggiungi in-, im-, il-, ir- o s-.",
+      "example": {
+        "it": "È inaccettabile.",
+        "en": "It's unacceptable."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "È ___ finire in un'ora: ci vogliono tre giorni. (POSSIBILE)",
+        "answers": [
+          "impossibile"
+        ]
+      }
+    }
+  ]
+}

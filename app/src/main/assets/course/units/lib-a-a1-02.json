@@ -99,7 +99,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-02-l2-e2",
           "stage": "practise",
-          "audioText": "Ristorante La Lanterna, buonasera. Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. A che ora? Alle otto, se possibile. Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene. A che nome? Bianchi, Luca Bianchi. Perfetto, signor Bianchi, il tavolo è prenotato.",
+          "audioText": "Ristorante La Lanterna, buonasera. — Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. — A che ora? — Alle otto, se possibile. — Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. — Alle nove va bene. — A che nome? — Bianchi, Luca Bianchi. — Perfetto, signor Bianchi, il tavolo è prenotato.",
           "question": "Per quante persone prenota?",
           "options": [
             "Due",
@@ -113,7 +113,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-02-l2-e3",
           "stage": "practise",
-          "audioText": "Ristorante La Lanterna, buonasera. Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. A che ora? Alle otto, se possibile. Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene. A che nome? Bianchi, Luca Bianchi. Perfetto, signor Bianchi, il tavolo è prenotato.",
+          "audioText": "Ristorante La Lanterna, buonasera. — Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. — A che ora? — Alle otto, se possibile. — Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. — Alle nove va bene. — A che nome? — Bianchi, Luca Bianchi. — Perfetto, signor Bianchi, il tavolo è prenotato.",
           "question": "A che ora prenota alla fine?",
           "options": [
             "Alle nove",
@@ -127,7 +127,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-02-l2-e4",
           "stage": "practise",
-          "audioText": "Ristorante La Lanterna, buonasera. Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. A che ora? Alle otto, se possibile. Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene. A che nome? Bianchi, Luca Bianchi. Perfetto, signor Bianchi, il tavolo è prenotato.",
+          "audioText": "Ristorante La Lanterna, buonasera. — Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera. — A che ora? — Alle otto, se possibile. — Mi dispiace, alle otto siamo pieni. Abbiamo posto alle otto e mezza oppure alle nove. — Alle nove va bene. — A che nome? — Bianchi, Luca Bianchi. — Perfetto, signor Bianchi, il tavolo è prenotato.",
           "question": "Come si chiama il cliente?",
           "options": [
             "Marco Rossi",

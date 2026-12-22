@@ -959,6 +959,7 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
                 expected = e.answers.joinToString(", "),
                 expectedLabel = "Missing words",
                 note = "$right of ${results.size} words right",
+                share = right.toDouble() / results.size,
             ),
         )
     }
@@ -1001,6 +1002,7 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
                 expected = e.gaps.joinToString(", ") { it.answers.firstOrNull().orEmpty() },
                 expectedLabel = "Missing words",
                 note = "$right of ${results.size} gaps right",
+                share = right.toDouble() / results.size,
             ),
         )
     }
