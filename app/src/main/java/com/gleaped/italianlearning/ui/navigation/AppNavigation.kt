@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.navigation
 
+import androidx.navigation.navArgument
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalDensity
+import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.session.SessionEndScreen
 import com.gleaped.italianlearning.domain.practice.ActiveSession
 import androidx.compose.ui.text.style.TextOverflow
@@ -105,6 +109,7 @@ object Routes {
     const val PAPERS = "papers"
     const val VERBS = "verbs"
     const val GYM = "gym"
+    const val GYM_DOOR = "gym/{door}"
     const val FORMAL = "formal"
     const val FLUENCY = "fluency"
     const val DICTOGLOSS = "dictogloss"
@@ -117,7 +122,7 @@ object Routes {
     const val PREPOSITIONS = "prepositions"
     const val CONNECTORS = "connectors"
     const val COLLOCATIONS = "collocations"
-    const val WORD = "word/{lemmaId}"
+    const val WORD = "word/{lemmaId}?forms={forms}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
     const val DIARY = "diary"
@@ -129,7 +134,9 @@ object Routes {
     fun lesson(unitId: String, lessonId: String) = "lesson/${Uri.encode(unitId)}/${Uri.encode(lessonId)}"
     fun challenge(unitId: String, tipId: String) = "challenge/${Uri.encode(unitId)}/${Uri.encode(tipId)}"
     fun grammarTopic(id: String) = "grammar/topic/${Uri.encode(id)}"
+    fun practiceDoor(id: String) = "gym/${Uri.encode(id)}"
     fun word(lemmaId: Long) = "word/$lemmaId"
+    fun wordForms(lemmaId: Long) = "word/$lemmaId?forms=true"
     fun settingsSection(id: String) = "settings/${Uri.encode(id)}"
 }
 
@@ -314,14 +321,22 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             icon = {
                                 // A quiet dot, not a count: a big number reads as a pile to get through.
                                 if (item.route == Routes.REVIEW && reviewReady > 0) {
-                                    BadgedBox(badge = { Badge() }) {
+                                    BadgedBox(badge = { if (majorca) Badge(containerColor = Majorca.Lemon) else Badge() }) {
                                         Icon(painterResource(item.icon), contentDescription = null)
                                     }
                                 } else {
                                     Icon(painterResource(item.icon), contentDescription = null)
                                 }
                             },
-                            label = { Text(item.label) },
+                            // One line whatever the text size: the icon and the title bar carry the rest.
+                            label = {
+                                Text(
+                                    item.label,
+                                    fontSize = with(LocalDensity.current) { 12.sp * (1.15f / fontScale).coerceAtMost(1f) },
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            },
                             colors = if (majorca) {
                                 NavigationBarItemDefaults.colors(
                                     selectedIconColor = Majorca.Blue,
@@ -399,41 +414,48 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })
                 }
-                composable(Routes.GYM) {
-                    fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
-                    fun lesson(id: String) = nav.navigate(Routes.lesson(Practice.UNIT_ID, id))
-                    com.gleaped.italianlearning.ui.practice.PracticeHubScreen(
-                        onBack = null,
-                        onConversation = { go(Routes.CONVERSATION) },
-                        onOralExam = { go(Routes.ORAL_EXAM) },
-                        onOral = { go(Routes.ORAL) },
-                        onSpeak = { lesson(Practice.SPEAK_LESSON_ID) },
-                        onWeak = { lesson(Practice.WEAK_LESSON_ID) },
-                        onErrors = { lesson(Practice.ERRORS_LESSON_ID) },
-                        onMix = { lesson(Practice.MIX_LESSON_ID) },
-                        onProbe = { lesson(Practice.PROBE_LESSON_ID) },
-                        onOpenLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
-                        onPapers = { go(Routes.PAPERS) },
-                        onEars = { go(Routes.EARS) },
-                        onNumbers = { go(Routes.NUMBERS) },
-                        onRadio = { go(Routes.RADIO) },
-                        onWalk = { go(Routes.WALK) },
-                        onVerbs = { go(Routes.VERBS) },
-                        onPronouns = { go(Routes.PRONOUNS) },
-                        onPrepositions = { go(Routes.PREPOSITIONS) },
-                        onConnectors = { go(Routes.CONNECTORS) },
-                        onCollocations = { go(Routes.COLLOCATIONS) },
-                        onTraps = { go(Routes.TRAPS) },
-                        onDiary = { go(Routes.DIARY) },
-                        onFormal = { go(Routes.FORMAL) },
-                        // A revisit chain ends back here, on the Palestra.
-                        onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
-                        onFluency = { go(Routes.FLUENCY) },
-                        onDictogloss = { go(Routes.DICTOGLOSS) },
-                    )
+                // Pratica, and each of its doors.
+                listOf(Routes.GYM, Routes.GYM_DOOR).forEach { practiceRoute ->
+                    composable(practiceRoute) { entry ->
+                        fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
+                        fun lesson(id: String) = nav.navigate(Routes.lesson(Practice.UNIT_ID, id))
+                        com.gleaped.italianlearning.ui.practice.PracticeHubScreen(
+                            onBack = if (practiceRoute == Routes.GYM_DOOR) { { nav.popBackStack() } } else null,
+                            door = PracticeDoor.of(entry.arguments?.getString("door")),
+                            onDoor = { go(Routes.practiceDoor(it.id)) },
+                            onTexts = { go(Routes.WRITING) },
+                            onOpenRule = { nav.navigate(Routes.grammarTopic(it)) },
+                            onConversation = { go(Routes.CONVERSATION) },
+                            onOralExam = { go(Routes.ORAL_EXAM) },
+                            onOral = { go(Routes.ORAL) },
+                            onSpeak = { lesson(Practice.SPEAK_LESSON_ID) },
+                            onWeak = { lesson(Practice.WEAK_LESSON_ID) },
+                            onErrors = { lesson(Practice.ERRORS_LESSON_ID) },
+                            onMix = { lesson(Practice.MIX_LESSON_ID) },
+                            onProbe = { lesson(Practice.PROBE_LESSON_ID) },
+                            onOpenLesson = { u, l -> nav.navigate(Routes.lesson(u, l)) },
+                            onPapers = { go(Routes.PAPERS) },
+                            onEars = { go(Routes.EARS) },
+                            onNumbers = { go(Routes.NUMBERS) },
+                            onRadio = { go(Routes.RADIO) },
+                            onWalk = { go(Routes.WALK) },
+                            onVerbs = { go(Routes.VERBS) },
+                            onPronouns = { go(Routes.PRONOUNS) },
+                            onPrepositions = { go(Routes.PREPOSITIONS) },
+                            onConnectors = { go(Routes.CONNECTORS) },
+                            onCollocations = { go(Routes.COLLOCATIONS) },
+                            onTraps = { go(Routes.TRAPS) },
+                            onDiary = { go(Routes.DIARY) },
+                            onFormal = { go(Routes.FORMAL) },
+                            // A revisit chain ends back here, on the Palestra.
+                            onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
+                            onFluency = { go(Routes.FLUENCY) },
+                            onDictogloss = { go(Routes.DICTOGLOSS) },
+                        )
+                    }
                 }
                 composable(Routes.DICTOGLOSS) {
-                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() }, onOpenWord = { nav.navigate(Routes.word(it)) })
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() }, onOpenWord = { nav.navigate(Routes.wordForms(it)) })
                 }
                 composable(Routes.FLUENCY) {
                     com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })
@@ -556,9 +578,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenEntry = { nav.navigate(Routes.word(it)) },
                     )
                 }
-                composable(Routes.WORD) { entry ->
+                composable(
+                    Routes.WORD,
+                    arguments = listOf(navArgument("forms") { nullable = true; defaultValue = null }),
+                ) { entry ->
                     WordEntryScreen(
                         lemmaId = entry.arguments?.getString("lemmaId")?.toLongOrNull() ?: -1L,
+                        toForms = entry.arguments?.getString("forms") == "true",
                         onBack = { nav.popBackStack() },
                         onOpenEntry = { nav.navigate(Routes.word(it)) },
                     )
@@ -605,7 +631,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                                 popUpTo(Routes.CHALLENGE) { inclusive = true }
                             }
                         },
-                        onOpenWord = { nav.navigate(Routes.word(it)) },
+                        onOpenWord = { nav.navigate(Routes.wordForms(it)) },
                     )
                 }
                 composable(Routes.LESSON) { entry ->
@@ -625,7 +651,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             nav.navigateTopLevel(Routes.REVIEW)
                         },
                         onOpenRule = { nav.navigate(Routes.grammarTopic(it)) },
-                        onOpenWord = { nav.navigate(Routes.word(it)) },
+                        onOpenWord = { nav.navigate(Routes.wordForms(it)) },
                         sessionNextLabel = if (session?.isCurrentLesson(unitId, lessonId) == true) nextLabel() else null,
                         onSessionNext = { advanceSession() },
                         onSessionPause = {

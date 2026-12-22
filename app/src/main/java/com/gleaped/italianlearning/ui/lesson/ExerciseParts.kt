@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.ui.semantics.selected
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import com.gleaped.italianlearning.domain.lesson.InstructionHelp
+import com.gleaped.italianlearning.content.Exercise
 import com.gleaped.italianlearning.domain.speech.SpokenWord
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.SpanStyle
@@ -159,6 +163,12 @@ fun AnswerField(
                 if (it.text != value) onValueChange(it.text)
             },
             enabled = enabled,
+            // A checked answer stays easy to read: it is what the correction below talks about.
+            colors = OutlinedTextFieldDefaults.colors(
+                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                disabledBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            ),
             label = if (label.isNotEmpty()) { { Text(label) } } else null,
             singleLine = singleLine,
             minLines = minLines,
@@ -303,6 +313,18 @@ fun PrimaryActionBar(state: PrimaryActionState) {
     }
 }
 
+/** What to do in this exercise: its instruction, with plain English beneath for a beginner at [level]. */
+@Composable
+fun InstructionText(exercise: Exercise, level: String? = null) {
+    val lines = remember(exercise, level) { InstructionHelp.lines(exercise, level) }
+    if (lines.isEmpty()) return
+    // Plain and quiet: the exercise below is what the eye should land on.
+    Column {
+        Text(lines.first(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        lines.drop(1).forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+}
+
 /** An answer option; after answering, the correct one turns green and a wrong pick red. */
 @Composable
 fun OptionButton(
@@ -328,6 +350,7 @@ fun OptionButton(
         onClick = onClick,
         enabled = !answered,
         modifier = Modifier.fillMaxWidth().semantics {
+            this.selected = selected
             if (mark == "✓") stateDescription = "Correct"
             if (mark == "✗") stateDescription = "Not correct"
         },

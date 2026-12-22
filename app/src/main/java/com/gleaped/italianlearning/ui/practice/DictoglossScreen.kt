@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -60,7 +61,8 @@ fun DictoglossScreen(onBack: () -> Unit, onOpenWord: (Long) -> Unit = {}) {
     DisposableEffect(Unit) { onDispose { tts.stop() } }
     val units by produceState<Collection<CourseUnit>?>(null, container) { value = container.content.load().units.values }
     val today = LocalDate.now().toEpochDay()
-    var level by rememberSaveable { mutableStateOf("B1") }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    val level = picked ?: rememberPracticeLevel(Dictogloss.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     val texts = remember(units, level) { units?.let { Dictogloss.texts(it, level) } }
     val text = texts?.let { Dictogloss.pick(it, today, shift) }
@@ -98,7 +100,7 @@ fun DictoglossScreen(onBack: () -> Unit, onOpenWord: (Long) -> Unit = {}) {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Dictogloss.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { level = l; shift = 0 }, label = { Text(l) }) }
+                        Dictogloss.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
                     }
                 }
                 if (text == null) {

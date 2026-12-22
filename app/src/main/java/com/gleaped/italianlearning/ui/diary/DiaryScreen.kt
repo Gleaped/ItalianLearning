@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.diary
 
+import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -64,7 +65,8 @@ fun DiaryScreen(onBack: () -> Unit) {
     val diary = entries.filter { Diary.isDiary(it) }
     val todayEntry = diary.firstOrNull { Diary.dayOf(it) == today }
 
-    var level by rememberSaveable { mutableStateOf("B1") }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     var editing by rememberSaveable { mutableStateOf(false) }
     var draft by rememberSaveable { mutableStateOf("") }
@@ -105,7 +107,7 @@ fun DiaryScreen(onBack: () -> Unit) {
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Diary.LEVELS.forEach { l ->
-                        FilterChip(selected = level == l, onClick = { level = l }, label = { Text(l) })
+                        FilterChip(selected = level == l, onClick = { picked = l }, label = { Text(l) })
                     }
                 }
                 Card(

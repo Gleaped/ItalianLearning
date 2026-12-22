@@ -62,7 +62,6 @@ fun ChooseMoodView(e: ChooseMood, answered: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         LookupText(e.sentence.replace("___", "_____"), style = MaterialTheme.typography.titleLarge)
         if (e.verb.isNotBlank()) Hint(e.verb)
-        Text("Which mood?", style = MaterialTheme.typography.labelLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             e.options.forEachIndexed { i, option ->
                 Column(Modifier.weight(1f)) {
@@ -93,7 +92,6 @@ fun FindTriggerView(e: FindTrigger, answered: Boolean, actions: ExerciseActions)
     val span = remember(e) { Grader.triggerSpan(e.sentence, e.trigger) }
     var picked by remember(e) { mutableIntStateOf(-1) }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("Tap the word that triggers the mood.", style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             tokens.forEachIndexed { i, token ->
                 val inTrigger = span != null && i in span
@@ -166,7 +164,6 @@ fun SortBucketsView(e: SortBuckets, answered: Boolean, actions: ExerciseActions)
     val picks = remember(e) { mutableStateListOf(*Array(e.items.size) { -1 }) }
     var results by remember(e) { mutableStateOf<List<Boolean>?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Put each one in the right group.", style = MaterialTheme.typography.labelLarge)
         e.items.forEachIndexed { i, item ->
             val ok = results?.getOrNull(i)
             OutlinedCard(Modifier.fillMaxWidth()) {

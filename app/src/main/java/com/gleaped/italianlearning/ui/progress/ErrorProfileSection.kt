@@ -28,16 +28,14 @@ fun ErrorProfileSection(onDrill: () -> Unit) {
     Text("I tuoi errori", style = MaterialTheme.typography.titleLarge)
     if (profile.isEmpty()) {
         Text(
-            "Not enough yet. Each wrong typed answer is sorted by kind (article, preposition, ending and so on) " +
-                "and after a few the pattern shows here, with a round to work on it.",
+            "Nothing yet. After a few slips the pattern shows here.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         return
     }
     Text(
-        "Your typed mistakes of the last ${ErrorLog.WINDOW_DAYS} days, by kind. Most learners slip in a few places again and again, " +
-            "so working on the top one pays off most.",
+        "By kind, over the last ${ErrorLog.WINDOW_DAYS} days.",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

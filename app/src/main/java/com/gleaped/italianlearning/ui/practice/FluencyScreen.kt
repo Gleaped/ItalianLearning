@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -75,7 +76,8 @@ fun FluencyScreen(onBack: () -> Unit) {
     DisposableEffect(Unit) { onDispose { recorder.release() } }
 
     val today = LocalDate.now().toEpochDay()
-    var level by rememberSaveable { mutableStateOf("B1") }
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     val prompt = Diary.promptFor(today, level, shift)
 
@@ -172,7 +174,7 @@ fun FluencyScreen(onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Diary.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { level = l; shift = 0 }, label = { Text(l) }) }
+                        Diary.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
                     }
                     TextButton(onClick = { shift++ }) { Text("Another topic") }
                     last?.let { s ->

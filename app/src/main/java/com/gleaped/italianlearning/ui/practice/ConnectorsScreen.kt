@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +60,6 @@ private class GapChoiceConfig(
     val intro: String,
     val asset: String,
     val levels: List<Triple<String, String, String>>,
-    val defaultLevel: String,
     val memory: MemoryDrill,
 )
 
@@ -74,7 +74,6 @@ private val CONNECTORS = GapChoiceConfig(
         Triple("B2", "Fino al B2", "sebbene, purché, affinché, tuttavia, nonostante, a meno che"),
         Triple("C1", "Tutti", "qualunque cosa, per quanto, a patto che, tant'è che"),
     ),
-    defaultLevel = "B2",
     memory = MemoryDrill.CONNECTORS,
 )
 
@@ -89,7 +88,6 @@ private val COLLOCATIONS = GapChoiceConfig(
         Triple("B1", "Fino al B1", "fare a meno di, dare ragione, prendere in giro"),
         Triple("C1", "Tutte", "tenere conto, dare retta, mettere in dubbio, avere luogo"),
     ),
-    defaultLevel = "B1",
     memory = MemoryDrill.COLLOCATIONS,
 )
 
@@ -117,7 +115,9 @@ private fun GapChoiceScreen(
     val context = LocalContext.current
     var gaps by remember { mutableStateOf<List<ConnectorGap>>(emptyList()) }
     var phase by remember { mutableStateOf(ConPhase.SETUP) }
-    var level by remember { mutableStateOf(config.defaultLevel) }
+    var chosen by remember { mutableStateOf<String?>(null) }
+    val suited = rememberPracticeLevel(config.levels.map { it.first })
+    val level = chosen ?: suited
     var items by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
@@ -183,7 +183,7 @@ private fun GapChoiceScreen(
                     Text(config.heading, style = MaterialTheme.typography.titleLarge)
                     Text(config.intro, style = MaterialTheme.typography.bodyMedium)
                     config.levels.forEach { (code, title, detail) ->
-                        Card(onClick = { level = code }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { chosen = code }, modifier = Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(title, style = MaterialTheme.typography.titleMedium)

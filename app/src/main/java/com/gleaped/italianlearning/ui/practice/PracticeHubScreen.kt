@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.gleaped.italianlearning.ui.progress.NotebookSection
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.practice.GuidedSession
@@ -30,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.gleaped.italianlearning.domain.practice.DailyDrill
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedCard
@@ -44,23 +45,32 @@ import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.OverviewViewModel
 import java.time.LocalDate
 
-/** One drill in the Palestra. */
+/** One round or drill behind a door. */
 data class Drill(
     val title: String,
     val detail: String,
     val minutes: String,
     val onOpen: () -> Unit,
-    /** The drill as Today knows it, when it remembers its items; its due count is shown. */
-    val daily: DailyDrill? = null,
 )
 
-/** A group of drills for one skill. */
-data class DrillGroup(val title: String, val subtitle: String, val drills: List<Drill>)
+/** The doors of Pratica: what you feel like doing, each with one recommended round and then its list. */
+enum class PracticeDoor(val id: String, val title: String, val english: String) {
+    SPEAK("parlare", "Parlare", "Talk with someone, or say it aloud"),
+    READ("leggere", "Leggere e ascoltare", "A text or a recording at your level"),
+    ERRORS("errori", "I tuoi errori", "A second go at what slipped"),
+    TRAIN("allenamento", "Allenamento", "A quick drill"),
+    WRITE("scrivere", "Scrivere", "A few lines of your own"),
+    EXAM("esame", "Esame", "Get ready for CELI 3"),
+    ;
+
+    companion object {
+        fun of(id: String?): PracticeDoor? = entries.firstOrNull { it.id == id }
+    }
+}
 
 /**
- * The Pratica tab: everything beyond today's session, grouped by what it is for. Speaking and the
- * rounds built from your own mistakes come first; the single-skill drills (the "Palestra") follow.
- * Each group is one card of short rows, so the screen scans as a list rather than a wall of cards.
+ * The Pratica tab: for after today's session, whenever you feel like more. It shows a few doors;
+ * behind each ([door]) is one recommended round and the rest of its list.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -92,6 +102,11 @@ fun PracticeHubScreen(
     onPapers: () -> Unit = {},
     /** Starts a chain of the drills with items due again. */
     onRevisitAll: (List<SessionStep>) -> Unit = {},
+    /** The door that is open, or null on the tab itself. */
+    door: PracticeDoor? = null,
+    onDoor: (PracticeDoor) -> Unit = {},
+    onTexts: () -> Unit = {},
+    onOpenRule: (topicId: String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -101,30 +116,45 @@ fun PracticeHubScreen(
     val topError = ErrorLog.profile(errorLog, LocalDate.now().toEpochDay()).firstOrNull()
     val revisit = rememberDrillRevisits()
 
+    val running by GuidedSessionHolder.state.collectAsStateWithLifecycle()
+
     val speaking = buildList {
         add(Drill("Conversazione", "Talk with a partner who answers what you say", "5 min", onConversation))
         if (o != null && o.speakAvailable) {
             add(
                 Drill(
                     "Parla",
-                    if (o.speakDoneToday) "Done today. Tap to say a few more" else "${SpeakingMix.SIZE} things from your lessons to say aloud",
+                    if (o.speakDoneToday) "Done today. Tap to say a few more" else "Things from your lessons to say aloud",
                     "${SpeakingMix.SIZE} min",
                     onSpeak,
                 ),
             )
         }
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
-        add(Drill("Esame orale", "The CELI 3 oral, rehearsed with an examiner", "15 min", onOralExam))
-        add(Drill("Prova orale", "Record an exam task, listen back and score yourself", "5 min", onOral))
+        add(Drill("In cammino", "Hands-free: hear the English, say the Italian aloud", "5 min", onWalk))
     }
-    val strengthen = buildList {
+    val readListen = buildList {
+        o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
+        o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
+        add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
+        add(Drill("Radio", "Recordings of lessons you've finished, back to back", "10 min", onRadio))
+    }
+    val mistakes = buildList {
         val weak = o?.weakDue ?: 0
         if (weak > 0) {
             val round = minOf(weak, WeakSpots.SESSION_SIZE)
-            add(Drill("Punti deboli", if (weak == 1) "1 item you missed, ready for another go" else "$weak items you missed, ready for another go", "${(round + 1) / 2} min", onWeak))
+            add(Drill("Punti deboli", "Questions you missed, ready for another go", "${(round + 1) / 2} min", onWeak))
         }
-        topError?.let { e ->
-            add(Drill("I tuoi errori", "Your commonest slip lately: ${e.kind.italian.lowercase()}", "5 min", onErrors))
+        topError?.let { e -> add(Drill("Il tuo errore più comune", "Lately: ${e.kind.italian.lowercase()}", "5 min", onErrors)) }
+        if (o?.probeAvailable == true) {
+            add(Drill("Ripasso a distanza", "Questions from weeks ago, to see what has stayed", "5 min", onProbe))
+        }
+    }
+    val training = buildList {
+        val steps = GuidedSession.revisit(revisit)
+        // Not while the day's session is running: starting this would replace it.
+        if (steps.isNotEmpty() && running == null) {
+            add(Drill("Da rivedere", steps.joinToString(" · ") { it.label }, "${GuidedSession.minutes(steps)} min", { onRevisitAll(steps) }))
         }
         if (o != null && o.mixAvailable) {
             add(
@@ -136,59 +166,32 @@ fun PracticeHubScreen(
                 ),
             )
         }
-        if (o?.probeAvailable == true) {
-            add(Drill("Ripasso a distanza", "Questions from weeks ago, to see what has stayed", "5 min", onProbe))
-        }
+        add(Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs))
+        add(Drill("Pronomi", "From lo to gliel'ha data and dammelo", "3 min", onPronouns))
+        add(Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions))
+        add(Drill("Connettivi", "Perché, invece, sebbene, purché", "3 min", onConnectors))
+        add(Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, avere fretta", "3 min", onCollocations))
+        add(Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!", "3 min", onFormal))
+        add(Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps))
+        add(Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars))
+        add(Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers))
     }
-    val readListen = buildList {
-        o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "About ${r.percent}% of the words are ones you know", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
-        o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "About ${l.percent}% of the words are ones you know", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
-        add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
-        add(Drill("Radio", "Recordings of lessons you've finished, back to back", "10 min", onRadio))
+    val writing = listOf(
+        Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
+        Drill("I miei testi", "Everything you have written, with its model answer", "", onTexts),
+    )
+    val exam = buildList {
+        add(Drill("Esame orale", "The CELI 3 oral, rehearsed with an examiner", "15 min", onOralExam))
+        add(Drill("Prova orale", "Record one task, listen back and score yourself", "5 min", onOral))
+        o?.nextExam?.let { (unit, lesson) -> add(Drill(lesson.title, unit.title, "", { onOpenLesson(unit.id, lesson.id) })) }
+        add(Drill("Prove ufficiali", "Score a past paper you did on paper", "", onPapers))
     }
-    val groups = listOf(
-        DrillGroup("Parlare", "Speaking, from a chat to the exam oral", speaking),
-        DrillGroup("Rinforzare", "Rounds built from your own mistakes", strengthen),
-        DrillGroup("Leggere e ascoltare", "Texts at about your level", readListen),
-        DrillGroup(
-            "Orecchio e voce", "Catching Italian at speed, and saying it",
-            listOf(
-                Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars),
-                Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers),
-                Drill("In cammino", "Hands-free: hear the English, say the Italian aloud", "5 min", onWalk),
-            ),
-        ),
-        DrillGroup(
-            "Grammatica", "The forms and little words, until they're automatic",
-            listOf(
-                Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs),
-                Drill("Pronomi", "From lo to gliel'ha data and dammelo", "3 min", onPronouns),
-                Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions, DailyDrill.PREPOSITIONS),
-                Drill("Connettivi", "Sebbene, purché, anzi, eppure", "3 min", onConnectors, DailyDrill.CONNECTORS),
-            ),
-        ),
-        DrillGroup(
-            "Parole e stile", "Where English leads you astray, and words as Italians put them together",
-            listOf(
-                Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps, DailyDrill.TRAPS),
-                Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!", "3 min", onFormal, DailyDrill.FORMAL),
-                Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, avere fretta", "3 min", onCollocations, DailyDrill.COLLOCATIONS),
-            ),
-        ),
-        DrillGroup(
-            "Scrivere ed esame", "Your own Italian, and real exam papers",
-            listOf(
-                Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
-                Drill("Prove ufficiali", "Score a past paper you did on paper", "", onPapers),
-            ),
-        ),
-    ).filter { it.drills.isNotEmpty() }
 
     Scaffold(
         topBar = {
             if (onBack != null) {
                 TopAppBar(
-                    title = { Text("Pratica") },
+                    title = { Text(door?.title ?: "Pratica") },
                     navigationIcon = {
                         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                     },
@@ -201,62 +204,98 @@ fun PracticeHubScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (door == null) {
+                Text(
+                    "Quando ne hai voglia",
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+                Text(
+                    "Whenever you feel like more.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+                PracticeDoor.entries.filter { it != PracticeDoor.EXAM || o?.examMatters == true }.forEach { d -> DoorCard(d) { onDoor(d) } }
+                return@Column
+            }
+            val drills = when (door) {
+                PracticeDoor.SPEAK -> speaking
+                PracticeDoor.READ -> readListen
+                PracticeDoor.ERRORS -> mistakes
+                PracticeDoor.TRAIN -> training
+                PracticeDoor.WRITE -> writing
+                PracticeDoor.EXAM -> exam
+            }
             Text(
-                "Today's session on Oggi comes first. These are for when you want more, a few minutes each.",
+                door.english,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
-            val dueTotal = revisit.values.sum()
-            val running by GuidedSessionHolder.state.collectAsStateWithLifecycle()
-            if (dueTotal > 0) {
-                val steps = GuidedSession.revisit(revisit)
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(
-                            if (dueTotal == 1) "1 item is due again today" else "$dueTotal items are due again today",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            steps.joinToString(" · ") { it.label } + ". Coming back to them on time is what makes them stick.",
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        // Not while the day's session is running: starting this would replace it.
-                        if (running == null) {
-                            Button(onClick = { onRevisitAll(steps) }, modifier = Modifier.fillMaxWidth()) {
-                                Text("Ripassa tutto · about ${GuidedSession.minutes(steps)} min")
-                            }
-                        }
+            val first = drills.firstOrNull()
+            if (first == null) {
+                Text("Niente da ripassare.", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 4.dp))
+                Text("Nothing to go over right now.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
+            } else {
+                RecommendedCard(first)
+            }
+            if (drills.size > 1) {
+                Text("Scegli tu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    drills.drop(1).forEachIndexed { i, drill ->
+                        if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        DrillRow(drill)
                     }
                 }
             }
-            groups.forEach { group ->
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Column(Modifier.padding(horizontal = 4.dp)) {
-                        Text(group.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                        Text(group.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    OutlinedCard(Modifier.fillMaxWidth()) {
-                        group.drills.forEachIndexed { i, drill ->
-                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                            DrillRow(drill, due = drill.daily?.let { revisit[it] } ?: 0)
-                        }
-                    }
-                }
+            if (door == PracticeDoor.ERRORS) {
+                Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { NotebookSection(onOpenRule = onOpenRule) }
+            }
+        }
+    }
+}
+
+/** One door: a name, what is behind it, and nothing else. */
+@Composable
+private fun DoorCard(door: PracticeDoor, onOpen: () -> Unit) {
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(door.title, style = MaterialTheme.typography.titleMedium)
+                Text(door.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** The round to start with, for anyone who would rather not choose. */
+@Composable
+private fun RecommendedCard(drill: Drill) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(drill.title, style = MaterialTheme.typography.titleMedium)
+            Text(drill.detail, style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = drill.onOpen, modifier = Modifier.fillMaxWidth()) {
+                Text(if (drill.minutes.isBlank()) "Comincia" else "Comincia · ${drill.minutes}")
             }
         }
     }
 }
 
 @Composable
-private fun DrillRow(drill: Drill, due: Int) {
+private fun DrillRow(drill: Drill) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -273,9 +312,6 @@ private fun DrillRow(drill: Drill, due: Int) {
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (due > 0) {
-                Text("$due to revisit today", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            }
         }
         if (drill.minutes.isNotBlank()) {
             Text(

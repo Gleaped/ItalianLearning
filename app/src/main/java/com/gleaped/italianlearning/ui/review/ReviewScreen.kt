@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.ui.lesson.InstructionText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
@@ -505,9 +506,7 @@ private fun GrammarCard(
         )
     }
     Text(tip.rule, style = MaterialTheme.typography.titleLarge)
-    challenge.instruction?.takeIf { it.isNotBlank() }?.let {
-        Text(it, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
-    }
+    InstructionText(challenge)
     ExerciseView(
         exercise = challenge,
         answered = state.grammarDone,

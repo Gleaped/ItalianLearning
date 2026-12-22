@@ -119,6 +119,8 @@ class ScreenTourTest {
         shot("lookup-english")
         back()
         tab("Pratica")?.let {
+            open("Allenamento")
+            shot("practice-door")
             open("Coniuga")
             shot("drill-verbs")
             open("Start")
@@ -127,17 +129,20 @@ class ScreenTourTest {
             open("Check")
             shot("drill-verbs-wrong")
             back()
+            toTopLevel()
         }
         // Practice screens from the learning-science work: fluency, dictogloss and a rule check.
         tab("Pratica")?.let {
             // Near the top of Pratica (the tab keeps its scroll); performScrollTo can loop forever here.
             repeat(2) { runCatching { rule.onRoot().performTouchInput { swipeDown(startY = bottom * 0.2f, endY = bottom * 0.85f, durationMillis = 400) }; settle() } }
+            open("Leggere e ascoltare", scroll = false)
             open("Ricostruisci", scroll = false)
             shot("drill-dictogloss")
             open("Listen")
             open("Listen again")
             shot("drill-dictogloss-write")
             back()
+            toTopLevel()
         }
         tab("Corso", "Course")
         open("Grammatica")
@@ -149,9 +154,11 @@ class ScreenTourTest {
         back()
         toTopLevel()
         tab("Pratica")?.let {
+            open("Parlare", scroll = false)
             open("Scioltezza", scroll = false)
             shot("drill-fluency")
             back()
+            toTopLevel()
         }
         tab("Corso", "Course")
         open("A1 –")
@@ -217,6 +224,8 @@ class ScreenTourTest {
         open("Show the answer")
         settle()
         shot("mistake-explained")
+        open("Altro", scroll = false)
+        shot("mistake-explained-more")
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         open("Errori", scroll = false)
         shot("mistake-notebook")

@@ -78,6 +78,9 @@ data class Overview(
     val examDateEpochDay: Long = 0L,
     /** The next short exam-preparation lesson. */
     val nextExam: Pair<CourseUnit, Lesson>? = null,
+    /** The level the learner is working at, and whether the exam is on their path at all. */
+    val learnerLevel: String = StartLevel.DEFAULT.id,
+    val examMatters: Boolean = false,
     /** Rough exam score estimate from the simulated exams done so far. */
     val readiness: Readiness = Readiness(emptyList(), null, null),
     /** Lessons still to do on the way to B2. */
@@ -163,6 +166,8 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),
+            learnerLevel = courseProgress.learnerLevel(),
+            examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
             readiness = ExamReadiness.fromMocks(extra.attempts, ExamReadiness.mockLessonIds(content.units.values), today),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
             whatsNew = WhatsNew.pending(settings.whatsNewSeen),

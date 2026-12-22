@@ -19,6 +19,7 @@ object WhatsNew {
         WhatsNewNote(11, "New: the course can now start at A1, A2, B1 or B2, so it suits someone beginning from zero too. Choose the starting level in Settings, Studio. The dictionary also understands English: type house and it finds casa. Every voice can be heard before downloading it."),
         WhatsNewNote(12, "New: the partner in Conversazione listens better. Bad news is no longer praised, your own questions get an answer, and longer opinions are accepted in your words. Say come si dice, un momento or non lo so whenever you need to. Hands-free, in the scene, opens the microphone for you."),
         WhatsNewNote(13, "New: Oggi now has one plan. Choose Breve, Normale or Completa, about 5, 15 or 25 minutes, and it ends with a clear goodbye and what you said well. When it says Per oggi è fatta, you really are done."),
+        WhatsNewNote(14, "New: calmer screens. After an answer you see one reason, and Perché? or Altro opens the rest. Pratica is now a few doors, each with one round to start with. Progressi begins with what you can do, and in A1 and A2 every instruction has its English beneath."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -16,6 +16,17 @@ enum class StartLevel(val id: String, val italian: String, val english: String, 
 
         /** The course levels in order; the first four are the ones a learner can start at. */
         val LEVEL_ORDER = listOf("A1", "A2", "B1", "B2", "C1")
+
+        /** The highest of the [offered] levels that is not above [learner]; the lowest when all are. */
+        fun fit(learner: String, offered: List<String>): String {
+            val at = LEVEL_ORDER.indexOf(learner)
+            val sorted = offered.sortedBy { LEVEL_ORDER.indexOf(it) }
+            return sorted.lastOrNull { LEVEL_ORDER.indexOf(it) <= at } ?: sorted.first()
+        }
+
+        /** The exam corner shows from B1, or for anyone who has set an exam date. */
+        fun examMatters(learner: String, examDateEpochDay: Long): Boolean =
+            examDateEpochDay > 0L || LEVEL_ORDER.indexOf(learner) >= LEVEL_ORDER.indexOf("B1")
     }
 
     /** Position of this level in [LEVEL_ORDER]. */
