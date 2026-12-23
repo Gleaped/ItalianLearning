@@ -32,6 +32,8 @@ import com.gleaped.italianlearning.content.GapFill
 import com.gleaped.italianlearning.content.ListenTranscribe
 import com.gleaped.italianlearning.content.SpeakRepeat
 import com.gleaped.italianlearning.content.SpeakRespond
+import com.gleaped.italianlearning.domain.conversation.KeptAnswer
+import com.gleaped.italianlearning.domain.conversation.SecondGo
 import com.gleaped.italianlearning.content.Transform
 import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.domain.practice.LevelCheck
@@ -203,6 +205,8 @@ class LessonViewModel(
 
     /** Practice only: where each exercise of the round came from. */
     private var origins: List<WeakSpot> = emptyList()
+    /** "Parla" opens with these answers from past conversations. */
+    private var again: List<KeptAnswer> = emptyList()
     private var checkpoint: LessonCheckpoint? = null
 
     /** Exercise indexes still to get right in the re-ask round, and how often each was re-asked. */
@@ -372,22 +376,40 @@ class LessonViewModel(
             today = today,
             random = Random(System.nanoTime()),
         )
-        if (picked.isEmpty()) {
+        again = container.sayAgain.due(today)
+        if (picked.isEmpty() && again.isEmpty()) {
             _state.value = LessonUiState.Error("Parla draws on speaking exercises from lessons you have finished. Finish a lesson or two first.")
             return
         }
-        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        val back = again.map { sayAgainExercise(it.go) }
+        val rest = picked.take(SpeakingMix.SIZE - back.size)
+        origins = back.mapIndexed { i, e -> WeakSpot(SAY_AGAIN_ID, i, null, ExerciseTypes.of(e), today) } +
+            rest.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
         showRound(
             Lesson(
                 id = Practice.SPEAK_LESSON_ID,
                 title = Practice.SPEAK_TITLE,
-                minutes = picked.size,
-                exercises = picked.map { it.exercise },
-                goal = "Five things to say aloud, from lessons you have finished. Speaking gets better by speaking, " +
+                minutes = back.size + rest.size,
+                exercises = back + rest.map { it.exercise },
+                goal = "A few things to say aloud, from lessons you have finished" +
+                    (if (back.isEmpty()) "" else " and from your last conversations") + ". Speaking gets better by speaking, " +
                     "so even a minute a day counts.",
             ),
         )
     }
+
+    private fun sayAgainExercise(go: SecondGo) = SpeakRespond(
+        prompt = go.question,
+        promptHelp = if (go.said != null) {
+            "From a conversation. You said “${go.said}”. How would you say it now?"
+        } else {
+            "From a conversation. You needed help here. What would you answer now?"
+        },
+        keywords = listOfNotNull(go.focus),
+        modelAnswer = go.better,
+        manVoice = go.manVoice,
+        showKeywords = false,
+    )
 
     private suspend fun loadRule(topicId: String) {
         val today = LocalDate.now().toEpochDay()
@@ -689,7 +711,7 @@ class LessonViewModel(
 
     /** Lesson and exercise a mistake is logged under; null when it is not (re-ask rounds, timed papers, checks, the errors round). */
     private fun homeOf(running: LessonUiState.Running): Pair<String, Int>? {
-        if (running.inRetry || running.lesson.timed || isCheck || isErrors) return null
+        if (running.inRetry || running.lesson.timed || isCheck || isErrors || again.getOrNull(running.index) != null) return null
         // Practice rounds store the exercise under its home lesson, so a drill can find it again.
         return if (isPractice) origins.getOrNull(running.index)?.let { it.lessonId to it.exerciseIndex } else lessonId to running.index
     }
@@ -804,6 +826,10 @@ class LessonViewModel(
         if (!isPractice) return
         val spot = origins.getOrNull(index) ?: return
         val verdict = outcomes.firstOrNull { it.index == index }?.verdict ?: return
+        again.getOrNull(index)?.let { kept ->
+            container.appScope.launch { container.sayAgain.answered(kept.go, verdict == Verdict.CORRECT, LocalDate.now().toEpochDay()) }
+            return
+        }
         container.appScope.launch { container.learning.recordPractice(listOf(spot to verdict)) }
     }
 
@@ -887,6 +913,7 @@ class LessonViewModel(
     companion object {
         /** How often a missed item is re-asked in the end-of-lesson round if it is missed again. */
         const val MAX_RETRIES = 2
+        private const val SAY_AGAIN_ID = "say_again"
         private const val EXPLAIN_MILLIS = 1500L
 
         /** The Italian answer to repeat aloud after a written exercise, if it has one. */

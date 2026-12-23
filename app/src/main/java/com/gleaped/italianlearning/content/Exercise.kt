@@ -246,6 +246,8 @@ data class SpeakRespond(
     val imageText: String = "",
     /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
     val manVoice: Boolean = false,
+    /** False where the words to use are what the learner has to remember. */
+    val showKeywords: Boolean = true,
 ) : Exercise
 
 @Serializable

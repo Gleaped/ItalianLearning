@@ -56,6 +56,10 @@ class AppContainer(context: Context) {
     val mistakes: com.gleaped.italianlearning.data.practice.MistakeRepository by lazy {
         com.gleaped.italianlearning.data.practice.MistakeRepository.get(appContext)
     }
+    /** Answers of finished conversations that come back in "Parla". */
+    val sayAgain: com.gleaped.italianlearning.data.practice.SayAgainRepository by lazy {
+        com.gleaped.italianlearning.data.practice.SayAgainRepository(appContext)
+    }
     val learning: LearningRepository by lazy { LearningRepository(database) }
     val reminderScheduler: ReminderScheduler by lazy {
         ReminderScheduler(appContext, database.reminderDao(), settings)

@@ -63,6 +63,10 @@ import com.gleaped.italianlearning.domain.conversation.ConversationLog
 import com.gleaped.italianlearning.domain.conversation.Debrief
 import com.gleaped.italianlearning.domain.conversation.SavedConversation
 import com.gleaped.italianlearning.domain.conversation.Scenario
+import com.gleaped.italianlearning.domain.conversation.SecondGo
+import com.gleaped.italianlearning.domain.speech.SpokenWords
+import com.gleaped.italianlearning.ui.lesson.MarkedSentence
+import java.time.LocalDate
 import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.Repertoire
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -330,6 +334,7 @@ private fun ScenePlayer(
             grammar = slips
             container.mistakes.addOwn(slips)
         }
+        container.appScope.launch { container.sayAgain.add(d.secondGoes, LocalDate.now().toEpochDay()) }
         // Outlives this screen, so leaving at once still counts the talk.
         container.appScope.launch {
             container.conversations.save(
@@ -538,6 +543,8 @@ private fun DebriefCard(
     onFinished: (() -> Unit)?,
     finishLabel: String,
 ) {
+    // The numbers and lists wait behind one tap: what went well and one thing to say better come first.
+    var more by remember(d) { mutableStateOf(false) }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -549,21 +556,8 @@ private fun DebriefCard(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Text(
-                "Goal: ${scenario.goal}\nAnswered at the first try: ${d.understood}\nNeeded help: ${d.missed}",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            if (d.uncounted > 0) {
-                Text(
-                    if (d.uncounted == 1) {
-                        "One answer went beyond what this scene listens for, so it isn't counted. It may well be fine."
-                    } else {
-                        "${d.uncounted} answers went beyond what this scene listens for, so they aren't counted. They may well be fine."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.bodyMedium)
+            d.wellSaid?.let { Text("Well said: “$it”", style = MaterialTheme.typography.bodyLarge) }
             if (d.corrections.isNotEmpty() || grammar.isNotEmpty()) {
                 Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                 d.corrections.forEach { c ->
@@ -579,15 +573,7 @@ private fun DebriefCard(
                     Text(note.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if (d.practise.isNotEmpty()) {
-                Text("To say next time", style = MaterialTheme.typography.titleSmall)
-                d.practise.forEach { model ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        LookupText(model, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                        SpeakerButton(model)
-                    }
-                }
-            }
+            d.secondGoes.firstOrNull()?.let { SecondGoCard(it) }
             if (used.isNotEmpty()) {
                 Text("Your phrases in this scene", style = MaterialTheme.typography.titleSmall)
                 Text(
@@ -595,21 +581,43 @@ private fun DebriefCard(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                Text(
-                    "Phrases like these make speech sound fluent. Each one counts once a day; after ${Repertoire.OWNED_DAYS} days it is yours.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
-            if (d.phrases.isNotEmpty()) {
-                Text("Useful phrases", style = MaterialTheme.typography.titleSmall)
-                d.phrases.forEach { p ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(p.it, style = MaterialTheme.typography.bodyLarge)
-                            Text(p.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { more = !more }) { Text(if (more) "Show less" else "More from this scene") }
+            if (more) {
+                Text(
+                    "Answered at the first try: ${d.understood}\nNeeded help: ${d.missed}",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (d.uncounted > 0) {
+                    Text(
+                        if (d.uncounted == 1) {
+                            "One answer went beyond what this scene listens for, so it isn't counted. It may well be fine."
+                        } else {
+                            "${d.uncounted} answers went beyond what this scene listens for, so they aren't counted. They may well be fine."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (d.practise.isNotEmpty()) {
+                    Text("To say next time", style = MaterialTheme.typography.titleSmall)
+                    d.practise.forEach { model ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            LookupText(model, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            SpeakerButton(model)
                         }
-                        SpeakerButton(p.it)
+                    }
+                }
+                if (d.phrases.isNotEmpty()) {
+                    Text("Useful phrases", style = MaterialTheme.typography.titleSmall)
+                    d.phrases.forEach { p ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(p.it, style = MaterialTheme.typography.bodyLarge)
+                                Text(p.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            SpeakerButton(p.it)
+                        }
                     }
                 }
             }
@@ -620,6 +628,48 @@ private fun DebriefCard(
             }
             Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
             OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }
+        }
+    }
+}
+
+/** "Ridillo meglio": the partner's question once more, and one answer said as it should sound. It comes back in Parla on another day. */
+@Composable
+private fun SecondGoCard(go: SecondGo) {
+    val container = LocalAppContainer.current
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    var heard by remember(go) { mutableStateOf<String?>(null) }
+    var closed by remember(go) { mutableStateOf(false) }
+    if (closed) return
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Ridillo meglio", style = MaterialTheme.typography.titleSmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                LookupText(go.question, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                SpeakerButton(go.question, second = go.manVoice)
+            }
+            val said = heard
+            if (said == null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    LookupText(go.better, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    SpeakerButton(go.better)
+                }
+                SpeakOrType(
+                    answered = false,
+                    speechEnabled = settings?.speechNow() ?: true,
+                    onResponses = { heard = SpokenWords.best(it, go.better) },
+                    onSkip = { closed = true },
+                    expected = go.better,
+                )
+            } else {
+                val words = SpokenWords.mark(said, go.better)
+                MarkedSentence(words, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (SpokenWords.allHeard(words)) "Proprio così!" else "The underlined words weren't heard.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                TextButton(onClick = { heard = null }) { Text("Once more") }
+            }
         }
     }
 }
