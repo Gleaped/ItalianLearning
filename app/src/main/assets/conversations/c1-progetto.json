@@ -1,0 +1,700 @@
+{
+ "id": "c1-progetto",
+ "title": "Un'idea per il quartiere",
+ "level": "C1",
+ "setting": "The old covered market in your neighbourhood has been closed for years. You have an idea for it, and a meeting with the town councillor.",
+ "goal": "Present your idea, answer doubts about money and noise, and win the councillor over (affinché, purché, a meno che non).",
+ "partner": "l'assessore",
+ "partnerVoice": "man",
+ "minutes": 8,
+ "start": "greet",
+ "again": [
+  "Buongiorno, che piacere rivederLa. Riprendiamo dall'ex mercato coperto: che cosa vorrebbe farne?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, si accomodi. Ho letto la Sua lettera sull'ex mercato coperto, ma preferisco sentirlo a voce: che cosa vorrebbe farne?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "biblioteca",
+      "sala studio",
+      "libri",
+      "leggere",
+      "studiare",
+      "scuola"
+     ],
+     "next": "who",
+     "reply": [
+      "Uno spazio per leggere e studiare: in zona manca."
+     ]
+    },
+    {
+     "match": [
+      "orto",
+      "orti",
+      "giardino",
+      "parco",
+      "verde",
+      "alberi",
+      "piante"
+     ],
+     "next": "who",
+     "reply": [
+      "Più verde: me lo chiedono in tanti."
+     ]
+    },
+    {
+     "match": [
+      "teatro",
+      "musica",
+      "concerti",
+      "mostre",
+      "laboratori",
+      "laboratorio",
+      "cultura",
+      "culturale",
+      "corsi",
+      "cinema",
+      "arte",
+      "artisti"
+     ],
+     "next": "who",
+     "reply": [
+      "Un luogo per la cultura: l'idea è interessante."
+     ]
+    },
+    {
+     "match": [
+      "centro sociale",
+      "ritrovo",
+      "incontro",
+      "incontrarsi",
+      "associazioni",
+      "comunità",
+      "bambini",
+      "giochi",
+      "anziani",
+      "giovani"
+     ],
+     "next": "who",
+     "reply": [
+      "Un luogo d'incontro, insomma."
+     ]
+    },
+    {
+     "match": [
+      "mercato",
+      "negozi",
+      "bancarelle",
+      "botteghe",
+      "bar",
+      "ristorante",
+      "produttori"
+     ],
+     "next": "who",
+     "reply": [
+      "Riportarci il commercio: non sarebbe la prima proposta."
+     ]
+    },
+    {
+     "match": [
+      "palestra",
+      "sport",
+      "sportivo",
+      "piscina",
+      "campo"
+     ],
+     "next": "who",
+     "reply": [
+      "Lo sport: su questo siamo indietro, lo ammetto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "In due parole, che cosa diventerebbe l'ex mercato?"
+   ],
+   "hint": "Present the idea politely: Vorrei che diventasse uno spazio aperto a tutti, con una biblioteca e dei laboratori.",
+   "model": "Vorrei che diventasse uno spazio aperto a tutti, con una piccola biblioteca e dei laboratori.",
+   "otherwise": "who",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "who",
+   "say": [
+    "Mi chiedo però chi ne abbia davvero bisogno. Non vorrei che restasse vuoto un mese dopo l'inaugurazione."
+   ],
+   "expect": [
+    {
+     "match": [
+      "giovani",
+      "ragazzi",
+      "ragazze",
+      "studenti",
+      "adolescenti"
+     ],
+     "next": "money",
+     "reply": [
+      "I ragazzi, in effetti, si ritrovano nel parcheggio."
+     ]
+    },
+    {
+     "match": [
+      "anziani",
+      "soli",
+      "sole",
+      "solitudine",
+      "pensionati"
+     ],
+     "next": "money",
+     "reply": [
+      "La solitudine è un problema serio, ha ragione."
+     ]
+    },
+    {
+     "match": [
+      "famiglie",
+      "bambini",
+      "genitori",
+      "mamme"
+     ],
+     "next": "money",
+     "reply": [
+      "Le famiglie, sì: me ne parlano ogni settimana."
+     ]
+    },
+    {
+     "match": [
+      "tutti",
+      "quartiere",
+      "residenti",
+      "abitanti",
+      "cittadini",
+      "vicini"
+     ],
+     "next": "money",
+     "reply": [
+      "Tutti è una parola grossa, ma capisco che cosa intende."
+     ]
+    },
+    {
+     "match": [
+      "sondaggio",
+      "firme",
+      "questionario",
+      "chiesto",
+      "raccolto"
+     ],
+     "next": "money",
+     "reply": [
+      "Vedo che ha già fatto i compiti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Chi lo userebbe, in concreto?"
+   ],
+   "hint": "Name the people and the need: Credo che ne abbiano bisogno soprattutto i ragazzi, che non sanno dove andare.",
+   "model": "Credo che ne abbiano bisogno soprattutto i ragazzi, che il pomeriggio non sanno dove andare.",
+   "otherwise": "money",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "money",
+   "say": [
+    "Veniamo al punto dolente: il Comune ha pochi soldi. Come pensa di finanziare il progetto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "volontari",
+      "volontariato",
+      "volontarie",
+      "gratis",
+      "associazioni",
+      "associazione"
+     ],
+     "next": "noise",
+     "reply": [
+      "I volontari sono preziosi, purché non si stanchino dopo tre mesi."
+     ]
+    },
+    {
+     "match": [
+      "fondi europei",
+      "europei",
+      "bando",
+      "bandi",
+      "regione",
+      "stato",
+      "ministero",
+      "contributi"
+     ],
+     "next": "noise",
+     "reply": [
+      "In effetti, a marzo esce un bando della Regione."
+     ]
+    },
+    {
+     "match": [
+      "sponsor",
+      "privati",
+      "aziende",
+      "imprese",
+      "banca",
+      "banche",
+      "fondazione",
+      "negozianti"
+     ],
+     "next": "noise",
+     "reply": [
+      "I privati si possono coinvolgere, a patto che le regole siano chiare."
+     ]
+    },
+    {
+     "match": [
+      "raccolta fondi",
+      "donazioni",
+      "crowdfunding",
+      "colletta",
+      "biglietti",
+      "biglietto",
+      "quota",
+      "abbonamento",
+      "affittare",
+      "affitto",
+      "eventi"
+     ],
+     "next": "noise",
+     "reply": [
+      "Non basterà, ma è un segnale."
+     ]
+    },
+    {
+     "match": [
+      "tasse",
+      "comune",
+      "spendere",
+      "investire",
+      "investimento"
+     ],
+     "next": "noise",
+     "reply": [
+      "Il Comune può fare la sua parte, non tutto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da dove arriverebbero i soldi?"
+   ],
+   "hint": "Suggest a way: Si potrebbe partecipare a un bando regionale, qualora il Comune fosse d'accordo.",
+   "model": "Si potrebbe partecipare a un bando europeo e coinvolgere le associazioni della zona.",
+   "otherwise": "noise",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "noise",
+   "say": [
+    "Poi c'è chi si oppone. Diversi residenti temono il rumore, soprattutto la sera. Che cosa risponderebbe loro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "orari",
+      "orario",
+      "chiudere",
+      "chiuderemo",
+      "chiuderebbe",
+      "chiuso",
+      "entro le",
+      "alle dieci",
+      "mezzanotte",
+      "limite",
+      "limiti"
+     ],
+     "next": "terms",
+     "reply": [
+      "Orari certi: è il minimo che si possa chiedere."
+     ]
+    },
+    {
+     "match": [
+      "ascoltare",
+      "ascoltarli",
+      "assemblea",
+      "coinvolgere",
+      "coinvolgerli",
+      "parlare",
+      "parlarne",
+      "invitare",
+      "invitarli",
+      "dialogo",
+      "riunione"
+     ],
+     "next": "terms",
+     "reply": [
+      "Coinvolgerli prima, non dopo: sono d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "abbandonato",
+      "abbandonata",
+      "degrado",
+      "vuoto",
+      "pericoloso",
+      "sicurezza",
+      "sicuro",
+      "peggio",
+      "meglio"
+     ],
+     "next": "terms",
+     "reply": [
+      "È vero, un edificio abbandonato è peggio di un po' di musica."
+     ]
+    },
+    {
+     "match": [
+      "regole",
+      "regolamento",
+      "insonorizzare",
+      "isolare",
+      "silenzio",
+      "volume"
+     ],
+     "next": "terms",
+     "reply": [
+      "Regole scritte e pareti isolate: vedo che ci ha pensato."
+     ]
+    },
+    {
+     "match": [
+      "capisco",
+      "comprendo",
+      "hanno ragione",
+      "preoccupazione",
+      "paura"
+     ],
+     "next": "terms",
+     "reply": [
+      "Partire dalle loro ragioni è già un buon inizio."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come tranquillizzerebbe i residenti?"
+   ],
+   "hint": "Concede, then answer: Benché capisca la loro preoccupazione, credo che un edificio abbandonato sia peggio.",
+   "model": "Benché capisca la loro preoccupazione, credo che basti stabilire orari precisi.",
+   "otherwise": "terms",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "terms",
+   "say": [
+    "Si metta nei panni di chi deve firmare. Quali garanzie potrebbe darmi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "prova",
+      "sei mesi",
+      "un anno",
+      "sperimentale",
+      "sperimentazione",
+      "gradualmente",
+      "per gradi"
+     ],
+     "next": "sum",
+     "reply": [
+      "Un periodo di prova: questo mi tranquillizza."
+     ]
+    },
+    {
+     "match": [
+      "conti",
+      "bilancio",
+      "trasparenza",
+      "trasparente",
+      "relazione",
+      "rendiconto",
+      "resoconto",
+      "rapporto"
+     ],
+     "next": "sum",
+     "reply": [
+      "Conti trasparenti: è musica per le mie orecchie."
+     ]
+    },
+    {
+     "match": [
+      "comitato",
+      "responsabile",
+      "gruppo",
+      "persone",
+      "squadra",
+      "impegno"
+     ],
+     "next": "sum",
+     "reply": [
+      "Mi serve proprio qualcuno che ci metta la faccia."
+     ]
+    },
+    {
+     "match": [
+      "contratto",
+      "scritto",
+      "accordo",
+      "convenzione",
+      "assicurazione",
+      "firma",
+      "firme"
+     ],
+     "next": "sum",
+     "reply": [
+      "Se è tutto per iscritto, dormo meglio."
+     ]
+    },
+    {
+     "match": [
+      "purché",
+      "a patto che",
+      "a condizione che"
+     ],
+     "next": "sum",
+     "reply": [
+      "Le condizioni mi sembrano chiare."
+     ]
+    },
+    {
+     "match": [
+      "nessuna garanzia",
+      "nessuna",
+      "non posso garantire"
+     ],
+     "next": "sum",
+     "reply": [
+      "Apprezzo la franchezza, ma qualcosa dovrò pur scrivere."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa mi garantisce che funzioni?"
+   ],
+   "hint": "Offer a guarantee: Potremmo cominciare con sei mesi di prova, affinché tutti possano giudicare i risultati.",
+   "model": "Potremmo cominciare con sei mesi di prova, affinché tutti possano giudicare i risultati.",
+   "otherwise": "sum",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "sum",
+   "say": [
+    "Mi ha quasi convinto. Se avesse un minuto davanti al sindaco, che cosa gli direbbe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "quartiere",
+      "comunità",
+      "insieme",
+      "cittadini",
+      "persone",
+      "gente",
+      "tutti"
+     ],
+     "next": "task",
+     "reply": [
+      "Ecco, questa frase la userò anch'io."
+     ]
+    },
+    {
+     "match": [
+      "futuro",
+      "giovani",
+      "ragazzi",
+      "figli",
+      "bambini",
+      "generazioni"
+     ],
+     "next": "task",
+     "reply": [
+      "Pensare a chi verrà dopo: il sindaco sarà sensibile."
+     ]
+    },
+    {
+     "match": [
+      "occasione",
+      "opportunità",
+      "perdere",
+      "aspettare",
+      "anni",
+      "adesso",
+      "subito"
+     ],
+     "next": "task",
+     "reply": [
+      "Ha ragione, si è aspettato fin troppo."
+     ]
+    },
+    {
+     "match": [
+      "soldi",
+      "costa",
+      "costo",
+      "costi",
+      "risparmio",
+      "valore",
+      "economia"
+     ],
+     "next": "task",
+     "reply": [
+      "Il lato economico: con lui funziona sempre."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un solo argomento, il più forte: quale sceglierebbe?"
+   ],
+   "hint": "Your strongest point: Gli direi che è ora che il quartiere abbia un luogo in cui incontrarsi.",
+   "model": "Gli direi che è ora che il quartiere abbia un luogo in cui incontrarsi.",
+   "otherwise": "task",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "task",
+   "say": [
+    "Porterò la proposta in giunta giovedì, a meno che non ci siano imprevisti. Riuscirebbe a prepararmi due pagine entro mercoledì?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "non riesco",
+      "non ce la faccio",
+      "impossibile",
+      "difficile",
+      "più tempo",
+      "troppo presto",
+      "poco tempo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora mi mandi almeno una pagina, al resto penso io."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "certamente",
+      "volentieri",
+      "senz'altro",
+      "d'accordo",
+      "va bene",
+      "posso",
+      "riesco",
+      "mercoledì",
+      "domani",
+      "già pronto",
+      "già pronte",
+      "farò",
+      "faccio"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ottimo, le aspetto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Due pagine entro mercoledì: ce la fa?"
+   ],
+   "hint": "Accept, or ask for more time: Senz'altro, purché mi dica a chi devo mandarle.",
+   "model": "Senz'altro, gliele mando entro mercoledì.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora siamo d'accordo. Comunque vada, La ringrazio: ce ne fossero, di idee così! Arrivederci."
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costerebbe",
+    "quanto costa",
+    "quanto costano"
+   ],
+   "say": [
+    "I tecnici parlano di duecentomila euro, solo per il tetto."
+   ]
+  },
+  {
+   "match": [
+    "quando decidete",
+    "quando si decide",
+    "quando saprò",
+    "quando avrò una risposta"
+   ],
+   "say": [
+    "La giunta dovrebbe decidere entro la fine del mese."
+   ]
+  },
+  {
+   "match": [
+    "da quanto tempo è chiuso",
+    "da quanto è chiuso",
+    "perché è chiuso"
+   ],
+   "say": [
+    "È chiuso da undici anni, da quando hanno aperto il supermercato."
+   ]
+  },
+  {
+   "match": [
+    "a chi devo",
+    "a chi le mando",
+    "a chi lo mando"
+   ],
+   "say": [
+    "Alla mia segreteria, basta un messaggio di posta elettronica."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei che diventasse uno spazio aperto a tutti.",
+   "en": "I would like it to become a space open to everyone."
+  },
+  {
+   "it": "Benché capisca la loro preoccupazione…",
+   "en": "Although I understand their concern…"
+  },
+  {
+   "it": "affinché tutti possano giudicare i risultati",
+   "en": "so that everyone can judge the results"
+  },
+  {
+   "it": "a meno che non ci siano imprevisti",
+   "en": "unless something unexpected comes up"
+  },
+  {
+   "it": "È ora che il quartiere abbia un luogo in cui incontrarsi.",
+   "en": "It's time the neighbourhood had a place to meet."
+  }
+ ]
+}
