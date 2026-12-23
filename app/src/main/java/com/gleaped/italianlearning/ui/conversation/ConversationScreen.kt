@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -228,9 +229,10 @@ private fun ScenePlayer(
     var grammar by remember(scenario, round) { mutableStateOf<List<WritingNote>>(emptyList()) }
     var showText by remember { mutableStateOf(true) }
     var showHints by remember { mutableStateOf(true) }
+    var showOptions by remember { mutableStateOf(false) }
     val revealed = remember(scenario, round) { mutableStateListOf<Int>() }
-    // Phrases from the learner's repertoire to try in this scene, and the ones they actually used.
-    var targets by remember(scenario, round) { mutableStateOf<List<Phrase>>(emptyList()) }
+    // One phrase from the repertoire to try in this scene, and the ones the learner actually used.
+    var target by remember(scenario, round) { mutableStateOf<Phrase?>(null) }
     val used = remember(scenario, round) { mutableStateListOf<Phrase>() }
     val scroll = rememberScrollState()
 
@@ -349,7 +351,10 @@ private fun ScenePlayer(
     }
     LaunchedEffect(scenario, round) {
         container.phrases.load()
-        targets = Repertoire.targets(container.phrases.bank(), container.phrases.uses.value, scenario.level.ifBlank { "B1" })
+        val text = (scenario.states.mapNotNull { it.model } + scenario.phrases.map { it.it }).joinToString(". ")
+        target = Repertoire.forScene(
+            container.phrases.bank(), container.phrases.uses.value, scenario.level.ifBlank { "B1" }, text, argues = ARGUES.containsMatchIn(scenario.goal),
+        )
     }
     LaunchedEffect(messages.size, ended) {
         delay(80)
@@ -411,9 +416,19 @@ private fun ScenePlayer(
         ) {
             Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
             if (scenario.level in BEGINNER_LEVELS) LookupHint()
-            Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Goal: ${scenario.goal}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { showOptions = !showOptions }) {
+                    Icon(Icons.Filled.Settings, contentDescription = if (showOptions) "Hide the scene's settings" else "Text, hints and hands-free")
+                }
+            }
+            target?.let { PhraseTarget(it, done = used.any { u -> u.id == it.id }) }
+            if (showOptions) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
                 ChoiceChip(selected = showHints, onClick = { showHints = !showHints }, label = { Text("Hints") })
                 if (speech) {
@@ -489,6 +504,9 @@ private const val READING_MS = 3_000L
 private const val QUIET_MS = 4_000L
 private const val QUIET_STEP_MS = 400L
 private const val ANSWERS_SHOWN = 3
+
+/** Goals of the scenes in which one takes a side. */
+private val ARGUES = Regex("defend|opinion|raise your doubts|take a side|present your idea", RegexOption.IGNORE_CASE)
 
 @Composable
 private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
@@ -674,39 +692,16 @@ private fun SecondGoCard(go: SecondGo) {
     }
 }
 
-/** "Prova a usare": three phrases from the repertoire to work into this scene, ticked once said. */
+/** "Prova a usare": one phrase from the repertoire that fits this scene, ticked once said. */
 @Composable
-private fun PhraseTargets(targets: List<Phrase>, usedIds: Set<String>) {
-    // Closed at first: the conversation comes before the phrases one might fit into it.
-    var open by remember { mutableStateOf(false) }
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Prova a usare · ${targets.count { it.id in usedIds }}/${targets.size}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = { open = !open }) { Text(if (open) "Hide" else "Show") }
-            }
-            if (open) {
-                targets.forEach { p ->
-                    val done = p.id in usedIds
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (done) "✓" else "•", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                p.it,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            )
-                            Text(p.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        SpeakerButton(p.it)
-                    }
-                }
-            }
-        }
+private fun PhraseTarget(p: Phrase, done: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            if (done) "✓ “${p.it}”: detto!" else "Prova a usare: “${p.it}” (${p.en})",
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
+        )
+        SpeakerButton(p.it)
     }
 }
