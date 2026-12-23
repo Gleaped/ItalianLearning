@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -200,15 +201,16 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     /**
      * Called when the screen is shown again. The tab keeps this view model alive, so without
      * this a queue loaded earlier (often empty) would hide cards added by a lesson since.
-     * A session in progress is left alone.
+     * A session in progress is left alone, and so is a finished one when only the app comes back ([entering] false):
+     * the round just done must not fill up again.
      */
-    fun refreshIfIdle() {
+    fun refreshIfIdle(entering: Boolean) {
         val s = _state.value
         if (s.loading) return
         val untouched = s.reviewed == 0 && !s.revealed && !s.grammarDone
         // Left open overnight, or with a session of another length: the queue is not today's any more.
         val stale = !s.revealed && !s.grammarDone && loadedFor != today() to sessionCards()
-        if (s.current == null || untouched || stale) reload()
+        if ((s.current == null && entering) || untouched || stale) reload()
     }
 
     /** Starts the next set after a break. */
@@ -292,7 +294,8 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
     val level = rememberLearnerLevel()
-    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle() }
+    LaunchedEffect(vm) { vm.refreshIfIdle(entering = true) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle(entering = false) }
 
     if (state.loading) {
         Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }

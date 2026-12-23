@@ -386,10 +386,11 @@ class LearningRepository(private val db: AppDatabase) {
 
     /**
      * Takes back a rating: puts [original] (the card as it was before [review]) back and
-     * removes the review from today's activity count.
+     * removes the review from today's activity count, with the twin that the rating may have made.
      */
     suspend fun undoReview(original: SrsCardEntity) {
         srs.update(original)
+        if (Cards.kindOf(original.id) == CardKind.RECOGNISE) srs.deleteUnanswered(Cards.produceId(original.id), today())
         recordActivity(lessons = 0, cards = -1)
     }
 

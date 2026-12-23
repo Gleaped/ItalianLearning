@@ -121,6 +121,10 @@ interface SrsDao {
     @Query("SELECT COUNT(*) FROM srs_cards WHERE dueEpochDay < 9999999")
     fun observeTotal(): Flow<Int>
 
+    /** Takes back a card made on [day] that has not been answered yet. */
+    @Query("DELETE FROM srs_cards WHERE id = :id AND firstReviewedEpochDay = :day AND lastReviewedEpochDay IS NULL")
+    suspend fun deleteUnanswered(id: String, day: Long)
+
     @Query("SELECT COUNT(*) FROM srs_cards WHERE id = :id")
     suspend fun count(id: String): Int
 

@@ -72,6 +72,7 @@ import com.gleaped.italianlearning.ui.components.rememberLeaveGuard
 import androidx.activity.compose.BackHandler
 import com.gleaped.italianlearning.ui.lesson.SpeakOrType
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /** The conversation practice: pick a scene, then talk with a partner who reacts to what you say. */
@@ -304,6 +305,10 @@ private fun ScenePlayer(
             tts.soundHeldByTalk = false
             focus.release()
         }
+    }
+    // Earbuds pulled out: the talk waits for a tap instead of going on aloud.
+    LaunchedEffect(tts) {
+        tts.unplugged.drop(1).collect { if (handsFreeNow) pause() }
     }
     // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }

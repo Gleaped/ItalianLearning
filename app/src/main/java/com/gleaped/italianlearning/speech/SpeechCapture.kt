@@ -109,6 +109,7 @@ fun SpeechCapture(
     val currentOnFailure by rememberUpdatedState(onFailure)
     val earlyStop = remember { AtomicBoolean(false) }
     var listening by remember { mutableStateOf(false) }
+    var heardOut by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var partial by remember { mutableStateOf("") }
     var level by remember { mutableStateOf(0f) }
@@ -147,7 +148,8 @@ fun SpeechCapture(
 
     // A tap on a model while the microphone is open: the app must not take its own voice for the answer.
     LaunchedEffect(tts) {
-        tts.started.drop(1).collect { if (listening) giveUpTurn() }
+        // Once the learner has finished speaking the microphone is closed and the answer on its way: that is kept.
+        tts.started.drop(1).collect { if (listening && !transcribing && !heardOut) giveUpTurn() }
     }
 
     fun start() {
@@ -171,6 +173,7 @@ fun SpeechCapture(
                 }
                 override fun onBufferReceived(buffer: ByteArray?) = Unit
                 override fun onEndOfSpeech() {
+                    heardOut = true
                     status = "Un attimo…"
                 }
 
@@ -250,6 +253,7 @@ fun SpeechCapture(
         // The microphone must not pick up the app's own voice.
         tts.stop()
         listening = true
+        heardOut = false
         partial = ""
         offerOfflinePack = false
         status = "Ascolto…"

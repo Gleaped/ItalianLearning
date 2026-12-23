@@ -35,7 +35,12 @@ fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit, 
         AlertDialog(
             onDismissRequest = { stopping = false },
             title = { Text("Stop for today?") },
-            text = { Text("What you did counts. You can also take a break and carry on from here later today.") },
+            text = {
+                Text(
+                    if (talking) "This conversation isn't finished, so it won't be kept. The steps before it count."
+                    else "What you did counts. You can also take a break and carry on from here later today.",
+                )
+            },
             confirmButton = { TextButton(onClick = { stopping = false; onEnd() }) { Text("Stop for today") } },
             dismissButton = { TextButton(onClick = { stopping = false; onPause() }) { Text("Take a break") } },
         )

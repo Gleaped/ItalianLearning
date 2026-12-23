@@ -166,7 +166,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             weakDue = weakDue,
             checkpoint = checkpoint,
             lessonsToday = extra.lessonsToday,
-            mixAvailable = completed.size >= DailyMix.MIN_LESSONS,
+            mixAvailable = DailyMix.available(completed),
             mixDoneToday = extra.lastMixDay == today,
             speakAvailable = completed.size >= SpeakingMix.MIN_LESSONS,
             speakDoneToday = extra.lastSpeakDay == today,

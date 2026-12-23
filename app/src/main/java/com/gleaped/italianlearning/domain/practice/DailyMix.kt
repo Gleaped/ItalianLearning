@@ -44,6 +44,9 @@ object DailyMix {
 
     private const val LIBRARY = "lib-"
 
+    /** Whether enough of the course itself is done; episodes and texts of the library give no questions. */
+    fun available(completedLessonIds: Set<String>): Boolean = completedLessonIds.count { !it.startsWith(LIBRARY) } >= MIN_LESSONS
+
     /** The units of [level] and of the one below it: what the learner is building on now, and so asked more often. */
     fun nearUnits(units: Collection<CourseUnit>, level: String): Set<String> {
         val mine = StartLevel.LEVEL_ORDER.indexOf(level)

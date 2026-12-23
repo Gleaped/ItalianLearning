@@ -503,10 +503,12 @@ class ConversationEngineTest {
     fun aDayWithWorkOnItIsNotTheDayChosen() {
         fun day(scene: String, state: String, said: String) = scene(scene).goTo(state).also { it.respond(listOf(said)) }.slots["day"]
         for ((scene, state) in listOf("b1-organizzare" to "greet", "a2-telefono" to "day")) {
-            for (said in listOf("Venerdì lavoro, sabato va bene", "venerdì lavoro sabato va bene", "Venerdì no, sabato sì", "venerdì no sabato sì", "Venerdì ho un impegno, facciamo sabato")) {
+            for (said in listOf("Venerdì lavoro, sabato va bene", "venerdì lavoro sabato va bene", "Venerdì no, sabato sì", "venerdì no sabato sì", "Venerdì ho un impegno, facciamo sabato", "sabato va bene venerdì lavoro", "meglio sabato venerdì lavoro", "venerdì ho da fare sabato va bene")) {
                 assertEquals("$scene: $said", "sabato", day(scene, state, said))
             }
             assertEquals("venerdì", day(scene, state, "Venerdì dopo il lavoro"))
+            assertEquals("sabato", day(scene, state, "Sabato possiamo fare una cena"))
+            assertEquals("domenica", day(scene, state, "Domenica! E tu, come stai?"))
             assertEquals("venerdì", day(scene, state, "Venerdì non lavoro, va bene"))
         }
     }

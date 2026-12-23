@@ -42,11 +42,27 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     private val main = Handler(Looper.getMainLooper())
 
     /** Music turns down while a line is spoken; a call or another app that takes the sound ends it. */
-    private val focus = SpeechFocus(context, duck = true) { if (isSpeaking) stop() }
+    private val focus = SpeechFocus(context, duck = true) { if (isSpeaking && !soundHeldByTalk) stop() }
     private var focusTaken = false
 
-    /** A hands-free talk holds the sound for its whole length, so its lines must not ask for it again. */
+    /**
+     * A hands-free talk holds the sound for its whole length, so its lines must not ask for it again. It is given
+     * back here before the talk takes it: otherwise the talk's own request would cut off the line being spoken.
+     */
     var soundHeldByTalk = false
+        set(value) {
+            field = value
+            if (value && focusTaken) {
+                main.removeCallbacks(giveBack)
+                focusTaken = false
+                focus.release()
+            }
+        }
+
+    private val _unplugged = MutableStateFlow(0)
+
+    /** Goes up each time earbuds are pulled out: a talk that goes on by itself should wait. */
+    val unplugged: StateFlow<Int> = _unplugged.asStateFlow()
 
     private val _started = MutableStateFlow(0)
 
@@ -69,7 +85,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         ContextCompat.registerReceiver(
             context.applicationContext,
             object : BroadcastReceiver() {
-                override fun onReceive(context: Context?, intent: Intent?) = stop()
+                override fun onReceive(context: Context?, intent: Intent?) {
+                    _unplugged.value++
+                    stop()
+                }
             },
             IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
             ContextCompat.RECEIVER_NOT_EXPORTED,

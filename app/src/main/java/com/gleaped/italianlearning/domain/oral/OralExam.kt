@@ -109,11 +109,12 @@ object OralFeedback {
     private const val PASS_ORAL = 33
     private const val ORAL_MAX = 60
 
-    fun comments(f: Fluency, task: ExamTask): List<String> {
+    /** [reply]: a short answer to one question of the examiner's, which has no set length. */
+    fun comments(f: Fluency, task: ExamTask, reply: Boolean = false): List<String> {
         val out = ArrayList<String>()
         if (f.seconds == 0) return listOf("No answer was recorded.")
         val len = "${f.seconds / 60}:${"%02d".format(f.seconds % 60)}"
-        out += when {
+        if (!reply) out += when {
             f.seconds < task.minSeconds -> "You spoke for $len. Aim for at least ${task.minSeconds / 60}:${"%02d".format(task.minSeconds % 60)}: add a reason or an example."
             f.seconds > task.maxSeconds -> "You spoke for $len, a little long. In the exam you can be stopped; keep to the main points."
             else -> "You spoke for $len, a good length."

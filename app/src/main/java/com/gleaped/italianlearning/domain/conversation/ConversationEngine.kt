@@ -80,7 +80,7 @@ class ConversationEngine(
         // "Ciao, come stai?" is a question anyone can answer.
         if (HOW_ARE_YOU.containsMatchIn(guesses.first().text)) {
             optional(lines.wellThanks, "well")?.let { answer ->
-                if (hit != null && !hit.denied) return enter(states.getValue(hit.branch.next), listOf(answer), corrections, hit.heard, understood = true)
+                if (hit != null && !hit.denied) return goOn(hit, corrections, first = answer)
                 if (asidesHere++ < MAX_ASIDES) return Response(listOf(answer) + shortQuestion(), Response.Kind.ANSWERED, corrections)
             }
         }
@@ -125,8 +125,8 @@ class ConversationEngine(
 
     // ------------------------------------------------------------------ turns
 
-    /** The answer was understood through [hit]: react to it and go to the next moment. */
-    private fun goOn(hit: Hit, corrections: List<Correction>): Response {
+    /** The answer was understood through [hit]: react to it, after [first], and go to the next moment. */
+    private fun goOn(hit: Hit, corrections: List<Correction>, first: String? = null): Response {
         val branch = hit.branch
         branch.capture?.let { name -> capture(name, hit.heard)?.let { slots[name] = it } }
         val reply = pick(branch.reply, "r:${current.id}:${branch.next}")?.let { fill(it) }
@@ -140,7 +140,7 @@ class ConversationEngine(
             hit.heard.isNegativeNear(hit.words) && PRAISE.containsMatchIn(reply) -> optional(lines.neutral, "neutral")
             else -> reply
         }
-        return enter(states.getValue(branch.next), listOfNotNull(reaction), corrections, hit.heard, understood = true)
+        return enter(states.getValue(branch.next), listOfNotNull(first, reaction), corrections, hit.heard, understood = true)
     }
 
     private fun expectsThisNo(hit: Hit): Boolean = hit.branch.match.any { pattern ->

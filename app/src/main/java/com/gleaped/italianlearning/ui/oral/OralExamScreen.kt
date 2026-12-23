@@ -513,7 +513,7 @@ private fun Review(
                     PlayTake(recorder)
                     if (recorder != null) WrittenDown(recorder, take = take.key, seconds = take.fluency?.seconds)
                     take.fluency?.let { f ->
-                        OralFeedback.comments(f, task).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                        OralFeedback.comments(f, task, reply = take.question != null).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                     }
                 }
                 if (mine.isEmpty()) Text("No answer was recorded for this part.", style = MaterialTheme.typography.bodySmall)

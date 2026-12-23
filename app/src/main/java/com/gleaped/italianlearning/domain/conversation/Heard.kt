@@ -123,7 +123,9 @@ class Heard private constructor(
         private val WEEKDAYS = setOf("lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica")
 
         /** "Venerdì lavoro", "venerdì no": the day is taken, without any "non". */
-        private val BUSY = setOf("no", "lavoro", "impegno", "impegni", "occupato", "occupata", "fare")
+        private val BUSY = setOf("no", "lavoro", "impegno", "impegni", "occupato", "occupata")
+
+        private val JOINING = setOf("e", "ed", "o", "ne")
 
         /** "Venerdì lavoro, ma dopo le sei va bene": taken for a part of the day only. */
         private val PARTLY = setOf("dopo", "fino", "sera", "libero", "libera", "non")
@@ -228,10 +230,21 @@ class Heard private constructor(
                 in CHOOSERS, "decidi", "decida", "scegli", "scelga" -> before != "non"
                 "anche" -> tokens.getOrNull(i + 1) == "se"
                 // "Venerdì lavoro sabato va bene": the second day opens a thought of its own.
-                in WEEKDAYS -> tokens.subList(0, i).let { said -> said.any { it in WEEKDAYS } && said.drop(said.indexOfLast { it in WEEKDAYS } + 1).any { it in BUSY } }
+                in WEEKDAYS -> tokens.subList(0, i).let { said -> said.any { it in WEEKDAYS } && (said.indexOfLast { it in WEEKDAYS } + 1..said.lastIndex).any { busyAt(said, it) } }
                 in NEW_SENTENCE -> before !in SUBORDINATE && tokens.subList(0, i).lastIndexOf("non").let { it >= 0 && i - it >= 3 }
                 else -> false
             }
+        }
+
+        /** "Lavoro", "ho un impegno", "ho da fare"; "possiamo fare" is a plan. */
+        private fun busyAt(tokens: List<String>, i: Int): Boolean =
+            tokens[i] in BUSY || (tokens[i] == "fare" && tokens.getOrNull(i - 1) == "da")
+
+        /** What is said of the weekday at [i]: the words up to the next day, unless the two go together ("venerdì e sabato"). */
+        private fun saidOfDay(tokens: List<String>, clauses: List<Int>, i: Int): List<Int> {
+            val rest = (i + 1..tokens.lastIndex).takeWhile { clauses[it] == clauses[i] }
+            val next = rest.firstOrNull { tokens[it] in WEEKDAYS && tokens[it - 1] !in JOINING }
+            return if (next == null) rest else rest.takeWhile { it < next }
         }
 
         private fun markDenied(tokens: List<String>, clauses: List<Int>): List<Boolean> {
@@ -249,8 +262,8 @@ class Heard private constructor(
             }
             tokens.forEachIndexed { i, word ->
                 if (word in WEEKDAYS) {
-                    val rest = tokens.indices.filter { clauses[it] == clauses[i] }
-                    if (rest.any { it > i && tokens[it] in BUSY } && rest.none { tokens[it] in PARTLY }) turnedDown += i
+                    val rest = saidOfDay(tokens, clauses, i)
+                    if (rest.any { busyAt(tokens, it) } && rest.none { tokens[it] in PARTLY }) turnedDown += i
                 }
             }
             return tokens.mapIndexed { i, word ->
