@@ -145,6 +145,18 @@
       "expect": [
         {
           "match": [
+            "va bene lo tengo",
+            "lo tengo",
+            "lo tengo io",
+            "mi hai convinto",
+            "mi hai convinta",
+            "volentieri",
+            "ci sto"
+          ],
+          "next": "terms"
+        },
+        {
+          "match": [
             "lavoro",
             "impegni",
             "tempo",
@@ -289,6 +301,18 @@
       "expect": [
         {
           "match": [
+            "va bene lo tengo",
+            "lo tengo",
+            "lo tengo io",
+            "mi hai convinto",
+            "mi hai convinta",
+            "volentieri",
+            "ci sto"
+          ],
+          "next": "terms"
+        },
+        {
+          "match": [
             "pensione",
             "canile",
             "albergo per cani",
@@ -384,7 +408,12 @@
             "sì",
             "lo terrei",
             "nessun problema",
-            "ok"
+            "ok",
+            "li posso fare",
+            "solo sabato",
+            "solo domenica",
+            "domenica sì",
+            "sabato sì"
           ],
           "next": "terms"
         },

@@ -222,7 +222,10 @@
       "il secondo",
       "quest'altro",
       "più facile",
-      "meno pagine"
+      "meno pagine",
+      "prendo l'altro",
+      "pagine troppe",
+      "troppo lungo"
      ],
      "next": "doubt",
      "reply": [
@@ -430,7 +433,7 @@
       "troppo difficile",
       "torno"
      ],
-     "next": "bye",
+     "next": "byeno",
      "reply": [
       "Ci pensi pure con calma. Io da qui non mi muovo."
      ]
@@ -508,6 +511,13 @@
    "id": "bye",
    "say": [
     "Buona lettura, e poi torni a raccontarmi com'è andata a finire!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Torni quando vuole. Buona giornata!"
    ],
    "end": true
   }

@@ -456,6 +456,17 @@
    "expect": [
     {
      "match": [
+      "io non posso venire",
+      "non posso venire",
+      "non posso nemmeno venire",
+      "sabato non posso",
+      "non vengo",
+      "non ci sono sabato"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
       "torta",
       "dolce",
       "cucinare",
@@ -538,6 +549,13 @@
    "id": "bye",
    "say": [
     "Affare fatto. Ci vediamo sabato alle sette, prima che arrivi lei. E mi raccomando: acqua in bocca!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Che peccato! Le diremo che ci sei con il pensiero, e noi due festeggiamo un'altra volta. Acqua in bocca, eh!"
    ],
    "end": true
   }

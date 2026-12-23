@@ -357,6 +357,16 @@
    "expect": [
     {
      "match": [
+      "troppo",
+      "ci devo pensare",
+      "ci penso",
+      "no",
+      "non mi interessa"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
       "sì",
       "si",
       "va bene",
@@ -386,6 +396,16 @@
     "A che nome faccio la prenotazione?"
    ],
    "expect": [
+    {
+     "match": [
+      "non voglio prenotare",
+      "non voglio più",
+      "non prenoto",
+      "ci ho ripensato",
+      "ho cambiato idea"
+     ],
+     "next": "byeno"
+    },
     {
      "match": [
       "mi chiamo",
@@ -523,6 +543,13 @@
    "id": "end",
    "say": [
     "Arrivederci!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Va bene, nessun problema. Quando vuole, siamo qui. Buona giornata!"
    ],
    "end": true
   }

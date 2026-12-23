@@ -89,7 +89,9 @@
             "non mi risulta",
             "mai sentito",
             "non saprei",
-            "prima volta"
+            "prima volta",
+            "non è vero",
+            "no"
           ],
           "next": "signs",
           "reply": [

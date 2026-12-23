@@ -276,6 +276,21 @@
    "expect": [
     {
      "match": [
+      "ancora stretta",
+      "ancora larga",
+      "ancora grande",
+      "ancora piccola",
+      "non va bene",
+      "non mi piace",
+      "no"
+     ],
+     "next": "think",
+     "reply": [
+      "Nessun problema, capita."
+     ]
+    },
+    {
+     "match": [
       "bene",
       "perfetta",
       "bella",
@@ -314,7 +329,9 @@
       "va bene",
       "certo",
       "volentieri",
-      "prende"
+      "prende",
+      "la prendo",
+      "la compro"
      ],
      "next": "pay",
      "reply": [
@@ -325,12 +342,14 @@
      "match": [
       "troppo",
       "caro",
-      "costa",
       "pensare",
       "no",
-      "non",
       "cara",
-      "cari"
+      "cari",
+      "costa troppo",
+      "non la prendo",
+      "non posso",
+      "non mi convince"
      ],
      "next": "think",
      "reply": [
@@ -448,6 +467,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene",
+    "perché costa"
+   ],
+   "say": [
+    "Costa centoventi euro."
+   ]
+  },
   {
    "match": [
     "in rosso",

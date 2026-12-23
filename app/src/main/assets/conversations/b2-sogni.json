@@ -367,7 +367,8 @@
    "model": "Sceglierei Leonardo e gli chiederei come trovava le sue idee.",
    "otherwise": "you",
    "open": true,
-   "minContent": 3
+   "minContent": 3,
+   "anything": true
   },
   {
    "id": "you",

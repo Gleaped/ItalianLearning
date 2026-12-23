@@ -33,6 +33,17 @@
    "expect": [
     {
      "match": [
+      "non posso",
+      "vado via",
+      "sono via"
+     ],
+     "next": "idea",
+     "reply": [
+      "Allora facciamo il prossimo fine settimana."
+     ]
+    },
+    {
+     "match": [
       "malato",
       "malata",
       "influenza",
@@ -547,7 +558,7 @@
   {
    "id": "bye",
    "say": [
-    "Allora d'accordo, a {day|sabato}! Ciao!"
+    "Allora d'accordo, a {day|presto}! Ciao!"
    ],
    "end": true
   }

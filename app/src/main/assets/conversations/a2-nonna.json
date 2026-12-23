@@ -157,7 +157,8 @@
       "vegano",
       "vegana",
       "maiale",
-      "prosciutto"
+      "prosciutto",
+      "non mangio carne"
      ],
      "next": "more",
      "reply": [
@@ -179,7 +180,12 @@
       "allergico",
       "allergica",
       "allergia",
-      "intollerante"
+      "intollerante",
+      "mangio tutto tranne",
+      "tutto tranne",
+      "tranne",
+      "non mangio pesce",
+      "non mangio latticini"
      ],
      "next": "more",
      "reply": [

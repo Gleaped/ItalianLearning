@@ -442,7 +442,11 @@
       "martedì",
       "mercoledì",
       "giovedì",
-      "venerdì"
+      "venerdì",
+      "lavoro ma sabato",
+      "no ma sabato",
+      "lavoro ma venerdì",
+      "lavoro ma giovedì"
      ],
      "next": "when",
      "reply": [
@@ -667,7 +671,8 @@
   {
    "match": [
     "che lavoro fai",
-    "lavori"
+    "tu lavori",
+    "dove lavori"
    ],
    "say": [
     "Studio, e il sabato lavoro in un negozio."

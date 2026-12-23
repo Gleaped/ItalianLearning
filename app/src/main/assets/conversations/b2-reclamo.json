@@ -104,7 +104,11 @@
      "match": [
       "scontrino",
       "fattura",
-      "ricevuta"
+      "ricevuta",
+      "scontrino ce l'ho",
+      "ho lo scontrino",
+      "perde scontrino",
+      "acqua scontrino"
      ],
      "next": "want",
      "reply": [
@@ -417,6 +421,15 @@
     "Tutto registrato. Riceverà una email di conferma. Altro?"
    ],
    "expect": [
+    {
+     "match": [
+      "responsabile"
+     ],
+     "next": "end2",
+     "reply": [
+      "Certo: dopo la chiamata La faccio richiamare dal responsabile."
+     ]
+    },
     {
      "match": [
       "no",

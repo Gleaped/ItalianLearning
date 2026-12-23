@@ -269,6 +269,18 @@
    "expect": [
     {
      "match": [
+      "incinta",
+      "allergico",
+      "allergica",
+      "allergia"
+     ],
+     "next": "advice",
+     "reply": [
+      "Va bene, ne tengo conto."
+     ]
+    },
+    {
+     "match": [
       "no",
       "niente",
       "nessuno",
@@ -291,7 +303,13 @@
       "pastiglia",
       "stanco",
       "stanchezza",
-      "dolore"
+      "dolore",
+      "febbre",
+      "tosse",
+      "mal di testa",
+      "mal di gola",
+      "nausea",
+      "raffreddore"
      ],
      "next": "advice",
      "reply": [
@@ -317,7 +335,8 @@
      "match": [
       "allergico",
       "allergica",
-      "allergia"
+      "allergia",
+      "incinta"
      ],
      "next": "dose",
      "reply": [
@@ -354,7 +373,6 @@
      "match": [
       "lavorare",
       "lavoro",
-      "posso",
       "tornare",
       "uscire"
      ],

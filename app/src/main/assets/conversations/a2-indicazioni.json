@@ -178,6 +178,15 @@
    "expect": [
     {
      "match": [
+      "sinistra"
+     ],
+     "next": "directions",
+     "reply": [
+      "No, non a sinistra: a destra!"
+     ]
+    },
+    {
+     "match": [
       "lontano",
       "distanza",
       "quanto",
@@ -197,7 +206,10 @@
       "capito",
       "grazie",
       "va bene",
-      "ripeto"
+      "ripeto",
+      "sì",
+      "chiaro",
+      "okay"
      ],
      "next": "confirm"
     }

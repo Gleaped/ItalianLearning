@@ -210,6 +210,29 @@
    "expect": [
     {
      "match": [
+      "mele",
+      "pere",
+      "arance",
+      "fragole",
+      "ciliegie",
+      "limoni",
+      "patate",
+      "zucchine",
+      "pomodori",
+      "insalata",
+      "banane",
+      "uva",
+      "pesche",
+      "cipolle",
+      "carote"
+     ],
+     "next": "extra",
+     "reply": [
+      "Subito!"
+     ]
+    },
+    {
+     "match": [
       "no",
       "basta",
       "niente",
@@ -362,10 +385,20 @@
   },
   {
    "match": [
-    "avete",
-    "hai",
-    "c'è",
-    "ci sono"
+    "ananas",
+    "melone",
+    "anguria",
+    "kiwi",
+    "mango",
+    "avocado",
+    "funghi",
+    "pane",
+    "latte",
+    "uova",
+    "basilico",
+    "aglio",
+    "castagne",
+    "noci"
    ],
    "say": [
     "Oggi no, ma guardi che belle arance!"
