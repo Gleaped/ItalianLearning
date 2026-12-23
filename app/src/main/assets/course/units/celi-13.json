@@ -171,7 +171,7 @@
           "instruction": "Completa la formula.",
           "sentence": "L'idea è interessante; ___, costa troppo.",
           "answers": [
-            "tuttavia",
+            "tuttavia", "d'altra parte",
             "però"
           ],
           "explanation": "Tuttavia / però contrappongono: dopo il punto e virgola è molto comune."
@@ -183,7 +183,7 @@
           "instruction": "Completa la formula.",
           "sentence": "Ho perso il treno e, ___, ho dimenticato il telefono.",
           "answers": [
-            "per di più"
+            "per di più", "inoltre", "oltre a ciò"
           ],
           "explanation": "Per di più aggiunge un fatto peggiore al precedente."
         },
@@ -238,7 +238,7 @@
           "id": "celi-13-l3-e01",
           "stage": "learn",
           "title": "Quando ti blocchi",
-          "body": "All'esame, e nella vita, capita di non capire o di non trovare la parola. Non restare in silenzio: **ripara**.\n\n- Non capisci: *Scusi, può ripetere?*, *Non ho capito bene l'ultima parte.*\n- Prendi tempo: *Vediamo…*, *Dunque…*, *È una bella domanda.*\n- Manca la parola: *Come si dice…?*, *Cioè…*, *Voglio dire…*\n- Ti correggi: *Anzi,…*, *Meglio,…*",
+          "body": "All'esame, e nella vita, capita di non capire o di non trovare la parola. Non restare in silenzio: **ripara**.\n\n- Non capisci: *Scusi, può ripetere?*, *Non ho capito bene l'ultima parte.*\n- Prendi tempo: *Vediamo…*, *Dunque…*, *È una bella domanda.*\n- Manca la parola: *Come si dice…?*, *Cioè…*, *Voglio dire…*\n- Ti correggi: *Anzi,…*, *O meglio,…*",
           "examples": []
         },
         {

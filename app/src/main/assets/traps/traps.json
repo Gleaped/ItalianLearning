@@ -1291,12 +1291,12 @@
    "id": "t-abitavo",
    "kind": "TENSE",
    "level": "A2",
-   "en": "When I was a child I lived in Bath.",
-   "right": "Da bambino abitavo a Bath.",
+   "en": "When I was a child I was always hungry.",
+   "right": "Da bambino avevo sempre fame.",
    "wrong": [
-    "Da bambino ho abitato a Bath."
+    "Da bambino ho avuto sempre fame."
    ],
-   "why": "Background and habits in the past are imperfetto: abitavo, andavo, ero."
+   "why": "Background and habits in the past are imperfetto: avevo, abitavo, andavo."
   },
   {
    "id": "t-sapevo",

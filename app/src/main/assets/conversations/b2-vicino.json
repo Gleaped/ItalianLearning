@@ -177,7 +177,7 @@
    "id": "admit",
    "say": [
     "Ah, non sapevo che si sentisse così tanto. Cosa proporrebbe?",
-    "Davvero si sente fino da lei? Mi dispiace, non ne avevo idea. Come possiamo fare?"
+    "Davvero si sente fin giù da lei? Mi dispiace, non ne avevo idea. Come possiamo fare?"
    ],
    "expect": [
     {

@@ -16,7 +16,7 @@
    "id": "greet",
    "say": [
     "Pronto, sono Laura Bianchi.",
-    "Pronto? Bianchi."
+    "Pronto? Casa Bianchi."
    ],
    "expect": [
     {

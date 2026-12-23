@@ -88,8 +88,8 @@
           "type": "flashcard",
           "id": "lib-a-b2-02-l1-e06",
           "stage": "learn",
-          "front": "lo scettico",
-          "back": "skeptical",
+          "front": "scettico",
+          "back": "sceptical",
           "example": "Sono scettico sui risultati del sondaggio."
         },
         {
@@ -575,8 +575,8 @@
   ],
   "vocabulary": [
     {
-      "it": "lo scettico",
-      "en": "skeptical",
+      "it": "scettico",
+      "en": "sceptical",
       "example": "Sono scettico sui risultati del sondaggio."
     },
     {
