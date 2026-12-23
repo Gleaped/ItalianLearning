@@ -277,7 +277,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 if (copied) {
                     "The backup could not be restored completely. A copy of your progress from just before is under \"Safety copies\" below."
                 } else {
-                    "The backup could not be restored. Your progress was left as it was."
+                    "The backup could not be restored completely. What you had before is kept as a safety copy, under Dati e backup."
                 }
             }
         }

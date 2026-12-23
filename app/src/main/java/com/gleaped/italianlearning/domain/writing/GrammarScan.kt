@@ -486,6 +486,9 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (w == "a" && lower(i + 1) in COUNTRIES && follows(i) && hasLemma(i - 1, PLACE_VERBS)) {
             note(i, i + 1, "Countries and regions take “in”, not “a”: vado in Italia, vivo in Toscana.")
         }
+        if (w == "a" && follows(i) && words[i + 1].capital && lower(i + 1) !in CITIES && lower(i + 1) !in COUNTRIES && !isNounOnly(i - 1) && hasLemma(i - 1, DIRECT)) {
+            note(i - 1, i + 1, "“${words[i - 1].text}” takes the person directly, without “a”: ho chiamato Marco. (Telefonare does take it: ho telefonato a Marco.)")
+        }
         if (w == "in" && words[i + 1].text.matches(YEAR)) note(i, i + 1, "A year takes the article: nel ${words[i + 1].text}.")
         if (w in setOf("su", "in") && lower(i + 1) in DAYS) note(i, i + 1, "Days of the week take no preposition: lunedì vado, or il lunedì for every Monday.")
         // "il ragazzo con che parlo"
@@ -509,12 +512,14 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (!afterVerb && !conjunction || follows(i) && lower(i - 1) == "ciò") return
         var v = i + 1
         var steps = 0
-        while (follows(v) && steps < 7 && !(lower(v) == "se" && lower(v + 1) != "ne") && (lower(v) in SMALL || lower(v) in Rules.SIMPLE_PREPOSITIONS || lower(v) in Rules.JOINED || isAdjectiveOnly(v) || lower(v) in PLAIN_ADJECTIVES || lower(v) in SUBJECTS || lower(v) in Rules.ARTICLES || lower(v) in Rules.POSSESSIVES || isNounOnly(v) || words[v].capital)) {
+        while (follows(v) && steps < 7 && !(lower(v) == "se" && lower(v + 1) != "ne") && (lower(v) in SMALL || lower(v) in EVERYBODY || lower(v) in Rules.SIMPLE_PREPOSITIONS || lower(v) in Rules.JOINED || isAdjectiveOnly(v) || lower(v) in PLAIN_ADJECTIVES || lower(v) in SUBJECTS || lower(v) in Rules.ARTICLES || lower(v) in Rules.POSSESSIVES || isNounOnly(v) || words[v].capital)) {
             // A noun with its own "che" or "di" starts something longer than this rule can follow.
             v++
             steps++
         }
-        if (!follows(v) || !isVerbOnly(v)) return
+        // "prima che parti": straight after the conjunction only a verb can follow, even one that looks like a noun.
+        val sure = lower(i) == "che" && conjunction && v == i + 1 && forms(v).any { it.finite }
+        if (!follows(v) || !isVerbOnly(v) && !sure) return
         val all = forms(v)
         if (all.isEmpty() || all.any { it.mood != "imperativo" && it.mood != "indicativo" } || all.any { it.mood == "indicativo" && it.tense !in setOf("presente", "imperfetto") } || all.none { it.mood == "indicativo" }) return
         if (afterVerb && all.filter { it.mood == "indicativo" }.all { it.tense == "imperfetto" }) return
@@ -778,6 +783,9 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** Dates and decimals: "due giugno", "due virgola cinque". */
         val NOT_AFTER_NUMBERS = setOf("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre", "virgola", "punto", "euro")
         val SMALL_NUMBERS = setOf("due", "tre", "quattro", "cinque", "sette", "otto", "nove", "dieci")
+        val EVERYBODY = setOf("tutti", "tutte", "tutto", "nessuno", "qualcuno", "ognuno")
+        /** Verbs that take the person directly, where English or Spanish habits put "a". */
+        val DIRECT = setOf("chiamare", "incontrare", "ascoltare", "ringraziare", "salutare")
         val STATES = setOf("fame", "sete", "sonno", "paura", "fretta", "voglia")
         val WEAK_SINGULAR_POSSESSIVE = setOf("mio", "mia", "tuo", "tua", "suo", "sua", "nostro", "nostra", "vostro", "vostra")
         val WEAK_POSSESSIVE = Rules.POSSESSIVES - "loro"

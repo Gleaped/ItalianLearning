@@ -87,7 +87,7 @@ fun RadioScreen(onBack: () -> Unit) {
     val episode = remember(all, episodeNo) { all?.let { Radio.episode(it) }.orEmpty() }
     // Collected, not read as state: an episode often ends with the screen off.
     LaunchedEffect(episode) {
-        radio.finished.collect { done -> if (done) container.learning.recordExtraPractice(episode.size) }
+        radio.finished.collect { done -> if (done && radio.audible) container.learning.recordExtraPractice(episode.size) }
     }
     ScreenOffListening(
         title = "Radio",

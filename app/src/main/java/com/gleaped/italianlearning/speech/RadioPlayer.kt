@@ -28,6 +28,10 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
     private var pauseMs = 1_400L
     private var ttsReady = false
 
+    /** Whether anything of this round could be heard: without a voice the lines only pass by on screen. */
+    var audible = false
+        private set
+
     private val _current = MutableStateFlow(-1)
     val current: StateFlow<Int> = _current.asStateFlow()
     private val _playing = MutableStateFlow(false)
@@ -56,6 +60,7 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         stop()
         if (from !in lines.indices) return
         this.lines = lines
+        audible = false
         this.slow = slow
         this.pauseMs = pauseMs
         _finished.value = false
@@ -73,6 +78,7 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         _current.value = index
         val text = lines[index]
         val files = runCatching { shared.packFiles(text) }.getOrNull()
+        if (files != null || ttsReady) audible = true
         if (files != null) {
             shared.stop()
             player.play(files, speed = if (slow) 0.8f else 1.0f) { next(index, mine) }
