@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.LARGE_TEXT
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.ScrollableTabRow
 import kotlinx.coroutines.flow.first
 import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -180,10 +183,16 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
         val scroll = rememberScrollState()
         LaunchedEffect(tab) { scroll.scrollTo(0) }
         Column(Modifier.fillMaxSize().padding(padding)) {
-        TabRow(selectedTabIndex = tabs.indexOf(tab)) {
+        val tabItems = @Composable {
             tabs.forEach { t ->
-                Tab(selected = tab == t, onClick = { picked = t }, text = { Text(t.label) })
+                Tab(selected = tab == t, onClick = { picked = t }, text = { Text(t.label, maxLines = 1, softWrap = false) })
             }
+        }
+        // With large text four tabs don't fit side by side, and a word must never break in the middle.
+        if (LocalDensity.current.fontScale > LARGE_TEXT) {
+            ScrollableTabRow(selectedTabIndex = tabs.indexOf(tab), edgePadding = 0.dp, tabs = tabItems)
+        } else {
+            TabRow(selectedTabIndex = tabs.indexOf(tab), tabs = tabItems)
         }
         Column(
             modifier = Modifier

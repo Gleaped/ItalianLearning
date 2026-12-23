@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.screens
 
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.ViewModelStore
 import android.graphics.Bitmap
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
@@ -284,9 +287,14 @@ class ScreenTourTest {
 
     private fun show(app: ItalianoApp, fontScale: Float = 1f, content: @Composable () -> Unit) {
         val dark = System.getProperty("screenshots.theme") == "dark"
+        // Each screen gets its own store, as in the app: with a shared one a second lesson would show the first.
+        val owner = object : ViewModelStoreOwner {
+            override val viewModelStore = ViewModelStore()
+        }
         rule.runOnUiThread {
             rule.activity.setContent {
                 CompositionLocalProvider(
+                    LocalViewModelStoreOwner provides owner,
                     LocalAppContainer provides app.container,
                     LocalDensity provides Density(LocalDensity.current.density, fontScale),
                 ) {

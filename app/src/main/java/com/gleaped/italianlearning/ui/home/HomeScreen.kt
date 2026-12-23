@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.home
 
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -241,7 +242,8 @@ private fun PathCard(o: Overview, onProgress: () -> Unit, onSettings: () -> Unit
                 o.examDateEpochDay > 0L && left == 1 -> Text("CELI 3 domani. In bocca al lupo!", style = MaterialTheme.typography.bodyLarge)
                 o.examDateEpochDay > 0L && left == 0 -> Text("CELI 3 oggi. In bocca al lupo!", style = MaterialTheme.typography.bodyLarge)
                 current == null || current.levelId in BEGINNER_LEVELS -> Unit
-                else -> TextButton(onClick = onSettings, contentPadding = PaddingValues(0.dp)) { Text("Hai una data d'esame? Set it here") }
+                // Square corners: the usual round ones cut into the first letters when the text starts at the edge.
+                else -> TextButton(onClick = onSettings, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Hai una data d'esame? Set it here") }
             }
         }
     }

@@ -25,15 +25,9 @@ fun ErrorProfileSection(onDrill: () -> Unit) {
     val container = LocalAppContainer.current
     val log by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
     val profile = ErrorLog.profile(log, LocalDate.now().toEpochDay())
+    // Nothing to say yet: the notebook below explains an empty page, once.
+    if (profile.isEmpty()) return
     Text("I tuoi errori", style = MaterialTheme.typography.titleLarge)
-    if (profile.isEmpty()) {
-        Text(
-            "Nothing yet. After a few slips the pattern shows here.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        return
-    }
     Text(
         "By kind, over the last ${ErrorLog.WINDOW_DAYS} days.",
         style = MaterialTheme.typography.bodyMedium,
