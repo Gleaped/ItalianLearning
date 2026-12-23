@@ -60,6 +60,7 @@ object WhatsNew {
         WhatsNewNote(49, "New: La chiave di ottone now comes to you, one episode at a time, in the session of the day. Breve has people to talk to as well, no word is asked twice, and Oggi says how many minutes today's plan really takes. A session you leave halfway is still there when you come back."),
         WhatsNewNote(50, "New: the people in Conversazione understand ci sta, boh, fai tu and non ce la faccio, take a no for a no, and a scene only counts as finished when your answers fit. And Matteo sends you one of his endless voice messages."),
         WhatsNewNote(51, "New for the exam: 24 writing tasks with model answers, compositions and letters in turn. A text gets a mark only when you have scored all four criteria, and a timed paper is now as on the day, without dictionary or slow playback."),
+        WhatsNewNote(52, "New: simulations 1 and 2 now have exactly the tasks and numbers of the real CELI 3 paper, like the third. Numeri al volo and In cammino use the recorded voices: download the newer recordings in Settings, Voci e audio, to hear them."),
     )
 
     /** The newest note the learner has not dismissed yet. */

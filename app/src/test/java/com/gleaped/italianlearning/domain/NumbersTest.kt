@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.practice.ItalianNumbers
 import com.gleaped.italianlearning.domain.practice.NumberDrill
 import com.gleaped.italianlearning.domain.practice.NumberKind
 import com.gleaped.italianlearning.domain.practice.NumberLevel
+import java.io.File
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,6 +32,41 @@ class NumbersTest {
                     assertTrue("${item.spoken} / ${item.shown}", NumberDrill.check(item.shown, item))
                     assertTrue(item.spoken.isNotBlank())
                 }
+            }
+        }
+    }
+
+    @Test
+    fun recordedNumbersSayWhatTheAppWouldSay() {
+        val recorded = NumberDrill.parseRecorded(File("src/main/assets/practice/numbers.txt").readText())
+        assertTrue("${recorded.size}", recorded.size > 900)
+        assertEquals("each is said once", recorded.size, recorded.map { it.item.spoken }.toSet().size)
+        val r = Random(5)
+        // Every way of saying a time that the drill can come up with.
+        val times = List(40_000) { NumberDrill.item(NumberKind.TIME, NumberLevel.HARD, r) }.groupBy({ it.shown }, { it.spoken })
+        recorded.forEach { (item, _) ->
+            assertTrue(item.spoken, NumberDrill.check(item.shown, item))
+            val said = when (item.kind) {
+                NumberKind.NUMBER, NumberKind.YEAR -> listOf((if (item.kind == NumberKind.YEAR) "nel " else "") + ItalianNumbers.words(item.accepted.first().toLong()))
+                NumberKind.PRICE -> item.accepted.first().split('.').let { listOf(NumberDrill.priceItem(it[0].toLong(), it[1].toInt()).spoken) }
+                NumberKind.TIME -> times.getValue(item.shown)
+                NumberKind.DATE -> item.shown.split('/').let { listOf(NumberDrill.dateItem(it[0].toInt(), it[1].toInt() - 1).spoken) }
+                NumberKind.PHONE -> item.shown.split(' ').let { listOf(NumberDrill.phoneItem(it[0], listOf(it[1].toInt(), it[2].toInt()), it[3].toInt()).spoken) }
+            }
+            assertTrue("${item.shown}: ${item.spoken}", item.spoken in said)
+        }
+    }
+
+    @Test
+    fun aRoundUsesTheRecordings() {
+        val recorded = NumberDrill.parseRecorded(File("src/main/assets/practice/numbers.txt").readText())
+        val known = recorded.map { it.item.spoken }.toSet()
+        val r = Random(9)
+        NumberLevel.entries.forEach { level ->
+            repeat(100) {
+                val round = NumberDrill.round(level, r, recorded = recorded)
+                assertTrue(round.all { it.spoken in known && it.kind in level.kinds })
+                assertEquals(round.size, round.toSet().size)
             }
         }
     }

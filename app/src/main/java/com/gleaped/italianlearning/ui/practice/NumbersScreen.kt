@@ -32,13 +32,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.practice.NumberDrill
 import com.gleaped.italianlearning.domain.practice.NumberItem
 import com.gleaped.italianlearning.domain.practice.NumberLevel
+import com.gleaped.italianlearning.domain.practice.RecordedNumber
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private enum class NumPhase { SETUP, ASKING, SUMMARY }
 
@@ -67,10 +71,26 @@ fun NumbersScreen(
     var right by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
 
+    // With the recorded voices on the phone, the round is made of numbers they have.
+    val context = LocalContext.current
+    var recorded by remember { mutableStateOf<List<RecordedNumber>>(emptyList()) }
+    var ready by remember { mutableStateOf(!tts.hasRecordings) }
+    LaunchedEffect(Unit) {
+        if (!ready) {
+            recorded = withContext(Dispatchers.IO) {
+                runCatching {
+                    NumberDrill.parseRecorded(context.assets.open("practice/numbers.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
+                        .filter { tts.packFiles(it.item.spoken) != null }
+                }.getOrDefault(emptyList())
+            }
+            ready = true
+        }
+    }
+
     fun play(item: NumberItem, slow: Boolean = false) = tts.speak(item.spoken, slow = slow, fast = fast && !slow)
 
     fun start() {
-        items = NumberDrill.round(level)
+        items = NumberDrill.round(level, recorded = recorded)
         firstRun = items.size
         index = 0
         typed = ""
@@ -86,8 +106,8 @@ fun NumbersScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(true) {
-        if (onFinished != null && !autoStarted && true && phase == NumPhase.SETUP) {
+    LaunchedEffect(ready) {
+        if (onFinished != null && !autoStarted && ready && phase == NumPhase.SETUP) {
             autoStarted = true
             start()
         }
@@ -128,7 +148,7 @@ fun NumbersScreen(
                         }
                         Switch(checked = fast, onCheckedChange = { fast = it })
                     }
-                    CheckButton(enabled = true, onClick = { start() }, label = "Start")
+                    CheckButton(enabled = ready, onClick = { start() }, label = "Start")
                 }
 
                 NumPhase.ASKING -> {
