@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.session
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -69,14 +70,16 @@ fun SessionCard(
                     if (planned.isNotEmpty()) TextButton(onClick = { more = true }) { Text("Ancora un po'? A little more") }
                 }
                 else -> {
-                    Title("La sessione di oggi")
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) { Title("La sessione di oggi") }
+                        Text("${length.minutes} min", style = MaterialTheme.typography.labelLarge)
+                    }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SessionLength.entries.forEach { l ->
-                            // The minutes only on the chosen one, so the three stay in one row.
                             FilterChip(
                                 selected = l == length,
                                 onClick = { onLength(l) },
-                                label = { Text(if (l == length) "${l.label} · ${l.minutes} min" else l.label) },
+                                label = { Text(l.label) },
                                 modifier = Modifier.semantics { contentDescription = "${l.label}, ${l.minutes} minutes" },
                             )
                         }
