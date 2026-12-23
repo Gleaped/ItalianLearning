@@ -92,7 +92,8 @@
           "cue": "Non vedo l'ora che…",
           "answers": [
             "Non vedo l'ora che arrivino le vacanze.",
-            "Non vedo l'ora che arrivino le vacanze"
+            "Non vedo l'ora che arrivino le vacanze",
+            "Non vedo l'ora che le vacanze arrivino."
           ],
           "hint": "arrivare → arrivino",
           "explanation": "The subject changes (le vacanze), so che + congiuntivo: arrivino."
@@ -112,7 +113,13 @@
             "I look forward to seeing you again."
           ],
           "explanation": "Non vedere l'ora di = can't wait to / to look forward to.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[I can't|I cannot] wait to [see|meet] you [again|]",
+            "[I'm|I am|I'm really|] looking forward to [seeing|meeting] you [again|]",
+            "I look forward to [seeing|meeting] you [again|]",
+            "[I'm|I am] dying to see you again"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -554,7 +561,12 @@
             "Ho passato l'esame"
           ],
           "explanation": "To pass an exam = superare (o passare) un esame.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Ho superato|Ho passato|Ho dato e superato] [l'esame|il mio esame]",
+            "[Sono stato promosso|Sono stata promossa|Sono passato|Sono passata] all'esame",
+            "Ce l'ho fatta all'esame"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -145,7 +145,11 @@
             "Puoi prestarmela?",
             "Me la puoi prestare?"
           ],
-          "explanation": "The bike is feminine (la), and mi becomes me: me la, or prestarmela with the infinitive."
+          "explanation": "The bike is feminine (la), and mi becomes me: me la, or prestarmela with the infinitive.",
+          "also": [
+            "Me la [presti|puoi prestare|potresti prestare|presteresti|puoi dare in prestito|puoi prestare tu]",
+            "[Puoi|Potresti] [prestarmela|darmela in prestito]"
+          ]
         },
         {
           "type": "listen_choose",
@@ -290,7 +294,11 @@
             "Glielo mando domani.",
             "Domani glielo mando."
           ],
-          "explanation": "To Lei + il modulo = glielo, placed before the verb."
+          "explanation": "To Lei + il modulo = glielo, placed before the verb.",
+          "also": [
+            "Glielo [mando|manderò|invio|invierò|spedisco|spedirò|mando io] domani",
+            "Domani glielo [mando|manderò|invio|invierò|spedisco|spedirò]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -390,7 +398,13 @@
             "I explained it to her twice.",
             "I explained it to them twice."
           ],
-          "explanation": "Glielo is to him, to her or to them; the passato prossimo shortens it to gliel'."
+          "explanation": "Glielo is to him, to her or to them; the passato prossimo shortens it to gliel'.",
+          "also": [
+            "I [explained|have explained] it to [him|her|them] [twice|two times]",
+            "[I've|I] explained it [twice|two times] to [him|her|them]",
+            "I explained that to [him|her|them] twice",
+            "I've explained it to [him|her|them] [twice|two times]"
+          ]
         },
         {
           "type": "grammar_note",
@@ -693,7 +707,11 @@
             "Me lo puoi mandare per e-mail?",
             "Puoi mandarmelo per e-mail?"
           ],
-          "explanation": "Mi + lo = me lo, before the modal or attached to the infinitive."
+          "explanation": "Mi + lo = me lo, before the modal or attached to the infinitive.",
+          "also": [
+            "Me lo [puoi mandare|puoi inviare|mandi|invii|potresti mandare|potresti inviare|puoi spedire] [per|via|tramite] [email|e-mail|mail|posta elettronica]",
+            "[Puoi|Potresti] [mandarmelo|inviarmelo|spedirmelo] [per|via|tramite] [email|e-mail|mail|posta elettronica]"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -139,7 +139,11 @@
             "Se pioverà domani, resteremo a casa.",
             "Se pioverà domani, rimarremo a casa."
           ],
-          "explanation": "Spoken Italian: se + presente, then presente; the future is more formal."
+          "explanation": "Spoken Italian: se + presente, then presente; the future is more formal.",
+          "also": [
+            "Se [domani piove|piove domani|domani pioverà|pioverà domani|domani dovesse piovere] [restiamo|rimaniamo|stiamo|resteremo|rimarremo|staremo|ce ne stiamo] [a|in] casa",
+            "[Restiamo|Rimaniamo|Stiamo|Resteremo|Rimarremo|Staremo] a casa se [domani piove|piove domani|domani pioverà]"
+          ]
         },
         {
           "type": "error_correction",
@@ -476,7 +480,12 @@
             "Se fosse possibile mi piacerebbe spostare l'appuntamento a giovedì.",
             "Se fosse possibile, vorrei spostare a giovedì l'appuntamento."
           ],
-          "explanation": "Se fosse possibile, vorrei… is a very polite request for offices and services."
+          "explanation": "Se fosse possibile, vorrei… is a very polite request for offices and services.",
+          "also": [
+            "[Se fosse possibile|Se possibile] [vorrei|mi piacerebbe] [spostare|rimandare|rinviare|posticipare] [l'appuntamento|il mio appuntamento] [a|al] giovedì",
+            "[Vorrei|Mi piacerebbe] [spostare|rimandare|rinviare] l'appuntamento [a|al] giovedì [se fosse possibile|se possibile]",
+            "Se fosse possibile vorrei spostare [a|al] giovedì l'appuntamento"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -836,7 +845,14 @@
             "I wouldn't sign anything if I were you.",
             "I wouldn't sign anything, if I were you."
           ],
-          "explanation": "Se fossi in te = if I were you."
+          "explanation": "Se fossi in te = if I were you.",
+          "also": [
+            "If I were [you|in your shoes|in your place] [I'd not|I wouldn't|I would not] sign [anything|a thing]",
+            "If I was you I wouldn't sign anything",
+            "[I'd not|I wouldn't|I would not] sign [anything|a thing] if I were you",
+            "If I were you [I'd|I would] sign nothing",
+            "[In your place|In your shoes] I wouldn't sign anything"
+          ]
         },
         {
           "type": "sentence_build",

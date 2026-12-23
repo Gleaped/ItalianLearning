@@ -98,7 +98,11 @@
             "Il vicino di cui ti ho parlato era già andato via.",
             "Il vicino di cui ti avevo parlato era già andato via."
           ],
-          "explanation": "Di cui for 'about whom', and the trapassato era partito for 'had left'."
+          "explanation": "Di cui for 'about whom', and the trapassato era partito for 'had left'.",
+          "also": [
+            "[Il vicino|Il vicino di casa] di cui ti [ho|avevo] [parlato|detto] [era già partito|era già andato via|se n'era già andato|era già uscito|era partito già]",
+            "La vicina di cui ti [ho|avevo] parlato [era già partita|era già andata via|se n'era già andata]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -567,7 +571,11 @@
             "Me lo può mandare per email?",
             "Può mandarmelo per email?"
           ],
-          "explanation": "Condizionale for a polite request, and the combined pronoun me lo."
+          "explanation": "Condizionale for a polite request, and the combined pronoun me lo.",
+          "also": [
+            "Me lo [potrebbe|potresti] [mandare|inviare|spedire] [per|via|tramite] [email|e-mail|mail|posta elettronica]",
+            "[Potrebbe|Potresti] [mandarmelo|inviarmelo|spedirmelo] [per|via|tramite] [email|e-mail|mail|posta elettronica]"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -477,7 +477,10 @@
             "Documents are checked on entry.",
             "The documents get checked at the entrance."
           ],
-          "explanation": "Vengono controllati = are checked (passive of an action)."
+          "explanation": "Vengono controllati = are checked (passive of an action).",
+          "also": [
+            "[The documents|Documents] [are|get|are being|will be] [checked|inspected|verified|controlled] [at the entrance|on entry|at the entry|on entering|at the door]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -619,7 +622,12 @@
             "Il modulo deve essere firmato e riconsegnato entro venerdì.",
             "Il modulo deve essere firmato e consegnato entro venerdì."
           ],
-          "explanation": "Va + participio = deve essere + participio."
+          "explanation": "Va + participio = deve essere + participio.",
+          "also": [
+            "Il modulo [va|deve essere|dev'essere|deve venire] [firmato|sottoscritto] e [restituito|riconsegnato|consegnato|rispedito|rimandato] entro venerdì",
+            "Entro venerdì il modulo [va|deve essere|dev'essere] firmato e [restituito|riconsegnato|consegnato]",
+            "[Bisogna|Si deve] firmare e [restituire|riconsegnare|consegnare] il modulo entro venerdì"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -832,7 +840,14 @@
             "Rooms let to students.",
             "We rent rooms to students."
           ],
-          "explanation": "Si passivante is typical of ads: si affittano, si vendono."
+          "explanation": "Si passivante is typical of ads: si affittano, si vendono.",
+          "also": [
+            "[Rooms|Bedrooms] [to let|for rent|to rent|available|for let] [to|for] students",
+            "Rooms are [rented|let|rented out] to students",
+            "We [rent|let|rent out] rooms to students",
+            "Rooms rented to students",
+            "Student rooms [for rent|to let|to rent]"
+          ]
         },
         {
           "type": "listen_transcribe",

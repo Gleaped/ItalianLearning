@@ -83,6 +83,24 @@ object Grader {
     }
 
     /**
+     * A whole-sentence translation: [answers] are the course's own wordings, [also] other right ones.
+     * A sentence that is only in [also] is right, and the course's wording comes back beside it. A wrong
+     * one is put right with the course's wording, unless what the learner meant is much nearer to one in [also].
+     */
+    fun gradeTranslation(input: String, answers: List<String>, also: List<String>, freedom: Freedom): GradeResult {
+        val own = gradeTyped(input, answers, allowSlip = true, freedom = freedom)
+        if (also.isEmpty() || own.verdict == Verdict.CORRECT) return own
+        val other = gradeTyped(input, also, allowSlip = true, freedom = freedom)
+        return when {
+            other.verdict == Verdict.CORRECT -> GradeResult(Verdict.CORRECT, closest(input, answers), other.note)
+            own.verdict == Verdict.ALMOST -> own
+            other.verdict == Verdict.ALMOST -> other
+            AnswerDiff.of(input, other.expected).distance + 1 < AnswerDiff.of(input, own.expected).distance -> other
+            else -> own
+        }
+    }
+
+    /**
      * The accepted answer nearest to what the learner wrote, so the correction shows their own
      * sentence put right rather than a different one. The first (the usual wording) when none is near.
      */

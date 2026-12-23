@@ -813,7 +813,10 @@
           "answers": [
             "i cornetti e le pizze"
           ],
-          "explanation": "Cornetti is masculine (i), pizze is feminine (le)."
+          "explanation": "Cornetti is masculine (i), pizze is feminine (le).",
+          "also": [
+            "[i cornetti|i croissant|le brioche] e le pizze"
+          ]
         },
         {
           "type": "roleplay",

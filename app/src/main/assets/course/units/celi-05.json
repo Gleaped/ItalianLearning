@@ -44,7 +44,12 @@
             "Penso che sia una buona idea, anche se è cara.",
             "Penso che sia una buona idea, anche se è costosa."
           ],
-          "explanation": "Anche se + indicativo; benché / sebbene + congiuntivo."
+          "explanation": "Anche se + indicativo; benché / sebbene + congiuntivo.",
+          "also": [
+            "[Secondo me|A mio parere|A mio avviso|Per me] è [una buona idea|una bella idea|un'ottima idea] anche se [è cara|è costosa|è caro|è costoso|costa molto|costa tanto|costa caro]",
+            "[Penso che|Credo che|Io penso che] sia [una buona idea|una bella idea|un'ottima idea] anche se [è cara|è costosa|è caro|è costoso|costa molto|costa tanto|costa caro]",
+            "[Secondo me|A mio parere|A mio avviso|Per me] è una [buona|bella] idea [benché|sebbene|nonostante] sia [cara|costosa|caro|costoso]"
+          ]
         },
         {
           "type": "grammar_note",
@@ -371,7 +376,10 @@
             "Some residents fear that the village might become just a tourist destination.",
             "Some residents fear that the village will just become a tourist destination."
           ],
-          "explanation": "Temere che + congiuntivo (diventi)."
+          "explanation": "Temere che + congiuntivo (diventi).",
+          "also": [
+            "[Some|A few] [residents|inhabitants|locals] [fear|are afraid|are worried] that the [village|town] [will become|will turn into|may become|might become] [just|only] a tourist [destination|resort|attraction]"
+          ]
         },
         {
           "type": "speak_repeat",
@@ -587,7 +595,10 @@
             "Sarebbe possibile rimandare l'appuntamento alla settimana prossima?",
             "Sarebbe possibile posticipare l'appuntamento alla settimana prossima?"
           ],
-          "explanation": "Rinviare / rimandare / spostare / posticipare: tutti possibili. Sarebbe possibile + infinito: richiesta cortese."
+          "explanation": "Rinviare / rimandare / spostare / posticipare: tutti possibili. Sarebbe possibile + infinito: richiesta cortese.",
+          "also": [
+            "[Sarebbe possibile|Si potrebbe] [rinviare|rimandare|spostare|posticipare] [l'appuntamento|il mio appuntamento] [alla|la] [settimana prossima|prossima settimana]"
+          ]
         },
         {
           "type": "roleplay",

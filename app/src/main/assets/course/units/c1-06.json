@@ -461,7 +461,12 @@
           ],
           "instruction": "Traduci in italiano.",
           "explanation": "Take it personally ≈ prendersela; be angry with = avercela con.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Non prendertela|Non te la prendere|Non prenderla sul personale|Non la prendere sul personale|Non farne una questione personale|Non prenderlo sul personale] [oggi|] [ce l'ha con tutti|è arrabbiato con tutti|è arrabbiato con il mondo|è in collera con tutti]",
+            "[Non prendertela|Non te la prendere|Non prenderla sul personale|Non la prendere sul personale] [ce l'ha|è arrabbiato|lui ce l'ha] con tutti oggi",
+            "[Non prendertela|Non te la prendere] oggi lui [ce l'ha|è arrabbiato] con tutti"
+          ]
         },
         {
           "type": "listen_transcribe",

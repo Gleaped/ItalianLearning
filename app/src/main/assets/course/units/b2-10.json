@@ -616,7 +616,13 @@
             "Prima di firmare, legga bene il contratto.",
             "Prima di firmare, legga attentamente il contratto."
           ],
-          "explanation": "Prima di + infinito."
+          "explanation": "Prima di + infinito.",
+          "also": [
+            "Prima di firmare [leggi|legga|leggere|leggete] [bene|attentamente|con attenzione|con cura] il contratto",
+            "Prima di firmare [leggi|legga|leggere|leggete] il contratto [bene|attentamente|con attenzione|con cura]",
+            "[Leggi|Legga|Leggere|Leggete] [bene|attentamente|con attenzione] il contratto prima di [firmare|firmarlo]",
+            "[Leggi|Legga|Leggere] il contratto [attentamente|con attenzione] prima di [firmare|firmarlo]"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -138,7 +138,11 @@
           ],
           "instruction": "Traduci in inglese.",
           "explanation": "Si avvisa la gentile clientela è una formula fissa: in inglese si rende con un passivo o con «please note».",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Customers are|Our customers are|Our valued customers are|Customers are kindly] [advised|informed|notified|reminded] that the office will [be|remain|stay] closed for [stocktaking|inventory|a stocktake|stock-taking|an inventory]",
+            "[Please note|We inform our customers|We advise our customers|We would like to inform our customers] that the office will [be|remain|stay] closed for [stocktaking|inventory|a stocktake|stock-taking|an inventory]"
+          ]
         },
         {
           "type": "reading",
@@ -316,7 +320,11 @@
           ],
           "instruction": "Riscaldamento: traduci in italiano.",
           "explanation": "Nome + da + infinito.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[l'importo|l'ammontare] [da pagare|da versare|dovuto|da corrispondere]",
+            "[la somma|la cifra] [da pagare|da versare|dovuta|da corrispondere]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -484,7 +492,11 @@
           ],
           "instruction": "Traduci in inglese.",
           "explanation": "Avere facoltà di = avere il diritto di, potere.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "The [tenant|renter] [may|can|has the right to|is entitled to|has the option to] [withdraw from|terminate|cancel|end] the [contract|lease] [with|by giving|giving] [six months'|six months|6 months'] notice",
+            "The tenant [may|can|has the right to|is entitled to] [withdraw from|terminate|cancel|end] the [contract|lease] with a six-month notice"
+          ]
         },
         {
           "type": "reading",

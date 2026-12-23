@@ -386,7 +386,11 @@
             "Ti presto la macchina, purché me la riporti entro domenica.",
             "Io ti presto la macchina purché tu me la riporti entro domenica."
           ],
-          "explanation": "Purché + congiuntivo (riporti). Me la = a me + la macchina."
+          "explanation": "Purché + congiuntivo (riporti). Me la = a me + la macchina.",
+          "also": [
+            "Ti [presto|presterò|do in prestito] [la macchina|l'auto|la mia macchina|l'automobile] purché [tu|] me la [riporti|restituisca|renda|ridia] [entro|per] domenica",
+            "Ti [presto|presterò] [la macchina|l'auto] purché [tu|] [me la|la] riporti [indietro|] entro domenica"
+          ]
         },
         {
           "type": "sentence_build",

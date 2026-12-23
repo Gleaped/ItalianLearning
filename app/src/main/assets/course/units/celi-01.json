@@ -199,7 +199,11 @@
             "The residents are asking for the library to close at 11 pm.",
             "Residents are asking for the library to close at 11 pm."
           ],
-          "explanation": "Chiedere che + congiuntivo; venga anticipato è un passivo con venire (be brought forward). Anticipare = spostare prima; posticipare/rinviare = spostare dopo."
+          "explanation": "Chiedere che + congiuntivo; venga anticipato è un passivo con venire (be brought forward). Anticipare = spostare prima; posticipare/rinviare = spostare dopo.",
+          "also": [
+            "[The residents|Residents] [are asking for|ask for|are calling for|want] the [closing time|time|hours|opening hours] to be [brought forward|moved forward|moved up] to [11 pm|eleven|eleven pm|11|eleven o'clock|11 o'clock]",
+            "[The residents|Residents] [are asking|ask|are requesting] that the [closing time|time|hours|opening hours] be [brought forward|moved forward|moved up] to [11 pm|eleven|eleven pm|11|eleven o'clock|11 o'clock]"
+          ]
         },
         {
           "type": "reading",
@@ -318,7 +322,11 @@
             "Enrolments are lower than last year.",
             "Registrations are lower than last year."
           ],
-          "explanation": "Essere in calo = diminuire. Il contrario: essere in aumento / in crescita."
+          "explanation": "Essere in calo = diminuire. Il contrario: essere in aumento / in crescita.",
+          "also": [
+            "[Enrolments|Enrollments|Registrations|Enrolment|Sign-ups] [are|is|have been|are going] [down|falling|declining|decreasing|dropping|in decline|on the decline|lower] [compared to|compared with|on|from|with respect to|in comparison with|than] last year",
+            "[Enrolments|Enrollments|Registrations] have [fallen|dropped|decreased|declined|gone down] [compared to|compared with|since|from] last year"
+          ]
         },
         {
           "type": "grammar_note",
@@ -711,7 +719,11 @@
             "Mi è sembrato uno spreco assurdo.",
             "Mi sembrava un assurdo spreco."
           ],
-          "explanation": "Mi sembrava: imperfetto, perché è un'opinione che durava nel tempo."
+          "explanation": "Mi sembrava: imperfetto, perché è un'opinione che durava nel tempo.",
+          "also": [
+            "[Mi sembrava|Mi pareva|A me sembrava|Mi è sembrato|Mi è parso|A me è sembrato|Mi sembrò] uno [spreco assurdo|assurdo spreco]",
+            "Lo trovavo uno spreco assurdo"
+          ]
         },
         {
           "type": "roleplay",

@@ -346,7 +346,12 @@
             "Don't worry about it, it's not a problem!",
             "Don't worry about it, it's no problem!"
           ],
-          "explanation": "Figurati (tu) / si figuri (Lei): risposta tipica a grazie o a scusa."
+          "explanation": "Figurati (tu) / si figuri (Lei): risposta tipica a grazie o a scusa.",
+          "also": [
+            "[Don't worry|No worries|Not at all|Don't mention it|Never mind|Oh, don't worry|Come on|Don't even mention it] [it's|it is|that's] [not a problem|no problem|no trouble]",
+            "[Don't worry|No worries|Never mind|Not at all] it isn't a problem",
+            "Don't worry about it [it's|it is] [not a problem|no problem]"
+          ]
         },
         {
           "type": "roleplay",

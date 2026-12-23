@@ -570,7 +570,12 @@
             "I will call you when I have time."
           ],
           "explanation": "Italian: future after quando. English: present after when.",
-          "stage": "warmup"
+          "stage": "warmup",
+          "also": [
+            "When [I have|I've got|I get] [time|some time|the time|a moment] [I'll|I will|I'm going to] [call|phone|ring] you",
+            "[I'll|I will] [call|phone|ring] you when [I have|I've got|I get] [time|some time|the time]",
+            "When [I have|I've got|I get] [time|some time] [I'll|I will] give you a [call|ring]"
+          ]
         },
         {
           "type": "grammar_note",

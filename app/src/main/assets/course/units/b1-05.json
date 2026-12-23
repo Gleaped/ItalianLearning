@@ -146,7 +146,17 @@
             "Non si parcheggia qui."
           ],
           "explanation": "Non si può + infinitive = you can't (it's not allowed).",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Qui|Qua] non si può [parcheggiare|parcheggiare la macchina|lasciare la macchina]",
+            "Non si può parcheggiare [qui|qua]",
+            "[Qui|Qua] non [puoi|può|potete] parcheggiare",
+            "Non [puoi|può|potete] parcheggiare [qui|qua]",
+            "[Qui|Qua] [è vietato|è proibito|non è permesso|non è consentito] parcheggiare",
+            "[È vietato|È proibito|Non è permesso|Non è consentito] parcheggiare [qui|qua]",
+            "[Qui|Qua] [non si parcheggia|non si deve parcheggiare|c'è divieto di sosta]",
+            "Non si parcheggia [qui|qua]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -210,7 +220,14 @@
             "You're not allowed to smoke here."
           ],
           "explanation": "A sign: si + verb is often an English passive or 'no …ing'.",
-          "stage": "warmup"
+          "stage": "warmup",
+          "also": [
+            "[There is no|There's no|No] smoking [here|in here|allowed here]",
+            "Smoking is [not allowed|not permitted|forbidden|prohibited|banned] [here|in here]",
+            "Smoking isn't [allowed|permitted] [here|in here]",
+            "[You can't|You cannot|You may not|You don't|One can't|One doesn't|We don't|People don't] smoke [here|in here]",
+            "[You're|You are] not allowed to smoke [here|in here]"
+          ]
         },
         {
           "type": "grammar_note",
@@ -845,7 +862,11 @@
             "Signore non si preoccupi."
           ],
           "explanation": "Negative Lei imperative: non si preoccupi.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Non si preoccupi|Stia tranquillo|Non si agiti|Si tranquillizzi] signore",
+            "Signore [non si preoccupi|stia tranquillo]"
+          ]
         },
         {
           "type": "listen_transcribe",

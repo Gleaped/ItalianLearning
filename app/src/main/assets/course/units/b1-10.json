@@ -125,7 +125,8 @@
           "cue": "Unisci le frasi con che.",
           "answers": [
             "Ho un vicino che suona la batteria.",
-            "Il mio vicino è uno che suona la batteria."
+            "Il mio vicino è uno che suona la batteria.",
+            "C'è un mio vicino che suona la batteria."
           ],
           "explanation": "Che replaces the repeated noun and joins the two sentences.",
           "hint": "Ho un vicino ___ …"
@@ -452,7 +453,10 @@
             "Quello di cui ho bisogno è un certificato di residenza.",
             "Ciò di cui ho bisogno è un certificato di residenza."
           ],
-          "explanation": "'What' as 'the thing that' is quello che or ciò che."
+          "explanation": "'What' as 'the thing that' is quello che or ciò che.",
+          "also": [
+            "[Quello che mi serve|Ciò che mi serve|Quel che mi serve|La cosa che mi serve|Quello di cui ho bisogno|Ciò di cui ho bisogno|Quello che mi occorre] è [un|il] certificato di residenza"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -574,7 +578,10 @@
             "È il negozio in cui ho comprato la bicicletta.",
             "È il negozio nel quale ho comprato la bici."
           ],
-          "explanation": "For a place, where is dove or in cui."
+          "explanation": "For a place, where is dove or in cui.",
+          "also": [
+            "[È|Questo è|Quello è] il negozio [dove|in cui|nel quale] ho [comprato|preso|acquistato] [la|la mia] [bici|bicicletta]"
+          ]
         },
         {
           "type": "listen_transcribe",

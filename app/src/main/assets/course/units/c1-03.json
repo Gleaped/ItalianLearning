@@ -299,7 +299,13 @@
             "Let's talk about this tomorrow.",
             "Let's talk about it tomorrow."
           ],
-          "explanation": "Di questo is repeated by ne; the sentence just means we'll talk about this."
+          "explanation": "Di questo is repeated by ne; the sentence just means we'll talk about this.",
+          "also": [
+            "[We'll|We will|Let's|We can|We're going to] [talk|speak|discuss] [about|of] [this|it|that] tomorrow",
+            "[We'll|We will|Let's] discuss [this|it|that] tomorrow",
+            "This [we'll|we will] [talk about|discuss] tomorrow",
+            "[We'll|We will] [talk|speak] tomorrow about [this|it|that]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -464,7 +470,14 @@
             "Lo porti, il vino?",
             "Lo porti il vino?"
           ],
-          "explanation": "Pronoun first, topic last: Lo porti tu, il vino?"
+          "explanation": "Pronoun first, topic last: Lo porti tu, il vino?",
+          "also": [
+            "Lo porti [tu|] il vino",
+            "Lo porta lei il vino",
+            "Lo stai portando [tu|] il vino",
+            "Lo portate [voi|] il vino",
+            "Il vino lo porti [tu|]"
+          ]
         },
         {
           "type": "listen_transcribe",

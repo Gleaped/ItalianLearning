@@ -491,12 +491,24 @@ private fun SentenceBuildView(e: SentenceBuild, answered: Boolean, actions: Exer
 
 @Composable
 private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActions) {
+    val also = remember(e) { e.alsoRight() }
     var input by remember { mutableStateOf("") }
     val check = {
-        val r = Grader.gradeTyped(input, e.answers, allowSlip = true, freedom = if (e.fromItalian) Freedom.ENGLISH else Freedom.MEANING)
+        val r = Grader.gradeTranslation(input, e.answers, also, if (e.fromItalian) Freedom.ENGLISH else Freedom.MEANING)
         // Only Italian answers say anything about Italian mistakes.
         val italian = !e.fromItalian
-        actions.answer(Feedback(r.verdict, expected = r.expected, note = r.note, given = input.takeIf { italian }, target = r.expected.takeIf { italian }))
+        val other = r.verdict == Verdict.CORRECT && Grader.gradeTyped(input, e.answers, freedom = if (italian) Freedom.MEANING else Freedom.ENGLISH).verdict != Verdict.CORRECT
+        actions.answer(
+            Feedback(
+                r.verdict,
+                expected = r.expected,
+                // Right in the learner's own words: the course's wording is one more way to say it.
+                expectedLabel = if (other) "You can also say" else "Answer",
+                note = r.note,
+                given = input.takeIf { italian },
+                target = r.expected.takeIf { italian },
+            ),
+        )
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.fromItalian) {
@@ -507,7 +519,7 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         if (!e.fromItalian) {
-            SayInstead(answered, e.answers, allowSlip = true, freedom = Freedom.MEANING) { heard ->
+            SayInstead(answered, e.answers + also, allowSlip = true, freedom = Freedom.MEANING) { heard ->
                 input = heard
                 check()
             }

@@ -454,7 +454,10 @@
             "Vorrei due cornetti",
             "Vorrei due cornetti, per favore."
           ],
-          "explanation": "Use vorrei + number + plural noun: due cornetti."
+          "explanation": "Use vorrei + number + plural noun: due cornetti.",
+          "also": [
+            "[Vorrei|Io vorrei|Mi piacerebbe avere|Vorrei avere|Vorrei ordinare] due [cornetti|croissant|brioche]"
+          ]
         },
         {
           "type": "roleplay",
@@ -639,7 +642,13 @@
             "How much do the apples cost?",
             "How much are apples?"
           ],
-          "explanation": "Le mele is plural, so costano: how much do they cost."
+          "explanation": "Le mele is plural, so costano: how much do they cost.",
+          "also": [
+            "[How much do|What do] the apples cost",
+            "How much are [the|those|these] apples",
+            "How much for the apples",
+            "[What is|What's] the price of the apples"
+          ]
         },
         {
           "type": "speak_respond",

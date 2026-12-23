@@ -165,7 +165,11 @@
             "Ha studiato tanto, eppure non ha superato l'esame.",
             "Ha studiato tanto, eppure non ha passato l'esame."
           ],
-          "explanation": "Eppure translates \"and yet\" after a surprising result."
+          "explanation": "Eppure translates \"and yet\" after a surprising result.",
+          "also": [
+            "Ha studiato [molto|tanto|parecchio] [eppure|e tuttavia|tuttavia|ma|però|e però|ma comunque] non ha [superato|passato] l'esame",
+            "Ha studiato [molto|tanto] eppure [non è passato all'esame|non è riuscito a superare l'esame|è stato bocciato]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -718,7 +722,11 @@
             "Non sono proprio sicuro che sia vero.",
             "Non sono proprio sicura che sia vero."
           ],
-          "explanation": "Non sono sicuro che + congiuntivo, softened with del tutto."
+          "explanation": "Non sono sicuro che + congiuntivo, softened with del tutto.",
+          "also": [
+            "Non sono [del tutto|completamente|proprio|totalmente|interamente|così] [sicuro|sicura|convinto|convinta|certo|certa] che [sia vero|questo sia vero|ciò sia vero|sia così|quello sia vero|la cosa sia vera]",
+            "Non ne sono [del tutto|completamente|proprio|così] [sicuro|sicura|convinto|convinta]"
+          ]
         },
         {
           "type": "transform",

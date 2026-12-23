@@ -82,7 +82,8 @@
           "cue": "→ più cortese",
           "answers": [
             "Vorrei spostare l'appuntamento.",
-            "Vorrei spostare l'appuntamento"
+            "Vorrei spostare l'appuntamento",
+            "Mi piacerebbe spostare l'appuntamento."
           ],
           "explanation": "Vorrei is the polite form of voglio.",
           "hint": "volere → vorrei",
@@ -110,7 +111,10 @@
             "Potremmo spostare l'appuntamento la settimana prossima?"
           ],
           "explanation": "Sarebbe possibile + infinitive is a polite, all-purpose request.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Sarebbe possibile|Si potrebbe] [spostare|rimandare|rinviare|posticipare] [l'appuntamento|il mio appuntamento] [alla|la] [settimana prossima|prossima settimana]"
+          ]
         },
         {
           "type": "roleplay",
@@ -334,7 +338,11 @@
             "Riempilo e spediscimelo entro venerdì."
           ],
           "explanation": "Tu imperative: pronouns attached, indirect before direct – manda + me + lo = mandamelo.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Compilalo|Riempilo] e [mandamelo|inviamelo|spediscimelo|rimandamelo|me lo mandi] [entro|per] venerdì",
+            "Lo compili e me lo mandi entro venerdì"
+          ]
         },
         {
           "type": "error_correction",

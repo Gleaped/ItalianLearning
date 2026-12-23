@@ -341,7 +341,10 @@
             "Sto bevendo un caffè.",
             "Io sto bevendo un caffè."
           ],
-          "explanation": "Bere → bevendo, with sto."
+          "explanation": "Bere → bevendo, with sto.",
+          "also": [
+            "[Sto bevendo|Bevo|Sto prendendo|Prendo] un caffè"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -688,7 +691,10 @@
           "answers": [
             "Il negozio sta per chiudere."
           ],
-          "explanation": "Stare per + infinito: sta per chiudere."
+          "explanation": "Stare per + infinito: sta per chiudere.",
+          "also": [
+            "[Il negozio|Questo negozio] [sta per chiudere|sta chiudendo|è sul punto di chiudere|chiude tra poco|chiude a momenti]"
+          ]
         },
         {
           "type": "listen_transcribe",

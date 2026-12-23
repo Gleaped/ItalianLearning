@@ -525,7 +525,12 @@
             "La porta era chiusa quando sono arrivato all'ufficio.",
             "La porta era chiusa quando sono arrivata all'ufficio."
           ],
-          "explanation": "Arriving is the event (sono arrivato/a); the closed door is the state you found (era chiusa)."
+          "explanation": "Arriving is the event (sono arrivato/a); the closed door is the state you found (era chiusa).",
+          "also": [
+            "Quando [sono arrivato|sono arrivata] [in ufficio|all'ufficio|al lavoro] la porta era [chiusa|chiusa a chiave|già chiusa]",
+            "[Al mio arrivo|Arrivato|Arrivata] in ufficio la porta era chiusa",
+            "Quando arrivai [in ufficio|all'ufficio] la porta era chiusa"
+          ]
         },
         {
           "type": "listen_choose",
@@ -583,7 +588,14 @@
             "The power went out while I was cooking.",
             "The power went off while I was cooking."
           ],
-          "explanation": "Andare via la luce means the power goes out; mentre + imperfetto gives the action in progress."
+          "explanation": "Andare via la luce means the power goes out; mentre + imperfetto gives the action in progress.",
+          "also": [
+            "While I was cooking [the power|the electricity|the light|the lights|the current] [went out|went off|cut out|failed]",
+            "[The power|The electricity|The light|The lights] [went out|went off|cut out|failed] [while|when|as] I was cooking",
+            "[As|When] I was cooking [the power|the electricity|the light|the lights] [went out|went off|cut out]",
+            "While I was cooking [there was a power cut|there was a blackout|there was a power outage|we had a power cut]",
+            "While cooking [the power|the lights] went out"
+          ]
         },
         {
           "type": "grammar_note",
@@ -691,7 +703,10 @@
             "Ho scoperto che la farmacia era chiusa.",
             "Io ho scoperto che la farmacia era chiusa."
           ],
-          "explanation": "Found out is ho saputo (or ho scoperto); the pharmacy's state is era chiusa."
+          "explanation": "Found out is ho saputo (or ho scoperto); the pharmacy's state is era chiusa.",
+          "also": [
+            "[Ho saputo|Ho scoperto|Sono venuto a sapere|Sono venuta a sapere|Mi hanno detto|Ho appreso] che la farmacia era chiusa"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -848,7 +863,9 @@
             "Ieri avevo la febbre e sono rimasto a casa.",
             "Ieri avevo la febbre e sono rimasta a casa.",
             "Ieri ho avuto la febbre e sono rimasto a casa.",
-            "Ieri ho avuto la febbre e sono rimasta a casa."
+            "Ieri ho avuto la febbre e sono rimasta a casa.",
+            "Ieri avevo la febbre e sono restato a casa.",
+            "Ieri avevo la febbre e sono restata a casa."
           ],
           "explanation": "The state (avevo la febbre) is the background; staying home is the event (sono rimasto/a).",
           "hint": "avere → avevo; restare → sono rimasto/a"

@@ -120,7 +120,12 @@ data class Translate(
     val direction: String = DIRECTION_EN_IT,
     val source: String,
     val answers: List<String>,
+    /** More right wordings, written as patterns: "Mi [puoi|potresti] aiutare"; see [AnswerPattern]. */
+    val also: List<String> = emptyList(),
 ) : Exercise {
+    /** The sentences [also] stands for. */
+    fun alsoRight(): List<String> = AnswerPattern.expandAll(also, like = answers.firstOrNull().orEmpty())
+
     /** True when the learner reads Italian and writes English. */
     val fromItalian: Boolean get() = direction == DIRECTION_IT_EN
 

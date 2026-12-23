@@ -132,7 +132,10 @@
             "Buonasera.",
             "Buonasera"
           ],
-          "explanation": "Buonasera is used from the afternoon onwards."
+          "explanation": "Buonasera is used from the afternoon onwards.",
+          "also": [
+            "Buona sera[| a tutti]"
+          ]
         },
         {
           "type": "speak_respond",
@@ -446,7 +449,11 @@
             "Where are you from?",
             "Where are you from"
           ],
-          "explanation": "Di dove sei? asks about your origin."
+          "explanation": "Di dove sei? asks about your origin.",
+          "also": [
+            "[Where are you|Where do you come|Where're you] from",
+            "[What town|What city|What place] are you from"
+          ]
         },
         {
           "type": "translate",
@@ -459,7 +466,11 @@
             "Sono di Londra.",
             "Io sono di Londra."
           ],
-          "explanation": "Sono di + city says where you are from."
+          "explanation": "Sono di + city says where you are from.",
+          "also": [
+            "[Sono|Vengo|Io vengo] [di|da] Londra",
+            "Sono [londinese|un londinese|una londinese]"
+          ]
         },
         {
           "type": "speak_respond",
@@ -492,7 +503,11 @@
           "answers": [
             "Mi chiamo Anna."
           ],
-          "explanation": "Mi chiamo + name says your name."
+          "explanation": "Mi chiamo + name says your name.",
+          "also": [
+            "Il mio nome è Anna",
+            "Sono Anna"
+          ]
         },
         {
           "type": "grammar_note",
@@ -600,7 +615,12 @@
             "How do you spell it",
             "How do you spell this?"
           ],
-          "explanation": "Come si scrive? asks for the spelling."
+          "explanation": "Come si scrive? asks for the spelling.",
+          "also": [
+            "[How is|How's] [it|that|this] [spelled|spelt|written]",
+            "How do [you|we|I] [spell|write] [it|that|this]",
+            "How [does one|do you] [spell|write] [it|that|this]"
+          ]
         },
         {
           "type": "speak_repeat",

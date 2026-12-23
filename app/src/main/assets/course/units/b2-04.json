@@ -319,7 +319,12 @@
             "Vi sarei grata se poteste restituirmi metà della somma.",
             "Vi sarei grata se poteste restituirmi metà dell'importo."
           ],
-          "explanation": "Vi sarei grato/a se + congiuntivo imperfetto: poteste."
+          "explanation": "Vi sarei grato/a se + congiuntivo imperfetto: poteste.",
+          "also": [
+            "[Vi sarei|Sarei] [grato|grata] se poteste [rimborsarmi|rimborsare|restituirmi] [metà|la metà] [della somma|dell'importo|della cifra]",
+            "[Le sarei|Sarei] [grato|grata] se potesse [rimborsarmi|rimborsare|restituirmi] [metà|la metà] [della somma|dell'importo|della cifra]",
+            "Vi sarei [grato|grata] se mi poteste rimborsare [metà|la metà] [della somma|dell'importo|della cifra]"
+          ]
         },
         {
           "type": "listen_transcribe",

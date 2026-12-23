@@ -652,7 +652,14 @@
             "Ci siamo incontrati in stazione e ci siamo divertiti molto.",
             "Ci siamo incontrati alla stazione e ci siamo divertiti un sacco."
           ],
-          "explanation": "Reciprocal incontrarsi and divertirsi use essere with plural agreement."
+          "explanation": "Reciprocal incontrarsi and divertirsi use essere with plural agreement.",
+          "also": [
+            "Ci siamo [incontrati|visti|trovati] [alla|in] stazione e ci siamo divertiti [molto|tanto|un sacco|un mondo|tantissimo|moltissimo]",
+            "Ci siamo [incontrati|visti|trovati] [alla|in] stazione e [ci siamo divertiti|siamo stati] benissimo",
+            "Ci siamo [incontrate|viste|trovate] [alla|in] stazione e ci siamo divertite [molto|tanto|un sacco|un mondo|tantissimo|moltissimo]",
+            "Ci siamo [incontrate|viste|trovate] [alla|in] stazione e [ci siamo divertite|siamo state] benissimo",
+            "Ci siamo [incontrati|incontrate] [alla|in] stazione e abbiamo passato [dei bei momenti|un bel momento|una bella giornata]"
+          ]
         },
         {
           "type": "roleplay",

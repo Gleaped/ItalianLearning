@@ -626,7 +626,12 @@
             "Anche se il servizio è migliorato, ci sono ancora molti problemi.",
             "Malgrado il servizio sia migliorato, ci sono ancora molti problemi."
           ],
-          "explanation": "Benché + congiuntivo passato for an earlier event."
+          "explanation": "Benché + congiuntivo passato for an earlier event.",
+          "also": [
+            "[Benché|Sebbene|Nonostante|Malgrado|Per quanto] il servizio sia migliorato [ci sono ancora|restano|rimangono|restano ancora|rimangono ancora|esistono ancora|ci sono] [molti|tanti|parecchi] problemi",
+            "Anche se il servizio è migliorato [ci sono ancora|restano|rimangono|restano ancora|rimangono ancora] [molti|tanti|parecchi] problemi",
+            "[Ci sono ancora|Restano|Rimangono] molti problemi [benché|sebbene|nonostante] il servizio sia migliorato"
+          ]
         },
         {
           "type": "gap_fill",

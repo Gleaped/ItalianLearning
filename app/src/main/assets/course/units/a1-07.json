@@ -323,7 +323,10 @@
             "Facciamo la spesa",
             "Noi facciamo la spesa."
           ],
-          "explanation": "Noi goes with facciamo; fare la spesa = to do the shopping."
+          "explanation": "Noi goes with facciamo; fare la spesa = to do the shopping.",
+          "also": [
+            "[Facciamo|Noi facciamo|Stiamo facendo] [la spesa|le compere|spese|shopping|lo shopping]"
+          ]
         },
         {
           "type": "speak_respond",
