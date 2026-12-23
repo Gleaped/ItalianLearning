@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.content.RoleplayTurn
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -50,6 +51,13 @@ class SpeakableTextTest {
         assertEquals("Che cosa fai?", SpeakableText.italianPart("Che cosa fai? Say where you work or what you study."))
         val italian = "Sei al mercato. Chiedi un chilo di mele e mezzo chilo di pomodori."
         assertEquals(italian, SpeakableText.italianPart(italian))
+    }
+
+    @Test
+    fun aPartnersNameIsShownButNotSpoken() {
+        assertEquals("Esatto, parto il primo agosto.", RoleplayTurn("npc", "Sara: Esatto, parto il primo agosto.").said)
+        assertEquals("Io sto guidando: sto tornando a casa.", RoleplayTurn("npc", "Io sto guidando: sto tornando a casa.").said)
+        assertEquals("Perfetto: Marco viene.", RoleplayTurn("you", "Perfetto: Marco viene.").said)
     }
 
     @Test

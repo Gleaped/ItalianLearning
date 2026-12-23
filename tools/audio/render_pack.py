@@ -74,6 +74,7 @@ def spoken_without_name(text: str):
     return None if NAME_PLACEHOLDER in text else text
 
 BECOMES = re.compile(r"\s+[→=]\s+")
+SPEAKER_LABEL = re.compile(r"^[A-Z][a-z]+: (?=[A-Z])")  # RoleplayTurn.said
 TASK_SENTENCE = re.compile(r"(?<=[.?!…])\s+")
 ENGLISH = set(
     "the you your and say are is at with what where how one each like ask asks her she his someone see do use order "
@@ -311,7 +312,7 @@ def collect_exercise(e, out: Lines, speaker="a"):
             if turn.get("speaker") == "you":
                 out.add(turn.get("text"))  # the learner's model line: no set speaker
             else:
-                out.add(turn.get("text"), "a" if (turn.get("voice") or e.get("partnerVoice")) == "woman" else "b")
+                out.add(SPEAKER_LABEL.sub("", turn.get("text") or ""), "a" if (turn.get("voice") or e.get("partnerVoice")) == "woman" else "b")
     elif t == "free_write":
         out.add(e.get("modelAnswer"))
     collect_say_it(e, out)

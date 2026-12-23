@@ -649,7 +649,7 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno {name}, mi dica."
+              "text": "Buongiorno, mi dica."
             },
             {
               "speaker": "you",

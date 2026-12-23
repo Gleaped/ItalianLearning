@@ -248,7 +248,7 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno {name}! Posso aiutarla?",
+              "text": "Buongiorno! Posso aiutarla?",
               "hint": "Ask where the station is."
             },
             {
