@@ -38,6 +38,9 @@ data class GrammarNote(
     val title: String = "",
     val body: String = "",
     val examples: List<ItEn> = emptyList(),
+    /** A picture in assets/scenes, without its ending, and what it shows, in Italian. */
+    val image: String? = null,
+    val imageText: String = "",
 ) : Exercise {
     override val scored: Boolean get() = false
 }
@@ -221,6 +224,9 @@ data class SpeakRespond(
     val prompt: String,
     val keywords: List<String> = emptyList(),
     val modelAnswer: String = "",
+    /** A picture to describe: its name in assets/scenes, without its ending, and what it shows, in Italian. */
+    val image: String? = null,
+    val imageText: String = "",
     /** Spoken in the man's voice; set by ContentParser so speaking items alternate between the two voices. */
     val manVoice: Boolean = false,
 ) : Exercise

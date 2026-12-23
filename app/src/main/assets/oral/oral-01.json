@@ -38,7 +38,7 @@
    "examiner": [
     "Ora guardi questa foto. Mi dica che cosa vede, dove sono le persone e che cosa stanno facendo. Poi mi dica se le piacerebbe essere lì."
    ],
-   "material": "FOTO: Una famiglia fa un picnic sull'erba in un parco, in una giornata di sole. Un uomo taglia un'anguria, due bambini giocano a pallone, una nonna è seduta su una coperta e legge un libro. Sullo sfondo ci sono alberi e un lago.",
+   "material": "Una famiglia fa un picnic sull'erba in un parco, in una giornata di sole. Un uomo taglia un'anguria, due bambini giocano a pallone, una nonna è seduta su una coperta e legge un libro. Sullo sfondo ci sono alberi e un lago.",
    "cues": [
     "dove sono e che tempo fa",
     "chi sono le persone",
@@ -52,7 +52,8 @@
    ],
    "modelAnswer": "Nella foto vedo una famiglia che fa un picnic in un parco. Il tempo è bello, c'è il sole. Credo che siano tre generazioni: i nonni, i genitori e due bambini. Un uomo sta tagliando un'anguria, i bambini giocano a pallone e la nonna legge un libro sulla coperta. Sembrano tutti rilassati e contenti. Mi piacerebbe essere con loro, perché adoro stare all'aria aperta e mangiare in compagnia.",
    "minSeconds": 60,
-   "maxSeconds": 120
+   "maxSeconds": 120,
+   "image": "picnic"
   },
   {
    "kind": "text",

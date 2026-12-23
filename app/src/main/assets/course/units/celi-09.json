@@ -890,7 +890,7 @@
         {
           "type": "speak_respond",
           "instruction": "2. Descrivi e commenta una foto.",
-          "prompt": "Immagina una foto: una famiglia in cucina prepara una grande cena. Descrivi che cosa vedi, che cosa pensi che stiano festeggiando e se nella tua famiglia succede lo stesso.",
+          "prompt": "Descrivi la foto della famiglia in cucina: che cosa vedi, che cosa pensi che stiano festeggiando e se nella tua famiglia succede lo stesso.",
           "keywords": [
             "nella foto",
             "sembra",
@@ -899,7 +899,9 @@
           ],
           "modelAnswer": "Nella foto vedo una famiglia numerosa in una cucina luminosa: una donna taglia le verdure, un uomo mescola qualcosa in una pentola e i bambini apparecchiano la tavola. Sembrano felici. Forse stanno festeggiando un compleanno o una festa tradizionale. Nella mia famiglia, di solito, cucina chi è più bravo e gli altri aiutano a pulire.",
           "explanation": "Usa «sembra», «forse», «probabilmente» per fare ipotesi.",
-          "id": "celi-09-l4-e04"
+          "id": "celi-09-l4-e04",
+          "image": "cucina",
+          "imageText": "Una famiglia in cucina prepara una grande cena: una donna taglia le verdure, un uomo mescola qualcosa in una pentola, i bambini apparecchiano la tavola e la nonna porta una torta con le candeline."
         },
         {
           "type": "speak_respond",

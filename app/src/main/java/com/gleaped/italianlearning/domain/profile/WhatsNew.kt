@@ -32,6 +32,7 @@ object WhatsNew {
         WhatsNewNote(24, "New: read what you said. After the oral exam, a speaking task or retelling a text, the app can write your answer down and show the linking words and structures you used. It needs one of the on-device recognisers from Settings, Parlare, and nothing leaves the phone."),
         WhatsNewNote(25, "New: every fourth session brings back questions from older lessons, with the rules mixed up and the ones you have not seen for weeks first."),
         WhatsNewNote(26, "New: tap a line in Cosa so fare to hear what it sounds like, and at the end of a session hear how tomorrow's lesson starts. Twenty-four more lessons now end with something to say aloud."),
+        WhatsNewNote(27, "New: the photo tasks of the oral exam now have a picture to describe, drawn for the app, in the exams and in the lessons. Oggi also shows the week as a row of painted tiles, one for each day you practised."),
     )
 
     /** The newest note the learner has not dismissed yet. */

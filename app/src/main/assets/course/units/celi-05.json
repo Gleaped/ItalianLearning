@@ -157,14 +157,16 @@
           "type": "speak_respond",
           "id": "celi-05-l1-e09",
           "instruction": "Descrivi la foto ad alta voce (5–6 frasi): scena, dettagli, ipotesi.",
-          "prompt": "Immagina la foto: un mercato all'aperto in una piazza, in una mattina di sole. In primo piano un venditore di frutta parla con una signora anziana; a destra due ragazzi guardano il telefono; sullo sfondo c'è una chiesa e alcuni tavolini di un bar.",
+          "prompt": "Descrivi la foto del mercato: la scena, i dettagli e le tue ipotesi.",
           "keywords": [
             "in primo piano",
             "sullo sfondo",
             "sembra"
           ],
           "modelAnswer": "Nella foto si vede un mercato all'aperto in una piazza, probabilmente la mattina, perché c'è il sole. In primo piano un venditore di frutta parla con una signora anziana: sembra che si conoscano da tanto tempo. A destra ci sono due ragazzi che guardano il telefono. Sullo sfondo si vedono una chiesa e i tavolini di un bar. Secondo me è una piccola città italiana, in un giorno di mercato.",
-          "explanation": "Scena generale → dettagli → ipotesi (probabilmente, sembra che + congiuntivo). Usi strutture varie: relativa, impersonale, congiuntivo."
+          "explanation": "Scena generale → dettagli → ipotesi (probabilmente, sembra che + congiuntivo). Usi strutture varie: relativa, impersonale, congiuntivo.",
+          "imageText": "Un mercato all'aperto in una piazza, in una mattina di sole. In primo piano un venditore di frutta parla con una signora anziana; a destra due ragazzi guardano il telefono; sullo sfondo c'è una chiesa e alcuni tavolini di un bar.",
+          "image": "mercato"
         },
         {
           "type": "speak_respond",

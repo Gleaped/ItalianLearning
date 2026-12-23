@@ -105,6 +105,11 @@ def check_exercise(e, where, r: Report, strict: bool, quick_only=False):
     for f in REQUIRED[t]:
         if f not in e or e[f] in ("", [], None):
             r.error(where, f"{t} is missing {f}")
+    if e.get("image"):
+        if not (COURSE_DIR.parent / "scenes" / f"{e['image']}.webp").exists():
+            r.error(where, f"no picture assets/scenes/{e['image']}.webp")
+        if not (e.get("imageText") or "").strip():
+            r.error(where, "a picture needs imageText, for TalkBack")
     stage = e.get("stage")
     if stage is not None and stage not in STAGES:
         r.error(where, f"unknown stage {stage!r}")

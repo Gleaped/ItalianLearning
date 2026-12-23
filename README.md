@@ -148,6 +148,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   Structures are found by their forms, so the counts are close rather than exact.
 - **Radio** — the listening recordings of lessons you have finished, fifteen at a time, back to back at natural speed
   in the natural voices, with no questions (Pratica). Text hidden unless you ask; *Slower*, *Again*, *Skip*. It goes on with the screen off.
+- **Pictures for the photo tasks** — the oral papers and simulations show a scene to describe (`assets/scenes`), drawn by
+  `tools/art/scenes.py` and rendered with `tools/art/render.js`. The written description stays folded, and TalkBack reads it.
 - **Leggi quello che hai detto** — after the oral exam, a speaking task or retelling a text, the phone writes your
   recording down and names the linking words, the structures and up to three sure slips. Works offline, with Whisper or
   Parakeet installed (Settings, Parlare).
