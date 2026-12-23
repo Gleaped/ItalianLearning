@@ -32,6 +32,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "forma-passiva",
           "id": "b2-05-l1-e02",
           "stage": "learn",
           "title": "Dall'attivo al passivo",
@@ -49,6 +50,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "forma-passiva",
           "id": "b2-05-l1-e03",
           "stage": "learn",
           "title": "Il passivo in tutti i tempi",
@@ -188,6 +190,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "forma-passiva",
           "id": "b2-05-l2-e02",
           "stage": "learn",
           "title": "L'agente con da",
@@ -389,6 +392,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "forma-passiva",
           "id": "b2-05-l3-e02",
           "stage": "learn",
           "title": "Venire + participio",
@@ -539,6 +543,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "forma-passiva",
           "id": "b2-05-l4-e02",
           "stage": "learn",
           "title": "Andare + participio",
@@ -722,6 +727,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "si-impersonale",
           "id": "b2-05-l5-e02",
           "stage": "learn",
           "title": "Il si passivante",
@@ -739,6 +745,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "si-impersonale",
           "id": "b2-05-l5-e03",
           "stage": "learn",
           "title": "Avvisi e titoli",

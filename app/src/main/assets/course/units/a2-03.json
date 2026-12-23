@@ -31,6 +31,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l1-e02",
           "stage": "learn",
           "title": "L'imperativo con tu",
@@ -48,6 +49,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l1-e03",
           "stage": "learn",
           "title": "Non + infinito",
@@ -196,6 +198,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l2-e02",
           "stage": "learn",
           "title": "Come il presente",
@@ -213,6 +216,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l2-e03",
           "stage": "learn",
           "title": "Di', sii, abbi",
@@ -411,6 +415,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l3-e02",
           "stage": "learn",
           "title": "Voi: parlate!",
@@ -428,6 +433,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l3-e03",
           "stage": "learn",
           "title": "Noi: andiamo!",
@@ -580,6 +586,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l4-e02",
           "stage": "learn",
           "title": "Il pronome alla fine",
@@ -597,6 +604,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l4-e03",
           "stage": "learn",
           "title": "Dimmi, dammi, fallo",
@@ -789,6 +797,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l5-e02",
           "stage": "learn",
           "title": "Alzati!",
@@ -806,6 +815,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2-03-l5-e03",
           "stage": "learn",
           "title": "Non prenderlo!",

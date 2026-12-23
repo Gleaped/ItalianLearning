@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.reading.ReadAlong
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 import com.gleaped.italianlearning.domain.speech.VoiceChoice
@@ -61,6 +62,35 @@ class SpeechFeedbackTest {
     fun `text without speaker dashes is one turn`() {
         assertEquals(listOf("Guardo un film."), SpeakableText.dialogueTurns("Guardo un film."))
         assertEquals(listOf("Un ex-collega mi ha scritto."), SpeakableText.dialogueTurns("Un ex-collega mi ha scritto."))
+    }
+
+    @Test
+    fun `a short question and its answer are two turns without being marked as a dialogue`() {
+        assertEquals(listOf("Hai delle buste?", "Sì, ne ho due."), SpeakableText.quickTurns("Hai delle buste? – Sì, ne ho due."))
+        val whole = listOf("Oggetto: reclamo – ordine n. 4521", "Art. 4 – Durata e recesso.", "Il centro – anzi – la piazza è chiusa.", "Come va? – " + "Bene, grazie. ".repeat(12).trim())
+        whole.forEach { assertEquals(listOf(it), SpeakableText.quickTurns(it)) }
+    }
+
+    @Test
+    fun `examples are heard without the notes for the eye`() {
+        val heard = mapOf(
+            "Le telefonavo ogni volta. → pronome indiretto (a lei)" to "Le telefonavo ogni volta.",
+            "«Hai già mangiato?» → Mi ha chiesto se avevo già mangiato." to "«Hai già mangiato?» Mi ha chiesto se avevo già mangiato.",
+            "una ___ guidata → visita (nome femminile)" to "una visita guidata",
+            "So che parla. / Penso che parli." to "So che parla. Penso che parli.",
+            "→ Il concerto non si terrà." to "Il concerto non si terrà.",
+            "Mi sa che Luca non viene. (parlato)" to "Mi sa che Luca non viene.",
+            "Per i gruppi è ___ prenotare. → aggettivo / participio" to null,
+            "Hai delle buste? – Sì, ne ho due." to "Hai delle buste? – Sì, ne ho due.",
+        )
+        heard.forEach { (shown, said) -> assertEquals(said, SpeakableText.example(shown)) }
+    }
+
+    @Test
+    fun `short forms do not end a sentence read aloud`() {
+        val text = "Oggetto: pratica n. 7741. Alla S.V. risulta un ritardo. Grazie!"
+        assertEquals(listOf("Oggetto: pratica n. 7741.", "Alla S.V. risulta un ritardo.", "Grazie!"), ReadAlong.sentences(text))
+        assertEquals(false, ReadAlong.canBeRead("Il tecnico (1) ______ da lei."))
     }
 
     @Test

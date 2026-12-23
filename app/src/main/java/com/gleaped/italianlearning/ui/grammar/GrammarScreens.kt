@@ -62,7 +62,8 @@ import com.gleaped.italianlearning.content.reference.GrammarReference
 import com.gleaped.italianlearning.content.reference.ReferenceParser
 import com.gleaped.italianlearning.content.reference.ReferenceTopic
 import com.gleaped.italianlearning.ui.components.ChartTableView
-import com.gleaped.italianlearning.ui.components.ItalianText
+import com.gleaped.italianlearning.ui.components.ItalianExample
+import com.gleaped.italianlearning.ui.components.inlineMarkup
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.RichText
 
@@ -294,7 +295,7 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                             topic.examples.forEachIndexed { i, ex ->
                                 if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                                 Column(Modifier.padding(vertical = 4.dp)) {
-                                    ItalianText(ex.it, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
+                                    ItalianExample(ex.it, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
                                     if (ex.en.isNotBlank()) {
                                         Text(ex.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
@@ -314,7 +315,7 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                                     Row {
                                         Text("•", style = MaterialTheme.typography.bodyMedium)
                                         Spacer(Modifier.width(8.dp))
-                                        Text(p, style = MaterialTheme.typography.bodyMedium)
+                                        Text(inlineMarkup(p), style = MaterialTheme.typography.bodyMedium)
                                     }
                                 }
                             }

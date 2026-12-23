@@ -32,6 +32,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "a2r-06-l1-e02",
           "stage": "learn",
           "title": "Il futuro semplice",
@@ -49,6 +50,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "a2r-06-l1-e03",
           "stage": "learn",
           "title": "Cercherò, mangerò",
@@ -191,6 +193,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "a2r-06-l2-e02",
           "stage": "learn",
           "title": "Perdono una vocale",
@@ -208,6 +211,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "a2r-06-l2-e03",
           "stage": "learn",
           "title": "Doppia r e verbi brevi",
@@ -400,6 +404,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "comparativi-superlativi",
           "id": "a2r-06-l3-e02",
           "stage": "learn",
           "title": "Più / meno … di",
@@ -417,6 +422,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "comparativi-superlativi",
           "id": "a2r-06-l3-e03",
           "stage": "learn",
           "title": "Più / meno … che",
@@ -571,6 +577,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "comparativi-superlativi",
           "id": "a2r-06-l4-e02",
           "stage": "learn",
           "title": "Uguale: quanto / come",
@@ -588,6 +595,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "comparativi-superlativi",
           "id": "a2r-06-l4-e03",
           "stage": "learn",
           "title": "Il più… e -issimo",
@@ -755,6 +763,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "comparativi-superlativi",
           "id": "a2r-06-l5-e02",
           "stage": "learn",
           "title": "Migliore / meglio",

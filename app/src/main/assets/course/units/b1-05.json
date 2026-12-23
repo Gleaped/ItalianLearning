@@ -35,6 +35,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "si-impersonale",
           "id": "b1-05-l1-e02",
           "title": "Il si impersonale",
           "body": "**Si** + the 3rd person says what people in general do. English says *you*, *one* or uses a passive.\n\n| noun | verb | example |\n|---|---|---|\n| singular | si ==beve== | Il caffè si ==beve== al banco. |\n| plural | si ==comprano== | I biglietti si ==comprano== qui. |\n\n> The verb agrees with the noun after it: *si vende la casa*, *si vendono le case*.",
@@ -231,6 +232,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "si-impersonale",
           "id": "b1-05-l2-e02",
           "title": "Verbi riflessivi: ci si",
           "body": "Reflexive verbs already have **si**. Italian avoids *si si* and says ==ci si==.\n\n| infinitive | impersonal |\n|---|---|\n| svegliarsi | ==ci si== sveglia |\n| divertirsi | ==ci si== diverte |\n| riposarsi | ==ci si== riposa |\n\n> Never *si si sveglia*.",
@@ -248,6 +250,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "si-impersonale",
           "id": "b1-05-l2-e03",
           "title": "Si è + aggettivo",
           "body": "With **si è** the adjective is plural, because *si* means *people*.\n\n| Italian | meaning |\n|---|---|\n| Quando si è stanch==i== | when you are tired |\n| Qui si è tutti content==i== | here everyone is happy |\n\n> The verb *essere* stays singular: *si è*, never *si sono*.",
@@ -404,6 +407,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l3-e02",
           "title": "L'imperativo con tu",
           "body": "Use the **imperativo** with a friend for directions, advice and invitations.\n\n| verb | tu | negative |\n|---|---|---|\n| girare | gir==a== | non girare |\n| prendere | prend==i== | non prendere |\n| finire | fin==isci== | non finire |\n\n> The negative is **not** the tu form: *non gira* is wrong. Say *non girare*.",
@@ -421,6 +425,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l3-e03",
           "title": "Imperativi corti",
           "body": "A few common verbs have short forms.\n\n| verb | tu |\n|---|---|\n| andare | ==va'== / vai |\n| fare | ==fa'== / fai |\n| dare | ==da'== / dai |\n| stare | ==sta'== / stai |\n| dire | ==di'== |\n\n> *Va' dritto* and *vai dritto* are both fine.",
@@ -588,6 +593,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l4-e02",
           "title": "Il pronome si attacca",
           "body": "With **tu**, the pronoun joins the end of the verb.\n\n| imperativo + pronome | result |\n|---|---|\n| prendi + lo | prendi==lo== |\n| aspetta + mi | aspetta==mi== |\n| mangia + ne | mangia==ne== |\n| lascia + le | lascia==le== |\n\n> In the negative the pronoun can go before: *non lo prendere* = *non prenderlo*.",
@@ -605,6 +611,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l4-e03",
           "title": "Dimmi, fammi, vacci",
           "body": "With the short forms the consonant **doubles**.\n\n| short form + pronoun | result |\n|---|---|\n| di' + mi | di==mm==i |\n| fa' + mi | fa==mm==i |\n| va' + ci | va==cc==i |\n| da' + me + lo | da==mm==elo |\n\n> Exception: *gli* does not double: *dagli*.",
@@ -742,6 +749,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l5-e02",
           "title": "L'imperativo con Lei",
           "body": "At the counter or with strangers use **Lei**. The endings swap.\n\n| verb | tu | Lei |\n|---|---|---|\n| girare | gira | gir==i== |\n| prendere | prendi | prend==a== |\n| sentire | senti | sent==a== |\n| finire | finisci | fin==isca== |\n\n> The pronoun goes **before** the verb: *Mi dica. Lo firmi qui.*",
@@ -759,6 +767,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "b1-05-l5-e03",
           "title": "Lei: forme irregolari",
           "body": "Learn these Lei forms as chunks.\n\n| verb | Lei |\n|---|---|\n| andare | ==vada== |\n| fare | ==faccia== |\n| dire | ==dica== |\n| venire | ==venga== |\n| uscire | ==esca== |\n\n> Negative: *non* + same form: *Non si preoccupi.*",

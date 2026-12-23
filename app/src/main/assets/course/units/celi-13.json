@@ -15,6 +15,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-13-l1-e01",
           "stage": "learn",
           "title": "Formule per cominciare",
@@ -124,6 +125,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-13-l2-e01",
           "stage": "learn",
           "title": "Aggiungere, contrapporre, concludere",
@@ -232,6 +234,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-13-l3-e01",
           "stage": "learn",
           "title": "Quando ti blocchi",

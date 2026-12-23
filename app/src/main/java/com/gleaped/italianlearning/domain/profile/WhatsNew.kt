@@ -46,6 +46,7 @@ object WhatsNew {
         WhatsNewNote(38, "New: the check on your writing now sees grammar too: la problema, ho andato, voglio vado, ho bisogno comprare. It says what belongs there and why. Looking up trasferirmi, accorgo or casetta now finds the word."),
         WhatsNewNote(39, "New: at the end of a conversation, and when a spoken answer is written down, the app also points out up to three grammar slips it heard, with the reason. The check on your writing knows about fifty more."),
         WhatsNewNote(40, "New: the Quaderno degli errori, in Progressi, now also keeps the slips from your own writing and conversations, and counts them towards the rules worth reading again."),
+        WhatsNewNote(41, "New: Grammatica starts from zero, with twelve new pages: pronunciation, numbers and dates, questions, piacere, verbs with a and di, and more. Every rule in a lesson opens the right page, and questions and answers are read by two voices."),
     )
 
     /** The newest note the learner has not dismissed yet. */

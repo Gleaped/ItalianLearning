@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.content.reference
 
 import com.gleaped.italianlearning.content.ContentParser
+import com.gleaped.italianlearning.content.GrammarNote
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -57,6 +58,13 @@ class GrammarReferenceTest {
         assertEquals("passato-prossimo", ReferenceParser.topicForNote(ref, "b1-01", "Ripasso")?.id)
         assertEquals("passato-prossimo", ReferenceParser.topicForNote(ref, "a2r-01", "anything")?.id)
         assertNull(ReferenceParser.topicForNote(ref, "c1-09", "Passato prossimo"))
+    }
+
+    @Test
+    fun aNoteGoesToThePageItNames() {
+        val note = GrammarNote(title = "Migliore / meglio", topic = ref.topics.last().id)
+        assertEquals(ref.topics.last().id, ReferenceParser.topicForNote(ref, "a2r-01", note)?.id)
+        assertNull(ReferenceParser.topicForNote(ref, "a2r-01", note.copy(topic = "")))
     }
 
     /**

@@ -37,6 +37,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "concordanza-tempi",
           "id": "b2-04-l1-e02",
           "stage": "learn",
           "title": "Aspettative e realtà",
@@ -199,6 +200,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "b2-04-l2-e02",
           "stage": "learn",
           "title": "La lettera di reclamo",
@@ -390,6 +392,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b2-04-l3-e02",
           "stage": "learn",
           "title": "Negoziare con cortesia",

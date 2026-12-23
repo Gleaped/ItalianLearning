@@ -28,6 +28,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-04-l1-e02",
           "stage": "learn",
           "title": "I verbi in -ere",
@@ -45,6 +46,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-04-l1-e03",
           "stage": "learn",
           "title": "Cinque verbi",
@@ -203,6 +205,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-04-l2-e02",
           "stage": "learn",
           "title": "I verbi in -ire",
@@ -220,6 +223,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-04-l2-e03",
           "stage": "learn",
           "title": "Finire: -isc-",
@@ -398,6 +402,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "numeri-ore-date",
           "id": "a1-04-l3-e02",
           "stage": "learn",
           "title": "Numeri e ore",
@@ -415,6 +420,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "numeri-ore-date",
           "id": "a1-04-l3-e03",
           "stage": "learn",
           "title": "E mezza, e un quarto",
@@ -569,6 +575,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "numeri-ore-date",
           "id": "a1-04-l4-e02",
           "stage": "learn",
           "title": "A che ora?",
@@ -586,6 +593,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "numeri-ore-date",
           "id": "a1-04-l4-e03",
           "stage": "learn",
           "title": "La mattina, la sera",

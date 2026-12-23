@@ -32,6 +32,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "articoli",
           "id": "a2r-03-l1-e02",
           "stage": "learn",
           "title": "Gli articoli",
@@ -49,6 +50,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "preposizioni-articolate",
           "id": "a2r-03-l1-e03",
           "stage": "learn",
           "title": "In, su, a + articolo",
@@ -195,6 +197,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "preposizioni-articolate",
           "id": "a2r-03-l2-e02",
           "stage": "learn",
           "title": "Di e da + articolo",
@@ -348,6 +351,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "usi-preposizioni",
           "id": "a2r-03-l3-e02",
           "stage": "learn",
           "title": "In, a o al?",
@@ -365,6 +369,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "usi-preposizioni",
           "id": "a2r-03-l3-e03",
           "stage": "learn",
           "title": "Da + persona",
@@ -527,6 +532,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "preposizioni-articolate",
           "id": "a2r-03-l4-e02",
           "stage": "learn",
           "title": "Dov'è? Le espressioni di luogo",
@@ -544,6 +550,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperativo",
           "id": "a2r-03-l4-e03",
           "stage": "learn",
           "title": "Indicazioni con Lei",

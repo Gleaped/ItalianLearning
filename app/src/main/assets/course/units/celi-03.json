@@ -42,6 +42,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-03-l1-e03",
           "title": "La Parte C del CELI 3: competenza linguistica",
           "body": "La Parte C è nel **secondo fascicolo** e dura **45 minuti**. Vale 20 punti convertiti (10% del totale).\n\n- **C.1** – **due testi da completare**: **23 item**, 1 punto ciascuno.\n- **C.2** – **7 frasi da ricostruire**: 2 punti per una frase corretta, 1 se incompleta o costruita male.\n- **C.3** – **5 frasi** da completare con una parola **della stessa famiglia** di una parola data, 1 punto ciascuna.\n\n**Strategia per il testo lacunoso (consigli pratici):**\n- Leggi **tutto il testo** prima di completare: il tempo verbale e il soggetto spesso si capiscono dalle frasi vicine.\n- Per ogni spazio chiediti **che categoria manca**: articolo, preposizione (semplice o articolata?), pronome, relativo, verbo (quale tempo e modo?), connettivo.\n- Controlla **accordi** di genere e numero e la **reggenza** dei verbi (*pensare che* + congiuntivo, *telefonare a qualcuno* → *gli/le*).\n- Alla fine rileggi tutto il testo: deve suonare naturale.",
@@ -227,6 +228,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-03-l2-e03",
           "title": "C.2: collegare e ricostruire le frasi",
           "body": "Nella prova **C.2** ricostruisci **7 frasi** usando gli elementi dati e collegandoli in modo corretto. Ogni frase vale **2 punti** se è corretta, **1** se è incompleta o costruita male. La descrizione ufficiale parla di *frasi da ricostruire*: qui ci alleniamo sia a **riordinare** sia a **unire** frasi con i connettivi *(the exact layout may vary)*.\n\n**I connettivi da sapere e il modo che vogliono:**\n- **causa**: perché, poiché, dato che, visto che, siccome + indicativo\n- **concessione**: benché, sebbene, nonostante + **congiuntivo**; anche se + indicativo; **pur** + gerundio\n- **fine**: affinché, perché + **congiuntivo**; per + infinito (stesso soggetto)\n- **condizione**: purché, a patto che, a condizione che + **congiuntivo**; se + indicativo\n- **tempo**: prima che + **congiuntivo**; prima di + infinito; dopo + infinito passato (*dopo aver finito*); mentre + indicativo\n- **modo / causa**: il **gerundio** (*Lavorando da casa, risparmio tempo*)\n\nRicorda la **concordanza dei tempi**: verbo principale al passato → congiuntivo imperfetto (*Benché piovesse, siamo usciti*).",
@@ -457,6 +459,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-03-l3-e02",
           "title": "C.3: formare le parole",
           "body": "Nella prova **C.3** completi **5 frasi** con una parola formata da una **parola data della stessa famiglia** (per esempio *GENTILE → gentilezza*). Ogni parola vale **1 punto**. Guarda la frase: ti dice se serve un **nome**, un **aggettivo**, un **verbo** o un **avverbio**, e con quale **genere e numero**.\n\n**Suffissi utili:**\n- verbo → nome: **-zione** (*organizzare → organizzazione*), **-mento** (*aumentare → aumento*, *pagare → pagamento*), **-tura** (*chiudere → chiusura*), **-enza/-anza** (*partire → partenza*), forme brevi (*raccogliere → raccolta*, *firmare → firma*)\n- aggettivo → nome: **-ità** (*libero → libertà*), **-ezza** (*gentile → gentilezza*), **-ia** (*allegro → allegria*), **-tudine** (*solo → solitudine*)\n- nome → aggettivo: **-oso** (*coraggio → coraggioso*), **-ale** (*nazione → nazionale*), **-ico** (*economia → economico*), **-ivo** (*sport → sportivo*)\n- verbo → aggettivo: **-bile** (*leggere → leggibile*)\n- persone: **-tore/-trice** (*dirigere → direttore, direttrice*), **-ista** (*giornale → giornalista*), **-ante/-ente** (*abitare → abitante*)\n- contrari: **in-/im-/il-/ir-** (*possibile → impossibile*), **s-** (*comodo → scomodo*), **dis-** (*onesto → disonesto*)",

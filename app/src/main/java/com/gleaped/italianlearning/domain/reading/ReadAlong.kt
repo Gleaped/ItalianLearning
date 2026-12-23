@@ -8,7 +8,11 @@ package com.gleaped.italianlearning.domain.reading
  * finds its own recording.
  */
 object ReadAlong {
-    private val SENTENCE_END = Regex("(?<=[.!?…])\\s+")
+    /** A full stop before a small letter or a figure belongs to a short form ("pratica n. 7741", "la S.V. risulta"). */
+    private val SENTENCE_END = Regex("(?<=[.!?…])\\s+(?![a-zàèéìòù0-9])")
+
+    /** False for a text with gaps to fill: a voice can't read those. */
+    fun canBeRead(passage: String): Boolean = "___" !in passage
 
     fun sentences(passage: String): List<String> =
         passage.trim().split(SENTENCE_END).map { it.trim() }.filter { it.isNotEmpty() }

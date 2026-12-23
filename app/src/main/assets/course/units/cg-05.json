@@ -43,6 +43,7 @@
               "en": "Although it's raining, we're going out anyway."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l1-e02",
           "stage": "learn"
         },
@@ -60,6 +61,7 @@
               "en": "Despite the cold, we went to the seaside."
             }
           ],
+          "topic": "connettivi",
           "id": "cg-05-l1-e03",
           "stage": "learn"
         },
@@ -199,6 +201,7 @@
               "en": "I'll come to dinner, unless I have to work."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l2-e02",
           "stage": "learn"
         },
@@ -413,6 +416,7 @@
               "en": "I study to pass the exam."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l3-e02",
           "stage": "learn"
         },
@@ -430,6 +434,7 @@
               "en": "I'm emailing you so that you know the time."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l3-e03",
           "stage": "learn"
         },
@@ -598,6 +603,7 @@
               "en": "The cat goes out without me seeing it."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l4-e02",
           "stage": "learn"
         },
@@ -615,6 +621,7 @@
               "en": "I leave without saying goodbye to anyone."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l4-e03",
           "stage": "learn"
         },
@@ -764,6 +771,7 @@
               "en": "The committee approves provided the cost is shared."
             }
           ],
+          "topic": "congiuntivo-uso",
           "id": "cg-05-l5-e02",
           "stage": "learn"
         },

@@ -32,6 +32,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l1-e02",
           "stage": "learn",
           "title": "La famiglia",
@@ -49,6 +50,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "avere",
           "id": "a1-09-l1-e03",
           "stage": "learn",
           "title": "Ho un fratello",
@@ -226,6 +228,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l2-e02",
           "stage": "learn",
           "title": "Il mio, la mia",
@@ -243,6 +246,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l2-e03",
           "stage": "learn",
           "title": "È mio! È tua?",
@@ -392,6 +396,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l3-e02",
           "stage": "learn",
           "title": "Mia madre",
@@ -409,6 +414,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l3-e03",
           "stage": "learn",
           "title": "Amici e mamma",
@@ -557,6 +563,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l4-e02",
           "stage": "learn",
           "title": "Suo, sua",
@@ -574,6 +581,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "possessivi",
           "id": "a1-09-l4-e03",
           "stage": "learn",
           "title": "Nostro, vostro, loro",
@@ -726,6 +734,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "aggettivi",
           "id": "a1-09-l5-e02",
           "stage": "learn",
           "title": "Alto, alta, gentile",
@@ -743,6 +752,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "aggettivi",
           "id": "a1-09-l5-e03",
           "stage": "learn",
           "title": "Capelli e occhi",

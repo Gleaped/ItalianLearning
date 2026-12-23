@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.content.reference
 
 import com.gleaped.italianlearning.content.ContentParser
+import com.gleaped.italianlearning.content.GrammarNote
 import kotlinx.serialization.Serializable
 
 /**
@@ -89,8 +90,12 @@ object ReferenceParser {
         }
     }
 
+    /** The reference topic a lesson's grammar note links to: the one it names, or else the best guess. */
+    fun topicForNote(reference: GrammarReference, unitId: String, note: GrammarNote): ReferenceTopic? =
+        if (note.topic != null) reference.topic(note.topic) else topicForNote(reference, unitId, note.title, note.body)
+
     /**
-     * The reference topic a lesson's grammar note should link to: among topics listing
+     * For a note without a topic of its own: among topics listing
      * [unitId] in relatedUnitIds, the one whose title shares most words with the note's
      * title (then body); the first such topic when nothing overlaps. Null when none lists the unit.
      */

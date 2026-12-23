@@ -9,6 +9,7 @@ object SpeakableText {
     private val BOTH_ARTICLES = Regex("\\b([Ii]l|[Ll]o)/la\\b")
     private val OTHER_ENDING = Regex("(?<=[a-z][oi])/[ae]\\b")
     private val BECOMES = Regex("\\s+[→=]\\s+")
+    private val SIDE_BY_SIDE = Regex("(?<=[.?!])\\s+/\\s+")
     private val SENTENCE_END = Regex("(?<=[.?!…])\\s+")
     private val NOT_LETTERS = Regex("[^a-zàèéìòù]+")
     private val ENGLISH = setOf(
@@ -39,6 +40,24 @@ object SpeakableText {
         return if (parts.size > 1) parts.getOrNull(at) ?: filled else filled
     }
 
+    /**
+     * An example under a rule as it should be heard, without the notes written for the eye:
+     * "Le telefonavo ogni volta. → pronome indiretto (a lei)" is read up to the arrow, "«Vieni?» → Mi ha chiesto se venivo."
+     * to the end, and "una ___ guidata → visita" with its gap filled. Null when a gap stays open. Mirrored by example_line
+     * in render_pack.py.
+     */
+    fun example(text: String): String? {
+        val parts = SIDE_BY_SIDE.replace(BRACKETED.replace(text, " "), " ").trim().removePrefix("→").trim().split(BECOMES).map { it.trim() }
+        val first = parts.first()
+        val rest = parts.drop(1).filter { it.isNotEmpty() }
+        val said = if ("___" in first) {
+            first.replace("___", rest.firstOrNull()?.takeIf { ' ' !in it } ?: return null)
+        } else {
+            (listOf(first) + rest.takeWhile { it.first() == '«' || it.first().isUpperCase() }).joinToString(" ")
+        }
+        return SPACE_BEFORE_PUNCT.replace(WHITESPACE.replace(said, " ").trim(), "$1").removePrefix("…").ifBlank { null }
+    }
+
     /** What an Italian voice can read of a task: beginners get theirs in English, or a question in Italian and then what to say in English. */
     fun italianPart(task: String): String =
         task.split(SENTENCE_END).takeWhile { !isEnglish(it) }.joinToString(" ").trim()
@@ -52,4 +71,17 @@ object SpeakableText {
      */
     fun dialogueTurns(text: String): List<String> =
         TURN_BREAK.split(text.trim()).map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { listOf(text) }
+
+    /**
+     * The turns of a line nobody marked as a dialogue: a short question and its answer
+     * ("Hai delle buste? – Sì, ne ho due."). A dash inside a sentence, a heading or a long text is not a change
+     * of speaker. Mirrored by quick_turns in render_pack.py.
+     */
+    fun quickTurns(text: String): List<String> {
+        val turns = dialogueTurns(text)
+        val spoken = text.length <= QUICK_LENGTH && turns.size > 1 && turns.dropLast(1).all { it.last() in ".?!…" }
+        return if (spoken) turns else listOf(text)
+    }
+
+    private const val QUICK_LENGTH = 160
 }

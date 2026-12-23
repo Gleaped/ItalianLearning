@@ -76,7 +76,7 @@ import com.gleaped.italianlearning.content.reference.ReferenceParser
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
-import com.gleaped.italianlearning.ui.components.ItalianText
+import com.gleaped.italianlearning.ui.components.ItalianExample
 import com.gleaped.italianlearning.ui.components.RichText
 import com.gleaped.italianlearning.ui.components.highlightColor
 import com.gleaped.italianlearning.ui.components.inlineMarkup
@@ -106,7 +106,7 @@ fun LessonScreen(
     val reference by produceState<GrammarReference?>(null, container) { value = container.reference.load() }
     val ruleFor: (com.gleaped.italianlearning.content.GrammarNote) -> RuleLink? = remember(reference, unitId) {
         { note: com.gleaped.italianlearning.content.GrammarNote ->
-            reference?.let { ReferenceParser.topicForNote(it, unitId, note.title, note.body) }
+            reference?.let { ReferenceParser.topicForNote(it, unitId, note) }
                 ?.let { topic -> RuleLink(topic.title) { onOpenRule(topic.id) } }
         }
     }
@@ -506,7 +506,7 @@ private fun RuleRecallSheet(notes: List<GrammarNote>, onDismiss: () -> Unit) {
                     if (note.title.isNotBlank()) Text(note.title, style = MaterialTheme.typography.titleLarge)
                     RichText(note.body)
                     note.examples.forEach { ex ->
-                        ItalianText(ex.it, style = MaterialTheme.typography.bodyLarge)
+                        ItalianExample(ex.it, style = MaterialTheme.typography.bodyLarge)
                         if (ex.en.isNotBlank()) Text(ex.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

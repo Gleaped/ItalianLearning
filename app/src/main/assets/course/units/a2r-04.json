@@ -29,6 +29,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pronomi-diretti-indiretti",
           "id": "a2r-04-l1-e02",
           "stage": "learn",
           "title": "Lo, la, li, le",
@@ -229,6 +230,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "posizione-pronomi",
           "id": "a2r-04-l2-e02",
           "stage": "learn",
           "title": "Pronome + infinito",
@@ -246,6 +248,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pronomi-diretti-indiretti",
           "id": "a2r-04-l2-e03",
           "stage": "learn",
           "title": "Mi, ti, ci, vi, La",
@@ -375,6 +378,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "passato-prossimo",
           "id": "a2r-04-l3-e02",
           "stage": "learn",
           "title": "Il participio concorda",
@@ -549,6 +553,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pronomi-diretti-indiretti",
           "id": "a2r-04-l4-e02",
           "stage": "learn",
           "title": "A chi? Mi, ti, gli, le",
@@ -566,6 +571,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pronomi-diretti-indiretti",
           "id": "a2r-04-l4-e03",
           "stage": "learn",
           "title": "Verbi con a",
@@ -754,6 +760,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pronomi-diretti-indiretti",
           "id": "a2r-04-l5-e02",
           "stage": "learn",
           "title": "Chiamare o telefonare?",
@@ -771,6 +778,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "piacere",
           "id": "a2r-04-l5-e03",
           "stage": "learn",
           "title": "Piacere con mi, gli, le",

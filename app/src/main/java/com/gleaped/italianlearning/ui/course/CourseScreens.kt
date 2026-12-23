@@ -55,6 +55,7 @@ import com.gleaped.italianlearning.content.GrammarTip
 import com.gleaped.italianlearning.content.UnitRef
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.progress.UnitStatus
+import com.gleaped.italianlearning.ui.components.ItalianExample
 import com.gleaped.italianlearning.ui.components.ItalianText
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.Overview
@@ -418,7 +419,7 @@ private fun GrammarTipCard(tip: GrammarTip, onTry: () -> Unit) {
             Text(tip.tip, style = MaterialTheme.typography.bodyMedium)
             if (expanded) {
                 tip.example?.let { ex ->
-                    ItalianText(ex.it, style = MaterialTheme.typography.bodyLarge)
+                    ItalianExample(ex.it, style = MaterialTheme.typography.bodyLarge)
                     if (ex.en.isNotBlank()) {
                         Text(ex.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

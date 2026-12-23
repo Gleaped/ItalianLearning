@@ -97,6 +97,7 @@ import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.srs.Rating
 import com.gleaped.italianlearning.speech.SpeechCapture
 import com.gleaped.italianlearning.speech.TtsStatus
+import com.gleaped.italianlearning.ui.components.ItalianExample
 import com.gleaped.italianlearning.ui.components.ItalianText
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
@@ -183,7 +184,7 @@ private fun GrammarNoteView(e: GrammarNote, rule: RuleLink?, onContinue: () -> U
             e.examples.forEach { ex ->
                 OutlinedCard(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(start = 12.dp, top = 4.dp, bottom = 8.dp)) {
-                        ItalianText(ex.it, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
+                        ItalianExample(ex.it, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
                         if (ex.en.isNotBlank()) {
                             Text(ex.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -629,13 +630,14 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
     val orders = remember(e) { e.questions.map { shuffledOrder(it.options.size) } }
     val known = com.gleaped.italianlearning.ui.components.rememberKnownWords()
     var markNew by remember { mutableStateOf(MarkNewWords.on) }
+    val audible = com.gleaped.italianlearning.domain.reading.ReadAlong.canBeRead(e.passage)
     var readAlong by remember(e) { mutableStateOf(false) }
     val newWords = remember(e, known) { known?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Reading while listening: one sentence at a time, highlighted as it is heard.
-            FilterChip(selected = readAlong, onClick = { readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
+            if (audible) FilterChip(selected = readAlong, onClick = { readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
             if (newWords.isNotEmpty() && !readAlong) {
                 // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
                 FilterChip(
@@ -654,7 +656,7 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
                     ReadAlongPassage(e.passage)
                 } else {
                     RichText(e.passage, markUnknown = known?.takeIf { markNew })
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
+                    if (audible) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
                 }
             }
         }

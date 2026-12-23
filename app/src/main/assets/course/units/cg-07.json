@@ -31,6 +31,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "periodo-ipotetico",
           "id": "cg-07-l1-e02",
           "stage": "learn",
           "title": "Real or imagined?",
@@ -48,6 +49,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-imperfetto",
           "id": "cg-07-l1-e03",
           "stage": "learn",
           "title": "Congiuntivo imperfetto: endings",
@@ -211,6 +213,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "periodo-ipotetico",
           "id": "cg-07-l2-e02",
           "stage": "learn",
           "title": "Unreal past",
@@ -228,6 +231,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-trapassato",
           "id": "cg-07-l2-e03",
           "stage": "learn",
           "title": "Essere or avere?",
@@ -411,6 +415,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "periodo-ipotetico",
           "id": "cg-07-l3-e02",
           "stage": "learn",
           "title": "Mixed hypotheticals",
@@ -428,6 +433,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "periodo-ipotetico",
           "id": "cg-07-l3-e03",
           "stage": "learn",
           "title": "The classic errors",
@@ -594,6 +600,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-imperfetto",
           "id": "cg-07-l4-e02",
           "stage": "learn",
           "title": "Magari: wishes and regrets",
@@ -611,6 +618,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-imperfetto",
           "id": "cg-07-l4-e03",
           "stage": "learn",
           "title": "Come se",
