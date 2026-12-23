@@ -79,7 +79,7 @@
           "id": "b2-08-l1-e03",
           "stage": "practise",
           "instruction": "Completa con il passivo.",
-          "sentence": "La strada ___ dal comune.",
+          "sentence": "La strada ___ (chiudere) dal comune.",
           "answers": [
             "è stata chiusa"
           ],
@@ -91,7 +91,7 @@
           "id": "b2-08-l1-e04",
           "stage": "practise",
           "instruction": "Completa con il passivo.",
-          "sentence": "I treni ___ dagli autobus.",
+          "sentence": "I treni ___ (sostituire) dagli autobus.",
           "answers": [
             "vengono sostituiti"
           ],
@@ -403,7 +403,8 @@
             "siano finiti",
             "siano terminati"
           ],
-          "explanation": "A present main verb with a past event takes the congiuntivo passato: siano finiti."
+          "explanation": "A present main verb with a past event takes the congiuntivo passato: siano finiti.",
+          "hint": "finire – congiuntivo passato"
         },
         {
           "type": "error_correction",

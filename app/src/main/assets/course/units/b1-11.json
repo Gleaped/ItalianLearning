@@ -247,7 +247,8 @@
           "answers": [
             "mai"
           ],
-          "explanation": "Non… mai = never, placed before the participle."
+          "explanation": "Non… mai = never, placed before the participle.",
+          "hint": "never"
         },
         {
           "type": "gap_fill",
@@ -258,7 +259,8 @@
           "answers": [
             "ancora"
           ],
-          "explanation": "Non… ancora = not yet."
+          "explanation": "Non… ancora = not yet.",
+          "hint": "yet"
         },
         {
           "type": "error_correction",

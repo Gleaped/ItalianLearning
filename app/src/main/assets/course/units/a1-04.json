@@ -510,7 +510,9 @@
           "instruction": "Scrivi la parola che manca.",
           "sentence": "Sono le sette e ___. (7:30)",
           "answers": [
-            "mezza"
+            "mezza",
+            "mezzo",
+            "trenta"
           ],
           "explanation": "E mezza means half past."
         },

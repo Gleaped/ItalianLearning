@@ -829,7 +829,8 @@
           "answers": [
             "mai"
           ],
-          "explanation": "Non … mai means never."
+          "explanation": "Non … mai means never.",
+          "hint": "never"
         },
         {
           "type": "roleplay",

@@ -426,9 +426,11 @@
           "instruction": "Scrivi la parola che manca.",
           "sentence": "___ un caffè, per favore.",
           "answers": [
-            "Vorrei"
+            "Vorrei",
+            "Prendo"
           ],
-          "explanation": "Vorrei is the polite way to ask for something."
+          "explanation": "Vorrei is the polite way to ask for something.",
+          "hint": "I'd like"
         },
         {
           "type": "error_correction",

@@ -786,7 +786,8 @@
           "instruction": "Completa la frase.",
           "sentence": "«Ho visto Anna ieri.» → Marco ha detto che aveva visto Anna ___.",
           "answers": [
-            "il giorno prima"
+            "il giorno prima",
+            "il giorno precedente"
           ],
           "explanation": "Ieri becomes il giorno prima in reported speech."
         },

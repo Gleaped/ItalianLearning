@@ -180,7 +180,8 @@
           "type": "gap_fill",
           "sentence": "Ha risposto ___ alla domanda. (CALMO)",
           "answers": [
-            "calmamente"
+            "calmamente",
+            "con calma"
           ],
           "explanation": "calmo → calmamente.",
           "id": "celi-10-l2-e06"

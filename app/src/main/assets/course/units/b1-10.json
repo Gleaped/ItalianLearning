@@ -406,7 +406,8 @@
           "sentence": "Ti ringrazio per tutto ___ hai fatto per me.",
           "answers": [
             "quello che",
-            "ciò che"
+            "ciò che",
+            "quel che"
           ],
           "explanation": "Tutto quello che / tutto ciò che means 'everything that'."
         },
@@ -553,7 +554,8 @@
           "instruction": "Scrivi le parole che mancano.",
           "sentence": "Mi serve una cosa ___ si puliscono i vetri.",
           "answers": [
-            "con cui"
+            "con cui",
+            "con la quale"
           ],
           "explanation": "You clean windows with something, so the preposition con goes before cui."
         },

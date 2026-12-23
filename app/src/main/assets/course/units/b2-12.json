@@ -107,7 +107,8 @@
           "sentence": "Il lavoro da casa funziona, ___ sia scelto e non imposto.",
           "answers": [
             "purché",
-            "a condizione che"
+            "a condizione che",
+            "a patto che"
           ],
           "explanation": "Purché takes the congiuntivo and means provided that."
         },
@@ -119,7 +120,9 @@
           "sentence": "Te lo spiego ___ tu possa decidere con calma.",
           "answers": [
             "affinché",
-            "perché"
+            "perché",
+            "in modo che",
+            "così che"
           ],
           "explanation": "Affinché + congiuntivo expresses purpose."
         },

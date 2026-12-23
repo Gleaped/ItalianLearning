@@ -203,7 +203,8 @@
           "instruction": "Scrivi la parola giusta.",
           "sentence": "Quanto ___ un caffè?",
           "answers": [
-            "costa"
+            "costa",
+            "viene"
           ],
           "explanation": "Costare with one thing: costa."
         },
