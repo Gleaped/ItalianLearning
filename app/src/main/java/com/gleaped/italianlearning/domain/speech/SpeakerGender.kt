@@ -54,11 +54,11 @@ object SpeakerGender {
 
     private val MEN = (
         "Alessandro Andrea Antonio Battista Carlo Cesare Daniele Davide Elia Ettore Fabio Francesco Franco Gabriele Giorgio " +
-            "Giovanni Giuseppe Lorenzo Luca Luigi Marco Mario Matteo Mattia Michele Nicola Paolo Pietro Raffaele Roberto " +
+            "Giovanni Giuseppe Lorenzo Luca Luigi Marco Marek Mario Matteo Mattia Michele Nicola Paolo Pietro Raffaele Roberto " +
             "Sandro Simone Stefano Tommaso"
         ).split(" ").toSet()
     private val WOMEN = (
-        "Adele Alessandra Alice Anna Beatrice Caterina Chiara Elena Elisa Franca Francesca Giulia Irene Laura Lucia Maria " +
+        "Adele Alessandra Alice Anna Beatrice Caterina Chiara Elena Elisa Franca Francesca Giulia Ingrid Irene Laura Lucia Maria " +
             "Marta Martina Matilde Paola Roberta Sara Silvia Sofia Teresa Valentina"
         ).split(" ").toSet()
     private val WOMAN_TITLES = setOf("signora", "signorina", "dottoressa", "professoressa", "ingegnera", "avvocata", "assessora")

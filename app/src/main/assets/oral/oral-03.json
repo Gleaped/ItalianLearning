@@ -3,8 +3,8 @@
  "title": "Prova orale 3",
  "prepareMinutes": 15,
  "greeting": [
-  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se è pronto.",
-  "Buongiorno e benvenuto. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
  ],
  "closing": [
   "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
@@ -81,7 +81,7 @@
    "kind": "roleplay",
    "title": "Compito comunicativo",
    "examiner": [
-    "Facciamo un gioco di ruolo. Io sono il direttore di un corso di cucina e lei vuole iscriversi. Cominci lei."
+    "Facciamo un gioco di ruolo. Io sono la direttrice di una scuola di cucina e lei vuole iscriversi. Cominci lei."
    ],
    "material": "SITUAZIONE: Telefona a una scuola di cucina. Chieda informazioni sul corso di pasta fresca: durata, giorni, prezzo, se bisogna portare qualcosa e se è adatto ai principianti.",
    "cues": [

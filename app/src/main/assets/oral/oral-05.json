@@ -1,0 +1,103 @@
+{
+ "id": "oral-05",
+ "title": "Prova orale 5",
+ "prepareMinutes": 15,
+ "greeting": [
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+ ],
+ "closing": [
+  "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
+  "Molto bene, abbiamo finito. Grazie e arrivederci!"
+ ],
+ "tasks": [
+  {
+   "kind": "presentation",
+   "title": "Presentazione personale",
+   "examiner": [
+    "Per cominciare, si presenti. Mi parli di lei: della sua famiglia, del suo lavoro o dei suoi studi, dei suoi interessi."
+   ],
+   "material": "Parli di sé per circa un minuto: chi è, che cosa fa, che cosa le piace e perché studia l'italiano.",
+   "cues": [
+    "nome e provenienza",
+    "lavoro o studi",
+    "interessi e tempo libero",
+    "perché studia l'italiano"
+   ],
+   "followUps": [
+    "Che cosa le manca di più, quando è via da casa?",
+    "C'è qualcosa che ha imparato tardi e che vorrebbe aver imparato prima?"
+   ],
+   "modelAnswer": "Mi chiamo Marek, ho cinquantaquattro anni e vengo da Cracovia. Per molti anni ho fatto il tecnico del suono in un teatro, adesso insegno in una scuola professionale. Ho due figlie ormai grandi: la più piccola si è trasferita a Trieste, ed è per lei che ho ricominciato a studiare. Mi piace camminare in montagna e aggiusto vecchie radio, anche se mia moglie dice che ne abbiamo già troppe. Spero di superare l'esame, ma soprattutto vorrei riuscire a scherzare con i suoceri di mia figlia.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  },
+  {
+   "kind": "photo",
+   "title": "Descrivi la foto",
+   "examiner": [
+    "Osservi questa immagine e me la descriva. Poi mi racconti come si festeggia nella sua famiglia."
+   ],
+   "material": "Una cucina decorata con una fila di bandierine colorate. Una donna taglia le verdure e un uomo mescola qualcosa in una grande pentola. Accanto alla tavola apparecchiata una nonna porta una torta con le candeline, davanti a due bambini. Fuori c'è il sole.",
+   "cues": [
+    "luogo",
+    "persone e attività",
+    "che occasione è",
+    "le feste nella sua famiglia",
+    "cucinare insieme"
+   ],
+   "followUps": [
+    "È meglio festeggiare a casa o al ristorante? Perché?",
+    "Qual è la festa più bella che ricorda?"
+   ],
+   "modelAnswer": "Nell'immagine c'è una famiglia in cucina. A sinistra una donna taglia le verdure e un uomo mescola qualcosa in una pentola; a destra una signora anziana, che sarà la nonna, porta una torta con le candeline. I due bambini la guardano contenti e la tavola è già apparecchiata. Credo che sia il compleanno di uno di loro, perché ci sono anche le bandierine. Nella mia famiglia si festeggia in modo molto simile: ognuno prepara un piatto e si resta a tavola fino a sera. Secondo me è più bello che andare al ristorante.",
+   "minSeconds": 60,
+   "maxSeconds": 120,
+   "image": "cucina"
+  },
+  {
+   "kind": "text",
+   "title": "Riassumi il testo",
+   "examiner": [
+    "Legga il testo e me lo riassuma. Poi mi dica se secondo lei è una buona idea."
+   ],
+   "material": "TESTO: «Alcune scuole italiane hanno deciso di vietare il cellulare per l'intera giornata: gli studenti lo consegnano all'ingresso e lo riprendono all'uscita. Secondo i presidi, durante l'intervallo i ragazzi sono tornati a parlarsi e in classe l'attenzione è migliorata. Una parte dei genitori protesta, perché vorrebbe poter contattare i figli in ogni momento. Altri osservano che vietare non basta e che bisognerebbe insegnare un uso consapevole della tecnologia.»",
+   "cues": [
+    "di che cosa parla",
+    "che cosa dicono i presidi",
+    "perché i genitori protestano",
+    "un'altra proposta",
+    "la sua opinione"
+   ],
+   "followUps": [
+    "A che età darebbe il primo cellulare a un figlio?",
+    "Lei riuscirebbe a stare una settimana senza telefono?"
+   ],
+   "modelAnswer": "Il testo parla di alcune scuole che hanno vietato il cellulare per tutta la giornata. Secondo i presidi i risultati sono buoni: i ragazzi stanno più attenti e, durante la pausa, parlano di nuovo tra loro. Non tutti i genitori sono contenti, perché vogliono poter chiamare i figli. Altri pensano che sia meglio insegnare a usare bene il telefono. Io sono favorevole al divieto, a condizione che la scuola spieghi agli studenti le ragioni. Se si vieta e basta, appena escono i ragazzi ricominciano come prima.",
+   "minSeconds": 90,
+   "maxSeconds": 150
+  },
+  {
+   "kind": "roleplay",
+   "title": "Compito comunicativo",
+   "examiner": [
+    "Facciamo un gioco di ruolo. Io sono la sua vicina di casa e lei ha un favore da chiedermi. Cominci lei."
+   ],
+   "material": "SITUAZIONE: Parte per due settimane. Chieda alla vicina di annaffiare le piante e di dare da mangiare al gatto. Spieghi che cosa bisogna fare e quando, la rassicuri e le proponga qualcosa per ringraziarla.",
+   "cues": [
+    "saluto e motivo",
+    "le date",
+    "piante e gatto",
+    "rassicurare",
+    "come ringraziare"
+   ],
+   "followUps": [
+    "E se il gatto non mangia, che cosa faccio?",
+    "Dove mi lascia le chiavi?"
+   ],
+   "modelAnswer": "Buonasera, signora, la disturbo? Avrei bisogno di un favore. Parto sabato e starò via due settimane. Le dispiacerebbe annaffiare le piante e dare da mangiare al gatto? Le piante hanno bisogno d'acqua ogni due giorni, il gatto invece mangia la mattina: le lascio tutto pronto in cucina. È molto tranquillo, non si preoccupi, e per qualsiasi problema può chiamarmi. Naturalmente ricambierò volentieri quando partirà lei. E al ritorno le porto una bottiglia del vino dei miei genitori, così lo assaggiamo insieme.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  }
+ ]
+}

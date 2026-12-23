@@ -3,8 +3,8 @@
  "title": "Prova orale 2",
  "prepareMinutes": 15,
  "greeting": [
-  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se è pronto.",
-  "Buongiorno e benvenuto. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
  ],
  "closing": [
   "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
@@ -26,7 +26,7 @@
    ],
    "followUps": [
     "Che cosa fa di solito nel fine settimana?",
-    "Ha già visitato l'Italia? Dove è stato?"
+    "Ha già visitato l'Italia? Quali posti ha visto?"
    ],
    "modelAnswer": "Mi chiamo Hanna e sono tedesca, di Amburgo, ma mi sono trasferita a Bologna due anni fa. Faccio l'infermiera in un ospedale della città: è un lavoro faticoso, ma mi dà molta soddisfazione. Quando ho un giorno libero vado in bicicletta sui colli oppure al mercato, dove ormai mi conoscono tutti. All'inizio studiavo italiano solo per il lavoro, mentre adesso lo faccio soprattutto per capire le battute dei miei colleghi e per leggere romanzi senza dizionario.",
    "minSeconds": 60,
@@ -81,7 +81,7 @@
    "kind": "roleplay",
    "title": "Compito comunicativo",
    "examiner": [
-    "Facciamo un gioco di ruolo. Io sono il proprietario di un appartamento e lei cerca casa. Cominci lei."
+    "Facciamo un gioco di ruolo. Io sono la proprietaria di un appartamento e lei cerca casa. Cominci lei."
    ],
    "material": "SITUAZIONE: Telefona per un appartamento in affitto. Si informi sul prezzo, sulle spese, sui mezzi vicini e sulla data in cui può visitarlo. Spieghi che lavora in città e cerca una casa tranquilla.",
    "cues": [
