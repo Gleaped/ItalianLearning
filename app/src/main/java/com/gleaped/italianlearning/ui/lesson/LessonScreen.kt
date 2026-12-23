@@ -130,10 +130,8 @@ fun LessonScreen(
             title = { Text("Leave this lesson?") },
             text = {
                 Text(
-                    if (vm.isMix || vm.isSpeak || vm.isProbe || vm.isErrors) {
-                        "This round won't be saved. A new round is ready whenever you like."
-                    } else if (vm.isPractice) {
-                        "This round won't be saved. The items stay in Punti deboli for next time."
+                    if (vm.isPractice) {
+                        "What you answered is kept. A new round is ready whenever you like."
                     } else {
                         "Your place is saved. You can pick up where you left off, or start again."
                     },

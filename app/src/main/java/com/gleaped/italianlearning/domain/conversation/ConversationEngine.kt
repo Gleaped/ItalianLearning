@@ -77,6 +77,13 @@ class ConversationEngine(
         }
 
         val hit = bestBranch(guesses)
+        // "Ciao, come stai?" is a question anyone can answer.
+        if (HOW_ARE_YOU.containsMatchIn(guesses.first().text)) {
+            optional(lines.wellThanks, "well")?.let { answer ->
+                if (hit != null && !hit.denied) return enter(states.getValue(hit.branch.next), listOf(answer), corrections, hit.heard, understood = true)
+                if (asidesHere++ < MAX_ASIDES) return Response(listOf(answer) + shortQuestion(), Response.Kind.ANSWERED, corrections)
+            }
+        }
         // A question of the learner's own, unless it is just what this moment is waiting for.
         answerTo(guesses, hit)?.let { answer ->
             // "Di Londra, e tu?": the answer counts, and so does the question.
@@ -425,6 +432,7 @@ class ConversationEngine(
         private val REACTS = Regex("^(?:interessante|capisco|bene|benissimo|va bene|molto bene|piacere|grazie|perfetto|certo|sì|ah|però|ottimo)(?!\\p{L})", RegexOption.IGNORE_CASE)
         private val HOW_TO_SAY = Regex("come\\s+si\\s+dice\\s+[\"“«]?(.+?)[\"”»]?(?:\\s+in\\s+italiano)?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
         private val MEANING = Regex("((?:che\\s+)?cosa\\s+|che\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
+        private val HOW_ARE_YOU = Regex("(?<!\\p{L})come (?:stai|sta|va)(?:\\s+(?:tu|lei|oggi|signora|signore))?\\s*(?:[,?.!]|$)", RegexOption.IGNORE_CASE)
         private val REPEAT_REQUESTS = listOf(
             "può ripetere", "puoi ripetere", "ripeti", "ripeta", "ripetere", "ripetermi", "ripeterlo", "ripeterla", "più piano", "più lentamente",
         )

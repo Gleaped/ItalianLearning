@@ -74,6 +74,12 @@
       "problema"
      ],
      "next": "react"
+    },
+    {
+     "match": [
+      "sì"
+     ],
+     "next": "intro_more"
     }
    ],
    "reprompt": [
@@ -81,6 +87,37 @@
    ],
    "hint": "Name the problem: il problema è la musica alta di notte.",
    "model": "Sì, il problema è la musica alta di notte.",
+   "otherwise": "react"
+  },
+  {
+   "id": "intro_more",
+   "say": [
+    "Mi dica pure."
+   ],
+   "expect": [
+    {
+     "match": [
+      "rumore",
+      "musica",
+      "festa",
+      "feste",
+      "alta",
+      "volume",
+      "notte",
+      "dormire",
+      "disturbo",
+      "disturbare",
+      "sentire",
+      "problema"
+     ],
+     "next": "react"
+    }
+   ],
+   "reprompt": [
+    "C'è qualcosa che non va?"
+   ],
+   "hint": "Say what disturbs you.",
+   "model": "La musica alta: di notte non riesco a dormire.",
    "otherwise": "react"
   },
   {
@@ -210,7 +247,8 @@
       "certo",
       "ottimo",
       "giusto",
-      "comprensione"
+      "comprensione",
+      "sì"
      ],
      "next": "bye"
     }
@@ -251,7 +289,8 @@
       "certo",
       "ottimo",
       "giusto",
-      "comprensione"
+      "comprensione",
+      "sì"
      ],
      "next": "bye"
     }
@@ -281,7 +320,8 @@
       "certo",
       "ottimo",
       "giusto",
-      "comprensione"
+      "comprensione",
+      "sì"
      ],
      "next": "bye"
     }

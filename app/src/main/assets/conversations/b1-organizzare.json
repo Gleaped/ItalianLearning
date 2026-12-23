@@ -215,7 +215,7 @@
    "model": "Inviterei solo il gruppo stretto, così siamo in otto.",
    "otherwise": "cost",
    "open": true,
-   "minContent": 2
+   "minContent": 1
   },
   {
    "id": "cost",

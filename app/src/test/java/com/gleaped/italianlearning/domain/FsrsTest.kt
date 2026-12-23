@@ -94,6 +94,15 @@ class FsrsTest {
     }
 
     @Test
+    fun missingACardTwiceInOneEveningIsOneLapse() {
+        val known = SrsState(easiness = -5.0, repetitions = 4, intervalDays = 30, dueEpochDay = today, lapses = 0)
+        val once = Fsrs.review(known, Rating.AGAIN, today)
+        val twice = Fsrs.review(once, Rating.AGAIN, today)
+        assertEquals(once, twice)
+        assertEquals(Fsrs.review(once, Rating.GOOD, today), Fsrs.review(twice, Rating.GOOD, today))
+    }
+
+    @Test
     fun intervalsAreCapped() {
         val s = Fsrs.review(SrsState(easiness = -3.0, repetitions = 9, intervalDays = 300, dueEpochDay = today), Rating.EASY, today)
         assertEquals(365, s.intervalDays)

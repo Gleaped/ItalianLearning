@@ -37,7 +37,8 @@
       "prenotazione",
       "prenotare",
       "a nome",
-      "nome"
+      "nome",
+      "sì"
      ],
      "next": "table",
      "reply": [
@@ -326,7 +327,7 @@
    "id": "ask",
    "say": [
     "Ecco {dish|il suo piatto}. Buon appetito! Tutto bene?",
-    "Buon appetito! Le piace? Vuole altro?"
+    "Buon appetito! Le piace?"
    ],
    "expect": [
     {
@@ -340,7 +341,14 @@
       "bicchiere",
       "pane",
       "olio",
-      "parmigiano"
+      "parmigiano",
+      "sale",
+      "acqua",
+      "un altro",
+      "un'altra",
+      "mi porta",
+      "mi può portare",
+      "pepe"
      ],
      "next": "bill",
      "reply": [
@@ -378,7 +386,9 @@
       "squisito",
       "bene",
       "piace",
-      "grazie"
+      "grazie",
+      "sì",
+      "tutto bene"
      ],
      "next": "bill",
      "reply": [
@@ -491,7 +501,9 @@
       "pago",
       "ecco",
       "tenga",
-      "euro"
+      "euro",
+      "telefono",
+      "bancomat"
      ],
      "next": "bye",
      "reply": [

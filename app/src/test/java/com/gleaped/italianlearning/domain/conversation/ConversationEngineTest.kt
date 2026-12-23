@@ -475,6 +475,70 @@ class ConversationEngineTest {
         assertEquals(Response.Kind.MATCHED, scene("b1-assistenza").goTo("phone").respond(listOf("No.")).kind)
     }
 
+    /** Questions that a yes or no answers. Either word alone must be enough. */
+    @Test
+    fun aBareYesAnswersAYesOrNoQuestion() {
+        val yesNo = Regex("(?:^|[.!?…] )(?:Allora, |E |Ma )?(?:Le va|Ti va bene|Va bene|Va meglio|Le piace|Ti piace|Ha |Hai |Avete |Vuole |Vuoi |Posso |Tutto bene|Siamo d'accordo|Allora siamo d'accordo|Capito|C'è )[^.!?]*\\?$")
+        // These name two things, or ask which one.
+        val choice = Regex(" o |quale|quali|quando|quant|come |dove|chi |cosa|che ", RegexOption.IGNORE_CASE)
+        val refused = scenarios().map { it.second }.flatMap { s ->
+            s.states.filter { st -> !st.end && !st.open && !st.anything && st.say.all { yesNo.containsMatchIn(it) && !choice.containsMatchIn(it.substringAfterLast(". ")) } }
+                // The scene opened at that very moment, since not every one lies on the shortest way.
+                .filter { st -> ConversationEngine(s.copy(start = st.id), Random(3)).also { it.open() }.respond(listOf("Sì")).kind == Response.Kind.REPAIR }
+                .map { "${s.id}/${it.id}: ${it.say}" }
+        }
+        assertEquals(emptyList<String>(), refused)
+    }
+
+    @Test
+    fun aYesToAnyMoreQuestionsWaitsForTheQuestion() {
+        for ((id, state) in listOf("b1-albergo" to "confirm", "b1-colloquio" to "question", "b2-reclamo" to "end_ok", "b2-vicino" to "intro")) {
+            val e = scene(id).goTo(state)
+            assertEquals(id, "Mi dica pure.", e.respond(listOf("Sì.")).lines.last())
+            assertFalse(id, e.ended)
+        }
+    }
+
+    @Test
+    fun aDayWithWorkOnItIsNotTheDayChosen() {
+        fun day(scene: String, state: String, said: String) = scene(scene).goTo(state).also { it.respond(listOf(said)) }.slots["day"]
+        for ((scene, state) in listOf("b1-organizzare" to "greet", "a2-telefono" to "day")) {
+            for (said in listOf("Venerdì lavoro, sabato va bene", "venerdì lavoro sabato va bene", "Venerdì no, sabato sì", "venerdì no sabato sì", "Venerdì ho un impegno, facciamo sabato")) {
+                assertEquals("$scene: $said", "sabato", day(scene, state, said))
+            }
+            assertEquals("venerdì", day(scene, state, "Venerdì dopo il lavoro"))
+            assertEquals("venerdì", day(scene, state, "Venerdì non lavoro, va bene"))
+        }
+    }
+
+    @Test
+    fun numbersWrittenAsDigitsAreHeardAsWords() {
+        fun next(scene: String, state: String, said: String) = scene(scene).goTo(state).also { it.respond(listOf(said)) }.current.id
+        assertEquals("name", next("b1-affitto", "visit", "Alle 7"))
+        assertEquals("gift", next("b1-vocale", "time", "Alle 10:30"))
+        assertEquals("gift", next("b1-vocale", "time", "alle 11.00"))
+        assertEquals("flavour", next("a1-gelateria", "size", "2 gusti"))
+        assertEquals("colour", next("a2-negozio", "size", "la 46"))
+    }
+
+    @Test
+    fun comeStaiGetsAnAnswer() {
+        val e = scene("a1-gelateria")
+        val r = e.respond(listOf("Ciao, come stai?"))
+        assertTrue(r.lines.toString(), r.lines.first() in PartnerLines().wellThanks)
+        assertEquals(Response.Kind.ANSWERED, r.kind)
+        assertTrue(scene("a1-gelateria").respond(listOf("Un cono, grazie. E tu, come stai?")).lines.first() in PartnerLines().wellThanks)
+        assertFalse(scene("a1-gelateria").respond(listOf("Come va il lavoro?")).lines.first() in PartnerLines().wellThanks)
+    }
+
+    @Test
+    fun aShortFactIsAWholeAnswer() {
+        for ((scene, state, said) in listOf(
+            Triple("a1-presentarsi", "where", "Bristol"), Triple("a1-presentarsi", "job", "cuoco"), Triple("a2-telefono", "where", "Al parco"),
+            Triple("b1-organizzare", "who", "Gli amici"), Triple("a1-famiglia", "where", "A Bari"), Triple("b1-vocale", "greet", "Sì"),
+        )) assertEquals("$scene/$state: $said", Response.Kind.MATCHED, scene(scene).goTo(state).respond(listOf(said)).kind)
+    }
+
     @Test
     fun yesAtTheMarketIsAskedWhatElse() {
         val market = scene("a2-mercato").goTo("more")

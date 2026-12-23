@@ -122,8 +122,7 @@
   {
    "id": "hurry",
    "say": [
-    "Ha fretta? A che ora deve arrivare?",
-    "Con questo traffico ci vogliono venti minuti. Va bene?"
+    "Ha fretta? A che ora deve arrivare?"
    ],
    "expect": [
     {
@@ -194,8 +193,7 @@
   {
    "id": "first",
    "say": [
-    "È la prima volta qui da noi?",
-    "E dica, conosce già la città?"
+    "È la prima volta qui da noi?"
    ],
    "expect": [
     {

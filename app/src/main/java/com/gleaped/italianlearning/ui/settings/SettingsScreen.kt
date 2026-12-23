@@ -210,7 +210,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
         container.backup.clearFiles()
         container.learning.resetProgress()
-        repo.clearLessonCheckpoint()
+        repo.clearLessonCheckpoints()
         repo.clearLearnerData()
         _restartNeeded.value = true
     }

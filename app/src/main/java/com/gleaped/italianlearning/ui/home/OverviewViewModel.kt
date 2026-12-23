@@ -111,7 +111,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
     private class Extras(
         val counts: ReviewCounts,
         val attempts: List<AttemptRecord>,
-        val checkpoint: LessonCheckpoint?,
+        val checkpoints: List<LessonCheckpoint>,
         val lessonsToday: Int,
         val lastMixDay: Long,
         val lastSpeakDay: Long,
@@ -121,13 +121,13 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
     private val extras = combine(
         reviewCounts,
         container.learning.attempts,
-        container.settings.lessonCheckpoint,
+        container.settings.lessonCheckpoints,
         container.learning.lessonsToday,
         combine(container.settings.lastMixDay, container.settings.lastSpeakDay, container.libraryRanks.ranks) { mix, speak, ranks ->
             Triple(mix, speak, ranks)
         },
-    ) { counts, attempts, checkpoint, lessonsToday, lastDays ->
-        Extras(counts, attempts, checkpoint, lessonsToday, lastDays.first, lastDays.second, lastDays.third)
+    ) { counts, attempts, checkpoints, lessonsToday, lastDays ->
+        Extras(counts, attempts, checkpoints, lessonsToday, lastDays.first, lastDays.second, lastDays.third)
     }
 
     val overview: StateFlow<Overview?> = combine(
@@ -140,9 +140,10 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         val today = LocalDate.now().toEpochDay()
         val counts = extra.counts
         val weakDue = WeakSpots.resolve(WeakSpots.due(extra.attempts, today), content.units).size
-        val checkpoint = extra.checkpoint?.takeIf { saved ->
+        // One left weeks ago keeps its place, but the day's plan no longer insists on it.
+        val checkpoint = extra.checkpoints.firstOrNull { saved ->
             val lesson = content.units[saved.unitId]?.lessons?.firstOrNull { it.id == saved.lessonId }
-            lesson != null && saved.index in 1..lesson.exercises.size
+            lesson != null && saved.index in 1..lesson.exercises.size && (saved.savedDay == 0L || saved.savedDay >= today - RESUME_DAYS)
         }
         val known = KnownWords(
             forms = knownFor(content, completed, settings.startLevel),
@@ -211,6 +212,9 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     companion object {
+        /** Days a lesson left half done stays the first thing offered. */
+        private const val RESUME_DAYS = 14
+
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
             initializer { OverviewViewModel(container) }
         }

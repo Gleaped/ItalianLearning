@@ -293,12 +293,8 @@
       "va bene",
       "d'accordo",
       "accetto",
-      "entro",
-      "giorni",
-      "presto",
       "perfetto",
-      "benissimo",
-      "prima"
+      "benissimo"
      ],
      "next": "end_ok",
      "reply": [
@@ -312,7 +308,10 @@
       "urgente",
       "subito",
       "prima",
-      "fretta"
+      "fretta",
+      "troppi",
+      "più presto",
+      "prima possibile"
      ],
      "next": "urgent",
      "reply": [
@@ -425,6 +424,14 @@
       "a posto"
      ],
      "next": "end2"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "una domanda"
+     ],
+     "next": "end_ok_more"
     }
    ],
    "reprompt": [
@@ -433,6 +440,34 @@
    "hint": "Close politely: No, grazie, è tutto. Arrivederci.",
    "model": "No, grazie, è tutto. Arrivederci.",
    "otherwise": "end2",
+   "goal": true
+  },
+  {
+   "id": "end_ok_more",
+   "say": [
+    "Mi dica pure."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "niente",
+      "nessuno",
+      "grazie",
+      "basta",
+      "tutto",
+      "a posto"
+     ],
+     "next": "end2"
+    }
+   ],
+   "reprompt": [
+    "Posso fare altro?"
+   ],
+   "hint": "Ask a last question, or say that is all.",
+   "model": "Quanto dura la garanzia?",
+   "otherwise": "end2",
+   "invitesQuestions": true,
    "goal": true
   },
   {

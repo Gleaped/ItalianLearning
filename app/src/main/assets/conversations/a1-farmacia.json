@@ -276,7 +276,20 @@
       "sempre",
       "spesso",
       "tanto tempo",
-      "molto tempo"
+      "molto tempo",
+      "mese",
+      "mesi",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "un'ora",
+      "notte",
+      "mattina",
+      "sera"
      ],
      "next": "advice",
      "reply": [
@@ -301,11 +314,13 @@
      "match": [
       "allergico",
       "allergica",
-      "allergia"
+      "allergia",
+      "incinta",
+      "aspetto un bambino"
      ],
      "next": "pay",
      "reply": [
-      "Nessun problema: queste pastiglie vanno bene per tutti."
+      "Allora le do un'altra medicina, più adatta a lei."
      ]
     },
     {
@@ -337,7 +352,9 @@
       "capito",
       "certo",
       "ottimo",
-      "okay"
+      "okay",
+      "sì",
+      "chiaro"
      ],
      "next": "pay"
     }
@@ -364,7 +381,9 @@
       "grazie",
       "capito",
       "certo",
-      "ottimo"
+      "ottimo",
+      "sì",
+      "chiaro"
      ],
      "next": "pay"
     }

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain.conversation
 
+import com.gleaped.italianlearning.domain.speech.ItalianNumbers
+
 /**
  * One guess of what the learner said, with the parts that are denied marked. "Non ho mai lavorato"
  * and "ho lavorato" share a word but mean opposite things, so a partner who only looks for words
@@ -118,6 +120,14 @@ class Heard private constructor(
             listOf("non", "c", "e", "di", "che"),
         )
 
+        private val WEEKDAYS = setOf("lunedi", "martedi", "mercoledi", "giovedi", "venerdi", "sabato", "domenica")
+
+        /** "Venerdì lavoro", "venerdì no": the day is taken, without any "non". */
+        private val BUSY = setOf("no", "lavoro", "impegno", "impegni", "occupato", "occupata", "fare")
+
+        /** "Venerdì lavoro, ma dopo le sei va bene": taken for a part of the day only. */
+        private val PARTLY = setOf("dopo", "fino", "sera", "libero", "libera", "non")
+
         private val BAD_WORDS = setOf(
             "male", "brutto", "brutta", "brutti", "brutte", "pessimo", "pessima", "orribile", "terribile", "cattivo", "cattiva",
             "freddo", "fredda", "salato", "salata", "bruciato", "bruciata", "rotto", "rotta", "sbagliato", "sbagliata", "triste",
@@ -150,7 +160,15 @@ class Heard private constructor(
             "mi sa" to "penso",
         ).map { (said, plain) -> Regex("(?<!\\p{L})(?:$said)(?!\\p{L})", RegexOption.IGNORE_CASE) to plain }
 
-        private fun plain(text: String): String = EVERYDAY.fold(text.replace('’', '\'')) { t, (said, plain) -> said.replace(t, plain) }
+        /** Recognisers write "alle 7", "10:30" and "2 gusti"; the scenes listen for words. */
+        private val CLOCK = Regex("(?<!\\d)(\\d{1,2})[:.](\\d{2})(?!\\d)")
+
+        private fun plain(text: String): String {
+            val spelled = ItalianNumbers.spellOut(
+                CLOCK.replace(text) { m -> m.groupValues[1] + if (m.groupValues[2] == "00") "" else " " + m.groupValues[2] },
+            ).first()
+            return EVERYDAY.fold(spelled.replace('’', '\'')) { t, (said, plain) -> said.replace(t, plain) }
+        }
 
         private val YES_NO = setOf("sì", "si", "no", "certo", "forse", "ok", "okay")
 
@@ -209,6 +227,8 @@ class Heard private constructor(
             return when (tokens[i]) {
                 in CHOOSERS, "decidi", "decida", "scegli", "scelga" -> before != "non"
                 "anche" -> tokens.getOrNull(i + 1) == "se"
+                // "Venerdì lavoro sabato va bene": the second day opens a thought of its own.
+                in WEEKDAYS -> tokens.subList(0, i).let { said -> said.any { it in WEEKDAYS } && said.drop(said.indexOfLast { it in WEEKDAYS } + 1).any { it in BUSY } }
                 in NEW_SENTENCE -> before !in SUBORDINATE && tokens.subList(0, i).lastIndexOf("non").let { it >= 0 && i - it >= 3 }
                 else -> false
             }
@@ -219,13 +239,19 @@ class Heard private constructor(
             // Where a "non mi piace" stands at the end, it speaks of what was named before it in the same clause.
             val turnedDown = HashSet<Int>()
             tokens.forEachIndexed { i, word ->
-                val verb = (i + 1..minOf(i + 2, tokens.lastIndex)).firstOrNull { tokens[it] in REFUSING_VERBS }
+                val verb = (i + 1..minOf(i + 2, tokens.lastIndex)).firstOrNull { tokens[it] in REFUSING_VERBS && clauses[it] == clauses[i] }
                 val closes = verb != null && (verb == tokens.lastIndex || clauses[verb + 1] != clauses[i])
                 // "Il cinema è troppo caro" is no vote for the cinema.
                 if (word in TOO && tokens.indices.none { tokens[it] == "non" && clauses[it] == clauses[i] }) {
                     turnedDown += tokens.indices.filter { it < i - 1 && clauses[it] == clauses[i] }
                 }
                 if (word == "non" && closes) turnedDown += tokens.indices.filter { it < i && clauses[it] == clauses[i] }
+            }
+            tokens.forEachIndexed { i, word ->
+                if (word in WEEKDAYS) {
+                    val rest = tokens.indices.filter { clauses[it] == clauses[i] }
+                    if (rest.any { it > i && tokens[it] in BUSY } && rest.none { tokens[it] in PARTLY }) turnedDown += i
+                }
             }
             return tokens.mapIndexed { i, word ->
                 if (i > 0 && clauses[i] != clauses[i - 1]) denying = false

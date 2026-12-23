@@ -27,8 +27,10 @@ data class PartnerLines(
     val moveOn: List<String> = listOf("Va bene, andiamo avanti."),
     /** The learner asked how to say something, or what a word means; the answer is shown on the screen. */
     val howToSay: List<String> = listOf("Certo."),
+    /** The learner asked "Come sta?" or "Come va?". */
+    val wellThanks: List<String> = listOf("Bene, grazie!"),
 ) {
-    val all: List<String> get() = neutral + sorry + followUp + wait + noProblem + dontKnow + inItalian + moveOn + howToSay
+    val all: List<String> get() = neutral + sorry + followUp + wait + noProblem + dontKnow + inItalian + moveOn + howToSay + wellThanks
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }

@@ -253,7 +253,7 @@
    "model": "Mia sorella abita lontano, a Londra.",
    "otherwise": "like",
    "open": true,
-   "minContent": 2
+   "minContent": 0
   },
   {
    "id": "like",

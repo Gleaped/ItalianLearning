@@ -95,7 +95,7 @@
    "model": "Ho passato una settimana al mare, in Puglia.",
    "otherwise": "weather",
    "open": true,
-   "minContent": 3
+   "minContent": 1
   },
   {
    "id": "home",

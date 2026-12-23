@@ -111,7 +111,7 @@ class BackupRepository(
             )
         }
         writing.replaceAll(backup.writing)
-        settings.clearLessonCheckpoint()
+        settings.clearLessonCheckpoints()
         settings.importFromBackup(backup.settings)
         val files = BackupCodec.restorableFiles(backup)
         withContext(Dispatchers.IO) {

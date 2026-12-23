@@ -17,11 +17,36 @@ data class LessonCheckpoint(
     val elapsedSeconds: Int = 0,
     /** How much of each many-part exercise was right, 0 to 1: without it, a resumed paper would lose part marks. */
     val shares: Map<Int, Double> = emptyMap(),
+    /** The day it was saved, or 0 when that is not known. */
+    val savedDay: Long = 0,
 )
 
 /** Text form of a [LessonCheckpoint] for the settings store. */
 object LessonCheckpointCodec {
     private const val FIELD = '\n'
+
+    /** Between one lesson and the next in a list. */
+    private const val RECORD = '\u001E'
+
+    /** Unfinished lessons kept, besides timed papers. */
+    private const val KEPT = 5
+
+    /** Every unfinished lesson, the newest first. Text from before there was a list holds one. */
+    fun decodeAll(raw: String?): List<LessonCheckpoint> = raw.orEmpty().split(RECORD).mapNotNull { decode(it) }
+
+    fun encodeAll(list: List<LessonCheckpoint>): String = list.joinToString(RECORD.toString()) { encode(it) }
+
+    /**
+     * [list] with [saved] in front. Opening another lesson must not lose the place in the last one, and a
+     * half-done exam paper is never dropped for newer lessons.
+     */
+    fun put(list: List<LessonCheckpoint>, saved: LessonCheckpoint): List<LessonCheckpoint> {
+        val all = listOf(saved) + remove(list, saved.lessonId)
+        val lessons = all.filter { it.elapsedSeconds == 0 }.take(KEPT)
+        return all.filter { it.elapsedSeconds > 0 || it in lessons }
+    }
+
+    fun remove(list: List<LessonCheckpoint>, lessonId: String): List<LessonCheckpoint> = list.filter { it.lessonId != lessonId }
 
     fun encode(c: LessonCheckpoint): String {
         val verdicts = c.verdicts.entries.sortedBy { it.key }.joinToString(",") { (i, v) ->
@@ -33,7 +58,7 @@ object LessonCheckpointCodec {
             }
         }
         val shares = c.shares.entries.sortedBy { it.key }.joinToString(",") { (i, s) -> "$i:$s" }
-        return listOf(c.unitId, c.lessonId, c.index.toString(), verdicts, c.elapsedSeconds.toString(), shares)
+        return listOf(c.unitId, c.lessonId, c.index.toString(), verdicts, c.elapsedSeconds.toString(), shares, c.savedDay.toString())
             .joinToString(FIELD.toString())
     }
 
@@ -41,8 +66,8 @@ object LessonCheckpointCodec {
     fun decode(raw: String?): LessonCheckpoint? {
         if (raw.isNullOrBlank()) return null
         val parts = raw.split(FIELD)
-        // The fifth field (time used) and the sixth (part marks) were added later; older text has fewer.
-        if (parts.size !in 4..6) return null
+        // Time used, part marks and the day were added later, in that order; older text has fewer fields.
+        if (parts.size !in 4..7) return null
         val elapsed = if (parts.size >= 5) parts[4].toIntOrNull()?.takeIf { it >= 0 } ?: return null else 0
         val index = parts[2].toIntOrNull() ?: return null
         if (parts[0].isBlank() || parts[1].isBlank() || index < 0) return null
@@ -63,6 +88,6 @@ object LessonCheckpointCodec {
             val share = item.substringAfter(':', "").toDoubleOrNull()?.takeIf { it in 0.0..1.0 } ?: return@mapNotNull null
             i to share
         }.toMap()
-        return LessonCheckpoint(parts[0], parts[1], index, verdicts, elapsed, shares)
+        return LessonCheckpoint(parts[0], parts[1], index, verdicts, elapsed, shares, parts.getOrNull(6)?.toLongOrNull() ?: 0)
     }
 }

@@ -216,12 +216,63 @@
      "reply": [
       "Buona domanda, ne parleremo nel prossimo incontro."
      ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "una domanda"
+     ],
+     "next": "question_more"
     }
    ],
    "reprompt": [
     "Ha delle domande?"
    ],
    "hint": "Ask a question: Quali sono gli orari di lavoro?",
+   "model": "Quali sono gli orari di lavoro?",
+   "otherwise": "close",
+   "invitesQuestions": true
+  },
+  {
+   "id": "question_more",
+   "say": [
+    "Mi dica pure."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "niente",
+      "nessuna",
+      "tutto chiaro"
+     ],
+     "next": "close"
+    },
+    {
+     "match": [
+      "domanda",
+      "orario",
+      "stipendio",
+      "quando",
+      "come",
+      "quanti",
+      "dove",
+      "squadra",
+      "contratto",
+      "orari",
+      "inizio"
+     ],
+     "next": "close",
+     "reply": [
+      "Buona domanda, ne parleremo nel prossimo incontro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha delle domande?"
+   ],
+   "hint": "Ask about hours, pay or the team.",
    "model": "Quali sono gli orari di lavoro?",
    "otherwise": "close",
    "invitesQuestions": true

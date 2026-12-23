@@ -28,7 +28,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -39,8 +38,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -122,7 +123,13 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         reload()
     }
 
+    /** The day and the session length the queue was made for. */
+    private var loadedFor: Pair<Long, Int>? = null
+
+    private fun today(): Long = LocalDate.now().toEpochDay()
+
     fun reload() {
+        loadedFor = today() to sessionCards()
         viewModelScope.launch {
             val settings = container.settings.current()
             // Grammar cards for lessons finished before the deck held grammar.
@@ -196,7 +203,10 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     fun refreshIfIdle() {
         val s = _state.value
         if (s.loading) return
-        if (s.current == null || (s.reviewed == 0 && !s.revealed && !s.grammarDone)) reload()
+        val untouched = s.reviewed == 0 && !s.revealed && !s.grammarDone
+        // Left open overnight, or with a session of another length: the queue is not today's any more.
+        val stale = !s.revealed && !s.grammarDone && loadedFor != today() to sessionCards()
+        if (s.current == null || untouched || stale) reload()
     }
 
     /** Starts the next set after a break. */
@@ -279,7 +289,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val container = LocalAppContainer.current
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
-    LaunchedEffect(vm) { vm.refreshIfIdle() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle() }
 
     if (state.loading) {
         Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }

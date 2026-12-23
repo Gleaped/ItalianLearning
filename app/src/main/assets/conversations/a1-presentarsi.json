@@ -88,7 +88,8 @@
    "model": "Sono di Londra, e tu?",
    "otherwise": "job",
    "open": true,
-   "minContent": 1
+   "minContent": 1,
+   "anything": true
   },
   {
    "id": "job",
@@ -147,7 +148,8 @@
    "model": "Sono insegnante.",
    "otherwise": "nice",
    "open": true,
-   "minContent": 1
+   "minContent": 1,
+   "anything": true
   },
   {
    "id": "nice",

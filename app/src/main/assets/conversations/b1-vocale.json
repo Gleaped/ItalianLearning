@@ -117,7 +117,7 @@
    "model": "Ciao Matteo! Sì, ce l'ho: vi porto volentieri.",
    "otherwise": "time",
    "open": true,
-   "minContent": 2
+   "minContent": 0
   },
   {
    "id": "otherday",
@@ -237,7 +237,13 @@
       "alle nove",
       "alle otto",
       "alle dieci",
-      "presto"
+      "presto",
+      "le nove",
+      "le otto",
+      "le dieci",
+      "nove",
+      "otto",
+      "dieci"
      ],
      "next": "gift",
      "reply": [
@@ -249,7 +255,12 @@
       "alle undici",
       "alle undici e mezza",
       "a mezzogiorno",
-      "alle dodici"
+      "alle dodici",
+      "undici",
+      "mezzogiorno",
+      "dodici",
+      "undici e mezza",
+      "dieci e mezza"
      ],
      "next": "gift",
      "reply": [
@@ -368,7 +379,7 @@
    "model": "Le porterei un album con le foto di famiglia, così si commuove.",
    "otherwise": "bye0",
    "open": true,
-   "minContent": 2
+   "minContent": 1
   },
   {
    "id": "bye0",

@@ -343,7 +343,9 @@
       "riposare",
       "va bene",
       "ok",
-      "d'accordo"
+      "d'accordo",
+      "sì",
+      "chiaro"
      ],
      "next": "done"
     },
@@ -381,7 +383,8 @@
       "va bene",
       "ok",
       "d'accordo",
-      "chiaro"
+      "chiaro",
+      "sì"
      ],
      "next": "done"
     }
@@ -435,7 +438,8 @@
       "va bene",
       "ok",
       "d'accordo",
-      "capito"
+      "capito",
+      "sì"
      ],
      "next": "done"
     }

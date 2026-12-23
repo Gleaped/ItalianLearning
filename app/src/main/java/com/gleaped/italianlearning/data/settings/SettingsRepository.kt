@@ -186,13 +186,17 @@ class SettingsRepository(context: Context) {
     }
 
     /** The lesson the learner left part-way, if any. */
-    val lessonCheckpoint: Flow<LessonCheckpoint?> =
-        store.data.map { LessonCheckpointCodec.decode(it[Keys.lessonCheckpoint]) }.distinctUntilChanged()
+    /** Lessons left half done, the newest first. */
+    val lessonCheckpoints: Flow<List<LessonCheckpoint>> =
+        store.data.map { LessonCheckpointCodec.decodeAll(it[Keys.lessonCheckpoint]) }.distinctUntilChanged()
 
-    suspend fun currentLessonCheckpoint(): LessonCheckpoint? = lessonCheckpoint.first()
+    suspend fun lessonCheckpoint(lessonId: String): LessonCheckpoint? = lessonCheckpoints.first().firstOrNull { it.lessonId == lessonId }
 
     suspend fun saveLessonCheckpoint(checkpoint: LessonCheckpoint) =
-        store.edit { it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encode(checkpoint) }
+        store.edit {
+            val saved = LessonCheckpointCodec.decodeAll(it[Keys.lessonCheckpoint])
+            it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encodeAll(LessonCheckpointCodec.put(saved, checkpoint))
+        }
 
     /** Every setting and counter that belongs to the learner rather than to this phone, for a backup. */
     suspend fun exportForBackup(): Map<String, String> =
@@ -228,7 +232,13 @@ class SettingsRepository(context: Context) {
         ).forEach { p.remove(it) }
     }
 
-    suspend fun clearLessonCheckpoint() = store.edit { it.remove(Keys.lessonCheckpoint) }
+    /** That lesson is done, or starts over. */
+    suspend fun clearLessonCheckpoint(lessonId: String) = store.edit {
+        val left = LessonCheckpointCodec.remove(LessonCheckpointCodec.decodeAll(it[Keys.lessonCheckpoint]), lessonId)
+        it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encodeAll(left)
+    }
+
+    suspend fun clearLessonCheckpoints() = store.edit { it.remove(Keys.lessonCheckpoint) }
 
     val settings: Flow<Settings> = store.data.map { p ->
         val defaults = Settings()

@@ -98,7 +98,13 @@
       "non so",
       "m",
       "l",
-      "s"
+      "s",
+      "trentotto",
+      "quaranta",
+      "quarantotto",
+      "cinquanta",
+      "cinquantadue",
+      "cinquantaquattro"
      ],
      "next": "colour",
      "reply": [
@@ -276,7 +282,8 @@
       "comoda",
       "va",
       "piace",
-      "meglio"
+      "meglio",
+      "sì"
      ],
      "next": "price",
      "reply": [
