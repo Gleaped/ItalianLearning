@@ -168,7 +168,13 @@
       "smart working",
       "formazione",
       "benefit",
-      "giorni"
+      "giorni",
+      "non accetto",
+      "non sono d'accordo",
+      "no",
+      "quattro per cento",
+      "cinque per cento",
+      "da casa"
      ],
      "next": "extras"
     },
@@ -208,10 +214,18 @@
     {
      "match": [
       "no",
-      "due giorni",
-      "tre giorni",
       "non basta",
       "non mi basta",
+      "non accetto",
+      "non sono d'accordo",
+      "troppo poco"
+     ],
+     "next": "last"
+    },
+    {
+     "match": [
+      "due giorni",
+      "tre giorni",
       "di più"
      ],
      "next": "close",
@@ -243,6 +257,60 @@
    "hint": "Accept: Sì, mi sembra un buon compromesso.",
    "model": "Sì, mi sembra un buon compromesso.",
    "otherwise": "close"
+  },
+  {
+   "id": "last",
+   "say": [
+    "Capisco. Allora mi dica Lei: oltre allo stipendio, che cosa La convincerebbe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "niente",
+      "nulla",
+      "no",
+      "altra offerta",
+      "ci penso",
+      "pensarci",
+      "lascio",
+      "dimissioni",
+      "ci devo pensare"
+     ],
+     "next": "nodeal"
+    },
+    {
+     "match": [
+      "formazione",
+      "corso",
+      "giorni",
+      "ferie",
+      "orario",
+      "casa",
+      "agile",
+      "titolo",
+      "ruolo",
+      "progetto",
+      "responsabilità",
+      "giugno",
+      "revisione",
+      "scritto",
+      "bonus",
+      "premio"
+     ],
+     "next": "close",
+     "reply": [
+      "Questo lo posso mettere per iscritto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Formazione, orari, un ruolo diverso?"
+   ],
+   "hint": "Name what would make you say yes: Accetterei se la revisione di giugno fosse messa per iscritto.",
+   "model": "Accetterei, purché la revisione di giugno sia messa per iscritto.",
+   "otherwise": "close",
+   "open": true,
+   "minContent": 2
   },
   {
    "id": "close",
@@ -280,6 +348,13 @@
    "say": [
     "Grazie a lei. Continui così.",
     "Grazie a lei. Averne, di persone così."
+   ],
+   "end": true
+  },
+  {
+   "id": "nodeal",
+   "say": [
+    "Allora ci pensi con calma, e ne riparliamo a giugno. La ringrazio della franchezza."
    ],
    "end": true
   }

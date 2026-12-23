@@ -21,6 +21,24 @@
    "expect": [
     {
      "match": [
+      "penso perché",
+      "credo perché",
+      "secondo perché",
+      "favorevole perché",
+      "contrario perché",
+      "contraria perché",
+      "buona idea perché",
+      "trovo perché",
+      "sembra perché",
+      "siccome"
+     ],
+     "next": "objection",
+     "reply": [
+      "Sì, sono ragioni valide."
+     ]
+    },
+    {
+     "match": [
       "penso",
       "credo",
       "secondo",
@@ -179,12 +197,10 @@
       "non penso",
       "non sono d'accordo",
       "disaccordo",
-      "sbagli"
+      "sbagli",
+      "no"
      ],
-     "next": "compromise",
-     "reply": [
-      "Interessante, come mai?"
-     ]
+     "next": "whynot"
     }
    ],
    "reprompt": [
@@ -194,6 +210,44 @@
    "model": "Hai ragione, ma credo che si possano organizzare delle riunioni in presenza.",
    "otherwise": "compromise",
    "open": true
+  },
+  {
+   "id": "whynot",
+   "say": [
+    "Ah, no? E come fai a non preoccuparti? Convincimi."
+   ],
+   "expect": [
+    {
+     "match": [
+      "perché",
+      "esperienza",
+      "videochiamate",
+      "riunioni",
+      "telefono",
+      "messaggi",
+      "amici",
+      "fuori",
+      "caffè",
+      "pranzo",
+      "insieme",
+      "colleghi",
+      "dipende",
+      "già"
+     ],
+     "next": "compromise",
+     "reply": [
+      "Questo è vero, non ci avevo pensato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dammi un motivo."
+   ],
+   "hint": "Give a reason or an example: Perché ci si può sentire ogni giorno, e una volta al mese si pranza insieme.",
+   "model": "Perché ci si sente tutti i giorni, e una volta al mese si può pranzare insieme.",
+   "otherwise": "compromise",
+   "open": true,
+   "minContent": 3
   },
   {
    "id": "compromise",

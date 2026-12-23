@@ -187,7 +187,7 @@
               "answer": 1
             },
             {
-              "question": "È preoccupata per la lontananza di un servizio importante.",
+              "question": "Si preoccupa per la lontananza di un servizio importante.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -235,7 +235,7 @@
               "answer": 1
             },
             {
-              "question": "Non tornerebbe alla vita precedente.",
+              "question": "All'inizio non voleva trasferirsi, ma oggi è d'accordo con quella scelta.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -638,7 +638,8 @@
           "sentence": "È un quartiere molto ___: ci sono bar, teatri e gente a tutte le ore. (VITA)",
           "answers": [
             "vivace",
-            "vitale"
+            "vitale",
+            "vivo"
           ],
           "explanation": "vita → vivace / vitale."
         },
@@ -987,7 +988,7 @@
             "Cambiare argomento"
           ],
           "answer": 2,
-          "explanation": "«È quella cosa che serve per…»: girare intorno a una parola è una strategia che gli esaminatori apprezzano."
+          "explanation": "«È quella cosa che serve per…»: girare intorno a una parola è una strategia utile per non interrompere il discorso."
         },
         {
           "type": "grammar_note",

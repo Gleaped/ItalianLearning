@@ -21,6 +21,14 @@
    "expect": [
     {
      "match": [
+      "non ancora",
+      "vado a settembre",
+      "devo ancora partire"
+     ],
+     "next": "homeproblem"
+    },
+    {
+     "match": [
       "al mare",
       "mare",
       "spiaggia",
@@ -275,6 +283,15 @@
    "expect": [
     {
      "match": [
+      "troppo caldo"
+     ],
+     "next": "problem",
+     "reply": [
+      "Eh, in alta stagione è così."
+     ]
+    },
+    {
+     "match": [
       "pioveva",
       "ha piovuto",
       "brutto tempo",
@@ -426,7 +443,7 @@
      ],
      "next": "solve",
      "reply": [
-      "Oddio! E come hai fatto?"
+      "Oddio, che spavento!"
      ]
     },
     {
@@ -638,7 +655,9 @@
       "non te lo consiglio",
       "non ci andare",
       "troppo caro",
-      "meglio di no"
+      "meglio di no",
+      "fa freddo",
+      "troppo freddo"
      ],
      "next": "byeno",
      "reply": [
@@ -654,8 +673,10 @@
       "assolutamente",
       "vacci",
       "certo",
-      "settembre",
-      "ci vai"
+      "ci vai",
+      "a settembre sì",
+      "ne vale la pena",
+      "meno gente"
      ],
      "next": "bye",
      "reply": [

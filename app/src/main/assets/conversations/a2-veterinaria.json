@@ -157,7 +157,7 @@
       "controllo",
       "visita"
      ],
-     "next": "since",
+     "next": "ate",
      "reply": [
       "Un controllo, giusto. Facciamo tutto con calma."
      ]
@@ -359,7 +359,9 @@
       "con il cibo",
       "nel cibo",
       "come gliela do",
-      "come la do"
+      "come la do",
+      "come si dà",
+      "come si danno"
      ],
      "next": "again2",
      "reply": [

@@ -162,12 +162,12 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Il paradosso del lavoro nero",
-          "passage": "Secondo le stime dell'Istituto di statistica, in Italia l'economia non osservata vale circa il dodici per cento del prodotto interno lordo, e una parte considerevole è costituita da lavoro irregolare. Il fenomeno è particolarmente diffuso in agricoltura, nell'edilizia e nei servizi alla persona, dove molte famiglie assumono collaboratrici domestiche senza contratto. Il paradosso sta nel fatto che il lavoro nero, pur danneggiando le casse dello Stato e privando i lavoratori di tutele fondamentali, viene tollerato da chi lo pratica e, talvolta, da chi lo subisce, per mancanza di alternative. Le soluzioni proposte vanno dall'inasprimento dei controlli alla riduzione del costo del lavoro regolare. Gli esperti, tuttavia, avvertono che senza un cambiamento culturale ogni misura rischia di restare sulla carta.",
+          "passage": "Secondo le stime dell'Istituto di statistica, in Italia l'economia non osservata vale circa il dieci per cento del prodotto interno lordo, e una parte considerevole è costituita da lavoro irregolare. Il fenomeno è particolarmente diffuso in agricoltura, nell'edilizia e nei servizi alla persona, dove molte famiglie assumono collaboratrici domestiche senza contratto. Il paradosso sta nel fatto che il lavoro nero, pur danneggiando le casse dello Stato e privando i lavoratori di tutele fondamentali, viene tollerato da chi lo pratica e, talvolta, da chi lo subisce, per mancanza di alternative. Le soluzioni proposte vanno dall'inasprimento dei controlli alla riduzione del costo del lavoro regolare. Gli esperti, tuttavia, avvertono che senza un cambiamento culturale ogni misura rischia di restare sulla carta.",
           "questions": [
             {
               "question": "Quanto pesa l'economia non osservata?",
               "options": [
-                "Circa il dodici per cento del PIL",
+                "Circa il dieci per cento del PIL",
                 "Circa il due per cento del PIL",
                 "Circa la metà",
                 "Più del venti per cento del PIL"
@@ -308,7 +308,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Una città che cambia pelle",
-          "passage": "Negli ultimi vent'anni il quartiere Bicocca, a Milano, ha vissuto una trasformazione radicale. Dove sorgevano stabilimenti industriali dismessi, sono comparsi un'università, un teatro e centinaia di nuove abitazioni. I promotori parlano di un modello di rigenerazione urbana: spazi inutilizzati restituiti alla collettività, con verde e servizi. I critici, tuttavia, osservano che l'aumento dei prezzi ha spinto fuori molti residenti storici e che il quartiere, pur ordinato, ha perso parte della sua identità popolare. Il dibattito, che coinvolge urbanisti, sociologi e amministratori, ruota intorno a una domanda: la riqualificazione deve limitarsi a migliorare gli edifici o deve anche proteggere chi ci abita? La risposta, probabilmente, richiede strumenti nuovi, come l'edilizia convenzionata e gli affitti calmierati.",
+          "passage": "Negli ultimi trent'anni il quartiere Bicocca, a Milano, ha vissuto una trasformazione radicale. Dove sorgevano stabilimenti industriali dismessi, sono comparsi un'università, un teatro e centinaia di nuove abitazioni. I promotori parlano di un modello di rigenerazione urbana: spazi inutilizzati restituiti alla collettività, con verde e servizi. I critici, tuttavia, osservano che l'aumento dei prezzi ha spinto fuori molti residenti storici e che il quartiere, pur ordinato, ha perso parte della sua identità popolare. Il dibattito, che coinvolge urbanisti, sociologi e amministratori, ruota intorno a una domanda: la riqualificazione deve limitarsi a migliorare gli edifici o deve anche proteggere chi ci abita? La risposta, probabilmente, richiede strumenti nuovi, come l'edilizia convenzionata e gli affitti calmierati.",
           "questions": [
             {
               "question": "Che cosa sorgeva un tempo nel quartiere?",
@@ -358,7 +358,7 @@
           "stage": "practise",
           "title": "Completa il testo",
           "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
-          "text": "Negli ___ vent'anni il quartiere Bicocca, a Milano, ha vissuto una ___ radicale. Dove sorgevano stabilimenti industriali dismessi, sono ___ un'università, un teatro e centinaia di nuove abitazioni. I ___ parlano di un modello di rigenerazione urbana: ___ inutilizzati restituiti alla collettività, con verde e servizi.",
+          "text": "Negli ___ trent'anni il quartiere Bicocca, a Milano, ha vissuto una ___ radicale. Dove sorgevano stabilimenti industriali dismessi, sono ___ un'università, un teatro e centinaia di nuove abitazioni. I ___ parlano di un modello di rigenerazione urbana: ___ inutilizzati restituiti alla collettività, con verde e servizi.",
           "gaps": [
             {
               "answers": [

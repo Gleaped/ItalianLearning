@@ -253,6 +253,17 @@
    "expect": [
     {
      "match": [
+      "sono di qui",
+      "abito qui",
+      "vivo qui"
+     ],
+     "next": "eat",
+     "reply": [
+      "Ah, allora siamo vicini di casa!"
+     ]
+    },
+    {
+     "match": [
       "sono di",
       "vengo da",
       "vengo dal",
@@ -294,7 +305,11 @@
       "weekend",
       "fine settimana",
       "parto",
-      "solo oggi"
+      "solo oggi",
+      "riparto",
+      "torno a casa",
+      "domani",
+      "domenica"
      ],
      "next": "eat",
      "reply": [
@@ -393,7 +408,6 @@
     },
     {
      "match": [
-      "non mi piace",
       "no"
      ],
      "next": "pay",
@@ -452,6 +466,17 @@
     },
     {
      "match": [
+      "caro",
+      "troppo",
+      "tanto"
+     ],
+     "next": "bag",
+     "reply": [
+      "Eh, lo so, ma c'era traffico."
+     ]
+    },
+    {
+     "match": [
       "ecco",
       "tenga",
       "euro",
@@ -461,17 +486,6 @@
      "next": "bag",
      "reply": [
       "Grazie!"
-     ]
-    },
-    {
-     "match": [
-      "caro",
-      "troppo",
-      "tanto"
-     ],
-     "next": "bag",
-     "reply": [
-      "Eh, lo so, ma c'era traffico."
      ]
     },
     {

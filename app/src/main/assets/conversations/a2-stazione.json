@@ -162,6 +162,18 @@
    "expect": [
     {
      "match": [
+      "pomeriggio",
+      "stasera",
+      "sera",
+      "dopo le tre",
+      "dopo le quattro",
+      "dopo le cinque",
+      "dopo pranzo"
+     ],
+     "next": "trainpm"
+    },
+    {
+     "match": [
       "oggi",
       "subito",
       "adesso",
@@ -232,6 +244,44 @@
       "veloce",
       "primo",
       "dieci e venti"
+     ],
+     "next": "return",
+     "reply": [
+      "Il Frecciarossa, va bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il Frecciarossa o il regionale?"
+   ],
+   "hint": "Choose a train: Prendo il regionale / il Frecciarossa.",
+   "model": "Prendo il regionale, costa meno.",
+   "otherwise": "return"
+  },
+  {
+   "id": "trainpm",
+   "say": [
+    "C'è un Frecciarossa alle sedici e venti e un regionale alle sedici e quaranta. Il regionale costa meno ma ci mette di più. Quale preferisce?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "regionale",
+      "costa meno",
+      "economico",
+      "secondo"
+     ],
+     "next": "return",
+     "reply": [
+      "Il regionale, va bene."
+     ]
+    },
+    {
+     "match": [
+      "frecciarossa",
+      "veloce",
+      "primo",
+      "sedici e venti"
      ],
      "next": "return",
      "reply": [

@@ -94,7 +94,9 @@ class ConversationEngine(
         }
         if (hit == null || hit.denied || onlyStalls(hit)) aside(guesses, corrections)?.let { return it }
         if (hit != null) {
-            if (current.open && tooShort(hit.heard) && !hit.heard.isRefusal && !hit.heard.isAgreement) followUp(corrections)?.let { return it }
+            // Nor is anyone who says goodbye asked for more.
+            val leaving = states.getValue(hit.branch.next).end
+            if (current.open && tooShort(hit.heard) && !leaving && !hit.heard.isRefusal && !hit.heard.isAgreement) followUp(corrections)?.let { return it }
             return goOn(hit, corrections)
         }
         // "Come si chiama?" "Sì.": not an answer, so the question is asked again.
@@ -247,7 +249,7 @@ class ConversationEngine(
                 hint = current.hint, model = current.model?.let { fill(it) }, slow = true,
             )
             // An open question may be answered with "Forse il mare?", but not with "Quando mi chiamate?".
-            heard.asksBack || ('?' in heard.text && heard.isItalian && (!current.open || heard.startsAsQuestion)) -> Response(
+            heard.asksBack || (heard.asksUnmarked && !current.open) || ('?' in heard.text && heard.isItalian && (!current.open || heard.startsAsQuestion)) -> Response(
                 listOfNotNull(optional(lines.dontKnow, "dontKnow")) + shortQuestion(), Response.Kind.ANSWERED, corrections,
             )
             else -> null
@@ -328,9 +330,13 @@ class ConversationEngine(
         val used = HashSet<String>()
         for (pattern in patterns) {
             val words = IntentMatch.tokens(pattern)
-            // A pattern that is itself a denial ("non posso") may use every word.
-            val pool = if (words.any { it == "non" || it == "senza" }) heard.tokens else heard.affirmed
-            val matched = words.map { w -> pool.firstOrNull { IntentMatch.wordMatches(it, w) } }
+            // In a pattern that is itself a denial ("non posso"), what follows the "non" must be what was denied:
+            // "due giorni li posso fare, ma non di più" is no "non posso".
+            val no = words.indexOfFirst { it in Heard.DENIERS }
+            val matched = words.mapIndexed { i, w ->
+                val pool = if (no < 0) heard.affirmed else if (i > no) heard.deniedWords else heard.tokens
+                pool.firstOrNull { IntentMatch.wordMatches(it, w) }
+            }
             if (matched.isNotEmpty() && matched.none { it == null }) matched.forEach { used += it!! }
         }
         return used

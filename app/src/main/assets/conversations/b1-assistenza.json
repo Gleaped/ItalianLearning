@@ -359,6 +359,17 @@
    "expect": [
     {
      "match": [
+      "non voglio un tecnico",
+      "niente tecnico",
+      "non serve un tecnico",
+      "annullare",
+      "ci ho ripensato",
+      "cambiare operatore"
+     ],
+     "next": "cancel"
+    },
+    {
+     "match": [
       "mattina",
       "mattino",
       "presto",
@@ -378,7 +389,8 @@
       "dopo il lavoro",
       "alle cinque",
       "alle sei",
-      "tardi"
+      "tardi",
+      "mattina no pomeriggio"
      ],
      "next": "phone",
      "reply": [

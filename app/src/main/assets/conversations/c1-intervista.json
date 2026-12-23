@@ -23,7 +23,8 @@
       "non ho tempo",
       "fretta",
       "devo andare",
-      "scappo"
+      "scappo",
+      "no grazie"
      ],
      "next": "concede",
      "reply": [
@@ -102,6 +103,16 @@
     "C'è però chi obietta: senza i soldi dei turisti, addio restauri. Lei come risponde?"
    ],
    "expect": [
+    {
+     "match": [
+      "ho fretta",
+      "arrivederci",
+      "non ho tempo",
+      "devo andare",
+      "no grazie"
+     ],
+     "next": "byeno"
+    },
     {
      "match": [
       "è vero",
@@ -212,6 +223,13 @@
    "say": [
     "Grazie mille, buona giornata!",
     "Meglio di così non si poteva dire. Grazie e buona giornata!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Ha ragione, La lascio andare. Grazie lo stesso e buona giornata!"
    ],
    "end": true
   }

@@ -311,6 +311,14 @@
    "expect": [
     {
      "match": [
+      "non ci sono",
+      "non posso venire",
+      "non vengo"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
       "voglio che",
       "vorrei che"
      ],
@@ -369,6 +377,13 @@
    "id": "bye",
    "say": [
     "Allora a sabato, alle otto in punto. E porta le scarpe comode!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Ah, è vero, scusa! Allora la cena la facciamo dopo, nella casa nuova. A presto!"
    ],
    "end": true
   }

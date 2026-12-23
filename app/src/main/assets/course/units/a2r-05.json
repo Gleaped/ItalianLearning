@@ -1051,7 +1051,10 @@
             "siamo",
             "dopo"
           ],
-          "explanation": "Alla fine opens the last part of a story."
+          "explanation": "Alla fine opens the last part of a story.",
+          "accepted": [
+            "abbiamo preso un taxi alla fine"
+          ]
         },
         {
           "type": "error_correction",

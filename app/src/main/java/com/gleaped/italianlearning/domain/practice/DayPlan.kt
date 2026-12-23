@@ -55,6 +55,8 @@ data class DayInput(
     val examWork: PlanItem? = null,
     /** A writing task like those of the exam. */
     val writing: PlanItem? = null,
+    /** The exam is a few weeks off and there has been no full rehearsal of the oral lately. */
+    val oralRehearsalDue: Boolean = false,
     /** Days until the exam; null when no date is set. */
     val examDaysLeft: Int? = null,
     /** Days since the last practice; 0 when practised today or never. */
@@ -79,8 +81,19 @@ object DayPlan {
     /** A learner still at B1 starts on the exam's papers this long before it; they are written for B2. */
     const val EARLY_EXAM_DAYS = 180
 
-    /** One exam turn in this many is a writing task of its own. */
-    private const val WRITING_EVERY = 3
+    /** Exam turns go a lesson, a part of the oral, a lesson, a writing task. */
+    private const val EXAM_TURNS = 4
+
+    /** Whole rehearsals of the oral belong to the last weeks, this many days apart. */
+    private const val REHEARSAL_SEASON_DAYS = 45
+    private const val REHEARSAL_EVERY_DAYS = 14
+
+    const val ORAL_EXAM_ROUTE = "oral-exam"
+    const val ORAL_PART_ROUTE = "oral-part"
+
+    /** Whether a full rehearsal of the oral is due, [examDaysLeft] days before the exam and [daysSince] days after the last one. */
+    fun rehearsalDue(examDaysLeft: Int?, daysSince: Int?): Boolean =
+        examDaysLeft in 1..REHEARSAL_SEASON_DAYS && (daysSince == null || daysSince >= REHEARSAL_EVERY_DAYS)
 
     /** Missed items waiting before they are worth a step. */
     private const val WEAK_MIN = 3
@@ -131,8 +144,16 @@ object DayPlan {
         val speaking = speaking(d, preferScene = length == SessionLength.FULL || slot % 2 == 1)
         if (isExamTurn(d)) {
             val n = d.round / examEvery(d)
-            // Writing takes a quiet quarter of an hour, so it comes alone.
-            if (d.writing != null && (n % WRITING_EVERY == WRITING_EVERY - 1 || d.examWork == null)) return listOf(examStep(d.writing))
+            if (n % EXAM_TURNS == 1) {
+                if (d.oralRehearsalDue) return listOf(SessionStep(StepKind.EXAM, "Esame orale", 20, route = ORAL_EXAM_ROUTE))
+                val part = SessionStep(StepKind.EXAM, "Una parte dell'orale", 8, route = ORAL_PART_ROUTE)
+                val more = d.examWork?.let(::examStep)?.takeIf { (review?.minutes ?: 0) + part.minutes + it.minutes <= room }
+                return listOfNotNull(review, more, part)
+            }
+            // Writing takes a quiet quarter of an hour, so in the normal session it comes alone; in the long one something is said too.
+            if (d.writing != null && (n % EXAM_TURNS == EXAM_TURNS - 1 || d.examWork == null)) {
+                return listOfNotNull(examStep(d.writing), speaking(d, preferScene = false).takeIf { length == SessionLength.FULL })
+            }
             if (d.examWork != null) return listOfNotNull(review, examStep(d.examWork), speaking(d, preferScene = false))
         }
         val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.domain.oral.OralLog
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontStyle
@@ -206,6 +208,9 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     val timesPlayed = played.groupingBy { it.scenarioId }.eachCount()
     // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
+    val oral by container.oral.entries.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.oral.load() }
+    val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
     return DayInput(
         round = round,
         level = level,
@@ -224,7 +229,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
-        examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
+        examDaysLeft = daysLeft,
+        oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.

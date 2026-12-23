@@ -182,6 +182,22 @@
    "expect": [
     {
      "match": [
+      "nove",
+      "mezzanotte",
+      "smettesse",
+      "smetta",
+      "smettere",
+      "spegnere",
+      "spenga",
+      "del tutto"
+     ],
+     "next": "deal",
+     "reply": [
+      "Del tutto non glielo prometto, ma si sentirà appena."
+     ]
+    },
+    {
+     "match": [
       "alle dieci",
       "le dieci",
       "dieci",
@@ -227,6 +243,12 @@
     "D'accordo, dopo le undici abbasso tutto. Il fine settimana facciamo un po' più tardi, se per lei non è un problema."
    ],
    "expect": [
+    {
+     "match": [
+      "va bene così"
+     ],
+     "next": "bye"
+    },
     {
      "match": [
       "no",

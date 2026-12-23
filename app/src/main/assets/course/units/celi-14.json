@@ -2,7 +2,7 @@
   "id": "celi-14",
   "level": "CELI3",
   "title": "C-test: controllo del livello",
-  "objective": "Alla fine dell'unità hai fatto tre brevi C-test (B1, B2, C1), in due serie da alternare,, in due serie da alternare, per vedere a che punto sei.",
+  "objective": "Alla fine dell'unità hai fatto tre brevi C-test (B1, B2, C1), in due serie da alternare, per vedere a che punto sei.",
   "grammarFocus": "Lessico, morfologia e comprensione del contesto in testi continui.",
   "remedialUnitIds": [],
   "lessons": [
@@ -750,7 +750,8 @@
             },
             {
               "answers": [
-                "dina"
+                "dina",
+                "ganizza"
               ]
             },
             {

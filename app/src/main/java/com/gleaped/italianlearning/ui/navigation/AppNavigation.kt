@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.navigation
 
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.navigation.navArgument
@@ -112,7 +113,8 @@ object Routes {
     const val LOOKUP = "lookup"
     const val ORAL = "oral"
     const val CONVERSATION = "conversation"
-    const val ORAL_EXAM = "oral-exam"
+    const val ORAL_EXAM = DayPlan.ORAL_EXAM_ROUTE
+    const val ORAL_PART = DayPlan.ORAL_PART_ROUTE
     const val PAPERS = "papers"
     const val VERBS = "verbs"
     const val VERB = "verb/{lemmaId}"
@@ -600,7 +602,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.ORAL_EXAM) {
-                    OralExamScreen(onBack = { nav.popBackStack() })
+                    OralExamScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.ORAL_EXAM) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.ORAL_PART) {
+                    OralExamScreen(
+                        onBack = { nav.popBackStack() },
+                        onePart = true,
+                        onFinished = if (session?.isCurrentDrill(Routes.ORAL_PART) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.COURSE) {
                     CourseMapScreen(

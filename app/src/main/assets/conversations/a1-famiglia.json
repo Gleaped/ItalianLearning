@@ -186,6 +186,17 @@
      "reply": [
       "Che bella famiglia."
      ]
+    },
+    {
+     "match": [
+      "non ho figli",
+      "non ho famiglia",
+      "no"
+     ],
+     "next": "photo",
+     "reply": [
+      "Capisco."
+     ]
     }
    ],
    "reprompt": [

@@ -171,7 +171,8 @@
           "instruction": "Completa la formula.",
           "sentence": "L'idea è interessante; ___, costa troppo.",
           "answers": [
-            "tuttavia", "d'altra parte",
+            "tuttavia",
+            "d'altra parte",
             "però"
           ],
           "explanation": "Tuttavia / però contrappongono: dopo il punto e virgola è molto comune."
@@ -183,7 +184,12 @@
           "instruction": "Completa la formula.",
           "sentence": "Ho perso il treno e, ___, ho dimenticato il telefono.",
           "answers": [
-            "per di più", "inoltre", "oltre a ciò"
+            "per di più",
+            "inoltre",
+            "oltre a ciò",
+            "in più",
+            "oltretutto",
+            "per giunta"
           ],
           "explanation": "Per di più aggiunge un fatto peggiore al precedente."
         },
@@ -207,8 +213,8 @@
           "id": "celi-13-l2-e09",
           "stage": "practise",
           "instruction": "Ascolta e ripeti con intonazione naturale.",
-          "text": "Da un lato è comodo; d'altra parte, tutto sommato, costa troppo.",
-          "translation": "On the one hand it is convenient; on the other hand, all things considered, it costs too much."
+          "text": "Da un lato è comodo, dall'altro costa molto: tutto sommato, non ne vale la pena.",
+          "translation": "On the one hand it's convenient, on the other it costs a lot: all things considered, it isn't worth it."
         },
         {
           "type": "speak_respond",
@@ -308,7 +314,7 @@
             "Dico la parola in inglese e basta."
           ],
           "answer": 1,
-          "explanation": "Spiegare con altre parole (circonlocuzione) è una strategia premiata anche all'esame."
+          "explanation": "Spiegare con altre parole (circonlocuzione) è una strategia utile anche all'esame."
         },
         {
           "type": "speak_repeat",

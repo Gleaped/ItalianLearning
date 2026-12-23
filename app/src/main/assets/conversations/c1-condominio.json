@@ -21,6 +21,16 @@
    "expect": [
     {
      "match": [
+      "non sono contrario",
+      "non sono contraria"
+     ],
+     "next": "terms",
+     "reply": [
+      "Mi fa piacere, ma so che non tutti la pensano così."
+     ]
+    },
+    {
+     "match": [
       "contrario",
       "contraria",
       "non sono d'accordo",
@@ -383,7 +393,7 @@
       "contraria",
       "non ancora"
      ],
-     "next": "bye",
+     "next": "byeno",
      "reply": [
       "Lo aggiungo al verbale."
      ]
@@ -419,6 +429,13 @@
    "say": [
     "La proposta è approvata. Magari tutte le assemblee fossero così civili. Buona serata a tutti!",
     "Approvata! Se fosse sempre così semplice, farei questo lavoro gratis. Quasi. Buona serata!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "La proposta passa a maggioranza, con le Sue riserve a verbale. Buona serata a tutti."
    ],
    "end": true
   }

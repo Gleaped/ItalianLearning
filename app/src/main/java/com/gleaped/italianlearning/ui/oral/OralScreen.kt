@@ -206,7 +206,7 @@ fun OralScreen(onBack: () -> Unit) {
                                 "${criterion.italian}: " + if (value == 0) "not scored" else "$value/${OralCriterion.MAX_SCORE}",
                                 style = MaterialTheme.typography.bodyLarge,
                             )
-                            Text(criterion.question, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(criterion.band(value), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Slider(
                                 value = value.toFloat(),
                                 onValueChange = { v ->
@@ -257,7 +257,7 @@ fun OralScreen(onBack: () -> Unit) {
                             }
                         }
                         Text(
-                            "Your own scores are kept under Progress. Notice which criterion is lowest and aim your next round at it.",
+                            "Your own scores are kept under Progress.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

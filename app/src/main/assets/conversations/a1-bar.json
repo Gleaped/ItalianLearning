@@ -115,7 +115,7 @@
       "cornetti",
       "brioche"
      ],
-     "next": "what",
+     "next": "drink",
      "reply": [
       "Certo! E da bere?"
      ]
@@ -180,7 +180,10 @@
       "tè",
       "succo",
       "acqua",
-      "spremuta"
+      "spremuta",
+      "macchiato",
+      "cioccolata",
+      "latte"
      ],
      "next": "food",
      "reply": [
@@ -195,6 +198,71 @@
    "hint": "Name one drink.",
    "model": "Un cappuccino, per favore.",
    "otherwise": "food"
+  },
+  {
+   "id": "drink",
+   "say": [
+    "Un caffè, un cappuccino, un tè, un succo?",
+    "Abbiamo caffè, cappuccino, tè e succhi di frutta. Cosa vuoi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "caffè",
+      "espresso"
+     ],
+     "next": "pay",
+     "reply": [
+      "Un caffè, perfetto."
+     ],
+     "capture": "drink"
+    },
+    {
+     "match": [
+      "cappuccino"
+     ],
+     "next": "pay",
+     "reply": [
+      "Un cappuccino, perfetto."
+     ],
+     "capture": "drink"
+    },
+    {
+     "match": [
+      "tè",
+      "succo",
+      "acqua",
+      "spremuta",
+      "macchiato",
+      "cioccolata",
+      "latte"
+     ],
+     "next": "pay",
+     "reply": [
+      "Benissimo."
+     ],
+     "capture": "drink"
+    },
+    {
+     "match": [
+      "no",
+      "niente",
+      "basta",
+      "solo",
+      "nient'altro"
+     ],
+     "next": "pay",
+     "reply": [
+      "Va bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Scusa, non ho capito."
+   ],
+   "hint": "Name one drink.",
+   "model": "Un cappuccino, per favore.",
+   "otherwise": "pay"
   },
   {
    "id": "food",

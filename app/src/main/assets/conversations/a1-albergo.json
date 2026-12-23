@@ -133,7 +133,8 @@
       "sei",
       "sette",
       "notti",
-      "settimana"
+      "settimana",
+      "una settimana"
      ],
      "next": "passport",
      "reply": [
@@ -290,7 +291,9 @@
       "no",
       "non faccio colazione",
       "solo un caffè",
-      "parto presto"
+      "parto presto",
+      "non mangio",
+      "non mangio la mattina"
      ],
      "next": "help",
      "reply": [

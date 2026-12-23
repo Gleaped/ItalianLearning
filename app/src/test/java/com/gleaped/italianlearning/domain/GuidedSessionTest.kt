@@ -105,10 +105,10 @@ class GuidedSessionTest {
     }
 
     @Test
-    fun everyThirdExamTurnIsForWriting() {
+    fun theFourthExamTurnIsForWriting() {
         val d = day(0).copy(examDaysLeft = 100, writing = PlanItem("w1", "Scrivi", 20, unitId = "scrivi"))
         val exam = (0 until 18).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it)) }.filter { p -> p.any { it.kind == StepKind.EXAM } }
-        assertEquals(listOf(2, 5), exam.indices.filter { exam[it].map { s -> s.lessonId } == listOf("w1") })
+        assertEquals(listOf(3), exam.indices.filter { exam[it].map { s -> s.lessonId } == listOf("w1") })
         // Never in the short session.
         assertTrue((0 until 18).none { r -> DayPlan.plan(SessionLength.SHORT, d.copy(round = r)).any { it.kind == StepKind.EXAM } })
     }
@@ -141,6 +141,23 @@ class GuidedSessionTest {
         assertEquals(6, exams { day(it).copy(examDaysLeft = 60) })
         assertEquals(0, exams { day(it, level = "A2").copy(examDaysLeft = 60) })
         assertEquals(0, exams { day(it).copy(examDaysLeft = -3) })
+    }
+
+    @Test
+    fun theOralHasTurnsOfItsOwnBeforeTheExam() {
+        val writing = PlanItem("w", "Una lettera", 15, "celi-17")
+        fun d(r: Int, rehearsal: Boolean = false) = day(r, level = "B2").copy(examDaysLeft = 60, writing = writing, oralRehearsalDue = rehearsal)
+        val plans = (0 until 16).map { DayPlan.plan(SessionLength.FULL, d(it)) }
+        assertEquals(2, plans.count { p -> p.any { it.route == DayPlan.ORAL_PART_ROUTE } })
+        assertEquals(2, plans.count { p -> p.any { it.lessonId == "w" } })
+        // On a writing day of the long session something is said as well.
+        assertTrue(plans.filter { p -> p.any { it.lessonId == "w" } }.all { it.size == 2 })
+        assertEquals(listOf(DayPlan.ORAL_EXAM_ROUTE), DayPlan.plan(SessionLength.FULL, d(3, rehearsal = true)).map { it.route })
+        assertTrue(DayPlan.rehearsalDue(30, null))
+        assertTrue(DayPlan.rehearsalDue(30, 14))
+        assertFalse(DayPlan.rehearsalDue(30, 5))
+        assertFalse(DayPlan.rehearsalDue(90, null))
+        assertFalse(DayPlan.rehearsalDue(null, null))
     }
 
     @Test

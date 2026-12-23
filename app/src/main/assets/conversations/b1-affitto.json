@@ -101,6 +101,14 @@
    "expect": [
     {
      "match": [
+      "non mi interessa",
+      "troppo piccolo",
+      "ci ho ripensato"
+     ],
+     "next": "noDeal"
+    },
+    {
+     "match": [
       "caro",
       "sconto",
       "meno",
@@ -147,6 +155,23 @@
     "Due camere, un bagno e un soggiorno con l'angolo cottura: in tutto settanta metri quadri. È al terzo piano, ma c'è l'ascensore."
    ],
    "expect": [
+    {
+     "match": [
+      "caro",
+      "sconto",
+      "trattare",
+      "trattabile"
+     ],
+     "next": "discount"
+    },
+    {
+     "match": [
+      "non mi interessa",
+      "troppo piccolo",
+      "ci ho ripensato"
+     ],
+     "next": "noDeal"
+    },
     {
      "match": [
       "animali",
@@ -267,6 +292,14 @@
    "expect": [
     {
      "match": [
+      "non mi interessa",
+      "troppo piccolo",
+      "ci ho ripensato"
+     ],
+     "next": "noDeal"
+    },
+    {
+     "match": [
       "alle sette",
       "alle otto",
       "più tardi",
@@ -324,10 +357,7 @@
       "lavoro",
       "impegno"
      ],
-     "next": "name",
-     "reply": [
-      "Allora ci sentiamo per un altro giorno."
-     ]
+     "next": "noDeal"
     },
     {
      "match": [

@@ -138,16 +138,20 @@ class CourseProgress(
 
     /**
      * The next exam-preparation lesson that fits in a day's session: papers done against the clock
-     * and long ones are for a day set aside.
+     * and long ones are for a day set aside. The papers of the exam take turns, so speaking and
+     * listening are not left for the last weeks.
      */
     fun nextExamLesson(maxMinutes: Int = EXAM_STEP_MINUTES): kotlin.Pair<CourseUnit, Lesson>? {
         val examLevels = course.levels.filter { it.isExam }.map { it.id }.toSet()
-        return course.units.filter { it.level in examLevels && it.available && it.id !in WRITING_UNITS }
-            .sortedBy { it.order }
-            .mapNotNull { units[it.id] }
-            .firstNotNullOfOrNull { unit ->
-                unit.lessons.firstOrNull { it.id !in completedLessons && !it.timed && it.minutes <= maxMinutes }?.let { unit to it }
-            }
+        val open = course.units.filter { it.level in examLevels && it.available && it.id !in WRITING_UNITS }.sortedBy { it.order }.mapNotNull { units[it.id] }
+        val papers = EXAM_PAPERS.map { ids -> ids.mapNotNull { id -> open.firstOrNull { it.id == id } } } +
+            listOf(open.filter { unit -> EXAM_PAPERS.none { unit.id in it } })
+        return papers
+            .map { paper -> paper.flatMap { unit -> unit.lessons.filter { !it.timed && it.minutes <= maxMinutes }.map { unit to it } } }
+            .filter { paper -> paper.any { it.second.id !in completedLessons } }
+            // Whichever paper has had the fewest lessons so far.
+            .minByOrNull { paper -> paper.count { it.second.id in completedLessons } }
+            ?.first { it.second.id !in completedLessons }
     }
 
     /** The next weekly writing task: a composition and a letter in turn. */
@@ -179,6 +183,15 @@ class CourseProgress(
 
     private companion object {
         const val EXAM_STEP_MINUTES = 20
+
+        /** The units of each paper of the exam: reading, speaking, listening, language, writing. */
+        private val EXAM_PAPERS = listOf(
+            listOf("celi-01", "celi-07", "celi-11"),
+            listOf("celi-13", "celi-05"),
+            listOf("celi-02", "celi-12", "celi-08"),
+            listOf("celi-03", "celi-10"),
+            listOf("celi-04"),
+        )
 
         /** One writing task a week (tools/authoring/scrivere.py); the day's plan gives them turns of their own. */
         private val WRITING_UNITS = listOf("celi-16", "celi-17")

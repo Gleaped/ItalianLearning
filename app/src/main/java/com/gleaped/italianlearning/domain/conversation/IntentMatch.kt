@@ -12,8 +12,8 @@ object IntentMatch {
     fun tokens(text: String): List<String> = AnswerNormalizer.tokens(text)
 
     fun wordMatches(heard: String, wanted: String): Boolean {
-        if (heard == wanted) return true
-        // One letter apart, and two different questions.
+        if (heard == wanted || (heard == "ok" && wanted == "okay")) return true
+        // Nearly the same letters, and two different things.
         if (setOf(heard, wanted) in LOOKALIKES) return false
         if (heard.length < 5 || wanted.length < 5) return false
         if (distanceAtMostOne(heard, wanted)) return heard !in EVERYDAY || sameButTheEnding(heard, wanted)
@@ -32,7 +32,10 @@ object IntentMatch {
     /** The best [score] of any of [patterns]. */
     fun best(heard: List<String>, patterns: List<String>): Int = patterns.maxOfOrNull { score(heard, it) } ?: 0
 
-    private val LOOKALIKES = setOf(setOf("quando", "quanto"))
+    private val LOOKALIKES = setOf(
+        setOf("quando", "quanto"), setOf("sconto", "scontrino"), setOf("sconti", "scontrino"),
+        setOf("pasti", "pastiglia"), setOf("pasti", "pastiglie"), setOf("pasto", "pastiglia"),
+    )
 
     /**
      * Words that turn up in any answer. Heard clearly, they are themselves and not a slip for a word

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.font.FontStyle
 import android.provider.Settings
@@ -40,6 +41,7 @@ import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -55,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.domain.speech.LanguageCheck
+import com.gleaped.italianlearning.domain.speech.LongRecording
+import com.gleaped.italianlearning.domain.speech.Patience
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 
 /** Why speech could not be used; the caller then offers typing or skipping. */
@@ -81,6 +85,8 @@ fun SpeechCapture(
     onSilence: () -> Unit = {},
     /** Listening ended with an error, so no answer is coming: hands-free then waits for a tap. */
     onFailure: () -> Unit = {},
+    /** How long a pause may be before the answer counts as finished. */
+    patience: Patience = Patience.REPEATING,
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -108,6 +114,10 @@ fun SpeechCapture(
     val currentOnSilence by rememberUpdatedState(onSilence)
     val currentOnFailure by rememberUpdatedState(onFailure)
     val earlyStop = remember { AtomicBoolean(false) }
+    // With Android's recogniser and a longer answer: what earlier stretches of it held, and whether the learner has said it is over.
+    var soFar by remember { mutableStateOf("") }
+    val finished = remember { AtomicBoolean(false) }
+    val answerSince = remember { AtomicLong(0L) }
     var listening by remember { mutableStateOf(false) }
     var heardOut by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
@@ -142,7 +152,18 @@ fun SpeechCapture(
         transcribing = false
         level = 0f
         partial = ""
+        soFar = ""
         status = null
+    }
+
+    /** Everything said is in: the answer goes to whoever asked. */
+    fun deliver(alternatives: List<String>) {
+        listening = false
+        level = 0f
+        partial = ""
+        soFar = ""
+        status = null
+        currentOnResult(alternatives)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (listening || transcribing) giveUpTurn() }
 
@@ -163,7 +184,7 @@ fun SpeechCapture(
         val r = recognizer ?: OnDeviceRecognition.create(context, onDevice).also { created ->
             created.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
-                    status = "Parla pure… (speak now)"
+                    status = if (patience.joins) TAKE_YOUR_TIME else "Parla pure… (speak now)"
                 }
 
                 override fun onBeginningOfSpeech() = Unit
@@ -178,6 +199,11 @@ fun SpeechCapture(
                 }
 
                 override fun onError(error: Int) {
+                    // Nothing more came after a pause: what was said before it is the answer.
+                    if (soFar.isNotBlank()) {
+                        deliver(listOf(soFar))
+                        return
+                    }
                     listening = false
                     level = 0f
                     if (onDevice && OnDeviceRecognition.shouldFallBack(error)) {
@@ -213,10 +239,27 @@ fun SpeechCapture(
                 }
 
                 override fun onResults(results: Bundle?) {
+                    val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
+                        .map { "$soFar $it".trim() }.filter { it.isNotBlank() }
+                    // A pause is not the end of a longer answer: listen on until the learner says so or stays silent.
+                    if (patience.joins && list.isNotEmpty() && !finished.get() && System.currentTimeMillis() - answerSince.get() < patience.maxMs) {
+                        soFar = list.first()
+                        partial = soFar
+                        heardOut = false
+                        scope.launch {
+                            delay(RESTART_MS)
+                            when {
+                                !listening || soFar.isBlank() -> Unit
+                                finished.get() -> deliver(listOf(soFar))
+                                else -> recognizer?.startListening(recognitionIntent(context, patience))
+                            }
+                        }
+                        return
+                    }
                     listening = false
                     level = 0f
                     partial = ""
-                    val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
+                    soFar = ""
                     if (list.isEmpty()) {
                         status = "Didn't catch that. Tap the mic and try again."
                         currentOnSilence()
@@ -228,7 +271,8 @@ fun SpeechCapture(
 
                 override fun onPartialResults(partialResults: Bundle?) {
                     // The words appear as they are recognised, so the learner sees at once that the phone hears them.
-                    partial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                    val now = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+                    partial = "$soFar $now".trim()
                     // The whole sentence has been said: finish now rather than wait for Android's silence timeout.
                     val target = currentExpected
                     if (target != null && partial.isNotBlank() && !earlyStop.get() && SpokenWords.coversAll(partial, target)) {
@@ -241,15 +285,6 @@ fun SpeechCapture(
             })
             recognizer = created
         }
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "it-IT")
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "it-IT")
-            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-        }
         // The microphone must not pick up the app's own voice.
         tts.stop()
         listening = true
@@ -258,7 +293,10 @@ fun SpeechCapture(
         offerOfflinePack = false
         status = "Ascolto…"
         earlyStop.set(false)
-        r.startListening(intent)
+        finished.set(false)
+        soFar = ""
+        answerSince.set(System.currentTimeMillis())
+        r.startListening(recognitionIntent(context, patience))
     }
 
     fun startWhisper() {
@@ -270,14 +308,20 @@ fun SpeechCapture(
         transcribing = false
         partial = ""
         offerOfflinePack = false
-        status = "Ascolto…"
+        status = if (patience.joins) TAKE_YOUR_TIME else "Ascolto…"
         val engine: suspend (FloatArray) -> String? =
             if (useParakeet) { samples -> parakeet.transcribe(samples) } else { samples -> whisper.transcribe(whisperModel, samples) }
+        // The models hear half a minute at a time.
+        suspend fun hear(samples: FloatArray): String? {
+            val said = ArrayList<String>()
+            for (piece in LongRecording.pieces(samples)) said += (engine(piece) ?: return null).trim()
+            return said.filter { it.isNotBlank() }.joinToString(" ")
+        }
         whisperJob = scope.launch {
             // While the learner speaks, the words so far are transcribed about once a second and shown,
             // like Android's recogniser does. If the last of these already covers everything said, it is
             // the answer, so there is no wait once the learner stops.
-            val live = LiveAudio()
+            val live = LiveAudio(patience)
             var liveText: String? = null
             var liveCount = 0
             var recordingDone = false
@@ -297,6 +341,8 @@ fun SpeechCapture(
                     waited = 0L
                     val ready = live.ready
                     if (!live.heardSpeech || ready <= liveCount) continue
+                    // Beyond what the model hears at once, the words so far stay on screen and the rest is read at the end.
+                    if (ready > LongRecording.MAX_SECONDS * LongRecording.RATE) break
                     val started = System.currentTimeMillis()
                     val text = engine(live.snapshot()) ?: break
                     liveText = text
@@ -307,7 +353,7 @@ fun SpeechCapture(
                 }
             }
             try {
-                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() || earlyStop.get() }, live = live)
+                val recording = WhisperRecorder.record(onLevel = { level = it }, stopRequested = { whisperStop.get() || earlyStop.get() }, live = live, patience = patience)
                 recordingDone = true
                 level = 0f
                 if (recording == null) {
@@ -327,7 +373,7 @@ fun SpeechCapture(
                 val covered = liveText?.takeIf { text ->
                     liveCount >= recording.samples.size || (earlyStop.get() && currentExpected?.let { SpokenWords.coversAll(text, it) } == true)
                 }
-                var text = covered ?: engine(recording.samples)
+                var text = covered ?: hear(recording.samples)
                 // Parakeet picks the language itself; an answer that doesn't look Italian is heard again by
                 // Whisper, told it is Italian, when a Whisper model is on the phone.
                 if (useParakeet && !text.isNullOrBlank()) {
@@ -337,7 +383,8 @@ fun SpeechCapture(
                         val known = container.dictionary.ranks(LanguageCheck.forms(text)).keys
                         if (LanguageCheck.looksForeign(text, known)) {
                             status = "Riascolto in italiano… (checking in Italian)"
-                            text = whisper.transcribe(recheck, recording.samples)?.takeIf { it.isNotBlank() } ?: text
+                            val again = LongRecording.pieces(recording.samples).map { whisper.transcribe(recheck, it).orEmpty().trim() }
+                            text = again.joinToString(" ").trim().ifBlank { text }
                         }
                     }
                 }
@@ -375,6 +422,11 @@ fun SpeechCapture(
         }
     }
 
+    fun finish() {
+        finished.set(true)
+        if (useWhisper) whisperStop.set(true) else recognizer?.stopListening()
+    }
+
     LaunchedEffect(listenNow) {
         if (listenNow > 0 && enabled && !listening && !transcribing) tapToSpeak()
     }
@@ -386,11 +438,7 @@ fun SpeechCapture(
     ) {
         FilledIconButton(
             onClick = {
-                if (listening) {
-                    if (useWhisper) whisperStop.set(true) else recognizer?.stopListening()
-                } else {
-                    tapToSpeak()
-                }
+                if (listening) finish() else tapToSpeak()
             },
             enabled = enabled && !transcribing,
             modifier = Modifier.size(72.dp),
@@ -421,6 +469,7 @@ fun SpeechCapture(
                     textAlign = TextAlign.Center,
                 )
             }
+            if (patience.joins) OutlinedButton(onClick = { finish() }) { Text("Ho finito") }
         }
         if (offerOfflinePack && !listening) {
             TextButton(onClick = {
@@ -438,6 +487,27 @@ private const val LIVE_INTERVAL_MS = 900L
 private const val LIVE_STEP_MS = 100L
 private const val LIVE_TOO_SLOW_MS = 1_500L
 private const val EARLY_STOP_QUIET_MS = 400
+
+/** A breath between two stretches of one answer, so that the recogniser is ready again. */
+private const val RESTART_MS = 120L
+
+private const val TAKE_YOUR_TIME = "Parla con calma… (take your time)"
+
+private fun recognitionIntent(context: Context, patience: Patience): Intent =
+    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE, "it-IT")
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "it-IT")
+        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+        putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+        // Not every phone listens to these; where it does, a pause to think is allowed.
+        if (patience != Patience.REPEATING) {
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, patience.silenceMs)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, patience.silenceMs)
+        }
+    }
 
 // SpeechRecognizer.ERROR_LANGUAGE_* were added in API 31; values inlined so minSdk 26 is fine.
 private const val ERROR_LANGUAGE_NOT_SUPPORTED = 12

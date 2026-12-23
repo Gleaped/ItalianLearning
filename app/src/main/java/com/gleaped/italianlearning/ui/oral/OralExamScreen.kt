@@ -83,13 +83,21 @@ private class Take(val task: Int, val question: String?, val key: String, var fl
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OralExamScreen(onBack: () -> Unit) {
+fun OralExamScreen(
+    onBack: () -> Unit,
+    /** Opens on one part of a paper, for a few minutes, instead of the whole of it. */
+    onePart: Boolean = false,
+    /** Set when this is a step of the day's session: what comes after it, under [finishLabel]. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var papers by remember { mutableStateOf<List<OralPaper>?>(null) }
     var paper by remember { mutableStateOf<OralPaper?>(null) }
     var phase by remember { mutableStateOf(Phase.PICK) }
     var prepMinutes by remember { mutableIntStateOf(15) }
+    var single by remember { mutableStateOf(onePart) }
     var micAllowed by remember { mutableStateOf(false) }
 
     val recorders = remember { HashMap<String, AnswerRecorder>() }
@@ -111,6 +119,20 @@ fun OralExamScreen(onBack: () -> Unit) {
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         micAllowed = granted
         phase = Phase.PREPARE
+    }
+    fun begin(chosen: OralPaper) {
+        paper = chosen
+        takes.clear()
+        notes.clear()
+        scores.clear()
+        recorders.values.forEach { it.release() }
+        recorders.clear()
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            micAllowed = true
+            phase = Phase.PREPARE
+        } else {
+            permission.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
     val leave = rememberLeaveGuard(
         active = phase == Phase.PREPARE || phase == Phase.EXAM || phase == Phase.REVIEW,
@@ -142,7 +164,25 @@ fun OralExamScreen(onBack: () -> Unit) {
             ) {
                 val p = paper
                 when (phase) {
-                    Phase.PICK -> {
+                    Phase.PICK -> if (single) {
+                        val saved by container.oral.entries.collectAsState()
+                        val part = remember(list, saved) { OralLog.nextPart(list, saved) }
+                        if (part != null) {
+                            Text(part.tasks.single().title, style = MaterialTheme.typography.titleLarge)
+                            Text(
+                                "One part of the CELI 3 oral. You get ${part.prepareMinutes} minutes to prepare, then the examiner asks you, " +
+                                    "and asks a little more. You are recorded on this phone only, and listen back at the end.",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Button(
+                                onClick = {
+                                    prepMinutes = part.prepareMinutes
+                                    begin(part)
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text("Inizia") }
+                        }
+                    } else {
                         Text("A full rehearsal of the CELI 3 oral", style = MaterialTheme.typography.titleLarge)
                         Text(
                             "You get your materials and time to prepare, then an examiner talks with you: a short presentation, " +
@@ -167,20 +207,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                         val done = OralLog.rehearsed(saved)
                         val next = OralLog.nextPaper(list.map { it.title }, saved)
                         list.forEach { candidate ->
-                            val start: () -> Unit = {
-                                paper = candidate
-                                takes.clear()
-                                notes.clear()
-                                scores.clear()
-                                recorders.values.forEach { it.release() }
-                                recorders.clear()
-                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                    micAllowed = true
-                                    phase = Phase.PREPARE
-                                } else {
-                                    permission.launch(Manifest.permission.RECORD_AUDIO)
-                                }
-                            }
+                            val start: () -> Unit = { begin(candidate) }
                             // One paper stands out: the first not yet rehearsed, else the one rehearsed longest ago.
                             if (candidate.title == next) {
                                 Button(onClick = start, modifier = Modifier.fillMaxWidth()) { Text(candidate.title) }
@@ -190,10 +217,11 @@ fun OralExamScreen(onBack: () -> Unit) {
                                 }
                             }
                         }
+                        TextButton(onClick = { single = true }, modifier = Modifier.fillMaxWidth()) { Text("Only one part · 8 min") }
                     }
 
                     Phase.PREPARE -> if (p != null) {
-                        val prepared = p.tasks.withIndex().filter { it.value.kind != "presentation" }
+                        val prepared = p.tasks.withIndex().filter { single || it.value.kind != "presentation" }
                         var left by remember { mutableIntStateOf(prepMinutes * 60) }
                         LaunchedEffect(Unit) {
                             while (left > 0) {
@@ -206,7 +234,8 @@ fun OralExamScreen(onBack: () -> Unit) {
                             style = MaterialTheme.typography.headlineSmall,
                         )
                         Text(
-                            "These are your three materials. Think about what you will say and write short notes below; you may look at them in the exam, as on paper.",
+                            (if (single) "Think about what you will say" else "These are your three materials. Think about what you will say") +
+                                " and write short notes below; you may look at them in the exam, as on paper.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (!micAllowed) {
@@ -251,8 +280,11 @@ fun OralExamScreen(onBack: () -> Unit) {
                             scores = scores,
                             onSave = {
                                 val given = scores.toMap()
-                                if (given.isNotEmpty()) {
-                                    val now = System.currentTimeMillis()
+                                val now = System.currentTimeMillis()
+                                if (single) {
+                                    // Kept without scores too: the next time it is another part's turn.
+                                    container.appScope.launch { container.oral.save(SavedOral("$now-${p.id}", p.title, given, now)) }
+                                } else if (given.isNotEmpty()) {
                                     container.appScope.launch { container.oral.save(SavedOral("$now-${p.id}", OralLog.REHEARSAL + p.title, given, now)) }
                                 }
                                 val answers = takes.size
@@ -264,8 +296,10 @@ fun OralExamScreen(onBack: () -> Unit) {
 
                     Phase.DONE -> {
                         val estimate = OralFeedback.estimate(scores)
-                        Text("Esame finito", style = MaterialTheme.typography.titleLarge)
-                        if (estimate == null) {
+                        Text(if (single) "Fatto" else "Esame finito", style = MaterialTheme.typography.titleLarge)
+                        if (single) {
+                            Text("Next time it is another part's turn.", style = MaterialTheme.typography.bodyMedium)
+                        } else if (estimate == null) {
                             Text(if (scores.isEmpty()) "You did not score yourself, so nothing was saved." else "Your scores are saved. Score all four criteria to see an estimate out of ${OralFeedback.MAX_MARK}.", style = MaterialTheme.typography.bodyMedium)
                         } else {
                             Text(
@@ -274,20 +308,26 @@ fun OralExamScreen(onBack: () -> Unit) {
                                 style = MaterialTheme.typography.bodyLarge,
                             )
                             Text(
-                                "The scores are kept under Progress. Aim your next rehearsal at the criterion you scored lowest.",
+                                "The scores are kept under Progress.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Button(
-                            onClick = {
-                                recorders.values.forEach { it.release() }
-                                recorders.clear()
-                                phase = Phase.PICK
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Another rehearsal") }
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                        OralLog.weakest(scores)?.let { c ->
+                            Text("Next time: ${c.italian.lowercase()}", style = MaterialTheme.typography.titleMedium)
+                            Text(c.aim, style = MaterialTheme.typography.bodyMedium)
+                        }
+                        val again = {
+                            recorders.values.forEach { it.release() }
+                            recorders.clear()
+                            phase = Phase.PICK
+                        }
+                        if (onFinished != null) {
+                            Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                        } else {
+                            Button(onClick = again, modifier = Modifier.fillMaxWidth()) { Text(if (single) "Another part" else "Another rehearsal") }
+                            TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                        }
                     }
                 }
             }
@@ -354,15 +394,17 @@ private fun ExamRun(
 
     LaunchedEffect(Unit) {
         greeting = paper.greeting.randomOrNull(random).orEmpty()
-        if (greeting.isNotBlank()) tts.speakSequence(listOf(greeting), second = EXAMINER_IS_MAN)
-        delay(2500)
+        if (greeting.isNotBlank()) {
+            tts.speakSequence(listOf(greeting), second = EXAMINER_IS_MAN)
+            delay(2500)
+        }
         index = 0
     }
     val task = paper.tasks.getOrNull(index)
     LaunchedEffect(index) {
         val t = paper.tasks.getOrNull(index) ?: return@LaunchedEffect
         stage = Stage.LISTEN
-        questions = t.questions(random)
+        questions = t.questions()
         asked = 0
         spoken = t.examiner.random(random)
         tts.speakSequence(listOf(spoken), second = EXAMINER_IS_MAN)
@@ -428,7 +470,7 @@ private fun ExamRun(
             return@Column
         }
 
-        Text("Part ${index + 1} of ${paper.tasks.size}: ${task.title}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Text(if (paper.tasks.size == 1) task.title else "Part ${index + 1} of ${paper.tasks.size}: ${task.title}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         ExaminerLine(if (stage == Stage.FOLLOW_LISTEN || stage == Stage.FOLLOW_SPEAK) question else spoken)
         MaterialCard(task) {
             notes[index]?.takeIf { it.isNotBlank() }?.let {
@@ -536,7 +578,7 @@ private fun Review(
         val value = scores[criterion.key] ?: 0
         Column {
             Text("${criterion.italian}: " + if (value == 0) "not scored" else "$value/${OralCriterion.MAX_SCORE}", style = MaterialTheme.typography.bodyLarge)
-            Text(criterion.question, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(criterion.band(value), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Slider(
                 value = value.toFloat(),
                 onValueChange = { v ->

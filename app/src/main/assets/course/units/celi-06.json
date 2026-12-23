@@ -215,7 +215,7 @@
               "answer": 0
             },
             {
-              "question": "Viene avvisato quando c'è bisogno di lui.",
+              "question": "Riceve una comunicazione quando serve il suo aiuto.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -239,7 +239,7 @@
               "answer": 0
             },
             {
-              "question": "Dice che l'esperienza lo ha cambiato nel carattere.",
+              "question": "Dice che l'esperienza ha cambiato il suo carattere.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -329,7 +329,7 @@
             "risparmiare|risparmia|spendere"
           ],
           "modelAnswer": "Il testo parla di una biblioteca degli attrezzi aperta in un quartiere di periferia. Con una tessera annuale si possono prendere in prestito per una settimana attrezzi come trapani, scale e tagliaerba. L'hanno fondata tre amici, con oggetti regalati dai vicini. L'obiettivo è far risparmiare le famiglie e sprecare meno, ma il progetto ha anche insegnato a molte persone a fare piccoli lavori da sole. L'unico problema è che alcuni oggetti tornano rotti, quindi pensano di introdurre una cauzione.",
-          "explanation": "Riassumere un testo letto è proprio la seconda parte dell'orale: allenarti qui ti fa risparmiare preparazione."
+          "explanation": "Riassumere un testo letto è proprio una delle prove dell'orale: allenarti qui ti fa risparmiare preparazione."
         }
       ]
     },
@@ -401,7 +401,10 @@
             },
             {
               "answers": [
-                "parliamo"
+                "parliamo",
+                "partecipiamo",
+                "interveniamo",
+                "rispondiamo"
               ]
             },
             {
@@ -426,7 +429,9 @@
               "answers": [
                 "resterei",
                 "rimarrei",
-                "starei"
+                "starei",
+                "passerei",
+                "trascorrerei"
               ]
             },
             {
@@ -457,7 +462,8 @@
             {
               "answers": [
                 "solo",
-                "soltanto"
+                "soltanto",
+                "solamente"
               ]
             },
             {
@@ -496,12 +502,17 @@
             {
               "answers": [
                 "sono",
-                "siano"
+                "siano",
+                "restano",
+                "rimangono",
+                "restino",
+                "rimangano"
               ]
             },
             {
               "answers": [
-                "più"
+                "più",
+                "molto"
               ]
             },
             {
@@ -584,7 +595,7 @@
             "[Subito dopo|Dopo] [aver|avere] finito il corso Anna ha trovato lavoro in un albergo",
             "Anna ha trovato [subito|] lavoro in un albergo [subito|] dopo [aver|avere] finito il corso",
             "[Dopo che|Quando|Appena|Non appena] [Anna|] ha finito il corso [Anna|] ha trovato [subito|] lavoro in un albergo",
-            "Finito il corso Anna ha trovato [subito|] lavoro in un albergo",
+            "[Finito|Una volta finito] il corso Anna ha trovato [subito|] lavoro in un albergo",
             "Avendo finito il corso Anna ha trovato lavoro in un albergo",
             "Anna ha finito il corso e [subito dopo|subito|dopo|poi] ha trovato lavoro in un albergo"
           ],
@@ -645,10 +656,9 @@
           "type": "gap_fill",
           "id": "celi-06-l2-e33",
           "instruction": "C.3 (1/5). Completa con una parola della stessa famiglia.",
-          "sentence": "La ___ del museo è prevista per il mese di maggio. (APRIRE)",
+          "sentence": "L'___ del museo è prevista per il mese di maggio. (APRIRE)",
           "answers": [
-            "apertura",
-            "riapertura"
+            "apertura"
           ],
           "explanation": "aprire → apertura."
         },

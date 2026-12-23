@@ -53,7 +53,9 @@
       "non ce l'ho",
       "non guido",
       "senza macchina",
-      "non ho la patente"
+      "non ho la patente",
+      "macchina rotta",
+      "macchina guasta"
      ],
      "next": "train",
      "reply": [
@@ -69,7 +71,11 @@
       "ho da fare",
       "impegni",
       "occupato",
-      "occupata"
+      "occupata",
+      "ce l'ho ma lavoro",
+      "ce l'ho ma non posso",
+      "ce l'ho ma ho da fare",
+      "ma devo lavorare"
      ],
      "next": "otherday",
      "reply": [

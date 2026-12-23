@@ -20,6 +20,9 @@ class Heard private constructor(
     /** The words said and not denied. */
     val affirmed: List<String> by lazy { tokens.filterIndexed { i, _ -> !denied[i] } }
 
+    /** The words a "non" speaks of, for answers that are themselves a denial; every word when nothing is denied. */
+    val deniedWords: List<String> by lazy { tokens.filterIndexed { i, _ -> denied[i] }.ifEmpty { tokens } }
+
     /** What comes after "meglio", "facciamo" and the like: "domenica" in "Sabato lavoro, meglio domenica". */
     val chosen: List<String> by lazy {
         val from = tokens.indexOfLast { it in CHOOSERS }
@@ -67,6 +70,14 @@ class Heard private constructor(
             (ASKING_BACK_POLITELY.any { tokens.take(it.size) == it } && tokens.drop(2).any { it in QUESTION_WORDS || it == "che" }))
     }
 
+    /**
+     * "Quando può venire", "quanto costa il tecnico": a question the recogniser wrote without its mark.
+     * "Quando vuole" and "dove preferisci" leave the choice to the other, which is an answer.
+     */
+    val asksUnmarked: Boolean by lazy {
+        tokens.size in 2..8 && tokens.first() in UNMARKED_QUESTIONS && tokens.none { it in YOU_CHOOSE }
+    }
+
     /** What was said before a question at the end: "Di Londra" in "Di Londra, e tu?". */
     val beforeQuestion: String? by lazy {
         text.trim().takeIf { it.endsWith('?') }?.let { t -> t.split(Regex("[,.;!]\\s+")).dropLast(1).joinToString(", ").ifBlank { null } }
@@ -100,6 +111,8 @@ class Heard private constructor(
 
     companion object {
         private val WORD = Regex("[\\p{L}\\p{N}]+(?:['’])?|[,;.!?:—]")
+        private val UNMARKED_QUESTIONS = setOf("quanto", "quanta", "quanti", "quante", "quando", "dove", "chi", "quale", "quali")
+        private val YOU_CHOOSE = setOf("vuoi", "vuole", "volete", "preferisci", "preferisce", "capita", "serve", "posso", "possibile")
         val DENIERS = setOf("non", "mai", "senza", "neanche", "nemmeno", "neppure", "nessun", "nessuna", "nessuno", "niente")
 
         /** They turn down what comes after them, like a "non". */
