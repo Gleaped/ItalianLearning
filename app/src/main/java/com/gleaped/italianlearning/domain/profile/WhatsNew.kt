@@ -44,6 +44,7 @@ object WhatsNew {
         WhatsNewNote(36, "New: spoken answers are judged more fairly. Penso che or secondo me, either is enough, and a whole sentence in your own words is never simply wrong."),
         WhatsNewNote(37, "Corrected: almost 3,000 dictionary entries. Ho seguito, sono esistito, la canzone, gli occhiali. Coniuga now takes ho finito and sono finito alike."),
         WhatsNewNote(38, "New: the check on your writing now sees grammar too: la problema, ho andato, voglio vado, ho bisogno comprare. It says what belongs there and why. Looking up trasferirmi, accorgo or casetta now finds the word."),
+        WhatsNewNote(39, "New: at the end of a conversation, and when a spoken answer is written down, the app also points out up to three grammar slips it heard, with the reason. The check on your writing knows about fifty more."),
     )
 
     /** The newest note the learner has not dismissed yet. */

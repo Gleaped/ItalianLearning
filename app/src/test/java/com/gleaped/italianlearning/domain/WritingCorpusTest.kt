@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.dictionary.Spelling
 import com.gleaped.italianlearning.domain.dictionary.SpellingResult
 import com.gleaped.italianlearning.domain.writing.NoteKind
+import com.gleaped.italianlearning.domain.writing.SpokenGrammar
 import com.gleaped.italianlearning.domain.writing.WritingChecker
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -62,6 +63,23 @@ class WritingCorpusTest {
         val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         assertTrue(slips.size > 90)
         assertEquals(emptyList<String>(), slips.filter { notes(it).isEmpty() })
+    }
+
+    /** What a recogniser hands over: small letters and no punctuation. Clauses run together, so a rare miss is allowed. */
+    @Test
+    fun spokenItalianIsLeftAloneToo() {
+        val said = File("src/main/assets").walk().filter { it.extension == "json" }.flatMap { texts(Json.parseToJsonElement(it.readText())) }
+            .map { it.lowercase().replace('’', '\'').replace(Regex("[^\\p{L}\\d' ]+"), " ").replace(Regex(" +"), " ").trim() }.distinct().toList()
+        val touched = said.filter { SpokenGrammar.notes(listOf(it), emptyList(), lookup::readings).isNotEmpty() }
+        assertTrue("${touched.size} of ${said.size}: ${touched.take(5)}", touched.size * 200 < said.size)
+    }
+
+    @Test
+    fun spokenSlipsAreNamedOnce() {
+        val answers = listOf("ieri ho andato al mare", "poi ho andato a casa", "la mia amica è molto simpatico")
+        assertEquals(2, SpokenGrammar.notes(answers, emptyList(), lookup::readings).size)
+        assertEquals(1, SpokenGrammar.notes(answers, listOf("ho andato"), lookup::readings).size)
+        assertTrue(SpokenGrammar.notes(listOf("ho fame", "un caffè per favore"), emptyList(), lookup::readings).isEmpty())
     }
 
     private fun message(text: String) = notes(text).joinToString(" / ") { it.message }

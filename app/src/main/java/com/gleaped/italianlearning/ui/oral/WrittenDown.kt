@@ -9,12 +9,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.oral.SpokenAnswer
+import com.gleaped.italianlearning.domain.writing.WritingNote
 import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
@@ -34,6 +36,11 @@ fun WrittenDown(recorder: AnswerRecorder, take: Any, seconds: Int?) {
     var working by remember(take) { mutableStateOf(false) }
     var failed by remember(take) { mutableStateOf(false) }
     var answer by remember(take) { mutableStateOf<SpokenAnswer?>(null) }
+
+    // Grammar slips the dictionary can see, on top of the sure ones.
+    val grammar by produceState(emptyList<WritingNote>(), answer) {
+        value = answer?.let { container.dictionary.checkSpoken(listOf(it.text), it.slips.map { slip -> slip.said }).take(SpokenAnswer.MAX_SLIPS - it.slips.size) }.orEmpty()
+    }
 
     val done = answer
     if (done == null) {
@@ -68,6 +75,9 @@ fun WrittenDown(recorder: AnswerRecorder, take: Any, seconds: Int?) {
         }
         done.slips.forEach { slip ->
             Text("“${slip.said}” → ${slip.better}. ${slip.note}", style = MaterialTheme.typography.bodySmall)
+        }
+        grammar.forEach { note ->
+            Text("“${note.quote}”: ${note.message}", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
