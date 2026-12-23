@@ -22,6 +22,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.gleaped.italianlearning.AppContainer
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Exercise
+import com.gleaped.italianlearning.content.GrammarNote
 import com.gleaped.italianlearning.content.ExerciseTypes
 import com.gleaped.italianlearning.content.Flashcard
 import com.gleaped.italianlearning.content.Lesson
