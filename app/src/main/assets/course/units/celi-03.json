@@ -536,8 +536,7 @@
           "instruction": "Completa con una parola derivata da quella tra parentesi.",
           "sentence": "Ti ringrazio per la tua ___: senza il tuo aiuto non ce l'avrei fatta. (GENTILE)",
           "answers": [
-            "gentilezza",
-            "disponibilità"
+            "gentilezza"
           ],
           "explanation": "Gentile → la gentilezza."
         },
@@ -609,10 +608,10 @@
             },
             {
               "speaker": "you",
-              "text": "Buongiorno, mi sono appena trasferito e vorrei informazioni sulla raccolta differenziata.",
+              "text": "Buongiorno, abito qui da pochi giorni e vorrei informazioni sulla raccolta differenziata.",
               "hint": "Say you've just moved and ask about recycling collection.",
               "keywords": [
-                "trasferito",
+                "trasferito|trasferita|da poco|da pochi giorni",
                 "raccolta"
               ]
             },

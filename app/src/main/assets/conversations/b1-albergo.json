@@ -400,7 +400,7 @@
     "Come si chiama, per favore?"
    ],
    "hint": "Give your name: Mi chiamo… / A nome…",
-   "model": "Mi chiamo Marco Rossi.",
+   "model": "Mi chiamo Alex Rossi.",
    "otherwise": "confirm",
    "anything": true
   },

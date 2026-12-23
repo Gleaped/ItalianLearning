@@ -9,7 +9,7 @@
  "minutes": 7,
  "start": "greet",
  "again": [
-  "Ciao! Ci risiamo: ieri sera, alla mia mostra, non c'eri neanche questa volta. Che cosa è successo?"
+  "Ah, eccoti. Ieri sera alla mia mostra non ti ho visto. Che cosa è successo?"
  ],
  "states": [
   {

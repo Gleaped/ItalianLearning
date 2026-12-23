@@ -14,7 +14,7 @@
   {
    "id": "greet",
    "say": [
-    "Ciao… scusa, oggi non sono di buon umore. Sono proprio stanco."
+    "Ciao… scusa, oggi non è giornata. Sono a pezzi."
    ],
    "expect": [
     {

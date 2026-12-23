@@ -27,8 +27,8 @@
   {
    "id": "greet",
    "say": [
-    "Pronto? Ciao, sono Matteo! Senti, che cosa fai questo fine settimana?",
-    "Ciao, sono Matteo! Disturbo? Volevo chiederti: che cosa fai questo fine settimana?"
+    "Pronto? Ciao, sono Matteo! Senti, che fai nel weekend?",
+    "Ciao, sono Matteo! Disturbo? Senti un po', che fai nel weekend?"
    ],
    "expect": [
     {

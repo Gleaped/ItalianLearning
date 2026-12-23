@@ -454,9 +454,10 @@
           "instruction": "C.1 – Testo 1 (9/12). Completa con una parola.",
           "sentence": "Per fortuna una signora ci ha prestato degli ombrelli e ___ abbiamo restituiti al ritorno.",
           "answers": [
-            "glieli"
+            "glieli",
+            "li"
           ],
-          "explanation": "Chiave: glieli (a lei + li = glieli)."
+          "explanation": "Chiave: glieli (a lei + li = glieli). Anche solo «li» è corretto."
         },
         {
           "type": "gap_fill",
@@ -617,6 +618,8 @@
           "answers": [
             "Benché fosse stanchissimo, Luca è andato alla festa.",
             "Benché fosse stanchissimo Luca è andato alla festa.",
+            "Benché Luca fosse stanchissimo, è andato alla festa.",
+            "Benché Luca fosse stanchissimo è andato alla festa.",
             "Luca è andato alla festa benché fosse stanchissimo.",
             "Luca, benché fosse stanchissimo, è andato alla festa."
           ],
@@ -1193,10 +1196,10 @@
             },
             {
               "speaker": "you",
-              "text": "Buongiorno. Mi sono iscritto al corso di yoga del martedì sera e ho pagato dieci lezioni in anticipo, ma l'orario è cambiato e purtroppo non posso più frequentare.",
+              "text": "Buongiorno. Ho fatto l'iscrizione al corso di yoga del martedì sera e ho pagato dieci lezioni in anticipo, ma l'orario è cambiato e purtroppo non posso più frequentare.",
               "hint": "Explain the situation.",
               "keywords": [
-                "iscritto",
+                "iscritto|iscritta|iscrizione",
                 "in anticipo",
                 "orario"
               ]

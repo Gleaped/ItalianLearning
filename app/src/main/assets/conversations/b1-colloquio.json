@@ -40,7 +40,7 @@
     "Mi dica qualcosa su di lei."
    ],
    "hint": "Introduce yourself: Mi chiamo… Ho… anni… Sono…",
-   "model": "Mi chiamo Marco, ho trent'anni e sono ingegnere.",
+   "model": "Mi chiamo Alex, ho trent'anni e lavoro nell'informatica.",
    "otherwise": "experience",
    "open": true
   },
@@ -127,7 +127,7 @@
     "Quali sono i suoi pregi?"
    ],
    "hint": "Name a strength: Sono preciso e lavoro bene in squadra.",
-   "model": "Sono molto organizzato e lavoro bene in squadra.",
+   "model": "So organizzarmi e lavoro bene in squadra.",
    "otherwise": "why",
    "open": true,
    "minContent": 2,

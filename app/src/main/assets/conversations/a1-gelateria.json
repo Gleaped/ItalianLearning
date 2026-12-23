@@ -150,7 +150,7 @@
    "id": "size",
    "say": [
     "Piccolo, medio o grande? Il piccolo ha due gusti.",
-    "Che grandezza? Abbiamo piccolo, medio e grande."
+    "Quanto grande? Piccolo, medio o grande?"
    ],
    "expect": [
     {
@@ -514,7 +514,7 @@
     "quanto costano"
    ],
    "say": [
-    "Il piccolo costa tre euro, il medio quattro."
+    "Oggi è tutto a tre euro, piccolo o grande."
    ]
   },
   {

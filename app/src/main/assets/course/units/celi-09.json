@@ -202,7 +202,7 @@
               "answer": 1
             },
             {
-              "question": "Ha il posto di lavoro vicino a casa.",
+              "question": "Va al lavoro in metropolitana.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -301,7 +301,7 @@
         {
           "type": "free_write",
           "instruction": "B.2 – Scegli UNA delle tre tracce e scrivi una lettera o e-mail (80–100 parole).",
-          "prompt": "Traccia 1: Hai visto un annuncio per un corso di cucina italiana serale. Scrivi alla scuola: presentati, chiedi informazioni su orari, costo e livello e domanda se puoi provare una lezione.\n\nTraccia 2: Una collega ti ha sostituito durante una malattia. Scrivile per ringraziarla, spiega come ti senti e proponi di offrirle un caffè.\n\nTraccia 3: Il tuo affittuario non ha ancora riparato il riscaldamento, anche se glielo hai chiesto due volte. Scrivigli con tono formale: ricorda le richieste precedenti, descrivi il disagio e chiedi un intervento entro una data.",
+          "prompt": "Traccia 1: Hai visto un annuncio per un corso di cucina italiana serale. Scrivi alla scuola: presentati, chiedi informazioni su orari, costo e livello e domanda se puoi provare una lezione.\n\nTraccia 2: Una collega ti ha sostituito durante una malattia. Scrivile per ringraziarla, spiega come ti senti e proponi di offrirle un caffè.\n\nTraccia 3: Il tuo padrone di casa non ha ancora riparato il riscaldamento, anche se glielo hai chiesto due volte. Scrivigli con tono formale: ricorda le richieste precedenti, descrivi il disagio e chiedi un intervento entro una data.",
           "minWords": 80,
           "checklist": [
             "Ho svolto tutti i punti della traccia scelta (coerenza e coesione, 5).",
@@ -364,13 +364,11 @@
         {
           "type": "gap_fill",
           "instruction": "C.1 (2/12). Completa con una parola.",
-          "sentence": "Ho cambiato lavoro e adesso passo molto tempo in treno, ___ mi permette però di leggere.",
+          "sentence": "Ho cambiato lavoro e adesso passo molto tempo in treno, il ___ mi permette però di leggere.",
           "answers": [
-            "il che",
-            "cosa che",
-            "il quale"
+            "che"
           ],
-          "explanation": "il che / cosa che: riprende tutta la frase.",
+          "explanation": "il che: riprende tutta la frase.",
           "id": "celi-09-l2-e04"
         },
         {
@@ -408,10 +406,9 @@
           "instruction": "C.1 (6/12). Completa con una parola.",
           "sentence": "Il museo, ___ ho visitato domenica, ha una collezione splendida di arte moderna.",
           "answers": [
-            "che",
-            "il quale"
+            "che"
           ],
-          "explanation": "che: pronome relativo oggetto.",
+          "explanation": "che: relativo oggetto. «Il quale» non può fare da oggetto.",
           "id": "celi-09-l2-e08"
         },
         {
@@ -547,7 +544,7 @@
             "cui",
             "molto"
           ],
-          "explanation": "Controlla il modo del verbo dopo la congiunzione.",
+          "explanation": "Che: relativo, soggetto o oggetto.",
           "id": "celi-09-l2-e17",
           "accepted": [
             "La casa che ieri abbiamo visitato è troppo cara per noi"

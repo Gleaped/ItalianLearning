@@ -79,8 +79,8 @@
     "canne"
    ],
    [
-    "note",
-    "nonne"
+    "sano",
+    "sanno"
    ]
   ]
  },
@@ -190,8 +190,8 @@
     "ecco"
    ],
    [
-    "aceto",
-    "accetto"
+    "fioco",
+    "fiocco"
    ],
    [
     "roca",
@@ -269,6 +269,87 @@
    [
     "lavoro",
     "lavorò"
+   ]
+  ]
+ },
+ {
+  "id": "d-b-g",
+  "title": "d, b, g / dd, bb, gg",
+  "note": "Hold the closure a moment longer for the double: cad-de, fug-ga.",
+  "pairs": [
+   [
+    "cade",
+    "cadde"
+   ],
+   [
+    "fuga",
+    "fugga"
+   ],
+   [
+    "lega",
+    "legga"
+   ],
+   [
+    "libra",
+    "libbra"
+   ]
+  ]
+ },
+ {
+  "id": "vocale-finale",
+  "title": "Vocale finale",
+  "note": "The last vowel says who and how many, so Italians never swallow it: amico is a man, amica a woman.",
+  "pairs": [
+   [
+    "amico",
+    "amica"
+   ],
+   [
+    "libro",
+    "libri"
+   ],
+   [
+    "bella",
+    "belle"
+   ],
+   [
+    "parla",
+    "parli"
+   ],
+   [
+    "tutto",
+    "tutti"
+   ],
+   [
+    "buono",
+    "buona"
+   ]
+  ]
+ },
+ {
+  "id": "ci-chi",
+  "title": "ci / chi, gi / ghi",
+  "note": "Before e and i, c is soft as in cheese and ch is hard as in kit. The same goes for g and gh.",
+  "pairs": [
+   [
+    "ci",
+    "chi"
+   ],
+   [
+    "c'è",
+    "che"
+   ],
+   [
+    "giro",
+    "ghiro"
+   ],
+   [
+    "getto",
+    "ghetto"
+   ],
+   [
+    "baci",
+    "bachi"
    ]
   ]
  }

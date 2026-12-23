@@ -9,7 +9,7 @@
  "minutes": 7,
  "start": "greet",
  "again": [
-  "Ehi, ciao! Ci risiamo con le feste a sorpresa: Giulia compie quarant'anni e non sospetta niente. Mi dai una mano?"
+  "Ehi, ciao! Altro giro, altra festa a sorpresa: Giulia compie quarant'anni e non sospetta niente. Mi dai una mano?"
  ],
  "states": [
   {

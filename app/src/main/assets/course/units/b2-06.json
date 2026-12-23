@@ -762,7 +762,7 @@
           "id": "b2-06-l5-e04",
           "stage": "practise",
           "instruction": "Scegli la risposta giusta.",
-          "prompt": "«Ci vediamo qui domani.» → Ha detto che ci saremmo visti ___.",
+          "prompt": "Un mese fa, in un'altra città, Luca ha detto: «Ci vediamo qui domani.» → Ha detto che ci saremmo visti ___.",
           "options": [
             "qui domani",
             "lì il giorno dopo",
@@ -813,7 +813,7 @@
           "type": "error_correction",
           "id": "b2-06-l5-e07",
           "stage": "practise",
-          "instruction": "C'è un errore: riscrivi la frase giusta.",
+          "instruction": "Te l'ha detto un mese fa, in un'altra città. C'è un errore: riscrivi la frase giusta.",
           "sentence": "Mi ha detto che sarebbe venuto qui domani.",
           "answers": [
             "Mi ha detto che sarebbe venuto lì il giorno dopo.",
