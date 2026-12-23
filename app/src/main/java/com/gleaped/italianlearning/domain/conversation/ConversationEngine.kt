@@ -326,7 +326,13 @@ class ConversationEngine(
     /** Word for word, unlike [matchesAny]: "aspetto" is not "aspetta", and says something else. */
     private fun says(heard: Heard, phrases: List<String>): Boolean = phrases.any { heard.tokens.containsAll(IntentMatch.tokens(it)) }
 
-    private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { matchesAny(it, REPEAT_REQUESTS) }
+    /**
+     * Word for word too: "la connessione è molto lenta" does not ask the partner to slow down, and
+     * "non ho capito il finale" is an opinion, so the vaguer requests count only when little else is said.
+     */
+    private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { heard ->
+        says(heard, REPEAT_REQUESTS) || (heard.tokens.size <= SHORT_ASIDE && says(heard, SHORT_REPEAT_REQUESTS))
+    }
 
     /** "Come si dice receipt?" and "che cosa significa scontrino?": what is asked, and the word. */
     private fun askedAbout(text: String): Pair<Response.Kind, String>? {
@@ -386,9 +392,9 @@ class ConversationEngine(
         private val HOW_TO_SAY = Regex("come\\s+si\\s+dice\\s+[\"“«]?(.+?)[\"”»]?(?:\\s+in\\s+italiano)?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
         private val MEANING = Regex("(?:che\\s+)?(?:cosa\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
         private val REPEAT_REQUESTS = listOf(
-            "può ripetere", "puoi ripetere", "ripeti", "ripetere", "non ho capito", "più piano",
-            "più lentamente", "lentamente", "un'altra volta", "ancora una volta",
+            "può ripetere", "puoi ripetere", "ripeti", "ripeta", "ripetere", "ripetermi", "ripeterlo", "ripeterla", "più piano", "più lentamente",
         )
+        private val SHORT_REPEAT_REQUESTS = listOf("non ho capito", "lentamente", "piano", "un'altra volta", "ancora una volta", "come scusi", "come scusa")
         private val WAIT_REQUESTS = listOf(
             "un momento", "un attimo", "aspetti", "aspetta", "mi faccia pensare", "fammi pensare", "ci devo pensare", "ci penso un attimo",
         )

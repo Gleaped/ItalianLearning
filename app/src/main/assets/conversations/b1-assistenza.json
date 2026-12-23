@@ -1,0 +1,635 @@
+{
+ "id": "b1-assistenza",
+ "title": "Internet non funziona",
+ "level": "B1",
+ "setting": "Your internet has been down since yesterday. You call the provider's helpline.",
+ "goal": "Explain the problem, say what you have already tried, and get a technician to come (ho provato a…, da ieri, avrei bisogno che…).",
+ "partner": "l'operatore",
+ "partnerVoice": "man",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Buongiorno, assistenza clienti. Vedo che ci siamo già sentiti. Qual è il problema questa volta?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, assistenza clienti. Mi dica, qual è il problema?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "internet",
+      "connessione",
+      "rete",
+      "wifi",
+      "wi-fi",
+      "linea",
+      "modem",
+      "router",
+      "collegarmi",
+      "connettermi",
+      "non funziona",
+      "non va",
+      "non riesco",
+      "non ho"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco, è fastidioso."
+     ]
+    },
+    {
+     "match": [
+      "telefono",
+      "chiamare",
+      "telefonare",
+      "televisione",
+      "non sento"
+     ],
+     "next": "since",
+     "reply": [
+      "Ho capito, controlliamo la linea."
+     ]
+    },
+    {
+     "match": [
+      "bolletta",
+      "fattura",
+      "pagato",
+      "troppo cara",
+      "costa troppo"
+     ],
+     "next": "since",
+     "reply": [
+      "Per la bolletta La richiama un collega. Intanto verifico la linea."
+     ]
+    },
+    {
+     "match": [
+      "lenta",
+      "lento",
+      "lentissima",
+      "si blocca",
+      "cade",
+      "va e viene"
+     ],
+     "next": "since",
+     "reply": [
+      "Una linea instabile, capisco."
+     ]
+    },
+    {
+     "match": [
+      "ieri",
+      "ieri sera",
+      "stamattina",
+      "stanotte",
+      "giorni",
+      "settimana",
+      "settimane",
+      "mese",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "internet",
+      "connessione",
+      "rete",
+      "wifi",
+      "linea",
+      "modem",
+      "telefono",
+      "non funziona",
+      "non va",
+      "non riesco",
+      "collegarmi"
+     ],
+     "next": "tried",
+     "reply": [
+      "Mi scuso per il disagio, controlliamo subito."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa non funziona?"
+   ],
+   "hint": "Say what is wrong: Da ieri internet non funziona.",
+   "model": "Buongiorno, da ieri sera internet non funziona.",
+   "otherwise": "since",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "since",
+   "say": [
+    "Da quanto tempo succede?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ieri",
+      "ieri sera",
+      "stamattina",
+      "oggi",
+      "un'ora",
+      "due ore",
+      "poche ore",
+      "stanotte"
+     ],
+     "next": "tried",
+     "reply": [
+      "Bene, è successo da poco."
+     ]
+    },
+    {
+     "match": [
+      "giorni",
+      "settimana",
+      "settimane",
+      "mese",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "tanto"
+     ],
+     "next": "tried",
+     "reply": [
+      "Così tanto? Mi scuso per il disagio."
+     ]
+    },
+    {
+     "match": [
+      "sempre",
+      "ogni sera",
+      "la sera",
+      "spesso",
+      "ogni volta",
+      "quando piove",
+      "temporale"
+     ],
+     "next": "tried",
+     "reply": [
+      "Allora potrebbe essere un problema della linea."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da ieri, da una settimana?"
+   ],
+   "hint": "Use da: Da ieri sera.",
+   "model": "Da ieri sera, dopo il temporale.",
+   "otherwise": "tried"
+  },
+  {
+   "id": "tried",
+   "say": [
+    "Che cosa ha già provato a fare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "spento",
+      "acceso",
+      "riavviato",
+      "riavviare",
+      "staccato",
+      "spina",
+      "spegnere",
+      "riacceso"
+     ],
+     "next": "lights",
+     "reply": [
+      "Ottimo, è la prima cosa da fare."
+     ]
+    },
+    {
+     "match": [
+      "controllato",
+      "cavi",
+      "cavo",
+      "collegato",
+      "presa",
+      "fili"
+     ],
+     "next": "lights",
+     "reply": [
+      "Benissimo, i cavi sono spesso i colpevoli."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "nulla",
+      "non ho fatto",
+      "non so",
+      "non sono esperto",
+      "non sono esperta",
+      "non ho provato"
+     ],
+     "next": "lights",
+     "reply": [
+      "Non si preoccupi, lo facciamo insieme."
+     ]
+    },
+    {
+     "match": [
+      "chiamato",
+      "vicino",
+      "amico",
+      "figlio",
+      "cambiato",
+      "tutto",
+      "computer",
+      "cellulare"
+     ],
+     "next": "lights",
+     "reply": [
+      "Ha fatto bene a provare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha provato a spegnere e riaccendere il modem?"
+   ],
+   "hint": "Passato prossimo: Ho spento e riacceso il modem.",
+   "model": "Ho spento e riacceso il modem due volte, ma non è cambiato niente.",
+   "otherwise": "lights",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "lights",
+   "say": [
+    "Adesso guardi il modem, per favore. Quali luci vede?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "rossa",
+      "rosso",
+      "rosse",
+      "arancione",
+      "gialla"
+     ],
+     "next": "tech",
+     "reply": [
+      "Una luce rossa: allora il guasto è sulla linea."
+     ]
+    },
+    {
+     "match": [
+      "verde",
+      "verdi",
+      "blu",
+      "bianca",
+      "bianche",
+      "tutte accese"
+     ],
+     "next": "tech",
+     "reply": [
+      "Strano, il modem sembra a posto. Il guasto è sulla linea."
+     ]
+    },
+    {
+     "match": [
+      "nessuna",
+      "spento",
+      "spente",
+      "spenta",
+      "niente",
+      "non vedo luci",
+      "non c'è luce"
+     ],
+     "next": "tech",
+     "reply": [
+      "Allora il modem è rotto, bisogna cambiarlo."
+     ]
+    },
+    {
+     "match": [
+      "lampeggia",
+      "lampeggiano",
+      "lampeggiante",
+      "si accende",
+      "si spegne"
+     ],
+     "next": "tech",
+     "reply": [
+      "Lampeggia? Vuol dire che cerca la linea e non la trova."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È rossa, è verde, o è tutto spento?"
+   ],
+   "hint": "Describe the light: C'è una luce rossa che lampeggia.",
+   "model": "C'è una luce rossa che lampeggia.",
+   "otherwise": "tech"
+  },
+  {
+   "id": "tech",
+   "say": [
+    "Bisogna che venga un tecnico. Quando La trova in casa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mattina",
+      "mattino",
+      "presto",
+      "alle nove",
+      "alle otto",
+      "alle dieci"
+     ],
+     "next": "phone",
+     "reply": [
+      "Al mattino, tra le otto e mezzogiorno."
+     ]
+    },
+    {
+     "match": [
+      "pomeriggio",
+      "sera",
+      "dopo il lavoro",
+      "alle cinque",
+      "alle sei",
+      "tardi"
+     ],
+     "next": "phone",
+     "reply": [
+      "Nel pomeriggio, tra le due e le sei."
+     ]
+    },
+    {
+     "match": [
+      "sempre",
+      "quando vuole",
+      "a casa tutto il giorno",
+      "lavoro da casa",
+      "qualsiasi"
+     ],
+     "next": "phone",
+     "reply": [
+      "Perfetto, così facciamo prima."
+     ]
+    },
+    {
+     "match": [
+      "oggi",
+      "domani",
+      "subito",
+      "prima possibile",
+      "urgente",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato"
+     ],
+     "next": "phone",
+     "reply": [
+      "Vediamo… sì, c'è ancora un posto libero."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "lavoro",
+      "non ci sono",
+      "fuori"
+     ],
+     "next": "phone",
+     "reply": [
+      "Allora facciamo sabato mattina."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Preferisce la mattina o il pomeriggio?"
+   ],
+   "hint": "Say when: Sono a casa domani mattina.",
+   "model": "Sono a casa domani mattina, fino a mezzogiorno.",
+   "otherwise": "phone"
+  },
+  {
+   "id": "phone",
+   "say": [
+    "Il tecnico La chiama prima di arrivare. C'è qualcosa che deve sapere?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cane",
+      "gatto",
+      "cani"
+     ],
+     "next": "sum",
+     "reply": [
+      "Lo avviso, grazie. Lui adora gli animali."
+     ]
+    },
+    {
+     "match": [
+      "campanello",
+      "citofono",
+      "nome",
+      "piano",
+      "scala",
+      "interno",
+      "ascensore",
+      "portone"
+     ],
+     "next": "sum",
+     "reply": [
+      "Perfetto, lo scrivo nella nota."
+     ]
+    },
+    {
+     "match": [
+      "numero",
+      "telefono",
+      "cellulare",
+      "chiamare",
+      "suonare"
+     ],
+     "next": "sum",
+     "reply": [
+      "Va bene, lo segno."
+     ]
+    },
+    {
+     "match": [
+      "parcheggio",
+      "parcheggiare",
+      "strada",
+      "cancello",
+      "centro"
+     ],
+     "next": "sum",
+     "reply": [
+      "Utile, così non perde tempo."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "niente",
+      "nient'altro",
+      "tutto a posto",
+      "va bene così"
+     ],
+     "next": "sum",
+     "reply": [
+      "D'accordo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il campanello funziona? C'è un cane?"
+   ],
+   "hint": "Give one useful detail: Il campanello non funziona, deve telefonare.",
+   "model": "Sì, il campanello non funziona: è meglio che mi telefoni.",
+   "otherwise": "sum",
+   "anything": true
+  },
+  {
+   "id": "sum",
+   "say": [
+    "Allora è tutto fissato. L'intervento è gratuito. Posso fare altro per Lei?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "rimborso",
+      "sconto",
+      "risarcimento",
+      "pagare",
+      "bolletta",
+      "giorni senza"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ha ragione: i giorni senza linea non li paga."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "niente",
+      "nient'altro",
+      "a posto",
+      "grazie",
+      "gentile",
+      "tutto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie a Lei per la pazienza."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "numero",
+      "conferma",
+      "messaggio",
+      "mail",
+      "email"
+     ],
+     "next": "bye",
+     "reply": [
+      "Le mando subito un messaggio con tutti i dati."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha bisogno di altro?"
+   ],
+   "hint": "Ask for something, or say thanks: Vorrei un rimborso per i giorni senza internet.",
+   "model": "Sì, vorrei sapere se è previsto un rimborso.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Buona giornata, e speriamo di non sentirci presto!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "devo pagare",
+    "è gratis",
+    "si paga"
+   ],
+   "say": [
+    "No, non paga niente: è compreso nel contratto."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto ci vuole",
+    "quanto dura"
+   ],
+   "say": [
+    "Di solito il tecnico finisce in un'ora."
+   ]
+  },
+  {
+   "match": [
+    "come si chiama il tecnico",
+    "chi viene"
+   ],
+   "say": [
+    "Viene un nostro tecnico, con il tesserino."
+   ]
+  },
+  {
+   "match": [
+    "che cos'è il modem",
+    "cos'è il modem",
+    "dov'è il modem"
+   ],
+   "say": [
+    "Il modem è la scatola con le luci, vicino alla presa del telefono."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Da ieri sera internet non funziona.",
+   "en": "The internet hasn't worked since last night."
+  },
+  {
+   "it": "Ho già provato a spegnere e riaccendere.",
+   "en": "I have already tried turning it off and on again."
+  },
+  {
+   "it": "Avrei bisogno che venisse un tecnico.",
+   "en": "I would need a technician to come."
+  },
+  {
+   "it": "È previsto un rimborso?",
+   "en": "Is there a refund?"
+  },
+  {
+   "it": "il guasto",
+   "en": "the fault"
+  }
+ ]
+}

@@ -397,4 +397,15 @@ class ConversationEngineTest {
         assertTrue("casa" in Heard.of("non ho tempo libero ho una casa grande").affirmed)
         assertFalse("casa" in Heard.of("non credo che mi serva una casa").affirmed)
     }
+
+    @Test
+    fun aSlowConnectionIsNotARequestToSpeakSlowly() {
+        fun kind(scene: String, state: String, said: String): Response.Kind =
+            scene(scene).goTo(state).respond(listOf(said)).kind
+        assertEquals(Response.Kind.MATCHED, kind("b1-assistenza", "greet", "La connessione è molto lenta la sera"))
+        assertEquals(Response.Kind.MATCHED, kind("c1-cena", "end", "Non ho capito se torna o no, il regista lascia decidere noi"))
+        assertEquals(Response.Kind.REPEAT, kind("b1-assistenza", "greet", "Scusi, non ho capito"))
+        assertEquals(Response.Kind.REPEAT, kind("b1-assistenza", "greet", "Può parlare più lentamente, per favore?"))
+        assertEquals(Response.Kind.REPEAT, kind("b1-assistenza", "greet", "Me lo può ripetere?"))
+    }
 }

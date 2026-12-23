@@ -1,0 +1,554 @@
+{
+ "id": "a2-parrucchiere",
+ "title": "Dal parrucchiere",
+ "level": "A2",
+ "setting": "You have an appointment at the hairdresser's. She wants to know what to do, and she likes to chat.",
+ "goal": "Say what you want done, answer the small talk, and pay (vorrei, un po' più corti, l'ultima volta).",
+ "partner": "la parrucchiera",
+ "partnerVoice": "woman",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Buongiorno, che piacere! Si accomodi. Allora, che cosa facciamo oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, prego, si sieda qui. Allora, che cosa facciamo oggi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "tagliare",
+      "taglio",
+      "corti",
+      "corto",
+      "accorciare",
+      "spuntare",
+      "spuntatina",
+      "tagliarli"
+     ],
+     "next": "length",
+     "reply": [
+      "Benissimo, un bel taglio."
+     ]
+    },
+    {
+     "match": [
+      "colore",
+      "tinta",
+      "colorare",
+      "biondi",
+      "biondo",
+      "rossi",
+      "scuri",
+      "neri",
+      "mèche",
+      "colpi di sole"
+     ],
+     "next": "colour",
+     "reply": [
+      "Ah, un colore nuovo!"
+     ]
+    },
+    {
+     "match": [
+      "barba",
+      "baffi"
+     ],
+     "next": "length",
+     "reply": [
+      "Certo, sistemiamo tutto."
+     ]
+    },
+    {
+     "match": [
+      "piega",
+      "lavare",
+      "shampoo",
+      "asciugare",
+      "lavarli"
+     ],
+     "next": "length",
+     "reply": [
+      "Va bene, cominciamo dallo shampoo."
+     ]
+    },
+    {
+     "match": [
+      "cambiare",
+      "qualcosa di nuovo",
+      "diverso",
+      "diversa",
+      "non lo so",
+      "decida lei",
+      "un consiglio"
+     ],
+     "next": "length",
+     "reply": [
+      "Mi piacciono le persone coraggiose!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un taglio, un colore?"
+   ],
+   "hint": "Say what you want: Vorrei tagliare i capelli.",
+   "model": "Vorrei tagliare i capelli, per favore.",
+   "otherwise": "length"
+  },
+  {
+   "id": "colour",
+   "say": [
+    "Che colore Le piacerebbe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "più chiaro",
+      "più chiari",
+      "chiaro",
+      "chiari",
+      "biondi",
+      "biondo"
+     ],
+     "next": "length",
+     "reply": [
+      "Un po' più chiaro: Le sta bene di sicuro."
+     ]
+    },
+    {
+     "match": [
+      "più scuro",
+      "più scuri",
+      "scuro",
+      "scuri",
+      "neri",
+      "nero",
+      "castani",
+      "castano",
+      "marrone"
+     ],
+     "next": "length",
+     "reply": [
+      "Un colore caldo, molto elegante."
+     ]
+    },
+    {
+     "match": [
+      "rosso",
+      "rossi",
+      "rame",
+      "viola",
+      "blu",
+      "verde",
+      "verdi",
+      "rosa"
+     ],
+     "next": "length",
+     "reply": [
+      "Che bella idea, molto allegro!"
+     ]
+    },
+    {
+     "match": [
+      "grigi",
+      "bianchi",
+      "coprire",
+      "naturale",
+      "come prima",
+      "lo stesso"
+     ],
+     "next": "length",
+     "reply": [
+      "Certo, un colore naturale."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Più chiaro o più scuro?"
+   ],
+   "hint": "Name a colour: Un po' più chiaro, per favore.",
+   "model": "Un po' più chiaro, ma naturale.",
+   "otherwise": "length"
+  },
+  {
+   "id": "length",
+   "say": [
+    "E quanto li tagliamo? Molto o poco?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "poco",
+      "pochissimo",
+      "non troppo",
+      "non molto",
+      "due dita",
+      "un centimetro",
+      "due centimetri",
+      "solo le punte",
+      "le punte",
+      "un po'"
+     ],
+     "next": "chat",
+     "reply": [
+      "D'accordo, solo un po'."
+     ]
+    },
+    {
+     "match": [
+      "molto",
+      "tanto",
+      "cortissimi",
+      "corti",
+      "corto",
+      "rasati",
+      "parecchio"
+     ],
+     "next": "chat",
+     "reply": [
+      "Va bene, corti. Vedrà come sono comodi."
+     ]
+    },
+    {
+     "match": [
+      "non tagliare",
+      "niente taglio",
+      "lunghi",
+      "lasciare lunghi",
+      "solo il colore",
+      "non li tagli"
+     ],
+     "next": "chat",
+     "reply": [
+      "Va bene, la lunghezza non si tocca."
+     ]
+    },
+    {
+     "match": [
+      "spalle",
+      "orecchie",
+      "collo",
+      "qui",
+      "così",
+      "foto",
+      "come la foto",
+      "come l'ultima volta",
+      "come sempre"
+     ],
+     "next": "chat",
+     "reply": [
+      "Perfetto, ho capito."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Solo le punte, o più corti?"
+   ],
+   "hint": "Say how much: Solo un po', due centimetri.",
+   "model": "Solo un po', due centimetri.",
+   "otherwise": "chat"
+  },
+  {
+   "id": "chat",
+   "say": [
+    "Bene. E mi dica, ha programmi per il fine settimana?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "matrimonio",
+      "festa",
+      "compleanno",
+      "cena",
+      "ristorante",
+      "amici",
+      "amiche",
+      "uscire",
+      "cinema",
+      "teatro"
+     ],
+     "next": "temp",
+     "reply": [
+      "Che bello, allora oggi facciamo un ottimo lavoro!"
+     ]
+    },
+    {
+     "match": [
+      "mare",
+      "montagna",
+      "viaggio",
+      "parto",
+      "viaggiare",
+      "gita",
+      "campagna",
+      "vado",
+      "visito"
+     ],
+     "next": "temp",
+     "reply": [
+      "Beato chi viaggia! Io lavoro anche il sabato."
+     ]
+    },
+    {
+     "match": [
+      "riposo",
+      "riposare",
+      "casa",
+      "dormire",
+      "niente",
+      "nessun programma",
+      "divano",
+      "rilassarmi",
+      "non ho programmi"
+     ],
+     "next": "temp",
+     "reply": [
+      "Fa bene: ogni tanto ci vuole."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "lavorare",
+      "studio",
+      "studiare",
+      "esame"
+     ],
+     "next": "temp",
+     "reply": [
+      "Anche nel fine settimana? Mi dispiace!"
+     ]
+    },
+    {
+     "match": [
+      "famiglia",
+      "figli",
+      "figlia",
+      "figlio",
+      "nipoti",
+      "genitori",
+      "mamma",
+      "bambini"
+     ],
+     "next": "temp",
+     "reply": [
+      "In famiglia, che bello."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa fa di bello sabato e domenica?"
+   ],
+   "hint": "Tell her your plans: Sabato vado a cena con gli amici.",
+   "model": "Sabato vado a cena con gli amici.",
+   "otherwise": "temp",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "temp",
+   "say": [
+    "Ecco, guardi allo specchio. Le piace?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sì",
+      "molto",
+      "bellissimo",
+      "bellissimi",
+      "bello",
+      "belli",
+      "perfetto",
+      "perfetti",
+      "mi piace",
+      "mi piacciono",
+      "ottimo",
+      "benissimo",
+      "stupendo",
+      "grazie"
+     ],
+     "next": "pay",
+     "reply": [
+      "Sono contenta! Le sta proprio bene."
+     ]
+    },
+    {
+     "match": [
+      "più corti",
+      "ancora un po'",
+      "troppo lunghi",
+      "qui",
+      "davanti",
+      "dietro",
+      "frangia",
+      "lati"
+     ],
+     "next": "pay",
+     "reply": [
+      "Certo, un attimo. Ecco, adesso va meglio."
+     ]
+    },
+    {
+     "match": [
+      "troppo corti",
+      "non mi piace",
+      "non mi piacciono",
+      "non sono sicuro",
+      "non sono sicura",
+      "strano",
+      "no"
+     ],
+     "next": "pay",
+     "reply": [
+      "Non si preoccupi, i capelli crescono. E il prossimo taglio lo offro io."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Va bene così?"
+   ],
+   "hint": "Say what you think: Mi piace molto, grazie.",
+   "model": "Sì, mi piace molto, grazie!",
+   "otherwise": "pay"
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Allora, andiamo alla cassa. Vuole già prendere un appuntamento per il mese prossimo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non adesso",
+      "telefono io",
+      "la chiamo",
+      "chiamo io",
+      "più avanti",
+      "non lo so ancora",
+      "devo vedere"
+     ],
+     "next": "bye",
+     "reply": [
+      "Nessun problema, mi chiami quando vuole."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "mattina",
+      "pomeriggio",
+      "d'accordo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, Le scrivo l'ora su un biglietto."
+     ]
+    },
+    {
+     "match": [
+      "carta",
+      "contanti",
+      "bancomat",
+      "ecco",
+      "pagare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, grazie mille."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Prendiamo già un appuntamento?"
+   ],
+   "hint": "Yes or no, politely: No, grazie, La chiamo io.",
+   "model": "Sì, volentieri. Un sabato mattina, se è possibile.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie e buona giornata. A presto!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "quanto costano",
+    "quanto viene"
+   ],
+   "say": [
+    "Il taglio costa ventotto euro, il colore quaranta."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto dura",
+    "quanto ci vuole"
+   ],
+   "say": [
+    "Per il taglio basta mezz'ora."
+   ]
+  },
+  {
+   "match": [
+    "fa male alla pelle",
+    "rovina i capelli"
+   ],
+   "say": [
+    "No, uso solo prodotti delicati."
+   ]
+  },
+  {
+   "match": [
+    "che cosa mi consiglia",
+    "cosa mi consiglia",
+    "che mi consiglia"
+   ],
+   "say": [
+    "Io farei un taglio semplice, un po' più corto dietro."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei tagliare i capelli.",
+   "en": "I would like a haircut."
+  },
+  {
+   "it": "Solo le punte, per favore.",
+   "en": "Just the ends, please."
+  },
+  {
+   "it": "Un po' più corti davanti.",
+   "en": "A bit shorter at the front."
+  },
+  {
+   "it": "Mi piace molto!",
+   "en": "I like it a lot!"
+  },
+  {
+   "it": "La chiamo io.",
+   "en": "I'll call you."
+  }
+ ]
+}

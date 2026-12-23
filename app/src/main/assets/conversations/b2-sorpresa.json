@@ -1,0 +1,599 @@
+{
+ "id": "b2-sorpresa",
+ "title": "Una festa a sorpresa",
+ "level": "B2",
+ "setting": "Your friend Davide is planning a surprise party for Giulia. He has a thousand ideas and needs someone to think with.",
+ "goal": "Weigh up his ideas, foresee the problems and settle who does what (e se scoprisse tutto?, bisognerebbe che…, prima che arrivi).",
+ "partner": "Davide",
+ "partnerVoice": "man",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Ehi, ciao! Ci risiamo con le feste a sorpresa: Giulia compie quarant'anni e non sospetta niente. Mi dai una mano?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ehi, ciao! Sabato Giulia compie quarant'anni, e vorrei farle una festa a sorpresa. Che cosa ne pensi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bella idea",
+      "ottima idea",
+      "bellissima",
+      "bello",
+      "mi piace",
+      "fantastico",
+      "fantastica",
+      "volentieri",
+      "certo",
+      "perfetto",
+      "geniale"
+     ],
+     "next": "place",
+     "reply": [
+      "Sapevo di poter contare su di te!"
+     ]
+    },
+    {
+     "match": [
+      "non le piacciono",
+      "odia",
+      "non mi convince",
+      "timida",
+      "rischioso",
+      "rischio",
+      "pericoloso",
+      "non credo",
+      "dubbi",
+      "imbarazzo"
+     ],
+     "next": "place",
+     "reply": [
+      "Lo so, le sorprese sono un rischio. Però guarda che faccia farebbe!"
+     ]
+    },
+    {
+     "match": [
+      "sabato",
+      "poco tempo",
+      "presto",
+      "troppo tardi",
+      "pochi giorni",
+      "organizzare"
+     ],
+     "next": "place",
+     "reply": [
+      "Lo so, il tempo è poco. Per questo ho chiamato te."
+     ]
+    },
+    {
+     "match": [
+      "quante persone",
+      "chi viene",
+      "invitati",
+      "amici",
+      "invitare"
+     ],
+     "next": "place",
+     "reply": [
+      "Una ventina di persone, più o meno."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ti sembra una buona idea?"
+   ],
+   "hint": "React with a reason: Mi sembra una bella idea, purché lei non lo scopra.",
+   "model": "Mi sembra una bella idea, purché lei non scopra niente.",
+   "otherwise": "place",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "place",
+   "say": [
+    "Il problema è il posto. A casa mia siamo stretti, e al ristorante si spende troppo. Tu dove la faresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "parco",
+      "giardino",
+      "aperto",
+      "spiaggia",
+      "mare",
+      "terrazza",
+      "campagna"
+     ],
+     "next": "lure",
+     "reply": [
+      "All'aperto! E se piove, portiamo gli ombrelli."
+     ]
+    },
+    {
+     "match": [
+      "casa mia",
+      "da me",
+      "a casa tua",
+      "casa",
+      "cortile"
+     ],
+     "next": "lure",
+     "reply": [
+      "In casa ha un altro sapore, è vero."
+     ]
+    },
+    {
+     "match": [
+      "locale",
+      "sala",
+      "bar",
+      "affittare",
+      "circolo",
+      "parrocchia",
+      "palestra"
+     ],
+     "next": "lure",
+     "reply": [
+      "Un posto in affitto, perché no? Dividiamo la spesa."
+     ]
+    },
+    {
+     "match": [
+      "ristorante",
+      "pizzeria",
+      "trattoria",
+      "agriturismo"
+     ],
+     "next": "lure",
+     "reply": [
+      "Se prendessimo solo la pizza, forse ce la faremmo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Se dovessi scegliere tu, dove la faresti?"
+   ],
+   "hint": "Conditional: Io la farei al parco, così c'è spazio per tutti.",
+   "model": "Io la farei al parco, così ci sarebbe spazio per tutti.",
+   "otherwise": "lure",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "lure",
+   "say": [
+    "Mi piace. E adesso il difficile: con che scusa la portiamo lì senza che capisca?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cena",
+      "pranzo",
+      "aperitivo",
+      "caffè",
+      "gelato",
+      "invitarla",
+      "invito"
+     ],
+     "next": "secret",
+     "reply": [
+      "Un invito tranquillo, tra amici. Potrebbe funzionare."
+     ]
+    },
+    {
+     "match": [
+      "aiuto",
+      "aiutare",
+      "problema",
+      "emergenza",
+      "macchina",
+      "guasto",
+      "rotta",
+      "telefonarle"
+     ],
+     "next": "secret",
+     "reply": [
+      "Una finta emergenza! Corre sempre ad aiutare tutti."
+     ]
+    },
+    {
+     "match": [
+      "passeggiata",
+      "cinema",
+      "concerto",
+      "shopping",
+      "spesa",
+      "regalo",
+      "sport",
+      "correre",
+      "visitare"
+     ],
+     "next": "secret",
+     "reply": [
+      "Semplice, quindi credibile."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "riunione",
+      "collega",
+      "capo",
+      "cliente"
+     ],
+     "next": "secret",
+     "reply": [
+      "Di sabato? Però conoscendola, ci andrebbe."
+     ]
+    },
+    {
+     "match": [
+      "bugia",
+      "dirle",
+      "la verità",
+      "bendare",
+      "bendata",
+      "occhi"
+     ],
+     "next": "secret",
+     "reply": [
+      "Audace. Mi piace il tuo stile."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa le diciamo, per farla venire?"
+   ],
+   "hint": "Invent an excuse: Le direi che ho bisogno di aiuto, così verrebbe di corsa.",
+   "model": "Le direi che mi si è rotta la macchina, così verrebbe di corsa.",
+   "otherwise": "secret",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "secret",
+   "say": [
+    "Però sua sorella parla troppo. E se Giulia scoprisse tutto prima di sabato?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non dirlo",
+      "non le diciamo",
+      "non dire",
+      "non invitare",
+      "all'ultimo",
+      "all'ultimo momento",
+      "sabato mattina",
+      "nasconderlo"
+     ],
+     "next": "gift",
+     "reply": [
+      "Giusto: a sua sorella lo diciamo un'ora prima."
+     ]
+    },
+    {
+     "match": [
+      "farebbe finta",
+      "fingere",
+      "finta",
+      "pazienza",
+      "non importa",
+      "lo stesso",
+      "comunque",
+      "sarebbe contenta",
+      "festeggiamo"
+     ],
+     "next": "gift",
+     "reply": [
+      "In fondo hai ragione, una festa resta una festa."
+     ]
+    },
+    {
+     "match": [
+      "cambiare",
+      "cambieremmo",
+      "un altro giorno",
+      "piano b",
+      "un'altra",
+      "data",
+      "domenica"
+     ],
+     "next": "gift",
+     "reply": [
+      "Un piano B. Sei una mente criminale."
+     ]
+    },
+    {
+     "match": [
+      "parlare con",
+      "parlarle",
+      "promettere",
+      "segreto",
+      "chiederle",
+      "convincerla",
+      "spiegarle"
+     ],
+     "next": "gift",
+     "reply": [
+      "Va bene, le parli tu? A me non dà retta."
+     ]
+    },
+    {
+     "match": [
+      "negare",
+      "bugia",
+      "dire che",
+      "diremmo",
+      "diremo"
+     ],
+     "next": "gift",
+     "reply": [
+      "Io a mentire sono negato, te lo dico."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come facciamo a mantenere il segreto?"
+   ],
+   "hint": "Se plus congiuntivo: Se lo scoprisse, faremmo finta di niente.",
+   "model": "Se lo scoprisse, faremmo finta di niente e la festa la faremmo lo stesso.",
+   "otherwise": "gift",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "gift",
+   "say": [
+    "E il regalo? Qualcuno propone un profumo, ma a me sembra triste. Tu che cosa le regaleresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "viaggio",
+      "weekend",
+      "fine settimana",
+      "biglietti",
+      "biglietto",
+      "concerto",
+      "teatro",
+      "volo",
+      "terme"
+     ],
+     "next": "task",
+     "reply": [
+      "Un'esperienza: vale più di mille profumi."
+     ]
+    },
+    {
+     "match": [
+      "libro",
+      "libri",
+      "foto",
+      "album",
+      "video",
+      "lettera",
+      "canzone",
+      "quadro"
+     ],
+     "next": "task",
+     "reply": [
+      "Così piange. E poi piango anch'io."
+     ]
+    },
+    {
+     "match": [
+      "corso",
+      "lezioni",
+      "cucina",
+      "ceramica",
+      "ballo",
+      "bicicletta",
+      "chitarra"
+     ],
+     "next": "task",
+     "reply": [
+      "Dice da anni che vuole imparare qualcosa di nuovo!"
+     ]
+    },
+    {
+     "match": [
+      "profumo",
+      "gioiello",
+      "orecchini",
+      "collana",
+      "borsa",
+      "sciarpa",
+      "orologio",
+      "vestito"
+     ],
+     "next": "task",
+     "reply": [
+      "Un classico. In effetti, non si sbaglia."
+     ]
+    },
+    {
+     "match": [
+      "soldi",
+      "insieme",
+      "tutti insieme",
+      "busta",
+      "raccogliere",
+      "colletta",
+      "dividere"
+     ],
+     "next": "task",
+     "reply": [
+      "Se mettiamo tutti una piccola quota, si può fare qualcosa di bello."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un'idea per il regalo?"
+   ],
+   "hint": "Conditional: Le regalerei un corso di ceramica, visto che ne parla da anni.",
+   "model": "Le regalerei un corso di ceramica, visto che ne parla da anni.",
+   "otherwise": "task",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "task",
+   "say": [
+    "Allora dividiamoci i compiti: c'è da pensare alla torta, alla musica e agli inviti. Tu di che cosa ti occuperesti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "torta",
+      "dolce",
+      "cucinare",
+      "cibo",
+      "mangiare",
+      "bere",
+      "bevande"
+     ],
+     "next": "bye",
+     "reply": [
+      "La torta è tua. Quaranta candeline, non dimenticarle!"
+     ]
+    },
+    {
+     "match": [
+      "musica",
+      "canzoni",
+      "playlist",
+      "chitarra",
+      "cantare",
+      "suonare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Bene, ma niente canzoni tristi."
+     ]
+    },
+    {
+     "match": [
+      "inviti",
+      "invitare",
+      "messaggi",
+      "chiamare",
+      "telefonare",
+      "scrivere"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, ti mando la lista. Attenzione a non scrivere anche a lei!"
+     ]
+    },
+    {
+     "match": [
+      "tutto",
+      "tutti",
+      "tutte",
+      "qualsiasi",
+      "quello che vuoi",
+      "decidi tu",
+      "dove serve"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora ti lascio gli inviti, io penso al resto."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "non posso",
+      "non ho tempo",
+      "sono impegnato",
+      "sono impegnata"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora vieni e porta il tuo sorriso, va bene così."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Torta, musica o inviti?"
+   ],
+   "hint": "Choose and add a condition: Penso io alla torta, a patto che tu ti occupi della musica.",
+   "model": "Penso io alla torta, a patto che tu ti occupi della musica.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Affare fatto. Ci vediamo sabato alle sette, prima che arrivi lei. E mi raccomando: acqua in bocca!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanti siamo",
+    "quante persone",
+    "quanti invitati"
+   ],
+   "say": [
+    "Una ventina, se vengono tutti."
+   ]
+  },
+  {
+   "match": [
+    "quanto spendiamo",
+    "quanto costa",
+    "qual è il budget"
+   ],
+   "say": [
+    "Pensavo a quindici euro a testa."
+   ]
+  },
+  {
+   "match": [
+    "a che ora"
+   ],
+   "say": [
+    "Direi alle sette, così prepariamo con calma."
+   ]
+  },
+  {
+   "match": [
+    "che cosa vuol dire acqua in bocca",
+    "cosa significa acqua in bocca"
+   ],
+   "say": [
+    "Vuol dire: non dirlo a nessuno."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Io la farei al parco.",
+   "en": "I would have it in the park."
+  },
+  {
+   "it": "E se scoprisse tutto?",
+   "en": "And what if she found out everything?"
+  },
+  {
+   "it": "Faremmo finta di niente.",
+   "en": "We would pretend nothing had happened."
+  },
+  {
+   "it": "Penso io alla torta.",
+   "en": "I'll take care of the cake."
+  },
+  {
+   "it": "Acqua in bocca!",
+   "en": "Mum's the word!"
+  }
+ ]
+}
