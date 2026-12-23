@@ -50,6 +50,7 @@ object WhatsNew {
         WhatsNewNote(42, "Conversazioni: the people you talk to follow you better. They answer more of your questions, understand when you turn something down or change your mind, and take a whole order in one sentence."),
         WhatsNewNote(43, "New: La chiave di ottone, a story in twelve episodes that starts with the simplest Italian and grows with you. Find it under Corso, Biblioteca di lettura. Leggi e ascolta now keeps one voice for the whole text."),
         WhatsNewNote(44, "New: two more people to talk to in Conversazione. Make up with a friend whose exhibition you missed (se avessi potuto, sarei venuto), or win a town councillor over to your idea for the neighbourhood (purché, affinché, a meno che non)."),
+        WhatsNewNote(45, "New: two more full papers for the CELI 3 oral, with new pictures, texts and role-plays. There are five now, under Pratica, Esame."),
     )
 
     /** The newest note the learner has not dismissed yet. */

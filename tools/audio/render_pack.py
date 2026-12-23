@@ -98,11 +98,11 @@ def key(text: str, voice: str) -> str:
 # SpeakerGender.kt, pattern for pattern: who is talking, as far as the words themselves tell.
 MEN_NAMES = set(
     "Alessandro Andrea Antonio Battista Carlo Cesare Daniele Davide Elia Ettore Fabio Francesco Franco "
-    "Gabriele Giorgio Giovanni Giuseppe Lorenzo Luca Luigi Marco Mario Matteo Mattia Michele Nicola Paolo "
+    "Gabriele Giorgio Giovanni Giuseppe Lorenzo Luca Luigi Marco Marek Mario Matteo Mattia Michele Nicola Paolo "
     "Pietro Raffaele Roberto Sandro Simone Stefano Tommaso".split()
 )
 WOMEN_NAMES = set(
-    "Adele Alessandra Alice Anna Beatrice Caterina Chiara Elena Elisa Franca Francesca Giulia Irene Laura "
+    "Adele Alessandra Alice Anna Beatrice Caterina Chiara Elena Elisa Franca Francesca Giulia Ingrid Irene Laura "
     "Lucia Maria Marta Martina Matilde Paola Roberta Sara Silvia Sofia Teresa Valentina".split()
 )
 WOMAN_TITLES = {"signora", "signorina", "dottoressa", "professoressa", "ingegnera", "avvocata", "assessora"}

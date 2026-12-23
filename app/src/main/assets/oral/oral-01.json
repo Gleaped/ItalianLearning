@@ -3,8 +3,8 @@
  "title": "Prova orale 1",
  "prepareMinutes": 15,
  "greeting": [
-  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se è pronto.",
-  "Buongiorno e benvenuto. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
  ],
  "closing": [
   "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",

@@ -1,0 +1,103 @@
+{
+ "id": "oral-04",
+ "title": "Prova orale 4",
+ "prepareMinutes": 15,
+ "greeting": [
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+ ],
+ "closing": [
+  "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
+  "Molto bene, abbiamo finito. Grazie e arrivederci!"
+ ],
+ "tasks": [
+  {
+   "kind": "presentation",
+   "title": "Presentazione personale",
+   "examiner": [
+    "Per cominciare, si presenti. Mi parli di lei: della sua famiglia, del suo lavoro o dei suoi studi, dei suoi interessi."
+   ],
+   "material": "Parli di sé per circa un minuto: chi è, che cosa fa, che cosa le piace e perché studia l'italiano.",
+   "cues": [
+    "nome e provenienza",
+    "lavoro o studi",
+    "interessi e tempo libero",
+    "perché studia l'italiano"
+   ],
+   "followUps": [
+    "C'è una persona che ha avuto molta importanza nella sua vita? Perché?",
+    "Se avesse un anno libero, che cosa farebbe?"
+   ],
+   "modelAnswer": "Mi chiamo Ingrid, ho quarantun anni e sono nata a Bergen, in Norvegia. Lavoro come infermiera in un ospedale pediatrico: è un mestiere faticoso, ma non lo cambierei con nessun altro. Sono sposata e ho un figlio di nove anni che gioca a pallamano. Nel tempo libero canto in un coro, e proprio lì ho cominciato a cantare in italiano senza capire una parola. Da allora sono passati quattro anni. Mi piacerebbe che anche mio figlio lo imparasse, prima o poi.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  },
+  {
+   "kind": "photo",
+   "title": "Descrivi la foto",
+   "examiner": [
+    "Guardi questa immagine e la descriva. Poi mi dica come passa il tempo quando viaggia."
+   ],
+   "material": "L'interno di un treno regionale. Al centro una donna lavora al computer con un caffè accanto, un signore in piedi legge il giornale. Altri passeggeri sono seduti in silenzio, due persone in piedi si tengono alle maniglie. Dai finestrini si vede una campagna grigia e nebbiosa, con qualche cipresso.",
+   "cues": [
+    "luogo",
+    "persone e attività",
+    "paesaggio e tempo",
+    "abitudini in viaggio",
+    "treno, auto o aereo"
+   ],
+   "followUps": [
+    "Le capita di parlare con gli sconosciuti in treno? Perché?",
+    "Secondo lei, lavorare in viaggio è un vantaggio o un problema?"
+   ],
+   "modelAnswer": "L'immagine mostra l'interno di un treno, forse un regionale. In primo piano c'è una donna che lavora al computer, con un caffè accanto, mentre un signore in piedi legge il giornale. Ci sono altri passeggeri, alcuni seduti e altri in piedi, ma nessuno parla: ho l'impressione che sia mattina presto e che vadano tutti al lavoro. Fuori si vede la campagna, un po' grigia. Quando viaggio io, di solito ascolto musica o guardo fuori dal finestrino. Se potessi, prenderei sempre il treno, perché in macchina non riesco a rilassarmi.",
+   "minSeconds": 60,
+   "maxSeconds": 120,
+   "image": "treno"
+  },
+  {
+   "kind": "text",
+   "title": "Riassumi il testo",
+   "examiner": [
+    "Legga questo testo e lo riassuma con parole sue. Poi mi dica qual è la sua opinione."
+   ],
+   "material": "TESTO: «In Italia una parte importante del cibo sprecato finisce nella spazzatura di casa. Si compra troppo, si dimenticano gli avanzi in fondo al frigorifero e spesso si confonde la data consigliata con la vera scadenza. Negli ultimi anni alcune applicazioni permettono ai negozi di vendere a metà prezzo, la sera, ciò che è rimasto invenduto. Secondo gli esperti, però, la soluzione più efficace resta la più semplice: fare la spesa con una lista.»",
+   "cues": [
+    "di che cosa parla",
+    "le cause dello spreco",
+    "le applicazioni",
+    "il consiglio degli esperti",
+    "la sua opinione"
+   ],
+   "followUps": [
+    "Che cosa fa lei per non sprecare il cibo?",
+    "Crede che i supermercati dovrebbero essere obbligati a donare il cibo invenduto?"
+   ],
+   "modelAnswer": "Il testo parla dello spreco di cibo nelle case italiane. Le cause principali sono tre: si compra più del necessario, si dimenticano gli avanzi e si leggono male le date sulle confezioni. Oggi esistono applicazioni con cui i negozi vendono a prezzo ridotto quello che non hanno venduto, ma gli esperti consigliano soprattutto di fare la lista della spesa. Sono d'accordo, anche se penso che non basti. A mio parere sarebbe utile che a scuola si insegnasse a cucinare con gli avanzi, come facevano le nostre nonne.",
+   "minSeconds": 90,
+   "maxSeconds": 150
+  },
+  {
+   "kind": "roleplay",
+   "title": "Compito comunicativo",
+   "examiner": [
+    "Facciamo un gioco di ruolo. Io sono l'impiegata dell'ufficio oggetti smarriti e lei ha perso una borsa. Cominci lei."
+   ],
+   "material": "SITUAZIONE: Ieri ha dimenticato una borsa sull'autobus. Spieghi quando e dove è successo, descriva la borsa e il contenuto, chieda che cosa può fare adesso e insista con gentilezza, perché dentro ci sono documenti importanti.",
+   "cues": [
+    "saluto e motivo",
+    "quando e dove",
+    "descrizione della borsa",
+    "contenuto",
+    "che cosa fare adesso"
+   ],
+   "followUps": [
+    "Si ricorda il numero dell'autobus e l'ora?",
+    "Come possiamo contattarla, se troviamo la borsa?"
+   ],
+   "modelAnswer": "Buongiorno, ieri pomeriggio ho dimenticato una borsa sull'autobus numero dodici, verso le cinque e mezza. Sono scesa in piazza Cavour e me ne sono accorta solo a casa. È una borsa di pelle marrone, non molto grande, con una tasca davanti. Dentro c'erano gli occhiali e dei documenti di cui ho assolutamente bisogno entro venerdì. Sarebbe possibile controllare se qualcuno l'ha consegnata? Altrimenti, potrebbe dirmi a chi mi devo rivolgere? Le lascio il mio numero di telefono, così può chiamarmi in qualsiasi momento.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  }
+ ]
+}
