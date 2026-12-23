@@ -1,0 +1,591 @@
+{
+ "id": "b1-libreria",
+ "title": "Un libro per l'estate",
+ "level": "B1",
+ "setting": "You are looking for something to read in Italian, in a small bookshop. The bookseller has an opinion on everything.",
+ "goal": "Say what you like to read and why, react to his suggestions, and leave with a book or without one (mi piacciono i libri che, preferirei, me lo consiglia).",
+ "partner": "il libraio",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Oh, che piacere rivederla! Allora, che cosa cerchiamo questa volta?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Guardi pure con calma. Oppure mi dica: che cosa cerchiamo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "un regalo",
+      "regalare",
+      "per un amico",
+      "per un'amica",
+      "per mia madre",
+      "per mio padre"
+     ],
+     "next": "taste",
+     "reply": [
+      "Un regalo, che bel pensiero. Allora mi dica i gusti di questa persona."
+     ]
+    },
+    {
+     "match": [
+      "giallo",
+      "gialli",
+      "romanzo",
+      "romanzi",
+      "storia",
+      "racconti",
+      "poesie",
+      "fumetto",
+      "fumetti",
+      "fantascienza",
+      "biografia",
+      "saggio",
+      "un classico"
+     ],
+     "next": "taste",
+     "reply": [
+      "Allora è proprio nel posto giusto."
+     ]
+    },
+    {
+     "match": [
+      "consigliare",
+      "consiglio",
+      "consiglia",
+      "consigli",
+      "un libro"
+     ],
+     "next": "taste",
+     "reply": [
+      "Volentieri, consigliare libri è il mio mestiere."
+     ]
+    },
+    {
+     "match": [
+      "leggere",
+      "in italiano",
+      "imparare",
+      "studio l'italiano",
+      "facile",
+      "semplice"
+     ],
+     "next": "taste",
+     "reply": [
+      "Leggere in italiano: il modo più bello per impararlo."
+     ]
+    },
+    {
+     "match": [
+      "solo guardando",
+      "do un'occhiata",
+      "sto guardando",
+      "solo un'occhiata",
+      "niente di preciso",
+      "non lo so"
+     ],
+     "next": "taste",
+     "reply": [
+      "Certo, guardare non costa niente. Però sono curioso."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Cerca un romanzo, un giallo, qualcosa di facile?"
+   ],
+   "hint": "Say what you are looking for: Cerco un libro in italiano, non troppo difficile.",
+   "model": "Buongiorno, cerco un romanzo in italiano, non troppo difficile.",
+   "otherwise": "taste"
+  },
+  {
+   "id": "taste",
+   "say": [
+    "Mi racconti: qual è l'ultimo libro che Le è piaciuto davvero, e perché?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "personaggi",
+      "personaggio",
+      "protagonista"
+     ],
+     "next": "long",
+     "reply": [
+      "I personaggi, certo: se non sono vivi, il libro si chiude da solo."
+     ]
+    },
+    {
+     "match": [
+      "trama",
+      "storia",
+      "finale",
+      "mistero",
+      "colpo di scena",
+      "suspense",
+      "sorpresa"
+     ],
+     "next": "long",
+     "reply": [
+      "Una bella trama: di quelle che fanno perdere la fermata dell'autobus."
+     ]
+    },
+    {
+     "match": [
+      "divertente",
+      "ridere",
+      "ironico",
+      "leggero",
+      "umorismo"
+     ],
+     "next": "long",
+     "reply": [
+      "Far ridere è la cosa più difficile, mi creda."
+     ]
+    },
+    {
+     "match": [
+      "scritto bene",
+      "stile",
+      "lingua",
+      "parole",
+      "linguaggio"
+     ],
+     "next": "long",
+     "reply": [
+      "Lo stile! Finalmente qualcuno che ci fa caso."
+     ]
+    },
+    {
+     "match": [
+      "vero",
+      "vera",
+      "storia vera",
+      "imparato",
+      "imparare",
+      "storico",
+      "storica",
+      "interessante"
+     ],
+     "next": "long",
+     "reply": [
+      "Le storie da cui si impara qualcosa. Capisco bene."
+     ]
+    },
+    {
+     "match": [
+      "non leggo molto",
+      "non leggo",
+      "leggo poco",
+      "non mi ricordo",
+      "non ricordo"
+     ],
+     "next": "long",
+     "reply": [
+      "Succede. Allora serve il libro giusto per ricominciare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa Le piace in un libro: la trama, i personaggi?"
+   ],
+   "hint": "Name a book and give a reason: Mi è piaciuto… perché i personaggi sembrano veri.",
+   "model": "Mi è piaciuto un giallo ambientato a Napoli, perché i personaggi sembrano veri.",
+   "otherwise": "long",
+   "followUp": [
+    "E che cosa Le è piaciuto?"
+   ],
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "long",
+   "say": [
+    "Guardi, avrei due idee. Questo è un romanzo di cinquecento pagine, un capolavoro. Quest'altro è una raccolta di racconti brevi. Quale preferirebbe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "racconti",
+      "brevi",
+      "corti",
+      "corto",
+      "breve",
+      "raccolta",
+      "il secondo",
+      "quest'altro",
+      "più facile",
+      "meno pagine"
+     ],
+     "next": "doubt",
+     "reply": [
+      "I racconti: uno per sera, e la mattina ci si pensa ancora."
+     ]
+    },
+    {
+     "match": [
+      "romanzo",
+      "cinquecento pagine",
+      "capolavoro",
+      "il primo",
+      "lungo",
+      "più lungo"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Coraggio ammirevole! Le prime cinquanta pagine sono lente, poi non si dorme più."
+     ]
+    },
+    {
+     "match": [
+      "nessuno dei due",
+      "né l'uno né l'altro",
+      "qualcos'altro",
+      "altro",
+      "un altro"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Mi mette alla prova! Allora c'è questo: poche pagine e un gran mistero."
+     ]
+    },
+    {
+     "match": [
+      "tutti e due",
+      "entrambi"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Tutti e due? Oggi è il mio giorno fortunato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il romanzo lungo o i racconti?"
+   ],
+   "hint": "Choose and say why: Preferirei i racconti, perché ho poco tempo.",
+   "model": "Preferirei i racconti, perché leggo soprattutto in treno.",
+   "otherwise": "doubt",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "doubt",
+   "say": [
+    "Le confesso una cosa: a molti clienti il finale non è piaciuto. A me invece sì, perché non spiega tutto. Lei come li preferisce, i finali?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "aperto",
+      "aperti",
+      "non spiega",
+      "immaginare",
+      "misterioso",
+      "misteriosi",
+      "sorpresa",
+      "sorprendente",
+      "a sorpresa"
+     ],
+     "next": "digital",
+     "reply": [
+      "Allora questo libro è Suo, lo dico sul serio."
+     ]
+    },
+    {
+     "match": [
+      "chiuso",
+      "chiusi",
+      "chiaro",
+      "chiari",
+      "lieto fine",
+      "felice",
+      "felici",
+      "spiega tutto",
+      "sapere come"
+     ],
+     "next": "digital",
+     "reply": [
+      "Capisco: dopo tante pagine, uno vuole sapere com'è andata."
+     ]
+    },
+    {
+     "match": [
+      "triste",
+      "tristi",
+      "realistico",
+      "realistici"
+     ],
+     "next": "digital",
+     "reply": [
+      "Un po' di malinconia non guasta mai."
+     ]
+    },
+    {
+     "match": [
+      "dipende",
+      "non importa",
+      "basta che"
+     ],
+     "next": "digital",
+     "reply": [
+      "Risposta saggia: dipende dalla storia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un finale aperto o un finale chiaro?"
+   ],
+   "hint": "Give your opinion: Preferisco i finali aperti, perché…",
+   "model": "Preferisco i finali aperti, perché posso immaginare il resto.",
+   "otherwise": "digital",
+   "followUp": [
+    "E perché?"
+   ],
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "digital",
+   "say": [
+    "Ecco, mi piace parlare con chi ha delle idee. E mi tolga una curiosità: Lei legge anche sul telefono, o solo sulla carta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "solo carta",
+      "libri veri",
+      "profumo della carta",
+      "pagine"
+     ],
+     "next": "pay",
+     "reply": [
+      "Musica per le mie orecchie."
+     ]
+    },
+    {
+     "match": [
+      "telefono",
+      "schermo",
+      "tablet",
+      "e-reader",
+      "ebook",
+      "digitale"
+     ],
+     "next": "pay",
+     "reply": [
+      "Non lo dica troppo forte, che i libri ci sentono."
+     ]
+    },
+    {
+     "match": [
+      "tutti e due",
+      "entrambi",
+      "dipende",
+      "in viaggio",
+      "ascolto",
+      "audiolibri"
+     ],
+     "next": "pay",
+     "reply": [
+      "Giusto: l'importante è che una storia arrivi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Carta o schermo?"
+   ],
+   "hint": "Compare: Preferisco la carta, ma in viaggio leggo sul telefono.",
+   "model": "Preferisco la carta, ma in viaggio leggo sul telefono.",
+   "otherwise": "pay",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Allora, che cosa facciamo? Lo prende?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non lo prendo",
+      "ci penso",
+      "ci devo pensare",
+      "un'altra volta",
+      "oggi no",
+      "troppo caro",
+      "troppo difficile",
+      "torno"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ci pensi pure con calma. Io da qui non mi muovo."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "lo prendo",
+      "li prendo",
+      "volentieri",
+      "certo",
+      "va bene",
+      "d'accordo",
+      "mi ha convinto",
+      "mi hai convinto"
+     ],
+     "next": "card",
+     "reply": [
+      "Ottima scelta. Sono quattordici euro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lo mettiamo in un sacchetto?"
+   ],
+   "hint": "Decide: Sì, lo prendo. / Ci penso ancora un po', grazie.",
+   "model": "Sì, mi ha convinto: lo prendo!",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "card",
+   "say": [
+    "Carta o contanti? E Le faccio un pacchetto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "pacchetto",
+      "sì",
+      "un regalo",
+      "regalo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un pacchetto con il nastro, subito."
+     ]
+    },
+    {
+     "match": [
+      "carta",
+      "contanti",
+      "bancomat",
+      "senza pacchetto",
+      "non serve",
+      "no",
+      "così va bene",
+      "è per me"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ecco fatto. Dentro ci ho messo un segnalibro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come preferisce pagare?"
+   ],
+   "hint": "Pay: Con la carta, grazie. Il pacchetto non serve.",
+   "model": "Con la carta, grazie. Il pacchetto non serve, è per me.",
+   "otherwise": "bye"
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Buona lettura, e poi torni a raccontarmi com'è andata a finire!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene"
+   ],
+   "say": [
+    "Quattordici euro, meno di una pizza e una birra."
+   ]
+  },
+  {
+   "match": [
+    "di che cosa parla",
+    "di cosa parla",
+    "che storia è"
+   ],
+   "say": [
+    "Di due fratelli che ereditano una casa e non si parlano da dieci anni."
+   ]
+  },
+  {
+   "match": [
+    "chi è l'autore",
+    "chi l'ha scritto",
+    "chi l'ha scritta"
+   ],
+   "say": [
+    "Una scrittrice sarda, al suo primo libro."
+   ]
+  },
+  {
+   "match": [
+    "è difficile",
+    "è facile",
+    "è adatto"
+   ],
+   "say": [
+    "Le frasi sono brevi e chiare. Qualche parola la cercherà, ma non troppe."
+   ]
+  },
+  {
+   "match": [
+    "che cosa mi consiglia",
+    "cosa mi consiglia",
+    "che mi consiglia"
+   ],
+   "say": [
+    "Io comincerei dai racconti: brevi, ma lasciano il segno."
+   ]
+  },
+  {
+   "match": [
+    "il suo libro preferito",
+    "qual è il suo preferito",
+    "che cosa legge lei"
+   ],
+   "say": [
+    "Cambia ogni settimana. In questo momento, un giallo ambientato a Trieste."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Me lo consiglia?",
+   "en": "Do you recommend it?"
+  },
+  {
+   "it": "Mi piacciono i libri che fanno ridere.",
+   "en": "I like books that make you laugh."
+  },
+  {
+   "it": "Preferirei qualcosa di più breve.",
+   "en": "I'd prefer something shorter."
+  },
+  {
+   "it": "Mi ha convinto: lo prendo.",
+   "en": "You've convinced me: I'll take it."
+  },
+  {
+   "it": "Ci penso ancora un po'.",
+   "en": "I'll think about it a bit more."
+  }
+ ]
+}

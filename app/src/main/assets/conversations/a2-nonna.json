@@ -1,0 +1,561 @@
+{
+ "id": "a2-nonna",
+ "title": "Il pranzo della domenica",
+ "level": "A2",
+ "setting": "Your friend Luca has invited you to Sunday lunch at his grandmother's. Nonna Ada believes that nobody ever eats enough.",
+ "goal": "Enjoy the lunch, say no thank you without hurting anyone, and say goodbye nicely (sono a posto, era buonissimo, grazie di tutto).",
+ "partner": "nonna Ada",
+ "partnerVoice": "woman",
+ "minutes": 5,
+ "slots": {
+  "dish": [
+   "lasagne",
+   "tagliatelle",
+   "tortellini"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Oh, chi si rivede! Vieni, vieni, la tavola è pronta. Hai fame, spero!"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Eccoti, finalmente! Io sono Ada, la nonna di Luca. Vieni, siediti. Hai fame, spero!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ho fame",
+      "non tanta",
+      "non molta",
+      "ho già mangiato",
+      "poca fame",
+      "non troppa"
+     ],
+     "next": "first",
+     "reply": [
+      "Eh, la fame viene mangiando, dico sempre."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "ho fame",
+      "tanta",
+      "molta",
+      "moltissima",
+      "fame da lupi",
+      "certo",
+      "un po'",
+      "non vedo l'ora"
+     ],
+     "next": "first",
+     "reply": [
+      "Così mi piace!"
+     ]
+    },
+    {
+     "match": [
+      "piacere",
+      "mi chiamo",
+      "grazie per l'invito",
+      "grazie dell'invito",
+      "grazie",
+      "buongiorno",
+      "che profumo",
+      "che buon profumo",
+      "ho portato"
+     ],
+     "next": "first",
+     "reply": [
+      "Ma che gentile! Qui sei a casa tua."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Allora, hai fame?"
+   ],
+   "hint": "Greet her and say you are hungry: Piacere! Sì, ho molta fame.",
+   "model": "Piacere, grazie per l'invito! Sì, ho molta fame.",
+   "otherwise": "first"
+  },
+  {
+   "id": "first",
+   "say": [
+    "Allora, oggi ho fatto le lasagne, e anche i tortellini, perché non si sa mai. Che cosa ti do?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "tutti e due",
+      "tutte e due",
+      "entrambi",
+      "un po' di tutto",
+      "tutto"
+     ],
+     "next": "allergy",
+     "reply": [
+      "Così si fa: si assaggia tutto!"
+     ]
+    },
+    {
+     "match": [
+      "lasagne",
+      "lasagna"
+     ],
+     "next": "allergy",
+     "reply": [
+      "Le lasagne, giusto. Le ho fatte stamattina alle sei."
+     ],
+     "capture": "dish"
+    },
+    {
+     "match": [
+      "tortellini"
+     ],
+     "next": "allergy",
+     "reply": [
+      "I tortellini, in brodo, come si deve."
+     ],
+     "capture": "dish"
+    },
+    {
+     "match": [
+      "decida lei",
+      "decidi tu",
+      "scelga lei",
+      "quello che vuole",
+      "uguale",
+      "mi consiglia"
+     ],
+     "next": "allergy",
+     "reply": [
+      "Allora lasagne, e poi vediamo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lasagne o tortellini?"
+   ],
+   "hint": "Choose one: Vorrei le lasagne, per favore.",
+   "model": "Vorrei le lasagne, per favore. Hanno un aspetto magnifico!",
+   "otherwise": "allergy"
+  },
+  {
+   "id": "allergy",
+   "say": [
+    "Aspetta, prima dimmi: c'è qualcosa che non mangi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "carne",
+      "vegetariano",
+      "vegetariana",
+      "vegano",
+      "vegana",
+      "maiale",
+      "prosciutto"
+     ],
+     "next": "more",
+     "reply": [
+      "Niente carne? Nessun problema: una teglia di lasagne è solo con le verdure."
+     ]
+    },
+    {
+     "match": [
+      "pesce",
+      "funghi",
+      "cipolla",
+      "aglio",
+      "formaggio",
+      "latte",
+      "latticini",
+      "glutine",
+      "noci",
+      "uova",
+      "allergico",
+      "allergica",
+      "allergia",
+      "intollerante"
+     ],
+     "next": "more",
+     "reply": [
+      "Hai fatto bene a dirlo. Allora ci penso io."
+     ]
+    },
+    {
+     "match": [
+      "mangio tutto",
+      "mangio di tutto",
+      "niente",
+      "no",
+      "nessuna allergia",
+      "tutto"
+     ],
+     "next": "more",
+     "reply": [
+      "Che meraviglia! Luca da piccolo non mangiava niente."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mangi tutto?"
+   ],
+   "hint": "Say what you eat: Mangio di tutto. / Non mangio carne.",
+   "model": "No, mangio di tutto, grazie.",
+   "otherwise": "more"
+  },
+  {
+   "id": "more",
+   "say": [
+    "Ecco qua. Ma hai già finito? Te ne do ancora un po', dai. Un pezzettino!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no grazie",
+      "sono a posto",
+      "sono pieno",
+      "sono piena",
+      "basta così",
+      "non ce la faccio",
+      "non posso",
+      "sto bene così",
+      "più tardi",
+      "ho già mangiato",
+      "mangiato tanto",
+      "mangiato troppo",
+      "no"
+     ],
+     "next": "sure",
+     "reply": [
+      "Come, no? Ma se hai mangiato come un uccellino!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "volentieri",
+      "ancora un po'",
+      "un pezzettino",
+      "certo",
+      "solo un po'",
+      "poco",
+      "perché no",
+      "va bene"
+     ],
+     "next": "sure",
+     "reply": [
+      "Ecco, questo mi fa contenta!"
+     ]
+    },
+    {
+     "match": [
+      "buonissimo",
+      "buonissime",
+      "ottimo",
+      "ottime",
+      "squisito",
+      "delizioso",
+      "complimenti",
+      "ricetta"
+     ],
+     "next": "sure",
+     "reply": [
+      "Eh, è la ricetta di mia madre. Il segreto è la pazienza."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ancora un pezzettino?"
+   ],
+   "hint": "Refuse kindly, and praise it: No, grazie, sono a posto. Era buonissimo!",
+   "model": "No, grazie, sono a posto. Era tutto buonissimo!",
+   "otherwise": "sure"
+  },
+  {
+   "id": "sure",
+   "say": [
+    "E mia madre diceva: chi non mangia il secondo non è innamorato! C'è la parmigiana di melanzane, con le patate al forno. Una fetta sola?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "vegetariano",
+      "vegetariana",
+      "non mangio carne",
+      "melanzane",
+      "parmigiana"
+     ],
+     "next": "dessert",
+     "reply": [
+      "Niente carne, promesso: melanzane, pomodoro, basilico e tanto formaggio."
+     ]
+    },
+    {
+     "match": [
+      "solo le patate",
+      "le patate",
+      "patate"
+     ],
+     "next": "dessert",
+     "reply": [
+      "Le patate, allora. Sono la parte migliore, detto tra noi."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "davvero",
+      "non ce la faccio più",
+      "non ci sta più niente",
+      "sono pieno",
+      "sono piena",
+      "basta",
+      "sto scoppiando",
+      "sono a posto",
+      "non posso"
+     ],
+     "next": "dessert",
+     "reply": [
+      "Va bene, va bene, non insisto. Te lo metto in un piatto per stasera."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "volentieri",
+      "ok",
+      "una fetta",
+      "una fettina",
+      "piccola",
+      "va bene",
+      "certo",
+      "solo una",
+      "solo un assaggio"
+     ],
+     "next": "dessert",
+     "reply": [
+      "Una fetta sola. Grande, però!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una fettina, piccola piccola?"
+   ],
+   "hint": "Say no more firmly, or ask for a small slice: Davvero, non ce la faccio più! / Solo una fettina, piccola.",
+   "model": "Davvero, non ce la faccio più! Solo le patate, grazie.",
+   "otherwise": "dessert"
+  },
+  {
+   "id": "dessert",
+   "say": [
+    "E dimmi un po', nella tua famiglia che cosa si mangia la domenica?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "pollo",
+      "arrosto",
+      "carne",
+      "roast beef",
+      "barbecue",
+      "grigliata"
+     ],
+     "next": "leave",
+     "reply": [
+      "Anche da noi, quando c'era mio marito."
+     ]
+    },
+    {
+     "match": [
+      "pizza",
+      "pasta",
+      "riso",
+      "zuppa",
+      "pesce",
+      "verdure",
+      "insalata",
+      "curry",
+      "patate"
+     ],
+     "next": "leave",
+     "reply": [
+      "Semplice e buono. Mi piace."
+     ]
+    },
+    {
+     "match": [
+      "colazione",
+      "brunch",
+      "uova",
+      "pancake",
+      "dolci",
+      "torta"
+     ],
+     "next": "leave",
+     "reply": [
+      "I dolci! Mi piace, questa famiglia."
+     ]
+    },
+    {
+     "match": [
+      "niente di speciale",
+      "ognuno",
+      "non mangiamo insieme",
+      "da solo",
+      "da sola",
+      "ristorante",
+      "fuori"
+     ],
+     "next": "leave",
+     "reply": [
+      "Allora la domenica vieni da me, che c'è sempre posto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa cucinate, la domenica?"
+   ],
+   "hint": "Tell her about a dish: La domenica mangiamo il pollo con le patate.",
+   "model": "La domenica mangiamo il pollo arrosto, tutti insieme.",
+   "otherwise": "leave",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "leave",
+   "say": [
+    "Che bello. Senti, ti ho preparato una borsa: la crostata, il pane fatto in casa e due mele del mio albero. Le prendi, vero?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "grazie",
+      "grazie mille",
+      "grazie di tutto",
+      "sì",
+      "volentieri",
+      "certo",
+      "che gentile",
+      "troppo gentile",
+      "non doveva",
+      "non dovevi"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ma figurati, è una sciocchezza."
+     ]
+    },
+    {
+     "match": [
+      "troppo",
+      "è tanto",
+      "è troppa",
+      "solo la crostata",
+      "solo il pane",
+      "solo un po'",
+      "non posso",
+      "no"
+     ],
+     "next": "bye",
+     "reply": [
+      "Niente storie: quello che avanza lo mangi domani."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La borsa la prendi, sì?"
+   ],
+   "hint": "Accept and thank her for everything: Grazie di tutto, è stato un pranzo bellissimo.",
+   "model": "Grazie di tutto, signora Ada! È stato un pranzo bellissimo.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Torna presto! E mangia, mi raccomando."
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "che cosa c'è dentro",
+    "cosa c'è dentro",
+    "gli ingredienti",
+    "come si fanno",
+    "come si fa"
+   ],
+   "say": [
+    "Ragù, besciamella, sfoglia fatta in casa e tanto amore."
+   ]
+  },
+  {
+   "match": [
+    "quanti anni ha",
+    "quanti anni hai"
+   ],
+   "say": [
+    "Ottantaquattro, ma in cucina ne ho venti."
+   ]
+  },
+  {
+   "match": [
+    "dov'è luca",
+    "luca dov'è"
+   ],
+   "say": [
+    "È andato a prendere il pane. Torna subito."
+   ]
+  },
+  {
+   "match": [
+    "posso aiutare",
+    "posso aiutarla",
+    "le do una mano"
+   ],
+   "say": [
+    "Ma scherzi? Gli ospiti riposano, in cucina ci penso io."
+   ]
+  },
+  {
+   "match": [
+    "chi viene",
+    "quanti siamo",
+    "chi c'è"
+   ],
+   "say": [
+    "Siamo in otto, ma cucino sempre per dodici."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Sono a posto, grazie.",
+   "en": "I'm fine, thank you (I've had enough)."
+  },
+  {
+   "it": "Era tutto buonissimo!",
+   "en": "It was all delicious!"
+  },
+  {
+   "it": "Non ce la faccio più!",
+   "en": "I can't manage any more!"
+  },
+  {
+   "it": "Solo un assaggio.",
+   "en": "Just a taste."
+  },
+  {
+   "it": "Grazie di tutto!",
+   "en": "Thank you for everything!"
+  }
+ ]
+}
