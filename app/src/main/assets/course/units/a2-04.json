@@ -181,13 +181,13 @@
           "instruction": "Riscaldamento: scegli la forma giusta.",
           "prompt": "Vado ___ banca.",
           "options": [
-            "alla",
+            "in",
             "la",
-            "nella",
-            "della"
+            "di",
+            "nel"
           ],
           "answer": 0,
-          "explanation": "A + la becomes alla."
+          "explanation": "With banca, ufficio, farmacia and other everyday places Italian uses in without the article: vado in banca."
         },
         {
           "type": "multiple_choice",

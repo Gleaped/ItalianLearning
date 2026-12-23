@@ -370,7 +370,8 @@
           "instruction": "Riscaldamento: completa.",
           "sentence": "Se domani ___ (fare) bello, andiamo in bici al lago.",
           "answers": [
-            "fa"
+            "fa",
+            "farà"
           ],
           "hint": "fare – tempo atmosferico",
           "explanation": "Real condition (type 1): se + presente: se fa bello."

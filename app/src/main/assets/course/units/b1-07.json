@@ -110,7 +110,8 @@
             "cercherò"
           ],
           "explanation": "Cercare keeps the hard sound before -e: cercherò.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "cercare – io, futuro"
         },
         {
           "type": "conjugation",
@@ -308,7 +309,8 @@
             "potrò"
           ],
           "explanation": "Potere has the short future stem potr-: potrò.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "potere – io, futuro"
         },
         {
           "type": "error_correction",
@@ -380,7 +382,7 @@
             "rimarrò",
             "resterò"
           ],
-          "hint": "rimanere – io",
+          "hint": "rimanere – io, futuro",
           "explanation": "Rimanere → rimarrò (double r). Restare → resterò means the same.",
           "stage": "warmup"
         },
@@ -659,7 +661,7 @@
           "answers": [
             "avrò finito"
           ],
-          "hint": "finire – io",
+          "hint": "finire – io, futuro anteriore",
           "explanation": "Finishing the meeting comes first: avrò finito. Then the future action: ti richiamerò.",
           "stage": "practise"
         },
@@ -671,7 +673,7 @@
           "answers": [
             "avrò letto"
           ],
-          "hint": "leggere – io",
+          "hint": "leggere – io, futuro anteriore",
           "explanation": "Leggere has an irregular participle: letto. The reading comes before the lending.",
           "stage": "practise"
         },
@@ -805,7 +807,7 @@
           "answers": [
             "sarà"
           ],
-          "hint": "essere – lei",
+          "hint": "essere – lei, futuro per fare un'ipotesi",
           "explanation": "A guess about where she is now: sarà = probabilmente è.",
           "stage": "practise"
         },
@@ -817,7 +819,7 @@
           "answers": [
             "avrà sbagliato"
           ],
-          "hint": "sbagliare – lui",
+          "hint": "sbagliare – lui, futuro anteriore per fare un'ipotesi",
           "explanation": "A guess about something that already happened: avrà sbagliato = probabilmente ha sbagliato.",
           "stage": "practise"
         },

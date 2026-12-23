@@ -548,7 +548,8 @@
           "answers": [
             "piacerebbe"
           ],
-          "explanation": "A wish: piacerebbe + infinitive."
+          "explanation": "A wish: piacerebbe + infinitive.",
+          "hint": "condizionale"
         },
         {
           "type": "grammar_note",
