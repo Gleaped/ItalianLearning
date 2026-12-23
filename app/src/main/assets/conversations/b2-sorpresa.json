@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Ehi, ciao! Sabato Giulia compie quarant'anni, e vorrei farle una festa a sorpresa. Che cosa ne pensi?"
+    "Ehi, ciao! Sabato Giulia compie quarant'anni, e vorrei farle una festa a sorpresa. Che cosa ne pensi?",
+    "Oh, meno male che ci sei! Giulia fa quarant'anni sabato, e avevo pensato a una festa a sorpresa. Tu che ne dici?"
    ],
    "expect": [
     {
@@ -96,7 +97,8 @@
   {
    "id": "place",
    "say": [
-    "Il problema è il posto. A casa mia siamo stretti, e al ristorante si spende troppo. Tu dove la faresti?"
+    "Il problema è il posto. A casa mia siamo stretti, e al ristorante si spende troppo. Tu dove la faresti?",
+    "Resta da trovare il posto: da me non c'è spazio, e il ristorante costa troppo. Tu dove la organizzeresti?"
    ],
    "expect": [
     {
@@ -167,7 +169,8 @@
   {
    "id": "lure",
    "say": [
-    "Mi piace. E adesso il difficile: con che scusa la portiamo lì senza che capisca?"
+    "Mi piace. E adesso il difficile: con che scusa la portiamo lì senza che capisca?",
+    "Ottima idea. Ma Giulia capisce sempre tutto! Che scusa troviamo per portarcela?"
    ],
    "expect": [
     {
@@ -258,7 +261,8 @@
   {
    "id": "secret",
    "say": [
-    "Però sua sorella parla troppo. E se Giulia scoprisse tutto prima di sabato?"
+    "Però sua sorella parla troppo. E se Giulia scoprisse tutto prima di sabato?",
+    "Ho un dubbio, però: sua sorella non sa tenere un segreto. E se Giulia venisse a saperlo prima?"
    ],
    "expect": [
     {
@@ -350,7 +354,8 @@
   {
    "id": "gift",
    "say": [
-    "E il regalo? Qualcuno propone un profumo, ma a me sembra triste. Tu che cosa le regaleresti?"
+    "E il regalo? Qualcuno propone un profumo, ma a me sembra triste. Tu che cosa le regaleresti?",
+    "E per il regalo? Io sono senza idee. Tu, al mio posto, che cosa le prenderesti?"
    ],
    "expect": [
     {
@@ -445,7 +450,8 @@
   {
    "id": "task",
    "say": [
-    "Allora dividiamoci i compiti: c'è da pensare alla torta, alla musica e agli inviti. Tu di che cosa ti occuperesti?"
+    "Allora dividiamoci i compiti: c'è da pensare alla torta, alla musica e agli inviti. Tu di che cosa ti occuperesti?",
+    "Bene, dividiamoci il lavoro: torta, musica, inviti. Tu che cosa preferiresti fare?"
    ],
    "expect": [
     {

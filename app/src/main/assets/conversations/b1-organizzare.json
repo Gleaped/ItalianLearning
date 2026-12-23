@@ -23,7 +23,8 @@
   {
    "id": "greet",
    "say": [
-    "Allora, per il compleanno di Marco facciamo una cena? Che giorno ti va bene?"
+    "Allora, per il compleanno di Marco facciamo una cena? Che giorno ti va bene?",
+    "Ehi, tra poco è il compleanno di Marco e non abbiamo ancora organizzato niente! Che giorno facciamo la cena?"
    ],
    "expect": [
     {
@@ -101,7 +102,8 @@
   {
    "id": "place",
    "say": [
-    "E dove andiamo? Al ristorante o a casa di qualcuno?"
+    "E dove andiamo? Al ristorante o a casa di qualcuno?",
+    "Bene. E dove si mangia? Prenotiamo un ristorante o stiamo a casa di qualcuno?"
    ],
    "expect": [
     {
@@ -164,7 +166,8 @@
   {
    "id": "who",
    "say": [
-    "Chi invitiamo? Tutti gli amici dell'università o solo il gruppo stretto?"
+    "Chi invitiamo? Tutti gli amici dell'università o solo il gruppo stretto?",
+    "E quanti siamo? Chiamiamo proprio tutti o solo gli amici più stretti?"
    ],
    "expect": [
     {
@@ -220,7 +223,8 @@
   {
    "id": "cost",
    "say": [
-    "E per il regalo e la cena di Marco? Paghiamo noi?"
+    "E per il regalo e la cena di Marco? Paghiamo noi?",
+    "Un'altra cosa: come facciamo con i soldi? La cena di Marco e il regalo li paghiamo noi?"
    ],
    "expect": [
     {

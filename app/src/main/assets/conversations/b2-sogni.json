@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Mancano due ore all'arrivo. Facciamo un gioco? Se tu vincessi un milione di euro, che cosa faresti?"
+    "Mancano due ore all'arrivo. Facciamo un gioco? Se tu vincessi un milione di euro, che cosa faresti?",
+    "Che viaggio lungo! Dai, giochiamo ai «se». Se domani vincessi un milione di euro, come lo useresti?"
    ],
    "expect": [
     {
@@ -95,7 +96,8 @@
   {
    "id": "work",
    "say": [
-    "Ma non ti annoieresti, senza lavorare?"
+    "Ma non ti annoieresti, senza lavorare?",
+    "E dopo un mese senza lavorare, non ti annoieresti?"
    ],
    "expect": [
     {
@@ -137,7 +139,8 @@
   {
    "id": "place",
    "say": [
-    "Seconda domanda: se potessi vivere in un altro posto, dove andresti? E perché?"
+    "Seconda domanda: se potessi vivere in un altro posto, dove andresti? E perché?",
+    "Andiamo avanti: se potessi vivere in qualunque posto del mondo, quale sceglieresti? E perché?"
    ],
    "expect": [
     {
@@ -230,7 +233,8 @@
   {
    "id": "past",
    "say": [
-    "Terza domanda, più seria: se tu potessi tornare indietro, che cosa faresti in modo diverso?"
+    "Terza domanda, più seria: se tu potessi tornare indietro, che cosa faresti in modo diverso?",
+    "Adesso una domanda difficile: se potessi tornare indietro di dieci anni, che cosa cambieresti?"
    ],
    "expect": [
     {
@@ -299,7 +303,8 @@
   {
    "id": "dinner",
    "say": [
-    "Ultima: se potessi cenare con una persona famosa, viva o morta, chi sceglieresti? E che cosa le chiederesti?"
+    "Ultima: se potessi cenare con una persona famosa, viva o morta, chi sceglieresti? E che cosa le chiederesti?",
+    "L'ultima, promesso: se potessi invitare a cena una persona famosa, anche del passato, chi inviteresti? E di che cosa parlereste?"
    ],
    "expect": [
     {
@@ -367,7 +372,8 @@
   {
    "id": "you",
    "say": [
-    "Adesso tocca a te: fammi una domanda con «se»."
+    "Adesso tocca a te: fammi una domanda con «se».",
+    "Basta, adesso mi riposo io. Inventa tu una domanda con «se»!"
    ],
    "expect": [
     {

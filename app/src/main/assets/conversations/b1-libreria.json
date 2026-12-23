@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Buongiorno! Guardi pure con calma. Oppure mi dica: che cosa cerchiamo?"
+    "Buongiorno! Guardi pure con calma. Oppure mi dica: che cosa cerchiamo?",
+    "Buongiorno! Cerca qualcosa di preciso, o La aiuto a scegliere?"
    ],
    "expect": [
     {
@@ -105,7 +106,8 @@
   {
    "id": "taste",
    "say": [
-    "Mi racconti: qual è l'ultimo libro che Le è piaciuto davvero, e perché?"
+    "Mi racconti: qual è l'ultimo libro che Le è piaciuto davvero, e perché?",
+    "Per consigliare bene devo sapere una cosa: quale libro Le è rimasto nel cuore, e perché?"
    ],
    "expect": [
     {
@@ -205,7 +207,8 @@
   {
    "id": "long",
    "say": [
-    "Guardi, avrei due idee. Questo è un romanzo di cinquecento pagine, un capolavoro. Quest'altro è una raccolta di racconti brevi. Quale preferirebbe?"
+    "Guardi, avrei due idee. Questo è un romanzo di cinquecento pagine, un capolavoro. Quest'altro è una raccolta di racconti brevi. Quale preferirebbe?",
+    "Ho due proposte. Un romanzo bellissimo, ma di cinquecento pagine, oppure una raccolta di racconti da leggere in pochi giorni. Che cosa preferirebbe?"
    ],
    "expect": [
     {
@@ -276,7 +279,8 @@
   {
    "id": "doubt",
    "say": [
-    "Le confesso una cosa: a molti clienti il finale non è piaciuto. A me invece sì, perché non spiega tutto. Lei come li preferisce, i finali?"
+    "Le confesso una cosa: a molti clienti il finale non è piaciuto. A me invece sì, perché non spiega tutto. Lei come li preferisce, i finali?",
+    "Devo avvertirla: il finale resta un po' aperto, e c'è chi si arrabbia. A Lei piacciono i finali così?"
    ],
    "expect": [
     {
@@ -352,7 +356,8 @@
   {
    "id": "digital",
    "say": [
-    "Ecco, mi piace parlare con chi ha delle idee. E mi tolga una curiosità: Lei legge anche sul telefono, o solo sulla carta?"
+    "Ecco, mi piace parlare con chi ha delle idee. E mi tolga una curiosità: Lei legge anche sul telefono, o solo sulla carta?",
+    "Complimenti, Lei sa quello che vuole. E mi dica: è per la carta, o legge anche sullo schermo?"
    ],
    "expect": [
     {
@@ -409,7 +414,8 @@
   {
    "id": "pay",
    "say": [
-    "Allora, che cosa facciamo? Lo prende?"
+    "Allora, che cosa facciamo? Lo prende?",
+    "E allora, che cosa ne pensa? Lo portiamo a casa?"
    ],
    "expect": [
     {
@@ -458,7 +464,8 @@
   {
    "id": "card",
    "say": [
-    "Carta o contanti? E Le faccio un pacchetto?"
+    "Carta o contanti? E Le faccio un pacchetto?",
+    "Perfetto. Paga con la carta o in contanti? E lo incarto, se è un regalo?"
    ],
    "expect": [
     {
