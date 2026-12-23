@@ -254,4 +254,15 @@ class GuidedSessionTest {
         val over = steps.fold(ActiveSession(steps)) { s, _ -> s.advance() }
         assertEquals(null, SessionSave.decode(SessionSave.encode(over, 20_000), 20_000))
     }
+
+    @Test
+    fun `every step can be opened`() {
+        val full = day(0).copy(story = story, weakDue = 5, mixAvailable = true, examDaysLeft = 60)
+        for (length in SessionLength.entries) for (round in 0 until 48) for (away in listOf(0, 20)) {
+            DayPlan.plan(length, full.copy(round = round, daysAway = away)).filter { it.kind != StepKind.REVIEW }.forEach { step ->
+                // Its own screen, or a lesson for the player: never neither, never both.
+                assertTrue(step.toString(), step.route.isNotEmpty() != (step.unitId.isNotEmpty() && step.lessonId.isNotEmpty()))
+            }
+        }
+    }
 }
