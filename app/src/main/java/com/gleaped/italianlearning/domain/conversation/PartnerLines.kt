@@ -9,14 +9,12 @@ import kotlinx.serialization.json.Json
  */
 @Serializable
 data class PartnerLines(
-    /** After an answer that needs no praise: a refusal, bad news, an opinion. */
+    /** After an answer that needs no praise: a refusal, an opinion, or something the scene does not know about. */
     val neutral: List<String> = listOf("Capisco."),
     /** After bad news. */
     val sorry: List<String> = listOf("Mi dispiace."),
-    /** After a full answer to an open question. */
-    val interest: List<String> = listOf("Capisco."),
     /** Asks for a little more after a very short answer. */
-    val followUp: List<String> = listOf("Come mai?"),
+    val followUp: List<String> = listOf("Cioè?"),
     /** The learner asked for a moment. */
     val wait: List<String> = listOf("Certo."),
     /** The learner does not know what to say. */
@@ -30,7 +28,7 @@ data class PartnerLines(
     /** The learner asked how to say something, or what a word means; the answer is shown on the screen. */
     val howToSay: List<String> = listOf("Certo."),
 ) {
-    val all: List<String> get() = neutral + sorry + interest + followUp + wait + noProblem + dontKnow + inItalian + moveOn + howToSay
+    val all: List<String> get() = neutral + sorry + followUp + wait + noProblem + dontKnow + inItalian + moveOn + howToSay
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }

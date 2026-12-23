@@ -47,7 +47,7 @@
      ],
      "next": "disagree1",
      "reply": [
-      "Ah, davvero? Interessante!"
+      "Ah, davvero? Allora sentiamo."
      ]
     },
     {
@@ -234,7 +234,12 @@
       "distribuire",
       "incentivare",
       "vietare",
-      "tetto"
+      "tetto",
+      "educare",
+      "informare",
+      "controlli",
+      "multe",
+      "bisogna"
      ],
      "next": "agree2",
      "reply": [

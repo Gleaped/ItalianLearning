@@ -25,7 +25,11 @@
       "scatole",
       "comprare",
       "imballare",
-      "mettere"
+      "mettere",
+      "libri",
+      "piatti",
+      "cucina",
+      "vestiti"
      ],
      "next": "boxes",
      "reply": [
@@ -320,7 +324,13 @@
       "gelato",
       "torta",
       "dolce",
-      "birra"
+      "birra",
+      "vino",
+      "qualsiasi cosa",
+      "quello che vuoi",
+      "risotto",
+      "pesce",
+      "insalata"
      ],
      "next": "bye",
      "reply": [

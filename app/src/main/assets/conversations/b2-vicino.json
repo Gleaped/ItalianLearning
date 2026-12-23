@@ -91,6 +91,15 @@
    "expect": [
     {
      "match": [
+      "non importa",
+      "lasci stare",
+      "lasci perdere",
+      "non fa niente"
+     ],
+     "next": "letgo"
+    },
+    {
+     "match": [
       "mezzanotte",
       "tardi",
       "undici",
@@ -102,7 +111,16 @@
       "regolamento",
       "condominio",
       "bambino",
-      "bambini"
+      "bambini",
+      "molto alta",
+      "troppo alta",
+      "troppo alto",
+      "dormire",
+      "dormo",
+      "rumore",
+      "si sente",
+      "ogni sera",
+      "ogni notte"
      ],
      "next": "admit"
     }
@@ -280,6 +298,13 @@
    "id": "bye",
    "say": [
     "Figuriamoci, anzi, grazie di avermelo detto di persona. Buona serata!"
+   ],
+   "end": true
+  },
+  {
+   "id": "letgo",
+   "say": [
+    "Va bene. Ma se la musica le dà ancora fastidio, me lo dica pure. Buona serata!"
    ],
    "end": true
   }

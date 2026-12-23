@@ -1,0 +1,102 @@
+a1-corso/why: Per lavoro | Perché mia moglie è italiana e voglio parlare con la sua famiglia | studio italiano perché mi piace la cultura
+a1-corso/free: Leggo | Nel tempo libero vado in palestra e poi cucino per la mia famiglia | mi piace guardare i film italiani la sera
+a1-presentarsi/where: Di Londra | Sono di Manchester ma adesso abito a Leeds con la mia famiglia | sono di Boston negli Stati Uniti
+a1-presentarsi/job: Sono insegnante | Lavoro in un ospedale come infermiera da dieci anni | faccio il cuoco in un ristorante
+a1-famiglia/where: A Londra | Mio figlio abita a Milano e mia figlia vive qui con me | i miei genitori vivono in Scozia
+a1-famiglia/like: Mangiamo insieme | La domenica cuciniamo tutti insieme e poi guardiamo un film | facciamo una passeggiata al parco
+a1-famiglia/photo: Che bel bambino | Complimenti, è bellissimo e sembra molto simpatico, va a scuola? | che carino ha i suoi occhi
+a2-parrucchiere/chat: Vado al mare | Sabato ho il matrimonio di mia cugina e domenica riposo | niente di speciale resto a casa
+a2-telefono/idea: Il cinema | Preferisco il concerto perché mi piace molto la musica dal vivo | andiamo a mangiare una pizza
+a2-telefono/where: In piazza | Ci troviamo davanti al cinema alle otto, va bene? | davanti alla stazione centrale
+b1-affitto/name: Mario Rossi, 340 1234567 | Mi chiamo John Smith e il mio numero è tre quattro zero uno due tre | sono Paul Brown il numero lo mando per messaggio
+b1-assistenza/greet: Internet non funziona | Buongiorno, da ieri sera la connessione cade continuamente e non riesco a lavorare | la mia televisione non si accende più
+b1-assistenza/tried: Ho spento e riacceso il modem | Ho provato a riavviare tutto e ho controllato i cavi ma non cambia niente | ho staccato la spina per cinque minuti
+b1-assistenza/phone: La mattina | Sono a casa giovedì tutto il giorno perché lavoro da casa | domani dopo le cinque
+b1-colloquio/greet: Mi chiamo Anna e ho trent'anni | Sono nato a Bristol, ho studiato economia e adesso lavoro in una piccola azienda da cinque anni | sono un ingegnere e vivo a Londra
+b1-colloquio/experience: Ho lavorato in un negozio | Ho lavorato tre anni in un ufficio e prima ho fatto uno stage in una banca | non ho mai lavorato sono appena laureato
+b1-colloquio/strength: Sono puntuale | Sono molto organizzato e mi piace lavorare in squadra con gli altri | imparo in fretta e non mi arrendo mai
+b1-colloquio/why: Per crescere | Perché la vostra azienda è innovativa e vorrei imparare cose nuove | ho bisogno di soldi
+b1-organizzare/who: Tutti | Secondo me invitiamo solo il gruppo stretto perché la casa è piccola | solo noi quattro e sua sorella
+b1-organizzare/cost: Dividiamo | Penso che sia giusto pagare tutti insieme e comprare un regalo con una colletta | sì paghiamo noi ovviamente
+b1-smarrimento/where: Ieri sul treno | Credo di averlo perso stamattina sull'autobus numero tre vicino alla stazione | ieri sera al ristorante
+b1-smarrimento/wherething: In metro | L'ho lasciato al bar della stazione verso le nove | stamattina al parco
+b1-smarrimento/describe: È nero | È un portafoglio marrone di pelle, abbastanza vecchio, con la mia foto dentro | ha una custodia rossa
+b1-smarrimento/inside: I miei documenti | C'erano la patente, due carte di credito e circa cinquanta euro | le chiavi di casa e una foto
+b1-vacanza/greet: Al mare in Sardegna | Quest'anno siamo andati in montagna sulle Dolomiti per due settimane | sono stato in grecia con gli amici
+b1-vacanza/home: Ho dormito | Ho letto molti libri, ho cucinato e ho visto gli amici | ho lavorato tutto il tempo
+b1-vacanza/homeproblem: Voglio andare al mare | L'anno prossimo vorrei visitare la Sicilia se ho abbastanza soldi | forse in scozia con la famiglia
+b1-vacanza/homeadvice: Vai in Sicilia | Secondo me dovresti andare in montagna perché a settembre c'è poca gente | puglia è bellissima a settembre
+b1-vacanza/weather: Bellissimo | Il posto era meraviglioso, c'era sempre il sole e faceva caldo | pioveva tutti i giorni
+b1-vacanza/rain: Andavo al museo | Quando pioveva restavamo in albergo e giocavamo a carte | guardavamo la televisione
+b1-vacanza/problem: Tutto bene | Purtroppo mi hanno rubato il portafoglio sull'autobus a Napoli | il volo era in ritardo di sei ore
+b1-vacanza/solve: Alla fine tutto bene | Siamo andati alla polizia e dopo due giorni hanno ritrovato tutto | abbiamo preso un altro treno
+b1-vacanza/best: La cena sul mare | Il momento più bello è stato guardare il tramonto dalla spiaggia con i miei figli | quando abbiamo mangiato la pizza a napoli
+b1-vacanza/advice: Sì certo | Assolutamente sì, ma prenota presto perché l'albergo è piccolo | dipende se ti piace il caldo
+b2-consiglio/problem: Che cosa è successo? | Mi dispiace tanto, se vuoi puoi raccontarmi tutto | come mai che succede
+b2-consiglio/advise: Parlerei con il capo | Al tuo posto chiederei un colloquio e gli spiegherei che così non posso andare avanti | cercherei un altro lavoro
+b2-consiglio/doubt: Non credo | Secondo me se gli parli con calma capirà, perché ha bisogno di te | devi pensare alla tua salute
+b2-esame-presentarsi/greet: Mi chiamo John e sono di Londra | Buongiorno, mi chiamo Sarah Miller, sono nata a Dublino ma vivo a Londra da dieci anni | sono anna vengo dalla scozia
+b2-esame-presentarsi/why: Per lavoro | Ho deciso di studiarlo perché la mia compagna è di Napoli e vorrei parlare con i suoi | mi piace viaggiare in italia
+b2-esame-presentarsi/how: Con un'app | Lo studio da due anni, seguo un corso la sera e guardo film italiani | da solo con i libri ogni mattina
+b2-esame-presentarsi/work: Lavoro in banca | Sono un infermiere e lavoro in un grande ospedale da molti anni | sono in pensione da un anno
+b2-esame-presentarsi/plans: Vorrei vivere in Italia | Spero di trasferirmi a Bologna e di lavorare in un'azienda italiana dopo l'esame | mi piacerebbe fare un viaggio in sicilia
+b2-malinteso/greet: Mi sono dimenticato | Scusami davvero, ho avuto una riunione fino a tardi e il telefono era scarico | ero malato con la febbre
+b2-malinteso/hurt: Avevo il telefono scarico | Hai ragione, avrei dovuto scriverti ma mi vergognavo troppo | mi sono addormentato sul divano
+b2-malinteso/imagine: Sarei venuto | Sarei venuto presto e ti avrei portato dei fiori | avrei comprato un quadro
+b2-malinteso/makeup: Ti offro una cena | Domenica vengo a vedere la mostra e dopo ti invito a mangiare | ti aiuto a smontare tutto domenica
+b2-malinteso/promise: Ti chiamo | Ti prometto che ti avviso subito con un messaggio e una telefonata | arriverò puntuale
+b2-opinione/greet: Penso che sia una buona idea | Secondo me è positivo perché si risparmia tempo e si inquina meno | non sono d'accordo per niente
+b2-opinione/depends: Dal lavoro | Dipende dal tipo di lavoro e da quanto spazio si ha a casa | dipende se hai bambini piccoli
+b2-opinione/why: Perché si risparmia tempo | Prima di tutto si evita il traffico, e poi si può stare di più con la famiglia | uno il traffico due i soldi
+b2-opinione/objection: È vero | Capisco il rischio, però si possono organizzare riunioni in ufficio due volte a settimana | non credo proprio
+b2-opinione/compromise: Due giorni a casa | Proporrei di lavorare in presenza tre giorni e da casa due | potremmo alternare le settimane
+b2-sogni/greet: Viaggerei | Se vincessi un milione comprerei una casa al mare e farei il giro del mondo | smetterei subito di lavorare
+b2-sogni/work: No mai | Non mi annoierei perché ho tanti hobby e mi piace leggere | sì dopo un po' sì
+b2-sogni/place: In Italia | Andrei a vivere a Roma perché amo la storia e il cibo | in un paese di montagna vicino al bosco
+b2-sogni/past: Studierei di più | Se potessi tornare indietro avrei studiato le lingue da giovane | passerei più tempo con i miei nonni
+b2-sogni/dinner: Con Leonardo | Sceglierei Dante e gli chiederei dove ha trovato tutta quella immaginazione | con paul mccartney per chiedergli delle canzoni
+b2-sogni/you: Se tu potessi volare, dove andresti? | Che cosa faresti se potessi vivere per sempre? | se fossi un animale quale saresti
+b2-sorpresa/greet: Che bella idea | Mi sembra un'idea fantastica, a lei piacciono molto le feste | secondo me lei odia le sorprese
+b2-sorpresa/place: Al parco | La farei a casa mia perché ho un giardino grande | possiamo affittare una sala
+b2-sorpresa/lure: Con una cena | Potremmo dirle che andiamo a fare un aperitivo solo io e lei | la invitiamo al cinema
+b2-sorpresa/secret: Pazienza | Se lo scoprisse farebbe finta di niente e sarebbe contenta lo stesso | non dire niente a sua sorella
+b2-sorpresa/gift: Un viaggio | Io le regalerei un fine settimana alle terme perché è sempre stanca | un profumo è carino secondo me
+b2-sorpresa/task: La torta | Mi occupo io della musica, preparo una lista delle sue canzoni preferite | posso portare da bere
+b2-trasloco/greet: Dagli scatoloni | Secondo me bisogna che tu faccia una lista e cominci dalla cucina | è meglio che butti le cose vecchie
+b2-trasloco/throw: Butta tutto | Non credo che ti servano, è meglio che le regali a qualcuno | mettile in cantina
+b2-trasloco/boxes: Chiama qualcuno | È meglio che tu chiami una ditta, è troppo pesante per te | lo facciamo insieme sabato
+b2-trasloco/brother: Sì viene | Temo che non venga, è meglio che tu chieda a un amico | spero che venga
+b2-trasloco/planb: Non pioverà | Nel caso che piova copriamo i mobili con la plastica | guardiamo le previsioni
+b2-trasloco/thanks: Una pizza | Vorrei che tu mi preparassi le tue famose lasagne | qualsiasi cosa va bene
+b2-vicino/react: È mezzanotte | Capisco, ma è quasi mezzanotte e domani mi alzo presto per lavorare | il mio bambino non riesce a dormire
+b2-vicino/admit: Abbassi il volume | Potrebbe abbassare il volume dopo le undici, o usare le cuffie | dopo le dieci niente musica
+c1-cena/greet: Mi è piaciuto molto | Mi ha colpito soprattutto il modo in cui il regista racconta i silenzi | per quanto sia lento l'ho trovato bellissimo
+c1-cena/why: La recitazione | Mi ha convinto l'interpretazione della protagonista, molto meno la sceneggiatura | la musica e i paesaggi
+c1-cena/char: Coraggiosa | Non è che sia egoista, è che non ce la faceva più a vivere come voleva il marito | a me è sembrata molto sola
+c1-cena/end: Che tornerà | Secondo me il regista voleva lasciare a noi la libertà di decidere | come se fosse tutto un sogno
+c1-cena/art: Riflettere | Per quanto mi piaccia ridere, credo che un film debba far pensare | dipende dall'umore della serata
+c1-cena/advice: Un vecchio film | Ti farei vedere Ladri di biciclette perché è un classico che parla ancora di noi | un film di fellini
+c1-condominio/greet: Sono contrario | Capisco l'urgenza, però quarantamila euro mi sembrano una cifra eccessiva | sono favorevole per la sicurezza
+c1-condominio/why: I preventivi | Vorrei vedere almeno altri due preventivi prima di decidere | non tutti possono pagare
+c1-condominio/quotes: Intanto mettiamo una rete | Nel frattempo si può mettere in sicurezza la facciata con una rete provvisoria | tre mesi non sono tanti
+c1-condominio/instal: A rate | Si potrebbe pagare in dodici rate mensili, a patto che ci sia un fondo per chi è in difficoltà | usiamo il fondo del condominio
+c1-condominio/terms: Con garanzie scritte | Voterei a favore purché ci siano tre preventivi e una penale per i ritardi | a patto che si paghi a rate
+c1-condominio/noise: Orari precisi | Si potrebbe iniziare dopo le dieci e avvisarla con un calendario settimanale | facciamo i lavori nel pomeriggio
+c1-dibattito/greet: Sono d'accordo | In parte ha ragione, però il turismo è anche una risorsa fondamentale | secondo me esagera
+c1-dibattito/agree1: Gli affitti brevi | Secondo me la causa principale sono gli affitti brevi che cacciano i residenti | le navi da crociera
+c1-dibattito/disagree1: È l'economia | È vero che molti se ne vanno, ma il turismo dà lavoro a migliaia di persone | non è colpa dei turisti
+c1-dibattito/nuance1: Il lavoro | Il turismo porta ricchezza ma andrebbe gestito con regole precise | dipende da come si gestisce
+c1-dibattito/concede: Un ticket | Proporrei un numero chiuso nei mesi estivi e una tassa per chi resta un solo giorno | limitare gli affitti brevi
+c1-dibattito/measure: Il numero chiuso | Limiterei le crociere e incentiverei il turismo fuori stagione | una tassa di ingresso
+c1-intervista/greet: Secondo me è un problema | A mio avviso è entrambe le cose: porta ricchezza ma svuota i centri storici | dipende dalla città
+c1-intervista/example: Venezia | Basti pensare a Firenze, dove trovare un affitto è diventato quasi impossibile | i negozi di souvenir al posto del panettiere
+c1-intervista/concede: È vero | Lo ammetto, tuttavia si potrebbero finanziare i monumenti senza riempire le città | i monumenti esistevano prima dei turisti
+c1-intervista/solution: Un biglietto d'ingresso | Bisognerebbe limitare gli affitti brevi e distribuire i turisti durante tutto l'anno | prenotazione obbligatoria
+c1-intervista/conclude: Insomma, rispettiamo le città | In conclusione, il turismo va governato, non subìto | tutto sommato serve equilibrio
+c1-progetto/greet: Una biblioteca | Vorremmo trasformarlo in un centro culturale con laboratori, concerti e corsi per i ragazzi | un mercato con i produttori locali
+c1-progetto/who: I giovani | Ne hanno bisogno soprattutto gli anziani soli e le famiglie del quartiere | abbiamo raccolto trecento firme
+c1-progetto/money: Con i fondi europei | Pensiamo di partecipare a un bando regionale e di cercare sponsor privati | ci sono tanti volontari
+c1-progetto/noise: Chiudiamo alle dieci | Fisseremmo orari precisi e li inviteremmo a un'assemblea per ascoltarli | oggi è abbandonato ed è peggio
+c1-progetto/terms: Sei mesi di prova | Le proporrei un anno sperimentale con conti pubblici e un comitato responsabile | a condizione che ci dia le chiavi
+c1-progetto/sum: È un'occasione da non perdere | Gli direi che questo spazio può ridare vita al quartiere e costa meno che lasciarlo chiuso | pensi ai giovani
+c1-trattativa/why: Ho raggiunto tutti gli obiettivi | In questi tre anni ho gestito due progetti importanti e ho portato nuovi clienti | ho più responsabilità di prima

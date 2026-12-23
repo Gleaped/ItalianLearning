@@ -90,6 +90,18 @@
    "expect": [
     {
      "match": [
+      "scontrino non",
+      "scontrino ma",
+      "non ho lo scontrino",
+      "perso lo scontrino"
+     ],
+     "next": "want",
+     "reply": [
+      "Non è un problema, cerchiamo il suo ordine nel sistema."
+     ]
+    },
+    {
+     "match": [
       "scontrino",
       "fattura",
       "ricevuta"

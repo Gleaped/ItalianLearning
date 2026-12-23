@@ -28,6 +28,15 @@
    "expect": [
     {
      "match": [
+      "non posso"
+     ],
+     "next": "place",
+     "reply": [
+      "Peccato! Allora un altro giorno lo troviamo."
+     ]
+    },
+    {
+     "match": [
       "venerdì",
       "venerdi"
      ],

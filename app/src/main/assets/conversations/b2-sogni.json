@@ -198,6 +198,21 @@
      "reply": [
       "Una grande città, teatri e rumore."
      ]
+    },
+    {
+     "match": [
+      "Giappone",
+      "America",
+      "Spagna",
+      "Grecia",
+      "Australia",
+      "Francia",
+      "Portogallo",
+      "Canada",
+      "Scozia",
+      "Irlanda"
+     ],
+     "next": "past"
     }
    ],
    "reprompt": [
@@ -237,7 +252,8 @@
       "niente",
       "nulla",
       "rifarei tutto",
-      "non cambierei"
+      "non cambierei",
+      "non mi piace questa domanda"
      ],
      "next": "dinner",
      "reply": [
@@ -383,6 +399,14 @@
      "reply": [
       "Bella domanda, ci devo pensare."
      ]
+    },
+    {
+     "match": [
+      "non mi viene in mente",
+      "non ho domande",
+      "nessuna domanda"
+     ],
+     "next": "bye"
     }
    ],
    "reprompt": [

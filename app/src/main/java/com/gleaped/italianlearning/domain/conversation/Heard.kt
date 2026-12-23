@@ -42,13 +42,28 @@ class Heard private constructor(
     val isNegative: Boolean by lazy { denied.any { it } || affirmed.any { it in BAD_WORDS || it in BAD_NEWS } }
 
     /** Something sad happened: an illness, a loss, a job gone. */
-    val isBadNews: Boolean by lazy { affirmed.any { it in BAD_NEWS } }
+    val isBadNews: Boolean by lazy {
+        val atWork = tokens.any { it in HOSPITAL_WORK || it.startsWith("lavor") }
+        affirmed.any { it in BAD_NEWS && !(it == "ospedale" && atWork) }
+    }
 
     /** "No", "no, mai": a plain no, which needs no example. */
     val isRefusal: Boolean by lazy { isNegative || tokens.firstOrNull() == "no" }
 
     /** Only "sì", "certo" or "no, grazie", with nothing else in it. */
     val isBareYesNo: Boolean by lazy { tokens.any { it in YES_NO } && tokens.all { it in YES_NO || it == "grazie" } }
+
+    /** "Ci sta", "volentieri", "ci penso io": a yes, which has no why. */
+    val isAgreement: Boolean by lazy { tokens.size <= 5 && AGREEMENTS.any { tokens.containsAll(it) } && !isNegative }
+
+    /**
+     * Turns the question round, as people do and recognisers write without a mark: "e tu cosa ne pensi",
+     * "e lei quando parte". "E lei ha detto…" tells a story, so *e lei* needs a question word.
+     */
+    val asksBack: Boolean by lazy {
+        tokens.size <= 8 && (ASKING_BACK.any { tokens.take(it.size) == it } ||
+            (ASKING_BACK_POLITELY.any { tokens.take(it.size) == it } && tokens.drop(2).any { it in QUESTION_WORDS || it == "che" }))
+    }
 
     /** What was said before a question at the end: "Di Londra" in "Di Londra, e tu?". */
     val beforeQuestion: String? by lazy {
@@ -63,7 +78,7 @@ class Heard private constructor(
     }
 
     val isQuestion: Boolean by lazy {
-        '?' in text || tokens.take(3).any { it in QUESTION_WORDS } || opensWithQuestion
+        '?' in text || asksBack || tokens.take(3).any { it in QUESTION_WORDS } || opensWithQuestion
     }
 
     /** Opens with a question word or a verb that asks: "Quando mi chiamate?", "Posso…?". */
@@ -116,6 +131,27 @@ class Heard private constructor(
             "ospedale", "incidente", "operato", "operata", "separato", "separata", "divorziato", "divorziata", "funerale",
         )
 
+        /** "Lavoro in un ospedale" is a job, not a misfortune. */
+        private val HOSPITAL_WORK = setOf("infermiere", "infermiera", "infermieri", "medico", "dottore", "dottoressa", "chirurgo", "turno", "turni", "ostetrica")
+
+        private val AGREEMENTS = listOf(listOf("va", "bene"), listOf("volentieri"), listOf("ci", "penso", "io"), listOf("d", "accordo"), listOf("figurati"))
+        private val ASKING_BACK = listOf(listOf("e", "tu"), listOf("ma", "tu"), listOf("e", "a", "te"), listOf("e", "voi"))
+        private val ASKING_BACK_POLITELY = listOf(listOf("e", "lei"), listOf("ma", "lei"), listOf("secondo", "te"), listOf("secondo", "lei"))
+
+        /** Everyday ways to say a plainer thing the scenes listen for. */
+        private val EVERYDAY = listOf(
+            "non ce la (?:faccio|fo)" to "non posso",
+            "ci (?:sta|sto|stiamo)" to "sì va bene",
+            "vabb[eè]'?" to "va bene",
+            "(?<!cosa )fai tu|vedi tu|fate voi" to "decidi tu",
+            "faccia lei" to "decida lei",
+            "(?:sono )?(?:molto |troppo )?incasinat[oa]" to "ho impegni, sono occupato",
+            "un casino" to "molti impegni",
+            "mi sa" to "penso",
+        ).map { (said, plain) -> Regex("(?<!\\p{L})(?:$said)(?!\\p{L})", RegexOption.IGNORE_CASE) to plain }
+
+        private fun plain(text: String): String = EVERYDAY.fold(text.replace('’', '\'')) { t, (said, plain) -> said.replace(t, plain) }
+
         private val YES_NO = setOf("sì", "si", "no", "certo", "forse", "ok", "okay")
 
         private val FUNCTION_WORDS = setOf(
@@ -138,13 +174,15 @@ class Heard private constructor(
         private val QUESTION_STARTS = listOf(
             listOf("posso"), listOf("possiamo"), listOf("potrei"), listOf("avete"), listOf("ha"), listOf("hai"), listOf("puo"), listOf("puoi"),
             listOf("c", "e"), listOf("ci", "sono"), listOf("si", "puo"), listOf("e", "possibile"), listOf("che", "cosa"), listOf("a", "che", "ora"),
-            listOf("non", "c", "e"), listOf("non", "ci", "sono"), listOf("non", "avete"), listOf("accettate"), listOf("mi", "puo"), listOf("mi", "puoi"),
+            listOf("non", "c", "e"), listOf("non", "ci", "sono"), listOf("non", "avete"), listOf("accettate"), listOf("con", "chi"),
+            listOf("perche", "vuole"), listOf("perche", "vuoi"), listOf("perche", "me", "lo"), listOf("mi", "puo"), listOf("mi", "puoi"),
         )
 
         /** "Che gusti avete" asks; "che bel bambino" does not. */
         private val ASKED_OF_OTHERS = setOf("avete", "hai", "ha", "costa", "consigli", "consiglia")
 
-        fun of(text: String): Heard {
+        fun of(said: String): Heard {
+            val text = plain(said)
             val tokens = ArrayList<String>()
             val breakBefore = HashSet<Int>()
             WORD.findAll(text).forEach { m ->

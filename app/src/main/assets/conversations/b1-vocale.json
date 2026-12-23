@@ -1,0 +1,479 @@
+{
+ "id": "b1-vocale",
+ "title": "Il vocale di Matteo",
+ "level": "B1",
+ "setting": "Matteo has sent you one of his endless voice messages. You send him a voice message back.",
+ "goal": "Work out what Matteo wants, say yes or no, and settle when and how (ci sta, mi sa che, non ce la faccio).",
+ "partner": "Matteo",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "slots": {
+  "day": [
+   "venerdì",
+   "sabato",
+   "domenica"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Oh, eccomi, un altro vocale, lo so, lo so! Allora, niente, stessa storia dell'altra volta: domenica portiamo in gita la nonna, ma la macchina è ancora dal meccanico. Che dici, mi salvi di nuovo?"
+ ],
+ "phrases": [
+  {
+   "it": "Ho ascoltato il tuo vocale.",
+   "en": "I listened to your voice message."
+  },
+  {
+   "it": "Ci sta, dai!",
+   "en": "Sounds good, go on then!"
+  },
+  {
+   "it": "Mi sa che domenica non ce la faccio.",
+   "en": "I reckon I can't manage Sunday."
+  },
+  {
+   "it": "Passo a prenderti alle nove.",
+   "en": "I'll pick you up at nine."
+  },
+  {
+   "it": "Ci sentiamo dopo.",
+   "en": "Talk later."
+  }
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Oh, ciao! Allora, niente, ti volevo dire… domenica portiamo mia nonna in collina, sopra Bologna, perché compie novant'anni. Solo che la macchina è dal meccanico, e insomma… tu la macchina ce l'hai, no?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ho la macchina",
+      "non ce l'ho",
+      "non guido",
+      "senza macchina",
+      "non ho la patente"
+     ],
+     "next": "train",
+     "reply": [
+      "Ah, giusto. Vabbè, allora ci inventiamo qualcosa."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "non mi va",
+      "non vengo",
+      "lavoro",
+      "ho da fare",
+      "impegni",
+      "occupato",
+      "occupata"
+     ],
+     "next": "otherday",
+     "reply": [
+      "Eh, lo immaginavo."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "ce l'ho",
+      "certo",
+      "volentieri",
+      "va bene",
+      "vi porto",
+      "ti porto",
+      "vengo",
+      "ci penso io",
+      "auguri"
+     ],
+     "next": "time",
+     "reply": [
+      "Grande! Mia nonna ti adora già."
+     ]
+    },
+    {
+     "match": [
+      "cosa vuoi",
+      "che cosa vuoi",
+      "ti serve la macchina",
+      "vuoi la macchina",
+      "un passaggio",
+      "in prestito",
+      "dove andate"
+     ],
+     "next": "time",
+     "reply": [
+      "Ecco, sì: ci serve un passaggio. Vieni anche tu, eh, a pranzo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Insomma: domenica ci porti tu, in macchina?"
+   ],
+   "hint": "Say yes or no: Sì, vi porto io. / Mi sa che domenica non ce la faccio.",
+   "model": "Ciao Matteo! Sì, ce l'ho: vi porto volentieri.",
+   "otherwise": "time",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "otherday",
+   "say": [
+    "E se facciamo sabato? Alla nonna non cambia niente, dice che a novant'anni ogni giorno è domenica."
+   ],
+   "expect": [
+    {
+     "match": [
+      "sabato va bene",
+      "sabato",
+      "sì",
+      "va bene",
+      "meglio",
+      "perfetto",
+      "volentieri",
+      "certo"
+     ],
+     "next": "time",
+     "reply": [
+      "Sabato, ottimo. Lo dico alla nonna."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "no",
+      "non posso",
+      "neanche",
+      "nemmeno",
+      "mi dispiace",
+      "purtroppo"
+     ],
+     "next": "train",
+     "reply": [
+      "Va bene, va bene, non ti stresso più."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Sabato ti va meglio?"
+   ],
+   "hint": "Accept or refuse: Sabato ci sta! / Mi dispiace, neanche sabato.",
+   "model": "Sabato ci sta! Tutto il giorno.",
+   "otherwise": "time"
+  },
+  {
+   "id": "train",
+   "say": [
+    "Senti, e se prendiamo il treno e poi un taxi? Oppure chiedo la macchina a mio cugino, che però guida come un pazzo. Tu che faresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "treno",
+      "taxi"
+     ],
+     "next": "gift",
+     "reply": [
+      "Treno e taxi. Alla nonna piace guardare dal finestrino."
+     ]
+    },
+    {
+     "match": [
+      "cugino",
+      "macchina di tuo cugino"
+     ],
+     "next": "gift",
+     "reply": [
+      "Coraggioso! Gli dico di andare piano."
+     ]
+    },
+    {
+     "match": [
+      "autobus",
+      "pullman",
+      "noleggiare",
+      "noleggio",
+      "affittare",
+      "amico",
+      "amica"
+     ],
+     "next": "gift",
+     "reply": [
+      "Mica male come idea. Non ci avevo pensato."
+     ]
+    },
+    {
+     "match": [
+      "decidi tu",
+      "uguale",
+      "non saprei"
+     ],
+     "next": "gift",
+     "reply": [
+      "Allora treno, così arriviamo tutti interi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Treno o cugino? Dammi un consiglio."
+   ],
+   "hint": "Give advice: Al tuo posto prenderei il treno, perché…",
+   "model": "Al tuo posto prenderei il treno: è più comodo per la nonna.",
+   "otherwise": "gift",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "time",
+   "say": [
+    "Allora, il pranzo è all'una e ci vuole un'oretta, con le curve anche di più. A che ora passi a prenderci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "alle nove",
+      "alle otto",
+      "alle dieci",
+      "presto"
+     ],
+     "next": "gift",
+     "reply": [
+      "Così presto? Va bene, metto tre sveglie."
+     ]
+    },
+    {
+     "match": [
+      "alle undici",
+      "alle undici e mezza",
+      "a mezzogiorno",
+      "alle dodici"
+     ],
+     "next": "gift",
+     "reply": [
+      "Perfetto, così la nonna fa colazione con calma."
+     ]
+    },
+    {
+     "match": [
+      "decidi tu",
+      "quando vuoi",
+      "quando volete",
+      "uguale"
+     ],
+     "next": "gift",
+     "reply": [
+      "Allora facciamo alle undici."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Verso le undici ti va bene?"
+   ],
+   "hint": "Give a time: Passo a prendervi alle undici.",
+   "model": "Passo a prendervi alle undici, così facciamo con calma.",
+   "otherwise": "gift"
+  },
+  {
+   "id": "gift",
+   "say": [
+    "Ultima cosa, giuro! Il regalo. Mia nonna dice che non vuole niente, ma se non le portiamo niente poi ci resta male. Hai un'idea?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "fiori",
+      "pianta",
+      "rose"
+     ],
+     "next": "bye0",
+     "reply": [
+      "I fiori! Semplice, e lei si commuove di sicuro."
+     ]
+    },
+    {
+     "match": [
+      "foto",
+      "album",
+      "fotografie",
+      "cornice"
+     ],
+     "next": "bye0",
+     "reply": [
+      "Un album di foto… mi sa che piange. Ma è perfetto."
+     ]
+    },
+    {
+     "match": [
+      "torta",
+      "dolce",
+      "cioccolatini",
+      "vino",
+      "biscotti"
+     ],
+     "next": "bye0",
+     "reply": [
+      "Qualcosa di buono, ci sta sempre."
+     ]
+    },
+    {
+     "match": [
+      "libro",
+      "sciarpa",
+      "maglione",
+      "coperta",
+      "profumo",
+      "gioiello",
+      "orecchini"
+     ],
+     "next": "bye0",
+     "reply": [
+      "Mica male! Quella che ha è del secolo scorso."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "non saprei",
+      "nessuna idea",
+      "decidi tu",
+      "non lo so"
+     ],
+     "next": "bye0",
+     "reply": [
+      "Siamo in due. Allora fiori, con i fiori non si sbaglia mai."
+     ]
+    },
+    {
+     "match": [
+      "canzone",
+      "video",
+      "lettera",
+      "biglietto",
+      "viaggio",
+      "cena"
+     ],
+     "next": "bye0",
+     "reply": [
+      "Che idea carina! Questa me la segno."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un'idea, una sola: fiori, un libro, un dolce?"
+   ],
+   "hint": "Suggest a present and say why: Le porterei un album di foto, perché…",
+   "model": "Le porterei un album con le foto di famiglia, così si commuove.",
+   "otherwise": "bye0",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "bye0",
+   "say": [
+    "Ok, allora siamo a posto. Ci sentiamo per gli ultimi dettagli, e prometto: la prossima volta ti scrivo un messaggio di due righe. Ci credi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non ci credo",
+      "mai",
+      "impossibile",
+      "ti conosco"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ah ah, hai ragione, non ci credo nemmeno io."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "ci credo",
+      "va bene",
+      "a dopo",
+      "ciao",
+      "ci sentiamo",
+      "volentieri"
+     ],
+     "next": "bye",
+     "reply": [
+      "Che fiducia! Sei l'unica persona al mondo."
+     ]
+    },
+    {
+     "match": [
+      "mi piacciono",
+      "i tuoi vocali",
+      "come un podcast",
+      "divertenti"
+     ],
+     "next": "bye",
+     "reply": [
+      "Lo sapevo! Allora il prossimo dura dieci minuti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ci credi o no?"
+   ],
+   "hint": "Joke with him: Non ci credo! / Va bene, ci sentiamo dopo.",
+   "model": "No, non ci credo, ti conosco! Ci sentiamo dopo.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "A dopo, e grazie! Un bacio alla mamma… no, scusa, è l'abitudine. Ciao!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanti anni compie",
+    "quanti anni ha"
+   ],
+   "say": [
+    "Novanta, e cammina più veloce di me."
+   ]
+  },
+  {
+   "match": [
+    "dove andate",
+    "dove andiamo",
+    "dov'è il ristorante",
+    "quale ristorante"
+   ],
+   "say": [
+    "In una trattoria sui colli, sopra Bologna."
+   ]
+  },
+  {
+   "match": [
+    "quante persone",
+    "quanti siamo",
+    "chi viene"
+   ],
+   "say": [
+    "Siamo in quattro: io, la nonna, mia sorella e tu."
+   ]
+  },
+  {
+   "match": [
+    "che cosa ha la macchina",
+    "cos'ha la macchina",
+    "che cosa è successo alla macchina"
+   ],
+   "say": [
+    "Boh, faceva un rumore strano. Il meccanico rideva, brutto segno."
+   ]
+  }
+ ]
+}

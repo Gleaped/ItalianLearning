@@ -26,7 +26,10 @@
       "isola",
       "Sardegna",
       "Sicilia",
-      "Puglia"
+      "Puglia",
+      "Grecia",
+      "Croazia",
+      "Spagna"
      ],
      "next": "weather",
      "reply": [
@@ -56,7 +59,10 @@
       "Parigi",
       "Londra",
       "Barcellona",
-      "museo"
+      "museo",
+      "Germania",
+      "Francia",
+      "Inghilterra"
      ],
      "next": "weather",
      "reply": [
@@ -123,6 +129,16 @@
      "reply": [
       "Bello, senza fretta."
      ]
+    },
+    {
+     "match": [
+      "ho lavorato",
+      "lavoro",
+      "pulito",
+      "sistemato",
+      "dipinto"
+     ],
+     "next": "homeproblem"
     }
    ],
    "reprompt": [
@@ -154,7 +170,14 @@
       "Sicilia",
       "Sardegna",
       "Firenze",
-      "Napoli"
+      "Napoli",
+      "Scozia",
+      "Grecia",
+      "Spagna",
+      "Francia",
+      "Irlanda",
+      "treno",
+      "campeggio"
      ],
      "next": "homeadvice",
      "reply": [
@@ -325,7 +348,16 @@
       "carte",
       "giocavo",
       "dormivo",
-      "giocavamo"
+      "giocavamo",
+      "guardavamo",
+      "guardavo",
+      "televisione",
+      "film",
+      "leggevamo",
+      "dormivamo",
+      "stavo",
+      "stavamo",
+      "aspettavamo"
      ],
      "next": "problem",
      "reply": [
@@ -488,11 +520,28 @@
       "telefonato",
       "chiesto",
       "aspettato",
-      "aiutato"
+      "aiutato",
+      "preso un altro",
+      "abbiamo preso",
+      "ho preso",
+      "cambiato"
      ],
      "next": "best",
      "reply": [
       "Hai fatto bene."
+     ]
+    },
+    {
+     "match": [
+      "tutto bene",
+      "bene",
+      "benissimo",
+      "a posto",
+      "risolto"
+     ],
+     "next": "best",
+     "reply": [
+      "Meno male!"
      ]
     }
    ],
@@ -593,9 +642,10 @@
       "dovresti",
       "devi andarci",
       "assolutamente",
-      "vai",
+      "vacci",
       "certo",
-      "settembre"
+      "settembre",
+      "ci vai"
      ],
      "next": "bye",
      "reply": [

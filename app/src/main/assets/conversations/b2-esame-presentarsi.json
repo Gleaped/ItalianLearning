@@ -1,245 +1,248 @@
 {
-  "id": "b2-esame-presentarsi",
-  "title": "All'esame orale: parlare di sé",
-  "level": "B2",
-  "setting": "The CELI 3 oral starts with a few minutes of conversation with the examiner about you.",
-  "goal": "Introduce yourself, say why you study Italian, talk about your work or studies, and your plans, in full sentences.",
-  "partner": "l'esaminatrice",
-  "partnerVoice": "woman",
-  "minutes": 6,
-  "start": "greet",
-  "again": [
-    "Buongiorno, si accomodi. Cominciamo come l'altra volta: mi parli un po' di lei. Come si chiama e di dov'è?"
-  ],
-  "states": [
+ "id": "b2-esame-presentarsi",
+ "title": "All'esame orale: parlare di sé",
+ "level": "B2",
+ "setting": "The CELI 3 oral starts with a few minutes of conversation with the examiner about you.",
+ "goal": "Introduce yourself, say why you study Italian, talk about your work or studies, and your plans, in full sentences.",
+ "partner": "l'esaminatrice",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Buongiorno, si accomodi. Cominciamo come l'altra volta: mi parli un po' di lei. Come si chiama e di dov'è?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, si accomodi pure. Per cominciare, mi parli un po' di lei: come si chiama e di dov'è?"
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Buongiorno, si accomodi pure. Per cominciare, mi parli un po' di lei: come si chiama e di dov'è?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "chiamo",
-            "sono",
-            "nome",
-            "vengo",
-            "abito",
-            "vivo",
-            "nato",
-            "nata"
-          ],
-          "next": "why"
-        }
-      ],
-      "reprompt": [
-        "Mi dica pure qualcosa di lei: nome, città…"
-      ],
-      "hint": "Say your name and where you're from: Mi chiamo… e sono di…",
-      "model": "Buongiorno. Mi chiamo Marco e sono inglese, di Leeds, ma vivo a Londra da dieci anni.",
-      "otherwise": "why",
-      "open": true,
-      "minContent": 2
-    },
-    {
-      "id": "why",
-      "say": [
-        "Piacere. E perché ha deciso di studiare l'italiano?",
-        "Molto bene. Come mai studia l'italiano?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "perché",
-            "perche",
-            "lavoro",
-            "viaggi",
-            "viaggiare",
-            "famiglia",
-            "cultura",
-            "amici",
-            "italia",
-            "musica",
-            "cucina",
-            "arte",
-            "piace",
-            "passione"
-          ],
-          "next": "how"
-        }
-      ],
-      "reprompt": [
-        "Quali sono i motivi per cui studia l'italiano?"
-      ],
-      "hint": "Give a reason with perché: Studio l'italiano perché…",
-      "model": "Ho deciso di studiare l'italiano perché amo la cultura italiana e vado spesso in Italia per lavoro.",
-      "otherwise": "how",
-      "open": true,
-      "followUp": [
-        "Come mai?"
-      ]
-    },
-    {
-      "id": "how",
-      "say": [
-        "Interessante. E come lo studia? Da quanto tempo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "anni",
-            "anno",
-            "mesi",
-            "corso",
-            "app",
-            "lezioni",
-            "insegnante",
-            "da solo",
-            "da sola",
-            "libri",
-            "film",
-            "ogni giorno",
-            "studio"
-          ],
-          "next": "work"
-        }
-      ],
-      "reprompt": [
-        "Da quanto tempo studia, e in che modo?"
-      ],
-      "hint": "Say since when and how: Lo studio da due anni, con un'app e…",
-      "model": "Lo studio da circa due anni, ogni giorno con un'app, e guardo film italiani con i sottotitoli.",
-      "otherwise": "work",
-      "open": true
-    },
-    {
-      "id": "work",
-      "say": [
-        "E di che cosa si occupa nella vita? Lavora, studia?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "lavoro",
-            "lavora",
-            "faccio",
-            "sono",
-            "studio",
-            "ufficio",
-            "azienda",
-            "insegnante",
-            "ingegnere",
-            "medico",
-            "pensione",
-            "impiegato",
-            "impiegata",
-            "libero professionista"
-          ],
-          "next": "plans"
-        }
-      ],
-      "reprompt": [
-        "Che lavoro fa?"
-      ],
-      "hint": "Describe your job: Lavoro come… / Mi occupo di…",
-      "model": "Lavoro come ingegnere in un'azienda che produce software, e mi occupo soprattutto di progetti internazionali.",
-      "otherwise": "plans",
-      "open": true,
-      "minContent": 2
-    },
-    {
-      "id": "plans",
-      "say": [
-        "E in futuro, come pensa di usare l'italiano? Ha dei progetti?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "vorrei",
-            "spero",
-            "mi piacerebbe",
-            "penso",
-            "progetto",
-            "futuro",
-            "trasferirmi",
-            "vivere",
-            "lavorare",
-            "viaggiare",
-            "certificato",
-            "esame"
-          ],
-          "next": "close"
-        }
-      ],
-      "reprompt": [
-        "Che progetti ha per il futuro?"
-      ],
-      "hint": "Talk about plans with vorrei / mi piacerebbe / spero di…",
-      "model": "Mi piacerebbe trasferirmi in Italia tra qualche anno, e spero che questo certificato mi aiuti a trovare lavoro.",
-      "otherwise": "close",
-      "open": true
-    },
-    {
-      "id": "close",
-      "say": [
-        "Benissimo, grazie. Adesso passiamo alla seconda parte della prova."
-      ],
-      "expect": [
-        {
-          "match": [
-            "grazie",
-            "ringrazio",
-            "perfetto",
-            "benissimo",
-            "ottimo",
-            "piacere",
-            "arrivederci",
-            "buona",
-            "ciao",
-            "a presto",
-            "va bene",
-            "d'accordo",
-            "certo"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Possiamo passare alla seconda parte?"
-      ],
-      "hint": "Say you're ready: Certo, va bene.",
-      "model": "Certo, va bene. Grazie.",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Bene, cominciamo."
-      ],
-      "end": true
+     "match": [
+      "chiamo",
+      "sono",
+      "nome",
+      "vengo",
+      "abito",
+      "vivo",
+      "nato",
+      "nata"
+     ],
+     "next": "why"
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Mi dica pure qualcosa di lei: nome, città…"
+   ],
+   "hint": "Say your name and where you're from: Mi chiamo… e sono di…",
+   "model": "Buongiorno. Mi chiamo Marco e sono inglese, di Leeds, ma vivo a Londra da dieci anni.",
+   "otherwise": "why",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "why",
+   "say": [
+    "Piacere. E perché ha deciso di studiare l'italiano?",
+    "Molto bene. Come mai studia l'italiano?"
+   ],
+   "expect": [
     {
-      "it": "Mi chiamo… e vivo a… da dieci anni.",
-      "en": "My name is… and I've lived in… for ten years."
-    },
-    {
-      "it": "Ho deciso di studiare l'italiano perché…",
-      "en": "I decided to study Italian because…"
-    },
-    {
-      "it": "Lo studio da circa due anni.",
-      "en": "I've been studying it for about two years."
-    },
-    {
-      "it": "Mi occupo soprattutto di…",
-      "en": "I mainly deal with…"
-    },
-    {
-      "it": "Mi piacerebbe trasferirmi in Italia.",
-      "en": "I'd like to move to Italy."
+     "match": [
+      "perché",
+      "perche",
+      "lavoro",
+      "viaggi",
+      "viaggiare",
+      "famiglia",
+      "cultura",
+      "amici",
+      "italia",
+      "musica",
+      "cucina",
+      "arte",
+      "piace",
+      "passione"
+     ],
+     "next": "how"
     }
-  ]
+   ],
+   "reprompt": [
+    "Quali sono i motivi per cui studia l'italiano?"
+   ],
+   "hint": "Give a reason with perché: Studio l'italiano perché…",
+   "model": "Ho deciso di studiare l'italiano perché amo la cultura italiana e vado spesso in Italia per lavoro.",
+   "otherwise": "how",
+   "open": true,
+   "followUp": [
+    "Come mai?"
+   ]
+  },
+  {
+   "id": "how",
+   "say": [
+    "Interessante. E come lo studia? Da quanto tempo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "anni",
+      "anno",
+      "mesi",
+      "corso",
+      "app",
+      "lezioni",
+      "insegnante",
+      "da solo",
+      "da sola",
+      "libri",
+      "film",
+      "ogni giorno",
+      "studio"
+     ],
+     "next": "work"
+    }
+   ],
+   "reprompt": [
+    "Da quanto tempo studia, e in che modo?"
+   ],
+   "hint": "Say since when and how: Lo studio da due anni, con un'app e…",
+   "model": "Lo studio da circa due anni, ogni giorno con un'app, e guardo film italiani con i sottotitoli.",
+   "otherwise": "work",
+   "open": true
+  },
+  {
+   "id": "work",
+   "say": [
+    "E di che cosa si occupa nella vita? Lavora, studia?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lavoro",
+      "lavora",
+      "faccio",
+      "sono",
+      "studio",
+      "ufficio",
+      "azienda",
+      "insegnante",
+      "ingegnere",
+      "medico",
+      "pensione",
+      "impiegato",
+      "impiegata",
+      "libero professionista"
+     ],
+     "next": "plans"
+    }
+   ],
+   "reprompt": [
+    "Che lavoro fa?"
+   ],
+   "hint": "Describe your job: Lavoro come… / Mi occupo di…",
+   "model": "Lavoro come ingegnere in un'azienda che produce software, e mi occupo soprattutto di progetti internazionali.",
+   "otherwise": "plans",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "plans",
+   "say": [
+    "E in futuro, come pensa di usare l'italiano? Ha dei progetti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "vorrei",
+      "spero",
+      "mi piacerebbe",
+      "penso",
+      "progetto",
+      "futuro",
+      "trasferirmi",
+      "vivere",
+      "lavorare",
+      "viaggiare",
+      "certificato",
+      "esame",
+      "voglio",
+      "parlare",
+      "continuare"
+     ],
+     "next": "close"
+    }
+   ],
+   "reprompt": [
+    "Che progetti ha per il futuro?"
+   ],
+   "hint": "Talk about plans with vorrei / mi piacerebbe / spero di…",
+   "model": "Mi piacerebbe trasferirmi in Italia tra qualche anno, e spero che questo certificato mi aiuti a trovare lavoro.",
+   "otherwise": "close",
+   "open": true
+  },
+  {
+   "id": "close",
+   "say": [
+    "Benissimo, grazie. Adesso passiamo alla seconda parte della prova."
+   ],
+   "expect": [
+    {
+     "match": [
+      "grazie",
+      "ringrazio",
+      "perfetto",
+      "benissimo",
+      "ottimo",
+      "piacere",
+      "arrivederci",
+      "buona",
+      "ciao",
+      "a presto",
+      "va bene",
+      "d'accordo",
+      "certo"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Possiamo passare alla seconda parte?"
+   ],
+   "hint": "Say you're ready: Certo, va bene.",
+   "model": "Certo, va bene. Grazie.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Bene, cominciamo."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Mi chiamo… e vivo a… da dieci anni.",
+   "en": "My name is… and I've lived in… for ten years."
+  },
+  {
+   "it": "Ho deciso di studiare l'italiano perché…",
+   "en": "I decided to study Italian because…"
+  },
+  {
+   "it": "Lo studio da circa due anni.",
+   "en": "I've been studying it for about two years."
+  },
+  {
+   "it": "Mi occupo soprattutto di…",
+   "en": "I mainly deal with…"
+  },
+  {
+   "it": "Mi piacerebbe trasferirmi in Italia.",
+   "en": "I'd like to move to Italy."
+  }
+ ]
 }
