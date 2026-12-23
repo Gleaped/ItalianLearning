@@ -106,12 +106,18 @@ class ConversationEngine(
         val reply = pick(branch.reply, "r:${current.id}:${branch.next}")?.let { fill(it) }
         val reaction = when {
             reply == null -> null
+            // The branch listens for exactly this no ("non ho programmi"), so its reply was written for it.
+            !hit.denied && expectsThisNo(hit) -> reply
             // Never "Mi fa piacere!" to someone who did not like it.
             hit.denied -> optional(lines.neutral, "neutral")
             hit.heard.isNegative && PRAISE.containsMatchIn(reply) -> optional(lines.sorry, "sorry") ?: optional(lines.neutral, "neutral")
             else -> reply
         }
         return enter(states.getValue(branch.next), listOfNotNull(reaction), corrections)
+    }
+
+    private fun expectsThisNo(hit: Hit): Boolean = hit.branch.match.any { pattern ->
+        IntentMatch.tokens(pattern).any { it in Heard.DENIERS } && IntentMatch.score(hit.heard.tokens, pattern) > 0
     }
 
     /** A real answer to an open question that no branch lists. */

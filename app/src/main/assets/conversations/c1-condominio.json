@@ -1,0 +1,451 @@
+{
+ "id": "c1-condominio",
+ "title": "L'assemblea di condominio",
+ "level": "C1",
+ "setting": "A residents' meeting: the administrator proposes costly work on the front of the building, and you have doubts.",
+ "goal": "Raise your doubts, ask for guarantees, propose an alternative and accept a compromise with conditions (purché, a patto che).",
+ "partner": "l'amministratore",
+ "partnerVoice": "man",
+ "minutes": 8,
+ "start": "greet",
+ "again": [
+  "Buonasera, vedo che ci ritroviamo. Riprendiamo dal punto più delicato: la facciata, quarantamila euro. Qual è la Sua posizione sui lavori?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buonasera a tutti. Primo punto: il rifacimento della facciata, quarantamila euro in tutto. Sentiamo Lei: qual è la Sua posizione?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "contrario",
+      "contraria",
+      "non sono d'accordo",
+      "troppo",
+      "eccessivo",
+      "caro",
+      "costoso",
+      "cifra"
+     ],
+     "next": "why",
+     "reply": [
+      "Capisco che la cifra possa spaventare."
+     ]
+    },
+    {
+     "match": [
+      "favorevole",
+      "d'accordo",
+      "necessario",
+      "necessari",
+      "sicurezza",
+      "utile"
+     ],
+     "next": "terms",
+     "reply": [
+      "Mi fa piacere, ma so che non tutti la pensano così."
+     ]
+    },
+    {
+     "match": [
+      "dipende",
+      "dubbi",
+      "perplesso",
+      "perplessa",
+      "perplessità",
+      "prima vorrei",
+      "vorrei sapere",
+      "capire"
+     ],
+     "next": "why",
+     "reply": [
+      "È giusto fare domande prima di votare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "In linea di massima, è a favore o no?"
+   ],
+   "hint": "State a position with a nuance: In linea di principio sono d'accordo, ma la cifra mi sembra eccessiva.",
+   "model": "In linea di principio non sono contrario ai lavori, ma la cifra mi sembra eccessiva.",
+   "otherwise": "why",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "why",
+   "say": [
+    "Mi permetta: due anni fa è caduto un pezzo di intonaco. Se qualcuno si facesse male, ne risponderemmo tutti. Che cosa La lascia ancora in dubbio?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "preventivo",
+      "preventivi",
+      "altre ditte",
+      "confrontare",
+      "un'altra ditta",
+      "offerte"
+     ],
+     "next": "quotes",
+     "reply": [
+      "Ha ragione, finora c'è un solo preventivo."
+     ]
+    },
+    {
+     "match": [
+      "soldi",
+      "rate",
+      "pagare",
+      "famiglie",
+      "pensionati",
+      "non tutti",
+      "spesa"
+     ],
+     "next": "instal",
+     "reply": [
+      "È un problema reale, per diverse famiglie."
+     ]
+    },
+    {
+     "match": [
+      "urgente",
+      "aspettare",
+      "rimandare",
+      "tempi",
+      "priorità",
+      "ascensore",
+      "tetto"
+     ],
+     "next": "quotes",
+     "reply": [
+      "Le priorità sono proprio ciò di cui dobbiamo discutere."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È il prezzo, sono i tempi, o la ditta?"
+   ],
+   "hint": "Name the doubt: Mi chiedo se non sia il caso di chiedere altri preventivi.",
+   "model": "Mi chiedo se non sia il caso di chiedere almeno altri due preventivi.",
+   "otherwise": "quotes",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "quotes",
+   "say": [
+    "Però chiedere altri preventivi vuol dire perdere tre mesi, e intanto arriva l'inverno. Come risponde a questa obiezione?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "nel frattempo",
+      "intanto",
+      "mettere in sicurezza",
+      "rete",
+      "transenne",
+      "provvisorio",
+      "provvisoria"
+     ],
+     "next": "terms",
+     "reply": [
+      "Mettere in sicurezza subito e decidere con calma: è ragionevole."
+     ]
+    },
+    {
+     "match": [
+      "un mese",
+      "scadenza",
+      "due settimane",
+      "entro",
+      "termine"
+     ],
+     "next": "terms",
+     "reply": [
+      "Una scadenza precisa, questo mi convince."
+     ]
+    },
+    {
+     "match": [
+      "risparmiare",
+      "risparmio",
+      "conviene",
+      "meglio",
+      "qualità",
+      "garanzia"
+     ],
+     "next": "terms",
+     "reply": [
+      "Sul risparmio, in effetti, nessuno Le darà torto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "E se nel frattempo cadesse altro intonaco?"
+   ],
+   "hint": "Concede, then answer: È vero che si perde tempo, ma nel frattempo si potrebbe mettere una rete di protezione.",
+   "model": "È vero che si perde tempo, ma nel frattempo si potrebbe mettere in sicurezza la facciata con una rete.",
+   "otherwise": "terms",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "instal",
+   "say": [
+    "Potremmo pagare a rate. Secondo Lei quale soluzione sarebbe accettabile per tutti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "dodici rate",
+      "ventiquattro",
+      "rate",
+      "due anni",
+      "un anno",
+      "mensili"
+     ],
+     "next": "terms",
+     "reply": [
+      "Le rate si possono trattare con la ditta."
+     ]
+    },
+    {
+     "match": [
+      "fondo",
+      "cassa",
+      "aiutare",
+      "reddito",
+      "contributo",
+      "detrazioni",
+      "incentivi"
+     ],
+     "next": "terms",
+     "reply": [
+      "Un'idea che merita di essere approfondita."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Rate mensili, un fondo comune?"
+   ],
+   "hint": "Propose something: Si potrebbe pagare in ventiquattro rate, in modo che nessuno sia in difficoltà.",
+   "model": "Si potrebbe pagare in ventiquattro rate, in modo che nessuno si trovi in difficoltà.",
+   "otherwise": "terms",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "terms",
+   "say": [
+    "Arriviamo al dunque. A quali condizioni voterebbe a favore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "purché",
+      "a patto che",
+      "a condizione che",
+      "sempre che"
+     ],
+     "next": "noise",
+     "reply": [
+      "Condizioni chiare, le metto a verbale."
+     ]
+    },
+    {
+     "match": [
+      "preventivi",
+      "garanzia",
+      "rate",
+      "contratto",
+      "penale",
+      "tempi",
+      "scadenza",
+      "scritto"
+     ],
+     "next": "noise",
+     "reply": [
+      "Mi sembra una richiesta sensata."
+     ]
+    },
+    {
+     "match": [
+      "nessuna condizione",
+      "voto contro",
+      "contro",
+      "mai"
+     ],
+     "next": "noise",
+     "reply": [
+      "Prendo atto della Sua posizione."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa vuole vedere scritto nel contratto?"
+   ],
+   "hint": "Set a condition: Voterei a favore, purché la ditta garantisca i tempi.",
+   "model": "Voterei a favore, purché la ditta garantisca i tempi per iscritto.",
+   "otherwise": "noise",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "Può spiegarlo meglio, per il verbale?"
+   ]
+  },
+  {
+   "id": "noise",
+   "say": [
+    "Un'ultima cosa: la signora del secondo piano lavora di notte e teme il rumore. Che cosa si può fare per venirle incontro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "orari",
+      "dalle",
+      "dopo le",
+      "mattina",
+      "pomeriggio",
+      "orario"
+     ],
+     "next": "vote",
+     "reply": [
+      "Orari limitati, si può fare."
+     ]
+    },
+    {
+     "match": [
+      "avvisare",
+      "informare",
+      "calendario",
+      "in anticipo",
+      "preavviso"
+     ],
+     "next": "vote",
+     "reply": [
+      "Un calendario affisso nell'atrio: benissimo."
+     ]
+    },
+    {
+     "match": [
+      "parlarle",
+      "parlare con lei",
+      "ascoltare",
+      "chiederle",
+      "trovare un accordo"
+     ],
+     "next": "vote",
+     "reply": [
+      "Giusto, prima di tutto bisogna ascoltarla."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha una proposta per la signora?"
+   ],
+   "hint": "Meet her halfway: Si potrebbe chiedere alla ditta di non cominciare prima delle dieci.",
+   "model": "Si potrebbe chiedere alla ditta di stabilire orari precisi e di avvisarla in anticipo.",
+   "otherwise": "vote",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "vote",
+   "say": [
+    "Allora riassumo: preventivi, garanzie scritte e orari concordati. Possiamo mettere ai voti la proposta in questi termini?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non sono d'accordo",
+      "manca",
+      "aggiungerei",
+      "vorrei aggiungere",
+      "un momento"
+     ],
+     "next": "bye",
+     "reply": [
+      "Lo aggiungo al verbale."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "d'accordo",
+      "va bene",
+      "certo",
+      "possiamo",
+      "votiamo",
+      "favorevole",
+      "procediamo",
+      "senz'altro"
+     ],
+     "next": "bye",
+     "reply": [
+      "Benissimo, si vota."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Votiamo?"
+   ],
+   "hint": "Agree, or add one last point: D'accordo, votiamo, a patto che tutto sia messo a verbale.",
+   "model": "D'accordo, votiamo, a patto che tutto sia messo a verbale.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "La proposta è approvata. Magari tutte le assemblee fossero così civili. Buona serata a tutti!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa a testa",
+    "quanto a testa",
+    "quanto paghiamo"
+   ],
+   "say": [
+    "In media duemila euro per appartamento."
+   ]
+  },
+  {
+   "match": [
+    "quanto durano",
+    "quanto dura"
+   ],
+   "say": [
+    "La ditta parla di otto settimane."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "La cifra mi sembra eccessiva.",
+   "en": "The sum seems excessive to me."
+  },
+  {
+   "it": "Mi chiedo se non sia il caso di aspettare.",
+   "en": "I wonder whether we shouldn't wait."
+  },
+  {
+   "it": "È vero che si perde tempo, ma…",
+   "en": "It's true that it costs time, but…"
+  },
+  {
+   "it": "Voterei a favore, purché…",
+   "en": "I would vote in favour, provided that…"
+  },
+  {
+   "it": "a patto che tutto sia messo a verbale",
+   "en": "on condition that everything is put in the minutes"
+  }
+ ]
+}

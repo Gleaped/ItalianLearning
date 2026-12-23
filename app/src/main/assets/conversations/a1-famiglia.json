@@ -1,0 +1,439 @@
+{
+ "id": "a1-famiglia",
+ "title": "La famiglia",
+ "level": "A1",
+ "setting": "You sit down on a bench next to signora Rosa, who loves to talk about families.",
+ "goal": "Say who is in your family, where they live and what they like, and accept a coffee.",
+ "partner": "la signora Rosa",
+ "partnerVoice": "woman",
+ "minutes": 4,
+ "slots": {
+  "person": [
+   "una sorella",
+   "un fratello",
+   "un figlio",
+   "una figlia"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Oh, che piacere! Oggi è proprio una bella giornata, vero? Allora, come sta la famiglia? È grande?",
+  "Buongiorno, ancora qui! Mi racconti: ha una famiglia grande?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Io vengo qui ogni giorno con mio nipote. E Lei? Ha una famiglia grande?",
+    "Buongiorno! Aspetto mia figlia. E Lei, ha una famiglia grande?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "piccola",
+      "non grande",
+      "solo",
+      "siamo in tre",
+      "siamo in due",
+      "sola"
+     ],
+     "next": "who",
+     "reply": [
+      "Piccola, ma importante!"
+     ]
+    },
+    {
+     "match": [
+      "grande",
+      "numerosa",
+      "siamo in cinque",
+      "siamo in sei",
+      "siamo in quattro",
+      "tanti",
+      "molti"
+     ],
+     "next": "who",
+     "reply": [
+      "Che bello, una casa piena!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "ho",
+      "famiglia",
+      "siamo"
+     ],
+     "next": "who",
+     "reply": [
+      "Ah, bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La Sua famiglia è grande o piccola?"
+   ],
+   "hint": "Say if your family is big or small: La mia famiglia è piccola. / Siamo in quattro.",
+   "model": "La mia famiglia è piccola, siamo in tre.",
+   "otherwise": "who"
+  },
+  {
+   "id": "who",
+   "say": [
+    "E chi c'è nella Sua famiglia? Ha fratelli o sorelle?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ho fratelli",
+      "non ho sorelle",
+      "figlio unico",
+      "figlia unica",
+      "nessuno"
+     ],
+     "next": "where",
+     "reply": [
+      "Allora tutto l'amore è per Lei!"
+     ]
+    },
+    {
+     "match": [
+      "una sorella",
+      "sorella",
+      "sorelle"
+     ],
+     "next": "where",
+     "reply": [
+      "Una sorella è un'amica per sempre."
+     ],
+     "capture": "person"
+    },
+    {
+     "match": [
+      "un fratello",
+      "fratello",
+      "fratelli"
+     ],
+     "next": "where",
+     "reply": [
+      "Anch'io ho un fratello, a Napoli."
+     ],
+     "capture": "person"
+    },
+    {
+     "match": [
+      "un figlio",
+      "una figlia",
+      "figli",
+      "bambini",
+      "figlio",
+      "figlia"
+     ],
+     "next": "where",
+     "reply": [
+      "I figli crescono così in fretta!"
+     ],
+     "capture": "person"
+    },
+    {
+     "match": [
+      "marito",
+      "moglie",
+      "madre",
+      "padre",
+      "mamma",
+      "papà",
+      "genitori",
+      "nonna",
+      "nonno"
+     ],
+     "next": "where",
+     "reply": [
+      "Che bella famiglia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha fratelli, sorelle, figli?"
+   ],
+   "hint": "Name one or two people: Ho un fratello e una sorella. / Non ho fratelli.",
+   "model": "Ho una sorella e un fratello.",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "E dove abitano? Qui vicino?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lontano",
+      "non qui",
+      "estero",
+      "Inghilterra",
+      "Londra",
+      "America",
+      "Germania",
+      "altra città",
+      "in un altro paese"
+     ],
+     "next": "like",
+     "reply": [
+      "Lontano, che peccato. Ma c'è il telefono!"
+     ]
+    },
+    {
+     "match": [
+      "vicino",
+      "qui",
+      "con me",
+      "insieme",
+      "stessa città",
+      "Italia",
+      "Roma",
+      "Milano"
+     ],
+     "next": "like",
+     "reply": [
+      "Vicino, che fortuna!"
+     ]
+    },
+    {
+     "match": [
+      "abita",
+      "abitano",
+      "vive",
+      "vivono"
+     ],
+     "next": "like",
+     "reply": [
+      "Ah, ho capito."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Abitano qui o lontano?"
+   ],
+   "hint": "Say where they live: Mia sorella abita a Londra. / Abitano qui vicino.",
+   "model": "Mia sorella abita lontano, a Londra.",
+   "otherwise": "like",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "like",
+   "say": [
+    "E che cosa fate insieme, quando siete tutti a casa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mangiamo",
+      "cuciniamo",
+      "pranzo",
+      "cena",
+      "mangiare",
+      "cucinare"
+     ],
+     "next": "photo",
+     "reply": [
+      "A tavola! Come da noi, la domenica."
+     ]
+    },
+    {
+     "match": [
+      "parliamo",
+      "parlare",
+      "guardiamo",
+      "film",
+      "televisione",
+      "giochiamo",
+      "giocare",
+      "carte"
+     ],
+     "next": "photo",
+     "reply": [
+      "Bello, stare insieme così."
+     ]
+    },
+    {
+     "match": [
+      "passeggiata",
+      "camminiamo",
+      "mare",
+      "usciamo",
+      "andiamo",
+      "parco"
+     ],
+     "next": "photo",
+     "reply": [
+      "All'aria aperta, che bello!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mangiate insieme? Guardate un film?"
+   ],
+   "hint": "Say what you do together: Mangiamo insieme e parliamo molto.",
+   "model": "Mangiamo insieme e parliamo molto.",
+   "otherwise": "photo",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "E poi? Che altro fate?"
+   ]
+  },
+  {
+   "id": "photo",
+   "say": [
+    "Ecco, questa è una foto di mio nipote Luca. Ha sei anni."
+   ],
+   "expect": [
+    {
+     "match": [
+      "bello",
+      "carino",
+      "simpatico",
+      "bellissimo",
+      "complimenti",
+      "che bel",
+      "dolce",
+      "occhi"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Grazie! È un bambino molto dolce."
+     ]
+    },
+    {
+     "match": [
+      "come si chiama",
+      "scuola",
+      "sorride",
+      "grande",
+      "sembra",
+      "Le somiglia"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Sì, e va già a scuola!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Guardi che occhi! Le piace?"
+   ],
+   "hint": "Say something nice: Che bello! / È molto simpatico.",
+   "model": "Che bel bambino! È molto simpatico.",
+   "otherwise": "coffee",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "coffee",
+   "say": [
+    "Senta, io prendo un caffè al bar qui vicino. Viene con me?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mi dispiace",
+      "non posso",
+      "devo andare",
+      "un'altra volta",
+      "no grazie"
+     ],
+     "next": "later",
+     "reply": [
+      "Non fa niente, un'altra volta."
+     ]
+    },
+    {
+     "match": [
+      "volentieri",
+      "sì",
+      "certo",
+      "grazie",
+      "con piacere",
+      "va bene",
+      "andiamo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Benissimo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Prendiamo un caffè insieme?"
+   ],
+   "hint": "Accept or say no politely: Sì, volentieri! / Mi dispiace, non posso.",
+   "model": "Sì, volentieri! Grazie.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "later",
+   "say": [
+    "Io sono qui ogni mattina. Buona giornata, e tanti saluti alla famiglia!"
+   ],
+   "end": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Andiamo, allora. E oggi il caffè lo offro io!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "come si chiama"
+   ],
+   "say": [
+    "Io mi chiamo Rosa. E mio nipote si chiama Luca."
+   ]
+  },
+  {
+   "match": [
+    "quanti anni"
+   ],
+   "say": [
+    "Luca ha sei anni. I miei, invece, sono un segreto!"
+   ]
+  },
+  {
+   "match": [
+    "dove abita Lei"
+   ],
+   "say": [
+    "Abito in quella casa gialla, vicino alla chiesa."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "La mia famiglia è piccola.",
+   "en": "My family is small."
+  },
+  {
+   "it": "Ho una sorella e un fratello.",
+   "en": "I have a sister and a brother."
+  },
+  {
+   "it": "Abitano lontano.",
+   "en": "They live far away."
+  },
+  {
+   "it": "Che bel bambino!",
+   "en": "What a lovely child!"
+  },
+  {
+   "it": "Sì, volentieri!",
+   "en": "Yes, gladly!"
+  }
+ ]
+}
