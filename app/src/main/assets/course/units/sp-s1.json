@@ -190,8 +190,8 @@
           "id": "sp-s1-l2-e02",
           "stage": "learn",
           "instruction": "Leggi.",
-          "title": "Doppie con t, p, s, z",
-          "body": "Anche con **t, p, s** la doppia dura di più. Prima della doppia la vocale è più breve.\n\n- *t / tt*: sete, sette\n- *p / pp*: pena, penna\n- *s / ss*: casa, cassa\n- *t / tt*: fato (fate), fatto (made)",
+          "title": "Doppie con t, p, s, n",
+          "body": "Anche con **t, p, s, n** la doppia dura di più. Prima della doppia la vocale è più breve.\n\n- *t / tt*: sete, sette\n- *p / pp*: copia (copy), coppia (couple)\n- *n / nn*: pena, penna\n- *s / ss*: casa, cassa\n- *t / tt*: fato (fate), fatto (made)",
           "examples": [
             {
               "it": "sete / sette",
@@ -637,7 +637,7 @@
             "he spoke",
             "I speak"
           ],
-          "explanation": "Parlò: l'ultima sillaba è forte e chiusa."
+          "explanation": "Parlò: l'ultima sillaba è forte e breve."
         },
         {
           "type": "shadow",

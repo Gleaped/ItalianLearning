@@ -358,7 +358,7 @@
     "Il suo nome, per favore?"
    ],
    "hint": "Give your name and number: Mi chiamo…, il mio numero è…",
-   "model": "Mi chiamo Marco Rossi e il mio numero è tre quattro sette, uno due tre, quattro cinque sei.",
+   "model": "Mi chiamo Alex Rossi e il mio numero è tre quattro sette, uno due tre, quattro cinque sei.",
    "otherwise": "bye",
    "goal": true,
    "anything": true

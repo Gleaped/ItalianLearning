@@ -214,7 +214,7 @@
       "più tardi",
       "non adesso"
      ],
-     "next": "pay",
+     "next": "paydrink",
      "reply": [
       "Va bene, solo da bere."
      ]
@@ -312,6 +312,69 @@
    "otherwise": "bye"
   },
   {
+   "id": "paydrink",
+   "say": [
+    "{drink|Un caffè}… ecco a te! È un euro e venti.",
+    "Ecco qui. Fa un euro e venti, grazie."
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "bancomat",
+      "telefono",
+      "non ho contanti",
+      "non ho monete"
+     ],
+     "next": "bye",
+     "reply": [
+      "Appoggia pure la carta qui."
+     ]
+    },
+    {
+     "match": [
+      "tenga il resto",
+      "tieni il resto",
+      "tieni pure il resto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie mille, sei molto gentile!"
+     ]
+    },
+    {
+     "match": [
+      "ecco",
+      "tieni",
+      "grazie",
+      "euro",
+      "contanti"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie a te! Il resto è qui."
+     ]
+    },
+    {
+     "match": [
+      "quanto",
+      "costa",
+      "conto"
+     ],
+     "next": "bye",
+     "reply": [
+      "È un euro e venti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È un euro e venti."
+   ],
+   "hint": "Say thank you or hand over the money: ecco, grazie.",
+   "model": "Ecco, grazie!",
+   "otherwise": "bye"
+  },
+  {
    "id": "bye",
    "say": [
     "Buona giornata e arrivederci!",
@@ -372,7 +435,7 @@
     "quanto costano i cornetti"
    ],
    "say": [
-    "Un cornetto costa un euro e trenta, un panino quattro euro."
+    "Un cornetto o un panino piccolo costa un euro e trenta."
    ]
   },
   {
@@ -399,7 +462,7 @@
     "quanto costano"
    ],
    "say": [
-    "Il caffè costa un euro e venti."
+    "Da bere è tutto a un euro e venti."
    ]
   }
  ]

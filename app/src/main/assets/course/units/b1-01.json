@@ -736,7 +736,7 @@
             "ho conosciuto|ci siamo conosciuti|ci siamo conosciute|l'ho conosciuto|l'ho conosciuta",
             "sapevo|conoscevo|ho saputo"
           ],
-          "modelAnswer": "Ho conosciuto la mia migliore amica all'università. Non la conoscevo per niente, ma sapevo che abitava nella mia strada. Poi ho saputo che avevamo anche gli stessi amici."
+          "modelAnswer": "Ho conosciuto la mia migliore amica all'università. Prima non la conoscevo per niente, ma sapevo che abitava nella mia strada. Poi ho saputo che avevamo anche gli stessi amici."
         },
         {
           "type": "reading",
@@ -943,7 +943,7 @@
             },
             {
               "speaker": "you",
-              "text": "Bene, grazie! Sabato sono andato al mare con degli amici.",
+              "text": "Bene, grazie! Sabato siamo andati al mare, io e i miei amici.",
               "hint": "Say where you went on Saturday (passato prossimo).",
               "keywords": [
                 "sabato",

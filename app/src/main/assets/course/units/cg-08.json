@@ -76,7 +76,7 @@
           "question": "In quale frase non hai ancora in mente nessuna persona precisa?",
           "answer": 1,
           "translations": [
-            "I'm looking for the colleague who speaks Chinese.",
+            "I'm looking for a particular colleague who speaks Chinese.",
             "I'm looking for a colleague who speaks Chinese (any)."
           ],
           "instruction": "Leggi le frasi e scegli.",

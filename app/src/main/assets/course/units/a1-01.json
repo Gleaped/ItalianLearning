@@ -634,8 +634,8 @@
           "id": "a1-01-l4-e07",
           "stage": "practise",
           "instruction": "Listen, then say it out loud.",
-          "text": "Mi chiamo Chiara. Si scrive ci, acca, i, a, erre, a.",
-          "translation": "My name is Chiara. It is spelled C-H-I-A-R-A."
+          "text": "Mi chiamo Chiara. E il tuo nome, come si scrive?",
+          "translation": "My name is Chiara. And how do you spell your name?"
         },
         {
           "type": "speak_respond",

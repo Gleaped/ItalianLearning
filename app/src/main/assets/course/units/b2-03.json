@@ -813,10 +813,10 @@
             },
             {
               "speaker": "you",
-              "text": "Scusami tanto, Chiara. Sarei venuto volentieri, ma ho avuto un problema al lavoro.",
-              "hint": "Scusati: sarei venuto/a volentieri, ma…",
+              "text": "Scusami tanto, Chiara. Avrei voluto esserci, ma ho avuto un problema al lavoro.",
+              "hint": "Scusati: avrei voluto esserci, ma…",
               "keywords": [
-                "sarei venuto",
+                "avrei voluto|sarei venuto|sarei venuta|mi sarebbe piaciuto",
                 "scusami|scusa|mi dispiace"
               ]
             },

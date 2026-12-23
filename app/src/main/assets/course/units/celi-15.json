@@ -378,8 +378,7 @@
             },
             {
               "answers": [
-                "era",
-                "è"
+                "era"
               ]
             },
             {
@@ -407,6 +406,7 @@
             {
               "answers": [
                 "abitassi",
+                "fossi",
                 "vivessi",
                 "stessi"
               ]
@@ -419,7 +419,8 @@
             },
             {
               "answers": [
-                "se"
+                "se",
+                "quando"
               ]
             }
           ],
