@@ -43,4 +43,4 @@ Scenes live in `app/src/main/assets/conversations/<id>.json`, rehearsal orals in
 
 ## Oral rehearsal paper
 
-`presentation`, `photo`, `text` and `roleplay` tasks with `examiner` lines, `material`, `cues`, `followUps`, `modelAnswer` and `minSeconds`/`maxSeconds`. A photo task may name an `image` shipped in assets; until there are licensed photos the picture is described in words.
+`presentation`, `photo`, `text` and `roleplay` tasks with `examiner` lines, `material`, `cues`, `followUps`, `modelAnswer` and `minSeconds`/`maxSeconds`. A photo task names an `image` in `assets/scenes` (without `.webp`); its `material` then says what the picture shows, stays folded on screen and is read by TalkBack. The pictures are drawn by `tools/art/scenes.py`.

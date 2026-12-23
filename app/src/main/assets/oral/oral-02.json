@@ -38,7 +38,7 @@
    "examiner": [
     "Guardi questa foto e la descriva. Che cosa succede? Poi mi dica qual è la sua esperienza con i mezzi pubblici."
    ],
-   "material": "FOTO: Una stazione della metropolitana nell'ora di punta. La banchina è affollata, molte persone guardano il telefono, un uomo con la valigia cerca di salire sul treno, una ragazza con le cuffie sorride. Il tabellone indica un ritardo di dieci minuti.",
+   "material": "Una stazione della metropolitana nell'ora di punta. La banchina è affollata, molte persone guardano il telefono, un uomo con la valigia cerca di salire sul treno, una ragazza con le cuffie sorride. Il tabellone indica un ritardo di dieci minuti.",
    "cues": [
     "dove sono",
     "quante persone ci sono",
@@ -52,7 +52,8 @@
    ],
    "modelAnswer": "Nella foto c'è una stazione della metropolitana molto affollata, probabilmente nell'ora di punta. Molte persone aspettano il treno e quasi tutti guardano il telefono. C'è un uomo con una valigia che cerca di salire e una ragazza con le cuffie che sorride. Il tabellone segnala un ritardo. Io uso spesso la metropolitana per andare al lavoro: è comoda, ma nelle ore di punta è davvero stressante.",
    "minSeconds": 60,
-   "maxSeconds": 120
+   "maxSeconds": 120,
+   "image": "metropolitana"
   },
   {
    "kind": "text",

@@ -1,0 +1,401 @@
+{
+ "id": "b2-trasloco",
+ "title": "Il trasloco",
+ "level": "B2",
+ "setting": "Your friend Marta moves house on Saturday and nothing is ready. She has asked you to help her get organised.",
+ "goal": "Say what needs doing with bisogna che / è meglio che / voglio che, and calm her down.",
+ "partner": "Marta",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Sono ancora io, e ancora tra gli scatoloni! Il trasloco è sabato e non c'è niente di pronto. Da dove comincio?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Meno male che sei qui! Il trasloco è sabato e non c'è niente di pronto. Secondo te, da dove comincio?",
+    "Aiuto! Sabato arriva il camion e io non ho ancora fatto neanche uno scatolone. Da dove comincio, secondo te?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "scatoloni",
+      "scatole",
+      "comprare",
+      "imballare",
+      "mettere"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Giusto, gli scatoloni."
+     ]
+    },
+    {
+     "match": [
+      "lista",
+      "elenco",
+      "scrivere",
+      "organizzare",
+      "piano"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Una lista. Perché non ci ho pensato prima?"
+     ]
+    },
+    {
+     "match": [
+      "buttare",
+      "regalare",
+      "eliminare",
+      "vecchie",
+      "inutili",
+      "vendere"
+     ],
+     "next": "throw",
+     "reply": [
+      "Eh, ho dieci anni di cose qui dentro."
+     ]
+    },
+    {
+     "match": [
+      "calma",
+      "calmati",
+      "tranquilla",
+      "respira",
+      "caffè"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Hai ragione, respiro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Scatoloni, mobili, documenti: che cosa viene prima?"
+   ],
+   "hint": "Say what is needed: Prima di tutto bisogna che tu compri gli scatoloni.",
+   "model": "Prima di tutto bisogna che tu compri gli scatoloni.",
+   "otherwise": "boxes",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "throw",
+   "say": [
+    "Ma se poi un giorno mi servono? Penso sempre che tutto possa servire."
+   ],
+   "expect": [
+    {
+     "match": [
+      "non credo che",
+      "dubito che",
+      "non penso che"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Va bene, va bene: via la macchina per il pane."
+     ]
+    },
+    {
+     "match": [
+      "regala",
+      "regalare",
+      "amici",
+      "mercatino",
+      "vendi",
+      "vendere"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Regalarle, sì: così non mi sento in colpa."
+     ]
+    },
+    {
+     "match": [
+      "butta",
+      "un anno",
+      "mai usato",
+      "mai usata",
+      "non usi"
+     ],
+     "next": "boxes",
+     "reply": [
+      "Sei senza pietà, ma hai ragione."
+     ]
+    }
+   ],
+   "reprompt": [
+    "E se poi mi pento?"
+   ],
+   "hint": "Doubt it politely: Non credo che ti servano ancora.",
+   "model": "Non credo che ti servano ancora: è meglio che tu le regali.",
+   "otherwise": "boxes",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "boxes",
+   "say": [
+    "E i mobili? L'armadio è enorme. Lo smonto da sola o chiamo qualcuno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chiami",
+      "chiama",
+      "chiamare",
+      "qualcuno",
+      "ditta",
+      "tecnico",
+      "esperto"
+     ],
+     "next": "brother",
+     "reply": [
+      "Forse è meglio, l'ultima volta mi è caduto un cassetto sul piede."
+     ]
+    },
+    {
+     "match": [
+      "ti aiuto",
+      "aiuto io",
+      "insieme",
+      "io"
+     ],
+     "next": "brother",
+     "reply": [
+      "Davvero lo faresti? Sei un angelo."
+     ]
+    },
+    {
+     "match": [
+      "da sola",
+      "smontalo",
+      "sola",
+      "facile"
+     ],
+     "next": "brother",
+     "reply": [
+      "Tu hai troppa fiducia in me!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa mi consigli per l'armadio?"
+   ],
+   "hint": "Advise her: È meglio che tu chiami qualcuno, prima che ti faccia male.",
+   "model": "È meglio che tu chiami qualcuno, prima che ti faccia male.",
+   "otherwise": "brother",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "brother",
+   "say": [
+    "Mio fratello dice che viene, ma lo dice sempre e poi non si vede. Secondo te viene davvero?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non credo che",
+      "dubito che",
+      "non penso che",
+      "temo che",
+      "ho paura che"
+     ],
+     "next": "planb",
+     "reply": [
+      "Lo temo anch'io."
+     ]
+    },
+    {
+     "match": [
+      "spero che",
+      "credo che",
+      "penso che",
+      "immagino che",
+      "sono sicuro",
+      "sono sicura",
+      "sì"
+     ],
+     "next": "planb",
+     "reply": [
+      "Speriamo! Questa volta gli ho promesso una pizza."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tu che dici: viene o non viene?"
+   ],
+   "hint": "Give your view with the congiuntivo: Spero che venga, ma non credo che arrivi in orario.",
+   "model": "Spero che venga, ma dubito che arrivi in orario.",
+   "otherwise": "planb",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "planb",
+   "say": [
+    "E se sabato piove? Con i mobili fuori, in strada!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "nel caso che",
+      "nel caso in cui",
+      "a meno che",
+      "purché",
+      "coperte",
+      "plastica",
+      "teli",
+      "coprire"
+     ],
+     "next": "thanks",
+     "reply": [
+      "I teli di plastica, brillante."
+     ]
+    },
+    {
+     "match": [
+      "rimandare",
+      "spostare",
+      "domenica",
+      "cambiare giorno"
+     ],
+     "next": "thanks",
+     "reply": [
+      "Sentirò la ditta del camion."
+     ]
+    },
+    {
+     "match": [
+      "non pioverà",
+      "non credo che",
+      "sole",
+      "previsioni",
+      "tempo"
+     ],
+     "next": "thanks",
+     "reply": [
+      "Le previsioni, giusto, le guardo subito."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ci vuole un piano, no?"
+   ],
+   "hint": "Plan for it: Nel caso che piova, è meglio che tu abbia dei teli di plastica.",
+   "model": "Nel caso che piova, bisogna che tu abbia dei teli di plastica.",
+   "otherwise": "thanks",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "thanks",
+   "say": [
+    "Adesso sì che sono più tranquilla. E tu, sabato, che cosa vuoi che ti prepari da mangiare, per ringraziarti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "voglio che",
+      "vorrei che"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ai tuoi ordini!"
+     ]
+    },
+    {
+     "match": [
+      "pizza",
+      "pasta",
+      "lasagne",
+      "panini",
+      "gelato",
+      "torta",
+      "dolce",
+      "birra"
+     ],
+     "next": "bye",
+     "reply": [
+      "Affare fatto, è il minimo."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "non devi",
+      "non serve",
+      "non importa",
+      "basta un caffè"
+     ],
+     "next": "bye",
+     "reply": [
+      "Non se ne parla: dopo si mangia tutti insieme."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Pizza per tutti?"
+   ],
+   "hint": "Ask for something: Voglio che tu prepari le tue lasagne!",
+   "model": "Voglio che tu prepari le tue lasagne!",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 1,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora a sabato, alle otto in punto. E porta le scarpe comode!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "a che ora"
+   ],
+   "say": [
+    "Il camion arriva alle otto di mattina."
+   ]
+  },
+  {
+   "match": [
+    "dove vai ad abitare",
+    "dov'è la casa nuova",
+    "com'è la casa nuova"
+   ],
+   "say": [
+    "È un appartamento al terzo piano, con un balcone sul parco."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Bisogna che tu compri gli scatoloni.",
+   "en": "You need to buy the boxes."
+  },
+  {
+   "it": "È meglio che tu chiami qualcuno.",
+   "en": "You'd better call someone."
+  },
+  {
+   "it": "Dubito che arrivi in orario.",
+   "en": "I doubt he'll arrive on time."
+  },
+  {
+   "it": "Nel caso che piova…",
+   "en": "In case it rains…"
+  },
+  {
+   "it": "Voglio che tu prepari le lasagne!",
+   "en": "I want you to make lasagne!"
+  }
+ ]
+}

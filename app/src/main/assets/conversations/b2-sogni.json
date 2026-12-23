@@ -1,0 +1,424 @@
+{
+ "id": "b2-sogni",
+ "title": "E se…?",
+ "level": "B2",
+ "setting": "A long train journey with your friend Davide, who loves impossible questions.",
+ "goal": "Answer his what-if questions with se + congiuntivo imperfetto and the condizionale, and give a reason.",
+ "partner": "Davide",
+ "partnerVoice": "man",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Un altro viaggio insieme, e altre domande impossibili! Prima domanda: se tu vincessi alla lotteria, che cosa faresti?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Mancano due ore all'arrivo. Facciamo un gioco? Se tu vincessi un milione di euro, che cosa faresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "viaggerei",
+      "viaggio",
+      "giro del mondo",
+      "partirei",
+      "viaggiare"
+     ],
+     "next": "place",
+     "reply": [
+      "Il giro del mondo, lo sapevo!"
+     ]
+    },
+    {
+     "match": [
+      "comprerei",
+      "casa",
+      "villa",
+      "barca",
+      "macchina"
+     ],
+     "next": "place",
+     "reply": [
+      "Con un milione, prima fai bene i conti!"
+     ]
+    },
+    {
+     "match": [
+      "smetterei",
+      "lavorerei",
+      "lavoro",
+      "licenzierei"
+     ],
+     "next": "work",
+     "reply": [
+      "Ah, l'ufficio! Il primo pensiero di tutti."
+     ]
+    },
+    {
+     "match": [
+      "regalerei",
+      "darei",
+      "aiuterei",
+      "famiglia",
+      "beneficenza",
+      "figli"
+     ],
+     "next": "place",
+     "reply": [
+      "Un cuore grande."
+     ]
+    },
+    {
+     "match": [
+      "metterei in banca",
+      "risparmierei",
+      "investirei",
+      "banca"
+     ],
+     "next": "place",
+     "reply": [
+      "Prudente! Io li finirei in un anno."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un milione, tutto per te: che cosa faresti?"
+   ],
+   "hint": "Use the condizionale: Se vincessi un milione, comprerei una casa al mare.",
+   "model": "Se vincessi un milione di euro, comprerei una casa al mare.",
+   "otherwise": "place",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "work",
+   "say": [
+    "Ma non ti annoieresti, senza lavorare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non mi annoierei",
+      "mai",
+      "per niente",
+      "assolutamente no",
+      "troppe cose"
+     ],
+     "next": "place",
+     "reply": [
+      "Beh, in effetti di cose da fare ce ne sono."
+     ]
+    },
+    {
+     "match": [
+      "forse",
+      "sì",
+      "dopo un po'",
+      "un po'",
+      "mi annoierei"
+     ],
+     "next": "place",
+     "reply": [
+      "Appunto: dopo sei mesi torneresti in ufficio con i pasticcini."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tutto il giorno senza niente da fare?"
+   ],
+   "hint": "Answer with the condizionale: No, non mi annoierei: studierei e viaggerei.",
+   "model": "No, non mi annoierei: leggerei, studierei e viaggerei.",
+   "otherwise": "place",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "place",
+   "say": [
+    "Seconda domanda: se potessi vivere in un altro posto, dove andresti? E perché?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mare",
+      "isola",
+      "Sicilia",
+      "Sardegna",
+      "spiaggia"
+     ],
+     "next": "past",
+     "reply": [
+      "E d'inverno? Un'isola a gennaio è molto silenziosa!"
+     ]
+    },
+    {
+     "match": [
+      "montagna",
+      "campagna",
+      "paese",
+      "natura",
+      "Toscana"
+     ],
+     "next": "past",
+     "reply": [
+      "Con le galline e l'orto, ti ci vedo."
+     ]
+    },
+    {
+     "match": [
+      "città",
+      "Roma",
+      "Parigi",
+      "Milano",
+      "Londra",
+      "Tokyo",
+      "Firenze",
+      "Napoli"
+     ],
+     "next": "past",
+     "reply": [
+      "Una grande città, teatri e rumore."
+     ]
+    },
+    {
+     "match": [
+      "resterei",
+      "rimarrei",
+      "qui",
+      "dove vivo",
+      "da nessuna parte"
+     ],
+     "next": "past",
+     "reply": [
+      "È bello sentirsi già al posto giusto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mare, montagna, una grande città?"
+   ],
+   "hint": "Say where and why: Se potessi, vivrei in Sicilia, perché amo il mare.",
+   "model": "Se potessi, vivrei in Sicilia, perché amo il mare e il sole.",
+   "otherwise": "past",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "E perché proprio lì?"
+   ]
+  },
+  {
+   "id": "past",
+   "say": [
+    "Terza domanda, più seria: se tu potessi tornare indietro, che cosa faresti in modo diverso?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "studierei",
+      "avrei studiato",
+      "università",
+      "lingue",
+      "scuola",
+      "imparare"
+     ],
+     "next": "dinner",
+     "reply": [
+      "Non è mai troppo tardi: guarda come parli italiano!"
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "nulla",
+      "rifarei tutto",
+      "non cambierei"
+     ],
+     "next": "dinner",
+     "reply": [
+      "Nessun rimpianto. Complimenti."
+     ]
+    },
+    {
+     "match": [
+      "viaggerei",
+      "avrei viaggiato",
+      "viaggiato",
+      "estero"
+     ],
+     "next": "dinner",
+     "reply": [
+      "Siamo ancora in tempo, tutti e due."
+     ]
+    },
+    {
+     "match": [
+      "famiglia",
+      "tempo",
+      "amici",
+      "genitori",
+      "lavorato",
+      "meno"
+     ],
+     "next": "dinner",
+     "reply": [
+      "Sì, il tempo con le persone è quello che conta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Cambieresti qualcosa, o rifaresti tutto?"
+   ],
+   "hint": "Look back: Se potessi tornare indietro, studierei di più le lingue.",
+   "model": "Se potessi tornare indietro, studierei le lingue molto prima.",
+   "otherwise": "dinner",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "dinner",
+   "say": [
+    "Ultima: se potessi cenare con una persona famosa, viva o morta, chi sceglieresti? E che cosa le chiederesti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "Leonardo",
+      "Dante",
+      "Galileo",
+      "Michelangelo",
+      "Verdi",
+      "Fellini"
+     ],
+     "next": "you",
+     "reply": [
+      "Un italiano! Ma riusciresti a capirlo?"
+     ]
+    },
+    {
+     "match": [
+      "cantante",
+      "attore",
+      "attrice",
+      "musicista",
+      "calciatore",
+      "sportivo"
+     ],
+     "next": "you",
+     "reply": [
+      "Però il conto lo pagherebbe la persona famosa, eh!"
+     ]
+    },
+    {
+     "match": [
+      "nonno",
+      "nonna",
+      "padre",
+      "madre"
+     ],
+     "next": "you",
+     "reply": [
+      "Che bella risposta. Vale più di tutte le persone famose."
+     ]
+    },
+    {
+     "match": [
+      "le chiederei",
+      "gli chiederei",
+      "chiederei",
+      "sceglierei"
+     ],
+     "next": "you",
+     "reply": [
+      "Vorrei esserci anch'io, a quella cena."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un artista, uno scienziato, un parente lontano?"
+   ],
+   "hint": "Choose someone and a question: Sceglierei Leonardo e gli chiederei come dipingeva.",
+   "model": "Sceglierei Leonardo e gli chiederei come trovava le sue idee.",
+   "otherwise": "you",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "you",
+   "say": [
+    "Adesso tocca a te: fammi una domanda con «se»."
+   ],
+   "expect": [
+    {
+     "match": [
+      "se tu",
+      "se potessi",
+      "se fossi",
+      "se avessi",
+      "se vincessi",
+      "se dovessi",
+      "che cosa faresti",
+      "cosa faresti",
+      "dove andresti"
+     ],
+     "next": "bye",
+     "reply": [
+      "Difficile! Ci penso fino alla prossima stazione."
+     ]
+    },
+    {
+     "match": [
+      "perché",
+      "chi",
+      "quando",
+      "dove",
+      "come"
+     ],
+     "next": "bye",
+     "reply": [
+      "Bella domanda, ci devo pensare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Forza, una domanda impossibile!"
+   ],
+   "hint": "Ask one back: Se tu fossi un animale, quale saresti?",
+   "model": "Se tu fossi un animale, quale saresti?",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 2,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Guarda, siamo quasi arrivati! Con te le due ore sono volate."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Se vincessi un milione, comprerei una casa al mare.",
+   "en": "If I won a million, I'd buy a house by the sea."
+  },
+  {
+   "it": "Se potessi, vivrei in Sicilia.",
+   "en": "If I could, I'd live in Sicily."
+  },
+  {
+   "it": "Non cambierei niente.",
+   "en": "I wouldn't change anything."
+  },
+  {
+   "it": "Gli chiederei come trovava le sue idee.",
+   "en": "I'd ask him how he got his ideas."
+  },
+  {
+   "it": "Se tu fossi un animale, quale saresti?",
+   "en": "If you were an animal, which would you be?"
+  }
+ ]
+}

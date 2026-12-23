@@ -38,7 +38,7 @@
    "examiner": [
     "Guardi la foto: la descriva e poi mi dica che cosa pensa dello studio in gruppo."
    ],
-   "material": "FOTO: Un gruppo di studenti seduti intorno a un grande tavolo in una biblioteca. Hanno libri, appunti e portatili. Una ragazza spiega qualcosa alla lavagna portatile, un ragazzo prende appunti e un altro beve un caffè. C'è un po' di disordine, ma tutti sembrano concentrati.",
+   "material": "Un gruppo di studenti seduti intorno a un grande tavolo in una biblioteca. Hanno libri, appunti e portatili. Una ragazza spiega qualcosa alla lavagna portatile, un ragazzo prende appunti e un altro beve un caffè. C'è un po' di disordine, ma tutti sembrano concentrati.",
    "cues": [
     "luogo",
     "persone e attività",
@@ -52,7 +52,8 @@
    ],
    "modelAnswer": "Nella foto vedo un gruppo di studenti che studiano insieme in una biblioteca. Hanno libri, appunti e computer sul tavolo. Una ragazza spiega qualcosa agli altri, un ragazzo scrive e un altro beve un caffè. Sembrano concentrati, anche se c'è un po' di disordine. Lo studio in gruppo è utile perché ci si aiuta, ma bisogna evitare le distrazioni. Io preferisco studiare da solo e poi ripassare con gli altri.",
    "minSeconds": 60,
-   "maxSeconds": 120
+   "maxSeconds": 120,
+   "image": "biblioteca"
   },
   {
    "kind": "text",

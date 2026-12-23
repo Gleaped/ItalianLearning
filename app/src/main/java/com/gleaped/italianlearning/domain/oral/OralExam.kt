@@ -20,7 +20,7 @@ data class ExamTask(
     /** The length of a good answer, in seconds. */
     val minSeconds: Int = 60,
     val maxSeconds: Int = 150,
-    /** An optional picture shipped in assets, for a real photo task. */
+    /** A picture in assets/scenes, without its ending. [material] then says what it shows and stays folded. */
     val image: String? = null,
 )
 

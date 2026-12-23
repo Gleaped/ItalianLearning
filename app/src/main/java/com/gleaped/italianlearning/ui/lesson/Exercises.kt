@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.SceneImage
 import com.gleaped.italianlearning.domain.practice.FollowUp
 import com.gleaped.italianlearning.data.writing.Drafts
 import androidx.compose.ui.platform.LocalContext
@@ -173,6 +174,7 @@ private fun GrammarNoteView(e: GrammarNote, rule: RuleLink?, onContinue: () -> U
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
         RichText(e.body)
+        e.image?.let { SceneImage(it, e.imageText) }
         if (e.examples.isNotEmpty()) {
             SectionLabel("Esempi")
             e.examples.forEach { ex ->
@@ -790,6 +792,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
 private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: Boolean, followUp: Boolean, actions: ExerciseActions) {
     var question by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        e.image?.let { SceneImage(it, e.imageText) }
         ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, second = e.manVoice)
         if (e.keywords.isNotEmpty()) {
             Text(

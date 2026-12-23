@@ -42,7 +42,7 @@ class Heard private constructor(
 
     companion object {
         private val WORD = Regex("[\\p{L}\\p{N}]+(?:['’])?|[,;.!?:—]")
-        private val DENIERS = setOf("non", "mai", "senza", "neanche", "nemmeno", "neppure", "nessun", "nessuna", "nessuno", "niente")
+        val DENIERS = setOf("non", "mai", "senza", "neanche", "nemmeno", "neppure", "nessun", "nessuna", "nessuno", "niente")
         private val CLAUSE_BREAKS = setOf("ma", "pero", "anzi", "invece", "preferisco", "tuttavia", "perche", "quindi")
 
         /** A "non" that denies nothing: a suggestion, enthusiasm, "not only", "no problem". */

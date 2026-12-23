@@ -1092,7 +1092,7 @@
           "type": "grammar_note",
           "id": "celi-06-l4-e02",
           "title": "Istruzioni della simulazione",
-          "body": "Leggi i tre materiali qui sotto (foto, testo, role-play) e prenditi **15 minuti di preparazione**: annota parole chiave, non frasi intere. Poi svolgi l'orale **senza fermarti**, in circa **15 minuti**. Se puoi, **registrati** con il telefono: riascoltarti ti aiuterà nell'autovalutazione finale.\n\n**Materiali:**\n- **Foto:** un treno regionale affollato la mattina presto: in primo piano una ragazza seduta lavora al computer, accanto a lei un uomo in piedi legge il giornale; sullo sfondo, dal finestrino, si vedono campi e colline nella nebbia.\n- **Testo:** «Molti comuni stanno trasformando le scuole chiuse per mancanza di alunni in spazi di coworking. Chi lavora da remoto può affittare una scrivania per pochi euro al giorno, con internet veloce e una sala riunioni. I sindaci sperano così di attirare giovani professionisti e famiglie, e di riportare vita nei paesi. Alcuni abitanti, però, avrebbero preferito che la scuola riaprisse.»\n- **Role-play:** Hai prenotato un corso di yoga di dieci lezioni e pagato in anticipo. Dopo due lezioni scopri che l'orario è cambiato e non puoi più frequentare. Parla con la responsabile della palestra e cerca una soluzione.",
+          "body": "Leggi i tre materiali qui sotto (foto, testo, role-play) e prenditi **15 minuti di preparazione**: annota parole chiave, non frasi intere. Poi svolgi l'orale **senza fermarti**, in circa **15 minuti**. Se puoi, **registrati** con il telefono: riascoltarti ti aiuterà nell'autovalutazione finale.\n\n**Materiali:**\n- **Foto:** la trovi qui sotto.\n- **Testo:** «Molti comuni stanno trasformando le scuole chiuse per mancanza di alunni in spazi di coworking. Chi lavora da remoto può affittare una scrivania per pochi euro al giorno, con internet veloce e una sala riunioni. I sindaci sperano così di attirare giovani professionisti e famiglie, e di riportare vita nei paesi. Alcuni abitanti, però, avrebbero preferito che la scuola riaprisse.»\n- **Role-play:** Hai prenotato un corso di yoga di dieci lezioni e pagato in anticipo. Dopo due lezioni scopri che l'orario è cambiato e non puoi più frequentare. Parla con la responsabile della palestra e cerca una soluzione.",
           "examples": [
             {
               "it": "Prendo appunti: solo parole chiave.",
@@ -1102,7 +1102,9 @@
               "it": "Mi scusi, posso pensarci un attimo?",
               "en": "Excuse me, may I think about it for a moment?"
             }
-          ]
+          ],
+          "image": "treno",
+          "imageText": "Un treno regionale affollato la mattina presto: in primo piano una ragazza seduta lavora al computer, accanto a lei un uomo in piedi legge il giornale; sullo sfondo, dal finestrino, si vedono campi e colline nella nebbia."
         },
         {
           "type": "speak_respond",
@@ -1121,14 +1123,16 @@
           "type": "speak_respond",
           "id": "celi-06-l4-e04",
           "instruction": "2. Foto: descrivi e commenta (2–3 minuti).",
-          "prompt": "Descrivi la foto del treno regionale (vedi i materiali): scena, dettagli, ipotesi.",
+          "prompt": "Descrivi la foto del treno regionale: scena, dettagli, ipotesi.",
           "keywords": [
             "in primo piano",
             "sullo sfondo",
             "sembra che"
           ],
           "modelAnswer": "Nella foto si vede l'interno di un treno regionale, probabilmente la mattina presto, perché fuori c'è la nebbia. È molto affollato. In primo piano c'è una ragazza seduta che lavora al computer: sembra che stia finendo qualcosa prima di arrivare in ufficio. Accanto a lei un uomo in piedi legge il giornale. Sullo sfondo, dal finestrino, si vedono campi e colline. Secondo me sono pendolari che vanno a lavorare in città.",
-          "explanation": "Hai seguito l'ordine scena → dettagli → ipotesi?"
+          "explanation": "Hai seguito l'ordine scena → dettagli → ipotesi?",
+          "image": "treno",
+          "imageText": "Un treno regionale affollato la mattina presto: in primo piano una ragazza seduta lavora al computer, accanto a lei un uomo in piedi legge il giornale; sullo sfondo, dal finestrino, si vedono campi e colline nella nebbia."
         },
         {
           "type": "speak_respond",

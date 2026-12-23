@@ -1,0 +1,499 @@
+{
+ "id": "a2-telefono",
+ "title": "Un invito al telefono",
+ "level": "A2",
+ "setting": "Your friend Matteo phones: he wants to do something together this weekend.",
+ "goal": "Say what you feel like doing, agree on a day, a time and a place to meet.",
+ "partner": "Matteo",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "slots": {
+  "day": [
+   "venerdì",
+   "sabato",
+   "domenica"
+  ],
+  "plan": [
+   "il cinema",
+   "il concerto",
+   "una pizza"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Pronto? Ciao, sono di nuovo io, Matteo! L'altra volta ci siamo divertiti. Che cosa fai questo fine settimana?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Pronto? Ciao, sono Matteo! Senti, che cosa fai questo fine settimana?",
+    "Ciao, sono Matteo! Disturbo? Volevo chiederti: che cosa fai questo fine settimana?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lavoro",
+      "devo lavorare",
+      "devo studiare",
+      "sono occupato",
+      "sono occupata",
+      "impegni",
+      "da fare"
+     ],
+     "next": "busy",
+     "reply": [
+      "Anche nel fine settimana? Mamma mia."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "nulla",
+      "non ho programmi",
+      "sono libero",
+      "sono libera",
+      "non lo so ancora",
+      "sto a casa",
+      "riposo"
+     ],
+     "next": "idea",
+     "reply": [
+      "Perfetto, allora facciamo qualcosa insieme!"
+     ]
+    },
+    {
+     "match": [
+      "vado",
+      "voglio",
+      "vorrei",
+      "mare",
+      "amici",
+      "esco"
+     ],
+     "next": "idea",
+     "reply": [
+      "Bello!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Hai già un programma o no?"
+   ],
+   "hint": "Say your plans: Non ho programmi. / Sabato devo lavorare.",
+   "model": "Ciao Matteo! Non ho programmi per ora.",
+   "otherwise": "idea"
+  },
+  {
+   "id": "busy",
+   "say": [
+    "Ma una sera libera ce l'hai? Venerdì, sabato, domenica?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "venerdì"
+     ],
+     "next": "idea",
+     "reply": [
+      "Venerdì, ottimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "sabato"
+     ],
+     "next": "idea",
+     "reply": [
+      "Sabato, ottimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "domenica"
+     ],
+     "next": "idea",
+     "reply": [
+      "Domenica, ottimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "sera",
+      "sì",
+      "dopo"
+     ],
+     "next": "idea",
+     "reply": [
+      "Dai, una sera la troviamo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Quale sera va bene per te?"
+   ],
+   "hint": "Give a day: Sabato sera va bene.",
+   "model": "Sabato sera va bene.",
+   "otherwise": "idea"
+  },
+  {
+   "id": "idea",
+   "say": [
+    "Che cosa ti va di fare? C'è un bel film al cinema, oppure un concerto in piazza."
+   ],
+   "expect": [
+    {
+     "match": [
+      "cinema",
+      "film"
+     ],
+     "next": "film",
+     "reply": [
+      "Il cinema, buona idea!"
+     ],
+     "capture": "plan"
+    },
+    {
+     "match": [
+      "concerto",
+      "musica",
+      "piazza"
+     ],
+     "next": "music",
+     "reply": [
+      "Il concerto, sì! Ed è gratis."
+     ],
+     "capture": "plan"
+    },
+    {
+     "match": [
+      "pizza",
+      "una pizza",
+      "cena",
+      "mangiare",
+      "ristorante"
+     ],
+     "next": "day",
+     "reply": [
+      "Una pizza? Non dico mai di no."
+     ],
+     "capture": "plan"
+    }
+   ],
+   "reprompt": [
+    "Preferisci il cinema o il concerto?"
+   ],
+   "hint": "Choose, and say why: Preferisco il concerto, perché mi piace la musica.",
+   "model": "Preferisco il concerto, perché mi piace la musica.",
+   "otherwise": "day",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "E allora? Cinema o concerto?"
+   ]
+  },
+  {
+   "id": "film",
+   "say": [
+    "Ci sono una commedia e un giallo. Quale preferisci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "commedia",
+      "ridere",
+      "divertente"
+     ],
+     "next": "day",
+     "reply": [
+      "Bene, ho voglia di ridere."
+     ]
+    },
+    {
+     "match": [
+      "giallo",
+      "poliziesco",
+      "mistero"
+     ],
+     "next": "day",
+     "reply": [
+      "Un giallo! Vediamo chi indovina il colpevole."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La commedia o il giallo?"
+   ],
+   "hint": "Choose one: Preferisco la commedia, voglio ridere.",
+   "model": "Preferisco la commedia, voglio ridere un po'.",
+   "otherwise": "day"
+  },
+  {
+   "id": "music",
+   "say": [
+    "Suona un gruppo che fa canzoni degli anni Sessanta. Ti piace questo tipo di musica?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non mi piace",
+      "non molto",
+      "preferisco",
+      "così così"
+     ],
+     "next": "day",
+     "reply": [
+      "Allora dopo mezz'ora andiamo a prendere un gelato!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "mi piace",
+      "molto",
+      "moltissimo",
+      "adoro",
+      "bella"
+     ],
+     "next": "day",
+     "reply": [
+      "Allora cantiamo anche noi!"
+     ]
+    },
+    {
+     "match": [
+      "non conosco",
+      "non la conosco",
+      "mai"
+     ],
+     "next": "day",
+     "reply": [
+      "Allora è l'occasione giusta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ti piacciono le canzoni degli anni Sessanta?"
+   ],
+   "hint": "Say if you like it: Sì, mi piace molto! / Non la conosco.",
+   "model": "Sì, mi piace molto!",
+   "otherwise": "day"
+  },
+  {
+   "id": "day",
+   "say": [
+    "Allora, quando ci vediamo? Che giorno e a che ora?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "venerdì"
+     ],
+     "next": "where",
+     "reply": [
+      "Venerdì va benissimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "sabato"
+     ],
+     "next": "where",
+     "reply": [
+      "Sabato va benissimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "domenica"
+     ],
+     "next": "where",
+     "reply": [
+      "Domenica va benissimo."
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "alle otto",
+      "alle nove",
+      "alle sette",
+      "alle",
+      "sera",
+      "stasera",
+      "domani"
+     ],
+     "next": "where",
+     "reply": [
+      "Va bene, a quell'ora ci sono."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Sabato alle otto va bene?"
+   ],
+   "hint": "Give a day and a time: Sabato alle otto.",
+   "model": "Ci vediamo sabato alle otto?",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "E dove ci troviamo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a casa tua",
+      "da te",
+      "casa tua"
+     ],
+     "next": "late",
+     "reply": [
+      "Da me va benissimo, così beviamo qualcosa prima."
+     ]
+    },
+    {
+     "match": [
+      "a casa mia",
+      "da me",
+      "casa mia"
+     ],
+     "next": "late",
+     "reply": [
+      "Passo io da te, allora."
+     ]
+    },
+    {
+     "match": [
+      "davanti",
+      "cinema",
+      "piazza",
+      "bar",
+      "stazione",
+      "fontana",
+      "centro",
+      "fermata"
+     ],
+     "next": "late",
+     "reply": [
+      "Perfetto, so dov'è."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Davanti al bar, in piazza?"
+   ],
+   "hint": "Suggest a place: Ci vediamo davanti al bar in piazza.",
+   "model": "Ci vediamo davanti al bar, in piazza.",
+   "otherwise": "late",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "late",
+   "say": [
+    "Se arrivo un po' in ritardo mi aspetti, vero? Lo sai che trovo sempre traffico!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ti aspetto",
+      "no",
+      "mai"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, va bene, questa volta sono puntuale!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "ti aspetto",
+      "va bene",
+      "tranquillo",
+      "chiamami",
+      "scrivimi",
+      "non ti preoccupare",
+      "messaggio"
+     ],
+     "next": "bye",
+     "reply": [
+      "Sei un tesoro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mi aspetti cinque minuti?"
+   ],
+   "hint": "Answer kindly, or joke: Certo, ti aspetto. Ma scrivimi un messaggio!",
+   "model": "Certo, ti aspetto. Ma scrivimi un messaggio!",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora d'accordo, a {day|sabato}! Ciao!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa"
+   ],
+   "say": [
+    "Il concerto è gratis, e il cinema costa otto euro."
+   ]
+  },
+  {
+   "match": [
+    "a che ora comincia",
+    "a che ora inizia"
+   ],
+   "say": [
+    "Comincia alle nove."
+   ]
+  },
+  {
+   "match": [
+    "chi viene",
+    "chi altro"
+   ],
+   "say": [
+    "Viene anche mia sorella, forse."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Non ho programmi.",
+   "en": "I have no plans."
+  },
+  {
+   "it": "Preferisco il concerto.",
+   "en": "I'd rather go to the concert."
+  },
+  {
+   "it": "Ci vediamo sabato alle otto?",
+   "en": "Shall we meet on Saturday at eight?"
+  },
+  {
+   "it": "Davanti al bar, in piazza.",
+   "en": "In front of the café, in the square."
+  },
+  {
+   "it": "Ti aspetto, ma scrivimi un messaggio.",
+   "en": "I'll wait for you, but text me."
+  }
+ ]
+}

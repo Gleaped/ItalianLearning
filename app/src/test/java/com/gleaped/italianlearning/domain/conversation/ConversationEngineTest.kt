@@ -143,6 +143,23 @@ class ConversationEngineTest {
     }
 
     @Test
+    fun theNewerPartnersHearWhatIsMeant() {
+        fun reply(id: String, state: String, said: String) = scene(id).goTo(state).respond(listOf(said)).lines.first()
+        assertEquals("Allora tutto l'amore è per Lei!", reply("a1-famiglia", "who", "No, non ho fratelli"))
+        assertEquals("Non fa niente, un'altra volta.", reply("a1-famiglia", "coffee", "Mi dispiace, oggi non posso"))
+        assertEquals("Allora dopo mezz'ora andiamo a prendere un gelato!", scene("a2-telefono").goTo("idea").run {
+            respond(listOf("Andiamo al concerto"))
+            respond(listOf("No, non mi piace"))
+        }.lines.first())
+        assertEquals("Grazie della sincerità, cerco un altro posto.", reply("b1-vacanza", "advice", "No, non te lo consiglio"))
+        assertEquals("Che fortuna! Allora il prossimo viaggio lo faccio con te.", reply("b1-vacanza", "problem", "No, è andato tutto bene, nessun problema"))
+        assertEquals("Perfetto, allora facciamo qualcosa insieme!", reply("a2-telefono", "greet", "Non ho programmi"))
+        assertEquals("Lo temo anch'io.", reply("b2-trasloco", "brother", "Non credo che venga"))
+        assertEquals("Nessun rimpianto. Complimenti.", reply("b2-sogni", "past", "Non cambierei niente"))
+        assertEquals("Condizioni chiare, le metto a verbale.", reply("c1-condominio", "terms", "Sono d'accordo, purché i tempi siano certi"))
+    }
+
+    @Test
     fun nonsenseDoesNotReachTheGoal() {
         for ((name, s) in scenarios()) {
             val e = ConversationEngine(s, Random(12))

@@ -1,0 +1,516 @@
+{
+ "id": "b1-vacanza",
+ "title": "Com'è andata la vacanza?",
+ "level": "B1",
+ "setting": "You are back from a trip and your colleague Sara wants to hear everything.",
+ "goal": "Tell where you went, what it was like, what went wrong and how it ended.",
+ "partner": "Sara",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Eccoti! Un'altra vacanza? Allora racconta: questa volta dove hai passato le ferie?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Finalmente ci rivediamo! Allora, racconta: dove hai passato le vacanze?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "al mare",
+      "mare",
+      "spiaggia",
+      "isola",
+      "Sardegna",
+      "Sicilia",
+      "Puglia"
+     ],
+     "next": "weather",
+     "reply": [
+      "Il mare! Che invidia."
+     ]
+    },
+    {
+     "match": [
+      "in montagna",
+      "montagna",
+      "Alpi",
+      "Dolomiti",
+      "lago"
+     ],
+     "next": "weather",
+     "reply": [
+      "Aria buona e silenzio, che invidia."
+     ]
+    },
+    {
+     "match": [
+      "in città",
+      "Roma",
+      "Firenze",
+      "Venezia",
+      "Napoli",
+      "Parigi",
+      "Londra",
+      "Barcellona",
+      "museo"
+     ],
+     "next": "weather",
+     "reply": [
+      "Bella scelta! Una città ha sempre qualcosa di nuovo."
+     ]
+    },
+    {
+     "match": [
+      "a casa",
+      "non ho fatto vacanze",
+      "non sono partito",
+      "non sono partita",
+      "da nessuna parte"
+     ],
+     "next": "home",
+     "reply": [
+      "Anche restare a casa può essere una vacanza."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Al mare, in montagna, in una città?"
+   ],
+   "hint": "Say where and for how long: Ho passato una settimana al mare, in Puglia.",
+   "model": "Ho passato una settimana al mare, in Puglia.",
+   "otherwise": "weather",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "home",
+   "say": [
+    "E che cosa hai fatto di bello in quei giorni?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ho dormito",
+      "dormire",
+      "riposo",
+      "riposato",
+      "letto un libro",
+      "libri"
+     ],
+     "next": "problem",
+     "reply": [
+      "Il riposo che ci voleva."
+     ]
+    },
+    {
+     "match": [
+      "amici",
+      "famiglia",
+      "cucinato",
+      "giardino",
+      "film"
+     ],
+     "next": "problem",
+     "reply": [
+      "Bello, senza fretta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Racconta: come passavi le giornate?"
+   ],
+   "hint": "Use the imperfetto for habits: Ogni mattina dormivo fino a tardi e leggevo.",
+   "model": "Ogni mattina dormivo fino a tardi, poi leggevo o vedevo gli amici.",
+   "otherwise": "problem",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "weather",
+   "say": [
+    "E com'era il posto? E il tempo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "pioveva",
+      "ha piovuto",
+      "brutto tempo",
+      "freddo",
+      "nuvoloso",
+      "vento"
+     ],
+     "next": "rain",
+     "reply": [
+      "Oh no, proprio in vacanza!"
+     ]
+    },
+    {
+     "match": [
+      "affollato",
+      "troppa gente",
+      "pieno di gente",
+      "turisti",
+      "caro",
+      "costoso"
+     ],
+     "next": "problem",
+     "reply": [
+      "Eh, in alta stagione è così."
+     ]
+    },
+    {
+     "match": [
+      "bel tempo",
+      "sole",
+      "caldo",
+      "bellissimo",
+      "meraviglioso",
+      "tranquillo",
+      "bello",
+      "splendido"
+     ],
+     "next": "problem",
+     "reply": [
+      "Un sogno!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Faceva caldo? C'era molta gente?"
+   ],
+   "hint": "Describe it with the imperfetto: Il posto era bellissimo e faceva caldo.",
+   "model": "Il posto era bellissimo e c'era sempre il sole.",
+   "otherwise": "problem",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "rain",
+   "say": [
+    "E che cosa facevi quando pioveva?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "museo",
+      "musei",
+      "visitavo",
+      "mostra"
+     ],
+     "next": "problem",
+     "reply": [
+      "Un'ottima idea, i musei sono fatti per quello."
+     ]
+    },
+    {
+     "match": [
+      "albergo",
+      "camera",
+      "leggevo",
+      "carte",
+      "giocavo",
+      "dormivo",
+      "giocavamo"
+     ],
+     "next": "problem",
+     "reply": [
+      "Anche questo è riposo."
+     ]
+    },
+    {
+     "match": [
+      "ristorante",
+      "mangiavo",
+      "mangiavamo",
+      "bar"
+     ],
+     "next": "problem",
+     "reply": [
+      "La soluzione migliore: a tavola!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Restavi in albergo o uscivi lo stesso?"
+   ],
+   "hint": "Say what you used to do: Quando pioveva, visitavo i musei.",
+   "model": "Quando pioveva visitavo i musei o leggevo in albergo.",
+   "otherwise": "problem",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "problem",
+   "say": [
+    "Ma dimmi la verità: è andato tutto bene, o è successo qualcosa di strano? A me succede sempre!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ho perso",
+      "perso",
+      "perduto",
+      "dimenticato",
+      "passaporto",
+      "chiavi",
+      "portafoglio",
+      "telefono"
+     ],
+     "next": "solve",
+     "reply": [
+      "Oddio! E come hai fatto?"
+     ]
+    },
+    {
+     "match": [
+      "treno",
+      "aereo",
+      "ritardo",
+      "valigia",
+      "volo",
+      "autobus",
+      "sciopero"
+     ],
+     "next": "solve",
+     "reply": [
+      "No! Un classico."
+     ]
+    },
+    {
+     "match": [
+      "male",
+      "caduto",
+      "caduta",
+      "medico",
+      "ospedale",
+      "febbre",
+      "malato",
+      "malata"
+     ],
+     "next": "solve",
+     "reply": [
+      "Accidenti, mi dispiace."
+     ]
+    },
+    {
+     "match": [
+      "tutto bene",
+      "nessun problema",
+      "niente di strano",
+      "benissimo"
+     ],
+     "next": "best",
+     "reply": [
+      "Che fortuna! Allora il prossimo viaggio lo faccio con te."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un treno perso, una valigia sparita?"
+   ],
+   "hint": "Tell a small story: Mentre andavo all'aeroporto, ho perso il telefono.",
+   "model": "Sì! Mentre andavo all'aeroporto, ho perso il telefono.",
+   "otherwise": "solve",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "solve",
+   "say": [
+    "E alla fine come è andata?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ho trovato",
+      "trovato",
+      "ritrovato",
+      "restituito",
+      "portato"
+     ],
+     "next": "best",
+     "reply": [
+      "Meno male! C'è ancora brava gente."
+     ]
+    },
+    {
+     "match": [
+      "ho comprato",
+      "comprato",
+      "pagato",
+      "chiamato",
+      "telefonato",
+      "chiesto",
+      "aspettato",
+      "aiutato"
+     ],
+     "next": "best",
+     "reply": [
+      "Hai fatto bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Hai risolto il problema?"
+   ],
+   "hint": "Say how it ended: Alla fine una signora l'ha trovato e me l'ha dato.",
+   "model": "Per fortuna una signora l'ha trovato e me l'ha restituito.",
+   "otherwise": "best",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "best",
+   "say": [
+    "E qual è stato il momento più bello?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cena",
+      "mangiato",
+      "ristorante",
+      "cibo",
+      "pesce",
+      "gelato"
+     ],
+     "next": "advice",
+     "reply": [
+      "Ecco, adesso ho fame."
+     ]
+    },
+    {
+     "match": [
+      "tramonto",
+      "mare",
+      "panorama",
+      "alba",
+      "vista",
+      "stelle",
+      "nuotato"
+     ],
+     "next": "advice",
+     "reply": [
+      "Me lo immagino."
+     ]
+    },
+    {
+     "match": [
+      "amici",
+      "conosciuto",
+      "persone",
+      "gente",
+      "famiglia",
+      "insieme"
+     ],
+     "next": "advice",
+     "reply": [
+      "Sono le persone che fanno il viaggio."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un posto, una cena, un incontro?"
+   ],
+   "hint": "Pick one moment and say why: Il momento più bello è stato quando abbiamo visto il tramonto.",
+   "model": "Il momento più bello è stato quando abbiamo visto il tramonto dalla spiaggia.",
+   "otherwise": "advice",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "Davvero? E perché proprio quello?"
+   ]
+  },
+  {
+   "id": "advice",
+   "say": [
+    "Senti, io ho una settimana libera a settembre. Mi consigli di andarci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non te lo consiglio",
+      "non ci andare",
+      "troppo caro",
+      "meglio di no"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie della sincerità, cerco un altro posto."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "te lo consiglio",
+      "dovresti",
+      "devi andarci",
+      "assolutamente",
+      "vai",
+      "certo",
+      "settembre"
+     ],
+     "next": "bye",
+     "reply": [
+      "Mi hai convinta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ci torneresti, a settembre?"
+   ],
+   "hint": "Advise her: Sì, te lo consiglio: a settembre c'è meno gente.",
+   "model": "Sì, te lo consiglio: a settembre c'è meno gente e costa meno.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora stasera guardo i voli. E la prossima volta voglio vedere le foto!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "e tu dove",
+    "tu dove sei andata",
+    "tu cosa hai fatto",
+    "e le tue vacanze"
+   ],
+   "say": [
+    "Io? Tre giorni dai miei, in campagna. Ho mangiato e dormito."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Ho passato una settimana al mare.",
+   "en": "I spent a week at the seaside."
+  },
+  {
+   "it": "C'era sempre il sole.",
+   "en": "It was always sunny."
+  },
+  {
+   "it": "Mentre andavo all'aeroporto, ho perso il telefono.",
+   "en": "While I was going to the airport, I lost my phone."
+  },
+  {
+   "it": "Per fortuna me l'ha restituito.",
+   "en": "Luckily she gave it back to me."
+  },
+  {
+   "it": "Te lo consiglio.",
+   "en": "I recommend it."
+  }
+ ]
+}

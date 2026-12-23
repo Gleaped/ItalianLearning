@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.oral
 
+import com.gleaped.italianlearning.ui.components.SceneImage
 import com.gleaped.italianlearning.domain.oral.OralLog
 import android.Manifest
 import android.content.pm.PackageManager
@@ -281,7 +282,12 @@ private fun MaterialCard(task: ExamTask, extra: @Composable () -> Unit = {}) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            if (task.material.isNotBlank()) LookupText(task.material, style = MaterialTheme.typography.bodyLarge)
+            val image = task.image
+            if (image != null) {
+                SceneImage(image, task.material)
+            } else if (task.material.isNotBlank()) {
+                LookupText(task.material, style = MaterialTheme.typography.bodyLarge)
+            }
             if (task.cues.isNotEmpty()) {
                 Text(
                     "Cover: " + task.cues.joinToString(" · "),

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.oral
 
+import com.gleaped.italianlearning.ui.components.SceneImage
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -275,6 +276,7 @@ private fun TaskHeader(index: Int, total: Int, task: OralPrompt) {
         task.instruction?.takeIf { it.isNotBlank() }?.let {
             Text(it, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
         }
+        task.image?.let { SceneImage(it, task.imageText) }
         LookupText(task.prompt, style = MaterialTheme.typography.titleLarge)
     }
 }

@@ -226,6 +226,7 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         mistakes(app)
+        pictureTask(app)
         largeText(app)
     }
 
@@ -250,6 +251,16 @@ class ScreenTourTest {
         open("Errori", scroll = false)
         shot("mistake-notebook")
         scrollShot("mistake-notebook-lower")
+    }
+
+    /** The photo task of the oral, with its picture. */
+    private fun pictureTask(app: ItalianoApp) {
+        runBlocking { app.container.settings.saveLessonCheckpoint(LessonCheckpoint("celi-05", "celi-05-l1", 8, emptyMap())) }
+        show(app) { LessonScreen(unitId = "celi-05", lessonId = "celi-05-l1", onClose = {}, onOpenLesson = { _, _ -> }, onReview = {}) }
+        open("Continua dal passo")
+        Thread.sleep(500)
+        settle()
+        shot("picture-task")
     }
 
     /** A week of practice on Today, then the same and three busy screens with the phone's text at its largest usual size. */

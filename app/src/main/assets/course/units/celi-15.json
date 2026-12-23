@@ -985,13 +985,15 @@
           "type": "grammar_note",
           "id": "celi-15-l4-e02",
           "title": "Istruzioni della simulazione 3",
-          "body": "Leggi i materiali e prenditi **15 minuti di preparazione**: annota parole chiave, non frasi intere. Poi parla per circa **15 minuti**, senza fermarti.\n\n**Materiali:**\n- **Foto:** un mercato all'aperto in autunno: in primo piano un'anziana sceglie delle mele, il venditore le porge un sacchetto; a destra un ragazzo fotografa i banchi con il telefono; sullo sfondo, una piazza con gli ombrelloni aperti.\n- **Testo:** «Sempre più scuole italiane propongono la settimana corta: lezioni dal lunedì al venerdì e sabato libero. Le famiglie apprezzano il fine settimana intero, e le scuole risparmiano sul riscaldamento. Le giornate, però, diventano più lunghe, e alcuni insegnanti notano che all'ultima ora i ragazzi non riescono più a concentrarsi.»\n- **Role-play:** Hai prenotato una camera tranquilla in un albergo, ma ti hanno dato una stanza sulla strada, molto rumorosa. Parla con il portiere e trova una soluzione.",
+          "body": "Leggi i materiali e prenditi **15 minuti di preparazione**: annota parole chiave, non frasi intere. Poi parla per circa **15 minuti**, senza fermarti.\n\n**Materiali:**\n- **Foto:** la trovi qui sotto.\n- **Testo:** «Sempre più scuole italiane propongono la settimana corta: lezioni dal lunedì al venerdì e sabato libero. Le famiglie apprezzano il fine settimana intero, e le scuole risparmiano sul riscaldamento. Le giornate, però, diventano più lunghe, e alcuni insegnanti notano che all'ultima ora i ragazzi non riescono più a concentrarsi.»\n- **Role-play:** Hai prenotato una camera tranquilla in un albergo, ma ti hanno dato una stanza sulla strada, molto rumorosa. Parla con il portiere e trova una soluzione.",
           "examples": [
             {
               "it": "Come si dice… è quella cosa che serve per aprire le bottiglie.",
               "en": "What's it called… it's that thing you use to open bottles."
             }
-          ]
+          ],
+          "image": "mercato-autunno",
+          "imageText": "Un mercato all'aperto in autunno: in primo piano un'anziana sceglie delle mele, il venditore le porge un sacchetto; a destra un ragazzo fotografa i banchi con il telefono; sullo sfondo, una piazza con gli ombrelloni aperti."
         },
         {
           "type": "speak_respond",
@@ -1010,14 +1012,16 @@
           "type": "speak_respond",
           "id": "celi-15-l4-e04",
           "instruction": "2. Foto: descrivi e commenta (2–3 minuti).",
-          "prompt": "Descrivi la foto del mercato (vedi i materiali): scena, dettagli, ipotesi.",
+          "prompt": "Descrivi la foto del mercato: scena, dettagli, ipotesi.",
           "keywords": [
             "in primo piano",
             "sullo sfondo",
             "credo che"
           ],
           "modelAnswer": "La foto mostra un mercato all'aperto, credo che sia autunno perché sui banchi ci sono mele e zucche. In primo piano si vede una signora anziana che sceglie la frutta con attenzione, mentre il venditore le porge un sacchetto. Sembra che si conoscano da tempo. A destra c'è un ragazzo che fotografa i banchi: forse è un turista. Sullo sfondo si vede una piazza con degli ombrelloni aperti. È una scena tranquilla, che mi fa pensare al mercato del mio quartiere.",
-          "explanation": "Scena, dettagli, ipotesi e un collegamento personale."
+          "explanation": "Scena, dettagli, ipotesi e un collegamento personale.",
+          "image": "mercato-autunno",
+          "imageText": "Un mercato all'aperto in autunno: in primo piano un'anziana sceglie delle mele, il venditore le porge un sacchetto; a destra un ragazzo fotografa i banchi con il telefono; sullo sfondo, una piazza con gli ombrelloni aperti."
         },
         {
           "type": "speak_respond",
