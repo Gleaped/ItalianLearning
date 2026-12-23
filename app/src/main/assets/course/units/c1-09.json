@@ -383,6 +383,19 @@
           ],
           "hint": "reservations, doubts · p…",
           "explanation": "avere qualche perplessità = to have some reservations"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-09-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Si dovrebbe lavorare solo quattro giorni alla settimana? Presenta i due lati della questione e poi la tua conclusione.",
+          "keywords": [
+            "da un lato|da una parte",
+            "dall'altro|dall'altra",
+            "insomma|in conclusione|quindi|tutto sommato|piuttosto che"
+          ],
+          "modelAnswer": "Da un lato una settimana più corta fa bene alla salute e alla famiglia. Dall'altro non tutte le aziende possono permettersela, cioè non tutte hanno abbastanza personale. Insomma, piuttosto che imporla a tutti, la proverei per un anno."
         }
       ]
     },

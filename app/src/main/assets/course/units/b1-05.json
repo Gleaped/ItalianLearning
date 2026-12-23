@@ -383,6 +383,18 @@
           ],
           "hint": "to cross · a…",
           "explanation": "attraversare = to cross"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-05-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Come si vive nel tuo Paese in vacanza? A che ora ci si alza, che cosa si mangia, come ci si diverte?",
+          "keywords": [
+            "ci si",
+            "si mangia|si va|si esce|si beve|si fa|si sta|si cena"
+          ],
+          "modelAnswer": "In vacanza ci si alza tardi e si fa colazione con calma. A pranzo si mangia qualcosa di leggero. La sera ci si diverte con gli amici e si va a letto dopo mezzanotte."
         }
       ]
     },
@@ -725,6 +737,19 @@
           ],
           "hint": "to throw away · b…",
           "explanation": "buttare (via) = to throw (away)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-05-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Un amico ti tiene la casa per una settimana. Digli che cosa fare con le piante, con la posta e se c'è un problema.",
+          "keywords": [
+            "annaffiale|bagnale|innaffiale|dagli|dalle",
+            "prendila|mettila|lasciala",
+            "chiamami|dimmi|fammi sapere|scrivimi"
+          ],
+          "modelAnswer": "Le piante? Annaffiale ogni due giorni, per favore. La posta prendila e mettila sul tavolo. Se c'è un problema, chiamami subito o fammi sapere con un messaggio."
         }
       ]
     },

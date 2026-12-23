@@ -311,7 +311,7 @@
           "keywords": [
             "pur essendo|pur avendo|pur"
           ],
-          "modelAnswer": "Pur essendo molto stanca, sono andata a correre. Pur avendo l'ombrello, mi sono bagnata comunque."
+          "modelAnswer": "Pur essendo molto stanco, sono andato a correre. Pur avendo l'ombrello, mi sono bagnato comunque."
         },
         {
           "type": "gap_fill",
@@ -478,6 +478,18 @@
           ],
           "hint": "boiler · c…",
           "explanation": "la caldaia = boiler"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-10-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Spiega come organizzi una cena per gli amici, passo per passo. Usa «fatta la spesa…», «una volta…» o «finita la cena…».",
+          "keywords": [
+            "fatta la spesa|fatto|una volta|preparata|preparato|finita|finito|apparecchiata|arrivati",
+            "poi|dopo|prima|infine"
+          ],
+          "modelAnswer": "Prima scelgo il menù e scrivo la lista. Fatta la spesa, preparo il dolce, che ha bisogno di tempo. Una volta arrivati gli amici, metto l'acqua per la pasta. Finita la cena, laviamo i piatti tutti insieme."
         }
       ]
     },
@@ -798,6 +810,18 @@
               "answer": 1
             }
           ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-10-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Parla di un progetto che hai per quest'anno: che cosa speri di fare, che cosa credi di riuscire a fare e che cosa speri che facciano gli altri.",
+          "keywords": [
+            "spero di|penso di|credo di",
+            "spero che|vorrei che|penso che|credo che"
+          ],
+          "modelAnswer": "Quest'anno spero di trovare un appartamento più grande. Credo di avere abbastanza soldi per l'affitto. Spero che la mia famiglia mi aiuti con il trasloco, altrimenti dovrò chiamare una ditta."
         },
         {
           "type": "free_write",

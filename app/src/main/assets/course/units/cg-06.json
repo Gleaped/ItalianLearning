@@ -510,6 +510,19 @@
           "explanation": "meno male che = thank goodness"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-06-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Racconta un malinteso: che cosa pensavi che fosse successo, e che cosa era successo davvero?",
+          "keywords": [
+            "pensavo che|credevo che|immaginavo che|temevo che",
+            "avesse|avessero|fosse|fossero",
+            "invece|in realtà"
+          ],
+          "modelAnswer": "Pensavo che la mia amica avesse dimenticato il nostro appuntamento. Credevo che fosse già tornata a casa. Invece mi aspettava dall'altra parte della piazza!"
+        },
+        {
           "type": "free_write",
           "prompt": "Un amico non è venuto all'appuntamento. Scrivi un messaggio (30–40 parole): spiega cosa pensavi. Usa pensavo che / credevo che + trapassato almeno due volte.",
           "minWords": 25,
@@ -904,6 +917,19 @@
           ],
           "hint": "to suppose, io · s…",
           "explanation": "supporre = to suppose"
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-06-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Una riunione è stata spostata e nessuno ti ha avvisato. Di' al tuo collega che cosa pensavi, che cosa avresti voluto e che cosa chiedi per la prossima volta.",
+          "keywords": [
+            "pensavo che|credevo che|immaginavo che",
+            "fosse|avessi|aveste|avesse|mi avvisassi",
+            "vorrei che|preferirei che|ti chiedo di|spero che"
+          ],
+          "modelAnswer": "Credevo che la riunione fosse alle dieci, come al solito. Sapevo che eri occupato, ma avrei preferito un messaggio. La prossima volta vorrei che mi avvisassi almeno il giorno prima, anche se cambia solo l'aula."
         }
       ]
     }

@@ -545,6 +545,18 @@
           "explanation": "per giunta = on top of that"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-08-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Un'amica cambia lavoro e città e ha un po' paura. Incoraggiala a voce con «chiunque», «qualunque cosa», «dovunque» o «comunque vada».",
+          "keywords": [
+            "chiunque|qualunque cosa|qualunque|dovunque|ovunque|comunque vada|per quanto",
+            "succeda|vada|tu vada|sia|incontri|ti conosca"
+          ],
+          "modelAnswer": "Non avere paura: chiunque ti conosca sa quanto vali. Dovunque tu vada, troverai nuovi amici. Per quanto sia difficile all'inizio, dopo un mese ti sembrerà normale. Comunque vada, io ci sono."
+        },
+        {
           "type": "free_write",
           "id": "cg-08-l3-e09",
           "stage": "use",
@@ -939,6 +951,19 @@
             "Sia come sia, io non cambio idea."
           ],
           "explanation": "sia come sia = be that as it may"
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-08-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Il tuo comune vuole chiudere il centro alle auto. Di' la tua opinione, una condizione e che cosa succederebbe se non si facesse niente.",
+          "keywords": [
+            "penso che|credo che|secondo me|ritengo che|è giusto che",
+            "purché|a patto che|a condizione che|a meno che",
+            "se non|se si|se il comune"
+          ],
+          "modelAnswer": "Penso che sia una buona idea, purché ci siano più autobus anche la sera. È vero che alcuni negozi temono di perdere clienti. Ma se non si facesse niente, l'aria diventerebbe ancora più pesante e il centro si svuoterebbe."
         },
         {
           "type": "free_write",

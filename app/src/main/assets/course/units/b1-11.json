@@ -168,7 +168,7 @@
             "quando|in ritardo|tardi",
             "era già|avevano già|erano già|aveva già"
           ],
-          "modelAnswer": "Una volta sono arrivata al cinema in ritardo. Il film era già cominciato e tutti si erano già seduti. Avevo perso l'autobus e ho dovuto camminare."
+          "modelAnswer": "Una volta sono arrivato al cinema in ritardo. Il film era già cominciato e tutti si erano già seduti. Avevo perso l'autobus e ho dovuto camminare."
         }
       ]
     },
@@ -318,7 +318,7 @@
             "avevo già|ero già|sapevo già|non sapevo",
             "ero mai|ero già stato|avevo mai"
           ],
-          "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stato in Italia, ma avevo già visto molti film italiani."
+          "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stata in Italia, ma avevo già visto molti film italiani."
         },
         {
           "type": "gap_fill",

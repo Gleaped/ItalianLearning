@@ -371,6 +371,18 @@
           ],
           "hint": "plot · t…",
           "explanation": "la trama = plot"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-02-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Parla di un personaggio storico del tuo Paese come in un libro di storia: chi fu e che cosa ebbe di speciale?",
+          "keywords": [
+            "fu|furono",
+            "ebbe|ebbero"
+          ],
+          "modelAnswer": "Leonardo da Vinci fu uno dei più grandi artisti del Rinascimento. Fu anche ingegnere e scienziato. Ebbe una curiosità senza limiti e i suoi disegni furono un modello per molti."
         }
       ]
     },
@@ -565,6 +577,18 @@
             "Visse a lungo in Francia."
           ],
           "explanation": "visse (vivere) = he/she lived"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-02-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Racconta in breve la vita di una persona famosa del passato. Usa almeno tre verbi al passato remoto: nacque, fece, scrisse, visse…",
+          "keywords": [
+            "nacque|visse|morì",
+            "fece|scrisse|disse|venne|vinse|prese|divenne|aprì|dipinse|scoprì"
+          ],
+          "modelAnswer": "Grazia Deledda nacque a Nuoro, in Sardegna. Scrisse il suo primo racconto da ragazza e più tardi si trasferì a Roma. Nel 1926 vinse il premio Nobel per la letteratura. Fece conoscere la Sardegna a tutto il mondo."
         },
         {
           "type": "reading",
@@ -1000,6 +1024,19 @@
           ],
           "hint": "century · s…",
           "explanation": "il secolo = century"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-02-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Inventa a voce l'inizio di un racconto: una notte, una casa isolata, un rumore. Comincia con la scena, poi fai succedere qualcosa.",
+          "keywords": [
+            "era|faceva|pioveva|c'era",
+            "sentì|aprì|vide|si alzò|accese|entrò|bussò",
+            "d'un tratto|all'improvviso|appena|dopo che|quando"
+          ],
+          "modelAnswer": "Era una notte d'inverno e pioveva da ore. Nella casa in fondo alla valle una donna leggeva accanto al fuoco. D'un tratto sentì un rumore alla porta. Appena ebbe chiuso il libro, qualcuno bussò tre volte."
         }
       ]
     }

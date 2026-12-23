@@ -333,6 +333,18 @@
           ],
           "hint": "(bank) details · c…",
           "explanation": "le coordinate bancarie = bank details"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-06-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa ti ha raccontato di recente un amico o un collega? Riferisci due cose che gli erano successe.",
+          "keywords": [
+            "mi ha detto che|ha detto che|mi ha raccontato che",
+            "aveva|avevano|era|erano|si era"
+          ],
+          "modelAnswer": "Una collega mi ha detto che aveva cambiato casa il mese prima. Mi ha raccontato che il trasloco era durato tre giorni e che si era rotto anche il frigorifero."
         }
       ]
     },
@@ -860,6 +872,20 @@
               "answer": 2
             }
           ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-06-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Il tecnico ti ha detto al telefono: «Vengo domani alle nove. Spegnete il riscaldamento e preparate la fattura.» Riferisci il messaggio alla persona che vive con te.",
+          "keywords": [
+            "ha detto che|mi ha detto che|ha spiegato che",
+            "sarebbe venuto|viene|verrà|veniva",
+            "di spegnere",
+            "di preparare"
+          ],
+          "modelAnswer": "Ha chiamato il tecnico. Ha detto che viene domani alle nove. Mi ha chiesto di spegnere il riscaldamento e di preparare la fattura."
         },
         {
           "type": "free_write",

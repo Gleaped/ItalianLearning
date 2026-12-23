@@ -8,6 +8,8 @@ import com.gleaped.italianlearning.content.SpeakRepeat
 import com.gleaped.italianlearning.content.SpeakRespond
 import com.gleaped.italianlearning.content.SpeakingVoices
 import com.gleaped.italianlearning.domain.conversation.Scenario
+import com.gleaped.italianlearning.domain.speech.AudioKey
+import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import kotlinx.serialization.json.Json
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -50,6 +52,25 @@ class SpeakingVoicesTest {
         assertTrue(voices.size > 100)
         val share = voices.count { it }.toDouble() / voices.size
         assertTrue("man's share $share", share in 0.4..0.6)
+    }
+
+    /** "Sono arrivata" in the man's voice would teach the wrong ending. */
+    @Test
+    fun aGenderedLineIsSaidByThatVoice() {
+        val dir = listOf(File("src/main/assets/course/units"), File("app/src/main/assets/course/units")).first { it.isDirectory }
+        val wrong = dir.listFiles { f -> f.extension == "json" }.orEmpty().sorted()
+            .flatMap { f -> ContentParser.parseUnit(f.readText()).lessons.flatMap { it.exercises } }
+            .mapNotNull { e ->
+                val said = when (e) {
+                    is SpeakRespond -> e.modelAnswer
+                    is SpeakRepeat -> e.text
+                    is Shadow -> e.text
+                    else -> null
+                } ?: return@mapNotNull null
+                val own = SpeakerGender.ownVoice(said) ?: return@mapNotNull null
+                "${e.id}: $said".takeIf { (own == AudioKey.VOICE_SECOND) != manVoice(e) }
+            }
+        assertEquals(emptyList<String>(), wrong)
     }
 
     @Test

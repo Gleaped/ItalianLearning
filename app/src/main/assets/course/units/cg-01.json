@@ -170,6 +170,19 @@
           "explanation": "ascoltare = to listen to"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-01-l1-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Parla di una persona che conosci: di' una cosa che sai di sicuro e due cose che speri o pensi.",
+          "keywords": [
+            "so che|è vero che|sono sicuro che|sono sicura che",
+            "spero che|penso che|credo che|voglio che",
+            "sia|abbia|venga|arrivi|stia|trovi|possa"
+          ],
+          "modelAnswer": "So che mio fratello lavora molto. Penso che sia un po' stanco. Spero che venga a trovarmi presto."
+        },
+        {
           "type": "reading",
           "id": "cg-01-l1-e09",
           "stage": "use",

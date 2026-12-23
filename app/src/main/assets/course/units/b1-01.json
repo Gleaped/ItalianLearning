@@ -382,7 +382,7 @@
             "era|faceva|c'era|pioveva",
             "ho|sono"
           ],
-          "modelAnswer": "Ieri era una giornata grigia e faceva freddo. La mattina ho lavorato per tre ore, poi ho pranzato con un'amica e nel pomeriggio sono andato a fare la spesa."
+          "modelAnswer": "Ieri era una giornata grigia e faceva freddo. La mattina ho lavorato per tre ore, poi ho pranzato con un'amica e nel pomeriggio sono andata a fare la spesa."
         }
       ]
     },
@@ -725,6 +725,18 @@
             "All'improvviso è andata via la luce."
           ],
           "explanation": "all'improvviso = suddenly"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-01-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Come hai conosciuto il tuo migliore amico o la tua migliore amica? E che cosa sapevi già di quella persona?",
+          "keywords": [
+            "ho conosciuto|ci siamo conosciuti|ci siamo conosciute|l'ho conosciuto|l'ho conosciuta",
+            "sapevo|conoscevo|ho saputo"
+          ],
+          "modelAnswer": "Ho conosciuto la mia migliore amica all'università. Non la conoscevo per niente, ma sapevo che abitava nella mia strada. Poi ho saputo che avevamo anche gli stessi amici."
         },
         {
           "type": "reading",

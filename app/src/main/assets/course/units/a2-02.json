@@ -699,6 +699,19 @@
           ],
           "hint": "exhibition · m…",
           "explanation": "la mostra = exhibition"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2-02-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa ti piaceva da piccolo o da piccola? Che cosa ti è piaciuto ultimamente? E che cosa ti piacerebbe fare?",
+          "keywords": [
+            "mi piaceva|mi piacevano",
+            "mi è piaciuto|mi è piaciuta|mi sono piaciuti|mi sono piaciute",
+            "mi piacerebbe|mi piacerebbero|vorrei"
+          ],
+          "modelAnswer": "A dieci anni mi piaceva giocare a calcio. L'ultimo film che ho visto mi è piaciuto molto. Quest'anno mi piacerebbe visitare la Sicilia."
         }
       ]
     }

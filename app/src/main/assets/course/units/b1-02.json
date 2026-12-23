@@ -948,6 +948,19 @@
           ],
           "hint": "greengrocer · f…",
           "explanation": "il fruttivendolo = greengrocer"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-02-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Com'è il tuo quartiere? Che negozi ci sono, quanto ci vuole per arrivare in centro e che cosa ci fai di solito?",
+          "keywords": [
+            "c'è|ci sono",
+            "ci vuole|ci vogliono|ci metto",
+            "ci vado|ne"
+          ],
+          "modelAnswer": "Nel mio quartiere ci sono due bar, una farmacia e un mercato: ci vado ogni sabato. Per arrivare in centro ci vogliono dieci minuti in autobus."
         }
       ]
     }

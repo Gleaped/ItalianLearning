@@ -625,6 +625,19 @@
           ],
           "hint": "residence, stay · s…",
           "explanation": "il permesso di soggiorno = residence permit"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-12-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Racconta un problema pratico che hai risolto: un guasto, un documento, un ritardo. Che cosa era successo e che cosa hai fatto?",
+          "keywords": [
+            "avevo|aveva|era",
+            "ho|sono",
+            "dopo|così|alla fine"
+          ],
+          "modelAnswer": "L'inverno scorso il riscaldamento si era rotto e in casa faceva freddissimo. Dopo aver parlato con l'agenzia, ho chiamato un tecnico. È venuto il giorno dopo e ha cambiato un pezzo che non funzionava. Alla fine ho pagato solo la metà."
         }
       ]
     }

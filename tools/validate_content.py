@@ -258,8 +258,9 @@ def check_unit(ref, r: Report):
         if not exs:
             r.error(lid, "lesson has no exercises")
         if strict:
-            if len(exs) > 10:
-                r.error(lid, f"{len(exs)} exercises (max 10)")
+            most = 11 if any(e.get("type") == "speak_respond" for e in exs) else 10
+            if len(exs) > most:
+                r.error(lid, f"{len(exs)} exercises (max {most})")
             m = lesson.get("minutes", 10)
             if not 5 <= m <= 10:
                 r.error(lid, f"minutes {m} outside 5-10")

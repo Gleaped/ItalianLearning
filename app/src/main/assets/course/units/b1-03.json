@@ -800,6 +800,18 @@
           ],
           "hint": "to wrap, io · i…",
           "explanation": "incartare = to wrap"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-03-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Hai prestato un libro a un collega e ti serve. Che cosa gli dici? E a chi hai restituito qualcosa di recente?",
+          "keywords": [
+            "me lo|ridarmelo|restituirmelo|riportarmelo",
+            "gliel'ho|glielo|gliela|l'ho"
+          ],
+          "modelAnswer": "Ti ricordi il libro che ti ho prestato? Me lo puoi riportare domani? La settimana scorsa avevo l'ombrello della vicina e gliel'ho restituito ieri."
         }
       ]
     }

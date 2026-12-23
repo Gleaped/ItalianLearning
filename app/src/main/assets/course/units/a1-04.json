@@ -708,6 +708,18 @@
           "explanation": "Read for the key details: names, actions and times."
         },
         {
+          "type": "speak_respond",
+          "id": "a1-04-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "A che ora cominci e a che ora finisci? Say when your day starts and ends (Comincio alle…, finisco alle…).",
+          "keywords": [
+            "comincio|inizio|finisco|lavoro|studio",
+            "alle|all'una"
+          ],
+          "modelAnswer": "Comincio alle nove e finisco alle cinque. La sera cucino e guardo un film."
+        },
+        {
           "type": "free_write",
           "id": "a1-04-l4-e10",
           "stage": "use",

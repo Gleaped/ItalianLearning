@@ -914,6 +914,19 @@
           "slow": true
         },
         {
+          "type": "speak_respond",
+          "id": "a2-03-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Un amico è in ritardo e molto nervoso. Digli tre cose: di sbrigarsi, di non preoccuparsi e di vestirsi bene.",
+          "keywords": [
+            "sbrigati|svegliati|alzati",
+            "non preoccuparti|non ti preoccupare|calmati",
+            "vestiti|mettiti"
+          ],
+          "modelAnswer": "Dai, sbrigati, è tardi! Ma non preoccuparti, andrà tutto bene. Vestiti bene e chiamami dopo."
+        },
+        {
           "type": "free_write",
           "id": "a2-03-l5-e09",
           "stage": "use",
