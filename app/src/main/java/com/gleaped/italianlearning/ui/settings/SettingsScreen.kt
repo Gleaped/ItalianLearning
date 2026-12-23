@@ -5,6 +5,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material.icons.filled.PlayArrow
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.ui.components.WhatsNewDialog
+import com.gleaped.italianlearning.domain.profile.WhatsNew
 import android.content.ContentResolver
 import android.net.Uri
 import com.gleaped.italianlearning.domain.backup.Backup
@@ -437,6 +439,9 @@ private fun SettingsMenu(settings: Settings, reminders: List<ReminderEntity>, on
             }
         }
     }
+    var news by rememberSaveable { mutableStateOf(false) }
+    TextButton(onClick = { news = true }) { Text("Novità: what's new in the app") }
+    if (news) WhatsNewDialog(WhatsNew.unseen(0)) { news = false }
     Text(
         "Italiano works fully offline. Nothing leaves your phone: no account, no tracking.",
         style = MaterialTheme.typography.bodySmall,

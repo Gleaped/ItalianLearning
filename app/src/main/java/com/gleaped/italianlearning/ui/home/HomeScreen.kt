@@ -54,10 +54,12 @@ import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.profile.StartLevel
+import com.gleaped.italianlearning.domain.profile.WhatsNewNote
 import com.gleaped.italianlearning.domain.progress.ExamPlan
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.ui.components.WeekTiles
+import com.gleaped.italianlearning.ui.components.WhatsNewDialog
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
@@ -148,7 +150,7 @@ fun HomeScreen(
         val week = recap
         when {
             o.completedLessons.isEmpty() -> Unit
-            news != null -> Notice("Novità", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
+            news.isNotEmpty() -> NewsNotice(news) { scope.launch { container.settings.markWhatsNewSeen(news.first().id) } }
             week != null -> Notice("La tua settimana", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
             else -> MonthlyNotice(today, onProgress)
         }
@@ -251,6 +253,19 @@ private fun MonthlyNotice(today: Long, onProgress: () -> Unit) {
     Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {
         scope.launch { settings.putOffMonthly(today) }
     }
+}
+
+/** What changed: the newest note, and the others behind a button when an update brought more than one. */
+@Composable
+private fun NewsNotice(news: List<WhatsNewNote>, onDismiss: () -> Unit) {
+    var all by rememberSaveable { mutableStateOf(false) }
+    Notice(
+        "Novità", news.first().text, "Got it",
+        action = if (news.size > 1) "Tutte le novità (${news.size})" else null,
+        onAction = { all = true },
+        onDismiss = onDismiss,
+    )
+    if (all) WhatsNewDialog(news) { all = false }
 }
 
 /** One dismissible notice (what's new, the weekly recap, the look back after a month). */

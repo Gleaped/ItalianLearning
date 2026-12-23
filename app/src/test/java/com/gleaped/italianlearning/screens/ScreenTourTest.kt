@@ -273,6 +273,8 @@ class ScreenTourTest {
         runBlocking {
             val today = LocalDate.now().toEpochDay()
             app.container.database.progressDao().insertActivity(listOf(6L, 5L, 3L, 1L).map { ActivityDayEntity(today - it, 1, 5) })
+            // An update with many changes: the notice on Today offers the whole list.
+            app.container.settings.markWhatsNewSeen(30)
         }
         show(app) { HomeScreen(onCourse = {}) }
         shot("today-week")
