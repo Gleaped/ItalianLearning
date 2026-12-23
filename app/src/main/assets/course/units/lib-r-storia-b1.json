@@ -134,14 +134,16 @@
           "id": "lib-r-storia-b1-l1-c1",
           "stage": "learn",
           "front": "perdonare",
-          "back": "to forgive"
+          "back": "to forgive",
+          "example": "Se un giorno mi perdonerai, scrivimi."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-b1-l1-c2",
           "stage": "learn",
           "front": "mi manca",
-          "back": "I miss him / her"
+          "back": "I miss him / her",
+          "example": "Mi manca molto la mia amica."
         },
         {
           "type": "flashcard",
@@ -156,7 +158,8 @@
           "id": "lib-r-storia-b1-l1-c4",
           "stage": "learn",
           "front": "provare",
-          "back": "to try; to feel"
+          "back": "to try; to feel",
+          "example": "Se non proviamo, non lo sapremo mai."
         },
         {
           "type": "speak_respond",
@@ -302,14 +305,15 @@
           "stage": "learn",
           "front": "la sorpresa",
           "back": "surprise",
-          "example": "Con loro grande sorpresa, La Estrella esisteva ancora: aveva perfino una pagina piena di fotografie di pane e di torte."
+          "example": "Con loro grande sorpresa, la panetteria esisteva ancora."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-b1-l2-c2",
           "stage": "learn",
           "front": "non mi importa",
-          "back": "I don't care"
+          "back": "I don't care",
+          "example": "Non mi importa se piove."
         },
         {
           "type": "flashcard",
@@ -317,14 +321,15 @@
           "stage": "learn",
           "front": "il nipote",
           "back": "grandson; nephew",
-          "example": "«Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
+          "example": "Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-b1-l2-c4",
           "stage": "learn",
           "front": "come se",
-          "back": "as if (+ congiuntivo)"
+          "back": "as if (+ congiuntivo)",
+          "example": "Ha suonato il campanello come se ci fosse un incendio."
         },
         {
           "type": "speak_respond",
@@ -477,7 +482,8 @@
           "id": "lib-r-storia-b1-l3-c2",
           "stage": "learn",
           "front": "la firma",
-          "back": "signature"
+          "back": "signature",
+          "example": "Hanno raccolto molte firme."
         },
         {
           "type": "flashcard",
@@ -485,7 +491,7 @@
           "stage": "learn",
           "front": "il sindaco",
           "back": "mayor",
-          "example": "Nelle settimane seguenti hanno raccolto firme, hanno scritto al sindaco e hanno organizzato una cena in piazza."
+          "example": "Hanno scritto al sindaco."
         },
         {
           "type": "flashcard",
@@ -493,7 +499,7 @@
           "stage": "learn",
           "front": "l'affitto",
           "back": "rent",
-          "example": "«Se riuscite a pagare l'affitto» ha detto con la bocca piena «il forno è vostro.»"
+          "example": "Se riuscite a pagare l'affitto, il forno è vostro."
         },
         {
           "type": "speak_respond",
@@ -637,14 +643,16 @@
           "id": "lib-r-storia-b1-l4-c1",
           "stage": "learn",
           "front": "riparare",
-          "back": "to repair"
+          "back": "to repair",
+          "example": "Avevano riparato il tetto."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-b1-l4-c2",
           "stage": "learn",
           "front": "fare finta di",
-          "back": "to pretend to"
+          "back": "to pretend to",
+          "example": "Ada faceva finta di essere tranquilla."
         },
         {
           "type": "flashcard",
@@ -660,7 +668,7 @@
           "stage": "learn",
           "front": "il ritardo",
           "back": "delay",
-          "example": "«Sei in ritardo» ha detto infine Ada."
+          "example": "Sei in ritardo!"
         },
         {
           "type": "speak_respond",
@@ -680,11 +688,13 @@
   "vocabulary": [
     {
       "it": "perdonare",
-      "en": "to forgive"
+      "en": "to forgive",
+      "example": "Se un giorno mi perdonerai, scrivimi."
     },
     {
       "it": "mi manca",
-      "en": "I miss him / her"
+      "en": "I miss him / her",
+      "example": "Mi manca molto la mia amica."
     },
     {
       "it": "ad alta voce",
@@ -693,25 +703,28 @@
     },
     {
       "it": "provare",
-      "en": "to try; to feel"
+      "en": "to try; to feel",
+      "example": "Se non proviamo, non lo sapremo mai."
     },
     {
       "it": "la sorpresa",
       "en": "surprise",
-      "example": "Con loro grande sorpresa, La Estrella esisteva ancora: aveva perfino una pagina piena di fotografie di pane e di torte."
+      "example": "Con loro grande sorpresa, la panetteria esisteva ancora."
     },
     {
       "it": "non mi importa",
-      "en": "I don't care"
+      "en": "I don't care",
+      "example": "Non mi importa se piove."
     },
     {
       "it": "il nipote",
       "en": "grandson; nephew",
-      "example": "«Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
+      "example": "Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
     },
     {
       "it": "come se",
-      "en": "as if (+ congiuntivo)"
+      "en": "as if (+ congiuntivo)",
+      "example": "Ha suonato il campanello come se ci fosse un incendio."
     },
     {
       "it": "il cartello",
@@ -720,25 +733,28 @@
     },
     {
       "it": "la firma",
-      "en": "signature"
+      "en": "signature",
+      "example": "Hanno raccolto molte firme."
     },
     {
       "it": "il sindaco",
       "en": "mayor",
-      "example": "Nelle settimane seguenti hanno raccolto firme, hanno scritto al sindaco e hanno organizzato una cena in piazza."
+      "example": "Hanno scritto al sindaco."
     },
     {
       "it": "l'affitto",
       "en": "rent",
-      "example": "«Se riuscite a pagare l'affitto» ha detto con la bocca piena «il forno è vostro.»"
+      "example": "Se riuscite a pagare l'affitto, il forno è vostro."
     },
     {
       "it": "riparare",
-      "en": "to repair"
+      "en": "to repair",
+      "example": "Avevano riparato il tetto."
     },
     {
       "it": "fare finta di",
-      "en": "to pretend to"
+      "en": "to pretend to",
+      "example": "Ada faceva finta di essere tranquilla."
     },
     {
       "it": "la fila",
@@ -748,7 +764,7 @@
     {
       "it": "il ritardo",
       "en": "delay",
-      "example": "«Sei in ritardo» ha detto infine Ada."
+      "example": "Sei in ritardo!"
     }
   ]
 }

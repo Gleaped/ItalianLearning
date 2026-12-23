@@ -1237,27 +1237,36 @@
     {
       "id": "lib-r-storia-a1",
       "level": "LET",
-      "order": 29,
+      "order": 40,
       "title": "La chiave di ottone, prima parte",
-      "summary": "Part 1 of a story in twelve episodes, at A1. Start with part 1.",
+      "summary": "Part 1 of a story in sixteen episodes, at A1. Start with part 1.",
       "available": true,
       "module": "storia"
     },
     {
       "id": "lib-r-storia-a2",
       "level": "LET",
-      "order": 30,
+      "order": 41,
       "title": "La chiave di ottone, seconda parte",
-      "summary": "Part 2 of a story in twelve episodes, at A2. Start with part 1.",
+      "summary": "Part 2 of a story in sixteen episodes, at A2. Start with part 1.",
       "available": true,
       "module": "storia"
     },
     {
       "id": "lib-r-storia-b1",
       "level": "LET",
-      "order": 31,
+      "order": 42,
       "title": "La chiave di ottone, terza parte",
-      "summary": "Part 3 of a story in twelve episodes, at B1. Start with part 1.",
+      "summary": "Part 3 of a story in sixteen episodes, at B1. Start with part 1.",
+      "available": true,
+      "module": "storia"
+    },
+    {
+      "id": "lib-r-storia-b2",
+      "level": "LET",
+      "order": 43,
+      "title": "La chiave di ottone, quarta parte",
+      "summary": "Part 4 of a story in sixteen episodes, at B2. Start with part 1.",
       "available": true,
       "module": "storia"
     }
@@ -1381,7 +1390,7 @@
       "id": "storia",
       "level": "LET",
       "title": "Racconto a puntate",
-      "description": "Una storia in dodici puntate, da A1 a B1. Comincia dalla prima: ogni parte è un po' più ricca."
+      "description": "Una storia in sedici puntate, da A1 a B2. Comincia dalla prima: ogni parte è un po' più ricca."
     },
     {
       "id": "let-a1",

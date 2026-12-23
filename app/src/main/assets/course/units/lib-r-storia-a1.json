@@ -9,7 +9,7 @@
       "id": "lib-r-storia-a1-l1",
       "title": "1. Il cappotto",
       "minutes": 8,
-      "goal": "Comincia qui: una storia in dodici puntate.",
+      "goal": "Comincia qui: una storia in sedici puntate.",
       "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
       "exercises": [
         {
@@ -149,7 +149,8 @@
           "id": "lib-r-storia-a1-l1-c4",
           "stage": "learn",
           "front": "azzurro",
-          "back": "light blue"
+          "back": "light blue",
+          "example": "La porta è azzurra."
         },
         {
           "type": "speak_respond",
@@ -293,7 +294,8 @@
           "id": "lib-r-storia-a1-l2-c2",
           "stage": "learn",
           "front": "il vicino",
-          "back": "neighbour"
+          "back": "neighbour",
+          "example": "Tommaso è il vicino di Nina."
         },
         {
           "type": "flashcard",
@@ -301,7 +303,7 @@
           "stage": "learn",
           "front": "il paese",
           "back": "small town; country",
-          "example": "Conosci una porta azzurra in paese?»  Tommaso pensa un momento."
+          "example": "Conosci una porta azzurra in paese?"
         },
         {
           "type": "flashcard",
@@ -309,7 +311,7 @@
           "stage": "learn",
           "front": "insieme",
           "back": "together",
-          "example": "Cerchiamo insieme?» chiede Nina."
+          "example": "Cerchiamo insieme?"
         },
         {
           "type": "speak_respond",
@@ -452,7 +454,8 @@
           "id": "lib-r-storia-a1-l3-c2",
           "stage": "learn",
           "front": "stretto",
-          "back": "narrow"
+          "back": "narrow",
+          "example": "Vicino al porto le strade sono strette."
         },
         {
           "type": "flashcard",
@@ -460,7 +463,7 @@
           "stage": "learn",
           "front": "il forno",
           "back": "oven; bakery",
-          "example": "Sopra la porta c'è una parola: «FORNO»."
+          "example": "Il vecchio forno ha la porta azzurra."
         },
         {
           "type": "flashcard",
@@ -620,14 +623,15 @@
           "stage": "learn",
           "front": "la scatola di legno",
           "back": "wooden box",
-          "example": "«È bellissima.»  Sul tavolo c'è una scatola di legno."
+          "example": "Sul tavolo c'è una scatola di legno."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-a1-l4-c4",
           "stage": "learn",
           "front": "la ricetta",
-          "back": "recipe; prescription"
+          "back": "recipe; prescription",
+          "example": "Nel quaderno ci sono molte ricette."
         },
         {
           "type": "speak_respond",
@@ -662,7 +666,8 @@
     },
     {
       "it": "azzurro",
-      "en": "light blue"
+      "en": "light blue",
+      "example": "La porta è azzurra."
     },
     {
       "it": "il panettiere",
@@ -671,17 +676,18 @@
     },
     {
       "it": "il vicino",
-      "en": "neighbour"
+      "en": "neighbour",
+      "example": "Tommaso è il vicino di Nina."
     },
     {
       "it": "il paese",
       "en": "small town; country",
-      "example": "Conosci una porta azzurra in paese?»  Tommaso pensa un momento."
+      "example": "Conosci una porta azzurra in paese?"
     },
     {
       "it": "insieme",
       "en": "together",
-      "example": "Cerchiamo insieme?» chiede Nina."
+      "example": "Cerchiamo insieme?"
     },
     {
       "it": "il porto",
@@ -690,12 +696,13 @@
     },
     {
       "it": "stretto",
-      "en": "narrow"
+      "en": "narrow",
+      "example": "Vicino al porto le strade sono strette."
     },
     {
       "it": "il forno",
       "en": "oven; bakery",
-      "example": "Sopra la porta c'è una parola: «FORNO»."
+      "example": "Il vecchio forno ha la porta azzurra."
     },
     {
       "it": "il cuore",
@@ -715,11 +722,12 @@
     {
       "it": "la scatola di legno",
       "en": "wooden box",
-      "example": "«È bellissima.»  Sul tavolo c'è una scatola di legno."
+      "example": "Sul tavolo c'è una scatola di legno."
     },
     {
       "it": "la ricetta",
-      "en": "recipe; prescription"
+      "en": "recipe; prescription",
+      "example": "Nel quaderno ci sono molte ricette."
     }
   ]
 }
