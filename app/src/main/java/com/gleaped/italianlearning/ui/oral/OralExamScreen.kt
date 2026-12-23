@@ -36,6 +36,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -153,24 +154,32 @@ fun OralExamScreen(onBack: () -> Unit) {
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        val saved by container.oral.entries.collectAsState()
+                        val done = OralLog.rehearsed(saved)
+                        val next = OralLog.nextPaper(list.map { it.title }, saved)
                         list.forEach { candidate ->
-                            Button(
-                                onClick = {
-                                    paper = candidate
-                                    takes.clear()
-                                    notes.clear()
-                                    scores.clear()
-                                    recorders.values.forEach { it.release() }
-                                    recorders.clear()
-                                    if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                        micAllowed = true
-                                        phase = Phase.PREPARE
-                                    } else {
-                                        permission.launch(Manifest.permission.RECORD_AUDIO)
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text(candidate.title) }
+                            val start: () -> Unit = {
+                                paper = candidate
+                                takes.clear()
+                                notes.clear()
+                                scores.clear()
+                                recorders.values.forEach { it.release() }
+                                recorders.clear()
+                                if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                                    micAllowed = true
+                                    phase = Phase.PREPARE
+                                } else {
+                                    permission.launch(Manifest.permission.RECORD_AUDIO)
+                                }
+                            }
+                            // One paper stands out: the first not yet rehearsed, else the one rehearsed longest ago.
+                            if (candidate.title == next) {
+                                Button(onClick = start, modifier = Modifier.fillMaxWidth()) { Text(candidate.title) }
+                            } else {
+                                OutlinedButton(onClick = start, modifier = Modifier.fillMaxWidth()) {
+                                    Text(if (candidate.title in done) "${candidate.title} · fatta" else candidate.title)
+                                }
+                            }
                         }
                     }
 

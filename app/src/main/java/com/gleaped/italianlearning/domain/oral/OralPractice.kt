@@ -104,6 +104,18 @@ object OralLog {
     /** How the entry of a full rehearsal begins, to tell it from a single task. */
     const val REHEARSAL = "Esame orale: "
 
+    /** The titles of the papers rehearsed so far, each with the last time. */
+    fun rehearsed(entries: List<SavedOral>): Map<String, Long> =
+        entries.filter { it.prompt.startsWith(REHEARSAL) }
+            .groupBy({ it.prompt.removePrefix(REHEARSAL) }, { it.savedAtMillis })
+            .mapValues { (_, times) -> times.max() }
+
+    /** The paper to suggest: the first one not rehearsed yet, else the one rehearsed longest ago. */
+    fun nextPaper(titles: List<String>, entries: List<SavedOral>): String? {
+        val done = rehearsed(entries)
+        return titles.firstOrNull { it !in done } ?: titles.minByOrNull { done.getValue(it) }
+    }
+
     /** The average score per criterion over the latest [last] answers that scored it; absent without data. */
     fun averages(entries: List<SavedOral>, last: Int = 10): Map<OralCriterion, Double> {
         val recent = entries.take(last)
