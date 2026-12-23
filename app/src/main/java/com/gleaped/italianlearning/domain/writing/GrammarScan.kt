@@ -50,11 +50,14 @@ internal class GrammarScan(private val text: String, private val look: (String) 
     private class Found(val from: Int, val to: Int, val note: WritingNote)
     private val found = ArrayList<Found>()
 
-    private fun note(from: Int, to: Int, message: String) {
+    /** The Grammatica page of the rules now running. */
+    private var page: String? = null
+
+    private fun note(from: Int, to: Int, message: String, topic: String? = page) {
         // One note for one stretch of text: the first rule to see it wins.
         if (found.any { (from >= it.from && to <= it.to) || (from <= it.from && to >= it.to) }) return
         val quote = text.substring(words[from].start, words[to].end)
-        found += Found(from, to, WritingNote(NoteKind.PATTERN, message, quote))
+        found += Found(from, to, WritingNote(NoteKind.PATTERN, message, quote, topic))
     }
 
     private fun lower(i: Int): String = words.getOrNull(i)?.lower.orEmpty()
@@ -96,20 +99,29 @@ internal class GrammarScan(private val text: String, private val look: (String) 
 
     fun run(): List<WritingNote> {
         for (i in words.indices) {
-            articles(i)
-            agreement(i)
-            quantities(i)
-            auxiliaries(i)
-            persons(i)
-            verbsInARow(i)
-            prepositions(i)
-            congiuntivo(i)
-            habits(i)
-            pronouns(i)
-            if (!spoken) negation(i)
-            nearMisses(i)
+            on("articoli") { articles(i) }
+            on("aggettivi") {
+                agreement(i)
+                quantities(i)
+            }
+            on("passato-prossimo") { auxiliaries(i) }
+            on("presente") { persons(i) }
+            on("modi-indefiniti") { verbsInARow(i) }
+            on("usi-preposizioni") { prepositions(i) }
+            on("congiuntivo-uso") { congiuntivo(i) }
+            on(null) {
+                habits(i)
+                if (!spoken) negation(i)
+                nearMisses(i)
+            }
+            on("posizione-pronomi") { pronouns(i) }
         }
         return found.map { it.note }.distinctBy { it.message to it.quote?.lowercase() }
+    }
+
+    private inline fun on(topic: String?, rules: () -> Unit) {
+        page = topic
+        rules()
     }
 
     // ---- articles
@@ -126,7 +138,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             val article = next.lower
             val joined = Rules.JOINED.entries.firstOrNull { it.value == (w.lower to article) && it.key !in setOf("col", "coi") }?.key
             if (joined != null && readings(i + 2).any { it.isNoun || it.isAdjective }) {
-                return note(i, i + 1, "“${w.lower}” and the article become one word: $joined.")
+                return note(i, i + 1, "“${w.lower}” and the article become one word: $joined.", "preposizioni-articolate")
             }
         }
 
@@ -214,7 +226,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         val owner = POINTING[lower(i + 1)].takeIf { lower(i + 1) in Rules.POSSESSIVES }
         val before = Rules.articleOf(lower(i))?.let { Rules.ARTICLES[it] }
         if (owner != null && before != null && !owner.fits(before)) {
-            return note(i, i + 1, "The article and the possessive agree with the same noun: il mio, la mia, i miei, le mie.")
+            return note(i, i + 1, "The article and the possessive agree with the same noun: il mio, la mia, i miei, le mie.", "possessivi")
         }
         // "una grossa problema"
         if (before != null && follows(i + 2) && (isAdjectiveOnly(i + 1) || lower(i + 1) in PLAIN_ADJECTIVES) && isNounOnly(i + 2) && !words[i + 2].capital && lower(i + 2) !in EITHER_GENDER && lower(i + 2) !in NOT_COUNTED && lower(i + 1) !in ALSO_ADVERBS && lower(i + 1) !in COLOURS_FIXED) {
@@ -410,7 +422,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (hasLemma(i, MODALS) && isFinite(i) && lower(i + 1).endsWith("rsi") && isInfinitive(i + 1)) {
             val own = forms(i).flatMap { it.persons }.toSet()
             val pronoun = when (own) { setOf("io") -> "mi"; setOf("tu") -> "ti"; setOf("noi") -> "ci"; setOf("voi") -> "vi"; else -> null }
-            if (pronoun != null) note(i, i + 1, "The pronoun goes with the person: ${lower(i)} ${lower(i + 1).removeSuffix("si")}$pronoun.")
+            if (pronoun != null) note(i, i + 1, "The pronoun goes with the person: ${lower(i)} ${lower(i + 1).removeSuffix("si")}$pronoun.", "verbi-riflessivi")
         }
         if (isGerund(i + 1) && hasLemma(i, setOf("piacere")) && isFinite(i)) note(i, i + 1, "“piacere” is followed by an infinitive: mi piace nuotare.")
         if (isGerund(i + 1) && lower(i) in setOf("sono", "sei", "siamo", "siete", "ero", "eri", "eravamo", "eravate", "erano") && !words[i + 1].capital) {
@@ -479,7 +491,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (w in Rules.SIMPLE_PREPOSITIONS && lower(i + 1) == "che" && follows(i) && isNounOnly(i - 1) && follows(i - 1) && Rules.articleOf(lower(i - 2)) != null &&
             follows(i + 2) && (isFinite(i + 2) || lower(i + 2) in SUBJECTS)
         ) {
-            note(i, i + 1, "After a preposition the relative is “cui”: la persona con cui parlo.")
+            note(i, i + 1, "After a preposition the relative is “cui”: la persona con cui parlo.", "pronomi-relativi")
         }
     }
 
@@ -519,19 +531,19 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (!follows(i + 1)) return
         val next = lower(i + 1)
         if (w in setOf("è", "era") && follows(i) && lower(i - 1) in setOf("c'", "ci") && next in PLURAL_WORDS && follows(i + 2) && !(follows(i - 1) && lower(i - 2) == "non")) {
-            note(i - 1, i + 1, "More than one thing takes “ci sono”: ci sono due persone.")
+            note(i - 1, i + 1, "More than one thing takes “ci sono”: ci sono due persone.", "ci-ne")
         }
         if (w in setOf("piaccio", "piaci") && (next in DEFINITE) && follows(i + 2) && !isFinite(i + 2)) {
-            note(i, i + 1, "In Italian the thing pleases you: mi piace la pizza, mi piacciono i film.")
+            note(i, i + 1, "In Italian the thing pleases you: mi piace la pizza, mi piacciono i film.", "pronomi-diretti-indiretti")
         }
         if (w == "piace" && next in setOf("molto", "tanto", "anche", "tantissimo") && follows(i + 3) && lower(i + 2) in setOf("i", "gli", "le") && isNounOnly(i + 3)) {
-            note(i, i + 3, "A plural thing liked takes “piacciono”: mi piacciono molto i film.")
+            note(i, i + 3, "A plural thing liked takes “piacciono”: mi piacciono molto i film.", "pronomi-diretti-indiretti")
         }
         if (w == "c'" && next == "erano" && lower(i + 2) in setOf("molta", "tanta", "troppa", "poca") || w == "ci" && next == "sono" && lower(i + 2) in setOf("molta", "tanta", "troppa", "poca")) {
-            note(i, i + 2, "One thing, or something you do not count, takes “c’è” or “c’era”: c’è molta gente.")
+            note(i, i + 2, "One thing, or something you do not count, takes “c’è” or “c’era”: c’è molta gente.", "ci-ne")
         }
         if (w == "piace" && next in setOf("i", "gli", "le", "questi", "queste", "quei", "quegli", "quelle") && follows(i) && lower(i - 1) in setOf("mi", "ti", "gli", "le", "ci", "vi", "non") && follows(i + 2) && !isFinite(i + 2)) {
-            note(i, i + 1, "A plural thing liked takes “piacciono”: mi piacciono i film.")
+            note(i, i + 1, "A plural thing liked takes “piacciono”: mi piacciono i film.", "pronomi-diretti-indiretti")
         }
         if (hasLemma(i, setOf("essere")) && isFiniteOrSono(i) && !(follows(i) && lower(i - 1) in setOf("c'", "ci"))) {
             var n = i + 1
@@ -545,29 +557,29 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             note(i, i + 1, "“avere $w” needs “di”: ho $w di ${if (isInfinitive(i + 1)) words[i + 1].text else "un consiglio"}.")
         }
         if (w in WEAK_SINGULAR_POSSESSIVE && next in Rules.FAMILY && follows(i) && lower(i - 1) in DEFINITE && !(follows(i + 2) && (isAdjectiveOnly(i + 2) || lower(i + 2) == "più"))) {
-            note(i - 1, i + 1, "One family member needs no article with the possessive: $w ${words[i + 1].text}.")
+            note(i - 1, i + 1, "One family member needs no article with the possessive: $w ${words[i + 1].text}.", "possessivi")
         }
         if (w in WEAK_POSSESSIVE && next in OWNED && (!follows(i) || lower(i - 1) == "è" && lower(i - 2) == "dov'" || lower(i - 1) in setOf("con", "di", "per", "in", "a", "da", "e", "ma")) && !words[i + 1].capital) {
             val fits = agreements(i + 1).firstOrNull { it.fits(POINTING.getValue(w)) } ?: return
-            note(i, i + 1, "A possessive keeps the article: ${article(w, fits.feminine == true, fits.plural == true, indefinite = false)} $w ${words[i + 1].text}.")
+            note(i, i + 1, "A possessive keeps the article: ${article(w, fits.feminine == true, fits.plural == true, indefinite = false)} $w ${words[i + 1].text}.", "possessivi")
         }
         if (hasLemma(i, setOf("aspettare", "cercare")) && next == "per" && !(follows(i) && lower(i - 1) in SMALL && lower(i - 1) != "non") && follows(i + 2) && (lower(i + 2) in Rules.ARTICLES || lower(i + 2) in TONIC) && (i + 3..i + 5).none { lower(it) in TIMES || lower(it) in DURATIONS } && (lower(i) != "aspetto" || startsClause(i))) {
-            note(i, i + 1, "“aspettare” and “cercare” take their object directly, without “per”: aspetto il treno, cerco una casa.")
+            note(i, i + 1, "“aspettare” and “cercare” take their object directly, without “per”: aspetto il treno, cerco una casa.", "usi-preposizioni")
         }
         if (hasLemma(i, setOf("ascoltare")) && next in setOf("a", "al", "alla", "alle", "ai", "allo") && follows(i + 2) && lower(i + 2) in setOf("musica", "canzone", "canzoni", "podcast", "professore", "insegnante", "amici", "me", "lui", "lei")) {
-            note(i, i + 2, "“ascoltare” takes its object directly, without “a”: ascolto la musica.")
+            note(i, i + 2, "“ascoltare” takes its object directly, without “a”: ascolto la musica.", "usi-preposizioni")
         }
         if (hasLemma(i, setOf("giocare")) && next in DEFINITE && follows(i + 2) && lower(i + 2) in setOf("calcio", "tennis", "pallavolo", "pallacanestro", "basket", "carte", "scacchi", "golf", "rugby")) {
             note(i, i + 2, "You play “a” something: gioco a calcio, giochiamo a carte.")
         }
         if (w == "dopo" && isInfinitive(i + 1) && !next.startsWith("aver") && !next.startsWith("esser")) {
-            note(i, i + 1, "“dopo” takes the past infinitive: dopo aver mangiato, dopo essere arrivato.")
+            note(i, i + 1, "“dopo” takes the past infinitive: dopo aver mangiato, dopo essere arrivato.", "modi-indefiniti")
         }
         if (w == "se" && !follows(i) && (next !in setOf("ne", "lo", "la", "li", "le", "l'") || isNounOnly(i + 2))) {
             var v = i + 1
             while (follows(v) && v < i + 5 && (lower(v) in SMALL || lower(v) in SUBJECTS || lower(v) in Rules.ARTICLES || isNounOnly(v) || lower(v - 1) in Rules.ARTICLES && readings(v).any { it.isNoun } || words[v].capital)) v++
             if (follows(v) && isVerbOnly(v) && forms(v).let { f -> f.isNotEmpty() && f.all { it.mood == "condizionale" } }) {
-                note(i, v, "After “se” the condizionale is not used. Try the imperfetto or trapassato congiuntivo (se fossi, se avessi avuto).")
+                note(i, v, "After “se” the condizionale is not used. Try the imperfetto or trapassato congiuntivo (se fossi, se avessi avuto).", "periodo-ipotetico")
             }
         }
         if (hasLemma(i, setOf("fare")) && next in setOf("una", "la") && lower(i + 2) == "decisione") note(i, i + 2, "You take a decision in Italian: prendere una decisione.")
@@ -579,7 +591,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             note(i, i + 2, "With “è $w” the infinitive follows directly: è $w ${words[i + 2].text}.")
         }
         if (w in setOf("più", "meno") && follows(i + 2) && next != "che" && isAdjectiveOnly(i + 1) && lower(i + 2) == "che" && follows(i + 3) && lower(i + 3) in setOf("me", "te") && !follows(i + 4)) {
-            note(i, i + 3, "Comparing two people or things takes “di”: più alto di me.")
+            note(i, i + 3, "Comparing two people or things takes “di”: più alto di me.", "comparativi-superlativi")
         }
         if (w == "alle" && next == "una" && !follows(i + 2)) note(i, i + 1, "One o’clock is singular: all’una.")
         if (w in setOf("è", "era") && next == "le" && follows(i + 2) && lower(i + 2) in Rules.HOURS && (!follows(i + 3) || w == "era" && lower(i + 3) in setOf("e", "di", "del", "in", "quando"))) note(i, i + 2, "From two o’clock on the hours are plural: ${if (w == "era") "erano" else "sono"} le ${lower(i + 2)}.")
@@ -592,10 +604,10 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (!follows(i + 1)) return
         val next = lower(i + 1)
         if (next in setOf("lo", "la", "li", "le", "ne") && follows(i + 2) && (readings(i + 2).any { it.isVerb }) && !words[i + 1].capital) {
-            Rules.BEFORE_LO[w]?.let { note(i, i + 1, "Before lo, la, li, le and ne the pronoun changes: $it $next.") }
-            if (w == "gli") note(i, i + 1, "“gli” and “$next” become one word: glie$next.")
+            Rules.BEFORE_LO[w]?.let { note(i, i + 1, "Before lo, la, li, le and ne the pronoun changes: $it $next.", "pronomi-combinati") }
+            if (w == "gli") note(i, i + 1, "“gli” and “$next” become one word: glie$next.", "pronomi-combinati")
         }
-        if (w == "si" && next == "si") note(i, i + 1, "Two “si” in a row become “ci si”: ci si riposa.")
+        if (w == "si" && next == "si") note(i, i + 1, "Two “si” in a row become “ci si”: ci si riposa.", "si-impersonale")
         // "voglio la comprare", "sto mi preparando"
         if (next in OBJECTS && follows(i + 2) && isFinite(i) && !words[i + 2].capital) {
             if (hasLemma(i, MODALS) && isInfinitive(i + 2)) note(i, i + 2, "The pronoun goes before the first verb or on the end of the infinitive: la voglio comprare, voglio comprarla.")
@@ -603,7 +615,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         }
         // "non preoccupati"
         if (w == "non" && !follows(i) && !follows(i + 2) && next in TOLD_TU) {
-            note(i, i + 1, "“Don’t” to a tu is non + infinitive: non ${next.dropLast(2)}rti.")
+            note(i, i + 1, "“Don’t” to a tu is non + infinitive: non ${next.dropLast(2)}rti.", "imperativo")
         }
     }
 
@@ -628,17 +640,17 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         val next = lower(i + 1)
         val said = startsClause(i) || lower(i - 1) in SUBJECTS || lower(i - 1) == "non" || follows(i) && hasLemma(i - 1, setOf("avere", "volere", "dovere", "potere"))
         val mine = forms(i).none { "lui/lei" in it.persons || "loro" in it.persons } && (forms(i).none { it.mood == "participio" } || follows(i) && lower(i - 1) in setOf("ho", "hai", "abbiamo", "avete"))
-        if (hasLemma(i, setOf("telefonare")) && said && mine && (words[i + 1].capital || next in WEAK_POSSESSIVE) && lower(i + 1) !in EITHER_GENDER) note(i, i + 1, "You telephone “to” someone: telefono a ${words[i + 1].text}.")
+        if (hasLemma(i, setOf("telefonare")) && said && mine && (words[i + 1].capital || next in WEAK_POSSESSIVE) && lower(i + 1) !in EITHER_GENDER) note(i, i + 1, "You telephone “to” someone: telefono a ${words[i + 1].text}.", "usi-preposizioni")
         if (hasLemma(i, setOf("aiutare")) && said && next == "a" && follows(i + 2) && (words[i + 2].capital || lower(i + 2) in WEAK_POSSESSIVE || lower(i + 2) in TONIC)) note(i, i + 2, "“aiutare” takes the person directly: aiuto ${if (lower(i + 2) in WEAK_POSSESSIVE) "mia madre" else words[i + 2].text}.")
-        if (hasLemma(i, setOf("andare")) && next in setOf("al", "alla", "allo", "all'") && follows(i + 2) && lower(i + 2) in PEOPLE_VISITED) note(i, i + 2, "Going to a person takes “da”: vado dal medico.")
-        if (hasLemma(i, setOf("andare")) && next == "a" && follows(i + 3) && lower(i + 2) in WEAK_POSSESSIVE && lower(i + 3) in Rules.FAMILY) note(i, i + 3, "Going to a person takes “da”: vado da mia nonna.")
-        if (hasLemma(i, setOf("dipendere")) && isVerbOnly(i) && next in setOf("su", "sul", "sulla", "sui", "sulle", "di", "in", "del", "dello", "della")) note(i, i + 1, "“dipendere” takes “da”: dipende da te, dipende dal tempo.")
+        if (hasLemma(i, setOf("andare")) && next in setOf("al", "alla", "allo", "all'") && follows(i + 2) && lower(i + 2) in PEOPLE_VISITED) note(i, i + 2, "Going to a person takes “da”: vado dal medico.", "usi-preposizioni")
+        if (hasLemma(i, setOf("andare")) && next == "a" && follows(i + 3) && lower(i + 2) in WEAK_POSSESSIVE && lower(i + 3) in Rules.FAMILY) note(i, i + 3, "Going to a person takes “da”: vado da mia nonna.", "usi-preposizioni")
+        if (hasLemma(i, setOf("dipendere")) && isVerbOnly(i) && next in setOf("su", "sul", "sulla", "sui", "sulle", "di", "in", "del", "dello", "della")) note(i, i + 1, "“dipendere” takes “da”: dipende da te, dipende dal tempo.", "usi-preposizioni")
         if (hasLemma(i, setOf("giocare"))) {
             if (next in SPORTS) note(i, i + 1, "You play “a” something: gioco a ${words[i + 1].text}.")
             if (next in DEFINITE && follows(i + 2) && lower(i + 2) in INSTRUMENTS) note(i, i + 2, "An instrument is played with “suonare”: suono la chitarra.")
         }
         if ((w in MEASURES && lower(i + 1) != "mezza" || w == "po'" && next in STAPLES) && follows(i) && isNounOnly(i + 1) && !words[i + 1].capital) note(i, i + 1, "A quantity takes “di” before what it measures: $w di ${words[i + 1].text}.")
-        if (w == "più" && next == "bene" && lower(i + 2) == "di" && follows(i + 2)) note(i, i + 1, "“più bene” is one word: meglio.")
+        if (w == "più" && next == "bene" && lower(i + 2) == "di" && follows(i + 2)) note(i, i + 1, "“più bene” is one word: meglio.", "comparativi-superlativi")
         if (w in setOf("oggi", "ieri", "fuori", "domani") && next in setOf("è", "era", "sarà") && follows(i + 2)) {
             val state = if (lower(i + 2) == "molto") i + 3 else i + 2
             if (lower(state) in setOf("caldo", "freddo") && !follows(state + 1)) note(i + 1, state, "For the weather Italian uses “fare”: oggi fa ${lower(state)}.")
@@ -648,15 +660,15 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (hasLemma(i, setOf("pagare")) && next == "attenzione") note(i, i + 1, "You make attention in Italian: fai attenzione.")
         if (hasLemma(i, setOf("spendere")) && (isVerbOnly(i) || follows(i) && hasLemma(i - 1, setOf("avere"))) && next !in setOf("al", "ogni", "questo", "questa", "in", "a", "alla", "per") && follows(i + 2) && lower(i + 2) in SPENT_TIME) note(i, i + 2, "Time is passed, not spent: ho passato una settimana a Roma.")
         if (hasLemma(i, setOf("avere")) && next == "un" && lower(i + 2) == "buon" && lower(i + 3) == "tempo") note(i, i + 3, "To have a good time is “divertirsi”: mi sono divertito, divertitevi.")
-        if (w in setOf("usavo", "usavi", "usava", "usavamo", "usavano") && isInfinitive(i + 1)) note(i, i + 1, "“Used to” is the imperfetto by itself: giocavo a tennis.")
-        if (w in setOf("ho", "hai", "abbiamo") && next in setOf("alzato", "svegliato", "addormentato") && lower(i + 2) in setOf("presto", "tardi", "alle")) note(i, i + 2, "To get up and to wake up are reflexive: mi sono alzato presto.")
+        if (w in setOf("usavo", "usavi", "usava", "usavamo", "usavano") && isInfinitive(i + 1)) note(i, i + 1, "“Used to” is the imperfetto by itself: giocavo a tennis.", "imperfetto")
+        if (w in setOf("ho", "hai", "abbiamo") && next in setOf("alzato", "svegliato", "addormentato") && lower(i + 2) in setOf("presto", "tardi", "alle")) note(i, i + 2, "To get up and to wake up are reflexive: mi sono alzato presto.", "verbi-riflessivi")
         if (w in setOf("finito", "terminato", "concluso") && !follows(i) && next in setOf("la", "le", "i", "gli") && isNounOnly(i + 2)) {
             val end = when (next) { "la" -> "a"; "le" -> "e"; else -> "i" }
             note(i, i + 2, "Here the participle agrees with what is finished: ${w.dropLast(1)}$end $next ${words[i + 2].text}.")
         }
-        if (w == "loro" && !follows(i) && next !in NOT_COUNTED && isNounOnly(i + 1) && !words[i + 1].capital && follows(i + 2) && isFinite(i + 2)) note(i, i + 1, "“loro” keeps the article: la loro casa, i loro amici.")
+        if (w == "loro" && !follows(i) && next !in NOT_COUNTED && isNounOnly(i + 1) && !words[i + 1].capital && follows(i + 2) && isFinite(i + 2)) note(i, i + 1, "“loro” keeps the article: la loro casa, i loro amici.", "possessivi")
         if (w == "si" && isFinite(i + 1) && follows(i + 2) && !words[i + 2].capital && isNounOnly(i + 2) && lower(i + 1) in SOLD && agreements(i + 2).let { a -> a.isNotEmpty() && a.all { it.plural == true } }) {
-            note(i, i + 2, "With “si” the verb agrees with the thing: si vendono biglietti.")
+            note(i, i + 2, "With “si” the verb agrees with the thing: si vendono biglietti.", "si-impersonale")
         }
     }
 

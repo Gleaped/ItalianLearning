@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.domain.feedback
 
 import com.gleaped.italianlearning.domain.tutor.Correction
+import com.gleaped.italianlearning.domain.writing.NoteKind
+import com.gleaped.italianlearning.domain.writing.WritingNote
 
 /** One mistake as the notebook keeps it: what was written, what belonged there and why. */
 data class NotedMistake(
@@ -9,7 +11,7 @@ data class NotedMistake(
     /** The words that were wrong and the right ones; either may be empty (a word missing, one too many). */
     val given: String,
     val expected: String,
-    /** The whole right sentence, for context. */
+    /** The whole right sentence, for context; empty for a slip in the learner's own text (see [MistakeNotebook.own]). */
     val sentence: String,
     val why: String,
     /** The Grammatica page on the rule, when there is one. */
@@ -45,6 +47,26 @@ object MistakeNotebook {
         fixed = fixed,
     )
 
+    /**
+     * A slip the grammar check found in a text or a conversation of the learner's own. There is no right
+     * sentence to keep, so [NotedMistake.sentence] is empty and the learner's words stand in [NotedMistake.given].
+     */
+    fun own(note: WritingNote, epochDay: Long): NotedMistake? {
+        if (note.kind != NoteKind.PATTERN) return null
+        val kind = when (note.topicId) {
+            "articoli" -> ErrorKind.ARTICLE
+            "preposizioni-articolate", "usi-preposizioni" -> ErrorKind.PREPOSITION
+            "posizione-pronomi" -> ErrorKind.WORD_ORDER
+            null -> ErrorKind.WORD_CHOICE
+            else -> ErrorKind.ENDING
+        }
+        return NotedMistake(epochDay, kind, given = note.quote ?: return null, expected = "", sentence = "", why = note.message, topicId = note.topicId)
+    }
+
+    /** [fresh] without what [all] already holds from the same day: a text checked twice is one mistake. */
+    fun unseen(all: List<NotedMistake>, fresh: List<NotedMistake>): List<NotedMistake> =
+        fresh.distinct().filter { m -> all.none { it.epochDay == m.epochDay && it.given == m.given && it.why == m.why } }
+
     fun serialize(all: List<NotedMistake>): String = all.joinToString("\n") { m ->
         listOf(m.epochDay.toString(), m.kind.name, if (m.fixed) "1" else "0", m.topicId.orEmpty(), m.given, m.expected, m.sentence, m.why)
             .joinToString("\t") { it.replace(BREAKS, " ") }
@@ -79,7 +101,7 @@ object MistakeNotebook {
         val out = ArrayList<MutableList<NotedMistake>>()
         for (m in all) {
             val last = out.lastOrNull()
-            if (last != null && last.last().let { it.sentence == m.sentence && it.epochDay == m.epochDay } && last.none { it.why == m.why }) last += m
+            if (last != null && last.last().let { it.sentence.isNotEmpty() && it.sentence == m.sentence && it.epochDay == m.epochDay } && last.none { it.why == m.why }) last += m
             else out += mutableListOf(m)
         }
         return out.asReversed()

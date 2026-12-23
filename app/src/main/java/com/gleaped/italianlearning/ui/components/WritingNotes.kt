@@ -28,11 +28,13 @@ import com.gleaped.italianlearning.domain.writing.WritingReport
 fun WritingNotes(
     text: String,
     modifier: Modifier = Modifier,
-    /** Count the repertoire phrases in [text] as used today; off when re-reading an old text. */
+    /** Count the repertoire phrases in [text] as used today and keep its slips in the notebook; off when re-reading an old text. */
     countPhrases: Boolean = true,
 ) {
     val container = LocalAppContainer.current
-    val report by produceState<WritingReport?>(null, text) { value = container.dictionary.checkWriting(text) }
+    val report by produceState<WritingReport?>(null, text) {
+        value = container.dictionary.checkWriting(text).also { if (countPhrases) container.mistakes.addOwn(it.notes) }
+    }
     val phrases by produceState(emptyList<Phrase>(), text, countPhrases) {
         value = if (countPhrases) {
             container.phrases.record(text).found

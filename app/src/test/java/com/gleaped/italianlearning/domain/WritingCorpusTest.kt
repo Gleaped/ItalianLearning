@@ -82,6 +82,15 @@ class WritingCorpusTest {
         assertTrue(SpokenGrammar.notes(listOf("ho fame", "un caffè per favore"), emptyList(), lookup::readings).isEmpty())
     }
 
+    @Test
+    fun rulesPointToPagesThatExist() {
+        val pages = Regex("\"id\": *\"([^\"]+)\"").findAll(File("src/main/assets/grammar").walk().filter { it.extension == "json" }.joinToString { it.readText() }).map { it.groupValues[1] }.toSet()
+        val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().drop(1)
+        val topics = slips.flatMap { notes(it) }.mapNotNull { it.topicId }.toSet()
+        assertTrue(topics.size > 12)
+        assertEquals(emptySet<String>(), topics - pages)
+    }
+
     private fun message(text: String) = notes(text).joinToString(" / ") { it.message }
 
     @Test

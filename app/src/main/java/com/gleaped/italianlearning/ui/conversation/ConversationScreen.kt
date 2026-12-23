@@ -258,7 +258,11 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
         val now = System.currentTimeMillis()
         val said = messages.filter { it.who == Who.YOU && it.text != SKIPPED }.map { it.text }
         val answers = said.size
-        scope.launch { grammar = container.dictionary.checkSpoken(said, d.corrections.map { it.said }) }
+        container.appScope.launch {
+            val slips = container.dictionary.checkSpoken(said, d.corrections.map { it.said })
+            grammar = slips
+            container.mistakes.addOwn(slips)
+        }
         // Outlives this screen, so leaving at once still counts the talk.
         container.appScope.launch {
             container.conversations.save(

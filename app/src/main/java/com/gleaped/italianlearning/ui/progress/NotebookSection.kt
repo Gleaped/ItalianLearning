@@ -40,7 +40,7 @@ fun NotebookSection(onOpenRule: (topicId: String) -> Unit) {
     Text("Quaderno degli errori", style = MaterialTheme.typography.titleLarge)
     if (all.isEmpty()) {
         Text(
-            "Nothing here yet. When a typed answer goes wrong, the right sentence and the reason are kept here to look back on.",
+            "Nothing here yet. When a typed answer goes wrong, or the check finds a slip in what you wrote or said, it is kept here with the reason.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -68,7 +68,9 @@ fun NotebookSection(onOpenRule: (topicId: String) -> Unit) {
         shown.forEachIndexed { i, slips ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                ItalianText(slips.first().sentence, style = MaterialTheme.typography.bodyLarge)
+                val first = slips.first()
+                if (first.sentence.isNotEmpty()) ItalianText(first.sentence, style = MaterialTheme.typography.bodyLarge)
+                else Text("Your words: “${first.given}”", style = MaterialTheme.typography.bodyLarge)
                 slips.forEach { Text(it.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (slips.all { it.fixed }) {
                     Text("You put it right yourself on the second try.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)

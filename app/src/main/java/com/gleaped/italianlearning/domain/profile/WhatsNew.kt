@@ -45,6 +45,7 @@ object WhatsNew {
         WhatsNewNote(37, "Corrected: almost 3,000 dictionary entries. Ho seguito, sono esistito, la canzone, gli occhiali. Coniuga now takes ho finito and sono finito alike."),
         WhatsNewNote(38, "New: the check on your writing now sees grammar too: la problema, ho andato, voglio vado, ho bisogno comprare. It says what belongs there and why. Looking up trasferirmi, accorgo or casetta now finds the word."),
         WhatsNewNote(39, "New: at the end of a conversation, and when a spoken answer is written down, the app also points out up to three grammar slips it heard, with the reason. The check on your writing knows about fifty more."),
+        WhatsNewNote(40, "New: the Quaderno degli errori, in Progressi, now also keeps the slips from your own writing and conversations, and counts them towards the rules worth reading again."),
     )
 
     /** The newest note the learner has not dismissed yet. */
