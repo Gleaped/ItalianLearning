@@ -143,7 +143,7 @@ fun PracticeHubScreen(
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
-        add(Drill("Radio", "Recordings of lessons you've finished, back to back", "10 min", onRadio))
+        add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }
     val mistakes = buildList {
         val weak = o?.weakDue ?: 0

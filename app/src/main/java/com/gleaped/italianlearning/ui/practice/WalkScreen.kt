@@ -43,6 +43,8 @@ import com.gleaped.italianlearning.speech.HandsFreeStatus
 import com.gleaped.italianlearning.speech.HandsFreeVoice
 import com.gleaped.italianlearning.speech.SpokenPrompt
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -53,10 +55,12 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WalkScreen(onBack: () -> Unit) {
+fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Finish") {
     val container = LocalAppContainer.current
     val context = LocalContext.current
-    val voice = remember { HandsFreeVoice(context, container.tts) }
+    // Counted word by word, because most rounds end when the walk does.
+    val heard = remember { mutableStateOf<(Int) -> Unit>({}) }
+    val voice = remember { HandsFreeVoice(context, container.tts) { heard.value(it) } }
     DisposableEffect(Unit) {
         container.tts.stop()
         onDispose { voice.shutdown() }
@@ -81,16 +85,20 @@ fun WalkScreen(onBack: () -> Unit) {
         // A fresh round leaves out the words of the last one, so "another round" is new material.
         val previous = cards?.map { it.id }?.toSet().orEmpty()
         val fresh = all.filter { it.id !in previous }
-        cards = WalkRound.choose(fresh.ifEmpty { all }, LocalDate.now().toEpochDay())
+        cards = WalkRound.choose(fresh.ifEmpty { all }, LocalDate.now().toEpochDay(), walked = container.settings.walked())
     }
     val chosen = cards
     val steps = remember(chosen) { WalkRound.sequence(chosen?.size ?: 0) }
     val prompts = remember(chosen, steps) {
         chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian) } }.orEmpty()
     }
-    // Collected, not read as state: a round often ends with the screen off.
-    LaunchedEffect(prompts) {
-        voice.finished.collect { done -> if (done) container.learning.recordExtraPractice(prompts.size) }
+    heard.value = { index ->
+        GuidedSessionHolder.touch()
+        val card = steps.getOrNull(index)?.let { chosen?.getOrNull(it.card) }
+        container.appScope.launch {
+            container.learning.recordExtraPractice(1)
+            if (card != null) container.settings.markWalked(card.id, LocalDate.now().toEpochDay())
+        }
     }
 
     fun start(from: Int) {
@@ -101,6 +109,8 @@ fun WalkScreen(onBack: () -> Unit) {
         playing = voice.playing,
         onPlay = { start(if (voice.finished.value) 0 else voice.current.value.coerceAtLeast(0)) },
         onPause = { voice.stop() },
+        onNext = { start((voice.current.value + 1).coerceAtMost(prompts.lastIndex)) },
+        onAgain = { start(voice.current.value.coerceAtLeast(0)) },
     )
 
     Scaffold(
@@ -156,7 +166,11 @@ fun WalkScreen(onBack: () -> Unit) {
                                 style = MaterialTheme.typography.bodyLarge,
                                 textAlign = TextAlign.Center,
                             )
-                            Button(onClick = { round++ }, modifier = Modifier.fillMaxWidth()) { Text("Another round, new words") }
+                            if (onFinished != null) {
+                                Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                            } else {
+                                Button(onClick = { round++ }, modifier = Modifier.fillMaxWidth()) { Text("Another round, new words") }
+                            }
                             OutlinedButton(onClick = { start(0) }, modifier = Modifier.fillMaxWidth()) { Text("Same words again") }
                         }
                         current >= 0 -> {

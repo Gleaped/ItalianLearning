@@ -25,7 +25,15 @@ import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.reminders.Notifications
 
 /** What the lock screen, the notification and the earbuds' button can do to the round being played. */
-class ListeningControls(val title: String, val play: () -> Unit, val pause: () -> Unit)
+class ListeningControls(
+    val title: String,
+    val play: () -> Unit,
+    val pause: () -> Unit,
+    /** On to the next line or word. */
+    val next: () -> Unit,
+    /** The same one once more. */
+    val again: () -> Unit,
+)
 
 /**
  * Keeps "Radio" and "In cammino" playing with the screen off. The screen's own player makes the
@@ -63,6 +71,14 @@ class ListeningService : Service() {
                     controls?.pause?.invoke()
                 }
 
+                override fun onSkipToNext() {
+                    controls?.next?.invoke()
+                }
+
+                override fun onSkipToPrevious() {
+                    controls?.again?.invoke()
+                }
+
                 override fun onStop() {
                     controls?.pause?.invoke()
                 }
@@ -89,6 +105,8 @@ class ListeningService : Service() {
         when (intent?.action) {
             // The notification's button; the player then reports its new state through [setPlaying].
             ACTION_TOGGLE -> if (playing) current.pause() else current.play()
+            ACTION_AGAIN -> current.again()
+            ACTION_NEXT -> current.next()
             else -> show(current)
         }
         return START_NOT_STICKY
@@ -99,7 +117,10 @@ class ListeningService : Service() {
         session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, current.title).build())
         session.setPlaybackState(
             PlaybackState.Builder()
-                .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE)
+                .setActions(
+                    PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
+                        PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS,
+                )
                 .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1f)
                 .build(),
         )
@@ -132,12 +153,16 @@ class ListeningService : Service() {
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val toggle = PendingIntent.getService(
-            this,
-            1,
-            Intent(this, ListeningService::class.java).setAction(ACTION_TOGGLE),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+        fun button(code: Int, action: String, icon: Int, label: String) = Notification.Action.Builder(
+            Icon.createWithResource(this, icon),
+            label,
+            PendingIntent.getService(
+                this,
+                code,
+                Intent(this, ListeningService::class.java).setAction(action),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        ).build()
         val icon = if (playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play
         return Notification.Builder(this, Notifications.CHANNEL_LISTENING)
             .setSmallIcon(R.drawable.ic_notification)
@@ -146,10 +171,10 @@ class ListeningService : Service() {
             .setContentIntent(open)
             .setOngoing(playing)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-            .addAction(
-                Notification.Action.Builder(Icon.createWithResource(this, icon), if (playing) "Pause" else "Play", toggle).build(),
-            )
-            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0))
+            .addAction(button(2, ACTION_AGAIN, android.R.drawable.ic_media_previous, "Again"))
+            .addAction(button(1, ACTION_TOGGLE, icon, if (playing) "Pause" else "Play"))
+            .addAction(button(3, ACTION_NEXT, android.R.drawable.ic_media_next, "Next"))
+            .setStyle(Notification.MediaStyle().setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2))
             .build()
     }
 
@@ -172,6 +197,8 @@ class ListeningService : Service() {
         private const val TAG = "ListeningService"
         private const val NOTIFICATION_ID = 1002
         private const val ACTION_TOGGLE = "com.gleaped.italianlearning.action.LISTENING_TOGGLE"
+        private const val ACTION_AGAIN = "com.gleaped.italianlearning.action.LISTENING_AGAIN"
+        private const val ACTION_NEXT = "com.gleaped.italianlearning.action.LISTENING_NEXT"
 
         /** Longer than any round, so a fault can never keep the phone awake all night. */
         private const val LONGEST_ROUND_MS = 60 * 60_000L

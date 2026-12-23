@@ -30,11 +30,32 @@ object WalkRound {
     const val REPEAT_PAUSE_MS = 900L
     const val AFTER_PAUSE_MS = 1_600L
 
+    /** Days a word rests after a walk, so the next walk brings others. */
+    const val REST_DAYS = 3
+
+    /** Words that keep slipping, at most this many in a round: a walk is not a list of failures. */
+    const val SLIPPING = 4
+
     /**
      * Picks the words most worth a hands-free pass: started cards only (it is retrieval, not
-     * first exposure), the ones due soonest and the ones forgotten most, then the newest.
+     * first exposure), the ones due soonest and the ones forgotten most, then the newest. Words of the last
+     * walks ([walked], card id to day) rest first, and come back only when there are too few others.
      */
-    fun choose(cards: List<WalkCard>, today: Long, size: Int = SIZE): List<WalkCard> =
+    fun choose(cards: List<WalkCard>, today: Long, size: Int = SIZE, walked: Map<String, Long> = emptyMap()): List<WalkCard> {
+        val ranked = ranked(cards, today)
+        val (resting, ready) = ranked.partition { c -> walked[c.id]?.let { today - it < REST_DAYS } == true }
+        val slipping = ready.filter { it.lapses >= 2 }.drop(SLIPPING).toSet()
+        return (ready.filter { it !in slipping } + slipping + resting.sortedBy { walked[it.id] }).take(size)
+    }
+
+    /** The words of the last walks as text, "id=day" a line; days that no longer matter are dropped. */
+    fun encodeWalked(walked: Map<String, Long>, today: Long): String =
+        walked.filterValues { today - it < REST_DAYS }.entries.joinToString("\n") { "${it.key}=${it.value}" }
+
+    fun decodeWalked(text: String): Map<String, Long> =
+        text.lines().mapNotNull { l -> l.substringAfterLast('=').toLongOrNull()?.let { l.substringBeforeLast('=') to it } }.toMap()
+
+    private fun ranked(cards: List<WalkCard>, today: Long): List<WalkCard> =
         cards.asSequence()
             .filter { it.firstEpochDay != null && it.italian.isNotBlank() && it.english.isNotBlank() }
             .sortedWith(
@@ -46,7 +67,6 @@ object WalkRound {
                 ),
             )
             .distinctBy { it.italian.lowercase() }
-            .take(size)
             .toList()
 
     /** The order of prompts for [count] words: each word three times, at growing gaps. */

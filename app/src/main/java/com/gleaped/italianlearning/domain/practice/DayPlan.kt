@@ -45,6 +45,8 @@ data class DayInput(
     /** Enough finished lessons for a round of older questions with the rules shuffled ([DailyMix]). */
     val mixAvailable: Boolean = false,
     val speakAvailable: Boolean = false,
+    /** Enough questions from weeks ago for a Ripasso a distanza. */
+    val probeAvailable: Boolean = false,
     val speakDoneToday: Boolean = false,
     /** A conversation; null while someone starting from zero has no lessons behind them. */
     val scene: PlanItem? = null,
@@ -235,8 +237,25 @@ object DayPlan {
         return if (preferScene) scene ?: round else round ?: scene
     }
 
-    /** "Ancora un po'?": the next episode, or somebody to talk to once the story is read. */
-    fun more(d: DayInput): SessionStep? = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+    /** "In giro?": a session for busy hands and eyes, said aloud and then heard. Null before there are lessons to draw on. */
+    fun outAndAbout(d: DayInput): List<SessionStep>? =
+        if (!d.mixAvailable) null else listOf(SessionStep(StepKind.LISTEN, "In cammino", 5, route = "walk"), SessionStep(StepKind.LISTEN, "Radio", Radio.MINUTES, route = "radio"))
+
+    /**
+     * "Ancora un po'?": every other time the next episode (somebody to talk to once the story is read), and in between
+     * the rounds that no plan holds, one after another, so that they are met at all.
+     */
+    fun more(d: DayInput): SessionStep? {
+        val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+        if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
+        val extras = listOfNotNull(
+            SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
+            SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
+            SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency"),
+            SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
+        )
+        return extras[Math.floorMod(d.round / 2, extras.size)]
+    }
 
     /** What to look forward to in a plan: the story, then somebody to talk to, then the lesson. */
     fun highlight(steps: List<SessionStep>): SessionStep? =

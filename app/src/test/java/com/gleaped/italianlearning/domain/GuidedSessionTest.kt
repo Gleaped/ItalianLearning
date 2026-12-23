@@ -281,4 +281,19 @@ class GuidedSessionTest {
             }
         }
     }
+
+    @Test
+    fun outsideThereIsAListeningSession() {
+        assertNull(DayPlan.outAndAbout(day(0)))
+        val steps = DayPlan.outAndAbout(day(0).copy(mixAvailable = true))!!
+        assertTrue(ActiveSession(steps).outAndAbout)
+        assertFalse(ActiveSession(DayPlan.plan(SessionLength.NORMAL, day(0))).outAndAbout)
+    }
+
+    @Test
+    fun aLittleMoreIsNotAlwaysTheSame() {
+        val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
+        assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+    }
 }

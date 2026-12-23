@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.domain.practice.RadioLine
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import android.content.Context
@@ -19,11 +20,16 @@ import java.util.Locale
  * pack when it has a recording, else its own Italian TextToSpeech (dialogue turns in two pitches).
  * [current] follows the line being played; [finished] turns true after the last.
  */
-class RadioPlayer(context: Context, private val shared: TtsManager) {
+class RadioPlayer(
+    context: Context,
+    private val shared: TtsManager,
+    /** A line was heard to its end. */
+    private val onHeard: (RadioLine) -> Unit = {},
+) {
     private val handler = Handler(Looper.getMainLooper())
     private val player = VoicePlayer()
     private var generation = 0
-    private var lines: List<String> = emptyList()
+    private var lines: List<RadioLine> = emptyList()
     private var slow = false
     private var pauseMs = 1_400L
     private var ttsReady = false
@@ -64,7 +70,7 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         })
     }
 
-    fun play(lines: List<String>, from: Int, slow: Boolean, pauseMs: Long) {
+    fun play(lines: List<RadioLine>, from: Int, slow: Boolean, pauseMs: Long) {
         stop()
         if (from !in lines.indices) return
         this.lines = lines
@@ -84,12 +90,13 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
             return
         }
         _current.value = index
-        val text = lines[index]
-        val files = runCatching { shared.packFiles(text) }.getOrNull()
+        val line = lines[index]
+        val text = line.text
+        val files = runCatching { if (line.sentences.isEmpty()) shared.packFiles(text) else shared.textFiles(line.sentences, text) }.getOrNull()
         if (files != null || ttsReady) audible = true
         if (files != null) {
             shared.stop()
-            player.play(files, speed = if (slow) 0.8f else 1.0f) { next(index, mine) }
+            player.play(files, speed = if (slow) 0.8f else 1.0f, gapMs = if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
             return
         }
         if (!ttsReady) {
@@ -98,10 +105,11 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
             return
         }
         tts.setSpeechRate(if (slow) 0.7f else 0.95f)
-        val turns = SpeakableText.dialogueTurns(text)
-        val second = turns.size > 1 && SpeakerGender.startsSecond(turns)
+        // A text is one voice from beginning to end.
+        val turns = line.sentences.ifEmpty { SpeakableText.dialogueTurns(text) }
+        val second = line.sentences.isEmpty() && turns.size > 1 && SpeakerGender.startsSecond(turns)
         turns.forEachIndexed { t, turn ->
-            tts.setPitch(if (AudioKey.voiceForTurn(t, second) == AudioKey.VOICE_SECOND) 0.8f else 1.0f)
+            tts.setPitch(if (line.sentences.isEmpty() && AudioKey.voiceForTurn(t, second) == AudioKey.VOICE_SECOND) 0.8f else 1.0f)
             val id = if (t == turns.lastIndex) "r$mine-$index-end" else "r$mine-$index-$t"
             tts.speak(turn, if (t == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
         }
@@ -119,6 +127,7 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
 
     private fun next(index: Int, mine: Int) {
         if (mine != generation) return
+        if (audible) onHeard(lines[index])
         handler.postDelayed({ playAt(index + 1, mine) }, pauseMs)
     }
 
@@ -129,6 +138,10 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         player.stop()
         runCatching { tts.stop() }
         _playing.value = false
+    }
+
+    private companion object {
+        const val SENTENCE_GAP_MS = 350L
     }
 
     /** Back to the start, for a new list. */

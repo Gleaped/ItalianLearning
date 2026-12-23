@@ -4,7 +4,7 @@ import com.gleaped.italianlearning.domain.feedback.ErrorKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK }
+enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK, LISTEN }
 
 /**
  * One step of the guided session. Review opens the deck, a drill or a conversation opens its own
@@ -126,6 +126,9 @@ data class ActiveSession(
 
     /** True when the drill or conversation screen at [route] is the current step. */
     fun isCurrentDrill(route: String?): Boolean = current?.let { it.route.isNotEmpty() && it.route == route } == true
+
+    /** Radio and In cammino in place of the plan: the day counts, and the plan waits where it was. */
+    val outAndAbout: Boolean get() = steps.isNotEmpty() && steps.all { it.kind == StepKind.LISTEN }
 
     val onReview: Boolean get() = current?.kind == StepKind.REVIEW
 }

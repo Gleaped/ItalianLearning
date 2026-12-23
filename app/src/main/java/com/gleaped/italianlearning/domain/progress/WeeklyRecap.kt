@@ -20,7 +20,7 @@ data class WeekSummary(
             val days = if (daysPracticed == 1) "1 day" else "$daysPracticed days"
             val parts = buildList {
                 if (lessons > 0) add(if (lessons == 1) "1 lesson" else "$lessons lessons")
-                if (cards > 0) add("$cards cards")
+                if (cards > 0) add(if (cards == 1) "1 answer" else "$cards answers")
             }
             val done = if (parts.isEmpty()) "" else " (" + parts.joinToString(" and ") + ")"
             val tail = if (focus != null) " This week, a little extra ${focus.english.lowercase()} would help." else " Keep the same gentle pace."

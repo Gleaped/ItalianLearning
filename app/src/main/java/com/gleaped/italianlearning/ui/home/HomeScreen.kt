@@ -60,6 +60,8 @@ import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.ui.components.WeekTiles
 import com.gleaped.italianlearning.ui.components.WhatsNewDialog
+import com.gleaped.italianlearning.domain.progress.Skill
+import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
@@ -74,6 +76,7 @@ fun HomeScreen(
     onStartSession: (List<SessionStep>) -> Unit = {},
     onResumeSession: () -> Unit = {},
     onEndSession: () -> Unit = {},
+    onDoor: (PracticeDoor) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -130,6 +133,7 @@ fun HomeScreen(
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
+            onOutside = DayPlan.outAndAbout(input)?.let { steps -> { onStartSession(steps) } },
         )
         if (session == null && planned.isEmpty() && lastSessionDay != today) {
             OutlinedCard(Modifier.fillMaxWidth()) {
@@ -155,11 +159,19 @@ fun HomeScreen(
             o.completedLessons.isEmpty() -> Unit
             // Whoever comes back after some days gets a welcome, not a list of changes.
             news.isNotEmpty() && o.daysAway < SOME_DAYS_AWAY -> NewsNotice(news) { scope.launch { container.settings.markWhatsNewSeen(news.first().id) } }
-            week != null -> Notice("La tua settimana", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
+            week != null -> Notice("La tua settimana", week.text, "OK", action = week.focus?.let(::doorFor)?.title, onAction = { week.focus?.let { onDoor(doorFor(it)) } }) { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
             else -> MonthlyNotice(today, onProgress)
         }
         Spacer(Modifier.height(8.dp))
     }
+}
+
+/** Where in Pratica a skill is practised. */
+private fun doorFor(skill: Skill): PracticeDoor = when (skill) {
+    Skill.GRAMMAR -> PracticeDoor.TRAIN
+    Skill.READING, Skill.LISTENING -> PracticeDoor.READ
+    Skill.WRITING -> PracticeDoor.WRITE
+    Skill.SPEAKING -> PracticeDoor.SPEAK
 }
 
 /** Everything the day's plan can draw on. */
@@ -207,6 +219,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
             .let { if (ready) it else DailyDrill.EARS },
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
+        probeAvailable = o.probeAvailable,
         speakDoneToday = o.speakDoneToday,
         scene = DayPlan.sceneFor(scenes, timesPlayed, level, o.progress::isUnitComplete).takeIf { ready },
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
