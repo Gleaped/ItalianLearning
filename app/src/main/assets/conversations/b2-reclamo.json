@@ -572,5 +572,156 @@
     "Di solito ci vogliono pochi giorni."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: they say the guarantee doesn't cover it.",
+   "states": [
+    {
+     "id": "want",
+     "say": [
+      "Guardi, qui c'è una nota: secondo noi è un danno da calcare, e la garanzia non lo copre. La riparazione costerebbe novanta euro. Che cosa facciamo?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non è vero",
+        "non è possibile",
+        "non sono d'accordo",
+        "tre settimane",
+        "nuova",
+        "diritto",
+        "diritti",
+        "legge",
+        "garanzia",
+        "assurdo",
+        "calcare",
+        "non pago",
+        "non accetto",
+        "ingiusto",
+        "impossibile",
+        "scherza"
+       ],
+       "next": "insist",
+       "reply": [
+        "In effetti, dopo tre settimane è difficile che sia il calcare."
+       ]
+      },
+      {
+       "match": [
+        "responsabile",
+        "direttore",
+        "avvocato",
+        "associazione"
+       ],
+       "next": "insist",
+       "reply": [
+        "Un attimo, sento il responsabile… Sì, ha ragione Lei."
+       ]
+      },
+      {
+       "match": [
+        "rimborso",
+        "sostituzione",
+        "sostituire",
+        "soldi indietro",
+        "riparazione gratuita"
+       ],
+       "next": "insist",
+       "reply": [
+        "Capisco. Mi faccia controllare… Sì, si può fare."
+       ]
+      },
+      {
+       "match": [
+        "novanta euro sono",
+        "troppo",
+        "troppi",
+        "caro",
+        "cari",
+        "costa troppo"
+       ],
+       "next": "insist",
+       "reply": [
+        "È vero, è tanto per una lavatrice nuova. Ricontrollo la pratica… Sì, la garanzia vale."
+       ]
+      },
+      {
+       "match": [
+        "va bene pago",
+        "pago",
+        "accetto",
+        "d'accordo",
+        "va bene",
+        "sì"
+       ],
+       "next": "repair",
+       "reply": [
+        "Allora mando il tecnico. E se non è il calcare, non paga niente."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Accetta di pagare la riparazione, o no?"
+     ],
+     "hint": "Object politely: Mi scusi, ma l'ho comprata tre settimane fa: la garanzia deve coprirla.",
+     "model": "Non sono d'accordo: l'ho comprata tre settimane fa, la garanzia deve coprirla.",
+     "otherwise": "insist",
+     "open": true
+    },
+    {
+     "id": "insist",
+     "say": [
+      "Allora le offro una scelta: la riparazione gratuita, una lavatrice nuova o il rimborso. Che cosa preferisce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "rimborso",
+        "rimborsare",
+        "soldi",
+        "indietro"
+       ],
+       "next": "refund",
+       "reply": [
+        "Capisco la sua richiesta."
+       ]
+      },
+      {
+       "match": [
+        "sostituzione",
+        "sostituire",
+        "nuova",
+        "nuovo",
+        "cambiare"
+       ],
+       "next": "swap",
+       "reply": [
+        "Certo, è un suo diritto."
+       ]
+      },
+      {
+       "match": [
+        "riparazione",
+        "riparare",
+        "ripararla",
+        "tecnico",
+        "aggiustare"
+       ],
+       "next": "repair",
+       "reply": [
+        "Va bene."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Riparazione, lavatrice nuova o rimborso?"
+     ],
+     "hint": "Choose, and say why: Preferirei il rimborso, perché…",
+     "model": "Preferirei la sostituzione, perché mi serve subito.",
+     "otherwise": "swap"
+    }
+   ]
+  }
  ]
 }

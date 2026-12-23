@@ -604,5 +604,119 @@
    "it": "Ci penso ancora un po'.",
    "en": "I'll think about it a bit more."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: he has only one copy, and it is a used one.",
+   "states": [
+    {
+     "id": "pay",
+     "say": [
+      "Ah, che peccato! Ne ho solo una copia usata, con le note a matita di un altro lettore. La vuole lo stesso, o la ordino nuova?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "nuova",
+        "nuovo",
+        "ordina",
+        "ordinare",
+        "la ordini",
+        "lo ordini",
+        "ordini"
+       ],
+       "next": "order",
+       "reply": [
+        "Nuova, d'accordo."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "non la voglio",
+        "lascio perdere",
+        "un'altra volta",
+        "ci penso",
+        "niente"
+       ],
+       "next": "byeno",
+       "reply": [
+        "Ci pensi pure con calma. Io da qui non mi muovo."
+       ]
+      },
+      {
+       "match": [
+        "usata",
+        "usato",
+        "note",
+        "lo stesso",
+        "la prendo",
+        "lo prendo",
+        "mi piace",
+        "sì",
+        "quanto costa",
+        "costa meno",
+        "matita"
+       ],
+       "next": "card",
+       "reply": [
+        "Ha ragione: è come leggere in due. Usata costa solo cinque euro."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Quella usata subito, o una nuova tra qualche giorno?"
+     ],
+     "hint": "Choose: Prendo quella usata. / Preferirei ordinarla nuova.",
+     "model": "Prendo quella usata, le note mi incuriosiscono.",
+     "otherwise": "card",
+     "goal": true
+    },
+    {
+     "id": "order",
+     "say": [
+      "Arriva giovedì. La chiamo io quando è qui, o ripassa Lei?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "mi chiami",
+        "chiami",
+        "telefono",
+        "numero",
+        "messaggio",
+        "mi scriva"
+       ],
+       "next": "bye",
+       "reply": [
+        "Allora mi lasci il numero su questo foglietto. Ecco, grazie."
+       ]
+      },
+      {
+       "match": [
+        "ripasso",
+        "passo",
+        "torno",
+        "vengo",
+        "giovedì",
+        "venerdì",
+        "sabato",
+        "settimana prossima"
+       ],
+       "next": "bye",
+       "reply": [
+        "Benissimo, lo trova qui sul banco, con il Suo nome sopra."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Preferisce una telefonata?"
+     ],
+     "hint": "Say what suits you: Ripasso io giovedì. / Mi chiami, per favore.",
+     "model": "Ripasso io venerdì, grazie.",
+     "otherwise": "bye"
+    }
+   ]
+  }
  ]
 }

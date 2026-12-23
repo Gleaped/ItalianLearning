@@ -238,5 +238,204 @@
    "it": "In bocca al lupo! Fammi sapere.",
    "en": "Good luck! Let me know."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: Luca has another offer.",
+   "states": [
+    {
+     "id": "doubt",
+     "say": [
+      "Sì, però c'è una cosa che non ti ho detto: mi hanno offerto un altro lavoro, a Torino. Pagano meglio, ma dovrei trasferirmi. Tu che cosa ne pensi?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "accetta",
+        "accettare",
+        "accetterei",
+        "vai",
+        "andrei",
+        "occasione",
+        "opportunità",
+        "perché no",
+        "buona idea",
+        "torino",
+        "ci andrei",
+        "provare"
+       ],
+       "next": "regret",
+       "reply": [
+        "Eh, l'idea mi attira, non lo nego."
+       ]
+      },
+      {
+       "match": [
+        "resta",
+        "restare",
+        "resterei",
+        "non andare",
+        "non accettare",
+        "non ci andrei",
+        "parla con il capo",
+        "qui",
+        "non lo farei",
+        "lascia perdere"
+       ],
+       "next": "regret",
+       "reply": [
+        "Anche questo è vero: qui ho tutti i miei amici."
+       ]
+      },
+      {
+       "match": [
+        "dipende",
+        "pensaci",
+        "tempo",
+        "famiglia",
+        "amici",
+        "casa",
+        "stipendio",
+        "affitto",
+        "pro e contro",
+        "che cosa vuoi",
+        "vantaggi"
+       ],
+       "next": "regret",
+       "reply": [
+        "Giusto, devo mettere tutto sulla bilancia."
+       ]
+      },
+      {
+       "match": [
+        "non so",
+        "non saprei",
+        "difficile",
+        "boh"
+       ],
+       "next": "regret",
+       "reply": [
+        "Non è facile, lo so."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Al mio posto, accetteresti il lavoro a Torino?"
+     ],
+     "hint": "Say what you would do: Se fossi in te, accetterei. / Al tuo posto resterei qui.",
+     "model": "Se fossi in te, accetterei: è una bella occasione.",
+     "otherwise": "regret",
+     "open": true,
+     "minContent": 1
+    },
+    {
+     "id": "regret",
+     "say": [
+      "E se poi me ne pentissi? Ho sempre paura di sbagliare."
+     ],
+     "expect": [
+      {
+       "match": [
+        "tornare",
+        "torni",
+        "tornerai",
+        "puoi sempre",
+        "potresti sempre",
+        "cambiare",
+        "cambi idea"
+       ],
+       "next": "decide",
+       "reply": [
+        "Hai ragione, non è una prigione: si può sempre tornare indietro."
+       ]
+      },
+      {
+       "match": [
+        "sbagliare",
+        "sbagliano",
+        "errore",
+        "errori",
+        "tutti sbagliano",
+        "si impara",
+        "normale"
+       ],
+       "next": "decide",
+       "reply": [
+        "Sì, a volte sbagliare è l'unico modo per capire."
+       ]
+      },
+      {
+       "match": [
+        "se non provi",
+        "non lo saprai",
+        "rimpianto",
+        "rimpianti",
+        "peggio",
+        "te ne pentirai",
+        "pentiresti",
+        "rischio",
+        "rischiare",
+        "coraggio"
+       ],
+       "next": "decide",
+       "reply": [
+        "È vero, rischio di pentirmi anche se non faccio niente."
+       ]
+      },
+      {
+       "match": [
+        "chiedi",
+        "visita",
+        "prova",
+        "un periodo",
+        "una settimana",
+        "informati",
+        "prenditi"
+       ],
+       "next": "decide",
+       "reply": [
+        "Buona idea: prima vado a vedere com'è."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Tu non hai mai paura di sbagliare?"
+     ],
+     "hint": "Reassure him: Anche se fosse un errore, potresti sempre tornare.",
+     "model": "Anche se fosse un errore, potresti sempre tornare indietro.",
+     "otherwise": "decide",
+     "open": true
+    },
+    {
+     "id": "decide",
+     "say": [
+      "Va bene. Lunedì parlo con quelli di Torino e anche con il capo, e poi decido. Grazie, mi hai aiutato davvero."
+     ],
+     "expect": [
+      {
+       "match": [
+        "figurati",
+        "prego",
+        "di niente",
+        "fammi sapere",
+        "in bocca al lupo",
+        "coraggio",
+        "dai",
+        "forza",
+        "sono qui"
+       ],
+       "next": "bye"
+      }
+     ],
+     "reprompt": [
+      "Grazie ancora, davvero."
+     ],
+     "hint": "Encourage him: Figurati! In bocca al lupo, fammi sapere.",
+     "model": "Figurati! In bocca al lupo, e fammi sapere com'è andata.",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
  ]
 }

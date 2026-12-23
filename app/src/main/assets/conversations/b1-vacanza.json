@@ -748,5 +748,122 @@
    "it": "Te lo consiglio.",
    "en": "I recommend it."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: Sara has already booked the same place.",
+   "states": [
+    {
+     "id": "advice",
+     "say": [
+      "Non ci crederai, ma ho prenotato proprio lì, per settembre! Dammi un consiglio: che cosa non devo perdere?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "cambia",
+        "non andare",
+        "non ci andare",
+        "annulla",
+        "niente",
+        "non te lo consiglio",
+        "disdici"
+       ],
+       "next": "bye",
+       "reply": [
+        "Oddio, e adesso? Ormai ho pagato, speriamo bene!"
+       ]
+      },
+      {
+       "match": [
+        "mangiare",
+        "mangia",
+        "ristorante",
+        "pesce",
+        "gelato",
+        "pizza",
+        "provare",
+        "prova",
+        "assaggia",
+        "dolci",
+        "cucina"
+       ],
+       "next": "bye",
+       "reply": [
+        "Allora comincio dalla tavola, come sempre."
+       ]
+      },
+      {
+       "match": [
+        "museo",
+        "musei",
+        "chiesa",
+        "castello",
+        "centro",
+        "piazza",
+        "mercato",
+        "visitare",
+        "visita",
+        "città vecchia",
+        "palazzo"
+       ],
+       "next": "bye",
+       "reply": [
+        "Perfetto, metto le scarpe comode."
+       ]
+      },
+      {
+       "match": [
+        "mare",
+        "spiaggia",
+        "isola",
+        "montagna",
+        "lago",
+        "passeggiata",
+        "tramonto",
+        "barca",
+        "parco",
+        "sentiero"
+       ],
+       "next": "bye",
+       "reply": [
+        "Che meraviglia, non vedo l'ora."
+       ]
+      },
+      {
+       "match": [
+        "prenota",
+        "prenotare",
+        "ombrello",
+        "presto",
+        "attenzione",
+        "macchina",
+        "treno",
+        "crema"
+       ],
+       "next": "bye",
+       "reply": [
+        "Consiglio pratico, grazie: di solito io dimentico tutto."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Un posto, un ristorante, una passeggiata…"
+     ],
+     "hint": "Give one tip: Devi provare il pesce! / Non perdere il mercato.",
+     "model": "Devi assolutamente vedere il mercato e provare il pesce.",
+     "otherwise": "bye",
+     "open": true,
+     "goal": true
+    },
+    {
+     "id": "bye",
+     "say": [
+      "Me lo scrivo subito. E la prossima volta voglio vedere le foto!"
+     ],
+     "end": true
+    }
+   ]
+  }
  ]
 }

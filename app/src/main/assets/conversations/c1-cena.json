@@ -671,5 +671,103 @@
    "it": "Non credo che le due cose si escludano.",
    "en": "I don't think the two rule each other out."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: Beatrice wants to write a review, with you.",
+   "states": [
+    {
+     "id": "art",
+     "say": [
+      "Senti, sul mio blog scrivo due righe su ogni film. Questa volta voglio citare te. Come lo riassumeresti in una frase sola?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "lento",
+        "lentezza",
+        "lungo",
+        "pazienza",
+        "noioso",
+        "sonno"
+       ],
+       "next": "advice",
+       "reply": [
+        "Severo, ma si fa ricordare. Lo scrivo così com'è."
+       ]
+      },
+      {
+       "match": [
+        "come se",
+        "sembra",
+        "pare",
+        "specchio",
+        "viaggio",
+        "quadro",
+        "poesia",
+        "sogno"
+       ],
+       "next": "advice",
+       "reply": [
+        "Che bella immagine! Me la rubo."
+       ]
+      },
+      {
+       "match": [
+        "libertà",
+        "coraggio",
+        "solitudine",
+        "donna",
+        "silenzio",
+        "amore",
+        "fuga",
+        "porta",
+        "perdersi",
+        "scelta",
+        "scelte"
+       ],
+       "next": "advice",
+       "reply": [
+        "Hai colto il centro del film, secondo me."
+       ]
+      },
+      {
+       "match": [
+        "per quanto",
+        "benché",
+        "sebbene",
+        "nonostante",
+        "anche se",
+        "pur"
+       ],
+       "next": "advice",
+       "reply": [
+        "Una frase con la riserva dentro: da vero critico."
+       ]
+      },
+      {
+       "match": [
+        "non lo so",
+        "non saprei",
+        "difficile",
+        "non sono",
+        "nessuna"
+       ],
+       "next": "advice",
+       "reply": [
+        "Allora scrivo: ha lasciato senza parole anche chi parla sempre."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Una frase sola, come sulla locandina. Che cosa scriviamo?"
+     ],
+     "hint": "One sentence, with a turn in it: Per quanto sia lento, è un film che resta addosso.",
+     "model": "Per quanto sia lento, è un film che ti resta addosso.",
+     "otherwise": "advice",
+     "open": true
+    }
+   ]
+  }
  ]
 }

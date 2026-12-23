@@ -704,5 +704,71 @@
     "Io? Come te, più o meno!"
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the coffee machine is broken.",
+   "states": [
+    {
+     "id": "coffee",
+     "say": [
+      "Oh no, la macchina del caffè non funziona! Andiamo al bar dopo la lezione?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "non posso",
+        "devo",
+        "mi dispiace",
+        "ho da fare",
+        "oggi no",
+        "un'altra volta"
+       ],
+       "next": "tomorrow",
+       "reply": [
+        "Va bene, non c'è problema."
+       ]
+      },
+      {
+       "match": [
+        "dov'è",
+        "quale bar",
+        "dove"
+       ],
+       "next": "when",
+       "reply": [
+        "È qui vicino, in piazza. I cornetti sono buonissimi!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri",
+        "d'accordo",
+        "perfetto",
+        "okay",
+        "andiamo",
+        "sì andiamo",
+        "al bar",
+        "buona idea"
+       ],
+       "next": "when",
+       "reply": [
+        "Che bello! Il bar in piazza ha dei cornetti buonissimi."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Andiamo al bar in piazza?"
+     ],
+     "hint": "Say yes or no: Sì, andiamo! / Oggi non posso.",
+     "model": "Sì, andiamo!",
+     "otherwise": "when"
+    }
+   ]
+  }
  ]
 }

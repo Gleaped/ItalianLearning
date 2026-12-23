@@ -563,5 +563,164 @@
    "it": "Grazie di tutto!",
    "en": "Thank you for everything!"
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: nonna Ada needs a hand.",
+   "states": [
+    {
+     "id": "dessert",
+     "say": [
+      "Senti, mi aiuti? Il telefono nuovo non parla più. Sai come si fa?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "volume",
+        "suoneria",
+        "tasto",
+        "premere",
+        "premi",
+        "alzare",
+        "alza",
+        "basso",
+        "silenzioso",
+        "silenzio",
+        "impostazioni"
+       ],
+       "next": "phone2",
+       "reply": [
+        "Ah, ecco! Era il volume. E io che gli parlavo più forte!"
+       ]
+      },
+      {
+       "match": [
+        "spegnere",
+        "spegni",
+        "riaccendere",
+        "riaccendi",
+        "riavviare",
+        "caricare",
+        "batteria",
+        "carica",
+        "spento"
+       ],
+       "next": "phone2",
+       "reply": [
+        "Spegnere e riaccendere… Funziona! Sei un genio."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "non lo so",
+        "non sono esperto",
+        "non sono esperta",
+        "non capisco",
+        "mi dispiace",
+        "chiedi a luca",
+        "luca"
+       ],
+       "next": "phone2",
+       "reply": [
+        "Non fa niente, lo chiedo a Luca. Tanto lui il telefono ce l'ha sempre in mano."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "volentieri",
+        "vediamo",
+        "faccio vedere",
+        "ti aiuto",
+        "la aiuto",
+        "dammi",
+        "mi faccia vedere",
+        "provo"
+       ],
+       "next": "phone2",
+       "reply": [
+        "Ecco, adesso suona di nuovo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Mi guardi il telefono?"
+     ],
+     "hint": "Offer to help: Certo, vediamo. / Forse è il volume.",
+     "model": "Certo, vediamo. Forse il volume è troppo basso.",
+     "otherwise": "phone2"
+    },
+    {
+     "id": "phone2",
+     "say": [
+      "Così adesso posso telefonare a mia sorella! E tu, chi chiami la domenica?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "madre",
+        "mamma",
+        "padre",
+        "papà",
+        "genitori",
+        "famiglia",
+        "sorella",
+        "fratello",
+        "nonna",
+        "nonno",
+        "figlio",
+        "figlia",
+        "figli",
+        "zia",
+        "zio"
+       ],
+       "next": "leave",
+       "reply": [
+        "Fai bene! La famiglia ha bisogno di una voce."
+       ]
+      },
+      {
+       "match": [
+        "amico",
+        "amica",
+        "amici",
+        "ragazzo",
+        "ragazza",
+        "marito",
+        "moglie",
+        "compagno",
+        "compagna"
+       ],
+       "next": "leave",
+       "reply": [
+        "Le persone care, certo."
+       ]
+      },
+      {
+       "match": [
+        "nessuno",
+        "non chiamo",
+        "scrivo",
+        "messaggi",
+        "messaggio"
+       ],
+       "next": "leave",
+       "reply": [
+        "Messaggi, messaggi… Una voce è un'altra cosa!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Telefoni a qualcuno della tua famiglia?"
+     ],
+     "hint": "Say who you call: Chiamo mia madre. / Scrivo ai miei amici.",
+     "model": "La domenica chiamo sempre mia madre.",
+     "otherwise": "leave",
+     "anything": true
+    }
+   ]
+  }
  ]
 }

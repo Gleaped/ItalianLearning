@@ -348,5 +348,78 @@
    "it": "Potremmo trovare un compromesso.",
    "en": "We could find a compromise."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: your colleague worries about never switching off.",
+   "states": [
+    {
+     "id": "objection",
+     "say": [
+      "Però c'è un'altra cosa che mi preoccupa: chi lavora da casa risponde alle email anche alle dieci di sera. Non credi che si finisca per lavorare di più?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non credo",
+        "non penso",
+        "non sono d'accordo",
+        "no",
+        "dipende dalla persona",
+        "basta organizzarsi",
+        "al contrario"
+       ],
+       "next": "whynot"
+      },
+      {
+       "match": [
+        "orari",
+        "orario",
+        "regola",
+        "regole",
+        "spegnere",
+        "spengo",
+        "limiti",
+        "limite",
+        "diritto",
+        "pausa",
+        "staccare"
+       ],
+       "next": "compromise",
+       "reply": [
+        "Una regola chiara, sì. Ma chi la fa rispettare?"
+       ]
+      },
+      {
+       "match": [
+        "vero",
+        "hai ragione",
+        "giusto",
+        "d'accordo",
+        "capisco",
+        "però",
+        "ma",
+        "sì",
+        "purtroppo",
+        "rischio",
+        "succede"
+       ],
+       "next": "compromise",
+       "reply": [
+        "Vedi? Non sono solo io a pensarlo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Secondo te si lavora di più, da casa?"
+     ],
+     "hint": "React to the worry: È vero, però… / Non credo, perché…",
+     "model": "È vero, il rischio c'è, però basta avere orari chiari.",
+     "otherwise": "compromise",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
  ]
 }

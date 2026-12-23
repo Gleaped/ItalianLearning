@@ -587,5 +587,83 @@
     "Il bagno è in fondo a sinistra."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the machine is being cleaned, and there are only two flavours.",
+   "states": [
+    {
+     "id": "flavour",
+     "say": [
+      "Oggi ho solo due gusti, mi dispiace: limone e cioccolato. Quale vuoi?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "tutti e due",
+        "entrambi",
+        "limone e cioccolato",
+        "cioccolato e limone"
+       ],
+       "next": "cream",
+       "reply": [
+        "Tutti e due! Un po' strano, ma buono."
+       ]
+      },
+      {
+       "match": [
+        "limone"
+       ],
+       "next": "cream",
+       "reply": [
+        "Limone: con questo caldo è perfetto."
+       ]
+      },
+      {
+       "match": [
+        "cioccolato"
+       ],
+       "next": "cream",
+       "reply": [
+        "Cioccolato: non è mai una cattiva idea!"
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "altro",
+        "fragola",
+        "pistacchio",
+        "nocciola",
+        "niente"
+       ],
+       "next": "cream",
+       "reply": [
+        "Oggi non c'è, mi dispiace. Ti metto il cioccolato, va bene?"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "decidi tu",
+        "uguale",
+        "scegli tu"
+       ],
+       "next": "cream",
+       "reply": [
+        "Allora ti metto tutti e due!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Limone o cioccolato?"
+     ],
+     "hint": "Choose: Limone, per favore. / Tutti e due!",
+     "model": "Limone e cioccolato, per favore.",
+     "otherwise": "cream"
+    }
+   ]
+  }
  ]
 }
