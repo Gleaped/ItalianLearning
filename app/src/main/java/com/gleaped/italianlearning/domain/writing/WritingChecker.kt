@@ -96,7 +96,7 @@ object WritingChecker {
     private val NUMBER_CLASH = Regex("(?:venti|nta)(?:un|otto)")
 
     /** Words everyone uses that are too new or too foreign for the dictionary. */
-    private val EVERYDAY_WORDS = setOf("coworking", "pilates", "spinning", "fi", "wi", "kit", "deadline", "whatsapp", "podcast", "smartphone", "selfie", "streaming", "online", "euro")
+    private val EVERYDAY_WORDS = setOf("coworking", "pilates", "spinning", "fi", "wi", "kit", "deadline", "whatsapp", "podcast", "smartphone", "selfie", "streaming", "online", "euro", "trekking", "kimono", "wrestling", "km", "kg", "whiskey", "braille", "halal", "cupcake", "tour")
 
     private val OPENING_QUOTE = Regex("(?:^|[\\s(])['‘](?:\\p{L}|$)")
 
@@ -168,7 +168,8 @@ object WritingChecker {
                         notes += WritingNote(NoteKind.SPELLING, "Check the accent: “${result.suggestion}”?", word)
                         count++
                     }
-                    Spelling.UNKNOWN -> {
+                    // "Tom è partito": a capital and a final consonant, so a name rather than an Italian word.
+                    Spelling.UNKNOWN -> if (!word[0].isUpperCase() || word.last().lowercaseChar() in "aeiouàèéìòù") {
                         notes += WritingNote(NoteKind.SPELLING, Misshapen.explain(word.lowercase()) { spelling(it).kind == Spelling.KNOWN } ?: "Not in the dictionary. A typo, a name or a word to check?", word)
                         count++
                     }
