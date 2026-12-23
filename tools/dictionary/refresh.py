@@ -2,7 +2,8 @@
 """Apply corrections to the committed dictionary.db.gz without a full rebuild.
 
 After a change to the irregular-verb table (italian_morph.py), data/aux_essere.tsv or
-data/noun_gender.tsv, data/noun_plural.tsv, data/plural_only.tsv or data/adj_invariable.tsv, this rewrites the charts, notes and lookup forms of the words concerned, in
+data/noun_gender.tsv, data/noun_plural.tsv, data/plural_only.tsv, data/adj_invariable.tsv or
+data/extra_forms.tsv, this rewrites the charts, notes and lookup forms of the words concerned, in
 place. Everything else, ids included, stays as it was, so nothing needs downloading and the change
 can be read word by word.
 
@@ -25,7 +26,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import italian_morph as M  # noqa: E402
-from family_friendly import fit_for_everyone  # noqa: E402
+from family_friendly import good_example  # noqa: E402
 import build as B  # noqa: E402
 
 ASSET = os.path.join(HERE, "..", "..", "app", "src", "main", "assets", "dictionary", "dictionary.db.gz")
@@ -134,23 +135,34 @@ def refresh_adjectives(db):
     return changed
 
 
+def add_extra_forms(db):
+    """The second forms in extra_forms.tsv (ricevette, popolari, casetta), for words that do not list them yet."""
+    added = 0
+    for form, lemma, tags in B.load_tsv("extra_forms.tsv"):
+        row = db.execute("SELECT id FROM lemma WHERE lemma = ?", (lemma,)).fetchone()
+        if row and not db.execute("SELECT 1 FROM form WHERE lemma_id = ? AND form = ?", (row[0], form)).fetchone():
+            db.execute("INSERT INTO form VALUES (?,?,?,?)", (form, M.norm(form), row[0], tags))
+            added += 1
+    return added
+
+
 def refresh_examples(db):
     """Drop example sentences that are not fit for everyone (family_friendly.py); the words themselves stay."""
     dropped = 0
     for lid, senses, examples, it, en in db.execute(
             "SELECT l.id, d.senses_json, d.examples_json, l.example_it, l.example_en "
             "FROM lemma l LEFT JOIN lemma_detail d ON d.lemma_id = l.id").fetchall():
-        kept = [x for x in json.loads(examples or "[]") if fit_for_everyone(*x[:2])]
+        kept = [x for x in json.loads(examples or "[]") if good_example(*x[:2])]
         meanings = json.loads(senses or "[]")
         n = len(json.loads(examples or "[]")) - len(kept)
         for m in meanings:
-            fine = [x for x in m.get("ex", []) if fit_for_everyone(*x[:2])]
+            fine = [x for x in m.get("ex", []) if good_example(*x[:2])]
             n += len(m.get("ex", [])) - len(fine)
             if fine:
                 m["ex"] = fine
             else:
                 m.pop("ex", None)
-        lead_out = it is not None and not fit_for_everyone(it, en)
+        lead_out = it is not None and not good_example(it, en)
         if not n and not lead_out:
             continue
         dropped += n
@@ -229,9 +241,10 @@ def main():
         print(rank or "-", lemma, "|", "; ".join(diffs[:3]), f"(+{len(diffs) - 3})" if len(diffs) > 3 else "", "removed: " + ", ".join(gone) if gone else "")
     nouns = refresh_nouns(db)
     adjectives = refresh_adjectives(db)
+    added = add_extra_forms(db)
     dropped = refresh_examples(db)
     print("\n".join(nouns + adjectives))
-    print(f"{len(changed)} verbs, {len(nouns)} nouns and {len(adjectives)} adjectives changed, {dropped} example sentences left out", file=sys.stderr)
+    print(f"{len(changed)} verbs, {len(nouns)} nouns and {len(adjectives)} adjectives changed, {added} forms added, {dropped} example sentences left out", file=sys.stderr)
     db.execute("UPDATE meta SET value = ? WHERE key = 'version'", (args.version,))
     db.execute("UPDATE meta SET value = (SELECT COUNT(*) FROM form) WHERE key = 'form_count'")
     db.execute("DROP INDEX by_lemma")
