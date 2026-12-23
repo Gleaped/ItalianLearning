@@ -12,7 +12,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /** One prompt of a hands-free round: the English cue, then the Italian answer. */
-data class SpokenPrompt(val english: String, val italian: String, /** Said in place of the second hearing. */ val example: String? = null)
+data class SpokenPrompt(
+    val english: String,
+    val italian: String,
+    /** Said in place of the second hearing. */
+    val example: String? = null,
+    val question: SpokenQuestion? = null,
+)
+
+/** For a prompt that is a question in Italian: its cue is said in Italian, and the answer comes once, with time to say it after. */
+data class SpokenQuestion(val manVoice: Boolean, val answerPauseMs: Long, val echoPauseMs: Long)
 
 enum class HandsFreeStatus { STARTING, READY, NO_ITALIAN, UNAVAILABLE }
 
@@ -67,7 +76,7 @@ class HandsFreeVoice(
     var italianMissing = false
         private set
 
-    fun canSay(text: String): Boolean = !italianMissing || shared.packFiles(text) != null
+    fun canSay(text: String, second: Boolean? = null): Boolean = !italianMissing || shared.packFiles(text, second) != null
 
     /** True from the moment the answer is given, so the screen does not show it before. */
     private val _answered = MutableStateFlow(false)
@@ -130,6 +139,13 @@ class HandsFreeVoice(
         }
         _answered.value = false
         _current.value = index
+        val prompt = r.prompts[index]
+        if (prompt.question != null) {
+            sayItalian(prompt.english, prompt.question.manVoice, r.rate, "h$mine-$index-cue") {
+                after(prompt.question.answerPauseMs, mine) { answer(index, mine, again = true) }
+            }
+            return
+        }
         val en = english
         if (en == null) {
             // No English voice: the cue is on screen, so leave a little longer to read it.
@@ -149,19 +165,24 @@ class HandsFreeVoice(
         val next = {
             if (again) {
                 onHeard(index)
-                after(r.afterPauseMs, mine) { cue(index + 1, mine) }
+                after(prompt.question?.echoPauseMs ?: r.afterPauseMs, mine) { cue(index + 1, mine) }
             } else {
                 after(r.repeatPauseMs, mine) { answer(index, mine, again = true) }
             }
         }
         _answered.value = true
-        val files = shared.packFiles(text)
+        sayItalian(text, prompt.question?.manVoice, r.rate, "h$mine-$index-$again", next)
+    }
+
+    /** In the recorded voice when there is one, else in the phone's. */
+    private fun sayItalian(text: String, second: Boolean?, rate: Float, id: String, onDone: () -> Unit) {
+        val files = shared.packFiles(text, second)
         if (files != null) {
-            player.play(files, speed = (r.rate / 0.9f).coerceIn(0.6f, 1.4f), onDone = next)
+            player.play(files, speed = (rate / 0.9f).coerceIn(0.6f, 1.4f), onDone = onDone)
         } else if (italianMissing) {
-            next()
+            onDone()
         } else {
-            say(text, italian, r.rate, "h$mine-$index-$again", next)
+            say(text, italian, rate, id, onDone)
         }
     }
 

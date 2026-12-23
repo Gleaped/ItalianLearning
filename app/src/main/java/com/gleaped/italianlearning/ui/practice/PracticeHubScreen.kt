@@ -138,7 +138,7 @@ fun PracticeHubScreen(
             )
         }
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
-        add(Drill("In cammino", "Hands-free: hear the English, say the Italian aloud", "5 min", onWalk))
+        add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))
     }
     val readListen = buildList {
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }

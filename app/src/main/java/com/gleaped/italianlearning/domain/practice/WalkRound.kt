@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.domain.practice
 
+import com.gleaped.italianlearning.content.SpeakRespond
+import com.gleaped.italianlearning.domain.speech.SpeakableText
+import kotlin.random.Random
+
 /** A deck word for the hands-free round: Italian, its English prompt, and how the deck sees it. */
 data class WalkCard(
     val id: String,
@@ -11,6 +15,9 @@ data class WalkCard(
     /** A short sentence with the word in it, for its later showings; null when there is none. */
     val example: String? = null,
 )
+
+/** A question of "Botta e risposta" and one way to answer it. */
+data class WalkQuestion(val id: String, val question: String, val answer: String, val manVoice: Boolean)
 
 /** One prompt in the round: [card] is an index into the chosen cards, [pass] 0 the first time. */
 data class WalkStep(val card: Int, val pass: Int)
@@ -56,6 +63,35 @@ object WalkRound {
 
     fun decodeWalked(text: String): Map<String, Long> =
         text.lines().mapNotNull { l -> l.substringAfterLast('=').toLongOrNull()?.let { l.substringBeforeLast('=') to it } }.toMap()
+
+    /**
+     * "Botta e risposta": questions of finished lessons to answer aloud in one's own words, with an answer to hear after.
+     * Only those one can follow by ear: a real question, not long, with no text or picture and no words that must be used.
+     */
+    fun questions(candidates: List<MixCandidate>, today: Long, walked: Map<String, Long>, random: Random, size: Int = QUESTIONS): List<WalkQuestion> {
+        val all = candidates.mapNotNull { c ->
+            val e = c.exercise as? SpeakRespond ?: return@mapNotNull null
+            val asked = SpeakableText.italianPart(e.prompt)
+            val words = asked.split(' ').size
+            val fits = '?' in asked && words <= MAX_QUESTION_WORDS && e.image == null && e.modelAnswer.isNotBlank() &&
+                e.modelAnswer.split(' ').size <= MAX_ANSWER_WORDS && !NEEDS_THE_PAGE.containsMatchIn(asked)
+            if (fits) WalkQuestion("q:${c.lessonId}/${c.exerciseIndex}", asked, e.modelAnswer, e.manVoice) else null
+        }.distinctBy { it.question }
+        val (resting, ready) = all.shuffled(random).partition { q -> walked[q.id]?.let { today - it < REST_DAYS } == true }
+        return (ready + resting).take(size)
+    }
+
+    const val QUESTIONS = 8
+
+    /** Fewer questions than this make no round. */
+    const val MIN_QUESTIONS = 4
+    private const val MAX_QUESTION_WORDS = 24
+    private const val MAX_ANSWER_WORDS = 32
+    private val NEEDS_THE_PAGE = Regex("(?i)(?<!\\p{L})(usa|usando|articolo|testo|foto|immagine|brano|grafico|tabella)(?!\\p{L})|[«…]")
+
+    /** Time to answer a question in one's own words, and to say the answer after the voice. */
+    const val QUESTION_PAUSE_MS = 9_000L
+    fun echoPause(answer: String): Long = 1_000L + 420L * answer.split(' ').size
 
     private fun ranked(cards: List<WalkCard>, today: Long): List<WalkCard> =
         cards.asSequence()

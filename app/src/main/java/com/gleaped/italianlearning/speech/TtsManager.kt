@@ -217,9 +217,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      * The natural-voice recordings of [text] read as a dialogue (turns alternate voices), in the
      * chosen style; null unless the pack has every turn. Used by players that sequence lines themselves.
      */
-    fun packFiles(text: String): List<java.io.File>? {
+    fun packFiles(text: String, second: Boolean? = null): List<java.io.File>? {
         val voicePack = pack ?: return null
-        return runCatching { turnFiles(voicePack, SpeakableText.dialogueTurns(text), null) }.getOrNull()
+        return runCatching { turnFiles(voicePack, SpeakableText.dialogueTurns(text), second) }.getOrNull()
     }
 
     /** The recordings of a whole [text], sentence by sentence in its one voice; null unless the pack has them all. */
