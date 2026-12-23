@@ -426,7 +426,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.DIARY) {
-                    com.gleaped.italianlearning.ui.diary.DiaryScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.diary.DiaryScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DIARY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })
@@ -473,10 +477,18 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     }
                 }
                 composable(Routes.DICTOGLOSS) {
-                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DICTOGLOSS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.FLUENCY) {
-                    com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.FluencyScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.FLUENCY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.FORMAL) {
                     com.gleaped.italianlearning.ui.practice.FormalScreen(

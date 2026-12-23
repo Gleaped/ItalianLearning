@@ -5,6 +5,9 @@ import com.gleaped.italianlearning.widget.TodayWidget
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.widget.Toast
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -75,7 +78,12 @@ class MainActivity : ComponentActivity() {
                         WelcomeScreen(
                             onFinish = { chosen ->
                                 container.appScope.launch {
-                                    container.settings.finishWelcome(chosen.name, chosen.startLevel, chosen.voiceStyle)
+                                    if (!container.settings.finishWelcome(chosen.name, chosen.startLevel, chosen.voiceStyle)) {
+                                        withContext(Dispatchers.Main) {
+                                            Toast.makeText(applicationContext, "The phone is full, so this could not be saved. Free some space and tap again.", Toast.LENGTH_LONG).show()
+                                        }
+                                        return@launch
+                                    }
                                     if (chosen.downloadVoices) container.voicePack.downloadAll(RecordedVoices.parse(chosen.voiceStyle))
                                 }
                             },

@@ -232,8 +232,11 @@ object WritingChecker {
     /** The linking words used, each once, in order of first use. */
     fun connectorsIn(text: String): List<String> {
         val lower = text.lowercase().replace('’', '\'')
+        var left = lower
+        // Longest first, each taken out once found: "invece di" is not "invece" as well.
         return Growth.CONNECTORS.filter { connector ->
-            Regex("(?<![\\p{L}])" + Regex.escape(connector) + "(?![\\p{L}])").containsMatchIn(lower)
+            val whole = Regex("(?<![\\p{L}])" + Regex.escape(connector) + "(?![\\p{L}])")
+            whole.containsMatchIn(left).also { if (it) left = whole.replace(left, " · ") }
         }.sortedBy { lower.indexOf(it) }
     }
 

@@ -355,9 +355,11 @@
       "expect": [
         {
           "match": [
-            "tu",
-            "te",
-            "silvia"
+            "silvia",
+            "ci vedrei te",
+            "vedrei bene te",
+            "tu saresti",
+            "dovresti farlo tu"
           ],
           "next": "meeting",
           "reply": [
@@ -366,8 +368,13 @@
         },
         {
           "match": [
-            "io",
-            "me"
+            "potrei farlo io",
+            "ci vedrei me",
+            "mi propongo",
+            "mi candido",
+            "magari io",
+            "io stesso",
+            "io stessa"
           ],
           "next": "meeting",
           "reply": [

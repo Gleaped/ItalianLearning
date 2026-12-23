@@ -16,6 +16,7 @@ import com.gleaped.italianlearning.domain.backup.BackupDay
 import com.gleaped.italianlearning.domain.backup.BackupLesson
 import com.gleaped.italianlearning.domain.backup.BackupResult
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -68,12 +69,31 @@ class BackupRepository(
      */
     suspend fun restore(backup: Backup): Boolean {
         val files = BackupCodec.restorableFiles(backup)
+        writing.load()
+        val textsBefore = writing.entries.value
+        val filesBefore = withContext(Dispatchers.IO) {
+            (files.keys + BackupCodec.PROGRESS_FILES).associateWith { name -> File(filesDir, name).takeIf { it.isFile }?.readText() }
+        }
+        return try {
+            replace(backup, files)
+        } catch (e: Exception) {
+            // Half of one history and half of another would be worse than no restore: everything goes back.
+            withContext(NonCancellable + Dispatchers.IO) {
+                filesBefore.forEach { (name, text) -> File(filesDir, name).let { if (text == null) it.delete() else SideFile.write(it, text) } }
+                writing.replaceAll(textsBefore)
+            }
+            throw e
+        }
+    }
+
+    private suspend fun replace(backup: Backup, files: Map<String, String>): Boolean {
         val cleared = withContext(Dispatchers.IO) {
             files.forEach { (name, text) ->
                 if (!SideFile.write(File(filesDir, name), text)) error("$name could not be saved")
             }
             (BackupCodec.PROGRESS_FILES - files.keys).count { File(filesDir, it).delete() }
         }
+        if (!writing.replaceAll(backup.writing)) error("the saved texts could not be saved")
         val progress = db.progressDao()
         val srs = db.srsDao()
         db.withTransaction {
@@ -119,7 +139,6 @@ class BackupRepository(
                 },
             )
         }
-        if (!writing.replaceAll(backup.writing)) error("the saved texts could not be saved")
         settings.clearLessonCheckpoints()
         if (backup.settings.isNotEmpty()) settings.clearLearnerData()
         settings.importFromBackup(backup.settings)

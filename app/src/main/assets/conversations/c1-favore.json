@@ -97,7 +97,11 @@
             "posso tenerlo",
             "ci penso io",
             "a patto che",
-            "purché"
+            "purché",
+            "sì",
+            "lo terrei",
+            "nessun problema",
+            "ok"
           ],
           "next": "terms"
         },
@@ -255,7 +259,11 @@
             "posso tenerlo",
             "ci penso io",
             "a patto che",
-            "purché"
+            "purché",
+            "sì",
+            "lo terrei",
+            "nessun problema",
+            "ok"
           ],
           "next": "terms"
         }
@@ -372,7 +380,11 @@
             "si può fare",
             "ci sto",
             "fattibile",
-            "mi va bene"
+            "mi va bene",
+            "sì",
+            "lo terrei",
+            "nessun problema",
+            "ok"
           ],
           "next": "terms"
         },
