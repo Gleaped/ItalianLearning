@@ -16,7 +16,7 @@ object IntentMatch {
         // One letter apart, and two different questions.
         if (setOf(heard, wanted) in LOOKALIKES) return false
         if (heard.length < 5 || wanted.length < 5) return false
-        if (distanceAtMostOne(heard, wanted)) return true
+        if (distanceAtMostOne(heard, wanted)) return heard !in EVERYDAY || sameButTheEnding(heard, wanted)
         val shorter = minOf(heard.length, wanted.length)
         val prefix = commonPrefix(heard, wanted)
         return prefix >= 5 && prefix * 10 >= shorter * 6
@@ -33,6 +33,23 @@ object IntentMatch {
     fun best(heard: List<String>, patterns: List<String>): Int = patterns.maxOfOrNull { score(heard, it) } ?: 0
 
     private val LOOKALIKES = setOf(setOf("quando", "quanto"))
+
+    /**
+     * Words that turn up in any answer. Heard clearly, they are themselves and not a slip for a word
+     * one letter away: "certo" does not ask for hair cut "corto". Other endings still match.
+     */
+    private val EVERYDAY = (
+        "certo certa anche ancora avanti bella bello belli belle buono buona basta bravo brava capisco cento conto corso costa " +
+            "costo cosa dalla dallo dalle della dello delle dentro detto dieci dopo entro fatto fatta festa figlia figlio forse forte " +
+            "gente gusto giusto hanno lento letto libero libro lontano madre padre male mangio mangiare meglio mente metto mezzo mille " +
+            "moglie molta molte molti molto mondo nella nello nelle nonno nonna notte notti nulla nuovo parlo parte passo pensa penso " +
+            "perché perso piace piano piena pieno porta porto posso posto prego prendo prima primo prova provo quale quali quando quanto " +
+            "quasi quello quella questo questa resto sabato sarei farei darei sarebbe farebbe scusa scusi sento senza sette siamo sicuro " +
+            "solito sonno sono sotto spero spesa spesso stato stata stesso storia strada subito tanta tante tanti tanto tempo tengo testa " +
+            "treno trovo tutta tutte tutti tutto vedere vendere vendo vengo venti vento verde viene vista visto voglio volta volte vorrei"
+        ).split(' ').toSet()
+
+    private fun sameButTheEnding(a: String, b: String): Boolean = commonPrefix(a, b) >= maxOf(a.length, b.length) - 1
 
     private fun commonPrefix(a: String, b: String): Int {
         var i = 0

@@ -47,7 +47,7 @@ class Heard private constructor(
     /** "No", "no, mai": a plain no, which needs no example. */
     val isRefusal: Boolean by lazy { isNegative || tokens.firstOrNull() == "no" }
 
-    /** Only "sì", "no" or "no, grazie", with nothing else in it. */
+    /** Only "sì", "certo" or "no, grazie", with nothing else in it. */
     val isBareYesNo: Boolean by lazy { tokens.any { it in YES_NO } && tokens.all { it in YES_NO || it == "grazie" } }
 
     /** What was said before a question at the end: "Di Londra" in "Di Londra, e tu?". */
@@ -116,7 +116,7 @@ class Heard private constructor(
             "ospedale", "incidente", "operato", "operata", "separato", "separata", "divorziato", "divorziata", "funerale",
         )
 
-        private val YES_NO = setOf("sì", "si", "no")
+        private val YES_NO = setOf("sì", "si", "no", "certo", "forse", "ok", "okay")
 
         private val FUNCTION_WORDS = setOf(
             "il", "lo", "la", "l", "i", "gli", "le", "un", "uno", "una", "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
