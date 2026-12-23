@@ -72,7 +72,7 @@ data class ChartTable(
 }
 
 object ReferenceParser {
-    val LEVELS = setOf("A2", "B1", "B2", "C1")
+    val LEVELS = setOf("A1", "A2", "B1", "B2", "C1")
 
     fun parse(text: String): GrammarReference = ContentParser.json.decodeFromString(GrammarReference.serializer(), text)
 

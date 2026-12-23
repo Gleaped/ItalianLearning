@@ -1,10 +1,20 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.progress.CanDo
+import com.gleaped.italianlearning.domain.progress.CanDoItem
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CanDoTest {
+    @Test
+    fun whatComesNextStartsAtTheLearnersLevel() {
+        val items = listOf("A1", "A2", "B1").map { CanDoItem("u-$it", it, "You can.", done = false) }
+        assertEquals("u-B1", CanDo.next(items, StartLevel.B1)?.unitId)
+        assertEquals("u-A1", CanDo.next(items, StartLevel.A1)?.unitId)
+        assertEquals("u-A1", CanDo.next(items, StartLevel.B2)?.unitId)
+    }
+
     @Test
     fun objectivesBecomeStatements() {
         assertEquals(

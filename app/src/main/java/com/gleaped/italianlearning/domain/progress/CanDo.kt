@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain.progress
 
 import com.gleaped.italianlearning.content.Course
 import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.domain.profile.StartLevel
 
 /** One thing the learner can do in Italian, from a unit's objective. */
 data class CanDoItem(val unitId: String, val level: String, val text: String, val done: Boolean)
@@ -28,6 +29,12 @@ object CanDo {
         if (rest.isEmpty()) return null
         val text = rest.replaceFirstChar { it.uppercase() }
         return if (text.last() in ".!?") text else "$text."
+    }
+
+    /** The next thing to learn from [startLevel] up; what a learner skipped comes only after that. */
+    fun next(items: List<CanDoItem>, startLevel: StartLevel): CanDoItem? {
+        val open = items.filter { !it.done }
+        return open.firstOrNull { item -> StartLevel.LEVEL_ORDER.indexOf(item.level).let { it < 0 || it >= startLevel.index } } ?: open.firstOrNull()
     }
 
     /** Every unit with an objective, in course order; done when all its lessons are finished. */

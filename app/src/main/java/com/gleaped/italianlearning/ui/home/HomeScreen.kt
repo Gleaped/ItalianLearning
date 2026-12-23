@@ -53,6 +53,7 @@ import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.progress.ExamPlan
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -182,20 +183,23 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         container.conversations.loadLog()
         value = container.conversations.scenarios()
     }
+    // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
+    val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     return DayInput(
         round = round,
         level = level,
         reviewReady = o.dueReviews + o.newCards,
         lesson = lesson?.let { (u, l) -> item(u, l) },
-        reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { o.speakAvailable },
-        listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { o.speakAvailable },
+        reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { ready },
+        listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { ready },
         weakDue = o.weakDue,
         drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
-            .takeIf { o.speakAvailable },
+            // A first day from zero: telling sounds apart needs no words yet.
+            .let { if (ready) it else DailyDrill.EARS },
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         speakDoneToday = o.speakDoneToday,
-        scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level),
+        scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level).takeIf { ready },
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
     )

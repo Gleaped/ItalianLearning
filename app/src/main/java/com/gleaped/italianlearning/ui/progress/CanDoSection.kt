@@ -31,6 +31,7 @@ import com.gleaped.italianlearning.domain.progress.HearIt
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import kotlinx.coroutines.flow.map
 
 /** "Cosa so fare": what the learner can now do in Italian, newest first, and what comes next. */
 @Composable
@@ -46,7 +47,8 @@ fun CanDoSection() {
         val unitOf = c.units.values.flatMap { u -> u.lessons.map { it.id to u.id } }.toMap()
         Retention.heldUnits(attempts, unitOf::get)
     }
-    val next = items.firstOrNull { !it.done }
+    val start by remember { container.settings.settings.map { it.startLevel } }.collectAsStateWithLifecycle(null)
+    val next = start?.let { CanDo.next(items, it) }
     var opened by rememberSaveable { mutableStateOf<String?>(null) }
     var showAll by rememberSaveable { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {

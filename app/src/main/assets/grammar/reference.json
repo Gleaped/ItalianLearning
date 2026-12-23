@@ -8,7 +8,7 @@
     {
      "id": "presente",
      "title": "Presente indicativo",
-     "level": "A2",
+     "level": "A1",
      "summary": "The present: what happens now, habitually, or in the near future.",
      "body": "The **presente** covers English \"I do\", \"I am doing\" and often \"I'm going to do\": **Domani parto.**\n\n- three groups: **-are**, **-ere**, **-ire**; many -ire verbs add **-isc-** (finire, capire, preferire, pulire, spedire) except in the noi and voi forms\n- verbs in **-care / -gare** add **h** before i to keep the hard sound: cerchi, paghiamo\n- verbs in **-ciare / -giare** drop the i before another i: cominci, mangiamo\n- **da + time** with the present = an action still going on: **Abito qui da tre anni.** (I have lived here for three years)\n\nThe most common irregular verbs are charted in full under **Ausiliari e verbi irregolari**.",
      "tables": [
@@ -2613,7 +2613,7 @@
     {
      "id": "essere",
      "title": "Essere",
-     "level": "A2",
+     "level": "A1",
      "summary": "The full chart of essere – verb 'to be' and auxiliary of movement, change and reflexive verbs.",
      "body": "**Essere** is completely irregular and is also the auxiliary of many verbs (see **Passato prossimo**). Its own compound tenses use essere too, with **stato/a/i/e**, which agrees with the subject.\n\n- **gerundio**: essendo · **participio**: stato · **infinito passato**: essere stato/a\n- **imperativo**: sii (tu), sia (Lei), siamo (noi), siate (voi)\n- **c'è / ci sono** = there is / there are; past: **c'era**, **c'è stato**",
      "tables": [
@@ -2794,7 +2794,7 @@
     {
      "id": "avere",
      "title": "Avere",
-     "level": "A2",
+     "level": "A1",
      "summary": "The full chart of avere – 'to have' and auxiliary of most verbs.",
      "body": "**Avere** is the auxiliary of most verbs and of itself: **ho avuto**. The h in ho, hai, ha, hanno is silent and distinguishes them from o (or), ai (to the), a (to), anno (year).\n\n- **gerundio**: avendo · **participio**: avuto · **infinito passato**: aver(e) avuto\n- **imperativo**: abbi (tu), abbia (Lei), abbiamo (noi), abbiate (voi)\n- many expressions use avere where English uses 'be': **avere fame, sete, freddo, caldo, sonno, paura, ragione, torto, fretta, vent'anni**",
      "tables": [
@@ -2975,7 +2975,7 @@
     {
      "id": "irregolari-movimento",
      "title": "Irregolari: andare, venire, uscire",
-     "level": "A2",
+     "level": "A1",
      "summary": "Three essential movement verbs (auxiliary essere) across the main tenses.",
      "body": "All three take **essere** in compound tenses. The forms not in the charts are regular from the infinitive (imperfetto andavo, venivo, uscivo; congiuntivo imperfetto andassi, venissi, uscissi).\n\n- **andare** = to go (away from the speaker); **venire** = to come (towards the speaker or with the speaker): **Vieni con noi?**\n- uscire changes its stem to **esc-** when stressed on the stem: esco, esci, esce, escono – but usciamo, uscite",
      "tables": [
@@ -3171,7 +3171,7 @@
     {
      "id": "irregolari-fare-dire",
      "title": "Irregolari: fare, dire, dare, stare",
-     "level": "A2",
+     "level": "A1",
      "summary": "Four short, very frequent irregular verbs across the main tenses.",
      "body": "**fare** and **dire** come from the Latin facere and dicere: that longer stem (**fac-**, **dic-**) is used in the imperfetto (facevo, dicevo), the gerundio (facendo, dicendo) and the congiuntivo imperfetto (facessi, dicessi).\n\n**dare** and **stare** have the same pattern: congiuntivo imperfetto **dessi, stessi** (not dassi, stassi).\n\n**stare** is used for health, for 'staying', with the gerundio (**sto lavorando**) and in **stare per** (to be about to). Its compound tenses take **essere** and share the participle **stato** with essere.",
      "tables": [
@@ -3423,7 +3423,7 @@
     {
      "id": "irregolari-modali",
      "title": "Irregolari: potere, volere, dovere, sapere",
-     "level": "A2",
+     "level": "A1",
      "summary": "The modal verbs and sapere across the main tenses.",
      "body": "**potere** (can, be allowed), **volere** (want), **dovere** (must, have to) are followed directly by an infinitive: **Devo andare.** In compound tenses they normally take the auxiliary of that infinitive: **ho dovuto lavorare**, **sono dovuto uscire**.\n\n**sapere** = to know a fact, or **to know how to**: **So nuotare.** (compare **conoscere** = to know a person or place)\n\nThe **condizionale** of the modals is the key to politeness and advice: **potrebbe, vorrei, dovresti**.",
      "tables": [
@@ -4981,7 +4981,7 @@
     {
      "id": "articoli",
      "title": "Articoli",
-     "level": "A2",
+     "level": "A1",
      "summary": "Definite, indefinite and partitive articles: which form before which word.",
      "body": "The form depends on the **gender** of the noun and on the **first sound of the next word** (which may be an adjective: **lo studente → il bravo studente**).\n\n- **lo / gli / uno** before **s + consonant, z, gn, ps, pn, x, y**: lo zaino, gli psicologi, uno sconto\n- **l'** before a vowel (both genders in the singular); **un'** only for feminine nouns: **un amico / un'amica**\n- the **partitivo** (di + article) = some: **del pane, delle mele**\n\nItalian uses the definite article more than English:\n- general statements: **Il caffè mi piace. Gli italiani…**\n- countries and regions: **l'Italia, la Toscana** (but **in Italia**)\n- possessives: **la mia casa** (not with singular family nouns: **mia madre**)\n- time and dates: **sono le tre, il 5 maggio**",
      "tables": [
@@ -5094,7 +5094,7 @@
     {
      "id": "preposizioni-articolate",
      "title": "Preposizioni articolate",
-     "level": "A2",
+     "level": "A1",
      "summary": "di, a, da, in, su + definite article merge into one word: del, al, dal, nel, sul…",
      "body": "The five prepositions **di, a, da, in, su** combine with the definite article. **in** becomes **ne-** and **di** becomes **de-**.\n\n- **con** can merge (**col, coi**) in speech, but separate forms (**con il, con i**) are standard in writing\n- **per, tra, fra** never merge\n- no article = no merging: **a casa, in banca, di Marco**",
      "tables": [
@@ -5377,7 +5377,7 @@
     {
      "id": "genere-numero",
      "title": "Genere e numero dei nomi",
-     "level": "A2",
+     "level": "A1",
      "summary": "Masculine or feminine, singular or plural: the regular patterns and spelling rules.",
      "body": "- **-o** is usually masculine (plural **-i**); **-a** usually feminine (plural **-e**)\n- **-e** can be either: il fiore, la chiave – both plural **-i**; learn the gender with the article\n- masculine nouns in **-a** (often from Greek) take **-i**: il problema → i problemi, il programma, il sistema, il tema\n- **-ista** nouns are both genders: il/la turista → i turisti / le turiste\n\n**Invariable nouns** (same in the plural): stressed final vowel (la città, il caffè), one-syllable words (il re), foreign words (il bar, il computer), shortened words (la foto, la moto, il cinema, la radio), nouns in **-i** and **-ie** (la crisi, la serie).",
      "tables": [
@@ -5617,7 +5617,7 @@
     {
      "id": "aggettivi",
      "title": "Accordo degli aggettivi",
-     "level": "A2",
+     "level": "A1",
      "summary": "Adjectives agree with the noun; bello and quello change like the article.",
      "body": "Adjectives agree in **gender and number** with the noun. Most go **after** the noun: **una casa grande**.\n\n- two classes: **-o/-a/-i/-e** (rosso) and **-e/-i** (grande)\n- a few are **invariable**: blu, rosa, viola, beige, pari, dispari\n- one adjective for a mixed group → masculine plural: **Marco e Anna sono stanchi.**\n- **bello** and **quello** before a noun take the forms of the definite article; **buono** before a singular noun behaves like **un** (buon libro, buono studente, buon'idea)\n- some adjectives change meaning with position: **un grande uomo** (great) / **un uomo grande** (big); **un vecchio amico** (long-standing) / **un amico vecchio** (old); **un povero ragazzo** (unfortunate) / **un ragazzo povero** (poor); **diversi libri** (several) / **libri diversi** (different)",
      "tables": [
@@ -5749,7 +5749,7 @@
     {
      "id": "possessivi",
      "title": "Aggettivi possessivi",
-     "level": "A2",
+     "level": "A1",
      "summary": "mio, tuo, suo…: agreement with the thing possessed, and when to drop the article.",
      "body": "The possessive agrees with the **thing possessed**, not with the owner: **la sua macchina** = his car or her car.\n\n- normally used **with the article**: **il mio telefono, la nostra casa**\n- **no article** with a **singular, unmodified family noun**: **mia madre, tuo fratello, suo marito**\n- the article returns in the plural (**le mie sorelle**), with a modifier (**la mia sorella maggiore**), with affectionate forms (**la mia mamma, il mio papà**) and always with **loro** (**la loro madre**)\n- **Suo** with a capital = your (formal): **Mi dà il Suo indirizzo?**",
      "tables": [
