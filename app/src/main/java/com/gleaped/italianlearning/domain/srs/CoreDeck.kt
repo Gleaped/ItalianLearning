@@ -40,6 +40,14 @@ object CoreDeck {
         "negro", "prostituta", "prostituzione", "prostituirsi", "stronza", "pompa", "sega", "pisciare", "vendersi",
         "vacca", "stupro", "stuprare", "violentare", "venere", "nano", "bastardo", "cretino", "erotico", "fanculo",
         "vaffanculo", "minchia", "porca", "vagina", "cocaina", "drogare", "sfigato", "imbecille", "zingaro",
+        "spacciare", "spacciatore", "frocio", "cesso", "incazzarsi", "cazzeggiare", "zoccola", "orgia", "preservativo", "bordello",
+        "penetrare", "penetrazione", "suicida", "suicidare", "trombare", "sperma", "violentatore", "pedofilo", "pedofilia",
+    )
+
+    /** Rarer words are not checked one by one: a first meaning like these keeps the word in the dictionary and off the cards. */
+    private val COARSE = Regex(
+        "\\b(?:vulgar|fuck|shit|crap|whore|slut|bitch|bastard|ass\\b|arse\\b|prick\\b|penis|vagina|sex|porn|erotic|orgasm|masturbat|rape|faggot|brothel|semen|suicide)",
+        RegexOption.IGNORE_CASE,
     )
 
     private const val PREFIX = "c:"
@@ -90,6 +98,7 @@ object CoreDeck {
     fun usable(row: LemmaRow, known: Set<String>, completeTo: Int = 0): Boolean {
         if (row.pos !in POS || row.lemma.length < 3) return false
         if (row.lemma.lowercase() in known || row.lemma.lowercase() in NOT_OFFERED) return false
+        if (row.core == null && row.glosses.take(2).any { COARSE.containsMatchIn(it) }) return false
         if (row.core == null && row.freqRank != null && row.freqRank <= completeTo) return false
         // "lamentarsi" on the card of "lamentare" may be taught already.
         if (knownWords(listOf(front(row))).any { it in known }) return false

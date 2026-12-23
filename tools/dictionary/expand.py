@@ -22,6 +22,8 @@ from collections import defaultdict
 
 from italian_morph import norm
 
+from family_friendly import fit_for_everyone
+
 # pos labels for gloss lines of secondary parts of speech ("(n.) …")
 POS_ABBR_EXTRA = {"name": "prop.", "phrase": "phr.", "proverb": "prov.", "affix": "affix", "abbr": "abbr.",
                   "num": "num."}
@@ -204,7 +206,7 @@ def detail_for(b, en, it, known):
             if len(senses) >= MAX_SENSES:
                 break
             senses.append(dict(p=e["pos"], g=_cap(s["g"], 300), l=s["labels"][:4],
-                               ex=[x for x in s["ex"][:2]]))
+                               ex=[x for x in s["ex"][:2] if fit_for_everyone(*x[:2])]))
     syn, ant = [], []
     for e in e_en + e_it:
         for s in [e] + e["senses"]:
@@ -229,7 +231,7 @@ def detail_for(b, en, it, known):
                 g = _cap(re.sub(r"(?:\.\s+)?[^.]*:\s*$", "", s["g"]).strip() or s["g"], 200)
                 if g not in gloss_it:
                     gloss_it.append(g)
-            it_ex += [x[0] for x in s["ex"] if len(x[0]) < 120]
+            it_ex += [x[0] for x in s["ex"] if len(x[0]) < 120 and fit_for_everyone(*x[:2])]
     # word-level labels: a register label every sense of the main POS carries
     main = [s for s in senses if s["p"] == pos] or senses
     common = None
@@ -285,7 +287,7 @@ def assign_examples(sentences, index, phrases, per_lemma=3):
     best = defaultdict(list)          # lid -> [(cost, sid, it, en)]
     max_len = max((len(k) for k in phrases), default=1)
     for sid, it_s, en_s in sentences:
-        if len(it_s) > 110 or len(en_s) > 140 or "\n" in it_s:
+        if len(it_s) > 110 or len(en_s) > 140 or "\n" in it_s or not fit_for_everyone(it_s, en_s):
             continue
         toks = tokens(it_s)
         if len(toks) < 3:

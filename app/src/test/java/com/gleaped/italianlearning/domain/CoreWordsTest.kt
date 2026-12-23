@@ -43,6 +43,13 @@ class CoreWordsTest {
     }
 
     @Test
+    fun aCoarseWordStaysInTheDictionaryAndOffTheCards() {
+        assertFalse(CoreDeck.usable(row("puttanata", "noun", "(vulgar) bullshit", 12100, "f"), emptySet()))
+        assertFalse(CoreDeck.usable(row("orgasmo", "noun", "orgasm", 7146, "m"), emptySet()))
+        assertTrue(CoreDeck.usable(row("vendemmia", "noun", "grape harvest", 9000, "f"), emptySet()))
+    }
+
+    @Test
     fun aWordTaughtUnderItsCardFormIsNotOfferedAgain() {
         val row = LemmaRow(
             1, "lamentare", "verb", null, "to lament", null, null, null, 2000, null, "{}",
