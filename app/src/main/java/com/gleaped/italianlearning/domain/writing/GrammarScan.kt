@@ -113,6 +113,8 @@ internal class GrammarScan(private val text: String, private val look: (String) 
                 habits(i)
                 if (!spoken) negation(i)
                 nearMisses(i)
+                governs(i)
+                agreesWithWhatFollows(i)
             }
             on("posizione-pronomi") { pronouns(i) }
         }
@@ -678,6 +680,100 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         }
     }
 
+    // ---- the word a verb or an adjective calls for
+
+    private fun governs(i: Int) {
+        val w = lower(i)
+        if (!follows(i + 1)) return
+        val next = lower(i + 1)
+        val afterHave = follows(i) && hasLemma(i - 1, setOf("avere"))
+        val participle = afterHave && forms(i).any { it.mood == "participio" }
+        // "ho deciso a cambiare", "ho provato di chiamarti", "ho dimenticato comprare"
+        if (participle && next == "a" && follows(i + 2) && isInfinitive(i + 2) && hasLemma(i, setOf("decidere", "dimenticare", "scegliere"))) {
+            note(i, i + 2, "“${readings(i).first { it.isVerb }.lemma.lemma}” takes “di” before an infinitive, not “a”: $w di ${words[i + 2].text}.", "usi-preposizioni")
+        }
+        if (participle && next == "di" && follows(i + 2) && isInfinitive(i + 2) && hasLemma(i, setOf("provare"))) {
+            note(i, i + 2, "“provare” takes “a” before an infinitive, not “di”: $w a ${words[i + 2].text}.", "usi-preposizioni")
+        }
+        if (participle && isInfinitive(i + 1) && hasLemma(i, setOf("dimenticare", "scegliere"))) {
+            note(i, i + 1, "“${readings(i).first { it.isVerb }.lemma.lemma}” takes “di” before an infinitive: $w di ${words[i + 1].text}.", "usi-preposizioni")
+        }
+        // "ho visitato a mia zia", "ho incontrato con un amico", "ho sposato con Anna"
+        if (participle && next == "a" && follows(i + 2) && (lower(i + 2) in WEAK_POSSESSIVE && lower(i + 3) in Rules.FAMILY || lower(i + 2) in TONIC) && hasLemma(i, DIRECT + setOf("visitare", "conoscere", "invitare"))) {
+            note(i, i + 2, "“$w” takes the person directly, without “a”: ho $w mia zia.", "usi-preposizioni")
+        }
+        if (participle && !(follows(i - 1) && lower(i - 2) in SMALL && lower(i - 2) != "non") && next == "con" && follows(i + 2) && hasLemma(i, setOf("incontrare", "sposare")) && (words[i + 2].capital || lower(i + 2) in setOf("un", "una", "il", "la") + WEAK_POSSESSIVE)) {
+            note(i, i + 1, "“$w” takes the person directly, without “con”: ho $w ${words[i + 2].text}${if (words[i + 2].capital) "" else "…"}.", "usi-preposizioni")
+        }
+        if (w in setOf("contento", "contenta", "contenti", "contente", "soddisfatto", "soddisfatta") && follows(i) && (isFiniteOrSono(i - 1) || lower(i - 1) in DEGREE) && next == "con" && follows(i + 2) && (lower(i + 2) in DEFINITE || lower(i + 2) in setOf("questo", "questa") + WEAK_POSSESSIVE)) {
+            note(i, i + 1, "“$w” takes “di”: contento del risultato.", "usi-preposizioni")
+        }
+        // "il ragazzo che ho parlato con è simpatico"
+        if (w == "con" && follows(i) && next in setOf("è", "era", "ha", "aveva", "sono", "erano")) {
+            note(i, i + 1, "A preposition cannot be left at the end: put it before “cui” (il ragazzo con cui ho parlato).", "pronomi-relativi")
+        }
+        if (w == "a" && next == "stati" && lower(i + 2) == "uniti") note(i, i + 2, "This country is plural and takes its article: negli Stati Uniti.", "usi-preposizioni")
+        // "nel 12 marzo", "il uno giugno"
+        if (follows(i + 2) && lower(i + 2) in MONTHS && (words[i + 1].number || next in SMALL_NUMBERS + "uno")) {
+            if (w in setOf("nel", "in", "sul", "su") && !words[i + 1].text.matches(YEAR)) note(i, i + 2, "A date takes only the article: il ${words[i + 1].text} ${words[i + 2].text}.", "usi-preposizioni")
+            if (w == "il" && next == "uno") note(i, i + 2, "The first of the month is “il primo”: il primo ${words[i + 2].text}.")
+        }
+        if (w == "nessuno" && next == "non" && !follows(i) && follows(i + 2) && (isFinite(i + 2) || lower(i + 2) in SMALL)) {
+            note(i, i + 1, "When “nessuno” comes first, the verb needs no “non”: nessuno è venuto.")
+        }
+        // "se avessi soldi, comprerò", but "se dovesse piovere, resteremo a casa" is good Italian.
+        if (w == "se" && !follows(i) && !spoken) {
+            var v = i + 1
+            while (follows(v) && v < i + 5 && (lower(v) in SMALL || lower(v) in SUBJECTS)) v++
+            if (follows(v) && !hasLemma(v, setOf("dovere")) && forms(v).let { f -> f.isNotEmpty() && f.all { it.mood == "congiuntivo" && it.tense == "imperfetto" } }) {
+                var c = v + 1
+                while (follows(c)) c++
+                if (c <= words.lastIndex && text.substring(words[c - 1].end, words[c].start).trim() == ",") {
+                    while (follows(c + 1) && (lower(c) in SMALL || lower(c) in SUBJECTS)) c++
+                    if (isVerbOnly(c) && forms(c).let { f -> f.isNotEmpty() && f.all { it.mood == "indicativo" && it.tense.startsWith("futuro") } }) {
+                        note(c, c, "After “se” with the congiuntivo imperfetto the other verb is in the condizionale: se avessi tempo, verrei.", "periodo-ipotetico")
+                    }
+                }
+            }
+        }
+    }
+
+    /** "mi manca i miei amici", "non c'è molti turisti", "ci abbiamo divertito", "tutti le persone". */
+    private fun agreesWithWhatFollows(i: Int) {
+        val w = lower(i)
+        if (!follows(i + 1)) return
+        val next = lower(i + 1)
+        if (w in setOf("manca", "serve", "mancava", "serviva") && follows(i) && lower(i - 1) in setOf("mi", "ti", "gli", "le", "ci", "vi")) {
+            val many = next in setOf("i", "gli", "le") && follows(i + 2) && !isFinite(i + 2) || next in PLURAL_WORDS && follows(i + 2) && isNounOnly(i + 2)
+            if (many) note(i - 1, i + 1, "The verb agrees with the thing, and this one is plural: ${lower(i - 1)} ${if (w.endsWith("va")) w + "no" else if (w == "manca") "mancano" else "servono"}.", "pronomi-diretti-indiretti")
+        }
+        if (w in setOf("è", "era") && lower(i - 1) == "c'" && follows(i - 1) && lower(i - 2) == "non" && next in setOf("molti", "molte", "tanti", "tante") && follows(i + 2) && isNounOnly(i + 2)) {
+            note(i - 1, i + 2, "More than one thing takes “ci sono”: non ci sono $next ${words[i + 2].text}.", "ci-ne")
+        }
+        if (w in setOf("abbiamo", "avete") && follows(i) && lower(i - 1) == (if (w == "abbiamo") "ci" else "vi") && hasLemma(i + 1, REFLEXIVE_ONLY) && forms(i + 1).any { it.mood == "participio" }) {
+            note(i - 1, i + 1, "A reflexive verb takes “essere” in compound tenses: ci siamo divertiti.", "verbi-riflessivi")
+        }
+        // "tutti le persone", "tutte i giorni"
+        if (w in setOf("tutti", "tutte") && follows(i + 2) && isNounOnly(i + 2) && !words[i + 2].capital) {
+            if (w == "tutti" && next == "le" || w == "tutte" && next in setOf("i", "gli")) {
+                note(i, i + 2, "“$w” agrees with the noun too: ${if (next == "le") "tutte" else "tutti"} $next ${words[i + 2].text}.", "aggettivi")
+            }
+        }
+        if (w in setOf("alcuni", "alcune") && (isNounOnly(i + 1) || next == "volte") && !words[i + 1].capital && lower(i + 1) !in EITHER_GENDER) {
+            val noun = agreements(i + 1)
+            if (noun.isNotEmpty() && noun.filter { next != "volte" || it.feminine != false }.all { it.plural == true && it.feminine != null && it.feminine != (w == "alcune") }) note(i, i + 1, "“$w” agrees with its noun, and “${words[i + 1].text}” is ${noun.first().english}.", "aggettivi")
+        }
+        // "mia madre e mio padre lavora"
+        if (!follows(i) && w in WEAK_SINGULAR_POSSESSIVE && next in Rules.FAMILY && lower(i + 2) == "e" && lower(i + 3) in WEAK_SINGULAR_POSSESSIVE && lower(i + 4) in Rules.FAMILY && (i + 2..i + 5).all(::follows) && isFinite(i + 5)) {
+            val all = forms(i + 5)
+            if (all.none { it.persons.isEmpty() || "loro" in it.persons } && all.any { "lui/lei" in it.persons }) note(i, i + 5, "Two people together take the loro form of the verb.", "presente")
+        }
+        // "le mie informazioni è"
+        if (startsSentence(i) && w in setOf("i", "gli", "le") && next in Rules.POSSESSIVES && isNounOnly(i + 2) && lower(i + 3) in setOf("è", "era") && follows(i + 2) && follows(i + 3) && agreements(i + 2).let { a -> a.isNotEmpty() && a.all { it.plural == true } }) {
+            note(i, i + 3, "“${words[i + 2].text}” is plural, so the verb is plural too: ${if (lower(i + 3) == "è") "sono" else "erano"}.", "presente")
+        }
+    }
+
     private fun isFiniteOrSono(i: Int) = lower(i) in setOf("sono", "è", "ero", "era", "sei", "siamo", "siete", "erano", "eravamo")
 
     private companion object {
@@ -777,6 +873,9 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         val SPENT_TIME = setOf("settimana", "giorno", "giornata", "mese", "anno", "serata", "ora", "vacanza", "vacanze", "tempo", "estate", "weekend", "giorni", "mesi", "anni", "ore", "settimane")
         /** Verbs of signs and notices: vendesi, affittasi. */
         val SOLD = setOf("vende", "affitta", "cerca", "parla", "vede", "usa", "mangia", "compra", "accetta", "offre", "organizza", "fa", "trova", "sente", "produce")
+        val MONTHS = setOf("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+        /** With ci or vi these can only be reflexive: "ci abbiamo pensato" is something else. */
+        val REFLEXIVE_ONLY = setOf("divertire", "alzare", "svegliare", "addormentare", "sposare", "annoiare", "riposare", "arrabbiare", "sedere", "vestire", "innamorare", "incontrare")
         val DAYS = setOf("lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica")
         val OPINION = setOf("pensi", "pensiamo", "credi", "crede", "crediamo", "speri", "spera", "speriamo", "temiamo", "dubiti", "aspettavo", "immaginavo", "sembrava", "vorrei", "vorremmo", "pensavo", "credevo", "speravo", "impressione", "penso", "credo", "ritengo", "immagino", "dubito", "temo", "spero", "sembra", "pare", "voglio", "vuole", "preferisco", "bisogna", "desidero")
         val PLURAL_WORDS = setOf("molti", "molte", "tanti", "tante", "troppi", "troppe", "pochi", "poche", "alcuni", "alcune", "diversi", "diverse", "due", "tre", "quattro", "cinque", "dei", "delle", "degli")

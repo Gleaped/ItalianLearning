@@ -65,6 +65,16 @@ class WritingCorpusTest {
         assertEquals(emptyList<String>(), slips.filter { notes(it).isEmpty() })
     }
 
+    /** Good Italian that sits right beside a rule. */
+    @Test
+    fun nearlySlipsAreLeftAlone() {
+        val right = listOf(
+            "Se dovesse piovere, resteremo a casa.", "Mi sono incontrato con Anna al bar.", "Ho provato di nuovo a chiamarti.", "Alcune volte vado in palestra.",
+            "Non c'è molto da fare.", "Mi manca molto la mia famiglia.", "Mio fratello e mia sorella lavorano insieme.", "Nessuno è venuto.",
+        )
+        assertEquals(emptyList<String>(), right.filter { notes(it).isNotEmpty() })
+    }
+
     /** What a recogniser hands over: small letters and no punctuation. Clauses run together, so a rare miss is allowed. */
     @Test
     fun spokenItalianIsLeftAloneToo() {
