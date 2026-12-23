@@ -54,13 +54,18 @@ class Heard private constructor(
 
     val isGreeting: Boolean by lazy { tokens.all { it in GREETINGS || it in FUNCTION_WORDS } }
 
+    private val opensWithQuestion: Boolean by lazy {
+        QUESTION_STARTS.any { start -> tokens.take(start.size) == start } ||
+            (tokens.firstOrNull() == "che" && tokens.any { it in ASKED_OF_OTHERS })
+    }
+
     val isQuestion: Boolean by lazy {
-        '?' in text || tokens.take(3).any { it in QUESTION_WORDS } || QUESTION_STARTS.any { start -> tokens.take(start.size) == start }
+        '?' in text || tokens.take(3).any { it in QUESTION_WORDS } || opensWithQuestion
     }
 
     /** Opens with a question word or a verb that asks: "Quando mi chiamate?", "Posso…?". */
     val startsAsQuestion: Boolean by lazy {
-        tokens.firstOrNull() in QUESTION_WORDS || QUESTION_STARTS.any { start -> tokens.take(start.size) == start }
+        tokens.firstOrNull() in QUESTION_WORDS || opensWithQuestion
     }
 
     /**
@@ -83,6 +88,8 @@ class Heard private constructor(
         /** After a "non", these turn down what was named before it: "il cinema non mi piace", "venerdì non posso". */
         private val REFUSING_VERBS = setOf("piace", "piacciono", "va", "vanno", "posso", "possiamo", "voglio", "vogliamo", "interessa", "interessano", "convince", "sopporto")
         private val TOO = setOf("troppo", "troppa")
+        private val NEW_SENTENCE = setOf("ho", "sono", "mi", "abito", "vorrei", "voglio", "prendo", "lavoro", "studio")
+        private val SUBORDINATE = setOf("che", "se", "quando", "dove", "come", "perche", "di", "chi", "cui", "non", "ci", "ne", "io", "il", "un", "del", "al")
         private val CHOOSERS = setOf("meglio", "facciamo", "preferisco", "preferirei", "piuttosto", "invece", "anzi")
         private val CLAUSE_BREAKS = setOf("ma", "pero", "anzi", "invece", "preferisco", "tuttavia", "perche", "quindi")
 
@@ -122,11 +129,15 @@ class Heard private constructor(
             "want", "like", "would", "could", "can", "please", "thanks", "thank", "yes", "know", "think", "because", "need", "much", "say",
         )
 
-        private val QUESTION_WORDS = setOf("quanto", "quanta", "quanti", "quante", "quando", "dove", "come", "quale", "quali", "chi", "cosa")
+        private val QUESTION_WORDS = setOf("quanto", "quanta", "quanti", "quante", "quando", "dove", "come", "qual", "quale", "quali", "chi", "cosa", "dov")
         private val QUESTION_STARTS = listOf(
             listOf("posso"), listOf("possiamo"), listOf("potrei"), listOf("avete"), listOf("ha"), listOf("hai"), listOf("puo"), listOf("puoi"),
             listOf("c", "e"), listOf("ci", "sono"), listOf("si", "puo"), listOf("e", "possibile"), listOf("che", "cosa"), listOf("a", "che", "ora"),
+            listOf("non", "c", "e"), listOf("non", "ci", "sono"), listOf("non", "avete"), listOf("accettate"), listOf("mi", "puo"), listOf("mi", "puoi"),
         )
+
+        /** "Che gusti avete" asks; "che bel bambino" does not. */
+        private val ASKED_OF_OTHERS = setOf("avete", "hai", "ha", "costa", "consigli", "consiglia")
 
         fun of(text: String): Heard {
             val tokens = ArrayList<String>()
@@ -139,8 +150,25 @@ class Heard private constructor(
                 }
             }
             var clause = 0
-            val clauses = tokens.mapIndexed { i, word -> if (i in breakBefore || word in CLAUSE_BREAKS) ++clause else clause }
+            val clauses = tokens.mapIndexed { i, word ->
+                if (i in breakBefore || word in CLAUSE_BREAKS || startsClause(tokens, i)) ++clause else clause
+            }
             return Heard(text, tokens, markDenied(tokens, clauses), clauses)
+        }
+
+        /**
+         * The phone's own recogniser writes no commas, so "sabato non posso facciamo domenica" has to
+         * be cut where a new sentence plainly starts.
+         */
+        private fun startsClause(tokens: List<String>, i: Int): Boolean {
+            if (i == 0) return false
+            val before = tokens[i - 1]
+            return when (tokens[i]) {
+                in CHOOSERS, "decidi", "decida", "scegli", "scelga" -> before != "non"
+                "anche" -> tokens.getOrNull(i + 1) == "se"
+                in NEW_SENTENCE -> before !in SUBORDINATE && tokens.subList(0, i).lastIndexOf("non").let { it >= 0 && i - it >= 3 }
+                else -> false
+            }
         }
 
         private fun markDenied(tokens: List<String>, clauses: List<Int>): List<Boolean> {
