@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /** One prompt of a hands-free round: the English cue, then the Italian answer. */
-data class SpokenPrompt(val english: String, val italian: String)
+data class SpokenPrompt(val english: String, val italian: String, /** Said in place of the second hearing. */ val example: String? = null)
 
 enum class HandsFreeStatus { STARTING, READY, NO_ITALIAN, UNAVAILABLE }
 
@@ -144,7 +144,8 @@ class HandsFreeVoice(
     private fun answer(index: Int, mine: Int, again: Boolean) {
         val r = round ?: return
         if (mine != generation) return
-        val text = r.prompts[index].italian
+        val prompt = r.prompts[index]
+        val text = prompt.example?.takeIf { again && shared.packFiles(it) != null } ?: prompt.italian
         val next = {
             if (again) {
                 onHeard(index)

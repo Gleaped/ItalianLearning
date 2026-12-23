@@ -30,6 +30,7 @@ import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.domain.progress.LessonCheckpointCodec
 import com.gleaped.italianlearning.domain.dictionary.RecentLookups
 import com.gleaped.italianlearning.domain.profile.LearnerName
+import com.gleaped.italianlearning.domain.profile.OwnGoal
 import com.gleaped.italianlearning.domain.reminders.ReminderKind
 import com.gleaped.italianlearning.domain.reminders.TipSelector
 import kotlinx.coroutines.flow.Flow
@@ -90,6 +91,8 @@ data class Settings(
     val textSize: TextSize = TextSize.MEDIUM,
     /** The learner's name as typed; blank until set. */
     val userName: String = "",
+    /** What, or whom, the learner is learning Italian for, in their own words; blank until told. */
+    val ownGoal: String = "",
     /** True once the first-run welcome (name prompt) has been answered or skipped. */
     val onboarded: Boolean = false,
     /** The day of the CELI 3 exam as an epoch day; 0 = not set. */
@@ -116,7 +119,10 @@ data class Settings(
         get() = buildSet {
             if (reminderGrammar) add(ReminderKind.GRAMMAR)
             if (reminderReview) add(ReminderKind.REVIEW)
-            if (reminderNextLesson) add(ReminderKind.NEXT_LESSON)
+            if (reminderNextLesson) {
+                add(ReminderKind.NEXT_LESSON)
+                add(ReminderKind.STORY)
+            }
         }
 }
 
@@ -161,6 +167,9 @@ class SettingsRepository(context: Context) {
         val recentLookups = stringPreferencesKey("recent_lookups")
         val textSize = stringPreferencesKey("text_size")
         val userName = stringPreferencesKey("user_name")
+        val ownGoal = stringPreferencesKey("own_goal")
+        val ownGoalAsked = booleanPreferencesKey("own_goal_asked")
+        val voiceOffered = booleanPreferencesKey("voice_offered")
         val onboarded = booleanPreferencesKey("onboarded")
         val lessonCheckpoint = stringPreferencesKey("lesson_checkpoint")
         val voiceName = stringPreferencesKey("voice_name")
@@ -272,6 +281,7 @@ class SettingsRepository(context: Context) {
             reminderNextLesson = p[Keys.reminderNextLesson] ?: defaults.reminderNextLesson,
             textSize = p[Keys.textSize]?.let { name -> TextSize.entries.firstOrNull { it.name == name } } ?: defaults.textSize,
             userName = p[Keys.userName] ?: "",
+            ownGoal = p[Keys.ownGoal] ?: "",
             onboarded = p[Keys.onboarded] ?: false,
             examDateEpochDay = p[Keys.examDate] ?: 0L,
             whatsNewSeen = p[Keys.whatsNewSeen] ?: 0,
@@ -351,6 +361,20 @@ class SettingsRepository(context: Context) {
     val reminderAsked: Flow<Boolean> = store.data.map { it[Keys.reminderAsked] ?: false }.distinctUntilChanged()
 
     suspend fun markReminderAsked() = edit { it[Keys.reminderAsked] = true }
+
+    /** Whether the learner has been asked what the Italian is for. */
+    val ownGoalAsked: Flow<Boolean> = store.data.map { it[Keys.ownGoalAsked] ?: false }.distinctUntilChanged()
+
+    /** Keeps the goal, blank for none, and does not ask again. */
+    suspend fun setOwnGoal(value: String) = edit {
+        it[Keys.ownGoal] = OwnGoal.clean(value)
+        it[Keys.ownGoalAsked] = true
+    }
+
+    /** Whether the first voice recording has been offered at the end of a session. */
+    val voiceOffered: Flow<Boolean> = store.data.map { it[Keys.voiceOffered] ?: false }.distinctUntilChanged()
+
+    suspend fun markVoiceOffered() = edit { it[Keys.voiceOffered] = true }
 
     /** The learner's classified mistakes, oldest first (see [ErrorLog]). */
     val errorLog: Flow<List<ErrorEntry>> = store.data.map { ErrorLog.parse(it[Keys.errorLog].orEmpty()) }.distinctUntilChanged()
@@ -489,7 +513,7 @@ class SettingsRepository(context: Context) {
         /** Tied to this phone or this moment, so neither saved in a backup nor taken from one. */
         val PHONE_ONLY = setOf(
             "last_opened_millis", "last_reminder_fired_millis", "quiet_speech_until", "lesson_checkpoint",
-            "voice_name", "whisper_enabled", "whisper_model",
+            "voice_name", "whisper_enabled", "whisper_model", "voice_offered",
         )
 
         fun decodeHistory(raw: String?): List<String> =

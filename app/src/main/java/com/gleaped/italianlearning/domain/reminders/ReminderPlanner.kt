@@ -49,7 +49,8 @@ object ReminderPlanner {
 
     /** Whether a reminder at [at] keeps the distance [gapDays] asks for since the last one shown. */
     private fun farEnough(at: ZonedDateTime, lastOpened: Instant?, lastFired: Instant?): Boolean {
-        val last = lastFired?.atZone(at.zone)?.toLocalDate() ?: return true
+        // One shown "later" than now comes from a phone whose clock was ahead; it must not silence the rest.
+        val last = lastFired?.takeIf { !it.isAfter(at.toInstant()) }?.atZone(at.zone)?.toLocalDate() ?: return true
         return ChronoUnit.DAYS.between(last, at.toLocalDate()) >= gapDays(at.toInstant(), lastOpened)
     }
 

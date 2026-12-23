@@ -374,6 +374,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Capisci l'italiano? Parli italiano? Rispondi in due frasi.",
+          "promptHelp": "Do you understand Italian? Do you speak Italian? Answer in two sentences.",
           "keywords": [
             "capisco",
             "parlo"

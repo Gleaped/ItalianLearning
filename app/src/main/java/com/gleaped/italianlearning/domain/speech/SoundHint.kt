@@ -10,7 +10,8 @@ object SoundHint {
     /** One tip about [target] as it was [heard], or null when the difference is not one of sound. */
     fun of(heard: String, target: String): String? {
         val left = SpokenWords.leftOver(heard, target)
-        if (left.isEmpty()) return null
+        // Accents cost no marks, but "parlo" for "parlò" is another word: worth a tip.
+        if (left.isEmpty()) return lastSyllable(heard, target)
         return SpokenWords.mark(heard, target).filterNot { it.heard }
             .flatMap { AnswerNormalizer.tokens(it.text) }
             .firstNotNullOfOrNull { word -> left.firstNotNullOfOrNull { between(word, it) } }
@@ -19,14 +20,24 @@ object SoundHint {
     /** The tip for [word] when it came out as [heard]. */
     fun between(word: String, heard: String): String? {
         if (word.length < MIN_LETTERS || heard == word) return null
-        val tip = doubles(word, heard)
-            ?: "Rest the tongue tip behind the lower teeth and press the middle of the tongue to the palate: gli.".takeIf { "gli" in word && word.replace("gli", "li") == heard }
+        val tip = "The voice lands on the last vowel: $word.".takeIf { word.last() in ACCENTED && AnswerNormalizer.stripAccents(word) == heard }
+            ?: doubles(word, heard)
+            ?: "Rest the tongue tip behind the lower teeth and press the middle of the tongue to the palate: gli.".takeIf { "gli" in word && heard in setOf(word.replace("gli", "li"), word.replace("gli", "l")) }
             ?: "Press the middle of the tongue to the palate and let the air out through the nose: gn.".takeIf { "gn" in word && heard in setOf(word.replace("gn", "n"), word.replace("gn", "ni")) }
             ?: hardAndSoft(word, heard)
             ?: "Say the last vowel fully, with no English “uh”: $word.".takeIf { word.length == heard.length && word.dropLast(1) == heard.dropLast(1) && word.last() in VOWELS && heard.last() in VOWELS }
             ?: return null
         return "We heard “$heard” for “$word”. $tip"
     }
+
+    /** The tip for the first word of [target] with an accent on its last vowel that was [heard] without. */
+    private fun lastSyllable(heard: String, target: String): String? {
+        val said = words(heard)
+        return words(target).firstOrNull { it.length >= MIN_LETTERS && it.last() in ACCENTED && it !in said && AnswerNormalizer.stripAccents(it) in said }
+            ?.let { between(it, AnswerNormalizer.stripAccents(it)) }
+    }
+
+    private fun words(text: String) = AnswerNormalizer.withoutPunctuation(text).lowercase().split(' ', '\'', '’').filter { it.isNotEmpty() }
 
     private fun doubles(word: String, heard: String): String? {
         if (single(word) != single(heard)) return null
@@ -53,6 +64,7 @@ object SoundHint {
 
     private const val MIN_LETTERS = 3
     private const val VOWELS = "aeiou"
+    private const val ACCENTED = "àèéìòù"
     private val STOPS = setOf("t", "p", "c", "b", "d", "g", "z")
     private val DOUBLE = Regex("([^aeiou])\\1")
 }

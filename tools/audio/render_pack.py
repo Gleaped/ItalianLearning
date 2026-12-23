@@ -306,8 +306,11 @@ def collect_exercise(e, out: Lines, speaker="a"):
                 out.add(part)
             elif isinstance(part, dict):
                 out.add(part.get("text"), "b" if part.get("speaker") == "b" else "a")
-        for s in e.get("sentences", []) or []:
-            out.add(s)
+        # ListenOrder.voices: two people in turns, or one voice for the whole story.
+        lines = e.get("sentences", []) or []
+        man = starts_second(lines) if e.get("dialogue") else auto_voice(" ".join(lines)) == "b"
+        for i, s in enumerate(lines):
+            out.add(s, "b" if man != (bool(e.get("dialogue")) and i % 2 == 1) else "a")
     elif t in ("speak_repeat", "shadow"):
         out.add(e.get("text"), speaker)
     elif t == "speak_respond":

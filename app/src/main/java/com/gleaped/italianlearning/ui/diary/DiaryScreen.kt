@@ -5,6 +5,8 @@ import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -59,7 +61,7 @@ import java.util.Locale
  * "Diario": a question a day about the learner's own life, answered in a few sentences, with
  * the offline writing check afterwards and the past entries to reread.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun DiaryScreen(
     onBack: () -> Unit,
@@ -136,7 +138,7 @@ fun DiaryScreen(
                 ) { Text("Edit today's entry") }
                 onFinished?.let { CheckButton(enabled = true, onClick = it, label = finishLabel) }
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Diary.LEVELS.forEach { l ->
                         ChoiceChip(selected = level == l, onClick = { picked = l }, label = { Text(l) })
                     }

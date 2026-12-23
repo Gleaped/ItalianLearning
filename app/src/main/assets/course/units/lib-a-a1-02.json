@@ -33,7 +33,7 @@
             "Alle sei e mezza"
           ],
           "answer": 2,
-          "explanation": "Si sente: «La mattina mi alzo alle sei e mezza, faccio la doccia e bevo un tè.»"
+          "explanation": "You hear: «La mattina mi alzo alle sei e mezza, faccio la doccia e bevo un tè.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "A piedi"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Alle otto prendo la metropolitana per andare in ufficio.»"
+          "explanation": "You hear: «Alle otto prendo la metropolitana per andare in ufficio.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Cucina e guarda la televisione"
           ],
           "answer": 2,
-          "explanation": "Si sente: «La sera torno a casa, cucino e guardo la televisione.»"
+          "explanation": "You hear: «La sera torno a casa, cucino e guardo la televisione.»"
         },
         {
           "type": "flashcard",
@@ -109,7 +109,7 @@
             "Sei"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera.»"
+          "explanation": "You hear: «Buonasera, vorrei prenotare un tavolo per quattro persone, per sabato sera.»"
         },
         {
           "type": "listen_choose",
@@ -123,7 +123,7 @@
             "Alle otto e mezza"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene.»"
+          "explanation": "You hear: «Abbiamo posto alle otto e mezza oppure alle nove. Alle nove va bene.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Luca Rossi"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Bianchi, Luca Bianchi.»"
+          "explanation": "You hear: «Bianchi, Luca Bianchi.»"
         },
         {
           "type": "flashcard",
@@ -185,7 +185,7 @@
             "Un euro e novanta"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Un chilo di mele costa un euro e novanta.»"
+          "explanation": "You hear: «Un chilo di mele costa un euro e novanta.»"
         },
         {
           "type": "listen_choose",
@@ -199,7 +199,7 @@
             "Il secondo pacco di pasta"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Se compri tre bottiglie di acqua, la quarta è gratis.»"
+          "explanation": "You hear: «Se compri tre bottiglie di acqua, la quarta è gratis.»"
         },
         {
           "type": "listen_choose",
@@ -213,7 +213,7 @@
             "Fino a domenica"
           ],
           "answer": 2,
-          "explanation": "Si sente: «L'offerta vale fino a domenica.»"
+          "explanation": "You hear: «L'offerta vale fino a domenica.»"
         },
         {
           "type": "flashcard",
@@ -261,7 +261,7 @@
             "Trenta"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Compie trent'anni!»"
+          "explanation": "You hear: «Compie trent'anni!»"
         },
         {
           "type": "listen_choose",
@@ -275,7 +275,7 @@
             "I palloncini"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Io preparo una torta al cioccolato e Marco porta le bevande.»"
+          "explanation": "You hear: «Io preparo una torta al cioccolato e Marco porta le bevande.»"
         },
         {
           "type": "listen_choose",
@@ -289,7 +289,7 @@
             "Un vestito rosso"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Il regalo è una borsa rossa, perché Sara ama il colore rosso.»"
+          "explanation": "You hear: «Il regalo è una borsa rossa, perché Sara ama il colore rosso.»"
         },
         {
           "type": "flashcard",

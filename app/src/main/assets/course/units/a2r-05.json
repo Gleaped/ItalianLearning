@@ -168,12 +168,11 @@
           "id": "a2r-05-l1-ld",
           "stage": "practise",
           "instruction": "Ascolta e scrivi.",
-          "audioText": "Domani devo alzarmi presto.",
+          "audioText": "Di solito mi alzo presto.",
           "answers": [
-            "Domani devo alzarmi presto."
+            "Di solito mi alzo presto."
           ],
-          "explanation": "alzarsi = to get up",
-          "slow": true
+          "explanation": "alzarsi = to get up"
         },
         {
           "type": "speak_respond",
@@ -312,8 +311,7 @@
           "answers": [
             "Di solito mi sveglio alle sette."
           ],
-          "explanation": "svegliarsi = to wake up",
-          "slow": true
+          "explanation": "svegliarsi = to wake up"
         },
         {
           "type": "speak_respond",
@@ -513,8 +511,7 @@
           "answers": [
             "Mi sono addormentato sul divano."
           ],
-          "explanation": "addormentarsi = to fall asleep",
-          "slow": true
+          "explanation": "addormentarsi = to fall asleep"
         },
         {
           "type": "speak_respond",
@@ -943,6 +940,163 @@
           "modelAnswer": "Ieri ho corso per due ore. Oggi mi fanno male le ginocchia e le braccia. Anche la schiena mi fa un po' male."
         }
       ]
+    },
+    {
+      "id": "a2r-05-l6",
+      "title": "Prima, poi, alla fine",
+      "minutes": 8,
+      "goal": "You can tell what happened in order, so that people can follow you.",
+      "takeaway": "Prima… poi… dopo… alla fine: four small words turn a list into a story.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a2r-05-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Stamattina ___ tardi.",
+          "options": [
+            "mi sono svegliata",
+            "ho svegliata",
+            "mi ho svegliato",
+            "sono svegliata mi"
+          ],
+          "answer": 0,
+          "explanation": "Reflexive verbs take essere: mi sono svegliata."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-05-l6-e02",
+          "topic": "connettivi",
+          "stage": "learn",
+          "title": "Una cosa dopo l'altra",
+          "body": "| | |\n|---|---|\n| first | ==prima== |\n| then | ==poi== |\n| after that | ==dopo== |\n| at a certain point | ==a un certo punto== |\n| in the end | ==alla fine== |\n\n> *Prima di* and *dopo* + noun: *prima di cena*, *dopo il lavoro*. With a verb: *prima di uscire*.",
+          "examples": [
+            {
+              "it": "Prima ho fatto la spesa, poi ho cucinato.",
+              "en": "First I did the shopping, then I cooked."
+            },
+            {
+              "it": "Alla fine siamo rimasti a casa.",
+              "en": "In the end we stayed at home."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a2r-05-l6-e03",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "prima",
+              "right": "first"
+            },
+            {
+              "left": "poi",
+              "right": "then"
+            },
+            {
+              "left": "a un certo punto",
+              "right": "at a certain point"
+            },
+            {
+              "left": "alla fine",
+              "right": "in the end"
+            }
+          ],
+          "explanation": "A un certo punto brings something new into the story."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a2r-05-l6-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Ieri volevo andare al cinema. Prima ho aspettato l'autobus per mezz'ora, poi ha cominciato a piovere. Alla fine sono tornata a casa e ho guardato un film sul divano.",
+          "question": "Dove ha visto il film?",
+          "options": [
+            "A casa",
+            "Al cinema",
+            "Da un'amica"
+          ],
+          "answer": 0,
+          "explanation": "Alla fine sono tornata a casa: in the end she went home."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l6-e05",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Prima ___ uscire ho chiuso le finestre.",
+          "answers": [
+            "di"
+          ],
+          "explanation": "Prima di + infinitive: before doing something."
+        },
+        {
+          "type": "sentence_build",
+          "id": "a2r-05-l6-e06",
+          "stage": "practise",
+          "instruction": "Tocca le parole in ordine.",
+          "translation": "In the end we took a taxi.",
+          "tiles": [
+            "Alla",
+            "fine",
+            "abbiamo",
+            "preso",
+            "un",
+            "taxi"
+          ],
+          "distractors": [
+            "siamo",
+            "dopo"
+          ],
+          "explanation": "Alla fine opens the last part of a story."
+        },
+        {
+          "type": "error_correction",
+          "id": "a2r-05-l6-e07",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Dopo di cena ho lavato i piatti.",
+          "answers": [
+            "Dopo cena ho lavato i piatti.",
+            "Dopo la cena ho lavato i piatti."
+          ],
+          "explanation": "Prima di cena, but dopo cena: dopo needs no di before a noun."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a2r-05-l6-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "A un certo punto ha cominciato a piovere.",
+          "answers": [
+            "A un certo punto ha cominciato a piovere."
+          ],
+          "explanation": "A un certo punto = at a certain point"
+        },
+        {
+          "type": "shadow",
+          "id": "a2r-05-l6-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Prima ho perso il treno, poi ho trovato un passaggio, e alla fine tutto è andato bene!",
+          "translation": "First I missed the train, then I found a lift, and in the end everything went well!"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-05-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta una giornata in cui qualcosa è andato storto. Che cosa è successo prima, e com'è finita?",
+          "keywords": [
+            "prima|poi|dopo|a un certo punto",
+            "alla fine"
+          ],
+          "modelAnswer": "Sabato volevo fare una gita. Prima ho perso il treno, poi ha cominciato a piovere. Alla fine ho mangiato una pizza vicino alla stazione, ed è stata una bella giornata lo stesso."
+        }
+      ]
     }
   ],
   "vocabulary": [
@@ -1030,6 +1184,16 @@
       "it": "incontrarsi",
       "en": "to meet (each other)",
       "example": "Ci incontriamo alle dieci in piazza."
+    },
+    {
+      "it": "a un certo punto",
+      "en": "at a certain point",
+      "example": "A un certo punto ha cominciato a piovere."
+    },
+    {
+      "it": "alla fine",
+      "en": "in the end",
+      "example": "Alla fine siamo rimasti a casa."
     }
   ],
   "grammarTips": [

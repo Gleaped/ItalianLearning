@@ -33,7 +33,7 @@
             "Cinque"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre.»"
+          "explanation": "You hear: «Buongiorno, vorrei prenotare una camera doppia per tre notti, dal dodici al quindici ottobre.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Con balcone"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile.»"
+          "explanation": "You hear: «Mi dispiace, per quelle date abbiamo solo camere con vista sul cortile.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Sessanta euro"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Ottanta euro a notte…»"
+          "explanation": "You hear: «Ottanta euro a notte…»"
         },
         {
           "type": "listen_choose",
@@ -75,7 +75,7 @@
             "Il parcheggio"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Ottanta euro a notte, colazione inclusa.»"
+          "explanation": "You hear: «Ottanta euro a notte, colazione inclusa.»"
         },
         {
           "type": "flashcard",
@@ -123,7 +123,7 @@
             "In autobus"
           ],
           "answer": 1,
-          "explanation": "Si sente: «… mentre tornavo dal lavoro in bicicletta…»"
+          "explanation": "You hear: «… mentre tornavo dal lavoro in bicicletta…»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Ha preso una buca"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Ieri mattina, mentre tornavo dal lavoro in bicicletta, un'auto non si è fermata allo stop e mi è venuta addosso.»"
+          "explanation": "You hear: «Ieri mattina, mentre tornavo dal lavoro in bicicletta, un'auto non si è fermata allo stop e mi è venuta addosso.»"
         },
         {
           "type": "listen_choose",
@@ -151,7 +151,7 @@
             "Sta benissimo, senza graffi"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Non mi sono fatto niente di grave, solo qualche graffio e un po' di paura.»"
+          "explanation": "You hear: «Non mi sono fatto niente di grave, solo qualche graffio e un po' di paura.»"
         },
         {
           "type": "listen_choose",
@@ -165,7 +165,7 @@
             "Comprare una bicicletta nuova"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Ora devo comprarne una nuova.»"
+          "explanation": "You hear: «Ora devo comprarne una nuova.»"
         },
         {
           "type": "flashcard",
@@ -212,7 +212,7 @@
             "Per una vacanza"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Volevo migliorare il mio inglese e conoscere un'altra cultura.»"
+          "explanation": "You hear: «Volevo migliorare il mio inglese e conoscere un'altra cultura.»"
         },
         {
           "type": "listen_choose",
@@ -226,7 +226,7 @@
             "A Parigi"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Sono stata un anno a Dublino con il programma Erasmus.»"
+          "explanation": "You hear: «Sono stata un anno a Dublino con il programma Erasmus.»"
         },
         {
           "type": "listen_choose",
@@ -240,7 +240,7 @@
             "Capire l'accento"
           ],
           "answer": 2,
-          "explanation": "Si sente: «All'inizio è stato difficile: non capivo l'accento e mi sentivo sola.»"
+          "explanation": "You hear: «All'inizio è stato difficile: non capivo l'accento e mi sentivo sola.»"
         },
         {
           "type": "listen_choose",
@@ -254,7 +254,7 @@
             "Ha vinto una borsa di studio"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Poi ho trovato un gruppo di amici internazionali e tutto è cambiato.»"
+          "explanation": "You hear: «Poi ho trovato un gruppo di amici internazionali e tutto è cambiato.»"
         },
         {
           "type": "flashcard",
@@ -301,7 +301,7 @@
             "Nuvoloso con piogge deboli"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Lunedì e martedì il cielo sarà nuvoloso con piogge deboli al nord.»"
+          "explanation": "You hear: «Lunedì e martedì il cielo sarà nuvoloso con piogge deboli al nord.»"
         },
         {
           "type": "listen_choose",
@@ -315,7 +315,7 @@
             "Sabato"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Mercoledì tornerà il sole su tutta la penisola, ma le temperature rimarranno basse, soprattutto al mattino.»"
+          "explanation": "You hear: «Mercoledì tornerà il sole su tutta la penisola, ma le temperature rimarranno basse, soprattutto al mattino.»"
         },
         {
           "type": "listen_choose",
@@ -329,7 +329,7 @@
             "Nevica"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Giovedì è previsto un aumento del vento, con possibili mareggiate sulle coste del sud.»"
+          "explanation": "You hear: «Giovedì è previsto un aumento del vento, con possibili mareggiate sulle coste del sud.»"
         },
         {
           "type": "listen_choose",
@@ -343,7 +343,7 @@
             "Domenica"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Domenica, infine, potrebbe tornare la pioggia sulle regioni centrali.»"
+          "explanation": "You hear: «Domenica, infine, potrebbe tornare la pioggia sulle regioni centrali.»"
         },
         {
           "type": "flashcard",

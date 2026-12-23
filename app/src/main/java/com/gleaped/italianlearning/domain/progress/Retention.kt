@@ -13,8 +13,8 @@ object Retention {
     /** An exercise counts as "long ago" when it was first answered at least this many days back. */
     const val MIN_GAP_DAYS = 21
 
-    /** Not offered again if it was answered within this many days. */
-    const val QUIET_DAYS = 14
+    /** Not offered again if it was answered within this many days: a sooner answer would not count as [late]. */
+    const val QUIET_DAYS = MIN_GAP_DAYS
 
     /** Exercises needed before the round is offered. */
     const val MIN_ITEMS = 6
@@ -33,32 +33,30 @@ object Retention {
         }.keys
     }
 
-    /** Units whose exercises were still answered well weeks later: enough of them, and mostly right. */
-    fun heldUnits(attempts: List<AttemptRecord>, unitOf: (lessonId: String) -> String?): Set<String> {
-        val first = HashMap<Pair<String, Int>, Long>()
-        for (a in attempts) {
-            val key = a.lessonId to a.exerciseIndex
-            first[key] = minOf(first[key] ?: a.epochDay, a.epochDay)
+    /**
+     * The answers that show what lasted: those given [MIN_GAP_DAYS] or more after the answer just before them to the
+     * same exercise. An exercise asked again last week has been practised since, however long ago it was first met.
+     */
+    fun late(attempts: List<AttemptRecord>): List<AttemptRecord> =
+        attempts.groupBy { it.lessonId to it.exerciseIndex }.values.flatMap { same ->
+            same.sortedBy { it.epochDay }.zipWithNext().filter { (before, now) -> now.epochDay - before.epochDay >= MIN_GAP_DAYS }.map { it.second }
         }
-        return attempts.filter { it.epochDay - first.getValue(it.lessonId to it.exerciseIndex) >= MIN_GAP_DAYS }
+
+    /** Units whose exercises were still answered well weeks later: enough of them, and mostly right. */
+    fun heldUnits(attempts: List<AttemptRecord>, unitOf: (lessonId: String) -> String?): Set<String> =
+        late(attempts)
             .groupBy { unitOf(it.lessonId) }
             .filter { (unit, later) ->
                 unit != null && later.size >= HELD_ANSWERS && later.count { it.verdict == Verdict.CORRECT } * 100 >= later.size * HELD_PERCENT
             }
             .keys.filterNotNull().toSet()
-    }
 
     private const val HELD_ANSWERS = 3
     private const val HELD_PERCENT = 70
 
-    /** Accuracy over answers given at least [MIN_GAP_DAYS] after the exercise was first answered. */
+    /** Accuracy over the [late] answers. */
     fun delayed(attempts: List<AttemptRecord>): Accuracy {
-        val first = HashMap<Pair<String, Int>, Long>()
-        for (a in attempts) {
-            val key = a.lessonId to a.exerciseIndex
-            first[key] = minOf(first[key] ?: a.epochDay, a.epochDay)
-        }
-        val later = attempts.filter { a -> a.epochDay - (first[a.lessonId to a.exerciseIndex] ?: a.epochDay) >= MIN_GAP_DAYS }
+        val later = late(attempts)
         val points = later.sumOf {
             when (it.verdict) {
                 Verdict.CORRECT -> 1.0

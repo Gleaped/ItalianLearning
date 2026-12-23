@@ -637,10 +637,10 @@ class LessonViewModel(
                     exercise is SentenceBuild -> feedback.expected ?: feedback.given
                     else -> null
                 }
-                if (own != null) next = next.withSaid(own)
-                // Right today after being missed: in this lesson's second round, or in one of the rounds made of misses.
+                if (own != null) next = next.withSaid(own, aloud = exercise is SpeakRepeat)
+                // Right today after being missed on an earlier day: only the rounds made of old misses show that.
                 val italian = exercise !is Translate || !exercise.fromItalian
-                if (italian && (running.inRetry || (isPractice && (isErrors || lessonId == Practice.WEAK_LESSON_ID)))) {
+                if (italian && !running.inRetry && isPractice && (isErrors || lessonId == Practice.WEAK_LESSON_ID)) {
                     (feedback.expected ?: feedback.target)?.let { next = next.withLearned(it) }
                 }
             }

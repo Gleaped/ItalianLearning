@@ -161,8 +161,7 @@
           "answers": [
             "Al prossimo incrocio gira a sinistra."
           ],
-          "explanation": "l'incrocio = crossroads",
-          "slow": true
+          "explanation": "l'incrocio = crossroads"
         },
         {
           "type": "speak_respond",
@@ -336,8 +335,7 @@
           "answers": [
             "Vai dritto fino alla piazza."
           ],
-          "explanation": "andare dritto = to go straight on",
-          "slow": true
+          "explanation": "andare dritto = to go straight on"
         },
         {
           "type": "roleplay",
@@ -542,12 +540,11 @@
           "id": "a2-03-l3-ld",
           "stage": "practise",
           "instruction": "Ascolta e scrivi.",
-          "audioText": "Aspettami davanti alla stazione!",
+          "audioText": "Ragazzi, aspettate qui!",
           "answers": [
-            "Aspettami davanti alla stazione!"
+            "Ragazzi, aspettate qui!"
           ],
-          "explanation": "aspettare = to wait",
-          "slow": true
+          "explanation": "voi form of the command: aspettate = wait"
         },
         {
           "type": "speak_respond",
@@ -713,12 +710,11 @@
           "id": "a2-03-l4-ld",
           "stage": "practise",
           "instruction": "Ascolta e scrivi.",
-          "audioText": "Non preoccuparti, ci penso io.",
+          "audioText": "Dimmi la verità!",
           "answers": [
-            "Non preoccuparti, ci penso io."
+            "Dimmi la verità!"
           ],
-          "explanation": "non preoccuparti = don't worry",
-          "slow": true
+          "explanation": "dimmi = tell me: di’ + mi, with a double m"
         },
         {
           "type": "roleplay",
@@ -910,8 +906,7 @@
           "answers": [
             "Segui la ricetta passo per passo."
           ],
-          "explanation": "la ricetta = recipe",
-          "slow": true
+          "explanation": "la ricetta = recipe"
         },
         {
           "type": "speak_respond",

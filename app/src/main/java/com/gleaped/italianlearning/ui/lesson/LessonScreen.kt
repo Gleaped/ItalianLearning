@@ -29,6 +29,7 @@ import com.gleaped.italianlearning.domain.progress.ExamClock
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableIntStateOf
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
+import com.gleaped.italianlearning.domain.speech.SoundHint
 import com.gleaped.italianlearning.domain.speech.SpokenWord
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 import com.gleaped.italianlearning.speech.SpeechCapture
@@ -349,7 +350,7 @@ private fun ExamCountdown(clock: ExamClock) {
     )
 }
 
-/** Verdict, answer and why; at most about 40% of the screen (it scrolls inside beyond that). */
+/** Verdict, answer, why and "say it"; at most about half the screen (it scrolls inside beyond that), so the buttons always show. */
 @Composable
 private fun FeedbackPanel(
     feedback: Feedback,
@@ -359,7 +360,7 @@ private fun FeedbackPanel(
     onShowAnswer: () -> Unit = {},
     ruleOf: (topicId: String) -> RuleLink? = { null },
 ) {
-    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.36f).dp
+    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.45f).dp
     Surface(color = verdictColor(feedback.verdict), tonalElevation = 2.dp) {
         Column(
             modifier = Modifier
@@ -368,8 +369,13 @@ private fun FeedbackPanel(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback, ruleOf) }
-            feedback.sayIt?.let { SayIt(it) }
+            Column(
+                Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FeedbackBody(feedback, ruleOf)
+                feedback.sayIt?.let { SayIt(it) }
+            }
             if (feedback.held != null) {
                 Button(onClick = onTryAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text("Try again", style = MaterialTheme.typography.titleMedium)
@@ -408,6 +414,7 @@ private fun SayIt(text: String) {
     if (QuietSpeech.active(settings?.quietSpeechUntilMillis ?: 0L, System.currentTimeMillis())) return
     var open by remember(text) { mutableStateOf(false) }
     var words by remember(text) { mutableStateOf<List<SpokenWord>?>(null) }
+    var hint by remember(text) { mutableStateOf<String?>(null) }
     var unavailable by remember { mutableStateOf(false) }
     if (unavailable) return
     if (!open) {
@@ -427,13 +434,19 @@ private fun SayIt(text: String) {
             if (SpokenWords.allHeard(marked)) "Bene! Every word came through." else "Say the underlined words again.",
             style = MaterialTheme.typography.bodySmall,
         )
+        hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
     }
     SpeechCapture(
         enabled = true,
-        onResult = { alternatives -> words = SpokenWords.mark(SpokenWords.best(alternatives, text), text) },
+        onResult = { alternatives ->
+            val best = SpokenWords.best(alternatives, text)
+            words = SpokenWords.mark(best, text)
+            hint = SoundHint.of(best, text)
+        },
         expected = text,
         onUnavailable = { unavailable = true },
     )
+    if (words != null) CompareTake(text)
 }
 
 /** Widest text column in lessons: about 60 characters per line on tablets and in landscape. */

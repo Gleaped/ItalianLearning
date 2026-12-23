@@ -169,6 +169,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Dove vai oggi? Da dove vieni?",
+          "promptHelp": "Where are you going today? Where are you coming from?",
           "keywords": [
             "vado",
             "vengo"
@@ -339,6 +340,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa fai la mattina? Usa «faccio».",
+          "promptHelp": "What do you do in the morning? Use faccio.",
           "keywords": [
             "faccio"
           ],
@@ -512,6 +514,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in due frasi.",
           "prompt": "Hai fame o sete adesso? Che cosa vorresti?",
+          "promptHelp": "Are you hungry or thirsty now? What would you like?",
           "keywords": [
             "ho fame|ho sete|non ho|vorrei"
           ],
@@ -668,11 +671,12 @@
           "id": "a1-07-l4-e08",
           "stage": "practise",
           "instruction": "Scrivi la parola che manca.",
-          "sentence": "Anna non ___ venire.",
+          "sentence": "Anna non ___ venire: è malata.",
           "answers": [
             "può"
           ],
-          "explanation": "Lui/lei goes with può; the accent is required."
+          "explanation": "Lui/lei goes with può; the accent is required.",
+          "hint": "can · potere"
         },
         {
           "type": "roleplay",
@@ -903,10 +907,198 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Che cosa devi fare domani?",
+          "promptHelp": "What do you have to do tomorrow?",
           "keywords": [
             "devo"
           ],
           "modelAnswer": "Domani devo lavorare fino alle cinque. Poi devo fare la spesa."
+        }
+      ]
+    },
+    {
+      "id": "a1-07-l6",
+      "title": "So, conosco, sto",
+      "minutes": 8,
+      "goal": "You can say what you know, who you know and how you are.",
+      "takeaway": "So + a fact or a verb: so nuotare. Conosco + a person or a place: conosco Roma.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-07-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Domani ho un treno presto: ___ dormire.",
+          "options": [
+            "devo",
+            "deve",
+            "devi",
+            "dovere"
+          ],
+          "answer": 0,
+          "explanation": "With io it is devo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-07-l6-e02",
+          "topic": "irregolari-altri",
+          "stage": "learn",
+          "title": "Sapere o conoscere?",
+          "body": "English has one *know*, Italian has two.\n\n| | sapere | conoscere |\n|---|---|---|\n| io | ==so== | conosc==o== |\n| tu | ==sai== | conosc==i== |\n| lui, lei, Lei | ==sa== | conosc==e== |\n| loro | ==sanno== | conosc==ono== |\n\n- **sapere**: a fact, or something you can do: *So nuotare* (I can swim).\n- **conoscere**: a person or a place: *Conosco Roma.*",
+          "examples": [
+            {
+              "it": "Non so dove abita.",
+              "en": "I don't know where he lives."
+            },
+            {
+              "it": "Conosci mia sorella?",
+              "en": "Do you know my sister?"
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-07-l6-e03",
+          "topic": "irregolari-altri",
+          "stage": "learn",
+          "title": "Stare",
+          "body": "| | |\n|---|---|\n| io | ==sto== |\n| tu | ==stai== |\n| lui, lei, Lei | ==sta== |\n| noi | ==stiamo== |\n| voi | ==state== |\n| loro | ==stanno== |\n\nUse it for how someone is, and for staying somewhere.",
+          "examples": [
+            {
+              "it": "Come stanno i tuoi genitori?",
+              "en": "How are your parents?"
+            },
+            {
+              "it": "Stasera sto a casa.",
+              "en": "I'm staying at home tonight."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a1-07-l6-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "So…",
+            "Conosco…"
+          ],
+          "items": [
+            {
+              "text": "nuotare",
+              "bucket": 0
+            },
+            {
+              "text": "Anna",
+              "bucket": 1
+            },
+            {
+              "text": "Roma",
+              "bucket": 1
+            },
+            {
+              "text": "che ore sono",
+              "bucket": 0
+            },
+            {
+              "text": "dove abita Luca",
+              "bucket": 0
+            },
+            {
+              "text": "un buon ristorante",
+              "bucket": 1
+            }
+          ],
+          "explanation": "So goes with facts and verbs, conosco with people and places."
+        },
+        {
+          "type": "conjugation",
+          "id": "a1-07-l6-e05",
+          "stage": "practise",
+          "instruction": "Scrivi le forme.",
+          "verb": "sapere",
+          "tense": "presente",
+          "items": [
+            {
+              "person": "io",
+              "answer": "so"
+            },
+            {
+              "person": "tu",
+              "answer": "sai"
+            },
+            {
+              "person": "lui / lei",
+              "answer": "sa"
+            },
+            {
+              "person": "loro",
+              "answer": "sanno"
+            }
+          ],
+          "explanation": "Sapere is irregular: so, sai, sa, sanno."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-07-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Sono stanca. Stasera ___ a casa.",
+          "answers": [
+            "sto"
+          ],
+          "explanation": "Stare a casa means to stay at home.",
+          "hint": "stare"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a1-07-l6-e07",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "___ la sorella di Marco? È molto simpatica.",
+          "options": [
+            "Conosci",
+            "Sai",
+            "Stai",
+            "Puoi"
+          ],
+          "answer": 0,
+          "explanation": "A person: conoscere."
+        },
+        {
+          "type": "error_correction",
+          "id": "a1-07-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Io conosco nuotare.",
+          "answers": [
+            "Io so nuotare.",
+            "So nuotare."
+          ],
+          "explanation": "Something you can do takes sapere: so nuotare."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-07-l6-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Conosco Marta, ma non so dove abita.",
+          "answers": [
+            "Conosco Marta, ma non so dove abita."
+          ],
+          "explanation": "A person with conosco, a fact with so."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-07-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa sai fare? Say two things you can do, then a person or a place you know well.",
+          "keywords": [
+            "so",
+            "conosco"
+          ],
+          "modelAnswer": "So cucinare e so nuotare. Conosco bene Firenze."
         }
       ]
     }
@@ -1001,6 +1193,21 @@
       "it": "Posso entrare?",
       "en": "May I come in?",
       "example": "Buongiorno, posso entrare?"
+    },
+    {
+      "it": "sapere",
+      "en": "to know (a fact), to be able to",
+      "example": "Non so dove abita."
+    },
+    {
+      "it": "conoscere",
+      "en": "to know (a person, a place)",
+      "example": "Conosco bene Roma."
+    },
+    {
+      "it": "stare",
+      "en": "to be, to stay",
+      "example": "Stasera sto a casa."
     }
   ],
   "grammarTips": [

@@ -38,6 +38,9 @@ class ReviewLoadTest {
         assertEquals(2, ReviewLoad.newAllowance(300, 0, 10))
         assertEquals(1, ReviewLoad.newAllowance(300, 0, 1))
         assertEquals(0, ReviewLoad.newAllowance(300, 0, 0))
+        // The first day back after a long break: hardly anything new while old cards wait, all of it when none do.
+        assertEquals(2, ReviewLoad.newAllowance(35, 0, 10, cap = 10))
+        assertEquals(10, ReviewLoad.newAllowance(8, 0, 10, cap = 10))
     }
 
     @Test fun reviewingDoesNotMakeNewCardsAppear() {
@@ -48,6 +51,17 @@ class ReviewLoadTest {
     @Test fun coreWordsWaitFirst() {
         assertFalse(ReviewLoad.pauseCoreWords(30, 0))
         assertTrue(ReviewLoad.pauseCoreWords(25, 10))
+    }
+
+    @Test fun theFirstThreeDaysBackAreGentler() {
+        val before = listOf(100L, 101L)
+        assertEquals(10, ReviewLoad.cap(before, 120))
+        assertEquals("still the first day after some cards", 10, ReviewLoad.cap(before + 120, 120))
+        assertEquals(15, ReviewLoad.cap(before + 120, 121))
+        assertEquals(20, ReviewLoad.cap(before + 120 + 121, 123))
+        assertEquals(ReviewLoad.DAILY_CAP, ReviewLoad.cap(before + 120 + 121 + 123, 124))
+        assertEquals("a few days off are no gap", ReviewLoad.DAILY_CAP, ReviewLoad.cap(before, 107))
+        assertEquals(ReviewLoad.DAILY_CAP, ReviewLoad.cap(emptyList(), 120))
     }
 
     @Test fun finishingTheCapMeansNothingElseIsEased() {

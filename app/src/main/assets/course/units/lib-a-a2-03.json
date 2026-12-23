@@ -33,7 +33,7 @@
             "Sei"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Siamo in quattro: due adulti e due bambini.»"
+          "explanation": "You hear: «Siamo in quattro: due adulti e due bambini.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Duemila euro in tutto"
           ],
           "answer": 0,
-          "explanation": "Si sente: «In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona.»"
+          "explanation": "You hear: «In Puglia c'è un villaggio con piscina e animazione per i bambini: sette notti in pensione completa costano milleduecento euro a persona.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Il venti per cento"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento.»"
+          "explanation": "You hear: «Per i bambini sotto i dieci anni c'è uno sconto del cinquanta per cento.»"
         },
         {
           "type": "listen_choose",
@@ -75,7 +75,7 @@
             "La colazione"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Prenotando entro il quindici maggio, il viaggio in traghetto è gratis.»"
+          "explanation": "You hear: «Prenotando entro il quindici maggio, il viaggio in traghetto è gratis.»"
         },
         {
           "type": "flashcard",
@@ -123,7 +123,7 @@
             "Un parco per i bambini"
           ],
           "answer": 0,
-          "explanation": "Si sente: «A Milano è stato inaugurato il nuovo museo del design: è aperto da oggi e il biglietto costa dodici euro.»"
+          "explanation": "You hear: «A Milano è stato inaugurato il nuovo museo del design: è aperto da oggi e il biglietto costa dodici euro.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Gli studenti universitari"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Per i ragazzi sotto i diciotto anni l'ingresso è gratuito.»"
+          "explanation": "You hear: «Per i ragazzi sotto i diciotto anni l'ingresso è gratuito.»"
         },
         {
           "type": "listen_choose",
@@ -151,7 +151,7 @@
             "C'è stata una festa"
           ],
           "answer": 0,
-          "explanation": "Si sente: «A Firenze, invece, un forte temporale ha causato alcuni allagamenti nel centro, ma non ci sono feriti.»"
+          "explanation": "You hear: «A Firenze, invece, un forte temporale ha causato alcuni allagamenti nel centro, ma non ci sono feriti.»"
         },
         {
           "type": "listen_choose",
@@ -165,7 +165,7 @@
             "Domenica pomeriggio"
           ],
           "answer": 1,
-          "explanation": "Si sente: «La prossima gara è sabato alle venti e trenta.»"
+          "explanation": "You hear: «La prossima gara è sabato alle venti e trenta.»"
         },
         {
           "type": "flashcard",
@@ -211,7 +211,7 @@
             "Un dolce"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Oggi prepariamo una zuppa di verdure, perfetta per le sere d'inverno.»"
+          "explanation": "You hear: «Oggi prepariamo una zuppa di verdure, perfetta per le sere d'inverno.»"
         },
         {
           "type": "listen_choose",
@@ -225,7 +225,7 @@
             "Un'ora"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Fate bollire per trenta minuti.»"
+          "explanation": "You hear: «Fate bollire per trenta minuti.»"
         },
         {
           "type": "listen_choose",
@@ -239,7 +239,7 @@
             "Vino"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Alla fine aggiungete sale, pepe e un po' di formaggio grattugiato.»"
+          "explanation": "You hear: «Alla fine aggiungete sale, pepe e un po' di formaggio grattugiato.»"
         },
         {
           "type": "listen_choose",
@@ -253,7 +253,7 @@
             "Con pane tostato"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Servite la zuppa calda con una fetta di pane tostato.»"
+          "explanation": "You hear: «Servite la zuppa calda con una fetta di pane tostato.»"
         },
         {
           "type": "flashcard",
@@ -301,7 +301,7 @@
             "Alle quindici"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Il pullman parte alle otto e un quarto dal cortile della scuola, quindi arrivate con un po' di anticipo.»"
+          "explanation": "You hear: «Il pullman parte alle otto e un quarto dal cortile della scuola, quindi arrivate con un po' di anticipo.»"
         },
         {
           "type": "listen_choose",
@@ -315,7 +315,7 @@
             "Un panino, acqua e un quaderno"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Portate un panino, una bottiglia d'acqua e un quaderno per gli appunti.»"
+          "explanation": "You hear: «Portate un panino, una bottiglia d'acqua e un quaderno per gli appunti.»"
         },
         {
           "type": "listen_choose",
@@ -329,7 +329,7 @@
             "Tutta la giornata"
           ],
           "answer": 0,
-          "explanation": "Si sente: «La visita guidata comincia alle dieci e dura due ore.»"
+          "explanation": "You hear: «La visita guidata comincia alle dieci e dura due ore.»"
         },
         {
           "type": "listen_choose",
@@ -343,7 +343,7 @@
             "Alle quindici"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il ritorno a scuola è previsto per le quindici.»"
+          "explanation": "You hear: «Il ritorno a scuola è previsto per le quindici.»"
         },
         {
           "type": "flashcard",

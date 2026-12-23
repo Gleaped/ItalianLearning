@@ -27,6 +27,8 @@ import com.gleaped.italianlearning.ui.theme.LocalUiStyle
 import com.gleaped.italianlearning.ui.theme.Majorca
 import androidx.compose.material3.BadgedBox
 import androidx.compose.runtime.remember
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.ui.components.LeaveGuards
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
@@ -226,6 +228,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         }
     } == true
     // The tabs hide during a session step, so the step and its strip are all there is to look at.
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        if (!onStep) GuidedSessionHolder.dropYesterday()
+    }
     val showBottomBar = currentTopLevel != null && !onStep
 
     /** Opens [step], replacing a lesson that is showing so Back returns to Today. */
@@ -260,9 +265,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     fun advanceSession(skipped: Boolean = false) {
         // A finished drill leaves the back stack, so Back from the next step returns to Today.
         if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
-        val daily = session?.daily != false
         val next = GuidedSessionHolder.advance(skipped)
-        if (next != null) openStep(next) else if (daily) closeSession(GuidedSessionHolder.ended)
+        if (next != null) openStep(next) else closeSession(GuidedSessionHolder.ended)
     }
 
     /** "Stop for today": the steps done so far count, and the rest is let go. */
@@ -731,6 +735,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
+                        ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
+                        is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {
+                            // It takes the place of a lesson left open days ago.
+                            popUpTo(Routes.LESSON) { inclusive = true }
+                        }
                         is ReminderTarget.Challenge -> nav.navigate(Routes.challenge(target.unitId, target.tipId)) {
                             // A newer challenge replaces one that is still open.
                             popUpTo(Routes.CHALLENGE) { inclusive = true }

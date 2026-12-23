@@ -73,9 +73,11 @@ private suspend fun showSnoozed(context: Context, container: AppContainer, unitI
     val seed = now.toLocalDate().toEpochDay() * 31 + now.hour
     val practicedToday = container.learning.practicedToday()
     if (s.quietAfterPractice && practicedToday) return
-    val reminder = (if (unitId != null && tipId != null) container.reminderContent.forTip(unitId, tipId, seed) else null)
-        ?: container.reminderContent.build(seed = seed, inactive = false, practicedToday = practicedToday)
+    val same = if (unitId != null && tipId != null) container.reminderContent.forTip(unitId, tipId, seed) else null
+    val reminder = same ?: container.reminderContent.build(seed = seed, inactive = false, practicedToday = practicedToday)
     Notifications.showReminder(context, reminder)
+    // A fresh one counts like any other, so the next regular reminder is of another kind.
+    if (same == null) container.settings.recordReminder(now.toInstant().toEpochMilli(), reminder.tipId)
 }
 
 /** Buttons on a reminder: an answer to its question, or "Più tardi". */

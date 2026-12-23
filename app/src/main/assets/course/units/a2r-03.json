@@ -158,8 +158,7 @@
           "answers": [
             "Al primo incrocio giri a destra."
           ],
-          "explanation": "l'incrocio = crossroads, junction",
-          "slow": true
+          "explanation": "l'incrocio = crossroads, junction"
         },
         {
           "type": "speak_respond",
@@ -167,6 +166,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Dove sono adesso le tue chiavi, il tuo telefono e il tuo portafoglio?",
+          "promptHelp": "Where are your keys, your phone and your wallet right now?",
           "keywords": [
             "chiavi",
             "telefono",
@@ -313,8 +313,7 @@
           "answers": [
             "Il bagno è in fondo al corridoio."
           ],
-          "explanation": "in fondo a = at the end/bottom of",
-          "slow": true
+          "explanation": "in fondo a = at the end/bottom of"
         },
         {
           "type": "speak_respond",
@@ -322,6 +321,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "A che ora esci dal lavoro, o da casa la mattina? Che cosa c'è nella tua borsa?",
+          "promptHelp": "What time do you leave work, or home in the morning? What's in your bag?",
           "keywords": [
             "esco",
             "nella|nel|c'è|ci sono"
@@ -491,8 +491,7 @@
           "answers": [
             "Devo passare all'ufficio postale."
           ],
-          "explanation": "l'ufficio postale = post office",
-          "slow": true
+          "explanation": "l'ufficio postale = post office"
         },
         {
           "type": "speak_respond",
@@ -500,6 +499,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 3 frasi.",
           "prompt": "Che programmi hai per domani? Di' dove vai (almeno tre posti).",
+          "promptHelp": "What are your plans for tomorrow? Say where you are going, at least three places.",
           "keywords": [
             "vado",
             "in|al|alla|dal|da|a"
@@ -642,8 +642,7 @@
           ],
           "explanation": "Di fronte a + la = di fronte alla; davanti a also works.",
           "also": [
-            "La farmacia [è|si trova|sta] [di fronte|davanti|dirimpetto] alla banca",
-            "La farmacia è di fronte la banca"
+            "La farmacia [è|si trova|sta] [di fronte|davanti|dirimpetto] alla banca"
           ]
         },
         {
@@ -885,6 +884,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Descrivi un posto che ti piace: che cosa c'è di bello?",
+          "promptHelp": "Describe a place you like: what is nice about it?",
           "keywords": [
             "bel|bello|bella|bei|begli|belle",
             "quel|quello|quella|quei|quegli|quelle|c'è|ci sono"
@@ -1090,6 +1090,203 @@
           "modelAnswer": "Ogni mattina faccio colazione al bar. Tutti i giorni parlo con mia sorella. Qualche volta vado al cinema con alcuni amici."
         }
       ]
+    },
+    {
+      "id": "a2r-03-l7",
+      "title": "Attenzione, prego!",
+      "minutes": 8,
+      "goal": "You can catch what matters in an announcement: which train, which platform, how late.",
+      "takeaway": "You don't need every word. Listen for a place, a number and in ritardo or cancellato.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a2r-03-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Il treno parte ___ binario tre.",
+          "options": [
+            "dal",
+            "del",
+            "al",
+            "nel"
+          ],
+          "answer": 0,
+          "explanation": "A train leaves from a platform: da + il = dal."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-03-l7-e02",
+          "topic": "usi-preposizioni",
+          "stage": "learn",
+          "title": "Le parole degli annunci",
+          "body": "Announcements always use the same words.\n\n| | |\n|---|---|\n| platform | ==il binario== |\n| late | ==in ritardo== |\n| on time | ==in orario== |\n| cancelled | ==cancellato== |\n| arriving | ==in arrivo== |\n| leaving | ==in partenza== |\n\n> Trains **from** Rome are *da Roma*, trains **to** Rome are *per Roma*.",
+          "examples": [
+            {
+              "it": "Il treno per Bologna è in partenza dal binario due.",
+              "en": "The train to Bologna is leaving from platform two."
+            },
+            {
+              "it": "L'autobus è in ritardo di dieci minuti.",
+              "en": "The bus is ten minutes late."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a2r-03-l7-e03",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "il binario",
+              "right": "platform"
+            },
+            {
+              "left": "in ritardo",
+              "right": "late"
+            },
+            {
+              "left": "in orario",
+              "right": "on time"
+            },
+            {
+              "left": "cancellato",
+              "right": "cancelled"
+            },
+            {
+              "left": "in partenza",
+              "right": "leaving"
+            }
+          ],
+          "explanation": "In arrivo and in partenza are the two words to listen for first."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a2r-03-l7-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Il treno regionale per Firenze delle ore nove e venti è in partenza dal binario sei.",
+          "question": "Dove devi andare per Firenze?",
+          "options": [
+            "Al binario sei",
+            "Al binario nove",
+            "Al binario venti"
+          ],
+          "answer": 0,
+          "explanation": "Dal binario sei: from platform six. Nove e venti is the time."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a2r-03-l7-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Il treno da Milano arriva con quindici minuti di ritardo. Ci scusiamo per il disagio.",
+          "question": "Che cosa succede?",
+          "options": [
+            "Il treno arriva più tardi.",
+            "Il treno è cancellato.",
+            "Il treno parte da un altro binario."
+          ],
+          "answer": 0,
+          "explanation": "Con quindici minuti di ritardo: fifteen minutes late."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a2r-03-l7-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Attenzione: il supermercato chiude tra dieci minuti. Vi preghiamo di andare alle casse.",
+          "question": "Dove senti questo annuncio?",
+          "options": [
+            "In un negozio",
+            "In aeroporto",
+            "In treno"
+          ],
+          "answer": 0,
+          "explanation": "Il supermercato chiude: the shop is closing. Le casse are the tills."
+        },
+        {
+          "type": "gap_listen",
+          "id": "a2r-03-l7-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Il volo per Palermo è cancellato. I passeggeri possono andare allo sportello due.",
+          "text": "Il volo per Palermo è ___. I passeggeri possono andare allo ___ due.",
+          "answers": [
+            "cancellato",
+            "sportello"
+          ],
+          "explanation": "Il volo is a flight, lo sportello a service desk."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-03-l7-e08",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Il treno non è in orario: è in ___ di venti minuti.",
+          "answers": [
+            "ritardo"
+          ],
+          "explanation": "In ritardo is the opposite of in orario.",
+          "hint": "late"
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a2r-03-l7-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Il treno per Roma è in ritardo.",
+          "answers": [
+            "Il treno per Roma è in ritardo."
+          ],
+          "explanation": "per Roma = to Rome"
+        },
+        {
+          "type": "roleplay",
+          "id": "a2r-03-l7-e10",
+          "stage": "use",
+          "instruction": "Chiedi informazioni in stazione.",
+          "scenario": "At the station you missed the announcement. You ask a woman next to you.",
+          "partnerVoice": "woman",
+          "turns": [
+            {
+              "speaker": "you",
+              "text": "Scusi, che cosa hanno detto del treno per Roma?",
+              "hint": "Ask what they said about the train to Rome.",
+              "keywords": [
+                "scusi|scusa|buongiorno",
+                "treno|roma"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È in ritardo di venti minuti, purtroppo."
+            },
+            {
+              "speaker": "you",
+              "text": "E da quale binario parte?",
+              "hint": "Ask which platform it leaves from.",
+              "keywords": [
+                "binario"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Dal quattro, non più dal due. Lo prendo anch'io."
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie mille! Allora andiamo al binario quattro.",
+              "hint": "Thank her and say which platform you are going to.",
+              "keywords": [
+                "grazie",
+                "quattro|binario"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "vocabulary": [
@@ -1177,6 +1374,26 @@
       "it": "l'edicola",
       "en": "newsstand",
       "example": "Compro il giornale all'edicola."
+    },
+    {
+      "it": "in ritardo",
+      "en": "late",
+      "example": "Il treno è in ritardo di dieci minuti."
+    },
+    {
+      "it": "in orario",
+      "en": "on time",
+      "example": "Oggi il treno è in orario."
+    },
+    {
+      "it": "cancellato",
+      "en": "cancelled",
+      "example": "Il volo per Palermo è cancellato."
+    },
+    {
+      "it": "lo sportello",
+      "en": "service desk, counter",
+      "example": "Chieda allo sportello due."
     }
   ],
   "grammarTips": [

@@ -217,7 +217,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         Text("Abilità", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         s.skills.filter { it.overall.percent != null }.forEach { SkillRow(it) }
                         Text(
-                            "How often your lesson answers were right. Writing and speaking are a rough guide.",
+                            "How often your answers were right. Lessons get harder as you go, so a steady figure means you are moving forward. Writing and speaking are a rough guide.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -309,7 +309,7 @@ private fun SkillRow(score: SkillScore) {
     val summary = when {
         overall == null -> "Not enough answers yet (${score.overall.answers})"
         recent == null -> "$overall% of ${score.overall.answers} answers"
-        else -> "$overall% of ${score.overall.answers} answers · recent $recent%"
+        else -> "The last two weeks. Since the start: $overall% of ${score.overall.answers} answers"
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -317,10 +317,10 @@ private fun SkillRow(score: SkillScore) {
                 Text(score.skill.italian, style = MaterialTheme.typography.titleMedium)
                 Text(score.skill.english, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text(overall?.let { "$it%" } ?: "–", style = MaterialTheme.typography.headlineSmall)
+            Text((recent ?: overall)?.let { "$it%" } ?: "–", style = MaterialTheme.typography.headlineSmall)
         }
         ProgressBar(
-            progress = { (overall ?: 0) / 100f },
+            progress = { (recent ?: overall ?: 0) / 100f },
             // The figures are in the text; the bar only repeats them.
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },
         )
@@ -428,7 +428,7 @@ private fun CTestSection(onTake: () -> Unit) {
     val wait = com.gleaped.italianlearning.domain.progress.CTestHistory.daysUntilRetake(all, today)
     Text("C-test", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
-        "Three short texts with half of every other word missing. Taken every four weeks, the score tracks your general level between mock papers.",
+        "Three short texts with half of every other word missing. Taken every four weeks, it gives a rough idea of your level between mock papers. There are two sets of texts: take them in turn. A few points up or down mean nothing, a clear change does.",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

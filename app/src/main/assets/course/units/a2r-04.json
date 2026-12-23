@@ -133,8 +133,7 @@
           "answers": [
             "Il camerino è in fondo a destra."
           ],
-          "explanation": "il camerino = fitting room",
-          "slow": true
+          "explanation": "il camerino = fitting room"
         },
         {
           "type": "roleplay",
@@ -341,8 +340,7 @@
           "answers": [
             "Questa giacca mi sta bene."
           ],
-          "explanation": "mi sta bene = it fits / suits me",
-          "slow": true
+          "explanation": "mi sta bene = it fits / suits me"
         },
         {
           "type": "speak_respond",
@@ -473,8 +471,7 @@
           "answers": [
             "Posso pagare con la carta?"
           ],
-          "explanation": "pagare con la carta = to pay by card",
-          "slow": true
+          "explanation": "pagare con la carta = to pay by card"
         },
         {
           "type": "roleplay",
@@ -694,8 +691,7 @@
           "answers": [
             "Conservi lo scontrino per il cambio."
           ],
-          "explanation": "lo scontrino = receipt (till)",
-          "slow": true
+          "explanation": "lo scontrino = receipt (till)"
         },
         {
           "type": "speak_respond",
@@ -890,8 +886,7 @@
           "answers": [
             "Non mi ha ancora risposto."
           ],
-          "explanation": "rispondere (risposto) = to answer, reply",
-          "slow": true
+          "explanation": "rispondere (risposto) = to answer, reply"
         },
         {
           "type": "speak_respond",

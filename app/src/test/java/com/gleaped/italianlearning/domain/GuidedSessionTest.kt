@@ -195,6 +195,7 @@ class GuidedSessionTest {
         for (d in 20_000L..20_010L) {
             assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.NUMBERS, DailyDrill.EARS))
             assertTrue(DailyDrill.choose(d, null, emptyMap(), DailyDrill.suited("A2")) in DailyDrill.suited("A2"))
+            assertTrue(DailyDrill.VERBS in DailyDrill.suited("A1") { it == "a1-04" })
         }
     }
 
@@ -223,6 +224,8 @@ class GuidedSessionTest {
             .withSaid("Ho lavorato in un negozio per due anni").withSaid("Mi piace molto")
         assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni", "Mi piace molto"), log.said)
         assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni"), log.best())
+        val both = log.withSaid("Mi piace molto", aloud = true)
+        assertEquals("what was spoken goes first", listOf("Mi piace molto"), both.best(1))
         assertTrue(SessionLog().withLearned(" ").learned.isEmpty())
     }
 

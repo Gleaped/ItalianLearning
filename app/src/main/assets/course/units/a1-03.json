@@ -502,7 +502,8 @@
             "Non",
             "non"
           ],
-          "explanation": "Non goes before the verb to say I don't study."
+          "explanation": "Non goes before the verb to say I don't study.",
+          "hint": "not · I don't study French"
         },
         {
           "type": "speak_respond",

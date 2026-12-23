@@ -156,6 +156,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa ti piace mangiare? Di' due cose.",
+          "promptHelp": "What do you like eating? Say two things.",
           "keywords": [
             "mi piace|mi piacciono"
           ],
@@ -306,23 +307,28 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Ciao {name}! Ti piace questo quartiere?",
-              "hint": "Say yes, you like it a lot."
+              "text": "Ciao {name}! Ti piace questo quartiere?"
             },
             {
               "speaker": "you",
               "text": "Sì, mi piace molto.",
-              "hint": "Sì, mi piace…"
+              "hint": "Say if you like it: Sì, mi piace… / No, non mi piace…",
+              "keywords": [
+                "mi piace|sì|no"
+              ]
             },
             {
               "speaker": "npc",
-              "text": "Ti piace la musica?",
-              "hint": "Say yes, and ask back."
+              "text": "Ti piace la musica?"
             },
             {
               "speaker": "you",
               "text": "Sì, mi piace. E a te?",
-              "hint": "Sì, mi piace. E a te?"
+              "hint": "Say if you like music, and ask back: E a te?",
+              "keywords": [
+                "mi piace|sì|no",
+                "e a te|e tu"
+              ]
             },
             {
               "speaker": "npc",
@@ -526,6 +532,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Che cosa ti piace fare nel tempo libero?",
+          "promptHelp": "What do you like doing in your free time?",
           "keywords": [
             "mi piace"
           ],
@@ -686,10 +693,177 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Quante volte alla settimana fai sport? Di' una frase.",
+          "promptHelp": "How many times a week do you do sport? Say one sentence.",
           "keywords": [
             "volta|volte|mai|spesso|ogni|tutti i giorni|sempre"
           ],
           "modelAnswer": "Faccio sport due volte alla settimana."
+        }
+      ]
+    },
+    {
+      "id": "a1-08-l7",
+      "title": "Mi sveglio alle sette",
+      "minutes": 8,
+      "goal": "You can talk about your morning: waking up, getting up, washing, dressing.",
+      "takeaway": "Mi alzo, ti alzi, si alza: the little word changes with the person.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-08-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Faccio colazione ___ otto.",
+          "options": [
+            "alle",
+            "a",
+            "le",
+            "alla"
+          ],
+          "answer": 0,
+          "explanation": "At + hour: alle otto."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-08-l7-e02",
+          "topic": "verbi-riflessivi",
+          "stage": "learn",
+          "title": "Mi sveglio, ti svegli",
+          "body": "Some verbs carry a little word that means *myself, yourself…*. In the dictionary they end in **-si**: *svegliarsi*, to wake up.\n\n| | |\n|---|---|\n| io | ==mi== sveglio |\n| tu | ==ti== svegli |\n| lui, lei | ==si== sveglia |\n| noi | ==ci== svegliamo |\n| voi | ==vi== svegliate |\n| loro | ==si== svegliano |",
+          "examples": [
+            {
+              "it": "Mi sveglio alle sette.",
+              "en": "I wake up at seven."
+            },
+            {
+              "it": "A che ora ti svegli?",
+              "en": "What time do you wake up?"
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-08-l7-e03",
+          "topic": "verbi-riflessivi",
+          "stage": "learn",
+          "title": "La mia mattina",
+          "body": "| | |\n|---|---|\n| I wake up | mi sveglio |\n| I get up | mi alzo |\n| I wash | mi lavo |\n| I get dressed | mi vesto |\n| I have breakfast | faccio colazione |\n\n> *Non* goes before the little word: *Non mi alzo presto.*",
+          "examples": [
+            {
+              "it": "Mi alzo e faccio colazione.",
+              "en": "I get up and have breakfast."
+            },
+            {
+              "it": "La domenica non mi alzo presto.",
+              "en": "On Sundays I don't get up early."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a1-08-l7-e04",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "svegliarsi",
+              "right": "to wake up"
+            },
+            {
+              "left": "alzarsi",
+              "right": "to get up"
+            },
+            {
+              "left": "lavarsi",
+              "right": "to wash"
+            },
+            {
+              "left": "vestirsi",
+              "right": "to get dressed"
+            }
+          ],
+          "explanation": "All of these are what one does to oneself, so they take mi, ti, si."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-08-l7-e05",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Di solito Marco ___ alle sette.",
+          "answers": [
+            "si sveglia"
+          ],
+          "explanation": "Marco = lui: si sveglia.",
+          "hint": "svegliarsi · to wake up"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a1-08-l7-e06",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Tu a che ora ___ la domenica?",
+          "options": [
+            "ti alzi",
+            "si alza",
+            "mi alzo",
+            "alzi"
+          ],
+          "answer": 0,
+          "explanation": "With tu: ti alzi."
+        },
+        {
+          "type": "error_correction",
+          "id": "a1-08-l7-e07",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Mi non alzo presto.",
+          "answers": [
+            "Non mi alzo presto."
+          ],
+          "explanation": "Non comes first, then mi."
+        },
+        {
+          "type": "sentence_build",
+          "id": "a1-08-l7-e08",
+          "stage": "practise",
+          "instruction": "Tocca le parole in ordine.",
+          "translation": "I wash and get dressed.",
+          "tiles": [
+            "Mi",
+            "lavo",
+            "e",
+            "mi",
+            "vesto"
+          ],
+          "distractors": [
+            "ti",
+            "si"
+          ],
+          "explanation": "Each verb needs its own mi."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-08-l7-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "La domenica mi alzo tardi.",
+          "answers": [
+            "La domenica mi alzo tardi."
+          ],
+          "explanation": "Tardi means late; presto means early."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-08-l7-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Com'è la tua mattina? Say when you wake up and two things you do.",
+          "keywords": [
+            "mi sveglio|mi alzo",
+            "faccio|mi lavo|mi vesto|esco|bevo|prendo|mangio"
+          ],
+          "modelAnswer": "Mi sveglio alle sette, mi lavo e faccio colazione. Alle otto esco."
         }
       ]
     },
@@ -849,29 +1023,204 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Ciao {name}! Che cosa fai nel fine settimana?",
-              "hint": "Say what you usually do on Saturday."
+              "text": "Ciao {name}! Che cosa fai nel fine settimana?"
             },
             {
               "speaker": "you",
               "text": "Di solito il sabato esco con gli amici.",
-              "hint": "Di solito il sabato…"
+              "hint": "Say what you usually do on Saturday: Di solito il sabato…",
+              "keywords": [
+                "sabato|domenica|di solito|esco|lavoro|vado|sto a casa|resto a casa|vedo|faccio"
+              ]
             },
             {
               "speaker": "npc",
-              "text": "Che bello! Ti piace cucinare?",
-              "hint": "Answer yes or no."
+              "text": "Che bello! Ti piace cucinare?"
             },
             {
               "speaker": "you",
               "text": "Sì, mi piace molto cucinare.",
-              "hint": "Sì, mi piace…"
+              "hint": "Answer yes or no: Sì, mi piace…",
+              "keywords": [
+                "mi piace|sì|no"
+              ]
             },
             {
               "speaker": "npc",
               "text": "Anch'io! Buon weekend!"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "a1-08-l6",
+      "title": "Che cosa hai fatto ieri?",
+      "minutes": 8,
+      "goal": "You can say a few things you did yesterday, with ready-made phrases.",
+      "takeaway": "Ho mangiato, ho visto, ho fatto. With andare: sono andato, a woman says sono andata.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-08-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Il sabato di solito ___ con gli amici.",
+          "options": [
+            "esco",
+            "esce",
+            "uscire",
+            "uscite"
+          ],
+          "answer": 0,
+          "explanation": "Io esco: uscire is irregular."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-08-l6-e02",
+          "topic": "passato-prossimo",
+          "stage": "learn",
+          "title": "Frasi pronte per ieri",
+          "body": "The past has its own unit at A2. Until then, these phrases go a long way.\n\n| | |\n|---|---|\n| I worked | ==ho lavorato== |\n| I ate | ==ho mangiato== |\n| I saw | ==ho visto== |\n| I did | ==ho fatto== |\n| I went | ==sono andato== (a woman: *andata*) |\n\nTo ask a friend: ==Che cosa hai fatto?==",
+          "examples": [
+            {
+              "it": "Ieri ho lavorato.",
+              "en": "Yesterday I worked."
+            },
+            {
+              "it": "Sabato ho visto un film.",
+              "en": "On Saturday I saw a film."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a1-08-l6-e03",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "ieri",
+              "right": "yesterday"
+            },
+            {
+              "left": "ieri sera",
+              "right": "last night"
+            },
+            {
+              "left": "stamattina",
+              "right": "this morning"
+            },
+            {
+              "left": "sabato scorso",
+              "right": "last Saturday"
+            },
+            {
+              "left": "la settimana scorsa",
+              "right": "last week"
+            }
+          ],
+          "explanation": "Scorso means last, and comes after the day: sabato scorso."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a1-08-l6-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Sabato sono andata al mare e ho mangiato una pizza.",
+          "question": "What did she do on Saturday?",
+          "options": [
+            "Went to the seaside and ate a pizza",
+            "Made a pizza at home",
+            "Worked at the seaside"
+          ],
+          "answer": 0,
+          "explanation": "Sono andata al mare: I went to the seaside. A woman is speaking."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-08-l6-e05",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Ieri sera ___ una pizza con Marta.",
+          "answers": [
+            "ho mangiato"
+          ],
+          "explanation": "Ho mangiato: I ate.",
+          "hint": "I ate"
+        },
+        {
+          "type": "sentence_build",
+          "id": "a1-08-l6-e06",
+          "stage": "practise",
+          "instruction": "Tocca le parole in ordine.",
+          "translation": "Yesterday I worked until six.",
+          "tiles": [
+            "Ieri",
+            "ho",
+            "lavorato",
+            "fino",
+            "alle",
+            "sei"
+          ],
+          "distractors": [
+            "sono",
+            "lavoro"
+          ],
+          "explanation": "Ho lavorato: I worked. Fino alle sei: until six."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-08-l6-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Ieri sera ho visto un film.",
+          "answers": [
+            "Ieri sera ho visto un film."
+          ],
+          "explanation": "Ho visto: I saw."
+        },
+        {
+          "type": "translate",
+          "id": "a1-08-l6-e08",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "What did you do yesterday?",
+          "answers": [
+            "Che cosa hai fatto ieri?"
+          ],
+          "explanation": "Hai fatto: you did.",
+          "also": [
+            "[Che cosa|Cosa|Che] hai fatto ieri",
+            "Ieri [che cosa|cosa|che] hai fatto"
+          ]
+        },
+        {
+          "type": "free_write",
+          "id": "a1-08-l6-e09",
+          "stage": "use",
+          "instruction": "Scrivi un messaggio.",
+          "prompt": "Write to Anna: say where you are going on Saturday, ask if she's coming, and say what time.",
+          "minWords": 10,
+          "checklist": [
+            "a greeting",
+            "the place and the time",
+            "a question for Anna"
+          ],
+          "modelAnswer": "Ciao Anna! Sabato vado al mercato. Vieni con me? Ci vediamo alle dieci in piazza. A sabato!"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-08-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa hai fatto sabato scorso? Say two or three things.",
+          "keywords": [
+            "ho|sono"
+          ],
+          "modelAnswer": "Sabato scorso ho lavorato. La sera ho visto un film e ho mangiato un gelato."
         }
       ]
     }
@@ -966,6 +1315,36 @@
       "it": "il fine settimana",
       "en": "weekend",
       "example": "Che cosa fai nel fine settimana?"
+    },
+    {
+      "it": "svegliarsi",
+      "en": "to wake up",
+      "example": "Mi sveglio alle sette."
+    },
+    {
+      "it": "alzarsi",
+      "en": "to get up",
+      "example": "La domenica mi alzo tardi."
+    },
+    {
+      "it": "lavarsi",
+      "en": "to wash",
+      "example": "Mi lavo e faccio colazione."
+    },
+    {
+      "it": "vestirsi",
+      "en": "to get dressed",
+      "example": "Mi vesto e poi esco."
+    },
+    {
+      "it": "ieri",
+      "en": "yesterday",
+      "example": "Ieri ho lavorato."
+    },
+    {
+      "it": "ieri sera",
+      "en": "last night",
+      "example": "Ieri sera ho visto un film."
     }
   ],
   "grammarTips": [

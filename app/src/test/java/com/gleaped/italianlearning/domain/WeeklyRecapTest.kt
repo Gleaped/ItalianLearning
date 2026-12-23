@@ -48,4 +48,14 @@ class WeeklyRecapTest {
         )
         assertEquals(Skill.LISTENING, WeeklyRecap.summarize(days, scores, thursday)!!.focus)
     }
+
+    @Test fun aFewSlipsAreNoWeakness() {
+        val days = listOf(DayCount(monday - 2, 1, 0))
+        fun week(vararg s: SkillScore) = WeeklyRecap.summarize(days, s.toList(), thursday)!!
+        val few = Accuracy(6, 2.0)
+        val fair = Accuracy(20, 15.0)
+        val good = Accuracy(20, 18.0)
+        assertNull(week(SkillScore(Skill.LISTENING, few, few), SkillScore(Skill.READING, fair, fair)).focus)
+        assertEquals("Last week you practised on 1 day (1 lesson). Reading went well: 90% right.", week(SkillScore(Skill.READING, good, good)).text)
+    }
 }

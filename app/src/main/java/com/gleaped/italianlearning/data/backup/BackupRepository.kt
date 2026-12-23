@@ -8,6 +8,7 @@ import com.gleaped.italianlearning.data.db.ExerciseResultEntity
 import com.gleaped.italianlearning.data.db.LessonProgressEntity
 import com.gleaped.italianlearning.data.db.SrsCardEntity
 import com.gleaped.italianlearning.data.settings.SettingsRepository
+import com.gleaped.italianlearning.data.writing.Drafts
 import com.gleaped.italianlearning.data.writing.WritingRepository
 import com.gleaped.italianlearning.domain.backup.Backup
 import com.gleaped.italianlearning.domain.backup.BackupCodec
@@ -27,6 +28,7 @@ class BackupRepository(
     private val settings: SettingsRepository,
     /** The app's private files folder, where the side stores live. */
     private val filesDir: File,
+    private val drafts: Drafts,
 ) {
     suspend fun export(nowMillis: Long): Backup {
         writing.load()
@@ -48,6 +50,7 @@ class BackupRepository(
             days = progress.allActivity().map { BackupDay(it.epochDay, it.lessonsCompleted, it.cardsReviewed) },
             writing = writing.entries.value,
             settings = settings.exportForBackup(),
+            drafts = drafts.all(),
             files = withContext(Dispatchers.IO) {
                 BackupCodec.SIDE_FILES.mapNotNull { name ->
                     runCatching { File(filesDir, name).takeIf { it.isFile }?.readText() }.getOrNull()?.let { name to it }
@@ -142,6 +145,8 @@ class BackupRepository(
         settings.clearLessonCheckpoints()
         if (backup.settings.isNotEmpty()) settings.clearLearnerData()
         settings.importFromBackup(backup.settings)
+        // An older backup knows nothing of drafts, so those on the phone stay.
+        backup.drafts?.let(drafts::replaceAll)
         return files.isNotEmpty() || cleared > 0
     }
 }

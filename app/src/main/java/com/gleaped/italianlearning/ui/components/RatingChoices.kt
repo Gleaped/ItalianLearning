@@ -34,20 +34,21 @@ private val Styles = mapOf(
 /**
  * The four recall ratings as a 2 × 2 grid of large, coloured buttons with plain labels (#6).
  * [whenBack] gives, per rating, when the card returns ("tomorrow", "in 6 days"); without it each
- * button says what the rating means instead.
+ * button says what the rating means instead. A [newWord] cannot have been forgotten.
  */
 @Composable
 fun RatingChoices(
     onRate: (Rating) -> Unit,
     modifier: Modifier = Modifier,
     whenBack: ((Rating) -> String)? = null,
+    newWord: Boolean = false,
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("How well did you know it?", style = MaterialTheme.typography.titleMedium)
+        Text(if (newWord) "Did you know it already?" else "How well did you know it?", style = MaterialTheme.typography.titleMedium)
         listOf(listOf(Rating.AGAIN, Rating.HARD), listOf(Rating.GOOD, Rating.EASY)).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { rating ->
-                    RatingButton(rating, whenBack?.invoke(rating), Modifier.weight(1f)) { onRate(rating) }
+                    RatingButton(rating, whenBack?.invoke(rating), Modifier.weight(1f), newWord) { onRate(rating) }
                 }
             }
         }
@@ -55,15 +56,16 @@ fun RatingChoices(
 }
 
 @Composable
-private fun RatingButton(rating: Rating, whenBack: String?, modifier: Modifier, onClick: () -> Unit) {
+private fun RatingButton(rating: Rating, whenBack: String?, modifier: Modifier, newWord: Boolean, onClick: () -> Unit) {
     val style = Styles.getValue(rating)
+    val label = if (newWord && rating == Rating.AGAIN) "New to me" else style.label
     val container = if (isDarkSurface()) style.dark else style.light
     val sub = whenBack?.let { "Back $it" } ?: style.meaning
     Button(
         onClick = onClick,
         modifier = modifier
             .heightIn(min = 64.dp)
-            .semantics { contentDescription = "${style.label}. $sub" },
+            .semantics { contentDescription = "$label. $sub" },
         shape = MaterialTheme.shapes.medium,
         colors = ButtonDefaults.buttonColors(
             containerColor = container,
@@ -71,7 +73,7 @@ private fun RatingButton(rating: Rating, whenBack: String?, modifier: Modifier, 
         ),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
-            Text(style.label, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            Text(label, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
     }

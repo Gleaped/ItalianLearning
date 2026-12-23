@@ -33,7 +33,7 @@
             "Venerdì"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Sabato sera faccio una cena a casa mia.»"
+          "explanation": "You hear: «Sabato sera faccio una cena a casa mia.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Pesce"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Cucino io: pasta al pomodoro e pollo con patate.»"
+          "explanation": "You hear: «Cucino io: pasta al pomodoro e pollo con patate.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Il pane"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Puoi portare il vino?»"
+          "explanation": "You hear: «Puoi portare il vino?»"
         },
         {
           "type": "flashcard",
@@ -109,7 +109,7 @@
             "A Bologna"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il treno per Bologna…»"
+          "explanation": "You hear: «Il treno per Bologna…»"
         },
         {
           "type": "listen_choose",
@@ -123,7 +123,7 @@
             "Dal sei"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il treno per Bologna delle dieci e trenta parte dal binario sei.»"
+          "explanation": "You hear: «Il treno per Bologna delle dieci e trenta parte dal binario sei.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Dieci minuti"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Il treno ha venti minuti di ritardo.»"
+          "explanation": "You hear: «Il treno ha venti minuti di ritardo.»"
         },
         {
           "type": "flashcard",
@@ -185,7 +185,7 @@
             "Un tè e un panino al formaggio"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Vorrei un caffè e un cornetto, per favore.»"
+          "explanation": "You hear: «Vorrei un caffè e un cornetto, per favore.»"
         },
         {
           "type": "listen_choose",
@@ -199,7 +199,7 @@
             "Un bicchiere d'acqua"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Sì, un bicchiere d'acqua.»"
+          "explanation": "You hear: «Sì, un bicchiere d'acqua.»"
         },
         {
           "type": "listen_choose",
@@ -213,7 +213,7 @@
             "Due euro e cinquanta"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Sono due euro e cinquanta.»"
+          "explanation": "You hear: «Sono due euro e cinquanta.»"
         },
         {
           "type": "flashcard",
@@ -261,7 +261,7 @@
             "Domani alle quattro"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Arrivo domani alle quattro…»"
+          "explanation": "You hear: «Arrivo domani alle quattro…»"
         },
         {
           "type": "listen_choose",
@@ -275,7 +275,7 @@
             "In treno"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Arrivo domani alle quattro con il treno.»"
+          "explanation": "You hear: «Arrivo domani alle quattro con il treno.»"
         },
         {
           "type": "listen_choose",
@@ -289,7 +289,7 @@
             "Una valigia grande"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Ho una valigia grande.»"
+          "explanation": "You hear: «Ho una valigia grande.»"
         },
         {
           "type": "flashcard",

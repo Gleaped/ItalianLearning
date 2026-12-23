@@ -124,6 +124,7 @@
           "stage": "use",
           "instruction": "Presentati ad alta voce.",
           "prompt": "Presentati: nome, città, lavoro.",
+          "promptHelp": "Introduce yourself: name, town, job.",
           "keywords": [
             "mi chiamo|sono",
             "abito|vivo|sono di",
@@ -250,13 +251,16 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno! Posso aiutarla?",
-              "hint": "Ask where the station is."
+              "text": "Buongiorno! Posso aiutarla?"
             },
             {
               "speaker": "you",
               "text": "Scusi, dov'è la stazione?",
-              "hint": "Scusi, dov'è…?"
+              "hint": "Ask where the station is: Scusi, dov'è…?",
+              "keywords": [
+                "dov'è|dove si trova|per andare",
+                "stazione"
+              ]
             },
             {
               "speaker": "npc",
@@ -265,7 +269,10 @@
             {
               "speaker": "you",
               "text": "Grazie mille!",
-              "hint": "Grazie mille!"
+              "hint": "Thank them.",
+              "keywords": [
+                "grazie"
+              ]
             }
           ]
         }
@@ -379,6 +386,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa fai il sabato? Di' tre frasi.",
+          "promptHelp": "What do you do on Saturdays? Say three sentences.",
           "keywords": [
             "sabato",
             "di solito|esco|vado|faccio|mangio|lavoro"
@@ -497,8 +505,8 @@
           ],
           "explanation": "A + person + piace + infinitive; mia sorella has no article.",
           "also": [
-            "[A mia sorella|Alla mia sorella] piace [cucinare|la cucina]",
-            "[A mia sorella|Mia sorella] [ama cucinare|adora cucinare]"
+            "A mia sorella piace [cucinare|la cucina]",
+            "Mia sorella [ama cucinare|adora cucinare]"
           ]
         },
         {
@@ -572,6 +580,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Presentati: come ti chiami, dove abiti e che cosa ti piace fare?",
+          "promptHelp": "Introduce yourself: your name, where you live and what you like doing.",
           "keywords": [
             "mi chiamo|sono",
             "abito|vivo",

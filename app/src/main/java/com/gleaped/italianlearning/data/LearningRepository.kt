@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import com.gleaped.italianlearning.content.CourseUnit
@@ -83,12 +84,12 @@ class LearningRepository(private val db: AppDatabase) {
         newCardCount(),
         newIntroducedTodayCount(),
         dailyNewCards,
-        day.flatMapLatest { srs.observeReviewedOldOn(it) },
-    ) { due, fresh, introducedToday, perDay, reviewedToday ->
+        combine(day.flatMapLatest { srs.observeReviewedOldOn(it) }, activeDays, day) { reviewed, days, today -> reviewed to ReviewLoad.cap(days, today) },
+    ) { due, fresh, introducedToday, perDay, (reviewedToday, cap) ->
         ReviewCounts(
-            due = ReviewLoad.shown(due, reviewedToday),
-            fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday)),
-            eased = ReviewLoad.eased(due, reviewedToday),
+            due = ReviewLoad.shown(due, reviewedToday, cap),
+            fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday, cap)),
+            eased = ReviewLoad.eased(due, reviewedToday, cap),
         )
     }
 
@@ -334,12 +335,13 @@ class LearningRepository(private val db: AppDatabase) {
         val day = today()
         val waiting = srs.dueReviews(day)
         val reviewedToday = srs.reviewedOldOn(day)
+        val cap = ReviewLoad.cap(activeDays.first(), day)
         val (old, allowance) = ReviewLoad.split(
-            due = ReviewLoad.shown(waiting.size, reviewedToday),
-            fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))),
+            due = ReviewLoad.shown(waiting.size, reviewedToday, cap),
+            fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day), cap)),
             limit = limit,
         )
-        val due = waiting.take(old)
+        val due = if (old >= waiting.size) waiting else waiting.sortedByDescending { Fsrs.recallOn(it.toState(), day) }.take(old)
         if (allowance == 0) return due
         // About a quarter of the day's new cards are grammar, so rules are not stuck behind the vocabulary.
         val grammar = srs.newGrammarCards((allowance + 3) / 4)
@@ -428,6 +430,7 @@ class LearningRepository(private val db: AppDatabase) {
                     dueEpochDay = c.dueEpochDay,
                     lapses = c.lapses,
                     firstEpochDay = c.firstReviewedEpochDay,
+                    example = com.gleaped.italianlearning.domain.practice.WalkRound.example(c.example),
                 )
             }
     }
@@ -440,8 +443,9 @@ class LearningRepository(private val db: AppDatabase) {
         val day = today()
         val due = srs.dueReviewCount(day)
         val reviewedToday = srs.reviewedOldOn(day)
-        val fresh = ReviewLoad.newLeft(due, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))
-        return ReviewLoad.shown(due, reviewedToday) + minOf(srs.newCount(), fresh)
+        val cap = ReviewLoad.cap(activeDays.first(), day)
+        val fresh = ReviewLoad.newLeft(due, reviewedToday, dailyNewCards, srs.newIntroducedOn(day), cap)
+        return ReviewLoad.shown(due, reviewedToday, cap) + minOf(srs.newCount(), fresh)
     }
 
     suspend fun practicedToday(): Boolean {

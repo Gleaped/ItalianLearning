@@ -155,8 +155,7 @@
           "answers": [
             "L'anno prossimo cercherò un'altra casa."
           ],
-          "explanation": "l'anno prossimo = next year",
-          "slow": true
+          "explanation": "l'anno prossimo = next year"
         },
         {
           "type": "speak_respond",
@@ -364,8 +363,7 @@
           "answers": [
             "La settimana prossima sarò a Roma."
           ],
-          "explanation": "la settimana prossima = next week",
-          "slow": true
+          "explanation": "la settimana prossima = next week"
         },
         {
           "type": "speak_respond",
@@ -548,8 +546,7 @@
           "answers": [
             "Il treno regionale è più economico."
           ],
-          "explanation": "economico = cheap, inexpensive",
-          "slow": true
+          "explanation": "economico = cheap, inexpensive"
         },
         {
           "type": "speak_respond",
@@ -654,7 +651,10 @@
             "di",
             "meno"
           ],
-          "explanation": "Relative superlative: il + noun + più + adjective + di + article (del quartiere)."
+          "explanation": "Relative superlative: il + noun + più + adjective + di + article (del quartiere).",
+          "accepted": [
+            "Questo ristorante è il più economico del quartiere"
+          ]
         },
         {
           "type": "gap_fill",
@@ -702,8 +702,7 @@
           "answers": [
             "Tra due giorni partirò per le vacanze."
           ],
-          "explanation": "tra / fra (due giorni) = in (two days' time)",
-          "slow": true
+          "explanation": "tra / fra (due giorni) = in (two days' time)"
         },
         {
           "type": "speak_respond",
@@ -901,8 +900,7 @@
           "answers": [
             "È stato il viaggio peggiore della mia vita."
           ],
-          "explanation": "peggiore = worse (adjective)",
-          "slow": true
+          "explanation": "peggiore = worse (adjective)"
         },
         {
           "type": "roleplay",

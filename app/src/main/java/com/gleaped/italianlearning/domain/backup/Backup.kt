@@ -66,6 +66,8 @@ data class Backup(
     val files: Map<String, String> = emptyMap(),
     /** Settings and the learner's counters, by name (see [PreferenceCodec]). What belongs to one phone is left out. */
     val settings: Map<String, String> = emptyMap(),
+    /** Texts begun and not finished, by exercise id; null in a backup from before they were kept. */
+    val drafts: Map<String, String>? = null,
 )
 
 /** The backup file format. Pure Kotlin. */

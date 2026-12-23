@@ -14,4 +14,13 @@ class Drafts(context: Context) {
         if (exerciseId == null) return
         prefs.edit { if (text.isBlank()) remove(exerciseId) else putString(exerciseId, text) }
     }
+
+    /** Every draft, for a backup. */
+    fun all(): Map<String, String> = prefs.all.mapNotNull { (id, text) -> (text as? String)?.let { id to it } }.toMap()
+
+    /** Puts back what [all] saved, in place of what is here. */
+    fun replaceAll(drafts: Map<String, String>) = prefs.edit {
+        clear()
+        drafts.forEach { (id, text) -> putString(id, text) }
+    }
 }

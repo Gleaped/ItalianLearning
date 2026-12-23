@@ -270,9 +270,11 @@ object DayPlan {
 
     /**
      * "Ancora un po'?": every other time the next episode (somebody to talk to once the story is read), and in between
-     * the rounds that no plan holds, one after another, so that they are met at all.
+     * the rounds that no plan holds, one after another, so that they are met at all. A day whose plan had no
+     * lesson ([lessonToday] false) offers that first: whoever has time left mostly wants to get on.
      */
-    fun more(d: DayInput): SessionStep? {
+    fun more(d: DayInput, lessonToday: Boolean = true): SessionStep? {
+        if (!lessonToday) d.lesson?.let { return lessonStep(it) }
         val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
@@ -341,25 +343,30 @@ object DayPlan {
 data class SessionLog(
     /** Sentences the learner said or wrote correctly. */
     val said: List<String> = emptyList(),
-    /** Things missed before and right today. */
+    /** Those of [said] that were spoken aloud. */
+    val spoken: Set<String> = emptySet(),
+    /** Things missed on an earlier day and right today. */
     val learned: List<String> = emptyList(),
     /** Course lines heard today, to listen to once more. */
     val lines: List<String> = emptyList(),
 ) {
-    fun withSaid(text: String): SessionLog = if (words(text) < MIN_WORDS) this else copy(said = add(said, text))
+    fun withSaid(text: String, aloud: Boolean = false): SessionLog =
+        if (words(text) < MIN_WORDS) this else copy(said = add(said, text), spoken = if (aloud) spoken + clean(text) else spoken)
     fun withLearned(text: String): SessionLog = if (text.isBlank() || text.length > MAX_LENGTH) this else copy(learned = add(learned, text))
     fun withLine(text: String): SessionLog = if (words(text) < MIN_WORDS) this else copy(lines = add(lines, text))
 
-    /** One or two sentences worth showing: the longest, in the order they were said. */
+    /** One or two sentences worth showing: spoken ones before written ones, then the longest, in the order they came. */
     fun best(count: Int = 2): List<String> {
-        val chosen = said.sortedByDescending { words(it) }.take(count).toSet()
+        val chosen = said.sortedWith(compareByDescending<String> { it in spoken }.thenByDescending { words(it) }).take(count).toSet()
         return said.filter { it in chosen }
     }
 
     private fun words(text: String): Int = text.trim().split(' ').count { it.isNotBlank() }
 
+    private fun clean(text: String): String = text.trim().replaceFirstChar { it.uppercase() }
+
     private fun add(list: List<String>, text: String): List<String> {
-        val clean = text.trim().replaceFirstChar { it.uppercase() }
+        val clean = clean(text)
         return if (list.any { it.equals(clean, ignoreCase = true) }) list else (list + clean).takeLast(MAX_KEPT)
     }
 
