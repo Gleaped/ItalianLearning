@@ -17,7 +17,7 @@ data class WalkCard(
 )
 
 /** A question of "Botta e risposta" and one way to answer it. */
-data class WalkQuestion(val id: String, val question: String, val answer: String, val manVoice: Boolean)
+data class WalkQuestion(val id: String, val question: String, val answer: String, val manVoice: Boolean, /** Who says the answer; null for the voice its words ask for. */ val answerVoice: Boolean? = manVoice)
 
 /** One prompt in the round: [card] is an index into the chosen cards, [pass] 0 the first time. */
 data class WalkStep(val card: Int, val pass: Int)
@@ -75,7 +75,7 @@ object WalkRound {
             val words = asked.split(' ').size
             val fits = '?' in asked && words <= MAX_QUESTION_WORDS && e.image == null && e.modelAnswer.isNotBlank() &&
                 e.modelAnswer.split(' ').size <= MAX_ANSWER_WORDS && !NEEDS_THE_PAGE.containsMatchIn(asked)
-            if (fits) WalkQuestion("q:${c.lessonId}/${c.exerciseIndex}", asked, e.modelAnswer, e.manVoice) else null
+            if (fits) WalkQuestion("q:${c.lessonId}/${c.exerciseIndex}", asked, e.modelAnswer, e.manVoice, e.manVoice.takeUnless { e.modelInOwnVoice }) else null
         }.distinctBy { it.question }
         val (resting, ready) = all.shuffled(random).partition { q -> walked[q.id]?.let { today - it < REST_DAYS } == true }
         return (ready + resting).take(size)

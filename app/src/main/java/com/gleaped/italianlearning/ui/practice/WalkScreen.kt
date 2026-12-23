@@ -95,8 +95,8 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         val finishedLessons = container.learning.completedLessonIds.first()
         val content = container.content.load()
         val pool = withContext(Dispatchers.IO) {
-            WalkRound.questions(SpeakingMix.candidates(content.units.values, finishedLessons), today, container.settings.walked(), Random(System.nanoTime()), size = Int.MAX_VALUE)
-                .filter { voice.canSay(it.question, it.manVoice) && voice.canSay(it.answer, it.manVoice) }
+            WalkRound.questions(SpeakingMix.candidates(content.units.values, finishedLessons) + container.speakingQuestions(content.units.values, finishedLessons), today, container.settings.walked(), Random(System.nanoTime()), size = Int.MAX_VALUE)
+                .filter { voice.canSay(it.question, it.manVoice) && voice.canSay(it.answer, it.answerVoice) }
         }
         val before = questions.map { it.id }.toSet()
         questions = (pool.filter { it.id !in before } + pool.filter { it.id in before }).take(WalkRound.QUESTIONS)
@@ -118,7 +118,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian, c[it.card].example.takeIf { _ -> it.pass > 0 }) } }.orEmpty()
     }
     val talk = remember(questions) {
-        questions.map { SpokenPrompt(it.question, it.answer, question = SpokenQuestion(it.manVoice, WalkRound.QUESTION_PAUSE_MS, WalkRound.echoPause(it.answer))) }
+        questions.map { SpokenPrompt(it.question, it.answer, question = SpokenQuestion(it.manVoice, it.answerVoice, WalkRound.QUESTION_PAUSE_MS, WalkRound.echoPause(it.answer))) }
     }
     val prompts = if (asking) talk else words
     heard.value = { index ->

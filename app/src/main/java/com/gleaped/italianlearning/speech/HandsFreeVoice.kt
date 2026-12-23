@@ -21,7 +21,7 @@ data class SpokenPrompt(
 )
 
 /** For a prompt that is a question in Italian: its cue is said in Italian, and the answer comes once, with time to say it after. */
-data class SpokenQuestion(val manVoice: Boolean, val answerPauseMs: Long, val echoPauseMs: Long)
+data class SpokenQuestion(val manVoice: Boolean, val answerVoice: Boolean?, val answerPauseMs: Long, val echoPauseMs: Long)
 
 enum class HandsFreeStatus { STARTING, READY, NO_ITALIAN, UNAVAILABLE }
 
@@ -171,7 +171,7 @@ class HandsFreeVoice(
             }
         }
         _answered.value = true
-        sayItalian(text, prompt.question?.manVoice, r.rate, "h$mine-$index-$again", next)
+        sayItalian(text, prompt.question?.answerVoice, r.rate, "h$mine-$index-$again", next)
     }
 
     /** In the recorded voice when there is one, else in the phone's. */

@@ -546,6 +546,13 @@ def collect_practice(out: Lines):
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
             out.add(line.split("|")[3])
+    # Parla: the everyday questions and their answers (SpeakingQuestions.parse), each in the voice its words ask for.
+    f = practice / "questions.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("#") and line.count("|") == 4:
+                out.add(line.split("|")[1].strip())
+                out.add(line.split("|")[4].strip())
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():
