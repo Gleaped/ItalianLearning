@@ -22,6 +22,7 @@ import com.gleaped.italianlearning.domain.tutor.MistakeExplainer
 import com.gleaped.italianlearning.domain.writing.WritingChecker
 import com.gleaped.italianlearning.domain.writing.WritingReport
 import kotlinx.coroutines.Dispatchers
+import com.gleaped.italianlearning.domain.srs.CoreWords
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -52,6 +53,13 @@ class DictionaryRepository(context: Context) {
     private val appContext = context.applicationContext
     private val mutex = Mutex()
     @Volatile private var availability: DictionaryAvailability? = null
+
+    /** Short meanings and sentences for the common words; without them the dictionary's own are shown. */
+    private val coreWords: CoreWords by lazy {
+        runCatching { CoreWords.parse(appContext.assets.open(CoreWords.ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }) }
+            .onFailure { Log.w(TAG, "core words not readable", it) }
+            .getOrDefault(CoreWords.NONE)
+    }
 
     suspend fun availability(): DictionaryAvailability {
         availability?.let { return it }
@@ -234,7 +242,7 @@ class DictionaryRepository(context: Context) {
             null,
             SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
         )
-        val store = SqliteDictionaryStore(db)
+        val store = SqliteDictionaryStore(db, coreWords)
         return DictionaryAvailability.Ready(DictionaryLookup(store), store.meta())
     }
 
@@ -305,7 +313,7 @@ class DictionaryRepository(context: Context) {
 }
 
 /** [DictionaryStore] over a read-only SQLiteDatabase, running the SQL in [DictionarySql]. */
-private class SqliteDictionaryStore(private val db: SQLiteDatabase) : DictionaryStore {
+private class SqliteDictionaryStore(private val db: SQLiteDatabase, private val coreWords: CoreWords) : DictionaryStore {
 
     override fun formsByNorm(norm: String, limit: Int): List<Pair<FormMatch, LemmaRow>> =
         db.rawQuery(DictionarySql.FORMS_BY_NORM, arrayOf(norm, limit.toString())).use { c ->
@@ -378,5 +386,6 @@ private class SqliteDictionaryStore(private val db: SQLiteDatabase) : Dictionary
         freqRank = if (isNull(o + 8)) null else getInt(o + 8),
         notes = str(o + 9),
         formsJson = str(o + 10) ?: "{}",
+        core = coreWords.find(str(o + 1).orEmpty(), str(o + 2).orEmpty()),
     )
 }

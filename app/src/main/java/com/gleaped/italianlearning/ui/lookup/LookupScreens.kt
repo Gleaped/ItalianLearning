@@ -510,7 +510,7 @@ private fun DeckButton(lemma: LemmaRow, sentence: String? = null) {
             onClick = {
                 container.appScope.launch {
                     // A word saved from a text keeps the sentence it was met in as its example.
-                    container.learning.addDictionaryWord(lemma.id, lemma.lemma, lemma.glosses, sentence ?: lemma.exampleIt)
+                    container.learning.addDictionaryWord(lemma.id, lemma.lemma, lemma.plainMeaning?.let(::listOf) ?: lemma.glosses, sentence ?: lemma.core?.example ?: lemma.exampleIt)
                 }
             },
         ) { Text(if (sentence != null) "Add to my deck with this sentence" else "Add to my review deck") }
@@ -540,6 +540,11 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail?
             fullSenses -> emptyList()
             allGlosses -> lemma.glosses
             else -> lemma.glosses.take(3)
+        }
+        // A common word starts with its everyday meaning; the dictionary's list comes after it.
+        lemma.plainMeaning?.let {
+            Text(it, style = MaterialTheme.typography.titleMedium)
+            lemma.core?.example?.let { ex -> ItalianText(ex, style = MaterialTheme.typography.bodyLarge) }
         }
         if (glosses.isEmpty()) {
             // nothing: the senses follow below

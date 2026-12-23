@@ -526,6 +526,12 @@ def collect_practice(out: Lines):
     if f.exists():
         for p in json.loads(f.read_text(encoding="utf-8")).get("phrases", []):
             out.add(p.get("it"))
+    # Parole di base: the word on the card and its sentence (CoreDeck.front, CoreDeck.example).
+    f = practice / "core_words.json"
+    if f.exists():
+        for w in json.loads(f.read_text(encoding="utf-8")):
+            out.add(for_card(w.get("front") or w["lemma"]))
+            out.add(w["example"])
     # Diario: the day's prompt, written in Kotlin.
     diary = ROOT / "app/src/main/java/com/gleaped/italianlearning/domain/writing/Diary.kt"
     if diary.exists():

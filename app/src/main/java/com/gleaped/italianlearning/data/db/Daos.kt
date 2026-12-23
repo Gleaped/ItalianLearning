@@ -119,6 +119,13 @@ interface SrsDao {
     @Query("UPDATE srs_cards SET example = :example WHERE id = :id OR id = :twinId")
     suspend fun setExample(id: String, twinId: String, example: String)
 
+    @Query("SELECT * FROM srs_cards WHERE sourceUnitId = :unitId")
+    suspend fun ofUnit(unitId: String): List<SrsCardEntity>
+
+    /** New text for a card; when it is due stays as it was. */
+    @Query("UPDATE srs_cards SET front = :front, back = :back, example = :example WHERE id = :id")
+    suspend fun setText(id: String, front: String, back: String, example: String?)
+
     @Query("DELETE FROM srs_cards WHERE id = :id OR id = :twinId")
     suspend fun delete(id: String, twinId: String)
 

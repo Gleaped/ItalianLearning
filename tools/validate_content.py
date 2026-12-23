@@ -270,6 +270,27 @@ def check_unit(ref, r: Report):
     return unit
 
 
+def check_core_words(r: Report):
+    """Parole di base: one short meaning and one sentence for each word, no word twice."""
+    path = ROOT / "app" / "src" / "main" / "assets" / "practice" / "core_words.json"
+    keys, fronts = set(), set()
+    for w in json.loads(path.read_text(encoding="utf-8")):
+        where = f"core_words.json/{w.get('lemma')}"
+        for field in ("lemma", "pos", "meaning", "example"):
+            if not str(w.get(field, "")).strip():
+                r.error(where, f"no {field}")
+        if len(w.get("meaning", "")) > 60:
+            r.error(where, "meaning longer than 60 characters")
+        if w.get("example", "")[-1:] not in ".!?…»":
+            r.error(where, "the sentence has no full stop")
+        key = (w.get("lemma"), w.get("pos"))
+        front = (w.get("front") or w.get("lemma"), None if w.get("front") else w.get("pos"))
+        if key in keys or front in fronts:
+            r.error(where, "listed twice")
+        keys.add(key)
+        fronts.add(front)
+
+
 def main(argv):
     r = Report()
     course = json.loads((COURSE_DIR / "course.json").read_text(encoding="utf-8"))
@@ -321,6 +342,8 @@ def main(argv):
                 for v in node:
                     walk(v)
         walk(ref)
+    if not wanted:
+        check_core_words(r)
     for w in r.warnings:
         print("warning:", w)
     for e in r.errors:

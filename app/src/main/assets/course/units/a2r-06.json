@@ -186,6 +186,7 @@
           "answers": [
             "lavorerò"
           ],
+          "hint": "lavorare – io",
           "explanation": "Regular -are verb: the a becomes e."
         },
         {
@@ -806,7 +807,7 @@
               "bucket": 1
             },
             {
-              "text": "Il tempo è … di ieri.",
+              "text": "Cerco un lavoro … di questo.",
               "bucket": 0
             },
             {

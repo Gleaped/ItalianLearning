@@ -39,6 +39,7 @@ object WhatsNew {
         WhatsNewNote(31, "New: four more conversations for beginners (an ice cream, a taxi, a classmate, a hotel). And one session in four is now built around a text to read or listen to."),
         WhatsNewNote(32, "New: fill-in questions say which form they want, and questions with two possible answers now accept both. The voices read only the Italian: no names, slashes or English tasks."),
         WhatsNewNote(33, "New: tap words into a text instead of typing them, and other good word orders count as right. The first day is a full session, and the longest answer is no longer a giveaway."),
+        WhatsNewNote(34, "New: the 2,400 most common words of Italian now have a short, clear meaning and an everyday sentence, written for this app. You see them on the daily word cards in Ripasso, also on the cards you already have, and first of all in the dictionary."),
     )
 
     /** The newest note the learner has not dismissed yet. */
