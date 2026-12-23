@@ -17,6 +17,12 @@ enum class StartLevel(val id: String, val italian: String, val english: String, 
         /** The course levels in order; the first four are the ones a learner can start at. */
         val LEVEL_ORDER = listOf("A1", "A2", "B1", "B2", "C1")
 
+        /** How soon an item of [level] should come up for a learner at [learner]: their own level first, then easier ones, then harder ones. */
+        fun distance(level: String, learner: String): Int {
+            val gap = LEVEL_ORDER.indexOf(learner) - LEVEL_ORDER.indexOf(level)
+            return if (gap >= 0) gap else LEVEL_ORDER.size - gap
+        }
+
         /** The highest of the [offered] levels that is not above [learner]; the lowest when all are. */
         fun fit(learner: String, offered: List<String>): String {
             val at = LEVEL_ORDER.indexOf(learner)

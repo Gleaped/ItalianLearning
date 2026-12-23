@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.Repertoire
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 
 /**
@@ -42,7 +43,8 @@ fun RepertoireSection(onPractise: () -> Unit) {
     }
     if (bank.isEmpty()) return
     var showAll by remember { mutableStateOf(false) }
-    val next = remember(bank, uses.size) { Repertoire.targets(bank, uses, "B2") }
+    val level = rememberLearnerLevel() ?: "B2"
+    val next = remember(bank, uses.size, level) { Repertoire.targets(bank, uses, level) }
     val used = bank.count { it.id in uses }
     val owned = bank.count { (uses[it.id]?.days ?: 0) >= Repertoire.OWNED_DAYS }
 

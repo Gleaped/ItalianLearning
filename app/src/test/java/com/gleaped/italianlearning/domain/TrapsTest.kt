@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.practice.Trap
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.practice.TrapKind
 import com.gleaped.italianlearning.domain.practice.TrapMode
@@ -68,5 +69,13 @@ class TrapsTest {
         val states = mapOf("x" to TrapState(2, 55, 1), "y" to TrapState(0, 50, 3))
         assertEquals(states, Traps.deserialize(Traps.serialize(states)))
         assertEquals(emptyMap<String, TrapState>(), Traps.deserialize("junk\nline"))
+    }
+
+    @Test
+    fun newTrapsStartAtTheLearnersLevel() {
+        val bank = listOf("A1", "A2", "B1", "B2", "C1").flatMap { l -> (1..4).map { Trap(id = "$l$it", kind = "SAYING", level = l, en = "e", right = "r$l$it", wrong = listOf("w"), why = "y") } }
+        val levels = Traps.round(bank, emptyMap(), today = 100, size = 8, random = Random(3), level = "C1").map { it.trap.level }
+        assertEquals(setOf("C1", "B2"), levels.toSet())
+        assertEquals(setOf("A1", "A2"), Traps.round(bank, emptyMap(), today = 100, size = 8, random = Random(3), level = "A2").map { it.trap.level }.toSet())
     }
 }

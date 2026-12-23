@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlin.random.Random
 
 @Serializable
@@ -44,7 +45,7 @@ object FormalDrill {
     fun question(pair: FormalPair, toLei: Boolean): FormalQuestion =
         if (toLei) FormalQuestion(pair.tu, true, pair.lei, pair.why, pair.id) else FormalQuestion(pair.lei.first(), false, listOf(pair.tu) + pair.tuAlso, pair.why, pair.id)
 
-    /** A round: the pairs due again first ([DrillMemory.pick]), then new ones. */
+    /** A round: the pairs due again first ([DrillMemory.pick]), then new ones, those at the learner's [level] first. */
     fun round(
         pairs: List<FormalPair>,
         mode: FormalMode,
@@ -52,8 +53,9 @@ object FormalDrill {
         size: Int = ROUND,
         memory: Map<String, ItemMemory> = emptyMap(),
         today: Long = 0,
+        level: String = "C1",
     ): List<FormalQuestion> =
-        DrillMemory.pick(pairs.shuffled(random), { it.id }, memory, today, size, random).map { pair ->
+        DrillMemory.pick(pairs.shuffled(random).sortedBy { StartLevel.distance(it.level, level) }, { it.id }, memory, today, size, random).map { pair ->
             val toLei = when (mode) {
                 FormalMode.TO_LEI -> true
                 FormalMode.TO_TU -> false

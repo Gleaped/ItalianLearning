@@ -183,11 +183,9 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     val savedLesson = savedUnit?.lessons?.firstOrNull { it.id == saved?.lessonId }
     val next = o.progress.nextLesson()
     val level = next?.first?.level ?: "C1"
-    // B2 is what the exam asks for, so its papers come before C1.
     val lesson = when {
         savedUnit != null && savedLesson != null -> savedUnit to savedLesson
-        level == "C1" && o.nextExam != null -> o.nextExam
-        else -> next
+        else -> DayPlan.mainLesson(level, next, o.nextExam, examAhead = o.examDateEpochDay >= today)
     }
     fun item(unit: CourseUnit, l: Lesson) = PlanItem(l.id, l.title, l.minutes, unit.id)
     fun text(t: TextSuggestion?): PlanItem? = t?.let { sug ->

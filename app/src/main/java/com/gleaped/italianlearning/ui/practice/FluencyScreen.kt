@@ -84,7 +84,7 @@ fun FluencyScreen(onBack: () -> Unit) {
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
-    val prompt = Diary.promptFor(today, level, shift)
+    val prompt = Diary.promptFor(today + PROMPT_OFFSET, level, shift)
 
     var phase by remember { mutableStateOf(FluencyPhase.SETUP) }
     var round by remember { mutableIntStateOf(0) }
@@ -272,3 +272,6 @@ private fun RoundLine(number: Int, m: FluencyMeasure) {
         )
     }
 }
+
+/** Days ahead of the diary's question, so that both do not ask the same thing on one day. */
+private const val PROMPT_OFFSET = 5L

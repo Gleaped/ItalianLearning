@@ -1308,6 +1308,226 @@
     "Non ho saputo che fossi qui."
    ],
    "why": "Not knowing is a state: non sapevo. Ho saputo means “I found out”."
+  },
+  {
+   "id": "ff-assume",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "I assume you've already eaten.",
+   "right": "Immagino che tu abbia già mangiato.",
+   "wrong": [
+    "Assumo che tu abbia già mangiato."
+   ],
+   "why": "Assumere means “to hire” or “to take on”. For “I assume” say immagino or suppongo, with the congiuntivo."
+  },
+  {
+   "id": "ff-evidence",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "There's no evidence against him.",
+   "right": "Non ci sono prove contro di lui.",
+   "wrong": [
+    "Non c'è evidenza contro di lui."
+   ],
+   "why": "Evidence in a case is le prove. Evidenza is the quality of being obvious."
+  },
+  {
+   "id": "ff-ultimately",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "Ultimately, the decision is yours.",
+   "right": "In definitiva, la decisione è tua.",
+   "wrong": [
+    "Ultimamente, la decisione è tua."
+   ],
+   "why": "Ultimamente means “lately”. “Ultimately” is in definitiva or in fin dei conti."
+  },
+  {
+   "id": "ff-actual",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "The actual cost was higher.",
+   "right": "Il costo effettivo era più alto.",
+   "wrong": [
+    "Il costo attuale era più alto."
+   ],
+   "why": "Attuale means “current”. “Actual” is effettivo or reale."
+  },
+  {
+   "id": "ff-consistent",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "His story isn't consistent.",
+   "right": "Il suo racconto non è coerente.",
+   "wrong": [
+    "Il suo racconto non è consistente."
+   ],
+   "why": "Consistente means “substantial”. Something that does not contradict itself is coerente."
+  },
+  {
+   "id": "ff-dramatic",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "There's been a dramatic rise in prices.",
+   "right": "C'è stato un forte aumento dei prezzi.",
+   "wrong": [
+    "C'è stato un drammatico aumento dei prezzi."
+   ],
+   "why": "Drammatico is about tragedy. A “dramatic” change is forte, netto or notevole."
+  },
+  {
+   "id": "ff-confident",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "I'm confident it will work.",
+   "right": "Sono sicuro che funzionerà.",
+   "wrong": [
+    "Sono confidente che funzionerà."
+   ],
+   "why": "Un confidente is somebody you tell secrets to. “Confident” is sicuro or fiducioso."
+  },
+  {
+   "id": "ff-injury",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "He suffered a serious injury.",
+   "right": "Ha riportato una grave ferita.",
+   "wrong": [
+    "Ha riportato una grave ingiuria."
+   ],
+   "why": "Ingiuria is an insult. An injury is una ferita, or una lesione in medical language."
+  },
+  {
+   "id": "ff-apology",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "The minister made a public apology.",
+   "right": "Il ministro ha fatto delle scuse pubbliche.",
+   "wrong": [
+    "Il ministro ha fatto un'apologia pubblica."
+   ],
+   "why": "Apologia is a speech in praise or defence of something. An apology is le scuse."
+  },
+  {
+   "id": "ff-comprehensive",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "It's a comprehensive report.",
+   "right": "È una relazione completa.",
+   "wrong": [
+    "È una relazione comprensiva."
+   ],
+   "why": "Comprensivo is said of an understanding person. A comprehensive report is completa."
+  },
+  {
+   "id": "ff-delusion",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "It was just a delusion.",
+   "right": "Era solo un'illusione.",
+   "wrong": [
+    "Era solo una delusione."
+   ],
+   "why": "Delusione means “disappointment”. A delusion is un'illusione."
+  },
+  {
+   "id": "ff-support",
+   "kind": "FALSE_FRIEND",
+   "level": "C1",
+   "en": "I support your proposal.",
+   "right": "Sostengo la tua proposta.",
+   "wrong": [
+    "Sopporto la tua proposta."
+   ],
+   "why": "Sopportare means “to put up with”. To support an idea is sostenere or appoggiare."
+  },
+  {
+   "id": "s-piu-piu",
+   "kind": "STRUCTURE",
+   "level": "C1",
+   "en": "The more I read, the more I understand.",
+   "right": "Più leggo, più capisco.",
+   "wrong": [
+    "Il più leggo, il più capisco."
+   ],
+   "why": "The pair is più… più…, with no article."
+  },
+  {
+   "id": "s-vorrei-che-avessi",
+   "kind": "STRUCTURE",
+   "level": "C1",
+   "en": "I wish you had told me.",
+   "right": "Vorrei che me l'avessi detto.",
+   "wrong": [
+    "Desidero che me l'hai detto."
+   ],
+   "why": "A wish about the past: vorrei che + congiuntivo trapassato."
+  },
+  {
+   "id": "s-si-dice-che",
+   "kind": "STRUCTURE",
+   "level": "C1",
+   "en": "He's said to be very rich.",
+   "right": "Si dice che sia molto ricco.",
+   "wrong": [
+    "È detto essere molto ricco."
+   ],
+   "why": "Hearsay is si dice che + congiuntivo, or pare che."
+  },
+  {
+   "id": "s-mi-hanno-detto-di",
+   "kind": "STRUCTURE",
+   "level": "C1",
+   "en": "I was told to wait.",
+   "right": "Mi hanno detto di aspettare.",
+   "wrong": [
+    "Sono stato detto di aspettare."
+   ],
+   "why": "Only a direct object can become the subject of a passive. You say something to somebody, so: mi hanno detto."
+  },
+  {
+   "id": "s-fare-riparare",
+   "kind": "STRUCTURE",
+   "level": "C1",
+   "en": "I had my car repaired.",
+   "right": "Ho fatto riparare la macchina.",
+   "wrong": [
+    "Ho avuto la macchina riparata."
+   ],
+   "why": "Having something done is fare + infinitive."
+  },
+  {
+   "id": "c-pane-al-pane",
+   "kind": "SAYING",
+   "level": "C1",
+   "en": "Let's call a spade a spade.",
+   "right": "Diciamo pane al pane e vino al vino.",
+   "wrong": [
+    "Chiamiamo una vanga una vanga."
+   ],
+   "why": "Italian calls bread bread and wine wine."
+  },
+  {
+   "id": "c-occhio-testa",
+   "kind": "SAYING",
+   "level": "C1",
+   "en": "It cost an arm and a leg.",
+   "right": "È costato un occhio della testa.",
+   "wrong": [
+    "È costato un braccio e una gamba."
+   ],
+   "why": "In Italian something dear costs an eye out of your head."
+  },
+  {
+   "id": "c-goccia-vaso",
+   "kind": "SAYING",
+   "level": "C1",
+   "en": "That was the last straw.",
+   "right": "È stata la goccia che ha fatto traboccare il vaso.",
+   "wrong": [
+    "È stata l'ultima paglia."
+   ],
+   "why": "The Italian image is the drop that makes the vase overflow."
   }
  ]
 }

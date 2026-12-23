@@ -870,6 +870,266 @@
    ],
    "why": "Stare a cuore (matter to): mi sta a cuore.",
    "level": "B2"
+  },
+  {
+   "id": "k67",
+   "s": "___ un problema",
+   "en": "tackle a problem",
+   "answer": "affrontare",
+   "wrong": [
+    "fare",
+    "prendere",
+    "dare"
+   ],
+   "why": "Affrontare un problema (tackle a problem).",
+   "level": "C1"
+  },
+  {
+   "id": "k68",
+   "s": "I nodi prima o poi ___ al pettine",
+   "en": "sooner or later things come to a head",
+   "answer": "vengono",
+   "wrong": [
+    "vanno",
+    "tornano",
+    "cadono"
+   ],
+   "why": "I nodi prima o poi vengono al pettine (sooner or later things come to a head).",
+   "level": "C1"
+  },
+  {
+   "id": "k69",
+   "s": "___ un accordo",
+   "en": "reach an agreement",
+   "answer": "raggiungere",
+   "wrong": [
+    "prendere",
+    "portare",
+    "mettere"
+   ],
+   "why": "Raggiungere un accordo (reach an agreement).",
+   "level": "C1"
+  },
+  {
+   "id": "k70",
+   "s": "___ un ruolo importante",
+   "en": "play an important role",
+   "answer": "svolgere",
+   "wrong": [
+    "suonare",
+    "mettere",
+    "portare"
+   ],
+   "why": "Svolgere un ruolo importante (play an important role).",
+   "level": "C1"
+  },
+  {
+   "id": "k71",
+   "s": "___ un'ipotesi",
+   "en": "put forward a hypothesis",
+   "answer": "formulare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "tirare"
+   ],
+   "why": "Formulare un'ipotesi (put forward a hypothesis).",
+   "level": "C1"
+  },
+  {
+   "id": "k72",
+   "s": "___ in discussione",
+   "en": "call into question",
+   "answer": "mettere",
+   "wrong": [
+    "tenere",
+    "prendere",
+    "dare"
+   ],
+   "why": "Mettere in discussione (call into question).",
+   "level": "C1"
+  },
+  {
+   "id": "k73",
+   "s": "___ atto di qualcosa",
+   "en": "take note of something, acknowledge it",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "tenere"
+   ],
+   "why": "Prendere atto di qualcosa (take note of something, acknowledge it).",
+   "level": "C1"
+  },
+  {
+   "id": "k74",
+   "s": "___ luogo a polemiche",
+   "en": "give rise to controversy",
+   "answer": "dare",
+   "wrong": [
+    "avere",
+    "fare",
+    "prendere"
+   ],
+   "why": "Dare luogo a polemiche (give rise to controversy).",
+   "level": "C1"
+  },
+  {
+   "id": "k75",
+   "s": "___ a galla",
+   "en": "come to light",
+   "answer": "venire",
+   "wrong": [
+    "fare",
+    "dare",
+    "prendere"
+   ],
+   "why": "Venire a galla (come to light).",
+   "level": "C1"
+  },
+  {
+   "id": "k76",
+   "s": "___ le distanze da qualcuno",
+   "en": "distance oneself from somebody",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "rendere"
+   ],
+   "why": "Prendere le distanze da qualcuno (distance oneself from somebody).",
+   "level": "C1"
+  },
+  {
+   "id": "k77",
+   "s": "___ fede alla parola data",
+   "en": "be true to one's word",
+   "answer": "tenere",
+   "wrong": [
+    "prendere",
+    "fare",
+    "portare"
+   ],
+   "why": "Tenere fede alla parola data (be true to one's word).",
+   "level": "C1"
+  },
+  {
+   "id": "k78",
+   "s": "___ il punto della situazione",
+   "en": "take stock of the situation",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "portare"
+   ],
+   "why": "Fare il punto della situazione (take stock of the situation).",
+   "level": "C1"
+  },
+  {
+   "id": "k79",
+   "s": "___ a frutto",
+   "en": "put to good use",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "prendere"
+   ],
+   "why": "Mettere a frutto (put to good use).",
+   "level": "C1"
+  },
+  {
+   "id": "k80",
+   "s": "___ a monte",
+   "en": "wreck, ruin (a plan)",
+   "answer": "mandare",
+   "wrong": [
+    "mettere",
+    "dare",
+    "prendere"
+   ],
+   "why": "Mandare a monte (wreck, ruin (a plan)).",
+   "level": "C1"
+  },
+  {
+   "id": "k81",
+   "s": "___ l'accento su qualcosa",
+   "en": "stress something",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "prendere"
+   ],
+   "why": "Mettere l'accento su qualcosa (stress something).",
+   "level": "C1"
+  },
+  {
+   "id": "k82",
+   "s": "___ conto delle proprie azioni",
+   "en": "answer for one's actions",
+   "answer": "rendere",
+   "wrong": [
+    "fare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Rendere conto delle proprie azioni (answer for one's actions).",
+   "level": "C1"
+  },
+  {
+   "id": "k83",
+   "s": "___ la spugna",
+   "en": "throw in the towel",
+   "answer": "gettare",
+   "wrong": [
+    "perdere",
+    "posare",
+    "rompere"
+   ],
+   "why": "Gettare la spugna (throw in the towel).",
+   "level": "C1"
+  },
+  {
+   "id": "k84",
+   "s": "___ carte false per qualcosa",
+   "en": "go to any lengths for something",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "giocare",
+    "mettere"
+   ],
+   "why": "Fare carte false per qualcosa (go to any lengths for something).",
+   "level": "C1"
+  },
+  {
+   "id": "k85",
+   "s": "___ un colpo al cerchio e uno alla botte",
+   "en": "try to please both sides",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Dare un colpo al cerchio e uno alla botte (try to please both sides).",
+   "level": "C1"
+  },
+  {
+   "id": "k86",
+   "s": "___ acqua sul fuoco",
+   "en": "calm things down",
+   "answer": "gettare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "fare"
+   ],
+   "why": "Gettare acqua sul fuoco (calm things down).",
+   "level": "C1"
   }
  ]
 }

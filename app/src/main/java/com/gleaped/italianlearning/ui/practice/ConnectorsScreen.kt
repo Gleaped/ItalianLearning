@@ -2,7 +2,8 @@ package com.gleaped.italianlearning.ui.practice
 
 import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
-import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
+import com.gleaped.italianlearning.domain.profile.StartLevel
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -81,7 +82,8 @@ private val COLLOCATIONS = GapChoiceConfig(
     levels = listOf(
         Triple("A2", "Fino all'A2", "fare colazione, prendere il treno, avere fretta"),
         Triple("B1", "Fino al B1", "fare a meno di, dare ragione, prendere in giro"),
-        Triple("C1", "Tutte", "tenere conto, dare retta, mettere in dubbio, avere luogo"),
+        Triple("B2", "Fino al B2", "dare per scontato, avere luogo, rendere l'idea"),
+        Triple("C1", "Tutte", "mettere in discussione, svolgere un ruolo, gettare la spugna"),
     ),
     memory = MemoryDrill.COLLOCATIONS,
 )
@@ -110,7 +112,8 @@ private fun GapChoiceScreen(
     var gaps by remember { mutableStateOf<List<ConnectorGap>>(emptyList()) }
     var phase by remember { mutableStateOf(ConPhase.SETUP) }
     var chosen by remember { mutableStateOf<String?>(null) }
-    val suited = rememberPracticeLevel(config.levels.map { it.first })
+    val learner = rememberLearnerLevel()
+    val suited = StartLevel.fit(learner ?: StartLevel.DEFAULT.id, config.levels.map { it.first })
     val level = chosen ?: suited
     var items by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
     var firstRun by remember { mutableIntStateOf(0) }
@@ -154,8 +157,9 @@ private fun GapChoiceScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(gaps.isNotEmpty()) {
-        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && phase == ConPhase.SETUP) {
+    // Not before the learner's level is known: it says what comes first.
+    LaunchedEffect(gaps.isNotEmpty(), learner != null) {
+        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && learner != null && phase == ConPhase.SETUP) {
             autoStarted = true
             start()
         }

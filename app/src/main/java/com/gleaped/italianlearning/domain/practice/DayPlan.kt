@@ -147,7 +147,8 @@ object DayPlan {
             }
             // What earlier lessons taught comes back mixed up, on a day of its own: otherwise a rule is met in its unit and then dropped.
             4 -> listOfNotNull(mix(d) ?: lesson ?: text(d, listenFirst = false))
-            else -> listOfNotNull(lesson ?: text(d, listenFirst = slot % 2 == 1))
+            // After the last lesson it is the learner's own Italian that carries on.
+            else -> listOfNotNull(lesson ?: ownWords(d))
         }
         val used = listOfNotNull(review, speaking).sumOf { it.minutes } + main.sumOf { it.minutes }
         val extra = when (slot) {
@@ -155,10 +156,35 @@ object DayPlan {
             3 -> emptyList()
             4 -> listOf(d.addedLesson?.let(::lessonStep) ?: lesson, drill)
             0, 5 -> listOf(weak(d), drill, mix(d))
-            else -> listOf(drill, mix(d))
+            else -> listOf(drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
     }
+
+    /**
+     * Once the course is done: writing, speaking at length, the diary and rebuilding a text take turns.
+     * Before there is enough to say, something to read.
+     */
+    private fun ownWords(d: DayInput): SessionStep? {
+        if (!d.speakAvailable) return text(d, listenFirst = slot(d) % 2 == 1)
+        val steps = listOfNotNull(d.writing?.let(::examStep)) + OWN_WORDS
+        // Four of the eight turns are for a lesson: 0, 1, 5 and 7.
+        val n = Math.floorDiv(turn(d), TURNS) * 4 + listOf(0, 1, 5, 7).indexOf(slot(d)).coerceAtLeast(0)
+        return steps[Math.floorMod(n, steps.size)]
+    }
+
+    private val OWN_WORDS = listOf(
+        SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
+        SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency"),
+        SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
+    )
+
+    /**
+     * The course lesson of the day. Whoever has an exam ahead does its papers before C1, which it does not ask for;
+     * they are also what is left once the course is done.
+     */
+    fun <T> mainLesson(level: String, next: T?, nextExam: T?, examAhead: Boolean): T? =
+        if (level == "C1" && examAhead && nextExam != null) nextExam else next ?: nextExam
 
     /** Whose turn it is, 0 to 7. Exam sessions stand outside the turns, so no turn is always lost to them. */
     private fun slot(d: DayInput): Int = Math.floorMod(turn(d), TURNS)
@@ -250,9 +276,7 @@ object DayPlan {
         val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
-            SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
-            SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
-            SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency"),
+            *OWN_WORDS.toTypedArray(),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]

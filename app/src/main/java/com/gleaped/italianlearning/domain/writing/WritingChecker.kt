@@ -41,14 +41,6 @@ object WritingChecker {
     private val tokenRegex = Regex("\\p{L}+")
     private val sentenceSplit = Regex("(?<=[.!?…])\\s+")
 
-    private val CONNECTORS = listOf(
-        "inoltre", "tuttavia", "perciò", "quindi", "dunque", "infatti", "invece", "anzi", "però", "ma",
-        "nonostante", "sebbene", "benché", "anche se", "mentre", "perché", "poiché", "siccome", "affinché",
-        "in conclusione", "in primo luogo", "da un lato", "dall'altro", "d'altra parte", "per esempio",
-        "ad esempio", "innanzitutto", "infine", "prima di tutto", "per questo", "di conseguenza", "pertanto",
-        "poi", "quando", "così", "allora", "intanto", "dato che", "visto che", "oppure", "cioè", "ovvero", "comunque", "purtroppo", "fortunatamente",
-    )
-
     // Words that are repeated naturally and are not worth a note.
     private val IGNORE_REPEATS = setOf(
         "essere", "avere", "sono", "della", "delle", "degli", "dello", "nella", "nelle", "negli", "nello", "sulla", "sulle",
@@ -66,6 +58,20 @@ object WritingChecker {
         "(?:^|\\n)\\s*(?:car[oaie]|carissim[oa])(?!\\p{L})|" + w("(ciao|ti scrivo|ti ringrazio|ti chiedo|un abbraccio|baci|tvb)"),
         RegexOption.IGNORE_CASE,
     )
+
+    /** Words for friends, each with what a formal text says instead. */
+    private val COLLOQUIAL = listOf(
+        "un sacco di" to "molti, numerosi or una grande quantità di",
+        "casino|casini" to "confusione or un problema",
+        "un attimino" to "un momento",
+        "roba" to "a precise word, such as materiale, merce or oggetti",
+        "beccare|beccato|beccata" to "trovare, incontrare or sorprendere",
+        "fregarsene|me ne frego|se ne fregano|chissenefrega" to "non interessarsi di",
+        "vabbè|boh|mah" to "leaving it out",
+        "figo|figata" to "bello, interessante or riuscito",
+        "schifo" to "di pessima qualità",
+        "pazzesco|pazzesca" to "sorprendente or straordinario",
+    ).map { (words, instead) -> Regex(w(words), RegexOption.IGNORE_CASE) to instead }
 
     private class Rule(val pattern: Regex, val message: String)
 
@@ -187,6 +193,13 @@ object WritingChecker {
             )
         }
 
+        // A word for friends in a letter to a stranger.
+        if (formal.isNotEmpty() && informal.isEmpty()) {
+            COLLOQUIAL.firstNotNullOfOrNull { (pattern, instead) -> pattern.find(trimmed)?.let { it.value to instead } }?.let { (word, instead) ->
+                notes += WritingNote(NoteKind.REGISTER, "“$word” is for talking to friends. In a formal text try $instead.", word)
+            }
+        }
+
         // Style.
         val connectors = connectorsIn(trimmed)
         if (words >= 60 && connectors.size < 2) {
@@ -219,7 +232,7 @@ object WritingChecker {
     /** The linking words used, each once, in order of first use. */
     fun connectorsIn(text: String): List<String> {
         val lower = text.lowercase().replace('’', '\'')
-        return CONNECTORS.filter { connector ->
+        return Growth.CONNECTORS.filter { connector ->
             Regex("(?<![\\p{L}])" + Regex.escape(connector) + "(?![\\p{L}])").containsMatchIn(lower)
         }.sortedBy { lower.indexOf(it) }
     }

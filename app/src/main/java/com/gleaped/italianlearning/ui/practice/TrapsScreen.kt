@@ -44,6 +44,7 @@ import com.gleaped.italianlearning.domain.practice.TrapQuestion
 import com.gleaped.italianlearning.domain.practice.TrapState
 import com.gleaped.italianlearning.domain.practice.Traps
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
 import com.gleaped.italianlearning.ui.lesson.SayInstead
@@ -82,6 +83,7 @@ fun TrapsScreen(
     var verdict by remember { mutableStateOf<Verdict?>(null) }
     var judging by remember { mutableStateOf(false) }
     var missed by remember { mutableStateOf<List<TrapQuestion>>(emptyList()) }
+    val level = rememberLearnerLevel()
     var firstRun by remember { mutableIntStateOf(0) }
     var avoided by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
@@ -97,7 +99,7 @@ fun TrapsScreen(
 
     fun start() {
         hint = null
-        questions = Traps.round(bank, states, today, kind)
+        questions = Traps.round(bank, states, today, kind, level = level)
         firstRun = questions.size
         index = 0
         picked = null
@@ -142,8 +144,9 @@ fun TrapsScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(bank.isNotEmpty()) {
-        if (onFinished != null && !autoStarted && bank.isNotEmpty() && phase == TrapPhase.SETUP) {
+    // Not before the learner's level is known: it says what comes first.
+    LaunchedEffect(bank.isNotEmpty(), level != null) {
+        if (onFinished != null && !autoStarted && bank.isNotEmpty() && level != null && phase == TrapPhase.SETUP) {
             autoStarted = true
             start()
         }
