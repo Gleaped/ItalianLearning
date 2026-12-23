@@ -60,7 +60,7 @@ class AppContainer(context: Context) {
     val reminderScheduler: ReminderScheduler by lazy {
         ReminderScheduler(appContext, database.reminderDao(), settings)
     }
-    val reminderContent: ReminderContentBuilder by lazy { ReminderContentBuilder(content, learning, settings) }
+    val reminderContent: ReminderContentBuilder by lazy { ReminderContentBuilder(content, learning, settings, conversations) }
     val voicePack: VoicePack by lazy { VoicePack(appContext) }
     val whisper: WhisperEngine by lazy { WhisperEngine(appContext) }
     val parakeet: ParakeetEngine by lazy { ParakeetEngine(appContext) }

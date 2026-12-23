@@ -21,6 +21,9 @@ object DeepLinks {
     private const val OPEN_REVIEW = "review"
     private const val OPEN_LOOKUP = "lookup"
     private const val OPEN_CHALLENGE = "challenge"
+    private const val OPEN_LESSON = "lesson"
+    private const val OPEN_CONVERSATIONS = "conversations"
+    private const val EXTRA_LESSON_ID = "lesson_id"
 
     fun intentFor(context: Context, target: ReminderTarget): Intent =
         Intent(context, MainActivity::class.java).apply {
@@ -29,6 +32,12 @@ object DeepLinks {
                 ReminderTarget.Today -> putExtra(EXTRA_OPEN, OPEN_TODAY)
                 ReminderTarget.Review -> putExtra(EXTRA_OPEN, OPEN_REVIEW)
                 ReminderTarget.Lookup -> putExtra(EXTRA_OPEN, OPEN_LOOKUP)
+                ReminderTarget.Conversations -> putExtra(EXTRA_OPEN, OPEN_CONVERSATIONS)
+                is ReminderTarget.Lesson -> {
+                    putExtra(EXTRA_OPEN, OPEN_LESSON)
+                    putExtra(EXTRA_UNIT_ID, target.unitId)
+                    putExtra(EXTRA_LESSON_ID, target.lessonId)
+                }
                 is ReminderTarget.Challenge -> {
                     putExtra(EXTRA_OPEN, OPEN_CHALLENGE)
                     putExtra(EXTRA_UNIT_ID, target.unitId)
@@ -45,6 +54,12 @@ object DeepLinks {
             OPEN_TODAY -> ReminderTarget.Today
             OPEN_REVIEW -> ReminderTarget.Review
             OPEN_LOOKUP -> ReminderTarget.Lookup
+            OPEN_CONVERSATIONS -> ReminderTarget.Conversations
+            OPEN_LESSON -> {
+                val unitId = intent.getStringExtra(EXTRA_UNIT_ID)
+                val lessonId = intent.getStringExtra(EXTRA_LESSON_ID)
+                if (unitId.isNullOrBlank() || lessonId.isNullOrBlank()) ReminderTarget.Today else ReminderTarget.Lesson(unitId, lessonId)
+            }
             OPEN_CHALLENGE -> {
                 val unitId = intent.getStringExtra(EXTRA_UNIT_ID)
                 val tipId = intent.getStringExtra(EXTRA_TIP_ID)

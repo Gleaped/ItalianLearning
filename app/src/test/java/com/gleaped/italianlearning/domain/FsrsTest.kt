@@ -20,7 +20,16 @@ class FsrsTest {
         assertEquals(14, easy.intervalDays)
         val again = Fsrs.review(SrsState(dueEpochDay = today), Rating.AGAIN, today)
         assertEquals(1, again.intervalDays)
-        assertEquals(1, again.lapses)
+        assertEquals("nothing to forget yet", 0, again.lapses)
+        assertEquals("missed again the same evening", again, Fsrs.review(again, Rating.GOOD, today))
+        assertTrue(Fsrs.review(again, Rating.GOOD, today + 1).repetitions == 1)
+    }
+
+    @Test
+    fun whatIsMostLikelyStillKnownComesFirst() {
+        fun card(interval: Int, late: Int) = SrsState(easiness = -5.0, repetitions = 3, intervalDays = interval, dueEpochDay = today - late, lapses = 0)
+        assertTrue(Fsrs.recallOn(card(60, 10), today) > Fsrs.recallOn(card(5, 10), today))
+        assertEquals(1.0, Fsrs.recallOn(card(5, -5), today), 0.0001)
     }
 
     @Test

@@ -4,6 +4,9 @@ import com.gleaped.italianlearning.domain.progress.SkillStats
 import java.time.LocalDate
 import com.gleaped.italianlearning.content.GrammarTip
 import com.gleaped.italianlearning.data.LearningRepository
+import com.gleaped.italianlearning.data.conversation.ConversationRepository
+import com.gleaped.italianlearning.domain.coverage.TextSuggestions
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.data.content.ContentRepository
 import com.gleaped.italianlearning.data.settings.SettingsRepository
 import com.gleaped.italianlearning.domain.progress.CourseProgress
@@ -26,12 +29,13 @@ class ReminderContentBuilder(
     private val content: ContentRepository,
     private val learning: LearningRepository,
     private val settings: SettingsRepository,
+    private val conversations: ConversationRepository,
 ) {
     suspend fun build(seed: Long, inactive: Boolean, practicedToday: Boolean): ReminderContent {
         val s = settings.current()
         val state = settings.currentReminderState()
         val ready = learning.reviewReadyCount(s.dailyNewCards)
-        for (kind in ReminderRotation.order(state.sequence, s.allowedReminderKinds)) {
+        for (kind in ReminderRotation.order(state.sequence, s.allowedReminderKinds, inactive)) {
             val built = when (kind) {
                 ReminderKind.GRAMMAR -> {
                     // Every second grammar reminder aims at units with recent mistakes: grammar comes in pairs, so the first of each.
@@ -45,6 +49,7 @@ class ReminderContentBuilder(
                 ReminderKind.REVIEW -> ready
                     .takeIf { it > 0 }
                     ?.let { ReminderComposer.review(it, seed) }
+                ReminderKind.STORY -> if (Math.floorMod(state.sequence, 2L) == 0L) episode() ?: friend() else friend() ?: episode()
                 ReminderKind.NEXT_LESSON -> nextLesson(s.unlockAllUnits, seed, inactive, practicedToday)
             }
             if (built != null) return built
@@ -91,6 +96,22 @@ class ReminderContentBuilder(
             if (tips.isNotEmpty()) result[id] = tips
         }
         return result
+    }
+
+    private suspend fun episode(): ReminderContent? {
+        val all = content.load()
+        val (unit, lesson) = TextSuggestions.episodeWaiting(all.course, all.units, learning.completedLessonIds.first()) ?: return null
+        return ReminderComposer.episode(lesson.title, lesson.minutes, unit.id, lesson.id)
+    }
+
+    private suspend fun friend(): ReminderContent? {
+        conversations.loadLog()
+        val times = conversations.entries.value.groupingBy { it.scenarioId }.eachCount()
+        // Whoever has been met the least; an examiner is nobody to look forward to.
+        val scenes = conversations.scenarios().filterNot { "esame" in it.id }
+        val id = DayPlan.knownScene(scenes, times)?.id ?: return null
+        val scene = scenes.first { it.id == id }
+        return ReminderComposer.friend(scene.partner, scene.title)
     }
 
     private suspend fun nextLesson(unlockAll: Boolean, seed: Long, inactive: Boolean, practicedToday: Boolean): ReminderContent? {

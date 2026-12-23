@@ -223,6 +223,8 @@ class GuidedSessionTest {
             .withSaid("Ho lavorato in un negozio per due anni").withSaid("Mi piace molto")
         assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni", "Mi piace molto"), log.said)
         assertEquals(listOf("Vorrei un caffè, per favore", "Ho lavorato in un negozio per due anni"), log.best())
+        val both = log.withSaid("Mi piace molto", aloud = true)
+        assertEquals("what was spoken goes first", listOf("Mi piace molto"), both.best(1))
         assertTrue(SessionLog().withLearned(" ").learned.isEmpty())
     }
 

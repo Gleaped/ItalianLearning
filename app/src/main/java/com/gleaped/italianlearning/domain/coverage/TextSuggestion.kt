@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.coverage
 
+import com.gleaped.italianlearning.content.Lesson
 import com.gleaped.italianlearning.content.Course
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -95,6 +96,14 @@ object TextSuggestions {
             return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= EPISODE_KNOWN) }
         }
         return null
+    }
+
+    /** The episode after the last one read, once the story has been begun; null before that and after the end of it. */
+    fun episodeWaiting(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>): Pair<CourseUnit, Lesson>? {
+        val episodes = course.units.filter { it.module == STORY && it.available }.sortedBy { it.order }
+            .mapNotNull { units[it.id] }.flatMap { u -> u.lessons.map { u to it } }
+        val last = episodes.indexOfLast { it.second.id in completedLessonIds }
+        return if (last < 0) null else episodes.drop(last + 1).firstOrNull()
     }
 
     private const val EPISODE_KNOWN = 80

@@ -1,5 +1,22 @@
 package com.gleaped.italianlearning.ui.session
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.ColumnScope
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import com.gleaped.italianlearning.ui.progress.VoiceTimelineSection
+import com.gleaped.italianlearning.domain.progress.VoiceTimeline
+import com.gleaped.italianlearning.domain.profile.OwnGoal
+import java.io.File
+import java.time.LocalTime
+import android.content.Context
 import com.gleaped.italianlearning.ui.home.dayInput
 import com.gleaped.italianlearning.ui.home.OverviewViewModel
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -24,13 +41,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,8 +73,16 @@ import java.time.LocalDate
 private const val GOODBYE_MAN = "A domani!"
 private const val GOODBYE_WOMAN = "Arrivederci!"
 
-/** The hour of the gentle reminder offered after the first session. */
-private const val REMINDER_HOUR = 19
+/** The hours of the gentle reminder offered after the first session: hanging it on something one does anyway is what makes it work. */
+private val REMINDER_TIMES = listOf(
+    "Con il caffè" to LocalTime.of(8, 0),
+    "Dopo pranzo" to LocalTime.of(13, 30),
+    "La sera" to LocalTime.of(19, 0),
+)
+
+/** After how many sessions the learner is asked what the Italian is for, and later offered a first recording. */
+private const val GOAL_AFTER = 2
+private const val VOICE_AFTER = 4
 
 /**
  * The end of the day's session: what went well, one line to hear again, and what comes tomorrow.
@@ -112,7 +135,7 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
         }
         val said = log?.best().orEmpty()
         if (said.isNotEmpty()) {
-            Section("Oggi hai detto", "Today you said") {
+            Section("Oggi hai detto o scritto", "Today you said or wrote") {
                 said.forEach { LookupText("“$it”", style = MaterialTheme.typography.titleMedium) }
             }
         }
@@ -129,7 +152,8 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
                 }
             }
         }
-        ReminderQuestion()
+        // One question at a time, each asked once.
+        Questions(round)
         tomorrow?.let { next ->
             // A line of it to hear, when it is recorded: something to be curious about.
             val lesson = overview?.content?.units?.get(next.unitId)?.lessons?.firstOrNull { it.id == next.lessonId }
@@ -169,58 +193,154 @@ private fun Section(title: String, english: String, content: @Composable () -> U
     }
 }
 
+private enum class Question { REMINDER, GOAL, VOICE }
+
+/** At most one question at the end of a session, and each only once: a reminder, then what the Italian is for, then a first recording. */
+@Composable
+private fun Questions(sessions: Int) {
+    val container = LocalAppContainer.current
+    val context = LocalContext.current
+    // Chosen once: answering one must not bring up the next.
+    var question by remember { mutableStateOf<Question?>(null) }
+    LaunchedEffect(sessions) {
+        if (question != null) return@LaunchedEffect
+        val settings = container.settings
+        question = when {
+            !settings.reminderAsked.first() && container.database.reminderDao().all().isEmpty() -> Question.REMINDER
+            sessions >= GOAL_AFTER && !settings.ownGoalAsked.first() -> Question.GOAL
+            sessions >= VOICE_AFTER && !settings.voiceOffered.first() && settings.current().speechNow() && noTakes(context) -> Question.VOICE
+            else -> null
+        }
+    }
+    when (question) {
+        Question.REMINDER -> ReminderQuestion()
+        Question.GOAL -> GoalQuestion()
+        Question.VOICE -> VoiceQuestion()
+        null -> Unit
+    }
+}
+
+private suspend fun noTakes(context: Context): Boolean = withContext(Dispatchers.IO) {
+    VoiceTimeline.takes(File(context.filesDir, VoiceTimeline.FOLDER).list()?.toList().orEmpty()).isEmpty()
+}
+
+@Composable
+private fun QuestionCard(content: @Composable ColumnScope.() -> Unit) {
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+    }
+}
+
 /** Asked once, after the first finished session, and only when there is no reminder yet. */
 @Composable
 private fun ReminderQuestion() {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     var answer by remember { mutableStateOf<String?>(null) }
-    val ask by produceState(false) {
-        value = !container.settings.reminderAsked.first() && container.database.reminderDao().all().isEmpty()
-    }
-    if (!ask) return
+    var chosen by rememberSaveable { mutableIntStateOf(REMINDER_TIMES.lastIndex) }
 
-    fun close(reminder: Boolean, text: String) {
-        answer = text
+    fun close(reminder: Boolean) {
+        val time = REMINDER_TIMES[chosen].second
+        answer = if (reminder) "Va bene, alle $time. You can change it in Settings." else "Va bene. You can add one later in Settings, Promemoria."
         container.appScope.launch {
             container.settings.markReminderAsked()
             if (reminder) {
                 container.database.reminderDao().insert(
-                    ReminderEntity(hour = REMINDER_HOUR, minute = 0, daysMask = DayOfWeek.entries.toSet().toMask(), enabled = true),
+                    ReminderEntity(hour = time.hour, minute = time.minute, daysMask = DayOfWeek.entries.toSet().toMask(), enabled = true),
                 )
                 container.reminderScheduler.reschedule()
             }
         }
     }
 
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        close(
-            reminder = granted,
-            text = if (granted) "Va bene, alle 19:00. You can change it in Settings." else "No reminder then. You can add one in Settings, Promemoria.",
-        )
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> close(reminder = granted) }
+    QuestionCard {
+        val said = answer
+        if (said != null) {
+            Text(said, style = MaterialTheme.typography.bodyLarge)
+            return@QuestionCard
+        }
+        Text("Ti va un promemoria?", style = MaterialTheme.typography.titleMedium)
+        Text("Would a gentle reminder help? Tied to something you do anyway, it works best.", style = MaterialTheme.typography.bodyMedium)
+        REMINDER_TIMES.forEachIndexed { i, (label, time) ->
+            FilledTonalButton(
+                onClick = {
+                    chosen = i
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Notifications.canPost(context)) {
+                        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        close(reminder = true)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("$label · $time") }
+        }
+        TextButton(onClick = { close(reminder = false) }, modifier = Modifier.fillMaxWidth()) { Text("No, grazie") }
     }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val said = answer
-            if (said != null) {
-                Text(said, style = MaterialTheme.typography.bodyLarge)
-            } else {
-                Text("Ti va un promemoria?", style = MaterialTheme.typography.titleMedium)
-                Text("Would a gentle reminder help?", style = MaterialTheme.typography.bodyMedium)
-                Button(
-                    onClick = {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Notifications.canPost(context)) {
-                            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        } else {
-                            close(reminder = true, text = "Va bene, alle 19:00. You can change it in Settings.")
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text("Sì, alle 19:00") }
-                OutlinedButton(onClick = { close(reminder = false, text = "Va bene. You can add one later in Settings.") }, modifier = Modifier.fillMaxWidth()) {
-                    Text("No, grazie")
-                }
+}
+
+/** Asked once: a reason of one's own is what brings people back. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GoalQuestion() {
+    val container = LocalAppContainer.current
+    var answered by rememberSaveable { mutableStateOf<String?>(null) }
+    var choice by rememberSaveable { mutableStateOf<String?>(null) }
+    var words by rememberSaveable { mutableStateOf("") }
+
+    fun close(goal: String) {
+        answered = if (goal.isEmpty()) "Va bene." else "Bello. You'll find it on Oggi, and you can change it in Settings."
+        container.appScope.launch { container.settings.setOwnGoal(goal) }
+    }
+    QuestionCard {
+        answered?.let {
+            Text(it, style = MaterialTheme.typography.bodyLarge)
+            return@QuestionCard
+        }
+        Text("Per chi, o per che cosa, impari l'italiano?", style = MaterialTheme.typography.titleMedium)
+        Text("Who, or what, is your Italian for?", style = MaterialTheme.typography.bodyMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OwnGoal.CHOICES.forEach { (italian, english) ->
+                FilterChip(
+                    selected = choice == italian,
+                    onClick = { choice = italian.takeIf { choice != italian } },
+                    label = { Text("$italian · $english") },
+                )
             }
         }
+        OutlinedTextField(
+            value = words,
+            onValueChange = { words = it.take(OwnGoal.MAX_LENGTH) },
+            label = { Text("In your own words, if you like") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        val goal = OwnGoal.of(choice, words)
+        FilledTonalButton(onClick = { close(goal) }, enabled = goal.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Salva") }
+        TextButton(onClick = { close("") }, modifier = Modifier.fillMaxWidth()) { Text("Non ora") }
+    }
+}
+
+/** Offered once: without a first recording there is nothing to compare with later. */
+@Composable
+private fun VoiceQuestion() {
+    val container = LocalAppContainer.current
+    var state by rememberSaveable { mutableIntStateOf(0) }
+    fun close(next: Int) {
+        state = next
+        container.appScope.launch { container.settings.markVoiceOffered() }
+    }
+    when (state) {
+        0 -> QuestionCard {
+            Text("Un ricordo per dopo?", style = MaterialTheme.typography.titleMedium)
+            Text(
+                "Record one answer now, however short. In a month you'll hear the difference. It stays on this phone.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            FilledTonalButton(onClick = { close(1) }, modifier = Modifier.fillMaxWidth()) { Text("Registra") }
+            TextButton(onClick = { close(2) }, modifier = Modifier.fillMaxWidth()) { Text("Non ora") }
+        }
+        1 -> VoiceTimelineSection()
+        else -> Text("Va bene. It waits in Progressi whenever you like.", style = MaterialTheme.typography.bodyMedium)
     }
 }

@@ -360,7 +360,7 @@ private fun ScenePlayer(
         val said = alternatives.firstOrNull { it.isNotBlank() }
         val r = engine.respond(alternatives, skipped)
         if (r.kind == Response.Kind.MATCHED && r.corrections.isEmpty() && said != null) {
-            GuidedSessionHolder.note { it.withSaid(said) }
+            GuidedSessionHolder.note { it.withSaid(said, aloud = true) }
         }
         // A slip gets one quiet line under the answer; its explanation waits until the end.
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))

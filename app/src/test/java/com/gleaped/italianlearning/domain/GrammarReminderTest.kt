@@ -139,7 +139,14 @@ class GrammarReminderTest {
 
     // ------------------------------------------------------------ rotation of kinds
 
-    private val allKinds = ReminderKind.entries.toSet()
+    private val allKinds = setOf(GRAMMAR, REVIEW, NEXT_LESSON, ReminderKind.STORY)
+
+    @Test
+    fun afterSomeDaysAwayThereIsSomeoneToComeBackTo() {
+        assertEquals(ReminderKind.STORY, ReminderRotation.order(0, allKinds, inactive = true).first())
+        assertEquals("Paolo si ricorda di te", ReminderComposer.friend("Paolo, il vicino", "Il vicino rumoroso").title)
+        assertEquals("Il barista si ricorda di te", ReminderComposer.friend("il barista", "Al bar").title)
+    }
 
     @Test
     fun grammarIsTwoInThree() {

@@ -32,6 +32,13 @@ class RetentionTest {
     }
 
     @Test
+    fun practisedLastWeekIsNotLongAgo() {
+        // First met on day 1, asked again on day 40 and on day 45: only the answer of day 40 came after a real gap.
+        val attempts = (0 until 5).flatMap { i -> listOf(a("l", i, 45), a("l", i, 1), a("l", i, 40)) }
+        assertEquals(5, Retention.delayed(attempts).answers)
+    }
+
+    @Test
     fun noPercentWithFewAnswers() {
         assertNull(Retention.delayed(listOf(a("l", 0, 1), a("l", 0, 40))).percent)
     }

@@ -83,12 +83,12 @@ class LearningRepository(private val db: AppDatabase) {
         newCardCount(),
         newIntroducedTodayCount(),
         dailyNewCards,
-        day.flatMapLatest { srs.observeReviewedOldOn(it) },
-    ) { due, fresh, introducedToday, perDay, reviewedToday ->
+        combine(day.flatMapLatest { srs.observeReviewedOldOn(it) }, activeDays, day) { reviewed, days, today -> reviewed to ReviewLoad.cap(days, today) },
+    ) { due, fresh, introducedToday, perDay, (reviewedToday, cap) ->
         ReviewCounts(
-            due = ReviewLoad.shown(due, reviewedToday),
+            due = ReviewLoad.shown(due, reviewedToday, cap),
             fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday)),
-            eased = ReviewLoad.eased(due, reviewedToday),
+            eased = ReviewLoad.eased(due, reviewedToday, cap),
         )
     }
 
@@ -335,11 +335,11 @@ class LearningRepository(private val db: AppDatabase) {
         val waiting = srs.dueReviews(day)
         val reviewedToday = srs.reviewedOldOn(day)
         val (old, allowance) = ReviewLoad.split(
-            due = ReviewLoad.shown(waiting.size, reviewedToday),
+            due = ReviewLoad.shown(waiting.size, reviewedToday, ReviewLoad.cap(activeDays.first(), day)),
             fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))),
             limit = limit,
         )
-        val due = waiting.take(old)
+        val due = if (old >= waiting.size) waiting else waiting.sortedByDescending { Fsrs.recallOn(it.toState(), day) }.take(old)
         if (allowance == 0) return due
         // About a quarter of the day's new cards are grammar, so rules are not stuck behind the vocabulary.
         val grammar = srs.newGrammarCards((allowance + 3) / 4)

@@ -5,7 +5,7 @@ import kotlin.random.Random
 import com.gleaped.italianlearning.content.GrammarTip
 
 /** What a practice reminder is about. */
-enum class ReminderKind { GRAMMAR, REVIEW, NEXT_LESSON }
+enum class ReminderKind { GRAMMAR, REVIEW, NEXT_LESSON, STORY }
 
 /**
  * Rotation of reminder kinds. Grammar tips with a challenge are preferred (two in
@@ -14,7 +14,8 @@ enum class ReminderKind { GRAMMAR, REVIEW, NEXT_LESSON }
  *
  * [order] returns every allowed kind, starting with the one due at [sequence] and then
  * in rotation order, so the caller can fall back when a kind has nothing to show
- * (no tips yet, no cards due, course finished).
+ * (no tips yet, no cards due, course finished). After some days away ([order]'s `inactive`)
+ * the story or someone the learner has met comes first: a person to come back to, not a task.
  */
 object ReminderRotation {
     val pattern: List<ReminderKind> = listOf(
@@ -26,9 +27,10 @@ object ReminderRotation {
         ReminderKind.NEXT_LESSON,
     )
 
-    fun order(sequence: Long, allowed: Set<ReminderKind>): List<ReminderKind> {
+    fun order(sequence: Long, allowed: Set<ReminderKind>, inactive: Boolean = false): List<ReminderKind> {
         val start = Math.floorMod(sequence, pattern.size.toLong()).toInt()
         val result = LinkedHashSet<ReminderKind>()
+        if (inactive && ReminderKind.STORY in allowed) result += ReminderKind.STORY
         for (i in pattern.indices) {
             val kind = pattern[(start + i) % pattern.size]
             if (kind in allowed) result += kind
@@ -44,6 +46,10 @@ sealed interface ReminderTarget {
     /** The dictionary search (from a launcher shortcut). */
     data object Lookup : ReminderTarget
     data class Challenge(val unitId: String, val tipId: String) : ReminderTarget
+    /** An episode of the story. */
+    data class Lesson(val unitId: String, val lessonId: String) : ReminderTarget
+    /** The list of conversations. */
+    data object Conversations : ReminderTarget
 }
 
 /**
@@ -172,6 +178,21 @@ object ReminderComposer {
         }
         return ReminderContent(ReminderKind.REVIEW, title, body, target = ReminderTarget.Review)
     }
+
+    fun episode(title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
+        ReminderKind.STORY,
+        "La chiave di ottone",
+        "The next episode is waiting: $title. About $minutes minutes.",
+        target = ReminderTarget.Lesson(unitId, lessonId),
+    )
+
+    /** [partner] as the scene names them: "il barista", "Giulia", "Paolo, il vicino". */
+    fun friend(partner: String, scene: String): ReminderContent = ReminderContent(
+        ReminderKind.STORY,
+        partner.substringBefore(',').replaceFirstChar { it.uppercase() } + " si ricorda di te",
+        "$scene. They remember you: a short chat, whenever you like.",
+        target = ReminderTarget.Conversations,
+    )
 
     private val lessonTitles = listOf(
         "Ti va la prossima lezione?",

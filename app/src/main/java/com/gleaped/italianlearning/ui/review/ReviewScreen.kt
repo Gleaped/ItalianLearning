@@ -119,6 +119,9 @@ data class ReviewUiState(
         }
 }
 
+/** Never answered before. */
+private val SrsCardEntity.isNew: Boolean get() = lastReviewedEpochDay == null && firstReviewedEpochDay == null
+
 class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     private val _state = MutableStateFlow(ReviewUiState())
     val state: StateFlow<ReviewUiState> = _state.asStateFlow()
@@ -259,8 +262,9 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         GuidedSessionHolder.touch()
         viewModelScope.launch {
             val updated = container.learning.review(card, rating)
-            // A word that used to slip and came back today is worth showing at the end of the session.
-            if (card.lapses > 0 && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
+            // A word that used to slip and was still there on a later day is worth showing at the end of the session.
+            val slipped = card.lapses > 0 || (card.repetitions == 0 && card.lastReviewedEpochDay != null)
+            if (slipped && card.lastReviewedEpochDay != today() && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
                 GuidedSessionHolder.note { it.withLearned("${card.front}: ${card.back}") }
             }
             val rest = s.queue.drop(1)
@@ -318,7 +322,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
                 when {
                     state.reviewed > 0 -> "Finito! You reviewed ${state.reviewed} card(s). Ci vediamo domani."
                     state.newWaiting > 0 ->
-                        "All done for today. ${state.newWaiting} new card(s) are waiting and will start to appear tomorrow."
+                        "All done for today. New words come a few at a time, from tomorrow."
                     else -> "Nothing to review right now. Finish a lesson to add new words to your deck."
                 },
                 style = MaterialTheme.typography.bodyLarge,
@@ -429,7 +433,7 @@ private fun RecogniseCard(
                     )
                 }
             } else {
-                Text("Tap to reveal", style = MaterialTheme.typography.bodyMedium)
+                Text(if (card.isNew) "Parola nuova · New word. A guess is fine." else "Tap to reveal", style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -437,7 +441,7 @@ private fun RecogniseCard(
         // A word that keeps slipping gets a sentence of the learner's own: self-made, self-relevant
         // examples are remembered far better than given ones.
         if (Leeches.isLeech(card.lapses)) OwnSentence(card, onSave = { vm.saveOwnExample(card, it) })
-        RatingChoices(onRate = vm::rate, whenBack = whenBack)
+        RatingChoices(onRate = vm::rate, whenBack = whenBack, newWord = card.isNew)
     } else {
         Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) { Text("Show answer") }
         if (state.canUndo) UndoButton(vm::undo)
@@ -507,7 +511,7 @@ private fun ProduceCard(
                 )
             }
         }
-        RatingChoices(onRate = vm::rate, whenBack = whenBack)
+        RatingChoices(onRate = vm::rate, whenBack = whenBack, newWord = card.isNew)
     } else {
         if (state.speechEnabled && !micOff) {
             // Saying it is the default: retrieval out loud is speaking practice too.

@@ -5,7 +5,8 @@ data class ReviewCounts(val due: Int, val fresh: Int, val eased: Boolean = false
 
 /**
  * A daily limit on old cards, so a gap of a few days (or a big new deck) never turns into
- * a pile of hundreds. The rest simply wait, oldest first, and come back on the next days.
+ * a pile of hundreds. The rest simply wait and come back on the next days; the words most likely
+ * still known come first, because those are the ones a review today saves.
  */
 object ReviewLoad {
     const val DAILY_CAP = 40
@@ -17,8 +18,21 @@ object ReviewLoad {
     /** Core words come from outside the lessons, so they are the first to wait. */
     private const val CORE_WORDS_LIMIT = 30
 
+    /** After this many days without practice the first days back are gentler. */
+    private const val LONG_GAP = 7
+
+    /** The cap on the first, second and third day of practice after a long gap. */
+    private val RETURN_CAPS = listOf(10, 15, 20)
+
+    /** Today's cap on old cards: [DAILY_CAP], or fewer on the first three days of practice after a gap ([activeDays] as epoch days). */
+    fun cap(activeDays: Collection<Long>, today: Long): Int {
+        val days = (activeDays.filter { it < today }.toSet() + today).sortedDescending()
+        val back = RETURN_CAPS.indices.firstOrNull { i -> i + 1 < days.size && days[i] - days[i + 1] >= LONG_GAP } ?: return DAILY_CAP
+        return RETURN_CAPS[back]
+    }
+
     /** How many more old cards today's session may show, given those already reviewed today. */
-    fun allowance(reviewedToday: Int): Int = (DAILY_CAP - reviewedToday).coerceAtLeast(0)
+    fun allowance(reviewedToday: Int, cap: Int = DAILY_CAP): Int = (cap - reviewedToday).coerceAtLeast(0)
 
     /**
      * New cards for today out of the learner's own [perDay] setting: all of them on a normal day, half when
@@ -62,8 +76,8 @@ object ReviewLoad {
     /** True when no more core words should join the deck today. */
     fun pauseCoreWords(due: Int, reviewedToday: Int): Boolean = due + reviewedToday > CORE_WORDS_LIMIT
 
-    fun shown(due: Int, reviewedToday: Int): Int = minOf(due, allowance(reviewedToday))
+    fun shown(due: Int, reviewedToday: Int, cap: Int = DAILY_CAP): Int = minOf(due, allowance(reviewedToday, cap))
 
     /** True when more cards are waiting than today's allowance lets through. */
-    fun eased(due: Int, reviewedToday: Int): Boolean = due > allowance(reviewedToday)
+    fun eased(due: Int, reviewedToday: Int, cap: Int = DAILY_CAP): Boolean = due > allowance(reviewedToday, cap)
 }

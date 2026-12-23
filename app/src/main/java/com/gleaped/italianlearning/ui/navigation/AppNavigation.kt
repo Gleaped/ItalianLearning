@@ -731,6 +731,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
+                        ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
+                        is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) { launchSingleTop = true }
                         is ReminderTarget.Challenge -> nav.navigate(Routes.challenge(target.unitId, target.tipId)) {
                             // A newer challenge replaces one that is still open.
                             popUpTo(Routes.CHALLENGE) { inclusive = true }

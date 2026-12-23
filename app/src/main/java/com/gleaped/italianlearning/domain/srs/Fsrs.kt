@@ -14,7 +14,7 @@ import kotlin.math.roundToInt
  *  - stability  = [SrsState.intervalDays]  (at 90 % target retention the interval equals stability)
  *  - difficulty = stored in [SrsState.easiness] as a NEGATIVE number (-1 .. -10)
  *  - last review day = dueEpochDay - intervalDays
- *  - a card just forgotten (repetitions 0, lapses above 0) is due tomorrow whatever its stability, so
+ *  - a card just missed (repetitions 0, an interval above 0) is due tomorrow whatever its stability, so
  *    its last review day is dueEpochDay - 1. What is left of its stability waits in intervalDays.
  * A positive easiness is a card last scheduled by SM-2; its difficulty is converted on the next review,
  * so existing decks carry over without a migration.
@@ -48,6 +48,15 @@ object Fsrs {
     fun retrievability(elapsedDays: Double, stability: Double): Double =
         (1 + FACTOR * elapsedDays / stability).pow(DECAY)
 
+    /** The chance that the card is still known on [day]. */
+    fun recallOn(state: SrsState, day: Long, retention: Double = desiredRetention): Double {
+        val last = state.dueEpochDay - if (relearning(state)) 1 else state.intervalDays
+        return retrievability((day - last).coerceAtLeast(0).toDouble(), max(0.1, state.intervalDays / intervalScale(retention)))
+    }
+
+    /** Missed at the last answer and not known since. */
+    private fun relearning(state: SrsState): Boolean = state.repetitions == 0 && (state.lapses > 0 || state.intervalDays > 0)
+
     /** Days until recall probability falls to 90 % (equal to stability by construction). */
     private fun intervalFor(stability: Double): Int = stability.roundToInt().coerceIn(1, MAX_INTERVAL_DAYS)
 
@@ -65,7 +74,8 @@ object Fsrs {
             val s0 = w[rating.grade - 1].coerceAtLeast(0.1)
             val d0 = initialDifficulty(rating)
             return if (rating == Rating.AGAIN) {
-                state.copy(easiness = -d0, repetitions = 0, intervalDays = 1, dueEpochDay = todayEpochDay + 1, lapses = 1)
+                // Not known at first sight is no lapse: there was nothing to forget yet.
+                state.copy(easiness = -d0, repetitions = 0, intervalDays = 1, dueEpochDay = todayEpochDay + 1)
             } else {
                 val days = intervalFor(s0 * scale)
                 state.copy(
@@ -76,7 +86,7 @@ object Fsrs {
         // The stored interval is stability times the target-retention scale, so stability is the interval over it.
         val s = max(0.1, state.intervalDays / scale)
         val d = difficultyOf(state)
-        val relearning = state.repetitions == 0 && state.lapses > 0
+        val relearning = relearning(state)
         val last = state.dueEpochDay - if (relearning) 1 else state.intervalDays
         val elapsed = max(0L, todayEpochDay - last).toDouble()
         val r = retrievability(elapsed, s)

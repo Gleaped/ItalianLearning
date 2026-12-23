@@ -341,25 +341,30 @@ object DayPlan {
 data class SessionLog(
     /** Sentences the learner said or wrote correctly. */
     val said: List<String> = emptyList(),
-    /** Things missed before and right today. */
+    /** Those of [said] that were spoken aloud. */
+    val spoken: Set<String> = emptySet(),
+    /** Things missed on an earlier day and right today. */
     val learned: List<String> = emptyList(),
     /** Course lines heard today, to listen to once more. */
     val lines: List<String> = emptyList(),
 ) {
-    fun withSaid(text: String): SessionLog = if (words(text) < MIN_WORDS) this else copy(said = add(said, text))
+    fun withSaid(text: String, aloud: Boolean = false): SessionLog =
+        if (words(text) < MIN_WORDS) this else copy(said = add(said, text), spoken = if (aloud) spoken + clean(text) else spoken)
     fun withLearned(text: String): SessionLog = if (text.isBlank() || text.length > MAX_LENGTH) this else copy(learned = add(learned, text))
     fun withLine(text: String): SessionLog = if (words(text) < MIN_WORDS) this else copy(lines = add(lines, text))
 
-    /** One or two sentences worth showing: the longest, in the order they were said. */
+    /** One or two sentences worth showing: spoken ones before written ones, then the longest, in the order they came. */
     fun best(count: Int = 2): List<String> {
-        val chosen = said.sortedByDescending { words(it) }.take(count).toSet()
+        val chosen = said.sortedWith(compareByDescending<String> { it in spoken }.thenByDescending { words(it) }).take(count).toSet()
         return said.filter { it in chosen }
     }
 
     private fun words(text: String): Int = text.trim().split(' ').count { it.isNotBlank() }
 
+    private fun clean(text: String): String = text.trim().replaceFirstChar { it.uppercase() }
+
     private fun add(list: List<String>, text: String): List<String> {
-        val clean = text.trim().replaceFirstChar { it.uppercase() }
+        val clean = clean(text)
         return if (list.any { it.equals(clean, ignoreCase = true) }) list else (list + clean).takeLast(MAX_KEPT)
     }
 

@@ -50,6 +50,17 @@ class ReviewLoadTest {
         assertTrue(ReviewLoad.pauseCoreWords(25, 10))
     }
 
+    @Test fun theFirstThreeDaysBackAreGentler() {
+        val before = listOf(100L, 101L)
+        assertEquals(10, ReviewLoad.cap(before, 120))
+        assertEquals("still the first day after some cards", 10, ReviewLoad.cap(before + 120, 120))
+        assertEquals(15, ReviewLoad.cap(before + 120, 121))
+        assertEquals(20, ReviewLoad.cap(before + 120 + 121, 123))
+        assertEquals(ReviewLoad.DAILY_CAP, ReviewLoad.cap(before + 120 + 121 + 123, 124))
+        assertEquals("a few days off are no gap", ReviewLoad.DAILY_CAP, ReviewLoad.cap(before, 107))
+        assertEquals(ReviewLoad.DAILY_CAP, ReviewLoad.cap(emptyList(), 120))
+    }
+
     @Test fun finishingTheCapMeansNothingElseIsEased() {
         assertFalse(ReviewLoad.eased(0, ReviewLoad.DAILY_CAP))
     }

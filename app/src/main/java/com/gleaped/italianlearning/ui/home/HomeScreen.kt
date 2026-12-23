@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.home
 
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import androidx.compose.ui.text.font.FontStyle
 import com.gleaped.italianlearning.domain.progress.VoiceTimeline
 import com.gleaped.italianlearning.domain.progress.MonthlyLook
 import com.gleaped.italianlearning.data.progress.CTestRepository
@@ -149,7 +152,8 @@ fun HomeScreen(
         }
 
         // Where you are on the way: the current level and, with a date, the exam.
-        PathCard(o, onProgress = onProgress, onSettings = onExamSettings)
+        val ownGoal by remember { container.settings.settings.map { it.ownGoal }.distinctUntilChanged() }.collectAsStateWithLifecycle("")
+        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings)
 
         // At most one short notice, last, and never on the first day.
         val recap by vm.recap.collectAsStateWithLifecycle()
@@ -237,13 +241,14 @@ private const val SOME_DAYS_AWAY = 3
 /** Minutes assumed for a library text whose lesson gives none. */
 private const val TEXT_MINUTES = 5
 
-/** One line under the greeting: a welcome back, the days in a row, or a word of calm. */
+/** One line under the greeting: a welcome back, the days of Italian so far, or a word of calm. */
 @Composable
 private fun Welcome(o: Overview) {
     val (italian, english) = when {
         o.daysAway >= SessionLength.LONG_GAP_DAYS -> "Che bello rivederti" to "Nothing to catch up on. A short one today."
         o.daysAway >= SOME_DAYS_AWAY -> "Che bello rivederti" to "Nothing to catch up on. Pick up wherever you like."
-        o.streak > 1 -> "${o.streak} giorni di fila" to "${o.streak} days in a row"
+        // Every day counts and none is ever lost, which cannot be said of days in a row.
+        o.activeDays.size > 1 -> "${o.activeDays.size} giorni d'italiano" to "${o.activeDays.size} days of Italian so far"
         else -> "Un passo alla volta" to "One step at a time"
     }
     Column {
@@ -275,7 +280,7 @@ private fun MonthlyNotice(today: Long, onProgress: () -> Unit) {
     }
     val text = when (due) {
         MonthlyLook.Kind.VOICE -> "Time to answer the same question again, and hear your voice then and now."
-        MonthlyLook.Kind.C_TEST -> "Time for another C-test. Ten minutes show how far your Italian has come."
+        MonthlyLook.Kind.C_TEST -> "Time for the C-test again, about ten minutes. It is the same texts as last time, so part of a better score is remembering them."
         null -> return
     }
     Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {
@@ -320,7 +325,7 @@ private fun Notice(
 
 /** The current level with its bar, and the exam: days left once there is a date, a question from B1 until then. */
 @Composable
-private fun PathCard(o: Overview, onProgress: () -> Unit, onSettings: () -> Unit) {
+private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit) {
     val left = ExamPlan.daysLeft(o.examDateEpochDay, LocalDate.now().toEpochDay())
     val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
@@ -330,6 +335,9 @@ private fun PathCard(o: Overview, onProgress: () -> Unit, onSettings: () -> Unit
             if (current != null) {
                 Text(current.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                 ProgressBar(progress = { current.fraction }, modifier = Modifier.fillMaxWidth())
+            }
+            if (goal.isNotBlank()) {
+                Text(goal, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             when {
                 o.examDateEpochDay > 0L && left > 1 -> Text("CELI 3 tra $left giorni", style = MaterialTheme.typography.bodyLarge)

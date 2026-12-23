@@ -102,6 +102,7 @@ import com.gleaped.italianlearning.data.settings.TextSize
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.data.settings.UiStyle
 import com.gleaped.italianlearning.domain.profile.LearnerName
+import com.gleaped.italianlearning.domain.profile.OwnGoal
 import com.gleaped.italianlearning.domain.srs.CoreDeck
 import com.gleaped.italianlearning.reminders.Notifications
 import com.gleaped.italianlearning.reminders.toMask
@@ -168,6 +169,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
     fun setExamDate(epochDay: Long) = update { repo.setExamDate(epochDay) }
+    fun setOwnGoal(value: String) = update { repo.setOwnGoal(value) }
     fun setCoreWords(v: Int) = update { repo.setCoreWordsPerDay(v) }
     fun setStartLevel(v: StartLevel) = update { repo.setStartLevel(v) }
     fun setUnlockAll(v: Boolean) = update { repo.setUnlockAll(v) }
@@ -505,6 +507,21 @@ private fun ProfileSettings(vm: SettingsViewModel, settings: Settings) {
         Button(
             onClick = { vm.setUserName(nameDraft) },
             enabled = LearnerName.clean(nameDraft) != settings.userName,
+        ) { Text("Save") }
+    }
+    SectionTitle("What your Italian is for")
+    var goalDraft by remember(settings.ownGoal) { mutableStateOf(settings.ownGoal) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = goalDraft,
+            onValueChange = { goalDraft = it.take(OwnGoal.MAX_LENGTH) },
+            singleLine = true,
+            label = { Text("Shown on Oggi") },
+            modifier = Modifier.weight(1f),
+        )
+        Button(
+            onClick = { vm.setOwnGoal(goalDraft) },
+            enabled = OwnGoal.clean(goalDraft) != settings.ownGoal,
         ) { Text("Save") }
     }
     SectionTitle("CELI 3 exam")

@@ -68,6 +68,7 @@ object WhatsNew {
         WhatsNewNote(57, "New: a session for the walk or the bus. Under the plan on Oggi, In giro? is fifteen hands-free minutes to hear and say, and it counts as your day. Radio now lasts ten minutes, goes on by itself and plays the story too, and your earbuds can skip or repeat."),
         WhatsNewNote(58, "New: more to do after B2. A unit about what Italians mean but don't say (irony, a kind refusal, words for hard moments), four recordings of people talking as they really do, a friend with a very big favour to ask, gossip at the coffee machine, and a drill on word families. When the course is done, the daily plan goes on with your own writing and speaking."),
         WhatsNewNote(59, "New: your diary and essays are safer. Every text is kept, a draft goes away only once the text is really stored, and a backup can be restored without staying on the screen."),
+        WhatsNewNote(60, "New: after a break the cards come back over three easy days, the words you most likely still know first. Oggi counts every day of Italian you have ever done. And at the end of a session the app may ask what your Italian is for."),
     )
 
     /** The newest note the learner has not dismissed yet. */
