@@ -1,0 +1,571 @@
+{
+ "id": "a1-albergo",
+ "title": "Alla reception",
+ "level": "A1",
+ "setting": "You arrive at a small hotel. You have a room booked.",
+ "goal": "Check in: give your name, and ask or answer what you need.",
+ "partner": "il receptionist",
+ "partnerVoice": "man",
+ "minutes": 4,
+ "slots": {},
+ "start": "greet",
+ "again": [
+  "Buonasera, che piacere rivederla! Ha una prenotazione anche oggi?",
+  "Che bello, di nuovo qui! Ha prenotato una camera, vero?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buonasera! Ha una prenotazione?",
+    "Buongiorno! Mi dica, ha prenotato una camera?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a nome",
+      "mi chiamo",
+      "il mio nome"
+     ],
+     "next": "nights",
+     "reply": [
+      "Grazie. Ecco la prenotazione."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non ho una prenotazione",
+      "senza prenotazione"
+     ],
+     "next": "name",
+     "reply": [
+      "Non c'è problema, abbiamo ancora una camera libera."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "ho una prenotazione",
+      "ho prenotato",
+      "prenotazione",
+      "camera"
+     ],
+     "next": "name",
+     "reply": [
+      "Bene, controllo subito."
+     ]
+    },
+    {
+     "match": [
+      "buonasera",
+      "buongiorno",
+      "salve"
+     ],
+     "next": "name",
+     "reply": [
+      "Buonasera a Lei!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha una prenotazione?"
+   ],
+   "hint": "Say yes, you have a booking: sì, ho una prenotazione.",
+   "model": "Buonasera, ho una prenotazione.",
+   "otherwise": "name"
+  },
+  {
+   "id": "name",
+   "say": [
+    "Come si chiama, scusi?",
+    "A che nome, per favore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mi chiamo",
+      "sono",
+      "a nome",
+      "nome"
+     ],
+     "next": "nights",
+     "reply": [
+      "Grazie. Un momento… ecco qui."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il suo nome, per favore?"
+   ],
+   "hint": "Say your name: mi chiamo Anna Rossi.",
+   "model": "Mi chiamo Anna Rossi.",
+   "otherwise": "nights",
+   "anything": true
+  },
+  {
+   "id": "nights",
+   "say": [
+    "Quante notti resta?",
+    "Bene. Per quante notti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "una notte",
+      "una",
+      "solo una",
+      "solo stanotte"
+     ],
+     "next": "passport",
+     "reply": [
+      "Una notte, va bene."
+     ]
+    },
+    {
+     "match": [
+      "due",
+      "tre",
+      "quattro",
+      "cinque",
+      "sei",
+      "sette",
+      "notti",
+      "settimana"
+     ],
+     "next": "passport",
+     "reply": [
+      "Bene, tutto a posto."
+     ]
+    },
+    {
+     "match": [
+      "fino a",
+      "domenica",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato"
+     ],
+     "next": "passport",
+     "reply": [
+      "Va bene, segno tutto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Quante notti?"
+   ],
+   "hint": "Say how many nights: tre notti.",
+   "model": "Tre notti.",
+   "otherwise": "passport",
+   "anything": true
+  },
+  {
+   "id": "passport",
+   "say": [
+    "Ha un documento? Il passaporto o la carta d'identità.",
+    "Mi dà un documento, per favore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ecco",
+      "sì",
+      "certo",
+      "passaporto",
+      "carta d'identità",
+      "patente",
+      "eccolo",
+      "subito"
+     ],
+     "next": "room",
+     "reply": [
+      "Grazie, faccio subito."
+     ]
+    },
+    {
+     "match": [
+      "non trovo",
+      "non ce l'ho",
+      "un attimo",
+      "in valigia",
+      "in macchina",
+      "in borsa"
+     ],
+     "next": "room",
+     "reply": [
+      "Con calma, me lo dà dopo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un documento, per favore."
+   ],
+   "hint": "Hand it over: ecco il passaporto.",
+   "model": "Ecco il passaporto.",
+   "otherwise": "room"
+  },
+  {
+   "id": "room",
+   "say": [
+    "La camera è la duecentododici, al secondo piano. Le va bene?",
+    "Ecco: camera duecentododici, secondo piano. Preferisce le scale o l'ascensore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ascensore",
+      "valigia",
+      "valigie"
+     ],
+     "next": "breakfast",
+     "reply": [
+      "L'ascensore è qui a destra."
+     ]
+    },
+    {
+     "match": [
+      "scale",
+      "a piedi"
+     ],
+     "next": "breakfast",
+     "reply": [
+      "Le scale sono lì, vicino all'ingresso."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "primo piano",
+      "troppo alto",
+      "tranquilla",
+      "silenziosa",
+      "rumore"
+     ],
+     "next": "breakfast",
+     "reply": [
+      "Allora le do una camera al primo piano, sul giardino."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "grazie",
+      "benissimo"
+     ],
+     "next": "breakfast",
+     "reply": [
+      "Ecco la chiave."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Camera duecentododici. Va bene?"
+   ],
+   "hint": "Say it's fine (va bene, grazie) or ask for something else (al primo piano).",
+   "model": "Va bene, grazie.",
+   "otherwise": "breakfast"
+  },
+  {
+   "id": "breakfast",
+   "say": [
+    "La colazione è dalle sette alle dieci. A che ora la fa, di solito?",
+    "Domani fa colazione da noi? È dalle sette alle dieci."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non faccio colazione",
+      "solo un caffè",
+      "parto presto"
+     ],
+     "next": "help",
+     "reply": [
+      "Va bene, il caffè c'è sempre."
+     ]
+    },
+    {
+     "match": [
+      "presto",
+      "sette",
+      "otto",
+      "sette e mezza",
+      "otto e mezza"
+     ],
+     "next": "help",
+     "reply": [
+      "Alle otto c'è il pane caldo, è il momento migliore."
+     ]
+    },
+    {
+     "match": [
+      "tardi",
+      "nove",
+      "dieci",
+      "nove e mezza"
+     ],
+     "next": "help",
+     "reply": [
+      "Benissimo, con calma."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "grazie",
+      "colazione"
+     ],
+     "next": "help",
+     "reply": [
+      "Bene, l'aspettiamo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Fa colazione da noi?"
+   ],
+   "hint": "Say yes (sì, alle otto) or no (no, grazie).",
+   "model": "Sì, alle otto.",
+   "otherwise": "help"
+  },
+  {
+   "id": "help",
+   "say": [
+    "Ha bisogno di qualcos'altro?",
+    "Le serve altro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "asciugamano",
+      "asciugamani",
+      "cuscino",
+      "coperta",
+      "acqua",
+      "sapone",
+      "phon"
+     ],
+     "next": "bye",
+     "reply": [
+      "Glielo porto subito in camera."
+     ]
+    },
+    {
+     "match": [
+      "sveglia",
+      "svegliare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Certo, la chiamo io domani mattina."
+     ]
+    },
+    {
+     "match": [
+      "taxi"
+     ],
+     "next": "bye",
+     "reply": [
+      "Chiamo subito un taxi."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "niente",
+      "tutto bene",
+      "va bene così",
+      "è tutto",
+      "basta",
+      "a posto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Le serve qualcosa?"
+   ],
+   "hint": "Ask for something (un asciugamano, la password del wi-fi) or say no, grazie.",
+   "model": "No, grazie, è tutto.",
+   "otherwise": "bye",
+   "invitesQuestions": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora buon riposo, e buona permanenza!",
+    "Buona serata! Per qualsiasi cosa, io sono qui."
+   ],
+   "expect": [
+    {
+     "match": [
+      "grazie",
+      "buona serata",
+      "buonanotte",
+      "arrivederci",
+      "a domani",
+      "buonasera",
+      "anche a lei"
+     ],
+     "next": "end"
+    }
+   ],
+   "reprompt": [
+    "Buona serata!"
+   ],
+   "hint": "Say thank you and good night: grazie, buonanotte!",
+   "model": "Grazie, buona serata!",
+   "otherwise": "end",
+   "goal": true
+  },
+  {
+   "id": "end",
+   "say": [
+    "A domani!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Ho una prenotazione.",
+   "en": "I have a booking."
+  },
+  {
+   "it": "A nome Rossi.",
+   "en": "In the name of Rossi."
+  },
+  {
+   "it": "A che ora è la colazione?",
+   "en": "What time is breakfast?"
+  },
+  {
+   "it": "Qual è la password del wi-fi?",
+   "en": "What is the wi-fi password?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "wi-fi",
+    "wifi",
+    "password",
+    "internet"
+   ],
+   "say": [
+    "Il wi-fi è gratuito, e la password è scritta sulla chiave."
+   ]
+  },
+  {
+   "match": [
+    "a che ora è la colazione",
+    "quando è la colazione",
+    "dov'è la colazione",
+    "colazione inclusa"
+   ],
+   "say": [
+    "La colazione è inclusa, dalle sette alle dieci, qui al piano terra."
+   ]
+  },
+  {
+   "match": [
+    "parcheggio",
+    "macchina"
+   ],
+   "say": [
+    "Sì, il parcheggio è dietro l'albergo."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene"
+   ],
+   "say": [
+    "La camera costa ottanta euro a notte."
+   ]
+  },
+  {
+   "match": [
+    "ristorante",
+    "mangiare",
+    "cenare"
+   ],
+   "say": [
+    "C'è un buon ristorante qui vicino, a cinque minuti a piedi."
+   ]
+  },
+  {
+   "match": [
+    "centro",
+    "è lontano",
+    "è vicino"
+   ],
+   "say": [
+    "Il centro è a dieci minuti a piedi."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "bancomat",
+    "pagare"
+   ],
+   "say": [
+    "Paga alla partenza, anche con la carta."
+   ]
+  },
+  {
+   "match": [
+    "a che ora devo lasciare",
+    "lasciare la camera",
+    "check-out"
+   ],
+   "say": [
+    "La camera è libera fino alle undici."
+   ]
+  },
+  {
+   "match": [
+    "cane",
+    "gatto",
+    "animali"
+   ],
+   "say": [
+    "Certo, gli animali sono benvenuti."
+   ]
+  },
+  {
+   "match": [
+    "dov'è la camera",
+    "dov'è l'ascensore",
+    "ascensore"
+   ],
+   "say": [
+    "L'ascensore è qui a destra."
+   ]
+  }
+ ]
+}

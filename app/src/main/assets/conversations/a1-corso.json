@@ -1,0 +1,694 @@
+{
+ "id": "a1-corso",
+ "title": "Una compagna di corso",
+ "level": "A1",
+ "setting": "It's the break at your Italian class. Giulia sits next to you.",
+ "goal": "Talk about your days and what you like, and arrange a coffee.",
+ "partner": "Giulia",
+ "partnerVoice": "woman",
+ "minutes": 5,
+ "slots": {},
+ "start": "hello",
+ "again": [
+  "Ciao! Finalmente la pausa! Come stai oggi?",
+  "Ehi, ciao! Com'è andata la lezione? Tutto bene?"
+ ],
+ "states": [
+  {
+   "id": "hello",
+   "say": [
+    "Ciao! Io sono Giulia. Finalmente la pausa! Come stai?",
+    "Ciao, piacere, sono Giulia! Come va?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bene",
+      "benissimo",
+      "non c'è male",
+      "tutto bene",
+      "grazie",
+      "sono felice"
+     ],
+     "next": "why",
+     "reply": [
+      "Anch'io sto bene!"
+     ]
+    },
+    {
+     "match": [
+      "male",
+      "non sto bene",
+      "sono triste",
+      "non molto bene"
+     ],
+     "next": "why",
+     "reply": [
+      "Oh, mi dispiace!"
+     ]
+    },
+    {
+     "match": [
+      "stanco",
+      "stanca",
+      "sonno",
+      "così così",
+      "insomma"
+     ],
+     "next": "why",
+     "reply": [
+      "Eh, ti capisco. Anch'io ho sonno!"
+     ]
+    },
+    {
+     "match": [
+      "ciao",
+      "piacere",
+      "mi chiamo",
+      "sono"
+     ],
+     "next": "why",
+     "reply": [
+      "Piacere!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come stai?"
+   ],
+   "hint": "Say how you are: bene, grazie! or così così.",
+   "model": "Ciao Giulia! Bene, grazie, e tu?",
+   "otherwise": "why"
+  },
+  {
+   "id": "why",
+   "say": [
+    "Senti, perché studi l'italiano?",
+    "E tu, perché impari l'italiano?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lavoro",
+      "lavorare",
+      "ufficio"
+     ],
+     "next": "free",
+     "reply": [
+      "Per il lavoro, bene!"
+     ]
+    },
+    {
+     "match": [
+      "famiglia",
+      "nonna",
+      "nonno",
+      "moglie",
+      "marito",
+      "ragazzo",
+      "ragazza",
+      "fidanzato",
+      "fidanzata",
+      "amici",
+      "amore"
+     ],
+     "next": "free",
+     "reply": [
+      "Che bello, per parlare con le persone care!"
+     ]
+    },
+    {
+     "match": [
+      "mi piace",
+      "amo",
+      "bella lingua",
+      "bella",
+      "musica",
+      "cibo",
+      "cucina",
+      "cultura",
+      "arte",
+      "opera"
+     ],
+     "next": "free",
+     "reply": [
+      "Anche a me piace tanto!"
+     ]
+    },
+    {
+     "match": [
+      "viaggiare",
+      "vacanza",
+      "viaggio",
+      "vacanze",
+      "abito",
+      "vivo",
+      "vivere",
+      "esame"
+     ],
+     "next": "free",
+     "reply": [
+      "Ottimo motivo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Perché studi l'italiano?"
+   ],
+   "hint": "Give a reason: perché mi piace, per il lavoro, per la famiglia.",
+   "model": "Perché mi piace la cultura italiana.",
+   "otherwise": "free",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "free",
+   "say": [
+    "E nel tempo libero che cosa ti piace fare?",
+    "Che cosa fai il fine settimana?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "musica",
+      "suono",
+      "canto",
+      "chitarra",
+      "pianoforte",
+      "concerti",
+      "cantare",
+      "ballare"
+     ],
+     "next": "morning",
+     "reply": [
+      "Bello! Io suono la chitarra, ma male."
+     ]
+    },
+    {
+     "match": [
+      "leggo",
+      "leggere",
+      "libri",
+      "romanzi"
+     ],
+     "next": "morning",
+     "reply": [
+      "Anch'io leggo tanto, la sera."
+     ]
+    },
+    {
+     "match": [
+      "cinema",
+      "film",
+      "serie",
+      "televisione",
+      "guardo"
+     ],
+     "next": "morning",
+     "reply": [
+      "Anch'io guardo tanti film!"
+     ]
+    },
+    {
+     "match": [
+      "calcio",
+      "tennis",
+      "sport",
+      "nuoto",
+      "nuotare",
+      "corro",
+      "correre",
+      "palestra",
+      "bici",
+      "bicicletta",
+      "cammino",
+      "camminare",
+      "montagna",
+      "yoga"
+     ],
+     "next": "morning",
+     "reply": [
+      "Che energia! Io vado solo a piedi."
+     ]
+    },
+    {
+     "match": [
+      "cucino",
+      "cucinare",
+      "mangiare",
+      "mangio",
+      "ristorante"
+     ],
+     "next": "morning",
+     "reply": [
+      "Mmh, allora un giorno cucini tu!"
+     ]
+    },
+    {
+     "match": [
+      "amici",
+      "famiglia",
+      "figli",
+      "bambini",
+      "esco",
+      "uscire"
+     ],
+     "next": "morning",
+     "reply": [
+      "Che bello stare insieme!"
+     ]
+    },
+    {
+     "match": [
+      "dormo",
+      "dormire",
+      "niente",
+      "riposo",
+      "sto a casa",
+      "casa"
+     ],
+     "next": "morning",
+     "reply": [
+      "Fai bene, anche il riposo è importante!"
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "studio",
+      "lavorare"
+     ],
+     "next": "morning",
+     "reply": [
+      "Anche il fine settimana? Che fatica!"
+     ]
+    },
+    {
+     "match": [
+      "viaggiare",
+      "viaggio",
+      "mare",
+      "spiaggia"
+     ],
+     "next": "morning",
+     "reply": [
+      "Bello! Io amo il mare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa ti piace fare?"
+   ],
+   "hint": "Say what you like: mi piace leggere, gioco a tennis, esco con gli amici.",
+   "model": "Mi piace leggere e vado al cinema.",
+   "otherwise": "morning",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "morning",
+   "say": [
+    "Io mi alzo sempre tardi! E tu, a che ora ti alzi?",
+    "E la mattina a che ora ti svegli?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "presto",
+      "cinque",
+      "sei",
+      "sette"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Così presto? Io a quell'ora dormo!"
+     ]
+    },
+    {
+     "match": [
+      "otto",
+      "nove",
+      "otto e mezza",
+      "dipende"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Come me, più o meno."
+     ]
+    },
+    {
+     "match": [
+      "tardi",
+      "dieci",
+      "undici",
+      "mezzogiorno"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Ah, allora siamo uguali!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "A che ora ti alzi?"
+   ],
+   "hint": "Say a time: mi alzo alle sette.",
+   "model": "Mi alzo alle sette.",
+   "otherwise": "coffee",
+   "anything": true
+  },
+  {
+   "id": "coffee",
+   "say": [
+    "Senti, dopo la lezione prendiamo un caffè insieme?",
+    "Ti va un caffè dopo la lezione?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "devo",
+      "mi dispiace",
+      "ho da fare",
+      "oggi no",
+      "un'altra volta"
+     ],
+     "next": "tomorrow",
+     "reply": [
+      "Va bene, non c'è problema."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "grazie",
+      "buona idea",
+      "mi va",
+      "con piacere"
+     ],
+     "next": "when",
+     "reply": [
+      "Che bello!"
+     ]
+    },
+    {
+     "match": [
+      "non bevo caffè",
+      "non mi piace il caffè",
+      "tè"
+     ],
+     "next": "when",
+     "reply": [
+      "Allora un tè, o un succo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Prendiamo un caffè?"
+   ],
+   "hint": "Accept (sì, volentieri!) or say you can't (mi dispiace, non posso).",
+   "model": "Sì, volentieri!",
+   "otherwise": "when"
+  },
+  {
+   "id": "tomorrow",
+   "say": [
+    "E domani? Domani hai da fare?",
+    "Allora domani, dopo la lezione?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sabato",
+      "domenica",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì"
+     ],
+     "next": "when",
+     "reply": [
+      "Va bene anche per me."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non posso",
+      "neanche domani",
+      "lavoro"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, allora un altro giorno!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "grazie",
+      "domani",
+      "posso",
+      "benissimo",
+      "buona idea"
+     ],
+     "next": "when",
+     "reply": [
+      "Perfetto!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Domani puoi?"
+   ],
+   "hint": "Say yes (sì, domani va bene) or give another day (sabato).",
+   "model": "Sì, domani va bene.",
+   "otherwise": "when"
+  },
+  {
+   "id": "when",
+   "say": [
+    "A che ora ci vediamo? Io finisco a mezzogiorno.",
+    "Bene! A che ora?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mezzogiorno",
+      "dodici",
+      "mezzogiorno e mezza"
+     ],
+     "next": "bye",
+     "reply": [
+      "A mezzogiorno, perfetto."
+     ]
+    },
+    {
+     "match": [
+      "una",
+      "due",
+      "tre",
+      "quattro",
+      "cinque",
+      "sei",
+      "sette",
+      "undici",
+      "dieci",
+      "nove"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, a quell'ora ci sono."
+     ]
+    },
+    {
+     "match": [
+      "dopo la lezione",
+      "subito",
+      "adesso",
+      "dopo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Benissimo, ti aspetto qui."
+     ]
+    },
+    {
+     "match": [
+      "quando vuoi",
+      "è uguale",
+      "decidi tu",
+      "per me va bene",
+      "va bene"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora a mezzogiorno!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "A che ora?"
+   ],
+   "hint": "Say a time: a mezzogiorno, alle tre.",
+   "model": "A mezzogiorno va bene.",
+   "otherwise": "bye",
+   "anything": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Oh, la lezione ricomincia! A dopo!",
+    "Ecco il professore. Ci vediamo, ciao!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ciao",
+      "a dopo",
+      "a domani",
+      "ci vediamo",
+      "a presto",
+      "buona lezione",
+      "andiamo"
+     ],
+     "next": "end"
+    }
+   ],
+   "reprompt": [
+    "Ciao, a dopo!"
+   ],
+   "hint": "Say goodbye: a dopo, ciao!",
+   "model": "A dopo, ciao!",
+   "otherwise": "end",
+   "goal": true
+  },
+  {
+   "id": "end",
+   "say": [
+    "Ciao ciao!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Come stai?",
+   "en": "How are you?"
+  },
+  {
+   "it": "Mi piace leggere.",
+   "en": "I like reading."
+  },
+  {
+   "it": "Mi alzo alle sette.",
+   "en": "I get up at seven."
+  },
+  {
+   "it": "Prendiamo un caffè?",
+   "en": "Shall we have a coffee?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "perché studi",
+    "tu perché"
+   ],
+   "say": [
+    "Io sono italiana, ma vivo qui da poco e aiuto il professore."
+   ]
+  },
+  {
+   "match": [
+    "cosa ti piace",
+    "tu cosa fai",
+    "che cosa fai tu",
+    "cosa fai nel tempo libero"
+   ],
+   "say": [
+    "A me piacciono la musica e il mare."
+   ]
+  },
+  {
+   "match": [
+    "a che ora ti alzi",
+    "quando ti alzi",
+    "a che ora ti svegli"
+   ],
+   "say": [
+    "Io mi alzo alle nove, se posso!"
+   ]
+  },
+  {
+   "match": [
+    "dove andiamo",
+    "quale bar",
+    "dove"
+   ],
+   "say": [
+    "Al bar qui di fronte."
+   ]
+  },
+  {
+   "match": [
+    "di dove sei",
+    "da dove vieni"
+   ],
+   "say": [
+    "Sono di Palermo."
+   ]
+  },
+  {
+   "match": [
+    "che lavoro fai",
+    "lavori"
+   ],
+   "say": [
+    "Studio, e il sabato lavoro in un negozio."
+   ]
+  },
+  {
+   "match": [
+    "quanti anni hai"
+   ],
+   "say": [
+    "Ho ventisei anni."
+   ]
+  },
+  {
+   "match": [
+    "come stai",
+    "come va",
+    "tu come stai"
+   ],
+   "say": [
+    "Io benissimo, grazie!"
+   ]
+  },
+  {
+   "match": [
+    "e tu"
+   ],
+   "say": [
+    "Io? Come te, più o meno!"
+   ]
+  }
+ ]
+}

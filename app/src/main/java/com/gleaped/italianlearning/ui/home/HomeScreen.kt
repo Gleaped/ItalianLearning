@@ -187,8 +187,8 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         level = level,
         reviewReady = o.dueReviews + o.newCards,
         lesson = lesson?.let { (u, l) -> item(u, l) },
-        reading = text(o.readSuggestion).takeIf { o.speakAvailable },
-        listening = text(o.listenSuggestion).takeIf { o.speakAvailable },
+        reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { o.speakAvailable },
+        listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { o.speakAvailable },
         weakDue = o.weakDue,
         drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
             .takeIf { o.speakAvailable },

@@ -1,0 +1,564 @@
+{
+ "id": "a1-gelateria",
+ "title": "In gelateria",
+ "level": "A1",
+ "setting": "It's a hot afternoon and there is a good gelateria on the corner.",
+ "goal": "Choose the size and the flavours, and pay.",
+ "partner": "la gelataia",
+ "partnerVoice": "woman",
+ "minutes": 4,
+ "slots": {
+  "gusto": [
+   "cioccolato",
+   "fragola",
+   "limone",
+   "pistacchio",
+   "nocciola",
+   "crema",
+   "vaniglia",
+   "stracciatella",
+   "caffè",
+   "mango",
+   "cocco",
+   "menta"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Ciao! Ancora un gelato? Fai bene! Cono o coppetta?",
+  "Eccoti di nuovo! Oggi cono o coppetta?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao! Che caldo oggi, eh? Cono o coppetta?",
+    "Buongiorno! Un bel gelato? Cono o coppetta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cono"
+     ],
+     "next": "size",
+     "reply": [
+      "Un cono, ecco."
+     ]
+    },
+    {
+     "match": [
+      "coppetta",
+      "coppa"
+     ],
+     "next": "size",
+     "reply": [
+      "Una coppetta, va bene."
+     ]
+    },
+    {
+     "match": [
+      "gelato",
+      "vorrei",
+      "prendo",
+      "per favore",
+      "sì",
+      "certo"
+     ],
+     "next": "which"
+    },
+    {
+     "match": [
+      "un momento",
+      "guardo",
+      "sto guardando"
+     ],
+     "next": "which",
+     "reply": [
+      "Con calma!"
+     ]
+    },
+    {
+     "match": [
+      "acqua",
+      "bottiglia",
+      "qualcosa da bere"
+     ],
+     "next": "which",
+     "reply": [
+      "L'acqua è lì, nel frigo. E il gelato?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Cono o coppetta?",
+    "Scusa, un cono o una coppetta?"
+   ],
+   "hint": "Say which you want: un cono (a cone) or una coppetta (a cup).",
+   "model": "Un cono, per favore.",
+   "otherwise": "which"
+  },
+  {
+   "id": "which",
+   "say": [
+    "Lo vuoi nel cono o nella coppetta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cono"
+     ],
+     "next": "size",
+     "reply": [
+      "Un cono, ecco."
+     ]
+    },
+    {
+     "match": [
+      "coppetta",
+      "coppa"
+     ],
+     "next": "size",
+     "reply": [
+      "Una coppetta, va bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Cono o coppetta?"
+   ],
+   "hint": "Un cono (a cone) or una coppetta (a cup)?",
+   "model": "Una coppetta, grazie.",
+   "otherwise": "size"
+  },
+  {
+   "id": "size",
+   "say": [
+    "Piccolo, medio o grande? Il piccolo ha due gusti.",
+    "Che grandezza? Abbiamo piccolo, medio e grande."
+   ],
+   "expect": [
+    {
+     "match": [
+      "piccolo",
+      "piccola",
+      "due gusti",
+      "due"
+     ],
+     "next": "flavour",
+     "reply": [
+      "Piccolo, due gusti."
+     ]
+    },
+    {
+     "match": [
+      "medio",
+      "media",
+      "tre gusti",
+      "tre"
+     ],
+     "next": "flavour",
+     "reply": [
+      "Medio, tre gusti."
+     ]
+    },
+    {
+     "match": [
+      "grande",
+      "quattro gusti",
+      "quattro",
+      "enorme"
+     ],
+     "next": "flavour",
+     "reply": [
+      "Grande! Hai fame, eh?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Piccolo, medio o grande?"
+   ],
+   "hint": "Say a size: piccolo, medio, grande.",
+   "model": "Piccolo, grazie.",
+   "otherwise": "flavour"
+  },
+  {
+   "id": "flavour",
+   "say": [
+    "E che gusti vuoi?",
+    "Quali gusti ti metto? Oggi il pistacchio è buonissimo."
+   ],
+   "expect": [
+    {
+     "match": [
+      "cioccolato",
+      "fragola",
+      "limone",
+      "pistacchio",
+      "nocciola",
+      "crema",
+      "vaniglia",
+      "stracciatella",
+      "caffè",
+      "mango",
+      "cocco",
+      "menta"
+     ],
+     "next": "cream",
+     "reply": [
+      "Buona idea!",
+      "Ah, sono i miei preferiti!"
+     ],
+     "capture": "gusto"
+    },
+    {
+     "match": [
+      "frutta",
+      "yogurt",
+      "ricotta",
+      "amarena",
+      "melone",
+      "pesca",
+      "lampone",
+      "banana",
+      "cannella",
+      "zabaione",
+      "tiramisù"
+     ],
+     "next": "cream",
+     "reply": [
+      "Certo, ce l'abbiamo."
+     ]
+    },
+    {
+     "match": [
+      "consigli",
+      "non so",
+      "decidi tu",
+      "scegli tu",
+      "fai tu"
+     ],
+     "next": "cream",
+     "reply": [
+      "Allora ti metto pistacchio e fragola."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che gusti? Cioccolato, limone, fragola…"
+   ],
+   "hint": "Name one or two flavours: cioccolato, limone, fragola, pistacchio…",
+   "model": "Cioccolato e pistacchio.",
+   "otherwise": "cream",
+   "anything": true
+  },
+  {
+   "id": "cream",
+   "say": [
+    "Ci metto anche la panna?",
+    "Vuoi la panna sopra? È gratis."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "niente panna",
+      "senza panna",
+      "senza",
+      "non mi piace la panna"
+     ],
+     "next": "pay",
+     "reply": [
+      "Senza panna, va bene."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "grazie",
+      "panna",
+      "un po'",
+      "poca",
+      "tanta"
+     ],
+     "next": "pay",
+     "reply": [
+      "Ecco la panna!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Con la panna o senza?"
+   ],
+   "hint": "Yes, with cream (sì, con la panna) or no (no, senza panna).",
+   "model": "Sì, con la panna, grazie.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Ecco il tuo gelato! Sono tre euro.",
+    "Ecco a te. Fanno tre euro, grazie."
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "bancomat",
+      "telefono",
+      "non ho contanti",
+      "non ho monete"
+     ],
+     "next": "like",
+     "reply": [
+      "Certo, la carta va bene."
+     ]
+    },
+    {
+     "match": [
+      "ecco",
+      "tieni",
+      "euro",
+      "grazie",
+      "contanti",
+      "monete"
+     ],
+     "next": "like",
+     "reply": [
+      "Grazie a te!"
+     ]
+    },
+    {
+     "match": [
+      "quanto",
+      "costa",
+      "quanto è",
+      "quant è"
+     ],
+     "next": "like",
+     "reply": [
+      "Tre euro, grazie."
+     ]
+    },
+    {
+     "match": [
+      "caro",
+      "troppo"
+     ],
+     "next": "like",
+     "reply": [
+      "Eh, lo so. Ma il latte è di qui, freschissimo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Sono tre euro."
+   ],
+   "hint": "Hand over the money (ecco) or ask to pay by card (posso pagare con la carta?).",
+   "model": "Ecco tre euro.",
+   "otherwise": "like"
+  },
+  {
+   "id": "like",
+   "say": [
+    "Allora, com'è? Ti piace?",
+    "Dimmi la verità: è buono?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "buono",
+      "buonissimo",
+      "ottimo",
+      "mi piace",
+      "delizioso",
+      "squisito",
+      "fantastico",
+      "perfetto",
+      "sì"
+     ],
+     "next": "bye",
+     "reply": [
+      "Che bello! Lo faccio io ogni mattina.",
+      "Grazie! La ricetta è di mia nonna."
+     ]
+    },
+    {
+     "match": [
+      "non mi piace",
+      "no",
+      "dolce",
+      "troppo dolce",
+      "così così"
+     ],
+     "next": "bye",
+     "reply": [
+      "Oh no! La prossima volta ti faccio provare il limone."
+     ]
+    },
+    {
+     "match": [
+      "freddo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Piano piano, allora!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ti piace il gelato?"
+   ],
+   "hint": "Say if you like it: sì, è buonissimo!",
+   "model": "Sì, è buonissimo!",
+   "otherwise": "bye"
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora ciao, e buona passeggiata!",
+    "Buona giornata, e torna presto!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ciao",
+      "arrivederci",
+      "buona giornata",
+      "grazie",
+      "a presto",
+      "a domani"
+     ],
+     "next": "end"
+    }
+   ],
+   "reprompt": [
+    "Ciao, a presto!"
+   ],
+   "hint": "Say goodbye: ciao, buona giornata!",
+   "model": "Grazie, ciao!",
+   "otherwise": "end",
+   "goal": true
+  },
+  {
+   "id": "end",
+   "say": [
+    "Ciao ciao!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Un cono piccolo, per favore.",
+   "en": "A small cone, please."
+  },
+  {
+   "it": "Cioccolato e limone.",
+   "en": "Chocolate and lemon."
+  },
+  {
+   "it": "Posso assaggiare?",
+   "en": "Can I taste?"
+  },
+  {
+   "it": "È buonissimo!",
+   "en": "It's delicious!"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "assaggiare",
+    "provare"
+   ],
+   "say": [
+    "Certo! Ecco un cucchiaino."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto costano"
+   ],
+   "say": [
+    "Il piccolo costa tre euro, il medio quattro."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Sì, puoi pagare con la carta."
+   ]
+  },
+  {
+   "match": [
+    "senza latte",
+    "latte",
+    "vegano",
+    "vegani"
+   ],
+   "say": [
+    "I gusti alla frutta sono tutti senza latte."
+   ]
+  },
+  {
+   "match": [
+    "che gusti avete",
+    "quali gusti avete",
+    "che gusti ci sono",
+    "quali gusti ci sono"
+   ],
+   "say": [
+    "Cioccolato, nocciola, pistacchio, crema, fragola, limone e altri."
+   ]
+  },
+  {
+   "match": [
+    "cosa consigli",
+    "cosa mi consigli",
+    "qual è il più buono",
+    "qual è il migliore"
+   ],
+   "say": [
+    "Il pistacchio: è il gusto della casa."
+   ]
+  },
+  {
+   "match": [
+    "glutine"
+   ],
+   "say": [
+    "Sì, le coppette e tutti i gusti sono senza glutine."
+   ]
+  },
+  {
+   "match": [
+    "fino a che ora",
+    "a che ora chiudete",
+    "quando chiudete"
+   ],
+   "say": [
+    "Siamo aperti fino a mezzanotte."
+   ]
+  },
+  {
+   "match": [
+    "bagno",
+    "toilette"
+   ],
+   "say": [
+    "Il bagno è in fondo a sinistra."
+   ]
+  }
+ ]
+}

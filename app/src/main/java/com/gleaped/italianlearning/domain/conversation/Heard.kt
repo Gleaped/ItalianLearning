@@ -86,7 +86,7 @@ class Heard private constructor(
             "purtroppo", "schifo", "disgustoso", "disgustosa", "peggio", "peggiore",
         )
 
-        private val GREETINGS = setOf("ciao", "buongiorno", "buonasera", "salve", "scusi", "scusa", "senta", "senti", "grazie", "favore", "bene", "piacere", "pronto")
+        private val GREETINGS = setOf("ciao", "buongiorno", "buonasera", "salve", "scusi", "scusa", "senta", "senti", "grazie", "favore", "piacere", "pronto")
 
         private val BAD_NEWS = setOf(
             "morto", "morta", "morti", "vedovo", "vedova", "disoccupato", "disoccupata", "licenziato", "licenziata", "malato", "malata",

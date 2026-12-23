@@ -1,0 +1,677 @@
+{
+ "id": "a1-taxi",
+ "title": "In taxi",
+ "level": "A1",
+ "setting": "You get into a taxi. The driver likes to talk.",
+ "goal": "Say where you are going, chat a little, and pay.",
+ "partner": "il tassista",
+ "partnerVoice": "man",
+ "minutes": 4,
+ "slots": {
+  "posto": [
+   "alla stazione",
+   "all'aeroporto",
+   "in centro",
+   "all'hotel",
+   "al museo",
+   "al mare"
+  ]
+ },
+ "start": "greet",
+ "again": [
+  "Buongiorno! Ma noi ci conosciamo, vero? Dove andiamo oggi?",
+  "Ah, che piacere rivederla! Dove la porto?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Dove andiamo?",
+    "Buonasera! Prego, si accomodi. Dove la porto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "stazione"
+     ],
+     "next": "hurry",
+     "reply": [
+      "Alla stazione, d'accordo."
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "aeroporto"
+     ],
+     "next": "hurry",
+     "reply": [
+      "All'aeroporto, d'accordo."
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "centro",
+      "piazza",
+      "duomo"
+     ],
+     "next": "hurry",
+     "reply": [
+      "In centro, bene."
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "hotel",
+      "albergo"
+     ],
+     "next": "hurry",
+     "reply": [
+      "All'albergo, va bene."
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "museo"
+     ],
+     "next": "hurry",
+     "reply": [
+      "Al museo, bene."
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "mare",
+      "spiaggia",
+      "porto"
+     ],
+     "next": "hurry",
+     "reply": [
+      "Al mare, che bello!"
+     ],
+     "capture": "posto"
+    },
+    {
+     "match": [
+      "via",
+      "ristorante",
+      "ospedale",
+      "casa",
+      "indirizzo",
+      "qui"
+     ],
+     "next": "hurry",
+     "reply": [
+      "Va bene, conosco la strada."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Scusi, dove andiamo?",
+    "Come? In centro, alla stazione…?"
+   ],
+   "hint": "Say where: alla stazione, in centro, all'aeroporto, in via Roma…",
+   "model": "Alla stazione, per favore.",
+   "otherwise": "hurry",
+   "anything": true
+  },
+  {
+   "id": "hurry",
+   "say": [
+    "Ha fretta? A che ora deve arrivare?",
+    "Con questo traffico ci vogliono venti minuti. Va bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non ho fretta",
+      "con calma",
+      "tranquillo",
+      "piano"
+     ],
+     "next": "first",
+     "reply": [
+      "Bene, allora andiamo con calma."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "ho fretta",
+      "fretta",
+      "treno",
+      "aereo",
+      "volo",
+      "subito",
+      "in ritardo",
+      "veloce"
+     ],
+     "next": "first",
+     "reply": [
+      "Capisco. Prendo una strada più veloce."
+     ]
+    },
+    {
+     "match": [
+      "alle",
+      "tra",
+      "mezz'ora",
+      "un'ora",
+      "minuti",
+      "mezzogiorno"
+     ],
+     "next": "first",
+     "reply": [
+      "Nessun problema, arriviamo in tempo."
+     ]
+    },
+    {
+     "match": [
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "certo"
+     ],
+     "next": "first",
+     "reply": [
+      "Bene, andiamo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha fretta?"
+   ],
+   "hint": "Say if you are in a hurry (sì, ho il treno alle dieci) or not (no, con calma).",
+   "model": "Sì, ho il treno alle dieci.",
+   "otherwise": "first"
+  },
+  {
+   "id": "first",
+   "say": [
+    "È la prima volta qui da noi?",
+    "E dica, conosce già la città?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "prima volta",
+      "non la conosco",
+      "non conosco",
+      "mai"
+     ],
+     "next": "where",
+     "reply": [
+      "Allora deve vedere tutto!"
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "vengo spesso",
+      "spesso",
+      "già",
+      "ogni anno",
+      "conosco",
+      "seconda",
+      "abito qui",
+      "vivo qui"
+     ],
+     "next": "where",
+     "reply": [
+      "Ah, allora la conosce bene."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo"
+     ],
+     "next": "where",
+     "reply": [
+      "Ah, bene! È una bella città."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È qui per la prima volta?"
+   ],
+   "hint": "Yes, it's the first time (sì, è la prima volta) or no, I come often (no, vengo spesso).",
+   "model": "Sì, è la prima volta.",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "E Lei di dov'è?",
+    "E da dove viene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sono di",
+      "vengo da",
+      "vengo dal",
+      "vengo dalla",
+      "abito a",
+      "vivo a"
+     ],
+     "next": "stay",
+     "reply": [
+      "Ah, che bel posto!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Di dov'è, scusi?"
+   ],
+   "hint": "Say where you are from: sono di Londra, vengo dalla Francia.",
+   "model": "Vengo dalla Francia.",
+   "otherwise": "stay",
+   "anything": true
+  },
+  {
+   "id": "stay",
+   "say": [
+    "Quanto tempo resta qui?",
+    "Bene. E quanti giorni si ferma?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "un giorno",
+      "due giorni",
+      "tre giorni",
+      "giorni",
+      "giorno",
+      "fino a",
+      "pochi",
+      "poco",
+      "weekend",
+      "fine settimana",
+      "parto",
+      "solo oggi"
+     ],
+     "next": "eat",
+     "reply": [
+      "Eh, il tempo vola!"
+     ]
+    },
+    {
+     "match": [
+      "settimana",
+      "settimane",
+      "mese",
+      "mesi",
+      "anno",
+      "molto",
+      "tanto"
+     ],
+     "next": "eat",
+     "reply": [
+      "Benissimo, c'è tempo per vedere tante cose."
+     ]
+    },
+    {
+     "match": [
+      "abito qui",
+      "vivo qui",
+      "lavoro qui",
+      "sempre"
+     ],
+     "next": "eat",
+     "reply": [
+      "Ah, allora siamo vicini di casa!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Quanti giorni resta?"
+   ],
+   "hint": "Say how long: tre giorni, una settimana.",
+   "model": "Resto una settimana.",
+   "otherwise": "eat"
+  },
+  {
+   "id": "eat",
+   "say": [
+    "Le piace la cucina italiana? Che cosa le piace mangiare?",
+    "Posso darle un consiglio? Qui si mangia bene. Che cosa le piace?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "pizza"
+     ],
+     "next": "pay",
+     "reply": [
+      "Allora vada da Gino, in piazza: la pizza è fantastica."
+     ]
+    },
+    {
+     "match": [
+      "pasta",
+      "lasagne",
+      "carbonara",
+      "spaghetti",
+      "risotto"
+     ],
+     "next": "pay",
+     "reply": [
+      "Mia moglie fa la pasta ogni domenica!"
+     ]
+    },
+    {
+     "match": [
+      "pesce",
+      "frutti di mare",
+      "verdura",
+      "verdure",
+      "carne",
+      "formaggio",
+      "gelato",
+      "dolci"
+     ],
+     "next": "pay",
+     "reply": [
+      "Al mercato è tutto fresco, ci vada!"
+     ]
+    },
+    {
+     "match": [
+      "tutto",
+      "sì"
+     ],
+     "next": "pay",
+     "reply": [
+      "Allora qui sta bene di sicuro!"
+     ]
+    },
+    {
+     "match": [
+      "non mi piace",
+      "no"
+     ],
+     "next": "pay",
+     "reply": [
+      "Davvero? Allora un buon caffè, almeno!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa le piace mangiare?"
+   ],
+   "hint": "Say what you like: mi piace la pizza, mi piacciono i dolci.",
+   "model": "Mi piace molto la pizza.",
+   "otherwise": "pay",
+   "anything": true
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Eccoci arrivati! Sono quindici euro.",
+    "Siamo arrivati. Fanno quindici euro."
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "bancomat",
+      "telefono",
+      "non ho contanti"
+     ],
+     "next": "bag",
+     "reply": [
+      "Certo, ecco la macchinetta."
+     ]
+    },
+    {
+     "match": [
+      "ricevuta",
+      "scontrino"
+     ],
+     "next": "bag",
+     "reply": [
+      "Ecco la ricevuta."
+     ]
+    },
+    {
+     "match": [
+      "tenga il resto",
+      "tenga pure il resto",
+      "il resto è per lei"
+     ],
+     "next": "bag",
+     "reply": [
+      "Grazie, molto gentile!"
+     ]
+    },
+    {
+     "match": [
+      "ecco",
+      "tenga",
+      "euro",
+      "contanti",
+      "grazie"
+     ],
+     "next": "bag",
+     "reply": [
+      "Grazie!"
+     ]
+    },
+    {
+     "match": [
+      "caro",
+      "troppo",
+      "tanto"
+     ],
+     "next": "bag",
+     "reply": [
+      "Eh, lo so, ma c'era traffico."
+     ]
+    },
+    {
+     "match": [
+      "quanto",
+      "quant è"
+     ],
+     "next": "bag",
+     "reply": [
+      "Quindici euro, grazie."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Sono quindici euro."
+   ],
+   "hint": "Pay: ecco, tenga il resto. Or: posso pagare con la carta?",
+   "model": "Ecco, tenga il resto.",
+   "otherwise": "bag"
+  },
+  {
+   "id": "bag",
+   "say": [
+    "Le prendo la valigia? È dietro.",
+    "Aspetti, la aiuto con la valigia. È questa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sì",
+      "certo",
+      "grazie",
+      "volentieri",
+      "è questa",
+      "quella",
+      "va bene",
+      "gentile"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ecco qui la valigia."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non ho",
+      "faccio io",
+      "non è",
+      "leggera"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, come preferisce."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Prendo io la valigia?"
+   ],
+   "hint": "Accept (sì, grazie) or refuse (no, faccio io, grazie).",
+   "model": "Sì, grazie, molto gentile.",
+   "otherwise": "bye"
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora buona permanenza! Arrivederci!",
+    "È stato un piacere. Buona giornata!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "arrivederci",
+      "buona giornata",
+      "grazie",
+      "buon lavoro",
+      "anche a lei",
+      "ciao",
+      "buonasera"
+     ],
+     "next": "end"
+    }
+   ],
+   "reprompt": [
+    "Arrivederci!"
+   ],
+   "hint": "Say goodbye: arrivederci, buona giornata!",
+   "model": "Grazie, buona giornata!",
+   "otherwise": "end",
+   "goal": true
+  },
+  {
+   "id": "end",
+   "say": [
+    "Arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Alla stazione, per favore.",
+   "en": "To the station, please."
+  },
+  {
+   "it": "Ho il treno alle dieci.",
+   "en": "My train is at ten."
+  },
+  {
+   "it": "È la prima volta.",
+   "en": "It's the first time."
+  },
+  {
+   "it": "Posso pagare con la carta?",
+   "en": "Can I pay by card?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene"
+   ],
+   "say": [
+    "Più o meno quindici euro."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto ci vuole",
+    "quanti minuti",
+    "è lontano",
+    "è vicino"
+   ],
+   "say": [
+    "Ci vogliono circa venti minuti."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Sì, prendo anche la carta."
+   ]
+  },
+  {
+   "match": [
+    "ristorante",
+    "dove si mangia",
+    "mangiare bene"
+   ],
+   "say": [
+    "C'è un buon ristorante in piazza, si chiama Da Gino."
+   ]
+  },
+  {
+   "match": [
+    "che cosa c'è da vedere",
+    "cosa c'è da vedere",
+    "cosa devo vedere",
+    "cosa mi consiglia"
+   ],
+   "say": [
+    "Il duomo, il mercato e il castello. E la sera, una passeggiata sul mare!"
+   ]
+  },
+  {
+   "match": [
+    "finestrino",
+    "aria condizionata"
+   ],
+   "say": [
+    "Certo, faccio subito."
+   ]
+  },
+  {
+   "match": [
+    "che tempo fa",
+    "tempo domani",
+    "piove"
+   ],
+   "say": [
+    "Domani c'è il sole, dicono."
+   ]
+  },
+  {
+   "match": [
+    "come si chiama",
+    "lei di dov'è",
+    "è di qui",
+    "e lei"
+   ],
+   "say": [
+    "Mi chiamo Franco e sono nato qui."
+   ]
+  }
+ ]
+}

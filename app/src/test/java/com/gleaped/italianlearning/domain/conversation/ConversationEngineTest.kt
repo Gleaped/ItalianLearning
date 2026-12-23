@@ -229,6 +229,8 @@ class ConversationEngineTest {
         check("b1-affitto", "visit", "Alle sei non posso, alle sette?", "name", "Alle sette, va bene.")
         // An answer and a question in one breath: both count.
         check("a1-presentarsi", "where", "Di Londra, e tu?", "job", "Io sono di Bologna e faccio il cuoco.")
+        check("a1-corso", "hello", "Bene, e tu?", "why")
+        check("a1-taxi", "where", "Di Berlino, e Lei?", "stay")
         // "Non saprei" can open an answer, and "quando" is not "quanto".
         check("b2-sogni", "greet", "Non saprei, forse girerei il mondo", "place")
         check("b1-affitto", "free", "Da quando è libero?", "free", "È libero dal primo del mese.")
