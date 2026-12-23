@@ -64,10 +64,45 @@ object VerbDrill {
 
     private val SKIP_PERSONS = setOf("negativo (tu)", "negativo")
 
-    /** "sono andato/a" gives ["sono andato/a", "sono andato", "sono andata"]; "ha, abbia" style lists split on commas. */
+    /** Ranked as verbs only because a noun, an adjective or another word is spelled the same. */
+    private val NOT_DRILLED = setOf("militare", "popolare", "titolare", "parlamentare", "farla", "bisognare")
+
+    /** Things happen, people don't: only lui/lei and loro make sense ("succede", never "succedo"). */
+    private val THIRD_PERSON_ONLY = setOf(
+        "succedere", "accadere", "avvenire", "occorrere", "significare", "riguardare", "volerci", "derivare", "trattarsi",
+        "bastare", "costare", "durare", "risultare", "verificarsi", "convenire", "piovere", "nevicare", "scorrere", "consistere",
+    )
+
+    /** The auxiliaries person by person (io … loro), to turn "sono finito" into "ho finito" and back. */
+    private val AVERE = listOf(
+        "ho hai ha abbiamo avete hanno", "avevo avevi aveva avevamo avevate avevano", "avrò avrai avrà avremo avrete avranno",
+        "abbia abbia abbia abbiamo abbiate abbiano", "avessi avessi avesse avessimo aveste avessero",
+        "avrei avresti avrebbe avremmo avreste avrebbero",
+    ).map { it.split(' ') }
+    private val ESSERE = listOf(
+        "sono sei è siamo siete sono", "ero eri era eravamo eravate erano", "sarò sarai sarà saremo sarete saranno",
+        "sia sia sia siamo siate siano", "fossi fossi fosse fossimo foste fossero",
+        "sarei saresti sarebbe saremmo sareste sarebbero",
+    ).map { it.split(' ') }
+    private val PERSONS = listOf("io", "tu", "lui/lei", "noi", "voi", "loro")
+
+    /** [form] with the other auxiliary, for verbs that take both ("ho finito", "sono finito/a"); null when it has none. */
+    fun otherAuxiliary(form: String, person: String): String? {
+        val i = PERSONS.indexOf(person)
+        val aux = form.substringBefore(' ')
+        val participle = form.substringAfter(' ', "").substringBefore('/')
+        if (i < 0 || participle.length < 3) return null
+        val masculine = participle.dropLast(1) + "o"
+        AVERE.indexOfFirst { it[i] == aux }.takeIf { it >= 0 }?.let {
+            return "${ESSERE[it][i]} " + if (i < 3) "$masculine/a" else "${participle.dropLast(1)}i/e"
+        }
+        return ESSERE.indexOfFirst { it[i] == aux }.takeIf { it >= 0 }?.let { "${AVERE[it][i]} $masculine" }
+    }
+
+    /** "sono andato/a" gives ["sono andato/a", "sono andato", "sono andata"]; "ha, abbia" and "fa' / fai" lists are split. */
     fun accepted(form: String): List<String> {
         val out = LinkedHashSet<String>()
-        for (part in form.split(',', ';').map { it.trim() }.filter { it.isNotEmpty() }) {
+        for (part in form.split(",", ";", " / ").map { it.trim() }.filter { it.isNotEmpty() }) {
             out += part
             // "andato/a" and "andati/e": the ending letter replaces the last one(s) of the participle.
             Regex("^(.*?)(\\p{L}+?)/(\\p{L})$").matchEntire(part)?.let { m ->
@@ -81,20 +116,32 @@ object VerbDrill {
         return out.toList()
     }
 
-    /** True when the table is one of [titles]; "(con essere)" style suffixes are accepted. */
-    private fun matches(table: ChartTable, titles: Collection<String>): Boolean =
-        titles.any { table.title == it || table.title.startsWith("$it (") }
-
     /** All questions for one verb in the tenses [titles]. */
-    fun questionsFor(verb: LemmaRow, titles: Collection<String>): List<VerbQuestion> =
-        FormsParser.parse(verb.formsJson).filter { matches(it, titles) }.flatMap { table ->
+    fun questionsFor(verb: LemmaRow, titles: Collection<String>): List<VerbQuestion> {
+        if (verb.lemma in NOT_DRILLED) return emptyList()
+        val tables = FormsParser.parse(verb.formsJson)
+        // A verb that takes both auxiliaries has a second passato prossimo, "(con essere)" or "(con avere)".
+        val both = tables.any { it.title.startsWith("Indicativo passato prossimo (con ") }
+        val thirdOnly = verb.lemma in THIRD_PERSON_ONLY
+        return tables.filter { it.title in titles && !(thirdOnly && it.title == "Imperativo") }.flatMap { table ->
             table.rows.mapNotNull { row ->
                 val person = row.getOrNull(0)?.trim().orEmpty()
                 val form = row.getOrNull(1)?.trim().orEmpty()
                 if (person.isEmpty() || form.isEmpty() || person.lowercase() in SKIP_PERSONS) return@mapNotNull null
-                VerbQuestion(verb.id, verb.lemma, shortMeaning(verb.firstGloss), table.title.substringBefore(" (").trim(), person, form, accepted(form))
+                if (thirdOnly && person != "lui/lei" && person != "loro") return@mapNotNull null
+                val other = if (both && table.title in COMPOUND) otherAuxiliary(form, person) else null
+                VerbQuestion(
+                    verb.id, verb.lemma, shortMeaning(verb.firstGloss), table.title, person, form,
+                    accepted(form) + other?.let { accepted(it) }.orEmpty(),
+                )
             }
         }
+    }
+
+    private val COMPOUND = setOf(
+        "Indicativo passato prossimo", "Indicativo trapassato prossimo", "Indicativo futuro anteriore",
+        "Condizionale passato", "Congiuntivo passato", "Congiuntivo trapassato",
+    )
 
     private val BRACKETED = Regex("\\s*\\([^)]*\\)")
 

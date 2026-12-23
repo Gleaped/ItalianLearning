@@ -44,6 +44,7 @@ data class LemmaRow(
                 part == "avere when transitive" -> "avere when it has an object"
                 part == "-isc- verb" -> "-isc- verb (io finisco)"
                 part == "invariable" -> "does not change"
+                part == "plural only" -> "used in the plural"
                 part.startsWith("pronominal form of ") -> "from ${part.removePrefix("pronominal form of ")}"
                 else -> part
             }

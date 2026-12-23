@@ -29,7 +29,7 @@ sys.path.insert(0, HERE)
 import italian_morph as M  # noqa: E402
 from italian_morph import norm  # noqa: E402
 
-DB_VERSION = "3"
+DB_VERSION = "4"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 # The app ships the database gzipped (the plain file is over GitHub's 100 MB limit) next to a
 # one-line version file, and unpacks it on first use.
@@ -302,10 +302,18 @@ def verb_entry(lemma, entries, aux_map, known_verbs):
     return tables, pairs, notes, cov, c
 
 
+PLURAL_ONLY = {}         # data/plural_only.tsv: noun -> gender
 NOUN_HEADWORDS = set()   # filled in main(): nouns that have their own Wiktionary entry
 
 
 def noun_entry(lemma, wiki, gender_map):
+    if not PLURAL_ONLY:
+        PLURAL_ONLY.update((r[0], r[1]) for r in load_tsv("plural_only.tsv"))
+        IRREG_PLURAL.update((r[0], (r[1], None)) for r in load_tsv("noun_plural.tsv"))
+    if lemma in PLURAL_ONLY:
+        g = PLURAL_ONLY[lemma]
+        row = [{"m": "maschile", "f": "femminile"}[g], "—", M.article(lemma, g, True)]
+        return [dict(title="Forme", columns=["", "singolare", "plurale"], rows=[row])], [(lemma, "plurale")], ["plural only"], g
     g = guess_gender(lemma, wiki, gender_map)
     gg = g if g in ("m", "f") else "m"
     notes = []
@@ -316,6 +324,8 @@ def noun_entry(lemma, wiki, gender_map):
         pl, plg = IRREG_PLURAL[lemma]
         if plg and plg != gg:
             notes.append(f"plural: {pl.split(' /')[0]} ({plg})")
+        elif pl == lemma:
+            notes.append("invariable")
         else:
             notes.append(f"plural: {pl}")
     else:
@@ -404,6 +414,8 @@ def noun_entry(lemma, wiki, gender_map):
 
 
 def adj_entry(lemma, wiki):
+    if "online" not in INVARIABLE_ADJ:
+        INVARIABLE_ADJ.update(r[0] for r in load_tsv("adj_invariable.tsv"))
     f = M.adj_forms(lemma, wiki)
     pairs, notes = [], []
     tags = dict(ms="maschile singolare", fs="femminile singolare", mp="maschile plurale", fp="femminile plurale")

@@ -152,7 +152,7 @@ IRR: dict[str, dict] = {
     "corgere": dict(pr="cors", pp="corto", prefix_only=True),     # accorgersi
     "muovere": dict(pr="moss", pp="mosso"),
     "scuotere": dict(pr="scoss", pp="scosso"),
-    "cuotere": dict(pr="cuss", pp="cusso", prefix_only=True),     # percuotere
+    "cuotere": dict(pr="coss", pp="cosso", prefix_only=True),     # percuotere, ripercuotere
     "conoscere": dict(pr="conobb", pp="conosciuto"),
     "crescere": dict(pr="crebb", pp="cresciuto"),
     "rompere": dict(pr="rupp", pp="rotto"),
@@ -186,7 +186,7 @@ IRR: dict[str, dict] = {
     "nettere": dict(pr="ness", pp="nesso", prefix_only=True),     # connettere
     "esigere": dict(pp="esatto"),
     "redigere": dict(pr="redass", pp="redatto"),
-    "flettere": dict(pr="fless", pp="flesso", prefix_only=True),  # riflettere (physics), flettere
+    "flettere": dict(pr="fless", pp="flesso"),                    # riflettere (physics), flettere
     "mungere": dict(pr="muns", pp="munto"),
     "torcere": dict(pr="tors", pp="torto"),
     "vellere": dict(pr="vels", pp="velto", prefix_only=True),     # svellere
@@ -211,10 +211,40 @@ IRR: dict[str, dict] = {
     "empire": dict(pres="empio empi empie empiamo empite empiono", cong="empia empia empia empiamo empiate empiano",
                    ger="empiendo", imp="empi|empia|empiamo|empite|empiano", prefix_only=True),   # riempire
     "manere": dict(pres="mango mani mane maniamo manete mangono", pr="mas", fut="marr",
-                   imp="mani|manga|maniamo|manete|mangano", pp="masto", prefix_only=True),       # permanere
+                   imp="mani|manga|maniamo|manete|mangano", pp="manso", prefix_only=True),       # permanere
     "nuocere": dict(pres="nuoccio nuoci nuoce nuociamo nuocete nuocciono", pr="nocqu", pp="nuociuto",
                     cong="nuoccia nuoccia nuoccia nuociamo nuociate nuocciano"),
+    "sistere": dict(pp="sistito", prefix_only=True),                # esistere, assistere, resistere, insistere
+    "procedere": dict(pr="procedetti procedesti procedette procedemmo procedeste procedettero", pp="proceduto"),
+    "precedere": dict(pr="precedetti precedesti precedette precedemmo precedeste precedettero", pp="preceduto"),
+    "intercedere": dict(pr="intercedetti intercedesti intercedette intercedemmo intercedeste intercedettero",
+                        pp="interceduto"),
+    "evolvere": dict(pp="evoluto"),
+    "convergere": dict(pr="convers", pp="converso"),
+    "affiggere": dict(pr="affiss", pp="affisso"),
+    "prefiggere": dict(pr="prefiss", pp="prefisso"),
+    "crocifiggere": dict(pr="crocifiss", pp="crocifisso"),
+    "cingere": dict(pr="cins", pp="cinto"),
+    "indulgere": dict(pr="induls", pp="indulto"),
+    "aspergere": dict(pr="aspers", pp="asperso"),
+    "redimere": dict(pr="redens", pp="redento"),
+    "assurgere": dict(pr="assurs", pp="assurto"),
+    "secernere": dict(pp="secreto"),
+    "tergere": dict(pr="ters", pp="terso"),                         # detergere
+    "elidere": dict(pr="elis", pp="eliso"),
+    "collidere": dict(pr="collis", pp="colliso"),
+    "transigere": dict(pp="transatto"),
+    "rifulgere": dict(pr="rifuls", pp="rifulso"),
+    "trudere": dict(pr="trus", pp="truso", prefix_only=True),       # estrudere
+    "provvedere": dict(pr="provvid", pp="provveduto"),
+    "piovere": dict(pr="piovv", pp="piovuto"),
+    "solere": dict(pres="soglio suoli suole sogliamo solete sogliono", imp=None, pp="solito"),
+    "riavere": dict(pres="riò riai rià riabbiamo riavete rianno", pr="riebbi riavesti riebbe riavemmo riaveste riebbero",
+                    fut="riavr", cong="riabbia riabbia riabbia riabbiamo riabbiate riabbiano",
+                    imp="riabbi|riabbia|riabbiamo|riabbiate|riabbiano", pp="riavuto"),
 }
+# Regular -ire verbs that only have the -isc- pattern.
+ISC_ONLY = {"patire"}
 for _k, _v in IRR.items():
     for _f in ("pres", "pr", "cong", "cimpf", "impf"):
         if isinstance(_v.get(_f), str) and " " in _v[_f]:
@@ -410,7 +440,8 @@ def candidates_for(inf: str) -> list[dict]:
             elif len(p) <= 9:
                 loose.append(dict(base=b, prefix=p))
     if inf.endswith(("are", "ere", "ire")) and not inf.endswith("rre"):
-        reg.append(dict())
+        if inf not in ISC_ONLY:
+            reg.append(dict())
         if inf.endswith("ire"):
             reg.append(dict(isc=True))
         if inf.endswith("iare"):
@@ -723,8 +754,12 @@ def adj_forms(ms: str, wiki: set[str]) -> dict | None:
         return dict(ms=ms, fs=fs, mp=mp, fp=fp)
     if ms.endswith("e"):
         p = ms[:-1] + "i"
+        if ms.endswith("tore") and not ms.endswith(("imotore", "omotore", "settore")):   # conservatore, conservatrice
+            return dict(ms=ms, fs=ms[:-4] + "trice", mp=p, fp=ms[:-4] + "trici")
         return dict(ms=ms, fs=ms, mp=p, fp=p)
     if ms.endswith("a"):   # ottimista, belga
+        if ms == "belga":
+            return dict(ms=ms, fs=ms, mp="belgi", fp="belghe")
         if ms.endswith(("ca", "ga")):
             return dict(ms=ms, fs=ms, mp=ms[:-1] + "hi", fp=ms[:-1] + "he")
         return dict(ms=ms, fs=ms, mp=ms[:-1] + "i", fp=ms[:-1] + "e")

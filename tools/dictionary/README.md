@@ -99,6 +99,18 @@ Options:
 - `--out PATH` writes the database somewhere else. `--report FILE` writes a TSV with each lemma's
   rank, POS, gender, how well its verb forms match Wiktionary, and its notes.
 
+### Small corrections without a rebuild
+
+`refresh.py` applies a change to `data/aux_essere.tsv`, `data/noun_gender.tsv`, `data/noun_plural.tsv`,
+`data/plural_only.tsv`, `data/adj_invariable.tsv` or the irregular-verb table to the committed database in a few seconds, with nothing to download. It lists every word it
+changes and keeps ids, glosses and examples. Version 4 is version 3 with 262 verb charts, about 2,300 noun
+genders and plurals and 430 adjectives corrected that way, and 520 coarse example sentences left out (`family_friendly.py`), against the head lines of the English Wiktionary.
+
+```sh
+python3 tools/dictionary/refresh.py --version 5 --dry-run   # look first
+python3 tools/dictionary/refresh.py --version 5
+```
+
 Raise `DB_VERSION` in `build.py` whenever the contents change, so the app re-copies the asset.
 
 ## How it works
@@ -112,7 +124,7 @@ Raise `DB_VERSION` in `build.py` whenever the contents change, so the app re-cop
    Wiktionary inflection list for that verb. 98% of the selected verbs match at least 95% of their
    generated simple forms; the rest are mostly defective or impersonal verbs that Wiktionary lists
    only partly. Noun plurals (`-chi`/`-ci`, `-cie`/`-ce`, invariables) are chosen the same way.
-3. **Auxiliary.** `data/aux_essere.tsv` comes first (E, EA or AE codes). Then the Wiktionary
+3. **Auxiliary.** `data/aux_essere.tsv` comes first (E, EA, AE or A codes). Then the Wiktionary
    `[auxiliary …]` notes. Pronominal verbs always take essere. Everything else takes avere.
 4. **Gender.** Suffix rules plus the Wiktionary plural list (`-a` nouns with only an `-i` plural are
    masculine; with both `-i` and `-e` they are m/f). `data/noun_gender.tsv` covers the rest
