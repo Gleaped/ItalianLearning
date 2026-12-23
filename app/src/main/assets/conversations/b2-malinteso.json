@@ -1,0 +1,599 @@
+{
+ "id": "b2-malinteso",
+ "title": "Un malinteso con un'amica",
+ "level": "B2",
+ "setting": "Yesterday was the opening of your friend Marta's photo exhibition. You were not there, and she is hurt.",
+ "goal": "Explain what happened, admit your part, say what you would have done and make it up to her (se avessi saputo, sarei…).",
+ "partner": "Marta",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Ciao! Ci risiamo: ieri sera, alla mia mostra, non c'eri neanche questa volta. Che cosa è successo?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao. Te lo dico subito: ieri sera alla mia mostra non c'eri, e ci sono rimasta male. Che cosa è successo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "dimenticato",
+      "dimenticata",
+      "scordato",
+      "scordata",
+      "passato di mente",
+      "confuso",
+      "confusa",
+      "sbagliato giorno",
+      "sbagliato data",
+      "sbagliato ora",
+      "addormentato",
+      "addormentata"
+     ],
+     "next": "hurt",
+     "reply": [
+      "Almeno me lo dici con sincerità."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "lavorare",
+      "ufficio",
+      "riunione",
+      "capo",
+      "treno",
+      "ritardo",
+      "traffico",
+      "autobus",
+      "sciopero",
+      "macchina",
+      "imprevisto",
+      "impegno"
+     ],
+     "next": "hurt",
+     "reply": [
+      "Capisco, gli imprevisti capitano."
+     ]
+    },
+    {
+     "match": [
+      "malato",
+      "malata",
+      "febbre",
+      "influenza",
+      "male",
+      "testa",
+      "stanco",
+      "stanca",
+      "ospedale",
+      "incidente",
+      "non stavo bene"
+     ],
+     "next": "hurt",
+     "reply": [
+      "Oh, mi dispiace, non lo sapevo."
+     ]
+    },
+    {
+     "match": [
+      "non sapevo",
+      "non lo sapevo",
+      "non ho ricevuto",
+      "non ho visto",
+      "invito"
+     ],
+     "next": "hurt",
+     "reply": [
+      "Strano, l'invito te l'avevo mandato."
+     ]
+    },
+    {
+     "match": [
+      "scusa",
+      "scusami",
+      "mi dispiace",
+      "perdonami",
+      "perdono"
+     ],
+     "next": "hurt",
+     "reply": [
+      "Le scuse le accetto, però vorrei capire."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Insomma, perché ieri sera non c'eri?"
+   ],
+   "hint": "Say sorry and explain: Scusami, ho avuto un imprevisto al lavoro e ho finito tardissimo.",
+   "model": "Scusami, ho avuto un imprevisto al lavoro e ho finito tardissimo.",
+   "otherwise": "hurt",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "hurt",
+   "say": [
+    "Però, se me l'avessi detto, non ti avrei aspettato fino alle nove. Perché non mi hai scritto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "batteria",
+      "telefono",
+      "cellulare",
+      "scarico",
+      "credito",
+      "campo",
+      "connessione"
+     ],
+     "next": "imagine",
+     "reply": [
+      "Il telefono, certo. Si scarica sempre nel momento sbagliato."
+     ]
+    },
+    {
+     "match": [
+      "vergognavo",
+      "vergogna",
+      "imbarazzo",
+      "imbarazzato",
+      "imbarazzata",
+      "coraggio",
+      "paura"
+     ],
+     "next": "imagine",
+     "reply": [
+      "Con me non devi vergognarti, lo sai."
+     ]
+    },
+    {
+     "match": [
+      "hai ragione",
+      "avrei dovuto",
+      "dovevo",
+      "colpa",
+      "errore",
+      "ho sbagliato",
+      "scusa",
+      "scusami",
+      "mi dispiace"
+     ],
+     "next": "imagine",
+     "reply": [
+      "Grazie. Era quello che volevo sentire."
+     ]
+    },
+    {
+     "match": [
+      "non volevo disturbarti",
+      "disturbare",
+      "disturbarti",
+      "pensavo",
+      "credevo",
+      "occupata",
+      "impegnata"
+     ],
+     "next": "imagine",
+     "reply": [
+      "Disturbarmi? Un messaggio mi avrebbe fatto piacere."
+     ]
+    },
+    {
+     "match": [
+      "tempo",
+      "non ho potuto",
+      "non potevo",
+      "dimenticato",
+      "dimenticata",
+      "non ci ho pensato",
+      "dormivo"
+     ],
+     "next": "imagine",
+     "reply": [
+      "Per un messaggio bastano dieci secondi, eh."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Bastava un messaggio. Come mai non mi hai scritto?"
+   ],
+   "hint": "Admit it: Hai ragione, avrei dovuto avvisarti, ma mi vergognavo.",
+   "model": "Hai ragione, avrei dovuto avvisarti, ma il telefono era scarico.",
+   "otherwise": "imagine",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "imagine",
+   "say": [
+    "Comunque è stata una bella serata. Se ieri fosse andato tutto liscio, che cosa avresti fatto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sarei venuto",
+      "sarei venuta",
+      "sarei arrivato",
+      "sarei arrivata",
+      "sarei stato",
+      "sarei stata",
+      "venuto",
+      "venuta",
+      "stato lì",
+      "stata lì"
+     ],
+     "next": "makeup",
+     "reply": [
+      "Lo so, e mi avrebbe fatto tanto piacere."
+     ]
+    },
+    {
+     "match": [
+      "fiori",
+      "regalo",
+      "portato",
+      "bottiglia",
+      "vino",
+      "cioccolatini"
+     ],
+     "next": "makeup",
+     "reply": [
+      "Ma che pensiero gentile."
+     ]
+    },
+    {
+     "match": [
+      "comprato",
+      "comprata",
+      "foto",
+      "fotografie",
+      "quadro"
+     ],
+     "next": "makeup",
+     "reply": [
+      "Guarda che qualche foto è ancora in vendita!"
+     ]
+    },
+    {
+     "match": [
+      "abbracciato",
+      "brindato",
+      "festeggiato",
+      "complimenti",
+      "aiutato",
+      "ballato"
+     ],
+     "next": "makeup",
+     "reply": [
+      "Allora vuol dire che ci tieni."
+     ]
+    },
+    {
+     "match": [
+      "casa",
+      "divano",
+      "non sarei venuto",
+      "non sarei venuta",
+      "non mi piace"
+     ],
+     "next": "makeup",
+     "reply": [
+      "Va bene, almeno non dici bugie."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Se non ci fosse stato nessun problema, che cosa avresti fatto?"
+   ],
+   "hint": "Se plus trapassato, then the conditional: Se avessi potuto, sarei venuto con un mazzo di fiori.",
+   "model": "Se avessi potuto, avrei portato dei fiori e avrei guardato tutte le tue foto.",
+   "otherwise": "makeup",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "makeup",
+   "say": [
+    "Senti, la mostra resta aperta fino a domenica. Come pensi di farti perdonare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cena",
+      "pranzo",
+      "pizza",
+      "offro",
+      "offrirti",
+      "aperitivo",
+      "cucino",
+      "cucinare",
+      "cucinerò",
+      "ristorante",
+      "invito",
+      "caffè",
+      "gelato",
+      "da bere"
+     ],
+     "next": "when",
+     "reply": [
+      "Ci sto, ma il posto lo scelgo io."
+     ]
+    },
+    {
+     "match": [
+      "vengo",
+      "venire",
+      "verrò",
+      "visitare",
+      "vedere",
+      "mostra",
+      "vederla",
+      "visitarla"
+     ],
+     "next": "when",
+     "reply": [
+      "Bene, così ti faccio da guida."
+     ]
+    },
+    {
+     "match": [
+      "aiutare",
+      "aiutarti",
+      "aiuto",
+      "aiuterò",
+      "una mano",
+      "smontare"
+     ],
+     "next": "when",
+     "reply": [
+      "Un aiuto mi serve davvero, ci conto."
+     ]
+    },
+    {
+     "match": [
+      "fiori",
+      "regalo",
+      "dolce",
+      "torta",
+      "cioccolato",
+      "tiramisù"
+     ],
+     "next": "when",
+     "reply": [
+      "Attenzione, con i regali mi conquisti facilmente."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una visita, una cena? Hai un'idea?"
+   ],
+   "hint": "Make an offer: Vorrei che mi facessi da guida, e poi ti offro una cena.",
+   "model": "Vorrei vedere la mostra con te, e poi ti offro una cena.",
+   "otherwise": "when",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "when",
+   "say": [
+    "Allora fissiamo subito, prima che passi un altro mese. Quando ti andrebbe bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "decidi tu",
+      "scegli tu",
+      "quando vuoi",
+      "quando preferisci",
+      "per me va bene sempre",
+      "quando puoi"
+     ],
+     "next": "promise",
+     "reply": [
+      "Allora decido io: sabato alle sei."
+     ]
+    },
+    {
+     "match": [
+      "oggi",
+      "stasera",
+      "domani",
+      "dopodomani",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "fine settimana",
+      "weekend"
+     ],
+     "next": "promise",
+     "reply": [
+      "Perfetto, me lo segno subito."
+     ]
+    },
+    {
+     "match": [
+      "mattina",
+      "pomeriggio",
+      "sera",
+      "alle",
+      "dopo il lavoro",
+      "a pranzo",
+      "a cena"
+     ],
+     "next": "promise",
+     "reply": [
+      "Perfetto, me lo segno subito."
+     ]
+    },
+    {
+     "match": [
+      "questa settimana no",
+      "settimana prossima",
+      "sono impegnato",
+      "sono impegnata"
+     ],
+     "next": "promise",
+     "reply": [
+      "D'accordo, ci organizziamo con calma."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che giorno facciamo?"
+   ],
+   "hint": "Suggest a day: Sabato pomeriggio, a meno che tu non abbia altri impegni.",
+   "model": "Sabato pomeriggio, a meno che tu non abbia altri impegni.",
+   "otherwise": "promise",
+   "anything": true
+  },
+  {
+   "id": "promise",
+   "say": [
+    "E se all'ultimo momento succede qualcosa? Che cosa mi prometti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "prometto",
+      "chiamo",
+      "chiamerò",
+      "chiamarti",
+      "telefono",
+      "telefonerò",
+      "scrivo",
+      "scriverò",
+      "messaggio",
+      "avviso",
+      "avviserò",
+      "avvisarti",
+      "avvertirò",
+      "dirò"
+     ],
+     "next": "bye",
+     "reply": [
+      "Promessa accettata."
+     ]
+    },
+    {
+     "match": [
+      "non succederà",
+      "mai più",
+      "sicuro",
+      "sicura",
+      "ci sarò",
+      "puntuale",
+      "arriverò",
+      "qualunque cosa succeda",
+      "vengo comunque",
+      "verrò"
+     ],
+     "next": "bye",
+     "reply": [
+      "Me lo ricorderò, sappilo."
+     ]
+    },
+    {
+     "match": [
+      "non posso promettere",
+      "non prometto",
+      "non lo prometto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Almeno sei una persona onesta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Promettimi almeno una cosa."
+   ],
+   "hint": "Promise something: Ti prometto che, qualunque cosa succeda, ti chiamerò.",
+   "model": "Ti prometto che, qualunque cosa succeda, ti chiamerò.",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 3,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Sai una cosa? Meglio parlarne subito che tenere il muso per un mese. Ti abbraccio, a presto!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "com'è andata",
+    "come è andata",
+    "è andata bene",
+    "è piaciuta"
+   ],
+   "say": [
+    "Benissimo, è venuta una cinquantina di persone."
+   ]
+  },
+  {
+   "match": [
+    "sei arrabbiata",
+    "ce l'hai con me",
+    "sei offesa"
+   ],
+   "say": [
+    "Arrabbiata no. Un po' delusa, sì."
+   ]
+  },
+  {
+   "match": [
+    "dov'è la mostra",
+    "dove si trova",
+    "dov'è la galleria"
+   ],
+   "say": [
+    "È nella galleria di via Garibaldi, vicino alla stazione."
+   ]
+  },
+  {
+   "match": [
+    "a che ora chiude",
+    "a che ora apre",
+    "che orari",
+    "quali orari"
+   ],
+   "say": [
+    "Apre alle dieci e chiude alle sette."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Ci sono rimasta male.",
+   "en": "I was hurt by it. (a man says: rimasto)"
+  },
+  {
+   "it": "Avrei dovuto avvisarti.",
+   "en": "I should have let you know."
+  },
+  {
+   "it": "Se avessi potuto, sarei venuto.",
+   "en": "If I had been able to, I would have come. (a woman says: venuta)"
+  },
+  {
+   "it": "Come posso farmi perdonare?",
+   "en": "How can I make it up to you?"
+  },
+  {
+   "it": "Qualunque cosa succeda, ti chiamerò.",
+   "en": "Whatever happens, I'll call you."
+  }
+ ]
+}
