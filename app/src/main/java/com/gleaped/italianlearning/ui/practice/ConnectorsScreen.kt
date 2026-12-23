@@ -34,7 +34,10 @@ import com.gleaped.italianlearning.domain.practice.ConnectorQuestion
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.ItemMemory
+import com.gleaped.italianlearning.ui.lesson.AnswerField
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import androidx.compose.runtime.rememberCoroutineScope
 import java.time.LocalDate
@@ -112,6 +115,10 @@ private fun GapChoiceScreen(
     var firstRun by remember { mutableIntStateOf(0) }
     var index by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
+    // Words picked right twice running are written instead; how each began the round decides.
+    var known by remember { mutableStateOf<Map<String, ItemMemory>>(emptyMap()) }
+    var typed by remember { mutableStateOf("") }
+    var note by remember { mutableStateOf<String?>(null) }
     var missed by remember { mutableStateOf<List<ConnectorQuestion>>(emptyList()) }
     var right by remember { mutableIntStateOf(0) }
     var answered by remember { mutableIntStateOf(0) }
@@ -132,7 +139,10 @@ private fun GapChoiceScreen(
     }
 
     fun start() {
-        items = ConnectorDrill.round(gaps, level, memory = DrillMemory.of(config.memory, memory.all.value), today = today)
+        known = DrillMemory.of(config.memory, memory.all.value)
+        items = ConnectorDrill.round(gaps, level, memory = known, today = today)
+        typed = ""
+        note = null
         firstRun = items.size
         index = 0
         picked = null
@@ -190,7 +200,34 @@ private fun GapChoiceScreen(
                     if (q.gap.en.isNotBlank()) {
                         Text(q.gap.en, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    q.options.forEach { option ->
+                    // One tap or one written word ends the question; only the first time round counts.
+                    val answer = { choice: String ->
+                        if (picked == null) {
+                            picked = choice
+                            if (index < firstRun) {
+                                val ok = choice == q.gap.answer
+                                answered++
+                                if (ok) right++ else missed = missed + q
+                                scope.launch { memory.record(config.memory, q.gap.id, ok, today) }
+                            }
+                        }
+                    }
+                    val cue = ConnectorDrill.cue(q.gap, known[q.gap.id])
+                    if (cue != null) {
+                        val check = {
+                            val r = ConnectorDrill.grade(typed, q.gap)
+                            note = r.note
+                            answer(if (r.verdict == Verdict.WRONG) typed.trim() else q.gap.answer)
+                        }
+                        AnswerField(
+                            value = typed,
+                            onValueChange = { typed = it },
+                            enabled = picked == null,
+                            onDone = { if (typed.isNotBlank()) check() },
+                            label = "It begins with $cue",
+                        )
+                        if (picked == null) CheckButton(enabled = typed.isNotBlank(), onClick = check)
+                    } else q.options.forEach { option ->
                         val scheme = MaterialTheme.colorScheme
                         val isRight = option == q.gap.answer
                         val border = when {
@@ -201,14 +238,7 @@ private fun GapChoiceScreen(
                         }
                         OutlinedCard(
                             onClick = {
-                                if (picked == null) {
-                                    picked = option
-                                    if (index < firstRun) {
-                                        answered++
-                                        if (isRight) right++ else missed = missed + q
-                                        scope.launch { memory.record(config.memory, q.gap.id, isRight, today) }
-                                    }
-                                }
+                                answer(option)
                             },
                             border = border,
                             modifier = Modifier.fillMaxWidth(),
@@ -227,6 +257,9 @@ private fun GapChoiceScreen(
                             style = MaterialTheme.typography.titleMedium,
                             color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )
+                        note?.takeIf { ok }?.let {
+                            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(q.model, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                             SpeakerButton(q.model)
@@ -238,6 +271,8 @@ private fun GapChoiceScreen(
                             enabled = true,
                             onClick = {
                                 picked = null
+                                typed = ""
+                                note = null
                                 when {
                                     index + 1 < items.size -> index++
                                     index + 1 == firstRun && missed.isNotEmpty() -> {

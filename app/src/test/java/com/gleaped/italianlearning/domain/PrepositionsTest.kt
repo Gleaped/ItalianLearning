@@ -43,6 +43,15 @@ class PrepositionsTest {
     }
 
     @Test
+    fun aBeginnerGetsTheEasyOnesFirst() {
+        val level = gaps.associate { it.id to it.level }
+        val a1 = PrepositionDrill.round(gaps, PrepMode.USE, Random(4), maxLevel = "A1")
+        assertTrue(a1.all { level[it.id] == "A1" })
+        assertTrue(gaps.count { it.level == "B2" } >= 14)
+        assertEquals("Mi sono accorto dell'errore troppo tardi.", PrepositionDrill.gapQuestion(gaps.first { it.s.startsWith("Mi sono accorto") }).model)
+    }
+
+    @Test
     fun roundsHaveTheRightMix() {
         PrepMode.entries.forEach { mode ->
             val round = PrepositionDrill.round(gaps, mode, Random(3))

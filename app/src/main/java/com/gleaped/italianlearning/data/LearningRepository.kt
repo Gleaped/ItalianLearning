@@ -364,12 +364,14 @@ class LearningRepository(private val db: AppDatabase) {
         // A word known twice running gets its produce twin: meaning shown, Italian asked.
         // Core words are for understanding, so they stay one card each.
         if (!CoreDeck.isCoreCard(card.id) && Cards.wantsTwin(card.sourceUnitId) && Cards.kindOf(card.id) == CardKind.RECOGNISE &&
-            next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS && ReviewLoad.roomForTwin(srs.dueReviewCount(day), srs.reviewedOldOn(day))
+            next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS && srs.count(Cards.produceId(card.id)) == 0
         ) {
-            // It starts tomorrow as an ordinary review: the word is not new, only the direction is.
+            val room = ReviewLoad.roomForTwin(srs.dueReviewCount(day), srs.reviewedOldOn(day))
+            // An ordinary review: the word is not new, only the direction is. It starts tomorrow, or on a full day in the word's place.
             val twin = newCard(Cards.produceId(card.id), card.front, card.back, card.example, card.sourceUnitId)
-                .copy(dueEpochDay = day + 1, firstReviewedEpochDay = day)
+                .copy(dueEpochDay = if (room) day + 1 else updated.dueEpochDay, firstReviewedEpochDay = day)
             srs.insertIfAbsent(listOf(twin))
+            if (!room) srs.update(updated.copy(dueEpochDay = ReviewLoad.afterTwin(updated.dueEpochDay, updated.intervalDays)))
         }
         recordActivity(lessons = 0, cards = 1)
         return updated

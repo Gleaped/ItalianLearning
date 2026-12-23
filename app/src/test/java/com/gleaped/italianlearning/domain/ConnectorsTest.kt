@@ -2,9 +2,12 @@ package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.domain.practice.ConnectorDrill
 import com.gleaped.italianlearning.domain.practice.ConnectorQuestion
+import com.gleaped.italianlearning.domain.practice.ItemMemory
+import com.gleaped.italianlearning.domain.grading.Verdict
 import java.io.File
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -33,6 +36,19 @@ class ConnectorsTest {
         val two = gaps.first { it.answer == "né|né" }
         assertEquals("né … né", ConnectorQuestion.label(two.answer))
         assertEquals("Non mi piacciono né il tè né il caffè.", ConnectorQuestion.fill(two.s, two.answer))
+    }
+
+    @Test
+    fun aKnownWordIsWrittenWithItsFirstLetters() {
+        val g = gaps.first { it.answer == "Siccome" }
+        assertNull(ConnectorDrill.cue(g, null))
+        assertNull(ConnectorDrill.cue(g, ItemMemory(1, 0, 0)))
+        assertEquals("si…", ConnectorDrill.cue(g, ItemMemory(2, 0, 0)))
+        assertNull("a pair is picked", ConnectorDrill.cue(gaps.first { it.answer == "né|né" }, ItemMemory(4, 0, 0)))
+        assertEquals(Verdict.CORRECT, ConnectorDrill.grade("siccome", g).verdict)
+        assertEquals(Verdict.WRONG, ConnectorDrill.grade("sicuro", g).verdict)
+        val perche = gaps.first { it.answer == "perché" }
+        assertEquals(Verdict.ALMOST, ConnectorDrill.grade("perche", perche).verdict)
     }
 
     @Test

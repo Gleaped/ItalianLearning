@@ -517,122 +517,129 @@
           "explanation": "Temono che + congiuntivo; dove = in cui; pur + aggettivo; che riprende un nome, perché dà il motivo."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-06-l2-e26",
-          "instruction": "C.2 (1/7). Ricostruisci la frase (passato prossimo nella principale).",
-          "sentence": "benché / essere stanchissimo / Luca / andare alla festa → ___",
+          "instruction": "C.2 (1/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Luca era stanchissimo.\nLuca è andato alla festa lo stesso.",
           "answers": [
-            "Benché fosse stanchissimo, Luca è andato alla festa.",
-            "Benché fosse stanchissimo Luca è andato alla festa.",
-            "Benché Luca fosse stanchissimo, è andato alla festa.",
-            "Benché Luca fosse stanchissimo è andato alla festa.",
-            "Luca è andato alla festa benché fosse stanchissimo.",
-            "Luca, benché fosse stanchissimo, è andato alla festa."
+            "Benché fosse stanchissimo, Luca è andato alla festa lo stesso."
           ],
-          "explanation": "Struttura: benché + congiuntivo imperfetto."
+          "also": [
+            "[benché|sebbene|nonostante|malgrado] [Luca|] fosse stanchissimo è andato [lo stesso|] alla festa [lo stesso|comunque|]",
+            "[benché|sebbene|nonostante|malgrado] fosse stanchissimo Luca è andato [lo stesso|] alla festa [lo stesso|comunque|]",
+            "Luca è andato [lo stesso|] alla festa [lo stesso|] [benché|sebbene|nonostante|malgrado] fosse stanchissimo",
+            "Pur essendo stanchissimo Luca è andato [lo stesso|] alla festa [lo stesso|comunque|]",
+            "Luca è andato alla festa [lo stesso|] pur essendo stanchissimo",
+            "Anche se [Luca|] era stanchissimo [Luca|] è andato [lo stesso|] alla festa [lo stesso|comunque|]",
+            "Luca è andato alla festa [lo stesso|] anche se era stanchissimo",
+            "Luca era stanchissimo [ma|però|eppure|tuttavia] è andato [lo stesso|] alla festa [lo stesso|comunque|]"
+          ],
+          "explanation": "Benché, sebbene e nonostante + congiuntivo: benché fosse. Anche se + indicativo: anche se era. Pur + gerundio: pur essendo."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-06-l2-e27",
-          "instruction": "C.2 (2/7). Ricostruisci la frase.",
-          "sentence": "ti / prestare la bici / purché / tu / riportarmela stasera → ___",
+          "instruction": "C.2 (2/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ti presto la bici.\nVoglio riaverla stasera.",
           "answers": [
-            "Ti presto la bici purché tu me la riporti stasera.",
-            "Ti presto la bici, purché tu me la riporti stasera.",
-            "Ti presto la bici purché me la riporti stasera.",
-            "Ti presto la bici, purché me la riporti stasera.",
-            "Ti presterò la bici, purché tu me la riporti stasera.",
-            "Ti presterò la bici, purché me la riporti stasera."
+            "Ti presto la bici purché tu me la riporti stasera."
           ],
-          "explanation": "Struttura: purché + congiuntivo presente."
+          "also": [
+            "[Ti presto|Ti presterò] la bici [purché|a condizione che|a patto che|basta che] [tu|] me la riporti [stasera|entro stasera]",
+            "[Ti presto|Ti presterò] la bici [se|solo se] me la [riporti|riporterai] stasera",
+            "Se me la riporti stasera ti presto la bici",
+            "Ti presto la bici [ma|però] [me la devi riportare|devi riportarmela|la rivoglio|voglio riaverla] stasera"
+          ],
+          "explanation": "Purché, a patto che e a condizione che vogliono il congiuntivo. Con se basta l'indicativo."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-06-l2-e28",
-          "instruction": "C.2 (3/7). Ricostruisci la frase con il gerundio.",
-          "sentence": "lavorare da casa / io / risparmiare due ore al giorno → ___",
+          "instruction": "C.2 (3/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Vado al lavoro in bicicletta.\nIn questo modo faccio un po' di movimento.",
           "answers": [
-            "Lavorando da casa, risparmio due ore al giorno.",
-            "Lavorando da casa risparmio due ore al giorno.",
-            "Lavorando da casa, io risparmio due ore al giorno.",
-            "Risparmio due ore al giorno lavorando da casa."
+            "Andando al lavoro in bicicletta, faccio un po' di movimento."
           ],
-          "explanation": "Struttura: gerundio con valore causale/modale."
+          "also": [
+            "Faccio un po' di movimento andando al lavoro in bicicletta",
+            "Vado al lavoro in bicicletta [per fare|così faccio|e così faccio|in modo da fare] un po' di movimento"
+          ],
+          "explanation": "Il gerundio dice come: andando in bicicletta. Il soggetto è lo stesso nelle due frasi."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-06-l2-e29",
-          "instruction": "C.2 (4/7). Ricostruisci la frase (passato prossimo nella principale).",
-          "sentence": "dopo / finire il corso / Anna / trovare lavoro in un albergo → ___",
+          "instruction": "C.2 (4/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Anna ha finito il corso.\nSubito dopo ha trovato lavoro in un albergo.",
           "answers": [
-            "Dopo aver finito il corso, Anna ha trovato lavoro in un albergo.",
-            "Dopo aver finito il corso Anna ha trovato lavoro in un albergo.",
-            "Dopo avere finito il corso, Anna ha trovato lavoro in un albergo.",
-            "Anna ha trovato lavoro in un albergo dopo aver finito il corso."
+            "Dopo aver finito il corso, Anna ha trovato lavoro in un albergo."
           ],
-          "explanation": "Struttura: dopo + infinito passato."
+          "also": [
+            "Dopo [aver|avere] finito il corso Anna ha [subito|] trovato [subito|] lavoro in un albergo",
+            "Anna dopo [aver|avere] finito il corso ha [subito|] trovato [subito|] lavoro in un albergo",
+            "[Subito dopo|Dopo] [aver|avere] finito il corso Anna ha trovato lavoro in un albergo",
+            "Anna ha trovato [subito|] lavoro in un albergo [subito|] dopo [aver|avere] finito il corso",
+            "[Dopo che|Quando|Appena|Non appena] [Anna|] ha finito il corso [Anna|] ha trovato [subito|] lavoro in un albergo",
+            "Finito il corso Anna ha trovato [subito|] lavoro in un albergo",
+            "Avendo finito il corso Anna ha trovato lavoro in un albergo",
+            "Anna ha finito il corso e [subito dopo|subito|dopo|poi] ha trovato lavoro in un albergo"
+          ],
+          "explanation": "Dopo + infinito passato, quando chi fa le due azioni è la stessa persona: dopo aver finito."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-06-l2-e30",
-          "instruction": "C.2 (5/7). Ricostruisci la frase.",
-          "translation": "I'm telling you now so that you can organise yourself.",
-          "tiles": [
-            "Te",
-            "lo",
-            "dico",
-            "adesso",
-            "affinché",
-            "tu",
-            "possa",
-            "organizzarti"
+          "instruction": "C.2 (5/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Te lo dico adesso.\nVoglio che tu possa organizzarti.",
+          "answers": [
+            "Te lo dico adesso affinché tu possa organizzarti."
           ],
-          "distractors": [
-            "puoi",
-            "per"
+          "also": [
+            "Te lo dico adesso [affinché|perché|così che|in modo che] [tu|] [possa organizzarti|ti possa organizzare|ti organizzi]",
+            "Te lo dico adesso così [puoi organizzarti|ti puoi organizzare|ti organizzi]",
+            "Te lo dico adesso così che [puoi organizzarti|ti puoi organizzare]"
           ],
-          "explanation": "Affinché + congiuntivo presente."
+          "explanation": "Affinché, perché (con lo scopo) e in modo che + congiuntivo: tu possa."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-06-l2-e31",
-          "instruction": "C.2 (6/7). Ricostruisci la frase.",
-          "translation": "If I had known, I would have come earlier.",
-          "tiles": [
-            "Se",
-            "l'avessi",
-            "saputo",
-            "sarei",
-            "venuto",
-            "prima"
+          "instruction": "C.2 (6/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Non sapevo della riunione.\nNon sono venuto prima.",
+          "answers": [
+            "Se avessi saputo della riunione, sarei venuto prima."
           ],
-          "distractors": [
-            "avrei",
-            "sapevo"
+          "also": [
+            "Se avessi saputo della riunione sarei [venuto|venuta] prima",
+            "[Sarei|Io sarei] [venuto|venuta] prima se avessi saputo della riunione",
+            "Non sono [venuto|venuta] prima perché non [sapevo|sapevo niente] della riunione",
+            "[siccome|poiché|dato che|visto che|dal momento che] non sapevo della riunione non sono [venuto|venuta] prima",
+            "Non sapendo della riunione non sono [venuto|venuta] prima",
+            "Non sapevo della riunione [e|] [quindi|perciò|così|per questo|dunque] non sono [venuto|venuta] prima"
           ],
-          "explanation": "Periodo ipotetico dell'irrealtà nel passato.",
-          "accepted": [
-            "Sarei venuto prima se l'avessi saputo"
-          ]
+          "explanation": "Un fatto passato che non è successo: se + congiuntivo trapassato, poi il condizionale passato. È giusto anche dire la causa: siccome non sapevo."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-06-l2-e32",
-          "instruction": "C.2 (7/7). Ricostruisci la frase.",
-          "translation": "Since it was raining, we stayed at home.",
-          "tiles": [
-            "Siccome",
-            "pioveva",
-            "siamo",
-            "rimasti",
-            "a",
-            "casa"
+          "instruction": "C.2 (7/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "La signora abita al terzo piano.\nIeri ti ho parlato di questa signora.",
+          "answers": [
+            "La signora di cui ti ho parlato ieri abita al terzo piano."
           ],
-          "distractors": [
-            "piovesse",
-            "abbiamo"
+          "also": [
+            "La signora [di cui|della quale] [ieri ti ho parlato|ti ho parlato ieri] abita al terzo piano",
+            "Ieri ti ho parlato [della|di una] signora che abita al terzo piano",
+            "Ti ho parlato ieri della signora che abita al terzo piano"
           ],
-          "explanation": "Siccome + indicativo; rimanere vuole essere."
+          "explanation": "Parlare di qualcuno: di cui oppure della quale. Che non può avere una preposizione davanti."
         },
         {
           "type": "gap_fill",

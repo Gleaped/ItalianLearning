@@ -500,7 +500,7 @@ def collect_oral(out: Lines):
         def walk(o, examiner=False):
             if isinstance(o, dict):
                 for k, v in o.items():
-                    walk(v, examiner or k in ("examiner", "followUps", "greeting", "closing"))
+                    walk(v, examiner or k in ("examiner", "followUps", "turns", "greeting", "closing"))
             elif isinstance(o, list):
                 for v in o:
                     walk(v, examiner)

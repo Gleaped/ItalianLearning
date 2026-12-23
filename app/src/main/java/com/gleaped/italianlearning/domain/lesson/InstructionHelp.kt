@@ -44,7 +44,11 @@ object InstructionHelp {
         ExerciseTypes.GAP_FILL -> "Write the missing word."
         ExerciseTypes.CONJUGATION -> "Write each form."
         ExerciseTypes.SENTENCE_BUILD -> "Tap the words in the right order."
-        ExerciseTypes.TRANSLATE -> if ((e as? Translate)?.fromItalian == true) "Translate into English." else "Translate into Italian."
+        ExerciseTypes.TRANSLATE -> when {
+            (e as? Translate)?.joins == true -> "Join the sentences into one."
+            (e as? Translate)?.fromItalian == true -> "Translate into English."
+            else -> "Translate into Italian."
+        }
         ExerciseTypes.MATCH_PAIRS -> "Match the pairs."
         ExerciseTypes.ERROR_CORRECTION -> "There is one mistake. Write the sentence correctly."
         ExerciseTypes.LISTEN_TRANSCRIBE -> "Listen and write what you hear."

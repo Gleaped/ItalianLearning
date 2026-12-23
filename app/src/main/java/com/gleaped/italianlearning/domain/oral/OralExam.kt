@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain.oral
 
 import kotlinx.serialization.Serializable
+import kotlin.random.Random
 
 /** One part of a rehearsal oral: the presentation, the photo, the text or the role-play. */
 @Serializable
@@ -16,13 +17,21 @@ data class ExamTask(
     val cues: List<String> = emptyList(),
     /** Questions the examiner may ask after the first answer. */
     val followUps: List<String> = emptyList(),
+    /**
+     * The examiner's lines of a role-play after the candidate's opening, always all of them and in this order. Each one
+     * must follow whatever was said before, since nobody checks it.
+     */
+    val turns: List<String> = emptyList(),
     val modelAnswer: String = "",
     /** The length of a good answer, in seconds. */
     val minSeconds: Int = 60,
     val maxSeconds: Int = 150,
     /** A picture in assets/scenes, without its ending. [material] then says what it shows and stays folded. */
     val image: String? = null,
-)
+) {
+    /** What the examiner says after the first answer: the role-play's own lines, else one question of [followUps]. */
+    fun questions(random: Random): List<String> = turns.ifEmpty { listOfNotNull(followUps.randomOrNull(random)) }
+}
 
 /** A full rehearsal oral in the shape of the CELI 3 oral (see docs/celi3-exam.md). */
 @Serializable

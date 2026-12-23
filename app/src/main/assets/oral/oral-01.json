@@ -95,6 +95,12 @@
     "Preferisce un hotel in centro o vicino al mare?",
     "Vuole anche noleggiare un'auto?"
    ],
+   "turns": [
+    "Certo, volentieri. A giugno la Sicilia è splendida. In quali giorni vorrebbe partire?",
+    "Capisco. Allora, il volo diretto costa centottanta euro a persona. Per l'albergo, preferisce il centro o il mare?",
+    "Vicino al mare, purtroppo, a giugno resta solo un albergo piuttosto caro. Che cosa facciamo?",
+    "Va bene, ho segnato tutto. C'è ancora qualcosa che vorrebbe sapere prima di decidere?"
+   ],
    "modelAnswer": "Buongiorno, vorrei prenotare un viaggio in Sicilia per due persone, una settimana a giugno. Il nostro budget è limitato: non vorremmo spendere più di mille euro a testa. Mi può consigliare un hotel semplice ma comodo? Ci sono voli diretti da Milano? E che cosa ci consiglia di vedere? Siamo interessati soprattutto alla storia e al mare. Grazie mille per l'aiuto!",
    "minSeconds": 60,
    "maxSeconds": 120

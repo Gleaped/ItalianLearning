@@ -131,9 +131,13 @@ data class Translate(
     /** True when the learner reads Italian and writes English. */
     val fromItalian: Boolean get() = direction == DIRECTION_IT_EN
 
+    /** True when [source] is two short Italian sentences to join into one, as in part C.2 of the CELI. */
+    val joins: Boolean get() = direction == DIRECTION_JOIN
+
     companion object {
         const val DIRECTION_IT_EN = "it_en"
         const val DIRECTION_EN_IT = "en_it"
+        const val DIRECTION_JOIN = "join"
     }
 }
 
