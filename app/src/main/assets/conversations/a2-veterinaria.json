@@ -1,0 +1,551 @@
+{
+ "id": "a2-veterinaria",
+ "title": "Dalla veterinaria",
+ "level": "A2",
+ "setting": "Leo, your dog or cat, has not been well for a while. The vet asks you what happened.",
+ "goal": "Say what is wrong with your pet and since when, understand the treatment and make another appointment (da ieri, non mangia, due volte al giorno).",
+ "partner": "la veterinaria",
+ "partnerVoice": "woman",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Oh, ancora voi! Che cosa ha combinato questa volta il nostro amico?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, venga pure. Chi abbiamo qui? Un cane, un gatto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cane",
+      "cagnolino",
+      "cucciolo",
+      "cagna",
+      "cagnolina"
+     ],
+     "next": "what",
+     "reply": [
+      "Che bel musetto! Ciao, Leo."
+     ]
+    },
+    {
+     "match": [
+      "gatto",
+      "gatta",
+      "gattino",
+      "gattina"
+     ],
+     "next": "what",
+     "reply": [
+      "Un gatto. Vediamo se oggi mi lascia lavorare."
+     ]
+    },
+    {
+     "match": [
+      "coniglio",
+      "criceto",
+      "tartaruga",
+      "pappagallo",
+      "uccellino",
+      "pesce",
+      "cavallo"
+     ],
+     "next": "what",
+     "reply": [
+      "Ah, un paziente speciale!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che animale è?"
+   ],
+   "hint": "Say who it is: È il mio cane, si chiama Leo.",
+   "model": "Buongiorno, è il mio cane. Si chiama Leo.",
+   "otherwise": "what"
+  },
+  {
+   "id": "what",
+   "say": [
+    "Mi dica, che cosa è successo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non mangia",
+      "mangia poco",
+      "non ha fame",
+      "non beve",
+      "senza appetito"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco, non mangia. Povero amico."
+     ]
+    },
+    {
+     "match": [
+      "ha mangiato",
+      "mangiato qualcosa",
+      "cioccolato",
+      "calzino",
+      "osso",
+      "pianta",
+      "ha ingoiato"
+     ],
+     "next": "since",
+     "reply": [
+      "Ah, ecco. Mangiano proprio di tutto."
+     ]
+    },
+    {
+     "match": [
+      "zampa",
+      "zoppica",
+      "non cammina",
+      "caduto",
+      "caduta",
+      "si è fatto male",
+      "si è fatta male",
+      "ferita",
+      "sangue"
+     ],
+     "next": "since",
+     "reply": [
+      "Una zampa. Povero amico, adesso guardiamo."
+     ]
+    },
+    {
+     "match": [
+      "vomita",
+      "vomitato",
+      "mal di pancia",
+      "pancia",
+      "sta male",
+      "diarrea"
+     ],
+     "next": "since",
+     "reply": [
+      "La pancia, capisco. Succede spesso."
+     ]
+    },
+    {
+     "match": [
+      "dorme",
+      "stanco",
+      "stanca",
+      "triste",
+      "non gioca",
+      "non vuole uscire",
+      "si gratta",
+      "prurito",
+      "orecchio",
+      "occhio",
+      "tosse",
+      "tossisce"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco. Ha fatto bene a venire."
+     ]
+    },
+    {
+     "match": [
+      "vaccino",
+      "controllo",
+      "visita"
+     ],
+     "next": "since",
+     "reply": [
+      "Un controllo, giusto. Facciamo tutto con calma."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Non mangia? Si è fatto male?"
+   ],
+   "hint": "Describe the problem: Non mangia ed è sempre stanco.",
+   "model": "Non mangia ed è molto stanco.",
+   "otherwise": "since",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "since",
+   "say": [
+    "E da quando sta così?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ieri",
+      "stamattina",
+      "questa mattina",
+      "oggi",
+      "stanotte",
+      "ieri sera"
+     ],
+     "next": "ate",
+     "reply": [
+      "Da poco, allora. Meglio così."
+     ]
+    },
+    {
+     "match": [
+      "due giorni",
+      "tre giorni",
+      "giorni",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "fine settimana",
+      "l'altro ieri"
+     ],
+     "next": "ate",
+     "reply": [
+      "Qualche giorno, capisco."
+     ]
+    },
+    {
+     "match": [
+      "una settimana",
+      "settimane",
+      "un mese",
+      "tanto",
+      "molto tempo"
+     ],
+     "next": "ate",
+     "reply": [
+      "È un po' che va avanti. Allora facciamo una visita completa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da ieri, da qualche giorno?"
+   ],
+   "hint": "Say since when: Da ieri sera. / Da due giorni.",
+   "model": "Da due giorni, più o meno.",
+   "otherwise": "ate"
+  },
+  {
+   "id": "ate",
+   "say": [
+    "Che cosa gli dà da mangiare, di solito?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "crocchette",
+      "scatolette",
+      "secco",
+      "umido",
+      "cibo per cani",
+      "cibo per gatti"
+     ],
+     "next": "fear",
+     "reply": [
+      "Va benissimo, continui così."
+     ]
+    },
+    {
+     "match": [
+      "quello che mangio io",
+      "pasta",
+      "pane",
+      "formaggio",
+      "avanzi",
+      "prosciutto",
+      "dolci",
+      "biscotti",
+      "pizza"
+     ],
+     "next": "fear",
+     "reply": [
+      "Eh, lo immaginavo. La pasta la mangi Lei, a Leo dia le crocchette!"
+     ]
+    },
+    {
+     "match": [
+      "carne",
+      "pollo",
+      "pesce",
+      "riso",
+      "verdure",
+      "insalata",
+      "carote",
+      "frutta",
+      "semi"
+     ],
+     "next": "fear",
+     "reply": [
+      "Bene, cose semplici."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Crocchette, carne, quello che c'è a tavola?"
+   ],
+   "hint": "Say what it eats: Di solito mangia le crocchette.",
+   "model": "Di solito mangia le crocchette, e a volte un po' di pollo.",
+   "otherwise": "fear",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "fear",
+   "say": [
+    "Adesso lo visito. Me lo tiene un momento? Non morde, vero?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a volte",
+      "qualche volta",
+      "un po'",
+      "dipende",
+      "sì morde",
+      "attenzione",
+      "ha paura",
+      "graffia"
+     ],
+     "next": "pills",
+     "reply": [
+      "Grazie di avermelo detto. Allora piano piano."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "mai",
+      "non morde",
+      "è buono",
+      "è buonissimo",
+      "è tranquillo",
+      "è bravo",
+      "è dolce",
+      "certo",
+      "lo tengo"
+     ],
+     "next": "pills",
+     "reply": [
+      "Un vero signore."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È tranquillo?"
+   ],
+   "hint": "Reassure or warn her: No, è molto buono. / Attenzione, a volte graffia.",
+   "model": "No, non morde mai. È molto buono.",
+   "otherwise": "pills"
+  },
+  {
+   "id": "pills",
+   "say": [
+    "Ecco, niente di grave. Gli dia questa medicina due volte al giorno, per cinque giorni. È tutto chiaro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "prima o dopo",
+      "prima di mangiare",
+      "dopo mangiato",
+      "con il cibo",
+      "nel cibo",
+      "come gliela do",
+      "come la do"
+     ],
+     "next": "again2",
+     "reply": [
+      "La metta dentro un pezzetto di formaggio: non se ne accorge nemmeno."
+     ]
+    },
+    {
+     "match": [
+      "non ho capito",
+      "può ripetere",
+      "quante volte",
+      "per quanti giorni",
+      "quando"
+     ],
+     "next": "again2",
+     "reply": [
+      "Mattina e sera, per cinque giorni. Glielo scrivo qui."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "chiaro",
+      "ho capito",
+      "va bene",
+      "d'accordo",
+      "due volte",
+      "mattina e sera",
+      "cinque giorni",
+      "perfetto",
+      "grazie"
+     ],
+     "next": "again2",
+     "reply": [
+      "Benissimo. E tanta acqua fresca."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Due volte al giorno, per cinque giorni. Va bene?"
+   ],
+   "hint": "Repeat it to be sure: Due volte al giorno, per cinque giorni.",
+   "model": "Sì, ho capito: due volte al giorno, per cinque giorni.",
+   "otherwise": "again2"
+  },
+  {
+   "id": "again2",
+   "say": [
+    "Vorrei rivederlo la settimana prossima. Quando può venire?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "mattina",
+      "pomeriggio",
+      "sera",
+      "dopo il lavoro",
+      "alle"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, l'ho segnato."
+     ]
+    },
+    {
+     "match": [
+      "quando vuole",
+      "è uguale",
+      "sempre",
+      "tutti i giorni",
+      "decida lei",
+      "per me va bene"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora facciamo giovedì alle cinque."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "la settimana prossima no",
+      "devo vedere",
+      "la chiamo",
+      "telefono io"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, mi chiami quando sa qualcosa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mattina o pomeriggio?"
+   ],
+   "hint": "Suggest a day: Giovedì pomeriggio, se è possibile.",
+   "model": "Giovedì pomeriggio, se è possibile.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Arrivederci, e una carezza al paziente!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "è grave",
+    "è una cosa grave",
+    "devo preoccuparmi"
+   ],
+   "say": [
+    "No, non si preoccupi: fra qualche giorno sta di nuovo benissimo."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene",
+    "quanto devo pagare",
+    "quanto le devo"
+   ],
+   "say": [
+    "La visita costa trentacinque euro."
+   ]
+  },
+  {
+   "match": [
+    "può uscire",
+    "posso portarlo fuori",
+    "può giocare"
+   ],
+   "say": [
+    "Sì, ma per qualche giorno solo passeggiate brevi."
+   ]
+  },
+  {
+   "match": [
+    "che cosa ha",
+    "cosa ha",
+    "che cos'ha"
+   ],
+   "say": [
+    "Un po' di mal di pancia, niente di più."
+   ]
+  },
+  {
+   "match": [
+    "che cosa può mangiare",
+    "cosa può mangiare"
+   ],
+   "say": [
+    "Riso e pollo, senza sale, per due giorni."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Non mangia da ieri.",
+   "en": "He hasn't eaten since yesterday."
+  },
+  {
+   "it": "Si è fatto male a una zampa.",
+   "en": "He has hurt his paw."
+  },
+  {
+   "it": "Quante volte al giorno?",
+   "en": "How many times a day?"
+  },
+  {
+   "it": "È grave?",
+   "en": "Is it serious?"
+  },
+  {
+   "it": "Glielo do con il cibo?",
+   "en": "Shall I give it to him with food?"
+  }
+ ]
+}

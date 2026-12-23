@@ -61,6 +61,7 @@ object WhatsNew {
         WhatsNewNote(50, "New: the people in Conversazione understand ci sta, boh, fai tu and non ce la faccio, take a no for a no, and a scene only counts as finished when your answers fit. And Matteo sends you one of his endless voice messages."),
         WhatsNewNote(51, "New for the exam: 24 writing tasks with model answers, compositions and letters in turn. A text gets a mark only when you have scored all four criteria, and a timed paper is now as on the day, without dictionary or slow playback."),
         WhatsNewNote(52, "New: simulations 1 and 2 now have exactly the tasks and numbers of the real CELI 3 paper, like the third. Numeri al volo and In cammino use the recorded voices: download the newer recordings in Settings, Voci e audio, to hear them."),
+        WhatsNewNote(53, "New: three more people to talk to in Conversazione. Nonna Ada, who thinks nobody eats enough, a vet who looks after Leo, and a bookseller with an opinion on everything."),
     )
 
     /** The newest note the learner has not dismissed yet. */
