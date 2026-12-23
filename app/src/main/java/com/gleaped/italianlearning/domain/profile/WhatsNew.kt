@@ -33,7 +33,7 @@ object WhatsNew {
         WhatsNewNote(25, "New: every fourth session brings back questions from older lessons, with the rules mixed up and the ones you have not seen for weeks first."),
         WhatsNewNote(26, "New: tap a line in Cosa so fare to hear what it sounds like, and at the end of a session hear how tomorrow's lesson starts. Twenty-four more lessons now end with something to say aloud."),
         WhatsNewNote(27, "New: the photo tasks of the oral exam now have a picture to describe, drawn for the app, in the exams and in the lessons. Oggi also shows the week as a row of painted tiles, one for each day you practised."),
-        WhatsNewNote(28, "New: six more people to talk to in Conversazione: a chat about family, an invitation by phone, telling a holiday, a friend moving house, impossible questions on a train and a residents' meeting. Two of them are made for the congiuntivo."),
+        WhatsNewNote(28, "New: six more people to talk to in Conversazione: a chat about family, an invitation by phone, telling a holiday, a friend moving house, impossible questions on a train and a residents' meeting. Two of them are made for the congiuntivo. After a writing task or a listening lesson you can now tell it aloud and hear yourself."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -464,9 +464,10 @@ fun WordEntryScreen(
                     val detail = l.detail?.takeUnless { it.isEmpty }
                     EntryBody(l.lemma, allGlosses = true, detail = detail)
                     DeckButton(l.lemma)
-                    // Asked for "Tutte le forme": they come straight after the word.
-                    if (form != null) FormsSection(l.lemma, form)
+                    // Above the tables: below them nobody would find the round on this verb.
                     if (l.lemma.pos == "verb") VerbPractice(l.lemma, onDrill)
+                    // Asked for "Tutte le forme": they come before the meanings.
+                    if (form != null) FormsSection(l.lemma, form)
                     if (detail != null) {
                         SensesSection(l.lemma, detail)
                         ExamplesSection(l.lemma, detail)
@@ -581,6 +582,7 @@ private fun VerbPractice(lemma: LemmaRow, onDrill: ((Long) -> Unit)?) {
     }
     if (slips.isEmpty() && onDrill == null) return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (onDrill != null) OutlinedButton(onClick = { onDrill(lemma.id) }) { Text("Allena questo verbo") }
         if (slips.isNotEmpty()) {
             Text("I tuoi errori con questo verbo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             slips.forEach { slip ->
@@ -590,7 +592,6 @@ private fun VerbPractice(lemma: LemmaRow, onDrill: ((Long) -> Unit)?) {
                 }
             }
         }
-        if (onDrill != null) OutlinedButton(onClick = { onDrill(lemma.id) }) { Text("Allena questo verbo") }
     }
 }
 

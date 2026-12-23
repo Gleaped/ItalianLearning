@@ -143,7 +143,7 @@ fun ExerciseView(
         is SpeakRepeat -> SpeakRepeatView(exercise, answered, speechEnabled, actions)
         is SpeakRespond -> SpeakRespondView(exercise, answered, speechEnabled, followUp, actions)
         is Roleplay -> RoleplayView(exercise, answered, autoPlay, speechEnabled, actions)
-        is FreeWrite -> FreeWriteView(exercise, answered, actions)
+        is FreeWrite -> FreeWriteView(exercise, answered, sayIt = followUp && speechEnabled, actions)
         is ChooseMood -> ChooseMoodView(exercise, answered, actions)
         is FindTrigger -> FindTriggerView(exercise, answered, actions)
         is Transform -> TransformView(exercise, answered, actions)
@@ -1178,7 +1178,7 @@ private fun ChatBubble(line: RoleplayLine, hidden: Boolean, onReveal: () -> Unit
 // ---------------------------------------------------------------- free_write
 
 @Composable
-private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActions) {
+private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actions: ExerciseActions) {
     val drafts = LocalContext.current.let { context -> remember { Drafts(context) } }
     var text by remember(e) { mutableStateOf(drafts.read(e.id)) }
     var selfCheck by remember(e) { mutableStateOf(false) }
@@ -1272,6 +1272,7 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, actions: ExerciseActi
                 val ticked = if (e.checklist.isEmpty()) 1.0 else checked.count { it }.toDouble() / e.checklist.size
                 actions.answer(Feedback(verdict, note = note, share = if (words < e.minWords) ticked / 2 else ticked))
             })
+            if (answered && sayIt) SayWhatYouWroteCard(text.trim(), words)
         }
     }
 }
