@@ -220,6 +220,9 @@ object DayPlan {
         return if (preferScene) scene ?: round else round ?: scene
     }
 
+    /** "Ancora un po'?": the next episode, or somebody to talk to once the story is read. */
+    fun more(d: DayInput): SessionStep? = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+
     /** What to look forward to in a plan: the story, then somebody to talk to, then the lesson. */
     fun highlight(steps: List<SessionStep>): SessionStep? =
         steps.firstOrNull { it.kind == StepKind.TEXT }

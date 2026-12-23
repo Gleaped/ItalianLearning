@@ -115,6 +115,11 @@ fun LessonScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     var confirmExit by remember { mutableStateOf(false) }
 
+    // Within the day's session the learner has already said go: no title page, except before a timed paper.
+    val intro = state as? LessonUiState.Intro
+    val straightIn = intro != null && sessionNextLabel != null && !intro.lesson.timed
+    LaunchedEffect(straightIn) { if (straightIn) vm.start(resume = intro?.resumeStep != null) }
+
     val running = state is LessonUiState.Running
     BackHandler(enabled = running) { confirmExit = true }
 
@@ -195,7 +200,7 @@ fun LessonScreen(
                             ruleOf = { id -> reference?.topic(id)?.let { topic -> RuleLink(topic.title) { onOpenRule(topic.id) } } },
                         )
                     s is LessonUiState.Running -> PrimaryActionBar(primaryAction)
-                    s is LessonUiState.Intro -> StartBar(
+                    s is LessonUiState.Intro && !straightIn -> StartBar(
                         resumeStep = s.resumeStep,
                         onStart = { vm.start() },
                         onResume = { vm.start(resume = true) },
@@ -215,7 +220,7 @@ fun LessonScreen(
                         Spacer(Modifier.height(12.dp))
                         Button(onClick = onClose) { Text("Back") }
                     }
-                    is LessonUiState.Intro -> IntroView(s)
+                    is LessonUiState.Intro -> if (!straightIn) IntroView(s)
                     is LessonUiState.Running -> {
                         val exam = s.lesson.timed
                         val lookup = LocalWordLookup.current
@@ -702,7 +707,7 @@ private fun SummaryView(
                     pct >= 0.7 -> "Molto bene! Solid work."
                     pct >= 0.5 -> "Bene! A little review will make it stick."
                     s.practice -> "Good effort. These will come back tomorrow for another go."
-                    else -> "Good effort. The items you missed will come back in Punti deboli on the Today screen."
+                    else -> "Good effort. The items you missed will come back in Punti deboli, under Pratica."
                 },
                 textAlign = TextAlign.Center,
             )

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import android.os.SystemClock
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.domain.practice.FreshChallenge
 import com.gleaped.italianlearning.ui.lesson.InstructionText
@@ -154,7 +155,10 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     /** A short session asks for fewer cards than the day allows; 0 for no limit. */
     private fun sessionCards(): Int = GuidedSessionHolder.state.value?.takeIf { it.onReview }?.current?.cards ?: 0
 
+    private var revealedAt = 0L
+
     fun reveal() {
+        revealedAt = SystemClock.elapsedRealtime()
         _state.value = _state.value.copy(revealed = true)
         // Grammar cards without a challenge show a rule in English, so there is nothing to say.
         _state.value.current?.takeIf { Cards.kindOf(it.id) != CardKind.GRAMMAR }
@@ -225,7 +229,8 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
 
     fun rate(rating: Rating) {
         val s = _state.value
-        if (!s.revealed) return
+        // The rating buttons appear where "show" was: a double tap must not grade the card.
+        if (!s.revealed || SystemClock.elapsedRealtime() - revealedAt < DOUBLE_TAP_MILLIS) return
         submit(s, rating)
     }
 
@@ -261,6 +266,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     companion object {
         /** Cards per set; after each set the learner chooses to continue or stop. */
         const val SET_SIZE = 20
+        private const val DOUBLE_TAP_MILLIS = 350L
 
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
             initializer { ReviewViewModel(container) }

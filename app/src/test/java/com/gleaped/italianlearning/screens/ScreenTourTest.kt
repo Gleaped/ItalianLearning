@@ -199,12 +199,10 @@ class ScreenTourTest {
         shot("review-answer")
         back()
 
-        // Moving on from the review opens the lesson step; one step done, the session can close.
+        // Moving on from the review opens the lesson step, straight at its first exercise; one step done, the session can close.
         tab("Oggi", "Today")
         open("Continua")
         open("Salta")
-        shot("lesson")
-        open("Cominciamo")
         shot("lesson-step1")
         scrollShot("lesson-step1-lower")
 

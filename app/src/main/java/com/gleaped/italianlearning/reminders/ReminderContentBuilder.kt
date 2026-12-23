@@ -31,11 +31,11 @@ class ReminderContentBuilder(
         val s = settings.current()
         val state = settings.currentReminderState()
         val ready = learning.reviewReadyCount(s.dailyNewCards)
-        for (kind in ReminderRotation.order(state.sequence, s.allowedReminderKinds, ready)) {
+        for (kind in ReminderRotation.order(state.sequence, s.allowedReminderKinds)) {
             val built = when (kind) {
                 ReminderKind.GRAMMAR -> {
-                    // Every second grammar reminder aims at units with recent mistakes.
-                    val missed = if (Math.floorMod(state.sequence, 2L) == 0L) {
+                    // Every second grammar reminder aims at units with recent mistakes: grammar comes in pairs, so the first of each.
+                    val missed = if (Math.floorMod(state.sequence, 3L) == 0L) {
                         SkillStats.recentlyMissedUnits(learning.attemptsNow(), LocalDate.now().toEpochDay())
                     } else {
                         emptySet()

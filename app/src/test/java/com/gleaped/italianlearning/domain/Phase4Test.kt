@@ -193,17 +193,11 @@ class Phase4Test {
         assertTrue(wrong.body.contains("si mangiano"))
         assertTrue(wrong.bigText.contains("You chose “si mangia”"))
         assertNull(wrong.quiz)
+        // A tap leads on with the day, not back to the question.
+        assertEquals(ReminderTarget.Today, wrong.target)
     }
 
     private val allKinds = ReminderKind.entries.toSet()
-
-    @Test
-    fun `many cards waiting put review first every other reminder`() {
-        assertEquals(listOf(REVIEW, GRAMMAR, NEXT_LESSON), ReminderRotation.order(0, allKinds, reviewReady = 25))
-        assertEquals(ReminderRotation.order(1, allKinds), ReminderRotation.order(1, allKinds, reviewReady = 25))
-        assertEquals(ReminderRotation.order(0, allKinds), ReminderRotation.order(0, allKinds, reviewReady = 5))
-        assertEquals(listOf(GRAMMAR), ReminderRotation.order(0, setOf(GRAMMAR), reviewReady = 99))
-    }
 
     private fun tip(id: String, unit: String) =
         GrammarTip(id, unit, "Rule", "Tip", null, GapFill(sentence = "___", answers = listOf("x")))

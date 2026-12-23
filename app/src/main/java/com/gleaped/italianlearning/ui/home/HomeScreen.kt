@@ -153,7 +153,8 @@ fun HomeScreen(
         val week = recap
         when {
             o.completedLessons.isEmpty() -> Unit
-            news.isNotEmpty() -> NewsNotice(news) { scope.launch { container.settings.markWhatsNewSeen(news.first().id) } }
+            // Whoever comes back after some days gets a welcome, not a list of changes.
+            news.isNotEmpty() && o.daysAway < SOME_DAYS_AWAY -> NewsNotice(news) { scope.launch { container.settings.markWhatsNewSeen(news.first().id) } }
             week != null -> Notice("La tua settimana", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
             else -> MonthlyNotice(today, onProgress)
         }
@@ -163,7 +164,7 @@ fun HomeScreen(
 
 /** Everything the day's plan can draw on. */
 @Composable
-private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
+internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     val container = LocalAppContainer.current
     val saved = o.checkpoint
     val savedUnit = saved?.let { o.content.units[it.unitId] }
@@ -215,6 +216,9 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     )
 }
 
+/** Days without practice after which the welcome is for somebody coming back. */
+private const val SOME_DAYS_AWAY = 3
+
 /** Minutes assumed for a library text whose lesson gives none. */
 private const val TEXT_MINUTES = 5
 
@@ -223,6 +227,7 @@ private const val TEXT_MINUTES = 5
 private fun Welcome(o: Overview) {
     val (italian, english) = when {
         o.daysAway >= SessionLength.LONG_GAP_DAYS -> "Che bello rivederti" to "Nothing to catch up on. A short one today."
+        o.daysAway >= SOME_DAYS_AWAY -> "Che bello rivederti" to "Nothing to catch up on. Pick up wherever you like."
         o.streak > 1 -> "${o.streak} giorni di fila" to "${o.streak} days in a row"
         else -> "Un passo alla volta" to "One step at a time"
     }

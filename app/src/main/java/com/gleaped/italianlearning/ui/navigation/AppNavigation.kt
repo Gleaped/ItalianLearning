@@ -388,9 +388,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.SESSION_END) {
                     SessionEndScreen(
                         onClose = { nav.popBackStack() },
-                        onMore = {
+                        onMore = { step ->
                             nav.popBackStack()
-                            nav.navigateTopLevel(Routes.GYM)
+                            // Straight into the next episode or a conversation; a menu would ask for one more decision.
+                            if (step == null) nav.navigateTopLevel(Routes.GYM) else GuidedSessionHolder.start(listOf(step), daily = false)?.let { openStep(it) }
                         },
                     )
                 }
