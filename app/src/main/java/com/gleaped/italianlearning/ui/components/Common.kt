@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.AppContainer
 import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.content.RuleBlock
@@ -74,6 +75,13 @@ fun ItalianText(
         LookupText(text = text, style = style, modifier = Modifier.weight(1f))
         SpeakerButton(speak, second = second)
     }
+}
+
+/** An example under a rule: its speaker button leaves out the notes written for the eye, and goes when a gap is left open. */
+@Composable
+fun ItalianExample(text: String, modifier: Modifier = Modifier, style: TextStyle = MaterialTheme.typography.bodyLarge) {
+    val said = SpeakableText.example(text)
+    if (said != null) ItalianText(text, modifier, style, speak = said) else LookupText(text = text, style = style, modifier = modifier.fillMaxWidth())
 }
 
 /** Inline **bold**, *italic* and ==highlight== markup; highlights use [highlight] in bold. */

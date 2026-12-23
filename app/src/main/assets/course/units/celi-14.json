@@ -15,6 +15,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-14-l1-e01",
           "stage": "learn",
           "title": "Come funziona il C-test",
@@ -144,6 +145,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-14-l2-e01",
           "stage": "learn",
           "title": "Come funziona il C-test",
@@ -272,6 +274,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "celi-14-l3-e01",
           "stage": "learn",
           "title": "Come funziona il C-test",

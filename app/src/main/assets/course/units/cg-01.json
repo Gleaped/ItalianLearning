@@ -33,6 +33,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-uso",
           "id": "cg-01-l1-e02",
           "stage": "learn",
           "title": "Two worlds",
@@ -50,6 +51,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-uso",
           "id": "cg-01-l1-e03",
           "stage": "learn",
           "title": "Five small triggers",
@@ -229,6 +231,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-presente",
           "id": "cg-01-l2-e02",
           "stage": "learn",
           "title": "-are verbs: the -i endings",
@@ -246,6 +249,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-presente",
           "id": "cg-01-l2-e03",
           "stage": "learn",
           "title": "-care and -gare keep their hard sound",
@@ -382,6 +386,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-presente",
           "id": "cg-01-l3-e02",
           "stage": "learn",
           "title": "-ere and -ire: the -a endings",
@@ -573,6 +578,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-presente",
           "id": "cg-01-l4-e02",
           "stage": "learn",
           "title": "-isc- verbs",
@@ -797,6 +803,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-presente",
           "id": "cg-01-l5-e02",
           "stage": "learn",
           "title": "The three groups",

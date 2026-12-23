@@ -35,7 +35,7 @@
 ```
 
 - Tables are small charts: keep them to at most 5 columns so they fit a phone screen; split wider charts.
-- `level` is one of A2, B1, B2, C1.
+- `level` is one of A1, A2, B1, B2, C1.
 - `relatedUnitIds` must be unit ids from `course/course.json`.
 
 ## Dictionary: `app/src/main/assets/dictionary/dictionary.db.gz`

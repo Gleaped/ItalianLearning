@@ -28,6 +28,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l1-e02",
           "stage": "learn",
           "title": "Il presente in -are",
@@ -49,6 +50,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l1-e03",
           "stage": "learn",
           "title": "Quattro verbi",
@@ -184,6 +186,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l2-e02",
           "stage": "learn",
           "title": "Noi, voi, loro",
@@ -205,6 +208,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l2-e03",
           "stage": "learn",
           "title": "Tutte le forme",
@@ -393,6 +397,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "negazione",
           "id": "a1-03-l3-e02",
           "stage": "learn",
           "title": "Non",
@@ -410,6 +415,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "domande",
           "id": "a1-03-l3-e03",
           "stage": "learn",
           "title": "Dove? Che cosa?",
@@ -531,6 +537,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l4-e02",
           "stage": "learn",
           "title": "Cinque verbi in più",
@@ -548,6 +555,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "presente",
           "id": "a1-03-l4-e03",
           "stage": "learn",
           "title": "Un solo i",

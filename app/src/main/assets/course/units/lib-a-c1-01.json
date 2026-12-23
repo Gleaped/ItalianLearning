@@ -14,6 +14,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "lib-a-c1-01-l1-e1",
           "stage": "learn",
           "title": "Come ascoltare",
@@ -102,6 +103,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "lib-a-c1-01-l2-e1",
           "stage": "learn",
           "title": "Come ascoltare",
@@ -190,6 +192,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "lib-a-c1-01-l3-e1",
           "stage": "learn",
           "title": "Come ascoltare",
@@ -279,6 +282,7 @@
       "exercises": [
         {
           "type": "grammar_note",
+          "topic": "",
           "id": "lib-a-c1-01-l4-e1",
           "stage": "learn",
           "title": "Come ascoltare",

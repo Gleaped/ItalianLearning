@@ -8,7 +8,7 @@ import com.gleaped.italianlearning.domain.tutor.Reading
 enum class NoteKind { SPELLING, PATTERN, REGISTER, STYLE }
 
 /** One thing in a text that is worth a second look. [quote] is the part of the text it is about. */
-data class WritingNote(val kind: NoteKind, val message: String, val quote: String? = null)
+data class WritingNote(val kind: NoteKind, val message: String, val quote: String? = null, /** The Grammatica page on the rule. */ val topicId: String? = null)
 
 /** The result of checking a text. */
 data class WritingReport(

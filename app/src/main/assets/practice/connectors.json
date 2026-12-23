@@ -258,7 +258,7 @@
    "answer": "Dopo",
    "wrong": [
     "Prima di",
-    "Senza",
+    "Durante",
     "Mentre"
    ],
    "why": "Dopo + past infinitive (after having done).",
@@ -475,7 +475,7 @@
    "wrong": [
     "Benché",
     "Eppure",
-    "Anzi"
+    "Finché"
    ],
    "why": "Infine (finally) closes a list.",
    "level": "B2"
@@ -498,7 +498,7 @@
    "answer": "Secondo me",
    "wrong": [
     "Affinché",
-    "Perciò",
+    "Purché",
     "Finché"
    ],
    "why": "Secondo me (in my opinion) introduces an opinion.",
@@ -557,7 +557,7 @@
    "s": "___ fosse il motivo, non doveva arrabbiarsi così.",
    "answer": "Qualunque",
    "wrong": [
-    "Qualsiasi cosa",
+    "Chiunque",
     "Siccome",
     "Perché"
    ],
@@ -602,7 +602,7 @@
   },
   {
    "id": "c51",
-   "s": "Puoi venire ___ oggi ___ domani.",
+   "s": "Devi scegliere: ___ oggi ___ domani.",
    "answer": "o|o",
    "wrong": [
     "sia|sia",
@@ -626,7 +626,7 @@
   },
   {
    "id": "c53",
-   "s": "Vengono ___ Marco ___ Giulia.",
+   "s": "Vengono tutti e due: ___ Marco ___ Giulia.",
    "answer": "sia|che",
    "wrong": [
     "né|né",

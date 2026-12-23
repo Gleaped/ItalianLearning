@@ -50,7 +50,7 @@ import com.gleaped.italianlearning.content.GrammarTip
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.progress.UnitStatus
-import com.gleaped.italianlearning.ui.components.ItalianText
+import com.gleaped.italianlearning.ui.components.ItalianExample
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.lesson.ExerciseActions
 import com.gleaped.italianlearning.ui.lesson.ExerciseView
@@ -267,7 +267,7 @@ fun TipCard(tip: GrammarTip, modifier: Modifier = Modifier) {
             Text("La regola", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(tip.tip, style = MaterialTheme.typography.bodyLarge)
             tip.example?.let { ex ->
-                ItalianText(ex.it, style = MaterialTheme.typography.bodyLarge)
+                ItalianExample(ex.it, style = MaterialTheme.typography.bodyLarge)
                 if (ex.en.isNotBlank()) {
                     Text(ex.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

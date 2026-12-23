@@ -38,6 +38,8 @@ data class GrammarNote(
     val title: String = "",
     val body: String = "",
     val examples: List<ItEn> = emptyList(),
+    /** The page of the grammar reference about this rule; empty when there is none, null when nobody chose. */
+    val topic: String? = null,
     /** A picture in assets/scenes, without its ending, and what it shows, in Italian. */
     val image: String? = null,
     val imageText: String = "",

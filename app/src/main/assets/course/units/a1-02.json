@@ -28,6 +28,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "genere-numero",
           "id": "a1-02-l1-e02",
           "stage": "learn",
           "title": "-o, -a, -e",
@@ -45,6 +46,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "genere-numero",
           "id": "a1-02-l1-e03",
           "stage": "learn",
           "title": "Eccezioni",
@@ -190,6 +192,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "articoli",
           "id": "a1-02-l2-e02",
           "stage": "learn",
           "title": "Un e una",
@@ -207,6 +210,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "articoli",
           "id": "a1-02-l2-e03",
           "stage": "learn",
           "title": "Uno",
@@ -357,6 +361,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "articoli",
           "id": "a1-02-l3-e02",
           "stage": "learn",
           "title": "Il, lo, la, l'",
@@ -525,6 +530,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "genere-numero",
           "id": "a1-02-l4-e02",
           "stage": "learn",
           "title": "Il plurale",
@@ -542,6 +548,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "numeri-ore-date",
           "id": "a1-02-l4-e03",
           "stage": "learn",
           "title": "Uno, due, tre…",
@@ -689,6 +696,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "articoli",
           "id": "a1-02-l5-e02",
           "stage": "learn",
           "title": "I, gli, le",

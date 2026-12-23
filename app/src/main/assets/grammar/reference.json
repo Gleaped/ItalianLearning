@@ -2,6 +2,649 @@
  "version": 1,
  "sections": [
   {
+   "id": "basi",
+   "title": "Per cominciare",
+   "topics": [
+    {
+     "id": "pronuncia",
+     "title": "Pronuncia e scrittura",
+     "level": "A1",
+     "summary": "How letters sound: c and g, gli, gn, sc, double consonants and accents.",
+     "body": "Italian is read almost as it is written. The surprises are few:\n\n- **c** and **g** are hard before a, o, u (**casa, gatto**) and soft before e, i (**ciao, gelato**)\n- an **h** keeps them hard before e, i: **che, chi, spaghetti**\n- a silent **i** makes them soft before a, o, u: **ciao, giorno, giusto**\n- **gli** is close to the *lli* in \"million\": **famiglia**; **gn** to the *ny* in \"canyon\": **bagno**\n- **h** at the start of a word is never heard: **ho, hai, hanno**\n- **double consonants** are held longer, and they change the word: **nono** (ninth), **nonno** (grandfather)\n\nMost words are stressed on the second-last syllable: **ra-GAZ-zo**. Others on the third-last: **TA-vo-lo**. The accent is written only when the last vowel is stressed (**città, perché, caffè**) and on a few short words: **è, dà, sì, là, più**.",
+     "tables": [
+      {
+       "title": "Suoni",
+       "columns": [
+        "si scrive",
+        "si legge",
+        "esempi"
+       ],
+       "rows": [
+        [
+         "ca, co, cu, che, chi",
+         "k",
+         "casa, che, chilo"
+        ],
+        [
+         "ce, ci, cia, cio",
+         "ch in \"church\"",
+         "cena, ciao"
+        ],
+        [
+         "ga, go, gu, ghe, ghi",
+         "g in \"go\"",
+         "gatto, laghi"
+        ],
+        [
+         "ge, gi, gia, gio",
+         "j in \"jam\"",
+         "gelato, giorno"
+        ],
+        [
+         "sce, sci, scia",
+         "sh in \"shop\"",
+         "pesce, sciarpa"
+        ],
+        [
+         "sca, sco, sche, schi",
+         "sk",
+         "scuola, schiena"
+        ],
+        [
+         "gli",
+         "lli in \"million\"",
+         "figlio, gli"
+        ],
+        [
+         "gn",
+         "ny in \"canyon\"",
+         "bagno, gnocchi"
+        ]
+       ]
+      },
+      {
+       "title": "Doppie",
+       "columns": [
+        "una",
+        "due"
+       ],
+       "rows": [
+        [
+         "nono (ninth)",
+         "nonno (grandfather)"
+        ],
+        [
+         "sete (thirst)",
+         "sette (seven)"
+        ],
+        [
+         "pena (sorrow)",
+         "penna (pen)"
+        ],
+        [
+         "caro (dear)",
+         "carro (cart)"
+        ],
+        [
+         "casa (house)",
+         "cassa (till)"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Mi chiamo Chiara e abito a Perugia.",
+       "en": "My name is Chiara and I live in Perugia."
+      },
+      {
+       "it": "Mia nonna fa gli gnocchi il giovedì.",
+       "en": "My grandmother makes gnocchi on Thursdays."
+      },
+      {
+       "it": "Vorrei un caffè e un bicchiere d'acqua.",
+       "en": "I'd like a coffee and a glass of water."
+      }
+     ],
+     "pitfalls": [
+      "Every vowel is heard, also at the end: **sette** has two syllables, never one.",
+      "**è** (is) and **e** (and) are two different words: the accent matters."
+     ],
+     "relatedUnitIds": [
+      "a1-01"
+     ]
+    },
+    {
+     "id": "ce-ci-sono",
+     "title": "C'è e ci sono",
+     "level": "A1",
+     "summary": "There is, there are: saying what exists or where something can be found.",
+     "body": "**C'è** goes with one thing, **ci sono** with more than one: **C'è un bar. Ci sono due bar.**\n\n- the negative is **non c'è, non ci sono**: **Non c'è latte.**\n- the question has the same words, with a rising voice: **C'è una farmacia qui vicino?**\n- for people, it also means \"is here, is in\": **C'è Marta? – No, non c'è.**\n\nUse **essere** alone when you already know the thing and only say where it is: **C'è una banca in piazza** (new) but **La banca è in piazza** (which one is clear).",
+     "tables": [
+      {
+       "title": "Nei tempi",
+       "columns": [
+        "",
+        "singolare",
+        "plurale"
+       ],
+       "rows": [
+        [
+         "presente",
+         "c'è",
+         "ci sono"
+        ],
+        [
+         "imperfetto",
+         "c'era",
+         "c'erano"
+        ],
+        [
+         "passato prossimo",
+         "c'è stato/a",
+         "ci sono stati/e"
+        ],
+        [
+         "futuro",
+         "ci sarà",
+         "ci saranno"
+        ],
+        [
+         "condizionale",
+         "ci sarebbe",
+         "ci sarebbero"
+        ],
+        [
+         "congiuntivo",
+         "ci sia",
+         "ci siano"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "C'è un supermercato vicino alla stazione?",
+       "en": "Is there a supermarket near the station?"
+      },
+      {
+       "it": "In frigo ci sono tre uova.",
+       "en": "There are three eggs in the fridge."
+      },
+      {
+       "it": "Ieri c'era molta gente al mercato.",
+       "en": "There were a lot of people at the market yesterday."
+      }
+     ],
+     "pitfalls": [
+      "*Ha* never means \"there is\": say **c'è un problema**.",
+      "Count the things, not the English: **C'è gente** (la gente is singular), **Ci sono molte persone**."
+     ],
+     "relatedUnitIds": [
+      "a1-06"
+     ]
+    },
+    {
+     "id": "domande",
+     "title": "Fare domande",
+     "level": "A1",
+     "summary": "Question words and word order: chi, che cosa, dove, quando, come, perché, quale, quanto.",
+     "body": "A yes or no question has the same words as the statement. Only the voice goes up: **Parli inglese?**\n\nWith a question word, the word comes first and the subject usually goes to the end: **Dove abita Luca? Quando parte il treno?**\n\n- \"what\" is **che cosa**, **cosa** or **che**: all three are fine\n- before a noun, **che** asks what kind, **quale** which one: **Che lavoro fai? Quale borsa vuoi?**\n- a preposition goes **before** the question word, never at the end: **Con chi parli? Di dove sei?**",
+     "tables": [
+      {
+       "title": "Parole per chiedere",
+       "columns": [
+        "parola",
+        "significato",
+        "esempio"
+       ],
+       "rows": [
+        [
+         "chi",
+         "who",
+         "Chi è?"
+        ],
+        [
+         "che cosa / cosa",
+         "what",
+         "Che cosa fai?"
+        ],
+        [
+         "dove",
+         "where",
+         "Dove abiti?"
+        ],
+        [
+         "quando",
+         "when",
+         "Quando arrivi?"
+        ],
+        [
+         "come",
+         "how",
+         "Come stai?"
+        ],
+        [
+         "perché",
+         "why",
+         "Perché ridi?"
+        ],
+        [
+         "quale, quali",
+         "which",
+         "Quale preferisci?"
+        ],
+        [
+         "quanto",
+         "how much",
+         "Quanto costa?"
+        ],
+        [
+         "quanti, quante",
+         "how many",
+         "Quanti anni hai?"
+        ],
+        [
+         "a che ora",
+         "at what time",
+         "A che ora apri?"
+        ]
+       ],
+       "note": "Before è the last vowel drops: dov'è, com'è, cos'è. Qual è never has an apostrophe."
+      }
+     ],
+     "examples": [
+      {
+       "it": "Di dove sei? – Sono di Bari.",
+       "en": "Where are you from? – I'm from Bari."
+      },
+      {
+       "it": "Quante sorelle hai?",
+       "en": "How many sisters do you have?"
+      },
+      {
+       "it": "Con chi vai al cinema?",
+       "en": "Who are you going to the cinema with?"
+      }
+     ],
+     "pitfalls": [
+      "There is no \"do\" in questions: \"Do you speak Italian?\" is simply **Parli italiano?**",
+      "**Perché** both asks and answers: **Perché non vieni? – Perché sono stanco.**"
+     ],
+     "relatedUnitIds": [
+      "a1-03",
+      "a1-04"
+     ]
+    },
+    {
+     "id": "negazione",
+     "title": "La negazione",
+     "level": "A1",
+     "summary": "non, and the pairs non … mai, non … niente, non … nessuno, non … ancora, non … più.",
+     "body": "**Non** goes right before the verb, and before any pronoun: **Non lavoro. Non lo so. Non mi piace.**\n\nWith **niente, nessuno, mai, più, ancora, neanche** after the verb, **non** stays: **Non vedo nessuno.** Two negatives are correct in Italian.\n\n- when the negative word comes **first**, non goes away: **Nessuno risponde. Niente è impossibile.**\n- in the past the little word usually sits between the two parts of the verb: **Non ho mai visto Napoli. Non ho ancora finito.** But **niente** and **nessuno** follow both: **Non ho visto nessuno.**\n- **nessuno** before a noun ends like **un**: **nessun problema, nessuna idea**",
+     "tables": [
+      {
+       "title": "Le coppie",
+       "columns": [
+        "italiano",
+        "inglese",
+        "esempio"
+       ],
+       "rows": [
+        [
+         "non … mai",
+         "never",
+         "Non bevo mai caffè."
+        ],
+        [
+         "non … niente / nulla",
+         "nothing",
+         "Non ho niente."
+        ],
+        [
+         "non … nessuno",
+         "nobody",
+         "Non conosco nessuno."
+        ],
+        [
+         "non … più",
+         "no longer",
+         "Non abito più qui."
+        ],
+        [
+         "non … ancora",
+         "not yet",
+         "Non è ancora pronto."
+        ],
+        [
+         "non … neanche / nemmeno",
+         "not even",
+         "Non ho neanche un euro."
+        ],
+        [
+         "non … né … né",
+         "neither … nor",
+         "Non mangio né carne né pesce."
+        ],
+        [
+         "non … affatto",
+         "not at all",
+         "Non è affatto facile."
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Non ho mai mangiato una pizza così buona.",
+       "en": "I've never eaten such a good pizza."
+      },
+      {
+       "it": "Non è venuto nessuno.",
+       "en": "Nobody came."
+      },
+      {
+       "it": "Neanch'io ho capito.",
+       "en": "I didn't understand either."
+      }
+     ],
+     "pitfalls": [
+      "\"Me neither\" is **neanch'io** or **nemmeno io**, never *anch'io no*.",
+      "A whole answer is **no**; the word before the verb is **non**: **No, non vengo.**"
+     ],
+     "relatedUnitIds": [
+      "a1-03",
+      "a1-08",
+      "b1-11"
+     ]
+    },
+    {
+     "id": "numeri-ore-date",
+     "title": "Numeri, ore e date",
+     "level": "A1",
+     "summary": "Counting, telling the time, days, months and years.",
+     "body": "**Numbers** are written as one word: **ventidue, centoquaranta**. Before **uno** and **otto** the tens lose their last vowel: **ventuno, trentotto**. **Tre** takes an accent at the end: **ventitré**.\n\n**The time** takes the article **le** and a plural verb: **Sono le otto.** Only **l'una, mezzogiorno, mezzanotte** are singular: **È l'una.** \"At\" is **a**: **alle otto, all'una, a mezzogiorno**.\n\n**Dates** use il and a plain number: **il 5 maggio**; only the first is **il primo maggio**. Years take the article too: **nel 1990**. Days and months have a small letter.\n\n- **lunedì** = this Monday; **il lunedì** = every Monday",
+     "tables": [
+      {
+       "title": "Numeri",
+       "columns": [
+        "",
+        "",
+        ""
+       ],
+       "rows": [
+        [
+         "1 uno",
+         "11 undici",
+         "30 trenta"
+        ],
+        [
+         "2 due",
+         "12 dodici",
+         "40 quaranta"
+        ],
+        [
+         "3 tre",
+         "13 tredici",
+         "50 cinquanta"
+        ],
+        [
+         "4 quattro",
+         "14 quattordici",
+         "60 sessanta"
+        ],
+        [
+         "5 cinque",
+         "15 quindici",
+         "70 settanta"
+        ],
+        [
+         "6 sei",
+         "16 sedici",
+         "80 ottanta"
+        ],
+        [
+         "7 sette",
+         "17 diciassette",
+         "90 novanta"
+        ],
+        [
+         "8 otto",
+         "18 diciotto",
+         "100 cento"
+        ],
+        [
+         "9 nove",
+         "19 diciannove",
+         "200 duecento"
+        ],
+        [
+         "10 dieci",
+         "20 venti",
+         "1000 mille"
+        ]
+       ],
+       "note": "2000 is duemila, 1.000.000 un milione (un milione di euro)."
+      },
+      {
+       "title": "Che ore sono?",
+       "columns": [
+        "ora",
+        "si dice"
+       ],
+       "rows": [
+        [
+         "1.00",
+         "È l'una."
+        ],
+        [
+         "8.10",
+         "Sono le otto e dieci."
+        ],
+        [
+         "8.15",
+         "Sono le otto e un quarto."
+        ],
+        [
+         "8.30",
+         "Sono le otto e mezza."
+        ],
+        [
+         "8.45",
+         "Sono le nove meno un quarto."
+        ],
+        [
+         "20.00",
+         "Sono le otto di sera. / Sono le venti."
+        ]
+       ]
+      },
+      {
+       "title": "Ordinali",
+       "columns": [
+        "",
+        "",
+        ""
+       ],
+       "rows": [
+        [
+         "1° primo",
+         "4° quarto",
+         "7° settimo"
+        ],
+        [
+         "2° secondo",
+         "5° quinto",
+         "8° ottavo"
+        ],
+        [
+         "3° terzo",
+         "6° sesto",
+         "9° nono"
+        ],
+        [
+         "10° decimo",
+         "11° undicesimo",
+         "20° ventesimo"
+        ]
+       ],
+       "note": "They agree like adjectives: la prima volta, il secondo piano."
+      }
+     ],
+     "examples": [
+      {
+       "it": "Il museo apre alle nove e un quarto.",
+       "en": "The museum opens at a quarter past nine."
+      },
+      {
+       "it": "Sono nata il primo aprile.",
+       "en": "I was born on the first of April."
+      },
+      {
+       "it": "Il giovedì vado in piscina.",
+       "en": "I go to the pool on Thursdays."
+      }
+     ],
+     "pitfalls": [
+      "A comma marks decimals: 2,50 € is **due euro e cinquanta**.",
+      "**Mille** has an odd plural: **mille, duemila, tremila**.",
+      "No **di** or **in** before a day: **Ci vediamo lunedì.**"
+     ],
+     "relatedUnitIds": [
+      "a1-04",
+      "a1-05"
+     ]
+    },
+    {
+     "id": "piacere",
+     "title": "Piacere e verbi simili",
+     "level": "A1",
+     "summary": "Saying what you like: mi piace, mi piacciono, and other verbs that work the same way.",
+     "body": "In Italian the thing you like is the **subject**: **Mi piace il mare** is \"the sea is pleasing to me\".\n\n- **piace** + one thing or an action: **Mi piace la musica. Mi piace cucinare.**\n- **piacciono** + several things: **Mi piacciono i gatti.**\n- with a name or a noun use **a**: **A Luca piace il tè. Ai bambini piacciono i cartoni.**\n- to stress who, use **a me, a te, a lui…**: **A me piace, a lui no.**\n- in the past it takes **essere** and agrees with the thing: **Mi è piaciuta la cena. Mi sono piaciuti i film.**\n\nTo answer: **Anche a me** (me too), **Neanche a me** (me neither), **A me sì, A me no.**",
+     "tables": [
+      {
+       "title": "Chi",
+       "columns": [
+        "persona",
+        "una cosa",
+        "più cose"
+       ],
+       "rows": [
+        [
+         "a me",
+         "mi piace",
+         "mi piacciono"
+        ],
+        [
+         "a te",
+         "ti piace",
+         "ti piacciono"
+        ],
+        [
+         "a lui",
+         "gli piace",
+         "gli piacciono"
+        ],
+        [
+         "a lei",
+         "le piace",
+         "le piacciono"
+        ],
+        [
+         "a Lei",
+         "Le piace",
+         "Le piacciono"
+        ],
+        [
+         "a noi",
+         "ci piace",
+         "ci piacciono"
+        ],
+        [
+         "a voi",
+         "vi piace",
+         "vi piacciono"
+        ],
+        [
+         "a loro",
+         "gli piace",
+         "gli piacciono"
+        ]
+       ]
+      },
+      {
+       "title": "Verbi che funzionano così",
+       "columns": [
+        "verbo",
+        "esempio",
+        "inglese"
+       ],
+       "rows": [
+        [
+         "mancare",
+         "Mi manca la mia famiglia.",
+         "I miss my family."
+        ],
+        [
+         "servire",
+         "Mi serve una penna.",
+         "I need a pen."
+        ],
+        [
+         "bastare",
+         "Mi bastano dieci euro.",
+         "Ten euros are enough for me."
+        ],
+        [
+         "sembrare",
+         "Mi sembra giusto.",
+         "It seems right to me."
+        ],
+        [
+         "interessare",
+         "Ti interessa la storia?",
+         "Are you interested in history?"
+        ],
+        [
+         "dispiacere",
+         "Mi dispiace.",
+         "I'm sorry."
+        ],
+        [
+         "andare",
+         "Ti va un gelato?",
+         "Do you fancy an ice cream?"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Ti piacciono le lasagne? – Sì, moltissimo!",
+       "en": "Do you like lasagne? – Yes, very much!"
+      },
+      {
+       "it": "A mia sorella piace leggere.",
+       "en": "My sister likes reading."
+      },
+      {
+       "it": "Il concerto ci è piaciuto molto.",
+       "en": "We liked the concert a lot."
+      }
+     ],
+     "pitfalls": [
+      "Not *io piaccio il caffè*: say **mi piace il caffè**.",
+      "With actions the verb stays singular, even with two: **Mi piace cantare e ballare.**",
+      "**Mi dispiace** means \"I'm sorry\". \"I don't like it\" is **non mi piace**."
+     ],
+     "relatedUnitIds": [
+      "a1-08",
+      "a2-02"
+     ]
+    }
+   ]
+  },
+  {
    "id": "verbi-tempi",
    "title": "Tempi e modi verbali",
    "topics": [
@@ -195,6 +838,9 @@
       "No separate continuous form is needed: Che cosa leggi? = What are you reading? (Sto leggendo stresses 'right now')."
      ],
      "relatedUnitIds": [
+      "a1-03",
+      "a1-04",
+      "a1-07",
       "a2r-05",
       "b1-07"
      ]
@@ -429,6 +1075,7 @@
       "Don't forget agreement after lo/la/li/le: Hai visto Anna? – Sì, l'ho vista."
      ],
      "relatedUnitIds": [
+      "a2-04",
       "a2r-01",
       "a2r-05",
       "b1-01",
@@ -1306,6 +1953,7 @@
       "Never after se: Se avrei… is wrong; use se + congiuntivo imperfetto (Se avessi…)."
      ],
      "relatedUnitIds": [
+      "a2-02",
       "b1-06",
       "b1-08",
       "b2-02"
@@ -1646,7 +2294,6 @@
       "Main verb in the past (pensavo, ho pensato) needs the trapassato instead: Pensavo che fosse partito."
      ],
      "relatedUnitIds": [
-      "cg-06",
       "cg-06"
      ]
     },
@@ -1781,7 +2428,6 @@
      "relatedUnitIds": [
       "cg-06",
       "b2-02",
-      "cg-06",
       "cg-08"
      ]
     },
@@ -2025,8 +2671,109 @@
       "Reflexive verbs: siediti (tu), si sieda (Lei), sedetevi (voi)."
      ],
      "relatedUnitIds": [
+      "a2-03",
       "b1-05",
       "b1-08"
+     ]
+    },
+    {
+     "id": "stare-gerundio",
+     "title": "Stare + gerundio, stare per",
+     "level": "A2",
+     "summary": "What is happening right now, and what is just about to happen.",
+     "body": "**Stare + gerundio** says that an action is going on at this very moment: **Sto cucinando.** The simple present is fine too (**Cucino**); stare only stresses \"right now\".\n\n- gerundio: -are → **-ando**, -ere and -ire → **-endo**\n- in the past use the imperfetto of stare: **Stavo dormendo quando hai chiamato.**\n- pronouns go before stare or attach to the gerundio: **Lo sto leggendo. Sto leggendolo.**\n\n**Stare per + infinito** is \"to be about to\": **Il treno sta per partire. Stavo per uscire.**",
+     "tables": [
+      {
+       "title": "Forme",
+       "columns": [
+        "",
+        "sto facendo",
+        "sto per fare"
+       ],
+       "rows": [
+        [
+         "io",
+         "sto scrivendo",
+         "sto per scrivere"
+        ],
+        [
+         "tu",
+         "stai scrivendo",
+         "stai per scrivere"
+        ],
+        [
+         "lui/lei",
+         "sta scrivendo",
+         "sta per scrivere"
+        ],
+        [
+         "noi",
+         "stiamo scrivendo",
+         "stiamo per scrivere"
+        ],
+        [
+         "voi",
+         "state scrivendo",
+         "state per scrivere"
+        ],
+        [
+         "loro",
+         "stanno scrivendo",
+         "stanno per scrivere"
+        ]
+       ]
+      },
+      {
+       "title": "Gerundi irregolari",
+       "columns": [
+        "infinito",
+        "gerundio"
+       ],
+       "rows": [
+        [
+         "fare",
+         "facendo"
+        ],
+        [
+         "dire",
+         "dicendo"
+        ],
+        [
+         "bere",
+         "bevendo"
+        ],
+        [
+         "tradurre",
+         "traducendo"
+        ],
+        [
+         "proporre",
+         "proponendo"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Non posso parlare, sto guidando.",
+       "en": "I can't talk, I'm driving."
+      },
+      {
+       "it": "Che cosa stavi facendo ieri alle otto?",
+       "en": "What were you doing yesterday at eight?"
+      },
+      {
+       "it": "Sbrigati, il film sta per cominciare!",
+       "en": "Hurry up, the film is about to start!"
+      }
+     ],
+     "pitfalls": [
+      "Not for plans: \"I'm leaving tomorrow\" is **Parto domani**, never *Sto partendo domani*.",
+      "Not for states: \"I'm wearing a jacket\" is **Porto una giacca**; \"I'm sitting\" is **Sono seduto** or **Sono seduta**."
+     ],
+     "relatedUnitIds": [
+      "a2-01",
+      "b1-01"
      ]
     },
     {
@@ -2420,6 +3167,97 @@
      ]
     },
     {
+     "id": "fare-lasciare",
+     "title": "Fare e lasciare + infinito",
+     "level": "B2",
+     "summary": "Having something done, making someone do it, letting it happen.",
+     "body": "**Fare + infinito** means that somebody else does the action:\n\n- to have something done: **Ho fatto riparare la bici.** (I had the bike repaired)\n- to make somebody do it: **Il film mi ha fatto piangere.**\n\n**Lasciare + infinito** is \"to let\": **Lascia dormire il bambino.**\n\nNothing comes between the two verbs except a few small words such as **non, più, sempre, subito**: **Ho fatto riparare la macchina**, not *ho fatto la macchina riparare*.\n\n- pronouns go before fare, or attach to its infinitive, gerundio or tu imperative: **L'ho fatta riparare. Voglio farla riparare. Falla riparare!**\n- when there is both a doer and a thing, the doer takes **a** (or **da**): **Faccio leggere il testo a Marta. Glielo faccio leggere.**\n- **farsi + infinito**: done for yourself: **Mi sono fatto tagliare i capelli.**",
+     "tables": [
+      {
+       "title": "A confronto",
+       "columns": [
+        "chi lo fa",
+        "esempio",
+        "inglese"
+       ],
+       "rows": [
+        [
+         "io",
+         "Riparo la bici.",
+         "I repair the bike."
+        ],
+        [
+         "un altro",
+         "Faccio riparare la bici.",
+         "I have the bike repaired."
+        ],
+        [
+         "un altro, per me",
+         "Mi faccio aiutare da Sara.",
+         "I get Sara to help me."
+        ],
+        [
+         "permesso",
+         "Lascio giocare i bambini.",
+         "I let the children play."
+        ]
+       ]
+      },
+      {
+       "title": "Espressioni fisse",
+       "columns": [
+        "italiano",
+        "inglese"
+       ],
+       "rows": [
+        [
+         "far vedere",
+         "to show"
+        ],
+        [
+         "far sapere",
+         "to let know"
+        ],
+        [
+         "far entrare",
+         "to let in"
+        ],
+        [
+         "far aspettare",
+         "to keep waiting"
+        ],
+        [
+         "lasciar perdere",
+         "to drop it, let it go"
+        ],
+        [
+         "lasciar stare",
+         "to leave alone"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Devo far controllare la caldaia.",
+       "en": "I need to have the boiler checked."
+      },
+      {
+       "it": "Fammi vedere le foto!",
+       "en": "Show me the photos!"
+      },
+      {
+       "it": "I miei genitori non mi lasciavano uscire la sera.",
+       "en": "My parents didn't let me go out in the evening."
+      }
+     ],
+     "pitfalls": [
+      "\"I had my car repaired\" is not *ho avuto la macchina riparata*: use **ho fatto riparare la macchina**.",
+      "**Lasciare che** takes the congiuntivo: **Lascia che ti aiuti.**"
+     ],
+     "relatedUnitIds": []
+    },
+    {
      "id": "si-impersonale",
      "title": "Si impersonale e si passivante",
      "level": "B1",
@@ -2786,6 +3624,7 @@
       "'I have been' = sono stato/a, never ho stato."
      ],
      "relatedUnitIds": [
+      "a1-01",
       "a2r-01",
       "cg-03",
       "cg-06"
@@ -2967,6 +3806,8 @@
       "Before a vowel the infinitive often drops -e: dopo aver mangiato."
      ],
      "relatedUnitIds": [
+      "a1-07",
+      "a1-09",
       "a2r-01",
       "cg-03",
       "cg-06"
@@ -3163,6 +4004,7 @@
       "'I'm coming!' (to someone calling you) = Arrivo! or Vengo!, not Vado!"
      ],
      "relatedUnitIds": [
+      "a1-07",
       "a2r-01",
       "a2r-03",
       "cg-03"
@@ -3667,6 +4509,7 @@
       "ho saputo = I found out (see Passato prossimo o imperfetto?)."
      ],
      "relatedUnitIds": [
+      "a1-07",
       "a2r-01",
       "b1-06",
       "cg-03"
@@ -4071,7 +4914,6 @@
       "After a passato prossimo with present relevance (Mi hanno detto che…) everyday speech sometimes keeps the present; the shifted version is always correct and expected in exams."
      ],
      "relatedUnitIds": [
-      "cg-06",
       "cg-06",
       "b2-12",
       "c1-10"
@@ -5088,6 +5930,7 @@
       "Professions after essere: Sono medico (no article), but Sono un buon medico."
      ],
      "relatedUnitIds": [
+      "a1-02",
       "a2r-03"
      ]
     },
@@ -5205,6 +6048,7 @@
       "in + il = nel, not inil; di + gli = degli."
      ],
      "relatedUnitIds": [
+      "a1-06",
       "a2r-03"
      ]
     },
@@ -5363,9 +6207,171 @@
       "Italy: in Italia (country) but a Roma (city)."
      ],
      "relatedUnitIds": [
+      "a1-06",
       "a2r-03",
       "b1-02",
       "b1-11"
+     ]
+    },
+    {
+     "id": "verbi-preposizioni",
+     "title": "Verbi con a, con di o senza",
+     "level": "A2",
+     "summary": "Which preposition goes with which verb before an infinitive or a noun.",
+     "body": "Before another verb, some Italian verbs take **a**, others **di**, others nothing. The other verb is always an **infinitive**.\n\n- **a**: starting, going on, learning, managing, helping, going: **Comincio a capire.**\n- **di**: deciding, trying, finishing, stopping, hoping, thinking of: **Cerco di dormire.**\n- **nothing**: dovere, potere, volere, sapere, preferire, amare, piacere, sembrare, and è + adjective: **Preferisco restare. È facile sbagliare.**\n\nAsking or telling **a person** to do something is **a + person, di + infinito**: **Ho chiesto a Sara di venire.**\n\nWith nouns, a few very common verbs differ from English: see the second chart.",
+     "tables": [
+      {
+       "title": "Prima di un infinito",
+       "columns": [
+        "con a",
+        "con di",
+        "senza"
+       ],
+       "rows": [
+        [
+         "cominciare a",
+         "finire di",
+         "dovere"
+        ],
+        [
+         "continuare a",
+         "smettere di",
+         "potere"
+        ],
+        [
+         "imparare a",
+         "decidere di",
+         "volere"
+        ],
+        [
+         "riuscire a",
+         "cercare di",
+         "sapere"
+        ],
+        [
+         "provare a",
+         "sperare di",
+         "preferire"
+        ],
+        [
+         "aiutare a",
+         "pensare di",
+         "desiderare"
+        ],
+        [
+         "andare a",
+         "credere di",
+         "amare"
+        ],
+        [
+         "venire a",
+         "dimenticare di",
+         "osare"
+        ],
+        [
+         "abituarsi a",
+         "ricordarsi di",
+         "piacere"
+        ],
+        [
+         "divertirsi a",
+         "promettere di",
+         "bisogna"
+        ]
+       ]
+      },
+      {
+       "title": "Prima di un nome",
+       "columns": [
+        "verbo",
+        "esempio",
+        "inglese"
+       ],
+       "rows": [
+        [
+         "pensare a",
+         "Penso a te.",
+         "think about"
+        ],
+        [
+         "parlare di",
+         "Parliamo di sport.",
+         "talk about"
+        ],
+        [
+         "telefonare a",
+         "Telefono a Marta.",
+         "phone"
+        ],
+        [
+         "chiedere a",
+         "Chiedi a Luca.",
+         "ask"
+        ],
+        [
+         "giocare a",
+         "Giochiamo a carte.",
+         "play"
+        ],
+        [
+         "dipendere da",
+         "Dipende dal tempo.",
+         "depend on"
+        ],
+        [
+         "fidarsi di",
+         "Mi fido di te.",
+         "trust"
+        ],
+        [
+         "occuparsi di",
+         "Mi occupo di musica.",
+         "deal with"
+        ],
+        [
+         "partecipare a",
+         "Partecipo al corso.",
+         "take part in"
+        ],
+        [
+         "aspettare",
+         "Aspetto il treno.",
+         "wait for"
+        ],
+        [
+         "cercare",
+         "Cerco le chiavi.",
+         "look for"
+        ],
+        [
+         "ascoltare",
+         "Ascolto la radio.",
+         "listen to"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Ho deciso di imparare a nuotare.",
+       "en": "I've decided to learn to swim."
+      },
+      {
+       "it": "Non riesco a trovare gli occhiali.",
+       "en": "I can't find my glasses."
+      },
+      {
+       "it": "Ricordati di telefonare a tua madre.",
+       "en": "Remember to phone your mother."
+      }
+     ],
+     "pitfalls": [
+      "**Cercare** changes: **cerco casa** (I'm looking for a home), **cerco di capire** (I'm trying to understand).",
+      "**Provare a** is to try, **provare** alone is to try on: **Provo a chiamarlo. Provo le scarpe.**"
+     ],
+     "relatedUnitIds": [
+      "a2r-03",
+      "b1-02"
      ]
     }
    ]
@@ -5482,6 +6488,7 @@
       "la foto / le foto: abbreviations don't change (from fotografia)."
      ],
      "relatedUnitIds": [
+      "a1-02",
       "a2r-03"
      ]
     },
@@ -5742,6 +6749,7 @@
       "quel ragazzo, quello studente, quegli amici – never quelli before a noun."
      ],
      "relatedUnitIds": [
+      "a1-09",
       "a2r-03",
       "a2r-06"
      ]
@@ -5834,6 +6842,7 @@
       "'a friend of mine' = un mio amico."
      ],
      "relatedUnitIds": [
+      "a1-09",
       "a2r-04"
      ]
     },
@@ -5933,6 +6942,326 @@
      "relatedUnitIds": [
       "a2r-06"
      ]
+    },
+    {
+     "id": "indefiniti",
+     "title": "Qualche, alcuni, ogni, tutto",
+     "level": "A2",
+     "summary": "Some, any, every, all, nobody: how the indefinite words agree.",
+     "body": "Some of these words **never change** and take a **singular** noun, even when the meaning is plural:\n\n- **qualche** = some, a few: **qualche giorno** (a few days)\n- **ogni** = every: **ogni giorno**\n- **qualsiasi, qualunque** = any at all: **a qualsiasi ora**\n\nOthers **agree** with the noun: **alcuni amici, alcune amiche; molto, molta, molti, molte**.\n\n**Tutto** is followed by the article: **tutto il giorno** (the whole day), **tutti i giorni** (every day).\n\nAlone, for people: **qualcuno** (someone), **nessuno** (nobody), **ognuno** (each one), **tutti** (everybody). For things: **qualcosa** (something), **niente** (nothing), **tutto** (everything).",
+     "tables": [
+      {
+       "title": "Significato e accordo",
+       "columns": [
+        "parola",
+        "significato",
+        "esempio"
+       ],
+       "rows": [
+        [
+         "qualche",
+         "some (+ singular)",
+         "qualche libro"
+        ],
+        [
+         "alcuni / alcune",
+         "some (+ plural)",
+         "alcuni libri"
+        ],
+        [
+         "ogni",
+         "every (+ singular)",
+         "ogni mattina"
+        ],
+        [
+         "tutto il / tutti i",
+         "the whole / all the",
+         "tutti i libri"
+        ],
+        [
+         "molto, tanto",
+         "much, many",
+         "molte persone"
+        ],
+        [
+         "poco",
+         "little, few",
+         "pochi soldi"
+        ],
+        [
+         "troppo",
+         "too much, too many",
+         "troppa pasta"
+        ],
+        [
+         "parecchio",
+         "quite a lot",
+         "parecchie volte"
+        ],
+        [
+         "altro",
+         "other",
+         "altri due caffè"
+        ],
+        [
+         "nessuno",
+         "no",
+         "nessun posto"
+        ],
+        [
+         "stesso",
+         "same",
+         "la stessa idea"
+        ],
+        [
+         "ciascuno",
+         "each",
+         "due per ciascuno"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Resto a Roma qualche giorno.",
+       "en": "I'm staying in Rome for a few days."
+      },
+      {
+       "it": "Tutti i miei amici parlano inglese.",
+       "en": "All my friends speak English."
+      },
+      {
+       "it": "Qualcuno ha dimenticato l'ombrello.",
+       "en": "Somebody has forgotten their umbrella."
+      }
+     ],
+     "pitfalls": [
+      "**Qualche** never takes a plural: **qualche amico**, not *qualche amici*. The same goes for **ogni**.",
+      "**Tutti** and **la gente** both mean people in general, but **tutti** is plural and **la gente** singular: **Tutti lo sanno. La gente lo sa.**",
+      "**Qualcosa di** + adjective, **qualcosa da** + infinitive: **qualcosa di buono, qualcosa da mangiare**."
+     ],
+     "relatedUnitIds": [
+      "a2-04"
+     ]
+    },
+    {
+     "id": "avverbi",
+     "title": "Avverbi",
+     "level": "A2",
+     "summary": "How, how often, how much: forms in -mente, bene and male, and where the adverb goes.",
+     "body": "An adverb goes with a verb, an adjective or another adverb, and it **never changes**: **Maria canta bene. Sono molto stanche.**\n\n**Form:** feminine adjective + **-mente**: lento → **lentamente**. Adjectives in -e just add it: **velocemente**. Those in **-le** and **-re** lose the e: **facilmente, regolarmente**.\n\n**Place:**\n- how often: after the verb: **Mangio spesso fuori.**\n- in the past, **già, mai, sempre, ancora, appena, più** go between the two parts: **Ho già mangiato.**\n- **anche** goes right before what it adds: **Viene anche Luca.** (Luca too) **Luca parla anche francese.** (French too)",
+     "tables": [
+      {
+       "title": "Quante volte",
+       "columns": [
+        "italiano",
+        "inglese"
+       ],
+       "rows": [
+        [
+         "sempre",
+         "always"
+        ],
+        [
+         "di solito",
+         "usually"
+        ],
+        [
+         "spesso",
+         "often"
+        ],
+        [
+         "ogni tanto, a volte",
+         "now and then, sometimes"
+        ],
+        [
+         "raramente",
+         "rarely"
+        ],
+        [
+         "non … quasi mai",
+         "hardly ever"
+        ],
+        [
+         "non … mai",
+         "never"
+        ]
+       ]
+      },
+      {
+       "title": "Aggettivo o avverbio?",
+       "columns": [
+        "aggettivo",
+        "avverbio"
+       ],
+       "rows": [
+        [
+         "Il film è buono.",
+         "Ho mangiato bene."
+        ],
+        [
+         "È un cattivo segno.",
+         "Ho dormito male."
+        ],
+        [
+         "È un lavoro facile.",
+         "Si trova facilmente."
+        ],
+        [
+         "Ho molti amici.",
+         "Lavoro molto."
+        ],
+        [
+         "Hai poca pazienza.",
+         "Dormi poco."
+        ],
+        [
+         "È troppa pasta.",
+         "Costa troppo."
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Parla più lentamente, per favore.",
+       "en": "Speak more slowly, please."
+      },
+      {
+       "it": "Le ragazze sono molto brave.",
+       "en": "The girls are very good."
+      },
+      {
+       "it": "Anch'io lavoro spesso il sabato.",
+       "en": "I often work on Saturdays too."
+      }
+     ],
+     "pitfalls": [
+      "**Molto** before an adjective never changes: **molto bella, molto belli**. Before a noun it does: **molta fame, molti libri**.",
+      "\"It works well\" is **funziona bene**: **buono** describes things, **bene** describes how."
+     ],
+     "relatedUnitIds": [
+      "a1-08",
+      "a2r-06"
+     ]
+    },
+    {
+     "id": "alterati",
+     "title": "Alterati: -ino, -one, -accio",
+     "level": "B1",
+     "summary": "Small, dear, big or bad: endings that colour a word without adding another.",
+     "body": "Italian can change the tone of a word with an ending. The meaning is often more about **feeling** than size.\n\n- **-ino, -etto, -ello**: small, or dear: **un gattino, una casetta, un alberello**\n- **-one**: big: **un librone, un macchinone** (often masculine even from a feminine word: la porta → **il portone**)\n- **-accio**: bad, unpleasant: **una giornataccia, il tempaccio**\n\nA little of something is softer with -ino too: **un attimino, un pochino, un momentino**.\n\nMany of these forms are **words of their own** now, with their own meaning (second chart). Not every word takes every ending, so use the ones you have heard.",
+     "tables": [
+      {
+       "title": "La stessa parola",
+       "columns": [
+        "parola",
+        "alterato",
+        "idea"
+       ],
+       "rows": [
+        [
+         "ragazzo",
+         "ragazzino",
+         "a young boy"
+        ],
+        [
+         "casa",
+         "casetta",
+         "a pretty little house"
+        ],
+        [
+         "pane",
+         "panino",
+         "a roll"
+        ],
+        [
+         "bacio",
+         "bacione",
+         "a big kiss"
+        ],
+        [
+         "parola",
+         "parolaccia",
+         "a bad word"
+        ],
+        [
+         "tempo",
+         "tempaccio",
+         "awful weather"
+        ],
+        [
+         "bene",
+         "benino, benone",
+         "fairly well, really well"
+        ],
+        [
+         "caldo",
+         "calduccio",
+         "nice and warm"
+        ]
+       ]
+      },
+      {
+       "title": "Parole a sé",
+       "columns": [
+        "parola",
+        "significato",
+        "viene da"
+       ],
+       "rows": [
+        [
+         "telefonino",
+         "mobile phone",
+         "telefono"
+        ],
+        [
+         "cucchiaino",
+         "teaspoon",
+         "cucchiaio"
+        ],
+        [
+         "fornello",
+         "cooker ring",
+         "forno"
+        ],
+        [
+         "portone",
+         "main door of a building",
+         "porta"
+        ],
+        [
+         "cartone",
+         "cardboard",
+         "carta"
+        ],
+        [
+         "spaghetti",
+         "little strings",
+         "spago"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Ti mando un bacione!",
+       "en": "Lots of love!"
+      },
+      {
+       "it": "Che tempaccio! Restiamo a casa.",
+       "en": "What awful weather! Let's stay at home."
+      },
+      {
+       "it": "Prendi un pezzettino di torta?",
+       "en": "Will you have a little piece of cake?"
+      }
+     ],
+     "pitfalls": [
+      "Some words only look like diminutives: **mattino** (morning) is not a small matto, **bottone** (button) is not a big botte.",
+      "With people, endings can hurt or sound familiar: recognise them first, use them with friends."
+     ],
+     "relatedUnitIds": []
     }
    ]
   },
@@ -6201,6 +7530,7 @@
       "Lei è italiano? (to a man) / Lei è italiana? (to a woman): agreement follows the person."
      ],
      "relatedUnitIds": [
+      "a1-01",
       "b1-05",
       "b1-06",
       "c1-01",

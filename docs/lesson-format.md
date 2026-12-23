@@ -63,7 +63,7 @@ Accents are required but a missing accent is reported as "almost" rather than wr
 
 | type | fields | what the learner does |
 |---|---|---|
-| `grammar_note` | `title`, `body` (Markdown-lite: paragraphs, `**bold**`, `- ` bullets), `examples`: [{`it`,`en`}] | Reads a short explanation |
+| `grammar_note` | `title`, `body` (Markdown-lite: paragraphs, `**bold**`, `- ` bullets), `examples`: [{`it`,`en`}], `topic`: the id of its page in the grammar reference (`""` for none) | Reads a short explanation |
 | `flashcard` | `front`, `back`, `example?` | Flips the card and rates recall |
 | `multiple_choice` | `prompt`, `options`: [string], `answer`: index | Taps one option |
 | `gap_fill` | `sentence` with `___` marking the gap, `answers`: [accepted strings], `hint?` | Types the missing word(s) |

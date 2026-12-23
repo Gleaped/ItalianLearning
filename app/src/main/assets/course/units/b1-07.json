@@ -34,6 +34,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "b1-07-l1-e02",
           "title": "Il futuro semplice",
           "body": "Drop the final **-e** of the infinitive and add the endings. In -are verbs, **a** becomes **e**.\n\n| persona | parlare | prendere | partire |\n|---|---|---|---|\n| io | parl==erò== | prend==erò== | part==irò== |\n| tu | parl==erai== | prend==erai== | part==irai== |\n| lui/lei | parl==erà== | prend==erà== | part==irà== |\n| noi | parl==eremo== | prend==eremo== | part==iremo== |\n| voi | parl==erete== | prend==erete== | part==irete== |\n| loro | parl==eranno== | prend==eranno== | part==iranno== |\n\n> Spelling: *cercherò, pagherò* (keep h), *comincerò, mangerò* (no i).",
@@ -200,6 +201,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "b1-07-l2-e02",
           "title": "Futuro irregolare (1)",
           "body": "These verbs lose a vowel. The endings stay regular.\n\n| infinitive | io | lui/lei |\n|---|---|---|\n| essere | ==sar==ò | ==sar==à |\n| avere | ==avr==ò | ==avr==à |\n| andare | ==andr==ò | ==andr==à |\n| potere | ==potr==ò | ==potr==à |\n| dovere | ==dovr==ò | ==dovr==à |\n| vedere | ==vedr==ò | ==vedr==à |\n\n> *Fare, dare, stare* keep the a: *farò, darò, starò*.",
@@ -217,6 +219,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "b1-07-l2-e03",
           "title": "Futuro irregolare (2)",
           "body": "These verbs double the **r**.\n\n| infinitive | io | noi |\n|---|---|---|\n| venire | ==verr==ò | ==verr==emo |\n| volere | ==vorr==ò | ==vorr==emo |\n| bere | ==berr==ò | ==berr==emo |\n| rimanere | ==rimarr==ò | ==rimarr==emo |\n\n> *Rimarrò* and *resterò* both mean *I'll stay*.",
@@ -383,6 +386,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "b1-07-l3-e02",
           "title": "Quando e se + futuro",
           "body": "English says *when I arrive*. Italian puts **both** halves in the future.\n\n| Italian | meaning |\n|---|---|\n| ==Quando arriverò==, ti scriverò. | When I arrive, I'll write. |\n| ==Se farà== bel tempo, usciremo. | If it's nice, we'll go out. |\n\n> In speech the present is common too: *quando arrivo, ti scrivo*.",
@@ -574,6 +578,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-anteriore",
           "id": "b1-07-l4-e02",
           "title": "Il futuro anteriore: forme",
           "body": "**Future of avere or essere + past participle.** Use the same auxiliary as the passato prossimo. With **essere**, the participle agrees.\n\n| persona | avere | essere |\n|---|---|---|\n| io | ==avrò== finito | ==sarò== arrivato/a |\n| tu | ==avrai== finito | ==sarai== arrivato/a |\n| lui/lei | ==avrà== finito | ==sarà== arrivato/a |\n| noi | ==avremo== finito | ==saremo== arrivati/e |\n\n> *Finire il corso* takes avere: *avrò finito*, not *sarò finito*.",
@@ -591,6 +596,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-anteriore",
           "id": "b1-07-l4-e03",
           "title": "Il futuro anteriore: usi",
           "body": "It marks the action that happens **first**. The second action is in the futuro semplice.\n\n| Italian | meaning |\n|---|---|\n| ==Appena avrò finito==, ti chiamerò. | As soon as I've finished, I'll call. |\n| Dopo che ==avrò letto== il libro, te lo presto. | After I've read it, I'll lend it. |\n| ==Entro== venerdì il tecnico ==avrà riparato==. | By Friday he'll have repaired it. |",
@@ -743,6 +749,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "futuro-semplice",
           "id": "b1-07-l5-e02",
           "title": "Il futuro per indovinare",
           "body": "Italians often use the future to **guess**. It means *probably*.\n\n| guess about | form | example |\n|---|---|---|\n| now | futuro semplice | ==Sarà== a casa. |\n| now | futuro semplice | ==Saranno== le tre. |\n| the past | futuro anteriore | ==Avrà perso== il treno. |\n\n> It is not a real future: *Sarà stanca* = she must be tired.",

@@ -4,6 +4,8 @@ import com.gleaped.italianlearning.domain.backup.BackupCodec
 import com.gleaped.italianlearning.domain.feedback.ErrorKind
 import com.gleaped.italianlearning.domain.feedback.MistakeNotebook
 import com.gleaped.italianlearning.domain.feedback.NotedMistake
+import com.gleaped.italianlearning.domain.writing.NoteKind
+import com.gleaped.italianlearning.domain.writing.WritingNote
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -36,4 +38,18 @@ class MistakeNotebookTest {
     }
 
     @Test fun isBackedUp() = assertTrue("mistakes.txt" in BackupCodec.SIDE_FILES)
+
+    @Test
+    fun slipsInTheLearnersOwnWordsAreKeptOnceADay() {
+        val slip = WritingNote(NoteKind.PATTERN, "“andare” takes “essere”.", "ho andato", "passato-prossimo")
+        val own = MistakeNotebook.own(slip, 70)!!
+        assertEquals("ho andato", own.given)
+        assertEquals("passato-prossimo", own.topicId)
+        assertEquals(null, MistakeNotebook.own(WritingNote(NoteKind.STYLE, "Few linking words."), 70))
+        assertEquals(listOf(own), MistakeNotebook.parse(MistakeNotebook.serialize(listOf(own))))
+        assertTrue(MistakeNotebook.unseen(listOf(own), listOf(own)).isEmpty())
+        assertEquals(1, MistakeNotebook.unseen(listOf(own), listOf(own.copy(epochDay = 71))).size)
+        // Two slips without a sentence are two entries, not one answer.
+        assertEquals(2, MistakeNotebook.answers(listOf(own, own.copy(given = "ho venuto", why = "“venire” takes “essere”."))).size)
+    }
 }

@@ -362,6 +362,12 @@ def main(argv):
                 for v in node:
                     walk(v)
         walk(ref)
+        topics = {t["id"] for s in ref.get("sections", []) for t in s.get("topics", [])}
+        for uid, u in units.items():
+            for lesson in u.get("lessons", []):
+                for e in lesson.get("exercises", []):
+                    if e.get("type") == "grammar_note" and e.get("topic") and e["topic"] not in topics:
+                        r.error(e.get("id", uid), f"topic {e['topic']!r} is not in the grammar reference")
     if not wanted:
         check_core_words(r)
     for w in r.warnings:

@@ -22,6 +22,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.practice.ActiveSession
@@ -70,7 +72,13 @@ fun SessionCard(
                     Title("La sessione di oggi")
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SessionLength.entries.forEach { l ->
-                            FilterChip(selected = l == length, onClick = { onLength(l) }, label = { Text("${l.label} · ${l.minutes} min") })
+                            // The minutes only on the chosen one, so the three stay in one row.
+                            FilterChip(
+                                selected = l == length,
+                                onClick = { onLength(l) },
+                                label = { Text(if (l == length) "${l.label} · ${l.minutes} min" else l.label) },
+                                modifier = Modifier.semantics { contentDescription = "${l.label}, ${l.minutes} minutes" },
+                            )
                         }
                     }
                     StepList(planned, doneCount = 0)

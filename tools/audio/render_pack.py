@@ -196,9 +196,31 @@ def for_card(text: str) -> str:
     return tidy or text
 
 
+def example_line(text):
+    """SpeakableText.example: an example under a rule without the notes written for the eye, or None when a gap stays open."""
+    parts = re.sub(r"(?<=[.?!])\s+/\s+", " ", BRACKETED.sub(" ", text or "")).strip().removeprefix("→").strip()
+    first, *rest = [p.strip() for p in BECOMES.split(parts)]
+    rest = [p for p in rest if p]
+    if "___" in first:
+        if not rest or " " in rest[0]:
+            return None
+        said = first.replace("___", rest[0])
+    else:
+        said = " ".join([first, *itertools.takewhile(lambda p: p[0] == "«" or p[0].isupper(), rest)])
+    return re.sub(r"\s+([,.;:!?])", r"\1", " ".join(said.split())).removeprefix("…") or None
+
+
 def dialogue_turns(text: str):
     parts = [p.strip() for p in TURN_BREAK.split(text.strip()) if p.strip()]
     return parts or [text]
+
+
+def quick_turns(text: str):
+    """SpeakableText.quickTurns: a short question and its answer, on a line nobody marked as a dialogue."""
+    turns = dialogue_turns(text)
+    if len(text) <= 160 and len(turns) > 1 and all(t[-1] in ".?!…" for t in turns[:-1]):
+        return turns
+    return [text]
 
 
 def pack_of(voice: str) -> str:
@@ -235,6 +257,9 @@ class Lines:
 
     def add(self, text, voice=None, twins=True):
         """[voice] None: a line no feature gives a speaker, voiced by auto_voice so they split evenly."""
+        if isinstance(text, str) and voice is None and len(quick_turns(text)) > 1:
+            # Each turn gets a voice. The whole line stays too, for the player of a listening round.
+            self.add_dialogue(text)
         if isinstance(text, str):
             text = spoken_without_name(text)
         if isinstance(text, str) and text.strip():
@@ -299,12 +324,14 @@ def collect_exercise(e, out: Lines, speaker="a"):
         out.add(e.get("example"))
     elif t == "grammar_note":
         for ex in e.get("examples", []) or []:
-            out.add(ex.get("it"))
+            out.add(example_line(ex.get("it")))
     elif t == "reading":
-        out.add(e.get("passage"))
-        # "Leggi e ascolta" plays the passage sentence by sentence (ReadAlong.sentences in the app).
-        for s in SENTENCE_END.split((e.get("passage") or "").strip()):
-            out.add(s.strip())
+        # A text with gaps to fill is not read aloud (ReadAlong.canBeRead).
+        if "___" not in (e.get("passage") or ""):
+            out.add(e.get("passage"))
+            # "Leggi e ascolta" plays the passage sentence by sentence (ReadAlong.sentences in the app).
+            for s in READ_ALONG_END.split((e.get("passage") or "").strip()):
+                out.add(s.strip())
     elif t == "roleplay":
         # The partner speaks in the voice of the role ("partnerVoice", or a turn's own "voice"); the
         # learner's model lines in the woman's voice. Same as Roleplay.manVoice in the app.
@@ -369,7 +396,7 @@ def collect_unit(unit, out: Lines):
                 collect_exercise(e, out)
     for tip in unit.get("grammarTips", []):
         ex = tip.get("example") or {}
-        out.add(ex.get("it"))
+        out.add(example_line(ex.get("it")))
 
 
 def expand(text, slots):
@@ -521,6 +548,13 @@ def collect_practice(out: Lines):
     if f.exists():
         for t in json.loads(f.read_text(encoding="utf-8")).get("traps", []):
             out.add(t.get("right"))
+    # Grammatica: the examples of every rule.
+    f = ASSETS / "grammar" / "reference.json"
+    if f.exists():
+        for section in json.loads(f.read_text(encoding="utf-8")).get("sections", []):
+            for topic in section.get("topics", []):
+                for ex in topic.get("examples", []):
+                    out.add(example_line(ex.get("it")))
     # Le tue frasi (Progressi): each phrase of the repertoire.
     f = ASSETS / "phrases" / "repertoire.json"
     if f.exists():
@@ -555,6 +589,8 @@ def collect_all(only=None) -> Lines:
 # ---------------------------------------------------------------- audio helpers
 
 SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+# ReadAlong.SENTENCE_END: a full stop before a small letter or a figure belongs to a short form.
+READ_ALONG_END = re.compile(r"(?<=[.!?…])\s+(?![a-zàèéìòù0-9])")
 MAX_CHUNK = 220
 
 

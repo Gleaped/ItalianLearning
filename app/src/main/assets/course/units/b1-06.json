@@ -34,6 +34,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l1-e02",
           "title": "Il condizionale presente",
           "body": "The **condizionale** means *would*. Drop the final **-e** of the infinitive and add the endings. In -are verbs, **a** becomes **e**.\n\n| persona | parlare | prendere |\n|---|---|---|\n| io | parl==erei== | prend==erei== |\n| tu | parl==eresti== | prend==eresti== |\n| lui/lei/Lei | parl==erebbe== | prend==erebbe== |\n| noi | parl==eremmo== | prend==eremmo== |\n| voi | parl==ereste== | prend==ereste== |\n| loro | parl==erebbero== | prend==erebbero== |\n\n> Keep the hard sound: *pagare → pagherei*.",
@@ -212,6 +213,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l2-e02",
           "title": "Radici irregolari (1)",
           "body": "These verbs lose a vowel. The endings stay the same.\n\n| infinitive | io | tu |\n|---|---|---|\n| essere | ==sar==ei | ==sar==esti |\n| avere | ==avr==ei | ==avr==esti |\n| andare | ==andr==ei | ==andr==esti |\n| potere | ==potr==ei | ==potr==esti |\n| dovere | ==dovr==ei | ==dovr==esti |\n| sapere | ==sapr==ei | ==sapr==esti |\n\n> *Fare, dare, stare* keep the a: *farei, darei, starei*.",
@@ -229,6 +231,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l2-e03",
           "title": "Radici irregolari (2)",
           "body": "These verbs double the **r**.\n\n| infinitive | io | noi |\n|---|---|---|\n| volere | ==vorr==ei | ==vorr==emmo |\n| venire | ==verr==ei | ==verr==emmo |\n| bere | ==berr==ei | ==berr==emmo |\n| rimanere | ==rimarr==ei | ==rimarr==emmo |\n\n> It is *vorrei*, never *vorrebbi*.",
@@ -394,6 +397,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l3-e02",
           "title": "Richieste cortesi",
           "body": "The conditional **softens** a request. At a counter, *vorrei* is the standard way to ask.\n\n| to say | phrase |\n|---|---|\n| I'd like | ==Vorrei== un caffè. |\n| I'd like to know | ==Vorrei sapere== quanto costa. |\n| Could you…? | ==Potrebbe== ripetere? |\n| Could you tell me…? | Mi ==saprebbe== dire dov'è la posta? |\n| Would it be possible…? | ==Sarebbe possibile== spostare? |\n\n> *Voglio un caffè* sounds rude. Say *Vorrei*.",
@@ -536,6 +540,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l4-e02",
           "title": "Dare consigli",
           "body": "Advice in the conditional sounds friendly, not bossy.\n\n| to say | form |\n|---|---|\n| you should | ==dovresti== + infinitive |\n| you could | ==potresti== + infinitive |\n| if I were you | ==al tuo posto== + conditional |\n| you'd better | ==faresti meglio a== + infinitive |\n\nWith Lei: *dovrebbe, potrebbe, al suo posto*.\n\n> *Dovresti* + infinitive directly. Never *dovresti a*.",
@@ -766,6 +771,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l5-e02",
           "title": "Desideri",
           "body": "Use the conditional for wishes.\n\n| phrase | + |\n|---|---|\n| mi ==piacerebbe== | infinitive or singular noun |\n| mi ==piacerebbero== | plural noun |\n| ==avrei voglia di== | noun or infinitive |\n| ==sarebbe bello== | infinitive |\n\n> *Piacere* agrees with what you like: *mi piacerebbero due giorni di vacanza*.",
@@ -783,6 +789,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "b1-06-l5-e03",
           "title": "Ammorbidire",
           "body": "Italians soften answers with the conditional.\n\n| phrase | meaning |\n|---|---|\n| ==Non saprei.== | I'm not sure. |\n| ==Direi di sì.== | I'd say yes. |\n| ==Preferirei di no.== | I'd rather not. |\n| Mi ==potrebbe richiamare==? | Could you call me back? |",

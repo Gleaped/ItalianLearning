@@ -36,6 +36,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "c1-01-l1-e02",
           "stage": "learn",
           "title": "Aprire e chiudere",
@@ -53,6 +54,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lei-registro",
           "id": "c1-01-l1-e03",
           "stage": "learn",
           "title": "Lei, Le, La, Suo",
@@ -224,6 +226,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "c1-01-l2-e02",
           "stage": "learn",
           "title": "Tre gradi di cortesia",
@@ -241,6 +244,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "c1-01-l2-e03",
           "stage": "learn",
           "title": "Il lessico formale",
@@ -396,6 +400,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "c1-01-l3-e02",
           "stage": "learn",
           "title": "Da azione a nome",
@@ -413,6 +418,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "c1-01-l3-e03",
           "stage": "learn",
           "title": "Locuzioni con il nome",
@@ -568,6 +574,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-uso",
           "id": "c1-01-l4-e02",
           "stage": "learn",
           "title": "Qualora + congiuntivo",
@@ -585,6 +592,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-01-l4-e03",
           "stage": "learn",
           "title": "Pertanto, mancata, pervenire",
@@ -724,6 +732,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "lettera-formale",
           "id": "c1-01-l5-e02",
           "stage": "learn",
           "title": "La struttura di un reclamo",

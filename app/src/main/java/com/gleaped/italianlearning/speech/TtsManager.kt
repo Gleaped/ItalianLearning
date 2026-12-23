@@ -209,7 +209,8 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     /**
      * Speaks [text]. With [second] true the man's voice is used, false the woman's; null (no set
      * speaker) lets the line's text choose, so such lines split evenly ([AudioKey.autoVoice]).
-     * With [dialogue], lines separated by a dash are read by alternating voices.
+     * With [dialogue], lines separated by a dash are read by alternating voices; so are a short question
+     * and its answer that nobody gave a speaker ([SpeakableText.quickTurns]).
      */
     fun speak(text: String, slow: Boolean = false, second: Boolean? = null, dialogue: Boolean = false, fast: Boolean = false) {
         // The recordings are a bonus: any failure there falls through to the phone's voice.
@@ -219,7 +220,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             TtsStatus.READY -> {
                 packPlayer.stop()
                 tts.setSpeechRate(if (slow) baseRate * 0.7f else if (fast) baseRate * FAST_FACTOR else baseRate)
-                val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
+                val turns = turnsOf(text, second, dialogue)
                 turns.forEachIndexed { index, turn ->
                     useVoice(second = (turnVoice(index, turns, second) ?: AudioKey.autoVoice(turn)) == AudioKey.VOICE_SECOND)
                     val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
@@ -244,6 +245,12 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return true
     }
 
+    private fun turnsOf(text: String, second: Boolean?, dialogue: Boolean): List<String> = when {
+        dialogue -> SpeakableText.dialogueTurns(text)
+        second == null -> SpeakableText.quickTurns(text)
+        else -> listOf(text)
+    }
+
     /**
      * Plays the natural-voice recording of the text when the downloaded pack has every line of it.
      * A text that is only partly in the pack is read by the phone's voice as a whole, so one
@@ -251,8 +258,8 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      */
     private fun speakFromPack(text: String, slow: Boolean, second: Boolean?, dialogue: Boolean, fast: Boolean = false): Boolean {
         val voicePack = pack ?: return false
-        val turns = if (dialogue) SpeakableText.dialogueTurns(text) else listOf(text)
-        val files = turnFiles(voicePack, turns, second) ?: return false
+        // An older pack holds a question and its answer as one line.
+        val files = turnFiles(voicePack, turnsOf(text, second, dialogue), second) ?: turnFiles(voicePack, listOf(text), second) ?: return false
         if (_status.value == TtsStatus.READY) tts.stop()
         packPlayer.play(
             files,

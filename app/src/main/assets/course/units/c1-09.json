@@ -37,6 +37,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l1-e02",
           "stage": "learn",
           "title": "Anzi: correggere rafforzando",
@@ -54,6 +55,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l1-e03",
           "stage": "learn",
           "title": "Eppure e tuttavia: il contrasto",
@@ -217,6 +219,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l2-e02",
           "stage": "learn",
           "title": "Dare forma al ragionamento",
@@ -234,6 +237,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l2-e03",
           "stage": "learn",
           "title": "Piuttosto che",
@@ -403,6 +407,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "condizionale-presente",
           "id": "c1-09-l3-e02",
           "stage": "learn",
           "title": "Il condizionale che attenua",
@@ -420,6 +425,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-uso",
           "id": "c1-09-l3-e03",
           "stage": "learn",
           "title": "Dubbio e impressione: congiuntivo",
@@ -595,6 +601,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l4-e02",
           "stage": "learn",
           "title": "Concedere, poi obiettare",
@@ -612,6 +619,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l4-e03",
           "stage": "learn",
           "title": "Dissentire senza scontro",
@@ -790,6 +798,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "c1-09-l5-e02",
           "stage": "learn",
           "title": "Riformulare e trovare un punto comune",
@@ -807,6 +816,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "congiuntivo-imperfetto",
           "id": "c1-09-l5-e03",
           "stage": "learn",
           "title": "Proporre: e se + congiuntivo imperfetto",

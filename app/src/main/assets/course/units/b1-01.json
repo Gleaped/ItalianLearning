@@ -27,7 +27,7 @@
           "options": [
             "sono mangiato",
             "ho mangiato",
-            "mangiavo ieri",
+            "mangerò",
             "ho mangiata"
           ],
           "answer": 1,
@@ -35,6 +35,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperfetto",
           "id": "b1-01-l1-e02",
           "stage": "learn",
           "title": "L'imperfetto: le forme",
@@ -52,6 +53,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "imperfetto",
           "id": "b1-01-l1-e03",
           "stage": "learn",
           "title": "Quando si usa l'imperfetto",
@@ -232,6 +234,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l2-e02",
           "stage": "learn",
           "title": "Scena o evento?",
@@ -249,6 +252,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l2-e03",
           "stage": "learn",
           "title": "Durata e numero di volte",
@@ -403,6 +407,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l3-e02",
           "stage": "learn",
           "title": "Mentre + imperfetto",
@@ -420,6 +425,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "stare-gerundio",
           "id": "b1-01-l3-e03",
           "stage": "learn",
           "title": "Stavo + gerundio",
@@ -598,6 +604,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l4-e02",
           "stage": "learn",
           "title": "Conoscere e sapere",
@@ -615,6 +622,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l4-e03",
           "stage": "learn",
           "title": "Dovere, potere, volere",
@@ -783,6 +791,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "pp-vs-imperfetto",
           "id": "b1-01-l5-e02",
           "stage": "learn",
           "title": "Il filo del racconto",

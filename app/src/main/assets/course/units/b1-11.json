@@ -35,6 +35,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "trapassato-prossimo",
           "id": "b1-11-l1-e02",
           "stage": "learn",
           "title": "Il trapassato prossimo",
@@ -52,6 +53,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "trapassato-prossimo",
           "id": "b1-11-l1-e03",
           "stage": "learn",
           "title": "Quando si usa",
@@ -194,6 +196,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "trapassato-prossimo",
           "id": "b1-11-l2-e02",
           "stage": "learn",
           "title": "Già, mai, non ancora",
@@ -355,6 +358,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "modi-indefiniti",
           "id": "b1-11-l3-e02",
           "stage": "learn",
           "title": "Prima di, dopo",
@@ -514,6 +518,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "connettivi",
           "id": "b1-11-l4-e02",
           "stage": "learn",
           "title": "Connettori",
@@ -531,6 +536,7 @@
         },
         {
           "type": "grammar_note",
+          "topic": "trapassato-prossimo",
           "id": "b1-11-l4-e03",
           "stage": "learn",
           "title": "Tre tempi, tre ruoli",
