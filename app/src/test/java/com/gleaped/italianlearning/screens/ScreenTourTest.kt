@@ -131,7 +131,7 @@ class ScreenTourTest {
         Thread.sleep(1500)
         open("andare")
         shot("lookup-form")
-        open("Allena questo verbo")
+        open("Allena questo verbo", scroll = false)
         shot("drill-one-verb")
         back()
         back()
