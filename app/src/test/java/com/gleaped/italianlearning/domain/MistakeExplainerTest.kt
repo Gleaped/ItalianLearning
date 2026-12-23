@@ -23,12 +23,13 @@ class MistakeExplainerTest {
     }
 
     init {
-        entry("andare", "verb", "to go", "andato" to "participio passato, m. sing.", "andata" to "participio passato, f. sing.", "vado" to "indicativo presente, io", "vai" to "indicativo presente, tu", "andrò" to "indicativo futuro semplice, io")
+        entry("andare", "verb", "to go", "andato" to "participio passato, m. sing.", "andata" to "participio passato, f. sing.", "vado" to "indicativo presente, io", "andare" to "infinito; lemma", "vai" to "indicativo presente, tu", "andrò" to "indicativo futuro semplice, io")
         entry("essere", "verb", "to be", "è" to "indicativo presente, lui/lei", "sia" to "congiuntivo presente, io/tu/lui/lei", "sono" to "indicativo presente, io; indicativo presente, loro", "sarebbe" to "condizionale presente, lui/lei", "fosse" to "congiuntivo imperfetto, lui/lei")
         entry("avere", "verb", "to have", "ha" to "indicativo presente, lui/lei", "ho" to "indicativo presente, io")
+        entry("potere", "verb", "to be able", "potuto" to "participio passato, m. sing.")
         entry("pensare", "verb", "to think", "penso" to "indicativo presente, io")
         entry("parlare", "verb", "to speak", "parla" to "indicativo presente, lui/lei; imperativo, tu", "parlare" to "infinito; lemma")
-        entry("alzare", "verb", "to raise", "alzare" to "infinito; lemma")
+        entry("alzare", "verb", "to raise", "alzare" to "infinito; lemma", "alzato" to "participio passato, m. sing.")
         entry("comprare", "verb", "to buy", "comprato" to "participio passato, m. sing.", "comprate" to "participio passato, f. pl.")
         entry("pizza", "noun", "pizza", "pizza" to "singolare; lemma", gender = "f")
         entry("studente", "noun", "student", "studente" to "singolare; lemma", gender = "m")
@@ -64,6 +65,14 @@ class MistakeExplainerTest {
         assertEquals("“parla” is from parlare (to speak). Here you need comprare (to buy): “ho comprato”.", c.why)
         assertEquals(1, explain("parla", "ho comprato").size)
         assertFalse(one("vado", "è andato").why.contains("is from"))
+    }
+
+    @Test fun afterPotereTheNextVerbDecides() {
+        assertEquals("After potere the next verb decides, and andare takes essere: “sono potuto andare”.", one("Ieri ho potuto andare a casa", "Ieri sono potuto andare a casa").why)
+    }
+
+    @Test fun aReflexivePastIsOneRule() {
+        assertEquals("Reflexive verbs always take essere, with the pronoun in front: “mi sono alzato”.", one("Ieri ho mi alzato tardi", "Ieri mi sono alzato tardi").why)
     }
 
     @Test fun articleSound() {

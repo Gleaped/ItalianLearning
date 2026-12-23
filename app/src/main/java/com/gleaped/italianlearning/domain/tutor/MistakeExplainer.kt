@@ -38,6 +38,7 @@ class MistakeExplainer(private val readings: (String) -> List<Reading> = { empty
         val look: (String) -> List<Reading> = { w -> cache.getOrPut(w) { readings(w).ifEmpty { withPronoun(w) } } }
         val sentence = Sentence(diff.expectedWords, look)
         val seen = HashSet<String>()
+        reflexivePast(diff, sentence)?.let { return listOf(it) }
         return diff.changes.asSequence()
             // A moved word shows up twice, where it was and where it belongs: explained once.
             .filterNot { it.moved && it.expected.isEmpty() }
@@ -47,6 +48,22 @@ class MistakeExplainer(private val readings: (String) -> List<Reading> = { empty
             // "sto mi preparando": the pronoun is not one too many, it belongs on the end.
             .let { all -> if (all.any { it.kind == ErrorKind.MISSING && it.topicId == PRONOUN_PLACE }) all.filterNot { it.kind == ErrorKind.EXTRA && it.given.lowercase() in Rules.PRONOUNS } else all }
             .take(MAX)
+    }
+
+    /** "ho mi alzato" for "mi sono alzato": one rule, not a word too many and another one missing. */
+    private fun reflexivePast(diff: AnswerDiff, s: Sentence): Correction? {
+        val have = diff.changes.flatMap { it.given }.singleOrNull() ?: return null
+        val be = diff.changes.flatMap { it.expected }.singleOrNull() ?: return null
+        // Side by side they are one swap ("mi ho alzato"), which has its own explanation.
+        if (diff.changes.size != 2 || s.look(have.key).none { it.isVerb && it.lemma.lemma == "avere" }) return null
+        val at = diff.changes.first { it.expected.isNotEmpty() }.expectedIndex
+        val who = REFLEXIVE[s.key(at - 1)] ?: return null
+        if (s.look(be.key).none { r -> r.isVerb && r.lemma.lemma == "essere" && r.verbForms.any { f -> f.persons.any { it in who } } }) return null
+        if (s.readings(at + 1).none { r -> r.verbForms.any { it.mood == "participio" } }) return null
+        return Correction(
+            ErrorKind.WORD_CHOICE, have.text, be.text, "This verb is reflexive. Which helper verb does it take, and where does the pronoun go?",
+            "Reflexive verbs always take essere, with the pronoun in front: ${q(s.chunk(at - 1, at + 1))}.", "passato-prossimo",
+        )
     }
 
     /** "alzarmi", "preoccuparti": an infinitive the dictionary only has without its pronoun. */
@@ -531,7 +548,15 @@ class MistakeExplainer(private val readings: (String) -> List<Reading> = { empty
         // "mi sono lavato", but not "mi è piaciuto", where mi is "to me".
         val who = REFLEXIVE[s.key(at - 1)]
         val reflexive = who != null && name == "essere" && need.verbForms.any { f -> f.persons.any { it in who } }
-        val why = if (reflexive) {
+        // "sono potuto venire": after potere, dovere and volere the verb that follows decides.
+        val led = if (verb.lemma.lemma in setOf("potere", "dovere", "volere")) {
+            (at + 2..at + 3).firstNotNullOfOrNull { k -> s.readings(k).firstOrNull { r -> r.verbForms.any { it.mood == "infinito" } }?.let { k to it } }
+        } else {
+            null
+        }
+        val why = if (led != null) {
+            "After ${verb.lemma.lemma} the next verb decides, and ${led.second.lemma.lemma} takes $name: ${q(s.chunk(at, led.first))}."
+        } else if (reflexive) {
             "Reflexive verbs always take essere: ${q(s.chunk(at - 1, at + 1))}."
         } else {
             "${verb.lemma.lemma.replaceFirstChar { it.uppercase() }} takes $name here: ${q(s.chunk(at, at + 1))}."
