@@ -412,7 +412,7 @@ class ConversationEngineTest {
     @Test
     fun yesOrNoIsNoAnswerToWhatOrWhen() {
         for ((scene, state) in listOf("a1-albergo" to "name", "a1-presentarsi" to "hello", "a1-taxi" to "greet", "b1-albergo" to "name")) {
-            for (said in listOf("Sì.", "No.", "No, grazie")) {
+            for (said in listOf("Sì.", "No.", "No, grazie", "Certo", "Forse")) {
                 assertEquals("$scene $said", Response.Kind.REPAIR, scene(scene).goTo(state).respond(listOf(said)).kind)
             }
         }
@@ -429,5 +429,18 @@ class ConversationEngineTest {
         val named = scene("a2-mercato").goTo("more")
         named.respond(listOf("Sì, anche un'insalata"))
         assertEquals("extra", named.current.id)
+    }
+
+    @Test
+    fun everydayWordsAreNotHeardAsTheirNeighbours() {
+        for ((heard, wanted) in listOf("certo" to "corto", "certo" to "cerco", "sento" to "cento", "tanto" to "canto", "perché" to "purché")) {
+            assertFalse("$heard is not $wanted", IntentMatch.wordMatches(heard, wanted))
+        }
+        // Endings and real slips still count.
+        for ((heard, wanted) in listOf("certa" to "certo", "tutti" to "tutto", "capucino" to "cappucino", "prenotato" to "prenotazione")) {
+            assertTrue("$heard is $wanted", IntentMatch.wordMatches(heard, wanted))
+        }
+        // "Quanto li tagliamo? Molto o poco?" "Certo.": asked again, not cut short.
+        assertEquals(Response.Kind.REPAIR, scene("a2-parrucchiere").goTo("length").respond(listOf("Certo")).kind)
     }
 }
