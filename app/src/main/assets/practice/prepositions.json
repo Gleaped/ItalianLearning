@@ -1121,10 +1121,11 @@
    "s": "Ho messo i libri ___ scaffali.",
    "blanks": [
     [
-     "sugli"
+     "sugli",
+     "negli"
     ]
    ],
-   "why": "Su + gli = sugli.",
+   "why": "Su + gli = sugli; in + gli = negli is right too.",
    "level": "B1"
   },
   {

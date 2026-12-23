@@ -202,7 +202,7 @@
           "id": "a1-06-l2-e02",
           "stage": "learn",
           "title": "A o in?",
-          "body": "Two small words for places.\n\n| usa | esempio |\n|---|---|\n| ==a== + city | Abito ==a== Milano. |\n| ==a== + casa, scuola | Sono ==a== casa. |\n| ==in== + country | Abito ==in== Italia. |\n| ==in== + banca, farmacia, centro | Lavoro ==in== banca. |\n\n> No article after these: in banca, a casa.",
+          "body": "Two small words for places.\n\n| usa | esempio |\n|---|---|\n| ==a== + city | Abito ==a== Milano. |\n| ==a== + casa, scuola | Sono ==a== casa. |\n| ==in== + country | Abito ==in== Italia. |\n| two to learn whole | ==negli== Stati Uniti, ==nel== Regno Unito |\n| ==in== + banca, farmacia, centro | Lavoro ==in== banca. |\n\n> No article after these: in banca, a casa.",
           "examples": [
             {
               "it": "Studio a Torino.",
@@ -313,6 +313,21 @@
             "a"
           ],
           "explanation": "Cities take a: a Firenze."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a1-06-l2-e10",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Mia sorella abita ___ Stati Uniti.",
+          "options": [
+            "in",
+            "negli",
+            "a",
+            "nel"
+          ],
+          "answer": 1,
+          "explanation": "The name is plural and keeps its article: negli Stati Uniti. In the same way: nel Regno Unito."
         },
         {
           "type": "error_correction",

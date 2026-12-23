@@ -251,6 +251,9 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
     val unitTitles by produceState(emptyMap<String, String>(), container) {
         value = container.content.course().units.associate { it.id to it.title }
     }
+    val questions by produceState(0, container, topicId) {
+        value = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(container.content.load().units.values, topicId).size
+    }
 
     Scaffold(
         topBar = {
@@ -329,10 +332,10 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                             }
                         }
                     }
-                    // Retrieval straight after reading: a few questions from the units that practise the rule.
-                    if (topic.relatedUnitIds.isNotEmpty()) {
+                    // Retrieval straight after reading: a few questions from the lessons that teach the rule.
+                    if (questions >= com.gleaped.italianlearning.domain.practice.RuleCheck.MIN_SIZE) {
                         Button(onClick = { onPractise(topic.id) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("Mettiti alla prova · ${com.gleaped.italianlearning.domain.practice.RuleCheck.SIZE} questions")
+                            Text("Mettiti alla prova · ${minOf(questions, com.gleaped.italianlearning.domain.practice.RuleCheck.SIZE)} questions")
                         }
                     }
                     val related = topic.relatedUnitIds.filter { it in unitTitles }

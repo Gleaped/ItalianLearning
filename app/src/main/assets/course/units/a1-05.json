@@ -857,6 +857,178 @@
           "modelAnswer": "Buongiorno! Vorrei un chilo di mele e mezzo chilo di pomodori, per favore."
         }
       ]
+    },
+    {
+      "id": "a1-05-l6",
+      "title": "Questo o quello?",
+      "minutes": 8,
+      "goal": "You can point at things: this one, that one.",
+      "takeaway": "Near you: questo, questa, questi, queste. Over there: quello, quella, quelli, quelle.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-05-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Vorrei un chilo ___ mele.",
+          "options": [
+            "a",
+            "di",
+            "da",
+            "le"
+          ],
+          "answer": 1,
+          "explanation": "After a quantity you need di: un chilo di mele."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-05-l6-e02",
+          "topic": "dimostrativi",
+          "stage": "learn",
+          "title": "Questo: vicino a me",
+          "body": "**Questo** means *this*. It ends like an adjective.\n\n| | singolare | plurale |\n|---|---|---|\n| maschile | ==questo== panino | ==questi== panini |\n| femminile | ==questa== mela | ==queste== mele |\n\nBefore a vowel you can write **quest'**: quest'arancia.\n\n> Pointing is enough: *Questo, per favore* = this one, please.",
+          "examples": [
+            {
+              "it": "Quanto costa questa torta?",
+              "en": "How much is this cake?"
+            },
+            {
+              "it": "Prendo questi pomodori.",
+              "en": "I'll take these tomatoes."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-05-l6-e03",
+          "topic": "dimostrativi",
+          "stage": "learn",
+          "title": "Quello: là",
+          "body": "**Quello** on its own means *that one*. It has the same four endings.\n\n| | singolare | plurale |\n|---|---|---|\n| maschile | ==quello== | ==quelli== |\n| femminile | ==quella== | ==quelle== |\n\nAdd **lì** or **là** to point: *quello lì* = that one there.\n\n> Italian never adds a word for *one*: *quello*, not *quello uno*.",
+          "examples": [
+            {
+              "it": "Vorrei quella lì, con la frutta.",
+              "en": "I'd like that one there, with fruit."
+            },
+            {
+              "it": "Questi sono dolci, quelli no.",
+              "en": "These are sweet, those are not."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a1-05-l6-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "questo",
+            "questa",
+            "queste"
+          ],
+          "items": [
+            {
+              "text": "panino",
+              "bucket": 0
+            },
+            {
+              "text": "birra",
+              "bucket": 1
+            },
+            {
+              "text": "arance",
+              "bucket": 2
+            },
+            {
+              "text": "formaggio",
+              "bucket": 0
+            },
+            {
+              "text": "mele",
+              "bucket": 2
+            },
+            {
+              "text": "bottiglia",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Look at the ending of the noun: panino is masculine, birra feminine, arance feminine plural."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a1-05-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Quanto costano ___ pere?",
+          "options": [
+            "questi",
+            "quest'",
+            "queste",
+            "questa"
+          ],
+          "answer": 2,
+          "explanation": "Le pere is feminine plural: queste."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-05-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Vuole questa torta o ___ lì, al cioccolato?",
+          "answers": [
+            "quella"
+          ],
+          "explanation": "La torta is feminine: quella lì = that one there.",
+          "hint": "that one"
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-05-l6-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Prendo ___ due panini, grazie. Quelli lì no.",
+          "answers": [
+            "questi"
+          ],
+          "explanation": "I panini is masculine plural: questi.",
+          "hint": "these"
+        },
+        {
+          "type": "error_correction",
+          "id": "a1-05-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Vorrei questo mele.",
+          "answers": [
+            "Vorrei queste mele."
+          ],
+          "explanation": "Le mele is feminine plural: queste."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-05-l6-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Questo formaggio è buono, ma quello costa meno.",
+          "answers": [
+            "Questo formaggio è buono, ma quello costa meno."
+          ],
+          "explanation": "quello = that one, with no word for one"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-05-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Sei al bar. Indica due cose e di' che cosa vuoi e che cosa non vuoi.",
+          "keywords": [
+            "questo|questa|questi|queste",
+            "quello|quella|quelli|quelle"
+          ],
+          "modelAnswer": "Vorrei questo panino, per favore. Quello lì no, grazie. E anche questa bottiglia d'acqua."
+        }
+      ]
     }
   ],
   "vocabulary": [

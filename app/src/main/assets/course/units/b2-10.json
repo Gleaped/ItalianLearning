@@ -288,7 +288,7 @@
             "Non avendo l'ombrello, mi sono bagnato.",
             "Non avendo l'ombrello mi sono bagnato."
           ],
-          "explanation": "Siccome + imperfetto becomes (non) avendo + participio or avendo + object."
+          "explanation": "The subject is the same (io), so siccome non avevo becomes non avendo."
         },
         {
           "type": "listen_transcribe",
@@ -836,6 +836,185 @@
             "Ho chiesto un intervento."
           ],
           "modelAnswer": "Gentile amministratore, essendomi trasferito da poco, ho riscontrato alcuni problemi. Dopo aver controllato i termosifoni, ho notato una perdita d'acqua. Prima di scriverle ho provato a chiudere la valvola. Le chiedo di inviare un tecnico. Resto a disposizione."
+        }
+      ]
+    },
+    {
+      "id": "b2-10-l6",
+      "title": "Un film il cui finale…",
+      "minutes": 9,
+      "goal": "You can say whose in one sentence.",
+      "takeaway": "Il cui, la cui, i cui, le cui: the article goes with the thing owned, not with the owner.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "b2-10-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "___ i compiti, sono uscito.",
+          "options": [
+            "Dopo finire",
+            "Finiti",
+            "Finendo di",
+            "Prima finiti"
+          ],
+          "answer": 1,
+          "explanation": "Participio assoluto: finiti i compiti."
+        },
+        {
+          "type": "grammar_note",
+          "id": "b2-10-l6-e02",
+          "topic": "pronomi-relativi",
+          "stage": "learn",
+          "title": "Il cui, la cui: whose",
+          "body": "**Cui** between an article and a noun means *whose*. The article agrees with the **thing that follows**.\n\n| due frasi | una frase |\n|---|---|\n| È un film. Il suo finale è triste. | un film ==il cui== finale è triste |\n| È una scrittrice. I suoi libri sono famosi. | una scrittrice ==i cui== libri sono famosi |\n| Sono paesi. La loro storia è antica. | paesi ==la cui== storia è antica |\n\n> Not *che il suo finale*.",
+          "examples": [
+            {
+              "it": "Ho letto un libro il cui autore ha vent'anni.",
+              "en": "I read a book whose author is twenty."
+            },
+            {
+              "it": "È un quartiere le cui case costano poco.",
+              "en": "It is an area whose houses are cheap."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "b2-10-l6-e03",
+          "topic": "pronomi-relativi",
+          "stage": "learn",
+          "title": "Con una preposizione",
+          "body": "A preposition joins the article, as always.\n\n| preposizione | esempio |\n|---|---|\n| di + il | il collega ==del cui== lavoro ti ho parlato |\n| in + la | la ditta ==nella cui== sede ci siamo visti |\n| a + i | la scrittrice ==ai cui== libri mi ispiro |\n\nThis is careful Italian: in everyday speech people make two sentences. In a letter or an exam it joins them neatly.",
+          "examples": [
+            {
+              "it": "È una città nel cui centro non entrano le auto.",
+              "en": "It is a city whose centre is closed to cars."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "b2-10-l6-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "il cui",
+            "i cui",
+            "le cui"
+          ],
+          "items": [
+            {
+              "text": "prezzo",
+              "bucket": 0
+            },
+            {
+              "text": "abitanti",
+              "bucket": 1
+            },
+            {
+              "text": "strade",
+              "bucket": 2
+            },
+            {
+              "text": "finale",
+              "bucket": 0
+            },
+            {
+              "text": "figli",
+              "bucket": 1
+            },
+            {
+              "text": "idee",
+              "bucket": 2
+            }
+          ],
+          "explanation": "The article belongs to the noun that comes after: il prezzo, i figli, le idee."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "b2-10-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "È un'azienda ___ prodotti si vendono ovunque.",
+          "options": [
+            "i cui",
+            "che i",
+            "la cui",
+            "di cui"
+          ],
+          "answer": 0,
+          "explanation": "I prodotti → i cui prodotti. It does not agree with azienda."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-10-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho conosciuto un signore ___ figlia lavora con te.",
+          "answers": [
+            "la cui"
+          ],
+          "explanation": "La figlia → la cui figlia, although the owner is a man.",
+          "hint": "due parole"
+        },
+        {
+          "type": "transform",
+          "id": "b2-10-l6-e07",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "È un romanzo. Il suo titolo è lunghissimo.",
+          "cue": "Unisci le frasi con cui.",
+          "answers": [
+            "È un romanzo il cui titolo è lunghissimo."
+          ],
+          "explanation": "Il suo titolo → il cui titolo."
+        },
+        {
+          "type": "error_correction",
+          "id": "b2-10-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "È un attore che i suoi film mi piacciono molto.",
+          "answers": [
+            "È un attore i cui film mi piacciono molto."
+          ],
+          "explanation": "Che + suo is not possible: i suoi film → i cui film."
+        },
+        {
+          "type": "transform",
+          "id": "b2-10-l6-e09",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "Abbiamo visitato un paese. I suoi abitanti sono meno di cento.",
+          "cue": "Unisci le frasi con cui.",
+          "answers": [
+            "Abbiamo visitato un paese i cui abitanti sono meno di cento."
+          ],
+          "explanation": "I suoi abitanti → i cui abitanti."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "b2-10-l6-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "È una scelta le cui conseguenze sono difficili da prevedere.",
+          "answers": [
+            "È una scelta le cui conseguenze sono difficili da prevedere."
+          ],
+          "explanation": "le conseguenze → le cui conseguenze"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-10-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Parla di un libro, di un film o di una città e usa «il cui», «la cui», «i cui» o «le cui».",
+          "keywords": [
+            "il cui|la cui|i cui|le cui"
+          ],
+          "modelAnswer": "Vorrei parlare di un film il cui finale mi ha sorpreso. È la storia di una donna i cui figli vivono lontano. Lo consiglio anche per la musica."
         }
       ]
     }

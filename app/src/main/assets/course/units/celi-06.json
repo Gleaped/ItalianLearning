@@ -412,7 +412,8 @@
             {
               "answers": [
                 "visitavamo",
-                "guardavamo"
+                "guardavamo",
+                "ammiravamo"
               ]
             },
             {
@@ -466,7 +467,8 @@
             },
             {
               "answers": [
-                "in"
+                "in",
+                "nelle"
               ]
             },
             {
@@ -538,7 +540,9 @@
             "Ti presto la bici purché tu me la riporti stasera.",
             "Ti presto la bici, purché tu me la riporti stasera.",
             "Ti presto la bici purché me la riporti stasera.",
-            "Ti presto la bici, purché me la riporti stasera."
+            "Ti presto la bici, purché me la riporti stasera.",
+            "Ti presterò la bici, purché tu me la riporti stasera.",
+            "Ti presterò la bici, purché me la riporti stasera."
           ],
           "explanation": "Struttura: purché + congiuntivo presente."
         },

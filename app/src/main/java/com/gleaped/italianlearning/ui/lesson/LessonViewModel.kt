@@ -396,7 +396,7 @@ class LessonViewModel(
         val attempts = container.learning.attemptsNow()
         val picked = topic?.let {
             com.gleaped.italianlearning.domain.practice.RuleCheck.pick(
-                candidates = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(content.units.values, it.relatedUnitIds),
+                candidates = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(content.units.values, it.id),
                 recent = attempts.filter { a -> a.epochDay > today - DailyMix.RECENT_DAYS }.map { a -> a.lessonId to a.exerciseIndex }.toSet(),
                 random = Random(System.nanoTime()),
             )

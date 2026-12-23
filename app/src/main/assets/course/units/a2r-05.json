@@ -743,6 +743,206 @@
           "explanation": "dimenticarsi di = to forget"
         }
       ]
+    },
+    {
+      "id": "a2r-05-l5",
+      "title": "Le mani, le uova, i problemi",
+      "minutes": 8,
+      "goal": "You can use the common nouns whose plural is a surprise.",
+      "takeaway": "il braccio → le braccia, l'uovo → le uova, la mano → le mani, il problema → i problemi.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a2r-05-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Marta ___ alle sette.",
+          "options": [
+            "si alza",
+            "ti alza",
+            "alza si",
+            "si alzi"
+          ],
+          "answer": 0,
+          "explanation": "Alzarsi with lei: si alza."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-05-l5-e02",
+          "topic": "plurali-irregolari",
+          "stage": "learn",
+          "title": "Il braccio, le braccia",
+          "body": "Some masculine words become **feminine in the plural** and end in **-a**. Many are parts of the body.\n\n| singolare | plurale |\n|---|---|\n| il braccio | ==le braccia== |\n| il dito | ==le dita== |\n| il ginocchio | ==le ginocchia== |\n| l'uovo | ==le uova== |\n| il paio | ==le paia== |\n\n> The adjective follows: *le uova fresche*.",
+          "examples": [
+            {
+              "it": "Mi fanno male le braccia.",
+              "en": "My arms hurt."
+            },
+            {
+              "it": "Vorrei sei uova.",
+              "en": "I'd like six eggs."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-05-l5-e03",
+          "topic": "plurali-irregolari",
+          "stage": "learn",
+          "title": "La mano, il problema, la città",
+          "body": "These endings hide the gender, so learn the article with them.\n\n| singolare | plurale | perché |\n|---|---|---|\n| la mano | ==le mani== | feminine in -o |\n| il problema | ==i problemi== | masculine in -a |\n| la città | ==le città== | an accent never changes |\n| il bar | ==i bar== | foreign words never change |\n| l'uomo | ==gli uomini== | on its own |",
+          "examples": [
+            {
+              "it": "Mi lavo le mani.",
+              "en": "I wash my hands."
+            },
+            {
+              "it": "Ho due problemi.",
+              "en": "I have two problems."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a2r-05-l5-e04",
+          "stage": "practise",
+          "instruction": "Abbina le coppie.",
+          "pairs": [
+            {
+              "left": "il dito",
+              "right": "le dita"
+            },
+            {
+              "left": "l'uomo",
+              "right": "gli uomini"
+            },
+            {
+              "left": "la mano",
+              "right": "le mani"
+            },
+            {
+              "left": "il programma",
+              "right": "i programmi"
+            },
+            {
+              "left": "l'uovo",
+              "right": "le uova"
+            }
+          ],
+          "explanation": "Il dito and l'uovo become feminine; il programma stays masculine."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a2r-05-l5-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Mi fanno male ___.",
+          "options": [
+            "i ginocchi",
+            "le ginocchie",
+            "il ginocchia",
+            "le ginocchia"
+          ],
+          "answer": 3,
+          "explanation": "Il ginocchio → le ginocchia, feminine plural in -a."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l5-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Per la torta servono tre ___.",
+          "answers": [
+            "uova"
+          ],
+          "explanation": "L'uovo → le uova.",
+          "hint": "eggs"
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-05-l5-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Prima di cena mi lavo le ___.",
+          "answers": [
+            "mani"
+          ],
+          "explanation": "La mano → le mani.",
+          "hint": "hands"
+        },
+        {
+          "type": "error_correction",
+          "id": "a2r-05-l5-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Ho due problema con la macchina.",
+          "answers": [
+            "Ho due problemi con la macchina."
+          ],
+          "explanation": "Il problema is masculine and its plural is regular in -i: i problemi."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a2r-05-l5-e09",
+          "stage": "practise",
+          "instruction": "Maschile o femminile?",
+          "buckets": [
+            "maschile",
+            "femminile"
+          ],
+          "items": [
+            {
+              "text": "problema",
+              "bucket": 0
+            },
+            {
+              "text": "mano",
+              "bucket": 1
+            },
+            {
+              "text": "programma",
+              "bucket": 0
+            },
+            {
+              "text": "città",
+              "bucket": 1
+            },
+            {
+              "text": "sistema",
+              "bucket": 0
+            },
+            {
+              "text": "università",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Words in -ma from Greek are masculine: il problema. Words in -tà are feminine."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a2r-05-l5-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Le uova sono fresche e costano poco.",
+          "answers": [
+            "Le uova sono fresche e costano poco."
+          ],
+          "explanation": "le uova is feminine plural: fresche"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-05-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Hai fatto troppo sport. Di' al medico che cosa ti fa male.",
+          "keywords": [
+            "mi fa male|mi fanno male|ho mal di",
+            "braccia|gambe|ginocchia|mani|schiena|testa|piedi|ginocchio|braccio|gamba"
+          ],
+          "modelAnswer": "Ieri ho corso per due ore. Oggi mi fanno male le ginocchia e le braccia. Anche la schiena mi fa un po' male."
+        }
+      ]
     }
   ],
   "vocabulary": [
