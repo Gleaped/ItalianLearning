@@ -112,8 +112,7 @@ fun VoiceTimelineSection() {
     Text("La tua voce nel tempo", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
         if (all.isEmpty()) {
-            "Answer one question now, and again in a few weeks. Hearing the two side by side is the plainest proof of how far you have come. " +
-                "The recordings stay on this phone, are never in a backup, and you can delete them whenever you like."
+            "Answer one question now and again in a few weeks, and hear how far you have come. The recordings stay on this phone."
         } else {
             "The same question every few weeks. Only on this phone."
         },

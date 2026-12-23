@@ -71,6 +71,7 @@ object WhatsNew {
         WhatsNewNote(60, "New: after a break the cards come back over three easy days, the words you most likely still know first. Oggi counts every day of Italian you have ever done. And at the end of a session the app may ask what your Italian is for."),
         WhatsNewNote(61, "New: ten short lessons for everyday Italy and for your ear: days and dates, asking for help, your morning, first words about yesterday, colours, station announcements, telling a story in order, which part of a word is strong, and how words run together. In the first levels, questions now have their English underneath."),
         WhatsNewNote(62, "New: six more people to talk to, among them a plumber with no time and a nurse in the emergency room, and scenes you know can go differently the second time. The microphone waits while you think, and what went wrong in a conversation comes back another day in Parla. On a walk, In cammino can now ask you questions."),
+        WhatsNewNote(63, "New: every other day the plan starts with talking and leaves the cards for last, and there are fewer of them. The last days before an exam are calm. Two first conversations for beginners, and a C1 unit on weighing the news, figures and holding the floor."),
     )
 
     /** The newest note the learner has not dismissed yet. */

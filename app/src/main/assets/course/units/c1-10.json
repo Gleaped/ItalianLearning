@@ -460,17 +460,17 @@
         {
           "type": "free_write",
           "id": "c1-10-l2-e12",
-          "prompt": "Hai comprato online una lavatrice che è arrivata danneggiata. Hai scritto al servizio clienti due settimane fa, ma nessuno ti ha risposto. Scrivi un'email formale di reclamo (120–160 parole): descrivi il problema, ricorda il contatto precedente, chiedi una soluzione precisa (sostituzione o rimborso) entro una data.",
-          "minWords": 120,
+          "prompt": "Un'associazione che organizza corsi per adulti cerca una persona per coordinare le attività serali. Scrivi la lettera di presentazione (130–160 parole): perché scrivi, un'esperienza concreta con un risultato, che cosa porteresti di nuovo, la tua disponibilità per un colloquio.",
+          "minWords": 130,
           "checklist": [
             "Ho indicato l'oggetto e ho usato formule di apertura e chiusura formali.",
-            "Ho descritto il problema in modo ordinato (data dell'ordine, danno, contatto precedente).",
+            "Ho raccontato un'esperienza concreta, con un risultato che si può verificare.",
             "Ho usato almeno una costruzione implicita (participio o gerundio) e una nominalizzazione.",
-            "Ho chiesto una soluzione precisa con una scadenza, in tono fermo ma cortese.",
+            "Ho parlato di quello che posso offrire, senza aggettivi generici come «dinamico» o «motivato».",
             "Ho usato il Lei/Voi in modo coerente e ho controllato congiuntivi e concordanze."
           ],
-          "modelAnswer": "Oggetto: reclamo per lavatrice danneggiata – ordine n. 45821\n\nSpettabile Servizio Clienti,\n\nin data 3 ottobre ho acquistato sul Vostro sito una lavatrice, consegnata il 10 ottobre. Aperto l'imballo, ho constatato che lo sportello era rotto e la parte posteriore presentava un'ammaccatura evidente. Il giorno stesso ho segnalato il problema tramite il modulo online, allegando le fotografie del danno. Non avendo ricevuto alcuna risposta a distanza di due settimane, mi vedo costretto a scriverVi nuovamente. Vi chiedo pertanto la sostituzione dell'apparecchio o, in alternativa, il rimborso integrale dell'importo pagato, entro e non oltre il 15 novembre. Qualora non riceva un riscontro entro tale data, mi riservo di rivolgermi a un'associazione dei consumatori. Restando in attesa di un Vostro cortese riscontro, porgo distinti saluti.\n\n[Nome e cognome]",
-          "instruction": "Scrivi un'email formale di reclamo.",
+          "modelAnswer": "Oggetto: candidatura per il coordinamento dei corsi serali\n\nGentili Signori,\n\nho letto con interesse il Vostro annuncio e desidero proporre la mia candidatura.\n\nNegli ultimi quattro anni ho curato il programma serale di una biblioteca di quartiere. Trovandomi di fronte a sale semivuote, ho proposto di chiedere agli iscritti quali argomenti e quali orari preferissero. L'introduzione di incontri più brevi, alle sette e mezza, ha portato i partecipanti da trenta a novanta nel giro di un anno, a parità di spesa.\n\nCredo che un metodo simile possa essere utile anche alla Vostra associazione. Mi piacerebbe, in particolare, affiancare ai corsi tradizionali qualche serata tenuta dagli stessi iscritti: chi impara volentieri ha spesso qualcosa da insegnare.\n\nAllego il curriculum e resto a disposizione per un colloquio, anche a distanza, qualora lo riteniate opportuno.\n\nRingraziandovi per l'attenzione, porgo cordiali saluti.\n\n{name}",
+          "instruction": "Scrivi una lettera di presentazione.",
           "stage": "use"
         }
       ]
