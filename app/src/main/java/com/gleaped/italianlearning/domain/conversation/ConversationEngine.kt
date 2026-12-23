@@ -86,7 +86,8 @@ class ConversationEngine(
             if (current.open && tooShort(hit.heard) && !hit.heard.isRefusal) followUp(corrections)?.let { return it }
             return goOn(hit, corrections)
         }
-        if (current.anything && '?' !in guesses.first().text && !guesses.first().isEnglish) {
+        // "Come si chiama?" "Sì.": not an answer, so the question is asked again.
+        if (current.anything && '?' !in guesses.first().text && !guesses.first().isEnglish && !guesses.first().isBareYesNo) {
             current.otherwise?.let { states[it] }?.let { return enter(it, emptyList(), corrections) }
         }
         if (current.open) {

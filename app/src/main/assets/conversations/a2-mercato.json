@@ -153,6 +153,12 @@
     },
     {
      "match": [
+      "sì"
+     ],
+     "next": "which"
+    },
+    {
+     "match": [
       "pane",
       "latte",
       "formaggio",

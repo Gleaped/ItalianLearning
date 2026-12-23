@@ -408,4 +408,26 @@ class ConversationEngineTest {
         assertEquals(Response.Kind.REPEAT, kind("b1-assistenza", "greet", "Può parlare più lentamente, per favore?"))
         assertEquals(Response.Kind.REPEAT, kind("b1-assistenza", "greet", "Me lo può ripetere?"))
     }
+
+    @Test
+    fun yesOrNoIsNoAnswerToWhatOrWhen() {
+        for ((scene, state) in listOf("a1-albergo" to "name", "a1-presentarsi" to "hello", "a1-taxi" to "greet", "b1-albergo" to "name")) {
+            for (said in listOf("Sì.", "No.", "No, grazie")) {
+                assertEquals("$scene $said", Response.Kind.REPAIR, scene(scene).goTo(state).respond(listOf(said)).kind)
+            }
+        }
+        // Where the scene listens for a yes or a no, it still is one.
+        assertEquals(Response.Kind.MATCHED, scene("a1-taxi").goTo("eat").respond(listOf("Sì.")).kind)
+        assertEquals(Response.Kind.MATCHED, scene("b1-assistenza").goTo("phone").respond(listOf("No.")).kind)
+    }
+
+    @Test
+    fun yesAtTheMarketIsAskedWhatElse() {
+        val market = scene("a2-mercato").goTo("more")
+        market.respond(listOf("Sì, grazie"))
+        assertEquals("which", market.current.id)
+        val named = scene("a2-mercato").goTo("more")
+        named.respond(listOf("Sì, anche un'insalata"))
+        assertEquals("extra", named.current.id)
+    }
 }
