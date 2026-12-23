@@ -66,8 +66,8 @@ object WritingMarks {
 
 /** The list of saved texts and its storage format. Pure Kotlin. */
 object WritingLog {
-    /** Oldest texts are dropped beyond this many. */
-    const val LIMIT = 300
+    /** Oldest texts are dropped beyond this many: more than ten years of a daily diary. */
+    const val LIMIT = 5_000
 
     private val json = Json { ignoreUnknownKeys = true }
     private val serializer = ListSerializer(SavedWriting.serializer())

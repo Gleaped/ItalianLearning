@@ -44,6 +44,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.lesson.AnswerField
 
@@ -62,6 +63,7 @@ fun FormalScreen(
 ) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
+    val level = rememberLearnerLevel()
     var pairs by remember { mutableStateOf<List<FormalPair>>(emptyList()) }
     var note by remember { mutableStateOf<String?>(null) }
     var phase by remember { mutableStateOf(LeiPhase.SETUP) }
@@ -92,7 +94,7 @@ fun FormalScreen(
 
     fun start() {
         hint = null
-        items = FormalDrill.round(pairs, mode, memory = DrillMemory.of(MemoryDrill.FORMAL, memory.all.value), today = today)
+        items = FormalDrill.round(pairs, mode, memory = DrillMemory.of(MemoryDrill.FORMAL, memory.all.value), today = today, level = level ?: "C1")
         note = null
         firstRun = items.size
         index = 0
@@ -105,8 +107,9 @@ fun FormalScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(pairs.isNotEmpty()) {
-        if (onFinished != null && !autoStarted && pairs.isNotEmpty() && phase == LeiPhase.SETUP) {
+    // Not before the learner's level is known: it says what comes first.
+    LaunchedEffect(pairs.isNotEmpty(), level != null) {
+        if (onFinished != null && !autoStarted && pairs.isNotEmpty() && level != null && phase == LeiPhase.SETUP) {
             autoStarted = true
             start()
         }

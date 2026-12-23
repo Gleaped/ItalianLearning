@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.ui.components.LARGE_TEXT
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.ScrollableTabRow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -118,7 +119,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             delayed = Retention.delayed(attempts),
             examMatters = StartLevel.examMatters(level, settings.examDateEpochDay),
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Words behind each reading and listening exercise, found by lesson id and index. */
     private var wordCounts: Map<Pair<String, Int>, Int>? = null

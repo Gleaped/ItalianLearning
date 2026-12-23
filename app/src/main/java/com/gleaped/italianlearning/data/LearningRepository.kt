@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.data
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
@@ -201,7 +202,7 @@ class LearningRepository(private val db: AppDatabase) {
     /** Every stored exercise answer, oldest first; the source for [WeakSpots]. */
     val attempts: Flow<List<AttemptRecord>> = progress.observeResults().conflate().map { it.toAttempts() }.flowOn(Dispatchers.Default)
 
-    suspend fun attemptsNow(): List<AttemptRecord> = progress.results().toAttempts()
+    suspend fun attemptsNow(): List<AttemptRecord> = withContext(Dispatchers.Default) { progress.results().toAttempts() }
 
     private fun List<ExerciseResultEntity>.toAttempts(): List<AttemptRecord> {
         val zone = ZoneId.systemDefault()
@@ -416,7 +417,7 @@ class LearningRepository(private val db: AppDatabase) {
 
     /** Cards a review session would offer right now: due reviews plus today's new-card allowance. */
     /** Deck words for the hands-free round ([WalkRound]): word cards only, Italian ready to be spoken. */
-    suspend fun walkCards(): List<com.gleaped.italianlearning.domain.practice.WalkCard> =
+    suspend fun walkCards(): List<com.gleaped.italianlearning.domain.practice.WalkCard> = withContext(Dispatchers.Default) {
         srs.all()
             .filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.dueEpochDay < Cards.PARKED_DAY }
             .map { c ->
@@ -429,6 +430,7 @@ class LearningRepository(private val db: AppDatabase) {
                     firstEpochDay = c.firstReviewedEpochDay,
                 )
             }
+    }
 
     /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
     suspend fun secureWordFronts(days: Int): List<String> =

@@ -458,7 +458,7 @@
    "id": "done",
    "say": [
     "Bene. Si riguardi e arrivederci!",
-    "Allora a presto, e guarisca presto!"
+    "Bene, si riguardi e mi faccia sapere. Arrivederci!"
    ],
    "expect": [
     {

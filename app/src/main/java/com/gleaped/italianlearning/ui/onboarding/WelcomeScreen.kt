@@ -39,7 +39,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -154,15 +153,15 @@ private fun NamePage(name: String, onName: (String) -> Unit, onNext: () -> Unit,
 private fun RestoreLink() {
     val container = LocalAppContainer.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        // Outlives this screen: the settings in the backup end the welcome before the restore is over.
+        container.appScope.launch {
             val backup = runCatching {
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
-                }.let(BackupCodec::decode)
+                    context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }.let(BackupCodec::decode)
+                }
             }.getOrNull()
             if (backup == null) {
                 message = "That file is not an Italiano backup."
@@ -171,9 +170,9 @@ private fun RestoreLink() {
             runCatching { container.backup.restore(backup) }
                 .onSuccess { restart ->
                     container.settings.skipWelcome()
-                    if (restart) restartApp(context)
+                    if (restart) restartApp(context.applicationContext)
                 }
-                .onFailure { message = "The backup could not be restored." }
+                .onFailure { message = "The backup could not be restored. The phone may be full: free some space and try again." }
         }
     }
     TextButton(

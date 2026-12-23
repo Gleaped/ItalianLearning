@@ -29,9 +29,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -60,10 +62,9 @@ import java.util.Locale
 @Composable
 fun DiaryScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
-    val scope = rememberCoroutineScope()
     val entries by container.writing.entries.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { container.writing.load() }
-    val today = remember { LocalDate.now().toEpochDay() }
+    var today by rememberSaveable { mutableLongStateOf(LocalDate.now().toEpochDay()) }
     val diary = entries.filter { Diary.isDiary(it) }
     val todayEntry = diary.firstOrNull { Diary.dayOf(it) == today }
 
@@ -76,6 +77,16 @@ fun DiaryScreen(onBack: () -> Unit) {
     val drafts = remember { Drafts(context) }
     val draftKey = Diary.idFor(today)
     var draft by rememberSaveable { mutableStateOf(drafts.read(draftKey)) }
+    var notSaved by rememberSaveable { mutableStateOf(false) }
+    // A page left open overnight turns to the new day; a text begun yesterday is finished as yesterday's.
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val now = LocalDate.now().toEpochDay()
+        if (now != today && draft.isBlank()) {
+            today = now
+            editing = false
+            draft = drafts.read(Diary.idFor(now))
+        }
+    }
     val prompt = Diary.promptFor(today, level, shift)
 
     Scaffold(
@@ -105,7 +116,7 @@ fun DiaryScreen(onBack: () -> Unit) {
                 WritingNotes(todayEntry.latest)
                 OutlinedButton(
                     onClick = {
-                        draft = drafts.read(draftKey).ifBlank { todayEntry.text }
+                        draft = drafts.read(draftKey).ifBlank { todayEntry.latest }
                         editing = true
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -158,25 +169,37 @@ fun DiaryScreen(onBack: () -> Unit) {
                     onClick = {
                         val text = draft.trim()
                         val firstToday = todayEntry == null
-                        scope.launch {
-                            if (firstToday) container.learning.recordExtraPractice(sentences)
-                            container.writing.save(
-                                SavedWriting(
-                                    id = Diary.idFor(today),
-                                    exerciseId = Diary.idFor(today),
-                                    prompt = todayEntry?.prompt?.takeIf { editing } ?: prompt.italian,
-                                    text = text,
-                                    savedAtMillis = System.currentTimeMillis(),
-                                ),
-                            )
-                            editing = false
-                            draft = ""
-                            drafts.keep(draftKey, "")
+                        val now = System.currentTimeMillis()
+                        // An edit keeps the rest of the entry, such as its marks.
+                        val entry = todayEntry?.copy(text = text, revision = "", savedAtMillis = now) ?: SavedWriting(
+                            id = Diary.idFor(today),
+                            exerciseId = Diary.idFor(today),
+                            prompt = prompt.italian,
+                            text = text,
+                            savedAtMillis = now,
+                        )
+                        container.appScope.launch {
+                            val stored = container.writing.save(entry)
+                            notSaved = !stored
+                            // Until it is safely stored, the draft stays where it is.
+                            if (stored) {
+                                if (firstToday) runCatching { container.learning.recordExtraPractice(sentences) }
+                                editing = false
+                                draft = ""
+                                drafts.keep(draftKey, "")
+                            }
                         }
                     },
                     enabled = sentences >= 1,
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text("Save and check") }
+                if (notSaved) {
+                    Text(
+                        "This could not be saved. Free some space on the phone and try again; the text stays here.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
 
             val past = diary.filter { Diary.dayOf(it) != today }.take(14)

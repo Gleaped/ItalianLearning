@@ -5,6 +5,7 @@ import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlin.random.Random
 
 /** The kinds of mistake English speakers make in Italian. */
@@ -64,7 +65,7 @@ object Traps {
     private fun levelRank(level: String) = LEVELS.indexOf(level).let { if (it < 0) LEVELS.size else it }
 
     /**
-     * Ten traps: the ones due (missed ones first), then new ones from the easiest level up,
+     * Ten traps: the ones due (missed ones first), then new ones, those at the learner's own [level] first,
      * then, if the bank is all ahead of schedule, the ones due soonest.
      */
     fun round(
@@ -74,13 +75,15 @@ object Traps {
         kind: TrapKind? = null,
         size: Int = ROUND,
         random: Random = Random.Default,
+        /** The learner's level; without one, new traps start from the easiest. */
+        level: String? = null,
     ): List<TrapQuestion> {
         val pool = all.filter { kind == null || it.trapKind == kind }
         val due = pool.filter { t -> states[t.id]?.let { it.due <= today } == true }
             .sortedWith(compareBy({ states.getValue(it.id).box }, { states.getValue(it.id).due }))
         val fresh = pool.filter { it.id !in states }
             .shuffled(random)
-            .sortedBy { levelRank(it.level) }
+            .sortedBy { if (level == null) levelRank(it.level) else StartLevel.distance(it.level, level) }
         val later = pool.filter { t -> states[t.id]?.let { it.due > today } == true }
             .sortedBy { states.getValue(it.id).due }
         val picked = (due + fresh + later).distinctBy { it.id }.take(size).shuffled(random)

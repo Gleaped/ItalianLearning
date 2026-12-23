@@ -135,7 +135,8 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         container.learning.completedLessonIds,
         container.learning.activeDays,
         extras,
-        container.settings.settings,
+        // Not the whole of the settings: opening the app writes one of them, and that alone would redo all this.
+        container.settings.settings.map { PlanSettings(it.startLevel, it.unlockAllUnits, it.examDateEpochDay, it.whatsNewSeen) }.distinctUntilChanged(),
     ) { content, completed, days, extra, settings ->
         val today = LocalDate.now().toEpochDay()
         val counts = extra.counts
@@ -191,6 +192,9 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    /** The settings the overview depends on. */
+    private data class PlanSettings(val startLevel: StartLevel, val unlockAllUnits: Boolean, val examDateEpochDay: Long, val whatsNewSeen: Int)
+
     private var knownCache: Triple<Set<String>, StartLevel, Set<String>>? = null
 
     /** The words met so far; rebuilt only when a lesson has been finished since last time. */
@@ -209,7 +213,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
     ) { days, attempts, seenWeek ->
         val today = LocalDate.now().toEpochDay()
         WeeklyRecap.summarize(days, SkillStats.bySkill(attempts, today), today)?.takeIf { it.weekStartEpochDay != seenWeek }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     companion object {
         /** Days a lesson left half done stays the first thing offered. */

@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Buongiorno, si accomodi. Ho letto la Sua lettera sull'ex mercato coperto, ma preferisco sentirlo a voce: che cosa vorrebbe farne?"
+    "Buongiorno, si accomodi. Ho letto la Sua lettera sull'ex mercato coperto, ma preferisco sentirlo a voce: che cosa vorrebbe farne?",
+    "Si accomodi, prego. Dunque, l'ex mercato coperto: tutti ne parlano e nessuno fa niente. Lei che cosa propone?"
    ],
    "expect": [
     {
@@ -126,7 +127,8 @@
   {
    "id": "who",
    "say": [
-    "Mi chiedo però chi ne abbia davvero bisogno. Non vorrei che restasse vuoto un mese dopo l'inaugurazione."
+    "Mi chiedo però chi ne abbia davvero bisogno. Non vorrei che restasse vuoto un mese dopo l'inaugurazione.",
+    "Bello, sulla carta. Ma chi ci andrebbe, in pratica, il martedì pomeriggio?"
    ],
    "expect": [
     {
@@ -207,9 +209,26 @@
   {
    "id": "money",
    "say": [
-    "Veniamo al punto dolente: il Comune ha pochi soldi. Come pensa di finanziare il progetto?"
+    "Veniamo al punto dolente: il Comune ha pochi soldi. Come pensa di finanziare il progetto?",
+    "E i soldi? Glielo dico subito: le casse del Comune sono quasi vuote. Come si fa?"
    ],
    "expect": [
+    {
+     "match": [
+      "sponsor",
+      "privati",
+      "privato",
+      "aziende",
+      "azienda",
+      "imprenditori",
+      "banca",
+      "negozi"
+     ],
+     "next": "sponsor",
+     "reply": [
+      "I privati, dunque."
+     ]
+    },
     {
      "match": [
       "volontari",
@@ -302,9 +321,86 @@
    "minContent": 3
   },
   {
+   "id": "sponsor",
+   "say": [
+    "Chi paga, poi, vuole qualcosa in cambio. Come eviterebbe che diventasse l'ennesimo centro commerciale?",
+    "Attenzione, però: nessuno regala niente. Quali limiti metterebbe a chi ci dà i soldi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "contratto",
+      "regole",
+      "scritto",
+      "condizioni",
+      "accordo",
+      "limiti",
+      "patto",
+      "purché",
+      "a patto che"
+     ],
+     "next": "noise",
+     "reply": [
+      "Regole scritte, sì. Su questo non si transige."
+     ]
+    },
+    {
+     "match": [
+      "comune",
+      "pubblico",
+      "pubblica",
+      "proprietà",
+      "controllo",
+      "decide",
+      "decidere"
+     ],
+     "next": "noise",
+     "reply": [
+      "Il Comune resta il padrone di casa, insomma."
+     ]
+    },
+    {
+     "match": [
+      "associazioni",
+      "cittadini",
+      "abitanti",
+      "comitato",
+      "residenti",
+      "quartiere"
+     ],
+     "next": "noise",
+     "reply": [
+      "Un comitato di quartiere che controlla: mi piace."
+     ]
+    },
+    {
+     "match": [
+      "nome",
+      "logo",
+      "pubblicità",
+      "targa",
+      "solo"
+     ],
+     "next": "noise",
+     "reply": [
+      "Una targa all'ingresso e niente di più. Si può fare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Quali condizioni metterebbe, per esempio?"
+   ],
+   "hint": "Set a condition: Accetterei uno sponsor, a patto che le decisioni restino al Comune.",
+   "model": "Accetterei uno sponsor, a patto che le decisioni restino al Comune.",
+   "otherwise": "noise",
+   "open": true,
+   "minContent": 3
+  },
+  {
    "id": "noise",
    "say": [
-    "Poi c'è chi si oppone. Diversi residenti temono il rumore, soprattutto la sera. Che cosa risponderebbe loro?"
+    "Poi c'è chi si oppone. Diversi residenti temono il rumore, soprattutto la sera. Che cosa risponderebbe loro?",
+    "C'è anche chi dirà di no. Gli abitanti della piazza hanno paura del rumore, la sera. Come li convincerebbe?"
    ],
    "expect": [
     {
@@ -402,7 +498,8 @@
   {
    "id": "terms",
    "say": [
-    "Si metta nei panni di chi deve firmare. Quali garanzie potrebbe darmi?"
+    "Si metta nei panni di chi deve firmare. Quali garanzie potrebbe darmi?",
+    "Alla fine la firma è la mia. Che cosa mi garantisce che funzionerà?"
    ],
    "expect": [
     {
@@ -500,7 +597,8 @@
   {
    "id": "sum",
    "say": [
-    "Mi ha quasi convinto. Se avesse un minuto davanti al sindaco, che cosa gli direbbe?"
+    "Mi ha quasi convinto. Se avesse un minuto davanti al sindaco, che cosa gli direbbe?",
+    "Facciamo una prova: io sono il sindaco e ho un minuto. Mi convinca!"
    ],
    "expect": [
     {
@@ -575,7 +673,8 @@
   {
    "id": "task",
    "say": [
-    "Porterò la proposta in giunta giovedì, a meno che non ci siano imprevisti. Riuscirebbe a prepararmi due pagine entro mercoledì?"
+    "Porterò la proposta in giunta giovedì, a meno che non ci siano imprevisti. Riuscirebbe a prepararmi due pagine entro mercoledì?",
+    "Giovedì ne parlo in giunta, salvo sorprese. Mi servirebbero due pagine entro mercoledì: ce la fa?"
    ],
    "expect": [
     {
@@ -630,7 +729,8 @@
   {
    "id": "bye",
    "say": [
-    "Allora siamo d'accordo. Comunque vada, La ringrazio: ce ne fossero, di idee così! Arrivederci."
+    "Allora siamo d'accordo. Comunque vada, La ringrazio: ce ne fossero, di idee così! Arrivederci.",
+    "Perfetto. Non Le prometto miracoli, ma questa idea merita di essere ascoltata. Arrivederci!"
    ],
    "end": true
   }

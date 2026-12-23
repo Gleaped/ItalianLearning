@@ -159,12 +159,13 @@
   },
   {
    "id": "non-potrei-essere-piu",
-   "it": "non potrei essere più d'accordo",
+   "it": "sono pienamente d'accordo",
    "en": "I couldn't agree more",
    "function": "agree",
    "level": "B2",
    "forms": [
-    "non potrei essere più d'accordo"
+    "sono pienamente d'accordo",
+    "sono d'accordissimo"
    ]
   },
   {
@@ -1240,6 +1241,341 @@
     "non ce la faccio",
     "non ce la fa",
     "non ce la facciamo"
+   ]
+  },
+  {
+   "id": "non-per-contraddirti",
+   "it": "non per contraddirti",
+   "en": "not to contradict you, but",
+   "function": "disagree",
+   "level": "C1",
+   "forms": [
+    "non per contraddirti",
+    "non per contraddirla"
+   ]
+  },
+  {
+   "id": "detto-tra-noi",
+   "it": "detto tra noi",
+   "en": "between you and me",
+   "function": "hedge",
+   "level": "C1",
+   "forms": [
+    "detto tra noi",
+    "detto fra noi"
+   ]
+  },
+  {
+   "id": "per-quanto-ne-so",
+   "it": "per quanto ne so",
+   "en": "as far as I know",
+   "function": "hedge",
+   "level": "C1",
+   "forms": [
+    "per quanto ne so",
+    "per quanto ne sappia"
+   ]
+  },
+  {
+   "id": "tanto-per-cominciare",
+   "it": "tanto per cominciare",
+   "en": "for a start",
+   "function": "structure",
+   "level": "C1",
+   "forms": [
+    "tanto per cominciare"
+   ]
+  },
+  {
+   "id": "per-farla-breve",
+   "it": "per farla breve",
+   "en": "to cut a long story short",
+   "function": "conclude",
+   "level": "C1",
+   "forms": [
+    "per farla breve",
+    "per farla corta"
+   ]
+  },
+  {
+   "id": "figuriamoci",
+   "it": "figuriamoci",
+   "en": "as if! let alone",
+   "function": "react",
+   "level": "C1",
+   "forms": [
+    "figuriamoci"
+   ]
+  },
+  {
+   "id": "cio-non-toglie",
+   "it": "ciò non toglie che",
+   "en": "that does not change the fact that",
+   "function": "contrast",
+   "level": "C1",
+   "forms": [
+    "ciò non toglie"
+   ]
+  },
+  {
+   "id": "fatto-sta-che",
+   "it": "fatto sta che",
+   "en": "the fact remains that",
+   "function": "contrast",
+   "level": "C1",
+   "forms": [
+    "fatto sta che",
+    "sta di fatto che"
+   ]
+  },
+  {
+   "id": "a-onor-del-vero",
+   "it": "a onor del vero",
+   "en": "to be fair, truth be told",
+   "function": "hedge",
+   "level": "C1",
+   "forms": [
+    "a onor del vero",
+    "ad onor del vero"
+   ]
+  },
+  {
+   "id": "a-dirla-tutta",
+   "it": "a dirla tutta",
+   "en": "to be completely honest",
+   "function": "opinion",
+   "level": "C1",
+   "forms": [
+    "a dirla tutta"
+   ]
+  },
+  {
+   "id": "non-a-caso",
+   "it": "non a caso",
+   "en": "it is no accident that",
+   "function": "cause",
+   "level": "C1",
+   "forms": [
+    "non a caso"
+   ]
+  },
+  {
+   "id": "se-non-altro",
+   "it": "se non altro",
+   "en": "if nothing else, at least",
+   "function": "contrast",
+   "level": "C1",
+   "forms": [
+    "se non altro"
+   ]
+  },
+  {
+   "id": "a-maggior-ragione",
+   "it": "a maggior ragione",
+   "en": "all the more so",
+   "function": "cause",
+   "level": "C1",
+   "forms": [
+    "a maggior ragione"
+   ]
+  },
+  {
+   "id": "stando-a",
+   "it": "stando a",
+   "en": "according to, going by",
+   "function": "hedge",
+   "level": "C1",
+   "forms": [
+    "stando a",
+    "stando al",
+    "stando alla",
+    "stando ai",
+    "stando alle",
+    "stando agli"
+   ]
+  },
+  {
+   "id": "per-inciso",
+   "it": "per inciso",
+   "en": "incidentally",
+   "function": "structure",
+   "level": "C1",
+   "forms": [
+    "per inciso"
+   ]
+  },
+  {
+   "id": "venendo-al-dunque",
+   "it": "venendo al dunque",
+   "en": "getting to the point",
+   "function": "structure",
+   "level": "C1",
+   "forms": [
+    "venendo al dunque",
+    "veniamo al dunque"
+   ]
+  },
+  {
+   "id": "tirando-le-somme",
+   "it": "tirando le somme",
+   "en": "summing up, all things considered",
+   "function": "conclude",
+   "level": "C1",
+   "forms": [
+    "tirando le somme",
+    "tiriamo le somme"
+   ]
+  },
+  {
+   "id": "alla-luce-di",
+   "it": "alla luce di",
+   "en": "in the light of",
+   "function": "cause",
+   "level": "C1",
+   "forms": [
+    "alla luce di",
+    "alla luce del",
+    "alla luce della",
+    "alla luce dei",
+    "alla luce delle",
+    "alla luce degli",
+    "alla luce dell"
+   ]
+  },
+  {
+   "id": "non-vorrei-sbagliarmi",
+   "it": "non vorrei sbagliarmi",
+   "en": "I may be wrong, but",
+   "function": "hedge",
+   "level": "C1",
+   "forms": [
+    "non vorrei sbagliarmi",
+    "non vorrei sbagliare"
+   ]
+  },
+  {
+   "id": "mi-correggo",
+   "it": "mi correggo",
+   "en": "let me correct myself",
+   "function": "repair",
+   "level": "C1",
+   "forms": [
+    "mi correggo"
+   ]
+  },
+  {
+   "id": "mi-spiego-meglio",
+   "it": "mi spiego meglio",
+   "en": "let me put it better",
+   "function": "repair",
+   "level": "C1",
+   "forms": [
+    "mi spiego meglio"
+   ]
+  },
+  {
+   "id": "ammesso-che",
+   "it": "ammesso che",
+   "en": "assuming that, if indeed",
+   "function": "contrast",
+   "level": "C1",
+   "forms": [
+    "ammesso che",
+    "ammesso e non concesso"
+   ]
+  },
+  {
+   "id": "non-posso-che-darti-ragione",
+   "it": "non posso che darti ragione",
+   "en": "I can only agree with you",
+   "function": "agree",
+   "level": "C1",
+   "forms": [
+    "non posso che darti ragione",
+    "non posso che darle ragione"
+   ]
+  },
+  {
+   "id": "hai-colto-nel-segno",
+   "it": "hai colto nel segno",
+   "en": "you have hit the nail on the head",
+   "function": "agree",
+   "level": "C1",
+   "forms": [
+    "hai colto nel segno",
+    "ha colto nel segno"
+   ]
+  },
+  {
+   "id": "ho-qualche-riserva",
+   "it": "ho qualche riserva",
+   "en": "I have some reservations",
+   "function": "disagree",
+   "level": "C1",
+   "forms": [
+    "ho qualche riserva",
+    "avrei qualche riserva"
+   ]
+  },
+  {
+   "id": "senza-nulla-togliere",
+   "it": "senza nulla togliere a",
+   "en": "with all due respect to",
+   "function": "polite",
+   "level": "C1",
+   "forms": [
+    "senza nulla togliere"
+   ]
+  },
+  {
+   "id": "non-me-ne-voglia",
+   "it": "non me ne voglia",
+   "en": "please do not hold it against me (formal)",
+   "function": "polite",
+   "level": "C1",
+   "forms": [
+    "non me ne voglia",
+    "non me ne volere"
+   ]
+  },
+  {
+   "id": "mettiamola-cosi",
+   "it": "mettiamola così",
+   "en": "let us put it this way",
+   "function": "example",
+   "level": "C1",
+   "forms": [
+    "mettiamola così"
+   ]
+  },
+  {
+   "id": "per-intenderci",
+   "it": "per intenderci",
+   "en": "just so we understand each other",
+   "function": "example",
+   "level": "C1",
+   "forms": [
+    "per intenderci"
+   ]
+  },
+  {
+   "id": "tanto-vale",
+   "it": "tanto vale",
+   "en": "we might as well",
+   "function": "conclude",
+   "level": "C1",
+   "forms": [
+    "tanto vale"
+   ]
+  },
+  {
+   "id": "va-da-se",
+   "it": "va da sé che",
+   "en": "it goes without saying that",
+   "function": "cause",
+   "level": "C1",
+   "forms": [
+    "va da sé"
    ]
   }
  ]

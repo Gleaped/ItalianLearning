@@ -508,7 +508,7 @@
      "pitfalls": [
       "A comma marks decimals: 2,50 € is **due euro e cinquanta**.",
       "**Mille** has an odd plural: **mille, duemila, tremila**.",
-      "No **di** or **in** before a day: **Ci vediamo lunedì.**"
+      "No **su** or **in** before a day: **Ci vediamo lunedì.** (**Di lunedì** means on Mondays in general.)"
      ],
      "relatedUnitIds": [
       "a1-04",
@@ -3806,7 +3806,7 @@
      ],
      "pitfalls": [
       "Ho 30 anni (I am 30), not sono 30 anni.",
-      "Before a vowel the infinitive often drops -e: dopo aver mangiato."
+      "Before a participle the infinitive usually drops its final -e: dopo aver mangiato."
      ],
      "relatedUnitIds": [
       "a1-07",
@@ -3821,7 +3821,7 @@
      "title": "Irregolari: andare, venire, uscire",
      "level": "A1",
      "summary": "Three essential movement verbs (auxiliary essere) across the main tenses.",
-     "body": "All three take **essere** in compound tenses. The forms not in the charts are regular from the infinitive (imperfetto andavo, venivo, uscivo; congiuntivo imperfetto andassi, venissi, uscissi).\n\n- **andare** = to go (away from the speaker); **venire** = to come (towards the speaker or with the speaker): **Vieni con noi?**\n- uscire changes its stem to **esc-** when stressed on the stem: esco, esci, esce, escono – but usciamo, uscite",
+     "body": "All three take **essere** in compound tenses. The forms not in the charts are regular from the infinitive (imperfetto andavo, venivo, uscivo; congiuntivo imperfetto andassi, venissi, uscissi).\n\n- **andare** = to go (away from the speaker); **venire** = to come (towards the speaker or the listener, or along with them): **Vieni con noi? Stasera vengo da te.**\n- uscire changes its stem to **esc-** when stressed on the stem: esco, esci, esce, escono – but usciamo, uscite",
      "tables": [
       {
        "title": "Andare",
@@ -4823,7 +4823,7 @@
      "title": "La concordanza dei tempi",
      "level": "B2",
      "summary": "Which tense the dependent clause takes, depending on the main verb and the time relation.",
-     "body": "Ask two questions: **what tense is the main verb?** and **does the dependent action happen before, at the same time, or after?**\n\n- main verb **present or future** → congiuntivo presente (same time / after) or passato (before)\n- main verb **past or conditional** → congiuntivo imperfetto (same time / after) or trapassato (before)\n- **after** a past main verb, both with indicative and congiuntivo, the standard choice is the **condizionale passato** (futuro nel passato)\n- if the main verb needs the indicative (sapere, essere sicuro, dire…) the same logic applies with indicative tenses",
+     "body": "Ask two questions: **what tense is the main verb?** and **does the dependent action happen before, at the same time, or after?**\n\n- main verb **present or future** → congiuntivo presente (same time / after) or passato (before)\n- main verb **past or conditional** → congiuntivo imperfetto (same time / after) or trapassato (before)\n- for a **later** action after a past verb of saying, knowing or thinking, the standard choice is the **condizionale passato** (futuro nel passato); after verbs of wanting, hoping or fearing keep the congiuntivo imperfetto: **Volevo che venisse**\n- if the main verb needs the indicative (sapere, essere sicuro, dire…) the same logic applies with indicative tenses",
      "tables": [
       {
        "title": "Principale al presente",
@@ -5027,7 +5027,7 @@
       }
      ],
      "pitfalls": [
-      "Se avrei… / Se sarei… are always wrong.",
+      "Se avrei… / Se sarei… are wrong in an 'if' clause. (After non so, mi chiedo, se means 'whether' and the condizionale is fine: Non so se accetterei.)",
       "English 'If I were you' = Se fossi in te (or Al posto tuo…)."
      ],
      "relatedUnitIds": [
@@ -6968,7 +6968,7 @@
      "title": "Comparativi e superlativi",
      "level": "A2",
      "summary": "più/meno … di/che, tanto … quanto, -issimo, and the irregular forms migliore, meglio, peggio.",
-     "body": "**più / meno … di** before a noun, pronoun or number: **Roma è più grande di Milano. Costa meno di 10 euro.**\n\n**più / meno … che** when comparing two adjectives, verbs, adverbs, or two words with a preposition: **È più bello che utile. Fa più caldo a Roma che a Milano. Mi piace più camminare che guidare.**\n\n**(tanto) … quanto / (così) … come** for equality: **È alto quanto suo padre.**\n\n**Superlativo relativo**: article + più/meno + adjective (+ di): **È il più bravo della classe.**\n**Superlativo assoluto**: **-issimo** or molto/tanto + adjective: **bellissimo, molto bello**.\n\n**Migliore / peggiore** are adjectives (with nouns); **meglio / peggio** are adverbs (with verbs): **un ristorante migliore** but **qui si mangia meglio**. Also **è meglio + infinitive**.",
+     "body": "**più / meno … di** before a noun, pronoun or number: **Roma è più grande di Milano. Costa meno di 10 euro.**\n\n**più / meno … che** when comparing two nouns by quantity (**più pasta che riso**), two adjectives, verbs, adverbs, or two words with a preposition: **È più bello che utile. Fa più caldo a Roma che a Milano. Mi piace più camminare che guidare.**\n\n**(tanto) … quanto / (così) … come** for equality: **È alto quanto suo padre.**\n\n**Superlativo relativo**: article + più/meno + adjective (+ di): **È il più bravo della classe.**\n**Superlativo assoluto**: **-issimo** or molto/tanto + adjective: **bellissimo, molto bello**.\n\n**Migliore / peggiore** are adjectives (with nouns); **meglio / peggio** are adverbs (with verbs): **un ristorante migliore** but **qui si mangia meglio**. Also **è meglio + infinitive**.",
      "tables": [
       {
        "title": "Aggettivi irregolari",
@@ -7662,7 +7662,7 @@
      "title": "Dislocazione e frase scissa",
      "level": "C1",
      "summary": "Moving information to the front or end of the sentence for emphasis – typical of natural spoken Italian.",
-     "body": "L'italiano ordina spesso la frase secondo **che cosa è già noto** (il tema) e **che cosa è nuovo**.\n\n- **dislocazione a sinistra**: l'oggetto va all'inizio ed è ripreso da un pronome atono: **Il caffè lo prendo amaro.** **Questo libro l'ho letto due volte.** **A Marco gli ho già scritto** (colloquiale; nello scritto: **A Marco ho già scritto**)\n- **dislocazione a destra**: il pronome anticipa un elemento detto alla fine, tono colloquiale: **L'hai visto, il film?**\n- **frase scissa**: **è + elemento + che** (oppure **a + infinito**) per mettere in evidenza o correggere: **È Marco che ha chiamato, non Luca. È stato lui a dirmelo.**\n- **non è che** + congiuntivo attenua una negazione o una domanda: **Non è che sia difficile, è lungo.** **Non è che mi presti la macchina?**",
+     "body": "L'italiano ordina spesso la frase secondo **che cosa è già noto** (il tema) e **che cosa è nuovo**.\n\n- **dislocazione a sinistra**: l'oggetto va all'inizio ed è ripreso da un pronome atono: **Il caffè lo prendo amaro.** **Questo libro l'ho letto due volte.** **A Marco gli ho già scritto** (colloquiale; nello scritto: **A Marco ho già scritto**)\n- **dislocazione a destra**: il pronome anticipa un elemento detto alla fine, tono colloquiale: **L'hai visto, il film?**\n- **frase scissa**: **è + elemento + che** (oppure **a + infinito**) per mettere in evidenza o correggere: **È Marco che ha chiamato, non Luca. È stato lui a dirmelo.**\n- **non è che** + congiuntivo attenua una negazione: **Non è che sia difficile, è lungo.** Nelle domande gentili va con l'indicativo: **Non è che hai una penna?**",
      "tables": [
       {
        "title": "Strutture",

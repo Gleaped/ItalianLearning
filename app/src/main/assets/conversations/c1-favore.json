@@ -1,0 +1,618 @@
+{
+  "id": "c1-favore",
+  "title": "Un favore di troppo",
+  "level": "C1",
+  "setting": "Marco, an old friend, stops you in the street. He is about to ask you for a favour, and it is a big one.",
+  "goal": "Say no without offending, or yes on your own terms (non è che non voglia…, mi piacerebbe, solo che…, a patto che…).",
+  "partner": "Marco",
+  "partnerVoice": "man",
+  "minutes": 6,
+  "start": "greet",
+  "again": [
+    "Ehi, ci risiamo! Lo so, lo so, l'altra volta ti ho già chiesto un favore. Hai un minuto?"
+  ],
+  "states": [
+    {
+      "id": "greet",
+      "say": [
+        "Ehi, cercavo proprio te! Come va? Hai un minuto?",
+        "Guarda chi si vede! Tutto bene? Senti, hai due minuti per me?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "bene",
+            "benissimo",
+            "tutto a posto",
+            "non c'è male",
+            "certo",
+            "dimmi",
+            "volentieri",
+            "sì"
+          ],
+          "next": "ask",
+          "reply": [
+            "Meno male, perché ho bisogno di te."
+          ]
+        },
+        {
+          "match": [
+            "fretta",
+            "di corsa",
+            "tardi",
+            "non ho tempo",
+            "stanco",
+            "stanca",
+            "insomma",
+            "così così"
+          ],
+          "next": "ask",
+          "reply": [
+            "Faccio in un attimo, promesso."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Due minuti, non di più. Ci sei?"
+      ],
+      "hint": "Be friendly but leave a door open: Ciao Marco! Dimmi pure, anche se vado un po' di fretta.",
+      "model": "Ciao Marco! Dimmi pure, anche se vado un po' di fretta.",
+      "otherwise": "ask",
+      "anything": true
+    },
+    {
+      "id": "ask",
+      "say": [
+        "Allora, parto per tre settimane, e Bruno non può venire con me. Bruno è il cane. Non è che potresti tenerlo tu?",
+        "Ti dico solo una parola: Bruno. Il mio cane, sì. Io sto via tre settimane e lui no. Lo terresti tu?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "non posso",
+            "non riesco",
+            "mi dispiace",
+            "purtroppo",
+            "solo che",
+            "impegno",
+            "impegni",
+            "difficile",
+            "complicato",
+            "allergico",
+            "allergica",
+            "viaggio",
+            "non me la sento",
+            "no"
+          ],
+          "next": "press"
+        },
+        {
+          "match": [
+            "va bene",
+            "volentieri",
+            "certo",
+            "lo tengo",
+            "con piacere",
+            "d'accordo",
+            "posso tenerlo",
+            "ci penso io",
+            "a patto che",
+            "purché"
+          ],
+          "next": "terms"
+        },
+        {
+          "match": [
+            "dipende",
+            "quanto",
+            "ci penso",
+            "ci devo pensare",
+            "tre settimane",
+            "grande",
+            "che cane",
+            "non saprei",
+            "vediamo",
+            "mangia"
+          ],
+          "next": "detail",
+          "reply": [
+            "Giusto, prima vuoi sapere tutto."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Tre settimane con Bruno: sì o no?"
+      ],
+      "hint": "Refuse gently: Mi piacerebbe aiutarti, solo che in quel periodo ho mille impegni.",
+      "model": "Mi piacerebbe aiutarti, solo che in quel periodo ho mille impegni.",
+      "otherwise": "detail",
+      "open": true,
+      "minContent": 3,
+      "followUp": [
+        "Che faccia! Dimmi tutto."
+      ]
+    },
+    {
+      "id": "press",
+      "say": [
+        "Capisco. Però, guarda, è un cane tranquillissimo. Che cosa ti preoccupa, di preciso?",
+        "Ah. No, no, ti capisco. È per lui o è proprio il periodo?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "lavoro",
+            "impegni",
+            "tempo",
+            "viaggio",
+            "parto",
+            "via",
+            "ufficio",
+            "periodo",
+            "vacanza"
+          ],
+          "next": "alt",
+          "reply": [
+            "Eh, il tempo non basta mai a nessuno."
+          ]
+        },
+        {
+          "match": [
+            "casa",
+            "piccola",
+            "appartamento",
+            "giardino",
+            "spazio",
+            "mobili",
+            "divano"
+          ],
+          "next": "alt",
+          "reply": [
+            "In effetti Bruno occupa un divano intero."
+          ]
+        },
+        {
+          "match": [
+            "allergico",
+            "allergica",
+            "allergia",
+            "gatto",
+            "paura",
+            "pelo",
+            "peli"
+          ],
+          "next": "alt",
+          "reply": [
+            "Questo non lo sapevo, scusa."
+          ]
+        },
+        {
+          "match": [
+            "responsabilità",
+            "non me la sento",
+            "grande",
+            "passeggiate",
+            "notte",
+            "esperienza"
+          ],
+          "next": "alt",
+          "reply": [
+            "Sei una persona seria, lo so. Per questo l'ho chiesto a te."
+          ]
+        }
+      ],
+      "reprompt": [
+        "È il tempo, lo spazio, o è Bruno?"
+      ],
+      "hint": "Give a reason without closing the door: Non è che non voglia, è che lavoro tutto il giorno e lui starebbe sempre solo.",
+      "model": "Non è che non voglia, è che lavoro tutto il giorno e lui starebbe sempre solo.",
+      "otherwise": "alt",
+      "open": true,
+      "minContent": 3,
+      "followUp": [
+        "E sarebbe? A me lo puoi dire."
+      ]
+    },
+    {
+      "id": "detail",
+      "say": [
+        "Pesa quaranta chili, mangia, dorme e vuole tre passeggiate al giorno. L'unica cosa: di notte russa. Che ne dici?",
+        "È buonissimo, davvero. Quaranta chili di affetto, tre passeggiate al giorno, e un po' di peli sul divano. Allora?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "non posso",
+            "non riesco",
+            "mi dispiace",
+            "purtroppo",
+            "solo che",
+            "impegno",
+            "impegni",
+            "difficile",
+            "complicato",
+            "allergico",
+            "allergica",
+            "viaggio",
+            "non me la sento",
+            "no",
+            "troppo",
+            "quaranta chili"
+          ],
+          "next": "alt",
+          "reply": [
+            "Ecco, forse sono stato troppo sincero."
+          ]
+        },
+        {
+          "match": [
+            "va bene",
+            "volentieri",
+            "certo",
+            "lo tengo",
+            "con piacere",
+            "d'accordo",
+            "posso tenerlo",
+            "ci penso io",
+            "a patto che",
+            "purché"
+          ],
+          "next": "terms"
+        }
+      ],
+      "reprompt": [
+        "Allora, te la senti?"
+      ],
+      "hint": "Decide: Detto tra noi, non me la sento, per quanto Bruno mi stia simpatico.",
+      "model": "Detto tra noi, non me la sento, per quanto Bruno mi stia simpatico.",
+      "otherwise": "alt",
+      "open": true,
+      "minContent": 3,
+      "followUp": [
+        "Dai, dimmi la verità."
+      ]
+    },
+    {
+      "id": "alt",
+      "say": [
+        "E va bene, non insisto. Ma tu, al posto mio, che cosa faresti?",
+        "Va bene, pazienza. Allora dammi almeno un consiglio: a chi potrei chiedere?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "pensione",
+            "canile",
+            "albergo per cani",
+            "struttura"
+          ],
+          "next": "half",
+          "reply": [
+            "Una pensione per cani? Costa più della mia vacanza."
+          ]
+        },
+        {
+          "match": [
+            "dog sitter",
+            "ragazzo",
+            "ragazza",
+            "studente",
+            "studentessa",
+            "pagare",
+            "qualcuno"
+          ],
+          "next": "half",
+          "reply": [
+            "Uno studente che ama i cani: non ci avevo pensato."
+          ]
+        },
+        {
+          "match": [
+            "famiglia",
+            "sorella",
+            "fratello",
+            "genitori",
+            "madre",
+            "padre",
+            "amici",
+            "vicino",
+            "vicina",
+            "collega"
+          ],
+          "next": "half",
+          "reply": [
+            "Ci avevo pensato, ma qualcuno mi deve ancora perdonare l'ultima volta."
+          ]
+        },
+        {
+          "match": [
+            "portarlo",
+            "portalo",
+            "portati",
+            "porterei",
+            "con te",
+            "con me",
+            "rimandare",
+            "rimanda"
+          ],
+          "next": "half",
+          "reply": [
+            "In aereo con quaranta chili di cane? Coraggioso."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Una pensione, un parente, un amico?"
+      ],
+      "hint": "Suggest something: Se fossi in te, chiederei a uno studente che abbia voglia di guadagnare qualcosa.",
+      "model": "Se fossi in te, chiederei a uno studente che abbia voglia di guadagnare qualcosa.",
+      "otherwise": "half",
+      "open": true,
+      "minContent": 1
+    },
+    {
+      "id": "half",
+      "say": [
+        "Senti, e se fosse solo per il primo fine settimana? Poi arriva mia sorella.",
+        "Facciamo così: solo due giorni, sabato e domenica. Poi ci pensa mia sorella. Che ne dici?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "va bene",
+            "volentieri",
+            "certo",
+            "lo tengo",
+            "con piacere",
+            "d'accordo",
+            "posso tenerlo",
+            "ci penso io",
+            "a patto che",
+            "purché",
+            "si può fare",
+            "ci sto",
+            "fattibile",
+            "mi va bene"
+          ],
+          "next": "terms"
+        },
+        {
+          "match": [
+            "non posso",
+            "non riesco",
+            "mi dispiace",
+            "purtroppo",
+            "solo che",
+            "impegno",
+            "impegni",
+            "difficile",
+            "complicato",
+            "allergico",
+            "allergica",
+            "viaggio",
+            "non me la sento",
+            "no",
+            "sono via",
+            "non ci sono",
+            "parto",
+            "neanche",
+            "nemmeno"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Niente, eh? Va bene, ho capito."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Due giorni soltanto. Si può fare?"
+      ],
+      "hint": "Accept with a condition, or stay kind and firm: Per due giorni si può fare, a patto che tu mi lasci tutto il necessario.",
+      "model": "Per due giorni si può fare, a patto che tu mi lasci tutto il necessario.",
+      "otherwise": "thanks",
+      "open": true,
+      "minContent": 1
+    },
+    {
+      "id": "terms",
+      "say": [
+        "Mi salvi la vita! Dimmi tu: a quali condizioni?",
+        "Non sai che peso mi togli. Però voglio fare le cose per bene: di che cosa hai bisogno?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "cibo",
+            "crocchette",
+            "mangiare",
+            "ciotola",
+            "necessario",
+            "guinzaglio",
+            "coperta"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Ti porto tutto io, anche la sua coperta."
+          ]
+        },
+        {
+          "match": [
+            "veterinario",
+            "numero",
+            "telefono",
+            "emergenza",
+            "chiamarti",
+            "rispondi"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Ti lascio tutti i numeri, e rispondo anche di notte."
+          ]
+        },
+        {
+          "match": [
+            "cena",
+            "offri",
+            "bottiglia",
+            "regalo",
+            "vino",
+            "pizza",
+            "ricambi",
+            "favore"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Una cena, come minimo. Scegli tu il posto."
+          ]
+        },
+        {
+          "match": [
+            "pulire",
+            "peli",
+            "divano",
+            "paghi",
+            "danni",
+            "casa"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Se rompe qualcosa, pago io. Parola mia."
+          ]
+        },
+        {
+          "match": [
+            "orari",
+            "passeggiate",
+            "istruzioni",
+            "abitudini",
+            "data",
+            "torni",
+            "giorni"
+          ],
+          "next": "thanks",
+          "reply": [
+            "Ti scrivo tutto, ora per ora."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Che cosa ti serve, in pratica?"
+      ],
+      "hint": "State your terms: Lo tengo volentieri, purché tu mi lasci il numero del veterinario.",
+      "model": "Lo tengo volentieri, purché tu mi lasci il numero del veterinario.",
+      "otherwise": "thanks",
+      "open": true,
+      "minContent": 3,
+      "followUp": [
+        "Tutto qui? Pensaci bene."
+      ]
+    },
+    {
+      "id": "thanks",
+      "say": [
+        "Comunque grazie, con te si può parlare chiaro. Non è che adesso ce l'hai con me?",
+        "Ti ringrazio, davvero. Dimmi la verità: ho esagerato a chiedertelo?"
+      ],
+      "expect": [
+        {
+          "match": [
+            "no",
+            "figurati",
+            "ci mancherebbe",
+            "affatto",
+            "macché",
+            "per niente",
+            "anzi",
+            "tranquillo",
+            "nessun problema",
+            "hai fatto bene"
+          ],
+          "next": "bye",
+          "reply": [
+            "Meno male."
+          ]
+        },
+        {
+          "match": [
+            "un po'",
+            "forse",
+            "esagerato",
+            "la prossima volta",
+            "insomma",
+            "sì"
+          ],
+          "next": "bye",
+          "reply": [
+            "Hai ragione, la prossima volta comincio da un caffè."
+          ]
+        }
+      ],
+      "reprompt": [
+        "Amici come prima?"
+      ],
+      "hint": "Reassure Marco: Ma figurati, ci mancherebbe! Hai fatto bene a chiedere.",
+      "model": "Ma figurati, ci mancherebbe! Hai fatto bene a chiedere.",
+      "otherwise": "bye",
+      "goal": true,
+      "anything": true
+    },
+    {
+      "id": "bye",
+      "say": [
+        "Allora scappo, che Bruno mi aspetta in macchina. Al volante, probabilmente. Ciao!",
+        "Ti mando una foto dalla spiaggia. E una di Bruno, che è più bello. Ciao!"
+      ],
+      "end": true
+    }
+  ],
+  "faq": [
+    {
+      "match": [
+        "dove vai",
+        "dove parti"
+      ],
+      "say": [
+        "In Portogallo, a camminare. Finalmente!"
+      ]
+    },
+    {
+      "match": [
+        "che razza è",
+        "di che razza è"
+      ],
+      "say": [
+        "Un po' di tutto. Soprattutto orso."
+      ]
+    },
+    {
+      "match": [
+        "quando parti"
+      ],
+      "say": [
+        "Sabato prossimo, la mattina presto."
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "it": "Mi piacerebbe aiutarti, solo che…",
+      "en": "I'd love to help you, it's just that…"
+    },
+    {
+      "it": "Non è che non voglia, è che…",
+      "en": "It's not that I don't want to, it's that…"
+    },
+    {
+      "it": "Non me la sento.",
+      "en": "I don't feel up to it."
+    },
+    {
+      "it": "Si può fare, a patto che…",
+      "en": "It can be done, on condition that…"
+    },
+    {
+      "it": "Ma figurati, ci mancherebbe!",
+      "en": "Don't be silly, of course not!"
+    }
+  ]
+}

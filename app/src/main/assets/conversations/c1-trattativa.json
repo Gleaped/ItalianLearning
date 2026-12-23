@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Prego, si accomodi. Voleva parlarmi?"
+    "Prego, si accomodi. Voleva parlarmi?",
+    "Buongiorno, venga, si sieda. Mi hanno detto che voleva vedermi."
    ],
    "expect": [
     {
@@ -53,7 +54,8 @@
   {
    "id": "ask",
    "say": [
-    "Mi dica pure, di che cosa si tratta?"
+    "Mi dica pure, di che cosa si tratta?",
+    "L'ascolto. Di che cosa voleva parlare?"
    ],
    "expect": [
     {
@@ -83,7 +85,8 @@
   {
    "id": "why",
    "say": [
-    "Capisco. Su quali basi ritiene di meritare un aumento?"
+    "Capisco. Su quali basi ritiene di meritare un aumento?",
+    "Va bene, parliamone. Che cosa è cambiato, nel Suo lavoro, per giustificare un aumento?"
    ],
    "expect": [
     {
@@ -119,7 +122,8 @@
   {
    "id": "budget",
    "say": [
-    "Non lo metto in dubbio, ma quest'anno il budget è piuttosto limitato."
+    "Non lo metto in dubbio, ma quest'anno il budget è piuttosto limitato.",
+    "Il Suo lavoro si vede, su questo non discuto. Il problema è che quest'anno i fondi sono pochi."
    ],
    "expect": [
     {
@@ -151,7 +155,8 @@
   {
    "id": "counter",
    "say": [
-    "Un aumento più alto adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?"
+    "Un aumento più alto adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?",
+    "Vediamo di trovare un punto d'incontro: il tre per cento da subito, e a giugno ne riparliamo in base ai risultati. Può andare?"
    ],
    "expect": [
     {
@@ -196,7 +201,8 @@
   {
    "id": "extras",
    "say": [
-    "Capisco. Oltre al tre per cento, potrei aggiungere un giorno di lavoro agile a settimana. Le andrebbe bene?"
+    "Capisco. Oltre al tre per cento, potrei aggiungere un giorno di lavoro agile a settimana. Le andrebbe bene?",
+    "Allora aggiungo qualcosa: oltre al tre per cento, un giorno alla settimana da casa. Così va meglio?"
    ],
    "expect": [
     {
@@ -241,7 +247,8 @@
   {
    "id": "close",
    "say": [
-    "Bene. Preparo una lettera con l'accordo e gliela mando entro venerdì."
+    "Bene. Preparo una lettera con l'accordo e gliela mando entro venerdì.",
+    "Siamo d'accordo, allora. Entro venerdì riceverà una lettera con tutti i dettagli."
    ],
    "expect": [
     {
@@ -271,7 +278,8 @@
   {
    "id": "bye",
    "say": [
-    "Grazie a lei. Continui così."
+    "Grazie a lei. Continui così.",
+    "Grazie a lei. Averne, di persone così."
    ],
    "end": true
   }

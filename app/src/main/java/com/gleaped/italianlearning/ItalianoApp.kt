@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning
 
+import com.gleaped.italianlearning.ui.settings.restartApp
 import com.gleaped.italianlearning.data.progress.MockRepository
 import com.gleaped.italianlearning.data.backup.BackupRepository
 import android.app.Application
@@ -29,12 +30,20 @@ import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Hand-wired dependencies; the app is small enough not to need a DI framework. */
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** Starts the app afresh in a moment, so that every store reads its file again. */
+    suspend fun restartSoon() {
+        delay(1_500)
+        restartApp(appContext)
+    }
+
     val database: AppDatabase by lazy { AppDatabase.build(appContext) }
     val settings: SettingsRepository by lazy { SettingsRepository(appContext) }
     val content: ContentRepository by lazy { ContentRepository(appContext, settings) }

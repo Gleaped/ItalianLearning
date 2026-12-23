@@ -36,7 +36,8 @@ class WritingRepository(context: Context) {
         loaded = true
     }
 
-    suspend fun save(entry: SavedWriting) = update { WritingLog.add(it, entry.copy(scores = WritingLog.cleanScores(entry.scores))) }
+    /** False when the phone could not store the text, for example because it is full. */
+    suspend fun save(entry: SavedWriting): Boolean = update { WritingLog.add(it, entry.copy(scores = WritingLog.cleanScores(entry.scores))) }
 
     suspend fun delete(id: String) = update { list -> list.filter { it.id != id } }
 
@@ -44,14 +45,16 @@ class WritingRepository(context: Context) {
     suspend fun replaceAll(entries: List<SavedWriting>) =
         update { entries.filter { it.text.isNotBlank() }.distinctBy { it.id }.take(WritingLog.LIMIT) }
 
-    private suspend fun update(change: (List<SavedWriting>) -> List<SavedWriting>) = mutex.withLock {
+    private suspend fun update(change: (List<SavedWriting>) -> List<SavedWriting>): Boolean = mutex.withLock {
         ensureLoaded()
         val next = change(_entries.value)
-        if (next == _entries.value) return@withLock
-        _entries.value = next
-        withContext(Dispatchers.IO) {
+        if (next == _entries.value) return@withLock true
+        val stored = withContext(Dispatchers.IO) {
             // Written to a temporary file first, so a crash cannot leave half a file behind.
             SideFile.write(file, WritingLog.encode(next))
         }
+        // The list shows only what is really kept.
+        if (stored) _entries.value = next
+        stored
     }
 }

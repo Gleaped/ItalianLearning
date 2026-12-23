@@ -59,7 +59,7 @@
         },
         {
           "type": "gap_fill",
-          "sentence": "Il ___ di casa è stato complicato. (TRASFERIRE)",
+          "sentence": "Il ___ a Milano è stato complicato. (TRASFERIRE)",
           "answers": [
             "trasferimento"
           ],
@@ -148,7 +148,7 @@
             "stanco",
             "stanca"
           ],
-          "explanation": "stancare → stanco (participio usato come aggettivo).",
+          "explanation": "stancare → stanco (aggettivo; il participio è «stancato»).",
           "id": "celi-10-l2-e02"
         },
         {
@@ -194,7 +194,7 @@
           "answers": [
             "facilmente"
           ],
-          "explanation": "facile → facilmente (la -e finale resta).",
+          "explanation": "facile → facilmente (gli aggettivi in -le e -re perdono la -e finale).",
           "id": "celi-10-l2-e07"
         },
         {
@@ -338,7 +338,7 @@
               "right": "disaccordo"
             }
           ],
-          "explanation": "Riconosci il suffisso: indica la categoria della parola.",
+          "explanation": "Riconosci il prefisso: in-, s- e dis- formano il contrario.",
           "id": "celi-10-l3-e09"
         }
       ]
@@ -437,7 +437,7 @@
         },
         {
           "type": "gap_fill",
-          "sentence": "La ___ del museo è gratuita la domenica. (ENTRARE)",
+          "sentence": "L'___ al museo è gratuita la domenica. (ENTRARE)",
           "answers": [
             "entrata"
           ],

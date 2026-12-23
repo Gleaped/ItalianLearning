@@ -21,6 +21,22 @@ class SnapshotsTest {
     }
 
     @Test
+    fun aCopyFromAWrongClockNeverStopsTheNextOne() {
+        assertTrue(Snapshots.due(listOf(900), 100))
+        val names = (1..6).map { "italiano-copy-2026-12-0$it-100000.json" } + "italiano-copy-2031-01-01-100000.json"
+        assertEquals(listOf("italiano-copy-2031-01-01-100000.json"), Snapshots.surplus(names, LocalDate.of(2026, 12, 23)))
+    }
+
+    @Test
+    fun copiesBeforeARestoreDoNotPushOutTheWeeklyOnes() {
+        val weekly = (1..6).map { "italiano-copy-2026-11-0$it-100000.json" }
+        val before = (1..4).map { Snapshots.fileName(LocalDate.of(2026, 12, it).atTime(10, 0), beforeChange = true) }
+        assertTrue(before.none(Snapshots::isWeekly))
+        assertEquals(LocalDate.of(2026, 12, 1), Snapshots.dayOf(before.first()))
+        assertEquals(listOf(before.first()), Snapshots.surplus(weekly + before, LocalDate.of(2026, 12, 23)))
+    }
+
+    @Test
     fun onlyTheAppsOwnCopiesAreListed() {
         val day = LocalDate.of(2026, 12, 23)
         assertEquals(day, Snapshots.dayOf(Snapshots.fileName(day.atTime(17, 35))))

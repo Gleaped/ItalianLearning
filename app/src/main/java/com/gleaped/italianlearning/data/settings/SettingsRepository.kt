@@ -16,6 +16,7 @@ import com.gleaped.italianlearning.domain.practice.SoundDrill
 import com.gleaped.italianlearning.domain.practice.SoundScore
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -35,6 +36,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -197,7 +199,7 @@ class SettingsRepository(context: Context) {
     suspend fun lessonCheckpoint(lessonId: String): LessonCheckpoint? = lessonCheckpoints.first().firstOrNull { it.lessonId == lessonId }
 
     suspend fun saveLessonCheckpoint(checkpoint: LessonCheckpoint) =
-        store.edit {
+        edit {
             val saved = LessonCheckpointCodec.decodeAll(it[Keys.lessonCheckpoint])
             it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encodeAll(LessonCheckpointCodec.put(saved, checkpoint))
         }
@@ -228,7 +230,7 @@ class SettingsRepository(context: Context) {
     }
 
     /** What a reset clears besides the progress itself: counters and logs, not choices. */
-    suspend fun clearLearnerData() = store.edit { p ->
+    suspend fun clearLearnerData() = edit { p ->
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
@@ -237,12 +239,12 @@ class SettingsRepository(context: Context) {
     }
 
     /** That lesson is done, or starts over. */
-    suspend fun clearLessonCheckpoint(lessonId: String) = store.edit {
+    suspend fun clearLessonCheckpoint(lessonId: String) = edit {
         val left = LessonCheckpointCodec.remove(LessonCheckpointCodec.decodeAll(it[Keys.lessonCheckpoint]), lessonId)
         it[Keys.lessonCheckpoint] = LessonCheckpointCodec.encodeAll(left)
     }
 
-    suspend fun clearLessonCheckpoints() = store.edit { it.remove(Keys.lessonCheckpoint) }
+    suspend fun clearLessonCheckpoints() = edit { it.remove(Keys.lessonCheckpoint) }
 
     val settings: Flow<Settings> = store.data.map { p ->
         val defaults = Settings()
@@ -291,37 +293,37 @@ class SettingsRepository(context: Context) {
     /** Words opened in the dictionary, most recent first. */
     val recentLookups: Flow<List<String>> = store.data.map { RecentLookups.decode(it[Keys.recentLookups]) }.distinctUntilChanged()
 
-    suspend fun addRecentLookup(lemma: String) = store.edit { p ->
+    suspend fun addRecentLookup(lemma: String) = edit { p ->
         p[Keys.recentLookups] = RecentLookups.encode(RecentLookups.add(RecentLookups.decode(p[Keys.recentLookups]), lemma))
     }
 
-    suspend fun clearRecentLookups() = store.edit { it.remove(Keys.recentLookups) }
+    suspend fun clearRecentLookups() = edit { it.remove(Keys.recentLookups) }
 
     suspend fun current(): Settings = settings.first()
     suspend fun currentReminderState(): ReminderState = reminderState.first()
 
-    suspend fun setSpeechRate(value: Float) = store.edit { it[Keys.speechRate] = value }
-    suspend fun setAutoPlay(value: Boolean) = store.edit { it[Keys.autoPlay] = value }
-    suspend fun setSpeechPractice(value: Boolean) = store.edit { it[Keys.speechPractice] = value }
-    suspend fun setWhisperEnabled(value: Boolean) = store.edit { it[Keys.whisperEnabled] = value }
-    suspend fun setWhisperModel(id: String) = store.edit { it[Keys.whisperModel] = id }
+    suspend fun setSpeechRate(value: Float) = edit { it[Keys.speechRate] = value }
+    suspend fun setAutoPlay(value: Boolean) = edit { it[Keys.autoPlay] = value }
+    suspend fun setSpeechPractice(value: Boolean) = edit { it[Keys.speechPractice] = value }
+    suspend fun setWhisperEnabled(value: Boolean) = edit { it[Keys.whisperEnabled] = value }
+    suspend fun setWhisperModel(id: String) = edit { it[Keys.whisperModel] = id }
 
     /** Speaking steps are typed until [untilMillis]; 0 turns the microphone back on. */
-    suspend fun setQuietSpeechUntil(untilMillis: Long) = store.edit { it[Keys.quietSpeechUntil] = untilMillis }
+    suspend fun setQuietSpeechUntil(untilMillis: Long) = edit { it[Keys.quietSpeechUntil] = untilMillis }
 
     /** The day (epoch day) the daily mix was last finished; 0 = never. */
     val lastMixDay: Flow<Long> = store.data.map { it[Keys.lastMixDay] ?: 0L }.distinctUntilChanged()
 
-    suspend fun markWhatsNewSeen(id: Int) = store.edit { it[Keys.whatsNewSeen] = id }
+    suspend fun markWhatsNewSeen(id: Int) = edit { it[Keys.whatsNewSeen] = id }
 
-    suspend fun markRecapSeen(weekStart: Long) = store.edit { it[Keys.recapSeenWeek] = weekStart }
+    suspend fun markRecapSeen(weekStart: Long) = edit { it[Keys.recapSeenWeek] = weekStart }
 
-    suspend fun markMixDone(epochDay: Long) = store.edit { it[Keys.lastMixDay] = epochDay }
+    suspend fun markMixDone(epochDay: Long) = edit { it[Keys.lastMixDay] = epochDay }
 
     /** The day (epoch day) the daily speaking round was last finished; 0 = never. */
     val lastSpeakDay: Flow<Long> = store.data.map { it[Keys.lastSpeakDay] ?: 0L }.distinctUntilChanged()
 
-    suspend fun markSpeakDone(epochDay: Long) = store.edit { it[Keys.lastSpeakDay] = epochDay }
+    suspend fun markSpeakDone(epochDay: Long) = edit { it[Keys.lastSpeakDay] = epochDay }
 
     /** The day (epoch day) a guided session was last finished; 0 = never. */
     val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
@@ -329,13 +331,13 @@ class SettingsRepository(context: Context) {
     /** The day (epoch day) the monthly look back was last put off; 0 = never. */
     val monthlyPutOffDay: Flow<Long> = store.data.map { it[Keys.monthlyPutOffDay] ?: 0L }.distinctUntilChanged()
 
-    suspend fun putOffMonthly(epochDay: Long) = store.edit { it[Keys.monthlyPutOffDay] = epochDay }
+    suspend fun putOffMonthly(epochDay: Long) = edit { it[Keys.monthlyPutOffDay] = epochDay }
 
     /** How many guided sessions have been finished; what alternates between sessions goes by this. */
     val sessionCount: Flow<Int> = store.data.map { it[Keys.sessionCount] ?: 0 }.distinctUntilChanged()
 
     /** The day counts as done; [nextRound] false keeps the plan where it was, for a session stopped before its first step was over. */
-    suspend fun markSessionDone(epochDay: Long, nextRound: Boolean = true) = store.edit {
+    suspend fun markSessionDone(epochDay: Long, nextRound: Boolean = true) = edit {
         it[Keys.lastSessionDay] = epochDay
         if (nextRound) it[Keys.sessionCount] = (it[Keys.sessionCount] ?: 0) + 1
     }
@@ -343,34 +345,34 @@ class SettingsRepository(context: Context) {
     /** The length the learner chose last for the day's session. */
     val sessionLength: Flow<SessionLength> = store.data.map { SessionLength.of(it[Keys.sessionLength]) }.distinctUntilChanged()
 
-    suspend fun setSessionLength(value: SessionLength) = store.edit { it[Keys.sessionLength] = value.name }
+    suspend fun setSessionLength(value: SessionLength) = edit { it[Keys.sessionLength] = value.name }
 
     /** Whether the reminder offered after the first session has been answered. */
     val reminderAsked: Flow<Boolean> = store.data.map { it[Keys.reminderAsked] ?: false }.distinctUntilChanged()
 
-    suspend fun markReminderAsked() = store.edit { it[Keys.reminderAsked] = true }
+    suspend fun markReminderAsked() = edit { it[Keys.reminderAsked] = true }
 
     /** The learner's classified mistakes, oldest first (see [ErrorLog]). */
     val errorLog: Flow<List<ErrorEntry>> = store.data.map { ErrorLog.parse(it[Keys.errorLog].orEmpty()) }.distinctUntilChanged()
 
-    suspend fun logError(entry: ErrorEntry) = store.edit {
+    suspend fun logError(entry: ErrorEntry) = edit {
         it[Keys.errorLog] = ErrorLog.serialize(ErrorLog.append(ErrorLog.parse(it[Keys.errorLog].orEmpty()), entry))
     }
 
-    suspend fun dropLastError() = store.edit {
+    suspend fun dropLastError() = edit {
         it[Keys.errorLog] = ErrorLog.serialize(ErrorLog.parse(it[Keys.errorLog].orEmpty()).dropLast(1))
     }
     /** Words heard on Radio, for "Quanto italiano". */
     val radioWords: Flow<HeardWords> = store.data.map { HeardWords.decode(it[Keys.radioWords].orEmpty()) }.distinctUntilChanged()
 
-    suspend fun addRadioWords(words: Int, today: Long) = store.edit {
+    suspend fun addRadioWords(words: Int, today: Long) = edit {
         it[Keys.radioWords] = HeardWords.decode(it[Keys.radioWords].orEmpty()).plus(words, today).encode()
     }
 
     /** The words of the last walks and their day, so the next walk brings others ([WalkRound.choose]). */
     suspend fun walked(): Map<String, Long> = WalkRound.decodeWalked(store.data.first()[Keys.walked].orEmpty())
 
-    suspend fun markWalked(cardId: String, today: Long) = store.edit {
+    suspend fun markWalked(cardId: String, today: Long) = edit {
         it[Keys.walked] = WalkRound.encodeWalked(WalkRound.decodeWalked(it[Keys.walked].orEmpty()) + (cardId to today), today)
     }
 
@@ -379,14 +381,14 @@ class SettingsRepository(context: Context) {
         store.data.map { SoundDrill.parseScores(it[Keys.soundScores].orEmpty()) }.distinctUntilChanged()
     val soundSeconds: Flow<Long> = store.data.map { it[Keys.soundSeconds] ?: 0L }.distinctUntilChanged()
 
-    suspend fun recordSound(contrastId: String, right: Boolean) = store.edit {
+    suspend fun recordSound(contrastId: String, right: Boolean) = edit {
         val old = SoundDrill.parseScores(it[Keys.soundScores].orEmpty())
         it[Keys.soundScores] = SoundDrill.serializeScores(SoundDrill.record(old, contrastId, right))
     }
 
-    suspend fun addSoundSeconds(seconds: Long) = store.edit { it[Keys.soundSeconds] = (it[Keys.soundSeconds] ?: 0L) + seconds }
+    suspend fun addSoundSeconds(seconds: Long) = edit { it[Keys.soundSeconds] = (it[Keys.soundSeconds] ?: 0L) + seconds }
 
-    suspend fun setCoreWordsPerDay(value: Int) { store.edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
+    suspend fun setCoreWordsPerDay(value: Int) { edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
 
     /** Where the core deck stands: the frequency rank to continue after, and the day it last added words. */
     suspend fun coreDeckState(): Pair<Int, Long> {
@@ -396,7 +398,7 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun saveCoreDeckState(nextRank: Int, day: Long) {
-        store.edit {
+        edit {
             it[Keys.coreNextRank] = nextRank
             it[Keys.coreLastDay] = day
         }
@@ -404,7 +406,7 @@ class SettingsRepository(context: Context) {
 
     /** Sets the exam day (an epoch day); 0 clears it. */
     suspend fun setExamDate(epochDay: Long) {
-        store.edit { prefs ->
+        edit { prefs ->
             if (epochDay > 0) {
                 prefs[Keys.examDate] = epochDay
             } else {
@@ -413,35 +415,35 @@ class SettingsRepository(context: Context) {
         }
     }
 
-    suspend fun setVoiceName(value: String) = store.edit { it[Keys.voiceName] = value }
+    suspend fun setVoiceName(value: String) = edit { it[Keys.voiceName] = value }
 
-    suspend fun setVoiceStyle(value: String) = store.edit { it[Keys.voiceStyle] = value }
-    suspend fun setListenFirst(value: Boolean) = store.edit { it[Keys.listenFirst] = value }
-    suspend fun setHandsFree(value: Boolean) = store.edit { it[Keys.handsFree] = value }
-    suspend fun setDailyNewCards(value: Int) = store.edit { it[Keys.dailyNewCards] = value }
+    suspend fun setVoiceStyle(value: String) = edit { it[Keys.voiceStyle] = value }
+    suspend fun setListenFirst(value: Boolean) = edit { it[Keys.listenFirst] = value }
+    suspend fun setHandsFree(value: Boolean) = edit { it[Keys.handsFree] = value }
+    suspend fun setDailyNewCards(value: Int) = edit { it[Keys.dailyNewCards] = value }
 
-    suspend fun setDesiredRetention(percent: Int) = store.edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }
-    suspend fun setStartLevel(value: StartLevel) = store.edit { it[Keys.startLevel] = value.id }
-    suspend fun setUnlockAll(value: Boolean) = store.edit { it[Keys.unlockAll] = value }
-    suspend fun setUiStyle(value: UiStyle) = store.edit { it[Keys.uiStyle] = value.name }
-    suspend fun setThemeMode(value: ThemeMode) = store.edit { it[Keys.theme] = value.name }
-    suspend fun setRemindersPaused(value: Boolean) = store.edit { it[Keys.remindersPaused] = value }
-    suspend fun setQuietAfterPractice(value: Boolean) = store.edit { it[Keys.quietAfterPractice] = value }
-    suspend fun markOpened(nowMillis: Long) = store.edit { it[Keys.lastOpened] = nowMillis }
-    suspend fun markReminderFired(nowMillis: Long) = store.edit { it[Keys.lastFired] = nowMillis }
-    suspend fun setReminderGrammar(value: Boolean) = store.edit { it[Keys.reminderGrammar] = value }
-    suspend fun setReminderReview(value: Boolean) = store.edit { it[Keys.reminderReview] = value }
-    suspend fun setReminderNextLesson(value: Boolean) = store.edit { it[Keys.reminderNextLesson] = value }
-    suspend fun setTextSize(value: TextSize) = store.edit { it[Keys.textSize] = value.name }
+    suspend fun setDesiredRetention(percent: Int) = edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }
+    suspend fun setStartLevel(value: StartLevel) = edit { it[Keys.startLevel] = value.id }
+    suspend fun setUnlockAll(value: Boolean) = edit { it[Keys.unlockAll] = value }
+    suspend fun setUiStyle(value: UiStyle) = edit { it[Keys.uiStyle] = value.name }
+    suspend fun setThemeMode(value: ThemeMode) = edit { it[Keys.theme] = value.name }
+    suspend fun setRemindersPaused(value: Boolean) = edit { it[Keys.remindersPaused] = value }
+    suspend fun setQuietAfterPractice(value: Boolean) = edit { it[Keys.quietAfterPractice] = value }
+    suspend fun markOpened(nowMillis: Long) = edit { it[Keys.lastOpened] = nowMillis }
+    suspend fun markReminderFired(nowMillis: Long) = edit { it[Keys.lastFired] = nowMillis }
+    suspend fun setReminderGrammar(value: Boolean) = edit { it[Keys.reminderGrammar] = value }
+    suspend fun setReminderReview(value: Boolean) = edit { it[Keys.reminderReview] = value }
+    suspend fun setReminderNextLesson(value: Boolean) = edit { it[Keys.reminderNextLesson] = value }
+    suspend fun setTextSize(value: TextSize) = edit { it[Keys.textSize] = value.name }
 
     /** Saves the learner's name (trimmed, at most 30 characters) and ends the first-run prompt. */
-    suspend fun setUserName(value: String) = store.edit {
+    suspend fun setUserName(value: String) = edit {
         it[Keys.userName] = LearnerName.clean(value)
         it[Keys.onboarded] = true
     }
 
     /** Ends the first-run welcome with everything chosen in it; a blank [name] leaves the name unset. */
-    suspend fun finishWelcome(name: String, startLevel: StartLevel, voiceStyle: String) = store.edit {
+    suspend fun finishWelcome(name: String, startLevel: StartLevel, voiceStyle: String) = edit {
         LearnerName.clean(name).takeIf { n -> n.isNotEmpty() }?.let { n -> it[Keys.userName] = n }
         it[Keys.startLevel] = startLevel.id
         it[Keys.voiceStyle] = voiceStyle
@@ -451,23 +453,35 @@ class SettingsRepository(context: Context) {
     }
 
     /** Ends the first-run welcome without choices (a backup was restored instead). */
-    suspend fun skipWelcome() = store.edit { it[Keys.onboarded] = true }
+    suspend fun skipWelcome() = edit { it[Keys.onboarded] = true }
 
     /** Records a posted reminder: advances the rotation and, for a grammar tip, its history. */
-    suspend fun recordReminder(nowMillis: Long, tipId: String?) = store.edit { p ->
+    suspend fun recordReminder(nowMillis: Long, tipId: String?) = edit { p ->
         p[Keys.lastFired] = nowMillis
         p[Keys.reminderSequence] = (p[Keys.reminderSequence] ?: 0L) + 1
         if (tipId != null) p[Keys.tipHistory] = encodeHistory(TipSelector.recordShown(decodeHistory(p[Keys.tipHistory]), tipId))
     }
 
     /** A tip seen in the app counts as shown, so a reminder does not repeat it straight away. */
-    suspend fun markTipShown(tipId: String) = store.edit { p ->
+    suspend fun markTipShown(tipId: String) = edit { p ->
         p[Keys.tipHistory] = encodeHistory(TipSelector.recordShown(decodeHistory(p[Keys.tipHistory]), tipId))
     }
 
-    suspend fun markUnitOpened(unitId: String) = store.edit { p ->
+    suspend fun markUnitOpened(unitId: String) = edit { p ->
         val current = p[Keys.openedUnits] ?: emptySet()
         if (unitId !in current) p[Keys.openedUnits] = current + unitId
+    }
+
+    /**
+     * Changes the settings. On a full phone the change is lost rather than the app: none of these is worth a crash
+     * in the middle of a lesson.
+     */
+    private suspend fun edit(change: (MutablePreferences) -> Unit) {
+        try {
+            store.edit { change(it) }
+        } catch (e: IOException) {
+            // Nothing was changed; the next one may fit.
+        }
     }
 
     private companion object {

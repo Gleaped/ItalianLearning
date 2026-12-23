@@ -397,7 +397,7 @@
             },
             {
               "answers": [
-                "professioni"
+                "professioni", "funzioni"
               ],
               "options": [
                 "quattro",
@@ -409,7 +409,7 @@
             },
             {
               "answers": [
-                "funzioni"
+                "funzioni", "professioni"
               ],
               "options": [
                 "quattro",

@@ -305,4 +305,25 @@ class GuidedSessionTest {
         assertTrue(drills.zipWithNext().none { (a, b) -> a == b })
         assertTrue("$drills", drills.toSet().size > 5)
     }
+
+    @Test
+    fun theExamComesBeforeC1OnlyWithADateAhead() {
+        assertEquals("exam", DayPlan.mainLesson("C1", "c1", "exam", examAhead = true))
+        assertEquals("c1", DayPlan.mainLesson("C1", "c1", "exam", examAhead = false))
+        assertEquals("b2", DayPlan.mainLesson("B2", "b2", "exam", examAhead = true))
+        assertEquals("exam", DayPlan.mainLesson("C1", null, "exam", examAhead = false))
+        assertNull(DayPlan.mainLesson<String>("C1", null, null, examAhead = false))
+    }
+
+    @Test
+    fun afterTheCourseTheLearnersOwnWordsTakeTurns() {
+        val writing = PlanItem("w", "Lettera", 12, "celi-16")
+        val steps = (0 until 32).map { round ->
+            DayPlan.plan(SessionLength.NORMAL, DayInput(round = round, level = "C1", reviewReady = 10, speakAvailable = true, mixAvailable = true, writing = writing, reading = PlanItem("r", "Testo", 6), listening = PlanItem("l", "Ascolto", 6), scene = PlanItem("s", "Scena", 4)))
+        }
+        val routes = steps.flatten().map { it.route }
+        listOf("diary", "fluency", "dictogloss").forEach { route -> assertTrue(route, routes.count { it == route } >= 3) }
+        assertTrue(steps.flatten().count { it.lessonId == "w" } >= 3)
+        assertTrue(steps.all { it.size in 2..DayPlan.MAX_STEPS })
+    }
 }

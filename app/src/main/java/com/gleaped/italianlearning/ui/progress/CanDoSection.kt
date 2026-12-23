@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.ui.progress
 
 import com.gleaped.italianlearning.domain.progress.Retention
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,9 +45,11 @@ fun CanDoSection() {
     val items = CanDo.items(c.course, c.units, completed)
     val done = items.filter { it.done }.asReversed()
     val attempts by container.learning.attempts.collectAsStateWithLifecycle(emptyList())
-    val held = remember(attempts, c) {
-        val unitOf = c.units.values.flatMap { u -> u.lessons.map { it.id to u.id } }.toMap()
-        Retention.heldUnits(attempts, unitOf::get)
+    val held by produceState(emptySet<String>(), attempts, c) {
+        value = withContext(Dispatchers.Default) {
+            val unitOf = c.units.values.flatMap { u -> u.lessons.map { it.id to u.id } }.toMap()
+            Retention.heldUnits(attempts, unitOf::get)
+        }
     }
     val start by remember { container.settings.settings.map { it.startLevel } }.collectAsStateWithLifecycle(null)
     val next = start?.let { CanDo.next(items, it) }

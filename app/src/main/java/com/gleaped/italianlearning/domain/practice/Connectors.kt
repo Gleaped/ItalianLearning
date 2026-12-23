@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.grading.GradeResult
 import com.gleaped.italianlearning.domain.grading.Grader
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlin.random.Random
 
 /** One connector gap: [s] has ___ for each blank; [answer] and each of [wrong] fill them, blanks joined by |. [en] is the meaning asked for, where more than one word would fit. */
@@ -60,8 +61,8 @@ object ConnectorDrill {
         ConnectorQuestion(gap, (listOf(gap.answer) + gap.wrong).distinct().shuffled(random))
 
     /**
-     * A round: the gaps due again first ([DrillMemory.pick]), then new ones at or below [maxLevel],
-     * shuffled, then harder ones if there aren't enough.
+     * A round: the gaps due again first ([DrillMemory.pick]), then new ones at [maxLevel], then easier ones,
+     * and harder ones only if there aren't enough.
      */
     fun round(
         gaps: List<ConnectorGap>,
@@ -71,9 +72,6 @@ object ConnectorDrill {
         memory: Map<String, ItemMemory> = emptyMap(),
         today: Long = 0,
     ): List<ConnectorQuestion> {
-        val order = listOf("A1", "A2", "B1", "B2", "C1")
-        val cap = order.indexOf(maxLevel).let { if (it < 0) order.size else it }
-        val (fit, above) = gaps.partition { order.indexOf(it.level) <= cap }
-        return DrillMemory.pick(fit.shuffled(random) + above.shuffled(random), { it.id }, memory, today, size, random).map { question(it, random) }
+        return DrillMemory.pick(gaps.shuffled(random).sortedBy { StartLevel.distance(it.level, maxLevel) }, { it.id }, memory, today, size, random).map { question(it, random) }
     }
 }

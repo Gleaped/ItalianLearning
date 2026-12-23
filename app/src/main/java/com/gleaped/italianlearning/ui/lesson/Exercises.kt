@@ -1319,6 +1319,7 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
     val drafts = LocalContext.current.let { context -> remember { Drafts(context) } }
     var text by remember(e) { mutableStateOf(drafts.read(e.id)) }
     var selfCheck by remember(e) { mutableStateOf(false) }
+    var notSaved by remember(e) { mutableStateOf(false) }
     val checked = remember(e) { mutableStateListOf(*Array(e.checklist.size) { false }) }
     val scores = remember(e) { mutableStateMapOf<String, Int>() }
     val container = LocalAppContainer.current
@@ -1412,8 +1413,10 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
                     scores = scores.toMap(),
                 )
                 // Outlives this screen, so the text is kept even if the lesson is closed straight away.
-                container.appScope.launch { container.writing.save(saved) }
-                drafts.keep(e.id, "")
+                container.appScope.launch {
+                    // The draft goes only once the text is safely stored.
+                    if (container.writing.save(saved)) drafts.keep(e.id, "") else notSaved = true
+                }
                 val short = if (words < e.minWords) "Aim for at least ${e.minWords} words next time. " else ""
                 val note = short + "Your text is saved under Progress, I miei testi."
                 val ticked = if (e.checklist.isEmpty()) 1.0 else checked.count { it }.toDouble() / e.checklist.size
@@ -1424,6 +1427,13 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
                 }
                 actions.answer(Feedback(verdict, note = note, share = share))
             })
+            if (notSaved) {
+                Text(
+                    "Your text could not be saved to I miei testi, because the phone may be full. It is kept as a draft and will be here when you open this lesson again.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             if (answered && sayIt) SayWhatYouWroteCard(text.trim(), words)
         }
     }

@@ -251,7 +251,7 @@
           "options": [
             "Con una prova definitiva: i corsi sono troppo difficili",
             "Con il costo dei corsi online",
-            "Con una ipotesi: manca il contatto informale",
+            "Con un'ipotesi: manca il contatto informale",
             "Con la scarsa qualità dei computer"
           ],
           "answer": 2,
@@ -498,7 +498,7 @@
           "type": "listen_choose",
           "id": "lib-a-b2-03-l6-e02",
           "stage": "practise",
-          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupavo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagnavo bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
+          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagno bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
           "question": "Per quale motivo la candidata vuole cambiare lavoro?",
           "options": [
             "Vuole uno stipendio più alto",
@@ -513,7 +513,7 @@
           "type": "listen_choose",
           "id": "lib-a-b2-03-l6-e03",
           "stage": "practise",
-          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupavo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagnavo bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
+          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagno bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
           "question": "Che cosa ammette la candidata a proposito del proprio carattere?",
           "options": [
             "Arriva spesso in ritardo",
@@ -528,7 +528,7 @@
           "type": "listen_choose",
           "id": "lib-a-b2-03-l6-e04",
           "stage": "practise",
-          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupavo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagnavo bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
+          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagno bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
           "question": "Quale condizione pone la candidata per lavorare il sabato?",
           "options": [
             "Che il sabato sia pagato il doppio",
@@ -543,7 +543,7 @@
           "type": "listen_choose",
           "id": "lib-a-b2-03-l6-e05",
           "stage": "practise",
-          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupavo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagnavo bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
+          "audioText": "Si accomodi, signora Bellini. Ho letto il suo curriculum: lavora da sei anni come addetta alla logistica, giusto? — Sì, esatto, in una piccola azienda di spedizioni. Mi occupo soprattutto di coordinare gli arrivi della merce, ma da un anno gestisco anche due colleghi. — Interessante. Perché vuole cambiare? — Be', diciamo che l'azienda è stata venduta e, ecco, l'ambiente non è più quello di prima. Non è una questione di stipendio, anzi, guadagno bene; cerco un posto dove poter crescere. — Capisco. Qual è il suo punto debole? — Mah, forse tendo a voler controllare tutto personalmente e a volte faccio fatica a delegare. Però ci sto lavorando. — Bene. Le dico com'è la posizione: contratto di un anno, con possibilità di rinnovo, trentotto ore settimanali e qualche sabato mattina al mese. — I sabati non sono un problema, purché siano programmati con un po' di anticipo. — Questo possiamo garantirlo. Le faremo sapere entro dieci giorni; nel frattempo, se ha domande, può scrivermi.",
           "question": "Che cosa succederà dopo il colloquio?",
           "options": [
             "L'azienda risponderà entro dieci giorni",
@@ -568,7 +568,7 @@
           "stage": "learn",
           "front": "purché",
           "back": "provided that, as long as",
-          "example": "Vengo purché sia con un po' di anticipo."
+          "example": "Lavoro volentieri il sabato, purché me lo diciate con un po' di anticipo."
         }
       ]
     }
@@ -632,7 +632,7 @@
     {
       "it": "purché",
       "en": "provided that, as long as",
-      "example": "Vengo purché sia con un po' di anticipo."
+      "example": "Lavoro volentieri il sabato, purché me lo diciate con un po' di anticipo."
     }
   ]
 }

@@ -96,6 +96,9 @@ object Growth {
         "sebbene", "benché", "nonostante", "purché", "affinché", "tuttavia", "eppure", "anzi", "dunque",
         "perciò", "quindi", "pertanto", "inoltre", "insomma", "cioè", "ovvero", "infatti", "invece", "comunque",
         "siccome", "poiché", "mentre", "quando", "perché", "però", "allora", "poi", "anche se", "finché", "appena",
+        "ma", "in primo luogo", "infine", "prima di tutto", "per questo", "di conseguenza", "così", "intanto", "oppure",
+        "purtroppo", "fortunatamente", "d'altronde", "qualora", "del resto", "laddove", "malgrado", "pur di", "nondimeno",
+        "oltretutto", "ossia", "in altre parole", "in secondo luogo", "a condizione che", "non a caso", "di fatto", "in ogni caso", "altrimenti",
     ).sortedByDescending { it.length }
 
     private val WORD = Regex("[\\p{L}]+(?:'[\\p{L}]+)?|[\\p{L}]+'")

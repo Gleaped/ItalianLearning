@@ -72,7 +72,7 @@
           "gaps": [
             {
               "answers": [
-                "romanzo"
+                "romanzo", "libro"
               ],
               "options": [
                 "romanzo",
@@ -108,7 +108,7 @@
             },
             {
               "answers": [
-                "libro"
+                "libro", "romanzo"
               ],
               "options": [
                 "romanzo",
@@ -330,7 +330,7 @@
               "answer": 3
             },
             {
-              "question": "Come la considerano alcuni?",
+              "question": "Come considerano alcuni questa tendenza?",
               "options": [
                 "Una legge",
                 "Un obbligo sociale",
