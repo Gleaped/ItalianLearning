@@ -178,6 +178,19 @@
    "expect": [
     {
      "match": [
+      "cinema troppo",
+      "troppo caro",
+      "costa troppo",
+      "non mi piace il cinema",
+      "cinema non mi piace"
+     ],
+     "next": "music",
+     "reply": [
+      "Allora il concerto: è gratis!"
+     ]
+    },
+    {
+     "match": [
       "cinema",
       "film"
      ],
@@ -397,6 +410,19 @@
    "expect": [
     {
      "match": [
+      "vengo a prenderti",
+      "ti vengo a prendere",
+      "passo a prenderti",
+      "passo io",
+      "in macchina"
+     ],
+     "next": "late",
+     "reply": [
+      "Grazie, mi fa molto comodo!"
+     ]
+    },
+    {
+     "match": [
       "a casa tua",
       "da te",
       "casa tua"
@@ -431,6 +457,18 @@
      "next": "late",
      "reply": [
       "Perfetto, so dov'è."
+     ]
+    },
+    {
+     "match": [
+      "decidi tu",
+      "scegli tu",
+      "dove vuoi",
+      "come vuoi"
+     ],
+     "next": "late",
+     "reply": [
+      "Allora davanti alla fontana, in piazza."
      ]
     }
    ],
@@ -473,7 +511,10 @@
       "messaggio",
       "solito",
       "cinque minuti",
-      "dieci minuti"
+      "dieci minuti",
+      "sempre",
+      "lo so",
+      "ti conosco"
      ],
      "next": "bye",
      "reply": [

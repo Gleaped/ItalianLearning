@@ -28,11 +28,31 @@
    "expect": [
     {
      "match": [
+      "regalo",
+      "per mia madre",
+      "per mio padre",
+      "per mia moglie",
+      "per mio marito",
+      "per un amico",
+      "per un'amica"
+     ],
+     "next": "size",
+     "reply": [
+      "Un regalo, che bel pensiero! Questa giacca piace a tutti."
+     ]
+    },
+    {
+     "match": [
       "giacca",
       "cerco",
       "vorrei",
       "giubbotto",
-      "cappotto"
+      "cappotto",
+      "maglia",
+      "maglione",
+      "pantaloni",
+      "camicia",
+      "vestito"
      ],
      "next": "size",
      "reply": [
@@ -421,6 +441,19 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "in rosso",
+    "in bianco",
+    "in grigio",
+    "in marrone",
+    "in giallo",
+    "in rosa"
+   ],
+   "say": [
+    "No, mi dispiace, ci sono solo questi tre colori."
+   ]
+  },
   {
    "match": [
     "carta",

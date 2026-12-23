@@ -469,6 +469,17 @@
  "faq": [
   {
    "match": [
+    "più tranquilla",
+    "camera tranquilla",
+    "silenziosa",
+    "un'altra camera"
+   ],
+   "say": [
+    "Sì, gliene do una sul giardino, è molto tranquilla."
+   ]
+  },
+  {
+   "match": [
     "wi-fi",
     "wifi",
     "password",

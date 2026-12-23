@@ -38,6 +38,22 @@
    "expect": [
     {
      "match": [
+      "cono piccolo",
+      "cono medio",
+      "cono grande",
+      "coppetta piccola",
+      "coppetta media",
+      "coppetta grande",
+      "piccolo cono",
+      "piccola coppetta"
+     ],
+     "next": "flavour",
+     "reply": [
+      "Perfetto, subito."
+     ]
+    },
+    {
+     "match": [
       "cono"
      ],
      "next": "size",
@@ -473,6 +489,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "costa la panna",
+    "panna è gratis",
+    "panna costa"
+   ],
+   "say": [
+    "La panna è gratis, la offriamo noi!"
+   ]
+  },
   {
    "match": [
     "assaggiare",

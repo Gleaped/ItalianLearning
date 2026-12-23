@@ -502,6 +502,17 @@
    "expect": [
     {
      "match": [
+      "pesante",
+      "attenzione",
+      "piano"
+     ],
+     "next": "bye",
+     "reply": [
+      "Mamma mia, è pesante davvero! Ecco qui."
+     ]
+    },
+    {
+     "match": [
       "sì",
       "certo",
       "grazie",

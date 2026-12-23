@@ -18,6 +18,12 @@ class Heard private constructor(
     /** The words said and not denied. */
     val affirmed: List<String> by lazy { tokens.filterIndexed { i, _ -> !denied[i] } }
 
+    /** What comes after "meglio", "facciamo" and the like: "domenica" in "Sabato lavoro, meglio domenica". */
+    val chosen: List<String> by lazy {
+        val from = tokens.indexOfLast { it in CHOOSERS }
+        if (from < 0) emptyList() else tokens.indices.drop(from + 1).filter { !denied[it] }.map { tokens[it] }.takeWhile { it != "che" }
+    }
+
     /** Words that carry meaning: not articles, pronouns, "sì" and the like. */
     val contentWords: Int by lazy { tokens.count { it.length >= 3 && it !in FUNCTION_WORDS } }
 
@@ -52,6 +58,11 @@ class Heard private constructor(
         '?' in text || tokens.take(3).any { it in QUESTION_WORDS } || QUESTION_STARTS.any { start -> tokens.take(start.size) == start }
     }
 
+    /** Opens with a question word or a verb that asks: "Quando mi chiamate?", "Posso…?". */
+    val startsAsQuestion: Boolean by lazy {
+        tokens.firstOrNull() in QUESTION_WORDS || QUESTION_STARTS.any { start -> tokens.take(start.size) == start }
+    }
+
     /**
      * Whether the part of the sentence that holds [words] is negative: "Venerdì non posso, facciamo
      * sabato" says yes to sabato, whatever stands before the comma.
@@ -71,6 +82,8 @@ class Heard private constructor(
 
         /** After a "non", these turn down what was named before it: "il cinema non mi piace", "venerdì non posso". */
         private val REFUSING_VERBS = setOf("piace", "piacciono", "va", "vanno", "posso", "possiamo", "voglio", "vogliamo", "interessa", "interessano", "convince", "sopporto")
+        private val TOO = setOf("troppo", "troppa")
+        private val CHOOSERS = setOf("meglio", "facciamo", "preferisco", "preferirei", "piuttosto", "invece", "anzi")
         private val CLAUSE_BREAKS = setOf("ma", "pero", "anzi", "invece", "preferisco", "tuttavia", "perche", "quindi")
 
         /** A "non" that denies nothing: a suggestion, enthusiasm, "not only", "no problem". */
@@ -137,6 +150,10 @@ class Heard private constructor(
             tokens.forEachIndexed { i, word ->
                 val verb = (i + 1..minOf(i + 2, tokens.lastIndex)).firstOrNull { tokens[it] in REFUSING_VERBS }
                 val closes = verb != null && (verb == tokens.lastIndex || clauses[verb + 1] != clauses[i])
+                // "Il cinema è troppo caro" is no vote for the cinema.
+                if (word in TOO && tokens.indices.none { tokens[it] == "non" && clauses[it] == clauses[i] }) {
+                    turnedDown += tokens.indices.filter { it < i - 1 && clauses[it] == clauses[i] }
+                }
                 if (word == "non" && closes) turnedDown += tokens.indices.filter { it < i && clauses[it] == clauses[i] }
             }
             return tokens.mapIndexed { i, word ->

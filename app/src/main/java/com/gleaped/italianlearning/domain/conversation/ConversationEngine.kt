@@ -64,6 +64,14 @@ class ConversationEngine(
         // A polite request to say it again beats any answer that merely contains "per favore".
         if (asksToRepeat(guesses)) return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, slow = true)
 
+        // "In che senso?": the same question again in other words.
+        if (says(guesses.first(), CLARIFY_REQUESTS)) {
+            pick(current.reprompt, "p:${current.id}")?.let { line ->
+                lastSaid = fill(line)
+                return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, hint = current.hint, slow = true)
+            }
+        }
+
         val hit = bestBranch(guesses)
         // A question of the learner's own, unless it is just what this moment is waiting for.
         answerTo(guesses, hit)?.let { answer ->
@@ -107,7 +115,7 @@ class ConversationEngine(
     /** The answer was understood through [hit]: react to it and go to the next moment. */
     private fun goOn(hit: Hit, corrections: List<Correction>): Response {
         val branch = hit.branch
-        branch.capture?.let { name -> capture(name, hit.heard.affirmed)?.let { slots[name] = it } }
+        branch.capture?.let { name -> capture(name, hit.heard)?.let { slots[name] = it } }
         val reply = pick(branch.reply, "r:${current.id}:${branch.next}")?.let { fill(it) }
         val reaction = when {
             reply == null -> null
@@ -185,7 +193,7 @@ class ConversationEngine(
         val faq = scenario.faq.firstOrNull { f -> guesses.any { g -> g.isQuestion && IntentMatch.best(g.tokens, f.match) > 0 } }
         // "Quanto costa?" when the bill is on the table is an answer the scene expects, not an aside.
         if (faq != null && !current.invitesQuestions && hit != null && !hit.denied) {
-            val asked = faq.match.flatMap(IntentMatch::tokens).toSet()
+            val asked = faq.match.flatMap(IntentMatch::tokens).filterTo(HashSet()) { it.length > 2 }
             // "Quanto costa un panino?" is still a question, though the scene listens for "panino".
             val score = guesses.maxOf { IntentMatch.best(it.tokens, faq.match) }
             if (hit.words.size >= score && hit.branch.match.flatMap(IntentMatch::tokens).any { it in asked }) return null
@@ -210,7 +218,8 @@ class ConversationEngine(
                 listOfNotNull(optional(lines.noProblem, "noProblem")) + lastQuestion(), Response.Kind.WAIT, corrections,
                 hint = current.hint, model = current.model?.let { fill(it) }, slow = true,
             )
-            '?' in heard.text && heard.isItalian && !current.open -> Response(
+            // An open question may be answered with "Forse il mare?", but not with "Quando mi chiamate?".
+            '?' in heard.text && heard.isItalian && (!current.open || heard.startsAsQuestion) -> Response(
                 listOfNotNull(optional(lines.dontKnow, "dontKnow")) + shortQuestion(), Response.Kind.ANSWERED, corrections,
             )
             else -> null
@@ -270,13 +279,13 @@ class ConversationEngine(
                 val words = wordsFor(heard, b.match)
                 if (words.isEmpty()) return@mapNotNull null
                 // Naming the thing itself ("un cappuccino") says more than any number of polite words.
-                val names = b.capture?.let { capture(it, heard.affirmed) } != null
+                val names = b.capture?.let { capture(it, heard) } != null
                 Hit(b, heard, words, names, denied = false)
             }
             // "Sono figlio unico" names a figlio, but the branch that accounts for "unico" too understood more.
             hits.maxByOrNull { h ->
                 val outdone = hits.any { it !== h && it.words.size > h.words.size && it.words.containsAll(h.words) }
-                h.score + if (h.named && !outdone) NAMED else 0.0
+                h.score + (if (h.named && !outdone) NAMED else 0.0) + if (h.words.any { it in h.heard.chosen }) CHOSEN else 0.0
             }?.let { return it }
         }
         for (heard in guesses) {
@@ -299,16 +308,18 @@ class ConversationEngine(
         return used
     }
 
-    private fun capture(name: String, heard: List<String>): String? {
+    private fun capture(name: String, heard: Heard): String? {
         val options = scenario.slots[name].orEmpty()
-        return options
-            .map { it to IntentMatch.score(heard, it) }
+        return captureFrom(options, heard.chosen) ?: captureFrom(options, heard.affirmed)
+    }
+
+    private fun captureFrom(options: List<String>, heard: List<String>): String? =
+        options.map { it to IntentMatch.score(heard, it) }
             .filter { it.second > 0 }
             .maxByOrNull { it.second }
             ?.first
             // "un tè" is remembered from "vorrei del tè" too: the noun is what counts.
             ?: options.firstOrNull { o -> IntentMatch.tokens(o).lastOrNull()?.let { noun -> heard.any { IntentMatch.wordMatches(it, noun) } } == true }
-    }
 
     private fun matchesAny(heard: Heard, patterns: List<String>): Boolean = IntentMatch.best(heard.tokens, patterns) > 0
 
@@ -365,6 +376,7 @@ class ConversationEngine(
         private const val SHORT_ASIDE = 6
         private const val SHORT_STALL = 4
         private const val NAMED = 5.0
+        private const val CHOSEN = 0.5
         private val POLITE = setOf("vorrei", "prendo", "per", "favore", "grazie", "si", "bene", "va", "ma", "io")
         const val DEFAULT_REPROMPT = "Come, scusi?"
         private val SLOT = Regex("\\{(\\w+)(?:\\|([^}]*))?\\}")
@@ -380,6 +392,7 @@ class ConversationEngine(
         private val WAIT_REQUESTS = listOf(
             "un momento", "un attimo", "aspetti", "aspetta", "mi faccia pensare", "fammi pensare", "ci devo pensare", "ci penso un attimo",
         )
+        private val CLARIFY_REQUESTS = listOf("in che senso", "cosa vuole sapere", "cosa vuoi sapere", "cosa intende", "cosa intendi", "cosa vuole dire", "cosa vuoi dire")
         private val DONT_KNOW = listOf("non lo so", "non so", "non saprei", "boh", "non so cosa dire", "non so come dire", "non ne ho idea", "non mi ricordo", "non ricordo")
     }
 }
