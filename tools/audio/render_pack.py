@@ -538,6 +538,11 @@ def collect_practice(out: Lines):
                 if blank:
                     s = s.replace("___", blank[0], 1)
             out.add(capitalise(s.replace("' ", "'")))
+    # Numeri al volo: the numbers that have a recording (NumberDrill.parseRecorded).
+    f = practice / "numbers.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            out.add(line.split("|")[3])
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

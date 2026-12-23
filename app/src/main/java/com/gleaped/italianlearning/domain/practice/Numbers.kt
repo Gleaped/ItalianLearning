@@ -79,6 +79,9 @@ enum class NumberLevel(val label: String, val description: String, val kinds: Li
     HARD("Difficile", "Big numbers, years, phone numbers, at full speed", NumberKind.entries),
 }
 
+/** An item that has a recording, and the levels it belongs to. */
+data class RecordedNumber(val item: NumberItem, val levels: Set<NumberLevel>)
+
 /** One item: what is said, and the answers accepted (compared after [NumberDrill.clean]). */
 data class NumberItem(val kind: NumberKind, val spoken: String, val shown: String, val accepted: Set<String>)
 
@@ -96,8 +99,41 @@ object NumberDrill {
     )
     private val DAYS_IN = listOf(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
-    fun round(level: NumberLevel, random: Random = Random.Default, size: Int = ROUND): List<NumberItem> =
-        List(size) { i -> item(level.kinds[(i + random.nextInt(level.kinds.size)) % level.kinds.size], level, random) }
+    /** Fewer recorded items of a kind than this, and the round makes its own up. */
+    private const val ENOUGH = 20
+
+    /**
+     * [size] items of the level. [recorded] holds the ones that have a recording: a kind with enough of them
+     * is drawn from there, without repeating one in the round.
+     */
+    fun round(
+        level: NumberLevel,
+        random: Random = Random.Default,
+        size: Int = ROUND,
+        recorded: List<RecordedNumber> = emptyList(),
+    ): List<NumberItem> {
+        val pools = recorded.filter { level in it.levels }.groupBy({ it.item.kind }, { it.item })
+            .filterValues { it.size >= ENOUGH }
+            .mapValues { ArrayDeque(it.value.shuffled(random)) }
+        return List(size) { i ->
+            val kind = level.kinds[(i + random.nextInt(level.kinds.size)) % level.kinds.size]
+            pools[kind]?.removeFirstOrNull() ?: item(kind, level, random)
+        }
+    }
+
+    /** Reads assets/practice/numbers.txt (written by tools/authoring/numeri.py): kind|levels|value|what is said. */
+    fun parseRecorded(text: String): List<RecordedNumber> = text.lineSequence().mapNotNull { line ->
+        val (kind, levels, value, said) = line.split('|').takeIf { it.size == 4 } ?: return@mapNotNull null
+        val item = when (NumberKind.valueOf(kind)) {
+            NumberKind.NUMBER -> numberItem(value.toLong())
+            NumberKind.PRICE -> priceItem(value.substringBefore('.').toLong(), value.substringAfter('.').toInt())
+            NumberKind.TIME -> timeItem(value.substringBefore(':').toInt(), value.substringAfter(':').toInt(), said)
+            NumberKind.DATE -> dateItem(value.substringBefore('/').toInt(), value.substringAfter('/').toInt() - 1)
+            NumberKind.YEAR -> yearItem(value.toLong())
+            NumberKind.PHONE -> value.split(' ').let { p -> phoneItem(p[0], p.subList(1, 3).map { it.toInt() }, p[3].toInt()) }
+        }
+        RecordedNumber(item.copy(spoken = said), NumberLevel.entries.filter { it.name[0] in levels }.toSet())
+    }.toList()
 
     fun item(kind: NumberKind, level: NumberLevel, random: Random = Random.Default): NumberItem = when (kind) {
         NumberKind.NUMBER -> number(level, random)
@@ -118,8 +154,10 @@ object NumberDrill {
                 else -> random.nextLong(1, 10) * 1_000_000 + random.nextLong(0, 1000) * 1000
             }
         }
-        return NumberItem(NumberKind.NUMBER, ItalianNumbers.words(n), grouped(n), setOf(n.toString()))
+        return numberItem(n)
     }
+
+    internal fun numberItem(n: Long) = NumberItem(NumberKind.NUMBER, ItalianNumbers.words(n), grouped(n), setOf(n.toString()))
 
     private fun price(level: NumberLevel, random: Random): NumberItem {
         val euros = when (level) {
@@ -128,6 +166,10 @@ object NumberDrill {
             NumberLevel.HARD -> random.nextLong(1, 2000)
         }
         val cents = if (random.nextInt(4) == 0) 0 else listOf(5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 99).random(random)
+        return priceItem(euros, cents)
+    }
+
+    internal fun priceItem(euros: Long, cents: Int): NumberItem {
         val euroWords = if (euros == 1L) "un euro" else "${ItalianNumbers.words(euros)} euro"
         val spoken = if (cents == 0) euroWords else "$euroWords e ${ItalianNumbers.words(cents.toLong())}"
         val shown = "%d,%02d €".format(euros, cents)
@@ -143,7 +185,7 @@ object NumberDrill {
             val h = random.nextInt(13, 24)
             val m = random.nextInt(1, 12) * 5
             val spoken = "alle ${ItalianNumbers.words(h.toLong())} e ${ItalianNumbers.words(m.toLong())}"
-            return NumberItem(NumberKind.TIME, spoken, "%d:%02d".format(h, m), setOf("%d:%02d".format(h, m)))
+            return timeItem(h, m, spoken)
         }
         val h = random.nextInt(1, 13)
         val minutes = if (level == NumberLevel.EASY) listOf(0, 15, 30, 45) else listOf(0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55)
@@ -161,22 +203,31 @@ object NumberDrill {
             m > 30 -> hourWords(h % 12 + 1) + " meno " + ItalianNumbers.words((60 - m).toLong())
             else -> hourWords(h) + " e " + ItalianNumbers.words(m.toLong())
         }
+        return timeItem(h, m, spoken)
+    }
+
+    internal fun timeItem(h: Int, m: Int, spoken: String): NumberItem {
         val shown = "%d:%02d".format(h, m)
-        val accepted = setOf(shown, "%d:%02d".format(h + 12 - if (h == 12) 12 else 0, m), "%02d:%02d".format(h, m))
+        // On the twelve-hour clock both halves of the day are right.
+        val accepted = if (h > 12) setOf(shown) else setOf(shown, "%d:%02d".format(h % 12 + 12, m), "%02d:%02d".format(h, m))
         return NumberItem(NumberKind.TIME, spoken, shown, accepted)
     }
 
     private fun date(random: Random): NumberItem {
         val month = random.nextInt(12)
-        val day = random.nextInt(1, DAYS_IN[month] + 1)
+        return dateItem(random.nextInt(1, DAYS_IN[month] + 1), month)
+    }
+
+    internal fun dateItem(day: Int, month: Int): NumberItem {
         val dayWords = if (day == 1) "primo" else ItalianNumbers.words(day.toLong())
         val spoken = (if (day == 8 || day == 11) "l'" else "il ") + dayWords + " " + MONTHS[month]
         val shown = "$day/${month + 1}"
         return NumberItem(NumberKind.DATE, spoken, shown, setOf(shown, "%02d/%02d".format(day, month + 1), "$day/%02d".format(month + 1)))
     }
 
-    private fun year(random: Random): NumberItem {
-        val y = random.nextLong(1800, 2041)
+    private fun year(random: Random): NumberItem = yearItem(random.nextLong(1800, 2041))
+
+    internal fun yearItem(y: Long): NumberItem {
         return NumberItem(NumberKind.YEAR, "nel " + ItalianNumbers.words(y), y.toString(), setOf(y.toString()))
     }
 
@@ -184,7 +235,10 @@ object NumberDrill {
         // A mobile number, read the usual way: the prefix digit by digit, then in pairs and a triplet.
         val prefix = "3" + random.nextInt(20, 100).toString()
         val pairs = List(2) { random.nextInt(10, 100) }
-        val last = random.nextInt(100, 1000)
+        return phoneItem(prefix, pairs, random.nextInt(100, 1000))
+    }
+
+    internal fun phoneItem(prefix: String, pairs: List<Int>, last: Int): NumberItem {
         val spoken = prefix.map { ItalianNumbers.words(it.digitToInt().toLong()) }.joinToString(" ") + ", " +
             pairs.joinToString(", ") { ItalianNumbers.words(it.toLong()) } + ", " + ItalianNumbers.words(last.toLong())
         val digits = prefix + pairs.joinToString("") + last

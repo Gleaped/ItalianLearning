@@ -768,7 +768,8 @@ internal fun SpeakOrType(
                 singleLine = false,
                 minLines = 2,
             )
-            CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() })
+            // In a conversation the words are said to somebody, not checked.
+            CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() }, label = if (clearAfterAnswer) "Send" else "Check")
         }
         if (!answered) {
             SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true, between = between)

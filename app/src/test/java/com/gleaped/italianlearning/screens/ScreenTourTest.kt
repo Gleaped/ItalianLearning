@@ -43,6 +43,7 @@ import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
 import com.gleaped.italianlearning.ui.conversation.ConversationScreen
+import com.gleaped.italianlearning.ui.oral.OralExamScreen
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -233,6 +234,8 @@ class ScreenTourTest {
         mistakes(app)
         pictureTask(app)
         largeText(app)
+        // Last, because a scene listens and speaks: if it ever stalls, the rest of the tour is safe.
+        conversation(app)
     }
 
     /** One typed mistake, from the hint to the notebook: the lesson opens right at the exercise. */
@@ -291,6 +294,24 @@ class ScreenTourTest {
         show(app, fontScale = LARGE) { ReviewScreen(onDone = {}) }
         open("Show answer")
         shot("large-review")
+    }
+
+    /** A scene as it is played, from the first line to its closing card, and the oral exam's front page. */
+    private fun conversation(app: ItalianoApp) {
+        show(app) { OralExamScreen(onBack = {}) }
+        shot("oral-exam")
+        show(app) { ConversationScreen(onBack = {}, startScene = "a1-bar") }
+        shot("scene")
+        open("Type instead", scroll = false)
+        type("Vorrei un cappuccino, per favore")
+        shot("scene-typing")
+        open("Send", scroll = false)
+        open("Help me say it", scroll = false)
+        shot("scene-answered")
+        repeat(12) {
+            if (rule.onAllNodes(hasText("Skip") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) open("Skip", scroll = false)
+        }
+        shot("scene-end")
     }
 
     private fun show(app: ItalianoApp, fontScale: Float = 1f, content: @Composable () -> Unit) {

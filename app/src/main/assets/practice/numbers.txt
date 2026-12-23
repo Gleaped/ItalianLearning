@@ -1,0 +1,979 @@
+NUMBER|E|0|zero
+NUMBER|E|1|uno
+NUMBER|E|2|due
+NUMBER|E|3|tre
+NUMBER|E|4|quattro
+NUMBER|E|5|cinque
+NUMBER|E|6|sei
+NUMBER|E|7|sette
+NUMBER|E|8|otto
+NUMBER|E|9|nove
+NUMBER|E|10|dieci
+NUMBER|EM|11|undici
+NUMBER|EM|12|dodici
+NUMBER|EM|13|tredici
+NUMBER|EM|14|quattordici
+NUMBER|EM|15|quindici
+NUMBER|EM|16|sedici
+NUMBER|EM|17|diciassette
+NUMBER|EM|18|diciotto
+NUMBER|EM|19|diciannove
+NUMBER|EM|20|venti
+NUMBER|EM|21|ventuno
+NUMBER|EM|22|ventidue
+NUMBER|EM|23|ventitré
+NUMBER|EM|24|ventiquattro
+NUMBER|EM|25|venticinque
+NUMBER|EM|26|ventisei
+NUMBER|EM|27|ventisette
+NUMBER|EM|28|ventotto
+NUMBER|EM|29|ventinove
+NUMBER|EM|30|trenta
+NUMBER|EM|31|trentuno
+NUMBER|EM|32|trentadue
+NUMBER|EM|33|trentatré
+NUMBER|EM|34|trentaquattro
+NUMBER|EM|35|trentacinque
+NUMBER|EM|36|trentasei
+NUMBER|EM|37|trentasette
+NUMBER|EM|38|trentotto
+NUMBER|EM|39|trentanove
+NUMBER|EM|40|quaranta
+NUMBER|EM|41|quarantuno
+NUMBER|EM|42|quarantadue
+NUMBER|EM|43|quarantatré
+NUMBER|EM|44|quarantaquattro
+NUMBER|EM|45|quarantacinque
+NUMBER|EM|46|quarantasei
+NUMBER|EM|47|quarantasette
+NUMBER|EM|48|quarantotto
+NUMBER|EM|49|quarantanove
+NUMBER|EM|50|cinquanta
+NUMBER|EM|51|cinquantuno
+NUMBER|EM|52|cinquantadue
+NUMBER|EM|53|cinquantatré
+NUMBER|EM|54|cinquantaquattro
+NUMBER|EM|55|cinquantacinque
+NUMBER|EM|56|cinquantasei
+NUMBER|EM|57|cinquantasette
+NUMBER|EM|58|cinquantotto
+NUMBER|EM|59|cinquantanove
+NUMBER|EM|60|sessanta
+NUMBER|EM|61|sessantuno
+NUMBER|EM|62|sessantadue
+NUMBER|EM|63|sessantatré
+NUMBER|EM|64|sessantaquattro
+NUMBER|EM|65|sessantacinque
+NUMBER|EM|66|sessantasei
+NUMBER|EM|67|sessantasette
+NUMBER|EM|68|sessantotto
+NUMBER|EM|69|sessantanove
+NUMBER|EM|70|settanta
+NUMBER|EM|71|settantuno
+NUMBER|EM|72|settantadue
+NUMBER|EM|73|settantatré
+NUMBER|EM|74|settantaquattro
+NUMBER|EM|75|settantacinque
+NUMBER|EM|76|settantasei
+NUMBER|EM|77|settantasette
+NUMBER|EM|78|settantotto
+NUMBER|EM|79|settantanove
+NUMBER|EM|80|ottanta
+NUMBER|EM|81|ottantuno
+NUMBER|EM|82|ottantadue
+NUMBER|EM|83|ottantatré
+NUMBER|EM|84|ottantaquattro
+NUMBER|EM|85|ottantacinque
+NUMBER|EM|86|ottantasei
+NUMBER|EM|87|ottantasette
+NUMBER|EM|88|ottantotto
+NUMBER|EM|89|ottantanove
+NUMBER|EM|90|novanta
+NUMBER|EM|91|novantuno
+NUMBER|EM|92|novantadue
+NUMBER|EM|93|novantatré
+NUMBER|EM|94|novantaquattro
+NUMBER|EM|95|novantacinque
+NUMBER|EM|96|novantasei
+NUMBER|EM|97|novantasette
+NUMBER|EM|98|novantotto
+NUMBER|EM|99|novantanove
+NUMBER|E|100|cento
+NUMBER|M|109|centonove
+NUMBER|M|180|centottanta
+NUMBER|M|184|centottantaquattro
+NUMBER|M|190|centonovanta
+NUMBER|M|193|centonovantatré
+NUMBER|M|213|duecentotredici
+NUMBER|M|328|trecentoventotto
+NUMBER|M|358|trecentocinquantotto
+NUMBER|M|376|trecentosettantasei
+NUMBER|M|381|trecentottantuno
+NUMBER|M|421|quattrocentoventuno
+NUMBER|M|422|quattrocentoventidue
+NUMBER|M|434|quattrocentotrentaquattro
+NUMBER|M|455|quattrocentocinquantacinque
+NUMBER|M|491|quattrocentonovantuno
+NUMBER|M|501|cinquecentouno
+NUMBER|M|506|cinquecentosei
+NUMBER|M|524|cinquecentoventiquattro
+NUMBER|M|545|cinquecentoquarantacinque
+NUMBER|M|566|cinquecentosessantasei
+NUMBER|M|579|cinquecentosettantanove
+NUMBER|M|583|cinquecentottantatré
+NUMBER|M|585|cinquecentottantacinque
+NUMBER|M|586|cinquecentottantasei
+NUMBER|M|594|cinquecentonovantaquattro
+NUMBER|M|618|seicentodiciotto
+NUMBER|M|683|seicentottantatré
+NUMBER|M|690|seicentonovanta
+NUMBER|M|715|settecentoquindici
+NUMBER|M|718|settecentodiciotto
+NUMBER|M|749|settecentoquarantanove
+NUMBER|M|762|settecentosessantadue
+NUMBER|M|783|settecentottantatré
+NUMBER|M|792|settecentonovantadue
+NUMBER|M|802|ottocentodue
+NUMBER|M|819|ottocentodiciannove
+NUMBER|M|843|ottocentoquarantatré
+NUMBER|M|861|ottocentosessantuno
+NUMBER|M|876|ottocentosettantasei
+NUMBER|M|887|ottocentottantasette
+NUMBER|M|946|novecentoquarantasei
+NUMBER|M|973|novecentosettantatré
+NUMBER|M|979|novecentosettantanove
+NUMBER|M|985|novecentottantacinque
+NUMBER|M|998|novecentonovantotto
+NUMBER|M|1005|millecinque
+NUMBER|M|1011|milleundici
+NUMBER|M|1038|milletrentotto
+NUMBER|M|1049|millequarantanove
+NUMBER|M|1051|millecinquantuno
+NUMBER|M|1053|millecinquantatré
+NUMBER|M|1068|millesessantotto
+NUMBER|M|1098|millenovantotto
+NUMBER|M|1146|millecentoquarantasei
+NUMBER|M|1154|millecentocinquantaquattro
+NUMBER|M|1165|millecentosessantacinque
+NUMBER|M|1184|millecentottantaquattro
+NUMBER|M|1225|milleduecentoventicinque
+NUMBER|M|1243|milleduecentoquarantatré
+NUMBER|M|1247|milleduecentoquarantasette
+NUMBER|M|1304|milletrecentoquattro
+NUMBER|M|1340|milletrecentoquaranta
+NUMBER|M|1358|milletrecentocinquantotto
+NUMBER|M|1419|millequattrocentodiciannove
+NUMBER|M|1426|millequattrocentoventisei
+NUMBER|M|1429|millequattrocentoventinove
+NUMBER|M|1467|millequattrocentosessantasette
+NUMBER|M|1474|millequattrocentosettantaquattro
+NUMBER|M|1502|millecinquecentodue
+NUMBER|M|1509|millecinquecentonove
+NUMBER|M|1519|millecinquecentodiciannove
+NUMBER|M|1576|millecinquecentosettantasei
+NUMBER|M|1608|milleseicentotto
+NUMBER|M|1636|milleseicentotrentasei
+NUMBER|M|1656|milleseicentocinquantasei
+NUMBER|M|1694|milleseicentonovantaquattro
+NUMBER|M|1701|millesettecentouno
+NUMBER|M|1728|millesettecentoventotto
+NUMBER|M|1741|millesettecentoquarantuno
+NUMBER|M|1755|millesettecentocinquantacinque
+NUMBER|M|1775|millesettecentosettantacinque
+NUMBER|M|1801|milleottocentouno
+NUMBER|M|1851|milleottocentocinquantuno
+NUMBER|M|1856|milleottocentocinquantasei
+NUMBER|M|1880|milleottocentottanta
+NUMBER|M|1883|milleottocentottantatré
+NUMBER|M|1919|millenovecentodiciannove
+NUMBER|M|1920|millenovecentoventi
+NUMBER|M|1963|millenovecentosessantatré
+NUMBER|M|2000|duemila
+NUMBER|H|6380|seimilatrecentottanta
+NUMBER|H|7515|settemilacinquecentoquindici
+NUMBER|H|11204|undicimiladuecentoquattro
+NUMBER|H|13575|tredicimilacinquecentosettantacinque
+NUMBER|H|16547|sedicimilacinquecentoquarantasette
+NUMBER|H|16829|sedicimilaottocentoventinove
+NUMBER|H|19374|diciannovemilatrecentosettantaquattro
+NUMBER|H|25168|venticinquemilacentosessantotto
+NUMBER|H|31299|trentunmiladuecentonovantanove
+NUMBER|H|33613|trentatrémilaseicentotredici
+NUMBER|H|35175|trentacinquemilacentosettantacinque
+NUMBER|H|35465|trentacinquemilaquattrocentosessantacinque
+NUMBER|H|36959|trentaseimilanovecentocinquantanove
+NUMBER|H|37160|trentasettemilacentosessanta
+NUMBER|H|46998|quarantaseimilanovecentonovantotto
+NUMBER|H|49192|quarantanovemilacentonovantadue
+NUMBER|H|50249|cinquantamiladuecentoquarantanove
+NUMBER|H|53743|cinquantatrémilasettecentoquarantatré
+NUMBER|H|57912|cinquantasettemilanovecentododici
+NUMBER|H|57961|cinquantasettemilanovecentosessantuno
+NUMBER|H|60019|sessantamiladiciannove
+NUMBER|H|64770|sessantaquattromilasettecentosettanta
+NUMBER|H|65911|sessantacinquemilanovecentoundici
+NUMBER|H|73630|settantatrémilaseicentotrenta
+NUMBER|H|75543|settantacinquemilacinquecentoquarantatré
+NUMBER|H|75901|settantacinquemilanovecentouno
+NUMBER|H|79977|settantanovemilanovecentosettantasette
+NUMBER|H|82683|ottantaduemilaseicentottantatré
+NUMBER|H|85750|ottantacinquemilasettecentocinquanta
+NUMBER|H|86119|ottantaseimilacentodiciannove
+NUMBER|H|92070|novantaduemilasettanta
+NUMBER|H|94355|novantaquattromilatrecentocinquantacinque
+NUMBER|H|94592|novantaquattromilacinquecentonovantadue
+NUMBER|H|155743|centocinquantacinquemilasettecentoquarantatré
+NUMBER|H|180000|centottantamila
+NUMBER|H|205479|duecentocinquemilaquattrocentosettantanove
+NUMBER|H|223000|duecentoventitrémila
+NUMBER|H|251000|duecentocinquantunmila
+NUMBER|H|320547|trecentoventimilacinquecentoquarantasette
+NUMBER|H|321000|trecentoventunmila
+NUMBER|H|335000|trecentotrentacinquemila
+NUMBER|H|359323|trecentocinquantanovemilatrecentoventitré
+NUMBER|H|366635|trecentosessantaseimilaseicentotrentacinque
+NUMBER|H|396167|trecentonovantaseimilacentosessantasette
+NUMBER|H|500086|cinquecentomilaottantasei
+NUMBER|H|503744|cinquecentotremilasettecentoquarantaquattro
+NUMBER|H|539362|cinquecentotrentanovemilatrecentosessantadue
+NUMBER|H|599648|cinquecentonovantanovemilaseicentoquarantotto
+NUMBER|H|604000|seicentoquattromila
+NUMBER|H|649543|seicentoquarantanovemilacinquecentoquarantatré
+NUMBER|H|659865|seicentocinquantanovemilaottocentosessantacinque
+NUMBER|H|663000|seicentosessantatrémila
+NUMBER|H|675000|seicentosettantacinquemila
+NUMBER|H|741456|settecentoquarantunmilaquattrocentocinquantasei
+NUMBER|H|761000|settecentosessantunmila
+NUMBER|H|773664|settecentosettantatrémilaseicentosessantaquattro
+NUMBER|H|802004|ottocentoduemilaquattro
+NUMBER|H|824313|ottocentoventiquattromilatrecentotredici
+NUMBER|H|851000|ottocentocinquantunmila
+NUMBER|H|866000|ottocentosessantaseimila
+NUMBER|H|881192|ottocentottantunmilacentonovantadue
+NUMBER|H|938000|novecentotrentottomila
+NUMBER|H|951227|novecentocinquantunmiladuecentoventisette
+NUMBER|H|1000000|un milione
+NUMBER|H|1100000|un milione centomila
+NUMBER|H|1700000|un milione settecentomila
+NUMBER|H|1800000|un milione ottocentomila
+NUMBER|H|2100000|due milioni centomila
+NUMBER|H|2300000|due milioni trecentomila
+NUMBER|H|2400000|due milioni quattrocentomila
+NUMBER|H|2800000|due milioni ottocentomila
+NUMBER|H|2900000|due milioni novecentomila
+NUMBER|H|3200000|tre milioni duecentomila
+NUMBER|H|3500000|tre milioni cinquecentomila
+NUMBER|H|4200000|quattro milioni duecentomila
+NUMBER|H|4300000|quattro milioni trecentomila
+NUMBER|H|5400000|cinque milioni quattrocentomila
+NUMBER|H|5900000|cinque milioni novecentomila
+NUMBER|H|6100000|sei milioni centomila
+NUMBER|H|6300000|sei milioni trecentomila
+NUMBER|H|7000000|sette milioni
+NUMBER|H|7200000|sette milioni duecentomila
+NUMBER|H|7300000|sette milioni trecentomila
+NUMBER|H|7400000|sette milioni quattrocentomila
+NUMBER|H|7700000|sette milioni settecentomila
+NUMBER|H|8400000|otto milioni quattrocentomila
+NUMBER|H|8900000|otto milioni novecentomila
+NUMBER|H|9300000|nove milioni trecentomila
+NUMBER|H|9600000|nove milioni seicentomila
+NUMBER|H|9900000|nove milioni novecentomila
+PRICE|EM|1.00|un euro
+PRICE|EM|1.25|un euro e venticinque
+PRICE|EM|1.40|un euro e quaranta
+PRICE|EM|1.60|un euro e sessanta
+PRICE|EM|1.75|un euro e settantacinque
+PRICE|EM|1.90|un euro e novanta
+PRICE|EM|1.99|un euro e novantanove
+PRICE|EM|2.05|due euro e cinque
+PRICE|EM|2.10|due euro e dieci
+PRICE|EM|2.20|due euro e venti
+PRICE|EM|2.25|due euro e venticinque
+PRICE|EM|2.30|due euro e trenta
+PRICE|EM|2.60|due euro e sessanta
+PRICE|EM|2.70|due euro e settanta
+PRICE|EM|2.75|due euro e settantacinque
+PRICE|EM|2.80|due euro e ottanta
+PRICE|EM|2.90|due euro e novanta
+PRICE|EM|3.05|tre euro e cinque
+PRICE|EM|3.25|tre euro e venticinque
+PRICE|EM|3.30|tre euro e trenta
+PRICE|M|3.40|tre euro e quaranta
+PRICE|EM|3.75|tre euro e settantacinque
+PRICE|EM|4.00|quattro euro
+PRICE|EM|4.05|quattro euro e cinque
+PRICE|EM|4.50|quattro euro e cinquanta
+PRICE|M|4.80|quattro euro e ottanta
+PRICE|EM|5.00|cinque euro
+PRICE|EM|5.30|cinque euro e trenta
+PRICE|EM|5.60|cinque euro e sessanta
+PRICE|EM|5.90|cinque euro e novanta
+PRICE|EM|6.00|sei euro
+PRICE|EM|6.05|sei euro e cinque
+PRICE|M|6.40|sei euro e quaranta
+PRICE|EM|6.50|sei euro e cinquanta
+PRICE|EM|7.20|sette euro e venti
+PRICE|EM|7.30|sette euro e trenta
+PRICE|EM|7.50|sette euro e cinquanta
+PRICE|EM|7.75|sette euro e settantacinque
+PRICE|EM|7.80|sette euro e ottanta
+PRICE|M|7.95|sette euro e novantacinque
+PRICE|EM|7.99|sette euro e novantanove
+PRICE|EM|8.00|otto euro
+PRICE|EM|8.25|otto euro e venticinque
+PRICE|EM|8.70|otto euro e settanta
+PRICE|EM|8.80|otto euro e ottanta
+PRICE|EM|8.95|otto euro e novantacinque
+PRICE|EM|9.00|nove euro
+PRICE|EM|9.70|nove euro e settanta
+PRICE|EM|9.95|nove euro e novantacinque
+PRICE|EM|9.99|nove euro e novantanove
+PRICE|M|10.00|dieci euro
+PRICE|EM|10.10|dieci euro e dieci
+PRICE|M|10.25|dieci euro e venticinque
+PRICE|EM|10.50|dieci euro e cinquanta
+PRICE|M|10.75|dieci euro e settantacinque
+PRICE|EM|10.99|dieci euro e novantanove
+PRICE|EM|11.10|undici euro e dieci
+PRICE|EM|11.20|undici euro e venti
+PRICE|EM|11.30|undici euro e trenta
+PRICE|EM|11.40|undici euro e quaranta
+PRICE|EM|11.70|undici euro e settanta
+PRICE|EM|11.90|undici euro e novanta
+PRICE|EM|12.00|dodici euro
+PRICE|EM|12.10|dodici euro e dieci
+PRICE|EM|12.70|dodici euro e settanta
+PRICE|EM|13.00|tredici euro
+PRICE|EM|13.10|tredici euro e dieci
+PRICE|EM|13.25|tredici euro e venticinque
+PRICE|EM|13.60|tredici euro e sessanta
+PRICE|M|13.75|tredici euro e settantacinque
+PRICE|EM|14.00|quattordici euro
+PRICE|EM|14.20|quattordici euro e venti
+PRICE|M|14.25|quattordici euro e venticinque
+PRICE|EM|14.30|quattordici euro e trenta
+PRICE|EM|14.50|quattordici euro e cinquanta
+PRICE|EM|14.70|quattordici euro e settanta
+PRICE|EM|14.75|quattordici euro e settantacinque
+PRICE|EM|14.80|quattordici euro e ottanta
+PRICE|EM|14.90|quattordici euro e novanta
+PRICE|EM|15.10|quindici euro e dieci
+PRICE|EM|15.60|quindici euro e sessanta
+PRICE|EM|15.70|quindici euro e settanta
+PRICE|EM|15.75|quindici euro e settantacinque
+PRICE|EM|15.90|quindici euro e novanta
+PRICE|EM|15.99|quindici euro e novantanove
+PRICE|EM|16.00|sedici euro
+PRICE|EM|16.25|sedici euro e venticinque
+PRICE|EM|16.30|sedici euro e trenta
+PRICE|M|16.40|sedici euro e quaranta
+PRICE|EM|16.50|sedici euro e cinquanta
+PRICE|EM|16.60|sedici euro e sessanta
+PRICE|EM|16.80|sedici euro e ottanta
+PRICE|EM|16.99|sedici euro e novantanove
+PRICE|EM|17.00|diciassette euro
+PRICE|EM|17.20|diciassette euro e venti
+PRICE|EM|17.50|diciassette euro e cinquanta
+PRICE|EM|17.60|diciassette euro e sessanta
+PRICE|EM|17.70|diciassette euro e settanta
+PRICE|EM|17.90|diciassette euro e novanta
+PRICE|EM|17.95|diciassette euro e novantacinque
+PRICE|EM|17.99|diciassette euro e novantanove
+PRICE|EM|18.00|diciotto euro
+PRICE|EM|18.05|diciotto euro e cinque
+PRICE|EM|18.10|diciotto euro e dieci
+PRICE|EM|18.50|diciotto euro e cinquanta
+PRICE|EM|18.70|diciotto euro e settanta
+PRICE|EM|19.00|diciannove euro
+PRICE|EM|19.05|diciannove euro e cinque
+PRICE|EM|19.30|diciannove euro e trenta
+PRICE|EM|19.60|diciannove euro e sessanta
+PRICE|EM|19.75|diciannove euro e settantacinque
+PRICE|EM|19.90|diciannove euro e novanta
+PRICE|EM|19.95|diciannove euro e novantacinque
+PRICE|EM|20.00|venti euro
+PRICE|EM|20.25|venti euro e venticinque
+PRICE|EM|20.30|venti euro e trenta
+PRICE|EM|20.40|venti euro e quaranta
+PRICE|EM|20.50|venti euro e cinquanta
+PRICE|EM|20.80|venti euro e ottanta
+PRICE|EM|20.99|venti euro e novantanove
+PRICE|M|21.90|ventuno euro e novanta
+PRICE|M|23.00|ventitré euro
+PRICE|M|23.10|ventitré euro e dieci
+PRICE|M|26.50|ventisei euro e cinquanta
+PRICE|M|27.99|ventisette euro e novantanove
+PRICE|M|28.00|ventotto euro
+PRICE|M|30.20|trenta euro e venti
+PRICE|M|30.99|trenta euro e novantanove
+PRICE|M|32.00|trentadue euro
+PRICE|M|32.60|trentadue euro e sessanta
+PRICE|M|32.70|trentadue euro e settanta
+PRICE|M|34.90|trentaquattro euro e novanta
+PRICE|H|36.30|trentasei euro e trenta
+PRICE|M|37.00|trentasette euro
+PRICE|M|38.75|trentotto euro e settantacinque
+PRICE|M|38.99|trentotto euro e novantanove
+PRICE|M|39.10|trentanove euro e dieci
+PRICE|M|40.75|quaranta euro e settantacinque
+PRICE|M|42.75|quarantadue euro e settantacinque
+PRICE|M|43.00|quarantatré euro
+PRICE|M|43.75|quarantatré euro e settantacinque
+PRICE|M|46.00|quarantasei euro
+PRICE|M|46.80|quarantasei euro e ottanta
+PRICE|M|47.10|quarantasette euro e dieci
+PRICE|M|47.25|quarantasette euro e venticinque
+PRICE|M|49.40|quarantanove euro e quaranta
+PRICE|M|49.75|quarantanove euro e settantacinque
+PRICE|M|51.70|cinquantuno euro e settanta
+PRICE|M|51.75|cinquantuno euro e settantacinque
+PRICE|M|51.80|cinquantuno euro e ottanta
+PRICE|M|52.90|cinquantadue euro e novanta
+PRICE|M|52.95|cinquantadue euro e novantacinque
+PRICE|M|56.60|cinquantasei euro e sessanta
+PRICE|M|59.00|cinquantanove euro
+PRICE|M|59.70|cinquantanove euro e settanta
+PRICE|M|61.40|sessantuno euro e quaranta
+PRICE|M|63.40|sessantatré euro e quaranta
+PRICE|M|65.70|sessantacinque euro e settanta
+PRICE|M|65.95|sessantacinque euro e novantacinque
+PRICE|M|66.00|sessantasei euro
+PRICE|M|68.95|sessantotto euro e novantacinque
+PRICE|M|69.00|sessantanove euro
+PRICE|M|69.70|sessantanove euro e settanta
+PRICE|M|70.10|settanta euro e dieci
+PRICE|M|71.00|settantuno euro
+PRICE|M|71.75|settantuno euro e settantacinque
+PRICE|M|72.00|settantadue euro
+PRICE|M|72.75|settantadue euro e settantacinque
+PRICE|M|73.25|settantatré euro e venticinque
+PRICE|M|73.70|settantatré euro e settanta
+PRICE|M|75.70|settantacinque euro e settanta
+PRICE|M|75.90|settantacinque euro e novanta
+PRICE|M|77.05|settantasette euro e cinque
+PRICE|M|77.99|settantasette euro e novantanove
+PRICE|H|80.75|ottanta euro e settantacinque
+PRICE|M|80.80|ottanta euro e ottanta
+PRICE|M|81.25|ottantuno euro e venticinque
+PRICE|M|82.40|ottantadue euro e quaranta
+PRICE|M|82.99|ottantadue euro e novantanove
+PRICE|M|83.60|ottantatré euro e sessanta
+PRICE|M|86.70|ottantasei euro e settanta
+PRICE|M|87.00|ottantasette euro
+PRICE|M|87.10|ottantasette euro e dieci
+PRICE|M|88.40|ottantotto euro e quaranta
+PRICE|M|89.00|ottantanove euro
+PRICE|M|89.30|ottantanove euro e trenta
+PRICE|M|89.40|ottantanove euro e quaranta
+PRICE|M|91.80|novantuno euro e ottanta
+PRICE|M|94.50|novantaquattro euro e cinquanta
+PRICE|M|95.00|novantacinque euro
+PRICE|M|98.80|novantotto euro e ottanta
+PRICE|M|99.99|novantanove euro e novantanove
+PRICE|H|119.70|centodiciannove euro e settanta
+PRICE|H|134.75|centotrentaquattro euro e settantacinque
+PRICE|H|137.90|centotrentasette euro e novanta
+PRICE|H|147.00|centoquarantasette euro
+PRICE|H|160.05|centosessanta euro e cinque
+PRICE|H|193.90|centonovantatré euro e novanta
+PRICE|H|267.00|duecentosessantasette euro
+PRICE|H|290.80|duecentonovanta euro e ottanta
+PRICE|H|312.00|trecentododici euro
+PRICE|H|315.70|trecentoquindici euro e settanta
+PRICE|H|326.50|trecentoventisei euro e cinquanta
+PRICE|H|336.70|trecentotrentasei euro e settanta
+PRICE|H|396.99|trecentonovantasei euro e novantanove
+PRICE|H|437.30|quattrocentotrentasette euro e trenta
+PRICE|H|490.00|quattrocentonovanta euro
+PRICE|H|587.30|cinquecentottantasette euro e trenta
+PRICE|H|670.00|seicentosettanta euro
+PRICE|H|710.40|settecentodieci euro e quaranta
+PRICE|H|781.90|settecentottantuno euro e novanta
+PRICE|H|782.99|settecentottantadue euro e novantanove
+PRICE|H|838.00|ottocentotrentotto euro
+PRICE|H|859.30|ottocentocinquantanove euro e trenta
+PRICE|H|869.70|ottocentosessantanove euro e settanta
+PRICE|H|900.00|novecento euro
+PRICE|H|952.75|novecentocinquantadue euro e settantacinque
+PRICE|H|1067.10|millesessantasette euro e dieci
+PRICE|H|1077.99|millesettantasette euro e novantanove
+PRICE|H|1126.00|millecentoventisei euro
+PRICE|H|1154.00|millecentocinquantaquattro euro
+PRICE|H|1166.90|millecentosessantasei euro e novanta
+PRICE|H|1211.10|milleduecentoundici euro e dieci
+PRICE|H|1242.00|milleduecentoquarantadue euro
+PRICE|H|1322.10|milletrecentoventidue euro e dieci
+PRICE|H|1328.80|milletrecentoventotto euro e ottanta
+PRICE|H|1357.00|milletrecentocinquantasette euro
+PRICE|H|1440.90|millequattrocentoquaranta euro e novanta
+PRICE|H|1477.50|millequattrocentosettantasette euro e cinquanta
+PRICE|H|1558.30|millecinquecentocinquantotto euro e trenta
+PRICE|H|1597.90|millecinquecentonovantasette euro e novanta
+PRICE|H|1602.99|milleseicentodue euro e novantanove
+PRICE|H|1611.25|milleseicentoundici euro e venticinque
+PRICE|H|1625.20|milleseicentoventicinque euro e venti
+PRICE|H|1637.00|milleseicentotrentasette euro
+PRICE|H|1689.00|milleseicentottantanove euro
+PRICE|H|1726.99|millesettecentoventisei euro e novantanove
+PRICE|H|1745.00|millesettecentoquarantacinque euro
+PRICE|H|1753.00|millesettecentocinquantatré euro
+PRICE|H|1769.10|millesettecentosessantanove euro e dieci
+PRICE|H|1774.00|millesettecentosettantaquattro euro
+PRICE|H|1791.00|millesettecentonovantuno euro
+PRICE|H|1820.40|milleottocentoventi euro e quaranta
+PRICE|H|1841.75|milleottocentoquarantuno euro e settantacinque
+PRICE|H|1885.99|milleottocentottantacinque euro e novantanove
+PRICE|H|1902.10|millenovecentodue euro e dieci
+PRICE|H|1929.90|millenovecentoventinove euro e novanta
+PRICE|H|1963.75|millenovecentosessantatré euro e settantacinque
+PRICE|H|1968.90|millenovecentosessantotto euro e novanta
+PRICE|H|1978.60|millenovecentosettantotto euro e sessanta
+TIME|EMH|1:00|l'una
+TIME|MH|1:05|l'una e cinque
+TIME|MH|1:10|l'una e dieci
+TIME|EMH|1:15|l'una e un quarto
+TIME|MH|1:20|l'una e venti
+TIME|MH|1:25|l'una e venticinque
+TIME|EMH|1:30|l'una e mezza
+TIME|MH|1:35|le due meno venticinque
+TIME|MH|1:40|le due meno venti
+TIME|EMH|1:45|le due meno un quarto
+TIME|MH|1:50|le due meno dieci
+TIME|MH|1:55|le due meno cinque
+TIME|EMH|2:00|le due
+TIME|MH|2:05|le due e cinque
+TIME|MH|2:10|le due e dieci
+TIME|EMH|2:15|le due e un quarto
+TIME|MH|2:20|le due e venti
+TIME|MH|2:25|le due e venticinque
+TIME|EMH|2:30|le due e mezza
+TIME|MH|2:35|le tre meno venticinque
+TIME|MH|2:40|le tre meno venti
+TIME|EMH|2:45|le tre meno un quarto
+TIME|MH|2:50|le tre meno dieci
+TIME|MH|2:55|le tre meno cinque
+TIME|EMH|3:00|le tre
+TIME|MH|3:05|le tre e cinque
+TIME|MH|3:10|le tre e dieci
+TIME|EMH|3:15|le tre e un quarto
+TIME|MH|3:20|le tre e venti
+TIME|MH|3:25|le tre e venticinque
+TIME|EMH|3:30|le tre e mezza
+TIME|MH|3:35|le quattro meno venticinque
+TIME|MH|3:40|le quattro meno venti
+TIME|EMH|3:45|le quattro meno un quarto
+TIME|MH|3:50|le quattro meno dieci
+TIME|MH|3:55|le quattro meno cinque
+TIME|EMH|4:00|le quattro
+TIME|MH|4:05|le quattro e cinque
+TIME|MH|4:10|le quattro e dieci
+TIME|EMH|4:15|le quattro e un quarto
+TIME|MH|4:20|le quattro e venti
+TIME|MH|4:25|le quattro e venticinque
+TIME|EMH|4:30|le quattro e mezza
+TIME|MH|4:35|le cinque meno venticinque
+TIME|MH|4:40|le cinque meno venti
+TIME|EMH|4:45|le cinque meno un quarto
+TIME|MH|4:50|le cinque meno dieci
+TIME|MH|4:55|le cinque meno cinque
+TIME|EMH|5:00|le cinque
+TIME|MH|5:05|le cinque e cinque
+TIME|MH|5:10|le cinque e dieci
+TIME|EMH|5:15|le cinque e un quarto
+TIME|MH|5:20|le cinque e venti
+TIME|MH|5:25|le cinque e venticinque
+TIME|EMH|5:30|le cinque e mezza
+TIME|MH|5:35|le sei meno venticinque
+TIME|MH|5:40|le sei meno venti
+TIME|EMH|5:45|le sei meno un quarto
+TIME|MH|5:50|le sei meno dieci
+TIME|MH|5:55|le sei meno cinque
+TIME|EMH|6:00|le sei
+TIME|MH|6:05|le sei e cinque
+TIME|MH|6:10|le sei e dieci
+TIME|EMH|6:15|le sei e un quarto
+TIME|MH|6:20|le sei e venti
+TIME|MH|6:25|le sei e venticinque
+TIME|EMH|6:30|le sei e mezza
+TIME|MH|6:35|le sette meno venticinque
+TIME|MH|6:40|le sette meno venti
+TIME|EMH|6:45|le sette meno un quarto
+TIME|MH|6:50|le sette meno dieci
+TIME|MH|6:55|le sette meno cinque
+TIME|EMH|7:00|le sette
+TIME|MH|7:05|le sette e cinque
+TIME|MH|7:10|le sette e dieci
+TIME|EMH|7:15|le sette e un quarto
+TIME|MH|7:20|le sette e venti
+TIME|MH|7:25|le sette e venticinque
+TIME|EMH|7:30|le sette e mezza
+TIME|MH|7:35|le otto meno venticinque
+TIME|MH|7:40|le otto meno venti
+TIME|EMH|7:45|le otto meno un quarto
+TIME|MH|7:50|le otto meno dieci
+TIME|MH|7:55|le otto meno cinque
+TIME|EMH|8:00|le otto
+TIME|MH|8:05|le otto e cinque
+TIME|MH|8:10|le otto e dieci
+TIME|EMH|8:15|le otto e un quarto
+TIME|MH|8:20|le otto e venti
+TIME|MH|8:25|le otto e venticinque
+TIME|EMH|8:30|le otto e mezza
+TIME|MH|8:35|le nove meno venticinque
+TIME|MH|8:40|le nove meno venti
+TIME|EMH|8:45|le nove meno un quarto
+TIME|MH|8:50|le nove meno dieci
+TIME|MH|8:55|le nove meno cinque
+TIME|EMH|9:00|le nove
+TIME|MH|9:05|le nove e cinque
+TIME|MH|9:10|le nove e dieci
+TIME|EMH|9:15|le nove e un quarto
+TIME|MH|9:20|le nove e venti
+TIME|MH|9:25|le nove e venticinque
+TIME|EMH|9:30|le nove e mezza
+TIME|MH|9:35|le dieci meno venticinque
+TIME|MH|9:40|le dieci meno venti
+TIME|EMH|9:45|le dieci meno un quarto
+TIME|MH|9:50|le dieci meno dieci
+TIME|MH|9:55|le dieci meno cinque
+TIME|EMH|10:00|le dieci
+TIME|MH|10:05|le dieci e cinque
+TIME|MH|10:10|le dieci e dieci
+TIME|EMH|10:15|le dieci e un quarto
+TIME|MH|10:20|le dieci e venti
+TIME|MH|10:25|le dieci e venticinque
+TIME|EMH|10:30|le dieci e mezza
+TIME|MH|10:35|le undici meno venticinque
+TIME|MH|10:40|le undici meno venti
+TIME|EMH|10:45|le undici meno un quarto
+TIME|MH|10:50|le undici meno dieci
+TIME|MH|10:55|le undici meno cinque
+TIME|EMH|11:00|le undici
+TIME|MH|11:05|le undici e cinque
+TIME|MH|11:10|le undici e dieci
+TIME|EMH|11:15|le undici e un quarto
+TIME|MH|11:20|le undici e venti
+TIME|MH|11:25|le undici e venticinque
+TIME|EMH|11:30|le undici e mezza
+TIME|MH|11:35|le dodici meno venticinque
+TIME|MH|11:40|le dodici meno venti
+TIME|EMH|11:45|le dodici meno un quarto
+TIME|EMH|11:45|mezzogiorno meno un quarto
+TIME|MH|11:50|le dodici meno dieci
+TIME|MH|11:55|le dodici meno cinque
+TIME|EMH|12:00|le dodici
+TIME|EMH|12:00|mezzogiorno
+TIME|MH|12:05|le dodici e cinque
+TIME|MH|12:10|le dodici e dieci
+TIME|EMH|12:15|le dodici e un quarto
+TIME|EMH|12:15|mezzogiorno e un quarto
+TIME|MH|12:20|le dodici e venti
+TIME|MH|12:25|le dodici e venticinque
+TIME|EMH|12:30|le dodici e mezza
+TIME|EMH|12:30|mezzogiorno e mezza
+TIME|MH|12:35|l'una meno venticinque
+TIME|MH|12:40|l'una meno venti
+TIME|EMH|12:45|l'una meno un quarto
+TIME|MH|12:50|l'una meno dieci
+TIME|MH|12:55|l'una meno cinque
+TIME|MH|13:10|alle tredici e dieci
+TIME|MH|13:15|alle tredici e quindici
+TIME|MH|13:20|alle tredici e venti
+TIME|MH|13:25|alle tredici e venticinque
+TIME|MH|13:35|alle tredici e trentacinque
+TIME|MH|13:40|alle tredici e quaranta
+TIME|MH|13:45|alle tredici e quarantacinque
+TIME|MH|13:50|alle tredici e cinquanta
+TIME|MH|13:55|alle tredici e cinquantacinque
+TIME|MH|14:10|alle quattordici e dieci
+TIME|MH|14:15|alle quattordici e quindici
+TIME|MH|14:30|alle quattordici e trenta
+TIME|MH|14:35|alle quattordici e trentacinque
+TIME|MH|14:40|alle quattordici e quaranta
+TIME|MH|14:45|alle quattordici e quarantacinque
+TIME|MH|14:50|alle quattordici e cinquanta
+TIME|MH|15:10|alle quindici e dieci
+TIME|MH|15:20|alle quindici e venti
+TIME|MH|15:25|alle quindici e venticinque
+TIME|MH|15:45|alle quindici e quarantacinque
+TIME|MH|15:50|alle quindici e cinquanta
+TIME|MH|15:55|alle quindici e cinquantacinque
+TIME|MH|16:05|alle sedici e cinque
+TIME|MH|16:10|alle sedici e dieci
+TIME|MH|16:15|alle sedici e quindici
+TIME|MH|16:20|alle sedici e venti
+TIME|MH|16:25|alle sedici e venticinque
+TIME|MH|16:30|alle sedici e trenta
+TIME|MH|16:35|alle sedici e trentacinque
+TIME|MH|16:40|alle sedici e quaranta
+TIME|MH|17:05|alle diciassette e cinque
+TIME|MH|17:10|alle diciassette e dieci
+TIME|MH|17:15|alle diciassette e quindici
+TIME|MH|17:20|alle diciassette e venti
+TIME|MH|17:30|alle diciassette e trenta
+TIME|MH|17:35|alle diciassette e trentacinque
+TIME|MH|17:55|alle diciassette e cinquantacinque
+TIME|MH|18:25|alle diciotto e venticinque
+TIME|MH|18:30|alle diciotto e trenta
+TIME|MH|18:45|alle diciotto e quarantacinque
+TIME|MH|18:55|alle diciotto e cinquantacinque
+TIME|MH|19:10|alle diciannove e dieci
+TIME|MH|19:15|alle diciannove e quindici
+TIME|MH|19:20|alle diciannove e venti
+TIME|MH|19:25|alle diciannove e venticinque
+TIME|MH|19:30|alle diciannove e trenta
+TIME|MH|19:35|alle diciannove e trentacinque
+TIME|MH|19:40|alle diciannove e quaranta
+TIME|MH|19:50|alle diciannove e cinquanta
+TIME|MH|19:55|alle diciannove e cinquantacinque
+TIME|MH|20:25|alle venti e venticinque
+TIME|MH|20:40|alle venti e quaranta
+TIME|MH|20:45|alle venti e quarantacinque
+TIME|MH|20:55|alle venti e cinquantacinque
+TIME|MH|21:05|alle ventuno e cinque
+TIME|MH|21:10|alle ventuno e dieci
+TIME|MH|21:15|alle ventuno e quindici
+TIME|MH|21:25|alle ventuno e venticinque
+TIME|MH|21:35|alle ventuno e trentacinque
+TIME|MH|21:40|alle ventuno e quaranta
+TIME|MH|22:05|alle ventidue e cinque
+TIME|MH|22:20|alle ventidue e venti
+TIME|MH|22:35|alle ventidue e trentacinque
+TIME|MH|22:50|alle ventidue e cinquanta
+TIME|MH|22:55|alle ventidue e cinquantacinque
+TIME|MH|23:10|alle ventitré e dieci
+TIME|MH|23:35|alle ventitré e trentacinque
+TIME|MH|23:45|alle ventitré e quarantacinque
+TIME|MH|23:50|alle ventitré e cinquanta
+TIME|MH|23:55|alle ventitré e cinquantacinque
+DATE|MH|1/1|il primo gennaio
+DATE|MH|2/1|il due gennaio
+DATE|MH|3/1|il tre gennaio
+DATE|MH|19/1|il diciannove gennaio
+DATE|MH|24/1|il ventiquattro gennaio
+DATE|MH|1/2|il primo febbraio
+DATE|MH|2/2|il due febbraio
+DATE|MH|3/2|il tre febbraio
+DATE|MH|7/2|il sette febbraio
+DATE|MH|17/2|il diciassette febbraio
+DATE|MH|24/2|il ventiquattro febbraio
+DATE|MH|26/2|il ventisei febbraio
+DATE|MH|1/3|il primo marzo
+DATE|MH|3/3|il tre marzo
+DATE|MH|5/3|il cinque marzo
+DATE|MH|7/3|il sette marzo
+DATE|MH|19/3|il diciannove marzo
+DATE|MH|25/3|il venticinque marzo
+DATE|MH|28/3|il ventotto marzo
+DATE|MH|1/4|il primo aprile
+DATE|MH|3/4|il tre aprile
+DATE|MH|8/4|l'otto aprile
+DATE|MH|10/4|il dieci aprile
+DATE|MH|20/4|il venti aprile
+DATE|MH|27/4|il ventisette aprile
+DATE|MH|29/4|il ventinove aprile
+DATE|MH|30/4|il trenta aprile
+DATE|MH|1/5|il primo maggio
+DATE|MH|7/5|il sette maggio
+DATE|MH|11/5|l'undici maggio
+DATE|MH|19/5|il diciannove maggio
+DATE|MH|20/5|il venti maggio
+DATE|MH|24/5|il ventiquattro maggio
+DATE|MH|27/5|il ventisette maggio
+DATE|MH|1/6|il primo giugno
+DATE|MH|6/6|il sei giugno
+DATE|MH|8/6|l'otto giugno
+DATE|MH|21/6|il ventuno giugno
+DATE|MH|23/6|il ventitré giugno
+DATE|MH|24/6|il ventiquattro giugno
+DATE|MH|27/6|il ventisette giugno
+DATE|MH|1/7|il primo luglio
+DATE|MH|2/7|il due luglio
+DATE|MH|3/7|il tre luglio
+DATE|MH|7/7|il sette luglio
+DATE|MH|15/7|il quindici luglio
+DATE|MH|19/7|il diciannove luglio
+DATE|MH|20/7|il venti luglio
+DATE|MH|22/7|il ventidue luglio
+DATE|MH|24/7|il ventiquattro luglio
+DATE|MH|25/7|il venticinque luglio
+DATE|MH|29/7|il ventinove luglio
+DATE|MH|30/7|il trenta luglio
+DATE|MH|1/8|il primo agosto
+DATE|MH|2/8|il due agosto
+DATE|MH|5/8|il cinque agosto
+DATE|MH|16/8|il sedici agosto
+DATE|MH|17/8|il diciassette agosto
+DATE|MH|26/8|il ventisei agosto
+DATE|MH|31/8|il trentuno agosto
+DATE|MH|1/9|il primo settembre
+DATE|MH|6/9|il sei settembre
+DATE|MH|30/9|il trenta settembre
+DATE|MH|1/10|il primo ottobre
+DATE|MH|3/10|il tre ottobre
+DATE|MH|4/10|il quattro ottobre
+DATE|MH|6/10|il sei ottobre
+DATE|MH|17/10|il diciassette ottobre
+DATE|MH|18/10|il diciotto ottobre
+DATE|MH|24/10|il ventiquattro ottobre
+DATE|MH|26/10|il ventisei ottobre
+DATE|MH|27/10|il ventisette ottobre
+DATE|MH|28/10|il ventotto ottobre
+DATE|MH|29/10|il ventinove ottobre
+DATE|MH|30/10|il trenta ottobre
+DATE|MH|1/11|il primo novembre
+DATE|MH|7/11|il sette novembre
+DATE|MH|20/11|il venti novembre
+DATE|MH|22/11|il ventidue novembre
+DATE|MH|25/11|il venticinque novembre
+DATE|MH|27/11|il ventisette novembre
+DATE|MH|28/11|il ventotto novembre
+DATE|MH|1/12|il primo dicembre
+DATE|MH|2/12|il due dicembre
+DATE|MH|7/12|il sette dicembre
+DATE|MH|11/12|l'undici dicembre
+DATE|MH|21/12|il ventuno dicembre
+DATE|MH|23/12|il ventitré dicembre
+DATE|MH|25/12|il venticinque dicembre
+DATE|MH|28/12|il ventotto dicembre
+YEAR|H|1802|nel milleottocentodue
+YEAR|H|1803|nel milleottocentotre
+YEAR|H|1810|nel milleottocentodieci
+YEAR|H|1811|nel milleottocentoundici
+YEAR|H|1813|nel milleottocentotredici
+YEAR|H|1817|nel milleottocentodiciassette
+YEAR|H|1819|nel milleottocentodiciannove
+YEAR|H|1820|nel milleottocentoventi
+YEAR|H|1825|nel milleottocentoventicinque
+YEAR|H|1826|nel milleottocentoventisei
+YEAR|H|1830|nel milleottocentotrenta
+YEAR|H|1836|nel milleottocentotrentasei
+YEAR|H|1837|nel milleottocentotrentasette
+YEAR|H|1841|nel milleottocentoquarantuno
+YEAR|H|1845|nel milleottocentoquarantacinque
+YEAR|H|1846|nel milleottocentoquarantasei
+YEAR|H|1848|nel milleottocentoquarantotto
+YEAR|H|1853|nel milleottocentocinquantatré
+YEAR|H|1854|nel milleottocentocinquantaquattro
+YEAR|H|1858|nel milleottocentocinquantotto
+YEAR|H|1862|nel milleottocentosessantadue
+YEAR|H|1865|nel milleottocentosessantacinque
+YEAR|H|1866|nel milleottocentosessantasei
+YEAR|H|1867|nel milleottocentosessantasette
+YEAR|H|1869|nel milleottocentosessantanove
+YEAR|H|1873|nel milleottocentosettantatré
+YEAR|H|1874|nel milleottocentosettantaquattro
+YEAR|H|1875|nel milleottocentosettantacinque
+YEAR|H|1876|nel milleottocentosettantasei
+YEAR|H|1878|nel milleottocentosettantotto
+YEAR|H|1881|nel milleottocentottantuno
+YEAR|H|1886|nel milleottocentottantasei
+YEAR|H|1892|nel milleottocentonovantadue
+YEAR|H|1895|nel milleottocentonovantacinque
+YEAR|H|1896|nel milleottocentonovantasei
+YEAR|H|1897|nel milleottocentonovantasette
+YEAR|H|1901|nel millenovecentouno
+YEAR|H|1905|nel millenovecentocinque
+YEAR|H|1912|nel millenovecentododici
+YEAR|H|1913|nel millenovecentotredici
+YEAR|H|1917|nel millenovecentodiciassette
+YEAR|H|1918|nel millenovecentodiciotto
+YEAR|H|1919|nel millenovecentodiciannove
+YEAR|H|1924|nel millenovecentoventiquattro
+YEAR|H|1926|nel millenovecentoventisei
+YEAR|H|1927|nel millenovecentoventisette
+YEAR|H|1930|nel millenovecentotrenta
+YEAR|H|1931|nel millenovecentotrentuno
+YEAR|H|1933|nel millenovecentotrentatré
+YEAR|H|1935|nel millenovecentotrentacinque
+YEAR|H|1938|nel millenovecentotrentotto
+YEAR|H|1939|nel millenovecentotrentanove
+YEAR|H|1940|nel millenovecentoquaranta
+YEAR|H|1944|nel millenovecentoquarantaquattro
+YEAR|H|1955|nel millenovecentocinquantacinque
+YEAR|H|1958|nel millenovecentocinquantotto
+YEAR|H|1961|nel millenovecentosessantuno
+YEAR|H|1962|nel millenovecentosessantadue
+YEAR|H|1964|nel millenovecentosessantaquattro
+YEAR|H|1965|nel millenovecentosessantacinque
+YEAR|H|1966|nel millenovecentosessantasei
+YEAR|H|1972|nel millenovecentosettantadue
+YEAR|H|1975|nel millenovecentosettantacinque
+YEAR|H|1979|nel millenovecentosettantanove
+YEAR|H|1981|nel millenovecentottantuno
+YEAR|H|1983|nel millenovecentottantatré
+YEAR|H|1984|nel millenovecentottantaquattro
+YEAR|H|1987|nel millenovecentottantasette
+YEAR|H|1988|nel millenovecentottantotto
+YEAR|H|1994|nel millenovecentonovantaquattro
+YEAR|H|1997|nel millenovecentonovantasette
+YEAR|H|2010|nel duemiladieci
+YEAR|H|2011|nel duemilaundici
+YEAR|H|2014|nel duemilaquattordici
+YEAR|H|2019|nel duemiladiciannove
+YEAR|H|2020|nel duemilaventi
+YEAR|H|2028|nel duemilaventotto
+YEAR|H|2029|nel duemilaventinove
+YEAR|H|2038|nel duemilatrentotto
+YEAR|H|2040|nel duemilaquaranta
+PHONE|H|352 36 72 719|tre cinque due, trentasei, settantadue, settecentodiciannove
+PHONE|H|358 90 68 952|tre cinque otto, novanta, sessantotto, novecentocinquantadue
+PHONE|H|324 57 43 322|tre due quattro, cinquantasette, quarantatré, trecentoventidue
+PHONE|H|340 95 14 349|tre quattro zero, novantacinque, quattordici, trecentoquarantanove
+PHONE|H|351 37 52 484|tre cinque uno, trentasette, cinquantadue, quattrocentottantaquattro
+PHONE|H|354 93 53 911|tre cinque quattro, novantatré, cinquantatré, novecentoundici
+PHONE|H|370 59 60 573|tre sette zero, cinquantanove, sessanta, cinquecentosettantatré
+PHONE|H|368 49 47 530|tre sei otto, quarantanove, quarantasette, cinquecentotrenta
+PHONE|H|330 52 89 956|tre tre zero, cinquantadue, ottantanove, novecentocinquantasei
+PHONE|H|382 20 53 829|tre otto due, venti, cinquantatré, ottocentoventinove
+PHONE|H|364 56 51 540|tre sei quattro, cinquantasei, cinquantuno, cinquecentoquaranta
+PHONE|H|381 65 13 555|tre otto uno, sessantacinque, tredici, cinquecentocinquantacinque
+PHONE|H|376 98 56 739|tre sette sei, novantotto, cinquantasei, settecentotrentanove
+PHONE|H|395 90 90 313|tre nove cinque, novanta, novanta, trecentotredici
+PHONE|H|398 99 51 538|tre nove otto, novantanove, cinquantuno, cinquecentotrentotto
+PHONE|H|356 45 75 336|tre cinque sei, quarantacinque, settantacinque, trecentotrentasei
+PHONE|H|345 20 43 882|tre quattro cinque, venti, quarantatré, ottocentottantadue
+PHONE|H|372 70 33 782|tre sette due, settanta, trentatré, settecentottantadue
+PHONE|H|392 35 20 978|tre nove due, trentacinque, venti, novecentosettantotto
+PHONE|H|391 84 42 243|tre nove uno, ottantaquattro, quarantadue, duecentoquarantatré
+PHONE|H|399 96 29 738|tre nove nove, novantasei, ventinove, settecentotrentotto
+PHONE|H|360 15 93 878|tre sei zero, quindici, novantatré, ottocentosettantotto
+PHONE|H|327 49 75 901|tre due sette, quarantanove, settantacinque, novecentouno
+PHONE|H|341 45 65 918|tre quattro uno, quarantacinque, sessantacinque, novecentodiciotto
+PHONE|H|365 36 68 881|tre sei cinque, trentasei, sessantotto, ottocentottantuno
+PHONE|H|373 53 77 684|tre sette tre, cinquantatré, settantasette, seicentottantaquattro
+PHONE|H|357 93 18 373|tre cinque sette, novantatré, diciotto, trecentosettantatré
+PHONE|H|377 60 69 189|tre sette sette, sessanta, sessantanove, centottantanove
+PHONE|H|394 13 33 954|tre nove quattro, tredici, trentatré, novecentocinquantaquattro
+PHONE|H|351 38 22 881|tre cinque uno, trentotto, ventidue, ottocentottantuno
+PHONE|H|381 84 62 179|tre otto uno, ottantaquattro, sessantadue, centosettantanove
+PHONE|H|359 62 95 401|tre cinque nove, sessantadue, novantacinque, quattrocentouno
+PHONE|H|364 35 17 515|tre sei quattro, trentacinque, diciassette, cinquecentoquindici
+PHONE|H|388 44 84 295|tre otto otto, quarantaquattro, ottantaquattro, duecentonovantacinque
+PHONE|H|376 37 88 624|tre sette sei, trentasette, ottantotto, seicentoventiquattro
+PHONE|H|343 69 36 137|tre quattro tre, sessantanove, trentasei, centotrentasette
+PHONE|H|347 63 56 535|tre quattro sette, sessantatré, cinquantasei, cinquecentotrentacinque
+PHONE|H|332 75 19 831|tre tre due, settantacinque, diciannove, ottocentotrentuno
+PHONE|H|351 71 51 715|tre cinque uno, settantuno, cinquantuno, settecentoquindici
+PHONE|H|358 69 21 615|tre cinque otto, sessantanove, ventuno, seicentoquindici
+PHONE|H|366 80 22 233|tre sei sei, ottanta, ventidue, duecentotrentatré
+PHONE|H|368 53 37 824|tre sei otto, cinquantatré, trentasette, ottocentoventiquattro
+PHONE|H|396 71 39 121|tre nove sei, settantuno, trentanove, centoventuno
+PHONE|H|399 42 33 138|tre nove nove, quarantadue, trentatré, centotrentotto
+PHONE|H|335 40 10 663|tre tre cinque, quaranta, dieci, seicentosessantatré
+PHONE|H|335 26 59 962|tre tre cinque, ventisei, cinquantanove, novecentosessantadue
+PHONE|H|369 83 14 605|tre sei nove, ottantatré, quattordici, seicentocinque
+PHONE|H|349 16 78 464|tre quattro nove, sedici, settantotto, quattrocentosessantaquattro
+PHONE|H|368 75 80 885|tre sei otto, settantacinque, ottanta, ottocentottantacinque
+PHONE|H|375 22 49 561|tre sette cinque, ventidue, quarantanove, cinquecentosessantuno
+PHONE|H|383 36 83 309|tre otto tre, trentasei, ottantatré, trecentonove
+PHONE|H|362 91 41 960|tre sei due, novantuno, quarantuno, novecentosessanta
+PHONE|H|339 57 10 322|tre tre nove, cinquantasette, dieci, trecentoventidue
+PHONE|H|375 14 52 463|tre sette cinque, quattordici, cinquantadue, quattrocentosessantatré
+PHONE|H|353 81 12 581|tre cinque tre, ottantuno, dodici, cinquecentottantuno
+PHONE|H|396 20 55 640|tre nove sei, venti, cinquantacinque, seicentoquaranta
+PHONE|H|382 75 24 634|tre otto due, settantacinque, ventiquattro, seicentotrentaquattro
+PHONE|H|346 72 72 872|tre quattro sei, settantadue, settantadue, ottocentosettantadue
+PHONE|H|357 57 87 502|tre cinque sette, cinquantasette, ottantasette, cinquecentodue
+PHONE|H|323 32 29 413|tre due tre, trentadue, ventinove, quattrocentotredici
