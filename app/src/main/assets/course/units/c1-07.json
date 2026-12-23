@@ -16,7 +16,7 @@
     {
       "id": "c1-07-l1",
       "title": "Si prega di… Avvisi",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can read a notice and explain its formulas in plain Italian.",
       "takeaway": "Notices are impersonal: si comunica, si prega di, previa prenotazione, entro e non oltre.",
       "exercises": [
@@ -180,6 +180,18 @@
           "instruction": "Leggi l'avviso affisso nel tuo palazzo e rispondi alle domande.",
           "explanation": "Nota: si comunica, si raccomanda, si ringrazia (si impersonale); al fine di = per; eventuali = possibili.",
           "stage": "use"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-07-l1-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Hai letto l'avviso sull'acqua. Spiega a un vicino, con parole semplici, che cosa succede giovedì e che cosa deve fare.",
+          "keywords": [
+            "giovedì",
+            "acqua"
+          ],
+          "modelAnswer": "Giovedì non ci sarà acqua in tutto il palazzo dalle otto e mezza alle due, perché devono riparare i tubi. Conviene riempire qualche bottiglia la sera prima e chiudere bene i rubinetti."
         }
       ]
     },
@@ -336,7 +348,7 @@
     {
       "id": "c1-07-l3",
       "title": "Il sottoscritto dichiara…",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can read a form and a lease and understand who does what.",
       "takeaway": "On forms, the undersigned speaks in the third person: il sottoscritto dichiara.",
       "exercises": [
@@ -514,6 +526,19 @@
           "instruction": "Leggi l'estratto del contratto d'affitto e rispondi alle domande.",
           "explanation": "Recedere = uscire dal contratto; sublocare = dare in affitto a un'altra persona ciò che si ha in affitto; salvo = tranne se c'è.",
           "stage": "use"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-07-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Un'amica vuole lasciare il suo appartamento in affitto. Spiegale con parole semplici che cosa dice il contratto.",
+          "keywords": [
+            "puoi",
+            "sei mesi",
+            "lettera"
+          ],
+          "modelAnswer": "Puoi lasciare la casa quando vuoi, ma devi avvisare il proprietario almeno sei mesi prima. Non basta una telefonata: devi mandare una lettera raccomandata o una PEC. Se non lo fai in tempo, rischi di pagare altri mesi d'affitto."
         }
       ]
     },

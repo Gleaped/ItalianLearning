@@ -15,6 +15,9 @@
   ]
  },
  "start": "greet",
+ "again": [
+  "Buongiorno! Di nuovo qui? Spero niente di grave. Mi dica, qual è il problema?"
+ ],
  "states": [
   {
    "id": "greet",

@@ -86,7 +86,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.ui.platform.LocalConfiguration
-import com.gleaped.italianlearning.ui.lookup.WordLookupHost
 import androidx.compose.runtime.produceState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,7 +97,6 @@ fun LessonScreen(
     onOpenLesson: (unitId: String, lessonId: String) -> Unit,
     onReview: () -> Unit,
     onOpenRule: (topicId: String) -> Unit = {},
-    onOpenWord: (lemmaId: Long) -> Unit = {},
     sessionNextLabel: String? = null,
     onSessionNext: () -> Unit = {},
     onSessionPause: () -> Unit = {},
@@ -146,9 +144,7 @@ fun LessonScreen(
 
     val primaryAction = remember { PrimaryActionState() }
 
-    // Long-press an Italian word anywhere in the lesson to look it up.
-    WordLookupHost(onOpenEntry = onOpenWord) {
-      PrimaryActionHost(primaryAction) {
+    PrimaryActionHost(primaryAction) {
         Scaffold(
             // Edge-to-edge: the window is not resized for the keyboard, so pad for it here. The
             // exercise column and the feedback bar then always end at the top of the keyboard.
@@ -231,7 +227,6 @@ fun LessonScreen(
                 }
             }
         }
-      }
     }
 }
 

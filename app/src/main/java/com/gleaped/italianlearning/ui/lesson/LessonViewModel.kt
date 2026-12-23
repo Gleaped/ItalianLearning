@@ -420,6 +420,7 @@ class LessonViewModel(
             weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today),
             recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
             random = Random(System.nanoTime()),
+            old = Retention.eligibleKeys(attempts, today),
         )
         if (picked.isEmpty()) {
             _state.value = LessonUiState.Error("The mix draws on lessons you have finished. Finish a lesson or two first.")

@@ -2,6 +2,8 @@ package com.gleaped.italianlearning.speech
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,19 +17,40 @@ data class SpokenPrompt(val english: String, val italian: String)
 enum class HandsFreeStatus { STARTING, READY, NO_ITALIAN, UNAVAILABLE }
 
 /**
- * Its own TextToSpeech for the hands-free round, so a whole round can be queued at once,
- * English cues and Italian answers alternating with silences to answer in. Once queued it
- * needs no further calls from the screen, and [current] follows what is being said.
+ * Plays a hands-free round prompt by prompt: the English cue in the phone's voice, a silence to
+ * answer in, then the Italian twice, in the natural recorded voices when the word has a recording
+ * and else in the phone's Italian voice. Once started it needs no further calls from the screen,
+ * and [current] follows what is being said.
  */
-class HandsFreeVoice(context: Context) {
+class HandsFreeVoice(context: Context, private val shared: TtsManager) {
+    private val handler = Handler(Looper.getMainLooper())
+    private val player = VoicePlayer()
+    private var generation = 0
+    private var round: Round? = null
+
+    /** What [play] was asked for. */
+    private class Round(
+        val prompts: List<SpokenPrompt>,
+        val rate: Float,
+        val answerPauseMs: Long,
+        val repeatPauseMs: Long,
+        val afterPauseMs: Long,
+    )
+
+    /** What to do when the phrase being spoken ends, by the id it was spoken under. */
+    private var whenSpoken: Pair<String, () -> Unit>? = null
+
     private val _status = MutableStateFlow(HandsFreeStatus.STARTING)
     val status: StateFlow<HandsFreeStatus> = _status.asStateFlow()
 
-    /** Index of the prompt being spoken, or -1 before the first and after [stop]. */
+    /** Index of the prompt being spoken, or -1 before the first; [stop] keeps it, for resuming. */
     private val _current = MutableStateFlow(-1)
     val current: StateFlow<Int> = _current.asStateFlow()
 
-    /** True once the last prompt of the queued round has finished. */
+    private val _playing = MutableStateFlow(false)
+    val playing: StateFlow<Boolean> = _playing.asStateFlow()
+
+    /** True once the last prompt of the round has finished. */
     private val _finished = MutableStateFlow(false)
     val finished: StateFlow<Boolean> = _finished.asStateFlow()
 
@@ -37,7 +60,6 @@ class HandsFreeVoice(context: Context) {
 
     private val italian = Locale.forLanguageTag("it-IT")
     private var english: Locale? = null
-    private var lastIndex = -1
 
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { result -> onInit(result) }
 
@@ -60,54 +82,109 @@ class HandsFreeVoice(context: Context) {
                 .build(),
         )
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) {
-                val id = utteranceId ?: return
-                id.substringAfter('s').substringBefore('-').toIntOrNull()?.let { _current.value = it }
-            }
-
-            override fun onDone(utteranceId: String?) {
-                if (utteranceId == "s$lastIndex-end") _finished.value = true
-            }
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) = spoken(utteranceId)
 
             @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String?) = Unit
+            override fun onError(utteranceId: String?) = spoken(utteranceId)
         })
         _status.value = HandsFreeStatus.READY
     }
 
-    /** Queues [prompts] from [from] on; anything already playing is replaced. */
+    /** Plays [prompts] from [from] on; anything already playing is replaced. */
     fun play(prompts: List<SpokenPrompt>, from: Int, rate: Float, answerPauseMs: Long, repeatPauseMs: Long, afterPauseMs: Long) {
         if (_status.value != HandsFreeStatus.READY || from !in prompts.indices) return
+        halt()
+        round = Round(prompts, rate, answerPauseMs, repeatPauseMs, afterPauseMs)
         _finished.value = false
-        lastIndex = prompts.lastIndex
-        tts.setSpeechRate(rate)
-        var first = true
-        fun mode(): Int = (if (first) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD).also { first = false }
-        for (i in from..prompts.lastIndex) {
-            val p = prompts[i]
-            val en = english
-            if (en != null) {
-                tts.setLanguage(en)
-                tts.speak(p.english, mode(), null, "s$i-cue")
-                tts.playSilentUtterance(answerPauseMs, mode(), "s$i-wait")
-            } else {
-                // No English voice: the cue is on screen, so leave a little longer to read it.
-                tts.playSilentUtterance(answerPauseMs + 1_500, mode(), "s$i-wait")
-            }
-            tts.setLanguage(italian)
-            tts.speak(p.italian, mode(), null, "s$i-answer")
-            tts.playSilentUtterance(repeatPauseMs, mode(), "s$i-gap")
-            tts.speak(p.italian, mode(), null, "s$i-again")
-            tts.playSilentUtterance(afterPauseMs, mode(), "s$i-end")
+        _playing.value = true
+        cue(from, generation)
+    }
+
+    private fun cue(index: Int, mine: Int) {
+        val r = round ?: return
+        if (mine != generation) return
+        if (index > r.prompts.lastIndex) {
+            _finished.value = true
+            _playing.value = false
+            return
+        }
+        _current.value = index
+        val en = english
+        if (en == null) {
+            // No English voice: the cue is on screen, so leave a little longer to read it.
+            after(r.answerPauseMs + 1_500, mine) { answer(index, mine, again = false) }
+            return
+        }
+        say(r.prompts[index].english, en, r.rate, "h$mine-$index-cue") {
+            after(r.answerPauseMs, mine) { answer(index, mine, again = false) }
         }
     }
 
+    private fun answer(index: Int, mine: Int, again: Boolean) {
+        val r = round ?: return
+        if (mine != generation) return
+        val text = r.prompts[index].italian
+        val next = {
+            if (again) {
+                after(r.afterPauseMs, mine) { cue(index + 1, mine) }
+            } else {
+                after(r.repeatPauseMs, mine) { answer(index, mine, again = true) }
+            }
+        }
+        val files = shared.packFiles(text)
+        if (files != null) {
+            player.play(files, speed = (r.rate / 0.9f).coerceIn(0.6f, 1.4f), onDone = next)
+        } else {
+            say(text, italian, r.rate, "h$mine-$index-$again", next)
+        }
+    }
+
+    private fun after(delayMs: Long, mine: Int, block: () -> Unit) {
+        handler.postDelayed({ if (mine == generation) block() }, delayMs)
+    }
+
+    private fun say(text: String, locale: Locale, rate: Float, id: String, onDone: () -> Unit) {
+        whenSpoken = id to onDone
+        tts.setLanguage(locale)
+        tts.setSpeechRate(rate)
+        // A phrase the engine refuses must not end the round.
+        if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.ERROR) spoken(id)
+    }
+
+    /** Called on the engine's own thread; the round goes on on the main thread. */
+    private fun spoken(utteranceId: String?) {
+        handler.post {
+            val waiting = whenSpoken ?: return@post
+            if (waiting.first != utteranceId) return@post
+            whenSpoken = null
+            waiting.second()
+        }
+    }
+
+    private fun halt() {
+        generation++
+        whenSpoken = null
+        handler.removeCallbacksAndMessages(null)
+        player.stop()
+        runCatching { tts.stop() }
+    }
+
+    /** Stops at once; [current] keeps its value for resuming. */
     fun stop() {
-        tts.stop()
+        halt()
+        _playing.value = false
+    }
+
+    /** Back to the start, for a new round. */
+    fun reset() {
+        stop()
+        _current.value = -1
+        _finished.value = false
     }
 
     fun shutdown() {
-        runCatching { tts.stop() }
+        stop()
         runCatching { tts.shutdown() }
     }
 }

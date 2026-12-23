@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.layout.Arrangement
@@ -150,7 +152,7 @@ fun FormalScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     FormalMode.entries.forEach { option ->
-                        Card(onClick = { mode = option }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { mode = option }, modifier = Modifier.fillMaxWidth().semantics { selected = mode == option }) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(option.label, style = MaterialTheme.typography.titleMedium)
@@ -206,7 +208,7 @@ fun FormalScreen(
                         Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
                     } else {
                         Text(
-                            if (r) "Giusto!" else "Not quite.",
+                            if (r) "Giusto!" else "Non proprio.",
                             style = MaterialTheme.typography.titleMedium,
                             color = if (r) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )

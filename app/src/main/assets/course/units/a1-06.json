@@ -479,7 +479,7 @@
     {
       "id": "a1-06-l4",
       "title": "Dov'è…? Vicino a…",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can ask where a place is and say where it is.",
       "takeaway": "Dov'è + one place, dove sono + more than one; vicino a, accanto a, di fronte a + article.",
       "exercises": [
@@ -652,6 +652,20 @@
               "answer": 1
             }
           ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-06-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Una persona per strada ti chiede: scusi, dov'è la farmacia? Rispondi.",
+          "keywords": [
+            "è",
+            "vicino",
+            "accanto",
+            "di fronte"
+          ],
+          "modelAnswer": "La farmacia è qui vicino, accanto al bar, di fronte alla stazione."
         }
       ]
     },

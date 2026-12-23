@@ -138,7 +138,7 @@ fun DiaryScreen(onBack: () -> Unit) {
                 val sentences = Diary.sentenceCount(draft)
                 Text(
                     if (sentences >= Diary.TARGET_SENTENCES) {
-                        "$sentences sentences. Bravo!"
+                        "$sentences sentences. Ben fatto!"
                     } else {
                         "$sentences of ${Diary.TARGET_SENTENCES} sentences"
                     },

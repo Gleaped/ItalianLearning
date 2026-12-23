@@ -153,7 +153,7 @@ object ReminderComposer {
                 append(ex.it)
                 if (ex.en.isNotBlank()) append("\n").append(ex.en)
             }
-            if (tip.challenge != null) append("\n\nPronto per una piccola sfida?")
+            if (tip.challenge != null) append("\n\nTi va una piccola sfida?")
         }
         return ReminderContent(
             kind = ReminderKind.GRAMMAR,
@@ -186,18 +186,18 @@ object ReminderComposer {
     }
 
     private val lessonTitles = listOf(
-        "Pronto per la prossima lezione?",
+        "Ti va la prossima lezione?",
         "Piano piano si va lontano",
         "Un passo avanti?",
         "Un caffè e una lezione? ☕",
     )
     private val lessonTitlesWelcomeBack = listOf(
-        "Bentornato quando vuoi",
+        "Quando vuoi, siamo qui",
         "Nessuna fretta",
         "Un passo alla volta",
     )
     private val lessonTitlesPracticed = listOf(
-        "Bravo, oggi hai già studiato!",
+        "Ben fatto, oggi hai già studiato!",
         "Ancora un po'?",
     )
 

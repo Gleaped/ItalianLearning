@@ -17,6 +17,10 @@
     ]
   },
   "start": "greet",
+  "again": [
+    "Buongiorno! Che piacere rivederla. Mi dica.",
+    "Buongiorno di nuovo! Come posso aiutarla oggi?"
+  ],
   "states": [
     {
       "id": "greet",

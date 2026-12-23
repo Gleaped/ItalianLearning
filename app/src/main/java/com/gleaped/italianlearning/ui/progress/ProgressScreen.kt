@@ -198,6 +198,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                     VocabSection()
 
+                    VoiceTimelineSection()
+
                     // Only what has something to say: empty sections would just be homework.
                     if (s.totalAnswers > 0) {
                         Text("Abilità", style = MaterialTheme.typography.titleLarge)

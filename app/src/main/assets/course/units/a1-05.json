@@ -655,7 +655,7 @@
     {
       "id": "a1-05-l5",
       "title": "Al mercato",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can buy fruit, vegetables and cheese by weight.",
       "takeaway": "Un chilo / mezzo chilo / un etto + di + thing: un chilo di mele.",
       "exercises": [
@@ -821,6 +821,18 @@
               "answer": 2
             }
           ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-05-l5-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Sei al mercato. Chiedi un chilo di mele e mezzo chilo di pomodori.",
+          "keywords": [
+            "un chilo di",
+            "mezzo chilo di"
+          ],
+          "modelAnswer": "Buongiorno! Vorrei un chilo di mele e mezzo chilo di pomodori, per favore."
         }
       ]
     }

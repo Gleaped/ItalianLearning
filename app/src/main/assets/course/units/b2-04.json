@@ -700,6 +700,18 @@
           ],
           "hint": "to realise · c…",
           "explanation": "rendersi conto (che) = to realise (that)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-04-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi.",
+          "prompt": "Racconta una vacanza o una giornata che è andata diversamente da come pensavi.",
+          "keywords": [
+            "pensavo che",
+            "avrei"
+          ],
+          "modelAnswer": "Pensavo che l'albergo fosse vicino al mare, invece era a cinque chilometri. In più ha piovuto per tre giorni. Se l'avessi saputo, avrei scelto un altro posto. Alla fine, però, abbiamo mangiato benissimo e ci siamo divertiti lo stesso."
         }
       ]
     }

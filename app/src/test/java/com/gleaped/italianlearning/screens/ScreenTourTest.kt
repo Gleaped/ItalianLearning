@@ -2,9 +2,12 @@ package com.gleaped.italianlearning.screens
 
 import android.graphics.Bitmap
 import androidx.activity.compose.setContent
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -19,17 +22,22 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
+import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
+import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import com.gleaped.italianlearning.ui.settings.SettingsScreen
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -39,6 +47,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.LocalDate
 
 /**
  * Not a test of behaviour: a tour of the app's main screens that saves a PNG of each, so the UI
@@ -117,6 +126,15 @@ class ScreenTourTest {
         type("house")
         Thread.sleep(1500)
         shot("lookup-english")
+        // Found by one of its forms, the entry opens at that form.
+        type("andò")
+        Thread.sleep(1500)
+        open("andare")
+        shot("lookup-form")
+        open("Allena questo verbo")
+        shot("drill-one-verb")
+        back()
+        back()
         back()
         tab("Pratica")?.let {
             open("Allenamento")
@@ -208,6 +226,7 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         mistakes(app)
+        largeText(app)
     }
 
     /** One typed mistake, from the hint to the notebook: the lesson opens right at the exercise. */
@@ -233,12 +252,36 @@ class ScreenTourTest {
         scrollShot("mistake-notebook-lower")
     }
 
-    private fun show(app: ItalianoApp, content: @Composable () -> Unit) {
+    /** A week of practice on Today, then the same and three busy screens with the phone's text at its largest usual size. */
+    private fun largeText(app: ItalianoApp) {
+        runBlocking {
+            val today = LocalDate.now().toEpochDay()
+            app.container.database.progressDao().insertActivity(listOf(6L, 5L, 3L, 1L).map { ActivityDayEntity(today - it, 1, 5) })
+        }
+        show(app) { HomeScreen(onCourse = {}) }
+        shot("today-week")
+        show(app, fontScale = LARGE) { HomeScreen(onCourse = {}) }
+        shot("large-today")
+        show(app, fontScale = LARGE) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
+        shot("large-progress")
+        show(app, fontScale = LARGE) { SettingsScreen(section = "audio") }
+        shot("large-settings")
+        show(app, fontScale = LARGE) { ReviewScreen(onDone = {}) }
+        open("Show answer")
+        shot("large-review")
+    }
+
+    private fun show(app: ItalianoApp, fontScale: Float = 1f, content: @Composable () -> Unit) {
         val dark = System.getProperty("screenshots.theme") == "dark"
         rule.runOnUiThread {
             rule.activity.setContent {
-                CompositionLocalProvider(LocalAppContainer provides app.container) {
-                    ItalianoTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) { content() }
+                CompositionLocalProvider(
+                    LocalAppContainer provides app.container,
+                    LocalDensity provides Density(LocalDensity.current.density, fontScale),
+                ) {
+                    ItalianoTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
+                        Surface(color = MaterialTheme.colorScheme.background) { content() }
+                    }
                 }
             }
         }
@@ -260,6 +303,7 @@ class ScreenTourTest {
     }
 
     private companion object {
+        const val LARGE = 1.6f
         const val MISTAKE_UNIT = "b1-01"
         const val MISTAKE_LESSON = "b1-01-l3"
         const val MISTAKE_INDEX = 7

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.grammar
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -167,9 +169,18 @@ fun GrammarScreen(onOpenTopic: (String) -> Unit, onOpenUnit: (String) -> Unit = 
     }
 }
 
-/** The congiuntivo track, pinned above the reference: one row per CG unit. */
+/** The congiuntivo track, pinned above the reference: the step to take next, and all eight behind a tap. */
 @Composable
 private fun CongiuntivoHub(units: List<UnitRef>, onOpenUnit: (String) -> Unit) {
+    val container = LocalAppContainer.current
+    val completed by container.learning.completedLessonIds.collectAsStateWithLifecycle(emptySet())
+    val lessons by produceState<Map<String, List<String>>>(emptyMap(), units) {
+        val all = container.content.load().units
+        value = units.associate { u -> u.id to all[u.id]?.lessons.orEmpty().map { it.id } }
+    }
+    fun done(u: UnitRef): Boolean = lessons[u.id].orEmpty().let { it.isNotEmpty() && completed.containsAll(it) }
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val step = units.indexOfFirst { !done(it) }
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer,
         shape = MaterialTheme.shapes.large,
@@ -187,12 +198,17 @@ private fun CongiuntivoHub(units: List<UnitRef>, onOpenUnit: (String) -> Unit) {
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
             units.forEachIndexed { i, u ->
+                // The next step alone keeps the rules below in sight.
+                if (!showAll && i != step) return@forEachIndexed
                 ListItem(
                     headlineContent = { Text("${i + 1}. ${u.title}") },
-                    supportingContent = { Text(u.level, style = MaterialTheme.typography.labelMedium) },
+                    supportingContent = { Text(if (done(u)) "${u.level} · fatto" else u.level, style = MaterialTheme.typography.labelMedium) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                     modifier = Modifier.clickable { onOpenUnit(u.id) },
                 )
+            }
+            TextButton(onClick = { showAll = !showAll }, modifier = Modifier.padding(horizontal = 4.dp)) {
+                Text(if (showAll) "Show less" else "Tutti gli otto passi")
             }
         }
     }

@@ -168,7 +168,7 @@
     {
       "id": "b2-05-l2",
       "title": "Chi l'ha fatto?",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can say who did it with da, or leave the agent out.",
       "takeaway": "The agent takes da (dal direttore); often the agent is left out. Only transitive verbs have a passive.",
       "exercises": [
@@ -355,6 +355,19 @@
           ],
           "hint": "official statement, press release · c…",
           "explanation": "il comunicato = official statement, press release"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-05-l2-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Che cosa è cambiato nella tua città negli ultimi anni? Usa il passivo.",
+          "keywords": [
+            "è stato",
+            "è stata",
+            "sono stati"
+          ],
+          "modelAnswer": "Nella mia città è stato aperto un parco nuovo e la piazza è stata chiusa alle auto. Alcune scuole sono state ristrutturate dal comune, ma la biblioteca non è ancora stata riaperta."
         }
       ]
     },
@@ -506,7 +519,7 @@
     {
       "id": "b2-05-l4",
       "title": "Il modulo va compilato",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can give and understand obligations with andare + participio.",
       "takeaway": "Va + participio = deve essere + participio: il modulo va compilato. With perdere/smarrire, andare = get lost.",
       "exercises": [
@@ -670,6 +683,18 @@
           ],
           "hint": "separate (waste collection) · d…",
           "explanation": "la raccolta differenziata = recycling (separate collection)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-05-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Un vicino nuovo ti chiede come funzionano le regole del palazzo. Spiegagli che cosa va fatto.",
+          "keywords": [
+            "va",
+            "vanno"
+          ],
+          "modelAnswer": "I rifiuti vanno separati e portati in cortile la sera. Il portone va chiuso sempre, anche di giorno. Le biciclette vanno lasciate in cantina e la musica va abbassata dopo le undici."
         }
       ]
     },

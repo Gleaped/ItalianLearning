@@ -60,27 +60,39 @@ object WeakSpots {
 
     fun isRetryable(exercise: Exercise): Boolean = ExerciseTypes.of(exercise) in TYPES
 
-    private class Open(var streak: Int, var lastDay: Long, var exerciseId: String?, var type: String)
+    private class Open(var streak: Int, var lastDay: Long, val exerciseId: String?, val type: String, var index: Int)
+
+    /**
+     * What tells one exercise from another: its id, which stays the same when a content update adds
+     * exercises before it. Old answers have no id and go by their place in the lesson.
+     */
+    private fun keyOf(a: AttemptRecord): Pair<String, String> = a.lessonId to (a.exerciseId ?: "#${a.exerciseIndex}")
 
     /** Every open weak spot. [attempts] must be in the order they were answered. */
     fun open(attempts: List<AttemptRecord>): List<WeakSpot> {
-        val state = LinkedHashMap<Pair<String, Int>, Open>()
+        val state = LinkedHashMap<Pair<String, String>, Open>()
         for (a in attempts) {
             if (a.type !in TYPES) continue
-            val key = a.lessonId to a.exerciseIndex
+            val key = keyOf(a)
+            // The same exercise, answered before answers carried an id.
+            if (a.exerciseId != null) state.remove(a.lessonId to "#${a.exerciseIndex}")?.let { state.putIfAbsent(key, it) }
             val current = state[key]
             when (a.verdict) {
-                Verdict.WRONG -> state[key] = Open(0, a.epochDay, a.exerciseId, a.type)
-                Verdict.ALMOST -> if (current != null) current.lastDay = a.epochDay
+                Verdict.WRONG -> state[key] = Open(0, a.epochDay, a.exerciseId, a.type, a.exerciseIndex)
+                Verdict.ALMOST -> if (current != null) {
+                    current.lastDay = a.epochDay
+                    current.index = a.exerciseIndex
+                }
                 Verdict.CORRECT -> if (current != null) {
                     current.streak++
                     current.lastDay = a.epochDay
+                    current.index = a.exerciseIndex
                     if (current.streak >= INTERVALS.size) state.remove(key)
                 }
             }
         }
         return state.map { (key, o) ->
-            WeakSpot(key.first, key.second, o.exerciseId, o.type, o.lastDay + INTERVALS[o.streak])
+            WeakSpot(key.first, o.index, o.exerciseId, o.type, o.lastDay + INTERVALS[o.streak])
         }
     }
 
@@ -89,16 +101,22 @@ object WeakSpots {
         open(attempts).filter { it.dueEpochDay <= todayEpochDay }.sortedBy { it.dueEpochDay }
 
     /**
-     * Pairs each weak spot with its exercise in the current course. Spots whose exercise has
-     * moved or changed since it was answered (after a content update) are dropped.
+     * Pairs each weak spot with its exercise in the current course. An exercise that a content update
+     * moved within its lesson is found again by its id, and the spot then carries its new place;
+     * spots whose exercise is gone or changed are dropped.
      */
     fun resolve(spots: List<WeakSpot>, units: Map<String, CourseUnit>): List<Pair<WeakSpot, Exercise>> {
         val lessons = units.values.flatMap { it.lessons }.associateBy { it.id }
         return spots.mapNotNull { spot ->
-            val exercise = lessons[spot.lessonId]?.exercises?.getOrNull(spot.exerciseIndex) ?: return@mapNotNull null
+            val exercises = lessons[spot.lessonId]?.exercises ?: return@mapNotNull null
+            val there = exercises.getOrNull(spot.exerciseIndex)
+            val index = when {
+                spot.exerciseId == null || (there != null && there.id == null) || there?.id == spot.exerciseId -> spot.exerciseIndex
+                else -> exercises.indexOfFirst { it.id == spot.exerciseId }
+            }
+            val exercise = exercises.getOrNull(index) ?: return@mapNotNull null
             if (ExerciseTypes.of(exercise) != spot.type) return@mapNotNull null
-            if (spot.exerciseId != null && exercise.id != null && spot.exerciseId != exercise.id) return@mapNotNull null
-            spot to exercise
+            spot.copy(exerciseIndex = index) to exercise
         }
     }
 }

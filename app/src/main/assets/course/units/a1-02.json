@@ -11,7 +11,7 @@
     {
       "id": "a1-02-l1",
       "title": "Maschile o femminile?",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can tell whether most nouns are masculine or feminine.",
       "takeaway": "-o is usually masculine, -a usually feminine, -e can be either: learn the article with the word.",
       "exercises": [
@@ -154,6 +154,18 @@
             "the article matches the noun"
           ],
           "modelAnswer": "Il caffè, la pizza, il gelato, la birra."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-02-l1-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Che cosa c'è sul tavolo al bar? Di' tre cose con il o la.",
+          "keywords": [
+            "il",
+            "la"
+          ],
+          "modelAnswer": "Il caffè, il cornetto e la spremuta."
         }
       ]
     },

@@ -47,6 +47,7 @@ import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.progress.ExamPlan
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.ui.components.WeekTiles
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
@@ -181,6 +182,7 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         weakDue = o.weakDue,
         drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
             .takeIf { o.speakAvailable },
+        mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         speakDoneToday = o.speakDoneToday,
         scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level),
@@ -203,6 +205,9 @@ private fun Welcome(o: Overview) {
     Column {
         Text(italian, style = MaterialTheme.typography.titleLarge)
         Text(english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val today = LocalDate.now().toEpochDay()
+        // An empty week says nothing useful, so it is not shown.
+        if (o.activeDays.any { it > today - 7 }) WeekTiles(o.activeDays, today, Modifier.padding(top = 10.dp))
     }
 }
 

@@ -1,5 +1,13 @@
 package com.gleaped.italianlearning.ui.lookup
 
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
+import androidx.compose.runtime.key
+import androidx.compose.material3.Surface
+import com.gleaped.italianlearning.domain.feedback.NotedMistake
+import com.gleaped.italianlearning.domain.dictionary.FormFinder
+import com.gleaped.italianlearning.data.practice.MistakeRepository
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
@@ -165,7 +173,7 @@ class LookupViewModel(private val container: AppContainer) : ViewModel() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
+fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> Unit) {
     val container = LocalAppContainer.current
     val vm: LookupViewModel = viewModel(factory = LookupViewModel.factory(container))
     val recent by vm.recent.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -271,7 +279,9 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (Long) -> Unit) {
                         val open: (LemmaRow) -> Unit = { lemma ->
                             vm.recordLookup(lemma.lemma)
                             focus.clearFocus()
-                            onOpenEntry(lemma.id)
+                            // Found by one of its forms ("andò"): the entry opens at that form.
+                            val byForm = ui.results.any { it.lemma.id == lemma.id && it.matchedInflection }
+                            onOpenEntry(lemma.id, vm.query.trim().takeIf { byForm })
                         }
                         val english = ui.fromEnglish.map { LookupGroup(it, emptyList()) }
                         // Headings only when both kinds are there; the likelier one comes first.
@@ -396,7 +406,15 @@ private sealed interface EntryLoad {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Unit = {}, toForms: Boolean = false) {
+fun WordEntryScreen(
+    lemmaId: Long,
+    onBack: () -> Unit,
+    onOpenEntry: (Long) -> Unit = {},
+    /** The form the word was met in: the forms then come first, with that one pointed out. */
+    form: String? = null,
+    /** Opens a round on this verb; null where leaving the screen underneath would lose something. */
+    onDrill: ((Long) -> Unit)? = null,
+) {
     val container = LocalAppContainer.current
     val load by produceState<EntryLoad>(EntryLoad.Loading, lemmaId) {
         val availability = container.dictionary.availability()
@@ -447,7 +465,8 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Un
                     EntryBody(l.lemma, allGlosses = true, detail = detail)
                     DeckButton(l.lemma)
                     // Asked for "Tutte le forme": they come straight after the word.
-                    if (toForms) FormsSection(l.lemma)
+                    if (form != null) FormsSection(l.lemma, form)
+                    if (l.lemma.pos == "verb") VerbPractice(l.lemma, onDrill)
                     if (detail != null) {
                         SensesSection(l.lemma, detail)
                         ExamplesSection(l.lemma, detail)
@@ -455,7 +474,7 @@ fun WordEntryScreen(lemmaId: Long, onBack: () -> Unit, onOpenEntry: (Long) -> Un
                         RelatedWordsSection("Contrari", detail.antonyms, openWord)
                     }
                     PhrasesSection(l.phrases, onOpenEntry)
-                    if (!toForms) FormsSection(l.lemma)
+                    if (form == null) FormsSection(l.lemma)
                     BaseVerbLink(l.lemma, openWord)
                     EtymologySection(detail?.etymology)
                     SourcesLine(l.sources) { showSources = true }
@@ -551,13 +570,46 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail?
     }
 }
 
-/** Every form, as collapsible tables (verbs grouped by mood); the first table starts open. */
+/** A round on this verb alone, and the learner's own latest slips with its forms. */
 @Composable
-private fun FormsSection(lemma: LemmaRow) {
+private fun VerbPractice(lemma: LemmaRow, onDrill: ((Long) -> Unit)?) {
+    val context = LocalContext.current
     val groups = remember(lemma.id) { FormsParser.group(lemma.pos, FormsParser.parse(lemma.formsJson)) }
     if (groups.isEmpty()) return
-    // Expanded state per table, keyed "group/index"; the very first table is open by default.
-    val expanded = remember(lemma.id) { mutableStateMapOf("0/0" to true) }
+    val slips by produceState(emptyList<NotedMistake>(), lemma.id) {
+        value = MistakeRepository.get(context).all().filter { FormFinder.isFormOf(groups, it.expected) }.takeLast(SLIPS_SHOWN).reversed()
+    }
+    if (slips.isEmpty() && onDrill == null) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (slips.isNotEmpty()) {
+            Text("I tuoi errori con questo verbo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            slips.forEach { slip ->
+                Column {
+                    ItalianText(slip.sentence, style = MaterialTheme.typography.bodyLarge)
+                    Text(slip.why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        if (onDrill != null) OutlinedButton(onClick = { onDrill(lemma.id) }) { Text("Allena questo verbo") }
+    }
+}
+
+private const val SLIPS_SHOWN = 3
+
+/**
+ * Every form, as collapsible tables (verbs grouped by mood). The tables that hold [form] start open
+ * with it pointed out; without one, the first table does.
+ */
+@Composable
+private fun FormsSection(lemma: LemmaRow, form: String? = null) {
+    val groups = remember(lemma.id) { FormsParser.group(lemma.pos, FormsParser.parse(lemma.formsJson)) }
+    if (groups.isEmpty()) return
+    val verb = lemma.pos == "verb"
+    // Expanded state per table, keyed "group/index".
+    val expanded = remember(lemma.id, form) {
+        val open = form?.let { FormFinder.tables(groups, it, verb) }.orEmpty().ifEmpty { setOf("0/0") }
+        mutableStateMapOf(*open.map { it to true }.toTypedArray())
+    }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("Forme", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         groups.forEachIndexed { gi, group ->
@@ -575,6 +627,7 @@ private fun FormsSection(lemma: LemmaRow) {
                     expanded = expanded[key] == true,
                     onToggle = { expanded[key] = expanded[key] != true },
                     moodTitle = group.title,
+                    marked = { cell -> form != null && FormFinder.holds(cell, form, verb) },
                 )
             }
         }
@@ -582,7 +635,7 @@ private fun FormsSection(lemma: LemmaRow) {
 }
 
 @Composable
-private fun CollapsibleTable(table: ChartTable, expanded: Boolean, onToggle: () -> Unit, moodTitle: String?) {
+private fun CollapsibleTable(table: ChartTable, expanded: Boolean, onToggle: () -> Unit, moodTitle: String?, marked: (String) -> Boolean) {
     // Under a mood heading, "Congiuntivo presente" reads better as just "presente".
     val label = table.title.let { t ->
         if (moodTitle != null && t.startsWith(moodTitle, ignoreCase = true) && t.length > moodTitle.length) {
@@ -607,7 +660,7 @@ private fun CollapsibleTable(table: ChartTable, expanded: Boolean, onToggle: () 
             )
         }
         if (expanded) {
-            ChartTableView(table, showTitle = false, modifier = Modifier.padding(bottom = 8.dp))
+            ChartTableView(table, showTitle = false, modifier = Modifier.padding(bottom = 8.dp), marked = marked)
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
@@ -615,15 +668,41 @@ private fun CollapsibleTable(table: ChartTable, expanded: Boolean, onToggle: () 
 
 // ------------------------------------------------------------------ long-press sheet
 
+/** An entry open over the current screen, at the form it was met in. */
+private data class OpenEntry(val id: Long, val form: String?)
+
 /**
- * Provides long-press word lookup to [content] (see LookupText) and shows the result in a
- * small bottom sheet. "Tutte le forme" opens the full entry.
+ * Provides long-press word lookup to [content] (see LookupText) and shows the result in a small
+ * bottom sheet. "Tutte le forme" opens the full entry over the screen rather than instead of it, so
+ * a conversation, an exam or a half-written answer underneath is untouched.
  */
 @Composable
-fun WordLookupHost(onOpenEntry: (Long) -> Unit, content: @Composable () -> Unit) {
+fun WordLookupHost(content: @Composable () -> Unit) {
     var request by remember { mutableStateOf<WordLookupRequest?>(null) }
+    // The last one is showing; a synonym or a phrase opens on top and Back returns to the word before.
+    var entries by remember { mutableStateOf<List<OpenEntry>>(emptyList()) }
     val onLookup = remember { { r: WordLookupRequest -> request = r } }
     CompositionLocalProvider(LocalWordLookup provides onLookup) { content() }
+    entries.lastOrNull()?.let { entry ->
+        Dialog(
+            onDismissRequest = { entries = entries.dropLast(1) },
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Surface(Modifier.fillMaxSize()) {
+                CompositionLocalProvider(LocalWordLookup provides onLookup) {
+                    key(entry) {
+                        WordEntryScreen(
+                            lemmaId = entry.id,
+                            form = entry.form,
+                            onBack = { entries = entries.dropLast(1) },
+                            onOpenEntry = { entries = entries + OpenEntry(it, null) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+    // After the entry, so a word looked up inside it shows above it.
     request?.let { r ->
         WordLookupSheet(
             word = r.word,
@@ -631,7 +710,7 @@ fun WordLookupHost(onOpenEntry: (Long) -> Unit, content: @Composable () -> Unit)
             onDismiss = { request = null },
             onOpenEntry = { id ->
                 request = null
-                onOpenEntry(id)
+                entries = entries + OpenEntry(id, r.word)
             },
         )
     }

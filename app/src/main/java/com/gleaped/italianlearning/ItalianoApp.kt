@@ -54,6 +54,10 @@ class AppContainer(context: Context) {
     val voicePack: VoicePack by lazy { VoicePack(appContext) }
     val whisper: WhisperEngine by lazy { WhisperEngine(appContext) }
     val parakeet: ParakeetEngine by lazy { ParakeetEngine(appContext) }
+    /** Writes down a recorded answer, when an on-device recogniser is installed. */
+    val transcriber: com.gleaped.italianlearning.speech.RecordingTranscriber by lazy {
+        com.gleaped.italianlearning.speech.RecordingTranscriber(whisper, parakeet, dictionary)
+    }
     val tts: TtsManager by lazy { TtsManager(appContext, voicePack) }
     val writing: WritingRepository by lazy { WritingRepository(appContext) }
     val coreDeck: CoreDeckService by lazy { CoreDeckService(settings, content, dictionary, learning) }

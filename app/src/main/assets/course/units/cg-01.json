@@ -364,7 +364,7 @@
     {
       "id": "cg-01-l3",
       "title": "Verbi in -ere e -ire: prenda",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can build the congiuntivo of -ere and -ire verbs: Spero che prenda, Penso che dorma.",
       "takeaway": "-ere and -ire verbs take -a in the singular and -ano for loro; noi and voi stay -iamo and -iate.",
       "exercises": [
@@ -538,6 +538,18 @@
             "You added tu/lui if the subject was unclear"
           ],
           "modelAnswer": "Penso che mia sorella lavori troppo. Credo che prenda il treno delle sette ogni mattina. Spero che dorma di più nel fine settimana."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-01-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Pensa a un amico o a un'amica che vive lontano. Che cosa pensi che faccia in questo momento?",
+          "keywords": [
+            "penso che",
+            "credo che"
+          ],
+          "modelAnswer": "Penso che Sara prenda il treno a quest'ora. Credo che legga un libro durante il viaggio. Spero che stasera dorma bene, perché lavora molto."
         }
       ]
     },

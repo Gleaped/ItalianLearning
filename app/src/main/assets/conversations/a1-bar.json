@@ -17,6 +17,10 @@
   ]
  },
  "start": "greet",
+ "again": [
+  "Ciao, che bello rivederti! Cosa ti porto oggi?",
+  "Buongiorno! Di nuovo qui, eh? Cosa prendi?"
+ ],
  "states": [
   {
    "id": "greet",

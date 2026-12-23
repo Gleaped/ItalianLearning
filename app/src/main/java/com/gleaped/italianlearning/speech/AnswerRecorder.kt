@@ -8,7 +8,8 @@ import java.io.File
 
 /**
  * Records one spoken answer to a temporary file and plays it back. The recording is overwritten
- * by the next one and removed with [release]; nothing is kept or sent anywhere.
+ * by the next one and removed with [release]; nothing is sent anywhere, and nothing is kept unless
+ * the learner asks for it ([keepAs]).
  */
 class AnswerRecorder(private val context: Context, name: String = "oral-answer.m4a") {
     private val file = File(context.cacheDir, name)
@@ -18,6 +19,9 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
     /** True once a recording has been made and can be played. */
     var hasRecording: Boolean = false
         private set
+
+    /** The recording itself, while there is one. */
+    val recording: File? get() = file.takeIf { hasRecording }
 
     /** Starts recording; false when the microphone could not be opened. */
     fun start(): Boolean {
@@ -65,10 +69,21 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
     /** Plays the recording; [onDone] runs when it ends. False when there is nothing to play. */
     fun play(onDone: () -> Unit): Boolean {
         if (!hasRecording) return false
+        return playKept(file, onDone)
+    }
+
+    /** Copies the recording to [target], for the few places that keep one because the learner asked; false on a full disk. */
+    fun keepAs(target: File): Boolean = hasRecording && runCatching {
+        target.parentFile?.mkdirs()
+        file.copyTo(target, overwrite = true)
+    }.onFailure { target.delete() }.isSuccess
+
+    /** Plays a kept recording; [onDone] runs when it ends. */
+    fun playKept(source: File, onDone: () -> Unit): Boolean {
         stopPlayback()
         return try {
             val p = MediaPlayer()
-            p.setDataSource(file.absolutePath)
+            p.setDataSource(source.absolutePath)
             p.setOnCompletionListener {
                 stopPlayback()
                 onDone()

@@ -17,6 +17,9 @@
     ]
   },
   "start": "greet",
+  "again": [
+    "Buongiorno! Ci rivediamo. Mi dica, come posso aiutarla questa volta?"
+  ],
   "states": [
     {
       "id": "greet",

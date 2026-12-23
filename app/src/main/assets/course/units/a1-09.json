@@ -541,7 +541,7 @@
     {
       "id": "a1-09-l4",
       "title": "Suo, nostro, loro",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can say his, her, our, your (plural) and their.",
       "takeaway": "suo = his or her; nostro, vostro change endings; loro never changes and keeps the article.",
       "exercises": [
@@ -696,13 +696,26 @@
             "Right article"
           ],
           "modelAnswer": "La mia amica Sara abita con suo marito. La loro casa è vicino al mare. I loro figli sono simpatici."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-09-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Parla di un'amica o di un amico: come si chiamano le persone della sua famiglia?",
+          "keywords": [
+            "suo",
+            "sua",
+            "si chiama"
+          ],
+          "modelAnswer": "La mia amica Laura ha una famiglia grande. Suo padre si chiama Piero, sua madre si chiama Anna e i suoi fratelli si chiamano Luca e Paolo."
         }
       ]
     },
     {
       "id": "a1-09-l5",
       "title": "Com'è?",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can describe a person: age, height, hair, eyes and character.",
       "takeaway": "essere + adjective that agrees; avere + i capelli / gli occhi + plural adjective.",
       "exercises": [
@@ -844,6 +857,19 @@
             "Adjectives agree"
           ],
           "modelAnswer": "Mio fratello si chiama Paolo. Ha trent'anni ed è alto. Ha i capelli castani e gli occhi verdi."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-09-l5-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce con una o due frasi.",
+          "prompt": "Com'è una persona della tua famiglia? Parla dei capelli, degli occhi e del carattere.",
+          "keywords": [
+            "ha i capelli",
+            "gli occhi",
+            "è"
+          ],
+          "modelAnswer": "Mia sorella è alta e simpatica. Ha i capelli castani e gli occhi verdi."
         }
       ]
     }

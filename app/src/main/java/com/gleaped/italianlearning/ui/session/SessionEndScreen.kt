@@ -35,7 +35,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.db.ReminderEntity
+import com.gleaped.italianlearning.content.Lesson
 import com.gleaped.italianlearning.domain.progress.CourseProgress
+import com.gleaped.italianlearning.domain.progress.HearIt
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.reminders.Notifications
 import com.gleaped.italianlearning.reminders.toMask
@@ -73,11 +75,11 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
             .filter { tts.hasVoiceFor(it, second = AudioKey.autoVoice(it) == AudioKey.VOICE_SECOND) }
             .let { lines -> lines.lastOrNull { AudioKey.autoVoice(it) == voice } ?: lines.lastOrNull() }
     }
-    val tomorrow by produceState<String?>(null) {
+    val tomorrow by produceState<Lesson?>(null) {
         val content = container.content.load()
         val now = container.settings.current()
         value = CourseProgress(content.course, content.units, container.learning.completedLessonIds.first(), now.unlockAllUnits, now.startLevel)
-            .nextLesson()?.second?.title
+            .nextLesson()?.second
     }
 
     Column(
@@ -122,8 +124,20 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
             }
         }
         ReminderQuestion()
-        tomorrow?.let {
-            Text("Domani: $it", style = MaterialTheme.typography.bodyLarge)
+        tomorrow?.let { next ->
+            // A line of it to hear, when it is recorded: something to be curious about.
+            val taste = remember(next) {
+                HearIt.taste(next)?.takeIf { tts.hasVoiceFor(it.text, second = it.man ?: (AudioKey.autoVoice(it.text) == AudioKey.VOICE_SECOND)) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Domani: ${next.title}", style = MaterialTheme.typography.bodyLarge)
+                    if (taste != null) {
+                        Text("Hear how it starts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (taste != null) SpeakerButton(taste.text, second = taste.man)
+            }
         }
         Button(
             onClick = {

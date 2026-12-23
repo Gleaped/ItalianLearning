@@ -410,6 +410,9 @@ def collect_conversations(out: Lines):
                     out.add(filled, partner)
             if st.get("model"):
                 out.add(st["model"])
+        # The opening when the two have talked before.
+        for line in sc.get("again", []):
+            out.add(line, partner)
         # Answers to the learner's own questions.
         for faq in sc.get("faq", []):
             for line in faq.get("say", []):
@@ -428,6 +431,8 @@ def collect_conversations(out: Lines):
     for line in FOLLOW_UPS:
         out.add(line, "a")
         out.add(line, "b")
+    # The question of "La tua voce nel tempo" (domain/progress/VoiceTimeline.kt).
+    out.add("Raccontami di te: chi sei, che cosa fai e che cosa ti piace?")
     # The goodbyes at the end of the day's session (SessionEndScreen.kt).
     out.add("A domani!", "b")
     out.add("Arrivederci!", "a")

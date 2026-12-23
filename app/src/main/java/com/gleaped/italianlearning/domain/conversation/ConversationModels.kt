@@ -27,6 +27,8 @@ data class Scenario(
     /** The id of the state the conversation opens in. */
     val start: String,
     val states: List<ConvState>,
+    /** How the partner opens when the two have talked before. They must ask for the same answer as the first state. */
+    val again: List<String> = emptyList(),
     /** Questions the learner may ask at any moment, with the partner's answer; the pending question is then asked again. */
     val faq: List<Faq> = emptyList(),
     /** Useful phrases shown at the end. */

@@ -43,7 +43,7 @@ object DailyMix {
 
     /**
      * Picks up to [size] exercises: the units take turns (units in [weakUnitIds] get two turns
-     * per round), exercises not in [recent] come first, and within a unit a type that
+     * per round), exercises not in [recent] come first, those of [old] before the rest, and within a unit a type that
      * already fills about a third of the round is passed over while the unit has others.
      */
     fun pick(
@@ -52,11 +52,13 @@ object DailyMix {
         recent: Set<Pair<String, Int>>,
         random: Random,
         size: Int = SIZE,
+        /** Questions last seen weeks ago: asked first, because by now they show what has stayed. */
+        old: Set<Pair<String, Int>> = emptySet(),
     ): List<MixCandidate> {
         if (candidates.isEmpty() || size <= 0) return emptyList()
         val queues = candidates.groupBy { it.unitId }.mapValues { (_, list) ->
             val (seen, fresh) = list.shuffled(random).partition { it.key in recent }
-            ArrayDeque(fresh + seen)
+            ArrayDeque(fresh.sortedByDescending { it.key in old } + seen)
         }
         val turns = queues.keys.sorted().flatMap { if (it in weakUnitIds) listOf(it, it) else listOf(it) }.shuffled(random)
         val perType = HashMap<String, Int>()

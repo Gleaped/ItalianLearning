@@ -35,6 +35,7 @@ import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.RichText
+import com.gleaped.italianlearning.ui.oral.WrittenDown
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -122,6 +123,7 @@ fun RetellCard(text: Reading) {
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text(if (playing) "Stop" else "Riascolta") }
+                    WrittenDown(recorder, take = done, seconds = done.seconds)
                     TextButton(onClick = { showText = !showText }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (showText) "Hide the text" else "Compare with the text")
                     }

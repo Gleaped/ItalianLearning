@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.domain.practice.FreshChallenge
 import com.gleaped.italianlearning.ui.lesson.InstructionText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
@@ -372,7 +373,12 @@ private fun RecogniseCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                // Once the answer is out, any word of it can be looked up with a long press.
+                if (state.revealed) {
+                    LookupText(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                } else {
+                    Text(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                }
                 if (speak) SpeakerButton(SpeakableText.forCard(card.front))
             }
             if (state.revealed) {
@@ -434,7 +440,7 @@ private fun ProduceCard(
             } else {
                 HorizontalDivider()
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(card.front, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                    LookupText(card.front, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                     SpeakerButton(SpeakableText.forCard(card.front))
                 }
                 ExampleLine(card.example)
@@ -535,7 +541,7 @@ private fun GrammarCard(
 private fun ExampleLine(example: String?) {
     if (example.isNullOrBlank()) return
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(example, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
+        LookupText(example, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
         SpeakerButton(example)
     }
 }

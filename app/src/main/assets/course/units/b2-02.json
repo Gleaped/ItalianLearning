@@ -552,7 +552,7 @@
     {
       "id": "b2-02-l4",
       "title": "Pro e contro",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can weigh up options and say what happens otherwise.",
       "takeaway": "Use type 2 to imagine, type 1 for concrete conditions; altrimenti and conviene sum up the result.",
       "exercises": [
@@ -736,13 +736,26 @@
           ],
           "hint": "to rent, to hire · n…",
           "explanation": "noleggiare = to rent, hire (car, bike)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-02-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Vivere in città o in campagna: che cosa conviene a te, e perché?",
+          "keywords": [
+            "se",
+            "conviene",
+            "altrimenti"
+          ],
+          "modelAnswer": "Se vivessi in campagna, avrei più spazio e meno rumore. Però lavoro in centro, quindi mi conviene restare in città, altrimenti passerei due ore al giorno in treno."
         }
       ]
     },
     {
       "id": "b2-02-l5",
       "title": "Un consiglio a un amico",
-      "minutes": 8,
+      "minutes": 9,
       "goal": "You can write a short message that weighs pros and cons and gives advice.",
       "takeaway": "Da un lato… dall'altro organise the pros and cons; finish with a clear consiglio (se fossi in te…).",
       "exercises": [
@@ -881,6 +894,19 @@
           ],
           "hint": "to be worth it · c…",
           "explanation": "convenire (conviene) = to be worth it, be better"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-02-l5-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3–4 frasi.",
+          "prompt": "Un amico ha un'offerta di lavoro in un'altra città: lo stipendio è più alto, ma anche gli affitti. Che cosa gli consigli?",
+          "keywords": [
+            "da un lato",
+            "dall'altro",
+            "se"
+          ],
+          "modelAnswer": "Da un lato lo stipendio è più alto e potresti imparare molto. Dall'altro gli affitti sono cari e saresti lontano dalla famiglia. Se fossi in te, chiederei un aiuto per le spese della casa. In conclusione, secondo me vale la pena provare."
         }
       ]
     }

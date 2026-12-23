@@ -74,7 +74,7 @@ data class Settings(
     val uiStyle: UiStyle = UiStyle.MAJORCA,
     val remindersPaused: Boolean = false,
     /** No reminders for the rest of a day on which the learner has practised. */
-    val quietAfterPractice: Boolean = false,
+    val quietAfterPractice: Boolean = true,
     /** 0 = never opened. */
     val lastOpenedMillis: Long = 0L,
     /** 0 = never fired. */

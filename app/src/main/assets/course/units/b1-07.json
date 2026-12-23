@@ -367,7 +367,7 @@
     {
       "id": "b1-07-l3",
       "title": "Quando e se + futuro",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can set conditions and timing about the future (quando arriverò, se farà bel tempo).",
       "takeaway": "After quando and se, Italian uses the future when talking about future events.",
       "exercises": [
@@ -524,6 +524,18 @@
           ],
           "explanation": "Sarà calato is a futuro anteriore: by Monday the wind will have dropped.",
           "stage": "use"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-07-l3-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Che cosa farai nel fine settimana se farà bel tempo? E se pioverà?",
+          "keywords": [
+            "se",
+            "farà"
+          ],
+          "modelAnswer": "Se farà bel tempo, andrò a camminare in collina con gli amici. Se invece pioverà, resteremo a casa e guarderemo un film. Quando saprò le previsioni, deciderò."
         }
       ]
     },

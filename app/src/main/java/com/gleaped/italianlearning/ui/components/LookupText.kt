@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.components
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
@@ -25,8 +28,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.gleaped.italianlearning.domain.dictionary.WordNormalizer
 
+/** The words worth offering by name: the first few of four letters or more. */
+private fun lookupWords(text: String): List<String> =
+    Regex("\\p{L}{4,}").findAll(text).map { it.value }.distinctBy { it.lowercase() }.take(8).toList()
+
 /**
- * Set by screens that offer long-press word lookup (lesson player, challenge). When null,
+ * Long-press word lookup, provided once around every screen (WordLookupHost). When null,
  * [LookupText] is a plain Text.
  */
 val LocalWordLookup = staticCompositionLocalOf<((WordLookupRequest) -> Unit)?> { null }
@@ -76,7 +83,15 @@ fun LookupText(
         textAlign = textAlign,
         style = style,
         onTextLayout = { layout = it },
-        modifier = modifier.pointerInput(text) {
+        modifier = modifier.semantics {
+            // A long press on one word is out of reach with TalkBack: offer the longer words by name.
+            customActions = lookupWords(text.text).map { word ->
+                CustomAccessibilityAction("Look up $word") {
+                    currentLookup(WordLookupRequest(word, null))
+                    true
+                }
+            }
+        }.pointerInput(text) {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
                 val press = awaitLongPressOrCancellation(down.id) ?: return@awaitEachGesture

@@ -53,6 +53,13 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun olderQuestionsTakeEveryFourthTurn() {
+        val kinds = (0..7).map { DayPlan.plan(SessionLength.NORMAL, day(it).copy(mixAvailable = true))[2] }
+        assertEquals(listOf(3, 7), kinds.indices.filter { kinds[it].kind == StepKind.MIX })
+        assertEquals(Practice.MIX_LESSON_ID, kinds[3].lessonId)
+    }
+
+    @Test
     fun theNormalSessionStaysNearItsFifteenMinutes() {
         val long = day(0).copy(reviewReady = 500, lesson = lesson.copy(minutes = 12), reading = reading.copy(minutes = 9))
         val steps = DayPlan.plan(SessionLength.NORMAL, long)

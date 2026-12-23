@@ -17,6 +17,7 @@ import com.gleaped.italianlearning.domain.reminders.ReminderTarget
 
 object Notifications {
     const val CHANNEL_REMINDERS = "practice_reminders"
+    const val CHANNEL_LISTENING = "listening"
     private const val NOTIFICATION_ID = 1001
     private const val REQUEST_CONTENT = 0
     private const val REQUEST_ACTION = 1
@@ -35,7 +36,16 @@ object Notifications {
         ).apply {
             description = context.getString(R.string.channel_reminders_description)
         }
-        context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        // Low: the pause button on the lock screen, with no sound of its own over the recordings.
+        val listening = NotificationChannel(
+            CHANNEL_LISTENING,
+            context.getString(R.string.channel_listening_name),
+            NotificationManager.IMPORTANCE_LOW,
+        ).apply {
+            description = context.getString(R.string.channel_listening_description)
+            setShowBadge(false)
+        }
+        context.getSystemService(NotificationManager::class.java)?.createNotificationChannels(listOf(channel, listening))
     }
 
     fun canPost(context: Context): Boolean {

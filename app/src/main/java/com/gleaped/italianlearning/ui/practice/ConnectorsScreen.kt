@@ -239,7 +239,7 @@ private fun GapChoiceScreen(
                     if (picked != null) {
                         val ok = picked == q.gap.answer
                         Text(
-                            if (ok) "Giusto!" else "Not quite.",
+                            if (ok) "Giusto!" else "Non proprio.",
                             style = MaterialTheme.typography.titleMedium,
                             color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )

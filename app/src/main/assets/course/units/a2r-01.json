@@ -550,7 +550,7 @@
     {
       "id": "a2r-01-l4",
       "title": "Mi sono svegliato/a: i riflessivi",
-      "minutes": 7,
+      "minutes": 8,
       "goal": "You can describe your morning with reflexive verbs in the past.",
       "takeaway": "Reflexive verbs always take essere: mi sono svegliato/a, ti sei alzato/a…",
       "exercises": [
@@ -706,6 +706,18 @@
           ],
           "hint": "to rest · r…",
           "explanation": "riposarsi = to rest"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-01-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Racconta la mattina di una persona della tua famiglia: a che ora si è svegliata e che cosa ha fatto?",
+          "keywords": [
+            "si è",
+            "ha"
+          ],
+          "modelAnswer": "Mia sorella si è svegliata alle sette. Si è lavata, si è vestita in fretta e ha bevuto un caffè. Poi è uscita per andare al lavoro."
         }
       ]
     },

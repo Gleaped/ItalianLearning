@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -127,7 +129,7 @@ fun NumbersScreen(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     NumberLevel.entries.forEach { option ->
-                        Card(onClick = { level = option; fast = option == NumberLevel.HARD }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { level = option; fast = option == NumberLevel.HARD }, modifier = Modifier.fillMaxWidth().semantics { selected = level == option }) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(option.label, style = MaterialTheme.typography.titleMedium)
@@ -190,7 +192,7 @@ fun NumbersScreen(
                         Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
                     } else {
                         Text(
-                            if (r) "Preso!" else "Not quite.",
+                            if (r) "Preso!" else "Non proprio.",
                             style = MaterialTheme.typography.titleMedium,
                             color = if (r) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         )

@@ -138,6 +138,13 @@ object VerbDrill {
         return out.shuffled(random)
     }
 
+    /** A round on [verb] alone: [size] of its forms, spread evenly over the tenses [titles]. */
+    fun roundOn(verb: LemmaRow, titles: Collection<String>, size: Int = ROUND_SIZE, random: Random = Random.Default): List<VerbQuestion> {
+        val byTense = questionsFor(verb, titles).groupBy { it.tense }.values.map { it.shuffled(random) }.shuffled(random)
+        val deepest = byTense.maxOfOrNull { it.size } ?: return emptyList()
+        return (0 until deepest).flatMap { i -> byTense.mapNotNull { it.getOrNull(i) } }.take(size).shuffled(random)
+    }
+
     /** Grades [typed] against the question; a missing accent is "almost", a leading subject pronoun is ignored. */
     fun grade(typed: String, q: VerbQuestion): Verdict =
         q.accepted.map { Grader.gradeConjugation(typed, it).verdict }.minByOrNull { it.ordinal } ?: Verdict.WRONG

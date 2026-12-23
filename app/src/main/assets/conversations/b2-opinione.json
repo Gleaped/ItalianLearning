@@ -8,6 +8,9 @@
  "partnerVoice": "woman",
  "minutes": 9,
  "start": "greet",
+ "again": [
+  "Senti, torno sulla questione dell'altra volta. Secondo te, il lavoro da casa è una buona idea?"
+ ],
  "states": [
   {
    "id": "greet",

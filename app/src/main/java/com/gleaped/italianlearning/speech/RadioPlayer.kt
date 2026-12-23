@@ -117,6 +117,13 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
         _playing.value = false
     }
 
+    /** Back to the start, for a new list. */
+    fun reset() {
+        stop()
+        _current.value = -1
+        _finished.value = false
+    }
+
     fun shutdown() {
         stop()
         runCatching { tts.shutdown() }

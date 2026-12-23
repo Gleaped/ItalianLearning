@@ -13,6 +13,8 @@ class ConversationEngine(
     private val lines: PartnerLines = PartnerLines(),
     /** Whether an optional line can be spoken in the partner's own voice; lines that cannot are left out. */
     private val canSay: (String) -> Boolean = { true },
+    /** The learner has finished this scene before, so the partner greets someone they know. */
+    private val metBefore: Boolean = false,
 ) {
     private val states = scenario.states.associateBy { it.id }
 
@@ -40,7 +42,8 @@ class ConversationEngine(
 
     /** The partner's opening line. */
     fun open(): Response {
-        val line = say(current)
+        val greeting = if (metBefore) optional(scenario.again, "again") else null
+        val line = greeting?.also { lastSaid = it } ?: say(current)
         return Response(listOf(line), Response.Kind.MATCHED, ended = current.end)
     }
 

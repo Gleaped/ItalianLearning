@@ -390,7 +390,7 @@
     {
       "id": "a1-10-l4",
       "title": "Parlo di me",
-      "minutes": 9,
+      "minutes": 10,
       "goal": "You can write and read a short text about yourself and your family.",
       "takeaway": "Mix it all: essere, avere, piacere, possessives and frequency.",
       "exercises": [
@@ -561,6 +561,19 @@
             "Possessives right"
           ],
           "modelAnswer": "Mi chiamo {name} e sono di Manchester. Ho un fratello e una sorella. Mia sorella ha i capelli biondi. Mi piace cucinare e camminare. Di solito il sabato esco con gli amici."
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-10-l4-s01",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Presentati: come ti chiami, dove abiti e che cosa ti piace fare?",
+          "keywords": [
+            "mi chiamo",
+            "abito",
+            "mi piace"
+          ],
+          "modelAnswer": "Ciao, mi chiamo Andrea e abito a Verona. Ho un fratello e una sorella. Mi piace cucinare e la domenica vado al parco."
         }
       ]
     }

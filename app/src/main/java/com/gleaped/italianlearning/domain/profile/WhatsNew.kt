@@ -25,6 +25,13 @@ object WhatsNew {
         WhatsNewNote(17, "New: after a spoken answer in a lesson, you may get one more question about what you said. It is never marked. Lessons also practise ninety unit words that no exercise used before, and Cosa so fare shows what still holds weeks later."),
         WhatsNewNote(18, "New: a third CELI 3 simulation, with exactly the exam's tasks and numbers: two texts to complete, seven sentences to rebuild and ten sentences to complete by ear."),
         WhatsNewNote(19, "New: in the lesson recordings where two people talk, each now has their own voice, and someone who says sono andata sounds like a woman. Download the newer recordings in Settings, Voci e audio, to hear it."),
+        WhatsNewNote(20, "New: hold a finger on an Italian word on any screen, in a conversation too, and see what it means. All its forms open at the one you met. A verb's page has a round on that verb alone and shows your own slips with it. After a listening question you see the words that held the answer."),
+        WhatsNewNote(21, "New: the people in Conversazione remember you. Go back to a scene you have finished and Marco, Giulia or the waiter greets you as someone they know."),
+        WhatsNewNote(22, "New: La tua voce nel tempo, in Progressi. Answer one question aloud today and again in a few weeks, then hear the two side by side. The recordings stay on this phone."),
+        WhatsNewNote(23, "New: Radio and In cammino keep playing with the screen off, and you can pause them from the lock screen or your earbuds. In cammino now answers in the natural recorded voices. After a long break, reminders come less and less often, and on a day you have practised they stay quiet."),
+        WhatsNewNote(24, "New: read what you said. After the oral exam, a speaking task or retelling a text, the app can write your answer down and show the linking words and structures you used. It needs one of the on-device recognisers from Settings, Parlare, and nothing leaves the phone."),
+        WhatsNewNote(25, "New: every fourth session brings back questions from older lessons, with the rules mixed up and the ones you have not seen for weeks first."),
+        WhatsNewNote(26, "New: tap a line in Cosa so fare to hear what it sounds like, and at the end of a session hear how tomorrow's lesson starts. Twenty-four more lessons now end with something to say aloud."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
 import com.gleaped.italianlearning.domain.practice.DrillMemory
@@ -66,6 +68,8 @@ fun VerbDrillScreen(
     /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
     onFinished: (() -> Unit)? = null,
     finishLabel: String = "Next",
+    /** A verb opened from its dictionary entry: the round asks its forms and no others. */
+    lemmaId: Long? = null,
 ) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
@@ -92,8 +96,12 @@ fun VerbDrillScreen(
     fun startRound() {
         phase = Phase.LOADING
         scope.launch {
-            if (verbs.isEmpty()) verbs = container.dictionary.verbs(VerbDrill.MAX_RANK, VerbDrill.POOL)
-            val round = VerbDrill.round(verbs, set, memory = DrillMemory.of(MemoryDrill.VERBS, memory.load()), today = today)
+            val round = if (lemmaId != null) {
+                container.dictionary.entry(lemmaId)?.let { VerbDrill.roundOn(it, set.titles) }.orEmpty()
+            } else {
+                if (verbs.isEmpty()) verbs = container.dictionary.verbs(VerbDrill.MAX_RANK, VerbDrill.POOL)
+                VerbDrill.round(verbs, set, memory = DrillMemory.of(MemoryDrill.VERBS, memory.load()), today = today)
+            }
             if (round.isEmpty()) {
                 noDictionary = true
                 phase = Phase.SETUP
@@ -145,9 +153,9 @@ fun VerbDrillScreen(
         ) {
             when (phase) {
                 Phase.SETUP -> {
-                    Text("Ten forms, any verb", style = MaterialTheme.typography.titleLarge)
+                    Text(if (lemmaId != null) "Ten forms of this verb" else "Ten forms, any verb", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "You get an infinitive, a tense and a person, and type the form. The verbs are the commonest in Italian, " +
+                        if (lemmaId != null) "You get a tense and a person, and type the form. A missing accent counts as almost." else "You get an infinitive, a tense and a person, and type the form. The verbs are the commonest in Italian, " +
                             "so the drill never runs out. A missing accent counts as almost.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -159,7 +167,7 @@ fun VerbDrillScreen(
                         )
                     }
                     TenseSet.entries.forEach { option ->
-                        Card(onClick = { set = option }, modifier = Modifier.fillMaxWidth()) {
+                        Card(onClick = { set = option }, modifier = Modifier.fillMaxWidth().semantics { selected = set == option }) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(option.label, style = MaterialTheme.typography.titleMedium)
@@ -238,7 +246,7 @@ fun VerbDrillScreen(
                             when (v) {
                                 Verdict.CORRECT -> "Giusto!"
                                 Verdict.ALMOST -> "Quasi: check the accent."
-                                Verdict.WRONG -> "Not quite."
+                                Verdict.WRONG -> "Non proprio."
                             },
                             style = MaterialTheme.typography.titleMedium,
                             color = if (v == Verdict.WRONG) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,

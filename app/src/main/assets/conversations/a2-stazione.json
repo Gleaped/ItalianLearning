@@ -20,6 +20,10 @@
     ]
   },
   "start": "greet",
+  "again": [
+    "Buongiorno! Un altro viaggio? Mi dica, per dove?",
+    "Buongiorno di nuovo! Dove deve andare oggi?"
+  ],
   "states": [
     {
       "id": "greet",

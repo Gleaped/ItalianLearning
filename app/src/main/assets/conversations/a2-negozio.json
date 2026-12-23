@@ -15,6 +15,9 @@
   ]
  },
  "start": "greet",
+ "again": [
+  "Buongiorno! Che bello rivederla. Cerca qualcosa in particolare?"
+ ],
  "states": [
   {
    "id": "greet",
