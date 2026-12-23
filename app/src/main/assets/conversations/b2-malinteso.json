@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Ciao. Te lo dico subito: ieri sera alla mia mostra non c'eri, e ci sono rimasta male. Che cosa è successo?"
+    "Ciao. Te lo dico subito: ieri sera alla mia mostra non c'eri, e ci sono rimasta male. Che cosa è successo?",
+    "Ah, eccoti. Senti, ieri sera alla mostra ho guardato la porta per due ore, e tu niente. Che cosa è successo?"
    ],
    "expect": [
     {
@@ -117,7 +118,8 @@
   {
    "id": "hurt",
    "say": [
-    "Però, se me l'avessi detto, non ti avrei aspettato fino alle nove. Perché non mi hai scritto?"
+    "Però, se me l'avessi detto, non ti avrei aspettato fino alle nove. Perché non mi hai scritto?",
+    "Va bene, ma bastava un messaggio! Se l'avessi saputo, non sarei rimasta sulla porta fino alle nove. Perché non mi hai avvisata?"
    ],
    "expect": [
     {
@@ -304,7 +306,8 @@
   {
    "id": "makeup",
    "say": [
-    "Senti, la mostra resta aperta fino a domenica. Come pensi di farti perdonare?"
+    "Senti, la mostra resta aperta fino a domenica. Come pensi di farti perdonare?",
+    "La mostra chiude domenica. Hai qualche idea per farti perdonare?"
    ],
    "expect": [
     {
@@ -386,7 +389,8 @@
   {
    "id": "when",
    "say": [
-    "Allora fissiamo subito, prima che passi un altro mese. Quando ti andrebbe bene?"
+    "Allora fissiamo subito, prima che passi un altro mese. Quando ti andrebbe bene?",
+    "Decidiamolo adesso, se no non lo facciamo più. Tu quando avresti tempo?"
    ],
    "expect": [
     {
@@ -463,7 +467,8 @@
   {
    "id": "promise",
    "say": [
-    "E se all'ultimo momento succede qualcosa? Che cosa mi prometti?"
+    "E se all'ultimo momento succede qualcosa? Che cosa mi prometti?",
+    "E se poi c'è un altro imprevisto? Che cosa mi prometti, questa volta?"
    ],
    "expect": [
     {

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,23 +40,43 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.ListenChoose
 import com.gleaped.italianlearning.content.ListenTranscribe
+import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.domain.practice.Radio
 import com.gleaped.italianlearning.domain.practice.RadioLine
+import com.gleaped.italianlearning.domain.reading.ReadAlong
 import com.gleaped.italianlearning.speech.RadioPlayer
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 /**
- * "Radio": the listening recordings of finished lessons, one after another at natural speed,
- * with no questions. Text hidden by default: listen first, look only if lost.
+ * "Radio": the recordings of finished lessons, and the texts and episodes read, one after another at natural
+ * speed, with no questions. Text hidden by default: listen first, look only if lost. When an episode is over
+ * the next one begins by itself, except as a step of the day's session ([onFinished]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RadioScreen(onBack: () -> Unit) {
+fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Finish") {
     val container = LocalAppContainer.current
     val context = LocalContext.current
-    val radio = remember { RadioPlayer(context, container.tts) }
+    val radio = remember {
+        // Words are counted line by line, because most rounds end when the bus does; the visit counts once.
+        var counted = false
+        RadioPlayer(context, container.tts) { line ->
+            GuidedSessionHolder.touch()
+            val first = !counted
+            counted = true
+            container.appScope.launch {
+                if (first) container.learning.recordExtraPractice(1)
+                container.settings.addRadioWords(line.words, LocalDate.now().toEpochDay())
+            }
+        }
+    }
     DisposableEffect(Unit) {
         container.tts.stop()
         onDispose { radio.shutdown() }
@@ -67,37 +87,64 @@ fun RadioScreen(onBack: () -> Unit) {
     val voiceless by radio.voiceless.collectAsState()
 
     var all by remember { mutableStateOf<List<RadioLine>?>(null) }
-    var episodeNo by remember { mutableIntStateOf(0) }
+    var episode by remember { mutableStateOf<List<RadioLine>>(emptyList()) }
     var showText by remember { mutableStateOf(false) }
     var slow by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         val done = container.learning.completedLessonIds.first()
         val units = container.content.load().units.values
-        all = units.flatMap { unit ->
-            unit.lessons.filter { it.id in done }.flatMap { lesson ->
-                lesson.exercises.mapNotNull { e ->
-                    when (e) {
-                        is ListenChoose -> e.audioText
-                        is ListenTranscribe -> e.audioText
-                        else -> null
-                    }?.let { RadioLine(lesson.id, unit.level, it) }
+        val lines = withContext(Dispatchers.Default) {
+            units.flatMap { unit ->
+                unit.lessons.filter { it.id in done }.flatMap { lesson ->
+                    lesson.exercises.mapNotNull { e ->
+                        when (e) {
+                            is ListenChoose -> RadioLine(lesson.id, unit.level, e.audioText)
+                            is ListenTranscribe -> RadioLine(lesson.id, unit.level, e.audioText)
+                            // A text with gaps to fill is not one to listen to.
+                            is Reading -> if (ReadAlong.canBeRead(e.passage)) {
+                                RadioLine(lesson.id, unit.level, e.passage, ReadAlong.sentences(e.passage), lesson.title)
+                            } else {
+                                null
+                            }
+                            else -> null
+                        }
+                    }
                 }
             }
         }
+        episode = Radio.episode(lines)
+        all = lines
     }
-    val episode = remember(all, episodeNo) { all?.let { Radio.episode(it) }.orEmpty() }
-    // Collected, not read as state: an episode often ends with the screen off.
-    LaunchedEffect(episode) {
-        radio.finished.collect { done -> if (done && radio.audible) container.learning.recordExtraPractice(episode.size) }
+
+    // Episodes that have followed by themselves since the learner last touched anything.
+    var inARow by remember { mutableIntStateOf(1) }
+    fun newEpisode(): List<RadioLine> = Radio.episode(all.orEmpty(), heard = episode.map { it.text }.toSet()).also { episode = it }
+    fun play(from: Int) {
+        inARow = 1
+        radio.play(episode, from.coerceAtLeast(0), slow, Radio.PAUSE_MS)
+    }
+    fun nextEpisode() {
+        radio.reset()
+        newEpisode()
+        play(0)
+    }
+    val inSession = onFinished != null
+    DisposableEffect(inSession) {
+        // Asked by the player itself, not by the screen: an episode often ends with the screen off.
+        radio.onEnd = { if (inSession || inARow >= Radio.IN_A_ROW) null else newEpisode().also { inARow++ } }
+        onDispose { radio.onEnd = { null } }
+    }
+    LaunchedEffect(all) {
+        // A step of the session begins by itself: the phone is about to go back into the pocket.
+        if (inSession && episode.isNotEmpty() && radio.current.value < 0) play(0)
     }
     ScreenOffListening(
         title = "Radio",
         playing = radio.playing,
-        onPlay = {
-            val from = if (radio.finished.value) 0 else radio.current.value.coerceAtLeast(0)
-            radio.play(episode.map { it.text }, from, slow, Radio.PAUSE_MS)
-        },
+        onPlay = { if (!radio.finished.value) play(radio.current.value) else if (inSession) play(0) else nextEpisode() },
         onPause = { radio.stop() },
+        onNext = { if (radio.finished.value && !inSession) nextEpisode() else radio.skip() },
+        onAgain = { play(radio.current.value) },
     )
 
     Scaffold(
@@ -120,7 +167,7 @@ fun RadioScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(24.dp),
                 )
                 episode.isEmpty() -> Text(
-                    "Radio plays the recordings of lessons you have finished. Finish a lesson with listening in it and come back.",
+                    "Radio plays the recordings and texts of lessons you have finished. Finish a lesson with listening in it and come back.",
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(24.dp),
@@ -130,17 +177,17 @@ fun RadioScreen(onBack: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Text(
-                        "${episode.size} recordings from lessons you've finished, at natural speed, about ${Radio.minutes(episode)} min. " +
-                            "No questions: just listen, with the screen off if you like. Hearing what you already understand, again and again, is how listening gets fast.",
+                        "About ${Radio.minutes(episode)} minutes from lessons you've finished, at natural speed. " +
+                            "No questions: just listen, with the screen off if you like. Hearing what you already understand is how listening gets fast.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
-                        FilterChip(
+                        ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
+                        ChoiceChip(
                             selected = slow,
                             onClick = {
                                 slow = !slow
-                                if (playing) radio.play(episode.map { it.text }, current.coerceAtLeast(0), slow, Radio.PAUSE_MS)
+                                if (playing) play(current)
                             },
                             label = { Text("Slower") },
                         )
@@ -153,6 +200,7 @@ fun RadioScreen(onBack: () -> Unit) {
                     ProgressBar(progress = { progress }, modifier = Modifier.fillMaxWidth())
                     if (current in episode.indices && !finished) {
                         Text("${current + 1} of ${episode.size}", style = MaterialTheme.typography.labelMedium)
+                        if (episode[current].title.isNotEmpty()) Text(episode[current].title, style = MaterialTheme.typography.titleMedium)
                         if (showText) {
                             OutlinedCard(Modifier.fillMaxWidth()) {
                                 LookupText(episode[current].text, modifier = Modifier.padding(16.dp))
@@ -161,30 +209,31 @@ fun RadioScreen(onBack: () -> Unit) {
                     }
                     if (finished) {
                         Text("Fine della puntata.", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                        Button(onClick = {
-                            radio.reset()
-                            episodeNo++
-                        }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
-                        OutlinedButton(onClick = { radio.play(episode.map { it.text }, 0, slow, Radio.PAUSE_MS) }, modifier = Modifier.fillMaxWidth()) {
+                        if (onFinished != null) {
+                            Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                        } else {
+                            Button(onClick = { nextEpisode() }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
+                        }
+                        OutlinedButton(onClick = { play(0) }, modifier = Modifier.fillMaxWidth()) {
                             Text("Play it again")
                         }
                     } else if (playing) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { radio.stop() }, modifier = Modifier.weight(1f)) { Text("Pause") }
                             OutlinedButton(
-                                onClick = { radio.play(episode.map { it.text }, (current + 1).coerceAtMost(episode.lastIndex), slow, Radio.PAUSE_MS) },
+                                onClick = { radio.skip() },
                                 modifier = Modifier.weight(1f),
                             ) { Text("Skip") }
                         }
                         OutlinedButton(
-                            onClick = { radio.play(episode.map { it.text }, current.coerceAtLeast(0), slow, Radio.PAUSE_MS) },
+                            onClick = { play(current) },
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text("Again") }
                     } else {
                         Button(
-                            onClick = { radio.play(episode.map { it.text }, current.coerceAtLeast(0), slow, Radio.PAUSE_MS) },
+                            onClick = { play(current) },
                             modifier = Modifier.fillMaxWidth(),
-                        ) { Text(if (current > 0) "Resume" else "Play") }
+                        ) { Text(if (current > 0) "Continua" else "Play") }
                     }
                 }
             }

@@ -34,6 +34,8 @@ data class DayInput(
     val level: String,
     val reviewReady: Int = 0,
     val lesson: PlanItem? = null,
+    /** A lesson added to a unit finished long ago. */
+    val addedLesson: PlanItem? = null,
     /** The next episode of the serial story. */
     val story: PlanItem? = null,
     val reading: PlanItem? = null,
@@ -43,6 +45,8 @@ data class DayInput(
     /** Enough finished lessons for a round of older questions with the rules shuffled ([DailyMix]). */
     val mixAvailable: Boolean = false,
     val speakAvailable: Boolean = false,
+    /** Enough questions from weeks ago for a Ripasso a distanza. */
+    val probeAvailable: Boolean = false,
     val speakDoneToday: Boolean = false,
     /** A conversation; null while someone starting from zero has no lessons behind them. */
     val scene: PlanItem? = null,
@@ -112,7 +116,7 @@ object DayPlan {
         if (d.scene == null && !d.speakAvailable) return listOfNotNull(lesson)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> listOfNotNull(review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            3 -> listOfNotNull(weak(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
             7 -> listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = false) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
         }
@@ -134,7 +138,8 @@ object DayPlan {
         val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
         val main: List<SessionStep> = when (slot) {
             2 -> listOfNotNull(text(d, listenFirst = false) ?: lesson)
-            6 -> listOfNotNull(text(d, listenFirst = true) ?: lesson)
+            // The story every other time, so that recordings and episodes both keep coming.
+            6 -> listOfNotNull(text(d, listenFirst = !oddCycle(d)) ?: lesson)
             3 -> {
                 // A round of repair instead of something new: what was missed, and a drill.
                 val repair = weak(d) ?: mix(d)
@@ -148,19 +153,29 @@ object DayPlan {
         val extra = when (slot) {
             2, 6 -> listOf(lesson)
             3 -> emptyList()
-            4 -> listOf(lesson, drill)
+            4 -> listOf(d.addedLesson?.let(::lessonStep) ?: lesson, drill)
+            0, 5 -> listOf(weak(d), drill, mix(d))
             else -> listOf(drill, mix(d))
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
     }
 
     /** Whose turn it is, 0 to 7. Exam sessions stand outside the turns, so no turn is always lost to them. */
-    private fun slot(d: DayInput): Int {
+    private fun slot(d: DayInput): Int = Math.floorMod(turn(d), TURNS)
+
+    /** Sessions done, without those for the exam. */
+    fun turn(d: DayInput): Int {
         val every = examEvery(d)
-        return Math.floorMod(if (every == 0) d.round else d.round - d.round / every, TURNS)
+        return if (every == 0) d.round else d.round - d.round / every
     }
 
-    /** The next episode; close to the exam, and once the story is read, a text or a recording at the learner's level. */
+    /** The second, fourth… time through the turns. */
+    private fun oddCycle(d: DayInput): Boolean = Math.floorMod(Math.floorDiv(turn(d), TURNS), 2) == 1
+
+    /**
+     * Something to read or hear. The story and the texts at the learner's own level take turns, so nobody reads
+     * only a story from easier days for months. Close to the exam it is always a text or a recording.
+     */
     private fun text(d: DayInput, listenFirst: Boolean): SessionStep? {
         val read = d.reading?.let { textStep("Leggi: ${it.title}", it) }
         val listen = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
@@ -168,6 +183,8 @@ object DayPlan {
         return when {
             listenFirst -> listen ?: read ?: story
             inSeason(d) -> read ?: listen ?: story
+            // Turn 2 of an odd cycle; on turn 6 of the same cycle it is the story.
+            oddCycle(d) && slot(d) == 2 -> read ?: story ?: listen
             else -> story ?: read ?: listen
         }
     }
@@ -221,8 +238,25 @@ object DayPlan {
         return if (preferScene) scene ?: round else round ?: scene
     }
 
-    /** "Ancora un po'?": the next episode, or somebody to talk to once the story is read. */
-    fun more(d: DayInput): SessionStep? = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+    /** "In giro?": a session for busy hands and eyes, said aloud and then heard. Null before there are lessons to draw on. */
+    fun outAndAbout(d: DayInput): List<SessionStep>? =
+        if (!d.mixAvailable) null else listOf(SessionStep(StepKind.LISTEN, "In cammino", 5, route = "walk"), SessionStep(StepKind.LISTEN, "Radio", Radio.MINUTES, route = "radio"))
+
+    /**
+     * "Ancora un po'?": every other time the next episode (somebody to talk to once the story is read), and in between
+     * the rounds that no plan holds, one after another, so that they are met at all.
+     */
+    fun more(d: DayInput): SessionStep? {
+        val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+        if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
+        val extras = listOfNotNull(
+            SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
+            SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
+            SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency"),
+            SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
+        )
+        return extras[Math.floorMod(d.round / 2, extras.size)]
+    }
 
     /** What to look forward to in a plan: the story, then somebody to talk to, then the lesson. */
     fun highlight(steps: List<SessionStep>): SessionStep? =

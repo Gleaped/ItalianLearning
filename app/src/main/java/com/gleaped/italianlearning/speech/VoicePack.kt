@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.speech
 
+import android.os.Looper
+import android.os.Handler
 import com.gleaped.italianlearning.domain.speech.VoiceChoiceCodes
 import android.content.Context
 import android.media.MediaPlayer
@@ -196,13 +198,14 @@ class VoicePack(context: Context) {
 
 /** Plays pre-rendered lines one after another. */
 class VoicePlayer {
+    private val handler = Handler(Looper.getMainLooper())
     private var player: MediaPlayer? = null
     private var generation = 0
 
     val isPlaying: Boolean get() = player != null
 
-    /** Plays [files] in order at [speed] (1.0 is normal); [onDone] runs after the last, not after a [stop]. */
-    fun play(files: List<File>, speed: Float = 1.0f, onDone: () -> Unit = {}) {
+    /** Plays [files] in order at [speed] (1.0 is normal), with [gapMs] of quiet between them; [onDone] runs after the last, not after a [stop]. */
+    fun play(files: List<File>, speed: Float = 1.0f, gapMs: Long = 0, onDone: () -> Unit = {}) {
         stop()
         val mine = generation
         fun next(index: Int) {
@@ -216,7 +219,7 @@ class VoicePlayer {
                 p.setDataSource(files[index].absolutePath)
                 p.setOnCompletionListener {
                     release(p)
-                    next(index + 1)
+                    if (gapMs > 0 && index < files.lastIndex) handler.postDelayed({ next(index + 1) }, gapMs) else next(index + 1)
                 }
                 p.setOnErrorListener { _, _, _ ->
                     release(p)

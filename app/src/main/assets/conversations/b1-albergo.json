@@ -83,7 +83,8 @@
   {
    "id": "what",
    "say": [
-    "In cosa posso esserle utile?"
+    "In cosa posso esserle utile?",
+    "Mi dica, che cosa posso fare per Lei?"
    ],
    "expect": [
     {
@@ -222,7 +223,8 @@
   {
    "id": "nights2",
    "say": [
-    "E quante notti si ferma?"
+    "E quante notti si ferma?",
+    "Bene. E quante notti pensa di restare?"
    ],
    "expect": [
     {
@@ -309,7 +311,8 @@
   {
    "id": "breakfast",
    "say": [
-    "La colazione è dalle sette alle dieci, in sala da pranzo. Va bene?"
+    "La colazione è dalle sette alle dieci, in sala da pranzo. Va bene?",
+    "Serviamo la colazione dalle sette alle dieci, al piano terra. Va bene per Lei?"
    ],
    "expect": [
     {
@@ -348,7 +351,8 @@
   {
    "id": "discount",
    "say": [
-    "Posso farle il dieci per cento di sconto. Che ne dice?"
+    "Posso farle il dieci per cento di sconto. Che ne dice?",
+    "Guardi, Le faccio il dieci per cento in meno. Così va meglio?"
    ],
    "expect": [
     {

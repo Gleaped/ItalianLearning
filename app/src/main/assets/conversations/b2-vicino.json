@@ -14,7 +14,8 @@
   {
    "id": "greet",
    "say": [
-    "Sì? Ah, buonasera. Mi dica."
+    "Sì? Ah, buonasera. Mi dica.",
+    "Buonasera. Ci conosciamo? Mi dica pure."
    ],
    "expect": [
     {
@@ -123,7 +124,8 @@
   {
    "id": "react",
    "say": [
-    "Ah… la musica. Mah, non mi sembra così alta. E poi non è mica tardi."
+    "Ah… la musica. Mah, non mi sembra così alta. E poi non è mica tardi.",
+    "La musica? Strano, a me sembra bassa. E poi, scusi, non è nemmeno tardi."
    ],
    "expect": [
     {
@@ -174,7 +176,8 @@
   {
    "id": "admit",
    "say": [
-    "Ah, non sapevo che si sentisse così tanto. Cosa proporrebbe?"
+    "Ah, non sapevo che si sentisse così tanto. Cosa proporrebbe?",
+    "Davvero si sente fino da lei? Mi dispiace, non ne avevo idea. Come possiamo fare?"
    ],
    "expect": [
     {
@@ -220,7 +223,8 @@
   {
    "id": "deal",
    "say": [
-    "Va bene, mi sembra giusto. Dopo le undici abbasso, e nel fine settimana magari un po' più tardi, se per lei va bene."
+    "Va bene, mi sembra giusto. Dopo le undici abbasso, e nel fine settimana magari un po' più tardi, se per lei va bene.",
+    "D'accordo, dopo le undici abbasso tutto. Il fine settimana facciamo un po' più tardi, se per lei non è un problema."
    ],
    "expect": [
     {

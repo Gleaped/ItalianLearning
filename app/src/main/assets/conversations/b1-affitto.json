@@ -41,7 +41,8 @@
   {
    "id": "free",
    "say": [
-    "Ah sì, l'appartamento in via Garibaldi. È ancora libero. Cosa vuole sapere?"
+    "Ah sì, l'appartamento in via Garibaldi. È ancora libero. Cosa vuole sapere?",
+    "Sì, buongiorno, l'appartamento di via Garibaldi. È libero dal primo del mese. Che cosa vuole sapere?"
    ],
    "expect": [
     {
@@ -94,7 +95,8 @@
   {
    "id": "price",
    "say": [
-    "Sono seicentocinquanta euro al mese, più ottanta di spese condominiali. Il riscaldamento è autonomo."
+    "Sono seicentocinquanta euro al mese, più ottanta di spese condominiali. Il riscaldamento è autonomo.",
+    "L'affitto è di seicentocinquanta euro, e le spese di condominio sono ottanta. Il riscaldamento lo regola Lei."
    ],
    "expect": [
     {
@@ -141,7 +143,8 @@
   {
    "id": "rooms",
    "say": [
-    "Ci sono due camere da letto, un soggiorno con angolo cottura e un bagno. Sono settanta metri quadri, al terzo piano con ascensore."
+    "Ci sono due camere da letto, un soggiorno con angolo cottura e un bagno. Sono settanta metri quadri, al terzo piano con ascensore.",
+    "Due camere, un bagno e un soggiorno con l'angolo cottura: in tutto settanta metri quadri. È al terzo piano, ma c'è l'ascensore."
    ],
    "expect": [
     {
@@ -178,7 +181,8 @@
   {
    "id": "pets",
    "say": [
-    "Gli animali piccoli sono ammessi, purché non facciano danni. Vuole vederlo?"
+    "Gli animali piccoli sono ammessi, purché non facciano danni. Vuole vederlo?",
+    "Un gatto o un cane piccolo va bene, basta che non rovini i mobili. Vuole vederlo?"
    ],
    "expect": [
     {
@@ -257,7 +261,8 @@
   {
    "id": "visit",
    "say": [
-    "Certo. Le va bene giovedì alle sei del pomeriggio?"
+    "Certo. Le va bene giovedì alle sei del pomeriggio?",
+    "Volentieri. Giovedì pomeriggio alle sei, Le andrebbe bene?"
    ],
    "expect": [
     {
@@ -306,7 +311,8 @@
   {
    "id": "other",
    "say": [
-    "Allora facciamo sabato mattina alle dieci?"
+    "Allora facciamo sabato mattina alle dieci?",
+    "Il sabato mattina sono libera. Facciamo alle dieci?"
    ],
    "expect": [
     {
@@ -346,7 +352,8 @@
   {
    "id": "name",
    "say": [
-    "Perfetto. Mi lascia il suo nome e un numero di telefono?"
+    "Perfetto. Mi lascia il suo nome e un numero di telefono?",
+    "Allora mi segno tutto. Come si chiama? E a che numero La trovo?"
    ],
    "expect": [
     {

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -107,7 +109,7 @@ fun VoiceTimelineSection() {
     }
 
     val all = takes ?: return
-    Text("La tua voce nel tempo", style = MaterialTheme.typography.titleLarge)
+    Text("La tua voce nel tempo", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
         if (all.isEmpty()) {
             "Answer one question now, and again in a few weeks. Hearing the two side by side is the plainest proof of how far you have come. " +

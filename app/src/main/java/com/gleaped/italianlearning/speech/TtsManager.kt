@@ -222,6 +222,12 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return runCatching { turnFiles(voicePack, SpeakableText.dialogueTurns(text), null) }.getOrNull()
     }
 
+    /** The recordings of a whole [text], sentence by sentence in its one voice; null unless the pack has them all. */
+    fun textFiles(sentences: List<String>, text: String): List<java.io.File>? {
+        val voicePack = pack ?: return null
+        return sentences.map { fileFor(voicePack, it, null, partOf = text) ?: return null }
+    }
+
     /** One recording for each of [turns], or null unless the pack has them all. */
     private fun turnFiles(voicePack: VoicePack, turns: List<String>, second: Boolean?): List<java.io.File>? {
         fun starting(man: Boolean?): List<java.io.File>? =

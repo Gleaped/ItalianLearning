@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Buongiorno, si accomodi pure. Per cominciare, mi parli un po' di lei: come si chiama e di dov'è?"
+    "Buongiorno, si accomodi pure. Per cominciare, mi parli un po' di lei: come si chiama e di dov'è?",
+    "Buongiorno, prego, si sieda. Cominciamo con qualche domanda su di lei: come si chiama e da dove viene?"
    ],
    "expect": [
     {
@@ -82,7 +83,8 @@
   {
    "id": "how",
    "say": [
-    "Interessante. E come lo studia? Da quanto tempo?"
+    "Interessante. E come lo studia? Da quanto tempo?",
+    "Bene. E come ha imparato l'italiano? Lo studia da molto?"
    ],
    "expect": [
     {
@@ -115,7 +117,8 @@
   {
    "id": "work",
    "say": [
-    "E di che cosa si occupa nella vita? Lavora, studia?"
+    "E di che cosa si occupa nella vita? Lavora, studia?",
+    "Mi racconti della sua giornata: lavora, oppure studia?"
    ],
    "expect": [
     {
@@ -150,7 +153,8 @@
   {
    "id": "plans",
    "say": [
-    "E in futuro, come pensa di usare l'italiano? Ha dei progetti?"
+    "E in futuro, come pensa di usare l'italiano? Ha dei progetti?",
+    "E che cosa vorrebbe fare con l'italiano, nei prossimi anni?"
    ],
    "expect": [
     {

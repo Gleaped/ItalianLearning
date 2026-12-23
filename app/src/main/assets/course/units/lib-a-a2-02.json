@@ -25,7 +25,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l1-e2",
           "stage": "practise",
-          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino al mare. Se avete domande, scrivetemi un messaggio entro giovedì.",
+          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino alla funicolare. Se avete domande, scrivetemi un messaggio entro giovedì.",
           "question": "Dove si trovano sabato mattina?",
           "options": [
             "Alla stazione",
@@ -39,7 +39,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l1-e3",
           "stage": "practise",
-          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino al mare. Se avete domande, scrivetemi un messaggio entro giovedì.",
+          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino alla funicolare. Se avete domande, scrivetemi un messaggio entro giovedì.",
           "question": "Dove vanno sabato?",
           "options": [
             "A Verona",
@@ -53,7 +53,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l1-e4",
           "stage": "practise",
-          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino al mare. Se avete domande, scrivetemi un messaggio entro giovedì.",
+          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino alla funicolare. Se avete domande, scrivetemi un messaggio entro giovedì.",
           "question": "Che cosa si può fare domenica?",
           "options": [
             "Visitare un museo con una guida",
@@ -67,7 +67,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l1-e5",
           "stage": "practise",
-          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino al mare. Se avete domande, scrivetemi un messaggio entro giovedì.",
+          "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino alla funicolare. Se avete domande, scrivetemi un messaggio entro giovedì.",
           "question": "Entro quando devono scrivere?",
           "options": [
             "Entro sabato",

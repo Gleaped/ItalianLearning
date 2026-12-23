@@ -28,7 +28,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-05-l1-e02",
           "stage": "practise",
-          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prendere lei in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
+          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prenderla in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
           "question": "Dove deve andare la signora?",
           "options": [
             "Alla stazione",
@@ -43,7 +43,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-05-l1-e03",
           "stage": "practise",
-          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prendere lei in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
+          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prenderla in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
           "question": "A che ora passa il taxi?",
           "options": [
             "Alle sei e quarantacinque",
@@ -52,13 +52,13 @@
             "Alle sette e quaranta"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Allora, il taxi passerà a prendere lei in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette.»"
+          "explanation": "Si sente: «Allora, il taxi passerà a prenderla in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette.»"
         },
         {
           "type": "listen_choose",
           "id": "lib-a-b1-05-l1-e04",
           "stage": "practise",
-          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prendere lei in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
+          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prenderla in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
           "question": "Perché conviene partire presto?",
           "options": [
             "Il taxi è molto lento",
@@ -73,7 +73,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-05-l1-e05",
           "stage": "practise",
-          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prendere lei in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
+          "audioText": "Buongiorno, signora Ferrari, sono Paolo della cooperativa taxi Azzurra, ehm, la chiamo per la prenotazione di domani. Allora, il taxi passerà a prenderla in via dei Tigli, al numero dodici, alle sei e quarantacinque, quindi un po' prima delle sette. Per l'aeroporto ci vogliono circa quaranta minuti, ma domani mattina c'è un mercato in centro e il traffico può essere più lento, quindi meglio partire presto. Ha due valigie grandi e un passeggino, giusto? Va benissimo, il nostro furgone ha molto spazio. Il prezzo è fisso: quarantacinque euro, e può pagare anche con la carta. Se cambia idea, mi richiami entro stasera. Altrimenti ci vediamo domani. Buona serata e buon viaggio.",
           "question": "Come può pagare la signora?",
           "options": [
             "Solo in contanti",

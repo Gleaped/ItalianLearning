@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,7 +29,7 @@ fun ErrorProfileSection(onDrill: () -> Unit) {
     val profile = ErrorLog.profile(log, LocalDate.now().toEpochDay())
     // Nothing to say yet: the notebook below explains an empty page, once.
     if (profile.isEmpty()) return
-    Text("I tuoi errori", style = MaterialTheme.typography.titleLarge)
+    Text("I tuoi errori", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
         "By kind, over the last ${ErrorLog.WINDOW_DAYS} days.",
         style = MaterialTheme.typography.bodyMedium,

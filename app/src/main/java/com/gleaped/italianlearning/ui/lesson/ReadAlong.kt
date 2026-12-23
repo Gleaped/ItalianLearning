@@ -1,11 +1,13 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +34,7 @@ import com.gleaped.italianlearning.ui.components.LookupText
  * any sentence can be heard again (or slowly) before moving on. The rest of the passage stays
  * visible and dimmed, and words can still be long-pressed.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReadAlongPassage(passage: String) {
     val tts = LocalAppContainer.current.tts
@@ -49,7 +52,7 @@ fun ReadAlongPassage(passage: String) {
 
     val current = MaterialTheme.colorScheme.primaryContainer
     val onCurrent = MaterialTheme.colorScheme.onPrimaryContainer
-    val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+    val dim = MaterialTheme.colorScheme.onSurfaceVariant
     val text = remember(passage, index, current, dim) {
         buildAnnotatedString {
             append(passage)
@@ -75,14 +78,13 @@ fun ReadAlongPassage(passage: String) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(
+        FlowRow(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
             if (index > 0) TextButton(onClick = { play(index - 1) }) { Text("Indietro") }
             if (index >= 0) TextButton(onClick = { play(index) }) { Text("Ancora") }
-            FilterChip(selected = slow, onClick = { slow = !slow }, label = { Text("Lento") })
+            ChoiceChip(selected = slow, onClick = { slow = !slow }, label = { Text("Lento") })
             if (!done) {
                 FilledTonalButton(onClick = { play(index + 1) }) { Text(if (index < 0) "Inizia" else "Avanti") }
             } else {

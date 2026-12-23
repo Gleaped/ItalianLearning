@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.review
 
+import com.gleaped.italianlearning.ui.components.inItalian
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import android.os.SystemClock
 import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.LookupText
@@ -330,7 +334,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
                 style = MaterialTheme.typography.bodyLarge,
             )
             Button(onClick = vm::continueAfterBreak, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Continue")
+                Text("Continua")
             }
             OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(sessionNextLabel ?: "Stop for now")
@@ -404,13 +408,18 @@ private fun RecogniseCard(
                 if (state.revealed) {
                     LookupText(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 } else {
-                    Text(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                    Text(inItalian(card.front), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                 }
                 if (speak) SpeakerButton(SpeakableText.forCard(card.front))
             }
             if (state.revealed) {
                 HorizontalDivider()
-                Text(card.back, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                Text(
+                    card.back,
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
                 ExampleLine(card.example)
                 if (Leeches.isLeech(card.lapses)) {
                     Text(

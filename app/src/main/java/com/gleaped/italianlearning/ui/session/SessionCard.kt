@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.session
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +51,8 @@ fun SessionCard(
     onStart: () -> Unit,
     onResume: () -> Unit,
     onEnd: () -> Unit,
+    /** Starts a session for busy hands instead of the plan; null when there is nothing to hear yet. */
+    onOutside: (() -> Unit)? = null,
 ) {
     if (active == null && planned.isEmpty() && !doneToday) return
     var more by rememberSaveable { mutableStateOf(false) }
@@ -61,7 +63,7 @@ fun SessionCard(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
                 active != null -> {
-                    Title(if (active.daily) "La sessione di oggi" else "Ripassa tutto")
+                    Title(if (active.outAndAbout) "In giro" else if (active.daily) "La sessione di oggi" else "Ripassa tutto")
                     StepList(active.steps, doneCount = active.index)
                     BigButton("Continua", onResume)
                     TextButton(onClick = onEnd, modifier = Modifier.fillMaxWidth()) { Text("Stop for today") }
@@ -79,7 +81,7 @@ fun SessionCard(
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SessionLength.entries.forEach { l ->
-                            FilterChip(
+                            ChoiceChip(
                                 selected = l == length,
                                 onClick = { onLength(l) },
                                 label = { Text("${l.label} · ${l.minutes} min") },
@@ -89,6 +91,9 @@ fun SessionCard(
                     }
                     StepList(planned, doneCount = 0)
                     BigButton("Inizia", onStart)
+                    if (onOutside != null) {
+                        TextButton(onClick = onOutside, modifier = Modifier.fillMaxWidth()) { Text("In giro? Ascolta e parla") }
+                    }
                 }
             }
         }

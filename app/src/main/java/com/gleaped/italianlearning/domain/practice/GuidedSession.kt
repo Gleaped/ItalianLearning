@@ -4,7 +4,7 @@ import com.gleaped.italianlearning.domain.feedback.ErrorKind
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK }
+enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK, LISTEN }
 
 /**
  * One step of the guided session. Review opens the deck, a drill or a conversation opens its own
@@ -61,16 +61,21 @@ enum class DailyDrill(val label: String, val route: String) {
         const val REVISIT_MIN = 3
 
         /**
-         * Today's drill, adapted: on even days the one that targets the learner's commonest recent
-         * mistake (if a drill trains it); otherwise the drill with the most items due again
-         * ([revisit], at least [REVISIT_MIN]), so spaced practice happens on time; otherwise the
-         * rotation, so practice stays interleaved.
+         * Today's drill, adapted: on even [round]s the one that targets the learner's commonest recent mistake
+         * (if a drill trains it), or else the one with the most items due again ([revisit], at least
+         * [REVISIT_MIN]); on odd ones the next of the others, so every drill comes up and none twice running.
+         * [round] is the number of sessions done.
          */
-        fun choose(epochDay: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap(), allowed: Set<DailyDrill> = entries.toSet()): DailyDrill =
-            forError(topError)?.takeIf { epochDay % 2 == 0L && it in allowed }
+        fun choose(round: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap(), allowed: Set<DailyDrill> = entries.toSet()): DailyDrill {
+            val wanted = forError(topError)?.takeIf { it in allowed }
                 ?: revisit.filter { it.value >= REVISIT_MIN && it.key in allowed }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
-                ?: forDay(epochDay).takeIf { it in allowed }
-                ?: allowed.sorted()[Math.floorMod(epochDay, allowed.size.toLong()).toInt()]
+            if (wanted != null && round % 2 == 0L) return wanted
+            val others = (allowed - setOfNotNull(wanted)).ifEmpty { allowed }.sorted()
+            // The same turns of the plan never have a drill, so each time through starts five places further on.
+            val turn = Math.floorMod(round, DayPlan.TURNS.toLong())
+            val at = (if (wanted == null) turn else turn / 2) + Math.floorDiv(round, DayPlan.TURNS.toLong()) * 5
+            return others[Math.floorMod(at, others.size.toLong()).toInt()]
+        }
     }
 }
 
@@ -121,6 +126,9 @@ data class ActiveSession(
 
     /** True when the drill or conversation screen at [route] is the current step. */
     fun isCurrentDrill(route: String?): Boolean = current?.let { it.route.isNotEmpty() && it.route == route } == true
+
+    /** Radio and In cammino in place of the plan: the day counts, and the plan waits where it was. */
+    val outAndAbout: Boolean get() = steps.isNotEmpty() && steps.all { it.kind == StepKind.LISTEN }
 
     val onReview: Boolean get() = current?.kind == StepKind.REVIEW
 }

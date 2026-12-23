@@ -707,9 +707,9 @@
           "id": "a2-01-l4-ld",
           "stage": "practise",
           "instruction": "Ascolta e scrivi.",
-          "audioText": "Tra poco sto per uscire.",
+          "audioText": "Sto per uscire di casa.",
           "answers": [
-            "Tra poco sto per uscire."
+            "Sto per uscire di casa."
           ],
           "explanation": "tra poco = soon, in a moment",
           "slow": true
@@ -947,7 +947,7 @@
             "Ho usato il presente per le abitudini.",
             "Ho usato almeno due segnali (adesso, di solito…)."
           ],
-          "modelAnswer": "Ciao Marco! Adesso sto lavorando a casa e sto bevendo un caffè. Di solito lavoro in ufficio, ma oggi piove e preferisco restare qui. Tra poco sto per uscire a fare la spesa. E tu, che cosa stai facendo?"
+          "modelAnswer": "Ciao Marco! Adesso sto lavorando a casa e sto bevendo un caffè. Di solito lavoro in ufficio, ma oggi piove e preferisco restare qui. Sto per uscire a fare la spesa. E tu, che cosa stai facendo?"
         }
       ]
     }
@@ -971,7 +971,7 @@
     {
       "it": "tra poco",
       "en": "soon, in a moment",
-      "example": "Tra poco sto per uscire."
+      "example": "Sto per uscire di casa."
     },
     {
       "it": "un attimo",

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -116,7 +117,7 @@ fun PronounsScreen(
                             }
                         }
                     }
-                    CheckButton(enabled = true, onClick = { start() }, label = "Start")
+                    CheckButton(enabled = true, onClick = { start() }, label = "Inizia")
                 }
 
                 ProPhase.ASKING -> {
@@ -156,11 +157,7 @@ fun PronounsScreen(
                     if (r == null) {
                         CheckButton(enabled = typed.isNotBlank(), onClick = check)
                     } else {
-                        Text(
-                            if (r) "Giusto!" else "Non proprio.",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (r) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
+                        VerdictLine(if (r) "Giusto!" else "Non proprio.", good = r)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(item.model, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                             SpeakerButton(item.model)
@@ -185,7 +182,7 @@ fun PronounsScreen(
                                     else -> phase = ProPhase.SUMMARY
                                 }
                             },
-                            label = "Continue",
+                            label = "Continua",
                         )
                     }
                 }

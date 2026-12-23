@@ -210,7 +210,7 @@
           "id": "c1-03-l2-e03",
           "stage": "learn",
           "title": "Ci, gli, le",
-          "body": "Places take **ci**. People take **gli** (him) or **le** (her).\n\n| topic | pronoun | rest |\n|---|---|---|\n| A Roma | ==ci== | vado spesso. |\n| Al medico | ==ci== | vado lunedì. |\n| A Giulia | ==le== | ho già scritto. |\n| A Marco | ==gli== | ho già scritto. |\n\n> Never *a Giulia ci scrivo*.",
+          "body": "Places take **ci**. People take **gli** (him) or **le** (her).\n\n| topic | pronoun | rest |\n|---|---|---|\n| A Roma | ==ci== | vado spesso. |\n| Dal medico | ==ci== | vado lunedì. |\n| A Giulia | ==le== | ho già scritto. |\n| A Marco | ==gli== | ho già scritto. |\n\n> Never *a Giulia ci scrivo*.",
           "examples": [
             {
               "it": "A Napoli ci vado ogni mese.",

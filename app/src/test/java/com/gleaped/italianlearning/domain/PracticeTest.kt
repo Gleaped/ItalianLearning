@@ -81,12 +81,13 @@ class PracticeTest {
     }
 
     @Test
-    fun `due spots are listed longest overdue first`() {
+    fun `the latest misses come first`() {
         val attempts = listOf(
             attempt(Verdict.WRONG, 105, index = 1),
             attempt(Verdict.WRONG, 100, index = 2),
         )
-        assertEquals(listOf(2, 1), WeakSpots.due(attempts, 110).map { it.exerciseIndex })
+        assertEquals(listOf(1, 2), WeakSpots.due(attempts, 110).map { it.exerciseIndex })
+        assertEquals(listOf(0, 3, 4), listOf(2, 3, 20).map { WeakSpots.shareOfMix(it, 8) })
     }
 
     // ---- typing slips

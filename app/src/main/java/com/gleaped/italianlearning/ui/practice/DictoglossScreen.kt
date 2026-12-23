@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.lesson.CheckButton
@@ -15,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -94,7 +94,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Dictogloss.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
+                    Dictogloss.LEVELS.forEach { l -> ChoiceChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
                 }
             }
             if (text == null) {

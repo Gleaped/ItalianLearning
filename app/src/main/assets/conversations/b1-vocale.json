@@ -122,7 +122,8 @@
   {
    "id": "otherday",
    "say": [
-    "E se facciamo sabato? Alla nonna non cambia niente, dice che a novant'anni ogni giorno è domenica."
+    "E se facciamo sabato? Alla nonna non cambia niente, dice che a novant'anni ogni giorno è domenica.",
+    "Allora sabato? La nonna è libera, dice che la sua agenda è vuota dal millenovecentonovantotto."
    ],
    "expect": [
     {
@@ -229,7 +230,8 @@
   {
    "id": "time",
    "say": [
-    "Allora, il pranzo è all'una e ci vuole un'oretta, con le curve anche di più. A che ora passi a prenderci?"
+    "Allora, il pranzo è all'una e ci vuole un'oretta, con le curve anche di più. A che ora passi a prenderci?",
+    "Dunque, si mangia all'una e la strada è di un'ora, tutta curve. Verso che ora ci passi a prendere?"
    ],
    "expect": [
     {
@@ -290,7 +292,8 @@
   {
    "id": "gift",
    "say": [
-    "Ultima cosa, giuro! Il regalo. Mia nonna dice che non vuole niente, ma se non le portiamo niente poi ci resta male. Hai un'idea?"
+    "Ultima cosa, giuro! Il regalo. Mia nonna dice che non vuole niente, ma se non le portiamo niente poi ci resta male. Hai un'idea?",
+    "Ah, dimenticavo: il regalo! Lei dice «non portatemi niente», ma guai a crederle. Tu che cosa le porteresti?"
    ],
    "expect": [
     {

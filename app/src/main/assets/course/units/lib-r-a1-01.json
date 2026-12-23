@@ -416,7 +416,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Un nuovo vicino",
-          "passage": "Oggi arriva un nuovo vicino. Si chiama signor Conti e ha sessant'anni. Abita al secondo piano, vicino a me. Ha un cane piccolo, che si chiama Briciola. Il signor Conti è gentile: saluta sempre e porta il pane fresco ai vicini. Domani gli porto un dolce per dire benvenuto.",
+          "passage": "Oggi arriva un nuovo vicino. Si chiama Conti e ha sessant'anni. Abita al secondo piano, vicino a me. Ha un cane piccolo, che si chiama Briciola. Il signor Conti è gentile: saluta sempre e porta il pane fresco ai vicini. Domani gli porto un dolce per dire benvenuto.",
           "questions": [
             {
               "question": "Dove abita il signor Conti?",
@@ -453,7 +453,7 @@
           "stage": "practise",
           "title": "Completa il testo",
           "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
-          "text": "Oggi ___ un nuovo vicino. Si ___ signor Conti e ha sessant'anni. Abita al ___ piano, vicino a me. Ha un cane piccolo, che si chiama Briciola. Il ___ Conti è gentile: saluta ___ e porta il pane fresco ai vicini.",
+          "text": "Oggi ___ un nuovo vicino. Si ___ Conti e ha sessant'anni. Abita al ___ piano, vicino a me. Ha un cane piccolo, che si chiama Briciola. Il ___ Conti è gentile: saluta ___ e porta il pane fresco ai vicini.",
           "gaps": [
             {
               "answers": [

@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Finalmente ci rivediamo! Allora, racconta: dove hai passato le vacanze?"
+    "Finalmente ci rivediamo! Allora, racconta: dove hai passato le vacanze?",
+    "Ecco chi si rivede! Voglio sapere tutto: dove hai passato le vacanze quest'anno?"
    ],
    "expect": [
     {
@@ -100,7 +101,8 @@
   {
    "id": "home",
    "say": [
-    "E che cosa hai fatto di bello in quei giorni?"
+    "E che cosa hai fatto di bello in quei giorni?",
+    "Raccontami una giornata: che cosa facevi di solito?"
    ],
    "expect": [
     {
@@ -153,7 +155,8 @@
   {
    "id": "homeproblem",
    "say": [
-    "E la prossima vacanza? Hai già qualche idea?"
+    "E la prossima vacanza? Hai già qualche idea?",
+    "E per la prossima volta, hai già in mente un posto?"
    ],
    "expect": [
     {
@@ -211,7 +214,8 @@
   {
    "id": "homeadvice",
    "say": [
-    "Senti, io ho una settimana libera a settembre. Secondo te, dove dovrei andare?"
+    "Senti, io ho una settimana libera a settembre. Secondo te, dove dovrei andare?",
+    "Dammi un consiglio: a settembre ho una settimana libera. Tu dove andresti, al mio posto?"
    ],
    "expect": [
     {
@@ -265,7 +269,8 @@
   {
    "id": "weather",
    "say": [
-    "E com'era il posto? E il tempo?"
+    "E com'era il posto? E il tempo?",
+    "E dimmi, com'era lì? Avete avuto bel tempo?"
    ],
    "expect": [
     {
@@ -325,7 +330,8 @@
   {
    "id": "rain",
    "say": [
-    "E che cosa facevi quando pioveva?"
+    "E che cosa facevi quando pioveva?",
+    "Che peccato! E quando pioveva, come passavi il tempo?"
    ],
    "expect": [
     {
@@ -389,7 +395,8 @@
   {
    "id": "problem",
    "say": [
-    "Ma dimmi la verità: è andato tutto bene, o è successo qualcosa di strano? A me succede sempre!"
+    "Ma dimmi la verità: è andato tutto bene, o è successo qualcosa di strano? A me succede sempre!",
+    "E qualche imprevisto? A me ne capita sempre uno: una volta ho dimenticato la valigia sul treno!"
    ],
    "expect": [
     {
@@ -482,7 +489,8 @@
   {
    "id": "solve",
    "say": [
-    "E alla fine come è andata?"
+    "E alla fine come è andata?",
+    "Mamma mia! E poi, come hai risolto?"
    ],
    "expect": [
     {
@@ -557,7 +565,8 @@
   {
    "id": "best",
    "say": [
-    "E qual è stato il momento più bello?"
+    "E qual è stato il momento più bello?",
+    "Se devi scegliere un momento solo, quale ti è rimasto nel cuore?"
    ],
    "expect": [
     {
@@ -619,7 +628,8 @@
   {
    "id": "advice",
    "say": [
-    "Senti, io ho una settimana libera a settembre. Mi consigli di andarci?"
+    "Senti, io ho una settimana libera a settembre. Mi consigli di andarci?",
+    "Quasi quasi ci vado anch'io, a settembre. Secondo te ne vale la pena?"
    ],
    "expect": [
     {

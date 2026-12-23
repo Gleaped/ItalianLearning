@@ -382,7 +382,7 @@ private fun FeedbackPanel(
                 return@Column
             }
             Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Continue", style = MaterialTheme.typography.titleMedium)
+                Text("Continua", style = MaterialTheme.typography.titleMedium)
             }
             if (feedback.canOverride) {
                 TextButton(
@@ -458,7 +458,7 @@ private fun StartBar(resumeStep: Int?, onStart: () -> Unit, onResume: () -> Unit
                 TextButton(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("Start again") }
             } else {
                 Button(onClick = onStart, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text("Cominciamo", style = MaterialTheme.typography.titleMedium)
+                    Text("Inizia", style = MaterialTheme.typography.titleMedium)
                 }
             }
         }

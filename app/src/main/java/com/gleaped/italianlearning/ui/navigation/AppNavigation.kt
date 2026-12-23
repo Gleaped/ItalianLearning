@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.navigation
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.navigation.navArgument
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
@@ -249,7 +251,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         nav.navigateTopLevel(Routes.TODAY)
         val stepDone = ended.completed.isNotEmpty()
         if (!stepDone && !ended.touched) return
-        container.appScope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay(), nextRound = stepDone) }
+        container.appScope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay(), nextRound = stepDone && !ended.outAndAbout) }
         nav.navigate(Routes.SESSION_END) { launchSingleTop = true }
     }
 
@@ -320,7 +322,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             icon = {
                                 // A quiet dot, not a count: a big number reads as a pile to get through.
                                 if (item.route == Routes.REVIEW && reviewReady > 0) {
-                                    BadgedBox(badge = { if (majorca) Badge(containerColor = Majorca.Lemon) else Badge() }) {
+                                    BadgedBox(
+                                        badge = {
+                                            val named = Modifier.semantics { contentDescription = "Cards ready" }
+                                            if (majorca) Badge(named, containerColor = Majorca.Lemon) else Badge(named)
+                                        },
+                                    ) {
                                         Icon(painterResource(item.icon), contentDescription = null)
                                     }
                                 } else {
@@ -378,6 +385,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onStartSession = { steps -> GuidedSessionHolder.start(steps)?.let { openStep(it) } },
                         onResumeSession = { session?.current?.let { openStep(it) } },
                         onEndSession = { endSession() },
+                        onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.SESSION_END) {
@@ -386,7 +394,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onMore = { step ->
                             nav.popBackStack()
                             // Straight into the next episode or a conversation; a menu would ask for one more decision.
-                            if (step == null) nav.navigateTopLevel(Routes.GYM) else GuidedSessionHolder.start(listOf(step), daily = false)?.let { openStep(it) }
+                            when {
+                                step == null -> nav.navigateTopLevel(Routes.GYM)
+                                // The diary and the like end where they end: Back is Oggi.
+                                step.kind == StepKind.DRILL -> openStep(step)
+                                else -> GuidedSessionHolder.start(listOf(step), daily = false)?.let { openStep(it) }
+                            }
                         },
                     )
                 }
@@ -491,10 +504,18 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.WALK) {
-                    com.gleaped.italianlearning.ui.practice.WalkScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.WalkScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.WALK) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.RADIO) {
-                    com.gleaped.italianlearning.ui.practice.RadioScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.RadioScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.RADIO) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.TRAPS) {
                     com.gleaped.italianlearning.ui.practice.TrapsScreen(

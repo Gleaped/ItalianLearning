@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.feedback.SecondChance
@@ -182,7 +183,7 @@ fun TrapsScreen(
                     TrapKind.entries.forEach { k ->
                         KindCard(k.label, k.description, kind == k, bank.filter { it.trapKind == k }, states) { kind = k }
                     }
-                    CheckButton(enabled = bank.isNotEmpty(), onClick = { start() }, label = "Start")
+                    CheckButton(enabled = bank.isNotEmpty(), onClick = { start() }, label = "Inizia")
                 }
 
                 TrapPhase.ASKING -> {
@@ -256,16 +257,12 @@ fun TrapsScreen(
                     }
                     val v = verdict
                     if (v != null) {
-                        Text(
-                            if (v == Verdict.WRONG) "Caught you." else "Trap avoided.",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (v == Verdict.WRONG) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                        )
+                        VerdictLine(if (v == Verdict.WRONG) "Caught you." else "Trap avoided.", good = v != Verdict.WRONG)
                         if (q.mode == TrapMode.WRITE) ModelLine(q.trap)
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
                             Text(q.trap.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
                         }
-                        CheckButton(enabled = true, onClick = { next() }, label = "Continue")
+                        CheckButton(enabled = true, onClick = { next() }, label = "Continua")
                     }
                 }
 

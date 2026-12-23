@@ -172,7 +172,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             speakDoneToday = extra.lastSpeakDay == today,
             readSuggestion = TextSuggestions.suggest(content.course, content.units, "LET", completed, known, courseProgress.learnerLevel()),
             listenSuggestion = TextSuggestions.suggest(content.course, content.units, "ASC", completed, known, courseProgress.learnerLevel()),
-            nextEpisode = TextSuggestions.nextEpisode(content.course, content.units, completed, known, courseProgress.learnerLevel()),
+            nextEpisode = TextSuggestions.nextEpisode(content.course, content.units, completed, known, courseProgress.learnerLevel(), settings.startLevel),
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),

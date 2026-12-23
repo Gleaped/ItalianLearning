@@ -14,7 +14,8 @@
   {
    "id": "greet",
    "say": [
-    "Ciao… scusa, oggi non è giornata. Sono a pezzi."
+    "Ciao… scusa, oggi non è giornata. Sono a pezzi.",
+    "Ah, ciao… Scusami se sono di poche parole, è stata una settimana terribile."
    ],
    "expect": [
     {
@@ -50,7 +51,8 @@
   {
    "id": "problem",
    "say": [
-    "È il lavoro. Faccio straordinari ogni sera, non dormo più e il capo non mi ringrazia mai. Sto pensando di licenziarmi."
+    "È il lavoro. Faccio straordinari ogni sera, non dormo più e il capo non mi ringrazia mai. Sto pensando di licenziarmi.",
+    "Il lavoro mi sta mangiando vivo. Esco dall'ufficio alle nove, non dormo, e mai un grazie. Certi giorni penso di dare le dimissioni."
    ],
    "expect": [
     {
@@ -100,7 +102,8 @@
   {
    "id": "advise",
    "say": [
-    "E tu cosa faresti al mio posto?"
+    "E tu cosa faresti al mio posto?",
+    "Dimmi la verità: se fossi tu al mio posto, che cosa faresti?"
    ],
    "expect": [
     {
@@ -144,7 +147,8 @@
   {
    "id": "doubt",
    "say": [
-    "Sì, ma ho paura che, se parlo con il capo, lui si arrabbi e la situazione peggiori."
+    "Sì, ma ho paura che, se parlo con il capo, lui si arrabbi e la situazione peggiori.",
+    "Lo so, ma temo che il capo la prenda male, e che dopo sia ancora peggio."
    ],
    "expect": [
     {

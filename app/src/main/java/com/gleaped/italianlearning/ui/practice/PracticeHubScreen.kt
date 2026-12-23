@@ -143,7 +143,7 @@ fun PracticeHubScreen(
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
-        add(Drill("Radio", "Recordings of lessons you've finished, back to back", "10 min", onRadio))
+        add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }
     val mistakes = buildList {
         val weak = o?.weakDue ?: 0
@@ -321,7 +321,7 @@ private fun RecommendedCard(drill: Drill) {
             Text(drill.title, style = MaterialTheme.typography.titleMedium)
             Text(drill.detail, style = MaterialTheme.typography.bodyMedium)
             Button(onClick = drill.onOpen, modifier = Modifier.fillMaxWidth()) {
-                Text(if (drill.minutes.isBlank()) "Comincia" else "Comincia · ${drill.minutes}")
+                Text(if (drill.minutes.isBlank()) "Inizia" else "Inizia · ${drill.minutes}")
             }
         }
     }

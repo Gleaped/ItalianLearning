@@ -89,7 +89,8 @@
   {
    "id": "throw",
    "say": [
-    "Ma se poi un giorno mi servono? Penso sempre che tutto possa servire."
+    "Ma se poi un giorno mi servono? Penso sempre che tutto possa servire.",
+    "Buttare via tutto? E se tra un anno mi serve? È sempre così: appena butto una cosa, la cerco."
    ],
    "expect": [
     {
@@ -143,7 +144,8 @@
   {
    "id": "boxes",
    "say": [
-    "E i mobili? L'armadio è enorme. Lo smonto da sola o chiamo qualcuno?"
+    "E i mobili? L'armadio è enorme. Lo smonto da sola o chiamo qualcuno?",
+    "Poi ci sono i mobili. Quell'armadio pesa più di me! Provo a smontarlo io o è meglio chiamare qualcuno?"
    ],
    "expect": [
     {
@@ -198,7 +200,8 @@
   {
    "id": "brother",
    "say": [
-    "Mio fratello dice che viene, ma lo dice sempre e poi non si vede. Secondo te viene davvero?"
+    "Mio fratello dice che viene, ma lo dice sempre e poi non si vede. Secondo te viene davvero?",
+    "Mio fratello ha promesso di aiutarmi, ma l'ultima volta è arrivato quando avevamo finito. Tu pensi che venga?"
    ],
    "expect": [
     {
@@ -245,7 +248,8 @@
   {
    "id": "planb",
    "say": [
-    "E se sabato piove? Con i mobili fuori, in strada!"
+    "E se sabato piove? Con i mobili fuori, in strada!",
+    "E il tempo? Per sabato danno pioggia, e avremo i mobili in mezzo alla strada!"
    ],
    "expect": [
     {

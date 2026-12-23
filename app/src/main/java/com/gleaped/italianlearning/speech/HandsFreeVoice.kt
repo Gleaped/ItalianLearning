@@ -22,7 +22,12 @@ enum class HandsFreeStatus { STARTING, READY, NO_ITALIAN, UNAVAILABLE }
  * and else in the phone's Italian voice. Once started it needs no further calls from the screen,
  * and [current] follows what is being said.
  */
-class HandsFreeVoice(context: Context, private val shared: TtsManager) {
+class HandsFreeVoice(
+    context: Context,
+    private val shared: TtsManager,
+    /** The prompt at this place was asked and answered. */
+    private val onHeard: (Int) -> Unit = {},
+) {
     private val handler = Handler(Looper.getMainLooper())
     private val player = VoicePlayer()
     private var generation = 0
@@ -142,6 +147,7 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
         val text = r.prompts[index].italian
         val next = {
             if (again) {
+                onHeard(index)
                 after(r.afterPauseMs, mine) { cue(index + 1, mine) }
             } else {
                 after(r.repeatPauseMs, mine) { answer(index, mine, again = true) }
@@ -186,6 +192,14 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
         handler.removeCallbacksAndMessages(null)
         player.stop()
         runCatching { tts.stop() }
+    }
+
+    /** On to the next prompt; after the last one the round is over. */
+    fun skip() {
+        if (round == null || _finished.value) return
+        halt()
+        _playing.value = true
+        cue(_current.value + 1, generation)
     }
 
     /** Stops at once; [current] keeps its value for resuming. */

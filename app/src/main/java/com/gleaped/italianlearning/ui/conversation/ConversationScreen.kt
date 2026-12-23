@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.LookupHint
@@ -29,7 +33,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -162,7 +165,7 @@ private fun ScenarioList(scenarios: List<Scenario>, picked: String?, onLevel: (S
         )
         if (scenarios.isEmpty()) Text("No scenes were found.", style = MaterialTheme.typography.bodyLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            levels.forEach { l -> FilterChip(selected = l == level, onClick = { onLevel(l) }, label = { Text(l) }) }
+            levels.forEach { l -> ChoiceChip(selected = l == level, onClick = { onLevel(l) }, label = { Text(l) }) }
         }
         scenarios.filter { it.level == level }.sortedBy { (done[it.id] ?: 0) > 0 }.forEach { s ->
             OutlinedCard(onClick = { onChoose(s) }, modifier = Modifier.fillMaxWidth()) {
@@ -405,10 +408,10 @@ private fun ScenePlayer(
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
-                FilterChip(selected = showHints, onClick = { showHints = !showHints }, label = { Text("Hints") })
+                ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
+                ChoiceChip(selected = showHints, onClick = { showHints = !showHints }, label = { Text("Hints") })
                 if (speech) {
-                    FilterChip(
+                    ChoiceChip(
                         selected = handsFree,
                         onClick = {
                             val on = !handsFree
@@ -497,7 +500,9 @@ private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidde
                     Who.PHRASE -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 },
             ),
-            modifier = Modifier.fillMaxWidth(if (partner || you) 0.88f else 1f),
+            // Help arrives without a voice, so a screen reader says it.
+            modifier = Modifier.fillMaxWidth(if (partner || you) 0.88f else 1f)
+                .then(if (partner || you) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite }),
         ) {
             Column(Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 6.dp)) {
                 if (partner && partnerName.isNotBlank()) {

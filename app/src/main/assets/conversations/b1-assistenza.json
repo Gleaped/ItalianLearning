@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Buongiorno, assistenza clienti. Mi dica, qual è il problema?"
+    "Buongiorno, assistenza clienti. Mi dica, qual è il problema?",
+    "Assistenza clienti, buongiorno, sono Andrea. Che cosa succede?"
    ],
    "expect": [
     {
@@ -138,7 +139,8 @@
   {
    "id": "since",
    "say": [
-    "Da quanto tempo succede?"
+    "Da quanto tempo succede?",
+    "Capisco. E quando è cominciato il problema?"
    ],
    "expect": [
     {
@@ -203,7 +205,8 @@
   {
    "id": "tried",
    "say": [
-    "Che cosa ha già provato a fare?"
+    "Che cosa ha già provato a fare?",
+    "Ha già provato a fare qualcosa, prima di chiamarci?"
    ],
    "expect": [
     {
@@ -280,7 +283,8 @@
   {
    "id": "lights",
    "say": [
-    "Adesso guardi il modem, per favore. Quali luci vede?"
+    "Adesso guardi il modem, per favore. Quali luci vede?",
+    "Si metta davanti al modem, per favore. Che luci sono accese?"
    ],
    "expect": [
     {
@@ -349,7 +353,8 @@
   {
    "id": "tech",
    "say": [
-    "Bisogna che venga un tecnico. Quando La trova in casa?"
+    "Bisogna che venga un tecnico. Quando La trova in casa?",
+    "Da qui non riesco a risolverlo: Le mando un tecnico. Quando è a casa?"
    ],
    "expect": [
     {
@@ -435,7 +440,8 @@
   {
    "id": "phone",
    "say": [
-    "Il tecnico La chiama prima di arrivare. C'è qualcosa che deve sapere?"
+    "Il tecnico La chiama prima di arrivare. C'è qualcosa che deve sapere?",
+    "Il tecnico telefona sempre prima di passare. Devo scrivergli qualcosa, per trovare la casa o per entrare?"
    ],
    "expect": [
     {
@@ -541,7 +547,8 @@
   {
    "id": "sum",
    "say": [
-    "Allora è tutto fissato. L'intervento è gratuito. Posso fare altro per Lei?"
+    "Allora è tutto fissato. L'intervento è gratuito. Posso fare altro per Lei?",
+    "Ecco fatto, l'appuntamento è preso e non costa niente. Le serve altro?"
    ],
    "expect": [
     {

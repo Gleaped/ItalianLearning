@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -185,7 +186,7 @@ private fun GapChoiceScreen(
                         }
                     }
                     DrillMemoryNote(config.memory, gaps.size)
-                    CheckButton(enabled = gaps.isNotEmpty(), onClick = { start() }, label = "Start")
+                    CheckButton(enabled = gaps.isNotEmpty(), onClick = { start() }, label = "Inizia")
                 }
 
                 ConPhase.ASKING -> {
@@ -252,11 +253,7 @@ private fun GapChoiceScreen(
                     }
                     if (picked != null) {
                         val ok = picked == q.gap.answer
-                        Text(
-                            if (ok) "Giusto!" else "Non proprio.",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
+                        VerdictLine(if (ok) "Giusto!" else "Non proprio.", good = ok)
                         note?.takeIf { ok }?.let {
                             Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -282,7 +279,7 @@ private fun GapChoiceScreen(
                                     else -> phase = ConPhase.SUMMARY
                                 }
                             },
-                            label = "Continue",
+                            label = "Continua",
                         )
                     }
                 }

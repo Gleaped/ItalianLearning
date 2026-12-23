@@ -158,7 +158,8 @@
   {
    "id": "vague",
    "say": [
-    "Dove sente il dolore? Mi può spiegare meglio?"
+    "Dove sente il dolore? Mi può spiegare meglio?",
+    "Mi aiuti a capire: dove Le fa male, di preciso?"
    ],
    "expect": [
     {
@@ -373,7 +374,8 @@
   {
    "id": "dose",
    "say": [
-    "Due volte al giorno, mattina e sera, dopo aver mangiato."
+    "Due volte al giorno, mattina e sera, dopo aver mangiato.",
+    "Una la mattina e una la sera, sempre a stomaco pieno."
    ],
    "expect": [
     {
@@ -399,7 +401,8 @@
   {
    "id": "work",
    "say": [
-    "Le faccio un certificato per due giorni, così può restare a casa."
+    "Le faccio un certificato per due giorni, così può restare a casa.",
+    "Meglio non andare al lavoro per due giorni: Le scrivo il certificato."
    ],
    "expect": [
     {

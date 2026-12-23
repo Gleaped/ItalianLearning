@@ -12,11 +12,11 @@ class RadioTest {
         RadioLine(lesson, level, "Questa è la frase numero $n del giorno.")
 
     @Test
-    fun episodeIsDistinctLongEnoughAndSized() {
+    fun episodeIsDistinctAndLongEnough() {
         val lines = (1..40).map { line("l${it % 4}", it) } + RadioLine("x", "B1", "Ciao!") + line("l0", 1)
-        val ep = Radio.episode(lines, size = 15, random = Random(1))
-        assertEquals(15, ep.size)
-        assertEquals(15, ep.map { it.text }.toSet().size)
+        val ep = Radio.episode(lines, random = Random(1))
+        assertEquals(40, ep.size)
+        assertEquals(40, ep.map { it.text }.toSet().size)
         assertTrue(ep.none { it.text == "Ciao!" })
     }
 
@@ -24,15 +24,26 @@ class RadioTest {
     fun lessonsAreSpreadApart() {
         val lines = (1..12).map { line(if (it <= 6) "a" else "b", it) }
         repeat(10) { seed ->
-            val ep = Radio.episode(lines, size = 12, random = Random(seed))
+            val ep = Radio.episode(lines, random = Random(seed))
             ep.zipWithNext().forEach { (x, y) -> assertTrue(x.lessonId != y.lessonId) }
         }
     }
 
     @Test
-    fun levelsFilter() {
-        val lines = (1..10).map { line("l$it", it, if (it % 2 == 0) "A2" else "C1") }
-        assertTrue(Radio.episode(lines, levels = setOf("A2")).all { it.level == "A2" })
+    fun anEpisodeLastsTenMinutesWithAFewTexts() {
+        val text = (1..150).joinToString(" ") { "parola$it" }
+        val texts = (1..9).map { RadioLine("t$it", "LET", "$it $text", List(10) { s -> "Frase $s." }, "Testo $it") }
+        val ep = Radio.episode((1..300).map { line("l$it", it) } + texts, random = Random(3))
+        assertTrue("${Radio.minutes(ep)}", Radio.minutes(ep) in 10..12)
+        assertTrue(ep.count { it.title.isNotEmpty() } <= 2)
+    }
+
+    @Test
+    fun theNextEpisodeBringsOthers() {
+        val lines = (1..400).map { line("l$it", it) }
+        val first = Radio.episode(lines, random = Random(1)).map { it.text }.toSet()
+        assertTrue(Radio.episode(lines, heard = first, random = Random(2)).none { it.text in first })
+        assertEquals("with nothing else, the same again", 5, Radio.episode(lines.take(5), heard = lines.map { it.text }.toSet()).size)
     }
 
     @Test

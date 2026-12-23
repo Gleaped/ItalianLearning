@@ -16,12 +16,21 @@ import kotlinx.coroutines.flow.StateFlow
  * because nothing recomposes while the screen is off.
  */
 @Composable
-fun ScreenOffListening(title: String, playing: StateFlow<Boolean>, onPlay: () -> Unit, onPause: () -> Unit) {
+fun ScreenOffListening(
+    title: String,
+    playing: StateFlow<Boolean>,
+    onPlay: () -> Unit,
+    onPause: () -> Unit,
+    onNext: () -> Unit,
+    onAgain: () -> Unit,
+) {
     val context = LocalContext.current.applicationContext
     val play by rememberUpdatedState(onPlay)
     val pause by rememberUpdatedState(onPause)
+    val next by rememberUpdatedState(onNext)
+    val again by rememberUpdatedState(onAgain)
     DisposableEffect(title) {
-        val controls = ListeningControls(title, play = { play() }, pause = { pause() })
+        val controls = ListeningControls(title, play = { play() }, pause = { pause() }, next = { next() }, again = { again() })
         ListeningService.attach(controls)
         onDispose { ListeningService.detach(context, controls) }
     }

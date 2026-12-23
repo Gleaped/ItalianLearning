@@ -4,6 +4,8 @@ import com.gleaped.italianlearning.domain.backup.PreferenceCodec
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import com.gleaped.italianlearning.domain.practice.SessionLength
+import com.gleaped.italianlearning.domain.practice.WalkRound
+import com.gleaped.italianlearning.domain.progress.HeardWords
 import com.gleaped.italianlearning.domain.profile.WhatsNew
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
@@ -175,6 +177,8 @@ class SettingsRepository(context: Context) {
         val errorLog = stringPreferencesKey("error_log")
         val soundScores = stringPreferencesKey("sound_scores")
         val soundSeconds = longPreferencesKey("sound_seconds")
+        val radioWords = stringPreferencesKey("radio_words")
+        val walked = stringPreferencesKey("walked_words")
         val examDate = longPreferencesKey("exam_date_epoch_day")
         val whatsNewSeen = intPreferencesKey("whats_new_seen")
         val recapSeenWeek = longPreferencesKey("recap_seen_week")
@@ -228,7 +232,7 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
-            Keys.monthlyPutOffDay,
+            Keys.monthlyPutOffDay, Keys.radioWords, Keys.walked,
         ).forEach { p.remove(it) }
     }
 
@@ -356,6 +360,20 @@ class SettingsRepository(context: Context) {
     suspend fun dropLastError() = store.edit {
         it[Keys.errorLog] = ErrorLog.serialize(ErrorLog.parse(it[Keys.errorLog].orEmpty()).dropLast(1))
     }
+    /** Words heard on Radio, for "Quanto italiano". */
+    val radioWords: Flow<HeardWords> = store.data.map { HeardWords.decode(it[Keys.radioWords].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun addRadioWords(words: Int, today: Long) = store.edit {
+        it[Keys.radioWords] = HeardWords.decode(it[Keys.radioWords].orEmpty()).plus(words, today).encode()
+    }
+
+    /** The words of the last walks and their day, so the next walk brings others ([WalkRound.choose]). */
+    suspend fun walked(): Map<String, Long> = WalkRound.decodeWalked(store.data.first()[Keys.walked].orEmpty())
+
+    suspend fun markWalked(cardId: String, today: Long) = store.edit {
+        it[Keys.walked] = WalkRound.encodeWalked(WalkRound.decodeWalked(it[Keys.walked].orEmpty()) + (cardId to today), today)
+    }
+
     /** Orecchio: right answers and trials per sound contrast, and seconds trained in all. */
     val soundScores: Flow<Map<String, SoundScore>> =
         store.data.map { SoundDrill.parseScores(it[Keys.soundScores].orEmpty()) }.distinctUntilChanged()

@@ -10,7 +10,30 @@ data class Volume(
     val heardTotal: Int,
     val heardWeek: Int,
 ) {
+    /** With what was heard on Radio. */
+    fun plus(radio: HeardWords, today: Long) = copy(heardTotal = heardTotal + radio.total, heardWeek = heardWeek + radio.week(today))
+
     val isEmpty: Boolean get() = readTotal == 0 && heardTotal == 0
+}
+
+/** Words heard outside the lessons, on Radio: all of them, and by day for the last week. */
+data class HeardWords(val total: Int = 0, val byDay: Map<Long, Int> = emptyMap()) {
+    fun plus(words: Int, today: Long) = HeardWords(
+        total + words,
+        (byDay + (today to (byDay[today] ?: 0) + words)).filterKeys { it > today - InputVolume.WEEK_DAYS },
+    )
+
+    fun week(today: Long): Int = byDay.filterKeys { it > today - InputVolume.WEEK_DAYS }.values.sum()
+
+    fun encode(): String = (listOf("$total") + byDay.map { "${it.key}:${it.value}" }).joinToString(",")
+
+    companion object {
+        fun decode(text: String): HeardWords {
+            val parts = text.split(',')
+            val days = parts.drop(1).mapNotNull { p -> p.substringBefore(':').toLongOrNull()?.let { d -> d to (p.substringAfter(':').toIntOrNull() ?: 0) } }
+            return HeardWords(parts.first().toIntOrNull() ?: 0, days.toMap())
+        }
+    }
 }
 
 /**

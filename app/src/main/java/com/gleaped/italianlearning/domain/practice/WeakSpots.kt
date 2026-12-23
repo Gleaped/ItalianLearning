@@ -58,6 +58,11 @@ object WeakSpots {
         ExerciseTypes.GAP_LISTEN,
     )
 
+    /** Of a mixed round of [size], how many places go to what was missed: up to half, once there is enough of it. */
+    fun shareOfMix(due: Int, size: Int): Int = if (due < MIX_MIN) 0 else minOf(due, size / 2)
+
+    private const val MIX_MIN = 3
+
     fun isRetryable(exercise: Exercise): Boolean = ExerciseTypes.of(exercise) in TYPES
 
     private class Open(var streak: Int, var lastDay: Long, val exerciseId: String?, val type: String, var index: Int)
@@ -96,9 +101,9 @@ object WeakSpots {
         }
     }
 
-    /** Weak spots due on or before [todayEpochDay], longest overdue first. */
+    /** Weak spots due on or before [todayEpochDay], the latest misses first: they are still fresh, and an old pile never hides them. */
     fun due(attempts: List<AttemptRecord>, todayEpochDay: Long): List<WeakSpot> =
-        open(attempts).filter { it.dueEpochDay <= todayEpochDay }.sortedBy { it.dueEpochDay }
+        open(attempts).filter { it.dueEpochDay <= todayEpochDay }.sortedByDescending { it.dueEpochDay }
 
     /**
      * Pairs each weak spot with its exercise in the current course. An exercise that a content update

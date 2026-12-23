@@ -231,7 +231,7 @@
           "id": "a1-05-l2-e03",
           "stage": "learn",
           "title": "21, 38, 53…",
-          "body": "Write the ten and the unit as **one word**.\n\n| numero | italiano |\n|---|---|\n| 21 | vent==i==uno → ventuno |\n| 28 | ventotto |\n| 32 | trentadue |\n| 53 | cinquantatré |\n\n> The ten loses its last vowel before **uno** and **otto**: ventuno, trentotto. **Tré** has an accent at the end: ventitré.",
+          "body": "Write the ten and the unit as **one word**.\n\n| numero | italiano |\n|---|---|\n| 21 | vent==i==uno → ventuno |\n| 28 | ventotto |\n| 32 | trentadue |\n| 53 | cinquantatré |\n\n> The ten loses its last vowel before **uno** and **otto**: ventuno, trentotto. **Tre** alone has no accent, but at the end of a longer number it does: ventitré.",
           "examples": [
             {
               "it": "Ho ventuno anni.",

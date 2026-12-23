@@ -60,4 +60,16 @@ class WalkRoundTest {
         assertEquals("dog", WalkRound.prompt("dog (m.); hound"))
         assertEquals("to go out", WalkRound.prompt("to go out [intr.]"))
     }
+
+    @Test
+    fun wordsRestAfterAWalkAndSlippingOnesNeverFillTheRound() {
+        val cards = (1..30).map { card("w%02d".format(it), due = 10, lapses = if (it <= 10) 3 else 0) }
+        val first = WalkRound.choose(cards, today = 10).map { it.id }
+        assertEquals(4, first.count { it <= "w10" })
+        val walked = WalkRound.decodeWalked(WalkRound.encodeWalked(first.associateWith { 10L } + ("old" to 5L), today = 11))
+        assertEquals(first.toSet(), walked.keys)
+        assertTrue(WalkRound.choose(cards, today = 11, walked = walked).none { it.id in first })
+        assertEquals("a small deck still fills its round", 6, WalkRound.choose(cards.take(6), today = 11, walked = cards.associate { it.id to 11L }).size)
+        assertTrue(WalkRound.decodeWalked("").isEmpty())
+    }
 }

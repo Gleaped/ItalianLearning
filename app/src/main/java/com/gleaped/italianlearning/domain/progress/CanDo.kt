@@ -37,7 +37,7 @@ object CanDo {
         return open.firstOrNull { item -> StartLevel.LEVEL_ORDER.indexOf(item.level).let { it < 0 || it >= startLevel.index } } ?: open.firstOrNull()
     }
 
-    /** Every unit with an objective, in course order; done when all its lessons are finished. */
+    /** Every unit with an objective, in course order; done when all its lessons are finished. Lessons added later ([Lesson.added]) take nothing back. */
     fun items(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>): List<CanDoItem> {
         val levelOrder = course.levels.map { it.id }
         return course.units
@@ -46,7 +46,7 @@ object CanDo {
             .mapNotNull { ref ->
                 val unit = units[ref.id] ?: return@mapNotNull null
                 val text = statement(unit.objective) ?: return@mapNotNull null
-                val done = unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessonIds }
+                val done = unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessonIds || it.added }
                 CanDoItem(unit.id, ref.level, text, done)
             }
     }

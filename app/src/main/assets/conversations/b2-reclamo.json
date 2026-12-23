@@ -142,7 +142,8 @@
   {
    "id": "receipt",
    "say": [
-    "E lo scontrino, ce l'ha?"
+    "E lo scontrino, ce l'ha?",
+    "Ha conservato lo scontrino?"
    ],
    "expect": [
     {
@@ -239,7 +240,8 @@
   {
    "id": "refund",
    "say": [
-    "Il rimborso arriva entro quindici giorni sulla carta con cui ha pagato. Le va bene?"
+    "Il rimborso arriva entro quindici giorni sulla carta con cui ha pagato. Le va bene?",
+    "Le restituiamo i soldi sulla stessa carta, entro quindici giorni. È d'accordo?"
    ],
    "expect": [
     {
@@ -283,7 +285,8 @@
   {
    "id": "swap",
    "say": [
-    "Possiamo spedire una lavatrice nuova entro cinque giorni lavorativi e ritirare la vecchia. Le va bene?"
+    "Possiamo spedire una lavatrice nuova entro cinque giorni lavorativi e ritirare la vecchia. Le va bene?",
+    "Le mandiamo una lavatrice nuova entro cinque giorni lavorativi, e portiamo via la vecchia. Può andare?"
    ],
    "expect": [
     {
@@ -367,7 +370,8 @@
   {
    "id": "repair",
    "say": [
-    "Un tecnico può venire a casa sua entro due giorni. Quando preferisce?"
+    "Un tecnico può venire a casa sua entro due giorni. Quando preferisce?",
+    "Possiamo mandarle un tecnico entro due giorni. Che giorno le va meglio?"
    ],
    "expect": [
     {
