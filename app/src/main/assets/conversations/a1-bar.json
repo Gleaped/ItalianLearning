@@ -34,6 +34,33 @@
    "expect": [
     {
      "match": [
+      "caffè cornetto",
+      "caffè panino",
+      "caffè brioche",
+      "cappuccino cornetto",
+      "cappuccino panino",
+      "cappuccino brioche",
+      "tè cornetto",
+      "tè panino",
+      "tè brioche",
+      "succo cornetto",
+      "succo panino",
+      "succo brioche",
+      "macchiato cornetto",
+      "macchiato panino",
+      "macchiato brioche",
+      "spremuta cornetto",
+      "spremuta panino",
+      "spremuta brioche"
+     ],
+     "next": "pay",
+     "reply": [
+      "Benissimo, arriva tutto subito!"
+     ],
+     "capture": "drink"
+    },
+    {
+     "match": [
       "caffè",
       "espresso"
      ],

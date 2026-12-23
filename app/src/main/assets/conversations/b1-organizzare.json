@@ -97,6 +97,17 @@
    "expect": [
     {
      "match": [
+      "ristorante troppo",
+      "costa troppo",
+      "troppo caro"
+     ],
+     "next": "who",
+     "reply": [
+      "Hai ragione, allora a casa: ognuno porta qualcosa."
+     ]
+    },
+    {
+     "match": [
       "ristorante",
       "pizzeria",
       "trattoria",
@@ -150,6 +161,30 @@
     {
      "match": [
       "tutti",
+      "tanti amici",
+      "tutta la classe"
+     ],
+     "next": "cost",
+     "reply": [
+      "Va bene, più siamo e meglio è!"
+     ]
+    },
+    {
+     "match": [
+      "pochi",
+      "non troppa gente",
+      "poca gente",
+      "gruppo stretto",
+      "solo"
+     ],
+     "next": "cost",
+     "reply": [
+      "D'accordo, pochi ma buoni."
+     ]
+    },
+    {
+     "match": [
+      "tutti",
       "solo",
       "gruppo",
       "amici",
@@ -176,7 +211,7 @@
   {
    "id": "cost",
    "say": [
-    "Ottimo. E per il regalo e la cena di Marco? Paghiamo noi?"
+    "E per il regalo e la cena di Marco? Paghiamo noi?"
    ],
    "expect": [
     {
@@ -260,6 +295,38 @@
   {
    "it": "Ci penso io.",
    "en": "I'll take care of it."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "il compleanno",
+    "quando compie",
+    "quanti anni"
+   ],
+   "say": [
+    "Compie trent'anni giovedì, ma si festeggia nel fine settimana."
+   ]
+  },
+  {
+   "match": [
+    "costa il regalo",
+    "quanto costa",
+    "che regalo",
+    "quale regalo"
+   ],
+   "say": [
+    "Pensavo a uno zaino da montagna: costa più o meno ottanta euro."
+   ]
+  },
+  {
+   "match": [
+    "chi cucina",
+    "cosa mangiamo"
+   ],
+   "say": [
+    "Ognuno porta qualcosa, è più semplice."
+   ]
   }
  ]
 }

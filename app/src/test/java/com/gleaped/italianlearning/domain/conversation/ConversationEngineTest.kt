@@ -324,4 +324,54 @@ class ConversationEngineTest {
         assertEquals("Un caffè, grazie", e.fill("{drink|un caffè}, grazie"))
         assertEquals("Ciao", e.fill("ciao {drink|}"))
     }
+
+    @Test
+    fun aQuestionAboutTheQuestionIsNotTakenForAnAnswer() {
+        val interview = scenarios().first { it.second.id == "b1-colloquio" }.second
+        val e = ConversationEngine(interview, Random(3))
+        e.open()
+        val again = e.respond(listOf("Che cosa vuole sapere?"))
+        assertEquals(Response.Kind.REPEAT, again.kind)
+        assertEquals(listOf("Mi dica qualcosa su di lei."), again.lines)
+        val asked = e.respond(listOf("Quando mi chiamate?"))
+        assertEquals(Response.Kind.ANSWERED, asked.kind)
+        assertEquals("greet", e.current.id)
+    }
+
+    @Test
+    fun theNeighbourKeepsTheHourHeWasAskedFor() {
+        val e = ConversationEngine(scenarios().first { it.second.id == "b2-vicino" }.second, Random(4))
+        e.open()
+        while (e.current.id != "admit") e.respond(listOf(e.current.model!!))
+        val r = e.respond(listOf("Può abbassare la musica dopo le dieci?"))
+        assertTrue(r.lines.last().startsWith("Alle dieci"))
+    }
+
+    @Test
+    fun theDayChosenCountsNotTheDayTurnedDown() {
+        for (said in listOf("Sabato lavoro, meglio domenica a pranzo", "Sabato no, facciamo domenica")) {
+            val e = ConversationEngine(scenarios().first { it.second.id == "b1-organizzare" }.second, Random(5))
+            e.open()
+            assertEquals(said, "Domenica, d'accordo.", e.respond(listOf(said)).lines.first())
+            assertEquals(said, "domenica", e.slots["day"])
+        }
+    }
+
+    @Test
+    fun whatIsTooDearIsNotChosen() {
+        val e = ConversationEngine(scenarios().first { it.second.id == "a2-telefono" }.second, Random(6))
+        e.open()
+        while (e.current.id != "idea") e.respond(listOf(e.current.model!!))
+        assertEquals("Allora il concerto: è gratis!", e.respond(listOf("Il cinema è troppo caro")).lines.first())
+        assertEquals("music", e.current.id)
+    }
+
+    @Test
+    fun aDrinkAndACroissantAreOrderedInOneSentence() {
+        val e = ConversationEngine(bar(), Random(7))
+        e.open()
+        e.respond(listOf("Vorrei un cappuccino e un cornetto, per favore"))
+        assertEquals("pay", e.current.id)
+        assertEquals("un cappuccino", e.slots["drink"])
+    }
 }

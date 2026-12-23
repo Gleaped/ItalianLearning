@@ -5,7 +5,7 @@
   "followUp": ["Come mai?", "In che senso?", "Per esempio?"],
   "wait": ["Certo, con calma.", "Nessuna fretta."],
   "noProblem": ["Non c'è problema.", "Non importa, capita."],
-  "dontKnow": ["Questo non lo so, mi dispiace.", "Non saprei, mi dispiace."],
+  "dontKnow": ["Questo non lo so, mi dispiace.", "Questo dovrei controllarlo."],
   "inItalian": ["Proviamo in italiano.", "In italiano, piano piano."],
   "moveOn": ["Va bene, andiamo avanti.", "Non importa, andiamo avanti."],
   "howToSay": ["Certo.", "Ecco."]

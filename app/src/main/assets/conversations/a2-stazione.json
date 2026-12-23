@@ -338,6 +338,38 @@
  "faq": [
   {
    "match": [
+    "dov'è il binario",
+    "dove è il binario"
+   ],
+   "say": [
+    "Il binario sette è in fondo, a sinistra."
+   ]
+  },
+  {
+   "match": [
+    "più veloce",
+    "quanto ci mette",
+    "quanto dura",
+    "quanto tempo ci vuole"
+   ],
+   "say": [
+    "Il Frecciarossa è il più veloce: ci mette la metà del tempo."
+   ]
+  },
+  {
+   "match": [
+    "studenti",
+    "studente",
+    "giovani",
+    "sconto",
+    "sconti"
+   ],
+   "say": [
+    "Sì, sui regionali c'è uno sconto per i giovani, con la carta."
+   ]
+  },
+  {
+   "match": [
     "binario"
    ],
    "say": [

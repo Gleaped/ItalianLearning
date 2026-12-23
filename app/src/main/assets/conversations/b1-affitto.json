@@ -453,6 +453,59 @@
    "say": [
     "È libero dal primo del mese."
    ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene",
+    "affitto",
+    "prezzo",
+    "spese",
+    "al mese"
+   ],
+   "say": [
+    "Sono seicentocinquanta euro al mese, più ottanta di spese condominiali."
+   ]
+  },
+  {
+   "match": [
+    "riscaldamento",
+    "bollette",
+    "luce",
+    "gas"
+   ],
+   "say": [
+    "Il riscaldamento è autonomo, e le bollette sono a parte."
+   ]
+  },
+  {
+   "match": [
+    "ascensore"
+   ],
+   "say": [
+    "Sì, c'è l'ascensore."
+   ]
+  },
+  {
+   "match": [
+    "parcheggio",
+    "garage",
+    "posto auto"
+   ],
+   "say": [
+    "Non c'è un garage, ma si parcheggia facilmente in strada."
+   ]
+  },
+  {
+   "match": [
+    "rumore",
+    "rumoroso",
+    "tranquillo",
+    "silenzioso"
+   ],
+   "say": [
+    "Sì, è tranquillo: le camere danno sul cortile."
+   ]
   }
  ]
 }

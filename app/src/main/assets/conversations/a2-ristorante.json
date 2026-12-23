@@ -459,6 +459,19 @@
    "expect": [
     {
      "match": [
+      "errore",
+      "sbagliato",
+      "sbaglio",
+      "non abbiamo preso",
+      "non abbiamo ordinato"
+     ],
+     "next": "bye",
+     "reply": [
+      "Mi scusi, ha ragione: lo correggo subito."
+     ]
+    },
+    {
+     "match": [
       "dividere",
       "conti separati",
       "separati",
@@ -545,6 +558,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "dolci avete",
+    "dolci ci sono",
+    "che dolce"
+   ],
+   "say": [
+    "Abbiamo il tiramisù, la panna cotta e il gelato."
+   ]
+  },
   {
    "match": [
     "senza carne",

@@ -33,13 +33,33 @@
       "problema",
       "guasta",
       "rotta",
-      "funziona"
+      "funziona",
+      "perde acqua",
+      "perde",
+      "acqua",
+      "non parte",
+      "non si accende",
+      "rumore",
+      "lavastoviglie",
+      "frigorifero",
+      "forno"
      ],
      "next": "detail",
      "reply": [
       "Mi dispiace molto per l'inconveniente."
      ],
      "capture": "item"
+    },
+    {
+     "match": [
+      "responsabile",
+      "direttore",
+      "parlare con"
+     ],
+     "next": "detail",
+     "reply": [
+      "La aiuto io, e se serve chiamo il responsabile."
+     ]
     },
     {
      "match": [
@@ -351,7 +371,16 @@
       "domani",
       "giorno",
       "dopodomani",
-      "pomeriggio"
+      "pomeriggio",
+      "quando vuole",
+      "quando volete",
+      "sempre a casa",
+      "subito",
+      "oggi",
+      "sera",
+      "sabato",
+      "settimana",
+      "qualsiasi"
      ],
      "next": "end_ok",
      "reply": [
@@ -423,16 +452,6 @@
  "faq": [
   {
    "match": [
-    "quanto tempo",
-    "quanto ci vuole",
-    "quando"
-   ],
-   "say": [
-    "Di solito ci vogliono pochi giorni."
-   ]
-  },
-  {
-   "match": [
     "garanzia"
    ],
    "say": [
@@ -446,6 +465,47 @@
    ],
    "say": [
     "Se non ha fretta, la riparazione è la soluzione più semplice."
+   ]
+  },
+  {
+   "match": [
+    "numero della pratica",
+    "numero di pratica",
+    "numero",
+    "pratica"
+   ],
+   "say": [
+    "Certo, il numero della pratica è nella email di conferma."
+   ]
+  },
+  {
+   "match": [
+    "devo pagare",
+    "pagare",
+    "gratis",
+    "gratuito",
+    "gratuita"
+   ],
+   "say": [
+    "No, con la garanzia non paga niente."
+   ]
+  },
+  {
+   "match": [
+    "responsabile"
+   ],
+   "say": [
+    "Certo, dopo la chiamata la faccio richiamare dal responsabile."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo",
+    "quanto ci vuole",
+    "quando"
+   ],
+   "say": [
+    "Di solito ci vogliono pochi giorni."
    ]
   }
  ]

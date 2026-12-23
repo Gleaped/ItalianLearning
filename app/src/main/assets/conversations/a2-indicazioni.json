@@ -20,6 +20,17 @@
    "expect": [
     {
      "match": [
+      "cerco la stazione",
+      "perso stazione",
+      "persa stazione"
+     ],
+     "next": "directions",
+     "reply": [
+      "Ah, la stazione!"
+     ]
+    },
+    {
+     "match": [
       "no grazie",
       "sto aspettando",
       "aspetto"
@@ -56,7 +67,15 @@
       "parcheggio",
       "posta",
       "aeroporto",
-      "dov'è"
+      "dov'è",
+      "cerco",
+      "tabaccheria",
+      "bar",
+      "bagno",
+      "mercato",
+      "spiaggia",
+      "università",
+      "bancomat"
      ],
      "next": "directions",
      "reply": [
@@ -127,7 +146,15 @@
       "parcheggio",
       "posta",
       "aeroporto",
-      "dov'è"
+      "dov'è",
+      "cerco",
+      "tabaccheria",
+      "bar",
+      "bagno",
+      "mercato",
+      "spiaggia",
+      "università",
+      "bancomat"
      ],
      "next": "directions",
      "reply": [

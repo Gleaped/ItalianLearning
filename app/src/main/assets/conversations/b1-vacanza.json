@@ -106,7 +106,7 @@
       "letto un libro",
       "libri"
      ],
-     "next": "problem",
+     "next": "homeproblem",
      "reply": [
       "Il riposo che ci voleva."
      ]
@@ -119,7 +119,7 @@
       "giardino",
       "film"
      ],
-     "next": "problem",
+     "next": "homeproblem",
      "reply": [
       "Bello, senza fretta."
      ]
@@ -130,9 +130,114 @@
    ],
    "hint": "Use the imperfetto for habits: Ogni mattina dormivo fino a tardi e leggevo.",
    "model": "Ogni mattina dormivo fino a tardi, poi leggevo o vedevo gli amici.",
-   "otherwise": "problem",
+   "otherwise": "homeproblem",
    "open": true,
    "minContent": 3
+  },
+  {
+   "id": "homeproblem",
+   "say": [
+    "E la prossima vacanza? Hai già qualche idea?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mare",
+      "spiaggia",
+      "isola",
+      "montagna",
+      "città",
+      "estero",
+      "viaggio",
+      "andare",
+      "Roma",
+      "Sicilia",
+      "Sardegna",
+      "Firenze",
+      "Napoli"
+     ],
+     "next": "homeadvice",
+     "reply": [
+      "Bella idea!"
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non lo so",
+      "nessuna idea",
+      "non ancora",
+      "ancora a casa",
+      "a casa"
+     ],
+     "next": "homeadvice",
+     "reply": [
+      "C'è tempo, non c'è fretta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dove ti piacerebbe andare?"
+   ],
+   "hint": "Say where you would like to go: Mi piacerebbe andare in Sicilia, in primavera.",
+   "model": "Mi piacerebbe andare in Sicilia, magari in primavera.",
+   "otherwise": "homeadvice",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "homeadvice",
+   "say": [
+    "Senti, io ho una settimana libera a settembre. Secondo te, dove dovrei andare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a casa",
+      "resta a casa",
+      "restare a casa",
+      "riposati",
+      "riposarti"
+     ],
+     "next": "homebye",
+     "reply": [
+      "Forse hai ragione, un po' di riposo mi farebbe bene."
+     ]
+    },
+    {
+     "match": [
+      "mare",
+      "montagna",
+      "città",
+      "lago",
+      "campagna",
+      "isola",
+      "Roma",
+      "Firenze",
+      "Napoli",
+      "Sicilia",
+      "Sardegna",
+      "Puglia",
+      "dovresti",
+      "potresti",
+      "consiglio",
+      "prova"
+     ],
+     "next": "homebye",
+     "reply": [
+      "Non ci avevo pensato!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mare, montagna o città?"
+   ],
+   "hint": "Give her an idea: Potresti andare in Puglia: a settembre c'è meno gente.",
+   "model": "Potresti andare in Puglia: a settembre c'è meno gente e costa meno.",
+   "otherwise": "homebye",
+   "open": true,
+   "minContent": 2,
+   "goal": true
   },
   {
    "id": "weather",
@@ -476,7 +581,7 @@
       "troppo caro",
       "meglio di no"
      ],
-     "next": "bye",
+     "next": "byeno",
      "reply": [
       "Grazie della sincerità, cerco un altro posto."
      ]
@@ -510,6 +615,20 @@
    "id": "bye",
    "say": [
     "Allora stasera guardo i voli. E la prossima volta voglio vedere le foto!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Meno male che ho chiesto a te. E la prossima volta voglio vedere le foto!"
+   ],
+   "end": true
+  },
+  {
+   "id": "homebye",
+   "say": [
+    "Grazie del consiglio. Ci penso stasera, e poi ti racconto. A presto!"
    ],
    "end": true
   }

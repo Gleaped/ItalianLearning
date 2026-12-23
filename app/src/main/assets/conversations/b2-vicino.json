@@ -113,7 +113,8 @@
    "hint": "Explain why it matters: va avanti fino a mezzanotte e mi alzo presto per lavoro.",
    "model": "Capisco, ma spesso va avanti fino a mezzanotte e io mi alzo alle sei per lavoro.",
    "otherwise": "admit",
-   "open": true
+   "open": true,
+   "minContent": 2
   },
   {
    "id": "admit",
@@ -123,9 +124,24 @@
    "expect": [
     {
      "match": [
+      "alle dieci",
+      "le dieci",
+      "dieci",
+      "ventidue"
+     ],
+     "next": "dealten"
+    },
+    {
+     "match": [
+      "cuffie",
+      "tappeto"
+     ],
+     "next": "dealphones"
+    },
+    {
+     "match": [
       "dopo",
       "entro",
-      "dieci",
       "undici",
       "abbassare",
       "abbassi",
@@ -165,6 +181,77 @@
       "Va bene, allora alle dieci."
      ]
     },
+    {
+     "match": [
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "benissimo",
+      "grazie",
+      "capito",
+      "certo",
+      "ottimo",
+      "giusto",
+      "comprensione"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Allora siamo d'accordo?"
+   ],
+   "hint": "Agree and thank him: Perfetto, grazie per la comprensione.",
+   "model": "Perfetto, grazie per la comprensione.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "dealten",
+   "say": [
+    "Alle dieci… e va bene, mi sembra giusto. Nel fine settimana magari un po' più tardi, se per lei va bene."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "troppo tardi",
+      "anche nel fine settimana"
+     ],
+     "next": "bye",
+     "reply": [
+      "D'accordo, allora alle dieci anche nel fine settimana."
+     ]
+    },
+    {
+     "match": [
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "benissimo",
+      "grazie",
+      "capito",
+      "certo",
+      "ottimo",
+      "giusto",
+      "comprensione"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Allora siamo d'accordo?"
+   ],
+   "hint": "Agree and thank him: Perfetto, grazie per la comprensione.",
+   "model": "Perfetto, grazie per la comprensione.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "dealphones",
+   "say": [
+    "Buona idea, la sera posso farlo senza problemi. E se sente ancora qualcosa, me lo dica pure. Siamo d'accordo?"
+   ],
+   "expect": [
     {
      "match": [
       "va bene",

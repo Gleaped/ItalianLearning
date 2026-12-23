@@ -516,7 +516,10 @@
    "match": [
     "animali",
     "cane",
-    "gatto"
+    "gatto",
+    "cani",
+    "gatti",
+    "il mio cane"
    ],
    "say": [
     "Sì, gli animali piccoli sono i benvenuti."
@@ -549,6 +552,59 @@
    ],
    "say": [
     "Sì, in tutte le camere."
+   ]
+  },
+  {
+   "match": [
+    "cancellare",
+    "disdire",
+    "annullare"
+   ],
+   "say": [
+    "Sì, può cancellare gratis fino a due giorni prima."
+   ]
+  },
+  {
+   "match": [
+    "pagare",
+    "pago",
+    "caparra",
+    "carta di credito"
+   ],
+   "say": [
+    "No, si paga in albergo, anche con la carta."
+   ]
+  },
+  {
+   "match": [
+    "vista",
+    "sul mare",
+    "balcone"
+   ],
+   "say": [
+    "Sì, quasi tutte le camere hanno la vista sul mare."
+   ]
+  },
+  {
+   "match": [
+    "ristorante",
+    "cenare",
+    "cena"
+   ],
+   "say": [
+    "Sì, il ristorante è aperto tutte le sere."
+   ]
+  },
+  {
+   "match": [
+    "lontano",
+    "vicino",
+    "spiaggia",
+    "centro",
+    "stazione"
+   ],
+   "say": [
+    "Siamo a cinque minuti a piedi dal mare e dal centro."
    ]
   }
  ]

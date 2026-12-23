@@ -29,24 +29,33 @@
    "expect": [
     {
      "match": [
-      "portafoglio",
-      "borsa",
       "telefono",
       "cellulare",
-      "zaino",
       "passaporto",
+      "ombrello",
+      "orologio",
+      "bicicletta",
+      "bici",
+      "chiavi"
+     ],
+     "next": "wherething",
+     "reply": [
+      "Mi dispiace."
+     ],
+     "capture": "item"
+    },
+    {
+     "match": [
+      "portafoglio",
+      "borsa",
+      "zaino",
       "perso",
       "rubato",
       "smarrito",
       "denuncia",
       "non trovo",
       "non trovo più",
-      "bicicletta",
-      "bici",
-      "chiavi",
       "valigia",
-      "ombrello",
-      "orologio",
       "documenti"
      ],
      "next": "where",
@@ -98,6 +107,91 @@
    "otherwise": "inside",
    "open": true,
    "minContent": 2
+  },
+  {
+   "id": "wherething",
+   "say": [
+    "Dove e quando l'ha perso, più o meno?",
+    "Si ricorda dove e quando?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "autobus",
+      "metro",
+      "treno",
+      "strada",
+      "ristorante",
+      "bar",
+      "parco",
+      "stazione",
+      "ieri",
+      "stamattina",
+      "sera",
+      "oggi",
+      "ore",
+      "verso"
+     ],
+     "next": "describe"
+    }
+   ],
+   "reprompt": [
+    "Dove? Sull'autobus, per strada?"
+   ],
+   "hint": "Say where and when: Credo sull'autobus, ieri sera.",
+   "model": "Credo sull'autobus, ieri sera verso le otto.",
+   "otherwise": "describe",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "describe",
+   "say": [
+    "Me lo descriva un po': com'è? Di che colore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "nero",
+      "nera",
+      "bianco",
+      "bianca",
+      "rosso",
+      "rossa",
+      "blu",
+      "verde",
+      "grigio",
+      "grigia",
+      "giallo",
+      "gialla",
+      "marrone",
+      "nuovo",
+      "nuova",
+      "vecchio",
+      "vecchia",
+      "grande",
+      "piccolo",
+      "piccola",
+      "marca",
+      "custodia",
+      "colore",
+      "italiano",
+      "inglese"
+     ],
+     "next": "form",
+     "reply": [
+      "Bene, lo scrivo nella denuncia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Grande, piccolo? Di che colore?"
+   ],
+   "hint": "Describe it: È nero, quasi nuovo, con una custodia rossa.",
+   "model": "È nero, quasi nuovo, con una custodia rossa.",
+   "otherwise": "form",
+   "open": true,
+   "minContent": 1
   },
   {
    "id": "inside",
@@ -186,6 +280,18 @@
    "expect": [
     {
      "match": [
+      "non ho il telefono",
+      "senza telefono",
+      "non posso chiamare",
+      "come faccio"
+     ],
+     "next": "form",
+     "reply": [
+      "Può usare il nostro telefono, non c'è problema."
+     ]
+    },
+    {
+     "match": [
       "va bene",
       "d'accordo",
       "perfetto",
@@ -217,7 +323,16 @@
       "non ho documenti",
       "non ho il documento",
       "non ho un documento",
-      "non ho più documenti"
+      "non ho più documenti",
+      "era nella borsa",
+      "era nel portafoglio",
+      "erano nella borsa",
+      "erano nel portafoglio",
+      "era dentro",
+      "era nello zaino",
+      "ho perso tutto",
+      "ho perso anche",
+      "non ce l'ho"
      ],
      "next": "bye",
      "reply": [
@@ -285,6 +400,34 @@
    ],
    "say": [
     "Se si trova qualcosa, di solito ci vogliono pochi giorni."
+   ]
+  },
+  {
+   "match": [
+    "trovate",
+    "trovare",
+    "lo ritrovo",
+    "possibilità"
+   ],
+   "say": [
+    "A volte sì: molte cose arrivano all'ufficio oggetti smarriti."
+   ]
+  },
+  {
+   "match": [
+    "oggetti smarriti"
+   ],
+   "say": [
+    "L'ufficio oggetti smarriti è aperto la mattina, dal lunedì al venerdì."
+   ]
+  },
+  {
+   "match": [
+    "nuovo documento",
+    "rifare"
+   ],
+   "say": [
+    "Con la copia della denuncia può rifare i documenti in Comune."
    ]
   }
  ]

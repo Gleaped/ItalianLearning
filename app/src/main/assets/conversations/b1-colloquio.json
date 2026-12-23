@@ -16,7 +16,7 @@
    "id": "greet",
    "say": [
     "Buongiorno, si accomodi. Mi parli un po' di lei.",
-    "Buongiorno e grazie per essere venuto. Cominciamo: si presenti brevemente."
+    "Buongiorno e grazie di essere qui. Cominciamo: si presenti brevemente."
    ],
    "expect": [
     {
@@ -216,7 +216,7 @@
   {
    "id": "close",
    "say": [
-    "Ci metteremo in contatto con lei entro una settimana. Grazie per essere venuto.",
+    "Ci metteremo in contatto con lei entro una settimana. Grazie per il colloquio.",
     "Le faremo sapere entro pochi giorni. La ringrazio per il tempo."
    ],
    "expect": [
@@ -323,6 +323,39 @@
    ],
    "say": [
     "Si può lavorare da casa due giorni alla settimana."
+   ]
+  },
+  {
+   "match": [
+    "mi chiamate",
+    "mi farete sapere",
+    "mi fate sapere",
+    "una risposta",
+    "la risposta",
+    "quando saprò"
+   ],
+   "say": [
+    "Le daremo una risposta entro una settimana."
+   ]
+  },
+  {
+   "match": [
+    "ferie",
+    "vacanze",
+    "vacanza"
+   ],
+   "say": [
+    "Le ferie sono ventisei giorni all'anno."
+   ]
+  },
+  {
+   "match": [
+    "formazione",
+    "corsi",
+    "corso"
+   ],
+   "say": [
+    "Sì, il primo mese c'è un corso di formazione."
    ]
   }
  ]

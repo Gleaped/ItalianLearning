@@ -25,16 +25,20 @@
       "retribuzione",
       "contratto",
       "compenso",
-      "adeguamento"
+      "adeguamento",
+      "guadagno",
+      "paga",
+      "salario",
+      "promozione",
+      "soldi"
      ],
      "next": "why"
     },
     {
      "match": [
       "sì",
-      "volevo",
-      "parlare",
-      "parlarle"
+      "grazie",
+      "buongiorno"
      ],
      "next": "ask"
     }
@@ -59,7 +63,12 @@
       "retribuzione",
       "contratto",
       "compenso",
-      "adeguamento"
+      "adeguamento",
+      "guadagno",
+      "paga",
+      "salario",
+      "promozione",
+      "soldi"
      ],
      "next": "why"
     }
@@ -138,7 +147,7 @@
   {
    "id": "counter",
    "say": [
-    "Il cinque per cento adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?"
+    "Un aumento più alto adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?"
    ],
    "expect": [
     {

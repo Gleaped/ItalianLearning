@@ -153,13 +153,38 @@
     },
     {
      "match": [
+      "pane",
+      "latte",
+      "formaggio",
+      "carne",
+      "pesce",
+      "uova"
+     ],
+     "next": "extra",
+     "reply": [
+      "Quello no, mi dispiace: qui ho solo frutta e verdura."
+     ]
+    },
+    {
+     "match": [
       "sì",
       "anche",
+      "vorrei",
+      "poi",
+      "mele",
+      "pere",
+      "arance",
+      "fragole",
+      "pomodori",
+      "pesche",
+      "banane",
+      "uva",
+      "ciliegie",
       "insalata",
       "patate",
       "zucchine",
-      "vorrei",
-      "poi"
+      "cipolle",
+      "limoni"
      ],
      "next": "extra"
     }
@@ -203,6 +228,19 @@
    "expect": [
     {
      "match": [
+      "cinquanta",
+      "venti",
+      "cento",
+      "non ho moneta",
+      "non ho spiccioli"
+     ],
+     "next": "bye",
+     "reply": [
+      "Non c'è problema, un attimo."
+     ]
+    },
+    {
+     "match": [
       "ecco",
       "euro",
       "tenga",
@@ -224,7 +262,7 @@
   {
    "id": "bye",
    "say": [
-    "Ecco ottanta centesimi di resto. Grazie e arrivederci!"
+    "Ecco il resto e buona giornata. Grazie e arrivederci!"
    ],
    "end": true
   }
@@ -252,6 +290,14 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "scontrino"
+   ],
+   "say": [
+    "Certo, lo scontrino è nel sacchetto."
+   ]
+  },
   {
    "match": [
     "quanto costano",

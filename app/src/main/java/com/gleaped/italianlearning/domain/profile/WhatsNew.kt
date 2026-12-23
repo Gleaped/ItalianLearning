@@ -47,6 +47,7 @@ object WhatsNew {
         WhatsNewNote(39, "New: at the end of a conversation, and when a spoken answer is written down, the app also points out up to three grammar slips it heard, with the reason. The check on your writing knows about fifty more."),
         WhatsNewNote(40, "New: the Quaderno degli errori, in Progressi, now also keeps the slips from your own writing and conversations, and counts them towards the rules worth reading again."),
         WhatsNewNote(41, "New: Grammatica starts from zero, with twelve new pages: pronunciation, numbers and dates, questions, piacere, verbs with a and di, and more. Every rule in a lesson opens the right page, and questions and answers are read by two voices."),
+        WhatsNewNote(42, "Conversazioni: the people you talk to follow you better. They answer more of your questions, understand when you turn something down or change your mind, and take a whole order in one sentence."),
     )
 
     /** The newest note the learner has not dismissed yet. */

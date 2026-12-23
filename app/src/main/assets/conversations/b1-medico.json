@@ -230,7 +230,21 @@
       "stanotte",
       "ore",
       "oggi",
-      "da"
+      "da",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "mese",
+      "mesi",
+      "settimane",
+      "poco",
+      "notte",
+      "mattina",
+      "sera"
      ],
      "next": "other",
      "reply": [
@@ -400,6 +414,22 @@
     },
     {
      "match": [
+      "non serve",
+      "non mi serve",
+      "non ho bisogno",
+      "non è necessario",
+      "lavoro da casa",
+      "non lavoro",
+      "in pensione",
+      "no grazie"
+     ],
+     "next": "done",
+     "reply": [
+      "Va bene, allora niente certificato. Si riposi comunque."
+     ]
+    },
+    {
+     "match": [
       "grazie",
       "certificato",
       "va bene",
@@ -501,6 +531,25 @@
    ],
    "say": [
     "Sì, la trova in qualsiasi farmacia."
+   ]
+  },
+  {
+   "match": [
+    "posso mangiare",
+    "mangiare",
+    "bere"
+   ],
+   "say": [
+    "Mangi leggero e beva molta acqua."
+   ]
+  },
+  {
+   "match": [
+    "contagioso",
+    "contagiosa"
+   ],
+   "say": [
+    "Un po' sì: per due giorni è meglio non vedere troppa gente."
    ]
   }
  ]
