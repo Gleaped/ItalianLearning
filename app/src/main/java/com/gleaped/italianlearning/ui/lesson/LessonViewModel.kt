@@ -409,6 +409,7 @@ class LessonViewModel(
         keywords = listOfNotNull(go.focus),
         modelAnswer = go.better,
         manVoice = go.manVoice,
+        modelInOwnVoice = true,
         showKeywords = false,
     )
 
@@ -826,12 +827,13 @@ class LessonViewModel(
     private fun keepPracticeAnswer(index: Int) {
         if (!isPractice) return
         val spot = origins.getOrNull(index) ?: return
-        val verdict = outcomes.firstOrNull { it.index == index }?.verdict ?: return
+        val verdict = outcomes.firstOrNull { it.index == index }?.verdict
+        // One left out counts as asked, or the same two would come up every day.
         again.getOrNull(index)?.let { kept ->
             container.appScope.launch { container.sayAgain.answered(kept.go, verdict == Verdict.CORRECT, LocalDate.now().toEpochDay()) }
             return
         }
-        container.appScope.launch { container.learning.recordPractice(listOf(spot to verdict)) }
+        if (verdict != null) container.appScope.launch { container.learning.recordPractice(listOf(spot to verdict)) }
     }
 
     private fun saveCheckpoint(running: LessonUiState.Running, nextIndex: Int) {

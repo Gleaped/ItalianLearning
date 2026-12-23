@@ -29,6 +29,7 @@ object SayAgain {
 
     /** Longer answers are cut down to the part with the slip. */
     private const val MAX_WORDS = 14
+    private const val MAX_PASSES = 3
     private val SPACES = Regex("\\s+")
     private val PARTS = Regex("(?<=[.!?;,])\\s+")
     private val BREAKS = Regex("[\\t\\n\\r]+")
@@ -40,6 +41,8 @@ object SayAgain {
         var text = answer.trim().replace(SPACES, " ").replace('’', '\'')
         if (corrections.none { text.contains(it.said, ignoreCase = true) }) return sentence(first.better)
         corrections.forEach { c -> text = replaceWords(text, c.said, c.better) }
+        // Slips named earlier in the scene, or made twice, are put right too: this sentence is a model.
+        repeat(MAX_PASSES) { LearnerErrors.find(text).forEach { c -> text = replaceWords(text, c.said, c.better) } }
         if (text.split(' ').size > MAX_WORDS) text = text.split(PARTS).firstOrNull { it.contains(first.better, ignoreCase = true) } ?: text
         return sentence(text)
     }

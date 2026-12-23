@@ -1,0 +1,396 @@
+{
+ "id": "a1-vicina",
+ "title": "La vicina di casa",
+ "level": "A1",
+ "after": "a1-03",
+ "setting": "On the stairs you meet Lucia, who lives in your building.",
+ "goal": "Say what you do and what you like doing at home, and answer an invitation.",
+ "partner": "Lucia",
+ "partnerVoice": "woman",
+ "minutes": 3,
+ "start": "greet",
+ "again": [
+  "Ciao, ci vediamo ancora! Allora, abiti qui?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao! Io sono Lucia. Abiti qui anche tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non abito qui",
+      "un amico",
+      "un'amica"
+     ],
+     "next": "work",
+     "reply": [
+      "Ah, va bene!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "abito qui",
+      "abito",
+      "qui",
+      "anche io",
+      "primo piano",
+      "secondo piano",
+      "terzo piano",
+      "piacere",
+      "mi chiamo",
+      "sono"
+     ],
+     "next": "work",
+     "reply": [
+      "Che bello! Piacere."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tu abiti qui?"
+   ],
+   "hint": "Say if you live here: Sì, abito qui.",
+   "model": "Sì, abito qui. Piacere!",
+   "otherwise": "work"
+  },
+  {
+   "id": "work",
+   "say": [
+    "E che cosa fai? Lavori o studi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sono in pensione",
+      "pensionato",
+      "pensionata",
+      "in pensione"
+     ],
+     "next": "tongue",
+     "reply": [
+      "Che bello, tanto tempo libero!"
+     ]
+    },
+    {
+     "match": [
+      "non lavoro",
+      "cerco lavoro",
+      "disoccupato",
+      "disoccupata"
+     ],
+     "next": "tongue",
+     "reply": [
+      "In bocca al lupo, allora!"
+     ]
+    },
+    {
+     "match": [
+      "lavoro e studio",
+      "studio e lavoro"
+     ],
+     "next": "tongue",
+     "reply": [
+      "Lavori e studi? Che energia!"
+     ]
+    },
+    {
+     "match": [
+      "studio",
+      "studente",
+      "studentessa",
+      "università",
+      "scuola"
+     ],
+     "next": "tongue",
+     "reply": [
+      "Bello! E buono studio."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "ufficio",
+      "insegnante",
+      "medico",
+      "faccio",
+      "sono"
+     ],
+     "next": "tongue",
+     "reply": [
+      "Ah, interessante! Io lavoro in un bar."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lavori? Studi?"
+   ],
+   "hint": "Say what you do: Lavoro in un ufficio. / Studio musica.",
+   "model": "Lavoro in un ufficio.",
+   "otherwise": "tongue",
+   "anything": true
+  },
+  {
+   "id": "tongue",
+   "say": [
+    "Parli bene italiano! Parli anche inglese?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non parlo inglese",
+      "solo italiano"
+     ],
+     "next": "home",
+     "reply": [
+      "Neanche io! Parlo solo italiano."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "inglese",
+      "francese",
+      "spagnolo",
+      "tedesco",
+      "un po'",
+      "parlo"
+     ],
+     "next": "home",
+     "reply": [
+      "Che fortuna! Io parlo solo italiano."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che lingue parli?"
+   ],
+   "hint": "Say which languages you speak: Sì, parlo inglese e un po' di francese.",
+   "model": "Sì, parlo inglese e un po' di italiano.",
+   "otherwise": "home",
+   "anything": true
+  },
+  {
+   "id": "home",
+   "say": [
+    "E la sera, a casa, che cosa fai? Io ascolto la musica e cucino."
+   ],
+   "expect": [
+    {
+     "match": [
+      "non cucino",
+      "non mi piace cucinare"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Va bene, allora cucino io!"
+     ]
+    },
+    {
+     "match": [
+      "cucino",
+      "cucinare",
+      "cucina"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Anche tu cucini? Che bello!"
+     ]
+    },
+    {
+     "match": [
+      "musica",
+      "ascolto"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Anche tu ascolti la musica? Che bello!"
+     ]
+    },
+    {
+     "match": [
+      "guardo",
+      "film",
+      "televisione",
+      "tv",
+      "serie"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Un bel film la sera, sì!"
+     ]
+    },
+    {
+     "match": [
+      "mangio",
+      "ceno",
+      "cena"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Mangiare bene è importante!"
+     ]
+    },
+    {
+     "match": [
+      "leggo",
+      "libro",
+      "libri",
+      "studio",
+      "studiare"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Un libro la sera, che bello."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "niente",
+      "dormo",
+      "parlo",
+      "telefono"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Eh, dopo il lavoro è così."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Guardi un film? Cucini?"
+   ],
+   "hint": "Say one thing you do: Guardo un film. / Cucino e ascolto la musica.",
+   "model": "Guardo un film e mangio una pizza.",
+   "otherwise": "coffee",
+   "open": true,
+   "minContent": 1,
+   "anything": true
+  },
+  {
+   "id": "coffee",
+   "say": [
+    "Ho un caffè molto buono. Prendi un caffè con me?",
+    "Senti, prendi un caffè da me?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "un'altra volta",
+      "mi dispiace",
+      "lavoro"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "un caffè",
+      "prendo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un caffè? Sì o no?"
+   ],
+   "hint": "Say yes or no kindly: Sì, volentieri! / Mi dispiace, non posso.",
+   "model": "Sì, volentieri! Grazie.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Io abito al secondo piano. Andiamo!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Va bene, un'altra volta. Ciao, a presto!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "e tu che lavoro fai",
+    "tu che cosa fai",
+    "tu lavori",
+    "che lavoro fai"
+   ],
+   "say": [
+    "Io lavoro in un bar qui vicino."
+   ]
+  },
+  {
+   "match": [
+    "dove abiti",
+    "a che piano abiti"
+   ],
+   "say": [
+    "Abito al secondo piano."
+   ]
+  },
+  {
+   "match": [
+    "come ti chiami"
+   ],
+   "say": [
+    "Mi chiamo Lucia."
+   ]
+  },
+  {
+   "match": [
+    "cosa cucini",
+    "che cosa cucini"
+   ],
+   "say": [
+    "Cucino la pasta, quasi ogni sera!"
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Abito qui.",
+   "en": "I live here."
+  },
+  {
+   "it": "Lavoro in un ufficio.",
+   "en": "I work in an office."
+  },
+  {
+   "it": "Parlo un po' di italiano.",
+   "en": "I speak a little Italian."
+  },
+  {
+   "it": "Sì, volentieri!",
+   "en": "Yes, gladly!"
+  }
+ ]
+}

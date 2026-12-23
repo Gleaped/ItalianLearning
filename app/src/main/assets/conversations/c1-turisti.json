@@ -24,7 +24,12 @@
       "non sono favorevole",
       "non sono a favore",
       "non è giusto",
-      "non è una buona idea"
+      "non è una buona idea",
+      "non mi sembra giusto",
+      "non mi sembra una buona idea",
+      "troppi euro",
+      "euro sono troppi",
+      "troppo caro"
      ],
      "next": "con1",
      "reply": [
@@ -111,7 +116,7 @@
   {
    "id": "pro1",
    "say": [
-    "Lei parla bene, ma io con i turisti ci pago l'affitto. Se ne arrivano la metà, chi me lo paga?",
+    "Lei parla bene, ma io con i turisti ci pago l'affitto. Se ne arriva la metà, chi me lo paga?",
     "Bello, sulla carta. Però io vivo di chi passa in questa piazza: se passano in pochi, che cosa faccio, chiudo?"
    ],
    "expect": [
@@ -129,7 +134,7 @@
      ],
      "next": "pro2",
      "reply": [
-      "Meno gente, ma che si siede e ordina: sulla carta fila."
+      "Meno gente, ma che si siede e ordina: il ragionamento fila."
      ]
     },
     {
@@ -144,7 +149,7 @@
      ],
      "next": "pro2",
      "reply": [
-      "I residenti? Ne sono rimasti quattro gatti, e il caffè se lo fanno a casa."
+      "I residenti? Sono rimasti quattro gatti, e il caffè se lo fanno a casa."
      ]
     },
     {
@@ -320,7 +325,7 @@
      ],
      "next": "con2",
      "reply": [
-      "È quello che ripeto sempre. Ma vallo a dire a chi si alza alle sei."
+      "È quello che ripeto sempre. Ma lo vada a dire a chi si alza alle sei."
      ]
     },
     {
@@ -435,6 +440,18 @@
    "expect": [
     {
      "match": [
+      "eliminerei il biglietto",
+      "toglierei il biglietto",
+      "abolirei il biglietto",
+      "niente biglietto"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Il biglietto nel cassetto: così mi piace."
+     ]
+    },
+    {
+     "match": [
       "affitti",
       "affitti brevi",
       "case",
@@ -531,8 +548,7 @@
       "non viaggio",
       "non parto",
       "resto a casa",
-      "viaggio poco",
-      "mai"
+      "viaggio poco"
      ],
      "next": "common",
      "reply": [
@@ -553,7 +569,8 @@
       "alba",
       "no",
       "mercati",
-      "gente del posto"
+      "gente del posto",
+      "mai"
      ],
      "next": "common",
      "reply": [
@@ -630,7 +647,8 @@
       "misura",
       "troppi",
       "controlli",
-      "agosto"
+      "agosto",
+      "meno turisti"
      ],
      "next": "bye",
      "reply": [

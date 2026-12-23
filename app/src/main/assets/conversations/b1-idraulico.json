@@ -39,6 +39,19 @@
     },
     {
      "match": [
+      "otturato",
+      "intasato",
+      "bloccato",
+      "scarico",
+      "non scende"
+     ],
+     "next": "since",
+     "reply": [
+      "Uno scarico bloccato: succede spesso."
+     ]
+    },
+    {
+     "match": [
       "perde",
       "perdita",
       "acqua",
@@ -61,19 +74,6 @@
      "reply": [
       "Ho capito, una perdita.",
       "Va bene, vediamo di che si tratta."
-     ]
-    },
-    {
-     "match": [
-      "otturato",
-      "intasato",
-      "bloccato",
-      "scarico",
-      "non scende"
-     ],
-     "next": "since",
-     "reply": [
-      "Uno scarico bloccato: succede spesso."
      ]
     }
    ],
@@ -235,7 +235,7 @@
    "id": "when",
    "say": [
     "Guardi, prima di giovedì non ce la faccio. Giovedì mattina Le va bene?",
-    "Questa settimana ho il calendario pieno: prima di giovedì mattina non riesco. Va bene per Lei?"
+    "Questa settimana ho l'agenda piena: prima di giovedì mattina non riesco. Va bene per Lei?"
    ],
    "expect": [
     {
@@ -377,7 +377,9 @@
       "lasciamo stare",
       "ci devo pensare",
       "no grazie",
-      "non mi va bene"
+      "non mi va bene",
+      "non sono d'accordo",
+      "non va bene"
      ],
      "next": "byeno"
     },

@@ -18,6 +18,9 @@ enum class SessionLength(val label: String, val minutes: Int) {
 
         fun of(id: String?): SessionLength = entries.firstOrNull { it.name == id } ?: NORMAL
 
+        /** After this many days away, the first session starts with somebody to talk to and few cards. */
+        const val BREAK_DAYS = 4
+
         /** The length selected when Today opens: the last choice, or the short one after a long time away. */
         fun suggested(last: SessionLength, daysAway: Int): SessionLength = if (daysAway >= LONG_GAP_DAYS) SHORT else last
     }
@@ -64,8 +67,9 @@ data class DayInput(
 )
 
 /**
- * The day's one plan, at most four steps, by turns of eight sessions: old cards as a warm-up, then a lesson,
- * the next episode of the story, a recording or a round of repair, and somebody to talk to.
+ * The day's one plan, at most four steps, by turns of eight sessions: a lesson, the next episode of the story,
+ * a recording or a round of repair, with old cards and something to say aloud around it. Every other session opens
+ * with the talking and leaves the cards for last, so whoever stops early has not always missed the same half.
  * Every step has its own turn, so nothing waits for room that a busy day never has.
  * Pure Kotlin.
  */
@@ -88,38 +92,57 @@ object DayPlan {
     private const val REHEARSAL_SEASON_DAYS = 45
     private const val REHEARSAL_EVERY_DAYS = 14
 
+    /** The last days before the exam hold nothing new. */
+    private const val LAST_DAYS = 3
+
     const val ORAL_EXAM_ROUTE = "oral-exam"
     const val ORAL_PART_ROUTE = "oral-part"
 
     /** Whether a full rehearsal of the oral is due, [examDaysLeft] days before the exam and [daysSince] days after the last one. */
     fun rehearsalDue(examDaysLeft: Int?, daysSince: Int?): Boolean =
-        examDaysLeft in 1..REHEARSAL_SEASON_DAYS && (daysSince == null || daysSince >= REHEARSAL_EVERY_DAYS)
+        examDaysLeft in (LAST_DAYS + 1)..REHEARSAL_SEASON_DAYS && (daysSince == null || daysSince >= REHEARSAL_EVERY_DAYS)
 
     /** Missed items waiting before they are worth a step. */
     private const val WEAK_MIN = 3
 
     /** Minutes a plan may run over its length for the sake of one more step. */
-    private const val SLACK = 5
+    private const val SLACK = 4
 
-    /** Cards beside something else in the short session, and after a long break. */
+    /** Cards of the normal session, new ones included: about five minutes. The rest are there in Ripasso. */
+    private const val NORMAL_CARDS = 25
+
+    /** Cards beside something else in the short session, and after a break. */
     private const val SHORT_CARDS = 20
     private const val SHORT_CARDS_MAIN = 30
     private const val SHORT_CARDS_TEXT = 15
     private const val RETURN_CARDS = 10
 
+    /** The longest exam lesson the short session takes. */
+    private const val SHORT_EXAM_MINUTES = 10
+
     fun plan(length: SessionLength, input: DayInput): List<SessionStep> {
-        val steps = when (length) {
-            SessionLength.SHORT -> if (input.daysAway >= SessionLength.LONG_GAP_DAYS) comeback(input) else short(input)
+        val steps = when {
+            examEvery(input) > 0 && input.examDaysLeft in 0..LAST_DAYS -> beforeTheExam(input)
+            input.daysAway >= SessionLength.BREAK_DAYS -> comeback(length, input)
+            length == SessionLength.SHORT -> short(input)
             else -> full(length, input)
         }
         // Whatever there is, when the turn has nothing to offer.
         return steps.ifEmpty { listOfNotNull(input.lesson?.let(::lessonStep) ?: text(input, listenFirst = false) ?: review(input)) }
     }
 
-    /** After a long break: somebody who remembers the learner, and a handful of cards. */
-    private fun comeback(d: DayInput): List<SessionStep> {
-        val talk = (d.knownScene ?: d.scene)?.let(::talkStep) ?: return short(d)
-        return listOfNotNull(talk, review(d, RETURN_CARDS))
+    /** After a break: somebody who remembers the learner, the next lesson when there is time for it, and a handful of cards. */
+    private fun comeback(length: SessionLength, d: DayInput): List<SessionStep> {
+        val short = length == SessionLength.SHORT
+        val talk = (d.knownScene ?: d.scene)?.let(::talkStep) ?: return if (short) short(d) else full(length, d)
+        return listOfNotNull(talk, d.lesson?.let(::lessonStep).takeIf { !short }, review(d, RETURN_CARDS))
+    }
+
+    /** The last days are for a clear head: a few known cards and something to say. On the day itself, only the voice. */
+    private fun beforeTheExam(d: DayInput): List<SessionStep> {
+        if (d.examDaysLeft == 0) return listOfNotNull(speaking(d, preferScene = false))
+        val talk = if (d.examDaysLeft == 1) speaking(d, preferScene = false) else ORAL_PART
+        return listOfNotNull(review(d, RETURN_CARDS), talk)
     }
 
     /** About eight minutes: a lesson every other time, and in between a conversation, cards and speaking, or the story. */
@@ -127,28 +150,35 @@ object DayPlan {
         val lesson = d.lesson?.let(::lessonStep)
         // From zero there is nobody to talk to yet and nothing to say.
         if (d.scene == null && !d.speakAvailable) return listOfNotNull(lesson)
+        // In the exam's season two of the eight turns are for it.
+        val season = examEvery(d) > 0 && inSeason(d)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> listOfNotNull(weak(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
-            7 -> listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = false) ?: speaking(d, preferScene = true))
+            3 -> if (season) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            7 -> d.examWork?.takeIf { season && it.minutes <= SHORT_EXAM_MINUTES }?.let { listOf(examStep(it)) }
+                ?: listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = Math.floorDiv(d.round, TURNS) % 2 == 1) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
         }
     }
 
+    /** For the short session: questions from older lessons every other time, so its cards are not the only thing that looks back. */
+    private fun older(d: DayInput): SessionStep? = mix(d).takeIf { Math.floorDiv(d.round, TURNS) % 2 == 1 }
+
     private fun full(length: SessionLength, d: DayInput): List<SessionStep> {
         val room = length.minutes + SLACK
         val slot = slot(d)
-        val review = review(d)
+        val review = review(d, if (length == SessionLength.NORMAL) NORMAL_CARDS else 0)
         val lesson = d.lesson?.let(::lessonStep)
         // The longer session always ends in a conversation, the normal one every other time.
-        val speaking = speaking(d, preferScene = length == SessionLength.FULL || slot % 2 == 1)
+        val scene = length == SessionLength.FULL || slot % 2 == 1
+        // Once in eight sessions, from A2, the same story told three times.
+        val speaking = if (!scene && slot == 4 && d.speakAvailable && d.level != StartLevel.A1.id) FLUENCY else speaking(d, preferScene = scene)
         if (isExamTurn(d)) {
             val n = d.round / examEvery(d)
             if (n % EXAM_TURNS == 1) {
                 if (d.oralRehearsalDue) return listOf(SessionStep(StepKind.EXAM, "Esame orale", 20, route = ORAL_EXAM_ROUTE))
-                val part = SessionStep(StepKind.EXAM, "Una parte dell'orale", 8, route = ORAL_PART_ROUTE)
-                val more = d.examWork?.let(::examStep)?.takeIf { (review?.minutes ?: 0) + part.minutes + it.minutes <= room }
-                return listOfNotNull(review, more, part)
+                val more = d.examWork?.let(::examStep)?.takeIf { (review?.minutes ?: 0) + ORAL_PART.minutes + it.minutes <= room }
+                return listOfNotNull(review, more, ORAL_PART)
             }
             // Writing takes a quiet quarter of an hour, so in the normal session it comes alone; in the long one something is said too.
             if (d.writing != null && (n % EXAM_TURNS == EXAM_TURNS - 1 || d.examWork == null)) {
@@ -179,7 +209,9 @@ object DayPlan {
             0, 5 -> listOf(weak(d), drill, mix(d))
             else -> listOf(drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
-        return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
+        val middle = main + listOfNotNull(extra)
+        return if (slot % 2 == 1 && speaking != null) listOfNotNull(speaking) + middle + listOfNotNull(review)
+        else listOfNotNull(review) + middle + listOfNotNull(speaking)
     }
 
     /**
@@ -194,9 +226,12 @@ object DayPlan {
         return steps[Math.floorMod(n, steps.size)]
     }
 
+    private val ORAL_PART = SessionStep(StepKind.EXAM, "Una parte dell'orale", 8, route = ORAL_PART_ROUTE)
+    private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
+
     private val OWN_WORDS = listOf(
         SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
-        SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency"),
+        FLUENCY,
         SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
     )
 

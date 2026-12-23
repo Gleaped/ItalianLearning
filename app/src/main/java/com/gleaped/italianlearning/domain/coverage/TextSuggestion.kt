@@ -20,6 +20,7 @@ data class TextSuggestion(val unitId: String, val lessonId: String, val title: S
  * middle of the 95 to 98 percent range where reading and listening work without help yet still
  * teach something. Falls back to the easiest text when none is that close. With the learner's level
  * known, a text written for that level wins over a much simpler one with the same share of known words.
+ * The serial story is never among them: it has an order of its own ([nextEpisode]).
  */
 object TextSuggestions {
     private const val TARGET = 0.97
@@ -43,18 +44,10 @@ object TextSuggestions {
     ): TextSuggestion? {
         var best: TextSuggestion? = null
         var bestScore = Double.MAX_VALUE
-        var storyWaits = false
-        course.units.filter { it.level == libraryLevel && it.available }.sortedBy { it.order }.forEach { ref ->
+        course.units.filter { it.level == libraryLevel && it.available && it.module != STORY }.sortedBy { it.order }.forEach { ref ->
             val unit = units[ref.id] ?: return@forEach
-            val isStory = ref.module == STORY
-            // Whoever has begun the story wants to know how it goes on.
-            val begun = isStory && completedLessonIds.any { it.startsWith(ref.id.substringBeforeLast('-')) }
-            val distance = if (begun) -BEGUN else levelPenalty(if (isStory) ref.id else ref.module, learnerLevel)
-            val open = unit.lessons.filter { it.id !in completedLessonIds }
-            // A story is read in order: only its next episode, and no later part before the earlier ones.
-            val candidates = if (!isStory) open else open.take(1).filter { !storyWaits }
-            if (isStory && open.isNotEmpty()) storyWaits = true
-            candidates.forEach { lesson ->
+            val distance = levelPenalty(ref.module, learnerLevel)
+            unit.lessons.filter { it.id !in completedLessonIds }.forEach { lesson ->
                 val coverage = TextCoverage.coverage(TextCoverage.passageOf(lesson), known)
                 if (coverage.total < MIN_WORDS) return@forEach
                 // Too hard counts double against, so a slightly easy text beats a slightly hard one.
@@ -93,7 +86,7 @@ object TextSuggestions {
             val lesson = unit.lessons.firstOrNull { it.id !in completedLessonIds } ?: return@forEach
             val level = levelOf(ref.id)
             val percent = TextCoverage.coverage(TextCoverage.passageOf(lesson), known).percent
-            return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= EPISODE_KNOWN) }
+            return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= if (level == 0) FIRST_EPISODE_KNOWN else EPISODE_KNOWN) }
         }
         return null
     }
@@ -110,6 +103,9 @@ object TextSuggestions {
 
     private const val EPISODE_KNOWN = 80
 
+    /** The A1 part is read aloud and shows its new words first, and the story is what makes a beginner come back. */
+    private const val FIRST_EPISODE_KNOWN = 70
+
     /** What a text's own level ("let-b1", "lib-r-storia-b1") costs it: nothing at the learner's level, little one below, more further off. */
     private fun levelPenalty(id: String?, learnerLevel: String?): Double {
         val text = StartLevel.LEVEL_ORDER.indexOf(id?.substringAfterLast('-')?.uppercase())
@@ -125,7 +121,6 @@ object TextSuggestions {
 
     /** The module of the serial story (tools/authoring/storia.py). */
     private const val STORY = "storia"
-    private const val BEGUN = 0.03
     private const val ABOVE = 0.03
     private const val ONE_BELOW = 0.01
     private const val FAR_BELOW = 0.05

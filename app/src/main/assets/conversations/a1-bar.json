@@ -547,20 +547,6 @@
      "expect": [
       {
        "match": [
-        "no",
-        "niente",
-        "basta",
-        "no grazie",
-        "solo",
-        "dopo"
-       ],
-       "next": "paydrink",
-       "reply": [
-        "Va bene, solo da bere."
-       ]
-      },
-      {
-       "match": [
         "torta",
         "mele",
         "dolce"
@@ -593,6 +579,20 @@
        "reply": [
         "Allora ti porto la torta: è buonissima!"
        ]
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "basta",
+        "no grazie",
+        "solo",
+        "dopo"
+       ],
+       "next": "paydrink",
+       "reply": [
+        "Va bene, solo da bere."
+       ]
       }
      ],
      "reprompt": [
@@ -601,6 +601,71 @@
      "hint": "Choose: la torta (cake) or il panino (sandwich).",
      "model": "La torta di mele, per favore.",
      "otherwise": "pay"
+    },
+    {
+     "id": "drink",
+     "say": [
+      "Un caffè, un cappuccino, un tè, un succo?",
+      "Abbiamo caffè, cappuccino, tè e succhi di frutta. Cosa vuoi?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "caffè",
+        "espresso"
+       ],
+       "next": "food",
+       "reply": [
+        "Un caffè, perfetto."
+       ],
+       "capture": "drink"
+      },
+      {
+       "match": [
+        "cappuccino"
+       ],
+       "next": "food",
+       "reply": [
+        "Un cappuccino, perfetto."
+       ],
+       "capture": "drink"
+      },
+      {
+       "match": [
+        "tè",
+        "succo",
+        "acqua",
+        "spremuta",
+        "macchiato",
+        "cioccolata",
+        "latte"
+       ],
+       "next": "food",
+       "reply": [
+        "Benissimo."
+       ],
+       "capture": "drink"
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "basta",
+        "solo",
+        "nient'altro"
+       ],
+       "next": "food",
+       "reply": [
+        "Va bene."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Scusa, non ho capito."
+     ],
+     "hint": "Name one drink.",
+     "model": "Un cappuccino, per favore.",
+     "otherwise": "food"
     }
    ]
   }

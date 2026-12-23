@@ -53,7 +53,13 @@ class GuidedSessionTest {
         val busy = day(0).copy(reviewReady = 100, weakDue = 12, mixAvailable = true, story = story)
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }
         fun turnsWith(kind: StepKind) = plans.indices.filter { i -> plans[i].any { it.kind == kind } }
-        assertTrue(plans.all { it.size <= DayPlan.MAX_STEPS && it.first().kind == StepKind.REVIEW })
+        assertTrue(plans.all { it.size <= DayPlan.MAX_STEPS })
+        // The cards open one session and close the next, so whoever stops early does not always miss the talking.
+        plans.forEachIndexed { i, p ->
+            assertEquals(p.toString(), StepKind.REVIEW, if (i % 2 == 0) p.first().kind else p.last().kind)
+            assertEquals(25, p.first { it.kind == StepKind.REVIEW }.cards)
+        }
+        assertEquals("fluency", plans[4].last().route)
         assertEquals(listOf(0, 1, 5, 7), turnsWith(StepKind.LESSON))
         // Older questions have a day of their own, however busy it is.
         assertEquals(listOf(4), turnsWith(StepKind.MIX))
@@ -74,7 +80,7 @@ class GuidedSessionTest {
         val added = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 4, reviewReady = 6, addedLesson = lesson.copy(id = "new")))
         assertTrue(added.toString(), added.any { it.lessonId == "new" })
         val full = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.FULL, busy.copy(round = it)) }
-        assertTrue(full.all { it.last().kind == StepKind.TALK && GuidedSession.minutes(it) <= 30 })
+        assertTrue(full.all { p -> p.any { it.kind == StepKind.TALK } } && full.all { GuidedSession.minutes(it) <= 30 })
     }
 
     @Test
@@ -87,8 +93,8 @@ class GuidedSessionTest {
 
     @Test
     fun repairFallsBackToOlderQuestionsAndThenToTheLesson() {
-        assertEquals(listOf(StepKind.REVIEW, StepKind.MIX, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, day(3).copy(mixAvailable = true)))
-        assertEquals(listOf(StepKind.REVIEW, StepKind.LESSON, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, day(3)))
+        assertEquals(listOf(StepKind.TALK, StepKind.MIX, StepKind.DRILL, StepKind.REVIEW), kinds(SessionLength.NORMAL, day(3).copy(mixAvailable = true)))
+        assertEquals(listOf(StepKind.TALK, StepKind.LESSON, StepKind.DRILL, StepKind.REVIEW), kinds(SessionLength.NORMAL, day(3)))
     }
 
     @Test
@@ -120,6 +126,32 @@ class GuidedSessionTest {
         assertEquals(listOf(StepKind.TALK, StepKind.REVIEW), plan.map { it.kind })
         assertEquals("a2-treno", plan.first().scene)
         assertEquals(10, plan.last().cards)
+    }
+
+    @Test
+    fun aFewDaysAwayAreEnoughForAGentleStart() {
+        val back = day(4).copy(daysAway = 4, reviewReady = 40, knownScene = PlanItem("a2-treno", "In treno", 5))
+        assertEquals(listOf(StepKind.TALK, StepKind.LESSON, StepKind.REVIEW), kinds(SessionLength.NORMAL, back))
+        assertEquals(listOf(StepKind.TALK, StepKind.REVIEW), kinds(SessionLength.SHORT, back))
+        assertTrue(kinds(SessionLength.NORMAL, back.copy(daysAway = 3)).contains(StepKind.DRILL))
+    }
+
+    @Test
+    fun theLastDaysBeforeTheExamAreCalm() {
+        fun before(days: Int, length: SessionLength = SessionLength.FULL) =
+            DayPlan.plan(length, day(1, level = "B2").copy(examDaysLeft = days, reviewReady = 60, weakDue = 9, oralRehearsalDue = true))
+        for (days in 1..3) assertTrue(before(days).toString(), GuidedSession.minutes(before(days)) <= 10 && before(days).none { it.kind == StepKind.LESSON })
+        assertEquals(listOf(StepKind.SPEAK), before(0).map { it.kind })
+        assertFalse(DayPlan.rehearsalDue(2, null))
+        assertTrue(before(-1).size > 2)
+    }
+
+    @Test
+    fun theShortSessionKnowsAboutTheExamToo() {
+        val d = day(3, level = "B2").copy(examDaysLeft = 50)
+        assertEquals(listOf(DayPlan.ORAL_PART_ROUTE), DayPlan.plan(SessionLength.SHORT, d).map { it.route })
+        assertEquals(listOf("celi-1"), DayPlan.plan(SessionLength.SHORT, d.copy(round = 7)).map { it.lessonId })
+        assertEquals(StepKind.REVIEW, DayPlan.plan(SessionLength.SHORT, d.copy(round = 7, examWork = exam.copy(minutes = 15))).first().kind)
     }
 
     @Test

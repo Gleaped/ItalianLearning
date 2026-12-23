@@ -582,7 +582,7 @@ private fun DebriefCard(
                 color = MaterialTheme.colorScheme.primary,
             )
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.bodyMedium)
-            d.wellSaid?.let { Text("Well said: “$it”", style = MaterialTheme.typography.bodyLarge) }
+            d.wellSaid?.takeIf { line -> grammar.none { n -> n.quote?.let { line.contains(it, ignoreCase = true) } == true } }?.let { Text("Well said: “$it”", style = MaterialTheme.typography.bodyLarge) }
             if (d.corrections.isNotEmpty() || grammar.isNotEmpty()) {
                 Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                 d.corrections.forEach { c ->

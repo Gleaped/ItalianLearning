@@ -43,6 +43,9 @@ class ConversationEngine(
     private var followUps = 0
     private var goalSeen = current.goal
     private var lastSaid = ""
+
+    /** What the partner said on coming to this point, not the "Scusa, non ho capito" after it. */
+    private var question = ""
     private val lastChoice = HashMap<String, Int>()
     private val found = LinkedHashMap<String, Correction>()
 
@@ -51,7 +54,10 @@ class ConversationEngine(
     /** The partner's opening line. */
     fun open(): Response {
         val greeting = if (metBefore) optional(scenario.again, "again") else null
-        val line = greeting?.also { lastSaid = it } ?: say(current)
+        val line = greeting?.also {
+            lastSaid = it
+            question = it
+        } ?: say(current)
         return Response(listOf(line), Response.Kind.MATCHED, ended = current.end)
     }
 
@@ -65,7 +71,7 @@ class ConversationEngine(
             .also { list ->
                 val new = list.filter { found.putIfAbsent(it.id, it) == null }
                 if (new.isNotEmpty()) {
-                    slips += SecondGo(lastSaid, new.joinToString(", ") { it.said }, SayAgain.repaired(alternatives.first(), new), new.first().better, manVoice)
+                    slips += SecondGo(question, new.joinToString(", ") { it.said }, SayAgain.repaired(alternatives.first(), new), new.first().better, manVoice)
                 }
             }
         if (skipped || guesses.isEmpty()) return notUnderstood(guesses, skipped, corrections)
@@ -283,7 +289,7 @@ class ConversationEngine(
 
     private fun notUnderstood(guesses: List<Heard>, skipped: Boolean, corrections: List<Correction>): Response {
         triesHere = if (skipped) MAX_TRIES else triesHere + 1
-        if (triesHere >= HELP_FROM) current.model?.let { stuckAt.putIfAbsent(fill(it), lastSaid) }
+        if (triesHere >= HELP_FROM) current.model?.let { stuckAt.putIfAbsent(fill(it), question) }
         val otherwise = current.otherwise?.let { states[it] }
         if (triesHere >= MAX_TRIES && otherwise != null) {
             passedOver++
@@ -405,6 +411,7 @@ class ConversationEngine(
     private fun say(state: ConvState): String {
         val line = fill(pick(state.say, "s:${state.id}").orEmpty())
         lastSaid = line
+        question = line
         return line
     }
 

@@ -1,0 +1,405 @@
+{
+ "id": "a1-serata",
+ "title": "Una serata al cinema",
+ "level": "A1",
+ "after": "a1-04",
+ "setting": "Your friend Paolo asks you to the cinema this evening.",
+ "goal": "Say yes, fix a time and say what you eat before.",
+ "partner": "Paolo",
+ "partnerVoice": "man",
+ "minutes": 3,
+ "start": "greet",
+ "again": [
+  "Ciao, sono ancora io, Paolo! Stasera c'è un film nuovo. Vieni anche tu?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao, sono Paolo! Stasera vedo un film al cinema. Vieni con me?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "lavoro",
+      "mi dispiace",
+      "ho un impegno",
+      "stanco",
+      "stanca"
+     ],
+     "next": "other"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "vengo",
+      "che bello"
+     ],
+     "next": "time",
+     "reply": [
+      "Che bello!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vieni al cinema stasera?"
+   ],
+   "hint": "Say yes or no: Sì, volentieri! / Mi dispiace, non posso.",
+   "model": "Sì, volentieri! Che bello.",
+   "otherwise": "time"
+  },
+  {
+   "id": "other",
+   "say": [
+    "Peccato! E domani sera?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "lavoro",
+      "mi dispiace",
+      "neanche"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "domani",
+      "posso",
+      "vengo"
+     ],
+     "next": "time",
+     "reply": [
+      "Perfetto, domani!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Domani sera puoi?"
+   ],
+   "hint": "Say if tomorrow is good: Sì, domani va bene.",
+   "model": "Sì, domani va bene.",
+   "otherwise": "time"
+  },
+  {
+   "id": "time",
+   "say": [
+    "Il film inizia alle nove. A che ora arrivi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "alle dieci",
+      "alle undici",
+      "a mezzanotte",
+      "dopo le nove"
+     ],
+     "next": "food",
+     "reply": [
+      "Così tardi? Il film inizia alle nove! Va bene, io prendo i biglietti."
+     ]
+    },
+    {
+     "match": [
+      "alle nove",
+      "alle ventuno"
+     ],
+     "next": "food",
+     "reply": [
+      "Alle nove in punto, allora!"
+     ]
+    },
+    {
+     "match": [
+      "alle otto",
+      "alle sette",
+      "alle sei",
+      "alle cinque",
+      "alle otto e mezza",
+      "otto",
+      "sette",
+      "nove meno",
+      "alle nove meno dieci",
+      "alle nove meno un quarto",
+      "alle nove meno cinque",
+      "alle venti",
+      "alle diciannove",
+      "prima",
+      "presto",
+      "mezz'ora prima"
+     ],
+     "next": "food",
+     "reply": [
+      "Benissimo, così c'è tempo."
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "dipende",
+      "dopo il lavoro"
+     ],
+     "next": "food",
+     "reply": [
+      "Va bene, mi scrivi un messaggio più tardi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "A che ora? Alle otto?"
+   ],
+   "hint": "Say a time: Arrivo alle otto e mezza.",
+   "model": "Arrivo alle otto.",
+   "otherwise": "food",
+   "anything": true
+  },
+  {
+   "id": "food",
+   "say": [
+    "Prima del film io mangio una pizza. Mangi con me o a casa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a casa",
+      "casa",
+      "non ho fame",
+      "ho già mangiato",
+      "no"
+     ],
+     "next": "home",
+     "reply": [
+      "Va bene, allora mangio io!"
+     ]
+    },
+    {
+     "match": [
+      "con te",
+      "pizza",
+      "insieme",
+      "pasta",
+      "panino",
+      "anche io",
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no"
+     ],
+     "next": "home",
+     "reply": [
+      "Che bello, una pizza insieme!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Pizza con me, o mangi a casa?"
+   ],
+   "hint": "Choose: Mangio con te! / Mangio a casa.",
+   "model": "Mangio una pizza con te!",
+   "otherwise": "home"
+  },
+  {
+   "id": "home",
+   "say": [
+    "Il film finisce a mezzanotte. Domani mattina lavori presto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non lavoro",
+      "sono libero",
+      "sono libera",
+      "in vacanza"
+     ],
+     "next": "meet",
+     "reply": [
+      "Che fortuna! Allora dopo prendiamo un gelato."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "lavoro",
+      "alle sei",
+      "alle sette",
+      "alle otto",
+      "alle nove",
+      "presto",
+      "studio"
+     ],
+     "next": "meet",
+     "reply": [
+      "Allora dopo il film subito a casa, va bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lavori domani mattina?"
+   ],
+   "hint": "Say when you start: Sì, lavoro alle nove. / No, domani non lavoro.",
+   "model": "Sì, ma inizio alle nove.",
+   "otherwise": "meet",
+   "anything": true
+  },
+  {
+   "id": "meet",
+   "say": [
+    "Il cinema è in via Roma, vicino alla stazione. Va bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "dov'è",
+      "non capisco",
+      "non so dov'è"
+     ],
+     "next": "bye",
+     "reply": [
+      "È facile: dalla stazione, a destra."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "a stasera",
+      "a domani",
+      "ciao",
+      "a dopo",
+      "a più tardi",
+      "capito",
+      "ho capito",
+      "grazie"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Via Roma, vicino alla stazione. Va bene?"
+   ],
+   "hint": "Say it is fine: Va bene, a dopo!",
+   "model": "Va bene, a dopo!",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Perfetto. Ciao, a dopo!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Va bene, un'altra volta. Ciao!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "che film",
+    "che film è",
+    "quale film"
+   ],
+   "say": [
+    "È un film italiano, molto divertente."
+   ]
+  },
+  {
+   "match": [
+    "a che ora inizia",
+    "quando inizia",
+    "a che ora è il film"
+   ],
+   "say": [
+    "Inizia alle nove."
+   ]
+  },
+  {
+   "match": [
+    "a che ora finisce",
+    "quando finisce"
+   ],
+   "say": [
+    "Finisce a mezzanotte."
+   ]
+  },
+  {
+   "match": [
+    "dov'è il cinema",
+    "dove"
+   ],
+   "say": [
+    "In via Roma, vicino alla stazione."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto costa il biglietto"
+   ],
+   "say": [
+    "Il biglietto costa otto euro."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "A che ora inizia?",
+   "en": "What time does it start?"
+  },
+  {
+   "it": "Arrivo alle otto.",
+   "en": "I'll arrive at eight."
+  },
+  {
+   "it": "Mangio a casa.",
+   "en": "I'll eat at home."
+  },
+  {
+   "it": "Va bene, a dopo!",
+   "en": "Fine, see you later!"
+  }
+ ]
+}

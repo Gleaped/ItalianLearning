@@ -736,6 +736,54 @@
      "hint": "Say no, or say you'll have it anyway: Va bene lo stesso.",
      "model": "No, ma va bene lo stesso!",
      "otherwise": "bill"
+    },
+    {
+     "id": "bill",
+     "say": [
+      "Finito? Era tutto buono? Allora, un dolce o un caffè?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "conto"
+       ],
+       "next": "pay",
+       "reply": [
+        "Certo, glielo porto subito."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "basta",
+        "solo",
+        "grazie"
+       ],
+       "next": "pay",
+       "reply": [
+        "Va bene, porto il conto."
+       ]
+      },
+      {
+       "match": [
+        "caffè",
+        "dolce",
+        "tiramisù",
+        "gelato"
+       ],
+       "next": "pay",
+       "reply": [
+        "Subito! E poi il conto."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Un caffè o un dolce?"
+     ],
+     "hint": "Ask for the bill: Il conto, per favore.",
+     "model": "Il conto, per favore.",
+     "otherwise": "pay"
     }
    ]
   }

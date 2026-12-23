@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.db.ReminderEntity
+import com.gleaped.italianlearning.domain.progress.CanDo
 import com.gleaped.italianlearning.domain.progress.HearIt
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.reminders.Notifications
@@ -111,6 +112,12 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
     val plan = overview?.let { dayInput(it, round, LocalDate.now().toEpochDay()) }
     val tomorrow = plan?.let { DayPlan.highlight(DayPlan.plan(length, it.copy(speakDoneToday = false, daysAway = 0))) }
     val lessonDone = session?.let { s -> s.steps.withIndex().any { it.index in s.completed && it.value.kind == StepKind.LESSON } } == true
+    // A lesson of the plan is always a new one, so a unit complete after it was completed today.
+    val finishedUnit = overview?.let { o ->
+        session?.let { s ->
+            s.steps.filterIndexed { i, step -> i in s.completed && step.kind == StepKind.LESSON }.lastOrNull { o.progress.isUnitComplete(it.unitId) }
+        }?.let { o.content.units[it.unitId] }?.let { unit -> CanDo.statement(unit.objective)?.let { it to HearIt.example(unit) } }
+    }
     val more = plan?.let { DayPlan.more(it, lessonToday = lessonDone) }
 
     Column(
@@ -130,7 +137,7 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                if (session?.whole == false) "You did some Italian today. Your place is saved." else "That's today's Italian done.",
+                if (session?.whole == false) "You did some Italian today. The rest can wait." else "That's today's Italian done.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -139,6 +146,17 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
         if (said.isNotEmpty()) {
             Section("Oggi hai detto o scritto", "Today you said or wrote") {
                 said.forEach { LookupText("“$it”", style = MaterialTheme.typography.titleMedium) }
+            }
+        }
+        finishedUnit?.let { (can, line) ->
+            Section("Ora sai farlo", "A unit finished") {
+                Text(can, style = MaterialTheme.typography.titleMedium)
+                line?.let {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        LookupText(it.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        SpeakerButton(it.text, second = it.man)
+                    }
+                }
             }
         }
         log?.learned?.lastOrNull()?.let { item ->
