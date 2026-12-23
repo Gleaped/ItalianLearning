@@ -159,24 +159,24 @@
           "id": "a2r-01-l1-ld",
           "stage": "practise",
           "instruction": "Ascolta e scrivi.",
-          "audioText": "Ieri sera sono rimasto a casa.",
+          "audioText": "Ieri sera ho lavorato fino a tardi.",
           "answers": [
-            "Ieri sera sono rimasto a casa."
+            "Ieri sera ho lavorato fino a tardi."
           ],
-          "explanation": "ieri sera = last night, yesterday evening",
-          "slow": true
+          "explanation": "fino a tardi = until late"
         },
         {
           "type": "speak_respond",
           "id": "a2r-01-l1-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
-          "prompt": "Che cosa hai mangiato ieri a pranzo? E che cosa hai bevuto?",
+          "prompt": "Che cosa hai mangiato ieri a pranzo? E che cosa hai fatto dopo?",
+          "promptHelp": "What did you have for lunch yesterday? And what did you do afterwards?",
           "keywords": [
             "ho mangiato",
-            "ho bevuto"
+            "ho|sono"
           ],
-          "modelAnswer": "Ieri a pranzo ho mangiato un panino e ho bevuto un'acqua frizzante."
+          "modelAnswer": "Ieri a pranzo ho mangiato un panino. Dopo ho lavorato fino alle sei."
         }
       ]
     },
@@ -366,8 +366,7 @@
           "answers": [
             "Domenica mattina ho pulito casa."
           ],
-          "explanation": "pulire casa = to clean the house",
-          "slow": true
+          "explanation": "pulire casa = to clean the house"
         },
         {
           "type": "speak_respond",
@@ -375,6 +374,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Dove sei andato o andata sabato scorso? Con chi?",
+          "promptHelp": "Where did you go last Saturday? Who with?",
           "keywords": [
             "sono andato|sono andata|siamo andati|siamo andate|sono uscito|sono uscita",
             "con|da solo|da sola"
@@ -429,7 +429,7 @@
           "id": "a2r-01-l3-e03",
           "stage": "learn",
           "title": "Visto, aperto, stato…",
-          "body": "More irregular participles.\n\n| infinito | participio |\n|---|---|\n| vedere | ==visto== |\n| aprire | ==aperto== |\n| perdere | ==perso== |\n| rispondere | ==risposto== |\n| essere | ==stato== |\n| venire | ==venuto== |\n| rimanere | ==rimasto== |\n| nascere | ==nato== |\n\n> The last four take essere: *sono stato/a, venuto/a, rimasto/a, nato/a*.",
+          "body": "More irregular participles.\n\n| infinito | participio |\n|---|---|\n| vedere | ==visto== |\n| aprire | ==aperto== |\n| perdere | ==perso== |\n| rispondere | ==risposto== |\n| bere | ==bevuto== |\n| essere | ==stato== |\n| venire | ==venuto== |\n| rimanere | ==rimasto== |\n| nascere | ==nato== |\n\n> The last four take essere: *sono stato/a, venuto/a, rimasto/a, nato/a*.",
           "examples": [
             {
               "it": "Abbiamo visto un bel film.",
@@ -541,8 +541,7 @@
           "answers": [
             "Che cosa hai fatto nel fine settimana?"
           ],
-          "explanation": "il fine settimana = the weekend",
-          "slow": true
+          "explanation": "il fine settimana = the weekend"
         },
         {
           "type": "speak_respond",
@@ -550,6 +549,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa hai letto, visto o scritto questa settimana?",
+          "promptHelp": "What did you read, see or write this week?",
           "keywords": [
             "ho letto|ho visto|ho scritto"
           ],
@@ -724,6 +724,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta la mattina di una persona della tua famiglia: a che ora si è svegliata e che cosa ha fatto?",
+          "promptHelp": "Tell the morning of someone in your family: what time they woke up and what they did.",
           "keywords": [
             "si è",
             "ha|è uscito|è uscita|è andato|è andata"
@@ -912,8 +913,7 @@
           "answers": [
             "Sabato ho fatto la spesa al mercato."
           ],
-          "explanation": "fare la spesa = to do the food shopping",
-          "slow": true
+          "explanation": "fare la spesa = to do the food shopping"
         },
         {
           "type": "roleplay",

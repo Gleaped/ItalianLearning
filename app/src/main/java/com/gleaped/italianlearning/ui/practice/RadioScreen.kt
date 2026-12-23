@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.runtime.mutableFloatStateOf
 import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -89,7 +90,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
     var all by remember { mutableStateOf<List<RadioLine>?>(null) }
     var episode by remember { mutableStateOf<List<RadioLine>>(emptyList()) }
     var showText by remember { mutableStateOf(false) }
-    var slow by remember { mutableStateOf(false) }
+    var pace by remember { mutableFloatStateOf(1f) }
     LaunchedEffect(Unit) {
         val done = container.learning.completedLessonIds.first()
         val units = container.content.load().units.values
@@ -121,7 +122,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
     fun newEpisode(): List<RadioLine> = Radio.episode(all.orEmpty(), heard = episode.map { it.text }.toSet()).also { episode = it }
     fun play(from: Int) {
         inARow = 1
-        radio.play(episode, from.coerceAtLeast(0), slow, Radio.PAUSE_MS)
+        radio.play(episode, from.coerceAtLeast(0), pace, Radio.PAUSE_MS)
     }
     fun nextEpisode() {
         radio.reset()
@@ -183,14 +184,16 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
-                        ChoiceChip(
-                            selected = slow,
-                            onClick = {
-                                slow = !slow
-                                if (playing) play(current)
-                            },
-                            label = { Text("Slower") },
-                        )
+                        listOf(SLOWER to "Slower", FASTER to "Faster").forEach { (speed, label) ->
+                            ChoiceChip(
+                                selected = pace == speed,
+                                onClick = {
+                                    pace = if (pace == speed) 1f else speed
+                                    if (playing) play(current)
+                                },
+                                label = { Text(label) },
+                            )
+                        }
                     }
                     val progress = when {
                         finished -> 1f
@@ -240,3 +243,8 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
         }
     }
 }
+
+private const val SLOWER = 0.8f
+
+/** About as fast as friends talk among themselves. */
+private const val FASTER = 1.25f

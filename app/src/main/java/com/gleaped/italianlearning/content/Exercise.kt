@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.content
 
+import com.gleaped.italianlearning.domain.speech.SpeakerGender
+import com.gleaped.italianlearning.domain.speech.AudioKey
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -235,6 +237,8 @@ data class SpeakRespond(
     override val explanation: String? = null,
     override val stage: String? = null,
     val prompt: String,
+    /** The prompt in English, for beginners. */
+    val promptHelp: String? = null,
     val keywords: List<String> = emptyList(),
     val modelAnswer: String = "",
     /** A picture to describe: its name in assets/scenes, without its ending, and what it shows, in Italian. */
@@ -411,7 +415,16 @@ data class ListenOrder(
     /** The sentences in the right order; they are heard shuffled. */
     val sentences: List<String>,
     val question: String = "Listen and tap the lines in the order they make sense.",
-) : Exercise
+    /** Two people talking in turns; without it one person says all the lines. */
+    val dialogue: Boolean = false,
+) : Exercise {
+    /** Whether the man says each line. Mirrored in tools/audio/render_pack.py. */
+    fun voices(): List<Boolean> {
+        if (!dialogue) return AudioKey.autoVoice(sentences.joinToString(" ")).let { voice -> sentences.map { voice == AudioKey.VOICE_SECOND } }
+        val man = SpeakerGender.startsSecond(sentences)
+        return sentences.indices.map { man != (it % 2 == 1) }
+    }
+}
 
 @Serializable
 @SerialName("gap_listen")

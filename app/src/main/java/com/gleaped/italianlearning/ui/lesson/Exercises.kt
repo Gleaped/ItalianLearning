@@ -852,6 +852,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
         } else {
             ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, speak = said, second = e.manVoice)
         }
+        e.promptHelp?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         if (e.keywords.isNotEmpty()) {
             Text(
                 "Try to use: " + e.keywords.joinToString(", ") { Grader.keywordLabel(it) },
@@ -947,13 +948,14 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
             answered = answered,
             speechEnabled = speechEnabled,
             onResponses = { alternatives ->
-                val (verdict, note) = when (PairSaid.judge(alternatives, target, other)) {
+                val said = PairSaid.judge(alternatives, target, other)
+                val (verdict, note) = when (said) {
                     PairSaid.Said.TARGET -> Verdict.CORRECT to "We heard “$target”."
                     PairSaid.Said.OTHER -> Verdict.WRONG to "We heard “$other” instead of “$target”. Listen to both once more."
                     PairSaid.Said.CLOSER_TO_OTHER -> Verdict.ALMOST to "It sounded closer to “$other”. Listen to both once more."
                     PairSaid.Said.UNCLEAR -> Verdict.ALMOST to "We couldn't tell which word you said. " + heardNote(alternatives.firstOrNull().orEmpty())
                 }
-                actions.answer(Feedback(verdict, expected = target, secondVoice = e.manVoice, note = note, soundHint = if (verdict == Verdict.CORRECT) null else SoundHint.between(target, other)))
+                actions.answer(Feedback(verdict, expected = target, secondVoice = e.manVoice, note = note, soundHint = if (said == PairSaid.Said.OTHER || said == PairSaid.Said.CLOSER_TO_OTHER) SoundHint.between(target, other) else null))
             },
             onSkip = { actions.continueWith(null) },
         )
@@ -970,12 +972,13 @@ private fun ListenOrderView(e: ListenOrder, answered: Boolean, actions: Exercise
         shuffled
     }
     val picked = remember(e) { mutableStateListOf<Int>() }
+    val men = remember(e) { e.voices() }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(e.question, style = MaterialTheme.typography.titleMedium)
         order.forEachIndexed { line, i ->
             val place = picked.indexOf(i)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SpeakerButton(e.sentences[i], label = "Listen to line ${line + 1}")
+                SpeakerButton(e.sentences[i], label = "Listen to line ${line + 1}", second = men[i])
                 OutlinedButton(
                     // A second tap takes the line back.
                     onClick = { if (place < 0) picked.add(i) else picked.remove(i) },

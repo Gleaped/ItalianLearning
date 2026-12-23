@@ -314,7 +314,6 @@
             "Gliel'ho già detto ieri.",
             "Gliel'ho detto già ieri."
           ],
-          "slow": true,
           "explanation": "Gli + lo = glielo, shortened to gliel' before ho."
         },
         {
@@ -729,7 +728,6 @@
             "Il pacco? Me l'hanno consegnato stamattina.",
             "Il pacco me l'hanno consegnato stamattina."
           ],
-          "slow": true,
           "explanation": "Mi + lo = me lo, shortened to me l' before hanno."
         },
         {

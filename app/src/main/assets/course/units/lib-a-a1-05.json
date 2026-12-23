@@ -33,7 +33,7 @@
             "Nero"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Cerco un paio di scarpe nere.»"
+          "explanation": "You hear: «Cerco un paio di scarpe nere.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Quaranta"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Che numero porta? Il quarantadue.»"
+          "explanation": "You hear: «Che numero porta? Il quarantadue.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Venti per cento"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Oggi c'è lo sconto del venti per cento.»"
+          "explanation": "You hear: «Oggi c'è lo sconto del venti per cento.»"
         },
         {
           "type": "flashcard",
@@ -109,7 +109,7 @@
             "In bicicletta"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Bevo un caffè e vado al lavoro in bicicletta.»"
+          "explanation": "You hear: «Bevo un caffè e vado al lavoro in bicicletta.»"
         },
         {
           "type": "listen_choose",
@@ -123,7 +123,7 @@
             "Al bar"
           ],
           "answer": 0,
-          "explanation": "Si sente: «La sera vado in palestra e poi torno a casa.»"
+          "explanation": "You hear: «La sera vado in palestra e poi torno a casa.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "A mezzanotte"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Guardo un po' di televisione e dormo alle undici.»"
+          "explanation": "You hear: «Guardo un po' di televisione e dormo alle undici.»"
         },
         {
           "type": "flashcard",
@@ -185,7 +185,7 @@
             "Una mappa"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Buongiorno, vorrei una mappa della città.»"
+          "explanation": "You hear: «Buongiorno, vorrei una mappa della città.»"
         },
         {
           "type": "listen_choose",
@@ -199,7 +199,7 @@
             "A destra, vicino alla chiesa"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il museo è a destra, vicino alla chiesa.»"
+          "explanation": "You hear: «Il museo è a destra, vicino alla chiesa.»"
         },
         {
           "type": "listen_choose",
@@ -213,7 +213,7 @@
             "Quattro euro"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Per gli studenti costa solo quattro euro.»"
+          "explanation": "You hear: «Per gli studenti costa solo quattro euro.»"
         },
         {
           "type": "flashcard",
@@ -261,7 +261,7 @@
             "Fino alle sei"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Oggi lavoro fino alle sei, poi vado a fare la spesa.»"
+          "explanation": "You hear: «Oggi lavoro fino alle sei, poi vado a fare la spesa.»"
         },
         {
           "type": "listen_choose",
@@ -275,7 +275,7 @@
             "Lunedì"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Domenica vengo a pranzo da voi.»"
+          "explanation": "You hear: «Domenica vengo a pranzo da voi.»"
         },
         {
           "type": "listen_choose",
@@ -289,7 +289,7 @@
             "Un collega di lavoro"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Posso portare la mia amica Elisa?»"
+          "explanation": "You hear: «Posso portare la mia amica Elisa?»"
         },
         {
           "type": "flashcard",

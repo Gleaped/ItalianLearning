@@ -166,6 +166,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Descrivi la tua strada. Di' una frase con «c'è» e una con «ci sono».",
+          "promptHelp": "Describe your street. One sentence with c'è and one with ci sono.",
           "keywords": [
             "c'è",
             "ci sono"
@@ -347,6 +348,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in due frasi.",
           "prompt": "Dove abiti? Dove lavori o studi?",
+          "promptHelp": "Where do you live? Where do you work or study?",
           "keywords": [
             "abito|vivo",
             "lavoro|studio"
@@ -489,6 +491,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Sei in centro. Di' dove sei: al bar, alla stazione, all'ufficio postale.",
+          "promptHelp": "You're in the centre. Say where: at the bar, at the station, at the post office.",
           "keywords": [
             "sono",
             "al|alla|all'|allo|in"
@@ -682,6 +685,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Una persona per strada ti chiede: scusi, dov'è la farmacia? Rispondi.",
+          "promptHelp": "Someone in the street asks you where the pharmacy is. Answer.",
           "keywords": [
             "è",
             "vicino|accanto|di fronte|a destra|a sinistra|dritto|in piazza|in via"
@@ -879,6 +883,190 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a1-06-l6",
+      "title": "Aiuto!",
+      "minutes": 8,
+      "goal": "You can say that you don't understand, and ask for help when something goes wrong.",
+      "takeaway": "Può ripetere? Può parlare più piano? And for any emergency in Italy: 112.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-06-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la frase giusta.",
+          "prompt": "Someone gives you directions, much too fast. What do you say?",
+          "options": [
+            "Scusi, può ripetere?",
+            "Scusi, quanto costa?",
+            "Sì, sempre dritto."
+          ],
+          "answer": 0,
+          "explanation": "Può ripetere? means Can you repeat that?"
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-06-l6-e02",
+          "topic": "domande",
+          "stage": "learn",
+          "title": "Quando non capisci",
+          "body": "| | |\n|---|---|\n| I don't understand. | ==Non capisco.== |\n| Can you repeat that? | ==Può ripetere?== |\n| Can you speak more slowly? | ==Può parlare più piano?== |\n| What does … mean? | ==Che cosa significa…?== |\n\n> *Può* is polite. With a friend say *puoi*: Puoi ripetere?",
+          "examples": [
+            {
+              "it": "Scusi, può parlare più piano?",
+              "en": "Excuse me, can you speak more slowly?"
+            },
+            {
+              "it": "Che cosa significa «binario»?",
+              "en": "What does “binario” mean?"
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-06-l6-e03",
+          "topic": "domande",
+          "stage": "learn",
+          "title": "Quando serve aiuto",
+          "body": "| | |\n|---|---|\n| Help! | ==Aiuto!== |\n| Call an ambulance! | ==Chiami un'ambulanza!== |\n| I'm lost. | ==Mi sono perso.== (a woman: *persa*) |\n| I've lost my passport. | ==Ho perso il passaporto.== |\n| Someone has stolen my phone. | ==Mi hanno rubato il telefono.== |\n\n> One number for every emergency in Italy: **112**, *uno uno due*. Say where you are first.",
+          "examples": [
+            {
+              "it": "Ho perso il passaporto.",
+              "en": "I've lost my passport."
+            },
+            {
+              "it": "Mi hanno rubato la borsa.",
+              "en": "Someone has stolen my bag."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a1-06-l6-e04",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "Aiuto!",
+              "right": "Help!"
+            },
+            {
+              "left": "Non capisco.",
+              "right": "I don't understand."
+            },
+            {
+              "left": "Può ripetere?",
+              "right": "Can you repeat that?"
+            },
+            {
+              "left": "Ho perso il treno.",
+              "right": "I've missed the train."
+            },
+            {
+              "left": "Chiami un'ambulanza!",
+              "right": "Call an ambulance!"
+            }
+          ],
+          "explanation": "Learn these as whole phrases: no grammar needed when you are in a hurry."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a1-06-l6-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Mi hanno rubato la borsa alla stazione.",
+          "question": "What happened?",
+          "options": [
+            "A bag was stolen",
+            "A bag was found",
+            "Someone missed a train"
+          ],
+          "answer": 0,
+          "explanation": "Mi hanno rubato… means someone has stolen my…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-06-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Non capisco. Può ___ più piano, per favore?",
+          "answers": [
+            "parlare"
+          ],
+          "explanation": "Può + infinitive: può parlare.",
+          "hint": "to speak"
+        },
+        {
+          "type": "sentence_build",
+          "id": "a1-06-l6-e07",
+          "stage": "practise",
+          "instruction": "Tocca le parole in ordine.",
+          "translation": "I've lost my passport.",
+          "tiles": [
+            "Ho",
+            "perso",
+            "il",
+            "passaporto"
+          ],
+          "distractors": [
+            "Sono",
+            "la"
+          ],
+          "explanation": "Ho perso + the thing you have lost."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-06-l6-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Chiami un'ambulanza, per favore!",
+          "answers": [
+            "Chiami un'ambulanza, per favore!"
+          ],
+          "explanation": "Un'ambulanza takes an apostrophe because it is feminine."
+        },
+        {
+          "type": "roleplay",
+          "id": "a1-06-l6-e09",
+          "stage": "use",
+          "instruction": "Recita la scena ad alta voce.",
+          "scenario": "You call 112 in Rome. You are at number 12, via Roma.",
+          "partnerVoice": "woman",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Emergenza, uno uno due. Che cosa è successo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi hanno rubato il telefono.",
+              "hint": "Say that someone has stolen your phone.",
+              "keywords": [
+                "rubato|perso|ambulanza|aiuto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Dove si trova?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sono in via Roma, al numero dodici.",
+              "hint": "Say where you are: via Roma, number 12.",
+              "keywords": [
+                "via roma",
+                "dodici"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Va bene. Arriviamo subito."
+            }
+          ]
+        }
+      ]
     }
   ],
   "vocabulary": [
@@ -971,6 +1159,36 @@
       "it": "Scusi,",
       "en": "Excuse me,",
       "example": "Scusi, dov'è la fermata?"
+    },
+    {
+      "it": "Può ripetere?",
+      "en": "Can you repeat that?",
+      "example": "Scusi, può ripetere?"
+    },
+    {
+      "it": "Può parlare più piano?",
+      "en": "Can you speak more slowly?",
+      "example": "Può parlare più piano, per favore?"
+    },
+    {
+      "it": "Che cosa significa…?",
+      "en": "What does … mean?",
+      "example": "Che cosa significa «binario»?"
+    },
+    {
+      "it": "Aiuto!",
+      "en": "Help!",
+      "example": "Aiuto! Chiami il 112!"
+    },
+    {
+      "it": "Ho perso…",
+      "en": "I've lost…",
+      "example": "Ho perso il passaporto."
+    },
+    {
+      "it": "Mi hanno rubato…",
+      "en": "Someone has stolen my…",
+      "example": "Mi hanno rubato la borsa."
     }
   ],
   "grammarTips": [

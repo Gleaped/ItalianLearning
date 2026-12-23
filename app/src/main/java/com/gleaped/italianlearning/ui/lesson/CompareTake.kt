@@ -143,7 +143,7 @@ fun TakeStrips(look: TakeLook) {
         Strip("Model", look.model, longest, MaterialTheme.colorScheme.primary)
         Strip("You", look.mine, longest, MaterialTheme.colorScheme.tertiary)
         Text(
-            look.melody ?: "Tall bars are strong syllables. A long consonant shows as a gap.",
+            look.melody ?: look.caption,
             style = MaterialTheme.typography.bodySmall,
         )
     }

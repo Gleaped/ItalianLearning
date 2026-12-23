@@ -30,7 +30,7 @@ class RadioPlayer(
     private val player = VoicePlayer()
     private var generation = 0
     private var lines: List<RadioLine> = emptyList()
-    private var slow = false
+    private var pace = 1f
     private var pauseMs = 1_400L
     private var ttsReady = false
 
@@ -76,12 +76,13 @@ class RadioPlayer(
         })
     }
 
-    fun play(lines: List<RadioLine>, from: Int, slow: Boolean, pauseMs: Long) {
+    /** [pace] 1 is the speed the lines were recorded at. */
+    fun play(lines: List<RadioLine>, from: Int, pace: Float, pauseMs: Long) {
         stop()
         if (from !in lines.indices) return
         this.lines = lines
         anyAudible = false
-        this.slow = slow
+        this.pace = pace
         this.pauseMs = pauseMs
         _finished.value = false
         _playing.value = true
@@ -110,7 +111,7 @@ class RadioPlayer(
         if (audible) anyAudible = true
         if (files != null) {
             shared.stop()
-            player.play(files, speed = if (slow) 0.8f else 1.0f, gapMs = if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
+            player.play(files, speed = pace, gapMs = if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
             return
         }
         if (!ttsReady) {
@@ -118,7 +119,7 @@ class RadioPlayer(
             if (anyAudible) handler.post { playAt(index + 1, mine) } else handler.postDelayed({ next(index, mine) }, 400L + text.length * 60L)
             return
         }
-        tts.setSpeechRate(if (slow) 0.7f else 0.95f)
+        tts.setSpeechRate(0.95f * pace)
         // A text is one voice from beginning to end.
         val turns = line.sentences.ifEmpty { SpeakableText.dialogueTurns(text) }
         val second = line.sentences.isEmpty() && turns.size > 1 && SpeakerGender.startsSecond(turns)

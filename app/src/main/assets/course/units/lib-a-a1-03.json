@@ -33,7 +33,7 @@
             "L'autobus"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo.»"
+          "explanation": "You hear: «Prenda la metropolitana, linea gialla, e scenda alla fermata Duomo.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Dieci euro"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Costa dodici euro, ma per gli studenti l'ingresso costa sei euro.»"
+          "explanation": "You hear: «Costa dodici euro, ma per gli studenti l'ingresso costa sei euro.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Il martedì"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Il lunedì è chiuso.»"
+          "explanation": "You hear: «Il lunedì è chiuso.»"
         },
         {
           "type": "flashcard",
@@ -108,7 +108,7 @@
             "Cinque"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Una camera singola per tre notti.»"
+          "explanation": "You hear: «Una camera singola per tre notti.»"
         },
         {
           "type": "listen_choose",
@@ -122,7 +122,7 @@
             "Duecentodieci"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Sì, signor Verdi: camera duecentodieci, al secondo piano.»"
+          "explanation": "You hear: «Sì, signor Verdi: camera duecentodieci, al secondo piano.»"
         },
         {
           "type": "listen_choose",
@@ -136,7 +136,7 @@
             "Fino alle dieci"
           ],
           "answer": 2,
-          "explanation": "Si sente: «La colazione è dalle sette alle dieci, nella sala al piano terra.»"
+          "explanation": "You hear: «La colazione è dalle sette alle dieci, nella sala al piano terra.»"
         },
         {
           "type": "flashcard",
@@ -184,7 +184,7 @@
             "Neve"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Al Nord il cielo è nuvoloso, con pioggia nel pomeriggio.»"
+          "explanation": "You hear: «Al Nord il cielo è nuvoloso, con pioggia nel pomeriggio.»"
         },
         {
           "type": "listen_choose",
@@ -198,7 +198,7 @@
             "Venti"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Al Centro c'è il sole, con quindici gradi a Roma.»"
+          "explanation": "You hear: «Al Centro c'è il sole, con quindici gradi a Roma.»"
         },
         {
           "type": "listen_choose",
@@ -212,7 +212,7 @@
             "Nel fine settimana"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Nel fine settimana il tempo migliora in tutta Italia.»"
+          "explanation": "You hear: «Nel fine settimana il tempo migliora in tutta Italia.»"
         },
         {
           "type": "flashcard",
@@ -259,7 +259,7 @@
             "Da due giorni"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Non sto bene: ho mal di testa e un po' di febbre da due giorni.»"
+          "explanation": "You hear: «Non sto bene: ho mal di testa e un po' di febbre da due giorni.»"
         },
         {
           "type": "listen_choose",
@@ -273,7 +273,7 @@
             "Due"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Prenda una pastiglia la mattina e una la sera.»"
+          "explanation": "You hear: «Prenda una pastiglia la mattina e una la sera.»"
         },
         {
           "type": "listen_choose",
@@ -287,7 +287,7 @@
             "Tra un mese circa"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Torni da me tra una settimana.»"
+          "explanation": "You hear: «Torni da me tra una settimana.»"
         },
         {
           "type": "flashcard",

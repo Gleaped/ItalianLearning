@@ -162,6 +162,7 @@
           "stage": "use",
           "instruction": "Di' i numeri ad alta voce.",
           "prompt": "Conta da uno a dieci ad alta voce.",
+          "promptHelp": "Count from one to ten.",
           "keywords": [
             "uno",
             "due",
@@ -317,6 +318,7 @@
           "stage": "use",
           "instruction": "Leggi ad alta voce.",
           "prompt": "Leggi questi numeri: 21, 38, 53, 67, 82, 99.",
+          "promptHelp": "Read these numbers.",
           "keywords": [
             "ventuno",
             "trentotto",
@@ -326,6 +328,172 @@
             "novantanove"
           ],
           "modelAnswer": "Ventuno, trentotto, cinquantatré, sessantasette, ottantadue, novantanove."
+        }
+      ]
+    },
+    {
+      "id": "a1-05-l7",
+      "title": "Che giorno è?",
+      "minutes": 8,
+      "goal": "You can say the day, the month and the date.",
+      "takeaway": "Il + number + month: il due maggio. Only the first is different: il primo.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-05-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli il numero.",
+          "prompt": "Which word means 30?",
+          "options": [
+            "trenta",
+            "tredici",
+            "tre",
+            "trecento"
+          ],
+          "answer": 0,
+          "explanation": "Trenta is 30; tredici is 13."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-05-l7-e02",
+          "topic": "numeri-ore-date",
+          "stage": "learn",
+          "title": "I giorni della settimana",
+          "body": "The days have no capital letter.\n\n| | |\n|---|---|\n| Monday | ==lunedì== |\n| Tuesday | ==martedì== |\n| Wednesday | ==mercoledì== |\n| Thursday | ==giovedì== |\n| Friday | ==venerdì== |\n| Saturday | ==sabato== |\n| Sunday | ==domenica== |\n\n> *Lunedì* alone is this Monday. With the article it is every Monday: *il lunedì*, but *la domenica*.",
+          "examples": [
+            {
+              "it": "Lunedì lavoro.",
+              "en": "I work on Monday."
+            },
+            {
+              "it": "La domenica dormo molto.",
+              "en": "On Sundays I sleep a lot."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-05-l7-e03",
+          "topic": "numeri-ore-date",
+          "stage": "learn",
+          "title": "I mesi e la data",
+          "body": "| | |\n|---|---|\n| gennaio, febbraio, marzo | January, February, March |\n| aprile, maggio, giugno | April, May, June |\n| luglio, agosto, settembre | July, August, September |\n| ottobre, novembre, dicembre | October, November, December |\n\nA date is **il + number + month**: *il due maggio*. The first day is ==il primo==. Before *otto* and *undici* use ==l'==: *l'otto marzo*.",
+          "examples": [
+            {
+              "it": "Oggi è il due maggio.",
+              "en": "Today is the second of May."
+            },
+            {
+              "it": "La festa è il primo giugno.",
+              "en": "The party is on the first of June."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a1-05-l7-e04",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "gennaio",
+              "right": "January"
+            },
+            {
+              "left": "giugno",
+              "right": "June"
+            },
+            {
+              "left": "luglio",
+              "right": "July"
+            },
+            {
+              "left": "agosto",
+              "right": "August"
+            },
+            {
+              "left": "ottobre",
+              "right": "October"
+            }
+          ],
+          "explanation": "Giugno and luglio sound alike: giugno (June) has gn, luglio (July) has gl."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a1-05-l7-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "La festa è sabato undici giugno.",
+          "question": "When is the party?",
+          "options": [
+            "Saturday 11 June",
+            "Saturday 11 July",
+            "Sunday 11 June",
+            "Saturday 12 June"
+          ],
+          "answer": 0,
+          "explanation": "Sabato is Saturday, undici is 11 and giugno is June."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-05-l7-e06",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Oggi è martedì, domani è ___.",
+          "answers": [
+            "mercoledì"
+          ],
+          "explanation": "After martedì (Tuesday) comes mercoledì (Wednesday).",
+          "hint": "Wednesday"
+        },
+        {
+          "type": "error_correction",
+          "id": "a1-05-l7-e07",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "La festa è il uno maggio.",
+          "answers": [
+            "La festa è il primo maggio."
+          ],
+          "explanation": "The first day of a month is il primo. All the others use the plain number."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a1-05-l7-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Oggi è l'otto marzo.",
+          "answers": [
+            "Oggi è l'otto marzo."
+          ],
+          "explanation": "Before otto the article is l': l'otto marzo."
+        },
+        {
+          "type": "translate",
+          "id": "a1-05-l7-e09",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "Today is Thursday.",
+          "answers": [
+            "Oggi è giovedì."
+          ],
+          "explanation": "Giovedì has an accent, like all the days from lunedì to venerdì.",
+          "also": [
+            "È giovedì[| oggi]"
+          ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-05-l7-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Quando è il tuo compleanno? Say the day and the month of your birthday.",
+          "keywords": [
+            "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
+          ],
+          "modelAnswer": "Il mio compleanno è il tre settembre."
         }
       ]
     },
@@ -623,9 +791,10 @@
           "instruction": "Scrivi la forma giusta.",
           "sentence": "Quanto ___ i panini?",
           "answers": [
-            "costano"
+            "costano",
+            "vengono"
           ],
-          "explanation": "I panini is plural, so the verb is costano."
+          "explanation": "I panini is plural, so the verb is costano. In shops you also hear vengono."
         },
         {
           "type": "listen_transcribe",
@@ -664,6 +833,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Sei in pasticceria. Chiedi il prezzo di un cornetto e di due panini.",
+          "promptHelp": "You're in a cake shop. Ask the price of a croissant and of two sandwiches.",
           "keywords": [
             "quanto costa",
             "quanto costano"
@@ -850,6 +1020,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Sei al mercato. Chiedi un chilo di mele e mezzo chilo di pomodori.",
+          "promptHelp": "You're at the market. Ask for a kilo of apples and half a kilo of tomatoes.",
           "keywords": [
             "un chilo di",
             "mezzo chilo di"
@@ -1022,6 +1193,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Sei al bar. Indica due cose e di' che cosa vuoi e che cosa non vuoi.",
+          "promptHelp": "You're at the bar. Point at two things and say which one you want and which one you don't.",
           "keywords": [
             "questo|questa|questi|queste",
             "quello|quella|quelli|quelle"
@@ -1131,6 +1303,36 @@
       "it": "Desidera?",
       "en": "What would you like? (polite)",
       "example": "Buongiorno, desidera?"
+    },
+    {
+      "it": "lunedì",
+      "en": "Monday",
+      "example": "Lunedì lavoro."
+    },
+    {
+      "it": "sabato",
+      "en": "Saturday",
+      "example": "La festa è sabato."
+    },
+    {
+      "it": "la domenica",
+      "en": "Sunday, on Sundays",
+      "example": "La domenica dormo molto."
+    },
+    {
+      "it": "il mese",
+      "en": "month",
+      "example": "Maggio è un bel mese."
+    },
+    {
+      "it": "oggi",
+      "en": "today",
+      "example": "Oggi è giovedì."
+    },
+    {
+      "it": "domani",
+      "en": "tomorrow",
+      "example": "Domani è mercoledì."
     }
   ],
   "grammarTips": [

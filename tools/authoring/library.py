@@ -95,7 +95,8 @@ def _cloze(lid, text):
     return {"type": "cloze_text", "id": f"{lid}-e2", "stage": "practise", "title": "Completa il testo",
             "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
             "text": " ".join(tokens), "gaps": [{"answers": [a], "options": options} for a in answers],
-            "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."}
+            "explanation": "Read the whole sentence again: the right word depends on what comes before and after it." if re.search(r"-a[12]-", lid)
+            else "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."}
 
 
 def reading_lesson(uid, n, title, text, qs, cards):

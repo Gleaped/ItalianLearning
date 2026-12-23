@@ -130,7 +130,8 @@
             "Che bello, sono contento per te!"
           ],
           "question": "Ascolta le frasi e toccale nell'ordine giusto.",
-          "explanation": "Good news is followed by a question, an answer and a warm reaction."
+          "explanation": "Good news is followed by a question, an answer and a warm reaction.",
+          "dialogue": true
         },
         {
           "type": "gap_listen",
@@ -187,6 +188,125 @@
             "posso|ti aiuto|se hai bisogno|se vuoi"
           ],
           "modelAnswer": "Mi dispiace molto! Se vuoi, posso aiutarti a cercare un nuovo lavoro."
+        }
+      ]
+    },
+    {
+      "id": "sp-b1-l3",
+      "title": "Le parole si legano",
+      "minutes": 8,
+      "goal": "You can catch and say the small words that run together: ce l'ho, non ce n'è, te l'ha detto.",
+      "takeaway": "Ce l'ho is said as one word. Listen for the whole block, not for its pieces.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "shadow",
+          "id": "sp-b1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Non ce l'ho con te, è che non me l'aspettavo.",
+          "translation": "I'm not angry with you, I just didn't expect it."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l3-e02",
+          "topic": "pronomi-combinati",
+          "stage": "learn",
+          "title": "Un solo respiro",
+          "body": "In real speech the small words lean on the next one, with no pause.\n\n| scritto | si sente |\n|---|---|\n| ce l'ho | celò |\n| non ce n'è | noncenè |\n| te l'ha detto | telàdetto |\n| dov'è | dovè |\n\n> Two equal vowels melt into one: *una amica* → *un'amica*, *la arancia* → *l'arancia*.",
+          "examples": [
+            {
+              "it": "Le chiavi? Non ce l'ho io.",
+              "en": "The keys? I haven't got them."
+            },
+            {
+              "it": "Di latte non ce n'è più.",
+              "en": "There's no milk left."
+            }
+          ]
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-b1-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Il telefono? Non ce l'ho.",
+          "text": "Il telefono? Non ___.",
+          "answers": [
+            "ce l'ho"
+          ],
+          "explanation": "Ce l'ho: I have got it. The ce only helps the sound."
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-b1-l3-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Il pane è finito, non ce n'è più.",
+          "text": "Il pane è finito, non ___ più.",
+          "answers": [
+            "ce n'è"
+          ],
+          "explanation": "Ce n'è: there is some (of it)."
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-b1-l3-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Chi te l'ha detto?",
+          "text": "Chi ___ detto?",
+          "answers": [
+            "te l'ha"
+          ],
+          "explanation": "Te + lo + ha: who told you that?"
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-b1-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Domani gliene parlo io.",
+          "text": "Domani ___ io.",
+          "answers": [
+            "gliene parlo"
+          ],
+          "explanation": "Gliene: to him or her, about it."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l3-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Me l'ha portato Sara stamattina.",
+          "question": "Who brought it?",
+          "options": [
+            "Sara, this morning",
+            "The speaker, to Sara",
+            "Nobody yet"
+          ],
+          "answer": 0,
+          "explanation": "Me l'ha portato: she brought it to me."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l3-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Dov'è l'orologio? Ce l'ha Anna.",
+          "translation": "Where's the watch? Anna has got it."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l3-e09",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Un amico cerca il suo telefono e ti chiede se ce l'hai tu. Rispondi, e di' dove potrebbe essere.",
+          "keywords": [
+            "ce l'ho|ce l'hai|l'ho visto|l'ho preso",
+            "potrebbe|forse|sarà|magari|prova"
+          ],
+          "modelAnswer": "No, non ce l'ho io. Forse l'hai lasciato in macchina."
         }
       ]
     }

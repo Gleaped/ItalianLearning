@@ -33,7 +33,7 @@
             "Per un'offerta di telefono"
           ],
           "answer": 1,
-          "explanation": "Si sente: «La chiamo per l'appartamento di via Verdi, quello al terzo piano.»"
+          "explanation": "You hear: «La chiamo per l'appartamento di via Verdi, quello al terzo piano.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "Duecentomila euro"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il proprietario è disposto ad abbassare il prezzo: da duecentoventimila a duecentomila euro.»"
+          "explanation": "You hear: «Il proprietario è disposto ad abbassare il prezzo: da duecentoventimila a duecentomila euro.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Lunedì mattina o mercoledì alle diciotto"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Se vuole, può visitare l'appartamento domani alle diciassette oppure venerdì mattina alle dieci.»"
+          "explanation": "You hear: «Se vuole, può visitare l'appartamento domani alle diciassette oppure venerdì mattina alle dieci.»"
         },
         {
           "type": "listen_choose",
@@ -75,7 +75,7 @@
             "Tre camere e un garage"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Ci sono due camere, un grande salotto e un balcone con vista sul parco.»"
+          "explanation": "You hear: «Ci sono due camere, un grande salotto e un balcone con vista sul parco.»"
         },
         {
           "type": "flashcard",
@@ -123,7 +123,7 @@
             "Dalle otto alle sei"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Cominciamo con una buona notizia: da lunedì la biblioteca comunale è aperta anche la domenica mattina, dalle nove alle tredici.»"
+          "explanation": "You hear: «Cominciamo con una buona notizia: da lunedì la biblioteca comunale è aperta anche la domenica mattina, dalle nove alle tredici.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Ogni ora"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Un'altra novità riguarda i trasporti: la linea sette dell'autobus passa ogni dieci minuti, e non più ogni venti.»"
+          "explanation": "You hear: «Un'altra novità riguarda i trasporti: la linea sette dell'autobus passa ogni dieci minuti, e non più ogni venti.»"
         },
         {
           "type": "listen_choose",
@@ -151,7 +151,7 @@
             "Per un mese"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Attenzione, invece, ai lavori in via Garibaldi: la strada è chiusa fino a venerdì e il traffico è deviato su via Mazzini.»"
+          "explanation": "You hear: «Attenzione, invece, ai lavori in via Garibaldi: la strada è chiusa fino a venerdì e il traffico è deviato su via Mazzini.»"
         },
         {
           "type": "listen_choose",
@@ -165,7 +165,7 @@
             "Una gara di corsa per bambini"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Infine, sabato prossimo c'è il mercatino dell'usato in piazza, dalle otto alle sei.»"
+          "explanation": "You hear: «Infine, sabato prossimo c'è il mercatino dell'usato in piazza, dalle otto alle sei.»"
         },
         {
           "type": "flashcard",
@@ -212,7 +212,7 @@
             "A mezzogiorno"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Siamo partiti presto, alle sette, perché volevamo evitare il traffico.»"
+          "explanation": "You hear: «Siamo partiti presto, alle sette, perché volevamo evitare il traffico.»"
         },
         {
           "type": "listen_choose",
@@ -226,7 +226,7 @@
             "A piedi"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Abbiamo fatto una passeggiata lungo la riva e poi abbiamo preso il battello per Sirmione.»"
+          "explanation": "You hear: «Abbiamo fatto una passeggiata lungo la riva e poi abbiamo preso il battello per Sirmione.»"
         },
         {
           "type": "listen_choose",
@@ -240,7 +240,7 @@
             "Una barca di legno"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Mio figlio ha comprato un souvenir: una piccola barca di legno.»"
+          "explanation": "You hear: «Mio figlio ha comprato un souvenir: una piccola barca di legno.»"
         },
         {
           "type": "listen_choose",
@@ -254,7 +254,7 @@
             "Era tardi"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Nel pomeriggio ha cominciato a piovere, e così siamo tornati a casa prima del previsto.»"
+          "explanation": "You hear: «Nel pomeriggio ha cominciato a piovere, e così siamo tornati a casa prima del previsto.»"
         },
         {
           "type": "flashcard",
@@ -302,7 +302,7 @@
             "All'ospedale"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Devo andare all'ospedale, ma non conosco bene la zona.»"
+          "explanation": "You hear: «Devo andare all'ospedale, ma non conosco bene la zona.»"
         },
         {
           "type": "listen_choose",
@@ -316,7 +316,7 @@
             "Alla chiesa"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini.»"
+          "explanation": "You hear: «Siamo in piazza Dante: vada dritto fino al semaforo, poi giri a sinistra in via Mazzini.»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "Dietro la chiesa"
           ],
           "answer": 2,
-          "explanation": "Si sente: «L'ospedale è dietro la chiesa, a destra.»"
+          "explanation": "You hear: «L'ospedale è dietro la chiesa, a destra.»"
         },
         {
           "type": "listen_choose",
@@ -344,7 +344,7 @@
             "Un'ora"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti.»"
+          "explanation": "You hear: «Se preferisce, può prendere l'autobus numero otto: la fermata è qui davanti e il viaggio dura cinque minuti.»"
         },
         {
           "type": "flashcard",

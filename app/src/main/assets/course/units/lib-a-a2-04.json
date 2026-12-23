@@ -33,7 +33,7 @@
             "Ha la febbre"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Mio marito è caduto dalle scale e si è fatto male a una gamba.»"
+          "explanation": "You hear: «Mio marito è caduto dalle scale e si è fatto male a una gamba.»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "In piazza Garibaldi"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Siamo in via Roma, numero otto, al secondo piano.»"
+          "explanation": "You hear: «Siamo in via Roma, numero otto, al secondo piano.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Non si sa"
           ],
           "answer": 1,
-          "explanation": "Si sente: «No, non ha battuto la testa.»"
+          "explanation": "You hear: «No, non ha battuto la testa.»"
         },
         {
           "type": "listen_choose",
@@ -75,7 +75,7 @@
             "Tra dieci minuti"
           ],
           "answer": 2,
-          "explanation": "Si sente: «L'ambulanza arriva tra dieci minuti?»"
+          "explanation": "You hear: «L'ambulanza arriva tra dieci minuti?»"
         },
         {
           "type": "flashcard",
@@ -123,7 +123,7 @@
             "A Roma, vicino all'aeroporto"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Sull'autostrada A uno, tra Bologna e Firenze, ci sono code per un incidente: il traffico è rallentato per otto chilometri.»"
+          "explanation": "You hear: «Sull'autostrada A uno, tra Bologna e Firenze, ci sono code per un incidente: il traffico è rallentato per otto chilometri.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Di tornare indietro"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Si consiglia di uscire a Barberino e di seguire la strada statale.»"
+          "explanation": "You hear: «Si consiglia di uscire a Barberino e di seguire la strada statale.»"
         },
         {
           "type": "listen_choose",
@@ -151,7 +151,7 @@
             "Fino a mezzogiorno"
           ],
           "answer": 0,
-          "explanation": "Si sente: «A Roma il Grande Raccordo Anulare è bloccato nel tratto est per lavori in corso, fino alle undici.»"
+          "explanation": "You hear: «A Roma il Grande Raccordo Anulare è bloccato nel tratto est per lavori in corso, fino alle undici.»"
         },
         {
           "type": "listen_choose",
@@ -165,7 +165,7 @@
             "Una mappa"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Attenzione al ghiaccio sulle strade di montagna: viaggiate con catene a bordo e prudenza.»"
+          "explanation": "You hear: «Attenzione al ghiaccio sulle strade di montagna: viaggiate con catene a bordo e prudenza.»"
         },
         {
           "type": "flashcard",
@@ -212,7 +212,7 @@
             "Trecento euro al mese"
           ],
           "answer": 0,
-          "explanation": "Si sente: «L'affitto è quattrocento euro al mese, spese incluse.»"
+          "explanation": "You hear: «L'affitto è quattrocento euro al mese, spese incluse.»"
         },
         {
           "type": "listen_choose",
@@ -226,7 +226,7 @@
             "Nessuno"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Ci sono altri due coinquilini: uno studente e una ragazza che lavora.»"
+          "explanation": "You hear: «Ci sono altri due coinquilini: uno studente e una ragazza che lavora.»"
         },
         {
           "type": "listen_choose",
@@ -240,7 +240,7 @@
             "Fino a mezzanotte"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Può portare gli ospiti, ma non dopo mezzanotte.»"
+          "explanation": "You hear: «Può portare gli ospiti, ma non dopo mezzanotte.»"
         },
         {
           "type": "listen_choose",
@@ -254,7 +254,7 @@
             "Duecento euro"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Se le interessa, deve lasciare una caparra di ottocento euro.»"
+          "explanation": "You hear: «Se le interessa, deve lasciare una caparra di ottocento euro.»"
         },
         {
           "type": "flashcard",
@@ -302,7 +302,7 @@
             "La città"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Per noi è stato un anno ricco di cambiamenti: mia moglie ha cambiato lavoro, i bambini hanno cominciato la scuola media e noi ci siamo trasferiti in una casa più grande, con un giardino.»"
+          "explanation": "You hear: «Per noi è stato un anno ricco di cambiamenti: mia moglie ha cambiato lavoro, i bambini hanno cominciato la scuola media e noi ci siamo trasferiti in una casa più grande, con un giardino.»"
         },
         {
           "type": "listen_choose",
@@ -316,7 +316,7 @@
             "In montagna con gli amici"
           ],
           "answer": 1,
-          "explanation": "Si sente: «A Natale saremo a casa dei nonni, in Toscana…»"
+          "explanation": "You hear: «A Natale saremo a casa dei nonni, in Toscana…»"
         },
         {
           "type": "listen_choose",
@@ -330,7 +330,7 @@
             "Pesce"
           ],
           "answer": 1,
-          "explanation": "Si sente: «A Natale saremo a casa dei nonni, in Toscana, dove prepareremo il tradizionale pranzo con i tortellini in brodo.»"
+          "explanation": "You hear: «A Natale saremo a casa dei nonni, in Toscana, dove prepareremo il tradizionale pranzo con i tortellini in brodo.»"
         },
         {
           "type": "listen_choose",
@@ -344,7 +344,7 @@
             "Una festa in giardino"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Speriamo di vedervi presto: in primavera facciamo una grande festa nel nuovo giardino.»"
+          "explanation": "You hear: «Speriamo di vedervi presto: in primavera facciamo una grande festa nel nuovo giardino.»"
         },
         {
           "type": "flashcard",

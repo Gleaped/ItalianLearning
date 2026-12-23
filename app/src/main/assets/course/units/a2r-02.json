@@ -132,7 +132,6 @@
             "Da bambino abitavo in un piccolo paese.",
             "Da bambina abitavo in un piccolo paese."
           ],
-          "slow": true,
           "explanation": "Da bambino/a + imperfetto for a situation that lasted."
         },
         {
@@ -141,6 +140,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Dove abitavi da bambino? Con chi abitavi?",
+          "promptHelp": "Where did you live as a child? Who with?",
           "keywords": [
             "abitavo|abitavamo|vivevo",
             "con"
@@ -334,8 +334,7 @@
           "answers": [
             "Da piccolo abitavo in campagna."
           ],
-          "explanation": "da piccolo / da bambino = as a child",
-          "slow": true
+          "explanation": "da piccolo / da bambino = as a child"
         },
         {
           "type": "speak_respond",
@@ -343,6 +342,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Com'eri da bambino? Di' tre cose: come eri, che cosa facevi, che cosa bevevi.",
+          "promptHelp": "What were you like as a child? Say three things: what you were like, what you did, what you drank.",
           "keywords": [
             "ero",
             "facevo|giocavo|andavo",
@@ -487,8 +487,7 @@
           "answers": [
             "Di solito facevo colazione al bar."
           ],
-          "explanation": "di solito = usually",
-          "slow": true
+          "explanation": "di solito = usually"
         },
         {
           "type": "free_write",
@@ -522,6 +521,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa facevi sempre d'estate quando avevi dieci anni?",
+          "promptHelp": "What did you always do in the summer when you were ten?",
           "keywords": [
             "andavo|andavamo|facevo|facevamo|giocavo|giocavamo|passavo|passavamo",
             "sempre|ogni|di solito|spesso"
@@ -668,8 +668,7 @@
           "answers": [
             "Ogni estate andavamo al mare."
           ],
-          "explanation": "ogni estate = every summer",
-          "slow": true
+          "explanation": "ogni estate = every summer"
         },
         {
           "type": "speak_respond",
@@ -677,6 +676,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Descrivi la casa o la scuola di quando avevi dieci anni. Com'era? Che cosa c'era?",
+          "promptHelp": "Describe your home or school when you were ten. What was it like? What was there?",
           "keywords": [
             "era|erano",
             "c'era|c'erano|aveva"

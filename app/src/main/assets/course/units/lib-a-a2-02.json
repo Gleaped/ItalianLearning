@@ -33,7 +33,7 @@
             "In albergo"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Sabato mattina ci troviamo alle nove alla stazione…»"
+          "explanation": "You hear: «Sabato mattina ci troviamo alle nove alla stazione…»"
         },
         {
           "type": "listen_choose",
@@ -47,7 +47,7 @@
             "A Bergamo"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo.»"
+          "explanation": "You hear: «Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo.»"
         },
         {
           "type": "listen_choose",
@@ -61,7 +61,7 @@
             "Prendere il treno"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo.»"
+          "explanation": "You hear: «Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo.»"
         },
         {
           "type": "listen_choose",
@@ -75,7 +75,7 @@
             "Entro giovedì"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Se avete domande, scrivetemi un messaggio entro giovedì.»"
+          "explanation": "You hear: «Se avete domande, scrivetemi un messaggio entro giovedì.»"
         },
         {
           "type": "flashcard",
@@ -123,7 +123,7 @@
             "Per cancellare un appuntamento"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Ho letto il suo curriculum e vorrei invitarla a un colloquio.»"
+          "explanation": "You hear: «Ho letto il suo curriculum e vorrei invitarla a un colloquio.»"
         },
         {
           "type": "listen_choose",
@@ -137,7 +137,7 @@
             "Martedì alle dieci e trenta"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il colloquio è fissato per martedì prossimo alle dieci e trenta, nel nostro ufficio in via Milano, numero ventidue.»"
+          "explanation": "You hear: «Il colloquio è fissato per martedì prossimo alle dieci e trenta, nel nostro ufficio in via Milano, numero ventidue.»"
         },
         {
           "type": "listen_choose",
@@ -151,7 +151,7 @@
             "Una lettera"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Porti il documento di identità e una copia del curriculum.»"
+          "explanation": "You hear: «Porti il documento di identità e una copia del curriculum.»"
         },
         {
           "type": "listen_choose",
@@ -165,7 +165,7 @@
             "Dieci minuti"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Il colloquio dura circa quarantacinque minuti e incontrerà due persone.»"
+          "explanation": "You hear: «Il colloquio dura circa quarantacinque minuti e incontrerà due persone.»"
         },
         {
           "type": "flashcard",
@@ -213,7 +213,7 @@
             "Seicento euro"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Il frigorifero costa seicento euro invece di ottocento.»"
+          "explanation": "You hear: «Il frigorifero costa seicento euro invece di ottocento.»"
         },
         {
           "type": "listen_choose",
@@ -227,7 +227,7 @@
             "Il trasporto gratuito"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Chi compra due elettrodomestici ottiene il trasporto gratuito a casa.»"
+          "explanation": "You hear: «Chi compra due elettrodomestici ottiene il trasporto gratuito a casa.»"
         },
         {
           "type": "listen_choose",
@@ -241,7 +241,7 @@
             "Un anno"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Inoltre, la garanzia dura tre anni invece di due.»"
+          "explanation": "You hear: «Inoltre, la garanzia dura tre anni invece di due.»"
         },
         {
           "type": "listen_choose",
@@ -255,7 +255,7 @@
             "In via Dante, vicino al cinema"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Venite a trovarci in via Dante, numero quindici, vicino al cinema.»"
+          "explanation": "You hear: «Venite a trovarci in via Dante, numero quindici, vicino al cinema.»"
         },
         {
           "type": "flashcard",
@@ -303,7 +303,7 @@
             "Una festa di compleanno"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Senti, sabato sera faccio una cena a casa mia.»"
+          "explanation": "You hear: «Senti, sabato sera faccio una cena a casa mia.»"
         },
         {
           "type": "listen_choose",
@@ -317,7 +317,7 @@
             "Una lasagna e un dolce"
           ],
           "answer": 2,
-          "explanation": "Si sente: «Cucino io: una lasagna e poi un dolce.»"
+          "explanation": "You hear: «Cucino io: una lasagna e poi un dolce.»"
         },
         {
           "type": "listen_choose",
@@ -331,7 +331,7 @@
             "Il pane e una bottiglia d'acqua"
           ],
           "answer": 1,
-          "explanation": "Si sente: «Se hai tempo, portane una bottiglia di rosso.»"
+          "explanation": "You hear: «Se hai tempo, portane una bottiglia di rosso.»"
         },
         {
           "type": "listen_choose",
@@ -345,7 +345,7 @@
             "Con il citofono"
           ],
           "answer": 0,
-          "explanation": "Si sente: «Ah, ricordati che il portone si apre solo con il codice: è il due, sette, uno, nove.»"
+          "explanation": "You hear: «Ah, ricordati che il portone si apre solo con il codice: è il due, sette, uno, nove.»"
         },
         {
           "type": "flashcard",

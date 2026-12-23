@@ -69,6 +69,7 @@ object WhatsNew {
         WhatsNewNote(58, "New: more to do after B2. A unit about what Italians mean but don't say (irony, a kind refusal, words for hard moments), four recordings of people talking as they really do, a friend with a very big favour to ask, gossip at the coffee machine, and a drill on word families. When the course is done, the daily plan goes on with your own writing and speaking."),
         WhatsNewNote(59, "New: your diary and essays are safer. Every text is kept, a draft goes away only once the text is really stored, and a backup can be restored without staying on the screen."),
         WhatsNewNote(60, "New: after a break the cards come back over three easy days, the words you most likely still know first. Oggi counts every day of Italian you have ever done. And at the end of a session the app may ask what your Italian is for."),
+        WhatsNewNote(61, "New: ten short lessons for everyday Italy and for your ear: days and dates, asking for help, your morning, first words about yesterday, colours, station announcements, telling a story in order, which part of a word is strong, and how words run together. In the first levels, questions now have their English underneath."),
     )
 
     /** The newest note the learner has not dismissed yet. */

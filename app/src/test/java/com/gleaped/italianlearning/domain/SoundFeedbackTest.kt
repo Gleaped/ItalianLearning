@@ -5,6 +5,7 @@ import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.practice.SoundDrill
 import com.gleaped.italianlearning.domain.practice.SoundScore
+import com.gleaped.italianlearning.domain.speech.ListenFor
 import com.gleaped.italianlearning.domain.speech.PairSaid
 import com.gleaped.italianlearning.domain.speech.SoundHint
 import com.gleaped.italianlearning.domain.srs.Cards
@@ -30,6 +31,9 @@ class SoundFeedbackTest {
         assertTrue("last vowel" in SoundHint.of("sono arrivato", "Sono arrivata.")!!)
         assertTrue("always k" in SoundHint.between("anche", "ance")!!)
         assertNull(SoundHint.of("vorrei un cane", "Vorrei un gatto."))
+        assertTrue("gli" in SoundHint.between("figlio", "filo")!!)
+        assertTrue("last vowel: parlò" in SoundHint.of("ieri parlo con marta", "Ieri parlò con Marta.")!!)
+        assertNull(SoundHint.of("ieri parlò con marta", "Ieri parlò con Marta."))
         assertNull(SoundHint.of("vorrei un gatto", "Vorrei un gatto."))
     }
 
@@ -41,6 +45,13 @@ class SoundFeedbackTest {
         assertEquals(PairSaid.Said.CLOSER_TO_OTHER, PairSaid.judge(listOf("papa"), "papà", "papa"))
         assertEquals(PairSaid.Said.TARGET, PairSaid.judge(listOf("Papà."), "papà", "papa"))
         assertEquals(PairSaid.Said.UNCLEAR, PairSaid.judge(listOf("boh"), "papà", "papa"))
+    }
+
+    @Test
+    fun `only a stopped double leaves a gap in the picture`() {
+        assertTrue("gap: is yours" in ListenFor.look("Vorrei un gatto."))
+        assertTrue("no gap" in ListenFor.look("La palla è rossa."))
+        assertTrue("strong syllables" in ListenFor.look("La casa è bella e grande.".replace("bella", "bianca")))
     }
 
     @Test

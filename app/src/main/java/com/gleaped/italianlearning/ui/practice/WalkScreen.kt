@@ -90,7 +90,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
     val chosen = cards
     val steps = remember(chosen) { WalkRound.sequence(chosen?.size ?: 0) }
     val prompts = remember(chosen, steps) {
-        chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian) } }.orEmpty()
+        chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian, c[it.card].example.takeIf { _ -> it.pass > 0 }) } }.orEmpty()
     }
     heard.value = { index ->
         GuidedSessionHolder.touch()
@@ -182,6 +182,9 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
                                 color = MaterialTheme.colorScheme.primary,
                                 textAlign = TextAlign.Center,
                             )
+                            prompts[index].example?.takeIf { answered }?.let {
+                                Text(it, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                            }
                             Text("${index + 1} of ${prompts.size}", style = MaterialTheme.typography.labelMedium)
                         }
                     }

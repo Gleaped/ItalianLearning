@@ -428,6 +428,7 @@ class LearningRepository(private val db: AppDatabase) {
                     dueEpochDay = c.dueEpochDay,
                     lapses = c.lapses,
                     firstEpochDay = c.firstReviewedEpochDay,
+                    example = com.gleaped.italianlearning.domain.practice.WalkRound.example(c.example),
                 )
             }
     }

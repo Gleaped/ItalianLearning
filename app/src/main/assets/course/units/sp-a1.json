@@ -56,7 +56,7 @@
             "shovel",
             "ball"
           ],
-          "explanation": "Palla has a long l: hold it before you release the sound."
+          "explanation": "Pala has a short l: touch it lightly and make the a before it longer. In palla you stay on the l."
         },
         {
           "type": "minimal_pair_say",
@@ -88,7 +88,7 @@
             "thirst",
             "seven"
           ],
-          "explanation": "Sette has a long t, held for a beat."
+          "explanation": "Sete has one t: a long e, then a quick t. In sette you hold the t for a beat."
         },
         {
           "type": "listen_choose",
@@ -124,6 +124,7 @@
           "stage": "use",
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Come ti chiami e di dove sei?",
+          "promptHelp": "What's your name and where are you from?",
           "keywords": [
             "mi chiamo|sono",
             "sono di|vengo da"
@@ -167,7 +168,8 @@
             "Grazie, arrivederci!"
           ],
           "question": "Ascolta le frasi e toccale nell'ordine giusto.",
-          "explanation": "A café exchange goes: greeting, order, the price, thanks."
+          "explanation": "A café exchange goes: greeting, order, the price, thanks.",
+          "dialogue": true
         },
         {
           "type": "gap_listen",
@@ -219,11 +221,127 @@
           "stage": "use",
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Ordina un cappuccino e un cornetto.",
+          "promptHelp": "Order a cappuccino and a croissant.",
           "keywords": [
             "vorrei|prendo|un cappuccino",
             "per favore|per piacere|grazie"
           ],
           "modelAnswer": "Vorrei un cappuccino e un cornetto, per favore."
+        }
+      ]
+    },
+    {
+      "id": "sp-a1-l3",
+      "title": "La sillaba forte",
+      "minutes": 7,
+      "goal": "You can hear which part of a word is strong, and say it that way.",
+      "takeaway": "Most words are strong on the second-last syllable. Numero, telefono and parlano are strong earlier.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "shadow",
+          "id": "sp-a1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Il mio numero di telefono è facile.",
+          "translation": "My phone number is easy."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a1-l3-e02",
+          "topic": "pronuncia",
+          "stage": "learn",
+          "title": "Dove cade la voce",
+          "body": "One syllable is louder and longer.\n\n- Most words: the **second-last**: a-==MI==-co, la-==VO==-ro\n- Some words: **earlier**: ==NU==-me-ro, te-==LE==-fo-no, ==ME==-di-co\n- With *loro*: ==PAR==-la-no, ==A==-bi-ta-no\n- With an accent: the **last**: cit-==TÀ==, caf-==FÈ==",
+          "examples": [
+            {
+              "it": "I miei amici abitano a Milano.",
+              "en": "My friends live in Milan."
+            },
+            {
+              "it": "Il caffè è pronto.",
+              "en": "The coffee is ready."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a1-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "numero",
+          "question": "Which syllable is strong?",
+          "options": [
+            "NU-me-ro",
+            "nu-ME-ro",
+            "nu-me-RO"
+          ],
+          "answer": 0,
+          "explanation": "Numero is strong on the first syllable: NU-me-ro."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a1-l3-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "abitano",
+          "question": "Which syllable is strong?",
+          "options": [
+            "A-bi-ta-no",
+            "a-BI-ta-no",
+            "a-bi-TA-no"
+          ],
+          "answer": 0,
+          "explanation": "The strong syllable stays where it is in abito: A-bi-ta-no."
+        },
+        {
+          "type": "minimal_pair_say",
+          "id": "sp-a1-l3-e05",
+          "stage": "practise",
+          "instruction": "Ascolta le due parole e di' solo la prima.",
+          "words": [
+            "papà",
+            "papa"
+          ],
+          "target": 0,
+          "translations": [
+            "dad",
+            "pope"
+          ],
+          "explanation": "Papà is strong at the end, papa at the beginning."
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-a1-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Marta e Luca parlano italiano e abitano a Roma.",
+          "text": "Marta e Luca ___ italiano e ___ a Roma.",
+          "answers": [
+            "parlano",
+            "abitano"
+          ],
+          "explanation": "PAR-la-no, A-bi-ta-no: the ending -ano is weak, so listen for it."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a1-l3-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "I miei amici abitano a Napoli e lavorano in centro.",
+          "translation": "My friends live in Naples and work in the centre."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a1-l3-e08",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Dove abitano i tuoi amici? Say where they live and what they do.",
+          "keywords": [
+            "abitano|vivono",
+            "lavorano|studiano|fanno"
+          ],
+          "modelAnswer": "I miei amici abitano a Firenze. Lavorano in un ristorante."
         }
       ]
     }

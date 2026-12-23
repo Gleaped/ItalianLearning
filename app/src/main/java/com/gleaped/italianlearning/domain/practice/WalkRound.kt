@@ -8,6 +8,8 @@ data class WalkCard(
     val dueEpochDay: Long,
     val lapses: Int,
     val firstEpochDay: Long?,
+    /** A short sentence with the word in it, for its later showings; null when there is none. */
+    val example: String? = null,
 )
 
 /** One prompt in the round: [card] is an index into the chosen cards, [pass] 0 the first time. */
@@ -17,7 +19,7 @@ data class WalkStep(val card: Int, val pass: Int)
  * "In cammino": a hands-free, eyes-free round over deck words, for a walk or the commute.
  * English prompt, a pause to say the Italian aloud, then the Italian twice. Each word comes back
  * after a few others and again later in the round (graduated-interval recall), so it is
- * retrieved three times at growing gaps. It is extra practice: the deck's schedule is untouched.
+ * retrieved three times at growing gaps. From the second time a sentence takes the place of the repeat. It is extra practice: the deck's schedule is untouched.
  */
 object WalkRound {
     const val SIZE = 12
@@ -95,6 +97,11 @@ object WalkRound {
         }
         return out
     }
+
+    /** An example short enough to take in by ear alone. */
+    fun example(text: String?): String? = text?.trim()?.takeIf { it.length in 1..MAX_EXAMPLE }
+
+    private const val MAX_EXAMPLE = 70
 
     /** The English to say as the prompt: the first meaning, without notes in brackets. */
     fun prompt(back: String): String =

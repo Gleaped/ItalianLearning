@@ -189,8 +189,7 @@
           "answers": [
             "In questo momento sto lavorando."
           ],
-          "explanation": "in questo momento = at the moment",
-          "slow": true
+          "explanation": "in questo momento = at the moment"
         },
         {
           "type": "speak_respond",
@@ -328,7 +327,10 @@
           "source": "Che cosa fai?",
           "cue": "Adesso, con stare…",
           "answers": [
-            "Che cosa stai facendo?"
+            "Che cosa stai facendo?",
+            "Che cosa stai facendo adesso?",
+            "Adesso che cosa stai facendo?",
+            "Cosa stai facendo adesso?"
           ],
           "explanation": "Right now: stai + gerundio of fare.",
           "hint": "fare → facendo"
@@ -358,8 +360,7 @@
           "answers": [
             "Mi sto lavando i denti."
           ],
-          "explanation": "lavarsi i denti = to brush one's teeth",
-          "slow": true
+          "explanation": "lavarsi i denti = to brush one's teeth"
         },
         {
           "type": "roleplay",
@@ -530,7 +531,10 @@
           "cue": "Adesso: sto + gerundio",
           "answers": [
             "Ti sto aspettando.",
-            "Sto aspettandoti."
+            "Sto aspettandoti.",
+            "Adesso ti sto aspettando.",
+            "Ti sto aspettando adesso.",
+            "Adesso sto aspettandoti."
           ],
           "explanation": "The pronoun goes before stare (or attaches to the gerundio).",
           "hint": "aspettare → aspettando"
@@ -556,8 +560,7 @@
           "answers": [
             "Aspetta un attimo, mi sto vestendo."
           ],
-          "explanation": "un attimo = a moment",
-          "slow": true
+          "explanation": "un attimo = a moment"
         },
         {
           "type": "speak_respond",
@@ -711,8 +714,7 @@
           "answers": [
             "Sto per uscire di casa."
           ],
-          "explanation": "tra poco = soon, in a moment",
-          "slow": true
+          "explanation": "sto per + infinitive = I am about to: sto per uscire"
         },
         {
           "type": "speak_respond",
@@ -920,8 +922,7 @@
           "answers": [
             "Proprio ora sto uscendo."
           ],
-          "explanation": "proprio ora = right now",
-          "slow": true
+          "explanation": "proprio ora = right now"
         },
         {
           "type": "speak_respond",

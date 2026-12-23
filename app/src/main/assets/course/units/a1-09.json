@@ -196,6 +196,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Hai fratelli o sorelle? Di' una frase.",
+          "promptHelp": "Do you have brothers or sisters? Say one sentence.",
           "keywords": [
             "ho|non ho",
             "fratello|sorella|fratelli|sorelle|figlio unico|figlia unica"
@@ -351,13 +352,15 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Scusa {name}, questo telefono è tuo?",
-              "hint": "Say no, it is not yours."
+              "text": "Scusa {name}, questo telefono è tuo?"
             },
             {
               "speaker": "you",
               "text": "No, non è mio. Il mio è qui.",
-              "hint": "No, non è mio."
+              "hint": "Say that it isn't yours: No, non è mio.",
+              "keywords": [
+                "non è mio|è mio"
+              ]
             },
             {
               "speaker": "npc",
@@ -366,7 +369,10 @@
             {
               "speaker": "you",
               "text": "Sì, forse è di Marta.",
-              "hint": "Sì, è di Marta."
+              "hint": "Say that maybe it is Marta's: Sì, forse è di Marta.",
+              "keywords": [
+                "marta|non lo so|forse"
+              ]
             }
           ]
         }
@@ -532,6 +538,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Parla di una persona della tua famiglia. Di' due frasi.",
+          "promptHelp": "Talk about someone in your family. Two sentences.",
           "keywords": [
             "mia|mio|i miei|le mie"
           ],
@@ -706,6 +713,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Parla di un'amica o di un amico: come si chiamano le persone della sua famiglia?",
+          "promptHelp": "Talk about a friend: what are the people in their family called?",
           "keywords": [
             "suo|sua|i suoi|le sue",
             "si chiama|si chiamano"
@@ -868,12 +876,201 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Com'è una persona della tua famiglia? Parla dei capelli, degli occhi e del carattere.",
+          "promptHelp": "What is someone in your family like? Talk about hair, eyes and character.",
           "keywords": [
             "capelli",
             "occhi",
             "è"
           ],
           "modelAnswer": "Mia sorella è alta e simpatica. Ha i capelli castani e gli occhi verdi."
+        }
+      ]
+    },
+    {
+      "id": "a1-09-l6",
+      "title": "Di che colore è?",
+      "minutes": 8,
+      "goal": "You can name the colours and use them to describe people and things.",
+      "takeaway": "The colour comes after the noun and usually agrees with it: una macchina rossa.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a1-09-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Mia sorella è molto ___.",
+          "options": [
+            "alta",
+            "alto",
+            "alti",
+            "alte"
+          ],
+          "answer": 0,
+          "explanation": "Mia sorella is feminine singular: alta."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a1-09-l6-e02",
+          "topic": "aggettivi",
+          "stage": "learn",
+          "title": "I colori",
+          "body": "| | |\n|---|---|\n| red | ross==o==, ross==a==, ross==i==, ross==e== |\n| white | bianc==o==, bianc==a==, bianc==hi==, bianc==he== |\n| black | ner==o==, ner==a==, ner==i==, ner==e== |\n| yellow | giall==o==, giall==a==, giall==i==, giall==e== |\n| green | verd==e==, verd==i== |\n| blue | ==blu== (never changes) |\n| pink | ==rosa== (never changes) |\n\n> The colour comes **after** the noun: *una macchina rossa.*",
+          "examples": [
+            {
+              "it": "Vorrei la maglietta rossa.",
+              "en": "I'd like the red T-shirt."
+            },
+            {
+              "it": "Ha gli occhi verdi.",
+              "en": "He has green eyes."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "a1-09-l6-e03",
+          "stage": "practise",
+          "instruction": "Collega le coppie.",
+          "pairs": [
+            {
+              "left": "rosso",
+              "right": "red"
+            },
+            {
+              "left": "bianco",
+              "right": "white"
+            },
+            {
+              "left": "nero",
+              "right": "black"
+            },
+            {
+              "left": "giallo",
+              "right": "yellow"
+            },
+            {
+              "left": "verde",
+              "right": "green"
+            }
+          ],
+          "explanation": "Blu and rosa keep the same form for everything."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a1-09-l6-e04",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Vorrei una maglietta ___.",
+          "options": [
+            "bianca",
+            "bianco",
+            "bianche",
+            "bianchi"
+          ],
+          "answer": 0,
+          "explanation": "Maglietta (T-shirt) is feminine singular: bianca."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a1-09-l6-e05",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "changes",
+            "never changes"
+          ],
+          "items": [
+            {
+              "text": "rosso",
+              "bucket": 0
+            },
+            {
+              "text": "blu",
+              "bucket": 1
+            },
+            {
+              "text": "nero",
+              "bucket": 0
+            },
+            {
+              "text": "rosa",
+              "bucket": 1
+            },
+            {
+              "text": "giallo",
+              "bucket": 0
+            },
+            {
+              "text": "verde",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Blu and rosa stay the same: due macchine blu."
+        },
+        {
+          "type": "listen_choose",
+          "id": "a1-09-l6-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Mia nonna ha gli occhi verdi e i capelli bianchi.",
+          "question": "What does the grandmother look like?",
+          "options": [
+            "Green eyes and white hair",
+            "Blue eyes and white hair",
+            "Green eyes and black hair"
+          ],
+          "answer": 0,
+          "explanation": "Occhi verdi: green eyes. Capelli bianchi: white hair."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a1-09-l6-e07",
+          "stage": "practise",
+          "instruction": "Scrivi quello che manca.",
+          "sentence": "Mia zia ha due gatti ___.",
+          "answers": [
+            "neri"
+          ],
+          "explanation": "Due gatti is masculine plural: neri.",
+          "hint": "black"
+        },
+        {
+          "type": "error_correction",
+          "id": "a1-09-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Mia zia ha i capelli nero.",
+          "answers": [
+            "Mia zia ha i capelli neri."
+          ],
+          "explanation": "I capelli is masculine plural: neri."
+        },
+        {
+          "type": "translate",
+          "id": "a1-09-l6-e09",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "My father has black hair.",
+          "answers": [
+            "Mio padre ha i capelli neri."
+          ],
+          "explanation": "Hair is plural in Italian: i capelli neri.",
+          "also": [
+            "[Mio padre|Il mio papà|Mio papà] ha [i|] capelli neri"
+          ]
+        },
+        {
+          "type": "speak_respond",
+          "id": "a1-09-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Com'è una persona della tua famiglia? Say two things about how they look, with one colour.",
+          "keywords": [
+            "capelli|occhi|alto|alta|basso|bassa"
+          ],
+          "modelAnswer": "Mio padre è alto. Ha i capelli neri e gli occhi verdi."
         }
       ]
     }
@@ -978,6 +1175,36 @@
       "it": "Quanti anni hai?",
       "en": "How old are you?",
       "example": "Quanti anni hai? Ho trent'anni."
+    },
+    {
+      "it": "rosso",
+      "en": "red",
+      "example": "Vorrei la maglietta rossa."
+    },
+    {
+      "it": "bianco",
+      "en": "white",
+      "example": "La nonna ha i capelli bianchi."
+    },
+    {
+      "it": "nero",
+      "en": "black",
+      "example": "Mia zia ha due gatti neri."
+    },
+    {
+      "it": "verde",
+      "en": "green",
+      "example": "Ha gli occhi verdi."
+    },
+    {
+      "it": "blu",
+      "en": "blue",
+      "example": "Luca ha una macchina blu."
+    },
+    {
+      "it": "giallo",
+      "en": "yellow",
+      "example": "Mi piace la borsa gialla."
     }
   ],
   "grammarTips": [

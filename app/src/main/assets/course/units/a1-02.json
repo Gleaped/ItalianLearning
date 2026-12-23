@@ -163,6 +163,7 @@
           "stage": "use",
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Che cosa c'è sul tavolo al bar? Di' tre cose con il o la.",
+          "promptHelp": "What's on the table at the bar? Say three things with il or la.",
           "keywords": [
             "il|la|l'|lo"
           ],
@@ -621,7 +622,7 @@
               "bucket": 0
             }
           ],
-          "explanation": "The plural of -o and -e (m.) is -i; the plural of -a is -e."
+          "explanation": "Words in -o and in -e take -i in the plural (la notte, le notti). Words in -a take -e."
         },
         {
           "type": "listen_choose",
@@ -808,7 +809,7 @@
           "answers": [
             "le amiche"
           ],
-          "explanation": "Amica → amiche, and the article becomes le."
+          "explanation": "Amica → amiche: the h keeps the hard k sound. The article becomes le."
         },
         {
           "type": "translate",

@@ -137,8 +137,7 @@
           "answers": [
             "Ieri sera sono rimasto a casa."
           ],
-          "explanation": "ieri sera = last night",
-          "slow": true
+          "explanation": "ieri sera = last night"
         },
         {
           "type": "speak_respond",
@@ -285,8 +284,7 @@
           "answers": [
             "Ogni domenica andavamo dalla nonna."
           ],
-          "explanation": "ogni domenica = every Sunday",
-          "slow": true
+          "explanation": "ogni domenica = every Sunday"
         },
         {
           "type": "speak_respond",
@@ -422,8 +420,7 @@
           "answers": [
             "La settimana prossima sarò a Roma."
           ],
-          "explanation": "la settimana prossima = next week",
-          "slow": true
+          "explanation": "la settimana prossima = next week"
         },
         {
           "type": "free_write",
@@ -564,8 +561,7 @@
           "answers": [
             "Il treno è più veloce dell'autobus."
           ],
-          "explanation": "più … di = more … than (nouns)",
-          "slow": true
+          "explanation": "più … di = more … than (nouns)"
         },
         {
           "type": "roleplay",

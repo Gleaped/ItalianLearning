@@ -654,7 +654,6 @@
             "Qualora il pagamento fosse già stato effettuato, si prega di non tenere conto della presente.",
             "Qualora il pagamento fosse già stato effettuato si prega di non tenere conto della presente."
           ],
-          "slow": true,
           "instruction": "Ascolta e scrivi la frase.",
           "explanation": "La presente = questa lettera. Qualora + congiuntivo passato.",
           "stage": "practise"

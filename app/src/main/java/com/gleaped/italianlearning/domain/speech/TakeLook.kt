@@ -5,9 +5,9 @@ import kotlin.math.sqrt
 /**
  * What a learner can see of their own recording next to the model: how loud each moment is, on one
  * scale of time, and one remark on the melody of a question when it is safe to make one. A long
- * consonant shows as a gap, a strong syllable as a tall bar. Pure Kotlin.
+ * tt or pp shows as a gap, a strong syllable as a tall bar. Pure Kotlin.
  */
-class TakeLook(val model: List<Float>, val mine: List<Float>, val melody: String?) {
+class TakeLook(val model: List<Float>, val mine: List<Float>, val melody: String?, val caption: String = "") {
     companion object {
         const val BARS_A_SECOND = 20
 
@@ -19,7 +19,7 @@ class TakeLook(val model: List<Float>, val mine: List<Float>, val melody: String
             val a = bars(model, sampleRate)
             val b = bars(mine, sampleRate)
             if (a.size < MIN_BARS || b.size < MIN_BARS || a.size > MAX_SECONDS * BARS_A_SECOND) return null
-            return TakeLook(a, b.take(a.size * 3), melody(text, model, mine, sampleRate))
+            return TakeLook(a, b.take(a.size * 3), melody(text, model, mine, sampleRate), ListenFor.look(text))
         }
 
         /** Loudness from 0 to 1, from the first sound to the last. */
