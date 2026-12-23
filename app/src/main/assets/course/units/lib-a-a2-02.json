@@ -205,7 +205,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l3-e2",
           "stage": "practise",
-          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
+          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
           "question": "Quanto costa il frigorifero?",
           "options": [
             "Ottocento euro",
@@ -219,7 +219,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l3-e3",
           "stage": "practise",
-          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
+          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
           "question": "Che cosa si ottiene comprando due elettrodomestici?",
           "options": [
             "Un buono di cento euro",
@@ -233,7 +233,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l3-e4",
           "stage": "practise",
-          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
+          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
           "question": "Quanto dura la garanzia?",
           "options": [
             "Due anni",
@@ -247,7 +247,7 @@
           "type": "listen_choose",
           "id": "lib-a-a2-02-l3-e5",
           "stage": "practise",
-          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
+          "audioText": "Solo per questa settimana, il negozio di elettrodomestici Casa Facile offre sconti straordinari. Il frigorifero costa seicento euro invece di ottocento. La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro. Chi compra due elettrodomestici ottiene il trasporto gratuito a casa. Inoltre, la garanzia dura tre anni invece di due. Il negozio è aperto dal lunedì al sabato, dalle nove alle diciannove. Venite a trovarci in via Dante, numero quindici, vicino al cinema.",
           "question": "Dov'è il negozio?",
           "options": [
             "In piazza",
@@ -263,7 +263,7 @@
           "stage": "learn",
           "front": "lo sconto",
           "back": "discount",
-          "example": "La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro."
+          "example": "La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro."
         },
         {
           "type": "flashcard",
@@ -390,7 +390,7 @@
     {
       "it": "lo sconto",
       "en": "discount",
-      "example": "La lavatrice con trenta per cento di sconto costa quattrocentocinquanta euro."
+      "example": "La lavatrice con il trenta per cento di sconto costa quattrocentocinquanta euro."
     },
     {
       "it": "la garanzia",
