@@ -52,6 +52,7 @@ object WhatsNew {
         WhatsNewNote(44, "New: two more people to talk to in Conversazione. Make up with a friend whose exhibition you missed (se avessi potuto, sarei venuto), or win a town councillor over to your idea for the neighbourhood (purché, affinché, a meno che non)."),
         WhatsNewNote(45, "New: two more full papers for the CELI 3 oral, with new pictures, texts and role-plays. There are five now, under Pratica, Esame."),
         WhatsNewNote(46, "New: La chiave di ottone goes on. Four more episodes at B2, told in the passato remoto like a real novel: a page is missing from the recipe book, and everyone is a suspect."),
+        WhatsNewNote(47, "New: four more people to talk to in Conversazione: a chatty hairdresser, a helpline when the internet is down, a friend planning a surprise party, and Beatrice, who wants to argue about a film."),
     )
 
     /** The newest note the learner has not dismissed yet. */

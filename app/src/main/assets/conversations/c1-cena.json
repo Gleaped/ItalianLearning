@@ -1,0 +1,575 @@
+{
+ "id": "c1-cena",
+ "title": "Discutere di un film",
+ "level": "C1",
+ "setting": "After the cinema, dinner with Beatrice. You have just seen a slow, sad film with an open ending. She loved it, and she wants to know everything you think.",
+ "goal": "Give a nuanced opinion, defend it, interpret the ending and disagree with charm (non è che…, per quanto…, come se, avrei preferito che).",
+ "partner": "Beatrice",
+ "partnerVoice": "woman",
+ "minutes": 8,
+ "start": "greet",
+ "again": [
+  "Eccoci di nuovo a tavola dopo un film. Questa volta voglio la verità: a te che impressione ha fatto?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Allora, finalmente possiamo parlarne! Io sono ancora commossa. A te che impressione ha fatto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mi è piaciuto",
+      "bellissimo",
+      "bello",
+      "emozionato",
+      "emozionata",
+      "commosso",
+      "commossa",
+      "capolavoro",
+      "splendido",
+      "meraviglioso",
+      "intenso",
+      "colpito",
+      "colpita"
+     ],
+     "next": "why",
+     "reply": [
+      "Vero? Certe immagini mi resteranno in testa per giorni."
+     ]
+    },
+    {
+     "match": [
+      "lento",
+      "noioso",
+      "noia",
+      "lungo",
+      "annoiato",
+      "annoiata",
+      "addormentato",
+      "addormentata",
+      "pesante"
+     ],
+     "next": "why",
+     "reply": [
+      "Lento, sì, ma è una lentezza voluta."
+     ]
+    },
+    {
+     "match": [
+      "non mi è piaciuto",
+      "deluso",
+      "delusa",
+      "brutto",
+      "non mi ha convinto",
+      "pretenzioso",
+      "triste",
+      "deprimente"
+     ],
+     "next": "why",
+     "reply": [
+      "Ah! Finalmente qualcuno che non dice sempre di sì."
+     ]
+    },
+    {
+     "match": [
+      "interessante",
+      "strano",
+      "particolare",
+      "non so",
+      "in parte",
+      "dipende",
+      "a tratti",
+      "contraddittorio"
+     ],
+     "next": "why",
+     "reply": [
+      "Un giudizio prudente. Ma non ti lascio scappare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "In una parola: che effetto ti ha fatto?"
+   ],
+   "hint": "Nuance it: Mi ha colpito, per quanto l'abbia trovato un po' lento.",
+   "model": "Mi ha colpito molto, per quanto l'abbia trovato un po' lento.",
+   "otherwise": "why",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "why",
+   "say": [
+    "Fammi capire meglio: che cosa ti ha convinto di più, o di meno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "attrice",
+      "attore",
+      "attori",
+      "recitazione",
+      "protagonista",
+      "recitava",
+      "interpretazione"
+     ],
+     "next": "char",
+     "reply": [
+      "La protagonista recita con gli occhi, non trovi?"
+     ]
+    },
+    {
+     "match": [
+      "storia",
+      "trama",
+      "sceneggiatura",
+      "dialoghi",
+      "dialogo",
+      "racconto"
+     ],
+     "next": "char",
+     "reply": [
+      "I dialoghi sono pochi, ma ogni parola pesa."
+     ]
+    },
+    {
+     "match": [
+      "fotografia",
+      "immagini",
+      "colori",
+      "luce",
+      "paesaggi",
+      "paesaggio",
+      "inquadrature",
+      "scene"
+     ],
+     "next": "char",
+     "reply": [
+      "Sembrava di stare dentro un quadro."
+     ]
+    },
+    {
+     "match": [
+      "musica",
+      "colonna sonora",
+      "silenzio",
+      "silenzi",
+      "suoni"
+     ],
+     "next": "char",
+     "reply": [
+      "I silenzi! Il cinema oggi ne ha paura."
+     ]
+    },
+    {
+     "match": [
+      "ritmo",
+      "lentezza",
+      "lento",
+      "durata",
+      "lungo",
+      "montaggio"
+     ],
+     "next": "char",
+     "reply": [
+      "Sul ritmo ti do ragione, venti minuti in meno non avrebbero guastato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Gli attori, la storia, le immagini?"
+   ],
+   "hint": "Pick one thing: Non è che la storia non funzioni, ma avrei preferito che i dialoghi fossero più naturali.",
+   "model": "Non è che la storia non funzioni, ma avrei preferito che i dialoghi fossero più naturali.",
+   "otherwise": "char",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "char",
+   "say": [
+    "A me ha fatto riflettere la protagonista, che lascia tutto e non dà spiegazioni a nessuno. Tu l'hai trovata coraggiosa o egoista?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "coraggiosa",
+      "coraggio",
+      "libera",
+      "libertà",
+      "forte",
+      "ammiro",
+      "ha fatto bene"
+     ],
+     "next": "end",
+     "reply": [
+      "Anch'io. Eppure mezza sala la odiava."
+     ]
+    },
+    {
+     "match": [
+      "egoista",
+      "egoismo",
+      "crudele",
+      "fredda",
+      "sbagliato",
+      "figlio",
+      "famiglia",
+      "dovuto spiegare",
+      "avrebbe dovuto"
+     ],
+     "next": "end",
+     "reply": [
+      "Su questo potremmo litigare fino al dolce."
+     ]
+    },
+    {
+     "match": [
+      "tutte e due",
+      "entrambe",
+      "entrambi",
+      "né",
+      "dipende",
+      "umana",
+      "complessa",
+      "non giudico",
+      "giudicare"
+     ],
+     "next": "end",
+     "reply": [
+      "Ecco, è proprio questo che rende vero un personaggio."
+     ]
+    },
+    {
+     "match": [
+      "infelice",
+      "sola",
+      "solitudine",
+      "triste",
+      "scappa",
+      "fugge",
+      "paura",
+      "disperata"
+     ],
+     "next": "end",
+     "reply": [
+      "Una fuga, dici. Non ci avevo pensato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Al suo posto, che cosa avresti fatto?"
+   ],
+   "hint": "Take a side, then soften it: Più che egoista, la definirei sola. Avrebbe potuto almeno scrivere una lettera.",
+   "model": "Più che egoista, la definirei sola, anche se avrebbe potuto spiegarsi.",
+   "otherwise": "end",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "end",
+   "say": [
+    "E il finale? Quella porta che resta aperta… Secondo te che cosa voleva dirci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "torna",
+      "tornerà",
+      "ritorno",
+      "ritorna",
+      "speranza",
+      "possibilità",
+      "futuro",
+      "ricominciare"
+     ],
+     "next": "art",
+     "reply": [
+      "Una lettura ottimista. Mi piace pensarlo."
+     ]
+    },
+    {
+     "match": [
+      "non torna",
+      "morta",
+      "è morta",
+      "addio",
+      "per sempre",
+      "fine",
+      "partita"
+     ],
+     "next": "art",
+     "reply": [
+      "Che malinconia! Però regge."
+     ]
+    },
+    {
+     "match": [
+      "spettatore",
+      "spettatori",
+      "decidere",
+      "decidiamo",
+      "noi",
+      "ognuno",
+      "libero",
+      "interpretare",
+      "aperto"
+     ],
+     "next": "art",
+     "reply": [
+      "Lascia a noi la scelta: comodo per lui, dice mio fratello."
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "non lo sapeva",
+      "non vuol dire",
+      "furbo",
+      "trucco",
+      "non aveva idee",
+      "non significa"
+     ],
+     "next": "art",
+     "reply": [
+      "Che cattiveria! Ma forse un po' hai ragione."
+     ]
+    },
+    {
+     "match": [
+      "sogno",
+      "come se",
+      "immaginato",
+      "simbolo",
+      "metafora",
+      "ricordo"
+     ],
+     "next": "art",
+     "reply": [
+      "Come se fosse tutto un ricordo… interessante."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lei torna o non torna, secondo te?"
+   ],
+   "hint": "Interpret: È come se il regista ci chiedesse di decidere noi.",
+   "model": "È come se il regista ci chiedesse di decidere al posto suo.",
+   "otherwise": "art",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "art",
+   "say": [
+    "Mio fratello sostiene che un film debba prima di tutto divertire. Io non sono d'accordo. Tu da che parte stai?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "divertire",
+      "divertimento",
+      "distrarre",
+      "leggero",
+      "leggera",
+      "rilassarsi",
+      "ridere",
+      "ha ragione tuo fratello",
+      "evasione"
+     ],
+     "next": "advice",
+     "reply": [
+      "Allora la prossima volta esci con lui! Scherzo."
+     ]
+    },
+    {
+     "match": [
+      "riflettere",
+      "pensare",
+      "emozionare",
+      "emozioni",
+      "domande",
+      "far pensare",
+      "arte"
+     ],
+     "next": "advice",
+     "reply": [
+      "Esatto: se esco senza domande, ho buttato la serata."
+     ]
+    },
+    {
+     "match": [
+      "entrambe",
+      "tutte e due",
+      "dipende",
+      "equilibrio",
+      "non si escludono",
+      "momento",
+      "umore"
+     ],
+     "next": "advice",
+     "reply": [
+      "Diplomatico, ma giusto: dipende anche dalla giornata che hai avuto."
+     ]
+    },
+    {
+     "match": [
+      "con te",
+      "sono d'accordo con te",
+      "hai ragione"
+     ],
+     "next": "advice",
+     "reply": [
+      "Bene, glielo riferirò con piacere."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Divertire o far pensare?"
+   ],
+   "hint": "Weigh both: Non credo che le due cose si escludano.",
+   "model": "Non credo che le due cose si escludano: un bel film può far ridere e pensare.",
+   "otherwise": "advice",
+   "open": true,
+   "minContent": 3
+  },
+  {
+   "id": "advice",
+   "say": [
+    "La prossima volta scegli tu. Che film mi faresti vedere, e perché proprio quello?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "commedia",
+      "ridere",
+      "divertente",
+      "allegro",
+      "leggero"
+     ],
+     "next": "bye",
+     "reply": [
+      "Una commedia! Dopo stasera ce la meritiamo."
+     ]
+    },
+    {
+     "match": [
+      "vecchio",
+      "classico",
+      "bianco e nero",
+      "anni",
+      "fellini",
+      "de sica",
+      "sordi"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un classico: porto io i fazzoletti."
+     ]
+    },
+    {
+     "match": [
+      "giallo",
+      "thriller",
+      "avventura",
+      "fantascienza",
+      "azione",
+      "paura",
+      "horror"
+     ],
+     "next": "bye",
+     "reply": [
+      "Purché tu non mi racconti il finale prima!"
+     ]
+    },
+    {
+     "match": [
+      "documentario",
+      "storia vera",
+      "biografia",
+      "storico",
+      "guerra"
+     ],
+     "next": "bye",
+     "reply": [
+      "Una storia vera, mi interessa."
+     ]
+    },
+    {
+     "match": [
+      "italiano",
+      "francese",
+      "americano",
+      "regista",
+      "attrice",
+      "attore"
+     ],
+     "next": "bye",
+     "reply": [
+      "Segnato. Voglio vedere se i nostri gusti si incontrano."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un titolo, un genere?"
+   ],
+   "hint": "Recommend and justify: Ti farei vedere una commedia che, pur essendo leggera, fa pensare.",
+   "model": "Ti farei vedere una vecchia commedia che, pur essendo leggera, fa pensare.",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 3,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Affare fatto. E comunque è questo che amo del cinema: dura due ore, ma se ne parla per tutta la cena. Ordiniamo il dolce?"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "come si chiama il regista",
+    "chi è il regista"
+   ],
+   "say": [
+    "È una regista giovane, questo è il suo secondo film."
+   ]
+  },
+  {
+   "match": [
+    "che cosa hai ordinato",
+    "cosa mangi",
+    "che cosa mangi"
+   ],
+   "say": [
+    "I ravioli, qui li fanno benissimo."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "per quanto l'abbia trovato un po' lento",
+   "en": "however slow I found it"
+  },
+  {
+   "it": "Avrei preferito che i dialoghi fossero più naturali.",
+   "en": "I would have preferred the dialogue to be more natural."
+  },
+  {
+   "it": "Più che egoista, la definirei sola.",
+   "en": "Rather than selfish, I'd call her lonely."
+  },
+  {
+   "it": "È come se ci chiedesse di decidere noi.",
+   "en": "It's as if it were asking us to decide."
+  },
+  {
+   "it": "Non credo che le due cose si escludano.",
+   "en": "I don't think the two rule each other out."
+  }
+ ]
+}
