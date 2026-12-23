@@ -59,7 +59,7 @@ Units marked ✅ are written and playable now. The rest show as "coming soon".
 | 11 | `b2-11` | Benché, purché, affinché | Connectors + congiuntivo | Argue a point, for example at a residents' meeting |
 | 12 | `b2-12` | **Ripasso B2** (level checkpoint) | All B2 | Argue, report and hypothesise at length |
 
-## C1: Avanzato (10 units)
+## C1: Avanzato (11 units)
 
 | # | Unit | Title | Grammar focus | Communicative goal |
 |---|---|---|---|---|
@@ -72,9 +72,10 @@ Units marked ✅ are written and playable now. The rest show as "coming soon".
 | 7 | `c1-07` | Il burocratese | Bureaucratic and impersonal constructions | Read contracts, forms and official letters |
 | 8 | `c1-08` | Come se niente fosse | Advanced subjunctive: come se, chiunque, qualunque, relative clauses | Express nuance and hypotheticals precisely |
 | 9 | `c1-09` | Discutere e mediare | Discourse markers, hedging, mitigation | Lead a discussion, disagree politely, mediate |
-| 10 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
+| 10 | `c1-11` | Tra le righe | Irony, non è che + congiuntivo, formulas of closeness | Catch irony, refuse kindly, offer condolences |
+| 11 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
 
-C1 has 5 content units between its two checkpoints, not 3. Its later units are more about range and register than new grammar, so they recycle each other heavily.
+C1 has 6 content units between its two checkpoints, not 3. Its later units are more about range and register than new grammar, so they recycle each other heavily.
 
 ## Esame CELI 3 (B2): exam preparation (6 units, always open)
 

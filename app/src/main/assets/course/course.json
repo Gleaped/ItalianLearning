@@ -551,9 +551,18 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-11",
       "level": "C1",
       "order": 10,
+      "title": "Tra le righe",
+      "summary": "What Italians mean but don't say: irony, a kind refusal, and the right words in delicate moments.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 11,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -706,7 +715,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 11,
+      "order": 12,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,
@@ -1287,6 +1296,15 @@
       "summary": "Part 4 of a story in sixteen episodes, at B2. Start with part 1.",
       "available": true,
       "module": "storia"
+    },
+    {
+      "id": "lib-a-c1-05",
+      "level": "ASC",
+      "order": 31,
+      "title": "Parlato vero",
+      "summary": "4 listening texts at C1 (about 117 words each), with questions.",
+      "available": true,
+      "module": "asc-c1"
     }
   ],
   "modules": [

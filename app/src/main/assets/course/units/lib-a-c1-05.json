@@ -1,0 +1,509 @@
+{
+  "id": "lib-a-c1-05",
+  "level": "ASC",
+  "title": "Parlato vero",
+  "objective": "Alla fine dell'unità hai ascoltato 4 testi di livello C1 (circa 117 parole ciascuno).",
+  "grammarFocus": "Parlato spontaneo: segnali discorsivi, frasi interrotte, ironia e sottintesi.",
+  "lessons": [
+    {
+      "id": "lib-a-c1-05-l1",
+      "title": "Il regalo per Marta",
+      "minutes": 8,
+      "goal": "Capire quello che si dicono due persone, e quello che pensano davvero.",
+      "takeaway": "Ascolta il tono: boh, figurati, vabbè e magari dicono più delle parole.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-05-l1-e1",
+          "stage": "learn",
+          "title": "Come ascoltare",
+          "body": "Qui si parla come nella vita: frasi a metà, **boh**, **mah**, **cioè**, **vabbè**.\n\n- La prima volta cerca di capire chi vuole che cosa.\n- La seconda volta ascolta il tono: chi scherza, chi è irritato, chi dice sì ma pensa no.\n- Le parole come **ecco** e **insomma** prendono tempo: non cercare di tradurle.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l1-e2",
+          "stage": "practise",
+          "audioText": "Senti, ma per Marta, poi, che cosa facciamo? — Boh, non so… una sciarpa? — Un'altra? Guarda che gliel'abbiamo regalata anche l'anno scorso. — Ah, già. Vabbè, allora, che ne so, un libro. — Sì, figurati, Marta che legge! — Beh, magari comincia. — Dai, su, un'idea seria. Cioè, lei che cosa ama? — Mah, cucinare, direi. Cucinare e, come dire, comandare. — Ecco! Un corso di cucina, no? Così comanda gli altri. — Uh, mica male. E quanto costa, più o meno? — Eh, sui sessanta euro, credo. In due si può fare. — Va bene, dai. Però prenoti tu, eh? L'ultima volta ho fatto tutto io. — Tutto tu, certo… Ho capito, ci penso io.",
+          "question": "Perché scartano la sciarpa?",
+          "options": [
+            "Marta l'ha già ricevuta l'anno scorso",
+            "Costa troppo per due persone",
+            "Marta porta solo sciarpe di seta"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l1-e3",
+          "stage": "practise",
+          "audioText": "Senti, ma per Marta, poi, che cosa facciamo? — Boh, non so… una sciarpa? — Un'altra? Guarda che gliel'abbiamo regalata anche l'anno scorso. — Ah, già. Vabbè, allora, che ne so, un libro. — Sì, figurati, Marta che legge! — Beh, magari comincia. — Dai, su, un'idea seria. Cioè, lei che cosa ama? — Mah, cucinare, direi. Cucinare e, come dire, comandare. — Ecco! Un corso di cucina, no? Così comanda gli altri. — Uh, mica male. E quanto costa, più o meno? — Eh, sui sessanta euro, credo. In due si può fare. — Va bene, dai. Però prenoti tu, eh? L'ultima volta ho fatto tutto io. — Tutto tu, certo… Ho capito, ci penso io.",
+          "question": "Che cosa vuol dire «Sì, figurati, Marta che legge!»?",
+          "options": [
+            "Che Marta legge moltissimo",
+            "Che Marta sta leggendo adesso",
+            "Che Marta non legge quasi mai"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l1-e4",
+          "stage": "practise",
+          "audioText": "Senti, ma per Marta, poi, che cosa facciamo? — Boh, non so… una sciarpa? — Un'altra? Guarda che gliel'abbiamo regalata anche l'anno scorso. — Ah, già. Vabbè, allora, che ne so, un libro. — Sì, figurati, Marta che legge! — Beh, magari comincia. — Dai, su, un'idea seria. Cioè, lei che cosa ama? — Mah, cucinare, direi. Cucinare e, come dire, comandare. — Ecco! Un corso di cucina, no? Così comanda gli altri. — Uh, mica male. E quanto costa, più o meno? — Eh, sui sessanta euro, credo. In due si può fare. — Va bene, dai. Però prenoti tu, eh? L'ultima volta ho fatto tutto io. — Tutto tu, certo… Ho capito, ci penso io.",
+          "question": "Che cosa regalano alla fine?",
+          "options": [
+            "Un libro di ricette",
+            "Un corso di cucina",
+            "Una cena al ristorante"
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l1-e5",
+          "stage": "practise",
+          "audioText": "Senti, ma per Marta, poi, che cosa facciamo? — Boh, non so… una sciarpa? — Un'altra? Guarda che gliel'abbiamo regalata anche l'anno scorso. — Ah, già. Vabbè, allora, che ne so, un libro. — Sì, figurati, Marta che legge! — Beh, magari comincia. — Dai, su, un'idea seria. Cioè, lei che cosa ama? — Mah, cucinare, direi. Cucinare e, come dire, comandare. — Ecco! Un corso di cucina, no? Così comanda gli altri. — Uh, mica male. E quanto costa, più o meno? — Eh, sui sessanta euro, credo. In due si può fare. — Va bene, dai. Però prenoti tu, eh? L'ultima volta ho fatto tutto io. — Tutto tu, certo… Ho capito, ci penso io.",
+          "question": "Come suona la frase «Tutto tu, certo…»?",
+          "options": [
+            "Riconoscente: è un grazie sincero",
+            "Confusa: la persona non ricorda",
+            "Ironica: non è proprio andata così"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l1-c1",
+          "stage": "learn",
+          "front": "mica male",
+          "back": "not bad at all",
+          "example": "Uh, mica male."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l1-c2",
+          "stage": "learn",
+          "front": "sui sessanta euro",
+          "back": "around sixty euros",
+          "example": "Eh, sui sessanta euro, credo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l1-c3",
+          "stage": "learn",
+          "front": "che ne so",
+          "back": "I don't know, say…",
+          "example": "Allora, che ne so, un libro."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l1-c4",
+          "stage": "learn",
+          "front": "prenotare",
+          "back": "to book"
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-05-l2",
+      "title": "La riunione",
+      "minutes": 8,
+      "goal": "Capire quello che si dicono due persone, e quello che pensano davvero.",
+      "takeaway": "Ascolta il tono: boh, figurati, vabbè e magari dicono più delle parole.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-05-l2-e1",
+          "stage": "learn",
+          "title": "Come ascoltare",
+          "body": "Qui si parla come nella vita: frasi a metà, **boh**, **mah**, **cioè**, **vabbè**.\n\n- La prima volta cerca di capire chi vuole che cosa.\n- La seconda volta ascolta il tono: chi scherza, chi è irritato, chi dice sì ma pensa no.\n- Le parole come **ecco** e **insomma** prendono tempo: non cercare di tradurle.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l2-e2",
+          "stage": "practise",
+          "audioText": "Allora, com'era la riunione? — Mah, guarda… interessante. — Interessante come? — Ma sì, molto interessante. Due ore, capisci? Due ore per decidere il colore delle sedie. — Ma dai! E il direttore che cosa diceva? — Niente, annuiva. Cioè, secondo me dormiva, però con gli occhi aperti. — E alla fine? — Alla fine, niente, hanno deciso di fare un'altra riunione. — No, vabbè. E tu? — Io ho detto: ottima idea, così approfondiamo. — Non ci credo! — E invece sì. E sai qual è il bello? Che mi hanno pure ringraziato. — Ma non hanno capito che scherzavi? — Macché! Anzi, adesso vogliono che la prossima la prepari io. — Eh, te la sei cercata.",
+          "question": "Che cosa pensa davvero della riunione chi c'era?",
+          "options": [
+            "È stata una perdita di tempo",
+            "È stata utile, ma troppo breve",
+            "È stata la migliore dell'anno"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l2-e3",
+          "stage": "practise",
+          "audioText": "Allora, com'era la riunione? — Mah, guarda… interessante. — Interessante come? — Ma sì, molto interessante. Due ore, capisci? Due ore per decidere il colore delle sedie. — Ma dai! E il direttore che cosa diceva? — Niente, annuiva. Cioè, secondo me dormiva, però con gli occhi aperti. — E alla fine? — Alla fine, niente, hanno deciso di fare un'altra riunione. — No, vabbè. E tu? — Io ho detto: ottima idea, così approfondiamo. — Non ci credo! — E invece sì. E sai qual è il bello? Che mi hanno pure ringraziato. — Ma non hanno capito che scherzavi? — Macché! Anzi, adesso vogliono che la prossima la prepari io. — Eh, te la sei cercata.",
+          "question": "Che cosa hanno deciso alla fine?",
+          "options": [
+            "Di comprare le sedie rosse",
+            "Di cambiare direttore",
+            "Di riunirsi un'altra volta"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l2-e4",
+          "stage": "practise",
+          "audioText": "Allora, com'era la riunione? — Mah, guarda… interessante. — Interessante come? — Ma sì, molto interessante. Due ore, capisci? Due ore per decidere il colore delle sedie. — Ma dai! E il direttore che cosa diceva? — Niente, annuiva. Cioè, secondo me dormiva, però con gli occhi aperti. — E alla fine? — Alla fine, niente, hanno deciso di fare un'altra riunione. — No, vabbè. E tu? — Io ho detto: ottima idea, così approfondiamo. — Non ci credo! — E invece sì. E sai qual è il bello? Che mi hanno pure ringraziato. — Ma non hanno capito che scherzavi? — Macché! Anzi, adesso vogliono che la prossima la prepari io. — Eh, te la sei cercata.",
+          "question": "Perché i colleghi hanno ringraziato?",
+          "options": [
+            "Hanno preso sul serio una battuta",
+            "Hanno ricevuto un regalo",
+            "Volevano finire prima"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l2-e5",
+          "stage": "practise",
+          "audioText": "Allora, com'era la riunione? — Mah, guarda… interessante. — Interessante come? — Ma sì, molto interessante. Due ore, capisci? Due ore per decidere il colore delle sedie. — Ma dai! E il direttore che cosa diceva? — Niente, annuiva. Cioè, secondo me dormiva, però con gli occhi aperti. — E alla fine? — Alla fine, niente, hanno deciso di fare un'altra riunione. — No, vabbè. E tu? — Io ho detto: ottima idea, così approfondiamo. — Non ci credo! — E invece sì. E sai qual è il bello? Che mi hanno pure ringraziato. — Ma non hanno capito che scherzavi? — Macché! Anzi, adesso vogliono che la prossima la prepari io. — Eh, te la sei cercata.",
+          "question": "Che cosa vuol dire «te la sei cercata»?",
+          "options": [
+            "Hai trovato quello che avevi perso",
+            "Sei stato molto fortunato",
+            "È colpa tua, in fondo"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l2-c1",
+          "stage": "learn",
+          "front": "annuire",
+          "back": "to nod",
+          "example": "Niente, annuiva."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l2-c2",
+          "stage": "learn",
+          "front": "macché",
+          "back": "not at all, no way",
+          "example": "Macché!"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l2-c3",
+          "stage": "learn",
+          "front": "approfondire",
+          "back": "to go into something in depth",
+          "example": "Io ho detto: ottima idea, così approfondiamo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l2-c4",
+          "stage": "learn",
+          "front": "cercarsela",
+          "back": "to ask for it, bring it on oneself",
+          "example": "Eh, te la sei cercata."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-05-l3",
+      "title": "Il messaggio di Paolo",
+      "minutes": 8,
+      "goal": "Capire quello che si dicono due persone, e quello che pensano davvero.",
+      "takeaway": "Ascolta il tono: boh, figurati, vabbè e magari dicono più delle parole.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-05-l3-e1",
+          "stage": "learn",
+          "title": "Come ascoltare",
+          "body": "Qui si parla come nella vita: frasi a metà, **boh**, **mah**, **cioè**, **vabbè**.\n\n- La prima volta cerca di capire chi vuole che cosa.\n- La seconda volta ascolta il tono: chi scherza, chi è irritato, chi dice sì ma pensa no.\n- Le parole come **ecco** e **insomma** prendono tempo: non cercare di tradurle.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l3-e2",
+          "stage": "practise",
+          "audioText": "Hai letto il messaggio di Paolo? — Sì, sì, l'ho letto. — E quindi? Gli rispondi? — Eh… non lo so, vediamo. — Vediamo vuol dire no, ti conosco. — Ma no, è che, insomma, ogni volta è la stessa storia. Chiede un favore, sparisce, e poi torna come se niente fosse. — Sì, però questa volta si è scusato, no? — Si è scusato, sì. A modo suo. «Se ho sbagliato, mi dispiace.» Se, capisci? Se! — Vabbè, dai, non è bravo con le parole. — Quando gli serve la macchina, però, le parole le trova. — Ahia. Qui c'è sotto qualcosa. — Ma niente, figurati. Comunque stasera gli scrivo due righe, va bene? — Due righe gentili? — Due righe.",
+          "question": "Che cosa rimprovera a Paolo?",
+          "options": [
+            "Scrive messaggi troppo lunghi",
+            "Non ha mai chiesto scusa",
+            "Si fa vivo solo quando ha bisogno"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l3-e3",
+          "stage": "practise",
+          "audioText": "Hai letto il messaggio di Paolo? — Sì, sì, l'ho letto. — E quindi? Gli rispondi? — Eh… non lo so, vediamo. — Vediamo vuol dire no, ti conosco. — Ma no, è che, insomma, ogni volta è la stessa storia. Chiede un favore, sparisce, e poi torna come se niente fosse. — Sì, però questa volta si è scusato, no? — Si è scusato, sì. A modo suo. «Se ho sbagliato, mi dispiace.» Se, capisci? Se! — Vabbè, dai, non è bravo con le parole. — Quando gli serve la macchina, però, le parole le trova. — Ahia. Qui c'è sotto qualcosa. — Ma niente, figurati. Comunque stasera gli scrivo due righe, va bene? — Due righe gentili? — Due righe.",
+          "question": "Perché le scuse non convincono?",
+          "options": [
+            "Quel «se» le rende poco sincere",
+            "Sono arrivate per lettera",
+            "Le ha scritte un'altra persona"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l3-e4",
+          "stage": "practise",
+          "audioText": "Hai letto il messaggio di Paolo? — Sì, sì, l'ho letto. — E quindi? Gli rispondi? — Eh… non lo so, vediamo. — Vediamo vuol dire no, ti conosco. — Ma no, è che, insomma, ogni volta è la stessa storia. Chiede un favore, sparisce, e poi torna come se niente fosse. — Sì, però questa volta si è scusato, no? — Si è scusato, sì. A modo suo. «Se ho sbagliato, mi dispiace.» Se, capisci? Se! — Vabbè, dai, non è bravo con le parole. — Quando gli serve la macchina, però, le parole le trova. — Ahia. Qui c'è sotto qualcosa. — Ma niente, figurati. Comunque stasera gli scrivo due righe, va bene? — Due righe gentili? — Due righe.",
+          "question": "Che cosa vuol dire «qui c'è sotto qualcosa»?",
+          "options": [
+            "C'è un motivo che non viene detto",
+            "C'è un messaggio più in basso",
+            "C'è un problema con la macchina"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l3-e5",
+          "stage": "practise",
+          "audioText": "Hai letto il messaggio di Paolo? — Sì, sì, l'ho letto. — E quindi? Gli rispondi? — Eh… non lo so, vediamo. — Vediamo vuol dire no, ti conosco. — Ma no, è che, insomma, ogni volta è la stessa storia. Chiede un favore, sparisce, e poi torna come se niente fosse. — Sì, però questa volta si è scusato, no? — Si è scusato, sì. A modo suo. «Se ho sbagliato, mi dispiace.» Se, capisci? Se! — Vabbè, dai, non è bravo con le parole. — Quando gli serve la macchina, però, le parole le trova. — Ahia. Qui c'è sotto qualcosa. — Ma niente, figurati. Comunque stasera gli scrivo due righe, va bene? — Due righe gentili? — Due righe.",
+          "question": "Come sarà, probabilmente, la risposta a Paolo?",
+          "options": [
+            "Lunga e affettuosa",
+            "Divertente e piena di battute",
+            "Breve e un po' fredda"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l3-c1",
+          "stage": "learn",
+          "front": "a modo suo",
+          "back": "in his own way",
+          "example": "A modo suo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l3-c2",
+          "stage": "learn",
+          "front": "come se niente fosse",
+          "back": "as if nothing had happened",
+          "example": "Chiede un favore, sparisce, e poi torna come se niente fosse."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l3-c3",
+          "stage": "learn",
+          "front": "esserci sotto qualcosa",
+          "back": "to be more to it than meets the eye",
+          "example": "Qui c'è sotto qualcosa."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l3-c4",
+          "stage": "learn",
+          "front": "due righe",
+          "back": "a short note",
+          "example": "Comunque stasera gli scrivo due righe, va bene?"
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-05-l4",
+      "title": "La casa nuova",
+      "minutes": 8,
+      "goal": "Capire quello che si dicono due persone, e quello che pensano davvero.",
+      "takeaway": "Ascolta il tono: boh, figurati, vabbè e magari dicono più delle parole.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-05-l4-e1",
+          "stage": "learn",
+          "title": "Come ascoltare",
+          "body": "Qui si parla come nella vita: frasi a metà, **boh**, **mah**, **cioè**, **vabbè**.\n\n- La prima volta cerca di capire chi vuole che cosa.\n- La seconda volta ascolta il tono: chi scherza, chi è irritato, chi dice sì ma pensa no.\n- Le parole come **ecco** e **insomma** prendono tempo: non cercare di tradurle.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l4-e2",
+          "stage": "practise",
+          "audioText": "Allora, questa casa? Racconta! — Eh, la casa… bella, eh, bella. Luminosa. — Però? — Però, ecco, diciamo che l'agente aveva parlato di zona tranquilla. — E invece? — Invece sotto c'è una scuola di batteria. — No! Ma scherzi? — Magari! Dalle quattro alle otto, tutti i giorni, tranne la domenica. La domenica c'è il mercatino. — Oddio. E non ve l'avevano detto? — Mah, a essere sinceri, mezza parola l'avevano detta. «Un quartiere vivace», c'era scritto. — Eh, vivace… — Va be', ci si abitua a tutto, no? E poi il vicino, pensa un po', suona il violino. Bene, però. — Dai, almeno quello. — Sì. Dalle sei del mattino.",
+          "question": "Qual è il problema della casa?",
+          "options": [
+            "La poca luce",
+            "Il rumore intorno",
+            "L'affitto troppo alto"
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l4-e3",
+          "stage": "practise",
+          "audioText": "Allora, questa casa? Racconta! — Eh, la casa… bella, eh, bella. Luminosa. — Però? — Però, ecco, diciamo che l'agente aveva parlato di zona tranquilla. — E invece? — Invece sotto c'è una scuola di batteria. — No! Ma scherzi? — Magari! Dalle quattro alle otto, tutti i giorni, tranne la domenica. La domenica c'è il mercatino. — Oddio. E non ve l'avevano detto? — Mah, a essere sinceri, mezza parola l'avevano detta. «Un quartiere vivace», c'era scritto. — Eh, vivace… — Va be', ci si abitua a tutto, no? E poi il vicino, pensa un po', suona il violino. Bene, però. — Dai, almeno quello. — Sì. Dalle sei del mattino.",
+          "question": "Che cosa vuol dire «Magari!» in questo dialogo?",
+          "options": [
+            "Purtroppo non è uno scherzo",
+            "Forse un giorno succederà",
+            "Sì, volentieri"
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l4-e4",
+          "stage": "practise",
+          "audioText": "Allora, questa casa? Racconta! — Eh, la casa… bella, eh, bella. Luminosa. — Però? — Però, ecco, diciamo che l'agente aveva parlato di zona tranquilla. — E invece? — Invece sotto c'è una scuola di batteria. — No! Ma scherzi? — Magari! Dalle quattro alle otto, tutti i giorni, tranne la domenica. La domenica c'è il mercatino. — Oddio. E non ve l'avevano detto? — Mah, a essere sinceri, mezza parola l'avevano detta. «Un quartiere vivace», c'era scritto. — Eh, vivace… — Va be', ci si abitua a tutto, no? E poi il vicino, pensa un po', suona il violino. Bene, però. — Dai, almeno quello. — Sì. Dalle sei del mattino.",
+          "question": "Che cosa intendeva l'annuncio con «vivace»?",
+          "options": [
+            "Pieno di bambini",
+            "Vicino al centro",
+            "Rumoroso, detto con eleganza"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-05-l4-e5",
+          "stage": "practise",
+          "audioText": "Allora, questa casa? Racconta! — Eh, la casa… bella, eh, bella. Luminosa. — Però? — Però, ecco, diciamo che l'agente aveva parlato di zona tranquilla. — E invece? — Invece sotto c'è una scuola di batteria. — No! Ma scherzi? — Magari! Dalle quattro alle otto, tutti i giorni, tranne la domenica. La domenica c'è il mercatino. — Oddio. E non ve l'avevano detto? — Mah, a essere sinceri, mezza parola l'avevano detta. «Un quartiere vivace», c'era scritto. — Eh, vivace… — Va be', ci si abitua a tutto, no? E poi il vicino, pensa un po', suona il violino. Bene, però. — Dai, almeno quello. — Sì. Dalle sei del mattino.",
+          "question": "Perché il vicino non è una consolazione?",
+          "options": [
+            "Suona malissimo",
+            "Vuole dare lezioni",
+            "Comincia a suonare all'alba"
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta e il tono: qui conta come lo dicono, non solo che cosa dicono."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l4-c1",
+          "stage": "learn",
+          "front": "la batteria",
+          "back": "drums (also: battery)",
+          "example": "Invece sotto c'è una scuola di batteria."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l4-c2",
+          "stage": "learn",
+          "front": "magari",
+          "back": "if only! I wish (also: maybe)",
+          "example": "Magari!"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l4-c3",
+          "stage": "learn",
+          "front": "il mercatino",
+          "back": "street market, flea market",
+          "example": "La domenica c'è il mercatino."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-05-l4-c4",
+          "stage": "learn",
+          "front": "pensa un po'",
+          "back": "just imagine, would you believe it",
+          "example": "E poi il vicino, pensa un po', suona il violino."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "mica male",
+      "en": "not bad at all",
+      "example": "Uh, mica male."
+    },
+    {
+      "it": "sui sessanta euro",
+      "en": "around sixty euros",
+      "example": "Eh, sui sessanta euro, credo."
+    },
+    {
+      "it": "che ne so",
+      "en": "I don't know, say…",
+      "example": "Allora, che ne so, un libro."
+    },
+    {
+      "it": "prenotare",
+      "en": "to book"
+    },
+    {
+      "it": "annuire",
+      "en": "to nod",
+      "example": "Niente, annuiva."
+    },
+    {
+      "it": "macché",
+      "en": "not at all, no way",
+      "example": "Macché!"
+    },
+    {
+      "it": "approfondire",
+      "en": "to go into something in depth",
+      "example": "Io ho detto: ottima idea, così approfondiamo."
+    },
+    {
+      "it": "cercarsela",
+      "en": "to ask for it, bring it on oneself",
+      "example": "Eh, te la sei cercata."
+    },
+    {
+      "it": "a modo suo",
+      "en": "in his own way",
+      "example": "A modo suo."
+    },
+    {
+      "it": "come se niente fosse",
+      "en": "as if nothing had happened",
+      "example": "Chiede un favore, sparisce, e poi torna come se niente fosse."
+    },
+    {
+      "it": "esserci sotto qualcosa",
+      "en": "to be more to it than meets the eye",
+      "example": "Qui c'è sotto qualcosa."
+    },
+    {
+      "it": "due righe",
+      "en": "a short note",
+      "example": "Comunque stasera gli scrivo due righe, va bene?"
+    },
+    {
+      "it": "la batteria",
+      "en": "drums (also: battery)",
+      "example": "Invece sotto c'è una scuola di batteria."
+    },
+    {
+      "it": "magari",
+      "en": "if only! I wish (also: maybe)",
+      "example": "Magari!"
+    },
+    {
+      "it": "il mercatino",
+      "en": "street market, flea market",
+      "example": "La domenica c'è il mercatino."
+    },
+    {
+      "it": "pensa un po'",
+      "en": "just imagine, would you believe it",
+      "example": "E poi il vicino, pensa un po', suona il violino."
+    }
+  ]
+}
