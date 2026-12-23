@@ -361,7 +361,8 @@ class LessonViewModel(
         val attempts = container.learning.attemptsNow()
         val picked = SpeakingMix.pick(
             candidates = SpeakingMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
-            recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
+            lastAsked = attempts.groupBy { it.lessonId to it.exerciseIndex }.mapValues { (_, a) -> a.maxOf { it.epochDay } },
+            today = today,
             random = Random(System.nanoTime()),
         )
         if (picked.isEmpty()) {
@@ -707,7 +708,7 @@ class LessonViewModel(
 
     fun onFlashcardSeen(card: Flashcard) {
         if (isPractice) return
-        viewModelScope.launch { container.learning.addFlashcard(unitId, lessonId, card) }
+        viewModelScope.launch { container.learning.addFlashcard(unitId, lessonId, card, runCatching { container.content.unit(unitId) }.getOrNull()) }
     }
 
     fun next() {

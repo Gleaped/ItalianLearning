@@ -26,6 +26,34 @@ object Cards {
         else -> CardKind.RECOGNISE
     }
 
+    /**
+     * A card set aside because another one already asks the same word: its due day is never reached.
+     * Nothing is deleted, and the real due day is still the last review plus the interval.
+     */
+    const val PARKED_DAY = 9_999_999L
+
+    /** What [duplicates] needs to know of a card. */
+    data class Known(val id: String, val front: String, val repetitions: Int, val intervalDays: Int, val reviewed: Boolean)
+
+    /**
+     * The ids of course cards that ask a word another course card asks already: the texts' and exam units' flashcards
+     * are mostly in their unit's vocabulary too. The best practised of each group stays.
+     */
+    fun duplicates(cards: List<Known>): List<String> =
+        cards.filter { isCourseWord(it.id.removePrefix(PRODUCE_PREFIX)) }
+            .groupBy { kindOf(it.id) to it.front.trim().lowercase() }
+            .values.filter { it.size > 1 }
+            .flatMap { group ->
+                val best = compareByDescending<Known> { it.reviewed }.thenByDescending { it.repetitions }.thenByDescending { it.intervalDays }
+                    .thenByDescending { "v:" in it.id.take(4) }.thenBy { it.id }
+                group.sortedWith(best).drop(1).map { it.id }
+            }
+
+    private fun isCourseWord(id: String): Boolean = id.startsWith("v:") || id.startsWith("f:")
+
+    /** Words of the reading and listening libraries are for understanding, so they stay one card each. */
+    fun wantsTwin(sourceUnitId: String): Boolean = !sourceUnitId.startsWith("lib-")
+
     fun produceId(recogniseCardId: String): String = PRODUCE_PREFIX + recogniseCardId
 
     /** Source "unit" of cards added from the dictionary. */

@@ -20,6 +20,8 @@ data class SessionStep(
     val route: String = "",
     /** The conversation scene, for [StepKind.TALK]. */
     val scene: String = "",
+    /** The most cards this [StepKind.REVIEW] shows; 0 for the day's usual number. */
+    val cards: Int = 0,
 )
 
 /** The Palestra drills that take turns as the session's short drill, one a day. Routes match the app's navigation. */

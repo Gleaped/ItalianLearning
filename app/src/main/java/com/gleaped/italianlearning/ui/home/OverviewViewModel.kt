@@ -77,6 +77,8 @@ data class Overview(
     /** A reading and a listening text at about the right difficulty, from the libraries. */
     val readSuggestion: TextSuggestion? = null,
     val listenSuggestion: TextSuggestion? = null,
+    /** The next episode of the serial story, once the learner can follow it. */
+    val nextEpisode: TextSuggestion? = null,
     /** Day of the exam as an epoch day; 0 = not set. */
     val examDateEpochDay: Long = 0L,
     /** The next short exam-preparation lesson. */
@@ -167,6 +169,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             speakDoneToday = extra.lastSpeakDay == today,
             readSuggestion = TextSuggestions.suggest(content.course, content.units, "LET", completed, known, courseProgress.learnerLevel()),
             listenSuggestion = TextSuggestions.suggest(content.course, content.units, "ASC", completed, known, courseProgress.learnerLevel()),
+            nextEpisode = TextSuggestions.nextEpisode(content.course, content.units, completed, known, courseProgress.learnerLevel()),
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),

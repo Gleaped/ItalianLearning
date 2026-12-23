@@ -11,7 +11,6 @@ import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionLog
 import com.gleaped.italianlearning.domain.practice.SessionSave
 import com.gleaped.italianlearning.domain.practice.StepKind
-import com.gleaped.italianlearning.domain.srs.ReviewLoad
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -23,6 +22,7 @@ class GuidedSessionTest {
     private val scene = PlanItem("a1-bar", "Al bar", 4)
     private val reading = PlanItem("r1", "In stazione", 5, unitId = "lib-r")
     private val listening = PlanItem("s1", "Alla radio", 5, unitId = "lib-a")
+    private val story = PlanItem("s1e1", "1. Il cappotto", 8, unitId = "lib-r-storia-a1")
     private val exam = PlanItem("celi-1", "Parte A", 10, unitId = "celi-01")
 
     private fun day(round: Int, level: String = "B1") = DayInput(
@@ -30,80 +30,91 @@ class GuidedSessionTest {
         drill = DailyDrill.TRAPS, speakAvailable = true, scene = scene, examWork = exam,
     )
 
+    private fun kinds(length: SessionLength, d: DayInput) = DayPlan.plan(length, d).map { it.kind }
+
     @Test
-    fun theShortSessionAlternatesTheLessonWithCardsAndSpeaking() {
-        assertEquals(listOf(StepKind.LESSON), DayPlan.plan(SessionLength.SHORT, day(0)).map { it.kind })
-        assertEquals(listOf(StepKind.REVIEW, StepKind.SPEAK), DayPlan.plan(SessionLength.SHORT, day(1)).map { it.kind })
+    fun theShortSessionHasPeopleAndTheStoryToo() {
+        val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.SHORT, day(it).copy(story = story, reviewReady = 100)) }
+        val byKind = plans.map { p -> p.map { it.kind } }
+        assertEquals(listOf(0, 2, 4, 6), byKind.indices.filter { byKind[it] == listOf(StepKind.LESSON) })
+        assertEquals(listOf(1, 5), byKind.indices.filter { byKind[it] == listOf(StepKind.REVIEW, StepKind.TALK) })
+        assertEquals(listOf(StepKind.REVIEW, StepKind.SPEAK), byKind[3])
+        assertEquals("s1e1", plans[7].last().lessonId)
+        assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 11 })
+        // The number of cards goes with the step, so Ripasso shows no more than the plan says.
+        assertEquals(20, plans[1].first().cards)
         // Nothing to keep up yet: the lesson again.
-        val firstDays = DayInput(round = 1, level = "A1", lesson = lesson)
-        assertEquals(listOf(StepKind.LESSON), DayPlan.plan(SessionLength.SHORT, firstDays).map { it.kind })
+        assertEquals(listOf(StepKind.LESSON), kinds(SessionLength.SHORT, DayInput(round = 1, level = "A1", lesson = lesson)))
     }
 
     @Test
-    fun theMiddleStepTakesTurnsAndNothingHasMoreThanFourSteps() {
-        val kinds = (0..5).map { DayPlan.plan(SessionLength.NORMAL, day(it)).map { s -> s.kind } }
-        assertTrue(kinds.all { it.size == DayPlan.MAX_STEPS && it[0] == StepKind.REVIEW && it[1] == StepKind.LESSON })
-        assertEquals(StepKind.DRILL, kinds[0][2])
-        assertEquals(StepKind.TEXT, kinds[1][2])
-        assertEquals(StepKind.TEXT, kinds[2][2])
-        // Speaking alternates between the round and a conversation.
-        assertEquals(listOf(StepKind.SPEAK, StepKind.TALK), kinds.map { it[3] }.take(2))
-        val talk = DayPlan.plan(SessionLength.FULL, day(0)).last()
-        assertEquals(StepKind.TALK, talk.kind)
-        assertEquals("a1-bar", talk.scene)
+    fun everyStepHasItsOwnTurn() {
+        val busy = day(0).copy(reviewReady = 100, weakDue = 12, mixAvailable = true, story = story)
+        val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }
+        fun turnsWith(kind: StepKind) = plans.indices.filter { i -> plans[i].any { it.kind == kind } }
+        assertTrue(plans.all { it.size <= DayPlan.MAX_STEPS && it.first().kind == StepKind.REVIEW })
+        assertEquals(listOf(0, 1, 4, 5, 7), turnsWith(StepKind.LESSON))
+        assertEquals(listOf(2, 6), turnsWith(StepKind.TEXT))
+        assertEquals("s1e1", plans[2][1].lessonId)
+        assertEquals("s1", plans[6][1].lessonId)
+        assertEquals(listOf(3), turnsWith(StepKind.WEAK))
+        assertEquals(listOf(1, 3, 5, 7), turnsWith(StepKind.TALK))
+        assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 20 })
+        val full = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.FULL, busy.copy(round = it)) }
+        assertTrue(full.all { it.last().kind == StepKind.TALK && GuidedSession.minutes(it) <= 30 })
     }
 
     @Test
     fun theFirstDayAboveA1IsAWholeSession() {
         val first = day(0).copy(reviewReady = 0, speakAvailable = false)
-        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL, StepKind.TALK), DayPlan.plan(SessionLength.NORMAL, first).map { it.kind })
+        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, first))
         val zero = DayInput(round = 0, level = "A1", lesson = lesson, drill = DailyDrill.EARS)
-        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL), DayPlan.plan(SessionLength.NORMAL, zero).map { it.kind })
+        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL), kinds(SessionLength.NORMAL, zero))
     }
 
     @Test
-    fun olderQuestionsComeTwiceInEightSessions() {
-        val kinds = (0..7).map { DayPlan.plan(SessionLength.NORMAL, day(it).copy(mixAvailable = true))[2] }
-        assertEquals(listOf(4, 7), kinds.indices.filter { kinds[it].kind == StepKind.MIX })
-        assertEquals(Practice.MIX_LESSON_ID, kinds[4].lessonId)
+    fun repairFallsBackToOlderQuestionsAndThenToTheLesson() {
+        assertEquals(listOf(StepKind.REVIEW, StepKind.MIX, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, day(3).copy(mixAvailable = true)))
+        assertEquals(listOf(StepKind.REVIEW, StepKind.LESSON, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, day(3)))
     }
 
     @Test
-    fun theNormalSessionStaysNearItsFifteenMinutes() {
-        val long = day(0).copy(reviewReady = 500, lesson = lesson.copy(minutes = 12), reading = reading.copy(minutes = 9))
-        val steps = DayPlan.plan(SessionLength.NORMAL, long)
-        assertTrue(steps.toString(), steps.none { it.kind == StepKind.TEXT })
-        // Review time follows the daily cap, never the size of the backlog.
-        assertEquals((ReviewLoad.DAILY_CAP + 5) / 6, steps.first().minutes)
-    }
-
-    /** Beside a full review, a lesson and speaking there was never room for a text, so months could pass without one. */
-    @Test
-    fun aLongTextGetsItsOwnSessionOneTimeInFour() {
-        fun busy(round: Int) = day(round).copy(
-            reviewReady = 100, mixAvailable = true, reading = reading.copy(minutes = 8), listening = listening.copy(minutes = 10),
-        )
-        val plans = (0 until 16).map { DayPlan.plan(SessionLength.NORMAL, busy(it)) }
-        val texts = plans.mapIndexedNotNull { i, p -> p.firstOrNull { it.kind == StepKind.TEXT }?.let { i to it.lessonId } }
-        assertEquals(listOf(2 to "r1", 6 to "s1", 10 to "r1", 14 to "s1"), texts)
-        assertTrue(plans.all { p -> p.last().kind in setOf(StepKind.SPEAK, StepKind.TALK) })
-        assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 22 })
-        // With the lesson finished for good, or a longer session, the text and the lesson no longer compete.
-        assertEquals(1, DayPlan.plan(SessionLength.FULL, busy(2)).count { it.kind == StepKind.LESSON })
+    fun conversationsAndTheStoryGoOnBesideTheExam() {
+        val d = day(0).copy(reviewReady = 100, examDaysLeft = 100, story = story)
+        val plans = (0 until 24).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it)) }
+        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.EXAM } })
+        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.TALK } })
+        assertEquals(2, plans.count { p -> p.any { it.lessonId == "s1e1" } })
+        // In the last weeks a text at the learner's own level is better practice than an easy episode.
+        val season = (0 until 16).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it, examDaysLeft = 40)) }
+        assertEquals(8, season.count { p -> p.any { it.kind == StepKind.EXAM } })
+        assertTrue(season.none { p -> p.any { it.lessonId == "s1e1" } })
     }
 
     @Test
-    fun conversationsGoOnInExamSeason() {
-        val plans = (0 until 8).map { DayPlan.plan(SessionLength.NORMAL, day(it).copy(reviewReady = 100, examDaysLeft = 40, scene = scene.copy(minutes = 8))) }
-        assertEquals(4, plans.count { p -> p.any { it.kind == StepKind.EXAM } })
-        assertEquals(2, plans.count { p -> p.any { it.kind == StepKind.TALK } })
-        assertTrue(plans.all { GuidedSession.minutes(it) <= 23 })
+    fun everyThirdExamTurnIsForWriting() {
+        val d = day(0).copy(examDaysLeft = 100, writing = PlanItem("w1", "Scrivi", 20, unitId = "scrivi"))
+        val exam = (0 until 18).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it)) }.filter { p -> p.any { it.kind == StepKind.EXAM } }
+        assertEquals(listOf(2, 5), exam.indices.filter { exam[it].map { s -> s.lessonId } == listOf("w1") })
+        // Never in the short session.
+        assertTrue((0 until 18).none { r -> DayPlan.plan(SessionLength.SHORT, d.copy(round = r)).any { it.kind == StepKind.EXAM } })
     }
 
     @Test
-    fun missedItemsTakeTheDrillsPlace() {
-        val steps = DayPlan.plan(SessionLength.NORMAL, day(0).copy(weakDue = 5))
-        assertEquals(Practice.WEAK_LESSON_ID, steps[2].lessonId)
+    fun aLongBreakEndsWithAKnownFace() {
+        val back = day(4).copy(daysAway = 20, reviewReady = 40, knownScene = PlanItem("a2-treno", "In treno", 5))
+        val plan = DayPlan.plan(SessionLength.SHORT, back)
+        assertEquals(listOf(StepKind.TALK, StepKind.REVIEW), plan.map { it.kind })
+        assertEquals("a2-treno", plan.first().scene)
+        assertEquals(10, plan.last().cards)
+    }
+
+    @Test
+    fun tomorrowIsNamedByItsLiveliestStep() {
+        val d = day(2).copy(story = story)
+        assertEquals("La chiave di ottone: 1. Il cappotto", DayPlan.highlight(DayPlan.plan(SessionLength.NORMAL, d))?.label)
+        assertEquals("Conversazione: Al bar", DayPlan.highlight(DayPlan.plan(SessionLength.NORMAL, d.copy(round = 1)))?.label)
+        assertNull(DayPlan.highlight(emptyList()))
     }
 
     @Test
@@ -144,6 +155,9 @@ class GuidedSessionTest {
         // Two levels down is no longer practice, however rarely it was played.
         assertEquals("shop", DayPlan.sceneFor(scenes, mapOf("job" to 5, "shop" to 4), "B1")?.id)
         assertEquals("bar", DayPlan.sceneFor(scenes, emptyMap(), "A1")?.id)
+        // Everyone at the level met twice: somebody new, one level up.
+        assertEquals("job", DayPlan.sceneFor(scenes, mapOf("bar" to 2, "shop" to 2), "A2")?.id)
+        assertEquals("shop", DayPlan.knownScene(scenes, mapOf("job" to 2, "shop" to 1))?.id)
         assertNull(DayPlan.sceneFor(emptyList(), emptyMap(), "A1"))
     }
 

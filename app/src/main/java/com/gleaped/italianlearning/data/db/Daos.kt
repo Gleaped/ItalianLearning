@@ -78,7 +78,7 @@ interface SrsDao {
      * New vocabulary cards: words the learner added from the dictionary ("d:" ids) first, then
      * the lessons' words, oldest first, then core words ("c:" ids). Grammar cards ("g:" ids) have their own share.
      */
-    @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id NOT LIKE 'g:%' ORDER BY (id LIKE 'd:%') DESC, (id LIKE 'c:%'), rowid LIMIT :limit")
+    @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999 AND id NOT LIKE 'g:%' ORDER BY (id LIKE 'd:%') DESC, (id LIKE 'c:%'), rowid LIMIT :limit")
     suspend fun newCards(limit: Int): List<SrsCardEntity>
 
     @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id LIKE 'g:%' ORDER BY rowid LIMIT :limit")
@@ -101,16 +101,24 @@ interface SrsDao {
     @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NOT NULL AND dueEpochDay <= :today")
     fun observeDueReviewCount(today: Long): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NULL")
+    @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999")
     fun observeNewCount(): Flow<Int>
+
+    /** Fronts of the words the lessons and texts have put in the deck. */
+    @Query("SELECT front FROM srs_cards WHERE id LIKE 'v:%' OR id LIKE 'f:%'")
+    suspend fun courseFronts(): List<String>
+
+    /** Sets a card aside (see Cards.PARKED_DAY). */
+    @Query("UPDATE srs_cards SET dueEpochDay = 9999999 WHERE id IN (:ids)")
+    suspend fun park(ids: List<String>)
 
     @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NOT NULL AND dueEpochDay <= :today")
     suspend fun dueReviewCount(today: Long): Int
 
-    @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NULL")
+    @Query("SELECT COUNT(*) FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999")
     suspend fun newCount(): Int
 
-    @Query("SELECT COUNT(*) FROM srs_cards")
+    @Query("SELECT COUNT(*) FROM srs_cards WHERE dueEpochDay < 9999999")
     fun observeTotal(): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM srs_cards WHERE id = :id")

@@ -149,6 +149,6 @@ class CourseProgress(
     }
 
     private companion object {
-        const val EXAM_STEP_MINUTES = 15
+        const val EXAM_STEP_MINUTES = 20
     }
 }

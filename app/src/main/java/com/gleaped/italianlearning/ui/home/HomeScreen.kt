@@ -123,7 +123,10 @@ fun HomeScreen(
                 scope.launch { container.settings.setSessionLength(it) }
             },
             doneToday = lastSessionDay == today,
-            tomorrow = input.lesson?.title,
+            // The plan is already tomorrow's: the round moved on when the session ended.
+            tomorrow = remember(input, length) {
+                DayPlan.highlight(DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)))?.label
+            },
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
@@ -185,6 +188,7 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         container.conversations.loadLog()
         value = container.conversations.scenarios()
     }
+    val timesPlayed = played.groupingBy { it.scenarioId }.eachCount()
     // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     return DayInput(
@@ -192,6 +196,7 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         level = level,
         reviewReady = o.dueReviews + o.newCards,
         lesson = lesson?.let { (u, l) -> item(u, l) },
+        story = text(o.nextEpisode).takeIf { ready },
         reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { ready },
         listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { ready },
         weakDue = o.weakDue,
@@ -201,9 +206,11 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         speakDoneToday = o.speakDoneToday,
-        scene = DayPlan.sceneFor(scenes, played.groupingBy { it.scenarioId }.eachCount(), level).takeIf { ready },
+        scene = DayPlan.sceneFor(scenes, timesPlayed, level).takeIf { ready },
+        knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
+        daysAway = o.daysAway,
     )
 }
 
