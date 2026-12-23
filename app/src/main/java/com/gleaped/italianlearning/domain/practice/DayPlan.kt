@@ -34,6 +34,8 @@ data class DayInput(
     val level: String,
     val reviewReady: Int = 0,
     val lesson: PlanItem? = null,
+    /** A lesson added to a unit finished long ago. */
+    val addedLesson: PlanItem? = null,
     /** The next episode of the serial story. */
     val story: PlanItem? = null,
     val reading: PlanItem? = null,
@@ -112,7 +114,7 @@ object DayPlan {
         if (d.scene == null && !d.speakAvailable) return listOfNotNull(lesson)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> listOfNotNull(review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            3 -> listOfNotNull(weak(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
             7 -> listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = false) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
         }
@@ -134,7 +136,8 @@ object DayPlan {
         val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
         val main: List<SessionStep> = when (slot) {
             2 -> listOfNotNull(text(d, listenFirst = false) ?: lesson)
-            6 -> listOfNotNull(text(d, listenFirst = true) ?: lesson)
+            // The story every other time, so that recordings and episodes both keep coming.
+            6 -> listOfNotNull(text(d, listenFirst = !oddCycle(d)) ?: lesson)
             3 -> {
                 // A round of repair instead of something new: what was missed, and a drill.
                 val repair = weak(d) ?: mix(d)
@@ -148,19 +151,28 @@ object DayPlan {
         val extra = when (slot) {
             2, 6 -> listOf(lesson)
             3 -> emptyList()
-            4 -> listOf(lesson, drill)
+            4 -> listOf(d.addedLesson?.let(::lessonStep) ?: lesson, drill)
+            0, 5 -> listOf(weak(d), drill, mix(d))
             else -> listOf(drill, mix(d))
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
     }
 
     /** Whose turn it is, 0 to 7. Exam sessions stand outside the turns, so no turn is always lost to them. */
-    private fun slot(d: DayInput): Int {
+    private fun slot(d: DayInput): Int = Math.floorMod(turn(d), TURNS)
+
+    private fun turn(d: DayInput): Int {
         val every = examEvery(d)
-        return Math.floorMod(if (every == 0) d.round else d.round - d.round / every, TURNS)
+        return if (every == 0) d.round else d.round - d.round / every
     }
 
-    /** The next episode; close to the exam, and once the story is read, a text or a recording at the learner's level. */
+    /** The second, fourth… time through the turns. */
+    private fun oddCycle(d: DayInput): Boolean = Math.floorMod(Math.floorDiv(turn(d), TURNS), 2) == 1
+
+    /**
+     * Something to read or hear. The story and the texts at the learner's own level take turns, so nobody reads
+     * only a story from easier days for months. Close to the exam it is always a text or a recording.
+     */
     private fun text(d: DayInput, listenFirst: Boolean): SessionStep? {
         val read = d.reading?.let { textStep("Leggi: ${it.title}", it) }
         val listen = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
@@ -168,6 +180,8 @@ object DayPlan {
         return when {
             listenFirst -> listen ?: read ?: story
             inSeason(d) -> read ?: listen ?: story
+            // Turn 2 of an odd cycle; on turn 6 of the same cycle it is the story.
+            oddCycle(d) && slot(d) == 2 -> read ?: story ?: listen
             else -> story ?: read ?: listen
         }
     }

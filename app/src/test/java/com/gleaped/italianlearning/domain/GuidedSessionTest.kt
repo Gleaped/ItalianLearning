@@ -39,6 +39,7 @@ class GuidedSessionTest {
         assertEquals(listOf(0, 2, 4, 6), byKind.indices.filter { byKind[it] == listOf(StepKind.LESSON) })
         assertEquals(listOf(1, 5), byKind.indices.filter { byKind[it] == listOf(StepKind.REVIEW, StepKind.TALK) })
         assertEquals(listOf(StepKind.REVIEW, StepKind.SPEAK), byKind[3])
+        assertEquals(listOf(StepKind.WEAK, StepKind.SPEAK), kinds(SessionLength.SHORT, day(3).copy(weakDue = 3)))
         assertEquals("s1e1", plans[7].last().lessonId)
         assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 11 })
         // The number of cards goes with the step, so Ripasso shows no more than the plan says.
@@ -60,8 +61,18 @@ class GuidedSessionTest {
         assertEquals("s1e1", plans[2][1].lessonId)
         assertEquals("s1", plans[6][1].lessonId)
         assertEquals(listOf(3), turnsWith(StepKind.WEAK))
+        // With fewer cards there is room for what was missed beside a lesson too.
+        val calm = (0 until DayPlan.TURNS).filter { r -> StepKind.WEAK in kinds(SessionLength.NORMAL, day(r).copy(weakDue = 6)) }
+        assertEquals(listOf(0, 3, 5), calm)
         assertEquals(listOf(1, 3, 5, 7), turnsWith(StepKind.TALK))
         assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 20 })
+        // The next time through, a text at the learner's own level, and the story where the recording was.
+        val later = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it + DayPlan.TURNS)) }
+        assertEquals("r1", later[2][1].lessonId)
+        assertEquals("s1e1", later[6][1].lessonId)
+        // A lesson added behind the learner is something new for the day of older questions.
+        val added = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 4, reviewReady = 6, addedLesson = lesson.copy(id = "new")))
+        assertTrue(added.toString(), added.any { it.lessonId == "new" })
         val full = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.FULL, busy.copy(round = it)) }
         assertTrue(full.all { it.last().kind == StepKind.TALK && GuidedSession.minutes(it) <= 30 })
     }
@@ -216,36 +227,23 @@ class GuidedSessionTest {
     }
 
     @Test
-    fun drillsRotateThroughTheWeek() {
-        val days = DailyDrill.entries.indices.map { DailyDrill.forDay(20_000L + it) }.toSet()
-        assertEquals(DailyDrill.entries.toSet(), days)
+    fun everyOtherDrillIsTheOneNeededMost() {
+        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
+        val due = mapOf(DailyDrill.FORMAL to 4, DailyDrill.COLLOCATIONS to 6)
+        assertEquals("the mistake first", DailyDrill.PREPOSITIONS, DailyDrill.choose(8, prep, due))
+        assertEquals("then what is due", DailyDrill.COLLOCATIONS, DailyDrill.choose(8, null, due))
+        for (r in 0L..200L) assertTrue("$r", DailyDrill.choose(r, prep, due) != DailyDrill.choose(r + 1, prep, due))
     }
 
     @Test
-    fun theDrillTargetsTheCommonestMistakeEveryOtherDay() {
-        val d = com.gleaped.italianlearning.domain.practice.DailyDrill
+    fun everyDrillComesUp() {
+        // The turns of the plan that have room for a drill.
+        val rounds = (0L until 160L).filter { it % 8 in setOf(0L, 1L, 3L, 4L, 5L, 7L) }
         val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
-        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.PREPOSITIONS, d.choose(20_000, prep))
-        assertEquals(d.forDay(20_001), d.choose(20_001, prep))
-        assertEquals(d.forDay(20_000), d.choose(20_000, null))
-        assertEquals(d.forDay(20_000), d.choose(20_000, com.gleaped.italianlearning.domain.feedback.ErrorKind.MISSING))
-    }
-
-    @Test
-    fun itemsDueAgainOutrankTheRotationButNotTheMistake() {
-        val d = com.gleaped.italianlearning.domain.practice.DailyDrill
-        val dd = com.gleaped.italianlearning.domain.practice.DailyDrill.entries
-        val formal = com.gleaped.italianlearning.domain.practice.DailyDrill.FORMAL
-        val coll = com.gleaped.italianlearning.domain.practice.DailyDrill.COLLOCATIONS
-        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
-        // Odd day: the drill with most due wins, if at least REVISIT_MIN.
-        assertEquals(coll, d.choose(20_001, prep, mapOf(formal to 4, coll to 6)))
-        assertEquals(d.forDay(20_001), d.choose(20_001, null, mapOf(formal to 2)))
-        // Even day with a mistake a drill trains: the mistake still comes first.
-        assertEquals(com.gleaped.italianlearning.domain.practice.DailyDrill.PREPOSITIONS, d.choose(20_000, prep, mapOf(coll to 9)))
-        // Even day without one: the due items.
-        assertEquals(formal, d.choose(20_000, null, mapOf(formal to 3)))
-        assertEquals(dd.size, dd.map { it.route }.toSet().size)
+        for (level in listOf("A1", "A2", "B1")) for (error in listOf(null, prep)) {
+            val suited = DailyDrill.suited(level)
+            assertEquals("$level $error", suited, rounds.map { DailyDrill.choose(it, error, emptyMap(), suited) }.toSet())
+        }
     }
 
     @Test

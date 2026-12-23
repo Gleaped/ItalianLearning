@@ -100,7 +100,7 @@ class CourseProgress(
         .map { it.id }
 
     /** A lesson added to a unit the learner has already gone past: open to anyone who wants it, but it holds nobody up. */
-    private fun skipped(unitId: String, lesson: Lesson): Boolean = lesson.added && order.indexOf(unitId) < furthest
+    fun skipped(unitId: String, lesson: Lesson): Boolean = lesson.added && order.indexOf(unitId) < furthest
 
     fun status(ref: UnitRef): UnitStatus {
         if (!ref.available || units[ref.id] == null) return UnitStatus.COMING_SOON
@@ -128,6 +128,12 @@ class CourseProgress(
         return studyPath.mapNotNull { units[it.id] }.firstNotNullOfOrNull { unit ->
             unit.lessons.firstOrNull { it.added && it.id !in completedLessons }?.let { unit to it }
         }
+    }
+
+    /** A lesson added to a unit the learner has gone past, the latest unit first: something new for a day of older things. */
+    fun addedLesson(): kotlin.Pair<CourseUnit, Lesson>? = order.asReversed().firstNotNullOfOrNull { id ->
+        val unit = units[id] ?: return@firstNotNullOfOrNull null
+        unit.lessons.firstOrNull { it.id !in completedLessons && skipped(id, it) }?.takeIf { unit.lessons.any { l -> l.id in completedLessons } }?.let { unit to it }
     }
 
     /**
@@ -159,7 +165,8 @@ class CourseProgress(
 
     fun levelProgress(): List<LevelProgress> = course.levels.map { level ->
         val refs = course.units.filter { it.level == level.id }
-        val lessons = refs.mapNotNull { units[it.id] }.flatMap { it.lessons }
+        // A lesson added behind the learner never takes back progress already made.
+        val lessons = refs.mapNotNull { units[it.id] }.flatMap { unit -> unit.lessons.filter { it.id in completedLessons || !skipped(unit.id, it) } }
         LevelProgress(
             levelId = level.id,
             title = level.title,

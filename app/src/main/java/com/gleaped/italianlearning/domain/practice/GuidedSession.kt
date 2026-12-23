@@ -61,16 +61,21 @@ enum class DailyDrill(val label: String, val route: String) {
         const val REVISIT_MIN = 3
 
         /**
-         * Today's drill, adapted: on even days the one that targets the learner's commonest recent
-         * mistake (if a drill trains it); otherwise the drill with the most items due again
-         * ([revisit], at least [REVISIT_MIN]), so spaced practice happens on time; otherwise the
-         * rotation, so practice stays interleaved.
+         * Today's drill, adapted: on even [round]s the one that targets the learner's commonest recent mistake
+         * (if a drill trains it), or else the one with the most items due again ([revisit], at least
+         * [REVISIT_MIN]); on odd ones the next of the others, so every drill comes up and none twice running.
+         * [round] is the number of sessions done.
          */
-        fun choose(epochDay: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap(), allowed: Set<DailyDrill> = entries.toSet()): DailyDrill =
-            forError(topError)?.takeIf { epochDay % 2 == 0L && it in allowed }
+        fun choose(round: Long, topError: ErrorKind?, revisit: Map<DailyDrill, Int> = emptyMap(), allowed: Set<DailyDrill> = entries.toSet()): DailyDrill {
+            val wanted = forError(topError)?.takeIf { it in allowed }
                 ?: revisit.filter { it.value >= REVISIT_MIN && it.key in allowed }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
-                ?: forDay(epochDay).takeIf { it in allowed }
-                ?: allowed.sorted()[Math.floorMod(epochDay, allowed.size.toLong()).toInt()]
+            if (wanted != null && round % 2 == 0L) return wanted
+            val others = (allowed - setOfNotNull(wanted)).ifEmpty { allowed }.sorted()
+            // The same turns of the plan never have a drill, so each time through starts five places further on.
+            val turn = Math.floorMod(round, DayPlan.TURNS.toLong())
+            val at = (if (wanted == null) turn else turn / 2) + Math.floorDiv(round, DayPlan.TURNS.toLong()) * 5
+            return others[Math.floorMod(at, others.size.toLong()).toInt()]
+        }
     }
 }
 

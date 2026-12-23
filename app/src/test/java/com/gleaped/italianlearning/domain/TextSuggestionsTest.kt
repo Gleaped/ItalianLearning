@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.content.UnitRef
 import com.gleaped.italianlearning.domain.coverage.KnownWords
 import com.gleaped.italianlearning.domain.coverage.TextSuggestions
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -69,5 +70,17 @@ class TextSuggestionsTest {
         assertEquals("$a-l0", next("u3-l0"))
         assertEquals("once begun, it goes on", "$a-l1", next("$a-l0"))
         assertEquals("$b-l0", next("$a-l0", "$a-l1"))
+    }
+
+    @Test
+    fun whoeverStartsHigherJoinsTheStoryAtTheirLevel() {
+        val parts = listOf("A1", "B1").mapIndexed { i, l -> UnitRef("lib-r-storia-${l.lowercase()}", "LET", i, l, module = "storia") }
+        val story = Course(units = parts)
+        val units = parts.associate { it.id to unit(it.id, 9, 3) }
+        fun next(start: StartLevel, vararg done: String) =
+            TextSuggestions.nextEpisode(story, units, done.toSet(), KnownWords(known), "B2", start)?.lessonId
+        assertEquals("lib-r-storia-b1-l0", next(StartLevel.B1))
+        assertEquals("lib-r-storia-a1-l0", next(StartLevel.A2))
+        assertEquals("once begun, it goes on", "lib-r-storia-a1-l1", next(StartLevel.B1, "lib-r-storia-a1-l0"))
     }
 }

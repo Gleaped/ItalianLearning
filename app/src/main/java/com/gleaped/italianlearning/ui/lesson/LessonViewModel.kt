@@ -427,25 +427,31 @@ class LessonViewModel(
         val level = CourseProgress(
             content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel,
         ).learnerLevel()
+        // What was missed lately comes back here too, so it never piles up behind one session in eight.
+        val due = WeakSpots.resolve(WeakSpots.due(attempts, today), content.units)
+        val missed = due.take(WeakSpots.shareOfMix(due.size, DailyMix.SIZE))
+        val missedKeys = missed.map { it.first.lessonId to it.first.exerciseIndex }.toSet()
         val picked = DailyMix.pick(
-            candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
+            candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first()).filter { it.key !in missedKeys },
             weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today) + DailyMix.nearUnits(content.units.values, level),
             recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
             random = Random(System.nanoTime()),
             old = Retention.eligibleKeys(attempts, today),
+            size = DailyMix.SIZE - missed.size,
         )
         if (picked.isEmpty()) {
             _state.value = LessonUiState.Error("The mix draws on lessons you have finished. Finish a lesson or two first.")
             return
         }
         // Stored like a "Punti deboli" round: a miss here opens a weak spot for that exercise.
-        origins = picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) }
+        val round = (missed + picked.map { WeakSpot(it.lessonId, it.exerciseIndex, it.exercise.id, it.type, today) to it.exercise }).shuffled()
+        origins = round.map { it.first }
         showRound(
             Lesson(
                 id = Practice.MIX_LESSON_ID,
                 title = Practice.MIX_TITLE,
-                minutes = (picked.size + 1) / 2,
-                exercises = picked.map { it.exercise },
+                minutes = (round.size + 1) / 2,
+                exercises = round.map { it.second },
                 goal = "A short mix from lessons you have finished, with the topics shuffled on purpose. " +
                     "Switching between rules is harder than practising one at a time, and that is why it sticks.",
             ),

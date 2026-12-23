@@ -70,7 +70,8 @@ object TextSuggestions {
 
     /**
      * The next episode of the story, always in order, for a learner at [learnerLevel] or above the episode's own level.
-     * At the same level it waits until most of its words are known.
+     * At the same level it waits until most of its words are known. Whoever starts at B1 or B2 ([start]) and has read
+     * nothing of the story yet joins it at that part: every episode begins with what happened so far.
      */
     fun nextEpisode(
         course: Course,
@@ -78,12 +79,18 @@ object TextSuggestions {
         completedLessonIds: Set<String>,
         known: KnownWords,
         learnerLevel: String,
+        start: StartLevel = StartLevel.A1,
     ): TextSuggestion? {
         val learner = StartLevel.LEVEL_ORDER.indexOf(learnerLevel)
-        course.units.filter { it.module == STORY && it.available }.sortedBy { it.order }.forEach { ref ->
+        val parts = course.units.filter { it.module == STORY && it.available }.sortedBy { it.order }
+        fun levelOf(id: String) = StartLevel.LEVEL_ORDER.indexOf(id.substringAfterLast('-').uppercase())
+        val joinsLate = start >= StartLevel.B1 &&
+            parts.none { p -> levelOf(p.id) < start.index && units[p.id]?.lessons.orEmpty().any { it.id in completedLessonIds } }
+        parts.forEach { ref ->
+            if (joinsLate && levelOf(ref.id) < start.index) return@forEach
             val unit = units[ref.id] ?: return@forEach
             val lesson = unit.lessons.firstOrNull { it.id !in completedLessonIds } ?: return@forEach
-            val level = StartLevel.LEVEL_ORDER.indexOf(ref.id.substringAfterLast('-').uppercase())
+            val level = levelOf(ref.id)
             val percent = TextCoverage.coverage(TextCoverage.passageOf(lesson), known).percent
             return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= EPISODE_KNOWN) }
         }

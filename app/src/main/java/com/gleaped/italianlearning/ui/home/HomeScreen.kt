@@ -197,11 +197,12 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         level = level,
         reviewReady = o.dueReviews + o.newCards,
         lesson = lesson?.let { (u, l) -> item(u, l) },
+        addedLesson = o.progress.addedLesson()?.let { (u, l) -> item(u, l) },
         story = text(o.nextEpisode).takeIf { ready },
         reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { ready },
         listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { ready },
         weakDue = o.weakDue,
-        drill = DailyDrill.choose(today, ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
+        drill = DailyDrill.choose(round.toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
             // A first day from zero: telling sounds apart needs no words yet.
             .let { if (ready) it else DailyDrill.EARS },
         mixAvailable = o.mixAvailable,
