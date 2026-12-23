@@ -301,7 +301,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Bici o macchina?",
-          "passage": "Per andare in ufficio uso la bicicletta da due anni. È più veloce della macchina, perché in centro c'è sempre traffico. Inoltre è più economica: non pago la benzina né il parcheggio. Certo, quando piove è meno comoda e a volte arrivo bagnato. Però faccio movimento e mi sento meglio di prima. Mia moglie dice che la macchina è più sicura, ma io non sono d'accordo. Il mio consiglio è semplice: provate una settimana e poi decidete.",
+          "passage": "Per andare in ufficio uso la bicicletta da due anni. È più veloce della macchina, perché in centro c'è sempre traffico. Inoltre è più economica: non pago né la benzina né il parcheggio. Certo, quando piove è meno comoda e a volte arrivo bagnato. Però faccio movimento e mi sento meglio di prima. Mia moglie dice che la macchina è più sicura, ma io non sono d'accordo. Il mio consiglio è semplice: provate una settimana e poi decidete.",
           "questions": [
             {
               "question": "Da quanto tempo usa la bicicletta?",
@@ -425,7 +425,7 @@
           "stage": "learn",
           "front": "il parcheggio",
           "back": "parking",
-          "example": "Inoltre è più economica: non pago la benzina né il parcheggio."
+          "example": "Inoltre è più economica: non pago né la benzina né il parcheggio."
         }
       ]
     },
@@ -598,7 +598,7 @@
     {
       "it": "il parcheggio",
       "en": "parking",
-      "example": "Inoltre è più economica: non pago la benzina né il parcheggio."
+      "example": "Inoltre è più economica: non pago né la benzina né il parcheggio."
     },
     {
       "it": "luminoso",
