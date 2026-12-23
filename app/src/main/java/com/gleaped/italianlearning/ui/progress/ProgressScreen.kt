@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.LARGE_TEXT
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.ScrollableTabRow
@@ -34,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -160,7 +160,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
         topBar = {
             // As a bottom-bar tab the app's own top bar shows; a back arrow only when opened on its own.
             if (onBack != null) {
-                TopAppBar(
+                ItalianoTopBar(
                     title = { Text("I tuoi progressi") },
                     navigationIcon = {
                         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }

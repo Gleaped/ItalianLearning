@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.lookup
 
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.domain.dictionary.StressMark
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.buildAnnotatedString
@@ -51,7 +52,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -191,7 +191,7 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> U
         // Keyboard-safe like the lesson player: the list ends at the top of the keyboard.
         modifier = Modifier.imePadding(),
         topBar = {
-            TopAppBar(
+            ItalianoTopBar(
                 title = { Text("Dizionario") },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
@@ -442,7 +442,7 @@ fun WordEntryScreen(
     var showSources by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
-            TopAppBar(
+            ItalianoTopBar(
                 title = { Text((load as? EntryLoad.Ready)?.lemma?.lemma.orEmpty()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }

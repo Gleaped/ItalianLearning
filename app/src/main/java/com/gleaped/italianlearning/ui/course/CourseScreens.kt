@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.course
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.R
 import androidx.compose.ui.res.painterResource
@@ -33,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -119,7 +120,7 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -180,7 +181,7 @@ fun LevelScreen(levelId: String, onBack: () -> Unit, onOpenUnit: (String) -> Uni
     val level = o?.content?.course?.levels?.firstOrNull { it.id == levelId }
     Scaffold(
         topBar = {
-            TopAppBar(
+            ItalianoTopBar(
                 title = { Text(level?.title ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
@@ -298,7 +299,7 @@ fun UnitScreen(
     LaunchedEffect(unitId) { container.settings.markUnitOpened(unitId) }
     Scaffold(
         topBar = {
-            TopAppBar(
+            ItalianoTopBar(
                 title = { Text(unit?.title ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

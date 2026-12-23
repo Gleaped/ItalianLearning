@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -12,20 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,7 +52,6 @@ private enum class LeiPhase { SETUP, ASKING, SUMMARY }
  * "Dare del Lei": informal Italian into the formal Lei and back. The ones missed come round
  * again at the end of the round.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormalScreen(
     onBack: () -> Unit,
@@ -125,16 +115,7 @@ fun FormalScreen(
         if (phase == LeiPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Dare del Lei") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Dare del Lei", onBack = onBack) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -163,7 +144,7 @@ fun FormalScreen(
                         }
                     }
                     DrillMemoryNote(MemoryDrill.FORMAL, pairs.size)
-                    Button(onClick = { start() }, enabled = pairs.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = pairs.isNotEmpty(), onClick = { start() }, label = "Start")
                 }
 
                 LeiPhase.ASKING -> {
@@ -205,7 +186,7 @@ fun FormalScreen(
                     }
                     val r = result
                     if (r == null) {
-                        Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
+                        CheckButton(enabled = typed.isNotBlank(), onClick = check)
                     } else {
                         Text(
                             if (r) "Giusto!" else "Non proprio.",
@@ -223,7 +204,8 @@ fun FormalScreen(
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
                             Text(item.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
                         }
-                        Button(
+                        CheckButton(
+                            enabled = true,
                             onClick = {
                                 typed = ""
                                 result = null
@@ -237,8 +219,8 @@ fun FormalScreen(
                                     else -> phase = LeiPhase.SUMMARY
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Continue") }
+                            label = "Continue",
+                        )
                     }
                 }
 
@@ -250,13 +232,14 @@ fun FormalScreen(
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { Text("${it.prompt} → ${it.model}", style = MaterialTheme.typography.bodyMedium) }
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = LeiPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the direction") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { start() },
+                        changeLabel = "Change the direction",
+                        onChange = { phase = LeiPhase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

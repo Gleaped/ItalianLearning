@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.semantics.selected
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import com.gleaped.italianlearning.domain.lesson.InstructionHelp
@@ -48,7 +50,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
@@ -373,21 +374,24 @@ fun OptionButton(
 }
 
 /** "Type instead" / "Skip" row offered on every speaking exercise. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SpeechFallbackRow(
     showTypeInstead: Boolean,
     onTypeInstead: () -> Unit,
     onSkip: () -> Unit,
     enabled: Boolean,
+    /** One more way on, between the two (a conversation's "Help me say it"). */
+    between: (@Composable () -> Unit)? = null,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showTypeInstead) {
             TextButton(onClick = onTypeInstead, enabled = enabled) { Text("Type instead") }
         }
+        between?.invoke()
         TextButton(onClick = onSkip, enabled = enabled) { Text("Skip") }
     }
 }

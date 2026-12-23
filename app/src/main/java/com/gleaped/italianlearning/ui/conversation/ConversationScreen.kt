@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import androidx.compose.ui.platform.LocalContext
 import com.gleaped.italianlearning.speech.SpeechFocus
@@ -36,7 +37,6 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -115,7 +115,7 @@ fun ConversationScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            ItalianoTopBar(
                 title = { Text(chosen?.title ?: "Conversazione") },
                 navigationIcon = {
                     IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
@@ -435,16 +435,19 @@ private fun ScenePlayer(
                     listenNow = if (handsFree) listenNow else 0,
                     onSilence = { silence() },
                     onFailure = { if (handsFreeNow) pause() },
+                    between = if (showHints) {
+                        {
+                            TextButton(
+                                onClick = {
+                                    val (hint, model) = engine.help()
+                                    messages.add(Message(Who.HELP, hint ?: "Answer the question in your own words.", model?.let { "Try: $it" }))
+                                },
+                            ) { Text("Help me say it") }
+                        }
+                    } else {
+                        null
+                    },
                 )
-                if (showHints) {
-                    TextButton(
-                        onClick = {
-                            val (hint, model) = engine.help()
-                            messages.add(Message(Who.HELP, hint ?: "Answer the question in your own words.", model?.let { "Try: $it" }))
-                        },
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    ) { Text("Help me say it") }
-                }
             }
         }
     }

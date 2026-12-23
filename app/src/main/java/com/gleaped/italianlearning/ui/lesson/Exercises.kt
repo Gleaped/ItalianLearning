@@ -710,6 +710,8 @@ internal fun SpeakOrType(
     listenNow: Int = 0,
     onSilence: () -> Unit = {},
     onFailure: () -> Unit = {},
+    /** See [SpeechFallbackRow]. */
+    between: (@Composable () -> Unit)? = null,
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -769,13 +771,14 @@ internal fun SpeakOrType(
             CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() })
         }
         if (!answered) {
-            SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true)
+            SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true, between = between)
             if (quiet) {
                 TextButton(onClick = {
                     chosenTyping = false
                     container.appScope.launch { container.settings.setQuietSpeechUntil(0L) }
                 }) { Text("I can talk again: use the microphone") }
-            } else if (!typing) {
+            } else if (!typing && !clearAfterAnswer) {
+                // In a conversation "Type instead" already lasts to the end of the scene.
                 TextButton(onClick = {
                     val until = QuietSpeech.until(System.currentTimeMillis())
                     container.appScope.launch { container.settings.setQuietSpeechUntil(until) }

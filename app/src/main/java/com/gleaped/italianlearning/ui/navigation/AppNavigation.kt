@@ -10,13 +10,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import java.time.LocalTime
 import androidx.compose.material3.Badge
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.runtime.CompositionLocalProvider
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
+import com.gleaped.italianlearning.ui.components.LocalOnSessionStep
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.data.settings.UiStyle
 import com.gleaped.italianlearning.ui.theme.LocalUiStyle
 import com.gleaped.italianlearning.ui.theme.Majorca
@@ -49,7 +52,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
@@ -166,6 +168,9 @@ private val plainScreens = mapOf(
     Routes.GRAMMAR to "Grammatica",
 )
 
+/** Screens without the blue header: a lesson has its progress bar there, the others start with their text. */
+private val ownHeader = setOf(Routes.LESSON, Routes.SESSION_END, null)
+
 private fun greeting(name: String): String {
     val hello = when (LocalTime.now().hour) {
         in 5..11 -> "Buongiorno"
@@ -274,42 +279,31 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         topBar = {
             // Today greets the learner where other screens show their name.
             val title = if (currentRoute == Routes.TODAY) greeting(userName) else currentTopLevel?.title ?: plainTitle
-            if (title != null) {
-                val majorca = LocalUiStyle.current == UiStyle.MAJORCA
-                Column {
-                    TopAppBar(
-                        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        navigationIcon = {
-                            if (currentTopLevel == null) {
-                                IconButton(onClick = { nav.popBackStack() }) {
-                                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                                }
+            // A step of the day has the session strip for a header.
+            if (title != null && !onStep) {
+                ItalianoTopBar(
+                    title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    navigationIcon = {
+                        if (currentTopLevel == null) {
+                            IconButton(onClick = { nav.popBackStack() }) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
-                        },
-                        actions = {
-                            IconButton(onClick = { nav.navigate(Routes.LOOKUP) { launchSingleTop = true } }) {
-                                Icon(Icons.Filled.Search, contentDescription = "Look up a word")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { nav.navigate(Routes.LOOKUP) { launchSingleTop = true } }) {
+                            Icon(Icons.Filled.Search, contentDescription = "Look up a word")
+                        }
+                        if (currentTopLevel != null) {
+                            IconButton(onClick = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } }) {
+                                Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings")
                             }
-                            if (currentTopLevel != null) {
-                                IconButton(onClick = { nav.navigate(Routes.SETTINGS) { launchSingleTop = true } }) {
-                                    Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings")
-                                }
-                            }
-                        },
-                        colors = if (majorca) {
-                            TopAppBarDefaults.topAppBarColors(
-                                containerColor = Majorca.Blue,
-                                titleContentColor = Majorca.Cream,
-                                actionIconContentColor = Majorca.Cream,
-                                navigationIconContentColor = Majorca.Cream,
-                            )
-                        } else {
-                            TopAppBarDefaults.topAppBarColors()
-                        },
-                    )
-                    // Terracotta rule under the blue header, like a tile border.
-                    if (majorca) Box(Modifier.fillMaxWidth().height(5.dp).background(Majorca.Terracotta))
-                }
+                        }
+                    },
+                )
+            } else if (LocalUiStyle.current == UiStyle.MAJORCA && !onStep && currentRoute !in ownHeader) {
+                // The screen draws the header itself, below the status bar: carry the blue up behind the clock.
+                Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars).background(Majorca.Blue))
             }
         },
         bottomBar = {
@@ -373,6 +367,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 SessionStrip(active, onSkip = { advanceSession(skipped = true) }, onEnd = { endSession() })
             }
             // Long-press an Italian word on any screen to look it up.
+            CompositionLocalProvider(LocalOnSessionStep provides onStep) {
             WordLookupHost {
             NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
@@ -681,6 +676,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         },
                     )
                 }
+            }
             }
             }
           }
