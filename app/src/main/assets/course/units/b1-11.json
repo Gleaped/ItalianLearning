@@ -700,6 +700,189 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b1-11-l5",
+      "title": "Una casetta, un tempaccio",
+      "minutes": 9,
+      "goal": "You can understand and use endings such as -ino, -one and -accio.",
+      "takeaway": "-ino, -etto: small or dear. -one: big. -accio: bad. Some of these words now live on their own.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "b1-11-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Quando siamo arrivati, il film ___ già cominciato.",
+          "options": [
+            "ha",
+            "era",
+            "è",
+            "aveva"
+          ],
+          "answer": 1,
+          "explanation": "Before another moment in the past: era cominciato."
+        },
+        {
+          "type": "grammar_note",
+          "id": "b1-11-l5-e02",
+          "topic": "alterati",
+          "stage": "learn",
+          "title": "Piccolo, grande, brutto",
+          "body": "An ending can change the colour of a word.\n\n| finale | idea | esempio |\n|---|---|---|\n| ==-ino, -etto== | small, or dear | un gatt==ino==, una cas==etta== |\n| ==-one== | big | un libr==one== |\n| ==-accio== | bad | che temp==accio==! |\n\nIt is often about feeling, not size: *un caffettino* is not smaller, just friendlier.\n\n> Not every word takes every ending. Use the ones you have heard.",
+          "examples": [
+            {
+              "it": "Abitano in una casetta in campagna.",
+              "en": "They live in a pretty little house in the country."
+            },
+            {
+              "it": "Che giornataccia!",
+              "en": "What an awful day!"
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "b1-11-l5-e03",
+          "topic": "alterati",
+          "stage": "learn",
+          "title": "Parole con una vita propria",
+          "body": "Some of these words now have a meaning of their own.\n\n| parola | significato |\n|---|---|\n| il ==telefonino== | mobile phone |\n| il ==cucchiaino== | teaspoon |\n| il ==portone== | main door of a building |\n| una ==parolaccia== | swear word |\n\nWith **-one** a feminine word often becomes masculine: la porta, **il portone**.\n\n> *Il mattino* and *il bottone* only look like them.",
+          "examples": [
+            {
+              "it": "Il portone è chiuso: suona il campanello.",
+              "en": "The main door is locked: ring the bell."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "b1-11-l5-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "piccolo o caro",
+            "grande",
+            "brutto"
+          ],
+          "items": [
+            {
+              "text": "un gattino",
+              "bucket": 0
+            },
+            {
+              "text": "un librone",
+              "bucket": 1
+            },
+            {
+              "text": "una giornataccia",
+              "bucket": 2
+            },
+            {
+              "text": "una casetta",
+              "bucket": 0
+            },
+            {
+              "text": "un bacione",
+              "bucket": 1
+            },
+            {
+              "text": "un tempaccio",
+              "bucket": 2
+            }
+          ],
+          "explanation": "-ino and -etta: small or dear. -one: big. -accio, -accia: bad."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "b1-11-l5-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Per il caffè mi serve un ___.",
+          "options": [
+            "cucchiaione",
+            "cucchiaino",
+            "cucchiaiaccio",
+            "cucchiaio grande"
+          ],
+          "answer": 1,
+          "explanation": "Il cucchiaino is a teaspoon."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-11-l5-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Piove e tira vento da stamattina: che ___ (tempo)!",
+          "answers": [
+            "tempaccio"
+          ],
+          "explanation": "Tempo + -accio = awful weather."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-11-l5-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ci vediamo davanti al ___ del palazzo, quello grande di legno.",
+          "answers": [
+            "portone"
+          ],
+          "explanation": "La porta is any door; il portone is the big main door of a building.",
+          "hint": "la porta grande"
+        },
+        {
+          "type": "transform",
+          "id": "b1-11-l5-e08",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "Hanno comprato una piccola casa al mare.",
+          "cue": "Con una parola sola al posto di «piccola casa».",
+          "answers": [
+            "Hanno comprato una casetta al mare.",
+            "Hanno comprato una casina al mare."
+          ],
+          "explanation": "Una piccola casa → una casetta."
+        },
+        {
+          "type": "translate",
+          "id": "b1-11-l5-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "Lots of love, see you soon! (a big kiss)",
+          "answers": [
+            "Un bacione, a presto!"
+          ],
+          "explanation": "Un bacione is a warm way to close a message to a friend.",
+          "also": [
+            "[Un bacione|Ti mando un bacione|Vi mando un bacione|Bacioni] [a presto|ci vediamo presto|e a presto]"
+          ]
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "b1-11-l5-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Mi dai un pezzettino di torta?",
+          "answers": [
+            "Mi dai un pezzettino di torta?"
+          ],
+          "explanation": "pezzo → pezzetto → pezzettino"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-11-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Racconta una giornata andata male o un posto piccolo che ti piace. Usa almeno due parole con -ino, -etto, -one o -accio.",
+          "keywords": [
+            "giornataccia|tempaccio|casetta|casina|paesino|piazzetta|stradina|gattino|portone|pezzettino|telefonino|momentino|localino|ristorantino"
+          ],
+          "modelAnswer": "Mi piace molto un paesino in montagna. Ha una piazzetta con un ristorantino dove si mangia bene. Una volta ci siamo andati con un tempaccio terribile, ma è stato bello lo stesso."
+        }
+      ]
     }
   ],
   "vocabulary": [
