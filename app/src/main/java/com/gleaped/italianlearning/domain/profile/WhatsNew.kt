@@ -70,6 +70,7 @@ object WhatsNew {
         WhatsNewNote(59, "New: your diary and essays are safer. Every text is kept, a draft goes away only once the text is really stored, and a backup can be restored without staying on the screen."),
         WhatsNewNote(60, "New: after a break the cards come back over three easy days, the words you most likely still know first. Oggi counts every day of Italian you have ever done. And at the end of a session the app may ask what your Italian is for."),
         WhatsNewNote(61, "New: ten short lessons for everyday Italy and for your ear: days and dates, asking for help, your morning, first words about yesterday, colours, station announcements, telling a story in order, which part of a word is strong, and how words run together. In the first levels, questions now have their English underneath."),
+        WhatsNewNote(62, "New: six more people to talk to in Conversazione: the town hall clerk, a plumber with no time, a nurse in the emergency room, Davide at an aperitivo where you know nobody, and two who argue back, about a phone for a ten-year-old and tourists in the centre. The microphone now gives you time to think. After a scene you say one answer again, better, and what went wrong returns another day in Parla. With an exam date, the plan now practises the oral too."),
     )
 
     /** The newest note the learner has not dismissed yet. */

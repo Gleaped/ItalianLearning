@@ -1,0 +1,634 @@
+{
+ "id": "b1-pronto-soccorso",
+ "title": "Al pronto soccorso",
+ "level": "B1",
+ "setting": "You are not well, or you have had a small accident. In the emergency room a nurse asks what happened.",
+ "goal": "Say what happened, where it hurts and how badly, and what the doctor must know.",
+ "partner": "l'infermiera",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Buonasera. Il suo nome è già nel computer, quindi facciamo presto. Che cosa è successo?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buonasera, sono l'infermiera. Che cosa è successo?",
+    "Si sieda pure. Mi racconti: che cosa è successo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "caduto",
+      "caduta",
+      "scivolato",
+      "scivolata",
+      "inciampato",
+      "inciampata",
+      "scale",
+      "bici",
+      "bicicletta",
+      "motorino",
+      "incidente",
+      "botta"
+     ],
+     "next": "where",
+     "reply": [
+      "Mi dispiace. Vediamo subito."
+     ]
+    },
+    {
+     "match": [
+      "tagliato",
+      "tagliata",
+      "taglio",
+      "coltello",
+      "sangue",
+      "ferita",
+      "vetro"
+     ],
+     "next": "where",
+     "reply": [
+      "Tenga premuto, così il sangue si ferma."
+     ]
+    },
+    {
+     "match": [
+      "bruciato",
+      "bruciata",
+      "scottato",
+      "scottata",
+      "acqua bollente"
+     ],
+     "next": "where",
+     "reply": [
+      "Ci mettiamo subito qualcosa di fresco."
+     ]
+    },
+    {
+     "match": [
+      "febbre",
+      "mal di",
+      "dolore",
+      "male",
+      "vomitato",
+      "vomito",
+      "gira la testa",
+      "svenuto",
+      "svenuta",
+      "sto male",
+      "non mi sento bene",
+      "punto",
+      "puntura"
+     ],
+     "next": "where",
+     "reply": [
+      "Ho capito. Ci pensiamo noi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È una caduta, un taglio, un dolore?"
+   ],
+   "hint": "Tell it in the past: Sono caduto dalle scale. / Mi sono tagliato.",
+   "model": "Sono caduto dalla bicicletta e mi fa molto male il polso.",
+   "otherwise": "where",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "where",
+   "say": [
+    "Mi faccia vedere: dove Le fa male, adesso?",
+    "Dove sente male, di preciso?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "petto",
+      "cuore",
+      "respirare",
+      "respiro"
+     ],
+     "next": "red"
+    },
+    {
+     "match": [
+      "braccio",
+      "polso",
+      "mano",
+      "dito",
+      "gomito",
+      "spalla",
+      "gamba",
+      "ginocchio",
+      "caviglia",
+      "piede",
+      "schiena",
+      "non riesco braccio",
+      "non riesco mano",
+      "non riesco a muovere",
+      "non muovo"
+     ],
+     "next": "scale",
+     "reply": [
+      "Capito. Cerchi di non fare movimenti."
+     ]
+    },
+    {
+     "match": [
+      "testa",
+      "collo",
+      "pancia",
+      "stomaco",
+      "gola",
+      "orecchio",
+      "occhio",
+      "dente",
+      "denti",
+      "faccia",
+      "naso"
+     ],
+     "next": "scale",
+     "reply": [
+      "Capito. Resti pure così, senza muoversi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mi indichi il punto: la testa, il braccio, la gamba?"
+   ],
+   "hint": "Name the part: Mi fa male il polso. / Mi fanno male le gambe.",
+   "model": "Mi fa male il polso, e non riesco a muovere la mano.",
+   "otherwise": "scale",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "red",
+   "say": [
+    "Allora entriamo subito dal medico. Mentre andiamo: ha qualche allergia, o prende medicine?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "niente",
+      "nessuna",
+      "non ho",
+      "non prendo"
+     ],
+     "next": "byered",
+     "reply": [
+      "Va bene."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "allergia",
+      "allergico",
+      "allergica",
+      "prendo",
+      "medicina",
+      "medicine",
+      "pastiglie",
+      "pressione",
+      "aspirina",
+      "penicillina"
+     ],
+     "next": "byered",
+     "reply": [
+      "Lo dico io al medico."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Prende medicine?"
+   ],
+   "hint": "Say it in a few words: No, nessuna allergia.",
+   "model": "No, non ho allergie e non prendo medicine.",
+   "otherwise": "byered",
+   "anything": true,
+   "goal": true
+  },
+  {
+   "id": "scale",
+   "say": [
+    "Da uno a dieci, quanto è forte il dolore?",
+    "Mi dia un numero da uno a dieci: quanto fa male?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sette",
+      "otto",
+      "nove",
+      "dieci",
+      "fortissimo",
+      "insopportabile",
+      "tantissimo",
+      "molto"
+     ],
+     "next": "since",
+     "reply": [
+      "È forte. Cerchiamo di fare presto."
+     ]
+    },
+    {
+     "match": [
+      "uno",
+      "due",
+      "tre",
+      "quattro",
+      "poco",
+      "leggero",
+      "sopportabile",
+      "non molto"
+     ],
+     "next": "since",
+     "reply": [
+      "Bene, meno male."
+     ]
+    },
+    {
+     "match": [
+      "cinque",
+      "sei",
+      "così così",
+      "abbastanza",
+      "medio"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un numero: tre, cinque, otto?"
+   ],
+   "hint": "Give a number: Direi sette.",
+   "model": "Direi sette, soprattutto quando mi muovo.",
+   "otherwise": "since"
+  },
+  {
+   "id": "since",
+   "say": [
+    "E quando è cominciato?",
+    "Da quanto tempo sente dolore?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ora",
+      "ore",
+      "minuti",
+      "mezz'ora",
+      "poco",
+      "adesso",
+      "stasera",
+      "oggi",
+      "stamattina",
+      "pomeriggio",
+      "ieri",
+      "notte",
+      "giorno",
+      "giorni",
+      "settimana",
+      "pranzo",
+      "cena",
+      "mattina"
+     ],
+     "next": "allergy",
+     "reply": [
+      "Lo scrivo nella scheda.",
+      "Va bene, lo scrivo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Stasera, stamattina, ieri?"
+   ],
+   "hint": "Say when: Un'ora fa. / Da stamattina.",
+   "model": "È successo circa un'ora fa.",
+   "otherwise": "allergy",
+   "anything": true
+  },
+  {
+   "id": "allergy",
+   "say": [
+    "Ha qualche allergia? E prende medicine?",
+    "È importante: ha allergie, o prende qualche medicina?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "nessuna",
+      "niente",
+      "non ho allergie",
+      "non prendo",
+      "nessun"
+     ],
+     "next": "alone",
+     "reply": [
+      "Bene, così è più semplice."
+     ]
+    },
+    {
+     "match": [
+      "penicillina",
+      "aspirina",
+      "antibiotico",
+      "antibiotici",
+      "lattice",
+      "allergia a",
+      "allergico",
+      "allergica",
+      "polline",
+      "noci"
+     ],
+     "next": "alone",
+     "reply": [
+      "Questo è molto importante: lo scrivo in rosso."
+     ]
+    },
+    {
+     "match": [
+      "prendo",
+      "pastiglia",
+      "pastiglie",
+      "pillola",
+      "medicina",
+      "medicine",
+      "pressione",
+      "insulina",
+      "tiroide",
+      "sì"
+     ],
+     "next": "alone",
+     "reply": [
+      "Lo dica anche al medico, quando La visita."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Per esempio, può prendere la penicillina?"
+   ],
+   "hint": "Answer both: Sono allergico alla penicillina. / No, nessuna allergia.",
+   "model": "Ho un'allergia alla penicillina, ma non prendo medicine.",
+   "otherwise": "alone",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "alone",
+   "say": [
+    "C'è qualcuno con Lei, o vuole che chiamiamo qualcuno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chiamare",
+      "chiami",
+      "chiamate",
+      "avvisare",
+      "avvisate",
+      "numero"
+     ],
+     "next": "ask",
+     "reply": [
+      "Certo, mi dia il numero e La faccio parlare."
+     ]
+    },
+    {
+     "match": [
+      "marito",
+      "moglie",
+      "amico",
+      "amica",
+      "madre",
+      "padre",
+      "figlio",
+      "figlia",
+      "fratello",
+      "sorella",
+      "ragazzo",
+      "ragazza",
+      "collega",
+      "compagno",
+      "compagna",
+      "vicino",
+      "vicina",
+      "sala d'attesa"
+     ],
+     "next": "ask",
+     "reply": [
+      "Bene, meglio avere qualcuno vicino."
+     ]
+    },
+    {
+     "match": [
+      "solo",
+      "sola",
+      "nessuno",
+      "no",
+      "sono venuto",
+      "sono venuta"
+     ],
+     "next": "ask",
+     "reply": [
+      "Non si preoccupi, ci siamo noi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "C'è un amico, un parente con Lei?"
+   ],
+   "hint": "Say who is there: Mia sorella è in sala d'attesa.",
+   "model": "Sì, mia sorella è in sala d'attesa.",
+   "otherwise": "ask"
+  },
+  {
+   "id": "ask",
+   "say": [
+    "Il suo è un codice verde: non è grave, ma c'è da aspettare. Vuole chiedermi qualcosa?",
+    "Le do il codice verde. C'è un po' di fila. Ha qualche domanda?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "quanto",
+      "aspettare",
+      "tempo",
+      "ore",
+      "quando"
+     ],
+     "next": "bye",
+     "reply": [
+      "Circa due ore, purtroppo stasera siamo pieni."
+     ]
+    },
+    {
+     "match": [
+      "dolore",
+      "antidolorifico",
+      "qualcosa per",
+      "pastiglia",
+      "aspirina"
+     ],
+     "next": "bye",
+     "reply": [
+      "Le porto subito qualcosa per il dolore."
+     ]
+    },
+    {
+     "match": [
+      "bere",
+      "mangiare",
+      "acqua"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un po' d'acqua sì. Per mangiare, aspetti il medico."
+     ]
+    },
+    {
+     "match": [
+      "radiografia",
+      "raggi",
+      "lastra",
+      "rotto",
+      "rotta",
+      "grave"
+     ],
+     "next": "bye",
+     "reply": [
+      "Lo dirà il medico, forse con una radiografia."
+     ]
+    },
+    {
+     "match": [
+      "bagno"
+     ],
+     "next": "bye",
+     "reply": [
+      "Il bagno è in fondo al corridoio, a destra."
+     ]
+    },
+    {
+     "match": [
+      "telefonare",
+      "telefono",
+      "uscire"
+     ],
+     "next": "bye",
+     "reply": [
+      "Sì, ma resti qui vicino, così sente quando La chiamano."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "niente",
+      "va bene",
+      "grazie",
+      "tutto chiaro"
+     ],
+     "next": "bye",
+     "reply": [
+      "Bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vuole sapere quanto c'è da aspettare?"
+   ],
+   "hint": "Ask something: Quanto devo aspettare? / Mi può dare qualcosa per il dolore?",
+   "model": "Quanto devo aspettare? E mi può dare qualcosa per il dolore?",
+   "otherwise": "bye",
+   "invitesQuestions": true,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Si accomodi lì. Se il dolore aumenta, me lo dica subito. Auguri!",
+    "Può sedersi vicino alla finestra: La chiamiamo per nome. Coraggio!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byered",
+   "say": [
+    "Ecco il medico. Respiri piano, siamo tutti qui con Lei."
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto devo aspettare",
+    "quanto tempo devo aspettare",
+    "quanto c'è da aspettare"
+   ],
+   "say": [
+    "Dipende: chi sta peggio passa prima."
+   ]
+  },
+  {
+   "match": [
+    "è grave"
+   ],
+   "say": [
+    "Lo dirà il medico, ma è nel posto giusto."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "devo pagare",
+    "si paga"
+   ],
+   "say": [
+    "Adesso non deve pagare niente."
+   ]
+  },
+  {
+   "match": [
+    "tessera sanitaria",
+    "documento",
+    "documenti"
+   ],
+   "say": [
+    "Se ha con sé la tessera sanitaria, me la dia pure. Se no, basta un documento."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Sono caduto. / Sono caduta.",
+   "en": "I fell."
+  },
+  {
+   "it": "Mi fa male il braccio.",
+   "en": "My arm hurts."
+  },
+  {
+   "it": "Mi fanno male le gambe.",
+   "en": "My legs hurt."
+  },
+  {
+   "it": "Ho un'allergia alla penicillina.",
+   "en": "I have a penicillin allergy."
+  },
+  {
+   "it": "Mi può dare qualcosa per il dolore?",
+   "en": "Can you give me something for the pain?"
+  }
+ ]
+}

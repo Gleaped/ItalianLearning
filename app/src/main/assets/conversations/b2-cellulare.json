@@ -1,0 +1,839 @@
+{
+ "id": "b2-cellulare",
+ "title": "Regalare un cellulare a dieci anni?",
+ "level": "B2",
+ "setting": "Your friend Francesca's son is about to turn ten and wants a phone. She asks what you think, and argues back.",
+ "goal": "Take a side, answer her two objections and give her advice she can use.",
+ "partner": "Francesca",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Eccoti! Tommaso non parla d'altro, vuole ancora quel cellulare. Aiutami a decidere: tu glielo regaleresti?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Tommaso compie dieci anni e vuole un cellulare. Io non so più che cosa rispondergli. Tu glielo regaleresti?",
+    "Senti, mio figlio compie dieci anni e chiede un cellulare. Secondo te è troppo presto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non sono contrario",
+      "non sono contraria",
+      "non sono contro"
+     ],
+     "next": "pro1",
+     "reply": [
+      "Davvero? Mi aspettavo un no."
+     ]
+    },
+    {
+     "match": [
+      "dipende",
+      "non saprei",
+      "da una parte",
+      "né sì né no",
+      "difficile"
+     ],
+     "next": "depends"
+    },
+    {
+     "match": [
+      "no",
+      "contrario",
+      "contraria",
+      "troppo presto",
+      "troppo piccolo",
+      "aspetterei",
+      "aspettare",
+      "non glielo",
+      "non sono d'accordo",
+      "sbagliato",
+      "dodici",
+      "tredici",
+      "quattordici",
+      "pericoloso"
+     ],
+     "next": "con1",
+     "reply": [
+      "Ecco, mi aspettavo che me lo dicessi."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "favorevole",
+      "giusto",
+      "buona idea",
+      "perché no",
+      "d'accordo",
+      "utile",
+      "glielo regalerei",
+      "lo comprerei",
+      "non è presto",
+      "normale"
+     ],
+     "next": "pro1",
+     "reply": [
+      "Davvero? Credevo di essere l'unica a pensarci."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Insomma: sì o no?"
+   ],
+   "hint": "Take a side: Io aspetterei ancora un paio d'anni, perché… / Secondo me si può fare, purché…",
+   "model": "Io aspetterei ancora un paio d'anni: a dieci anni mi sembra troppo presto.",
+   "otherwise": "depends",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "depends",
+   "say": [
+    "Dipende da che cosa, secondo te? Dal bambino, dalla scuola, da noi genitori?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bambino",
+      "maturo",
+      "responsabile",
+      "carattere",
+      "maturità",
+      "lui"
+     ],
+     "next": "con1",
+     "reply": [
+      "Tommaso è responsabile, sì. Quando vuole."
+     ]
+    },
+    {
+     "match": [
+      "uso",
+      "internet",
+      "giochi",
+      "quanto",
+      "come lo usa",
+      "chiamare",
+      "ore"
+     ],
+     "next": "con1",
+     "reply": [
+      "Già, un conto è telefonare e un altro è stare in rete."
+     ]
+    },
+    {
+     "match": [
+      "genitori",
+      "regole",
+      "controllo",
+      "famiglia",
+      "voi"
+     ],
+     "next": "con1",
+     "reply": [
+      "Quindi alla fine tocca a noi."
+     ]
+    },
+    {
+     "match": [
+      "scuola",
+      "autobus",
+      "strada",
+      "da solo",
+      "distanza"
+     ],
+     "next": "con1",
+     "reply": [
+      "La scuola è a venti minuti a piedi, in effetti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Se è maturo, per esempio?"
+   ],
+   "hint": "Name the condition: Dipende da come lo usa.",
+   "model": "Dipende soprattutto da come lo usa, e da chi lo controlla.",
+   "otherwise": "con1",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "con1",
+   "say": [
+    "Sì, ma tutti i suoi compagni ce l'hanno. Vuoi che si senta escluso?",
+    "Però in classe ce l'hanno quasi tutti. Non rischia di restare fuori dal gruppo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "altri genitori",
+      "genitori",
+      "parlare con",
+      "mettersi d'accordo",
+      "accordo",
+      "scuola",
+      "maestra",
+      "insegnanti"
+     ],
+     "next": "con2",
+     "reply": [
+      "Parlarne con gli altri genitori… è un'idea, non ci avevo pensato."
+     ]
+    },
+    {
+     "match": [
+      "semplice",
+      "senza internet",
+      "vecchio",
+      "solo per chiamare",
+      "solo chiamate",
+      "orologio",
+      "tablet"
+     ],
+     "next": "con2",
+     "reply": [
+      "Uno solo per le chiamate? Lui farà una faccia lunga, ma potrebbe funzionare."
+     ]
+    },
+    {
+     "match": [
+      "tutti",
+      "moda",
+      "non è una buona ragione",
+      "non è un motivo",
+      "buon motivo",
+      "pressione"
+     ],
+     "next": "con2",
+     "reply": [
+      "È quello che diceva sempre mia madre, e aveva ragione."
+     ]
+    },
+    {
+     "match": [
+      "amici",
+      "amicizia",
+      "giocare",
+      "insieme",
+      "sport",
+      "fuori",
+      "cortile",
+      "invitare",
+      "parco"
+     ],
+     "next": "con2",
+     "reply": [
+      "È vero, l'amicizia passa anche da un pallone."
+     ]
+    },
+    {
+     "match": [
+      "capisco",
+      "hai ragione",
+      "è vero",
+      "escluso",
+      "rischio"
+     ],
+     "next": "con2",
+     "reply": [
+      "Vedi che non è così semplice?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa rispondo, quando mi dice che è l'unico senza?"
+   ],
+   "hint": "Concede, then answer: È vero che si sente escluso, però non è una buona ragione.",
+   "model": "Capisco, ma il fatto che ce l'abbiano tutti non è una buona ragione.",
+   "otherwise": "con2",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "con2",
+   "say": [
+    "E quando torna da scuola senza di noi? Se gli succede qualcosa, come mi chiama?",
+    "E la sicurezza, dove la metti? Se torna a casa per conto suo e ha bisogno di me?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "semplice",
+      "senza internet",
+      "vecchio",
+      "solo per chiamare",
+      "orologio",
+      "solo chiamate",
+      "solo telefonare"
+     ],
+     "next": "rules",
+     "reply": [
+      "Hai ragione: per chiamare non serve internet."
+     ]
+    },
+    {
+     "match": [
+      "negozio",
+      "vicini",
+      "vicino",
+      "vicina",
+      "passante",
+      "adulto",
+      "chiedere aiuto",
+      "bar"
+     ],
+     "next": "rules",
+     "reply": [
+      "In effetti il fornaio sotto casa lo conosce da quando è nato."
+     ]
+    },
+    {
+     "match": [
+      "compagni",
+      "amici",
+      "insieme",
+      "gruppo",
+      "accompagnare",
+      "accompagni",
+      "prendere"
+     ],
+     "next": "rules",
+     "reply": [
+      "Potrebbe tornare con i compagni, sì."
+     ]
+    },
+    {
+     "match": [
+      "noi",
+      "ai nostri tempi",
+      "una volta",
+      "quando ero",
+      "prima",
+      "generazione"
+     ],
+     "next": "rules",
+     "reply": [
+      "Noi ce la siamo cavata, è vero. Ma erano altri tempi."
+     ]
+    },
+    {
+     "match": [
+      "scuola",
+      "segreteria",
+      "bidello",
+      "telefono della scuola"
+     ],
+     "next": "rules",
+     "reply": [
+      "La scuola chiama sempre, questo è vero."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Se perde l'autobus, per esempio?"
+   ],
+   "hint": "Offer a solution: Potresti dargli un telefono semplice, senza internet.",
+   "model": "Potresti dargli un telefono semplice, che serva solo per chiamare.",
+   "otherwise": "rules",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "pro1",
+   "say": [
+    "Mia madre però dice che non alzerà più gli occhi dallo schermo. Che cosa le rispondo?",
+    "Ho solo paura che poi stia tutto il giorno attaccato allo schermo. Tu come faresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "esagera",
+      "esagerato",
+      "tua madre",
+      "non è vero",
+      "non credo"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Questo, però, a mia madre glielo dici tu."
+     ]
+    },
+    {
+     "match": [
+      "regole",
+      "limite",
+      "limiti",
+      "ora al giorno",
+      "tempo",
+      "orario",
+      "mezz'ora",
+      "un'ora",
+      "controllare",
+      "controllo"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Mettere un limite, giusto. Il difficile è farlo rispettare."
+     ]
+    },
+    {
+     "match": [
+      "fiducia",
+      "responsabilità",
+      "responsabile",
+      "imparare",
+      "educare",
+      "educazione",
+      "insegnare",
+      "abituarsi"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Fidarsi: detto così sembra facile."
+     ]
+    },
+    {
+     "match": [
+      "esempio",
+      "anche noi",
+      "anche gli adulti",
+      "adulti",
+      "genitori",
+      "anche tu"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Ahi, questa fa male. Ma è vera."
+     ]
+    },
+    {
+     "match": [
+      "sport",
+      "amici",
+      "giocare",
+      "altre attività",
+      "fuori",
+      "hobby"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Se ha altro da fare, lo schermo si dimentica: vero."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un'ora al giorno, o nessun limite?"
+   ],
+   "hint": "Answer the worry: Basta mettere dei limiti fin dall'inizio.",
+   "model": "Basta mettere dei limiti chiari fin dall'inizio, per esempio un'ora al giorno.",
+   "otherwise": "pro2",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "pro2",
+   "say": [
+    "Va bene, ma in rete si trova di tutto: video violenti, sconosciuti che scrivono. Non ti fa paura?",
+    "E tutto quello che gira in rete? Gli sconosciuti che scrivono ai bambini, per esempio."
+   ],
+   "expect": [
+    {
+     "match": [
+      "filtro",
+      "filtri",
+      "blocco",
+      "bloccare",
+      "controllo",
+      "applicazione",
+      "impostazioni",
+      "password",
+      "limitare"
+     ],
+     "next": "rules",
+     "reply": [
+      "I filtri li metto subito, appena capisco come si fa."
+     ]
+    },
+    {
+     "match": [
+      "parlare",
+      "spiegare",
+      "dialogo",
+      "spiegargli",
+      "insieme",
+      "raccontare",
+      "fiducia",
+      "insegnare"
+     ],
+     "next": "rules",
+     "reply": [
+      "Parlarne prima che succeda: mi sembra saggio."
+     ]
+    },
+    {
+     "match": [
+      "senza internet",
+      "niente internet",
+      "niente social",
+      "social",
+      "solo chiamate",
+      "solo per chiamare"
+     ],
+     "next": "rules",
+     "reply": [
+      "Niente social fino alle medie, su questo non discuto."
+     ]
+    },
+    {
+     "match": [
+      "paura",
+      "pericolo",
+      "pericoloso",
+      "hai ragione",
+      "rischio",
+      "rischi"
+     ],
+     "next": "rules",
+     "reply": [
+      "Ecco, vedi che ci pensi anche tu?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come lo proteggeresti?"
+   ],
+   "hint": "Offer something practical: Metterei un filtro e ne parlerei con lui.",
+   "model": "Metterei un filtro, ma soprattutto ne parlerei con lui.",
+   "otherwise": "rules",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "rules",
+   "say": [
+    "Facciamo un'ipotesi: il nonno glielo regala senza dirci niente. Lo conosco, è capace. Quali regole metteresti?",
+    "Mettiamo che il telefono arrivi comunque, magari dal nonno. Tu che regole daresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "notte",
+      "letto",
+      "camera",
+      "dormire",
+      "sera",
+      "non notte",
+      "niente notte",
+      "non letto",
+      "niente letto",
+      "non camera"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Di notte il telefono dorme in cucina: mi piace."
+     ]
+    },
+    {
+     "match": [
+      "tavola",
+      "cena",
+      "pranzo",
+      "mangiare",
+      "non tavola",
+      "niente tavola",
+      "mai tavola",
+      "senza tavola"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Niente telefoni a tavola, e vale anche per mio marito."
+     ]
+    },
+    {
+     "match": [
+      "ora al giorno",
+      "un'ora",
+      "mezz'ora",
+      "due ore",
+      "tempo",
+      "limite",
+      "orario",
+      "minuti"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Con l'orologio alla mano, allora."
+     ]
+    },
+    {
+     "match": [
+      "compiti",
+      "scuola",
+      "studiare"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Prima i compiti, chiaro."
+     ]
+    },
+    {
+     "match": [
+      "password",
+      "controllare",
+      "controllo",
+      "filtro",
+      "social",
+      "insieme",
+      "applicazioni",
+      "niente social",
+      "non social"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Che lo sappia, però: di nascosto non voglio guardare."
+     ]
+    },
+    {
+     "match": [
+      "nessuna",
+      "nessuna regola",
+      "toglierei",
+      "lo restituirei",
+      "restituire"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Il nonno non me lo perdonerebbe mai!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una regola a cui non rinunceresti?"
+   ],
+   "hint": "Use the conditional: Non glielo lascerei mai in camera di notte.",
+   "model": "Non glielo lascerei in camera di notte, e a tavola niente telefoni.",
+   "otherwise": "mirror",
+   "open": true
+  },
+  {
+   "id": "mirror",
+   "say": [
+    "Lo scrivo sul frigorifero. E tu, dimmi la verità, quanto tempo ci stai, al telefono?",
+    "E noi due? Io ci passo tre ore al giorno, lo ammetto. Tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "poco",
+      "quasi mai",
+      "mezz'ora",
+      "dieci minuti",
+      "non molto",
+      "solo per",
+      "non tanto",
+      "non troppo"
+     ],
+     "next": "advice",
+     "reply": [
+      "Complimenti, ti invidio."
+     ]
+    },
+    {
+     "match": [
+      "troppo",
+      "tanto",
+      "tre",
+      "quattro",
+      "cinque",
+      "due",
+      "ore",
+      "sempre",
+      "molto",
+      "dipendente",
+      "lavoro",
+      "anch'io"
+     ],
+     "next": "advice",
+     "reply": [
+      "Allora siamo in due. Bell'esempio che diamo!"
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "non saprei",
+      "non conto",
+      "mai contato"
+     ],
+     "next": "advice",
+     "reply": [
+      "Guarda nelle impostazioni, e preparati a uno spavento."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un'ora, tre ore?"
+   ],
+   "hint": "Be honest: Troppo, temo: almeno tre ore al giorno.",
+   "model": "Troppo, temo: almeno due o tre ore al giorno.",
+   "otherwise": "advice",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "advice",
+   "say": [
+    "Allora, per finire: in una frase, che cosa mi consigli di fare?",
+    "Riassumendo: se fossi al mio posto, che cosa faresti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "aspettare",
+      "aspetterei",
+      "aspetta",
+      "tra due anni",
+      "alle medie",
+      "non comprarlo",
+      "non comprare",
+      "non glielo",
+      "più tardi"
+     ],
+     "next": "bye",
+     "reply": [
+      "Aspettare, quindi. Preparerò un bel discorso."
+     ]
+    },
+    {
+     "match": [
+      "semplice",
+      "senza internet",
+      "orologio",
+      "solo per chiamare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un telefono semplice: mi sembra una buona via di mezzo."
+     ]
+    },
+    {
+     "match": [
+      "regalaglielo",
+      "compralo",
+      "regalalo",
+      "compraglielo",
+      "comprerei",
+      "regalerei",
+      "comprarlo",
+      "regole",
+      "fidati",
+      "fiducia"
+     ],
+     "next": "bye",
+     "reply": [
+      "Con le regole sul frigorifero, d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "parlare",
+      "parlane",
+      "parlarne",
+      "chiedi",
+      "ascolta",
+      "insieme",
+      "marito"
+     ],
+     "next": "bye",
+     "reply": [
+      "Hai ragione, prima di tutto devo parlarne in famiglia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un consiglio solo, il più importante."
+   ],
+   "hint": "Sum it up: Se fossi in te, aspetterei fino alle medie.",
+   "model": "Se fossi in te, aspetterei fino alle medie e intanto ne parlerei con lui.",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 1,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie, davvero: adesso ho le idee più chiare. E se piange, lo mando da te!",
+    "Mi hai fatto proprio riflettere, grazie. Ti racconto com'è andata dopo il compleanno."
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa"
+   ],
+   "say": [
+    "Quello che vuole lui, quanto una settimana al mare."
+   ]
+  },
+  {
+   "match": [
+    "che cosa dice tuo marito",
+    "cosa dice tuo marito",
+    "tuo marito che dice"
+   ],
+   "say": [
+    "Mio marito dice di sì a tutto, per questo lo chiedo a te."
+   ]
+  },
+  {
+   "match": [
+    "a scuola si può",
+    "la scuola lo permette",
+    "si può usare a scuola"
+   ],
+   "say": [
+    "A scuola devono tenerlo spento nello zaino."
+   ]
+  },
+  {
+   "match": [
+    "tu cosa pensi",
+    "tu che ne pensi",
+    "e tu cosa faresti"
+   ],
+   "say": [
+    "Io cambio idea ogni sera, è questo il problema."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Io aspetterei ancora un paio d'anni.",
+   "en": "I'd wait another couple of years."
+  },
+  {
+   "it": "Non è una buona ragione.",
+   "en": "That's not a good reason."
+  },
+  {
+   "it": "È vero che…, però…",
+   "en": "It's true that…, but…"
+  },
+  {
+   "it": "Se fossi in te, ne parlerei con lui.",
+   "en": "If I were you, I'd talk to him about it."
+  },
+  {
+   "it": "fin dall'inizio",
+   "en": "right from the start"
+  }
+ ]
+}
