@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
+import com.gleaped.italianlearning.data.db.LessonProgressEntity
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -41,6 +42,7 @@ import com.gleaped.italianlearning.ui.progress.ProgressScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
+import com.gleaped.italianlearning.ui.conversation.ConversationScreen
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -273,11 +275,15 @@ class ScreenTourTest {
         runBlocking {
             val today = LocalDate.now().toEpochDay()
             app.container.database.progressDao().insertActivity(listOf(6L, 5L, 3L, 1L).map { ActivityDayEntity(today - it, 1, 5) })
-            // An update with many changes: the notice on Today offers the whole list.
+            // An update with many changes: the notice on Today offers the whole list, though never on the first day.
+            app.container.database.progressDao().insertLessons(listOf(LessonProgressEntity("b1-01-l1", "b1-01", System.currentTimeMillis(), 8, 1, 1, 1)))
             app.container.settings.markWhatsNewSeen(30)
         }
         show(app) { HomeScreen(onCourse = {}) }
         shot("today-week")
+        // The list only: a scene itself never comes to rest, because it listens.
+        show(app) { ConversationScreen(onBack = {}) }
+        shot("conversations")
         show(app, fontScale = LARGE) { HomeScreen(onCourse = {}) }
         shot("large-today")
         show(app, fontScale = LARGE) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
