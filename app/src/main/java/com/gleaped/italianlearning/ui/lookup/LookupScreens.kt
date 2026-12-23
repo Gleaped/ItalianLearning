@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.ui.lookup
 
+import com.gleaped.italianlearning.domain.dictionary.StressMark
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.Dialog
 import androidx.compose.runtime.key
@@ -523,7 +527,15 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail?
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(lemma.lemma, style = MaterialTheme.typography.headlineSmall)
+                // The stressed vowel is underlined where it is not in its usual place: nUmero, telEfono.
+                val stressed = remember(lemma.lemma, detail) { StressMark.of(lemma.lemma, detail?.ipa) }
+                Text(
+                    buildAnnotatedString {
+                        append(lemma.lemma)
+                        if (stressed != null) addStyle(SpanStyle(textDecoration = TextDecoration.Underline), stressed, stressed + 1)
+                    },
+                    style = MaterialTheme.typography.headlineSmall,
+                )
                 Text(
                     listOfNotNull(lemma.posLabel, detail?.ipa).joinToString("  ·  "),
                     style = MaterialTheme.typography.labelLarge,

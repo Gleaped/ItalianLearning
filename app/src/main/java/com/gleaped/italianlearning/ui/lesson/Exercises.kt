@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableStateMapOf
 import kotlinx.coroutines.launch
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.domain.writing.CeliCriterion
+import com.gleaped.italianlearning.domain.speech.PairSaid
+import com.gleaped.italianlearning.domain.speech.SoundHint
 import com.gleaped.italianlearning.domain.speech.SpokenWord
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 import kotlinx.coroutines.flow.map
@@ -798,6 +800,7 @@ private fun SpeakRepeatView(e: SpeakRepeat, answered: Boolean, speechEnabled: Bo
                         secondVoice = e.manVoice,
                         note = heardNote(best, (score * 100).roundToInt()),
                         spoken = SpokenWords.mark(best, e.text),
+                        soundHint = SoundHint.of(best, e.text),
                     ),
                 )
             },
@@ -834,7 +837,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
                 val note = heardNote(heard) +
                     if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else ""
                 if (followUp) question = FollowUp.after(heard)
-                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer"))
+                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer", guesses = alternatives))
             },
             onSkip = { actions.continueWith(null) },
         )
@@ -887,7 +890,7 @@ private fun ShadowView(e: Shadow, answered: Boolean, autoPlay: Boolean, speechEn
                 val (verdict, score) = Grader.gradeSpeakRepeat(alternatives, e.text)
                 val best = alternatives.maxByOrNull { Grader.wordOverlap(it, e.text) }.orEmpty()
                 actions.answer(
-                    Feedback(verdict, expected = e.text, secondVoice = e.manVoice, note = heardNote(best, (score * 100).roundToInt()), spoken = SpokenWords.mark(best, e.text)),
+                    Feedback(verdict, expected = e.text, secondVoice = e.manVoice, note = heardNote(best, (score * 100).roundToInt()), spoken = SpokenWords.mark(best, e.text), soundHint = SoundHint.of(best, e.text)),
                 )
             },
             onSkip = { actions.continueWith(null) },
@@ -913,22 +916,13 @@ private fun MinimalPairSayView(e: MinimalPairSay, answered: Boolean, speechEnabl
             answered = answered,
             speechEnabled = speechEnabled,
             onResponses = { alternatives ->
-                val heard = alternatives.map { AnswerNormalizer.tokens(it) }
-                val t = AnswerNormalizer.tokens(target).joinToString(" ")
-                val o = AnswerNormalizer.tokens(other).joinToString(" ")
-                val saidTarget = heard.any { words -> t.isNotEmpty() && t in words }
-                val saidOther = heard.any { words -> o.isNotEmpty() && o in words }
-                val verdict = when {
-                    saidTarget -> Verdict.CORRECT
-                    saidOther -> Verdict.WRONG
-                    else -> Verdict.ALMOST
+                val (verdict, note) = when (PairSaid.judge(alternatives, target, other)) {
+                    PairSaid.Said.TARGET -> Verdict.CORRECT to "We heard “$target”."
+                    PairSaid.Said.OTHER -> Verdict.WRONG to "We heard “$other” instead of “$target”. Listen to both once more."
+                    PairSaid.Said.CLOSER_TO_OTHER -> Verdict.ALMOST to "It sounded closer to “$other”. Listen to both once more."
+                    PairSaid.Said.UNCLEAR -> Verdict.ALMOST to "We couldn't tell which word you said. " + heardNote(alternatives.firstOrNull().orEmpty())
                 }
-                val note = when (verdict) {
-                    Verdict.CORRECT -> "We heard “$target”."
-                    Verdict.WRONG -> "We heard “$other” instead of “$target”. Listen to both once more."
-                    else -> "We couldn't tell which word you said. " + heardNote(alternatives.firstOrNull().orEmpty())
-                }
-                actions.answer(Feedback(verdict, expected = target, secondVoice = e.manVoice, note = note))
+                actions.answer(Feedback(verdict, expected = target, secondVoice = e.manVoice, note = note, soundHint = if (verdict == Verdict.CORRECT) null else SoundHint.between(target, other)))
             },
             onSkip = { actions.continueWith(null) },
         )

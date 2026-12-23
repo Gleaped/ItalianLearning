@@ -558,7 +558,7 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
                 MarkedSentence(spoken, Modifier.weight(1f), MaterialTheme.typography.titleMedium)
                 SpeakerButton(feedback.expected ?: spoken.joinToString(" ") { it.text }, second = feedback.secondVoice)
             }
-            if (!SpokenWords.allHeard(spoken)) {
+            if (!SpokenWords.allHeard(spoken) && feedback.soundHint == null) {
                 Text("The underlined words were not heard. Listen and say them again.", style = MaterialTheme.typography.bodySmall)
             }
         } else if (showExpected) {
@@ -574,6 +574,8 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
                 SpeakerButton(feedback.expected.orEmpty(), second = feedback.secondVoice)
             }
         }
+        // One line on the grammar, or else one on the sound: never both.
+        (feedback.slip ?: feedback.soundHint)?.let { LookupText(it, style = MaterialTheme.typography.bodyMedium) }
         // One reason at a glance; the others, the explanation and the rule wait behind "Perché?".
         val reasons = FeedbackReasons.of(
             whys = if (feedback.held == null) feedback.corrections.map { it.why } else emptyList(),

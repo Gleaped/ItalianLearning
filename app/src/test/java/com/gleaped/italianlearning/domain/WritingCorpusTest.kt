@@ -83,6 +83,20 @@ class WritingCorpusTest {
     }
 
     @Test
+    fun aSpokenSlipCountsOnlyWhenItIsSureAndTaught() {
+        val taught = setOf("congiuntivo-uso", "passato-prossimo")
+        fun counts(vararg guesses: String, topics: Set<String> = taught) = SpokenGrammar.slip(guesses.toList(), topics, lookup::readings)?.counts
+        assertEquals(true, counts("penso che è una buona idea"))
+        assertEquals(true, counts("ieri ho andato al mare", "ho andato al mare"))
+        assertEquals(false, counts("penso che è una buona idea", topics = emptySet()))
+        assertEquals(null, counts("penso che è una buona idea", "penso che sia una buona idea"))
+        assertEquals(null, counts("penso che è bello anzi penso che sia bello"))
+        assertEquals(null, counts("penso che se è bello andiamo al mare"))
+        assertEquals(null, counts("penso che sia una buona idea"))
+        assertEquals(false, counts("la mia amica è molto simpatico"))
+    }
+
+    @Test
     fun rulesPointToPagesThatExist() {
         val pages = Regex("\"id\": *\"([^\"]+)\"").findAll(File("src/main/assets/grammar").walk().filter { it.extension == "json" }.joinToString { it.readText() }).map { it.groupValues[1] }.toSet()
         val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().drop(1)

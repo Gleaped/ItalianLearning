@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain.grading
 
+import com.gleaped.italianlearning.domain.speech.SpokenWords
+
 /** Result of checking one answer. */
 enum class Verdict { CORRECT, ALMOST, WRONG }
 
@@ -209,23 +211,10 @@ object Grader {
     // ---- Speech ----
 
     /**
-     * Word overlap between what the recogniser heard and the target sentence:
-     * fraction of target words (as a multiset, accent-insensitive) that were said.
+     * How much of the target sentence the recogniser heard, word by word: the same reckoning as
+     * the underlined words, so the two always agree.
      */
-    fun wordOverlap(heard: String, target: String): Double {
-        val targetTokens = AnswerNormalizer.tokens(target)
-        if (targetTokens.isEmpty()) return 1.0
-        val remaining = AnswerNormalizer.tokens(heard).groupingBy { it }.eachCount().toMutableMap()
-        var matched = 0
-        for (t in targetTokens) {
-            val n = remaining[t] ?: 0
-            if (n > 0) {
-                matched++
-                remaining[t] = n - 1
-            }
-        }
-        return matched.toDouble() / targetTokens.size
-    }
+    fun wordOverlap(heard: String, target: String): Double = SpokenWords.share(heard, target)
 
     fun overlapVerdict(score: Double): Verdict = when {
         score >= 0.8 -> Verdict.CORRECT
