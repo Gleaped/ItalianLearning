@@ -28,6 +28,10 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
     private var pauseMs = 1_400L
     private var ttsReady = false
 
+    /** True once it is known that the phone itself has no Italian voice. */
+    private val _voiceless = MutableStateFlow(false)
+    val voiceless: StateFlow<Boolean> = _voiceless.asStateFlow()
+
     /** Whether anything of this round could be heard: without a voice the lines only pass by on screen. */
     var audible = false
         private set
@@ -42,8 +46,12 @@ class RadioPlayer(context: Context, private val shared: TtsManager) {
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status -> onInit(status) }
 
     private fun onInit(status: Int) {
-        if (status != TextToSpeech.SUCCESS) return
+        if (status != TextToSpeech.SUCCESS) {
+            _voiceless.value = true
+            return
+        }
         ttsReady = tts.setLanguage(Locale.forLanguageTag("it-IT")) >= TextToSpeech.LANG_AVAILABLE
+        _voiceless.value = !ttsReady
         tts.setAudioAttributes(
             AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build(),
         )
