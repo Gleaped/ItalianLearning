@@ -194,6 +194,14 @@ class HandsFreeVoice(
         runCatching { tts.stop() }
     }
 
+    /** On to the next prompt; after the last one the round is over. */
+    fun skip() {
+        if (round == null || _finished.value) return
+        halt()
+        _playing.value = true
+        cue(_current.value + 1, generation)
+    }
+
     /** Stops at once; [current] keeps its value for resuming. */
     fun stop() {
         halt()

@@ -296,4 +296,13 @@ class GuidedSessionTest {
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
         assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
+
+    @Test
+    fun nearTheExamTheDrillsStillTakeTurns() {
+        val prep = com.gleaped.italianlearning.domain.feedback.ErrorKind.PREPOSITION
+        val drills = (0 until 80).map { day(it).copy(examDaysLeft = 40) }.filterNot(DayPlan::isExamTurn)
+            .map { DailyDrill.choose(DayPlan.turn(it).toLong(), prep) }
+        assertTrue(drills.zipWithNext().none { (a, b) -> a == b })
+        assertTrue("$drills", drills.toSet().size > 5)
+    }
 }

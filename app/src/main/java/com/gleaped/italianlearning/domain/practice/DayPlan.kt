@@ -163,7 +163,8 @@ object DayPlan {
     /** Whose turn it is, 0 to 7. Exam sessions stand outside the turns, so no turn is always lost to them. */
     private fun slot(d: DayInput): Int = Math.floorMod(turn(d), TURNS)
 
-    private fun turn(d: DayInput): Int {
+    /** Sessions done, without those for the exam. */
+    fun turn(d: DayInput): Int {
         val every = examEvery(d)
         return if (every == 0) d.round else d.round - d.round / every
     }

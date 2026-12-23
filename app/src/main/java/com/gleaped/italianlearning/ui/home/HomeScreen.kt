@@ -214,9 +214,6 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         reading = text(o.readSuggestion?.takeIf { it.readable }).takeIf { ready },
         listening = text(o.listenSuggestion?.takeIf { it.readable }).takeIf { ready },
         weakDue = o.weakDue,
-        drill = DailyDrill.choose(round.toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
-            // A first day from zero: telling sounds apart needs no words yet.
-            .let { if (ready) it else DailyDrill.EARS },
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         probeAvailable = o.probeAvailable,
@@ -227,7 +224,13 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
         examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
         daysAway = o.daysAway,
-    )
+    ).let { d ->
+        // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
+        val drill = if (!ready) DailyDrill.EARS else {
+            DailyDrill.choose(DayPlan.turn(d).toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
+        }
+        d.copy(drill = drill)
+    }
 }
 
 /** Days without practice after which the welcome is for somebody coming back. */

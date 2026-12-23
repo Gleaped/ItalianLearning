@@ -65,7 +65,7 @@ object WhatsNew {
         WhatsNewNote(54, "New: eight more lessons where the course had a gap: questo and quello, quel and bel, qualche and alcuni, le uova, verbs with a and di, far riparare, il cui, che tempaccio. Registra e confronta now draws your voice under the model's, so you can see the rhythm."),
         WhatsNewNote(55, "New: for the exam, the simulations now give two sentences to join your own way, texts show a mark for every gap, and in the oral role-play the examiner answers back. Half-done papers and lessons are all kept."),
         WhatsNewNote(56, "New: the lessons' voices turn your music down while they speak, stop when a call comes in or the earbuds come out, and Conversazione understands a plain sì, alle 7 and I can't on Friday."),
-        WhatsNewNote(57, "New: a session for the walk or the bus. Under the plan on Oggi, In giro? is fifteen minutes to hear and say, screen off, and it counts as your day. Radio now lasts ten minutes, goes on by itself and plays the story too, and your earbuds can skip or repeat."),
+        WhatsNewNote(57, "New: a session for the walk or the bus. Under the plan on Oggi, In giro? is fifteen hands-free minutes to hear and say, and it counts as your day. Radio now lasts ten minutes, goes on by itself and plays the story too, and your earbuds can skip or repeat."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -38,9 +38,15 @@ class RadioPlayer(
     private val _voiceless = MutableStateFlow(false)
     val voiceless: StateFlow<Boolean> = _voiceless.asStateFlow()
 
-    /** Whether anything of this round could be heard: without a voice the lines only pass by on screen. */
-    var audible = false
-        private set
+    /**
+     * Asked at the end of a list for the next one, which then begins by itself; null ends the round. The player
+     * counts as playing in between, so the phone stays awake for it and a pause then is a pause.
+     */
+    var onEnd: () -> List<RadioLine>? = { null }
+
+    /** Whether the line being played, and any line of this round, could be heard: without a voice they only pass by on screen. */
+    private var audible = false
+    private var anyAudible = false
 
     private val _current = MutableStateFlow(-1)
     val current: StateFlow<Int> = _current.asStateFlow()
@@ -74,7 +80,7 @@ class RadioPlayer(
         stop()
         if (from !in lines.indices) return
         this.lines = lines
-        audible = false
+        anyAudible = false
         this.slow = slow
         this.pauseMs = pauseMs
         _finished.value = false
@@ -85,6 +91,13 @@ class RadioPlayer(
     private fun playAt(index: Int, mine: Int) {
         if (mine != generation) return
         if (index > lines.lastIndex) {
+            val more = if (anyAudible) onEnd() else null
+            if (!more.isNullOrEmpty()) {
+                lines = more
+                _current.value = -1
+                handler.postDelayed({ playAt(0, mine) }, NEXT_LIST_MS)
+                return
+            }
             _playing.value = false
             _finished.value = true
             return
@@ -93,15 +106,16 @@ class RadioPlayer(
         val line = lines[index]
         val text = line.text
         val files = runCatching { if (line.sentences.isEmpty()) shared.packFiles(text) else shared.textFiles(line.sentences, text) }.getOrNull()
-        if (files != null || ttsReady) audible = true
+        audible = files != null || ttsReady
+        if (audible) anyAudible = true
         if (files != null) {
             shared.stop()
             player.play(files, speed = if (slow) 0.8f else 1.0f, gapMs = if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
             return
         }
         if (!ttsReady) {
-            // No voice at all: show the text for a reading-speed moment, then move on.
-            handler.postDelayed({ next(index, mine) }, 400L + text.length * 60L)
+            // Not recorded, and the phone cannot say it: the rest goes on. With no voice at all, the text shows for a reading-speed moment.
+            if (anyAudible) handler.post { playAt(index + 1, mine) } else handler.postDelayed({ next(index, mine) }, 400L + text.length * 60L)
             return
         }
         tts.setSpeechRate(if (slow) 0.7f else 0.95f)
@@ -131,6 +145,14 @@ class RadioPlayer(
         handler.postDelayed({ playAt(index + 1, mine) }, pauseMs)
     }
 
+    /** On to the next line; after the last one the round ends as if it had been heard out. */
+    fun skip() {
+        if (_finished.value || lines.isEmpty()) return
+        stop()
+        _playing.value = true
+        playAt(_current.value + 1, generation)
+    }
+
     /** Stops after the current line is cut short; [current] keeps its value for resuming. */
     fun stop() {
         generation++
@@ -142,6 +164,7 @@ class RadioPlayer(
 
     private companion object {
         const val SENTENCE_GAP_MS = 350L
+        const val NEXT_LIST_MS = 3_000L
     }
 
     /** Back to the start, for a new list. */

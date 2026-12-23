@@ -109,7 +109,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         playing = voice.playing,
         onPlay = { start(if (voice.finished.value) 0 else voice.current.value.coerceAtLeast(0)) },
         onPause = { voice.stop() },
-        onNext = { start((voice.current.value + 1).coerceAtMost(prompts.lastIndex)) },
+        onNext = { voice.skip() },
         onAgain = { start(voice.current.value.coerceAtLeast(0)) },
     )
 

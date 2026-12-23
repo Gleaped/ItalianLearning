@@ -29,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,13 +48,11 @@ import com.gleaped.italianlearning.speech.RadioPlayer
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
-
-/** Quiet before the next episode begins by itself. */
-private const val NEXT_EPISODE_MS = 3_000L
 
 /**
  * "Radio": the recordings of finished lessons, and the texts and episodes read, one after another at natural
@@ -66,11 +65,14 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val radio = remember {
-        // Counted line by line, because most rounds end when the bus does.
+        // Words are counted line by line, because most rounds end when the bus does; the visit counts once.
+        var counted = false
         RadioPlayer(context, container.tts) { line ->
             GuidedSessionHolder.touch()
+            val first = !counted
+            counted = true
             container.appScope.launch {
-                container.learning.recordExtraPractice(1)
+                if (first) container.learning.recordExtraPractice(1)
                 container.settings.addRadioWords(line.words, LocalDate.now().toEpochDay())
             }
         }
@@ -91,14 +93,21 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
     LaunchedEffect(Unit) {
         val done = container.learning.completedLessonIds.first()
         val units = container.content.load().units.values
-        val lines = units.flatMap { unit ->
-            unit.lessons.filter { it.id in done }.flatMap { lesson ->
-                lesson.exercises.mapNotNull { e ->
-                    when (e) {
-                        is ListenChoose -> RadioLine(lesson.id, unit.level, e.audioText)
-                        is ListenTranscribe -> RadioLine(lesson.id, unit.level, e.audioText)
-                        is Reading -> RadioLine(lesson.id, unit.level, e.passage, ReadAlong.sentences(e.passage), lesson.title)
-                        else -> null
+        val lines = withContext(Dispatchers.Default) {
+            units.flatMap { unit ->
+                unit.lessons.filter { it.id in done }.flatMap { lesson ->
+                    lesson.exercises.mapNotNull { e ->
+                        when (e) {
+                            is ListenChoose -> RadioLine(lesson.id, unit.level, e.audioText)
+                            is ListenTranscribe -> RadioLine(lesson.id, unit.level, e.audioText)
+                            // A text with gaps to fill is not one to listen to.
+                            is Reading -> if (ReadAlong.canBeRead(e.passage)) {
+                                RadioLine(lesson.id, unit.level, e.passage, ReadAlong.sentences(e.passage), lesson.title)
+                            } else {
+                                null
+                            }
+                            else -> null
+                        }
                     }
                 }
             }
@@ -107,32 +116,34 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
         all = lines
     }
 
-    fun play(from: Int) = radio.play(episode, from.coerceAtLeast(0), slow, Radio.PAUSE_MS)
+    // Episodes that have followed by themselves since the learner last touched anything.
+    var inARow by remember { mutableIntStateOf(1) }
+    fun newEpisode(): List<RadioLine> = Radio.episode(all.orEmpty(), heard = episode.map { it.text }.toSet()).also { episode = it }
+    fun play(from: Int) {
+        inARow = 1
+        radio.play(episode, from.coerceAtLeast(0), slow, Radio.PAUSE_MS)
+    }
     fun nextEpisode() {
         radio.reset()
-        episode = Radio.episode(all.orEmpty(), heard = episode.map { it.text }.toSet())
+        newEpisode()
+        play(0)
     }
-    // Collected, not read as state: an episode often ends with the screen off.
-    LaunchedEffect(onFinished == null) {
-        var inARow = 1
-        radio.finished.collect { done ->
-            if (!done || !radio.audible || onFinished != null || inARow >= Radio.IN_A_ROW) return@collect
-            delay(NEXT_EPISODE_MS)
-            if (!radio.finished.value) return@collect
-            inARow++
-            nextEpisode()
-            play(0)
-        }
+    val inSession = onFinished != null
+    DisposableEffect(inSession) {
+        // Asked by the player itself, not by the screen: an episode often ends with the screen off.
+        radio.onEnd = { if (inSession || inARow >= Radio.IN_A_ROW) null else newEpisode().also { inARow++ } }
+        onDispose { radio.onEnd = { null } }
+    }
+    LaunchedEffect(all) {
+        // A step of the session begins by itself: the phone is about to go back into the pocket.
+        if (inSession && episode.isNotEmpty() && radio.current.value < 0) play(0)
     }
     ScreenOffListening(
         title = "Radio",
         playing = radio.playing,
-        onPlay = { play(if (radio.finished.value) 0 else radio.current.value) },
+        onPlay = { if (!radio.finished.value) play(radio.current.value) else if (inSession) play(0) else nextEpisode() },
         onPause = { radio.stop() },
-        onNext = {
-            if (radio.current.value >= episode.lastIndex && onFinished == null) nextEpisode()
-            play((radio.current.value + 1).coerceAtMost(episode.lastIndex))
-        },
+        onNext = { if (radio.finished.value && !inSession) nextEpisode() else radio.skip() },
         onAgain = { play(radio.current.value) },
     )
 
@@ -201,10 +212,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                         if (onFinished != null) {
                             Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
                         } else {
-                            Button(onClick = {
-                                nextEpisode()
-                                play(0)
-                            }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
+                            Button(onClick = { nextEpisode() }, modifier = Modifier.fillMaxWidth()) { Text("Next episode") }
                         }
                         OutlinedButton(onClick = { play(0) }, modifier = Modifier.fillMaxWidth()) {
                             Text("Play it again")
@@ -213,7 +221,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             OutlinedButton(onClick = { radio.stop() }, modifier = Modifier.weight(1f)) { Text("Pause") }
                             OutlinedButton(
-                                onClick = { play((current + 1).coerceAtMost(episode.lastIndex)) },
+                                onClick = { radio.skip() },
                                 modifier = Modifier.weight(1f),
                             ) { Text("Skip") }
                         }
