@@ -10,6 +10,8 @@ class Heard private constructor(
     val tokens: List<String>,
     /** For each token, whether a "non", "mai" or "senza" before it in the same clause denies it. */
     private val denied: List<Boolean>,
+    /** For each token, the number of the clause it stands in. */
+    private val clause: List<Int>,
 ) {
     val isEmpty: Boolean get() = tokens.isEmpty()
 
@@ -31,18 +33,44 @@ class Heard private constructor(
     }
 
     /** The learner is unhappy with something, or says no to it. */
-    val isNegative: Boolean by lazy { denied.any { it } || affirmed.any { it in BAD_WORDS } }
+    val isNegative: Boolean by lazy { denied.any { it } || affirmed.any { it in BAD_WORDS || it in BAD_NEWS } }
+
+    /** Something sad happened: an illness, a loss, a job gone. */
+    val isBadNews: Boolean by lazy { affirmed.any { it in BAD_NEWS } }
 
     /** "No", "no, mai": a plain no, which needs no example. */
     val isRefusal: Boolean by lazy { isNegative || tokens.firstOrNull() == "no" }
+
+    /** What was said before a question at the end: "Di Londra" in "Di Londra, e tu?". */
+    val beforeQuestion: String? by lazy {
+        text.trim().takeIf { it.endsWith('?') }?.let { t -> t.split(Regex("[,.;!]\\s+")).dropLast(1).joinToString(", ").ifBlank { null } }
+    }
+
+    val isGreeting: Boolean by lazy { tokens.all { it in GREETINGS || it in FUNCTION_WORDS } }
 
     val isQuestion: Boolean by lazy {
         '?' in text || tokens.take(3).any { it in QUESTION_WORDS } || QUESTION_STARTS.any { start -> tokens.take(start.size) == start }
     }
 
+    /**
+     * Whether the part of the sentence that holds [words] is negative: "Venerdì non posso, facciamo
+     * sabato" says yes to sabato, whatever stands before the comma.
+     */
+    fun isNegativeNear(words: Set<String>): Boolean {
+        val near = tokens.indices.filter { tokens[it] in words }.mapTo(HashSet()) { clause[it] }
+        if (near.isEmpty()) return isNegative
+        return tokens.indices.any { clause[it] in near && (denied[it] || tokens[it] in BAD_WORDS || tokens[it] in BAD_NEWS) }
+    }
+
     companion object {
         private val WORD = Regex("[\\p{L}\\p{N}]+(?:['’])?|[,;.!?:—]")
         val DENIERS = setOf("non", "mai", "senza", "neanche", "nemmeno", "neppure", "nessun", "nessuna", "nessuno", "niente")
+
+        /** They turn down what comes after them, like a "non". */
+        private val HATERS = setOf("odio", "detesto")
+
+        /** After a "non", these turn down what was named before it: "il cinema non mi piace", "venerdì non posso". */
+        private val REFUSING_VERBS = setOf("piace", "piacciono", "va", "vanno", "posso", "possiamo", "voglio", "vogliamo", "interessa", "interessano", "convince", "sopporto")
         private val CLAUSE_BREAKS = setOf("ma", "pero", "anzi", "invece", "preferisco", "tuttavia", "perche", "quindi")
 
         /** A "non" that denies nothing: a suggestion, enthusiasm, "not only", "no problem". */
@@ -58,6 +86,13 @@ class Heard private constructor(
             "purtroppo", "schifo", "disgustoso", "disgustosa", "peggio", "peggiore",
         )
 
+        private val GREETINGS = setOf("ciao", "buongiorno", "buonasera", "salve", "scusi", "scusa", "senta", "senti", "grazie", "favore", "bene", "piacere", "pronto")
+
+        private val BAD_NEWS = setOf(
+            "morto", "morta", "morti", "vedovo", "vedova", "disoccupato", "disoccupata", "licenziato", "licenziata", "malato", "malata",
+            "ospedale", "incidente", "operato", "operata", "separato", "separata", "divorziato", "divorziata", "funerale",
+        )
+
         private val FUNCTION_WORDS = setOf(
             "il", "lo", "la", "l", "i", "gli", "le", "un", "uno", "una", "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
             "del", "della", "dei", "delle", "degli", "dello", "al", "alla", "ai", "alle", "agli", "allo", "dal", "dalla", "dai", "nel", "nella",
@@ -65,6 +100,7 @@ class Heard private constructor(
             "io", "tu", "lui", "lei", "noi", "voi", "loro", "mi", "ti", "ci", "vi", "ne", "me", "te", "mio", "mia", "miei", "mie", "tuo", "tua",
             "suo", "sua", "sono", "sei", "siamo", "ho", "hai", "ha", "hanno", "abbiamo", "questo", "questa", "quello", "quella", "come", "dove",
             "quando", "perche", "cosa", "molto", "piu", "meno", "poi", "allora", "ecco", "credo", "penso", "secondo", "vorrei", "c", "d", "dell",
+            "avete", "siete", "era", "posso", "puo", "puoi",
         )
 
         private val ENGLISH_WORDS = setOf(
@@ -89,20 +125,32 @@ class Heard private constructor(
                     tokens += IntentMatch.tokens(m.value)
                 }
             }
-            return Heard(text, tokens, markDenied(tokens, breakBefore))
+            var clause = 0
+            val clauses = tokens.mapIndexed { i, word -> if (i in breakBefore || word in CLAUSE_BREAKS) ++clause else clause }
+            return Heard(text, tokens, markDenied(tokens, clauses), clauses)
         }
 
-        private fun markDenied(tokens: List<String>, breakBefore: Set<Int>): List<Boolean> {
+        private fun markDenied(tokens: List<String>, clauses: List<Int>): List<Boolean> {
             var denying = false
+            // Where a "non mi piace" stands at the end, it speaks of what was named before it in the same clause.
+            val turnedDown = HashSet<Int>()
+            tokens.forEachIndexed { i, word ->
+                val verb = (i + 1..minOf(i + 2, tokens.lastIndex)).firstOrNull { tokens[it] in REFUSING_VERBS }
+                val closes = verb != null && (verb == tokens.lastIndex || clauses[verb + 1] != clauses[i])
+                if (word == "non" && closes) turnedDown += tokens.indices.filter { it < i && clauses[it] == clauses[i] }
+            }
             return tokens.mapIndexed { i, word ->
-                if (i in breakBefore || word in CLAUSE_BREAKS) denying = false
+                if (i > 0 && clauses[i] != clauses[i - 1]) denying = false
                 if (word in DENIERS) {
                     val suggestion = word == "non" && i > 0 && tokens[i - 1] == "perche"
                     val friendly = FRIENDLY.any { it.size <= tokens.size - i && tokens.subList(i, i + it.size) == it }
                     if (!suggestion && !friendly) denying = true
                     false
+                } else if (word in HATERS) {
+                    denying = true
+                    false
                 } else {
-                    denying
+                    denying || i in turnedDown
                 }
             }
         }

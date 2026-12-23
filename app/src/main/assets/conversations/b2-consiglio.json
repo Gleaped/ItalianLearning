@@ -1,223 +1,228 @@
 {
-  "id": "b2-consiglio",
-  "title": "Un amico sotto stress",
-  "level": "B2",
-  "setting": "Your friend Luca is stressed: too much work, no sleep, and he's thinking of quitting.",
-  "goal": "Show sympathy, ask what's wrong, give advice with dovresti / se fossi in te, and answer his doubt.",
-  "partner": "Luca",
-  "minutes": 6,
-  "start": "greet",
-  "again": [
-    "Ciao… meno male che ci sei. L'altra volta parlare con te mi ha fatto bene, ma oggi sono di nuovo stanchissimo."
-  ],
-  "states": [
+ "id": "b2-consiglio",
+ "title": "Un amico sotto stress",
+ "level": "B2",
+ "setting": "Your friend Luca is stressed: too much work, no sleep, and he's thinking of quitting.",
+ "goal": "Show sympathy, ask what's wrong, give advice with dovresti / se fossi in te, and answer his doubt.",
+ "partner": "Luca",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Ciao… meno male che ci sei. L'altra volta parlare con te mi ha fatto bene, ma oggi sono di nuovo stanchissimo."
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao… scusa, oggi non sono di buon umore. Sono proprio stanco."
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Ciao… scusa, oggi non sono di buon umore. Sono proprio stanco."
-      ],
-      "expect": [
-        {
-          "match": [
-            "cosa",
-            "che cosa",
-            "che succede",
-            "come mai",
-            "tutto bene",
-            "dispiace",
-            "successo",
-            "perché",
-            "perche"
-          ],
-          "next": "problem",
-          "reply": [
-            "Grazie che me lo chiedi."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Eh, è un periodo difficile…"
-      ],
-      "hint": "Show interest: Che cosa succede? / Mi dispiace, cosa c'è?",
-      "model": "Mi dispiace, Luca. Che cosa succede?",
-      "otherwise": "problem"
-    },
-    {
-      "id": "problem",
-      "say": [
-        "È il lavoro. Faccio straordinari ogni sera, non dormo più e il capo non mi ringrazia mai. Sto pensando di licenziarmi."
-      ],
-      "expect": [
-        {
-          "match": [
-            "dovresti",
-            "se fossi",
-            "potresti",
-            "perché non",
-            "consiglio",
-            "ti consiglio",
-            "prova",
-            "parlare",
-            "capo",
-            "riposare",
-            "vacanza",
-            "ferie",
-            "medico"
-          ],
-          "next": "doubt",
-          "reply": [
-            "Mmh, forse hai ragione…"
-          ]
-        },
-        {
-          "match": [
-            "capisco",
-            "dispiace",
-            "terribile",
-            "immagino",
-            "povero",
-            "difficile"
-          ],
-          "next": "advise",
-          "reply": [
-            "Grazie, sei gentile."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Tu cosa faresti al mio posto?"
-      ],
-      "hint": "Give advice: Se fossi in te, parlerei con il capo. / Dovresti prendere qualche giorno di ferie.",
-      "model": "Se fossi in te, prima di licenziarmi parlerei con il capo. Dovresti anche prendere qualche giorno di ferie.",
-      "otherwise": "doubt",
-      "open": true
-    },
-    {
-      "id": "advise",
-      "say": [
-        "E tu cosa faresti al mio posto?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "dovresti",
-            "se fossi",
-            "potresti",
-            "perché non",
-            "consiglio",
-            "prova",
-            "parlare",
-            "capo",
-            "riposare",
-            "vacanza",
-            "ferie"
-          ],
-          "next": "doubt",
-          "reply": [
-            "Mmh, non ci avevo pensato."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Dimmi sinceramente: cosa faresti?"
-      ],
-      "hint": "Give advice: Se fossi in te… / Dovresti…",
-      "model": "Se fossi in te, parlerei con il capo e chiederei di ridurre gli straordinari.",
-      "otherwise": "doubt",
-      "open": true
-    },
-    {
-      "id": "doubt",
-      "say": [
-        "Sì, ma ho paura che, se parlo con il capo, lui si arrabbi e la situazione peggiori."
-      ],
-      "expect": [
-        {
-          "match": [
-            "non credo",
-            "non penso",
-            "secondo me",
-            "invece",
-            "rischio",
-            "meglio",
-            "comunque",
-            "diritto",
-            "calma",
-            "gentile",
-            "spiegare",
-            "salute"
-          ],
-          "next": "decide",
-          "reply": [
-            "Forse hai ragione."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Non so… e se si arrabbia?"
-      ],
-      "hint": "Reassure him: Non credo che si arrabbi se glielo spieghi con calma.",
-      "model": "Non credo che si arrabbi, se glielo spieghi con calma. E comunque la tua salute è più importante.",
-      "otherwise": "decide",
-      "open": true
-    },
-    {
-      "id": "decide",
-      "say": [
-        "Va bene, lunedì gli chiedo un colloquio. Grazie, mi hai aiutato davvero."
-      ],
-      "expect": [
-        {
-          "match": [
-            "figurati",
-            "prego",
-            "di niente",
-            "fammi sapere",
-            "in bocca al lupo",
-            "coraggio",
-            "dai",
-            "forza",
-            "sono qui"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Grazie ancora, davvero."
-      ],
-      "hint": "Encourage him: Figurati! In bocca al lupo, fammi sapere.",
-      "model": "Figurati! In bocca al lupo, e fammi sapere com'è andata.",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Grazie ancora! Ti scrivo lunedì sera."
-      ],
-      "end": true
+     "match": [
+      "cosa",
+      "che cosa",
+      "che succede",
+      "come mai",
+      "tutto bene",
+      "dispiace",
+      "successo",
+      "perché",
+      "perche",
+      "non va",
+      "che hai",
+      "faccia",
+      "raccontami",
+      "dimmi"
+     ],
+     "next": "problem",
+     "reply": [
+      "Grazie che me lo chiedi."
+     ]
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Eh, è un periodo difficile…"
+   ],
+   "hint": "Show interest: Che cosa succede? / Mi dispiace, cosa c'è?",
+   "model": "Mi dispiace, Luca. Che cosa succede?",
+   "otherwise": "problem"
+  },
+  {
+   "id": "problem",
+   "say": [
+    "È il lavoro. Faccio straordinari ogni sera, non dormo più e il capo non mi ringrazia mai. Sto pensando di licenziarmi."
+   ],
+   "expect": [
     {
-      "it": "Che cosa succede?",
-      "en": "What's up?"
+     "match": [
+      "dovresti",
+      "se fossi",
+      "potresti",
+      "perché non",
+      "consiglio",
+      "ti consiglio",
+      "prova",
+      "parlare",
+      "capo",
+      "riposare",
+      "vacanza",
+      "ferie",
+      "medico"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Mmh, forse hai ragione…"
+     ]
     },
     {
-      "it": "Se fossi in te, parlerei con il capo.",
-      "en": "If I were you, I'd talk to the boss."
-    },
-    {
-      "it": "Dovresti prendere qualche giorno di ferie.",
-      "en": "You should take a few days off."
-    },
-    {
-      "it": "Non credo che si arrabbi.",
-      "en": "I don't think he'll get angry."
-    },
-    {
-      "it": "In bocca al lupo! Fammi sapere.",
-      "en": "Good luck! Let me know."
+     "match": [
+      "capisco",
+      "dispiace",
+      "terribile",
+      "immagino",
+      "povero",
+      "difficile"
+     ],
+     "next": "advise",
+     "reply": [
+      "Grazie, sei gentile."
+     ]
     }
-  ]
+   ],
+   "reprompt": [
+    "Tu cosa faresti al mio posto?"
+   ],
+   "hint": "Give advice: Se fossi in te, parlerei con il capo. / Dovresti prendere qualche giorno di ferie.",
+   "model": "Se fossi in te, prima di licenziarmi parlerei con il capo. Dovresti anche prendere qualche giorno di ferie.",
+   "otherwise": "doubt",
+   "open": true
+  },
+  {
+   "id": "advise",
+   "say": [
+    "E tu cosa faresti al mio posto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "dovresti",
+      "se fossi",
+      "potresti",
+      "perché non",
+      "consiglio",
+      "prova",
+      "parlare",
+      "capo",
+      "riposare",
+      "vacanza",
+      "ferie"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Mmh, non ci avevo pensato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dimmi sinceramente: cosa faresti?"
+   ],
+   "hint": "Give advice: Se fossi in te… / Dovresti…",
+   "model": "Se fossi in te, parlerei con il capo e chiederei di ridurre gli straordinari.",
+   "otherwise": "doubt",
+   "open": true
+  },
+  {
+   "id": "doubt",
+   "say": [
+    "Sì, ma ho paura che, se parlo con il capo, lui si arrabbi e la situazione peggiori."
+   ],
+   "expect": [
+    {
+     "match": [
+      "non credo",
+      "non penso",
+      "secondo me",
+      "invece",
+      "rischio",
+      "meglio",
+      "comunque",
+      "diritto",
+      "calma",
+      "gentile",
+      "spiegare",
+      "salute"
+     ],
+     "next": "decide",
+     "reply": [
+      "Forse hai ragione."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Non so… e se si arrabbia?"
+   ],
+   "hint": "Reassure him: Non credo che si arrabbi se glielo spieghi con calma.",
+   "model": "Non credo che si arrabbi, se glielo spieghi con calma. E comunque la tua salute è più importante.",
+   "otherwise": "decide",
+   "open": true
+  },
+  {
+   "id": "decide",
+   "say": [
+    "Va bene, lunedì gli chiedo un colloquio. Grazie, mi hai aiutato davvero."
+   ],
+   "expect": [
+    {
+     "match": [
+      "figurati",
+      "prego",
+      "di niente",
+      "fammi sapere",
+      "in bocca al lupo",
+      "coraggio",
+      "dai",
+      "forza",
+      "sono qui"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Grazie ancora, davvero."
+   ],
+   "hint": "Encourage him: Figurati! In bocca al lupo, fammi sapere.",
+   "model": "Figurati! In bocca al lupo, e fammi sapere com'è andata.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie ancora! Ti scrivo lunedì sera."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Che cosa succede?",
+   "en": "What's up?"
+  },
+  {
+   "it": "Se fossi in te, parlerei con il capo.",
+   "en": "If I were you, I'd talk to the boss."
+  },
+  {
+   "it": "Dovresti prendere qualche giorno di ferie.",
+   "en": "You should take a few days off."
+  },
+  {
+   "it": "Non credo che si arrabbi.",
+   "en": "I don't think he'll get angry."
+  },
+  {
+   "it": "In bocca al lupo! Fammi sapere.",
+   "en": "Good luck! Let me know."
+  }
+ ]
 }

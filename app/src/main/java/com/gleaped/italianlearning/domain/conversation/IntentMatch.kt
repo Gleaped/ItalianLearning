@@ -13,6 +13,8 @@ object IntentMatch {
 
     fun wordMatches(heard: String, wanted: String): Boolean {
         if (heard == wanted) return true
+        // One letter apart, and two different questions.
+        if (setOf(heard, wanted) in LOOKALIKES) return false
         if (heard.length < 5 || wanted.length < 5) return false
         if (distanceAtMostOne(heard, wanted)) return true
         val shorter = minOf(heard.length, wanted.length)
@@ -29,6 +31,8 @@ object IntentMatch {
 
     /** The best [score] of any of [patterns]. */
     fun best(heard: List<String>, patterns: List<String>): Int = patterns.maxOfOrNull { score(heard, it) } ?: 0
+
+    private val LOOKALIKES = setOf(setOf("quando", "quanto"))
 
     private fun commonPrefix(a: String, b: String): Int {
         var i = 0

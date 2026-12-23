@@ -1,210 +1,223 @@
 {
-  "id": "c1-intervista",
-  "title": "Un'intervista alla radio sul turismo",
-  "level": "C1",
-  "setting": "A local radio station asks passers-by what they think about mass tourism in Italian art cities.",
-  "goal": "State a nuanced position, support it with an example, concede a point and conclude.",
-  "partner": "il giornalista",
-  "minutes": 7,
-  "start": "greet",
-  "again": [
-    "Buongiorno! Radio Città. Ma noi ci siamo già parlati! Due minuti per un'altra opinione? Il turismo di massa nelle città d'arte, secondo lei, è più una risorsa o un problema?"
-  ],
-  "states": [
+ "id": "c1-intervista",
+ "title": "Un'intervista alla radio sul turismo",
+ "level": "C1",
+ "setting": "A local radio station asks passers-by what they think about mass tourism in Italian art cities.",
+ "goal": "State a nuanced position, support it with an example, concede a point and conclude.",
+ "partner": "il giornalista",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Buongiorno! Radio Città. Ma noi ci siamo già parlati! Due minuti per un'altra opinione? Il turismo di massa nelle città d'arte, secondo lei, è più una risorsa o un problema?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Radio Città, due minuti per un'opinione? Parliamo del turismo di massa nelle città d'arte: secondo lei è più una risorsa o un problema?"
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Buongiorno! Radio Città, due minuti per un'opinione? Parliamo del turismo di massa nelle città d'arte: secondo lei è più una risorsa o un problema?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "risorsa",
-            "problema",
-            "entrambi",
-            "tutti e due",
-            "dipende",
-            "secondo me",
-            "a mio avviso",
-            "credo",
-            "penso",
-            "ritengo",
-            "da un lato"
-          ],
-          "next": "example"
-        }
-      ],
-      "reprompt": [
-        "Lei come la vede: risorsa o problema?"
-      ],
-      "hint": "Give a nuanced position: Secondo me è una risorsa, ma solo se è gestito bene.",
-      "model": "A mio avviso è entrambe le cose: una risorsa economica, certo, ma anche un problema per chi ci vive.",
-      "otherwise": "example",
-      "open": true,
-      "minContent": 2,
-      "followUp": [
-        "Come mai?"
-      ]
+     "match": [
+      "non ho tempo",
+      "fretta",
+      "devo andare",
+      "scappo"
+     ],
+     "next": "concede",
+     "reply": [
+      "Solo una domanda, allora!"
+     ]
     },
     {
-      "id": "example",
-      "say": [
-        "Interessante. Può farci un esempio concreto?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "venezia",
-            "firenze",
-            "roma",
-            "affitti",
-            "prezzi",
-            "residenti",
-            "abitanti",
-            "negozi",
-            "crociere",
-            "ad esempio",
-            "per esempio",
-            "basti pensare"
-          ],
-          "next": "concede"
-        }
-      ],
-      "reprompt": [
-        "Un esempio, magari una città che conosce?"
-      ],
-      "hint": "Give an example: Basti pensare a Venezia, dove…",
-      "model": "Basti pensare a Venezia, dove gli affitti brevi hanno fatto salire i prezzi e molti residenti se ne sono andati.",
-      "otherwise": "concede",
-      "open": true,
-      "followUp": [
-        "Per esempio?"
-      ]
-    },
-    {
-      "id": "concede",
-      "say": [
-        "Però c'è chi dice che senza turisti molte di queste città non potrebbero mantenere i loro monumenti. Che cosa risponde?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "è vero",
-            "vero",
-            "senz'altro",
-            "certo",
-            "ammetto",
-            "non nego",
-            "d'accordo",
-            "tuttavia",
-            "però",
-            "ciononostante",
-            "detto questo"
-          ],
-          "next": "solution"
-        }
-      ],
-      "reprompt": [
-        "Non è un argomento valido?"
-      ],
-      "hint": "Concede, then add your point: È vero, tuttavia…",
-      "model": "È vero, non lo nego. Tuttavia, i guadagni dovrebbero servire anche a chi ci abita, non solo ai monumenti.",
-      "otherwise": "solution",
-      "open": true
-    },
-    {
-      "id": "solution",
-      "say": [
-        "E quindi, che cosa si potrebbe fare, concretamente?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "limitare",
-            "numero chiuso",
-            "tassa",
-            "ticket",
-            "affitti brevi",
-            "regole",
-            "biglietto",
-            "prenotazione",
-            "bisognerebbe",
-            "si potrebbe",
-            "sarebbe",
-            "distribuire"
-          ],
-          "next": "conclude"
-        }
-      ],
-      "reprompt": [
-        "Una proposta concreta?"
-      ],
-      "hint": "Propose with the conditional: Bisognerebbe limitare gli affitti brevi e…",
-      "model": "Bisognerebbe limitare gli affitti brevi e distribuire meglio i flussi, per esempio con un sistema di prenotazione.",
-      "otherwise": "conclude",
-      "open": true,
-      "followUp": [
-        "Per esempio?"
-      ]
-    },
-    {
-      "id": "conclude",
-      "say": [
-        "Grazie. Per chiudere, una frase per i nostri ascoltatori?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "insomma",
-            "in conclusione",
-            "in fin dei conti",
-            "per concludere",
-            "tutto sommato",
-            "quindi",
-            "credo",
-            "bisogna",
-            "turismo"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Una frase per concludere?"
-      ],
-      "hint": "Conclude: In fin dei conti, il turismo è una ricchezza solo se…",
-      "model": "In fin dei conti, il turismo è una ricchezza solo se rispetta chi ci vive.",
-      "otherwise": "bye",
-      "goal": true,
-      "open": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Grazie mille, buona giornata!"
-      ],
-      "end": true
+     "match": [
+      "risorsa",
+      "problema",
+      "entrambi",
+      "tutti e due",
+      "dipende",
+      "secondo me",
+      "a mio avviso",
+      "credo",
+      "penso",
+      "ritengo",
+      "da un lato"
+     ],
+     "next": "example"
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Lei come la vede: risorsa o problema?"
+   ],
+   "hint": "Give a nuanced position: Secondo me è una risorsa, ma solo se è gestito bene.",
+   "model": "A mio avviso è entrambe le cose: una risorsa economica, certo, ma anche un problema per chi ci vive.",
+   "otherwise": "example",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "Come mai?"
+   ]
+  },
+  {
+   "id": "example",
+   "say": [
+    "Interessante. Può farci un esempio concreto?"
+   ],
+   "expect": [
     {
-      "it": "A mio avviso è entrambe le cose.",
-      "en": "In my view it's both."
-    },
-    {
-      "it": "Basti pensare a Venezia, dove…",
-      "en": "Just think of Venice, where…"
-    },
-    {
-      "it": "È vero, non lo nego. Tuttavia…",
-      "en": "It's true, I don't deny it. However…"
-    },
-    {
-      "it": "Bisognerebbe limitare gli affitti brevi.",
-      "en": "Short lets ought to be limited."
-    },
-    {
-      "it": "In fin dei conti…",
-      "en": "When all's said and done…"
+     "match": [
+      "venezia",
+      "firenze",
+      "roma",
+      "affitti",
+      "prezzi",
+      "residenti",
+      "abitanti",
+      "negozi",
+      "crociere",
+      "ad esempio",
+      "per esempio",
+      "basti pensare"
+     ],
+     "next": "concede"
     }
-  ]
+   ],
+   "reprompt": [
+    "Un esempio, magari una città che conosce?"
+   ],
+   "hint": "Give an example: Basti pensare a Venezia, dove…",
+   "model": "Basti pensare a Venezia, dove gli affitti brevi hanno fatto salire i prezzi e molti residenti se ne sono andati.",
+   "otherwise": "concede",
+   "open": true,
+   "followUp": [
+    "Per esempio?"
+   ]
+  },
+  {
+   "id": "concede",
+   "say": [
+    "Però c'è chi dice che senza turisti molte di queste città non potrebbero mantenere i loro monumenti. Che cosa risponde?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "è vero",
+      "vero",
+      "senz'altro",
+      "certo",
+      "ammetto",
+      "non nego",
+      "d'accordo",
+      "tuttavia",
+      "però",
+      "ciononostante",
+      "detto questo"
+     ],
+     "next": "solution"
+    }
+   ],
+   "reprompt": [
+    "Non è un argomento valido?"
+   ],
+   "hint": "Concede, then add your point: È vero, tuttavia…",
+   "model": "È vero, non lo nego. Tuttavia, i guadagni dovrebbero servire anche a chi ci abita, non solo ai monumenti.",
+   "otherwise": "solution",
+   "open": true
+  },
+  {
+   "id": "solution",
+   "say": [
+    "E quindi, che cosa si potrebbe fare, concretamente?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "limitare",
+      "numero chiuso",
+      "tassa",
+      "ticket",
+      "affitti brevi",
+      "regole",
+      "biglietto",
+      "prenotazione",
+      "bisognerebbe",
+      "si potrebbe",
+      "sarebbe",
+      "distribuire"
+     ],
+     "next": "conclude"
+    }
+   ],
+   "reprompt": [
+    "Una proposta concreta?"
+   ],
+   "hint": "Propose with the conditional: Bisognerebbe limitare gli affitti brevi e…",
+   "model": "Bisognerebbe limitare gli affitti brevi e distribuire meglio i flussi, per esempio con un sistema di prenotazione.",
+   "otherwise": "conclude",
+   "open": true,
+   "followUp": [
+    "Per esempio?"
+   ]
+  },
+  {
+   "id": "conclude",
+   "say": [
+    "Grazie. Per chiudere, una frase per i nostri ascoltatori?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "insomma",
+      "in conclusione",
+      "in fin dei conti",
+      "per concludere",
+      "tutto sommato",
+      "quindi",
+      "credo",
+      "bisogna",
+      "turismo"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Una frase per concludere?"
+   ],
+   "hint": "Conclude: In fin dei conti, il turismo è una ricchezza solo se…",
+   "model": "In fin dei conti, il turismo è una ricchezza solo se rispetta chi ci vive.",
+   "otherwise": "bye",
+   "goal": true,
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie mille, buona giornata!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "A mio avviso è entrambe le cose.",
+   "en": "In my view it's both."
+  },
+  {
+   "it": "Basti pensare a Venezia, dove…",
+   "en": "Just think of Venice, where…"
+  },
+  {
+   "it": "È vero, non lo nego. Tuttavia…",
+   "en": "It's true, I don't deny it. However…"
+  },
+  {
+   "it": "Bisognerebbe limitare gli affitti brevi.",
+   "en": "Short lets ought to be limited."
+  },
+  {
+   "it": "In fin dei conti…",
+   "en": "When all's said and done…"
+  }
+ ]
 }

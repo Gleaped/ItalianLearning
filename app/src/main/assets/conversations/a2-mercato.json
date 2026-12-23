@@ -1,267 +1,312 @@
 {
-  "id": "a2-mercato",
-  "title": "Al mercato",
-  "level": "A2",
-  "setting": "It's Saturday morning at the local market, at a fruit and vegetable stall.",
-  "goal": "Buy some fruit, say how much you want, and pay.",
-  "partner": "il fruttivendolo",
-  "minutes": 4,
-  "slots": {
-    "fruit": [
-      "le mele",
-      "le pere",
-      "le arance",
-      "le fragole",
-      "i pomodori",
-      "le pesche",
-      "le banane",
-      "l'uva",
-      "le ciliegie"
-    ]
-  },
-  "start": "greet",
-  "again": [
-    "Buongiorno! Che bello rivederla. Cosa le do oggi?",
-    "Eccola di nuovo! La frutta è ancora più buona dell'altra volta. Che cosa desidera?"
-  ],
-  "states": [
-    {
-      "id": "greet",
-      "say": [
-        "Buongiorno! Cosa le do oggi?",
-        "Prego, signora, signore! Che cosa desidera?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "mele",
-            "pere",
-            "arance",
-            "fragole",
-            "pomodori",
-            "pesche",
-            "banane",
-            "uva",
-            "ciliegie"
-          ],
-          "next": "qty",
-          "reply": [
-            "Sono buonissime oggi."
-          ],
-          "capture": "fruit"
-        },
-        {
-          "match": [
-            "vorrei",
-            "prendo",
-            "frutta",
-            "verdura"
-          ],
-          "next": "which"
-        }
-      ],
-      "reprompt": [
-        "Che cosa le do?",
-        "Mele, pere, arance…?"
-      ],
-      "hint": "Ask for some fruit: Vorrei delle mele, per favore.",
-      "model": "Vorrei delle mele, per favore.",
-      "otherwise": "which"
-    },
-    {
-      "id": "which",
-      "say": [
-        "Abbiamo mele, pere, arance e fragole di stagione. Cosa prende?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "mele",
-            "pere",
-            "arance",
-            "fragole",
-            "pomodori",
-            "pesche",
-            "banane",
-            "uva",
-            "ciliegie"
-          ],
-          "next": "qty",
-          "capture": "fruit"
-        }
-      ],
-      "reprompt": [
-        "Mele, pere, arance o fragole?"
-      ],
-      "hint": "Choose one: Le fragole, per favore.",
-      "model": "Le fragole, per favore.",
-      "otherwise": "qty"
-    },
-    {
-      "id": "qty",
-      "say": [
-        "Quanto ne vuole? Mezzo chilo, un chilo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "chilo",
-            "chili",
-            "grammi",
-            "etto",
-            "etti",
-            "mezzo",
-            "due",
-            "tre"
-          ],
-          "next": "more"
-        }
-      ],
-      "reprompt": [
-        "Quanto? Un chilo?"
-      ],
-      "hint": "Say how much: Un chilo / Mezzo chilo.",
-      "model": "Un chilo, per favore.",
-      "otherwise": "more"
-    },
-    {
-      "id": "more",
-      "say": [
-        "Ecco qua, {fruit|la frutta}. Desidera altro?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "no",
-            "basta",
-            "niente",
-            "tutto"
-          ],
-          "next": "pay",
-          "reply": [
-            "Va bene."
-          ]
-        },
-        {
-          "match": [
-            "sì",
-            "anche",
-            "insalata",
-            "patate",
-            "zucchine",
-            "vorrei",
-            "poi"
-          ],
-          "next": "extra"
-        }
-      ],
-      "reprompt": [
-        "Altro?"
-      ],
-      "hint": "Say no (No, basta così) or ask for more (Sì, anche un'insalata).",
-      "model": "No, basta così, grazie.",
-      "otherwise": "pay"
-    },
-    {
-      "id": "extra",
-      "say": [
-        "Benissimo, le metto tutto nel sacchetto. Altro?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "no",
-            "basta",
-            "niente",
-            "tutto",
-            "grazie"
-          ],
-          "next": "pay"
-        }
-      ],
-      "reprompt": [
-        "Qualcos'altro?"
-      ],
-      "hint": "Say that is all: No, è tutto.",
-      "model": "No, è tutto, grazie.",
-      "otherwise": "pay"
-    },
-    {
-      "id": "pay",
-      "say": [
-        "Allora, sono quattro euro e venti."
-      ],
-      "expect": [
-        {
-          "match": [
-            "ecco",
-            "euro",
-            "tenga",
-            "carta",
-            "contanti",
-            "grazie"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Quattro e venti, prego."
-      ],
-      "hint": "Pay: Ecco cinque euro.",
-      "model": "Ecco cinque euro.",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Ecco ottanta centesimi di resto. Grazie e arrivederci!"
-      ],
-      "end": true
-    }
-  ],
-  "phrases": [
-    {
-      "it": "Vorrei un chilo di mele.",
-      "en": "I'd like a kilo of apples."
-    },
-    {
-      "it": "Mezzo chilo di fragole, per favore.",
-      "en": "Half a kilo of strawberries, please."
-    },
-    {
-      "it": "No, basta così.",
-      "en": "No, that's all."
-    },
-    {
-      "it": "Quanto costano?",
-      "en": "How much are they?"
-    },
-    {
-      "it": "Ecco cinque euro.",
-      "en": "Here's five euros."
-    }
-  ],
-  "faq": [
-    {
-      "match": [
-        "quanto costano",
-        "quanto costa",
-        "quanto viene",
-        "quanto vengono"
-      ],
-      "say": [
-        "Due euro e dieci al chilo."
-      ]
-    },
-    {
-      "match": [
-        "carta",
-        "bancomat"
-      ],
-      "say": [
-        "Sì, accetto anche la carta."
-      ]
-    }
+ "id": "a2-mercato",
+ "title": "Al mercato",
+ "level": "A2",
+ "setting": "It's Saturday morning at the local market, at a fruit and vegetable stall.",
+ "goal": "Buy some fruit, say how much you want, and pay.",
+ "partner": "il fruttivendolo",
+ "minutes": 4,
+ "slots": {
+  "fruit": [
+   "le mele",
+   "le pere",
+   "le arance",
+   "le fragole",
+   "i pomodori",
+   "le pesche",
+   "le banane",
+   "l'uva",
+   "le ciliegie"
   ]
+ },
+ "start": "greet",
+ "again": [
+  "Buongiorno! Che bello rivederla. Cosa le do oggi?",
+  "Eccola di nuovo! La frutta è ancora più buona dell'altra volta. Che cosa desidera?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Cosa le do oggi?",
+    "Prego, signora, signore! Che cosa desidera?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mele",
+      "pere",
+      "arance",
+      "fragole",
+      "pomodori",
+      "pesche",
+      "banane",
+      "uva",
+      "ciliegie"
+     ],
+     "next": "qty",
+     "reply": [
+      "Sono buonissime oggi."
+     ],
+     "capture": "fruit"
+    },
+    {
+     "match": [
+      "vorrei",
+      "prendo",
+      "frutta",
+      "verdura"
+     ],
+     "next": "which"
+    }
+   ],
+   "reprompt": [
+    "Che cosa le do?",
+    "Mele, pere, arance…?"
+   ],
+   "hint": "Ask for some fruit: Vorrei delle mele, per favore.",
+   "model": "Vorrei delle mele, per favore.",
+   "otherwise": "which"
+  },
+  {
+   "id": "which",
+   "say": [
+    "Abbiamo mele, pere, arance e fragole di stagione. Cosa prende?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mele",
+      "pere",
+      "arance",
+      "fragole",
+      "pomodori",
+      "pesche",
+      "banane",
+      "uva",
+      "ciliegie"
+     ],
+     "next": "qty",
+     "capture": "fruit"
+    }
+   ],
+   "reprompt": [
+    "Mele, pere, arance o fragole?"
+   ],
+   "hint": "Choose one: Le fragole, per favore.",
+   "model": "Le fragole, per favore.",
+   "otherwise": "qty"
+  },
+  {
+   "id": "qty",
+   "say": [
+    "Quanto ne vuole? Mezzo chilo, un chilo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chilo",
+      "chili",
+      "grammi",
+      "etto",
+      "etti",
+      "mezzo",
+      "due",
+      "tre",
+      "uno",
+      "una",
+      "quattro",
+      "cinque",
+      "sei",
+      "dieci",
+      "poco",
+      "pochi",
+      "poche"
+     ],
+     "next": "more"
+    }
+   ],
+   "reprompt": [
+    "Quanto? Un chilo?"
+   ],
+   "hint": "Say how much: Un chilo / Mezzo chilo.",
+   "model": "Un chilo, per favore.",
+   "otherwise": "more"
+  },
+  {
+   "id": "more",
+   "say": [
+    "Ecco qua, {fruit|la frutta}. Desidera altro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "basta",
+      "niente",
+      "tutto"
+     ],
+     "next": "pay",
+     "reply": [
+      "Va bene."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "anche",
+      "insalata",
+      "patate",
+      "zucchine",
+      "vorrei",
+      "poi"
+     ],
+     "next": "extra"
+    }
+   ],
+   "reprompt": [
+    "Altro?"
+   ],
+   "hint": "Say no (No, basta così) or ask for more (Sì, anche un'insalata).",
+   "model": "No, basta così, grazie.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "extra",
+   "say": [
+    "Benissimo, le metto tutto nel sacchetto. Altro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "basta",
+      "niente",
+      "tutto",
+      "grazie"
+     ],
+     "next": "pay"
+    }
+   ],
+   "reprompt": [
+    "Qualcos'altro?"
+   ],
+   "hint": "Say that is all: No, è tutto.",
+   "model": "No, è tutto, grazie.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Allora, sono quattro euro e venti."
+   ],
+   "expect": [
+    {
+     "match": [
+      "ecco",
+      "euro",
+      "tenga",
+      "carta",
+      "contanti",
+      "grazie"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Quattro e venti, prego."
+   ],
+   "hint": "Pay: Ecco cinque euro.",
+   "model": "Ecco cinque euro.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Ecco ottanta centesimi di resto. Grazie e arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei un chilo di mele.",
+   "en": "I'd like a kilo of apples."
+  },
+  {
+   "it": "Mezzo chilo di fragole, per favore.",
+   "en": "Half a kilo of strawberries, please."
+  },
+  {
+   "it": "No, basta così.",
+   "en": "No, that's all."
+  },
+  {
+   "it": "Quanto costano?",
+   "en": "How much are they?"
+  },
+  {
+   "it": "Ecco cinque euro.",
+   "en": "Here's five euros."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costano",
+    "quanto costa",
+    "quanto viene",
+    "quanto vengono"
+   ],
+   "say": [
+    "Due euro e dieci al chilo."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "bancomat"
+   ],
+   "say": [
+    "Sì, accetto anche la carta."
+   ]
+  },
+  {
+   "match": [
+    "dolce",
+    "dolci",
+    "buono",
+    "buona",
+    "buone",
+    "buoni",
+    "maturo",
+    "mature",
+    "maturi",
+    "fresco",
+    "fresche",
+    "freschi"
+   ],
+   "say": [
+    "Dolci come lo zucchero, si fidi!"
+   ]
+  },
+  {
+   "match": [
+    "sconto"
+   ],
+   "say": [
+    "I prezzi sono questi, ma le regalo un po' di basilico!"
+   ]
+  },
+  {
+   "match": [
+    "consiglia",
+    "consigli"
+   ],
+   "say": [
+    "Le fragole: oggi sono speciali."
+   ]
+  }
+ ]
 }

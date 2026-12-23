@@ -38,13 +38,14 @@
    ],
    "hint": "Say your name: Mi chiamo…",
    "model": "Mi chiamo Anna, piacere!",
-   "otherwise": "where"
+   "otherwise": "where",
+   "anything": true
   },
   {
    "id": "where",
    "say": [
     "Di dove sei?",
-    "Sei italiano? Di dove sei?"
+    "Sei di qui? Di dove sei?"
    ],
    "expect": [
     {
@@ -76,6 +77,32 @@
     "Cosa fai nella vita? Lavori o studi?"
    ],
    "expect": [
+    {
+     "match": [
+      "sono in pensione",
+      "pensionato",
+      "pensionata"
+     ],
+     "next": "nice",
+     "reply": [
+      "Che bello, tanto tempo libero!"
+     ]
+    },
+    {
+     "match": [
+      "sono disoccupato",
+      "sono disoccupata",
+      "disoccupato",
+      "disoccupata",
+      "non lavoro",
+      "cerco lavoro",
+      "sto cercando lavoro"
+     ],
+     "next": "nice",
+     "reply": [
+      "In bocca al lupo, allora!"
+     ]
+    },
     {
      "match": [
       "lavoro",
@@ -161,6 +188,19 @@
   {
    "it": "Piacere di conoscerti.",
    "en": "Nice to meet you."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "e tu",
+    "tu di dove sei",
+    "tu che lavoro fai",
+    "tu cosa fai"
+   ],
+   "say": [
+    "Io sono di Bologna e faccio il cuoco."
+   ]
   }
  ]
 }

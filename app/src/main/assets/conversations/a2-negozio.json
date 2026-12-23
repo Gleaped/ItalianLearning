@@ -130,6 +130,27 @@
       "Il verde è un colore originale."
      ],
      "capture": "colour"
+    },
+    {
+     "match": [
+      "rossa",
+      "rosso",
+      "bianca",
+      "bianco",
+      "grigia",
+      "grigio",
+      "marrone",
+      "gialla",
+      "giallo",
+      "rosa",
+      "viola",
+      "arancione",
+      "beige"
+     ],
+     "next": "try",
+     "reply": [
+      "Quel colore oggi non ce l'ho. Provi quella blu."
+     ]
     }
    ],
    "reprompt": [
@@ -150,7 +171,13 @@
      "match": [
       "stretta",
       "piccola",
-      "corta"
+      "corta",
+      "strette",
+      "piccole",
+      "corte",
+      "corti",
+      "stretto",
+      "corto"
      ],
      "next": "smaller",
      "reply": [
@@ -161,11 +188,30 @@
      "match": [
       "larga",
       "grande",
-      "lunga"
+      "lunga",
+      "larghe",
+      "grandi",
+      "lunghe",
+      "lunghi",
+      "largo",
+      "lungo"
      ],
      "next": "smaller",
      "reply": [
       "Allora le porto una taglia più piccola."
+     ]
+    },
+    {
+     "match": [
+      "non mi piace",
+      "non mi convince",
+      "non mi sta bene",
+      "non va bene",
+      "non mi va bene"
+     ],
+     "next": "think",
+     "reply": [
+      "Nessun problema, capita."
      ]
     },
     {
@@ -175,7 +221,13 @@
       "bella",
       "comoda",
       "va",
-      "piace"
+      "piace",
+      "benissimo",
+      "sta",
+      "bellissima",
+      "comodissima",
+      "perfettamente",
+      "giusta"
      ],
      "next": "price",
      "reply": [
@@ -249,7 +301,9 @@
       "costa",
       "pensare",
       "no",
-      "non"
+      "non",
+      "cara",
+      "cari"
      ],
      "next": "think",
      "reply": [
@@ -384,6 +438,24 @@
    ],
    "say": [
     "Sì, può cambiarla entro trenta giorni con lo scontrino."
+   ]
+  },
+  {
+   "match": [
+    "altri colori",
+    "altro colore"
+   ],
+   "say": [
+    "Per ora ci sono solo questi tre."
+   ]
+  },
+  {
+   "match": [
+    "sconto",
+    "sconti"
+   ],
+   "say": [
+    "Sì, oggi c'è il dieci per cento di sconto."
    ]
   }
  ]

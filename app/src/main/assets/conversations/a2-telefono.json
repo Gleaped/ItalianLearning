@@ -33,6 +33,21 @@
    "expect": [
     {
      "match": [
+      "malato",
+      "malata",
+      "influenza",
+      "febbre",
+      "raffreddore",
+      "sto male",
+      "a letto"
+     ],
+     "next": "idea",
+     "reply": [
+      "Oh, mi dispiace! Allora facciamo il prossimo fine settimana."
+     ]
+    },
+    {
+     "match": [
       "lavoro",
       "devo lavorare",
       "devo studiare",
@@ -55,7 +70,11 @@
       "sono libera",
       "non lo so ancora",
       "sto a casa",
-      "riposo"
+      "riposo",
+      "non ancora",
+      "perché",
+      "non ho deciso",
+      "dipende"
      ],
      "next": "idea",
      "reply": [
@@ -119,6 +138,18 @@
       "Domenica, ottimo."
      ],
      "capture": "day"
+    },
+    {
+     "match": [
+      "no",
+      "nessuna",
+      "nemmeno una",
+      "purtroppo"
+     ],
+     "next": "idea",
+     "reply": [
+      "Allora facciamo il prossimo fine settimana."
+     ]
     },
     {
      "match": [
@@ -222,6 +253,19 @@
      "reply": [
       "Un giallo! Vediamo chi indovina il colpevole."
      ]
+    },
+    {
+     "match": [
+      "uguale",
+      "decidi tu",
+      "scegli tu",
+      "come vuoi",
+      "quello che vuoi"
+     ],
+     "next": "day",
+     "reply": [
+      "Allora scelgo io: la commedia!"
+     ]
     }
    ],
    "reprompt": [
@@ -242,7 +286,11 @@
       "non mi piace",
       "non molto",
       "preferisco",
-      "così così"
+      "così così",
+      "no",
+      "vecchia",
+      "noiosa",
+      "odio"
      ],
      "next": "day",
      "reply": [
@@ -422,7 +470,10 @@
       "chiamami",
       "scrivimi",
       "non ti preoccupare",
-      "messaggio"
+      "messaggio",
+      "solito",
+      "cinque minuti",
+      "dieci minuti"
      ],
      "next": "bye",
      "reply": [

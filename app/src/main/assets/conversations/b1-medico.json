@@ -28,6 +28,20 @@
    "expect": [
     {
      "match": [
+      "caduto",
+      "caduta",
+      "tagliato",
+      "tagliata",
+      "incidente",
+      "botta"
+     ],
+     "next": "vague",
+     "reply": [
+      "Accidenti, vediamo subito."
+     ]
+    },
+    {
+     "match": [
       "mal di testa",
       "testa"
      ],
@@ -71,6 +85,60 @@
     },
     {
      "match": [
+      "non riesco a dormire",
+      "non dormo",
+      "dormo male",
+      "dormire",
+      "insonnia"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco, dorme male."
+     ]
+    },
+    {
+     "match": [
+      "gira la testa",
+      "giramenti",
+      "giramento",
+      "vertigini"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco, ha dei giramenti di testa."
+     ]
+    },
+    {
+     "match": [
+      "schiena",
+      "ginocchio",
+      "gamba",
+      "braccio",
+      "spalla",
+      "piede",
+      "collo",
+      "mano",
+      "dente",
+      "denti",
+      "occhio",
+      "occhi",
+      "orecchio",
+      "caviglia",
+      "pancia",
+      "stomaco",
+      "petto",
+      "polso",
+      "dito",
+      "male",
+      "dolore"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco. Adesso diamo un'occhiata."
+     ]
+    },
+    {
+     "match": [
       "male",
       "dolore",
       "sto",
@@ -108,6 +176,34 @@
       "Capisco."
      ],
      "capture": "symptom"
+    },
+    {
+     "match": [
+      "schiena",
+      "ginocchio",
+      "gamba",
+      "braccio",
+      "spalla",
+      "piede",
+      "collo",
+      "mano",
+      "dente",
+      "denti",
+      "occhio",
+      "occhi",
+      "orecchio",
+      "caviglia",
+      "pancia",
+      "stomaco",
+      "petto",
+      "polso",
+      "dito",
+      "qui"
+     ],
+     "next": "since",
+     "reply": [
+      "Capisco. Adesso diamo un'occhiata."
+     ]
     }
    ],
    "reprompt": [
@@ -199,9 +295,20 @@
    "id": "advice",
    "say": [
     "La visito… Non è niente di grave. Deve riposare, bere molta acqua e prendere questa medicina due volte al giorno dopo mangiato. Se non va meglio, torni tra tre giorni.",
-    "Non è niente di preoccupante. Le consiglio di restare a casa, riposare e prendere queste compresse. Se la febbre non scende, mi richiami."
+    "Non è niente di preoccupante. Le consiglio di restare a casa, riposare e prendere queste compresse. Se non sta meglio, mi richiami."
    ],
    "expect": [
+    {
+     "match": [
+      "allergico",
+      "allergica",
+      "allergia"
+     ],
+     "next": "dose",
+     "reply": [
+      "Grazie, è importante: le scrivo un'altra medicina."
+     ]
+    },
     {
      "match": [
       "quante",
@@ -278,6 +385,19 @@
     "Le faccio un certificato per due giorni, così può restare a casa."
    ],
    "expect": [
+    {
+     "match": [
+      "tre giorni",
+      "una settimana",
+      "di più",
+      "non bastano",
+      "non basta"
+     ],
+     "next": "done",
+     "reply": [
+      "Va bene, facciamo tre giorni."
+     ]
+    },
     {
      "match": [
       "grazie",
@@ -373,6 +493,14 @@
    ],
    "say": [
     "Sì, le preparo subito la ricetta."
+   ]
+  },
+  {
+   "match": [
+    "farmacia"
+   ],
+   "say": [
+    "Sì, la trova in qualsiasi farmacia."
    ]
   }
  ]

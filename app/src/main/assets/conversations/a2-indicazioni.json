@@ -20,6 +20,14 @@
    "expect": [
     {
      "match": [
+      "no grazie",
+      "sto aspettando",
+      "aspetto"
+     ],
+     "next": "end"
+    },
+    {
+     "match": [
       "stazione",
       "dov'è",
       "dove",
@@ -32,9 +40,46 @@
     },
     {
      "match": [
+      "museo",
+      "duomo",
+      "chiesa",
+      "farmacia",
+      "albergo",
+      "hotel",
+      "centro",
+      "piazza",
+      "fermata",
+      "banca",
+      "ospedale",
+      "supermercato",
+      "ristorante",
+      "parcheggio",
+      "posta",
+      "aeroporto",
+      "dov'è"
+     ],
+     "next": "directions",
+     "reply": [
+      "È proprio vicino alla stazione."
+     ]
+    },
+    {
+     "match": [
       "scusi",
       "scusa",
       "senta"
+     ],
+     "next": "where"
+    },
+    {
+     "match": [
+      "mi sono perso",
+      "mi sono persa",
+      "perso",
+      "persa",
+      "aiuto",
+      "aiutarmi",
+      "sì"
      ],
      "next": "where"
     }
@@ -62,6 +107,31 @@
      "next": "directions",
      "reply": [
       "Ah, la stazione!"
+     ]
+    },
+    {
+     "match": [
+      "museo",
+      "duomo",
+      "chiesa",
+      "farmacia",
+      "albergo",
+      "hotel",
+      "centro",
+      "piazza",
+      "fermata",
+      "banca",
+      "ospedale",
+      "supermercato",
+      "ristorante",
+      "parcheggio",
+      "posta",
+      "aeroporto",
+      "dov'è"
+     ],
+     "next": "directions",
+     "reply": [
+      "È proprio vicino alla stazione."
      ]
     }
    ],
@@ -127,7 +197,10 @@
       "capito",
       "destra",
       "dritto",
-      "va bene"
+      "va bene",
+      "camminare",
+      "cammino",
+      "passeggiata"
      ],
      "next": "confirm"
     }
@@ -190,6 +263,27 @@
   {
    "it": "È lontano?",
    "en": "Is it far?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "biglietto",
+    "biglietti"
+   ],
+   "say": [
+    "Il biglietto si compra in tabaccheria, o con il telefono."
+   ]
+  },
+  {
+   "match": [
+    "autobus",
+    "bus",
+    "tram"
+   ],
+   "say": [
+    "Sì, c'è l'autobus numero tre, ogni dieci minuti."
+   ]
   }
  ]
 }

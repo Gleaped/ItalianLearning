@@ -35,6 +35,20 @@
    "expect": [
     {
      "match": [
+      "cancellare la prenotazione",
+      "cancellare",
+      "disdire la prenotazione",
+      "disdire",
+      "annullare la prenotazione",
+      "annullare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Certo, la cancello subito, senza costi."
+     ]
+    },
+    {
+     "match": [
       "camera",
       "stanza",
       "prenotare",
@@ -127,6 +141,21 @@
       "Una matrimoniale, va bene."
      ],
      "capture": "room"
+    },
+    {
+     "match": [
+      "tre",
+      "tripla",
+      "quattro",
+      "famiglia",
+      "bambini",
+      "bambino",
+      "figli"
+     ],
+     "next": "nights",
+     "reply": [
+      "Allora le do una camera grande, per la famiglia."
+     ]
     }
    ],
    "reprompt": [
@@ -295,6 +324,18 @@
       "grazie"
      ],
      "next": "name"
+    },
+    {
+     "match": [
+      "no",
+      "non faccio colazione",
+      "mai",
+      "non mi serve"
+     ],
+     "next": "name",
+     "reply": [
+      "Va bene, nessun problema."
+     ]
     }
    ],
    "reprompt": [
@@ -360,7 +401,8 @@
    ],
    "hint": "Give your name: Mi chiamo… / A nome…",
    "model": "Mi chiamo Marco Rossi.",
-   "otherwise": "confirm"
+   "otherwise": "confirm",
+   "anything": true
   },
   {
    "id": "confirm",
@@ -478,6 +520,35 @@
    ],
    "say": [
     "Sì, gli animali piccoli sono i benvenuti."
+   ]
+  },
+  {
+   "match": [
+    "check out",
+    "lasciare la camera",
+    "lasciare la stanza"
+   ],
+   "say": [
+    "La camera va lasciata entro le undici."
+   ]
+  },
+  {
+   "match": [
+    "check in",
+    "arrivare",
+    "entrare"
+   ],
+   "say": [
+    "La camera è pronta dalle due del pomeriggio."
+   ]
+  },
+  {
+   "match": [
+    "aria condizionata",
+    "riscaldamento"
+   ],
+   "say": [
+    "Sì, in tutte le camere."
    ]
   }
  ]
