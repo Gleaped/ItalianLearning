@@ -86,6 +86,17 @@ class ExamDepthTest {
     }
 
     @Test
+    fun theOralSuggestsThePaperNotYetRehearsedThenTheOldest() {
+        val titles = listOf("Prova 1", "Prova 2", "Prova 3")
+        fun done(n: Int, at: Long) = SavedOral("$n-$at", OralLog.REHEARSAL + "Prova $n", mapOf("lessico" to 3), at)
+        assertEquals("Prova 1", OralLog.nextPaper(titles, emptyList()))
+        assertEquals("Prova 2", OralLog.nextPaper(titles, listOf(done(3, 9), done(1, 5))))
+        // The second go at Prova 1 is what counts, so Prova 3 is the oldest.
+        assertEquals("Prova 3", OralLog.nextPaper(titles, listOf(done(1, 20), done(2, 12), done(3, 9), done(1, 5))))
+        assertNull(OralLog.nextPaper(emptyList(), emptyList()))
+    }
+
+    @Test
     fun grammarCardsFindOtherSentencesOnTheirRule() {
         val units = File(assets, "course/units").listFiles { f -> f.name.matches(Regex("(a1|a2|b1|b2|c1|cg)-\\d+\\.json")) }!!
             .map { ContentParser.parseUnit(it.readText()) }
