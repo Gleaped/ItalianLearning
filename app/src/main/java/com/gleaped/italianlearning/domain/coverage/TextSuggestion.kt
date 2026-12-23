@@ -42,10 +42,18 @@ object TextSuggestions {
     ): TextSuggestion? {
         var best: TextSuggestion? = null
         var bestScore = Double.MAX_VALUE
+        var storyWaits = false
         course.units.filter { it.level == libraryLevel && it.available }.sortedBy { it.order }.forEach { ref ->
             val unit = units[ref.id] ?: return@forEach
-            val distance = levelPenalty(ref.module, learnerLevel)
-            unit.lessons.filter { it.id !in completedLessonIds }.forEach { lesson ->
+            val isStory = ref.module == STORY
+            // Whoever has begun the story wants to know how it goes on.
+            val begun = isStory && completedLessonIds.any { it.startsWith(ref.id.substringBeforeLast('-')) }
+            val distance = if (begun) -BEGUN else levelPenalty(if (isStory) ref.id else ref.module, learnerLevel)
+            val open = unit.lessons.filter { it.id !in completedLessonIds }
+            // A story is read in order: only its next episode, and no later part before the earlier ones.
+            val candidates = if (!isStory) open else open.take(1).filter { !storyWaits }
+            if (isStory && open.isNotEmpty()) storyWaits = true
+            candidates.forEach { lesson ->
                 val coverage = TextCoverage.coverage(TextCoverage.passageOf(lesson), known)
                 if (coverage.total < MIN_WORDS) return@forEach
                 // Too hard counts double against, so a slightly easy text beats a slightly hard one.
@@ -60,9 +68,9 @@ object TextSuggestions {
         return best
     }
 
-    /** What a text's own level ("let-b1") costs it: nothing at the learner's level, little one below, more further off. */
-    private fun levelPenalty(module: String?, learnerLevel: String?): Double {
-        val text = StartLevel.LEVEL_ORDER.indexOf(module?.substringAfterLast('-')?.uppercase())
+    /** What a text's own level ("let-b1", "lib-r-storia-b1") costs it: nothing at the learner's level, little one below, more further off. */
+    private fun levelPenalty(id: String?, learnerLevel: String?): Double {
+        val text = StartLevel.LEVEL_ORDER.indexOf(id?.substringAfterLast('-')?.uppercase())
         val learner = StartLevel.LEVEL_ORDER.indexOf(learnerLevel)
         if (text < 0 || learner < 0) return 0.0
         val below = learner - text
@@ -73,6 +81,9 @@ object TextSuggestions {
         }
     }
 
+    /** The module of the serial story (tools/authoring/storia.py). */
+    private const val STORY = "storia"
+    private const val BEGUN = 0.03
     private const val ABOVE = 0.03
     private const val ONE_BELOW = 0.01
     private const val FAR_BELOW = 0.05

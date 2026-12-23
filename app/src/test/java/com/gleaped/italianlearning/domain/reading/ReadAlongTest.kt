@@ -29,4 +29,10 @@ class ReadAlongTest {
         val r = ReadAlong.ranges(p)
         assertEquals(listOf(0..2, 4..6, 8..10), r)
     }
+
+    @Test
+    fun aSentenceEndsWithItsClosingQuote() {
+        val p = "«Quanto costa?» chiede Nina.\n\n«Dieci euro, signorina.»\n\nNina paga. «Grazie!» dice."
+        assertEquals(listOf("«Quanto costa?» chiede Nina.", "«Dieci euro, signorina.»", "Nina paga.", "«Grazie!» dice."), ReadAlong.sentences(p))
+    }
 }

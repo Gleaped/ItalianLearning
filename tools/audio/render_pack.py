@@ -329,9 +329,11 @@ def collect_exercise(e, out: Lines, speaker="a"):
         # A text with gaps to fill is not read aloud (ReadAlong.canBeRead).
         if "___" not in (e.get("passage") or ""):
             out.add(e.get("passage"))
-            # "Leggi e ascolta" plays the passage sentence by sentence (ReadAlong.sentences in the app).
+            # "Leggi e ascolta" plays the passage sentence by sentence (ReadAlong.sentences in the app),
+            # all of them in the voice of the passage.
+            narrator = auto_voice(e.get("passage"))
             for s in READ_ALONG_END.split((e.get("passage") or "").strip()):
-                out.add(s.strip())
+                out.add(s.strip(), narrator)
     elif t == "roleplay":
         # The partner speaks in the voice of the role ("partnerVoice", or a turn's own "voice"); the
         # learner's model lines in the woman's voice. Same as Roleplay.manVoice in the app.
@@ -590,7 +592,7 @@ def collect_all(only=None) -> Lines:
 
 SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
 # ReadAlong.SENTENCE_END: a full stop before a small letter or a figure belongs to a short form.
-READ_ALONG_END = re.compile(r"(?<=[.!?…])\s+(?![a-zàèéìòù0-9])")
+READ_ALONG_END = re.compile(r"(?:(?<=[.!?…])|(?<=[.!?…]»))\s+(?![a-zàèéìòù0-9])")
 MAX_CHUNK = 220
 
 

@@ -5,11 +5,12 @@ package com.gleaped.italianlearning.domain.reading
  * the text, which helps word recognition and the link between spelling and sound.
  *
  * Sentences split exactly as the voice pack does (tools/audio/render_pack.py), so each one
- * finds its own recording.
+ * finds its own recording. One voice reads the whole passage, the one AudioKey.autoVoice gives to
+ * the passage, not to each sentence.
  */
 object ReadAlong {
     /** A full stop before a small letter or a figure belongs to a short form ("pratica n. 7741", "la S.V. risulta"). */
-    private val SENTENCE_END = Regex("(?<=[.!?…])\\s+(?![a-zàèéìòù0-9])")
+    private val SENTENCE_END = Regex("(?:(?<=[.!?…])|(?<=[.!?…]»))\\s+(?![a-zàèéìòù0-9])")
 
     /** False for a text with gaps to fill: a voice can't read those. */
     fun canBeRead(passage: String): Boolean = "___" !in passage
