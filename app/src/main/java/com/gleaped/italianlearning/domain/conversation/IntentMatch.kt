@@ -38,16 +38,16 @@ object IntentMatch {
      * Words that turn up in any answer. Heard clearly, they are themselves and not a slip for a word
      * one letter away: "certo" does not ask for hair cut "corto". Other endings still match.
      */
-    private val EVERYDAY = (
+    private val EVERYDAY = tokens(
         "certo certa anche ancora avanti bella bello belli belle buono buona basta bravo brava capisco cento conto corso costa " +
-            "costo cosa dalla dallo dalle della dello delle dentro detto dieci dopo entro fatto fatta festa figlia figlio forse forte " +
-            "gente gusto giusto hanno lento letto libero libro lontano madre padre male mangio mangiare meglio mente metto mezzo mille " +
-            "moglie molta molte molti molto mondo nella nello nelle nonno nonna notte notti nulla nuovo parlo parte passo pensa penso " +
-            "perché perso piace piano piena pieno porta porto posso posto prego prendo prima primo prova provo quale quali quando quanto " +
-            "quasi quello quella questo questa resto sabato sarei farei darei sarebbe farebbe scusa scusi sento senza sette siamo sicuro " +
-            "solito sonno sono sotto spero spesa spesso stato stata stesso storia strada subito tanta tante tanti tanto tempo tengo testa " +
-            "treno trovo tutta tutte tutti tutto vedere vendere vendo vengo venti vento verde viene vista visto voglio volta volte vorrei"
-        ).split(' ').toSet()
+        "costo cosa dalla dallo dalle della dello delle dentro detto dieci dopo entro fatto fatta festa figlia figlio forse forte " +
+        "gente gusto giusto hanno lento letto libero libro lontano madre padre male mangio mangiare meglio mente metto mezzo mille " +
+        "moglie molta molte molti molto mondo nella nello nelle nonno nonna notte notti nulla nuovo parlo parte passo pensa penso " +
+        "perché perso piace piano piena pieno porta porto posso posto prego prendo prima primo prova provo quale quali quando quanto " +
+        "quasi quello quella questo questa resto sabato sarei farei darei sarebbe farebbe scusa scusi sento senza sette siamo sicuro " +
+        "solito sonno sono sotto spero spesa spesso stato stata stesso storia strada subito tanta tante tanti tanto tempo tengo testa " +
+        "treno trovo tutta tutte tutti tutto vedere vendere vendo vengo venti vento verde viene vista visto voglio volta volte vorrei"
+    ).toSet()
 
     private fun sameButTheEnding(a: String, b: String): Boolean = commonPrefix(a, b) >= maxOf(a.length, b.length) - 1
 

@@ -434,7 +434,7 @@ class ConversationEngineTest {
     @Test
     fun everydayWordsAreNotHeardAsTheirNeighbours() {
         for ((heard, wanted) in listOf("certo" to "corto", "certo" to "cerco", "sento" to "cento", "tanto" to "canto", "perché" to "purché")) {
-            assertFalse("$heard is not $wanted", IntentMatch.wordMatches(heard, wanted))
+            assertFalse("$heard is not $wanted", IntentMatch.score(IntentMatch.tokens(heard), wanted) > 0)
         }
         // Endings and real slips still count.
         for ((heard, wanted) in listOf("certa" to "certo", "tutti" to "tutto", "capucino" to "cappucino", "prenotato" to "prenotazione")) {
@@ -442,5 +442,17 @@ class ConversationEngineTest {
         }
         // "Quanto li tagliamo? Molto o poco?" "Certo.": asked again, not cut short.
         assertEquals(Response.Kind.REPAIR, scene("a2-parrucchiere").goTo("length").respond(listOf("Certo")).kind)
+    }
+
+    @Test
+    fun anotherTimeAndTheFirstFloorAreAnswers() {
+        fun at(scene: String, state: String, said: String): String =
+            scene(scene).goTo(state).also { it.respond(listOf(said)) }.current.id
+        assertEquals("tomorrow", at("a1-corso", "coffee", "Un'altra volta"))
+        assertEquals("breakfast", at("a1-albergo", "room", "Al primo piano, per favore"))
+        for (said in listOf("Piano", "Piano, per favore", "Può parlare piano?", "Più piano", "Lentamente, per favore")) {
+            assertEquals(said, Response.Kind.REPEAT, scene("a1-albergo").goTo("room").respond(listOf(said)).kind)
+        }
+        assertEquals(Response.Kind.REPEAT, scene("a1-bar").goTo("food").respond(listOf("Un'altra volta, per favore")).kind)
     }
 }
