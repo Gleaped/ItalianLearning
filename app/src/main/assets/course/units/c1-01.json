@@ -171,7 +171,11 @@
             "Scrivo per richiedere un appuntamento.",
             "Scrivo per richiedere un appuntamento"
           ],
-          "explanation": "Le scrivo per… is the standard opening; chiedere and richiedere both work."
+          "explanation": "Le scrivo per… is the standard opening; chiedere and richiedere both work.",
+          "also": [
+            "[Le scrivo|Vi scrivo|Scrivo] [per|al fine di] [chiedere|richiedere|fissare|domandare|chiederle|chiedervi] un appuntamento",
+            "[Le|Vi] scrivo per [chiederLe|chiederVi] un appuntamento"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -793,7 +797,11 @@
             "Pertanto richiedo il rimborso integrale.",
             "Pertanto richiedo il rimborso totale."
           ],
-          "explanation": "Pertanto means therefore; integrale or totale both work for full."
+          "explanation": "Pertanto means therefore; integrale or totale both work for full.",
+          "also": [
+            "[Chiedo|Richiedo|Vi chiedo|Le chiedo|Esigo] [pertanto|quindi|perciò|dunque] [il|un] rimborso [integrale|totale|completo]",
+            "[Pertanto|Quindi|Perciò|Dunque] [chiedo|richiedo|vi chiedo|le chiedo] [il|un] rimborso [integrale|totale|completo]"
+          ]
         },
         {
           "type": "reading",

@@ -183,7 +183,10 @@
             "Ho una sorella e due fratelli.",
             "Ho una sorella e due fratelli"
           ],
-          "explanation": "Avere: ho + un / una / number + noun."
+          "explanation": "Avere: ho + un / una / number + noun.",
+          "also": [
+            "[Ho|Io ho] [una sorella e due fratelli|due fratelli e una sorella]"
+          ]
         },
         {
           "type": "speak_respond",

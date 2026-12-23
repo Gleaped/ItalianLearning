@@ -860,7 +860,11 @@
             "Domani starò meglio.",
             "Starò meglio domani."
           ],
-          "explanation": "After a verb use meglio; the futuro of sentirsi is mi sentirò."
+          "explanation": "After a verb use meglio; the futuro of sentirsi is mi sentirò.",
+          "also": [
+            "Domani [mi sentirò|starò|mi sento|sto] meglio",
+            "[Mi sentirò|Starò] meglio domani"
+          ]
         },
         {
           "type": "listen_transcribe",

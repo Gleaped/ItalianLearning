@@ -250,7 +250,14 @@
             "Dovevo chiamarti ieri.",
             "Ti dovevo chiamare ieri."
           ],
-          "explanation": "Should have + participle → avrei dovuto + infinito."
+          "explanation": "Should have + participle → avrei dovuto + infinito.",
+          "also": [
+            "[Avrei dovuto|Ieri avrei dovuto] [chiamarti|telefonarti|chiamarla|telefonarle|chiamarvi] [ieri|]",
+            "Ti avrei dovuto [chiamare|telefonare] ieri",
+            "Ti avrei dovuta chiamare ieri",
+            "Ieri ti avrei dovuto [chiamare|telefonare]",
+            "Dovevo [chiamarti|telefonarti] ieri"
+          ]
         },
         {
           "type": "error_correction",
@@ -446,7 +453,11 @@
             "Mi ha detto che nel pomeriggio mi avrebbe richiamato.",
             "Mi ha detto che nel pomeriggio mi avrebbe richiamata."
           ],
-          "explanation": "Would call back (future in the past) → avrebbe richiamato."
+          "explanation": "Would call back (future in the past) → avrebbe richiamato.",
+          "also": [
+            "[Mi ha detto|Lei mi ha detto|Mi disse|Mi aveva detto] che [avrebbe richiamato|avrebbe ritelefonato|avrebbe telefonato|mi avrebbe richiamato|mi avrebbe richiamata|mi avrebbe ritelefonato|mi avrebbe telefonato] [nel|di|durante il] pomeriggio",
+            "[Mi ha detto|Lei mi ha detto|Mi disse] che nel pomeriggio [avrebbe richiamato|mi avrebbe richiamato|mi avrebbe richiamata]"
+          ]
         },
         {
           "type": "error_correction",
@@ -768,7 +779,11 @@
             "The train is apparently late because of a breakdown.",
             "The train is apparently delayed because of a breakdown."
           ],
-          "explanation": "The condizionale presente marks unconfirmed present news: reportedly."
+          "explanation": "The condizionale presente marks unconfirmed present news: reportedly.",
+          "also": [
+            "The train is [reportedly|apparently|said to be|allegedly|supposedly] [late|delayed|running late] [because of|due to|owing to] [a breakdown|a fault|a failure|a technical fault|a technical problem|a malfunction]",
+            "[Apparently|Reportedly] the train is [late|delayed|running late] [because of|due to] [a breakdown|a fault|a technical fault|a technical problem|a malfunction]"
+          ]
         },
         {
           "type": "error_correction",

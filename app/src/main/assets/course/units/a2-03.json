@@ -318,7 +318,13 @@
             "Per favore, sii paziente.",
             "Per favore, abbi pazienza."
           ],
-          "explanation": "Essere gives sii (sii paziente); avere gives abbi (abbi pazienza)."
+          "explanation": "Essere gives sii (sii paziente); avere gives abbi (abbi pazienza).",
+          "also": [
+            "[Sii|Sia] paziente [per favore|per piacere|ti prego]",
+            "Siate pazienti per favore",
+            "[Abbi|Abbia|Abbiate|Porta] pazienza [per favore|per piacere|ti prego]",
+            "Un po' di pazienza per favore"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -693,7 +699,12 @@
             "Mi dica la verità.",
             "Ditemi la verità."
           ],
-          "explanation": "Di' + mi gives dimmi."
+          "explanation": "Di' + mi gives dimmi.",
+          "also": [
+            "[Dimmi|Mi dica|Ditemi] [la|tutta la] verità",
+            "Mi [devi|puoi] dire la verità",
+            "Raccontami la verità"
+          ]
         },
         {
           "type": "listen_transcribe",

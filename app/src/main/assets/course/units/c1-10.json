@@ -359,7 +359,10 @@
           ],
           "instruction": "Traduci in italiano (registro formale).",
           "stage": "practise",
-          "explanation": "Le scrivo in merito a… opens a formal letter about a topic."
+          "explanation": "Le scrivo in merito a… opens a formal letter about a topic.",
+          "also": [
+            "[Le scrivo|Vi scrivo|Scrivo] [in merito alla|riguardo alla|a proposito della|in riferimento alla|con riferimento alla|in relazione alla|circa la|per la|relativamente alla] fattura [che ho ricevuto|ricevuta|da me ricevuta] [il|in data] [10|dieci] maggio"
+          ]
         },
         {
           "type": "error_correction",
@@ -584,7 +587,10 @@
           ],
           "instruction": "Traduci in inglese.",
           "stage": "practise",
-          "explanation": "Non che + congiuntivo means \"not that…\"."
+          "explanation": "Non che + congiuntivo means \"not that…\".",
+          "also": [
+            "[Not that|It's not that|It isn't that] [it's wrong|it is wrong|it's mistaken|it's incorrect] but [I'd say|I would say] [it's|it is|that it's] [a bit|a little|slightly|somewhat|a little bit|rather] [premature|early|too early]"
+          ]
         },
         {
           "type": "multiple_choice",

@@ -647,7 +647,12 @@
             "Al posto tuo telefonerei al padrone di casa."
           ],
           "explanation": "If I were you = al tuo posto / al posto tuo + conditional.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[Io al tuo posto|Al tuo posto|Al posto tuo|Io al posto tuo|Se fossi in te|Fossi in te|Io se fossi in te|Se io fossi in te|Se fossi al tuo posto|Se fossi te] [chiamerei|io chiamerei|contatterei] [il padrone di casa|il proprietario|il proprietario di casa|la padrona di casa|la proprietaria]",
+            "[Al tuo posto|Al posto tuo|Se fossi in te|Fossi in te|Se fossi al tuo posto] telefonerei [al padrone di casa|al proprietario]",
+            "[Chiamerei|Io chiamerei] [il padrone di casa|il proprietario] [se fossi in te|al tuo posto|al posto tuo]"
+          ]
         },
         {
           "type": "error_correction",
@@ -851,7 +856,10 @@
             "I couldn't say."
           ],
           "explanation": "Non saprei = a polite, softened 'I don't know'.",
-          "stage": "practise"
+          "stage": "practise",
+          "also": [
+            "[I wouldn't know|I wouldn't be able to say|I couldn't tell you|I really don't know|I have no idea|I don't really know|I'm not sure|I can't say|I couldn't say|Not sure]"
+          ]
         },
         {
           "type": "listen_choose",

@@ -239,7 +239,10 @@
             "Vi scrivo per segnalare un problema.",
             "Scrivo per segnalare un problema."
           ],
-          "explanation": "Segnalare = to report, to point out (un guasto, un problema, un disservizio)."
+          "explanation": "Segnalare = to report, to point out (un guasto, un problema, un disservizio).",
+          "also": [
+            "[Le scrivo|Vi scrivo|Scrivo] per [segnalare|segnalarle|segnalarvi|comunicare|denunciare|riferire] un problema"
+          ]
         },
         {
           "type": "multiple_choice",
@@ -572,7 +575,12 @@
             "Le sarei grata se potesse farmi sapere al più presto.",
             "Le sarei molto grato se potesse farmi sapere al più presto."
           ],
-          "explanation": "Sarei grato (m.) / grata (f.) + se + congiuntivo imperfetto."
+          "explanation": "Sarei grato (m.) / grata (f.) + se + congiuntivo imperfetto.",
+          "also": [
+            "[Le sarei|Sarei] [grato|grata] se potesse [farmi sapere|informarmi|farmelo sapere|comunicarmelo] [al più presto|il prima possibile|quanto prima|appena possibile|il più presto possibile]",
+            "[Le sarei|Sarei] [grato|grata] se mi [potesse far sapere|facesse sapere] [al più presto|il prima possibile|quanto prima|appena possibile|il più presto possibile]",
+            "[Vi sarei|Sarei] [grato|grata] se [poteste farmi sapere|mi poteste far sapere|mi faceste sapere] [al più presto|il prima possibile|quanto prima|appena possibile|il più presto possibile]"
+          ]
         },
         {
           "type": "listen_choose",

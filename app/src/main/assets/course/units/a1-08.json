@@ -144,7 +144,10 @@
             "Mi piace il caffè",
             "Il caffè mi piace."
           ],
-          "explanation": "Piacere: mi piace + the singular thing."
+          "explanation": "Piacere: mi piace + the singular thing.",
+          "also": [
+            "[Mi piace|A me piace] [il caffè|questo caffè|quel caffè]"
+          ]
         },
         {
           "type": "speak_respond",

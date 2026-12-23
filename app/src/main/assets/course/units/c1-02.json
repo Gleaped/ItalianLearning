@@ -732,7 +732,12 @@
             "Quando lui arrivò, il negozio già era chiuso.",
             "Quando lui arrivò il negozio già era chiuso."
           ],
-          "explanation": "Arrivò is the event (remoto); era già chiuso is the situation (imperfetto)."
+          "explanation": "Arrivò is the event (remoto); era già chiuso is the situation (imperfetto).",
+          "also": [
+            "Quando [arrivò|egli arrivò|è arrivato|lui è arrivato|lui arrivò] il negozio [era già|già era|aveva già] chiuso",
+            "Al suo arrivo il negozio era già chiuso",
+            "Il negozio era già chiuso quando [arrivò|è arrivato]"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -635,7 +635,12 @@
             "Faceva freddo e c'erano tante persone.",
             "Faceva freddo e c'erano molti turisti."
           ],
-          "explanation": "Weather and scene are descriptions: faceva, c'era (gente is singular) or c'erano (plural)."
+          "explanation": "Weather and scene are descriptions: faceva, c'era (gente is singular) or c'erano (plural).",
+          "also": [
+            "[Faceva freddo|Era freddo|C'era freddo] e c'era [molta|tanta] gente",
+            "[Faceva freddo|Era freddo] e c'erano [molte|tante] persone",
+            "Faceva freddo e c'era [un sacco di gente|parecchia gente|tantissima gente|moltissima gente]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -809,7 +814,11 @@
             "Pioveva e io ero stanca.",
             "Pioveva ed ero stanca."
           ],
-          "explanation": "Weather (pioveva) and physical state (ero stanco) are descriptions: imperfetto."
+          "explanation": "Weather (pioveva) and physical state (ero stanco) are descriptions: imperfetto.",
+          "also": [
+            "[Pioveva|Stava piovendo] e [ero|io ero|mi sentivo] [stanco|stanca]",
+            "[Pioveva|Stava piovendo] ed ero [stanco|stanca]"
+          ]
         },
         {
           "type": "roleplay",

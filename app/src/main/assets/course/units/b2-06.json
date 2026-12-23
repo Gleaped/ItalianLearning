@@ -450,7 +450,11 @@
             "Ha detto che mi avrebbe richiamata il giorno seguente.",
             "Ha detto che mi avrebbe telefonato il giorno dopo."
           ],
-          "explanation": "A promise reported later uses the condizionale passato: avrebbe richiamato."
+          "explanation": "A promise reported later uses the condizionale passato: avrebbe richiamato.",
+          "also": [
+            "[Ha detto|Mi ha detto|Disse|Mi disse|Lui ha detto|Lui mi ha detto|Aveva detto] che mi avrebbe [richiamato|richiamata|ritelefonato|telefonato|chiamato|chiamata] [il giorno dopo|l'indomani|il giorno seguente|il giorno successivo]",
+            "[Ha detto|Mi ha detto|Disse] che [il giorno dopo|l'indomani] mi avrebbe [richiamato|richiamata]"
+          ]
         },
         {
           "type": "listen_transcribe",

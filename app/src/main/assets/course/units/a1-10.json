@@ -497,7 +497,11 @@
             "A mia sorella piace cucinare.",
             "A mia sorella piace cucinare"
           ],
-          "explanation": "A + person + piace + infinitive; mia sorella has no article."
+          "explanation": "A + person + piace + infinitive; mia sorella has no article.",
+          "also": [
+            "[A mia sorella|Alla mia sorella] piace [cucinare|la cucina]",
+            "[A mia sorella|Mia sorella] [ama cucinare|adora cucinare]"
+          ]
         },
         {
           "type": "gap_fill",

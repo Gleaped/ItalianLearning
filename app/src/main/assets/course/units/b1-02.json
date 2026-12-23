@@ -530,7 +530,11 @@
             "Io ci metto mezz'ora.",
             "Ci metto mezz'ora."
           ],
-          "explanation": "A personal subject (me) means metterci: ci metto."
+          "explanation": "A personal subject (me) means metterci: ci metto.",
+          "also": [
+            "[Ci metto|A me ci vuole|Mi ci vuole|Ci impiego|Impiego|Io ci impiego] [mezz'ora|mezza ora|una mezz'ora|trenta minuti]",
+            "Mi ci vogliono trenta minuti"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -693,7 +697,15 @@
             "Cosa ne pensi?",
             "Che cosa ne pensi?"
           ],
-          "explanation": "Che ne pensi? uses ne for di + the thing you are asked about."
+          "explanation": "Che ne pensi? uses ne for di + the thing you are asked about.",
+          "also": [
+            "[E tu|Tu] [che ne|cosa ne|che cosa ne] pensi",
+            "[Che ne|Cosa ne|Che cosa ne] [pensi|dici] tu",
+            "[Che ne|Cosa ne|Che cosa ne] dici",
+            "Come [lo|la] trovi",
+            "[Che|Cosa] te ne pare",
+            "Che te ne pare"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -868,7 +880,12 @@
             "Non ne ho bisogno, grazie.",
             "Non ne ho bisogno."
           ],
-          "explanation": "Avere bisogno di takes ne: non ne ho bisogno."
+          "explanation": "Avere bisogno di takes ne: non ne ho bisogno.",
+          "also": [
+            "[Non ne ho bisogno|Non mi serve|Non mi occorre] [grazie|ma grazie|]",
+            "Grazie [non ne ho bisogno|non mi serve|ma non ne ho bisogno|ma non mi serve]",
+            "No grazie [non ne ho bisogno|non mi serve]"
+          ]
         },
         {
           "type": "listen_choose",

@@ -325,7 +325,11 @@
             "Sono stati proprio gli operai a rompere lo specchio.",
             "Sono stati i facchini a rompere lo specchio."
           ],
-          "explanation": "A cleft sentence with a plural subject: sono stati + subject + a + infinitive."
+          "explanation": "A cleft sentence with a plural subject: sono stati + subject + a + infinitive.",
+          "also": [
+            "Sono stati [gli operai|i traslocatori|quelli del trasloco|i facchini|quelli dei traslochi|gli addetti al trasloco|proprio i traslocatori] [a rompere|che hanno rotto] lo specchio",
+            "A rompere lo specchio sono stati [gli operai|i traslocatori|quelli del trasloco|i facchini]"
+          ]
         },
         {
           "type": "roleplay",
@@ -559,7 +563,11 @@
             "Pertanto richiedo il risarcimento del danno.",
             "Pertanto richiedo il risarcimento dei danni."
           ],
-          "explanation": "Pertanto means therefore; risarcimento del danno is compensation for damage."
+          "explanation": "Pertanto means therefore; risarcimento del danno is compensation for damage.",
+          "also": [
+            "[Chiedo|Richiedo|Vi chiedo|Le chiedo] [pertanto|quindi|perciò|dunque] [il|un] [risarcimento|indennizzo] [del danno|dei danni|per il danno|per i danni|per i danni subiti|dei danni subiti]",
+            "[Pertanto|Quindi|Perciò|Dunque] [chiedo|richiedo|vi chiedo] [il|un] risarcimento [del danno|dei danni|per il danno|per i danni]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -745,7 +753,10 @@
             "It was in that same year that my grandparents moved to Turin.",
             "It was just that year that my grandparents moved to Turin."
           ],
-          "explanation": "A cleft sentence (fu … che) with the passato remoto trasferirono."
+          "explanation": "A cleft sentence (fu … che) with the passato remoto trasferirono.",
+          "also": [
+            "[It was|It was precisely|It was exactly|It was just|It was right] [in that very year|that very year|in that year|in that same year|that same year|that year|in that particular year] [that|when] my grandparents [moved|relocated] to [Turin|Torino]"
+          ]
         },
         {
           "type": "listen_transcribe",

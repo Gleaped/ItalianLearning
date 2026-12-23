@@ -92,6 +92,20 @@ class Report:
         self.warnings.append(f"{where}: {msg}")
 
 
+PATTERN_MAX = 1500
+
+
+def pattern_size(pattern: str) -> int:
+    """How many sentences a translation pattern stands for (AnswerPattern.kt); 0 when it is not well formed."""
+    outside = re.sub(r"\[[^\[\]]*\]", "", pattern)
+    if "[" in outside or "]" in outside or "|" in outside:
+        return 0
+    n = 1
+    for group in re.findall(r"\[([^\[\]]*)\]", pattern):
+        n *= len(group.split("|"))
+    return n
+
+
 def check_exercise(e, where, r: Report, strict: bool, quick_only=False):
     if not isinstance(e, dict):
         r.error(where, "exercise is not an object")
@@ -110,6 +124,9 @@ def check_exercise(e, where, r: Report, strict: bool, quick_only=False):
             r.error(where, f"no picture assets/scenes/{e['image']}.webp")
         if not (e.get("imageText") or "").strip():
             r.error(where, "a picture needs imageText, for TalkBack")
+    for p in e.get("also", []):
+        if t != "translate" or not 0 < pattern_size(p) <= PATTERN_MAX:
+            r.error(where, f"also: not a usable pattern: {p[:60]!r}")
     stage = e.get("stage")
     if stage is not None and stage not in STAGES:
         r.error(where, f"unknown stage {stage!r}")

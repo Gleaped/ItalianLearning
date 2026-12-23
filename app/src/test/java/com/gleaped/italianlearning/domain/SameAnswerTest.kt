@@ -24,6 +24,14 @@ class SameAnswerTest {
         assertEquals(Verdict.CORRECT, grade("fra due giorni", "tra due giorni"))
     }
 
+    @Test fun aClauseMayStandFirstOrLast() {
+        assertEquals(Verdict.CORRECT, grade("Quando arriverò, ti chiamerò", "Ti chiamerò quando arriverò."))
+        assertEquals(Verdict.CORRECT, grade("Ho cenato dopo aver fatto la doccia", "Dopo aver fatto la doccia, ho cenato."))
+        assertEquals(Verdict.CORRECT, grade("Verrei se avessi tempo", "Se avessi tempo, verrei."))
+        assertEquals(Verdict.WRONG, grade("Verrei se avrei tempo", "Se avessi tempo, verrei."))
+        assertEquals(Verdict.WRONG, grade("Quando arriva, non so", "Non so quando arriva."))
+    }
+
     @Test fun dictationStaysWordForWord() {
         assertEquals(Verdict.WRONG, grade("Io vado a casa", "Vado a casa", freedom = Freedom.NONE))
     }

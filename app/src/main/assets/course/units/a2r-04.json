@@ -675,7 +675,11 @@
             "Ieri le ho scritto, ma non mi ha risposto.",
             "Le ho scritto ieri però non mi ha risposto."
           ],
-          "explanation": "Scrivere and rispondere take a + person: le ho scritto, non mi ha risposto, with no agreement."
+          "explanation": "Scrivere and rispondere take a + person: le ho scritto, non mi ha risposto, with no agreement.",
+          "also": [
+            "[Ieri le ho scritto|Le ho scritto ieri] [ma|però] [non mi ha risposto|lei non mi ha risposto|non ha risposto|non mi rispose]",
+            "[Ieri ho scritto a lei|Le scrissi ieri] ma non mi [ha risposto|rispose]"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -851,7 +855,13 @@
             "Gli telefono ogni domenica.",
             "I miei genitori? Telefono loro ogni domenica."
           ],
-          "explanation": "Telefonare a + people takes gli (or loro after the verb)."
+          "explanation": "Telefonare a + people takes gli (or loro after the verb).",
+          "also": [
+            "I miei genitori [gli telefono|li chiamo|telefono loro|gli telefono sempre] [ogni domenica|tutte le domeniche|la domenica]",
+            "I miei genitori [ogni domenica|tutte le domeniche] [gli telefono|li chiamo]",
+            "I miei [gli telefono|li chiamo] [ogni domenica|tutte le domeniche]",
+            "I miei genitori io [gli telefono|li chiamo] [ogni domenica|tutte le domeniche]"
+          ]
         },
         {
           "type": "listen_transcribe",

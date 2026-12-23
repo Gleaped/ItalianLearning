@@ -295,7 +295,11 @@
             "Le chiavi dell'auto sono nel cassetto.",
             "Le chiavi dell’auto sono nel cassetto."
           ],
-          "explanation": "Of the car = di + la = della (or dell' for auto); in the drawer = nel cassetto."
+          "explanation": "Of the car = di + la = della (or dell' for auto); in the drawer = nel cassetto.",
+          "also": [
+            "[Le chiavi della macchina|Le chiavi dell'auto|Le chiavi dell'automobile] [sono|stanno] [nel cassetto|dentro il cassetto|dentro al cassetto]",
+            "Nel cassetto ci sono le chiavi della macchina"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -630,7 +634,11 @@
             "La farmacia è davanti alla banca.",
             "La farmacia sta di fronte alla banca."
           ],
-          "explanation": "Di fronte a + la = di fronte alla; davanti a also works."
+          "explanation": "Di fronte a + la = di fronte alla; davanti a also works.",
+          "also": [
+            "La farmacia [è|si trova|sta] [di fronte|davanti|dirimpetto] alla banca",
+            "La farmacia è di fronte la banca"
+          ]
         },
         {
           "type": "roleplay",

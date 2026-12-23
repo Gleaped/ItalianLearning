@@ -165,7 +165,10 @@
             "Legge un libro.",
             "Lei legge un libro."
           ],
-          "explanation": "Lei goes with legge (-e)."
+          "explanation": "Lei goes with legge (-e).",
+          "also": [
+            "[Legge|Sta leggendo|Lei sta leggendo|Lei legge] un libro"
+          ]
         },
         {
           "type": "speak_respond",
@@ -356,7 +359,10 @@
             "Non capisco.",
             "Io non capisco."
           ],
-          "explanation": "Non goes before capisco."
+          "explanation": "Non goes before capisco.",
+          "also": [
+            "[Non capisco|Non ho capito|Non sto capendo|Non comprendo|Non lo capisco]"
+          ]
         },
         {
           "type": "speak_respond",
@@ -519,7 +525,11 @@
             "Sono le dieci.",
             "Sono le dieci"
           ],
-          "explanation": "Use sono le + the number for all hours except one."
+          "explanation": "Use sono le + the number for all hours except one.",
+          "also": [
+            "[Sono le|Sono le ore] [dieci|10|dieci in punto]",
+            "È l'ora delle dieci"
+          ]
         },
         {
           "type": "speak_respond",

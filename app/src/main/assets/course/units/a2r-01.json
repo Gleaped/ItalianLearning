@@ -522,7 +522,12 @@
             "Ho letto il tuo messaggio e ho risposto immediatamente.",
             "Ho letto il tuo messaggio e ho risposto."
           ],
-          "explanation": "Leggere → letto and rispondere → risposto, both with avere."
+          "explanation": "Leggere → letto and rispondere → risposto, both with avere.",
+          "also": [
+            "Ho letto [il tuo messaggio|il suo messaggio|il messaggio] e [ho risposto|ti ho risposto|le ho risposto] [subito|immediatamente|all'istante]",
+            "Ho letto [il tuo messaggio|il tuo SMS] e ho subito risposto",
+            "Ho letto il tuo messaggio e ti ho subito risposto"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -888,7 +893,11 @@
             "We watched a movie and then we went out.",
             "We watched a movie and then went out."
           ],
-          "explanation": "Vedere → visto (avere); uscire → usciti (essere, agreeing with 'we')."
+          "explanation": "Vedere → visto (avere); uscire → usciti (essere, agreeing with 'we').",
+          "also": [
+            "[We watched|We saw|We've seen|We have seen|We have watched] a [film|movie] and [then|after that|afterwards|later] [we went out|went out|we left|left]",
+            "[We watched|We saw] a [film|movie], then [we went out|went out]"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -523,7 +523,14 @@
             "Ci ho messo un'ora a trovarla.",
             "Ci ho messo un'ora per trovarla."
           ],
-          "explanation": "A personal subject (me) means metterci: ci ho messo."
+          "explanation": "A personal subject (me) means metterci: ci ho messo.",
+          "also": [
+            "Ci ho [messo|impiegato] [un'ora|un'oretta] [a|per] [trovarlo|trovarla]",
+            "Ho [messo|impiegato] un'ora [a|per] [trovarlo|trovarla]",
+            "Mi ci è voluta un'ora [per|a] [trovarlo|trovarla]",
+            "[Per|A] [trovarlo|trovarla] ci ho messo un'ora",
+            "[Per|A] [trovarlo|trovarla] mi ci è voluta un'ora"
+          ]
         },
         {
           "type": "reading",

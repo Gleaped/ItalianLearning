@@ -463,7 +463,10 @@
             "Vorrei imparare a cucinare.",
             "Mi piacerebbe imparare a cucinare."
           ],
-          "explanation": "Both mi piacerebbe + infinitive and vorrei + infinitive express a wish."
+          "explanation": "Both mi piacerebbe + infinitive and vorrei + infinitive express a wish.",
+          "also": [
+            "[Mi piacerebbe|A me piacerebbe|Vorrei] [imparare a cucinare|imparare a fare da mangiare]"
+          ]
         },
         {
           "type": "listen_transcribe",

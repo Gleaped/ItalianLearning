@@ -29,6 +29,10 @@ object SameAnswer {
     fun match(input: String, answer: String, freedom: Freedom): Match? {
         if (freedom == Freedom.NONE) return null
         if (freedom == Freedom.ENGLISH) return if (sameEnglish(input, answer)) Match() else null
+        return same(input, answer, freedom) ?: turned(answer)?.let { same(input, it, freedom) }
+    }
+
+    private fun same(input: String, answer: String, freedom: Freedom): Match? {
         val a = italian(input, freedom)
         val b = italian(answer, freedom)
         if (a.isEmpty() || b.isEmpty()) return null
@@ -39,6 +43,21 @@ object SameAnswer {
     }
 
     // ---- Italian ----
+
+    /** Words that open a clause which may stand first or last: "Quando arrivo, ti chiamo" and "Ti chiamo quando arrivo". */
+    private val MOVABLE_CLAUSE = setOf("quando", "mentre", "se", "appena", "benché", "sebbene", "nonostante", "malgrado", "dopo", "prima", "qualora")
+    private val CLAUSE_INSIDE = Regex("(?<!\\bda)(?<!\\bdi)(?<!\\bso)(?<!\\bsai)(?<!\\bsa)(?<!\\bchiesto)(?<!\\bdetto) (quando|mentre|benché|sebbene|nonostante|malgrado|dopo aver[e]?|dopo essere|prima di) ", RegexOption.IGNORE_CASE)
+
+    /** [answer] with its two clauses the other way round; null when it is not made of two. */
+    private fun turned(answer: String): String? {
+        val text = answer.trim().trimEnd('.', '!', '?', '…')
+        if (text.any { it in ".?!:;–—" }) return null
+        val first = text.substringBefore(' ').lowercase()
+        val halves = text.split(", ")
+        if (first in MOVABLE_CLAUSE) return if (halves.size == 2) "${halves[1]} ${halves[0]}" else null
+        val inside = CLAUSE_INSIDE.findAll(text).toList().singleOrNull() ?: return null
+        return text.substring(inside.range.first + 1) + ", " + text.substring(0, inside.range.first).trimEnd(',')
+    }
 
     private const val VOWELS = "aeiouàèéìòóù"
     private val EUPHONIC = mapOf("ad" to "a", "ed" to "e", "od" to "o")

@@ -152,7 +152,11 @@
             "Non c'è nessuna farmacia.",
             "Non c'è farmacia."
           ],
-          "explanation": "Put non before c'è to say something is not there."
+          "explanation": "Put non before c'è to say something is not there.",
+          "also": [
+            "[Non c'è|Qui non c'è] [una farmacia|nessuna farmacia|la farmacia|alcuna farmacia|farmacia]",
+            "Non ci sono farmacie"
+          ]
         },
         {
           "type": "speak_respond",

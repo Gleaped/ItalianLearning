@@ -287,7 +287,12 @@
             "Luca non era mai stato a Roma.",
             "Luca non era mai stato a Roma"
           ],
-          "explanation": "Essere takes essere: era stato, with non… mai around it."
+          "explanation": "Essere takes essere: era stato, with non… mai around it.",
+          "also": [
+            "Luca non [era mai stato|era stato mai|era mai andato] a Roma",
+            "Luca a Roma non [era mai stato|c'era mai stato]",
+            "Luca non aveva mai [visto|visitato] Roma"
+          ]
         },
         {
           "type": "listen_transcribe",
