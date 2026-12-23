@@ -35,19 +35,31 @@ object CoreDeck {
     /** Parts of speech worth learning one by one. */
     val POS = setOf("noun", "verb", "adj", "adv")
 
+    /** Less common words that are no words for a daily card. */
+    private val NOT_OFFERED = setOf(
+        "negro", "prostituta", "prostituzione", "prostituirsi", "stronza", "pompa", "sega", "pisciare", "vendersi",
+        "vacca", "stupro", "stuprare", "violentare", "venere", "nano", "bastardo", "cretino", "erotico", "fanculo",
+        "vaffanculo", "minchia", "porca", "vagina", "cocaina", "drogare", "sfigato", "imbecille", "zingaro",
+    )
+
     private const val PREFIX = "c:"
     private val BRACKET_LEAD = Regex("^(?:\\([^)]*\\)\\s*)+")
     private val FORM_OF = Regex("^(?:inflection|plural|feminine|masculine|alternative|obsolete|archaic|misspelling|superlative|diminutive|augmentative|past participle|present participle|gerund)\\b.*\\bof\\b", RegexOption.IGNORE_CASE)
 
     fun cardId(lemmaId: Long): String = PREFIX + lemmaId
 
+    /** The dictionary entry a core card, or its produce twin, was made from. */
+    fun lemmaId(cardId: String): Long? =
+        cardId.removePrefix(Cards.produceId("")).takeIf(::isCoreCard)?.removePrefix(PREFIX)?.toLongOrNull()
+
     fun isCoreCard(cardId: String): Boolean = cardId.startsWith(PREFIX)
 
     /**
-     * The meaning side of a card: the first two senses with their leading notes removed
+     * The meaning side of a card: the hand-written one, else the first two senses with their leading notes removed
      * ("(transitive) to support" becomes "to support"); null when no clear sense is left.
      */
     fun back(row: LemmaRow): String? {
+        row.core?.let { return it.meaning }
         val senses = row.glosses
             .map { BRACKET_LEAD.replace(it, "").trim() }
             .filter { it.length >= 2 && !FORM_OF.containsMatchIn(it) }
@@ -58,6 +70,7 @@ object CoreDeck {
 
     /** The Italian side: the headword, with the gender of nouns as the other cards write it ("azienda (f.)"). */
     fun front(row: LemmaRow): String {
+        row.core?.front?.takeIf { it.isNotBlank() }?.let { return it }
         val gender = when (row.gender) {
             "m" -> " (m.)"
             "f" -> " (f.)"
@@ -67,17 +80,26 @@ object CoreDeck {
         return if (row.pos == "noun") row.lemma + gender else row.lemma
     }
 
-    /** True when [row] is a word to offer: a content word with a clear meaning that the course does not already teach. */
-    fun usable(row: LemmaRow, known: Set<String>): Boolean {
+    /** The sentence on a card: the hand-written one, else the dictionary's. */
+    fun example(row: LemmaRow): String? = (row.core?.example ?: row.exampleIt)?.takeIf { it.isNotBlank() }
+
+    /**
+     * True when [row] is a word to offer: a content word with a clear meaning that the course does
+     * not already teach. Up to rank [completeTo] only words with a hand-written entry are offered.
+     */
+    fun usable(row: LemmaRow, known: Set<String>, completeTo: Int = 0): Boolean {
         if (row.pos !in POS || row.lemma.length < 3) return false
-        if (row.lemma.lowercase() in known) return false
+        if (row.lemma.lowercase() in known || row.lemma.lowercase() in NOT_OFFERED) return false
+        if (row.core == null && row.freqRank != null && row.freqRank <= completeTo) return false
+        // "lamentarsi" on the card of "lamentare" may be taught already.
+        if (knownWords(listOf(front(row))).any { it in known }) return false
         if (row.lemma.any { it.isDigit() || it == ' ' }) return false
         return back(row) != null
     }
 
     /** Up to [limit] usable rows from [rows] (already in frequency order). */
-    fun select(rows: List<LemmaRow>, known: Set<String>, limit: Int): List<LemmaRow> =
-        rows.filter { usable(it, known) }.take(limit)
+    fun select(rows: List<LemmaRow>, known: Set<String>, limit: Int, completeTo: Int = 0): List<LemmaRow> =
+        rows.filter { usable(it, known, completeTo) }.take(limit)
 
     private val ARTICLE = Regex("^(?:il|lo|la|i|gli|le|un|uno|una)\\s+|^(?:l|un)['’]\\s*", RegexOption.IGNORE_CASE)
     private val BRACKETED = Regex("\\s*\\([^)]*\\)")

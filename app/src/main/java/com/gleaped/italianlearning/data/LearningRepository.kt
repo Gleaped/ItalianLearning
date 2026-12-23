@@ -270,9 +270,24 @@ class LearningRepository(private val db: AppDatabase) {
     suspend fun addCoreWords(rows: List<com.gleaped.italianlearning.domain.dictionary.LemmaRow>) {
         val cards = rows.mapNotNull { row ->
             val back = CoreDeck.back(row) ?: return@mapNotNull null
-            newCard(CoreDeck.cardId(row.id), CoreDeck.front(row), back, row.exampleIt?.takeIf { it.isNotBlank() }, CoreDeck.UNIT_ID)
+            newCard(CoreDeck.cardId(row.id), CoreDeck.front(row), back, CoreDeck.example(row), CoreDeck.UNIT_ID)
         }
         if (cards.isNotEmpty()) srs.insertIfAbsent(cards)
+    }
+
+    /**
+     * Gives core cards already in the deck their hand-written text. Progress is untouched, and so is
+     * a sentence the learner wrote.
+     */
+    suspend fun refreshCoreWords(entry: suspend (Long) -> com.gleaped.italianlearning.domain.dictionary.LemmaRow?) {
+        for (card in srs.ofUnit(CoreDeck.UNIT_ID)) {
+            val row = CoreDeck.lemmaId(card.id)?.let { entry(it) } ?: continue
+            if (row.core == null) continue
+            val front = CoreDeck.front(row)
+            val back = CoreDeck.back(row) ?: continue
+            val example = if (card.example == row.exampleIt || card.example.isNullOrBlank()) CoreDeck.example(row) else card.example
+            if (card.front != front || card.back != back || card.example != example) srs.setText(card.id, front, back, example)
+        }
     }
 
     /** Takes a dictionary word (and its produce twin) out of the deck again. */

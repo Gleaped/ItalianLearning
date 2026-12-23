@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain.dictionary
 
 import com.gleaped.italianlearning.content.ContentParser
 import com.gleaped.italianlearning.content.reference.ChartTable
+import com.gleaped.italianlearning.domain.srs.CoreWord
 import kotlinx.serialization.Serializable
 
 /** One row of the `lemma` table. */
@@ -17,6 +18,8 @@ data class LemmaRow(
     val freqRank: Int?,
     val notes: String?,
     val formsJson: String,
+    /** The hand-written meaning and sentence, for the most common words. */
+    val core: CoreWord? = null,
 ) {
     /**
      * Senses, most common first ("go ; walk" → ["go", "walk"]). A word only the Italian Wiktionary
@@ -51,7 +54,10 @@ data class LemmaRow(
 
     private fun split(s: String?): List<String> = s.orEmpty().split(" ; ", ";").map { it.trim() }.filter { it.isNotEmpty() }
 
-    val firstGloss: String get() = glosses.firstOrNull().orEmpty()
+    /** The short everyday meaning of a common word ("house, home"); null for the others. */
+    val plainMeaning: String? get() = core?.takeIf { it.isHeadword }?.meaning
+
+    val firstGloss: String get() = plainMeaning ?: glosses.firstOrNull().orEmpty()
 
     /** "verbo", "nome m.", "aggettivo"... */
     val posLabel: String
