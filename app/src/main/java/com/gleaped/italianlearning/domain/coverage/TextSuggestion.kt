@@ -98,12 +98,14 @@ object TextSuggestions {
         return null
     }
 
-    /** The episode after the last one read, once the story has been begun; null before that and after the end of it. */
-    fun episodeWaiting(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>): Pair<CourseUnit, Lesson>? {
+    /** The episode after the last one read, once the story has been begun; null before that, after the end of it, and while its part is above [learnerLevel]. */
+    fun episodeWaiting(course: Course, units: Map<String, CourseUnit>, completedLessonIds: Set<String>, learnerLevel: String): Pair<CourseUnit, Lesson>? {
         val episodes = course.units.filter { it.module == STORY && it.available }.sortedBy { it.order }
             .mapNotNull { units[it.id] }.flatMap { u -> u.lessons.map { u to it } }
         val last = episodes.indexOfLast { it.second.id in completedLessonIds }
-        return if (last < 0) null else episodes.drop(last + 1).firstOrNull()
+        val next = if (last < 0) null else episodes.drop(last + 1).firstOrNull()
+        val learner = StartLevel.LEVEL_ORDER.indexOf(learnerLevel)
+        return next?.takeIf { (unit, _) -> StartLevel.LEVEL_ORDER.indexOf(unit.id.substringAfterLast('-').uppercase()) <= learner }
     }
 
     private const val EPISODE_KNOWN = 80

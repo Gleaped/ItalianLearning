@@ -207,7 +207,7 @@ fun FluencyScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Round 1 · 2:00") }
+                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Round 1 · ${ExamClock.format(seconds[0])}") }
                 }
                 FluencyPhase.PAUSED -> {
                     Text("Round ${round + 1} of 3", style = MaterialTheme.typography.titleMedium)

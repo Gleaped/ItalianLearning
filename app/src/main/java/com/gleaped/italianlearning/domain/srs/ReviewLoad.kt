@@ -37,11 +37,13 @@ object ReviewLoad {
     /**
      * New cards for today out of the learner's own [perDay] setting: all of them on a normal day, half when
      * old cards have piled up, a couple when the pile is large. The load counts cards [due] and those already
-     * [reviewedToday], so reviewing does not make new cards appear halfway through a session.
+     * [reviewedToday], so reviewing does not make new cards appear halfway through a session. On a gentler day
+     * back ([cap] below the usual) only a couple are new while old cards are still waiting.
      */
-    fun newAllowance(due: Int, reviewedToday: Int, perDay: Int): Int {
+    fun newAllowance(due: Int, reviewedToday: Int, perDay: Int, cap: Int = DAILY_CAP): Int {
         val load = due + reviewedToday
         return when {
+            cap < DAILY_CAP && load > cap -> minOf(perDay, TRICKLE)
             load <= DAILY_CAP -> perDay
             load <= HEAVY -> (perDay + 1) / 2
             else -> minOf(perDay, TRICKLE)
@@ -49,8 +51,8 @@ object ReviewLoad {
     }
 
     /** What is left of [newAllowance] after the new cards already met today. */
-    fun newLeft(due: Int, reviewedToday: Int, perDay: Int, introducedToday: Int): Int =
-        (newAllowance(due, reviewedToday, perDay) - introducedToday).coerceAtLeast(0)
+    fun newLeft(due: Int, reviewedToday: Int, perDay: Int, introducedToday: Int, cap: Int = DAILY_CAP): Int =
+        (newAllowance(due, reviewedToday, perDay, cap) - introducedToday).coerceAtLeast(0)
 
     /** New cards in a session that shows only a few cards, so the old ones still get most of the room. */
     private const val SMALL_NEW = 6

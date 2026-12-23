@@ -20,6 +20,7 @@ import android.content.Context
 import com.gleaped.italianlearning.ui.home.dayInput
 import com.gleaped.italianlearning.ui.home.OverviewViewModel
 import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.DayPlan
 import androidx.compose.ui.text.style.TextAlign
@@ -109,7 +110,8 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
     // The round has moved on by now, so this is tomorrow's plan, and the line below names what it really holds.
     val plan = overview?.let { dayInput(it, round, LocalDate.now().toEpochDay()) }
     val tomorrow = plan?.let { DayPlan.highlight(DayPlan.plan(length, it.copy(speakDoneToday = false, daysAway = 0))) }
-    val more = plan?.let { DayPlan.more(it, lessonToday = (overview?.lessonsToday ?: 1) > 0) }
+    val lessonDone = session?.let { s -> s.steps.withIndex().any { it.index in s.completed && it.value.kind == StepKind.LESSON } } == true
+    val more = plan?.let { DayPlan.more(it, lessonToday = lessonDone) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),

@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flowOn
 import com.gleaped.italianlearning.content.CourseUnit
@@ -87,7 +88,7 @@ class LearningRepository(private val db: AppDatabase) {
     ) { due, fresh, introducedToday, perDay, (reviewedToday, cap) ->
         ReviewCounts(
             due = ReviewLoad.shown(due, reviewedToday, cap),
-            fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday)),
+            fresh = minOf(fresh, ReviewLoad.newLeft(due, reviewedToday, perDay, introducedToday, cap)),
             eased = ReviewLoad.eased(due, reviewedToday, cap),
         )
     }
@@ -334,9 +335,10 @@ class LearningRepository(private val db: AppDatabase) {
         val day = today()
         val waiting = srs.dueReviews(day)
         val reviewedToday = srs.reviewedOldOn(day)
+        val cap = ReviewLoad.cap(activeDays.first(), day)
         val (old, allowance) = ReviewLoad.split(
-            due = ReviewLoad.shown(waiting.size, reviewedToday, ReviewLoad.cap(activeDays.first(), day)),
-            fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))),
+            due = ReviewLoad.shown(waiting.size, reviewedToday, cap),
+            fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day), cap)),
             limit = limit,
         )
         val due = if (old >= waiting.size) waiting else waiting.sortedByDescending { Fsrs.recallOn(it.toState(), day) }.take(old)
@@ -441,8 +443,9 @@ class LearningRepository(private val db: AppDatabase) {
         val day = today()
         val due = srs.dueReviewCount(day)
         val reviewedToday = srs.reviewedOldOn(day)
-        val fresh = ReviewLoad.newLeft(due, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))
-        return ReviewLoad.shown(due, reviewedToday) + minOf(srs.newCount(), fresh)
+        val cap = ReviewLoad.cap(activeDays.first(), day)
+        val fresh = ReviewLoad.newLeft(due, reviewedToday, dailyNewCards, srs.newIntroducedOn(day), cap)
+        return ReviewLoad.shown(due, reviewedToday, cap) + minOf(srs.newCount(), fresh)
     }
 
     suspend fun practicedToday(): Boolean {

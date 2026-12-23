@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -182,7 +183,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                             "No questions: just listen, with the screen off if you like. Hearing what you already understand is how listening gets fast.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
                         listOf(SLOWER to "Slower", FASTER to "Faster").forEach { (speed, label) ->
                             ChoiceChip(

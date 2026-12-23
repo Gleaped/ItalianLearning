@@ -23,15 +23,26 @@ object GuidedSessionHolder {
     fun attach(context: Context) {
         val store = context.applicationContext.getSharedPreferences("guided_session", Context.MODE_PRIVATE)
         prefs = store
-        if (_state.value == null) _state.value = SessionSave.decode(store.getString(KEY, null), LocalDate.now().toEpochDay())
+        day = LocalDate.now().toEpochDay()
+        if (_state.value == null) _state.value = SessionSave.decode(store.getString(KEY, null), day)
     }
 
     private fun keep() {
         val now = _state.value?.takeIf { it.daily }
-        prefs?.edit { if (now == null) remove(KEY) else putString(KEY, SessionSave.encode(now, LocalDate.now().toEpochDay())) }
+        prefs?.edit { if (now == null) remove(KEY) else putString(KEY, SessionSave.encode(now, day)) }
+    }
+
+    /** Lets go of a day's session begun before today, when the app comes back to the front the morning after. */
+    fun dropYesterday() {
+        if (_state.value?.daily != true || day == LocalDate.now().toEpochDay()) return
+        _state.value = null
+        keep()
     }
 
     private const val KEY = "session"
+
+    /** The day the session under way was begun on. */
+    private var day = LocalDate.now().toEpochDay()
     private val _state = MutableStateFlow<ActiveSession?>(null)
     val state: StateFlow<ActiveSession?> = _state
 
@@ -45,6 +56,7 @@ object GuidedSessionHolder {
     /** [daily] is false for a Palestra revisit chain, which doesn't mark the day's session done. */
     fun start(steps: List<SessionStep>, daily: Boolean = true): SessionStep? {
         if (steps.isEmpty()) return null
+        day = LocalDate.now().toEpochDay()
         _state.value = ActiveSession(steps, daily = daily)
         keep()
         return steps.first()

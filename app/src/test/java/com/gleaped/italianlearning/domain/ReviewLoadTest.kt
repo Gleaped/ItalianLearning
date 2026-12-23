@@ -38,6 +38,9 @@ class ReviewLoadTest {
         assertEquals(2, ReviewLoad.newAllowance(300, 0, 10))
         assertEquals(1, ReviewLoad.newAllowance(300, 0, 1))
         assertEquals(0, ReviewLoad.newAllowance(300, 0, 0))
+        // The first day back after a long break: hardly anything new while old cards wait, all of it when none do.
+        assertEquals(2, ReviewLoad.newAllowance(35, 0, 10, cap = 10))
+        assertEquals(10, ReviewLoad.newAllowance(8, 0, 10, cap = 10))
     }
 
     @Test fun reviewingDoesNotMakeNewCardsAppear() {

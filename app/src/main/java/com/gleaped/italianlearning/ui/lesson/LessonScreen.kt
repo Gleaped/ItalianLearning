@@ -350,7 +350,7 @@ private fun ExamCountdown(clock: ExamClock) {
     )
 }
 
-/** Verdict, answer and why; at most about 40% of the screen (it scrolls inside beyond that). */
+/** Verdict, answer, why and "say it"; at most about half the screen (it scrolls inside beyond that), so the buttons always show. */
 @Composable
 private fun FeedbackPanel(
     feedback: Feedback,
@@ -360,7 +360,7 @@ private fun FeedbackPanel(
     onShowAnswer: () -> Unit = {},
     ruleOf: (topicId: String) -> RuleLink? = { null },
 ) {
-    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.36f).dp
+    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.45f).dp
     Surface(color = verdictColor(feedback.verdict), tonalElevation = 2.dp) {
         Column(
             modifier = Modifier
@@ -369,8 +369,13 @@ private fun FeedbackPanel(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Box(Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState())) { FeedbackBody(feedback, ruleOf) }
-            feedback.sayIt?.let { SayIt(it) }
+            Column(
+                Modifier.heightIn(max = maxHeight).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                FeedbackBody(feedback, ruleOf)
+                feedback.sayIt?.let { SayIt(it) }
+            }
             if (feedback.held != null) {
                 Button(onClick = onTryAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text("Try again", style = MaterialTheme.typography.titleMedium)

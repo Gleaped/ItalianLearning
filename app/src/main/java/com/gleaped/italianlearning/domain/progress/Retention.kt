@@ -13,8 +13,8 @@ object Retention {
     /** An exercise counts as "long ago" when it was first answered at least this many days back. */
     const val MIN_GAP_DAYS = 21
 
-    /** Not offered again if it was answered within this many days. */
-    const val QUIET_DAYS = 14
+    /** Not offered again if it was answered within this many days: a sooner answer would not count as [late]. */
+    const val QUIET_DAYS = MIN_GAP_DAYS
 
     /** Exercises needed before the round is offered. */
     const val MIN_ITEMS = 6
