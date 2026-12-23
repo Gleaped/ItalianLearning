@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.course
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -20,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -102,7 +103,7 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit,
                             Text(lesson.title, style = MaterialTheme.typography.titleMedium)
                             Text(unit.title, style = MaterialTheme.typography.bodySmall)
                         }
-                        Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
                     }
                 }
             }
@@ -226,7 +227,7 @@ fun LevelScreen(levelId: String, onBack: () -> Unit, onOpenUnit: (String) -> Uni
                         }
                         Text("$done of ${refs.size} done", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
                         if (module != null && done < refs.size && refs.any { o.progress.status(it) == UnitStatus.UNLOCKED }) {
-                            androidx.compose.material3.TextButton(onClick = { onTestOut(module.id) }) {
+                            androidx.compose.material3.TextButton(onClick = { onTestOut(module.id) }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) {
                                 Text("Test out of this module")
                             }
                         }
@@ -277,7 +278,7 @@ private fun UnitRow(ref: UnitRef, o: Overview, onOpenUnit: (String) -> Unit) {
             when {
                 status != UnitStatus.UNLOCKED -> Icon(Icons.Filled.Lock, contentDescription = "Locked")
                 total > 0 && done == total -> Icon(Icons.Filled.CheckCircle, contentDescription = "Completed")
-                else -> Icon(Icons.Filled.PlayArrow, contentDescription = "Open")
+                else -> Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Open")
             }
         }
     }
@@ -398,7 +399,7 @@ fun UnitScreen(
                         },
                         trailingContent = {
                             if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Completed", tint = MaterialTheme.colorScheme.primary)
-                            else Icon(Icons.Filled.PlayArrow, contentDescription = "Start")
+                            else Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Start")
                         },
                     )
                 }

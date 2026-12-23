@@ -68,4 +68,12 @@ class CalmScreensTest {
         assertTrue(StartLevel.examMatters("A1", 20_000L))
         assertTrue(StartLevel.examMatters("B1", 0L))
     }
+
+    @Test
+    fun `an instruction leaves out the stage and the authors' notes`() {
+        assertEquals("Scegli la forma giusta.", InstructionHelp.plain("Riscaldamento: scegli la forma giusta (b2-05)."))
+        assertEquals("Scegli il connettivo.", InstructionHelp.plain("Riscaldamento (c1-09): scegli il connettivo."))
+        assertEquals("Ascolta e scrivi.", InstructionHelp.plain("Ascolta e scrivi."))
+        assertEquals("Completa (essere).", InstructionHelp.plain("Riscaldamento: completa (essere)."))
+    }
 }

@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.session
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,7 +70,7 @@ fun SessionCard(
                     Title("Per oggi è fatta")
                     Text("You're done for today.", style = MaterialTheme.typography.bodyMedium)
                     if (tomorrow != null) Text("Domani: $tomorrow", style = MaterialTheme.typography.bodyLarge)
-                    if (planned.isNotEmpty()) TextButton(onClick = { more = true }) { Text("Ancora un po'? A little more") }
+                    if (planned.isNotEmpty()) TextButton(onClick = { more = true }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Ancora un po'? A little more") }
                 }
                 else -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
