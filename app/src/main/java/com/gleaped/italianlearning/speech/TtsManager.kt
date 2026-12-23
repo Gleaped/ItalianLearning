@@ -184,6 +184,13 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return null
     }
 
+    /** The recording that [speakSequence] plays for the single line [text], or null when the phone's voice reads it. */
+    fun recordingFor(text: String, second: Boolean?): java.io.File? {
+        val voicePack = pack ?: return null
+        val voice = second?.let { if (it) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN }
+        return runCatching { fileFor(voicePack, text, voice) }.getOrNull()
+    }
+
     /** The voice of turn [index]: a lone line with no set speaker goes by [AudioKey.autoVoice]; a dialogue alternates, from [SpeakerGender.startsSecond]. */
     private fun turnVoice(index: Int, turns: List<String>, second: Boolean?): String? =
         if (second == null && turns.size == 1) null else AudioKey.voiceForTurn(index, second ?: SpeakerGender.startsSecond(turns))
