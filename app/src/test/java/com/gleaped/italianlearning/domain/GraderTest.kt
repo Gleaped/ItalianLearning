@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
+import com.gleaped.italianlearning.domain.grading.GradeResult
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import org.junit.Assert.assertEquals
@@ -67,6 +68,15 @@ class GraderTest {
         assertEquals(Verdict.CORRECT, Grader.gradeConjugation("sono rimasto", "sono rimasto").verdict)
         assertEquals(Verdict.ALMOST, Grader.gradeConjugation("lui e rimasto", "è rimasto").verdict)
         assertEquals(Verdict.WRONG, Grader.gradeConjugation("io sono", "ero").verdict)
+    }
+
+    @Test
+    fun sentenceBuildTakesAnotherGoodOrder() {
+        val tiles = listOf("Prima", "di", "uscire", "ho", "spento", "le", "luci")
+        val other = "Ho spento le luci prima di uscire"
+        val swapped = listOf("ho", "spento", "le", "luci", "Prima", "di", "uscire")
+        assertEquals(GradeResult(Verdict.CORRECT, other), Grader.gradeSentenceBuild(swapped, tiles, listOf(other)))
+        assertEquals(Verdict.WRONG, Grader.gradeSentenceBuild(swapped, tiles).verdict)
     }
 
     @Test

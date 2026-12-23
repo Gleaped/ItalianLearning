@@ -152,7 +152,10 @@
             "Vedendo",
             "offrendo"
           ],
-          "explanation": "Pronouns attach to the gerundio: vedendolo."
+          "explanation": "Pronouns attach to the gerundio: vedendolo.",
+          "accepted": [
+            "Gli ho offerto un caffè vedendolo così stanco"
+          ]
         },
         {
           "type": "listen_transcribe",

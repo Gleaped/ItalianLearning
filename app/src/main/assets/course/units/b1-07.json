@@ -469,11 +469,14 @@
             "supermercato"
           ],
           "distractors": [
-            "finisco",
+            "finivo",
             "andavo"
           ],
           "explanation": "Quando + future, future: quando finirò…, andrò…",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Andrò al supermercato quando finirò di lavorare"
+          ]
         },
         {
           "type": "listen_transcribe",

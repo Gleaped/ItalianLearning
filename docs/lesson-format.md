@@ -68,7 +68,7 @@ Accents are required but a missing accent is reported as "almost" rather than wr
 | `multiple_choice` | `prompt`, `options`: [string], `answer`: index | Taps one option |
 | `gap_fill` | `sentence` with `___` marking the gap, `answers`: [accepted strings], `hint?` | Types the missing word(s) |
 | `conjugation` | `verb`, `tense`, `items`: [{`person`, `answer`}] | Types each form |
-| `sentence_build` | `translation` (English meaning), `tiles`: [string] in correct order, `distractors?`: [string] | Taps tiles into order |
+| `sentence_build` | `translation` (English meaning), `tiles`: [string] in correct order, `distractors?`: [string], `accepted?`: [string] other right orders of the same tiles | Taps tiles into order |
 | `translate` | `direction`: `it_en` or `en_it`, `source`, `answers`: [accepted strings] | Types a translation |
 | `match_pairs` | `pairs`: [{`left`, `right`}] | Matches items |
 | `error_correction` | `sentence` (contains one error), `answers`: [accepted corrected sentences] | Rewrites the sentence correctly |

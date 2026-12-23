@@ -133,10 +133,9 @@
           "id": "b2-06-l1-e08",
           "stage": "practise",
           "instruction": "C'è un errore: riscrivi la frase giusta.",
-          "sentence": "Il dottore ha detto che ho solo un'influenza.",
+          "sentence": "Un mese fa il dottore ha detto che ho solo un'influenza, e infatti sono guarito in una settimana.",
           "answers": [
-            "Il dottore ha detto che avevo solo un'influenza.",
-            "Il dottore ha detto che aveva solo un'influenza."
+            "Un mese fa il dottore ha detto che avevo solo un'influenza, e infatti sono guarito in una settimana."
           ],
           "explanation": "With a past reporting verb the present must shift to the imperfetto."
         },
@@ -285,9 +284,9 @@
           "id": "b2-06-l2-e07",
           "stage": "practise",
           "instruction": "C'è un errore: riscrivi la frase giusta.",
-          "sentence": "Mi ha detto che ha già mangiato.",
+          "sentence": "Quella sera mi disse che ha già mangiato.",
           "answers": [
-            "Mi ha detto che aveva già mangiato."
+            "Quella sera mi disse che aveva già mangiato."
           ],
           "explanation": "A past event after ha detto che needs the trapassato prossimo."
         },

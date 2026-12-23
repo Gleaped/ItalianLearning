@@ -568,7 +568,10 @@
             "avrò",
             "sapessi"
           ],
-          "explanation": "Passato irreale: se + congiuntivo trapassato, condizionale passato."
+          "explanation": "Passato irreale: se + congiuntivo trapassato, condizionale passato.",
+          "accepted": [
+            "Ti avrei chiamato se avessi saputo che eri malato"
+          ]
         },
         {
           "type": "sentence_build",
@@ -612,7 +615,10 @@
             "spieghi",
             "mi"
           ],
-          "explanation": "Vorrei che + congiuntivo imperfetto; me lo, non mi lo."
+          "explanation": "Vorrei che + congiuntivo imperfetto; me lo, non mi lo.",
+          "accepted": [
+            "Vorrei che me lo spiegassi una volta ancora"
+          ]
         },
         {
           "type": "gap_fill",

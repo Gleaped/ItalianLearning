@@ -694,7 +694,8 @@
           "sentence": "Benché è tardi, resto ancora un po'.",
           "answers": [
             "Benché sia tardi, resto ancora un po'.",
-            "Benché sia tardi resto ancora un po'."
+            "Benché sia tardi resto ancora un po'.",
+            "Anche se è tardi, resto ancora un po'."
           ],
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "explanation": "Benché always takes the congiuntivo, even in speech."
@@ -899,7 +900,8 @@
           "sentence": "Benché ha studiato molto, non ha passato l'esame.",
           "answers": [
             "Benché abbia studiato molto, non ha passato l'esame.",
-            "Benché abbia studiato molto non ha passato l'esame."
+            "Benché abbia studiato molto non ha passato l'esame.",
+            "Anche se ha studiato molto, non ha passato l'esame."
           ],
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "explanation": "Benché always takes the congiuntivo."

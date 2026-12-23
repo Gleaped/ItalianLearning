@@ -136,7 +136,10 @@
             "pagato",
             "ne"
           ],
-          "explanation": "La bolletta is repeated with l', and the participle agrees: pagata."
+          "explanation": "La bolletta is repeated with l', and the participle agrees: pagata.",
+          "accepted": [
+            "L'ho già pagata la bolletta"
+          ]
         },
         {
           "type": "listen_transcribe",

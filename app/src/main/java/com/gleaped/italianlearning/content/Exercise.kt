@@ -106,6 +106,8 @@ data class SentenceBuild(
     val translation: String = "",
     val tiles: List<String>,
     val distractors: List<String> = emptyList(),
+    /** Other orders of the same tiles that are just as good: "Ho spento le luci prima di uscire". */
+    val accepted: List<String> = emptyList(),
 ) : Exercise
 
 @Serializable

@@ -519,7 +519,10 @@
             "perché"
           ],
           "explanation": "Controlla il modo del verbo dopo la congiunzione.",
-          "id": "celi-09-l2-e16"
+          "id": "celi-09-l2-e16",
+          "accepted": [
+            "Ha continuato a lavorare fino a mezzanotte benché fosse stanco"
+          ]
         },
         {
           "type": "sentence_build",
@@ -543,7 +546,10 @@
             "molto"
           ],
           "explanation": "Controlla il modo del verbo dopo la congiunzione.",
-          "id": "celi-09-l2-e17"
+          "id": "celi-09-l2-e17",
+          "accepted": [
+            "La casa che ieri abbiamo visitato è troppo cara per noi"
+          ]
         },
         {
           "type": "gap_fill",

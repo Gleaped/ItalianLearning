@@ -470,7 +470,10 @@
             "aspettato",
             "incontravo"
           ],
-          "explanation": "In-progress background (aspettavo) plus the interrupting event (ho incontrato)."
+          "explanation": "In-progress background (aspettavo) plus the interrupting event (ho incontrato).",
+          "accepted": [
+            "Ho incontrato una vicina mentre aspettavo l'autobus"
+          ]
         },
         {
           "type": "error_correction",
@@ -817,7 +820,10 @@
             "tornato",
             "eravamo"
           ],
-          "explanation": "Alla fine plus passato prossimo with essere (siamo tornati) closes the story."
+          "explanation": "Alla fine plus passato prossimo with essere (siamo tornati) closes the story.",
+          "accepted": [
+            "Siamo tornati a casa stanchi ma contenti alla fine"
+          ]
         },
         {
           "type": "error_correction",

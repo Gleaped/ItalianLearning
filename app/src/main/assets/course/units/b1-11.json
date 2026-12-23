@@ -401,7 +401,10 @@
             "dopo",
             "uscito"
           ],
-          "explanation": "Prima di + infinitive, then the main event in the passato prossimo."
+          "explanation": "Prima di + infinitive, then the main event in the passato prossimo.",
+          "accepted": [
+            "Ho spento le luci prima di uscire"
+          ]
         },
         {
           "type": "gap_fill",

@@ -498,7 +498,10 @@
             "si",
             "lo"
           ],
-          "explanation": "Si becomes se before la: se la mette."
+          "explanation": "Si becomes se before la: se la mette.",
+          "accepted": [
+            "Prima di uscire se la mette sempre"
+          ]
         },
         {
           "type": "listen_choose",

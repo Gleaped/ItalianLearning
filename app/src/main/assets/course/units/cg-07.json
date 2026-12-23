@@ -270,10 +270,12 @@
           "answer": 1,
           "forms": [
             "fossi svegliato",
-            "fossi svegliata"
+            "fossi svegliata",
+            "avessi svegliato",
+            "avessi svegliata"
           ],
           "instruction": "Quale tempo? Poi scrivi la forma.",
-          "explanation": "A past condition that did not happen takes the congiuntivo trapassato; svegliarsi uses essere.",
+          "explanation": "A past condition that did not happen takes the congiuntivo trapassato: se mi fossi svegliato (svegliarsi, with essere), or se mi avessi svegliato if someone else had to wake me.",
           "options": [
             "congiuntivo imperfetto",
             "congiuntivo trapassato",

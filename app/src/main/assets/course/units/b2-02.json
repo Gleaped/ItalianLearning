@@ -453,7 +453,10 @@
             "sarei",
             "chiedessi"
           ],
-          "explanation": "Se fossi in te + condizionale is the usual way to give advice."
+          "explanation": "Se fossi in te + condizionale is the usual way to give advice.",
+          "accepted": [
+            "Chiederei un preventivo scritto se fossi in te"
+          ]
         },
         {
           "type": "translate",
@@ -855,7 +858,10 @@
             "trasferisco",
             "risparmio"
           ],
-          "explanation": "Type 2: se + congiuntivo imperfetto, then condizionale."
+          "explanation": "Type 2: se + congiuntivo imperfetto, then condizionale.",
+          "accepted": [
+            "Risparmierei trecento euro al mese se mi trasferissi"
+          ]
         },
         {
           "type": "listen_transcribe",

@@ -262,7 +262,10 @@
             "lo",
             "Le"
           ],
-          "explanation": "To Lei + it = glielo, one word."
+          "explanation": "To Lei + it = glielo, one word.",
+          "accepted": [
+            "Domani mattina Glielo porto"
+          ]
         },
         {
           "type": "transform",

@@ -151,7 +151,11 @@
             "vede",
             "Sul"
           ],
-          "explanation": "Sullo sfondo (lo sfondo). Si vedono + plurale."
+          "explanation": "Sullo sfondo (lo sfondo). Si vedono + plurale.",
+          "accepted": [
+            "Si vedono delle montagne coperte di neve sullo sfondo",
+            "Si vedono sullo sfondo delle montagne coperte di neve"
+          ]
         },
         {
           "type": "speak_respond",

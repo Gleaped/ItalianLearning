@@ -697,7 +697,10 @@
             "avrei",
             "sapevo"
           ],
-          "explanation": "Periodo ipotetico dell'irrealtà nel passato."
+          "explanation": "Periodo ipotetico dell'irrealtà nel passato.",
+          "accepted": [
+            "Sarei venuto prima se l'avessi saputo"
+          ]
         },
         {
           "type": "sentence_build",

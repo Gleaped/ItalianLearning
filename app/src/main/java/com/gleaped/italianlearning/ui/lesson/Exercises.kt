@@ -51,10 +51,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.content.ChooseMood
@@ -478,7 +481,7 @@ private fun SentenceBuildView(e: SentenceBuild, answered: Boolean, actions: Exer
             }
         }
         CheckButton(enabled = !answered && chosen.isNotEmpty(), onClick = {
-            val r = Grader.gradeSentenceBuild(chosen.map { allTiles[it] }, e.tiles)
+            val r = Grader.gradeSentenceBuild(chosen.map { allTiles[it] }, e.tiles, e.accepted)
             actions.answer(Feedback(r.verdict, expected = r.expected))
         })
     }
@@ -990,10 +993,56 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
     }
 }
 
+private const val NOT_PLACED = -1
+
+/**
+ * A text with gaps and its words beneath. A tapped word goes into the first empty gap; tapped
+ * again, it comes back. [placed] holds the word (by its place in [bank]) in each gap.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun GapWords(parts: List<String>, inputs: MutableList<String>, bank: List<String>, placed: MutableList<Int>, answered: Boolean) {
+    val next = placed.indexOf(NOT_PLACED)
+    val filled = SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    val here = SpanStyle(fontWeight = FontWeight.Bold, background = MaterialTheme.colorScheme.secondaryContainer, color = MaterialTheme.colorScheme.onSecondaryContainer)
+    Text(
+        buildAnnotatedString {
+            parts.forEachIndexed { i, part ->
+                append(part)
+                when {
+                    i == parts.lastIndex -> Unit
+                    placed[i] != NOT_PLACED -> withStyle(filled) { append(bank[placed[i]]) }
+                    i == next && !answered -> withStyle(here) { append(" ${i + 1} … ") }
+                    else -> append("${i + 1} …")
+                }
+            }
+        },
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    if (answered) return
+    Hint("Tap the word for the marked gap. Tap a word again to take it back.")
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        bank.forEachIndexed { idx, word ->
+            val gap = placed.indexOf(idx)
+            if (gap >= 0) {
+                Button(onClick = { placed[gap] = NOT_PLACED; inputs[gap] = "" }) { Text("${gap + 1} $word") }
+            } else {
+                OutlinedButton(onClick = { placed[next] = idx; inputs[next] = word }, enabled = next >= 0) { Text(word) }
+            }
+        }
+    }
+}
+
 @Composable
 private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActions) {
     val parts = remember(e) { e.text.split("___") }
     val inputs = remember(e) { mutableStateListOf(*Array(e.gaps.size) { "" }) }
+    // One list of words for the whole text: they are tapped into place, not typed.
+    val bank = remember(e) { e.gaps.firstOrNull()?.options.orEmpty().takeIf { words -> words.size >= e.gaps.size && e.gaps.all { it.options == words } } }
+    val placed = remember(e) { mutableStateListOf(*Array(e.gaps.size) { NOT_PLACED }) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val check = {
@@ -1016,6 +1065,11 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.titleMedium)
+        if (bank != null) {
+            GapWords(parts, inputs, bank, placed, answered)
+            CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
+            return@Column
+        }
         Text(
             parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
             style = MaterialTheme.typography.bodyLarge,

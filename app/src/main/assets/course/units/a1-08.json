@@ -779,7 +779,10 @@
             "usciamo",
             "la"
           ],
-          "explanation": "Il sabato = every Saturday; uscire: io esco."
+          "explanation": "Il sabato = every Saturday; uscire: io esco.",
+          "accepted": [
+            "Esco con gli amici il sabato"
+          ]
         },
         {
           "type": "reading",

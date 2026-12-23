@@ -109,7 +109,10 @@
             "ne",
             "andarci"
           ],
-          "explanation": "Ci goes before the modal verb devo."
+          "explanation": "Ci goes before the modal verb devo.",
+          "accepted": [
+            "Domani ci devo andare"
+          ]
         },
         {
           "type": "error_correction",

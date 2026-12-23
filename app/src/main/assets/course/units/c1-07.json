@@ -871,7 +871,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Apertura classica di una lettera formale: In riferimento a… / In merito a…",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Le scrivo per chiedere chiarimenti in riferimento alla Sua lettera del 3 marzo"
+          ]
         },
         {
           "type": "listen_transcribe",

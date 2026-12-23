@@ -288,7 +288,12 @@
             "le",
             "Ci"
           ],
-          "explanation": "Avere in speech takes ce: ce l'hai, with la ricevuta as the topic."
+          "explanation": "Avere in speech takes ce: ce l'hai, with la ricevuta as the topic.",
+          "accepted": [
+            "La ricevuta ce l'hai tu",
+            "Tu ce l'hai la ricevuta",
+            "Ce l'hai la ricevuta tu"
+          ]
         },
         {
           "type": "listen_choose",

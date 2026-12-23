@@ -100,7 +100,9 @@
           "sentence": "Lei sei di Milano.",
           "answers": [
             "Lei è di Milano.",
-            "Lei è di Milano"
+            "Lei è di Milano",
+            "Tu sei di Milano.",
+            "Sei di Milano."
           ],
           "explanation": "Lei goes with è, not sei."
         },

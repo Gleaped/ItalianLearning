@@ -348,7 +348,11 @@
             "abbiamo",
             "andato"
           ],
-          "explanation": "Andare takes essere; for 'we' the participle is andati. Dal medico = to the doctor's."
+          "explanation": "Andare takes essere; for 'we' the participle is andati. Dal medico = to the doctor's.",
+          "accepted": [
+            "Siamo andati dal medico ieri",
+            "Siamo andati ieri dal medico"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -860,7 +864,12 @@
             "abbiamo",
             "rimasto"
           ],
-          "explanation": "Rimanere takes essere; for 'we' the participle is rimasti."
+          "explanation": "Rimanere takes essere; for 'we' the participle is rimasti.",
+          "accepted": [
+            "Siamo rimasti a casa la settimana scorsa",
+            "La scorsa settimana siamo rimasti a casa",
+            "Siamo rimasti a casa la scorsa settimana"
+          ]
         },
         {
           "type": "translate",

@@ -168,7 +168,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Frase scissa: essere + elemento messo in rilievo + a + infinito.",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "A decidere è stato il direttore non noi"
+          ]
         },
         {
           "type": "conjugation",
