@@ -29,7 +29,7 @@ sys.path.insert(0, HERE)
 import italian_morph as M  # noqa: E402
 from italian_morph import norm  # noqa: E402
 
-DB_VERSION = "5"
+DB_VERSION = "6"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 # The app ships the database gzipped (the plain file is over GitHub's 100 MB limit) next to a
 # one-line version file, and unpacks it on first use.

@@ -264,7 +264,7 @@ for v, voi in (("avere", "aveste"), ("parlare", "parlaste"), ("fare", "faceste")
 check(db.execute("SELECT count(*) FROM form WHERE form LIKE '%sste'").fetchone()[0] == 0, "*-sste forms")
 for form, lemma in (("in bocca al lupo", "in bocca al lupo"), ("abalienato", "abalienare"), ("roma", "Roma"),
                     ("carte di credito", "carta di credito"), ("diegetiche", "diegetico"),
-                    ("ricevette", "ricevere"), ("popolari", "popolare"), ("casette", "casa"), ("panettiera", "panettiere")):
+                    ("ricevette", "ricevere"), ("popolari", "popolare"), ("casette", "casa"), ("panettiera", "panettiere"), ("spiace", "dispiacere"), ("pirati", "pirata")):
     lemmas = [g[0] for g in lookup(form)]
     check(lemma in lemmas, f"lookup {form!r}: expected {lemma}, got {lemmas[:5]}")
 row = db.execute("SELECT d.ipa, d.senses_json, d.synonyms, d.examples_json FROM lemma_detail d JOIN lemma l "

@@ -14,8 +14,10 @@ import com.gleaped.italianlearning.domain.tutor.VerbForm
  * the correct Italian in the course does not belong here (WritingCorpusTest). Pure Kotlin.
  *
  * [look] gives the dictionary's readings of a word; empty when it does not know the word.
+ * [spoken] text comes from a recogniser: without commas and in its own spelling, so the rules that
+ * need either stay out of it.
  */
-internal class GrammarScan(private val text: String, private val look: (String) -> List<Reading>) {
+internal class GrammarScan(private val text: String, private val look: (String) -> List<Reading>, private val spoken: Boolean = false) {
 
     private class Word(val text: String, val start: Int, val end: Int, /** Nothing but a space before it. */ val joined: Boolean) {
         val lower = text.lowercase().replace('’', '\'')
@@ -104,7 +106,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             congiuntivo(i)
             habits(i)
             pronouns(i)
-            negation(i)
+            if (!spoken) negation(i)
             nearMisses(i)
         }
         return found.map { it.note }.distinctBy { it.message to it.quote?.lowercase() }
@@ -161,6 +163,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             return note(i, i + 1, "“${next.text}” is $what: ${together(full, next.text)}.")
         }
 
+        if (spoken) return
         // The right gender and number, the wrong shape: "il studente", "la amica", "lo libro".
         val start = Rules.startOf(next.lower)
         if (next.lower in LOOSE_START || next.lower.startsWith("h")) return
@@ -456,7 +459,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         val simple = w in setOf("di", "a", "da", "per", "con", "in", "senza", "prima", "dopo")
         if (simple && !words[i + 1].capital) {
             if (isGerund(i + 1) && (w != "prima" || !follows(i))) note(i, i + 1, "A preposition is followed by an infinitive, not a gerundio: senza mangiare, dopo aver mangiato.")
-            if (w in setOf("per", "di", "senza") && isFinite(i + 1) && everything(i + 1).let { all -> all.all { it.isVerb } || all.any { it.isVerb && (it.lemma.freqRank ?: Int.MAX_VALUE) <= EVERYDAY } } && lower(i + 1) !in setOf("è", "sono", "torno")) {
+            if (w in setOf("per", "di", "senza") && isFinite(i + 1) && everything(i + 1).let { all -> all.all { it.isVerb } && all.any { (it.lemma.freqRank ?: Int.MAX_VALUE) <= RARE } || all.any { it.isVerb && (it.lemma.freqRank ?: Int.MAX_VALUE) <= EVERYDAY } } && lower(i + 1) !in setOf("è", "sono", "torno")) {
                 note(i, i + 1, "A preposition is followed by an infinitive: per mangiare, prima di uscire.")
             }
             if (w in setOf("di", "a", "da", "per", "con", "senza") && lower(i + 1) in setOf("io", "tu")) {
@@ -488,6 +491,8 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             lower(i) == "che" && follows(i) && lower(i - 1) in setOf("prima", "senza", "patto", "condizione", "meno")
         // "gli ho detto prima che la soluzione è": prima belongs to the verb before it.
         if (lower(i) == "che" && lower(i - 1) == "prima" && follows(i - 1) && readings(i - 2).any { it.isVerb }) return
+        // "nonostante la pioggia": before a noun it is a preposition, and the verb after it is another clause's.
+        if (lower(i) in setOf("nonostante", "malgrado") && (lower(i + 1) in Rules.ARTICLES || lower(i + 1) in POINTING)) return
         if (!afterVerb && !conjunction || follows(i) && lower(i - 1) == "ciò") return
         var v = i + 1
         var steps = 0

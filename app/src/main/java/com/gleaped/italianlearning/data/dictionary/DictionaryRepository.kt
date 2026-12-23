@@ -19,7 +19,9 @@ import com.gleaped.italianlearning.domain.dictionary.LookupGroup
 import com.gleaped.italianlearning.domain.grading.AnswerDiff
 import com.gleaped.italianlearning.domain.tutor.Correction
 import com.gleaped.italianlearning.domain.tutor.MistakeExplainer
+import com.gleaped.italianlearning.domain.writing.SpokenGrammar
 import com.gleaped.italianlearning.domain.writing.WritingChecker
+import com.gleaped.italianlearning.domain.writing.WritingNote
 import com.gleaped.italianlearning.domain.writing.WritingReport
 import kotlinx.coroutines.Dispatchers
 import com.gleaped.italianlearning.domain.srs.CoreWords
@@ -82,6 +84,19 @@ class DictionaryRepository(context: Context) {
 
     /** Italian words for an English one. */
     suspend fun fromEnglish(query: String): List<LemmaRow> = withStore { it.fromEnglish(query) }
+
+    /** Grammar slips in what was said aloud (see [SpokenGrammar]); empty when the dictionary is not available. */
+    suspend fun checkSpoken(answers: List<String>, already: List<String>): List<WritingNote> {
+        val lookup = (availability() as? DictionaryAvailability.Ready)?.lookup ?: return emptyList()
+        return withContext(Dispatchers.IO) {
+            try {
+                SpokenGrammar.notes(answers, already) { word -> lookup.readings(word) }
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "spoken check failed", e)
+                emptyList()
+            }
+        }
+    }
 
     /**
      * Checks a written text (see [WritingChecker]). When the dictionary is not available the

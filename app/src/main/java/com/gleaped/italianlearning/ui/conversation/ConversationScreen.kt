@@ -59,6 +59,7 @@ import com.gleaped.italianlearning.domain.conversation.SavedConversation
 import com.gleaped.italianlearning.domain.conversation.Scenario
 import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.Repertoire
+import com.gleaped.italianlearning.domain.writing.WritingNote
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
@@ -180,6 +181,8 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
     val messages = remember(scenario, round) { mutableStateListOf<Message>() }
     var ended by remember(scenario, round) { mutableStateOf(false) }
     var debrief by remember(scenario, round) { mutableStateOf<Debrief?>(null) }
+    // Grammar slips across the whole scene, from the dictionary; they arrive a moment after the end.
+    var grammar by remember(scenario, round) { mutableStateOf<List<WritingNote>>(emptyList()) }
     var showText by remember { mutableStateOf(true) }
     var showHints by remember { mutableStateOf(true) }
     val revealed = remember(scenario, round) { mutableStateListOf<Int>() }
@@ -253,7 +256,9 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
         val d = engine.debrief()
         debrief = d
         val now = System.currentTimeMillis()
-        val answers = messages.count { it.who == Who.YOU && it.text != SKIPPED }
+        val said = messages.filter { it.who == Who.YOU && it.text != SKIPPED }.map { it.text }
+        val answers = said.size
+        scope.launch { grammar = container.dictionary.checkSpoken(said, d.corrections.map { it.said }) }
         // Outlives this screen, so leaving at once still counts the talk.
         container.appScope.launch {
             container.conversations.save(
@@ -354,7 +359,7 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
                     onReveal = { revealed.add(index) },
                 )
             }
-            debrief?.let { DebriefCard(scenario, it, used.toList(), onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel) }
+            debrief?.let { DebriefCard(scenario, it, grammar, used.toList(), onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel) }
         }
         if (!ended) {
             HorizontalDivider()
@@ -440,6 +445,7 @@ private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidde
 private fun DebriefCard(
     scenario: Scenario,
     d: Debrief,
+    grammar: List<WritingNote>,
     used: List<Phrase>,
     onAgain: () -> Unit,
     onExit: () -> Unit,
@@ -461,13 +467,19 @@ private fun DebriefCard(
                 "Goal: ${scenario.goal}\nAnswered at the first try: ${d.understood}\nNeeded help: ${d.missed}",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            if (d.corrections.isNotEmpty()) {
+            if (d.corrections.isNotEmpty() || grammar.isNotEmpty()) {
                 Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                 d.corrections.forEach { c ->
                     Column {
                         Text("“${c.said}” → “${c.better}”", style = MaterialTheme.typography.bodyLarge)
                         Text(c.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+            }
+            grammar.forEach { note ->
+                Column {
+                    Text("“${note.quote}”", style = MaterialTheme.typography.bodyLarge)
+                    Text(note.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (d.practise.isNotEmpty()) {
