@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.grammar
 
+import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.TextButton
@@ -294,7 +295,7 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                     val charts = remember(topic.id, level) { topic.tables.mapNotNull { it.upTo(level) } }
                     (if (allTenses) topic.tables else charts).forEach { ChartTableView(it) }
                     if (!allTenses && charts != topic.tables) {
-                        TextButton(onClick = { allTenses = true }) { Text("Tutti i tempi") }
+                        TextButton(onClick = { allTenses = true }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Tutti i tempi") }
                     }
                     if (topic.examples.isNotEmpty()) {
                         Column {

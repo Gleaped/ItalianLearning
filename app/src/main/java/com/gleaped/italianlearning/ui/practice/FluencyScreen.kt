@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import android.Manifest
@@ -188,7 +190,7 @@ fun FluencyScreen(onBack: () -> Unit) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Diary.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
                     }
-                    TextButton(onClick = { shift++ }) { Text("Another topic") }
+                    TextButton(onClick = { shift++ }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Another topic") }
                     last?.let { s ->
                         val a = s.rounds.first()
                         val b = s.rounds.last()

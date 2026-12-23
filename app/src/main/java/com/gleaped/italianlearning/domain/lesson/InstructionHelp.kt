@@ -18,7 +18,7 @@ object InstructionHelp {
 
     /** What to show with [e] for a learner at [level]: the instruction, then its English for beginners. */
     fun lines(e: Exercise, level: String?): List<String> {
-        val given = e.instruction?.trim().orEmpty()
+        val given = plain(e.instruction.orEmpty())
         val help = english(e)
         return when {
             given.isEmpty() -> listOfNotNull(help)
@@ -26,6 +26,14 @@ object InstructionHelp {
             else -> listOf(given)
         }
     }
+
+    private val STAGE = Regex("^Riscaldamento\\s*:\\s*")
+    /** "(b2-05)": where a warm-up comes from, a note for the authors. */
+    private val SOURCE = Regex("\\s*\\((?:da )?(?:cg|a1|a2|b1|b2|c1|celi)-\\d+[^)]*\\)")
+
+    /** The instruction without what the screen already says: the stage stands right above it. */
+    fun plain(instruction: String): String =
+        instruction.trim().replace(SOURCE, "").replace(STAGE, "").replaceFirstChar { it.uppercase() }
 
     fun isEnglish(instruction: String): Boolean =
         instruction.trim().takeWhile { it.isLetter() }.lowercase() in ENGLISH

@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.components
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.RectangleShape
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -46,7 +49,7 @@ fun SceneImage(name: String, description: String, modifier: Modifier = Modifier)
             if (open || missing) {
                 LookupText(description, style = MaterialTheme.typography.bodyMedium)
             } else {
-                TextButton(onClick = { open = true }) { Text("Read a description instead") }
+                TextButton(onClick = { open = true }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Read a description instead") }
             }
         }
     }

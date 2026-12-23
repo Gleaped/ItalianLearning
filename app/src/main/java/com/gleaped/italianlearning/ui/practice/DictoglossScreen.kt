@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import kotlinx.coroutines.launch
@@ -106,7 +108,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
                 )
                 if (plays < Dictogloss.PLAYS) {
                     CheckButton(enabled = true, onClick = { plays++; play() }, label = if (plays == 0) "Listen" else "Listen again")
-                    if (plays == 0) TextButton(onClick = { shift++ }) { Text("Another text") }
+                    if (plays == 0) TextButton(onClick = { shift++ }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Another text") }
                 } else {
                     AnswerField(
                         value = attempt,
