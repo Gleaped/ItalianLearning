@@ -83,6 +83,8 @@ data class Overview(
     val examDateEpochDay: Long = 0L,
     /** The next short exam-preparation lesson. */
     val nextExam: Pair<CourseUnit, Lesson>? = null,
+    /** The next weekly writing task of the exam. */
+    val nextWriting: Pair<CourseUnit, Lesson>? = null,
     /** The level the learner is working at, and whether the exam is on their path at all. */
     val learnerLevel: String = StartLevel.DEFAULT.id,
     val examMatters: Boolean = false,
@@ -173,6 +175,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),
+            nextWriting = courseProgress.nextWriting(),
             learnerLevel = courseProgress.learnerLevel(),
             examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
             readiness = ExamReadiness.fromPapers(

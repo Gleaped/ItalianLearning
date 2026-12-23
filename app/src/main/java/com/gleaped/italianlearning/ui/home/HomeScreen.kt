@@ -209,6 +209,7 @@ private fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         scene = DayPlan.sceneFor(scenes, timesPlayed, level).takeIf { ready },
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
+        writing = o.nextWriting?.let { (u, l) -> item(u, l) },
         examDaysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) },
         daysAway = o.daysAway,
     )

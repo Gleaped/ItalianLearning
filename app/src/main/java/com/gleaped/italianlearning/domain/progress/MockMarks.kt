@@ -48,17 +48,22 @@ object MockMarks {
         Verdict.WRONG, null -> 0.0
     }
 
+    /** The share of a text nobody has scored yet: its part of the paper then gets no mark at all, rather than a made-up one. */
+    const val NOT_SCORED = -1.0
+
     /** The marks of a finished paper; [shares] is how much of each exercise was right, 0 to 1. What was skipped earns nothing. */
     fun mark(lesson: Lesson, epochDay: Long, shares: Map<Int, Double>): List<MockResult> {
         if (!lesson.timed) return emptyList()
         val raw = LinkedHashMap<ExamPart, Double>()
         val max = HashMap<ExamPart, Int>()
+        val open = HashSet<ExamPart>()
         lesson.exercises.forEachIndexed { i, e ->
             val (part, marks) = worth(e) ?: return@forEachIndexed
+            if ((shares[i] ?: 0.0) < 0) open += part
             raw[part] = (raw[part] ?: 0.0) + marks * (shares[i] ?: 0.0).coerceIn(0.0, 1.0)
             max[part] = (max[part] ?: 0) + marks
         }
-        return raw.map { (part, r) -> MockResult(epochDay, lesson.id, part, r, max.getValue(part)) }
+        return raw.filterKeys { it !in open }.map { (part, r) -> MockResult(epochDay, lesson.id, part, r, max.getValue(part)) }
     }
 
     fun add(all: List<MockResult>, new: List<MockResult>): List<MockResult> = (all + new).takeLast(KEEP)

@@ -117,10 +117,10 @@ object OralFeedback {
         return out
     }
 
-    /** The oral score out of 60 that the average of the four self-scores suggests, or null without scores. */
+    /** The oral score out of 60 that the average of the four self-scores suggests, or null until all four are given. */
     fun estimate(scores: Map<String, Int>): Int? {
         val given = OralCriterion.entries.mapNotNull { scores[it.key] }
-        if (given.isEmpty()) return null
+        if (given.size < OralCriterion.entries.size) return null
         return Math.round(given.average() * ORAL_MAX / OralCriterion.MAX_SCORE).toInt()
     }
 

@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.writing.WritingMarks
 import com.gleaped.italianlearning.content.ContentParser
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.domain.backup.BackupCodec
@@ -109,5 +110,25 @@ class ExamDepthTest {
             }
         }
         assertTrue("Most grammar cards should have a second sentence", sizes.count { it > 1 } > sizes.size / 2)
+    }
+
+    @Test
+    fun aTextNobodyScoredLeavesItsPartOpen() {
+        val paper = unit("celi-06").lessons[0]
+        val shares = paper.exercises.indices.associateWith { if (MockMarks.worth(paper.exercises[it])?.first == ExamPart.WRITING) MockMarks.NOT_SCORED else 1.0 }
+        assertEquals(setOf(ExamPart.READING), MockMarks.mark(paper, 1L, shares).map { it.part }.toSet())
+    }
+
+    @Test
+    fun writingIsMarkedOnTheFourScalesOrNotAtAll() {
+        val all = mapOf("lessico" to 5, "grammatica" to 5, "adeguatezza" to 5, "coerenza" to 5)
+        assertEquals(20.0, WritingMarks.points(all, "Prova B.2.", 90, 80)!!, 1e-9)
+        assertNull(WritingMarks.points(all - "coerenza", "Prova B.2.", 90, 80))
+        // A letter in the wrong register loses more than one with weak grammar.
+        assertEquals(15.2, WritingMarks.points(all + ("adeguatezza" to 1), "Prova B.2.", 90, 80)!!, 1e-9)
+        assertEquals(16.8, WritingMarks.points(all + ("grammatica" to 1), "Prova B.2.", 90, 80)!!, 1e-9)
+        assertEquals(16.0, WritingMarks.points(all + ("grammatica" to 1), "B.1 – Scegli", 130, 120)!!, 1e-9)
+        // Too short to cover the task.
+        assertEquals(17.0, WritingMarks.points(all, "Prova B.1.", 60, 120)!!, 1e-9)
     }
 }

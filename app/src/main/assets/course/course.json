@@ -1235,6 +1235,24 @@
       "module": "celi-m1"
     },
     {
+      "id": "celi-16",
+      "level": "CELI3",
+      "order": 16,
+      "title": "Una traccia a settimana: composizioni",
+      "summary": "Twelve B.1 compositions (120 to 180 words), each with useful phrases, points to cover and a model answer.",
+      "available": true,
+      "module": "celi-m1"
+    },
+    {
+      "id": "celi-17",
+      "level": "CELI3",
+      "order": 17,
+      "title": "Una traccia a settimana: lettere",
+      "summary": "Twelve B.2 letters and emails (80 to 100 words), formal and informal, each with useful phrases and a model answer.",
+      "available": true,
+      "module": "celi-m1"
+    },
+    {
       "id": "lib-r-storia-a1",
       "level": "LET",
       "order": 40,

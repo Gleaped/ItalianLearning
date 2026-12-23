@@ -120,13 +120,19 @@ class CourseProgress(
      */
     fun nextExamLesson(maxMinutes: Int = EXAM_STEP_MINUTES): kotlin.Pair<CourseUnit, Lesson>? {
         val examLevels = course.levels.filter { it.isExam }.map { it.id }.toSet()
-        return course.units.filter { it.level in examLevels && it.available }
+        return course.units.filter { it.level in examLevels && it.available && it.id !in WRITING_UNITS }
             .sortedBy { it.order }
             .mapNotNull { units[it.id] }
             .firstNotNullOfOrNull { unit ->
                 unit.lessons.firstOrNull { it.id !in completedLessons && !it.timed && it.minutes <= maxMinutes }?.let { unit to it }
             }
     }
+
+    /** The next weekly writing task: a composition and a letter in turn. */
+    fun nextWriting(): kotlin.Pair<CourseUnit, Lesson>? = WRITING_UNITS.mapNotNull { units[it] }
+        .mapNotNull { unit -> unit.lessons.withIndex().firstOrNull { it.value.id !in completedLessons }?.let { Triple(it.index, unit, it.value) } }
+        .minByOrNull { it.first }
+        ?.let { it.second to it.third }
 
     data class LevelProgress(val levelId: String, val title: String, val completed: Int, val total: Int, val plannedUnits: Int, val availableUnits: Int) {
         val fraction: Float get() = if (total == 0) 0f else completed.toFloat() / total
@@ -150,5 +156,8 @@ class CourseProgress(
 
     private companion object {
         const val EXAM_STEP_MINUTES = 20
+
+        /** One writing task a week (tools/authoring/scrivere.py); the day's plan gives them turns of their own. */
+        private val WRITING_UNITS = listOf("celi-16", "celi-17")
     }
 }

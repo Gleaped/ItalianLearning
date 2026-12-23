@@ -59,6 +59,7 @@ object WhatsNew {
         WhatsNewNote(48, "New: every lesson from A1 to C1 now has something to say aloud. 42 lessons had only reading and writing until now. In Conversazione, people hear certo, un'altra volta and al primo piano for what they are."),
         WhatsNewNote(49, "New: La chiave di ottone now comes to you, one episode at a time, in the session of the day. Breve has people to talk to as well, no word is asked twice, and Oggi says how many minutes today's plan really takes. A session you leave halfway is still there when you come back."),
         WhatsNewNote(50, "New: the people in Conversazione understand ci sta, boh, fai tu and non ce la faccio, take a no for a no, and a scene only counts as finished when your answers fit. And Matteo sends you one of his endless voice messages."),
+        WhatsNewNote(51, "New for the exam: 24 writing tasks with model answers, compositions and letters in turn. A text gets a mark only when you have scored all four criteria, and a timed paper is now as on the day, without dictionary or slow playback."),
     )
 
     /** The newest note the learner has not dismissed yet. */

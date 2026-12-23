@@ -654,7 +654,7 @@ class LessonViewModel(
                 errorKind = kind,
                 compared = diff,
                 explanation = feedback.explanation ?: running.exercise.explanation,
-                canOverride = feedback.verdict != Verdict.CORRECT && canOverride(running.exercise),
+                canOverride = feedback.verdict != Verdict.CORRECT && canOverride(running.exercise) && !running.lesson.timed,
                 sayIt = sayable(running.exercise, feedback).takeIf { running.speechEnabled },
             ),
         )
