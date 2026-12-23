@@ -462,7 +462,7 @@ def collect_conversations(out: Lines):
         slots = sc.get("slots", {})
         # The partner speaks in the woman's voice when the role is a woman ("partnerVoice"), else the man's.
         partner = "a" if sc.get("partnerVoice") == "woman" else "b"
-        for st in sc.get("states", []):
+        for st in sc.get("states", []) + [s for t in sc.get("twists", []) for s in t["states"]]:
             for line in st.get("say", []) + st.get("reprompt", []) + st.get("followUp", []) + [m for b in st.get("expect", []) for m in b.get("reply", [])]:
                 for filled in expand(line, slots):
                     out.add(filled, partner)

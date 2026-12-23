@@ -91,4 +91,15 @@ class RepertoireTest {
         assertEquals(1, opinion.owned)
         assertEquals(bank.count { it.function == "opinion" }, opinion.total)
     }
+
+    @Test
+    fun theSceneGetsAPhraseThatFits() {
+        fun pick(text: String, argues: Boolean, uses: Map<String, PhraseUse> = emptyMap()) =
+            (0..20).mapNotNull { Repertoire.forScene(bank, uses, "B2", text, argues, Random(it)) }
+        assertTrue(pick("Visto che fa bello, usciamo.", argues = false).all { it.id == "visto-che" })
+        assertTrue(pick("Buongiorno.", argues = false).all { it.function in setOf("polite", "react", "hedge", "repair", "cause") && it.level != "C1" })
+        assertTrue(pick("Buongiorno.", argues = true).none { it.function == "polite" })
+        val owned = mapOf("visto-che" to PhraseUse(Repertoire.OWNED_DAYS, 1))
+        assertTrue(pick("Visto che fa bello, usciamo.", argues = false, uses = owned).none { it.id == "visto-che" })
+    }
 }

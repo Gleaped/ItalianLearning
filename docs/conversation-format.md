@@ -45,3 +45,7 @@ Scenes live in `app/src/main/assets/conversations/<id>.json`, rehearsal orals in
 ## Oral rehearsal paper
 
 `presentation`, `photo`, `text` and `roleplay` tasks with `examiner` lines, `material`, `cues`, `followUps`, `modelAnswer` and `minSeconds`/`maxSeconds`. A photo task names an `image` in `assets/scenes` (without `.webp`); its `material` then says what the picture shows, stays folded on screen and is read by TalkBack. The pictures are drawn by `tools/art/scenes.py`.
+
+## Twists
+
+`twists` is what goes differently when a scene is played again: each has a `setting` (one English sentence, shown after the scene's own) and `states` that replace the scene's by `id` or are added to it. The first visit is always the plain scene; after that the twists and the plain scene take turns (`Scenario.twistAt`). A twist never changes the opening state. `ScenarioCheck` and `TwistTest` check the scene with each twist in it, and `render_pack.py` records its lines.

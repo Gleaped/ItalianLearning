@@ -37,7 +37,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import com.gleaped.italianlearning.domain.practice.WalkCard
+import com.gleaped.italianlearning.domain.practice.WalkQuestion
+import com.gleaped.italianlearning.speech.SpokenQuestion
+import com.gleaped.italianlearning.ui.components.ChoiceChip
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.saveable.rememberSaveable
+import kotlinx.coroutines.flow.first
+import kotlin.random.Random
 import com.gleaped.italianlearning.domain.practice.WalkRound
 import com.gleaped.italianlearning.speech.HandsFreeStatus
 import com.gleaped.italianlearning.speech.HandsFreeVoice
@@ -72,6 +80,8 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
     val answered by voice.answered.collectAsState()
 
     var cards by remember { mutableStateOf<List<WalkCard>?>(null) }
+    var questions by remember { mutableStateOf<List<WalkQuestion>>(emptyList()) }
+    var asking by rememberSaveable { mutableStateOf(false) }
     var round by remember { mutableIntStateOf(0) }
     var rate by remember { mutableStateOf(0.9f) }
     val ready = status == HandsFreeStatus.READY
@@ -79,25 +89,41 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         if (!ready) return@LaunchedEffect
         voice.reset()
         rate = container.settings.current().speechRate
+        val today = LocalDate.now().toEpochDay()
+        val finishedLessons = container.learning.completedLessonIds.first()
+        val content = container.content.load()
+        val pool = withContext(Dispatchers.IO) {
+            WalkRound.questions(SpeakingMix.candidates(content.units.values, finishedLessons), today, container.settings.walked(), Random(System.nanoTime()), size = Int.MAX_VALUE)
+                .filter { voice.canSay(it.question, it.manVoice) && voice.canSay(it.answer, it.manVoice) }
+        }
+        val before = questions.map { it.id }.toSet()
+        questions = (pool.filter { it.id !in before } + pool.filter { it.id in before }).take(WalkRound.QUESTIONS)
         val deck = container.learning.walkCards()
         // Without an Italian phone voice, a round is made of the words that have a recording.
         val all = if (voice.italianMissing) withContext(Dispatchers.IO) { deck.filter { voice.canSay(it.italian) } } else deck
         // A fresh round leaves out the words of the last one, so "another round" is new material.
         val previous = cards?.map { it.id }?.toSet().orEmpty()
         val fresh = all.filter { it.id !in previous }
-        cards = WalkRound.choose(fresh.ifEmpty { all }, LocalDate.now().toEpochDay(), walked = container.settings.walked())
+        val picked = WalkRound.choose(fresh.ifEmpty { all }, LocalDate.now().toEpochDay(), walked = container.settings.walked())
+        // Nothing to choose between: whichever round can be played.
+        if (picked.isEmpty()) asking = true else if (questions.size < WalkRound.MIN_QUESTIONS) asking = false
+        cards = picked
     }
     val chosen = cards
     val steps = remember(chosen) { WalkRound.sequence(chosen?.size ?: 0) }
-    val prompts = remember(chosen, steps) {
+    val words = remember(chosen, steps) {
         chosen?.let { c -> steps.map { SpokenPrompt(c[it.card].english, c[it.card].italian, c[it.card].example.takeIf { _ -> it.pass > 0 }) } }.orEmpty()
     }
+    val talk = remember(questions) {
+        questions.map { SpokenPrompt(it.question, it.answer, question = SpokenQuestion(it.manVoice, WalkRound.QUESTION_PAUSE_MS, WalkRound.echoPause(it.answer))) }
+    }
+    val prompts = if (asking) talk else words
     heard.value = { index ->
         GuidedSessionHolder.touch()
-        val card = steps.getOrNull(index)?.let { chosen?.getOrNull(it.card) }
+        val id = if (asking) questions.getOrNull(index)?.id else steps.getOrNull(index)?.let { chosen?.getOrNull(it.card) }?.id
         container.appScope.launch {
             container.learning.recordExtraPractice(1)
-            if (card != null) container.settings.markWalked(card.id, LocalDate.now().toEpochDay())
+            if (id != null) container.settings.markWalked(id, LocalDate.now().toEpochDay())
         }
     }
 
@@ -131,7 +157,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
                     "Hands-free practice needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, " +
                         "or install Italian for the phone's own voice in Android settings, then come back.",
                 )
-                chosen.isNullOrEmpty() -> WalkMessage(
+                chosen.isNullOrEmpty() && questions.size < WalkRound.MIN_QUESTIONS -> WalkMessage(
                     "Nothing to practise yet. Words join this round once you have reviewed them at least once.",
                 )
                 else -> Column(
@@ -139,14 +165,25 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    val minutes = ((prompts.size * 9_000L) / 60_000L).coerceAtLeast(1)
+                    if (questions.size >= WalkRound.MIN_QUESTIONS && !chosen.isNullOrEmpty()) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ChoiceChip(selected = !asking, onClick = { if (asking) { voice.reset(); asking = false } }, label = { Text("Parole") })
+                            ChoiceChip(selected = asking, onClick = { if (!asking) { voice.reset(); asking = true } }, label = { Text("Botta e risposta") })
+                        }
+                    }
+                    val minutes = ((prompts.size * (if (asking) 25_000L else 9_000L)) / 60_000L).coerceAtLeast(1)
                     Text(
-                        "Put your earbuds in. You'll hear a word in English, then a pause: say the Italian " +
-                            "out loud, then listen to the answer, twice. ${chosen.size} words, each three times, about $minutes min.",
+                        if (asking) {
+                            "You'll hear a question in Italian, then a pause: answer out loud in your own words. Then you hear one " +
+                                "possible answer, with time to say it too. ${prompts.size} questions, about $minutes min."
+                        } else {
+                            "Put your earbuds in. You'll hear a word in English, then a pause: say the Italian " +
+                                "out loud, then listen to the answer, twice. ${chosen.orEmpty().size} words, each three times, about $minutes min."
+                        },
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
                     )
-                    if (voice.englishMissing) {
+                    if (voice.englishMissing && !asking) {
                         Text(
                             "No English voice is installed, so the English cues appear on screen instead of being spoken.",
                             style = MaterialTheme.typography.bodySmall,
@@ -162,16 +199,16 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
                         finished -> {
                             Text("Fatto!", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
                             Text(
-                                "${chosen.size} words, ${prompts.size} recalls out loud.",
+                                if (asking) "${prompts.size} questions answered out loud." else "${chosen.orEmpty().size} words, ${prompts.size} recalls out loud.",
                                 style = MaterialTheme.typography.bodyLarge,
                                 textAlign = TextAlign.Center,
                             )
                             if (onFinished != null) {
                                 Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
                             } else {
-                                Button(onClick = { round++ }, modifier = Modifier.fillMaxWidth()) { Text("Another round, new words") }
+                                Button(onClick = { round++ }, modifier = Modifier.fillMaxWidth()) { Text(if (asking) "Another round" else "Another round, new words") }
                             }
-                            OutlinedButton(onClick = { start(0) }, modifier = Modifier.fillMaxWidth()) { Text("Same words again") }
+                            OutlinedButton(onClick = { start(0) }, modifier = Modifier.fillMaxWidth()) { Text(if (asking) "Same questions again" else "Same words again") }
                         }
                         current >= 0 -> {
                             Text(prompts[index].english, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)

@@ -429,5 +429,107 @@
    "it": "Voglio che tu prepari le lasagne!",
    "en": "I want you to make lasagne!"
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the removal van is coming early.",
+   "states": [
+    {
+     "id": "planb",
+     "say": [
+      "Aspetta, mi chiamano… Era la ditta del camion: hanno sbagliato data, arrivano domani mattina! E adesso?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "chiama",
+        "chiamali",
+        "telefona",
+        "telefonare",
+        "richiama",
+        "richiamare",
+        "chiamare",
+        "protestare",
+        "sabato",
+        "spostare",
+        "insistere"
+       ],
+       "next": "thanks",
+       "reply": [
+        "Li richiamo subito, e questa volta mi sentono."
+       ]
+      },
+      {
+       "match": [
+        "amici",
+        "tutti",
+        "aiuto",
+        "aiutiamo",
+        "insieme",
+        "ti aiuto",
+        "resto",
+        "rimango",
+        "stanotte",
+        "stasera",
+        "notte"
+       ],
+       "next": "thanks",
+       "reply": [
+        "Stanotte tutti qui, allora. Metto su il caffè."
+       ]
+      },
+      {
+       "match": [
+        "un'altra ditta",
+        "altra ditta",
+        "furgone",
+        "noleggiare",
+        "affittare"
+       ],
+       "next": "thanks",
+       "reply": [
+        "Un furgone nostro! Almeno non dipendiamo da nessuno."
+       ]
+      },
+      {
+       "match": [
+        "importanti",
+        "solo le cose",
+        "prima le cose",
+        "essenziale",
+        "il resto dopo",
+        "due volte",
+        "mobili"
+       ],
+       "next": "thanks",
+       "reply": [
+        "Prima i mobili, il resto dopo: sì, così ce la facciamo."
+       ]
+      },
+      {
+       "match": [
+        "calma",
+        "tranquilla",
+        "respira",
+        "niente panico",
+        "ce la facciamo"
+       ],
+       "next": "thanks",
+       "reply": [
+        "Respiro… Hai ragione, ce la facciamo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Li richiamo, o cominciamo stanotte?"
+     ],
+     "hint": "Take charge: È meglio che tu li richiami subito.",
+     "model": "È meglio che tu li richiami subito e che chieda di venire sabato.",
+     "otherwise": "thanks",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
  ]
 }

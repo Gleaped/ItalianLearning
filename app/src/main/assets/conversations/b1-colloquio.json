@@ -422,5 +422,129 @@
     "Sì, il primo mese c'è un corso di formazione."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the job has a catch.",
+   "states": [
+    {
+     "id": "why",
+     "say": [
+      "C'è una cosa che devo dirle subito: qui si lavora anche due sabati al mese. Per Lei è un problema?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "nessun problema",
+        "non è un problema",
+        "non c'è problema",
+        "no",
+        "va bene",
+        "d'accordo",
+        "volentieri"
+       ],
+       "next": "question",
+       "reply": [
+        "Mi fa piacere sentirlo."
+       ]
+      },
+      {
+       "match": [
+        "pagato",
+        "pagati",
+        "stipendio",
+        "di più",
+        "straordinari",
+        "extra",
+        "recuperare",
+        "giorno libero"
+       ],
+       "next": "question",
+       "reply": [
+        "Il sabato è pagato di più, e il lunedì dopo si comincia tardi."
+       ]
+      },
+      {
+       "match": [
+        "problema",
+        "figli",
+        "famiglia",
+        "bambini",
+        "non posso",
+        "difficile",
+        "preferirei",
+        "impegno",
+        "sì"
+       ],
+       "next": "saturday"
+      }
+     ],
+     "reprompt": [
+      "Due sabati al mese: che cosa ne pensa?"
+     ],
+     "hint": "Accept, ask or object politely: Dipende: il sabato è pagato di più?",
+     "model": "Non è un problema, ma vorrei sapere se il sabato è pagato di più.",
+     "otherwise": "question",
+     "open": true,
+     "minContent": 1
+    },
+    {
+     "id": "saturday",
+     "say": [
+      "Capisco, e La ringrazio per la sincerità. Che cosa ci proporrebbe, allora?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "un sabato",
+        "uno al mese",
+        "solo uno",
+        "una volta"
+       ],
+       "next": "question",
+       "reply": [
+        "Un sabato solo: ne parlo con il direttore."
+       ]
+      },
+      {
+       "match": [
+        "da casa",
+        "online",
+        "a distanza"
+       ],
+       "next": "question",
+       "reply": [
+        "Da casa, il sabato: questo forse si può fare."
+       ]
+      },
+      {
+       "match": [
+        "sera",
+        "venerdì",
+        "altro giorno",
+        "un altro giorno",
+        "domenica",
+        "recuperare",
+        "colleghi",
+        "turni",
+        "a turno"
+       ],
+       "next": "question",
+       "reply": [
+        "Con i colleghi ci si può organizzare, sì."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Un sabato invece di due, per esempio?"
+     ],
+     "hint": "Offer something: Vorrei lavorare un sabato solo al mese.",
+     "model": "Vorrei proporre un sabato solo al mese, a turno con i colleghi.",
+     "otherwise": "question",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
  ]
 }

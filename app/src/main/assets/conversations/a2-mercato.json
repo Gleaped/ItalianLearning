@@ -404,5 +404,70 @@
     "Oggi no, ma guardi che belle arance!"
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the seller has a special offer.",
+   "states": [
+    {
+     "id": "more",
+     "say": [
+      "Ecco qua, {fruit|la frutta}. Oggi c'è un'offerta: con un chilo di zucchine, il basilico è in regalo. Che cosa ne dice?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "basta",
+        "niente",
+        "non mi piacciono",
+        "non mi servono",
+        "troppo",
+        "solo"
+       ],
+       "next": "pay",
+       "reply": [
+        "Come vuole. Un po' di basilico glielo do lo stesso!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "volentieri",
+        "zucchine",
+        "certo",
+        "perché no",
+        "prendo",
+        "d'accordo",
+        "ottimo",
+        "bene"
+       ],
+       "next": "pay",
+       "reply": [
+        "Ecco le zucchine, e senta che profumo questo basilico!"
+       ]
+      },
+      {
+       "match": [
+        "quanto",
+        "costano",
+        "costa"
+       ],
+       "next": "pay",
+       "reply": [
+        "Le zucchine? Due euro al chilo, e sono già nel conto."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Le zucchine le prende?"
+     ],
+     "hint": "Accept (va bene, le prendo) or refuse kindly (no, grazie, basta così).",
+     "model": "Va bene, prendo anche le zucchine.",
+     "otherwise": "pay"
+    }
+   ]
+  }
  ]
 }

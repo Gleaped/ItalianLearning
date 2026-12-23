@@ -396,5 +396,156 @@
    "it": "Grazie per la comprensione.",
    "en": "Thanks for understanding."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: he has a good reason.",
+   "states": [
+    {
+     "id": "react",
+     "say": [
+      "Ah, mi dispiace. Però non è lo stereo: suono il violino, e tra una settimana ho il concerto più importante della mia vita. Come faccio a non studiare?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "sordina",
+        "cuffie",
+        "tappeto",
+        "altra stanza",
+        "un'altra stanza",
+        "finestra",
+        "cantina",
+        "conservatorio",
+        "scuola",
+        "sala prove",
+        "altrove"
+       ],
+       "next": "concert",
+       "reply": [
+        "Potrei provare, almeno la sera."
+       ]
+      },
+      {
+       "match": [
+        "orario",
+        "orari",
+        "fino alle",
+        "entro",
+        "prima delle",
+        "dopo le",
+        "di giorno",
+        "pomeriggio",
+        "mattina",
+        "nove",
+        "dieci",
+        "otto"
+       ],
+       "next": "concert",
+       "reply": [
+        "Un orario, sì, mi sembra ragionevole."
+       ]
+      },
+      {
+       "match": [
+        "concerto",
+        "complimenti",
+        "musicista",
+        "capisco",
+        "in bocca al lupo",
+        "bravo",
+        "settimana"
+       ],
+       "next": "concert",
+       "reply": [
+        "Grazie, è gentile da parte Sua."
+       ]
+      },
+      {
+       "match": [
+        "lavoro",
+        "dormire",
+        "dormo",
+        "svegliarmi",
+        "sveglia",
+        "mi alzo",
+        "presto",
+        "stanco",
+        "stanca",
+        "bambino",
+        "bambini"
+       ],
+       "next": "concert",
+       "reply": [
+        "Ha ragione anche Lei, non ci avevo pensato."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Se non studio la sera, quando studio?"
+     ],
+     "hint": "Show understanding and propose: Capisco, ma potrebbe suonare fino alle nove?",
+     "model": "Capisco che sia importante, ma potrebbe suonare solo fino alle nove?",
+     "otherwise": "concert",
+     "open": true,
+     "minContent": 1
+    },
+    {
+     "id": "concert",
+     "say": [
+      "Facciamo così: suono fino alle nove, e solo questa settimana. E Lei viene al concerto, ho un biglietto in più. Ci sta?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "troppo tardi",
+        "alle otto",
+        "prima",
+        "no"
+       ],
+       "next": "bye",
+       "reply": [
+        "Va bene, allora alle otto: promesso."
+       ]
+      },
+      {
+       "match": [
+        "concerto",
+        "biglietto",
+        "volentieri",
+        "vengo",
+        "verrei",
+        "con piacere",
+        "che bello",
+        "onore"
+       ],
+       "next": "bye",
+       "reply": [
+        "Che bello! Allora La aspetto in prima fila."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "d'accordo",
+        "perfetto",
+        "grazie",
+        "benissimo",
+        "affare fatto"
+       ],
+       "next": "bye"
+      }
+     ],
+     "reprompt": [
+      "Fino alle nove, e il biglietto è Suo. D'accordo?"
+     ],
+     "hint": "Accept, and thank him: Affare fatto, e grazie per l'invito.",
+     "model": "Affare fatto, e grazie per l'invito: vengo volentieri.",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
  ]
 }

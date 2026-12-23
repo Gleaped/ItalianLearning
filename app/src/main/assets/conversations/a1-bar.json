@@ -534,5 +534,75 @@
     "Da bere è tutto a un euro e venti."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: there are no croissants left.",
+   "states": [
+    {
+     "id": "food",
+     "say": [
+      "Oggi i cornetti sono finiti, mi dispiace! Però c'è una torta di mele, o un panino. Cosa preferisci?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "niente",
+        "basta",
+        "no grazie",
+        "solo",
+        "dopo"
+       ],
+       "next": "paydrink",
+       "reply": [
+        "Va bene, solo da bere."
+       ]
+      },
+      {
+       "match": [
+        "torta",
+        "mele",
+        "dolce"
+       ],
+       "next": "pay",
+       "reply": [
+        "La torta di mele: la fa mia madre!"
+       ]
+      },
+      {
+       "match": [
+        "panino",
+        "panini",
+        "prosciutto",
+        "formaggio"
+       ],
+       "next": "pay",
+       "reply": [
+        "Un panino, subito!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri"
+       ],
+       "next": "pay",
+       "reply": [
+        "Allora ti porto la torta: è buonissima!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "La torta o il panino?"
+     ],
+     "hint": "Choose: la torta (cake) or il panino (sandwich).",
+     "model": "La torta di mele, per favore.",
+     "otherwise": "pay"
+    }
+   ]
+  }
  ]
 }

@@ -2,6 +2,10 @@ package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.domain.practice.WalkCard
 import com.gleaped.italianlearning.domain.practice.WalkRound
+import com.gleaped.italianlearning.content.SpeakRespond
+import com.gleaped.italianlearning.domain.practice.MixCandidate
+import com.gleaped.italianlearning.domain.practice.SpeakingMix
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,5 +75,26 @@ class WalkRoundTest {
         assertTrue(WalkRound.choose(cards, today = 11, walked = walked).none { it.id in first })
         assertEquals("a small deck still fills its round", 6, WalkRound.choose(cards.take(6), today = 11, walked = cards.associate { it.id to 11L }).size)
         assertTrue(WalkRound.decodeWalked("").isEmpty())
+    }
+
+    @Test
+    fun questionsAreOnesTheEarCanFollow() {
+        fun ask(i: Int, prompt: String, answer: String = "Una risposta.") = MixCandidate("u", "l", i, SpeakRespond(prompt = prompt, modelAnswer = answer))
+        val all = listOf(
+            ask(0, "Dove abiti?"), ask(1, "Che cosa fai la sera? Usa due verbi."), ask(2, "Ordina un caffè."),
+            ask(3, "Quanti anni hai? Say your age."), ask(4, "Ti piace?", ""), ask(5, "Che lavoro fai?"),
+        )
+        val got = WalkRound.questions(all, 10, mapOf("q:l/0" to 9L), Random(1))
+        assertEquals(setOf("q:l/0", "q:l/3", "q:l/5"), got.map { it.id }.toSet())
+        assertEquals("Quanti anni hai?", got.first { it.id == "q:l/3" }.question)
+        // Asked yesterday: last.
+        assertEquals("q:l/0", got.last().id)
+    }
+
+    @Test
+    fun theCourseHasEnoughQuestions() {
+        val units = java.io.File("src/main/assets/course/units").listFiles()!!.map { com.gleaped.italianlearning.content.ContentParser.parseUnit(it.readText()) }
+        val a1 = units.filter { it.level == "A1" }
+        assertTrue(WalkRound.questions(SpeakingMix.candidates(a1, a1.flatMap { u -> u.lessons.map { it.id } }.toSet()), 1, emptyMap(), Random(1), 999).size >= 20)
     }
 }

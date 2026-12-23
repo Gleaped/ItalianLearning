@@ -3,7 +3,9 @@ package com.gleaped.italianlearning.domain.practice
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Exercise
 import com.gleaped.italianlearning.content.ExerciseTypes
+import com.gleaped.italianlearning.content.Roleplay
 import com.gleaped.italianlearning.content.Shadow
+import com.gleaped.italianlearning.content.SpeakRespond
 import com.gleaped.italianlearning.content.SpeakRepeat
 import kotlin.random.Random
 
@@ -34,6 +36,31 @@ object SpeakingMix {
             }
         }
 
+    /**
+     * Turns of the role-plays in finished lessons, each on its own: what the partner asks, and the learner's answer.
+     * All the turns of one role-play share its place in the lesson, so a round takes one of them at most.
+     */
+    fun roleplayTurns(units: Collection<CourseUnit>, completedLessonIds: Set<String>): List<MixCandidate> =
+        units.flatMap { unit ->
+            unit.lessons.filter { it.id in completedLessonIds }.flatMap { lesson ->
+                lesson.exercises.flatMapIndexed { index, e ->
+                    if (e !is Roleplay) return@flatMapIndexed emptyList()
+                    e.turns.zipWithNext().mapNotNull { (asked, answer) ->
+                        val fits = asked.isNpc && !answer.isNpc && asked.said.trimEnd().endsWith('?') && asked.said.split(' ').size >= MIN_WORDS &&
+                            answer.text.split(' ').size >= MIN_WORDS && '{' !in asked.text + answer.text
+                        if (!fits) return@mapNotNull null
+                        val turn = SpeakRespond(
+                            id = e.id, prompt = asked.said, promptHelp = e.scenario.ifBlank { null }, keywords = answer.keywords,
+                            modelAnswer = answer.text, manVoice = e.manVoice(asked),
+                        )
+                        MixCandidate(unit.id, lesson.id, index, turn)
+                    }
+                }
+            }
+        }
+
+    private const val MIN_WORDS = 3
+
     /** An item asked within this many days waits while there are others. */
     const val REST_DAYS = 14
 
@@ -51,7 +78,7 @@ object SpeakingMix {
         if (candidates.isEmpty() || size <= 0) return emptyList()
         // "Ciao!" is said once in its lesson; a whole sentence is worth saying again.
         val worth = candidates.filter { words(it.exercise) > 1 }.ifEmpty { candidates }
-        val (rested, tired) = worth.shuffled(random).partition { c -> lastAsked[c.key].let { it == null || it <= today - REST_DAYS } }
+        val (rested, tired) = worth.shuffled(random).distinctBy { it.key }.partition { c -> lastAsked[c.key].let { it == null || it <= today - REST_DAYS } }
         val perType = HashMap<String, Int>()
         val maxPerType = (size + 1) / 2
         val picked = ArrayList<MixCandidate>()

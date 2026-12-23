@@ -119,6 +119,28 @@ object Repertoire {
     private fun rank(level: String): Int = levelOrder.indexOf(level.uppercase()).let { if (it < 0) levelOrder.size else it }
 
     /**
+     * One phrase to try in a conversation: one that its model answers and phrases use, as [sceneText] shows,
+     * or else one that suits the kind of talk, opinions in an argument and courtesies elsewhere.
+     */
+    fun forScene(
+        bank: List<Phrase>,
+        uses: Map<String, PhraseUse>,
+        level: String,
+        sceneText: String,
+        argues: Boolean,
+        random: Random = Random.Default,
+    ): Phrase? {
+        val open = bank.filter { rank(it.level) <= rank(level) && (uses[it.id]?.days ?: 0) < OWNED_DAYS }.shuffled(random)
+        val said = found(sceneText, open).toSet()
+        val kinds = if (argues) ARGUING else CHATTING
+        return open.filter { it.id in said || it.function in kinds }
+            .minWithOrNull(compareBy<Phrase>({ it.id !in said }, { uses[it.id]?.days ?: 0 }, { -rank(it.level) }))
+    }
+
+    private val ARGUING = setOf("opinion", "contrast", "agree", "disagree", "cause", "example", "conclude")
+    private val CHATTING = setOf("polite", "react", "hedge", "repair", "cause")
+
+    /**
      * Up to [count] phrases to try next: at or below [level], least used first, preferring
      * phrases near the top of the learner's level and spreading across functions.
      */

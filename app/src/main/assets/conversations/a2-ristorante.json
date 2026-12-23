@@ -640,5 +640,104 @@
     "Sì, abbiamo ancora due tavoli."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the waiter is very busy and mixes up the tables.",
+   "states": [
+    {
+     "id": "ask",
+     "say": [
+      "Ecco a Lei: una bella zuppa di pesce! Buon appetito!"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non è",
+        "non ho",
+        "non è mio",
+        "non è mia",
+        "ho ordinato",
+        "ho preso",
+        "ordinato",
+        "sbagliato",
+        "sbaglio",
+        "errore",
+        "un altro",
+        "un'altra",
+        "scusi",
+        "no"
+       ],
+       "next": "bill",
+       "reply": [
+        "Ha ragione, che testa! Ecco, questo è il piatto giusto."
+       ]
+      },
+      {
+       "match": [
+        "grazie",
+        "bene",
+        "va bene",
+        "buono",
+        "buona",
+        "buonissima",
+        "sì"
+       ],
+       "next": "fish"
+      }
+     ],
+     "reprompt": [
+      "Zuppa di pesce, tavolo sette… giusto?"
+     ],
+     "hint": "It isn't what you ordered. Say so politely: Scusi, ma io non ho ordinato la zuppa.",
+     "model": "Mi scusi, ma non ho ordinato la zuppa di pesce.",
+     "otherwise": "bill"
+    },
+    {
+     "id": "fish",
+     "say": [
+      "Un momento… la zuppa era proprio per Lei?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "non",
+        "sbagliato",
+        "altro"
+       ],
+       "next": "bill",
+       "reply": [
+        "Lo sapevo! Mi scusi. Ecco subito il suo piatto."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "buona",
+        "buono",
+        "mi piace",
+        "non fa niente",
+        "la mangio lo stesso",
+        "la mangio",
+        "la prendo",
+        "lo stesso"
+       ],
+       "next": "bill",
+       "reply": [
+        "Allora la offre la casa, così siamo tutti contenti."
+       ]
+      }
+     ],
+     "reprompt": [
+      "È quello che ha ordinato?"
+     ],
+     "hint": "Say no, or say you'll have it anyway: Va bene lo stesso.",
+     "model": "No, ma va bene lo stesso!",
+     "otherwise": "bill"
+    }
+   ]
+  }
  ]
 }
