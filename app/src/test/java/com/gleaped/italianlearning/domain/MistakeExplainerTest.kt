@@ -59,6 +59,13 @@ class MistakeExplainerTest {
         assertTrue(all.first().why.contains("“con cui parlo”"))
     }
 
+    @Test fun anotherVerbIsNotAMissingAuxiliary() {
+        val c = one("parla", "ho comprato")
+        assertEquals("“parla” is from parlare (to speak). Here you need comprare (to buy): “ho comprato”.", c.why)
+        assertEquals(1, explain("parla", "ho comprato").size)
+        assertFalse(one("vado", "è andato").why.contains("is from"))
+    }
+
     @Test fun articleSound() {
         assertTrue(one("il studente", "lo studente").why.startsWith("Before s + consonant"))
     }
