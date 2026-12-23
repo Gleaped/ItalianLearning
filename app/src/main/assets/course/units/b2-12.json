@@ -182,9 +182,9 @@
           "instruction": "Rispondi ad alta voce in 3 frasi.",
           "prompt": "Riassumi l'articolo: un vantaggio, uno svantaggio e la tua opinione.",
           "keywords": [
-            "vantaggio",
-            "tuttavia",
-            "secondo me"
+            "vantaggio|vantaggi|positivo",
+            "tuttavia|però|svantaggio|invece",
+            "secondo me|a mio parere|a mio avviso|penso che|credo che"
           ],
           "modelAnswer": "Secondo l'articolo, il lavoro da casa è diventato stabile. Il vantaggio principale è il risparmio di tempo e denaro. Tuttavia molte persone si sentono isolate. Secondo me funziona purché sia una scelta."
         }
@@ -322,8 +322,8 @@
               "text": "Buongiorno. Ho presentato la domanda di residenza un mese fa, ma non ho ancora ricevuto risposta.",
               "hint": "Explain the problem.",
               "keywords": [
-                "domanda",
-                "residenza"
+                "domanda|richiesta",
+                "residenza|risposta"
               ]
             },
             {
@@ -335,8 +335,8 @@
               "text": "Certo. Mi avevano detto che sarebbe bastata una settimana. Potreste controllare, per favore?",
               "hint": "Report what you had been told, then ask politely.",
               "keywords": [
-                "avevano detto",
-                "sarebbe"
+                "avevano detto|avevate detto|aveva detto",
+                "potreste|potrebbe|sarebbe"
               ]
             },
             {
@@ -524,9 +524,8 @@
           "instruction": "Rispondi ad alta voce in 3 frasi.",
           "prompt": "Che cosa faresti se vincessi un viaggio? E che cosa avresti fatto diversamente nella tua vita?",
           "keywords": [
-            "se",
-            "vorrei",
-            "avrei"
+            "farei|andrei|vorrei|partirei|visiterei",
+            "avrei|sarei|se avessi|se fossi"
           ],
           "modelAnswer": "Se vincessi un viaggio, andrei in Giappone. Se avessi studiato di più a scuola, oggi parlerei meglio le lingue."
         },
@@ -662,8 +661,8 @@
           "instruction": "Rispondi ad alta voce in 4 frasi.",
           "prompt": "«È meglio vivere in una grande città o in un piccolo paese?» Dai due argomenti, una concessione e un'ipotesi.",
           "keywords": [
-            "secondo me",
-            "benché",
+            "secondo me|a mio parere|penso che|credo che",
+            "benché|sebbene|anche se|nonostante",
             "se"
           ],
           "modelAnswer": "Secondo me è meglio una città di medie dimensioni. Benché le grandi città offrano più lavoro, la vita è cara. Inoltre i piccoli paesi sono più tranquilli. Se potessi, vivrei vicino al mare."

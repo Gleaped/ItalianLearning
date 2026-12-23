@@ -286,9 +286,7 @@
           "instruction": "Rispondi ad alta voce usando almeno due modi di dire di questa lezione.",
           "prompt": "Un amico ti chiede: «Allora, come va questo periodo?»",
           "keywords": [
-            "non vedo l'ora",
-            "al verde",
-            "ore piccole"
+            "non vedo l'ora|al verde|ore piccole|testa fra le nuvole|in gamba|sono a pezzi|non me ne parlare"
           ],
           "modelAnswer": "Mah, insomma. Lavoro tantissimo e ieri ho fatto le ore piccole per finire un progetto. In più sono al verde fino a fine mese. Non vedo l'ora che arrivino le vacanze!",
           "explanation": "Gli idiomi rendono la risposta viva e naturale, ma non esagerare: due o tre bastano.",
@@ -622,9 +620,9 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Racconta una decisione importante che hai preso: perché l'hai presa e che rischi hai corso?",
           "keywords": [
-            "ho preso",
+            "ho preso|abbiamo preso|ho deciso",
             "decisione",
-            "rischio"
+            "rischio|rischi|rischiavo|rischiato"
           ],
           "modelAnswer": "Qualche anno fa ho preso la decisione di trasferirmi in Italia. Sapevo di correre un rischio, perché non parlavo bene la lingua. Però ho mantenuto una promessa che mi ero fatto: studiare ogni giorno. Alla fine ne ho tratto una conclusione: è stata la scelta giusta.",
           "explanation": "Usa le collocazioni: prendere una decisione, correre un rischio, trarre una conclusione.",
@@ -804,7 +802,7 @@
               "text": "Sì, bellissima! Allora rompo io il ghiaccio: sono {name}, conosco Luca dall'università. E tu?",
               "hint": "Introduce yourself – use rompere il ghiaccio.",
               "keywords": [
-                "rompo il ghiaccio",
+                "rompo il ghiaccio|rompo io il ghiaccio|rompere il ghiaccio",
                 "luca"
               ]
             },

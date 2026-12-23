@@ -41,6 +41,7 @@ object WhatsNew {
         WhatsNewNote(33, "New: tap words into a text instead of typing them, and other good word orders count as right. The first day is a full session, and the longest answer is no longer a giveaway."),
         WhatsNewNote(34, "New: 2,800 of the most common words of Italian now have a short, clear meaning and an everyday sentence, written for this app. You see them on the daily word cards in Ripasso, also on the cards you already have, and first of all in the dictionary."),
         WhatsNewNote(35, "New: translations accept far more ways to say the same thing. Vengo da Londra is as right as sono di Londra, and when you use your own words the app shows you the other way to say it."),
+        WhatsNewNote(36, "New: spoken answers are judged more fairly. Penso che or secondo me, either is enough, and a whole sentence in your own words is never simply wrong."),
     )
 
     /** The newest note the learner has not dismissed yet. */

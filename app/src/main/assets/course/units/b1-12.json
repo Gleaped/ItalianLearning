@@ -132,7 +132,7 @@
               "keywords": [
                 "pioveva",
                 "treno",
-                "già"
+                "già|partito"
               ]
             },
             {
@@ -144,9 +144,8 @@
               "text": "Ne ho preso un altro, ma sono arrivato tardi.",
               "hint": "Ne ho preso un altro.",
               "keywords": [
-                "ne",
-                "preso",
-                "tardi"
+                "ne ho preso|un altro",
+                "tardi|ritardo"
               ]
             }
           ]
@@ -291,7 +290,7 @@
               "hint": "La lavatrice si è rotta.",
               "keywords": [
                 "lavatrice",
-                "rotta"
+                "rotta|non funziona|non parte"
               ]
             },
             {
@@ -316,8 +315,7 @@
               "text": "Va bene, grazie. Aspetto la sua telefonata.",
               "hint": "Aspetto la sua telefonata.",
               "keywords": [
-                "grazie",
-                "telefonata"
+                "aspetto|grazie"
               ]
             }
           ]
@@ -447,11 +445,9 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa pensi della settimana lavorativa di quattro giorni? Dai la tua opinione, esprimi un dubbio e dai un consiglio.",
           "keywords": [
-            "penso che",
-            "credo che",
-            "secondo me",
-            "dubito che",
-            "al tuo posto"
+            "penso che|credo che|secondo me",
+            "dubito che|non sono sicuro|non so se|però",
+            "al tuo posto|dovresti|dovrebbero|sarebbe meglio|se fossi"
           ],
           "modelAnswer": "Penso che sia un'idea interessante. Secondo me le persone lavorano meglio quando sono riposate. Però dubito che tutte le aziende siano pronte."
         },

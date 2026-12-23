@@ -144,9 +144,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa avresti fatto volentieri la settimana scorsa, ma non hai potuto? Perché?",
           "keywords": [
-            "avrei",
-            "sarei",
-            "ma"
+            "avrei|sarei",
+            "ma|però|purtroppo|perché"
           ],
           "modelAnswer": "Sarei andato volentieri al cinema con i colleghi, ma ho dovuto finire una consegna. Avrei anche guardato la partita, ma ero troppo stanco."
         },
@@ -309,8 +308,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Pensa a qualcosa che avresti fatto diversamente negli ultimi anni. Che cosa avresti dovuto o voluto fare?",
           "keywords": [
-            "avrei dovuto",
-            "avrei voluto"
+            "avrei dovuto|avrei voluto|avrei potuto|sarei dovuto|sarei voluto"
           ],
           "modelAnswer": "Avrei dovuto cominciare a studiare l'italiano prima di trasferirmi. Avrei voluto anche viaggiare di più quando ero più giovane, ma lavoravo troppo."
         },
@@ -490,8 +488,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Pensa a una promessa che qualcuno (un'azienda, un negozio, un amico) non ha mantenuto. Che cosa aveva detto che avrebbe fatto?",
           "keywords": [
-            "aveva detto",
-            "avrebbe"
+            "aveva detto|avevano detto|aveva promesso|avevano promesso|mi ha detto|mi hanno detto",
+            "avrebbe|avrebbero|sarebbe|sarebbero"
           ],
           "modelAnswer": "Il corriere aveva detto che avrebbe consegnato il pacco entro mezzogiorno. Ho aspettato a casa tutta la mattina, ma alla fine non è passato nessuno."
         }
@@ -659,9 +657,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta a un amico la notizia del furto in gioielleria. Non è ancora confermata: usa il condizionale.",
           "keywords": [
-            "secondo",
-            "sarebbero",
-            "avrebbero"
+            "secondo|pare|sembra",
+            "sarebbero|avrebbero|sarebbe|avrebbe"
           ],
           "modelAnswer": "Secondo le prime ricostruzioni, i ladri sarebbero entrati da una finestra sul retro e avrebbero disattivato l'allarme. Il bottino sarebbe di circa cinquantamila euro."
         }
@@ -815,8 +812,7 @@
               "hint": "Scusati: sarei venuto/a volentieri, ma…",
               "keywords": [
                 "sarei venuto",
-                "sarei venuta",
-                "scusami"
+                "scusami|scusa|mi dispiace"
               ]
             },
             {
@@ -840,8 +836,8 @@
               "text": "Promesso. Ti va se ti offro un aperitivo questa settimana per farmi perdonare?",
               "hint": "Prometti e proponi qualcosa per farti perdonare.",
               "keywords": [
-                "promesso",
-                "farmi perdonare"
+                "prometto|promesso",
+                "perdonare|ti offro|ti invito"
               ]
             }
           ]

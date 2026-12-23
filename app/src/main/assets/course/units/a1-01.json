@@ -479,8 +479,7 @@
           "instruction": "Answer out loud.",
           "prompt": "Di dove sei? Say where you are from and your nationality.",
           "keywords": [
-            "sono",
-            "di"
+            "sono di|vengo da|sono"
           ],
           "modelAnswer": "Sono di Londra. Sono inglese."
         }

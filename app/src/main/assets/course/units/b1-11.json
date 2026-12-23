@@ -163,10 +163,8 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Racconta una volta in cui sei arrivato tardi da qualche parte. Che cosa era già successo quando sei arrivato?",
           "keywords": [
-            "quando",
-            "era già",
-            "avevano già",
-            "ero"
+            "quando|in ritardo|tardi",
+            "era già|avevano già|erano già|aveva già"
           ],
           "modelAnswer": "Una volta sono arrivata al cinema in ritardo. Il film era già cominciato e tutti si erano già seduti. Avevo perso l'autobus e ho dovuto camminare."
         }
@@ -312,10 +310,8 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Prima di cominciare a studiare l'italiano, che cosa sapevi già dell'Italia? Eri mai stato in Italia?",
           "keywords": [
-            "avevo già",
-            "ero già",
-            "non ero mai",
-            "non avevo mai"
+            "avevo già|ero già|sapevo già|non sapevo",
+            "ero mai|ero già stato|avevo mai"
           ],
           "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stato in Italia, ma avevo già visto molti film italiani."
         },
@@ -474,9 +470,7 @@
           "prompt": "Racconta in ordine la tua mattina di ieri. Usa «prima di…», «dopo aver…» e «appena…».",
           "keywords": [
             "prima di",
-            "dopo aver",
-            "dopo essere",
-            "appena"
+            "dopo aver|dopo essere|appena"
           ],
           "modelAnswer": "Prima di uscire ho bevuto un caffè. Appena sono arrivato in ufficio ho letto le email. Dopo aver finito la riunione sono andato a pranzo."
         },
@@ -678,7 +672,7 @@
               "hint": "Quando sono sceso…",
               "keywords": [
                 "autobus",
-                "quando",
+                "quando|ho visto",
                 "avevo"
               ]
             },
@@ -691,9 +685,8 @@
               "text": "Appena me ne sono accorta, ho bloccato la carta. Poi sono venuta qui.",
               "hint": "Appena me ne sono accorto…",
               "keywords": [
-                "appena",
-                "bloccato",
-                "carta"
+                "appena|subito",
+                "bloccato|carta|chiamato"
               ]
             }
           ]

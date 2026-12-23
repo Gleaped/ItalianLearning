@@ -171,8 +171,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa mangeresti volentieri stasera? Usa «mangerei» e «preferirei».",
           "keywords": [
-            "mangerei",
-            "preferirei"
+            "mangerei|vorrei|prenderei",
+            "preferirei|mi piacerebbe"
           ],
           "modelAnswer": "Stasera mangerei volentieri una pizza, ma preferirei qualcosa di leggero. Forse prenderei solo un po' di pasta e una macedonia.",
           "stage": "use"
@@ -365,9 +365,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Un collega ti invita a una festa, ma sabato sei impegnato. Rifiuta con gentilezza: «Verrei volentieri, ma…».",
           "keywords": [
-            "verrei",
-            "vorrei",
-            "potrei"
+            "verrei|vorrei|mi piacerebbe",
+            "ma|purtroppo|però"
           ],
           "modelAnswer": "Grazie dell'invito! Verrei volentieri, ma sabato ho un impegno di famiglia. Potrei passare più tardi, verso le undici.",
           "stage": "use"
@@ -492,8 +491,8 @@
           "instruction": "Rispondi ad alta voce (Lei).",
           "prompt": "Sei allo sportello informazioni della stazione. Chiedi gentilmente a che ora parte il prossimo treno per Firenze e se è diretto.",
           "keywords": [
-            "vorrei",
-            "potrebbe"
+            "vorrei|potrebbe|mi saprebbe|saprebbe",
+            "treno|diretto"
           ],
           "modelAnswer": "Buongiorno, vorrei sapere a che ora parte il prossimo treno per Firenze. E potrebbe dirmi se è diretto o se devo cambiare?",
           "explanation": "Vorrei sapere…, Potrebbe dirmi…?, Mi saprebbe dire…?",
@@ -693,7 +692,7 @@
               "text": "Prima di tutto dovresti bloccare il bancomat: chiama subito la banca.",
               "hint": "First she should block her bank card.",
               "keywords": [
-                "dovresti",
+                "dovresti|devi|potresti",
                 "bloccare"
               ]
             },
@@ -732,8 +731,8 @@
               "text": "Al tuo posto lo sposterei a domani. Oggi è meglio sistemare tutto.",
               "hint": "If you were her, you'd move it to tomorrow.",
               "keywords": [
-                "al tuo posto",
-                "sposterei"
+                "al tuo posto|se fossi in te",
+                "sposterei|rimanderei"
               ]
             },
             {
@@ -919,7 +918,7 @@
               "text": "Perfetto. Sarebbe possibile vederlo questa settimana?",
               "hint": "Ask if you could see it this week.",
               "keywords": [
-                "sarebbe possibile"
+                "sarebbe possibile|potrei|potremmo|si potrebbe"
               ]
             },
             {
@@ -931,8 +930,8 @@
               "text": "Giovedì alle sei andrebbe benissimo. Mi potrebbe mandare l'indirizzo esatto per messaggio?",
               "hint": "Accept and ask her to text the exact address.",
               "keywords": [
-                "andrebbe",
-                "potrebbe"
+                "andrebbe|va bene|perfetto",
+                "potrebbe|indirizzo"
               ]
             },
             {

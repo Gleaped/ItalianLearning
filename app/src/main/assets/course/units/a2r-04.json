@@ -152,8 +152,8 @@
               "text": "Sì, grazie. Vorrei vedere la giacca blu in vetrina.",
               "hint": "Vorrei vedere…",
               "keywords": [
-                "giacca",
-                "vetrina"
+                "vorrei|posso|mi fa vedere",
+                "giacca|vedere"
               ]
             },
             {
@@ -165,7 +165,7 @@
               "text": "Porto la cinquanta. Posso provarla?",
               "hint": "Provare + la.",
               "keywords": [
-                "provarla"
+                "provarla|la posso provare"
               ]
             },
             {
@@ -177,7 +177,7 @@
               "text": "Mi sta bene. La prendo!",
               "hint": "Mi sta bene = it fits/suits me. La = the jacket.",
               "keywords": [
-                "la prendo"
+                "la prendo|mi sta bene"
               ]
             },
             {
@@ -188,7 +188,7 @@
               "speaker": "you",
               "text": "Sì, con la carta, grazie.",
               "keywords": [
-                "carta"
+                "carta|contanti"
               ]
             }
           ]
@@ -348,9 +348,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Sei in un negozio e vuoi provare un cappotto che ti piace. Che cosa dici alla commessa?",
           "keywords": [
-            "provarlo",
-            "lo posso provare",
-            "scusi"
+            "provarlo|lo posso provare|provare questo"
           ],
           "modelAnswer": "Scusi, questo cappotto mi piace. Posso provarlo?"
         }
@@ -882,9 +880,8 @@
           "instruction": "Rispondi ad alta voce usando i pronomi.",
           "prompt": "Un amico ti chiede: «Hai invitato la tua vicina alla festa? E i tuoi colleghi?»",
           "keywords": [
-            "l'ho",
-            "le",
-            "li"
+            "l'ho|non l'ho",
+            "li|le"
           ],
           "modelAnswer": "Sì, la vicina l'ho invitata ieri e le ho detto di venire alle otto. I colleghi invece li invito domani, gli scrivo un messaggio."
         }

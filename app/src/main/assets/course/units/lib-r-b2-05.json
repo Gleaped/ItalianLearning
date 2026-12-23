@@ -386,10 +386,10 @@
           "stage": "use",
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
-            "ferrovia",
-            "campanile",
+            "ferrovia|treno",
+            "campanile|orologio",
             "anziani",
-            "innovazione"
+            "innovazione|novità"
           ],
           "modelAnswer": "Nel 1866 l'arrivo del treno a Roccalta creò un conflitto tra l'ora della stazione e quella del campanile. Il sindaco fece cambiare l'orologio, anche se molti anziani protestarono. L'autore conclude che ogni novità cambia le abitudini e che conviene guardarla con meno ansia.",
           "explanation": "Riassumere a voce senza guardare il testo allena il compito della prova orale."

@@ -177,7 +177,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Al bar: che cosa prendi? Say what you have.",
           "keywords": [
-            "prendo"
+            "prendo|vorrei"
           ],
           "modelAnswer": "Prendo un caffè e un cornetto."
         }
@@ -538,8 +538,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Guarda l'orologio. Che ore sono? Say the time.",
           "keywords": [
-            "sono le",
-            "è l'una"
+            "sono le|è l'una|è mezzogiorno|è mezzanotte"
           ],
           "modelAnswer": "Sono le nove e un quarto."
         }

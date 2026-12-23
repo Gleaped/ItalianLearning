@@ -515,8 +515,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un amico non risponde ai tuoi messaggi da due giorni. Secondo te, perché?",
           "keywords": [
-            "penso che",
-            "credo che"
+            "penso che|credo che|può darsi che|è possibile che"
           ],
           "modelAnswer": "Credo che debba lavorare molto in questi giorni. Penso che non voglia parlare con nessuno, oppure che non sappia che cosa dire. Spero che possa chiamarmi presto."
         }
@@ -870,7 +869,7 @@
           "instruction": "Rispondi ad alta voce in tre frasi.",
           "prompt": "Un amico ti chiede: «Come vanno le cose con i vicini?» Rispondi con penso che, credo che e spero che.",
           "keywords": [
-            "penso che",
+            "penso che|credo che",
             "spero che"
           ],
           "modelAnswer": "Penso che i vicini siano gentili. Credo che vadano spesso al mare. Spero che non facciano rumore la notte."

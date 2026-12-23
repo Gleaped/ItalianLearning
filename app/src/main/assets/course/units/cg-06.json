@@ -162,9 +162,7 @@
           "type": "speak_respond",
           "prompt": "Prima di arrivare in Italia, che idee avevi? Di' due cose con pensavo che / credevo che / immaginavo che.",
           "keywords": [
-            "pensavo che",
-            "credevo che",
-            "immaginavo che"
+            "pensavo che|credevo che|immaginavo che"
           ],
           "modelAnswer": "Pensavo che gli italiani mangiassero sempre la pasta. Immaginavo che i negozi chiudessero molto tardi.",
           "instruction": "Rispondi a voce.",
@@ -355,9 +353,7 @@
           "prompt": "Pensa alla tua infanzia. Cosa volevi che i tuoi genitori facessero o dicessero? Di' due frasi con volevo che.",
           "keywords": [
             "volevo che",
-            "facessero",
-            "dicessero",
-            "lasciassero"
+            "facessero|dicessero|lasciassero|fossero|avessero|comprassero|portassero|giocassero"
           ],
           "modelAnswer": "Volevo che i miei genitori mi lasciassero giocare di più. Volevo che dicessero sì più spesso!",
           "instruction": "Rispondi a voce.",

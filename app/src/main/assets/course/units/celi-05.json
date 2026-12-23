@@ -77,8 +77,8 @@
           "instruction": "Presentazione: rispondi ad alta voce in 4–5 frasi, come all'inizio dell'esame.",
           "prompt": "«Buongiorno, si accomodi. Prima di cominciare, ci parli un po' di sé: chi è, dove vive, perché studia l'italiano?»",
           "keywords": [
-            "mi chiamo",
-            "vivo",
+            "mi chiamo|sono",
+            "vivo|abito",
             "perché"
           ],
           "modelAnswer": "Buongiorno. Mi chiamo {name} e vivo in Italia da qualche anno. Nel tempo libero mi piace camminare e cucinare. Studio l'italiano perché voglio integrarmi meglio e parlare senza difficoltà con i vicini, in ufficio e dal medico. Ho deciso di fare il CELI 3 perché vorrei avere una certificazione ufficiale del mio livello.",
@@ -168,9 +168,9 @@
           "instruction": "Descrivi la foto ad alta voce (5–6 frasi): scena, dettagli, ipotesi.",
           "prompt": "Descrivi la foto del mercato: la scena, i dettagli e le tue ipotesi.",
           "keywords": [
-            "in primo piano",
-            "sullo sfondo",
-            "sembra"
+            "in primo piano|davanti|al centro",
+            "sullo sfondo|dietro",
+            "sembra|forse|probabilmente|credo che|penso che"
           ],
           "modelAnswer": "Nella foto si vede un mercato all'aperto in una piazza, probabilmente la mattina, perché c'è il sole. In primo piano un venditore di frutta parla con una signora anziana: sembra che si conoscano da tanto tempo. A destra ci sono due ragazzi che guardano il telefono. Sullo sfondo si vedono una chiesa e i tavolini di un bar. Secondo me è una piccola città italiana, in un giorno di mercato.",
           "explanation": "Scena generale → dettagli → ipotesi (probabilmente, sembra che + congiuntivo). Usi strutture varie: relativa, impersonale, congiuntivo.",
@@ -183,9 +183,9 @@
           "instruction": "L'esaminatore continua la conversazione. Rispondi in 3–4 frasi.",
           "prompt": "«Lei preferisce fare la spesa al mercato o al supermercato? Perché?»",
           "keywords": [
-            "preferisco",
+            "preferisco|preferirei",
             "perché",
-            "invece"
+            "invece|mentre|ma|però"
           ],
           "modelAnswer": "Preferisco il mercato, perché la frutta e la verdura sono più fresche e posso parlare con i venditori. Il supermercato, invece, è più comodo quando ho poco tempo. Quindi durante la settimana vado al supermercato, mentre il sabato mattina vado al mercato.",
           "explanation": "La foto è uno spunto: la discussione passa subito alle tue esperienze e opinioni. Rispondi sempre con un motivo."
@@ -339,9 +339,9 @@
           "instruction": "Riassumi il testo ad alta voce (5–6 frasi).",
           "prompt": "Riassumi il testo «Case a un euro: il paese che rinasce»: problema, soluzione, risultati, critiche.",
           "keywords": [
-            "il testo parla",
-            "secondo",
-            "però"
+            "il testo parla|l'articolo parla|nel testo",
+            "secondo|problema",
+            "però|tuttavia|ma|invece"
           ],
           "modelAnswer": "Il testo parla di un piccolo paese, Santa Lucia, che si stava spopolando: molte case erano vuote e la scuola rischiava di chiudere. Il sindaco ha deciso di vendere le case abbandonate a un euro, a condizione che gli acquirenti le ristrutturassero entro tre anni. Secondo il sindaco, lo scopo era ripopolare il paese. Il progetto ha avuto successo: molte case sono state ristrutturate, sono nate nuove attività e la scuola è rimasta aperta. Però alcuni abitanti si lamentano perché i prezzi delle altre case sono aumentati.",
           "explanation": "Formula d'apertura, terza persona, connettivi (però), un passivo (sono state ristrutturate): varietà di strutture."
@@ -352,9 +352,9 @@
           "instruction": "L'esaminatore apre la discussione. Rispondi in 3–4 frasi.",
           "prompt": "«Secondo Lei, iniziative come questa sono una buona idea? Lei andrebbe a vivere in un paese così?»",
           "keywords": [
-            "secondo me",
+            "secondo me|penso che|credo che|a mio parere",
             "perché",
-            "se"
+            "se|andrei"
           ],
           "modelAnswer": "Secondo me sono una buona idea, perché salvano paesi che altrimenti morirebbero. Però bisogna fare attenzione, affinché il paese non diventi solo un luogo per turisti. Se lavorassi da casa, ci andrei volentieri, ma ristrutturare una casa vecchia costa molto.",
           "explanation": "Opinione + motivo + un'ipotesi (se lavorassi… ci andrei): mostri varietà grammaticale anche nella discussione."
@@ -531,7 +531,7 @@
               "text": "Sì, eccolo. Sarebbe possibile avere un rimborso?",
               "hint": "Show the receipt and ask for a refund politely.",
               "keywords": [
-                "scontrino",
+                "scontrino|eccolo|ecco",
                 "rimborso"
               ]
             },
@@ -558,8 +558,8 @@
               "text": "Perfetto, mi sembra una soluzione ragionevole. La ringrazio molto.",
               "hint": "Accept and close the conversation.",
               "keywords": [
-                "ragionevole",
-                "ringrazio"
+                "ragionevole|perfetto|d'accordo|va bene",
+                "ringrazio|grazie"
               ]
             }
           ],
@@ -657,7 +657,7 @@
               "text": "Senz'altro. La ringrazio e buona giornata.",
               "hint": "Close politely.",
               "keywords": [
-                "ringrazio"
+                "ringrazio|grazie"
               ]
             }
           ],
@@ -697,7 +697,7 @@
           "prompt": "Telefona al ristorante: spiega che sarete in sei invece che in dieci e chiedi di modificare la prenotazione senza pagare la caparra.",
           "keywords": [
             "prenotazione",
-            "sarebbe possibile",
+            "sarebbe possibile|potrei|potremmo|si potrebbe",
             "caparra"
           ],
           "modelAnswer": "Buonasera, ho prenotato un tavolo per dieci persone per domani sera, a nome Smith. Purtroppo alcuni amici non possono venire e saremo solo in sei. Sarebbe possibile modificare la prenotazione? Spero che non sia necessario pagare la caparra, visto che vi avviso con un giorno di anticipo.",

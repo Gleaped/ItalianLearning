@@ -133,7 +133,7 @@
               "hint": "Polite request: vorrei…",
               "keywords": [
                 "vorrei",
-                "prenotare"
+                "prenotare|visita"
               ]
             },
             {
@@ -157,7 +157,7 @@
               "text": "È un po' tardi. Non ci sarebbe qualcosa prima?",
               "hint": "Ask politely for an earlier slot (condizionale).",
               "keywords": [
-                "sarebbe",
+                "sarebbe|potrebbe|avrebbe|possibile",
                 "prima"
               ]
             },
@@ -170,7 +170,7 @@
               "text": "Sì, grazie. Intanto prenoto il 14. Che cosa devo portare?",
               "hint": "Accept, book the 14th and ask what to bring.",
               "keywords": [
-                "portare"
+                "portare|prenoto"
               ]
             },
             {
@@ -182,7 +182,7 @@
               "text": "Perfetto. Allora il 14 sarò lì alle otto e un quarto. Grazie mille!",
               "hint": "Confirm with a future.",
               "keywords": [
-                "sarò"
+                "sarò|verrò|arriverò"
               ]
             },
             {
@@ -379,9 +379,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Un amico deve fare l'abbonamento mensile dell'autobus. Spiegagli come si fa: usa il si impersonale e l'imperativo con tu.",
           "keywords": [
-            "si",
-            "vai",
-            "porta"
+            "si|devi",
+            "vai|porta|compila|chiedi|compra|fai|ricarica"
           ],
           "modelAnswer": "È facile: vai in biglietteria o scarica l'app dell'azienda dei trasporti. Si compila un modulo, si porta una fototessera e si paga con la carta. Porta anche un documento, perché te lo chiedono sempre.",
           "explanation": "Si for the general procedure, tu imperative for direct advice to your friend.",
@@ -530,7 +529,7 @@
               "text": "Sì! Partiremo presto, verso le sette, così eviteremo il traffico.",
               "hint": "Say when you'll leave (futuro).",
               "keywords": [
-                "partiremo"
+                "partiremo|andremo"
               ]
             },
             {
@@ -542,8 +541,8 @@
               "text": "Potremmo prendere la mia macchina. Tu porta i panini, io porto l'acqua.",
               "hint": "Suggest (condizionale) and give an instruction (tu).",
               "keywords": [
-                "potremmo",
-                "porta"
+                "potremmo|dovremmo",
+                "porta|prendi"
               ]
             },
             {
@@ -555,8 +554,8 @@
               "text": "Se pioverà, andremo al museo della montagna. Controlla le previsioni sabato sera e fammi sapere.",
               "hint": "Se + futuro; then two tu imperatives.",
               "keywords": [
-                "se pioverà",
-                "fammi sapere"
+                "se pioverà|se piove",
+                "fammi sapere|controlla|chiama|scrivimi"
               ]
             },
             {
@@ -568,7 +567,7 @@
               "text": "Ottimo, a domenica allora!",
               "hint": "Close the conversation.",
               "keywords": [
-                "domenica"
+                "domenica|a presto|ciao"
               ]
             }
           ],
@@ -732,8 +731,8 @@
           "prompt": "Il tecnico della caldaia può venire solo martedì mattina, ma tu non ci sarai. Telefona allo studio e chiedi gentilmente di spostare l'appuntamento.",
           "keywords": [
             "martedì",
-            "potrebbe",
-            "spostare"
+            "potrebbe|sarebbe possibile|si potrebbe|potremmo",
+            "spostare|rimandare|anticipare|rinviare"
           ],
           "modelAnswer": "Buongiorno, chiamo per l'intervento sulla caldaia. Purtroppo martedì mattina non sarò a casa. Potrebbe spostare l'appuntamento a mercoledì pomeriggio? Mi faccia sapere, grazie."
         }

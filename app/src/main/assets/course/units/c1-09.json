@@ -748,9 +748,9 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Un collega propone di spostare la riunione al sabato mattina. Concedi un punto, poi obietta con cortesia.",
           "keywords": [
-            "capisco",
-            "però",
-            "avrei"
+            "capisco|hai ragione|è vero",
+            "però|ma|tuttavia",
+            "avrei|sarebbe|preferirei|potremmo"
           ],
           "modelAnswer": "Capisco la sua esigenza, in linea di principio sono d'accordo. Però avrei qualche perplessità sul sabato: molti colleghi hanno impegni in famiglia. Sarebbe forse il caso di trovare un orario durante la settimana."
         },

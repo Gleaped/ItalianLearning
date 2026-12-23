@@ -195,9 +195,9 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi. Usa il Lei.",
           "prompt": "Lasci un messaggio in segreteria all'ufficio tributi del Comune: ti presenti, dici perché chiami e chiedi di essere richiamato/a.",
           "keywords": [
-            "la chiamo",
-            "richiamarmi",
-            "ringrazio"
+            "la chiamo|vi chiamo|chiamo",
+            "richiamarmi|essere richiamato|ricontattarmi",
+            "ringrazio|grazie"
           ],
           "modelAnswer": "Buongiorno, sono {name}. La chiamo per un avviso di pagamento che ho ricevuto la settimana scorsa. Potrebbe richiamarmi a questo numero? La ringrazio, buona giornata."
         }
@@ -889,9 +889,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Chiama il servizio clienti: hai ricevuto una lavatrice con lo sportello rotto. Spiega il problema e chiedi una soluzione, con cortesia e fermezza.",
           "keywords": [
-            "ho ordinato",
-            "chiedo",
-            "vorrei"
+            "ho ordinato|ho acquistato|ho comprato|ho ricevuto",
+            "chiedo|vorrei|potreste|potrebbe"
           ],
           "modelAnswer": "Buongiorno, chiamo per un reclamo. Il tre marzo ho ordinato una lavatrice, che è arrivata con tre settimane di ritardo e con lo sportello rotto. Chiedo pertanto la sostituzione entro dieci giorni. Vorrei inoltre una conferma scritta, per cortesia."
         }

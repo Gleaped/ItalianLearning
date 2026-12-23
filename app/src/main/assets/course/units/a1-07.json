@@ -506,7 +506,7 @@
           "instruction": "Rispondi ad alta voce in due frasi.",
           "prompt": "Hai fame o sete adesso? Che cosa vorresti?",
           "keywords": [
-            "ho"
+            "ho fame|ho sete|non ho|vorrei"
           ],
           "modelAnswer": "Ho sete e ho un po' di sonno. Vorrei un caffè."
         }
@@ -680,8 +680,7 @@
               "speaker": "you",
               "text": "Grazie, volentieri! Posso portare il dolce?",
               "keywords": [
-                "posso",
-                "portare"
+                "volentieri|grazie|posso|certo|che cosa porto"
               ]
             },
             {
@@ -692,7 +691,7 @@
               "speaker": "you",
               "text": "Sì, alle otto va bene. Grazie!",
               "keywords": [
-                "alle otto"
+                "alle|otto|bene|perfetto"
               ]
             }
           ]

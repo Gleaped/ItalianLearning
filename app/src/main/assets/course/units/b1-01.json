@@ -375,9 +375,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Com'è andata la tua giornata di ieri? Di' com'era il tempo e che cosa hai fatto.",
           "keywords": [
-            "ieri",
-            "era",
-            "ho"
+            "era|faceva|c'era|pioveva",
+            "ho|sono"
           ],
           "modelAnswer": "Ieri era una giornata grigia e faceva freddo. La mattina ho lavorato per tre ore, poi ho pranzato con un'amica e nel pomeriggio sono andato a fare la spesa."
         }
@@ -555,9 +554,9 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta un piccolo imprevisto recente: dov'eri, che cosa facevi e che cosa è successo?",
           "keywords": [
-            "mentre",
-            "ero",
-            "è successo"
+            "mentre|quando",
+            "ero|stavo",
+            "è successo|ho|sono"
           ],
           "modelAnswer": "La settimana scorsa ero al supermercato. Mentre facevo la spesa, è andata via la luce e abbiamo aspettato al buio per dieci minuti."
         }
@@ -927,7 +926,7 @@
               "hint": "Say where you went on Saturday (passato prossimo).",
               "keywords": [
                 "sabato",
-                "sono"
+                "sono|siamo"
               ]
             },
             {
@@ -939,8 +938,7 @@
               "text": "La mattina c'era il sole, ma nel pomeriggio pioveva.",
               "hint": "Describe the weather (imperfetto).",
               "keywords": [
-                "c'era",
-                "pioveva"
+                "c'era|era|faceva|pioveva"
               ]
             },
             {
@@ -953,7 +951,7 @@
               "hint": "Mentre + imperfetto, then what happened.",
               "keywords": [
                 "mentre",
-                "abbiamo"
+                "abbiamo|siamo|ho|sono|è"
               ]
             },
             {
@@ -965,7 +963,7 @@
               "text": "Sì, alla fine ci siamo divertiti molto. E lei, che cosa ha fatto?",
               "hint": "Sum up and ask her back (Lei).",
               "keywords": [
-                "alla fine",
+                "alla fine|insomma|è stato|ci siamo",
                 "lei"
               ]
             },

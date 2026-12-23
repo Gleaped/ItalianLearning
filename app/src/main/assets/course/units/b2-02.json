@@ -183,7 +183,7 @@
           "prompt": "Un collega straniero arriva nella tua città domani. Dagli tre consigli pratici con se + presente.",
           "keywords": [
             "se",
-            "prendi"
+            "prendi|vai|puoi|ti consiglio|devi|porta"
           ],
           "modelAnswer": "Se arrivi in treno, prendi l'autobus 12 per il centro. Se la sera hai fame, ti consiglio la trattoria vicino alla stazione. E se hai bisogno di qualcosa, chiamami pure."
         },
@@ -354,7 +354,7 @@
           "prompt": "Che cosa faresti se fossi il sindaco della tua città per un giorno?",
           "keywords": [
             "se fossi",
-            "sindaco"
+            "farei|vorrei|costruirei|cambierei|metterei|aprirei|darei"
           ],
           "modelAnswer": "Se fossi il sindaco, prima di tutto renderei gratuiti gli autobus. Poi aprirei più asili nido e farei piantare alberi in ogni quartiere."
         }
@@ -517,7 +517,7 @@
               "text": "Mah, se fossi in te ci penserei bene. Con l'assicurazione e il parcheggio spenderesti parecchio.",
               "hint": "Dai un consiglio con se fossi in te + condizionale.",
               "keywords": [
-                "se fossi in te"
+                "se fossi in te|al tuo posto"
               ]
             },
             {
@@ -529,8 +529,8 @@
               "text": "Se usassi il car sharing solo nel fine settimana, risparmieresti un sacco di soldi.",
               "hint": "Proponi un'alternativa con se + congiuntivo imperfetto.",
               "keywords": [
-                "se usassi",
-                "risparmieresti"
+                "se usassi|se prendessi|se noleggiassi",
+                "risparmieresti|spenderesti"
               ]
             },
             {
@@ -542,7 +542,7 @@
               "text": "Se prenoti qualche giorno prima, la trovi di sicuro. Altrimenti puoi noleggiarne una.",
               "hint": "Rispondi con un'ipotesi reale (tipo 1) e un'alternativa: altrimenti…",
               "keywords": [
-                "se prenoti",
+                "se prenoti|se",
                 "altrimenti"
               ]
             }
@@ -757,9 +757,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Vivere in città o in campagna: che cosa conviene a te, e perché?",
           "keywords": [
-            "se",
-            "conviene",
-            "altrimenti"
+            "conviene|preferisco|meglio",
+            "se|altrimenti|perché"
           ],
           "modelAnswer": "Se vivessi in campagna, avrei più spazio e meno rumore. Però lavoro in centro, quindi mi conviene restare in città, altrimenti passerei due ore al giorno in treno."
         }
@@ -925,8 +924,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Un amico ha un'offerta di lavoro in un'altra città: lo stipendio è più alto, ma anche gli affitti. Che cosa gli consigli?",
           "keywords": [
-            "da un lato",
-            "dall'altro",
+            "da un lato|da una parte",
+            "dall'altro|dall'altra",
             "se"
           ],
           "modelAnswer": "Da un lato lo stipendio è più alto e potresti imparare molto. Dall'altro gli affitti sono cari e saresti lontano dalla famiglia. Se fossi in te, chiederei un aiuto per le spese della casa. In conclusione, secondo me vale la pena provare."

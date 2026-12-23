@@ -474,9 +474,8 @@
               "speaker": "you",
               "text": "Buongiorno! Vorrei un caffè e un cornetto, per favore.",
               "keywords": [
-                "vorrei",
-                "caffè",
-                "cornetto"
+                "vorrei|prendo|un caffè",
+                "caffè|cappuccino|tè|cornetto"
               ]
             },
             {
@@ -487,8 +486,7 @@
               "speaker": "you",
               "text": "No, basta così, grazie.",
               "keywords": [
-                "basta così",
-                "grazie"
+                "basta|no|così|grazie"
               ]
             },
             {

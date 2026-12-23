@@ -193,7 +193,7 @@
           "prompt": "Come te la cavi con l'italiano? E con la burocrazia?",
           "keywords": [
             "me la cavo",
-            "non ce la faccio"
+            "non ce la faccio|ce la faccio"
           ],
           "modelAnswer": "Con l'italiano me la cavo abbastanza bene. Con la burocrazia, invece, a volte non ce la faccio senza aiuto."
         },
@@ -331,9 +331,8 @@
           "id": "c1-06-l2-e08",
           "prompt": "Racconta una situazione in cui pensavi di non farcela e invece ce l'hai fatta. Com'è andata?",
           "keywords": [
-            "pensavo",
-            "ce l'ho fatta",
-            "cavata"
+            "pensavo|credevo",
+            "ce l'ho fatta|me la sono cavata"
           ],
           "modelAnswer": "L'anno scorso dovevo rinnovare il permesso di soggiorno e mancavano solo tre giorni alla scadenza. Pensavo di non farcela, perché non trovavo un documento. Invece ho chiesto aiuto a un'amica, che mi ha accompagnato in questura, e alla fine me la sono cavata: ce l'ho fatta proprio all'ultimo momento.",
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
@@ -486,8 +485,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un amico si è offeso per una tua battuta. Calmalo: digli di non prendersela e spiega che non ce l'hai con lui.",
           "keywords": [
-            "non te la prendere",
-            "non ce l'ho con te"
+            "non te la prendere|non prendertela",
+            "non ce l'ho con te|non ce l'avevo con te"
           ],
           "modelAnswer": "Dai, non te la prendere, stavo solo scherzando! Non ce l'ho con te, anzi, ci tengo molto alla nostra amicizia."
         },
@@ -652,8 +651,8 @@
               "text": "Hai ragione, scusami tantissimo. Me ne sono dimenticato del tutto, è stata una settimana terribile.",
               "hint": "Chiedi scusa e ammetti di aver dimenticato (dimenticarsene).",
               "keywords": [
-                "scusa",
-                "dimenticato"
+                "scusa|scusami|mi dispiace",
+                "dimenticato|dimenticata"
               ]
             },
             {
@@ -857,9 +856,9 @@
           "id": "c1-06-l5-e09",
           "prompt": "Un amico ti dice che vuole lasciare il corso di italiano perché non ce la fa più. Incoraggialo usando almeno tre verbi pronominali.",
           "keywords": [
-            "ce la puoi fare",
-            "cavi",
-            "tutta"
+            "ce la puoi fare|ce la fai|ce la farai|puoi farcela",
+            "te la cavi|cavi|caverai|cavartela",
+            "tutta|non mollare|prendertela|prendere"
           ],
           "modelAnswer": "Dai, non mollare proprio adesso! Ce la puoi fare. All'inizio è normale metterci tanto tempo, ma tu te la cavi già benissimo. Se ce la metti tutta ancora per qualche mese, vedrai che i risultati arrivano. E non prendertela per gli errori: li facciamo tutti.",
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",

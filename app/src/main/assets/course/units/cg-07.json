@@ -180,8 +180,7 @@
           "prompt": "Se avessi un mese libero, che cosa faresti? Dimmi tre cose.",
           "keywords": [
             "se avessi",
-            "farei",
-            "andrei"
+            "farei|andrei|visiterei|partirei|leggerei|imparerei|dormirei|viaggerei"
           ],
           "modelAnswer": "Se avessi un mese libero, farei un lungo viaggio in Sicilia. Se avessi abbastanza soldi, andrei anche in Grecia. Poi dormirei fino a tardi ogni mattina!",
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi."
@@ -744,7 +743,7 @@
           "prompt": "Pensa a una cosa che desideri adesso e a una che rimpiangi. Usa «Magari…!» due volte.",
           "keywords": [
             "magari",
-            "avessi"
+            "avessi|fossi|potessi|sapessi"
           ],
           "modelAnswer": "Magari avessi più tempo libero! Lavoro troppo e non riesco a studiare. E magari avessi iniziato a studiare italiano dieci anni fa: adesso parlerei molto meglio.",
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi."

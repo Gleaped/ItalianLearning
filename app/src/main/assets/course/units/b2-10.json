@@ -176,8 +176,7 @@
           "prompt": "Come hai imparato una cosa che sai fare bene? Usa il gerundio (guardando, provando, sbagliando…).",
           "keywords": [
             "ho imparato",
-            "guardando",
-            "sbagliando"
+            "guardando|sbagliando|provando|ascoltando|leggendo|facendo|chiedendo|parlando"
           ],
           "modelAnswer": "Ho imparato a cucinare guardando mia nonna e provando tante volte. Sbagliando s'impara!"
         }
@@ -308,8 +307,7 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Racconta una volta in cui hai fatto qualcosa nonostante la stanchezza o il maltempo. Usa pur + gerundio.",
           "keywords": [
-            "pur",
-            "essendo"
+            "pur essendo|pur avendo|pur"
           ],
           "modelAnswer": "Pur essendo molto stanca, sono andata a correre. Pur avendo l'ombrello, mi sono bagnata comunque."
         },
@@ -642,7 +640,7 @@
           "instruction": "Rispondi ad alta voce in 3 frasi.",
           "prompt": "Descrivi la tua serata di ieri con dopo + infinito passato e prima di + infinito.",
           "keywords": [
-            "dopo",
+            "dopo aver|dopo essere|dopo essermi|dopo",
             "prima di"
           ],
           "modelAnswer": "Dopo essere tornato a casa, ho fatto una doccia. Dopo aver cenato, ho guardato un film. Prima di andare a letto, ho ripassato un po' di italiano."

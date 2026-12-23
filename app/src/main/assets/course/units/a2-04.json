@@ -147,9 +147,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta il tuo ultimo fine settimana: che cosa hai fatto e che tempo faceva?",
           "keywords": [
-            "ho",
-            "faceva",
-            "ero"
+            "ho|sono|abbiamo|siamo",
+            "faceva|c'era|era|pioveva"
           ],
           "modelAnswer": "Sabato ho fatto la spesa e poi ho cucinato per degli amici. Faceva freddo, così siamo rimasti a casa tutta la sera."
         },
@@ -297,10 +296,7 @@
           "prompt": "Descrivi la tua giornata di ieri, dalla mattina alla sera. Usa verbi riflessivi e almeno una preposizione articolata.",
           "keywords": [
             "mi sono",
-            "al",
-            "nel",
-            "dal",
-            "alla"
+            "al|nel|dal|alla|nella|dalla|sul|all'"
           ],
           "modelAnswer": "Ieri mi sono svegliato presto e sono andato al lavoro in treno. Nel pomeriggio ho incontrato un collega, poi la sera mi sono riposato sul divano."
         },
@@ -462,8 +458,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Mare o montagna? Di' dove andrai in vacanza e perché.",
           "keywords": [
-            "andrò",
-            "più"
+            "andrò|andremo",
+            "più|perché"
           ],
           "modelAnswer": "Quest'estate andrò al mare. La montagna è più tranquilla, ma il mare è più divertente per i bambini. Resteremo lì due settimane."
         }
@@ -587,8 +583,7 @@
               "text": "Mi piacerebbe andare al mare, se fa bel tempo.",
               "hint": "Mi piacerebbe + infinito.",
               "keywords": [
-                "mi piacerebbe",
-                "mare"
+                "mi piacerebbe|vorrei|preferirei"
               ]
             },
             {
@@ -600,8 +595,8 @@
               "text": "Prendiamo il treno: è più comodo della macchina.",
               "hint": "Noi imperativo + comparativo.",
               "keywords": [
-                "prendiamo",
-                "più comodo"
+                "prendiamo|andiamo",
+                "più"
               ]
             },
             {

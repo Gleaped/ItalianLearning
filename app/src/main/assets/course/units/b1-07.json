@@ -157,11 +157,7 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa farai domani dopo il lavoro? Usa il futuro.",
           "keywords": [
-            "farò",
-            "andrò",
-            "cucinerò",
-            "vedrò",
-            "guarderò"
+            "farò|andrò|cucinerò|vedrò|guarderò|uscirò|tornerò|starò|leggerò"
           ],
           "modelAnswer": "Domani dopo il lavoro andrò in palestra e poi cucinerò qualcosa con calma. Stasera guarderò un film.",
           "stage": "use"
@@ -344,9 +340,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Quali sono i tuoi progetti per il prossimo fine settimana?",
           "keywords": [
-            "sabato",
-            "domenica",
-            "farò"
+            "sabato|domenica",
+            "farò|andrò|andremo|vedrò|starò|visiterò|faremo"
           ],
           "modelAnswer": "Sabato mattina farò la spesa al mercato e poi pulirò casa. Domenica, se farà bel tempo, andrò in bici al lago con degli amici.",
           "explanation": "Plans in the future tense, plus a condition with se + future.",
@@ -538,7 +533,7 @@
           "prompt": "Che cosa farai nel fine settimana se farà bel tempo? E se pioverà?",
           "keywords": [
             "se",
-            "farà"
+            "farà|pioverà"
           ],
           "modelAnswer": "Se farà bel tempo, andrò a camminare in collina con gli amici. Se invece pioverà, resteremo a casa e guarderemo un film. Quando saprò le previsioni, deciderò."
         }
@@ -883,7 +878,7 @@
               "text": "Sarà in macchina e non potrà rispondere.",
               "hint": "Guess about now: futuro semplice.",
               "keywords": [
-                "sarà"
+                "sarà|starà"
               ]
             },
             {

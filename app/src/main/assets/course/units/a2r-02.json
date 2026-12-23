@@ -141,9 +141,8 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Dove abitavi da bambino? Con chi abitavi?",
           "keywords": [
-            "abitavo",
-            "abitavamo",
-            "da bambino"
+            "abitavo|abitavamo|vivevo",
+            "con"
           ],
           "modelAnswer": "Da bambino abitavo in una piccola città con i miei genitori e mia sorella."
         },
@@ -343,7 +342,7 @@
           "prompt": "Com'eri da bambino? Di' tre cose: come eri, che cosa facevi, che cosa bevevi.",
           "keywords": [
             "ero",
-            "facevo",
+            "facevo|giocavo|andavo",
             "bevevo"
           ],
           "modelAnswer": "Da bambino ero molto vivace e avevo sempre tanta energia. Facevo sport ogni giorno e bevevo molto latte."
@@ -862,7 +861,7 @@
               "hint": "Describe: era…, c'erano…",
               "keywords": [
                 "era",
-                "c'erano"
+                "c'erano|c'era"
               ]
             },
             {
@@ -874,8 +873,8 @@
               "text": "Di solito andavo a correre sulla spiaggia e la sera leggevo.",
               "hint": "Habits: di solito + imperfetto.",
               "keywords": [
-                "di solito",
-                "andavo"
+                "di solito|spesso|ogni|sempre",
+                "andavo|giocavo|facevo|leggevo|uscivo|guardavo"
               ]
             },
             {

@@ -153,10 +153,8 @@
           "type": "speak_respond",
           "prompt": "Un amico dice: \"Non vai mai in palestra!\" Rispondi con benché o sebbene + congiuntivo.",
           "keywords": [
-            "benché",
-            "sebbene",
-            "nonostante",
-            "palestra"
+            "benché|sebbene|nonostante",
+            "palestra|ci"
           ],
           "modelAnswer": "Non è vero! Benché abbia poco tempo, ci vado due volte a settimana.",
           "instruction": "Rispondi a voce.",
@@ -342,7 +340,7 @@
               "text": "Va bene, purché tu faccia il mio turno domenica.",
               "hint": "Condizione: purché + congiuntivo",
               "keywords": [
-                "purché",
+                "purché|a patto che|a condizione che",
                 "faccia"
               ]
             },
@@ -368,8 +366,8 @@
               "text": "Perfetto, a condizione che tu mi mandi un messaggio per confermare.",
               "hint": "a condizione che + congiuntivo",
               "keywords": [
-                "a condizione che",
-                "mandi"
+                "a condizione che|a patto che|purché",
+                "mandi|scriva|dica"
               ]
             },
             {
@@ -723,9 +721,7 @@
           "prompt": "Un amico arriva tra poco. Di' tre cose che fai prima che arrivi, o prima di uscire.",
           "keywords": [
             "prima che",
-            "prima di",
-            "arrivi",
-            "uscire"
+            "prima di"
           ],
           "modelAnswer": "Prima che arrivi, preparo il caffè. Prima di uscire, apro la finestra. Metto in ordine prima che suoni il campanello.",
           "instruction": "Rispondi a voce.",

@@ -104,8 +104,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Spiega a un turista come arrivare dalla stazione al centro.",
           "keywords": [
-            "dritto",
-            "destra"
+            "dritto|diritto",
+            "destra|sinistra"
           ],
           "modelAnswer": "Vada sempre dritto, poi giri a destra. Il centro è in fondo alla strada."
         }
@@ -183,8 +183,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Che cosa hai fatto ieri? Racconta tre cose.",
           "keywords": [
-            "ho",
-            "sono"
+            "ho|abbiamo",
+            "sono|siamo|poi"
           ],
           "modelAnswer": "Ieri mi sono alzato presto, ho lavorato tutto il giorno e la sera sono andato al cinema."
         }

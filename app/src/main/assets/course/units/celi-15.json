@@ -1007,8 +1007,8 @@
           "instruction": "1. Presentazione (1–2 minuti).",
           "prompt": "«Buongiorno. Si presenti: ci parli di sé, delle sue giornate e del suo rapporto con l'italiano.»",
           "keywords": [
-            "mi chiamo",
-            "di solito",
+            "mi chiamo|sono",
+            "di solito|spesso|ogni giorno|la mattina",
             "italiano"
           ],
           "modelAnswer": "Buongiorno, mi chiamo {name}. Vivo in una città di medie dimensioni e lavoro in un ufficio, ma di solito il pomeriggio riesco a dedicare un po' di tempo a me. Ho cominciato a studiare italiano per caso, dopo una vacanza in Umbria, e non ho più smesso. Oggi leggo libri in italiano e parlo ogni settimana con un'amica di Perugia. Vorrei che un giorno questa lingua diventasse parte del mio lavoro.",
@@ -1020,9 +1020,9 @@
           "instruction": "2. Foto: descrivi e commenta (2–3 minuti).",
           "prompt": "Descrivi la foto del mercato: scena, dettagli, ipotesi.",
           "keywords": [
-            "in primo piano",
-            "sullo sfondo",
-            "credo che"
+            "in primo piano|davanti|al centro",
+            "sullo sfondo|dietro",
+            "credo che|penso che|sembra|forse|probabilmente"
           ],
           "modelAnswer": "La foto mostra un mercato all'aperto, credo che sia autunno perché sui banchi ci sono mele e zucche. In primo piano si vede una signora anziana che sceglie la frutta con attenzione, mentre il venditore le porge un sacchetto. Sembra che si conoscano da tempo. A destra c'è un ragazzo che fotografa i banchi: forse è un turista. Sullo sfondo si vede una piazza con degli ombrelloni aperti. È una scena tranquilla, che mi fa pensare al mercato del mio quartiere.",
           "explanation": "Scena, dettagli, ipotesi e un collegamento personale.",
@@ -1035,9 +1035,9 @@
           "instruction": "2b. Rispondi all'esaminatore.",
           "prompt": "«Lei preferisce fare la spesa al mercato o al supermercato? Pensa che i mercati abbiano un futuro?»",
           "keywords": [
-            "preferisco",
+            "preferisco|preferirei",
             "perché",
-            "penso che"
+            "penso che|credo che|secondo me"
           ],
           "modelAnswer": "Dipende dal tempo che ho. Durante la settimana vado al supermercato, perché è aperto fino a tardi. Il sabato, invece, preferisco il mercato: la frutta è più buona e si scambiano due parole. Penso che i mercati abbiano un futuro, a patto che cambino gli orari. Se fossero aperti anche la sera, ci andrebbero molte più persone.",
           "explanation": "Opinione, motivo, condizione: a patto che + congiuntivo."
@@ -1048,9 +1048,9 @@
           "instruction": "3. Testo: riassumi (2 minuti).",
           "prompt": "Riassumi con parole tue il testo sulla settimana corta a scuola (vedi i materiali).",
           "keywords": [
-            "il testo parla",
+            "il testo parla|l'articolo parla|nel testo",
             "sabato",
-            "però"
+            "però|tuttavia|ma|invece"
           ],
           "modelAnswer": "Il testo parla della settimana corta, che si sta diffondendo nelle scuole italiane: si va a scuola dal lunedì al venerdì e il sabato si resta a casa. Ci sono dei vantaggi sia per le famiglie, che hanno due giorni liberi, sia per le scuole, che spendono meno per il riscaldamento. C'è però anche uno svantaggio: le giornate sono più lunghe e, secondo alcuni insegnanti, alla fine i ragazzi sono stanchi e distratti.",
           "explanation": "Sia… sia, il contrasto con però, e nessuna frase copiata."
@@ -1061,9 +1061,9 @@
           "instruction": "3b. Rispondi all'esaminatore.",
           "prompt": "«Com'era la sua settimana a scuola? Secondo Lei, che cosa sarebbe meglio per i ragazzi?»",
           "keywords": [
-            "andavo",
-            "secondo me",
-            "sarebbe"
+            "andavo|avevo|era|finivo|studiavo",
+            "secondo me|penso che|credo che|a mio parere",
+            "sarebbe|dovrebbero|dovrebbe"
           ],
           "modelAnswer": "Quando ero piccolo andavo a scuola dal lunedì al venerdì, dalle nove alle tre, e mi trovavo bene. Secondo me il sabato libero è importante, perché i ragazzi hanno bisogno di riposarsi e di fare altre cose. Sarebbe meglio, però, che le ultime ore fossero dedicate allo sport o alla musica, così nessuno si addormenterebbe sul banco.",
           "explanation": "Imperfetto per le abitudini, poi un'opinione con il condizionale."
@@ -1124,7 +1124,7 @@
               "text": "È molto gentile, La ringrazio. Allora aspetto qui, faccia con calma.",
               "hint": "Thank and close.",
               "keywords": [
-                "ringrazio"
+                "ringrazio|grazie"
               ]
             }
           ],

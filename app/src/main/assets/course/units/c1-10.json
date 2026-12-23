@@ -213,9 +213,9 @@
           "id": "c1-10-l1-e13",
           "prompt": "Riferisci che cosa ti ha detto l'ultima volta un medico, un funzionario o un insegnante. Usa il discorso indiretto.",
           "keywords": [
-            "mi ha detto che",
-            "avrei dovuto",
-            "consigliato"
+            "mi ha detto che|mi disse che|ha detto che",
+            "avrei dovuto|dovevo|di",
+            "consigliato|spiegato|chiesto|raccomandato|avrebbe"
           ],
           "modelAnswer": "L'ultima volta il medico mi ha detto che avrei dovuto fare più movimento e che la pressione era un po' alta. Mi ha chiesto se dormissi bene e mi ha consigliato di bere meno caffè. Ha aggiunto che, se le cose non fossero migliorate, avremmo fatto altri esami.",
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",

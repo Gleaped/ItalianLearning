@@ -124,8 +124,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Come ti chiami e di dove sei?",
           "keywords": [
-            "mi chiamo",
-            "sono di"
+            "mi chiamo|sono",
+            "sono di|vengo da"
           ],
           "modelAnswer": "Mi chiamo Anna e sono di Roma."
         }
@@ -219,8 +219,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Ordina un cappuccino e un cornetto.",
           "keywords": [
-            "vorrei",
-            "per favore"
+            "vorrei|prendo|un cappuccino",
+            "per favore|per piacere|grazie"
           ],
           "modelAnswer": "Vorrei un cappuccino e un cornetto, per favore."
         }

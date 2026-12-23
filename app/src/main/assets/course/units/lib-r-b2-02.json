@@ -386,10 +386,10 @@
           "stage": "use",
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
-            "impiegata",
-            "orto sul tetto",
-            "bando",
-            "due assunzioni"
+            "impiegata|ufficio",
+            "orto",
+            "bando|volontari",
+            "due assunzioni|assumere"
           ],
           "modelAnswer": "Elena ha lasciato un lavoro d'ufficio per creare un orto urbano sul tetto, con un bando e l'aiuto di volontari. Il progetto riduce gli sprechi e raccoglie ortaggi per ristoranti e famiglie, ma ha problemi di vento e permessi. Vuole assumere due persone.",
           "explanation": "Riassumere a voce senza guardare il testo allena il compito della prova orale."

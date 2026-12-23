@@ -158,8 +158,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa fai? Say where you work or what you study.",
           "keywords": [
-            "lavoro",
-            "studio"
+            "lavoro|studio|faccio"
           ],
           "modelAnswer": "Lavoro a Londra. Studio italiano."
         }
@@ -362,8 +361,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Dove abiti? Say where you live (Abito a…) or where you and others live (Abitiamo a…).",
           "keywords": [
-            "abito",
-            "abitiamo"
+            "abito|abitiamo|vivo"
           ],
           "modelAnswer": "Abito a Londra."
         }

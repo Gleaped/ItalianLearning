@@ -85,8 +85,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Parla per un minuto: i social network aiutano o danneggiano le relazioni? Dai due motivi.",
           "keywords": [
-            "secondo me",
-            "perché"
+            "secondo me|penso che|credo che|a mio parere",
+            "perché|inoltre|poi"
           ],
           "modelAnswer": "Secondo me i social network aiutano a restare in contatto, perché permettono di sentire amici lontani. Però a volte riducono gli incontri dal vivo."
         }
@@ -165,8 +165,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Sei favorevole o contrario al telelavoro? Spiega perché e fai un esempio.",
           "keywords": [
-            "secondo me",
-            "per esempio"
+            "secondo me|penso che|credo che|sono favorevole|sono contrario",
+            "per esempio|ad esempio"
           ],
           "modelAnswer": "Sono favorevole, perché si risparmia tempo. Per esempio, io evito un'ora di traffico ogni giorno."
         }
