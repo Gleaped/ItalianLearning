@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
@@ -10,21 +11,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -76,14 +70,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
         tts.speakSequence(t.sentences, second = null, partOf = t.source)
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Ricostruisci") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Ricostruisci", onBack = onBack) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -118,9 +105,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (plays < Dictogloss.PLAYS) {
-                    Button(onClick = { plays++; play() }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (plays == 0) "Listen" else "Listen again")
-                    }
+                    CheckButton(enabled = true, onClick = { plays++; play() }, label = if (plays == 0) "Listen" else "Listen again")
                     if (plays == 0) TextButton(onClick = { shift++ }) { Text("Another text") }
                 } else {
                     AnswerField(
@@ -132,16 +117,16 @@ fun DictoglossScreen(onBack: () -> Unit) {
                         singleLine = false,
                         minLines = 5,
                     )
-                    Button(
+                    CheckButton(
+                        enabled = attempt.isNotBlank(),
                         onClick = {
                             tts.stop()
                             val scored = Dictogloss.score(attempt, text)
                             result = scored
                             container.appScope.launch { container.learning.recordExtraPractice(scored.keyCaught.coerceAtLeast(1)) }
                         },
-                        enabled = attempt.isNotBlank(),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Compare") }
+                        label = "Compare",
+                    )
                 }
             } else {
                 Text("${r.percent}% of the key words came back (${r.keyCaught} of ${r.keyTotal})", style = MaterialTheme.typography.titleMedium)
@@ -171,7 +156,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
                 Text("You wrote:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(attempt, style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = { play() }, modifier = Modifier.fillMaxWidth()) { Text("Listen with the text") }
-                Button(onClick = { shift++ }, modifier = Modifier.fillMaxWidth()) { Text("Another text") }
+                CheckButton(enabled = true, onClick = { shift++ }, label = "Another text")
             }
         }
     }

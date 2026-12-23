@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -18,20 +19,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,7 +52,6 @@ private enum class Phase { SETUP, LOADING, ASKING, SUMMARY }
  * "Coniuga": an endless verb drill built from the dictionary's forms tables. Ten forms a round
  * from the commonest verbs; the ones missed are asked once more at the end.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VerbDrillScreen(
     onBack: () -> Unit,
@@ -133,16 +123,7 @@ fun VerbDrillScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Coniuga") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Coniuga", onBack = onBack) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -189,7 +170,7 @@ fun VerbDrillScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = { startRound() }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = true, onClick = { startRound() }, label = "Start")
                 }
 
                 Phase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -235,7 +216,7 @@ fun VerbDrillScreen(
                     )
                     val v = verdict
                     if (v == null) {
-                        Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
+                        CheckButton(enabled = typed.isNotBlank(), onClick = check)
                         // Conjugating aloud ("io vado") is the form the oral exam needs.
                         SayInstead(answered = false, accepted = q.accepted) { heard ->
                             typed = heard
@@ -256,7 +237,8 @@ fun VerbDrillScreen(
                             SpeakerButton(q.form.substringBefore('/').trim())
                         }
                         reason?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-                        Button(
+                        CheckButton(
+                            enabled = true,
                             onClick = {
                                 typed = ""
                                 verdict = null
@@ -272,8 +254,8 @@ fun VerbDrillScreen(
                                     phase = Phase.SUMMARY
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Continue") }
+                            label = "Continue",
+                        )
                     }
                 }
 
@@ -285,13 +267,14 @@ fun VerbDrillScreen(
                         Text("Worth another look:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { Text("${it.infinitive}: ${it.tense}, ${it.person} ${it.form}", style = MaterialTheme.typography.bodyMedium) }
                     }
-                    Button(onClick = { startRound() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = Phase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the tenses") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { startRound() },
+                        changeLabel = "Change the tenses",
+                        onChange = { phase = Phase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

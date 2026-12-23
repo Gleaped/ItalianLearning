@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -12,20 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,7 +51,6 @@ private enum class PrepPhase { SETUP, ASKING, SUMMARY }
  * "Preposizioni": which preposition a sentence takes, and how it joins the article.
  * The ones missed come round again at the end of the round.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrepositionsScreen(
     onBack: () -> Unit,
@@ -121,16 +111,7 @@ fun PrepositionsScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Preposizioni") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Preposizioni", onBack = onBack) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -159,7 +140,7 @@ fun PrepositionsScreen(
                         }
                     }
                     DrillMemoryNote(MemoryDrill.PREPOSITIONS, gaps.size)
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = true, onClick = { start() }, label = "Start")
                 }
 
                 PrepPhase.ASKING -> {
@@ -210,11 +191,10 @@ fun PrepositionsScreen(
                     }
                     val m = marks
                     if (m == null) {
-                        Button(
-                            onClick = check,
+                        CheckButton(
                             enabled = typed.take(q.blanks.size).all { it.isNotBlank() },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Check") }
+                            onClick = check,
+                        )
                     } else {
                         val ok = m.all { it }
                         Text(
@@ -238,7 +218,8 @@ fun PrepositionsScreen(
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
                             Text(q.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
                         }
-                        Button(
+                        CheckButton(
+                            enabled = true,
                             onClick = {
                                 typed = listOf("", "")
                                 marks = null
@@ -251,8 +232,8 @@ fun PrepositionsScreen(
                                     else -> phase = PrepPhase.SUMMARY
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Continue") }
+                            label = "Continue",
+                        )
                     }
                 }
 
@@ -269,13 +250,14 @@ fun PrepositionsScreen(
                             }
                         }
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = PrepPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the kind") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { start() },
+                        changeLabel = "Change the kind",
+                        onChange = { phase = PrepPhase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

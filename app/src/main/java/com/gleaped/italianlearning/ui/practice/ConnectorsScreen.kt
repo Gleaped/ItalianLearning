@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.BorderStroke
@@ -11,21 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -102,7 +93,6 @@ fun CollocationsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, fin
     GapChoiceScreen(COLLOCATIONS, onBack, onFinished, finishLabel)
 
 /** A gap to fill by choosing one of four. The ones missed come round again at the end of the round. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun GapChoiceScreen(
     config: GapChoiceConfig,
@@ -160,16 +150,7 @@ private fun GapChoiceScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(config.title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold(config.title, onBack = onBack) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -194,7 +175,7 @@ private fun GapChoiceScreen(
                         }
                     }
                     DrillMemoryNote(config.memory, gaps.size)
-                    Button(onClick = { start() }, enabled = gaps.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = gaps.isNotEmpty(), onClick = { start() }, label = "Start")
                 }
 
                 ConPhase.ASKING -> {
@@ -253,7 +234,8 @@ private fun GapChoiceScreen(
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
                             Text(q.gap.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
                         }
-                        Button(
+                        CheckButton(
+                            enabled = true,
                             onClick = {
                                 picked = null
                                 when {
@@ -265,8 +247,8 @@ private fun GapChoiceScreen(
                                     else -> phase = ConPhase.SUMMARY
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Continue") }
+                            label = "Continue",
+                        )
                     }
                 }
 
@@ -283,13 +265,14 @@ private fun GapChoiceScreen(
                             }
                         }
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = ConPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { start() },
+                        changeLabel = "Change the level",
+                        onChange = { phase = ConPhase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

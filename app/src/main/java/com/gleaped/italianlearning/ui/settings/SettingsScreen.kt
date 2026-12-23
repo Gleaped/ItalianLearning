@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.settings
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.gleaped.italianlearning.ui.components.LARGE_TEXT
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material.icons.filled.PlayArrow
@@ -18,7 +19,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.time.LocalDate
 import java.time.format.FormatStyle
 import java.time.format.DateTimeFormatter
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.clickable
@@ -436,11 +436,11 @@ private fun SettingsMenu(settings: Settings, reminders: List<ReminderEntity>, on
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(
-                    "›",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp).clearAndSetSemantics { },
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 12.dp),
                 )
             }
         }

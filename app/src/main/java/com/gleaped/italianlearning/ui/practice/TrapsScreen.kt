@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.domain.feedback.SecondChance
 import androidx.compose.foundation.BorderStroke
@@ -12,22 +13,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,7 +55,6 @@ private enum class TrapPhase { LOADING, SETUP, ASKING, SUMMARY }
  * "Trappole": the mistakes English speakers make in Italian (false friends, English-shaped
  * sayings, prepositions, auxiliaries), met on purpose so they stop catching you.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrapsScreen(
     onBack: () -> Unit,
@@ -156,16 +148,7 @@ fun TrapsScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Trappole") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Trappole", onBack = onBack) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -199,7 +182,7 @@ fun TrapsScreen(
                     TrapKind.entries.forEach { k ->
                         KindCard(k.label, k.description, kind == k, bank.filter { it.trapKind == k }, states) { kind = k }
                     }
-                    Button(onClick = { start() }, enabled = bank.isNotEmpty(), modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = bank.isNotEmpty(), onClick = { start() }, label = "Start")
                 }
 
                 TrapPhase.ASKING -> {
@@ -258,7 +241,7 @@ fun TrapsScreen(
                                 check()
                             }
                             if (verdict == null && !judging) {
-                                Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
+                                CheckButton(enabled = typed.isNotBlank(), onClick = check)
                             }
                             if (judging) {
                                 Text("Yours is different from the model. Did you avoid the trap?", style = MaterialTheme.typography.bodyMedium)
@@ -282,7 +265,7 @@ fun TrapsScreen(
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
                             Text(q.trap.why, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
                         }
-                        Button(onClick = { next() }, modifier = Modifier.fillMaxWidth()) { Text("Continue") }
+                        CheckButton(enabled = true, onClick = { next() }, label = "Continue")
                     }
                 }
 
@@ -299,13 +282,14 @@ fun TrapsScreen(
                             }
                         }
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = TrapPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Choose the kind") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { start() },
+                        changeLabel = "Choose the kind",
+                        onChange = { phase = TrapPhase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

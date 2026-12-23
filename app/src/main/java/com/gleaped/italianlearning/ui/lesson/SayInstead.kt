@@ -1,9 +1,13 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import com.gleaped.italianlearning.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,7 +57,8 @@ fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = f
             TextButton(onClick = { SpeakAnswers.preferred = false }) { Text("Type instead") }
         } else {
             TextButton(onClick = { SpeakAnswers.preferred = true }) {
-                Text("🎤 Say it instead", color = MaterialTheme.colorScheme.primary)
+                Icon(painterResource(R.drawable.ic_mic), contentDescription = null, modifier = Modifier.padding(end = 8.dp).size(20.dp))
+                Text("Say it instead")
             }
         }
     }

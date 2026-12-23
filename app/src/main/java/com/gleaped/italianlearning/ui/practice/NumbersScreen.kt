@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -13,22 +14,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,7 +46,6 @@ private enum class NumPhase { SETUP, ASKING, SUMMARY }
  * "Numeri al volo": numbers, prices, times, dates, years and phone numbers read out in Italian
  * and typed as digits. Never runs out; the ones missed come round again at the end.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NumbersScreen(
     onBack: () -> Unit,
@@ -102,16 +93,7 @@ fun NumbersScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Numeri al volo") },
-                navigationIcon = {
-                    IconButton(onClick = { tts.stop(); onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                },
-            )
-        },
-    ) { padding ->
+    DrillScaffold("Numeri al volo", onBack = { tts.stop(); onBack() }) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -146,7 +128,7 @@ fun NumbersScreen(
                         }
                         Switch(checked = fast, onCheckedChange = { fast = it })
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    CheckButton(enabled = true, onClick = { start() }, label = "Start")
                 }
 
                 NumPhase.ASKING -> {
@@ -189,7 +171,7 @@ fun NumbersScreen(
                     )
                     val r = result
                     if (r == null) {
-                        Button(onClick = check, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Check") }
+                        CheckButton(enabled = typed.isNotBlank(), onClick = check)
                     } else {
                         Text(
                             if (r) "Preso!" else "Non proprio.",
@@ -198,7 +180,8 @@ fun NumbersScreen(
                         )
                         Text(item.shown, style = MaterialTheme.typography.headlineMedium)
                         Text(item.spoken, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Button(
+                        CheckButton(
+                            enabled = true,
                             onClick = {
                                 typed = ""
                                 result = null
@@ -211,8 +194,8 @@ fun NumbersScreen(
                                     else -> phase = NumPhase.SUMMARY
                                 }
                             },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Continue") }
+                            label = "Continue",
+                        )
                     }
                 }
 
@@ -223,13 +206,14 @@ fun NumbersScreen(
                         Text("The ones that got away:", style = MaterialTheme.typography.titleSmall)
                         missed.forEach { Text("${it.shown}  ·  ${it.spoken}", style = MaterialTheme.typography.bodyMedium) }
                     }
-                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Another round") }
-                    OutlinedButton(onClick = { phase = NumPhase.SETUP }, modifier = Modifier.fillMaxWidth()) { Text("Change the level") }
-                    if (onFinished != null) {
-                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                    } else {
-                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
-                    }
+                    RoundEnd(
+                        onAgain = { start() },
+                        changeLabel = "Change the level",
+                        onChange = { phase = NumPhase.SETUP },
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
+                        onBack = onBack,
+                    )
                 }
             }
         }

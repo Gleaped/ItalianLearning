@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.gleaped.italianlearning.ui.progress.NotebookSection
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
@@ -26,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -190,7 +190,7 @@ fun PracticeHubScreen(
     Scaffold(
         topBar = {
             if (onBack != null) {
-                TopAppBar(
+                ItalianoTopBar(
                     title = { Text(door?.title ?: "Pratica") },
                     navigationIcon = {
                         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
