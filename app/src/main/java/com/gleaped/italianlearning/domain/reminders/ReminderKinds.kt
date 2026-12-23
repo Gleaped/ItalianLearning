@@ -26,19 +26,6 @@ object ReminderRotation {
         ReminderKind.NEXT_LESSON,
     )
 
-    /** With this many cards ready, review takes every other reminder, whatever the rotation says. */
-    const val REVIEW_PRESSURE = 20
-
-    /**
-     * [order], adjusted to need: when [reviewReady] cards are waiting and there are many of
-     * them, every second reminder starts with review.
-     */
-    fun order(sequence: Long, allowed: Set<ReminderKind>, reviewReady: Int): List<ReminderKind> {
-        val base = order(sequence, allowed)
-        val pressing = reviewReady >= REVIEW_PRESSURE && ReminderKind.REVIEW in allowed && Math.floorMod(sequence, 2L) == 0L
-        return if (pressing) listOf(ReminderKind.REVIEW) + base.filter { it != ReminderKind.REVIEW } else base
-    }
-
     fun order(sequence: Long, allowed: Set<ReminderKind>): List<ReminderKind> {
         val start = Math.floorMod(sequence, pattern.size.toLong()).toInt()
         val result = LinkedHashSet<ReminderKind>()
@@ -126,7 +113,8 @@ object ReminderComposer {
             title = if (correct) "Giusto! ✓" else "Non proprio",
             body = body,
             bigText = big,
-            target = ReminderTarget.Challenge(tip.unitId, tip.id),
+            // The question has just been answered: a tap leads on, not back to it.
+            target = ReminderTarget.Today,
             tipId = tip.id,
         )
     }
@@ -169,7 +157,7 @@ object ReminderComposer {
     private val reviewTitles = listOf(
         "Qualche parola da ripassare?",
         "Due minuti di ripasso?",
-        "Le tue parole ti aspettano",
+        "Ripassiamo due parole?",
     )
 
     fun review(cardCount: Int, seed: Long): ReminderContent {

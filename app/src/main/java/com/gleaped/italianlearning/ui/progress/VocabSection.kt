@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.progress
 
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.setValue
@@ -70,6 +71,9 @@ fun VocabSection() {
         value = VocabLoad.Ready(profile)
     }
 
+    // Whoever starts higher up is credited with the levels below, and the line says so.
+    val fromStart by produceState(true) { value = container.settings.current().startLevel == StartLevel.A1 }
+
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Il tuo vocabolario", style = MaterialTheme.typography.titleLarge)
         when (val l = load) {
@@ -84,7 +88,8 @@ fun VocabSection() {
                 val level = VocabSize.levelFor(p.estimate)
                 val next = VocabSize.nextMark(p.estimate)
                 Text(
-                    "About ${"%,d".format(p.estimate)} of the ${"%,d".format(VocabSize.BAND * VocabSize.BANDS)} commonest words met in the course" +
+                    "About ${"%,d".format(p.estimate)} of the ${"%,d".format(VocabSize.BAND * VocabSize.BANDS)} commonest words" +
+                        (if (fromStart) " met in the course" else ", counting the levels below yours") +
                         (level?.let { ", around the usual size for $it" } ?: "") + ".",
                     style = MaterialTheme.typography.bodyLarge,
                 )

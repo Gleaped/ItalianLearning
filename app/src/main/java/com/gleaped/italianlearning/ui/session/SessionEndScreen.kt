@@ -1,5 +1,12 @@
 package com.gleaped.italianlearning.ui.session
 
+import com.gleaped.italianlearning.ui.home.dayInput
+import com.gleaped.italianlearning.ui.home.OverviewViewModel
+import com.gleaped.italianlearning.domain.practice.SessionStep
+import com.gleaped.italianlearning.domain.practice.SessionLength
+import com.gleaped.italianlearning.domain.practice.DayPlan
+import androidx.compose.ui.text.style.TextAlign
+import androidx.lifecycle.viewmodel.compose.viewModel
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -35,8 +42,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.db.ReminderEntity
-import com.gleaped.italianlearning.content.Lesson
-import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.progress.HearIt
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.reminders.Notifications
@@ -61,7 +66,7 @@ private const val REMINDER_HOUR = 19
  * Never a score, never what is still waiting.
  */
 @Composable
-fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
+fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
     val container = LocalAppContainer.current
     val tts = container.tts
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -75,12 +80,13 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
             .filter { tts.hasVoiceFor(it, second = AudioKey.autoVoice(it) == AudioKey.VOICE_SECOND) }
             .let { lines -> lines.lastOrNull { AudioKey.autoVoice(it) == voice } ?: lines.lastOrNull() }
     }
-    val tomorrow by produceState<Lesson?>(null) {
-        val content = container.content.load()
-        val now = container.settings.current()
-        value = CourseProgress(content.course, content.units, container.learning.completedLessonIds.first(), now.unlockAllUnits, now.startLevel)
-            .nextLesson()?.second
-    }
+    val overview by viewModel<OverviewViewModel>(factory = OverviewViewModel.factory(container)).overview.collectAsStateWithLifecycle()
+    val round by container.settings.sessionCount.collectAsStateWithLifecycle(0)
+    val length by container.settings.sessionLength.collectAsStateWithLifecycle(SessionLength.NORMAL)
+    // The round has moved on by now, so this is tomorrow's plan, and the line below names what it really holds.
+    val plan = overview?.let { dayInput(it, round, LocalDate.now().toEpochDay()) }
+    val tomorrow = plan?.let { DayPlan.highlight(DayPlan.plan(length, it.copy(speakDoneToday = false, daysAway = 0))) }
+    val more = plan?.let(DayPlan::more)
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),
@@ -126,12 +132,13 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
         ReminderQuestion()
         tomorrow?.let { next ->
             // A line of it to hear, when it is recorded: something to be curious about.
-            val taste = remember(next) {
-                HearIt.taste(next)?.takeIf { tts.hasVoiceFor(it.text, second = it.man ?: (AudioKey.autoVoice(it.text) == AudioKey.VOICE_SECOND)) }
+            val lesson = overview?.content?.units?.get(next.unitId)?.lessons?.firstOrNull { it.id == next.lessonId }
+            val taste = remember(lesson) {
+                lesson?.let(HearIt::taste)?.takeIf { tts.hasVoiceFor(it.text, second = it.man ?: (AudioKey.autoVoice(it.text) == AudioKey.VOICE_SECOND)) }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Domani: ${next.title}", style = MaterialTheme.typography.bodyLarge)
+                    Text("Domani: ${next.label}", style = MaterialTheme.typography.bodyLarge)
                     if (taste != null) {
                         Text("Hear how it starts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -147,7 +154,9 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) { Text("A domani") }
-        TextButton(onClick = onMore, modifier = Modifier.fillMaxWidth()) { Text("Ancora un po'? A little more") }
+        TextButton(onClick = { onMore(more) }, modifier = Modifier.fillMaxWidth()) {
+            Text("Ancora un po'? " + (more?.label ?: "A little more"), textAlign = TextAlign.Center)
+        }
     }
 }
 

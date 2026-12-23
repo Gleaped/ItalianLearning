@@ -81,11 +81,31 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit,
     // Main path first (A1 → C1), then exam prep, then refreshers.
     val levels = course.levels.sortedBy { when { it.remedial -> 2; it.isExam -> 1; else -> 0 } }
     val progress = o.progress.levelProgress().associateBy { it.levelId }
+    val next = o.progress.nextLesson()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        // Where the learner is, one tap away: the levels below are a map, not a menu.
+        next?.let { (unit, lesson) ->
+            item(key = "next") {
+                Card(
+                    onClick = { onOpenUnit(unit.id) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                ) {
+                    Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Continua", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                            Text(lesson.title, style = MaterialTheme.typography.titleMedium)
+                            Text(unit.title, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                    }
+                }
+            }
+        }
         // The grammar reference sits with the course it explains, one tap from the levels.
         item(key = "grammar") {
             OutlinedCard(onClick = onOpenGrammar, modifier = Modifier.fillMaxWidth()) {
@@ -115,6 +135,7 @@ fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit,
                 ),
             ) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (next?.first?.level == level.id) Text("Sei qui", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     Text(level.title, style = MaterialTheme.typography.titleLarge)
                     if (level.description.isNotBlank()) {
                         Text(level.description, style = MaterialTheme.typography.bodyMedium)
@@ -235,6 +256,9 @@ private fun UnitRow(ref: UnitRef, o: Overview, onOpenUnit: (String) -> Unit) {
             Column(Modifier.weight(1f)) {
                 if (ref.track == "congiuntivo") {
                     Text("Percorso congiuntivo", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                }
+                if (o.progress.nextLesson()?.first?.id == ref.id) {
+                    Text("Sei qui", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 }
                 Text(ref.title, style = MaterialTheme.typography.titleMedium)
                 if (ref.summary.isNotBlank()) Text(ref.summary, style = MaterialTheme.typography.bodyMedium)

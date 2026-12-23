@@ -152,8 +152,7 @@ private fun ScenarioList(scenarios: List<Scenario>, picked: String?, onLevel: (S
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            "Talk with a partner who answers what you say. Ask questions too: “Come si dice…?”, “Un momento” and “Può ripetere?” all work. " +
-                "Corrections come at the end.",
+            "They answer what you say. Corrections come at the end.",
             style = MaterialTheme.typography.bodyMedium,
         )
         if (scenarios.isEmpty()) Text("No scenes were found.", style = MaterialTheme.typography.bodyLarge)

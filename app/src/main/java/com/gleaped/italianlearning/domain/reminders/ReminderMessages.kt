@@ -11,13 +11,13 @@ object ReminderMessages {
     private val regular = listOf(
         ReminderMessage("Un caffè e un po' d'italiano? ☕", "A coffee and a little Italian? A short lesson is ready when you are."),
         ReminderMessage("Ti va di fare due minuti?", "Fancy two minutes? Even one exercise counts."),
-        ReminderMessage("Piano piano si va lontano", "Slowly, slowly you go far. Your next lesson is waiting."),
+        ReminderMessage("Piano piano si va lontano", "Slowly, slowly you go far. A short lesson is there when you like."),
         ReminderMessage("Ciao! Facciamo un po' di pratica?", "Hi! Fancy a bit of practice?"),
         ReminderMessage("Qualche parola nuova?", "A few new words? Your review cards are here whenever you like."),
         ReminderMessage("Che bello imparare insieme", "Nice to learn together. Pick up where you left off."),
         ReminderMessage("Un momento per te", "A moment for yourself, in Italian."),
         ReminderMessage("Sempre avanti!", "Onwards! A quick lesson fits in nicely right now."),
-        ReminderMessage("Ascolta, ripeti, sorridi", "Listen, repeat, smile. Your Italian is waiting."),
+        ReminderMessage("Ascolta, ripeti, sorridi", "Listen, repeat, smile. Two minutes are plenty."),
         ReminderMessage("Oggi impariamo qualcosa di nuovo?", "Shall we learn something new today?"),
     )
 
