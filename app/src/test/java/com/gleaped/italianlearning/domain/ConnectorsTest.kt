@@ -60,6 +60,17 @@ class ConnectorsTest {
     }
 
     @Test
+    fun wordFamiliesAreWellFormed() {
+        val families = ConnectorDrill.parse(File("src/main/assets/practice/families.json").readText())
+        assertTrue(families.size >= 60)
+        assertEquals(families.size, families.map { it.id }.toSet().size)
+        families.forEach { g ->
+            assertEquals(g.s, 1, g.s.split("___").size - 1)
+            assertTrue(g.s, g.wrong.toSet().size == 3 && g.answer !in g.wrong && g.en.isNotBlank() && g.why.isNotBlank())
+        }
+    }
+
+    @Test
     fun collocationBankIsWellFormedAndUnambiguous() {
         val coll = ConnectorDrill.parse(File("src/main/assets/practice/collocations.json").readText())
         assertTrue(coll.size >= 60)

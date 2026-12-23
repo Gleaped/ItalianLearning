@@ -77,4 +77,13 @@ class CoreWordsTest {
     fun theListIsWhole() {
         assertTrue("${words.size} words", words.size > 2300)
     }
+
+    @Test
+    fun aWordKnownOnlyFromANameIsNotOffered() {
+        assertTrue(CoreDeck.onlyAsAName("alice", "\"Di chi sono questi libri?\" \"Sono di Alice.\""))
+        assertTrue(CoreDeck.onlyAsAName("corea", "Questa è la tua prima volta in Corea?"))
+        assertFalse(CoreDeck.onlyAsAName("fontana", "Fontana e giardino sono chiusi."))
+        assertFalse(CoreDeck.onlyAsAName("pasqua", "A Pasqua, anzi ogni pasqua, torno a casa."))
+        assertFalse(CoreDeck.onlyAsAName("casa", null))
+    }
 }

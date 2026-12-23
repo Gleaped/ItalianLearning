@@ -34,6 +34,7 @@ enum class DailyDrill(val label: String, val route: String) {
     FORMAL("Dare del Lei", "formal"),
     CONNECTORS("Connettivi", "connectors"),
     COLLOCATIONS("Collocazioni", "collocations"),
+    FAMILIES("Famiglie di parole", "families"),
     EARS("Orecchio", "ears"),
     ;
 
@@ -50,10 +51,11 @@ enum class DailyDrill(val label: String, val route: String) {
             else -> null
         }
 
-        /** The drills a learner at [level] can already do; the others need B1 grammar. */
+        /** The drills a learner at [level] can already do; the others need B1 grammar, and word families a B2 vocabulary. */
         fun suited(level: String): Set<DailyDrill> = when (level) {
             "A1" -> setOf(NUMBERS, EARS)
             "A2" -> setOf(NUMBERS, VERBS, PREPOSITIONS, EARS)
+            "B1" -> entries.toSet() - FAMILIES
             else -> entries.toSet()
         }
 

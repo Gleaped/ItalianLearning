@@ -100,11 +100,27 @@ object CoreDeck {
         if (row.lemma.lowercase() in known || row.lemma.lowercase() in NOT_OFFERED) return false
         if (row.core == null && row.glosses.take(2).any { COARSE.containsMatchIn(it) }) return false
         if (row.core == null && row.freqRank != null && row.freqRank <= completeTo) return false
+        if (row.core == null && onlyAsAName(row.lemma, row.exampleIt)) return false
         // "lamentarsi" on the card of "lamentare" may be taught already.
         if (knownWords(listOf(front(row))).any { it in known }) return false
         if (row.lemma.any { it.isDigit() || it == ' ' }) return false
         return back(row) != null
     }
+
+    /**
+     * True when [example] knows [word] only as a name: "Sono di Alice." says nothing about the anchovy, and a word
+     * whose frequency comes from a name is not a common one. A capital that opens the sentence proves nothing.
+     */
+    fun onlyAsAName(word: String, example: String?): Boolean {
+        if (example == null || word.first().isUpperCase()) return false
+        val found = WORD.findAll(example).filter { it.value.equals(word, ignoreCase = true) }.toList()
+        return found.isNotEmpty() && found.all { it.value.first().isUpperCase() } && found.any { m ->
+            val before = example.substring(0, m.range.first).trimEnd(' ', '"', '“', '«', '\'', '’', '(', '-', '—')
+            before.isNotEmpty() && before.last() !in ".!?…:"
+        }
+    }
+
+    private val WORD = Regex("\\p{L}+")
 
     /** Up to [limit] usable rows from [rows] (already in frequency order). */
     fun select(rows: List<LemmaRow>, known: Set<String>, limit: Int, completeTo: Int = 0): List<LemmaRow> =

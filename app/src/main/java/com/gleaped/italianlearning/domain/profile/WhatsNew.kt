@@ -66,7 +66,7 @@ object WhatsNew {
         WhatsNewNote(55, "New: for the exam, the simulations now give two sentences to join your own way, texts show a mark for every gap, and in the oral role-play the examiner answers back. Half-done papers and lessons are all kept."),
         WhatsNewNote(56, "New: the lessons' voices turn your music down while they speak, stop when a call comes in or the earbuds come out, and Conversazione understands a plain sì, alle 7 and I can't on Friday."),
         WhatsNewNote(57, "New: a session for the walk or the bus. Under the plan on Oggi, In giro? is fifteen hands-free minutes to hear and say, and it counts as your day. Radio now lasts ten minutes, goes on by itself and plays the story too, and your earbuds can skip or repeat."),
-        WhatsNewNote(58, "New: more to do after B2. A unit about what Italians mean but don't say (irony, a kind refusal, words for hard moments), four recordings of people talking as they really do, a friend with a very big favour to ask, and gossip at the coffee machine. When the course is done, the daily plan goes on with your own writing and speaking."),
+        WhatsNewNote(58, "New: more to do after B2. A unit about what Italians mean but don't say (irony, a kind refusal, words for hard moments), four recordings of people talking as they really do, a friend with a very big favour to ask, gossip at the coffee machine, and a drill on word families. When the course is done, the daily plan goes on with your own writing and speaking."),
         WhatsNewNote(59, "New: your diary and essays are safer. Every text is kept, a draft goes away only once the text is really stored, and a backup can be restored without staying on the screen."),
     )
 

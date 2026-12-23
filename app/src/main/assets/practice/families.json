@@ -1,0 +1,784 @@
+{
+ "gaps": [
+  {
+   "id": "f0",
+   "s": "La sua ___ ha sorpreso tutti.",
+   "en": "from “decidere”",
+   "answer": "decisione",
+   "wrong": [
+    "decidenza",
+    "decidimento",
+    "decisura"
+   ],
+   "why": "-ere verbs with a participle in -so often give -sione: deciso, decisione.",
+   "level": "B2"
+  },
+  {
+   "id": "f1",
+   "s": "Ha parlato con un tono molto ___.",
+   "en": "from “decidere”",
+   "answer": "deciso",
+   "wrong": [
+    "decisivo",
+    "decidente",
+    "decisionale"
+   ],
+   "why": "Deciso is said of a person or tone that does not hesitate; decisivo is what settles a matter.",
+   "level": "B2"
+  },
+  {
+   "id": "f2",
+   "s": "È stato il gol ___ della partita.",
+   "en": "from “decidere”",
+   "answer": "decisivo",
+   "wrong": [
+    "deciso",
+    "decisionale",
+    "decidibile"
+   ],
+   "why": "Decisivo: it settles the result.",
+   "level": "C1"
+  },
+  {
+   "id": "f3",
+   "s": "La ___ del ponte è durata tre anni.",
+   "en": "from “costruire”",
+   "answer": "costruzione",
+   "wrong": [
+    "costruimento",
+    "costruttura",
+    "costruitura"
+   ],
+   "why": "Costruire, costruzione.",
+   "level": "B2"
+  },
+  {
+   "id": "f4",
+   "s": "Accetto volentieri le critiche ___.",
+   "en": "from “costruire”",
+   "answer": "costruttive",
+   "wrong": [
+    "costruite",
+    "costruttrici",
+    "costruibili"
+   ],
+   "why": "Costruttivo: that helps to build something.",
+   "level": "B2"
+  },
+  {
+   "id": "f5",
+   "s": "Ci vuole molta ___ per imparare uno strumento.",
+   "en": "from “costante”",
+   "answer": "costanza",
+   "wrong": [
+    "costantezza",
+    "constatazione",
+    "costantità"
+   ],
+   "why": "Costante, costanza. Constatazione comes from constatare.",
+   "level": "C1"
+  },
+  {
+   "id": "f6",
+   "s": "La ___ dei prezzi preoccupa le famiglie.",
+   "en": "from “crescere”",
+   "answer": "crescita",
+   "wrong": [
+    "crescenza",
+    "cresciuta",
+    "crescimento"
+   ],
+   "why": "Crescere, la crescita.",
+   "level": "B2"
+  },
+  {
+   "id": "f7",
+   "s": "La cucina italiana ha un successo ___ in tutto il mondo.",
+   "en": "from “crescere”",
+   "answer": "crescente",
+   "wrong": [
+    "cresciuto",
+    "accrescitivo",
+    "crescitore"
+   ],
+   "why": "Crescente: that keeps growing.",
+   "level": "C1"
+  },
+  {
+   "id": "f8",
+   "s": "Ti ringrazio per la ___.",
+   "en": "from “disponibile”",
+   "answer": "disponibilità",
+   "wrong": [
+    "disponibilezza",
+    "disposizione",
+    "disponibilanza"
+   ],
+   "why": "Adjectives in -ile give -ilità.",
+   "level": "B2"
+  },
+  {
+   "id": "f9",
+   "s": "La ___ dell'acqua è migliorata.",
+   "en": "from “quale”",
+   "answer": "qualità",
+   "wrong": [
+    "qualifica",
+    "qualificazione",
+    "qualitezza"
+   ],
+   "why": "Qualità; qualifica is a job title.",
+   "level": "B2"
+  },
+  {
+   "id": "f10",
+   "s": "Il medico gli ha consigliato un ___ graduale.",
+   "en": "from “cambiare”",
+   "answer": "cambiamento",
+   "wrong": [
+    "cambiatura",
+    "cambiazione",
+    "cambiaggio"
+   ],
+   "why": "Cambiare, cambiamento.",
+   "level": "B2"
+  },
+  {
+   "id": "f11",
+   "s": "L'___ del treno è previsto per le nove.",
+   "en": "from “arrivare”",
+   "answer": "arrivo",
+   "wrong": [
+    "arrivata",
+    "arrivamento",
+    "arrivazione"
+   ],
+   "why": "Some -are verbs simply drop the ending: arrivo, ritorno, inizio.",
+   "level": "B2"
+  },
+  {
+   "id": "f12",
+   "s": "Dopo la ___ siamo andati a festeggiare.",
+   "en": "from “vincere”",
+   "answer": "vittoria",
+   "wrong": [
+    "vincita",
+    "vinta",
+    "vittorianza"
+   ],
+   "why": "Vittoria is for a match or a war; vincita is money won.",
+   "level": "B2"
+  },
+  {
+   "id": "f13",
+   "s": "La ___ alla lotteria gli ha cambiato la vita.",
+   "en": "from “vincere”",
+   "answer": "vincita",
+   "wrong": [
+    "vittoria",
+    "vinta",
+    "vincenza"
+   ],
+   "why": "Vincita is what you win at a game of chance.",
+   "level": "C1"
+  },
+  {
+   "id": "f14",
+   "s": "È una persona di grande ___.",
+   "en": "from “gentile”",
+   "answer": "gentilezza",
+   "wrong": [
+    "gentilità",
+    "gentilanza",
+    "gentilitudine"
+   ],
+   "why": "Many adjectives of character give -ezza: gentile, triste, bello.",
+   "level": "B2"
+  },
+  {
+   "id": "f15",
+   "s": "Mi ha colpito la ___ del paesaggio.",
+   "en": "from “bello”",
+   "answer": "bellezza",
+   "wrong": [
+    "bellità",
+    "belloria",
+    "bellitudine"
+   ],
+   "why": "Bello, bellezza.",
+   "level": "B2"
+  },
+  {
+   "id": "f16",
+   "s": "La sua ___ mi ha commosso.",
+   "en": "from “sincero”",
+   "answer": "sincerità",
+   "wrong": [
+    "sincerezza",
+    "sinceranza",
+    "sinceritudine"
+   ],
+   "why": "Sincero, sincerità.",
+   "level": "B2"
+  },
+  {
+   "id": "f17",
+   "s": "Ha risposto ___, senza nascondere niente.",
+   "en": "from “sincero”",
+   "answer": "sinceramente",
+   "wrong": [
+    "sinceratamente",
+    "sincerissimo",
+    "sincerità"
+   ],
+   "why": "Adverbs in -mente start from the feminine: sincera, sinceramente.",
+   "level": "B2"
+  },
+  {
+   "id": "f18",
+   "s": "Ha reagito ___ alla notizia.",
+   "en": "from “coraggio”",
+   "answer": "coraggiosamente",
+   "wrong": [
+    "coraggiamente",
+    "coraggiosomente",
+    "coraggevolmente"
+   ],
+   "why": "Coraggio, coraggiosa, coraggiosamente.",
+   "level": "B2"
+  },
+  {
+   "id": "f19",
+   "s": "Non perdere il ___ adesso!",
+   "en": "from “coraggioso”",
+   "answer": "coraggio",
+   "wrong": [
+    "coraggiosità",
+    "coraggianza",
+    "coraggezza"
+   ],
+   "why": "The noun is il coraggio.",
+   "level": "B2"
+  },
+  {
+   "id": "f20",
+   "s": "La ___ del testo richiede un'ora.",
+   "en": "from “leggere”",
+   "answer": "lettura",
+   "wrong": [
+    "leggitura",
+    "letturazione",
+    "lezione"
+   ],
+   "why": "Leggere, lettura. Lezione is a lesson.",
+   "level": "B2"
+  },
+  {
+   "id": "f21",
+   "s": "Questo romanzo è appassionante e molto ___.",
+   "en": "from “leggere”",
+   "answer": "leggibile",
+   "wrong": [
+    "leggente",
+    "letturale",
+    "leggevole"
+   ],
+   "why": "-ibile: that can be read.",
+   "level": "B2"
+  },
+  {
+   "id": "f22",
+   "s": "La sua scrittura è ___: non capisco una parola.",
+   "en": "from “leggere”",
+   "answer": "illeggibile",
+   "wrong": [
+    "inleggibile",
+    "disleggibile",
+    "sleggibile"
+   ],
+   "why": "In- becomes il- before l: illeggibile, illegale.",
+   "level": "C1"
+  },
+  {
+   "id": "f23",
+   "s": "È stato un errore ___: può capitare a tutti.",
+   "en": "from “comprendere”",
+   "answer": "comprensibile",
+   "wrong": [
+    "comprensivo",
+    "compreso",
+    "comprendibile"
+   ],
+   "why": "Comprensibile: that can be understood. Comprensivo: understanding.",
+   "level": "B2"
+  },
+  {
+   "id": "f24",
+   "s": "La direttrice è stata molto ___ con me.",
+   "en": "from “comprendere”",
+   "answer": "comprensiva",
+   "wrong": [
+    "comprensibile",
+    "compresa",
+    "comprendente"
+   ],
+   "why": "A person who understands is comprensivo.",
+   "level": "C1"
+  },
+  {
+   "id": "f25",
+   "s": "C'è stata una piccola ___ tra colleghi.",
+   "en": "from “comprendere”",
+   "answer": "incomprensione",
+   "wrong": [
+    "discomprensione",
+    "scomprensione",
+    "incomprendimento"
+   ],
+   "why": "In- + comprensione.",
+   "level": "B2"
+  },
+  {
+   "id": "f26",
+   "s": "La ___ al corso scade domani.",
+   "en": "from “iscrivere”",
+   "answer": "iscrizione",
+   "wrong": [
+    "iscrittura",
+    "iscrivazione",
+    "iscritta"
+   ],
+   "why": "Scrivere gives -scrizione in its family: iscrizione, descrizione.",
+   "level": "B2"
+  },
+  {
+   "id": "f27",
+   "s": "Ci serve una ___ precisa dell'oggetto smarrito.",
+   "en": "from “descrivere”",
+   "answer": "descrizione",
+   "wrong": [
+    "descrittura",
+    "descrivazione",
+    "descritta"
+   ],
+   "why": "Descrivere, descrizione.",
+   "level": "B2"
+  },
+  {
+   "id": "f28",
+   "s": "Il testo è molto ___: sembra di vedere il posto.",
+   "en": "from “descrivere”",
+   "answer": "descrittivo",
+   "wrong": [
+    "descritto",
+    "descrizionale",
+    "descrivibile"
+   ],
+   "why": "-ivo: that describes.",
+   "level": "C1"
+  },
+  {
+   "id": "f29",
+   "s": "La ___ dell'albergo è ottima.",
+   "en": "from “porre”",
+   "answer": "posizione",
+   "wrong": [
+    "ponenza",
+    "positura",
+    "ponimento"
+   ],
+   "why": "Porre and its family give -posizione: posizione, proposta, composizione.",
+   "level": "B2"
+  },
+  {
+   "id": "f30",
+   "s": "Accetto la tua ___.",
+   "en": "from “proporre”",
+   "answer": "proposta",
+   "wrong": [
+    "proponenza",
+    "propositura",
+    "propositiva"
+   ],
+   "why": "Proporre, proposto, la proposta.",
+   "level": "B2"
+  },
+  {
+   "id": "f31",
+   "s": "La ___ è aperta fino a settembre.",
+   "en": "from “mostrare”",
+   "answer": "mostra",
+   "wrong": [
+    "mostrazione",
+    "mostratura",
+    "mostramento"
+   ],
+   "why": "Mostrare, la mostra.",
+   "level": "B2"
+  },
+  {
+   "id": "f32",
+   "s": "La ___ della casa ci è costata un anno di lavoro.",
+   "en": "from “ristrutturare”",
+   "answer": "ristrutturazione",
+   "wrong": [
+    "ristrutturamento",
+    "ristruttura",
+    "ristrutturanza"
+   ],
+   "why": "-are verbs most often give -azione.",
+   "level": "B2"
+  },
+  {
+   "id": "f33",
+   "s": "Ogni ___ va scritta entro venerdì.",
+   "en": "from “richiedere”",
+   "answer": "richiesta",
+   "wrong": [
+    "richiedenza",
+    "richiedimento",
+    "richiedizione"
+   ],
+   "why": "Richiedere, richiesto, la richiesta.",
+   "level": "B2"
+  },
+  {
+   "id": "f34",
+   "s": "Aspetto ancora una ___ alla mia lettera.",
+   "en": "from “rispondere”",
+   "answer": "risposta",
+   "wrong": [
+    "rispondenza",
+    "risposizione",
+    "rispondimento"
+   ],
+   "why": "Rispondere, risposto, la risposta.",
+   "level": "B2"
+  },
+  {
+   "id": "f35",
+   "s": "È una persona ___: di lei ti puoi fidare.",
+   "en": "from “fidarsi”",
+   "answer": "affidabile",
+   "wrong": [
+    "fidatamente",
+    "fidabile",
+    "affidante"
+   ],
+   "why": "Affidabile: that you can rely on.",
+   "level": "C1"
+  },
+  {
+   "id": "f36",
+   "s": "Tra noi c'è una ___ totale.",
+   "en": "from “fidarsi”",
+   "answer": "fiducia",
+   "wrong": [
+    "fidanza",
+    "fidazione",
+    "fidità"
+   ],
+   "why": "Fidarsi, la fiducia.",
+   "level": "B2"
+  },
+  {
+   "id": "f37",
+   "s": "Siamo ___: andrà tutto bene.",
+   "en": "from “fidarsi”",
+   "answer": "fiduciosi",
+   "wrong": [
+    "fidati",
+    "fiduciari",
+    "fidabili"
+   ],
+   "why": "Fiducioso: full of trust in how things will go.",
+   "level": "C1"
+  },
+  {
+   "id": "f38",
+   "s": "La ___ delle lingue apre molte porte.",
+   "en": "from “conoscere”",
+   "answer": "conoscenza",
+   "wrong": [
+    "conoscimento",
+    "conoscitura",
+    "conoscibilità"
+   ],
+   "why": "Conoscere, conoscenza.",
+   "level": "B2"
+  },
+  {
+   "id": "f39",
+   "s": "È un pittore quasi ___ fuori dall'Italia.",
+   "en": "from “conoscere”",
+   "answer": "sconosciuto",
+   "wrong": [
+    "disconosciuto",
+    "inconosciuto",
+    "conoscente"
+   ],
+   "why": "S- makes the opposite: conosciuto, sconosciuto.",
+   "level": "B2"
+  },
+  {
+   "id": "f40",
+   "s": "Ho incontrato un vecchio ___.",
+   "en": "from “conoscere”",
+   "answer": "conoscente",
+   "wrong": [
+    "conosciuto",
+    "conoscitore",
+    "conoscenza"
+   ],
+   "why": "Un conoscente is an acquaintance; un conoscitore knows a subject well.",
+   "level": "C1"
+  },
+  {
+   "id": "f41",
+   "s": "La ___ della squadra è stata una sorpresa.",
+   "en": "from “sconfiggere”",
+   "answer": "sconfitta",
+   "wrong": [
+    "sconfitto",
+    "sconfiggenza",
+    "sconfittura"
+   ],
+   "why": "Sconfiggere, sconfitto, la sconfitta.",
+   "level": "B2"
+  },
+  {
+   "id": "f42",
+   "s": "La ___ è il problema principale del quartiere.",
+   "en": "from “sicuro”",
+   "answer": "sicurezza",
+   "wrong": [
+    "sicurità",
+    "sicuranza",
+    "sicuritudine"
+   ],
+   "why": "Sicuro, sicurezza.",
+   "level": "B2"
+  },
+  {
+   "id": "f43",
+   "s": "La sua ___ in pubblico si nota subito.",
+   "en": "from “sicuro”",
+   "answer": "insicurezza",
+   "wrong": [
+    "dissicurezza",
+    "sicuritezza",
+    "assicurazione"
+   ],
+   "why": "In- + sicurezza. Assicurazione is insurance.",
+   "level": "B2"
+  },
+  {
+   "id": "f44",
+   "s": "Il tuo aiuto è stato ___.",
+   "en": "from “dispensare”",
+   "answer": "indispensabile",
+   "wrong": [
+    "dispensabile",
+    "dispensato",
+    "sdispensabile"
+   ],
+   "why": "Indispensabile: that you cannot do without.",
+   "level": "C1"
+  },
+  {
+   "id": "f45",
+   "s": "Che ___! Ho dimenticato il compleanno di Elisa.",
+   "en": "from “vergognarsi”",
+   "answer": "vergogna",
+   "wrong": [
+    "vergognanza",
+    "vergognosità",
+    "vergognezza"
+   ],
+   "why": "Vergognarsi, la vergogna.",
+   "level": "B2"
+  },
+  {
+   "id": "f46",
+   "s": "I prezzi sono ___: qui non compro più niente.",
+   "en": "from “vergognarsi”",
+   "answer": "vergognosi",
+   "wrong": [
+    "vergognati",
+    "vergognanti",
+    "vergognevoli"
+   ],
+   "why": "-oso: full of; vergognoso is shameful.",
+   "level": "C1"
+  },
+  {
+   "id": "f47",
+   "s": "La ___ della macchina costa più della macchina.",
+   "en": "from “riparare”",
+   "answer": "riparazione",
+   "wrong": [
+    "riparo",
+    "riparatura",
+    "riparamento"
+   ],
+   "why": "Riparazione is a repair; riparo is a shelter.",
+   "level": "B2"
+  },
+  {
+   "id": "f48",
+   "s": "La sua ___ di vivere è contagiosa.",
+   "en": "from “gioioso”",
+   "answer": "gioia",
+   "wrong": [
+    "gioiosità",
+    "gioianza",
+    "gioiezza"
+   ],
+   "why": "Gioioso comes from gioia.",
+   "level": "B2"
+  },
+  {
+   "id": "f49",
+   "s": "Ho ricevuto un ___ aumento di stipendio.",
+   "en": "from “notare”",
+   "answer": "notevole",
+   "wrong": [
+    "notabile",
+    "notato",
+    "annotato"
+   ],
+   "why": "Notevole: worth noting, considerable.",
+   "level": "C1"
+  },
+  {
+   "id": "f50",
+   "s": "Il direttore vuole ___ gli orari.",
+   "en": "from “semplice”",
+   "answer": "semplificare",
+   "wrong": [
+    "semplicire",
+    "semplicizzare",
+    "semplare"
+   ],
+   "why": "-ificare means to make: semplificare, chiarificare.",
+   "level": "C1"
+  },
+  {
+   "id": "f51",
+   "s": "Bisogna ___ il servizio.",
+   "en": "from “moderno”",
+   "answer": "modernizzare",
+   "wrong": [
+    "modernificare",
+    "modernare",
+    "ammodernizzare"
+   ],
+   "why": "-izzare: modernizzare, organizzare.",
+   "level": "C1"
+  },
+  {
+   "id": "f52",
+   "s": "Con il sole la pelle si ___.",
+   "en": "from “rosso”",
+   "answer": "arrossa",
+   "wrong": [
+    "rossifica",
+    "rossizza",
+    "arrossata"
+   ],
+   "why": "A- + color + -are: arrossare. People arrossire when embarrassed.",
+   "level": "C1"
+  },
+  {
+   "id": "f53",
+   "s": "Le giornate si ___.",
+   "en": "from “lungo”",
+   "answer": "allungano",
+   "wrong": [
+    "lunghizzano",
+    "dilungano",
+    "lungheggiano"
+   ],
+   "why": "Allungare: to make longer. Dilungarsi is to talk too long.",
+   "level": "C1"
+  },
+  {
+   "id": "f54",
+   "s": "Vorrei ___ le spese.",
+   "en": "from “mezzo”",
+   "answer": "dimezzare",
+   "wrong": [
+    "mezzare",
+    "ammezzare",
+    "smezzificare"
+   ],
+   "why": "Dimezzare: to cut in half.",
+   "level": "C1"
+  },
+  {
+   "id": "f55",
+   "s": "La città si è ___ molto negli ultimi anni.",
+   "en": "from “grande”",
+   "answer": "ingrandita",
+   "wrong": [
+    "grandita",
+    "aggrandata",
+    "grandizzata"
+   ],
+   "why": "In- + grande + -ire: ingrandire.",
+   "level": "C1"
+  },
+  {
+   "id": "f56",
+   "s": "La ___ del governo è attesa per domani.",
+   "en": "from “scegliere”",
+   "answer": "scelta",
+   "wrong": [
+    "sceglienza",
+    "scelgimento",
+    "sceltura"
+   ],
+   "why": "Scegliere, scelto, la scelta.",
+   "level": "B2"
+  },
+  {
+   "id": "f57",
+   "s": "Ha una ___ incredibile per i nomi.",
+   "en": "from “memorizzare”",
+   "answer": "memoria",
+   "wrong": [
+    "memorizzazione",
+    "memorabile",
+    "memoranza"
+   ],
+   "why": "Memoria is the gift; memorizzazione is the act of learning by heart.",
+   "level": "B2"
+  },
+  {
+   "id": "f58",
+   "s": "È stata una serata ___: ne parliamo ancora.",
+   "en": "from “memoria”",
+   "answer": "memorabile",
+   "wrong": [
+    "memoriale",
+    "memorizzata",
+    "memorosa"
+   ],
+   "why": "-abile: worth remembering.",
+   "level": "C1"
+  },
+  {
+   "id": "f59",
+   "s": "L'___ è libero per tutti.",
+   "en": "from “entrare”",
+   "answer": "ingresso",
+   "wrong": [
+    "entramento",
+    "ingressione",
+    "entranza"
+   ],
+   "why": "Entrare has two nouns: l'entrata and l'ingresso.",
+   "level": "B2"
+  }
+ ]
+}
