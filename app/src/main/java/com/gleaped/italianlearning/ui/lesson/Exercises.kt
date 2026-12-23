@@ -793,7 +793,12 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
     var question by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         e.image?.let { SceneImage(it, e.imageText) }
-        ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, second = e.manVoice)
+        val said = remember(e) { SpeakableText.italianPart(e.prompt) }
+        if (said.isEmpty()) {
+            LookupText(e.prompt, style = MaterialTheme.typography.titleLarge)
+        } else {
+            ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, speak = said, second = e.manVoice)
+        }
         if (e.keywords.isNotEmpty()) {
             Text(
                 "Try to use: " + e.keywords.joinToString(", "),

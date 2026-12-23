@@ -151,7 +151,7 @@
           "id": "a1-08-l1-e08",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Che cosa ti piace mangiare? Dì due cose.",
+          "prompt": "Che cosa ti piace mangiare? Di' due cose.",
           "keywords": [
             "mi piace",
             "mi piacciono"
@@ -676,7 +676,7 @@
           "id": "a1-08-l4-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Quante volte alla settimana fai sport? Dì una frase.",
+          "prompt": "Quante volte alla settimana fai sport? Di' una frase.",
           "keywords": [
             "volte",
             "settimana",

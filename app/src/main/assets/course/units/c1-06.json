@@ -641,7 +641,7 @@
             },
             {
               "speaker": "you",
-              "text": "Hai ragione, scusami tantissimo. Me ne sono dimenticato/a del tutto, è stata una settimana terribile.",
+              "text": "Hai ragione, scusami tantissimo. Me ne sono dimenticato del tutto, è stata una settimana terribile.",
               "hint": "Chiedi scusa e ammetti di aver dimenticato (dimenticarsene).",
               "keywords": [
                 "scusa",

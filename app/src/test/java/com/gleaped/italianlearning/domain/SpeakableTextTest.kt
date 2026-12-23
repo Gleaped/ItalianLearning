@@ -33,4 +33,30 @@ class SpeakableTextTest {
     fun `text that is only a note is kept`() {
         assertEquals("(m.)", SpeakableText.forCard("(m.)"))
     }
+
+    @Test
+    fun onlyTheHalfWithTheGapIsSaidAloud() {
+        assertEquals(
+            "Ha detto che era stanca.",
+            SpeakableText.gapPart("«Sono stanca.» → Ha detto che ___ stanca.", "«Sono stanca.» → Ha detto che era stanca."),
+        )
+        assertEquals("I posti sono limitati.", SpeakableText.gapPart("I posti sono ___. → participio", "I posti sono limitati. → participio"))
+        assertEquals("Vado a casa.", SpeakableText.gapPart("Vado ___ casa.", "Vado a casa."))
+    }
+
+    @Test
+    fun anItalianVoiceDoesNotReadEnglishTasks() {
+        assertEquals("", SpeakableText.italianPart("You are at a café. Order one coffee and three croissants."))
+        assertEquals("Che cosa fai?", SpeakableText.italianPart("Che cosa fai? Say where you work or what you study."))
+        val italian = "Sei al mercato. Chiedi un chilo di mele e mezzo chilo di pomodori."
+        assertEquals(italian, SpeakableText.italianPart(italian))
+    }
+
+    @Test
+    fun ofTwoGendersTheFirstIsSaid() {
+        assertEquals("limpido", SpeakableText.forCard("limpido/a"))
+        assertEquals("l'iscritto", SpeakableText.forCard("l'iscritto/a"))
+        assertEquals("il coinquilino", SpeakableText.forCard("il/la coinquilino/a"))
+        assertEquals("il testimone", SpeakableText.forCard("il/la testimone"))
+    }
 }

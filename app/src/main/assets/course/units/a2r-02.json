@@ -340,7 +340,7 @@
           "id": "a2r-02-l2-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
-          "prompt": "Com'eri da bambino? Dì tre cose: come eri, che cosa facevi, che cosa bevevi.",
+          "prompt": "Com'eri da bambino? Di' tre cose: come eri, che cosa facevi, che cosa bevevi.",
           "keywords": [
             "ero",
             "facevo",

@@ -73,8 +73,16 @@ def spoken_without_name(text: str):
     text = NAME_AFTER_GREETING.sub(r"\1", text)
     return None if NAME_PLACEHOLDER in text else text
 
+BECOMES = re.compile(r"\s+[→=]\s+")
+TASK_SENTENCE = re.compile(r"(?<=[.?!…])\s+")
+ENGLISH = set(
+    "the you your and say are is at with what where how one each like ask asks her she his someone see do use order "
+    "answer time meet from thing or".split()
+)
 TURN_BREAK = re.compile(r"(?:^|\s+)[–—]\s+")
 BRACKETED = re.compile(r"\s*\([^)]*\)")
+BOTH_ARTICLES = re.compile(r"\b([Ii]l|[Ll]o)/la\b")
+OTHER_ENDING = re.compile(r"(?<=[a-z][oi])/[ae]\b")
 SLOT = re.compile(r"\{(\w+)(?:\|([^}]*))?\}")
 
 
@@ -166,8 +174,23 @@ def auto_voice(text: str) -> str:
     return "b" if int(key(text, "auto")[0], 16) % 2 == 1 else "a"
 
 
+def gap_part(sentence: str) -> str:
+    """SpeakableText.gapPart: of "«Sono stanca.» → Ha detto che ___ stanca." only the half with the gap."""
+    return next((p for p in BECOMES.split(sentence) if "___" in p), sentence)
+
+
+def italian_part(task: str) -> str:
+    """SpeakableText.italianPart: a task up to its first English sentence."""
+    out = []
+    for s in TASK_SENTENCE.split(task):
+        if sum(w in ENGLISH for w in re.split(r"[^a-zàèéìòù]+", s.lower())) >= 2:
+            break
+        out.append(s)
+    return " ".join(out).strip()
+
+
 def for_card(text: str) -> str:
-    stripped = BRACKETED.sub(" ", text)
+    stripped = OTHER_ENDING.sub("", BOTH_ARTICLES.sub(r"\1", BRACKETED.sub(" ", text)))
     tidy = re.sub(r"\s+([,.;:!?])", r"\1", " ".join(stripped.split()))
     return tidy or text
 
@@ -262,7 +285,7 @@ def collect_exercise(e, out: Lines, speaker="a"):
     elif t in ("speak_repeat", "shadow"):
         out.add(e.get("text"), speaker)
     elif t == "speak_respond":
-        out.add(e.get("prompt"), speaker)
+        out.add(italian_part(e.get("prompt") or ""), speaker)
         out.add(e.get("modelAnswer"), speaker)
     elif t == "minimal_pair":
         for s in e.get("sentences", []):
@@ -314,7 +337,7 @@ def collect_say_it(e, out: Lines):
     answers = [a for a in e.get("answers", []) or [] if isinstance(a, str) and a.strip()]
     if t == "gap_fill":
         for a in answers:
-            out.add(e.get("sentence", "").replace("___", a))
+            out.add(gap_part(e.get("sentence", "")).replace("___", a))
     elif t in ("transform", "error_correction", "listen_transcribe"):
         for a in answers:
             out.add(a)

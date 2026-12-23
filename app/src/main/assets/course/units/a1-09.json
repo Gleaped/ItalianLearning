@@ -190,7 +190,7 @@
           "id": "a1-09-l1-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Hai fratelli o sorelle? Dì una frase.",
+          "prompt": "Hai fratelli o sorelle? Di' una frase.",
           "keywords": [
             "ho",
             "fratello",
@@ -200,7 +200,7 @@
             "figlio unico",
             "figlia unica"
           ],
-          "modelAnswer": "Ho una sorella e un fratello. (Non ho fratelli. / Sono figlio unico.)"
+          "modelAnswer": "Ho una sorella e un fratello."
         }
       ]
     },
@@ -527,7 +527,7 @@
           "id": "a1-09-l3-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Parla di una persona della tua famiglia. Dì due frasi.",
+          "prompt": "Parla di una persona della tua famiglia. Di' due frasi.",
           "keywords": [
             "mia",
             "mio",

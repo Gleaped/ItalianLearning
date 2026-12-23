@@ -146,7 +146,7 @@
           "id": "a2-02-l1-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
-          "prompt": "Che cosa ti è piaciuto di più nell'ultima vacanza o nell'ultima serata fuori? Dì due cose.",
+          "prompt": "Che cosa ti è piaciuto di più nell'ultima vacanza o nell'ultima serata fuori? Di' due cose.",
           "keywords": [
             "mi è piaciuto",
             "mi è piaciuta",
