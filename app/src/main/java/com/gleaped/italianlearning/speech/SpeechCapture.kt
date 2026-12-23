@@ -42,6 +42,7 @@ import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
@@ -133,16 +134,20 @@ fun SpeechCapture(
     KeepScreenOn(listening || transcribing)
     // In the background the phone silences the microphone, and nobody expects the app to go on listening
     // from a pocket: leaving the app ends the turn, and a tap starts it again.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (listening || transcribing) {
-            whisperJob?.cancel()
-            recognizer?.cancel()
-            listening = false
-            transcribing = false
-            level = 0f
-            partial = ""
-            status = null
-        }
+    fun giveUpTurn() {
+        whisperJob?.cancel()
+        recognizer?.cancel()
+        listening = false
+        transcribing = false
+        level = 0f
+        partial = ""
+        status = null
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (listening || transcribing) giveUpTurn() }
+
+    // A tap on a model while the microphone is open: the app must not take its own voice for the answer.
+    LaunchedEffect(tts) {
+        tts.started.drop(1).collect { if (listening) giveUpTurn() }
     }
 
     fun start() {

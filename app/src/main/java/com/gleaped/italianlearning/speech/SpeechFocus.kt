@@ -6,13 +6,15 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 
 /**
- * Asks other apps to go quiet while a hands-free talk runs, and says when something more important,
- * such as a phone call, takes the sound back.
+ * Asks other apps to go quiet while the app speaks, and says when something more important,
+ * such as a phone call, takes the sound back. With [duck] they only turn down, which is enough for one line.
  */
-class SpeechFocus(context: Context, private val onLost: () -> Unit) {
+class SpeechFocus(context: Context, duck: Boolean = false, private val onLost: () -> Unit) {
     private val manager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
-    private val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+    private val request = AudioFocusRequest.Builder(
+        if (duck) AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK else AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
+    )
         .setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)

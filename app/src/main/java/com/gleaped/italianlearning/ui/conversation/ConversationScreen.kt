@@ -292,8 +292,14 @@ private fun ScenePlayer(
     val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) pause() } }
     KeepScreenOn(handsFree && !ended && !paused)
     DisposableEffect(handsFree, ended, paused) {
-        if (handsFree && !ended && !paused) focus.take()
-        onDispose { focus.release() }
+        if (handsFree && !ended && !paused) {
+            tts.soundHeldByTalk = true
+            focus.take()
+        }
+        onDispose {
+            tts.soundHeldByTalk = false
+            focus.release()
+        }
     }
     // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }
