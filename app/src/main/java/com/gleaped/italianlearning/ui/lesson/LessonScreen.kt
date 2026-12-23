@@ -640,6 +640,9 @@ private fun ExamResult(usedSeconds: Int, limitSeconds: Int, percent: Int?, marks
     }
 }
 
+/** A recording of fewer words is over before there is anything to tell. */
+private const val WORTH_TELLING = 50
+
 @Composable
 private fun SummaryView(
     s: LessonUiState.Finished,
@@ -685,7 +688,7 @@ private fun SummaryView(
             val pct = (sum.correct + sum.almost * 0.5) / total
             Text(
                 when {
-                    pct >= 0.9 -> "Bravissimo! That was excellent."
+                    pct >= 0.9 -> "Eccellente! Almost nothing slipped."
                     pct >= 0.7 -> "Molto bene! Solid work."
                     pct >= 0.5 -> "Bene! A little review will make it stick."
                     s.practice -> "Good effort. These will come back tomorrow for another go."
@@ -704,7 +707,12 @@ private fun SummaryView(
         val told = remember(s.lesson) { s.lesson.exercises.filterIsInstance<Reading>().firstOrNull() }
         val learner = rememberLearnerLevel()
         val ready = learner != null && StartLevel.LEVEL_ORDER.indexOf(learner) >= StartLevel.LEVEL_ORDER.indexOf("B1")
-        if (told != null && ready && !s.practice && !s.lesson.timed && s.speechEnabled) RetellCard(told)
+        val heard = remember(s.lesson) {
+            s.lesson.exercises.filterIsInstance<ListenChoose>().map { it.audioText }.maxByOrNull { it.length }?.takeIf { it.split(' ').size >= WORTH_TELLING }
+        }
+        if (ready && !s.practice && !s.lesson.timed && s.speechEnabled) {
+            if (told != null) RetellCard(told) else if (heard != null) RetellHeardCard(heard)
+        }
         s.checkPassed?.let { passed ->
             Text(
                 if (passed) {

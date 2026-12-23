@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.LookupText
+import com.gleaped.italianlearning.ui.components.SpeakerButton
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -42,6 +44,8 @@ import kotlinx.coroutines.launch
 /** A good retelling runs one to two minutes, like the summary in the CELI oral. */
 private val RETELLING = ExamTask(kind = "text", title = "Racconta il testo", examiner = emptyList(), minSeconds = 45, maxSeconds = 120)
 
+private val RETELLING_HEARD = RETELLING.copy(title = "Racconta quello che hai sentito", minSeconds = 20)
+
 /** "Racconta il testo": after a reading, tell it back in your own words and compare with the text. */
 @Composable
 fun RetellCard(text: Reading) {
@@ -52,6 +56,22 @@ fun RetellCard(text: Reading) {
         cue = "Chi, dove, che cosa è successo, e che cosa ne pensi.",
         compareLabel = "Compare with the text",
         original = { RichText(text.passage) },
+    )
+}
+
+/** The same after a listening lesson: tell what the recording said, then compare with its words. */
+@Composable
+fun RetellHeardCard(recording: String) {
+    TellItCard(
+        task = RETELLING_HEARD,
+        fileName = "retelling.m4a",
+        invitation = "Tell what you heard in your own words. Then listen to yourself and compare. It isn't scored.",
+        cue = "Chi parla, di che cosa, e che cosa succede.",
+        compareLabel = "Compare with the recording",
+        original = {
+            SpeakerButton(recording)
+            LookupText(recording, style = MaterialTheme.typography.bodyLarge)
+        },
     )
 }
 
