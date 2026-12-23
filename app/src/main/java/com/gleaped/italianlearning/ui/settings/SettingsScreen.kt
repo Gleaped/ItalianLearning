@@ -964,7 +964,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
                     voice.pack in state.updates -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Update") }
                 }
             }
-            // With large text the buttons go below, or the description gets a column one word wide.
+            // With large text the buttons go below, or the name gets a column one word wide.
             val largeText = LocalDensity.current.fontScale > LARGE_TEXT
             Row(
                 Modifier.fillMaxWidth().selectable(selected = chosen == voice.code, role = Role.RadioButton) {
@@ -975,14 +975,17 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
             ) {
                 RadioButton(selected = chosen == voice.code, onClick = null, modifier = Modifier.padding(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(voice.name, style = MaterialTheme.typography.bodyLarge)
+                    // The buttons share the line with the name only, so the description keeps the full width.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(voice.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        if (!largeText) buttons()
+                    }
                     Text(voice.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (downloading) {
                         ProgressBar(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                     }
                     if (largeText) Row(verticalAlignment = Alignment.CenterVertically) { buttons() }
                 }
-                if (!largeText) buttons()
             }
         }
     }
