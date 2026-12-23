@@ -196,7 +196,7 @@
           "id": "a1-02-l2-e02",
           "stage": "learn",
           "title": "Un e una",
-          "body": "**A / an** is **un** (masculine) or **una** (feminine).\n\n| | maschile | femminile |\n|---|---|---|\n| before a consonant | ==un== cornetto | ==una== pizza |\n| before a vowel | ==un== amico | ==un'==amica |\n\n> Feminine words keep the a before a vowel: **un'**amica, not *un amica*.",
+          "body": "**A / an** is **un** (masculine) or **una** (feminine).\n\n| | maschile | femminile |\n|---|---|---|\n| before a consonant | ==un== cornetto | ==una== pizza |\n| before a vowel | ==un== amico | ==un'==amica |\n\n> Before a vowel, una loses its a and takes an apostrophe: **un'**amica. The masculine never has one: **un** amico.",
           "examples": [
             {
               "it": "Un caffè e una pizza.",
@@ -214,7 +214,7 @@
           "id": "a1-02-l2-e03",
           "stage": "learn",
           "title": "Uno",
-          "body": "Masculine words that start with **s + consonant**, **z** or **gn** take **uno**.\n\n| un | uno |\n|---|---|\n| ==un== gelato | ==uno== studente |\n| ==un== libro | ==uno== zaino |\n| ==un== caffè | ==uno== spritz |\n\n> **Uno** is only for masculine words. Feminine words always take **una**: una pizza.",
+          "body": "Masculine words that start with **s + consonant**, **z** or **gn** take **uno**.\n\n| un | uno |\n|---|---|\n| ==un== gelato | ==uno== studente |\n| ==un== libro | ==uno== zaino |\n| ==un== caffè | ==uno== spritz |\n\n> **Uno** is only for masculine words. Feminine words take **una**, or **un'** before a vowel: una studentessa.",
           "examples": [
             {
               "it": "Uno studente e uno zaino.",

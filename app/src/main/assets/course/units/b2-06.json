@@ -878,14 +878,14 @@
           "id": "b2-06-l5-e11",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
-          "prompt": "Il tecnico ti ha detto al telefono: «Vengo domani alle nove. Spegnete il riscaldamento e preparate la fattura.» Riferisci il messaggio alla persona che vive con te.",
+          "prompt": "Il tecnico ti ha detto al telefono: «Vengo domani alle nove. Spegnete il riscaldamento e preparate i documenti della caldaia.» Riferisci il messaggio alla persona che vive con te.",
           "keywords": [
             "ha detto che|mi ha detto che|ha spiegato che",
             "sarebbe venuto|viene|verrà|veniva",
             "di spegnere",
             "di preparare"
           ],
-          "modelAnswer": "Ha chiamato il tecnico. Ha detto che viene domani alle nove. Mi ha chiesto di spegnere il riscaldamento e di preparare la fattura."
+          "modelAnswer": "Ha chiamato il tecnico. Ha detto che viene domani alle nove. Mi ha chiesto di spegnere il riscaldamento e di preparare i documenti della caldaia."
         },
         {
           "type": "free_write",

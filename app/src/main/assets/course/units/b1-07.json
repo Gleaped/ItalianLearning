@@ -599,7 +599,7 @@
           "topic": "futuro-anteriore",
           "id": "b1-07-l4-e03",
           "title": "Il futuro anteriore: usi",
-          "body": "It marks the action that happens **first**. The second action is in the futuro semplice.\n\n| Italian | meaning |\n|---|---|\n| ==Appena avrò finito==, ti chiamerò. | As soon as I've finished, I'll call. |\n| Dopo che ==avrò letto== il libro, te lo presto. | After I've read it, I'll lend it. |\n| ==Entro== venerdì il tecnico ==avrà riparato==. | By Friday he'll have repaired it. |",
+          "body": "It marks the action that happens **first**. The second action is in the futuro semplice.\n\n| Italian | meaning |\n|---|---|\n| ==Appena avrò finito==, ti chiamerò. | As soon as I've finished, I'll call. |\n| Dopo che ==avrò letto== il libro, te lo ==presterò==. | After I've read it, I'll lend it. |\n| ==Entro== venerdì il tecnico l'==avrà riparato==. | By Friday the technician will have repaired it. |",
           "examples": [
             {
               "it": "Appena sarò arrivato, ti manderò un messaggio.",

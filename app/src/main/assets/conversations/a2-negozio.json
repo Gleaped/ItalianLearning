@@ -122,8 +122,8 @@
   {
    "id": "colour",
    "say": [
-    "Di che colore la vuole? Ce l'ho in blu, nera e verde.",
-    "Abbiamo questa giacca in blu, nera e verde. Quale preferisce?"
+    "Di che colore la vuole? Ce l'ho in blu, nero e verde.",
+    "Abbiamo questa giacca in blu, nero e verde. Quale preferisce?"
    ],
    "expect": [
     {
