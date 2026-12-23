@@ -80,7 +80,7 @@ class AppContainer(context: Context) {
         com.gleaped.italianlearning.data.phrases.PhraseRepository(appContext)
     }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
-    val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir) }
+    val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir, com.gleaped.italianlearning.data.writing.Drafts(appContext)) }
     val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {
         com.gleaped.italianlearning.data.backup.SnapshotStore(appContext.filesDir, backup)
     }

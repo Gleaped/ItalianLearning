@@ -280,7 +280,7 @@ private fun MonthlyNotice(today: Long, onProgress: () -> Unit) {
     }
     val text = when (due) {
         MonthlyLook.Kind.VOICE -> "Time to answer the same question again, and hear your voice then and now."
-        MonthlyLook.Kind.C_TEST -> "Time for the C-test again, about ten minutes. It is the same texts as last time, so part of a better score is remembering them."
+        MonthlyLook.Kind.C_TEST -> "Time for the C-test again, about ten minutes. There are two sets of texts: take the one you didn't take last time."
         null -> return
     }
     Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {

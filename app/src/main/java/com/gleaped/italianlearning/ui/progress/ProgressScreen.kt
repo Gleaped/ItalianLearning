@@ -428,7 +428,7 @@ private fun CTestSection(onTake: () -> Unit) {
     val wait = com.gleaped.italianlearning.domain.progress.CTestHistory.daysUntilRetake(all, today)
     Text("C-test", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
-        "Three short texts with half of every other word missing. Taken every four weeks, it gives a rough idea of your level between mock papers. The texts stay the same, so remembering them helps a little.",
+        "Three short texts with half of every other word missing. Taken every four weeks, it gives a rough idea of your level between mock papers. There are two sets of texts: take them in turn. A few points up or down mean nothing, a clear change does.",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

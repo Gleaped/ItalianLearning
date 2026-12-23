@@ -196,7 +196,8 @@ fun AnswerField(
             ),
             modifier = Modifier.fillMaxWidth().then(
                 if (spoken == null) Modifier else Modifier.semantics {
-                    contentDescription = spoken.first
+                    // A description replaces the text of a field for some screen readers, so it carries the text too.
+                    contentDescription = if (value.isBlank()) spoken.first else "${spoken.first}, $value"
                     spoken.second?.let { stateDescription = it }
                 },
             ),

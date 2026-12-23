@@ -22,7 +22,11 @@ object CTestHistory {
     /** Days between takes: often enough to see a trend, rare enough that the texts are not remembered. */
     const val RETAKE_DAYS = 28
 
-    private val LEVELS = mapOf("$UNIT_ID-l1" to "B1", "$UNIT_ID-l2" to "B2", "$UNIT_ID-l3" to "C1")
+    /** Two sets of texts, to take in turn: a text remembered from last time says little. */
+    private val LEVELS = mapOf(
+        "$UNIT_ID-l1" to "B1", "$UNIT_ID-l2" to "B2", "$UNIT_ID-l3" to "C1",
+        "$UNIT_ID-l4" to "B1", "$UNIT_ID-l5" to "B2", "$UNIT_ID-l6" to "C1",
+    )
     private val ORDER = listOf("B1", "B2", "C1")
 
     /** The level of the C-test text with exercise id [exerciseId], or null when it is not one. */
