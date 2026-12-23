@@ -73,7 +73,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
 
     fun play() {
         val t = text ?: return
-        tts.speakSequence(t.sentences, second = null)
+        tts.speakSequence(t.sentences, second = null, partOf = t.source)
     }
 
     Scaffold(

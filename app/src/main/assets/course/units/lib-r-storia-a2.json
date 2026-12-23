@@ -1,0 +1,755 @@
+{
+  "id": "lib-r-storia-a2",
+  "level": "LET",
+  "title": "La chiave di ottone, seconda parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «La chiave di ottone» (livello A2).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e i fatti.",
+  "lessons": [
+    {
+      "id": "lib-r-storia-a2-l1",
+      "title": "5. La fotografia",
+      "minutes": 8,
+      "goal": "Finora: Nel vecchio forno Nina e Tommaso trovano un quaderno di ricette e la foto di due ragazze.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-a2-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "5. La fotografia",
+          "passage": "Nina ha portato la fotografia a casa e l'ha guardata tutta la sera. Dietro c'erano due nomi e una data: «Ada e Lucia, dicembre 1958».\n\nIl giorno dopo è andata al bar della piazza con Tommaso. Il barista, il signor Piero, ha settantacinque anni e conosce tutti. Nina gli ha mostrato la foto.\n\n«Ma certo!» ha detto lui. «Questa è Ada Ferri. Quando ero bambino, andavo ogni mattina al forno del porto. Il suo pane era il più buono del paese.»\n\n«E l'altra ragazza?»\n\nIl signor Piero ha smesso di sorridere. «Quella è Lucia. Lavoravano insieme, erano come sorelle. Poi un giorno Lucia è partita e il forno ha chiuso. Nessuno ha mai saputo perché.»\n\n«E Ada? Abita ancora qui?»\n\n«Sì, sulla collina, nella casa con il giardino. Ma non parla volentieri di quei tempi.»",
+          "questions": [
+            {
+              "question": "Che cosa c'era dietro la fotografia?",
+              "options": [
+                "Un indirizzo",
+                "Una ricetta del pane",
+                "Due nomi e una data"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché il signor Piero conosce Ada?",
+              "options": [
+                "Comprava il pane nel suo forno",
+                "Lavorava nel suo forno",
+                "Era suo fratello"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa è successo quando Lucia è partita?",
+              "options": [
+                "Il forno ha chiuso",
+                "Ada è andata con lei",
+                "Il forno ha cambiato nome"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Dove abita Ada?",
+              "options": [
+                "Vicino al porto",
+                "Sulla collina",
+                "In piazza"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-a2-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Nina ha ___ la ___ a casa e l'ha guardata ___ la sera. Dietro c'erano due nomi e una data: «Ada e Lucia, dicembre 1958». Il ___ dopo è andata al bar ___ piazza con Tommaso.",
+          "gaps": [
+            {
+              "answers": [
+                "portato"
+              ],
+              "options": [
+                "fotografia",
+                "tutta",
+                "portato",
+                "giorno",
+                "della"
+              ]
+            },
+            {
+              "answers": [
+                "fotografia"
+              ],
+              "options": [
+                "fotografia",
+                "tutta",
+                "portato",
+                "giorno",
+                "della"
+              ]
+            },
+            {
+              "answers": [
+                "tutta"
+              ],
+              "options": [
+                "fotografia",
+                "tutta",
+                "portato",
+                "giorno",
+                "della"
+              ]
+            },
+            {
+              "answers": [
+                "giorno"
+              ],
+              "options": [
+                "fotografia",
+                "tutta",
+                "portato",
+                "giorno",
+                "della"
+              ]
+            },
+            {
+              "answers": [
+                "della"
+              ],
+              "options": [
+                "fotografia",
+                "tutta",
+                "portato",
+                "giorno",
+                "della"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l1-c1",
+          "stage": "learn",
+          "front": "smettere",
+          "back": "to stop (doing something)"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l1-c2",
+          "stage": "learn",
+          "front": "la collina",
+          "back": "hill",
+          "example": "Abita ancora qui?»  «Sì, sulla collina, nella casa con il giardino."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l1-c3",
+          "stage": "learn",
+          "front": "volentieri",
+          "back": "gladly",
+          "example": "Ma non parla volentieri di quei tempi.»"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l1-c4",
+          "stage": "learn",
+          "front": "nessuno",
+          "back": "nobody",
+          "example": "Nessuno ha mai saputo perché.»  «E Ada?"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-a2-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa hanno scoperto Nina e Tommaso al bar? Raccontalo al passato.",
+          "keywords": [
+            "ada|lucia",
+            "forno|insieme|partita|chiuso"
+          ],
+          "modelAnswer": "Al bar hanno parlato con il signor Piero. Lui ha riconosciuto Ada e Lucia. Lavoravano insieme nel forno, ma un giorno Lucia è partita."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-a2-l2",
+      "title": "6. La casa sulla collina",
+      "minutes": 8,
+      "goal": "Finora: Le ragazze della foto sono Ada e Lucia. Ada abita ancora in paese.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-a2-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "6. La casa sulla collina",
+          "passage": "Il pomeriggio seguente Nina si è messa il cappotto rosso ed è salita sulla collina. Tommaso è andato con lei e ha portato una torta di mele.\n\nHa aperto la porta una signora piccola, con i capelli bianchi. Aveva ottantasette anni, ma i suoi occhi erano giovani. All'inizio ha sorriso. Poi ha visto il cappotto ed è diventata pallida.\n\n«Dove l'ha trovato?» ha chiesto piano.\n\n«Al mercato, signora. Nella tasca c'era una chiave.»\n\nAda non ha detto niente per un minuto. Poi ha aperto di più la porta. «Entrate. Faccio un caffè.»\n\nIn cucina c'era un buon profumo di pane. Ada si è seduta e ha toccato la manica del cappotto. «Era di Lucia. L'abbiamo comprato insieme, con i primi soldi del forno. Non lo vedevo da più di sessant'anni.»",
+          "questions": [
+            {
+              "question": "Che cosa ha portato Tommaso?",
+              "options": [
+                "Del pane",
+                "Dei fiori",
+                "Una torta"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Ada è diventata pallida?",
+              "options": [
+                "Stava male da giorni",
+                "Ha riconosciuto il cappotto",
+                "Aveva paura del gatto"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Di chi era il cappotto?",
+              "options": [
+                "Di Ada",
+                "Della madre di Ada",
+                "Di Lucia"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Quando hanno comprato il cappotto?",
+              "options": [
+                "Con i primi soldi del forno",
+                "Prima di aprire il forno",
+                "Quando il forno ha chiuso"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-a2-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Il ___ seguente Nina si è ___ il cappotto rosso ed è ___ sulla collina. Tommaso è andato con lei e ha ___ una torta di mele. Ha aperto la ___ una signora piccola, con i capelli bianchi.",
+          "gaps": [
+            {
+              "answers": [
+                "pomeriggio"
+              ],
+              "options": [
+                "messa",
+                "pomeriggio",
+                "portato",
+                "salita",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "messa"
+              ],
+              "options": [
+                "messa",
+                "pomeriggio",
+                "portato",
+                "salita",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "salita"
+              ],
+              "options": [
+                "messa",
+                "pomeriggio",
+                "portato",
+                "salita",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "portato"
+              ],
+              "options": [
+                "messa",
+                "pomeriggio",
+                "portato",
+                "salita",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "porta"
+              ],
+              "options": [
+                "messa",
+                "pomeriggio",
+                "portato",
+                "salita",
+                "porta"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l2-c1",
+          "stage": "learn",
+          "front": "pallido",
+          "back": "pale"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l2-c2",
+          "stage": "learn",
+          "front": "il profumo",
+          "back": "nice smell; perfume",
+          "example": "Faccio un caffè.»  In cucina c'era un buon profumo di pane."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l2-c3",
+          "stage": "learn",
+          "front": "la manica",
+          "back": "sleeve",
+          "example": "Ada si è seduta e ha toccato la manica del cappotto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l2-c4",
+          "stage": "learn",
+          "front": "sedersi",
+          "back": "to sit down"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-a2-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Descrivi Ada: quanti anni ha, com'è, e che cosa ha fatto quando ha visto il cappotto.",
+          "keywords": [
+            "ottantasette|bianchi|piccola|pallida|anziana|occhi"
+          ],
+          "modelAnswer": "Ada ha ottantasette anni, è piccola e ha i capelli bianchi. Quando ha visto il cappotto è diventata pallida. Poi ha invitato Nina e Tommaso a entrare."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-a2-l3",
+      "title": "7. La storia di Ada",
+      "minutes": 8,
+      "goal": "Finora: Il cappotto era di Lucia. Ada comincia a raccontare.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-a2-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "7. La storia di Ada",
+          "passage": "«Io e Lucia ci siamo conosciute a scuola» ha raccontato Ada. «Eravamo povere, ma avevamo un sogno: aprire un forno. Nel 1958 l'abbiamo aperto davvero. Ci alzavamo alle tre di notte e lavoravamo fino a mezzogiorno. Eravamo stanche, però cantavamo sempre.\n\nDopo tre anni è arrivata una lettera dall'Argentina. Lo zio di Lucia aveva una panetteria a Rosario e cercava aiuto. Lucia voleva partire con me. Io invece non volevo lasciare mia madre, che era malata. Abbiamo litigato e le ho detto delle cose brutte. La mattina dopo lei è partita, senza salutarmi.»\n\n«E non vi siete mai scritte?» ha chiesto Tommaso.\n\n«No. Aspettavo una sua lettera, ma non è mai arrivata. Così ho chiuso il forno. Ho pensato: mi ha dimenticata.»\n\nNina ha guardato il cappotto. Vicino alla tasca la stoffa era più dura. Dentro c'era qualcosa.",
+          "questions": [
+            {
+              "question": "Come lavoravano Ada e Lucia?",
+              "options": [
+                "Solo il pomeriggio",
+                "Di notte e cantando",
+                "In silenzio"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Lucia voleva andare in Argentina?",
+              "options": [
+                "Lo zio cercava aiuto",
+                "La madre era malata",
+                "Il forno andava male"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché Ada non è partita?",
+              "options": [
+                "Non aveva i soldi",
+                "Aveva paura del viaggio",
+                "Sua madre era malata"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa aspettava Ada?",
+              "options": [
+                "Una visita dello zio",
+                "Un aiuto dal paese",
+                "Una lettera di Lucia"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-a2-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "«Io e Lucia ci ___ ___ a scuola» ha raccontato Ada. «Eravamo povere, ma ___ un sogno: aprire un forno. Nel 1958 l'abbiamo ___ davvero. Ci alzavamo alle tre di ___ e lavoravamo fino a mezzogiorno.",
+          "gaps": [
+            {
+              "answers": [
+                "siamo"
+              ],
+              "options": [
+                "avevamo",
+                "aperto",
+                "conosciute",
+                "siamo",
+                "notte"
+              ]
+            },
+            {
+              "answers": [
+                "conosciute"
+              ],
+              "options": [
+                "avevamo",
+                "aperto",
+                "conosciute",
+                "siamo",
+                "notte"
+              ]
+            },
+            {
+              "answers": [
+                "avevamo"
+              ],
+              "options": [
+                "avevamo",
+                "aperto",
+                "conosciute",
+                "siamo",
+                "notte"
+              ]
+            },
+            {
+              "answers": [
+                "aperto"
+              ],
+              "options": [
+                "avevamo",
+                "aperto",
+                "conosciute",
+                "siamo",
+                "notte"
+              ]
+            },
+            {
+              "answers": [
+                "notte"
+              ],
+              "options": [
+                "avevamo",
+                "aperto",
+                "conosciute",
+                "siamo",
+                "notte"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l3-c1",
+          "stage": "learn",
+          "front": "litigare",
+          "back": "to argue"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l3-c2",
+          "stage": "learn",
+          "front": "il sogno",
+          "back": "dream",
+          "example": "«Eravamo povere, ma avevamo un sogno: aprire un forno."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l3-c3",
+          "stage": "learn",
+          "front": "la stoffa",
+          "back": "fabric",
+          "example": "Vicino alla tasca la stoffa era più dura."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l3-c4",
+          "stage": "learn",
+          "front": "dimenticare",
+          "back": "to forget"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-a2-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta perché Ada e Lucia hanno litigato.",
+          "keywords": [
+            "argentina|partire|zio",
+            "madre|litigato|lasciare"
+          ],
+          "modelAnswer": "Lucia voleva partire per l'Argentina con Ada. Ma la madre di Ada era malata e Ada non voleva lasciarla. Così hanno litigato."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-a2-l4",
+      "title": "8. Dentro il cappotto",
+      "minutes": 8,
+      "goal": "Finora: Lucia è partita per l'Argentina senza salutare. Nel cappotto c'è qualcosa.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-a2-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "8. Dentro il cappotto",
+          "passage": "Ada ha preso le forbici e, con molta attenzione, ha aperto la stoffa. Dentro c'era una busta gialla. Sulla busta c'era scritto: «Per Ada».\n\n«È la scrittura di Lucia» ha detto Ada. Le tremavano le mani.\n\n«Allora Le ha scritto!» ha detto Nina. «Ma perché la lettera era nel cappotto?»\n\n«Teresa…» ha detto Ada. «Era la sorella di Lucia e abitava in un altro paese. Non conosceva il forno: il biglietto con la porta azzurra era per lei. Doveva portarmi il cappotto, ma non è mai venuta. Era arrabbiata con me.»\n\n«E adesso dov'è?»\n\n«È morta l'anno scorso. Hanno venduto la casa e tutte le sue cose. Ecco perché il cappotto era al mercato.»\n\nAda ha guardato la busta a lungo. Poi l'ha data a Nina. «Non ho gli occhiali. E ho un po' paura. La legga Lei, per favore.»",
+          "questions": [
+            {
+              "question": "Che cosa c'era dentro il cappotto?",
+              "options": [
+                "Una lettera per Teresa",
+                "Una lettera per Ada",
+                "I soldi del forno"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Chi era Teresa?",
+              "options": [
+                "La sorella di Ada",
+                "La zia di Nina",
+                "La sorella di Lucia"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Teresa non ha portato il cappotto?",
+              "options": [
+                "Non trovava il forno",
+                "L'ha dimenticato",
+                "Era arrabbiata con Ada"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa chiede Ada a Nina?",
+              "options": [
+                "Di trovare gli occhiali",
+                "Di leggere la lettera",
+                "Di chiudere la busta"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-a2-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Ada ha ___ le ___ e, con molta attenzione, ha ___ la stoffa. Dentro c'era una busta gialla. Sulla ___ c'era scritto: «Per Ada». «È la scrittura di Lucia» ha ___ Ada. Le tremavano le mani.",
+          "gaps": [
+            {
+              "answers": [
+                "preso"
+              ],
+              "options": [
+                "preso",
+                "forbici",
+                "detto",
+                "busta",
+                "aperto"
+              ]
+            },
+            {
+              "answers": [
+                "forbici"
+              ],
+              "options": [
+                "preso",
+                "forbici",
+                "detto",
+                "busta",
+                "aperto"
+              ]
+            },
+            {
+              "answers": [
+                "aperto"
+              ],
+              "options": [
+                "preso",
+                "forbici",
+                "detto",
+                "busta",
+                "aperto"
+              ]
+            },
+            {
+              "answers": [
+                "busta"
+              ],
+              "options": [
+                "preso",
+                "forbici",
+                "detto",
+                "busta",
+                "aperto"
+              ]
+            },
+            {
+              "answers": [
+                "detto"
+              ],
+              "options": [
+                "preso",
+                "forbici",
+                "detto",
+                "busta",
+                "aperto"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l4-c1",
+          "stage": "learn",
+          "front": "le forbici",
+          "back": "scissors",
+          "example": "Ada ha preso le forbici e, con molta attenzione, ha aperto la stoffa."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l4-c2",
+          "stage": "learn",
+          "front": "la busta",
+          "back": "envelope; bag",
+          "example": "Dentro c'era una busta gialla."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l4-c3",
+          "stage": "learn",
+          "front": "tremare",
+          "back": "to shake, to tremble"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-a2-l4-c4",
+          "stage": "learn",
+          "front": "arrabbiato",
+          "back": "angry"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-a2-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Secondo te, che cosa ha scritto Lucia nella lettera?",
+          "keywords": [
+            "scusa|dispiace|scritto|vuole|voleva|forse|secondo me|penso|lettera"
+          ],
+          "modelAnswer": "Secondo me Lucia ha chiesto scusa. Forse ha scritto che le dispiaceva partire e che voleva una risposta."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "smettere",
+      "en": "to stop (doing something)"
+    },
+    {
+      "it": "la collina",
+      "en": "hill",
+      "example": "Abita ancora qui?»  «Sì, sulla collina, nella casa con il giardino."
+    },
+    {
+      "it": "volentieri",
+      "en": "gladly",
+      "example": "Ma non parla volentieri di quei tempi.»"
+    },
+    {
+      "it": "nessuno",
+      "en": "nobody",
+      "example": "Nessuno ha mai saputo perché.»  «E Ada?"
+    },
+    {
+      "it": "pallido",
+      "en": "pale"
+    },
+    {
+      "it": "il profumo",
+      "en": "nice smell; perfume",
+      "example": "Faccio un caffè.»  In cucina c'era un buon profumo di pane."
+    },
+    {
+      "it": "la manica",
+      "en": "sleeve",
+      "example": "Ada si è seduta e ha toccato la manica del cappotto."
+    },
+    {
+      "it": "sedersi",
+      "en": "to sit down"
+    },
+    {
+      "it": "litigare",
+      "en": "to argue"
+    },
+    {
+      "it": "il sogno",
+      "en": "dream",
+      "example": "«Eravamo povere, ma avevamo un sogno: aprire un forno."
+    },
+    {
+      "it": "la stoffa",
+      "en": "fabric",
+      "example": "Vicino alla tasca la stoffa era più dura."
+    },
+    {
+      "it": "dimenticare",
+      "en": "to forget"
+    },
+    {
+      "it": "le forbici",
+      "en": "scissors",
+      "example": "Ada ha preso le forbici e, con molta attenzione, ha aperto la stoffa."
+    },
+    {
+      "it": "la busta",
+      "en": "envelope; bag",
+      "example": "Dentro c'era una busta gialla."
+    },
+    {
+      "it": "tremare",
+      "en": "to shake, to tremble"
+    },
+    {
+      "it": "arrabbiato",
+      "en": "angry"
+    }
+  ]
+}

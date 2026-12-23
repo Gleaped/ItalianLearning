@@ -162,17 +162,19 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     /**
      * The recording of [text] in [voice], in the chosen voice when its pack has it, else the default voice.
-     * [voice] null: the line has no set speaker, and its voice follows from the recorded text ([AudioKey.autoVoice]).
+     * [voice] null: the line has no set speaker, and its voice follows from the recorded text ([AudioKey.autoVoice]),
+     * or from [partOf], the whole text it was taken from.
      */
-    private fun fileFor(voicePack: VoicePack, text: String, voice: String?): java.io.File? {
+    private fun fileFor(voicePack: VoicePack, text: String, voice: String?, partOf: String? = null): java.io.File? {
+        fun own(form: String) = AudioKey.autoVoice(partOf ?: form)
         val forms = listOf(text) + NameInAudio.recordedForms(text, learnerName)
         for (form in forms) {
-            recordingOf(voicePack, form, voice ?: AudioKey.autoVoice(form))?.let { return it }
+            recordingOf(voicePack, form, voice ?: own(form))?.let { return it }
         }
-        // Packs made before lines were split between the voices hold such a line in the woman's voice only.
+        // Older packs hold such a line in the woman's voice only, or a sentence in a voice of its own.
         if (voice == null) {
             for (form in forms) {
-                val other = if (AudioKey.autoVoice(form) == AudioKey.VOICE_MAIN) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
+                val other = if (own(form) == AudioKey.VOICE_MAIN) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN
                 recordingOf(voicePack, form, other)?.let { return it }
             }
         }
@@ -271,11 +273,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     /**
      * Speaks several lines one after another, all in the main or all in the second voice: the
      * partner's reaction and next question, for example; [second] null gives each line its own
-     * voice ([AudioKey.autoVoice]). Natural-voice recordings are used only when the pack has every
+     * voice ([AudioKey.autoVoice]), or all of them the voice of [partOf], the text they come from. Natural-voice recordings are used only when the pack has every
      * line; otherwise the phone's voice reads them all. [onDone] runs on the main thread after the last
      * line, also when nothing could be spoken, but not when the speech is stopped.
      */
-    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true, onDone: () -> Unit = {}) {
+    fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true, partOf: String? = null, onDone: () -> Unit = {}) {
         val spoken = lines.filter { it.isNotBlank() }
         afterSequence = null
         if (spoken.isEmpty()) {
@@ -288,7 +290,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             false -> AudioKey.VOICE_MAIN
         }
         val played = runCatching {
-            val files = spoken.map { pack?.let { p -> fileFor(p, it, voice) } }
+            val files = spoken.map { pack?.let { p -> fileFor(p, it, voice, partOf) } }
             if (files.none { it == null }) {
                 if (_status.value == TtsStatus.READY) tts.stop()
                 packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f), onDone = onDone)
@@ -304,7 +306,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         }
         packPlayer.stop()
         tts.setSpeechRate(if (slow) baseRate * 0.7f else baseRate)
-        useVoice(second ?: (AudioKey.autoVoice(spoken.first()) == AudioKey.VOICE_SECOND))
+        useVoice(second ?: (AudioKey.autoVoice(partOf ?: spoken.first()) == AudioKey.VOICE_SECOND))
         spoken.forEachIndexed { index, line ->
             val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             val id = "seq-${line.hashCode()}-$index"

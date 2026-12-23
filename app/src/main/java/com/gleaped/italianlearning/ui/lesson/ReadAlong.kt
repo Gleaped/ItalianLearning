@@ -43,7 +43,8 @@ fun ReadAlongPassage(passage: String) {
 
     fun play(i: Int) {
         index = i
-        sentences.getOrNull(i)?.let { tts.speak(it, slow = slow) }
+        // One voice reads the whole text: a new one at every sentence would sound like a crowd.
+        sentences.getOrNull(i)?.let { tts.speakSequence(listOf(it), slow = slow, second = null, partOf = passage) }
     }
 
     val current = MaterialTheme.colorScheme.primaryContainer

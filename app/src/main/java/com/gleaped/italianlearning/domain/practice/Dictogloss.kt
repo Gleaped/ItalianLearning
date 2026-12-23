@@ -8,7 +8,7 @@ import com.gleaped.italianlearning.domain.speech.SpokenWord
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 
 /** A short stretch of a reading passage to hear and write back. */
-data class GlossText(val id: String, val level: String, val title: String, val sentences: List<String>) {
+data class GlossText(val id: String, val level: String, val title: String, val sentences: List<String>, val source: String? = null) {
     val text: String get() = sentences.joinToString(" ")
 }
 
@@ -73,7 +73,7 @@ object Dictogloss {
         units.filter { levelOf(it) == level }.sortedBy { it.id }.flatMap { unit ->
             unit.lessons.flatMap { lesson ->
                 lesson.exercises.filterIsInstance<Reading>().flatMapIndexed { ri, r ->
-                    chunks(r.passage).mapIndexed { ci, c -> GlossText("${lesson.id}:$ri:$ci", level, r.title.ifBlank { lesson.title }, c) }
+                    chunks(r.passage).mapIndexed { ci, c -> GlossText("${lesson.id}:$ri:$ci", level, r.title.ifBlank { lesson.title }, c, r.passage) }
                 }
             }
         }

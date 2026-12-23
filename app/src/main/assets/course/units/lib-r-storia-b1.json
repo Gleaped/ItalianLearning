@@ -1,0 +1,754 @@
+{
+  "id": "lib-r-storia-b1",
+  "level": "LET",
+  "title": "La chiave di ottone, terza parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «La chiave di ottone» (livello B1).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e i fatti.",
+  "lessons": [
+    {
+      "id": "lib-r-storia-b1-l1",
+      "title": "9. La lettera",
+      "minutes": 8,
+      "goal": "Finora: Nel cappotto c'era una lettera di Lucia per Ada, mai consegnata.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b1-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "9. La lettera",
+          "passage": "Nina ha aperto la busta e ha cominciato a leggere ad alta voce.\n\n«Cara Ada, domani parto e non so come dirtelo. Ieri abbiamo litigato, ma penso che tu abbia ragione: non potevo chiederti di lasciare tua madre. Vorrei tanto che tu venissi con me, ma so che non è possibile.\n\nTi lascio il mio cappotto, perché l'inverno a Pietrachiara è freddo e tu non ne hai uno. Nella tasca c'è la mia chiave del forno. Spero che tu continui a fare il nostro pane. Se un giorno mi perdonerai, scrivimi all'indirizzo che trovi qui sotto. Io aspetterò.\n\nNon conosco nessuno che canti male come te alle tre di notte, e nessuno mi mancherà di più. La tua Lucia.»\n\nPer un po' nessuno ha parlato. Ada piangeva e rideva nello stesso momento.\n\n«Ha aspettato una mia lettera per tutta la vita» ha detto alla fine. «E io ho aspettato la sua.»\n\n«Forse non è troppo tardi» ha detto Nina. «L'indirizzo c'è: panetteria La Estrella, Rosario.»\n\n«Cara mia, sono passati più di sessant'anni. Credi davvero che qualcuno risponda?»\n\n«Se non proviamo, non lo sapremo mai.»",
+          "questions": [
+            {
+              "question": "Che cosa pensa Lucia del litigio?",
+              "options": [
+                "Che Ada avesse ragione",
+                "Che la colpa fosse di Teresa",
+                "Che Ada fosse egoista"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché Lucia ha lasciato il cappotto?",
+              "options": [
+                "Perché Ada non ne aveva uno",
+                "Perché in Argentina fa caldo",
+                "Perché era vecchio e rotto"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa sperava Lucia?",
+              "options": [
+                "Che Ada continuasse a fare il pane",
+                "Che Ada vendesse il forno",
+                "Che Teresa partisse con lei"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché le due amiche non si sono più scritte?",
+              "options": [
+                "Ognuna aspettava la lettera dell'altra",
+                "Avevano perso l'indirizzo",
+                "Non volevano perdonarsi"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b1-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Nina ha ___ la busta e ha ___ a leggere ad alta voce. «Cara Ada, ___ parto e non so come dirtelo. Ieri abbiamo litigato, ma ___ che tu abbia ragione: non ___ chiederti di lasciare tua madre.",
+          "gaps": [
+            {
+              "answers": [
+                "aperto"
+              ],
+              "options": [
+                "aperto",
+                "domani",
+                "penso",
+                "potevo",
+                "cominciato"
+              ]
+            },
+            {
+              "answers": [
+                "cominciato"
+              ],
+              "options": [
+                "aperto",
+                "domani",
+                "penso",
+                "potevo",
+                "cominciato"
+              ]
+            },
+            {
+              "answers": [
+                "domani"
+              ],
+              "options": [
+                "aperto",
+                "domani",
+                "penso",
+                "potevo",
+                "cominciato"
+              ]
+            },
+            {
+              "answers": [
+                "penso"
+              ],
+              "options": [
+                "aperto",
+                "domani",
+                "penso",
+                "potevo",
+                "cominciato"
+              ]
+            },
+            {
+              "answers": [
+                "potevo"
+              ],
+              "options": [
+                "aperto",
+                "domani",
+                "penso",
+                "potevo",
+                "cominciato"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l1-c1",
+          "stage": "learn",
+          "front": "perdonare",
+          "back": "to forgive"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l1-c2",
+          "stage": "learn",
+          "front": "mi manca",
+          "back": "I miss him / her"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l1-c3",
+          "stage": "learn",
+          "front": "ad alta voce",
+          "back": "aloud",
+          "example": "Nina ha aperto la busta e ha cominciato a leggere ad alta voce."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l1-c4",
+          "stage": "learn",
+          "front": "provare",
+          "back": "to try; to feel"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b1-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Riassumi la lettera di Lucia in tre o quattro frasi.",
+          "keywords": [
+            "lucia|ada",
+            "cappotto|chiave|perdon|scriv|madre|pane"
+          ],
+          "modelAnswer": "Lucia scrive che Ada aveva ragione, perché non poteva lasciare sua madre. Le lascia il cappotto e la chiave del forno. Spera che Ada continui a fare il pane e che un giorno le scriva."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b1-l2",
+      "title": "10. Dall'altra parte del mondo",
+      "minutes": 8,
+      "goal": "Finora: Nella lettera c'è l'indirizzo di una panetteria in Argentina.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b1-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "10. Dall'altra parte del mondo",
+          "passage": "Quella sera Nina e Tommaso hanno cercato la panetteria su internet. Con loro grande sorpresa, La Estrella esisteva ancora: aveva perfino una pagina piena di fotografie di pane e di torte. Nina ha scritto un messaggio in italiano e, con l'aiuto di un dizionario, l'ha tradotto in spagnolo.\n\nSono passati due giorni, poi tre, poi una settimana. Ada diceva che non le importava, ma telefonava a Nina ogni mattina. «Nessuna novità?» chiedeva. «Così, per sapere.»\n\nL'ottavo giorno, mentre Nina metteva in ordine i libri, il telefono ha vibrato.\n\n«Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti. Ho letto il Suo messaggio tre volte, perché non ci credevo. Mia nonna ha ottantasei anni, sta bene e fa ancora il pane ogni domenica. Quando le ho mostrato la foto, è rimasta in silenzio. Poi ha detto una sola frase, in italiano: ma Ada canta ancora così male?»\n\nNina è uscita dalla libreria senza giacca, ha corso fino alla collina e ha suonato il campanello come se ci fosse un incendio.",
+          "questions": [
+            {
+              "question": "In che lingua ha scritto Nina?",
+              "options": [
+                "In italiano e in spagnolo",
+                "Solo in spagnolo",
+                "In italiano e in inglese"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Come si capisce che Ada è impaziente?",
+              "options": [
+                "Scrive lei il messaggio",
+                "Telefona ogni mattina",
+                "Va in libreria ogni giorno"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Chi ha risposto al messaggio?",
+              "options": [
+                "Il nipote di Lucia",
+                "Lucia stessa",
+                "Il figlio dello zio"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché Nina ha corso fino alla collina?",
+              "options": [
+                "Perché c'era un incendio",
+                "Perché Ada stava male",
+                "Per dare la notizia ad Ada"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b1-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Quella sera Nina e Tommaso ___ cercato la ___ su internet. Con loro grande sorpresa, La Estrella esisteva ancora: ___ perfino una pagina ___ di fotografie di pane e di torte. Nina ha scritto un ___ in italiano e, con l'aiuto di un dizionario, l'ha tradotto in spagnolo.",
+          "gaps": [
+            {
+              "answers": [
+                "hanno"
+              ],
+              "options": [
+                "messaggio",
+                "panetteria",
+                "hanno",
+                "piena",
+                "aveva"
+              ]
+            },
+            {
+              "answers": [
+                "panetteria"
+              ],
+              "options": [
+                "messaggio",
+                "panetteria",
+                "hanno",
+                "piena",
+                "aveva"
+              ]
+            },
+            {
+              "answers": [
+                "aveva"
+              ],
+              "options": [
+                "messaggio",
+                "panetteria",
+                "hanno",
+                "piena",
+                "aveva"
+              ]
+            },
+            {
+              "answers": [
+                "piena"
+              ],
+              "options": [
+                "messaggio",
+                "panetteria",
+                "hanno",
+                "piena",
+                "aveva"
+              ]
+            },
+            {
+              "answers": [
+                "messaggio"
+              ],
+              "options": [
+                "messaggio",
+                "panetteria",
+                "hanno",
+                "piena",
+                "aveva"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l2-c1",
+          "stage": "learn",
+          "front": "la sorpresa",
+          "back": "surprise",
+          "example": "Con loro grande sorpresa, La Estrella esisteva ancora: aveva perfino una pagina piena di fotografie di pane e di torte."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l2-c2",
+          "stage": "learn",
+          "front": "non mi importa",
+          "back": "I don't care"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l2-c3",
+          "stage": "learn",
+          "front": "il nipote",
+          "back": "grandson; nephew",
+          "example": "«Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l2-c4",
+          "stage": "learn",
+          "front": "come se",
+          "back": "as if (+ congiuntivo)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b1-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta come Nina ha ritrovato Lucia.",
+          "keywords": [
+            "messaggio|internet|scritto|panetteria",
+            "nipote|risposto|lucia"
+          ],
+          "modelAnswer": "Nina ha cercato la panetteria su internet e ha scritto un messaggio in spagnolo. Dopo otto giorni ha risposto Martín, il nipote di Lucia. Ha detto che sua nonna sta bene e fa ancora il pane."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b1-l3",
+      "title": "11. Il forno in vendita",
+      "minutes": 8,
+      "goal": "Finora: Lucia è viva e sta bene: ha risposto suo nipote.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b1-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "11. Il forno in vendita",
+          "passage": "Le due amiche si sono parlate in videochiamata per due ore. Hanno riso, hanno pianto e hanno litigato di nuovo, questa volta sulla quantità di sale nel pane. Lucia ha promesso che sarebbe venuta in primavera.\n\nQualche giorno dopo, però, Tommaso è arrivato in libreria con una brutta notizia. Sulla porta azzurra c'era un cartello: «Vendesi». Il Comune, che era diventato proprietario del forno, voleva venderlo a una società che ci avrebbe fatto un garage.\n\n«Bisogna che facciamo qualcosa» ha detto Nina.\n\n«Che cosa? Io faccio il pane in un supermercato, non sono milionario.»\n\n«Appunto: tu fai il pane. E quello è un forno.»\n\nTommaso l'ha guardata come se fosse matta. Poi ha cominciato a sorridere.\n\nNelle settimane seguenti hanno raccolto firme, hanno scritto al sindaco e hanno organizzato una cena in piazza. Il signor Piero ha offerto il vino, gli studenti hanno suonato e Ada ha preparato trenta pani con le ricette del quaderno. Il sindaco ne ha mangiato quasi uno intero.\n\n«Se riuscite a pagare l'affitto» ha detto con la bocca piena «il forno è vostro.»",
+          "questions": [
+            {
+              "question": "Di che cosa hanno discusso Ada e Lucia?",
+              "options": [
+                "Della data del viaggio",
+                "Della vecchia lettera",
+                "Del sale nel pane"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa voleva fare la società?",
+              "options": [
+                "Un garage",
+                "Un supermercato",
+                "Una nuova panetteria"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Qual è l'idea di Nina?",
+              "options": [
+                "Che Ada compri il forno",
+                "Che Tommaso riapra il forno",
+                "Che il Comune faccia un museo"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa ha deciso il sindaco?",
+              "options": [
+                "Di vendere subito il forno",
+                "Di chiudere la piazza",
+                "Di dare il forno in affitto"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b1-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Le due ___ si sono parlate in ___ per due ore. Hanno riso, hanno pianto e ___ litigato di nuovo, questa ___ sulla quantità di sale nel pane. Lucia ha ___ che sarebbe venuta in primavera.",
+          "gaps": [
+            {
+              "answers": [
+                "amiche"
+              ],
+              "options": [
+                "videochiamata",
+                "amiche",
+                "volta",
+                "hanno",
+                "promesso"
+              ]
+            },
+            {
+              "answers": [
+                "videochiamata"
+              ],
+              "options": [
+                "videochiamata",
+                "amiche",
+                "volta",
+                "hanno",
+                "promesso"
+              ]
+            },
+            {
+              "answers": [
+                "hanno"
+              ],
+              "options": [
+                "videochiamata",
+                "amiche",
+                "volta",
+                "hanno",
+                "promesso"
+              ]
+            },
+            {
+              "answers": [
+                "volta"
+              ],
+              "options": [
+                "videochiamata",
+                "amiche",
+                "volta",
+                "hanno",
+                "promesso"
+              ]
+            },
+            {
+              "answers": [
+                "promesso"
+              ],
+              "options": [
+                "videochiamata",
+                "amiche",
+                "volta",
+                "hanno",
+                "promesso"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l3-c1",
+          "stage": "learn",
+          "front": "il cartello",
+          "back": "sign",
+          "example": "Sulla porta azzurra c'era un cartello: «Vendesi»."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l3-c2",
+          "stage": "learn",
+          "front": "la firma",
+          "back": "signature"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l3-c3",
+          "stage": "learn",
+          "front": "il sindaco",
+          "back": "mayor",
+          "example": "Nelle settimane seguenti hanno raccolto firme, hanno scritto al sindaco e hanno organizzato una cena in piazza."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l3-c4",
+          "stage": "learn",
+          "front": "l'affitto",
+          "back": "rent",
+          "example": "«Se riuscite a pagare l'affitto» ha detto con la bocca piena «il forno è vostro.»"
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b1-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa hanno fatto Nina e Tommaso per salvare il forno?",
+          "keywords": [
+            "firme|sindaco|cena|scritto|organizzato"
+          ],
+          "modelAnswer": "Hanno raccolto delle firme e hanno scritto al sindaco. Poi hanno organizzato una cena in piazza, e Ada ha preparato trenta pani. Alla fine il sindaco ha deciso di dare loro il forno."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b1-l4",
+      "title": "12. Il pane delle tre di notte",
+      "minutes": 8,
+      "goal": "Finora: Nina e Tommaso possono riaprire il forno, e Lucia arriva in primavera.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b1-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "12. Il pane delle tre di notte",
+          "passage": "Erano le tre di una notte d'aprile e a Pietrachiara una sola finestra era illuminata: quella del vecchio forno.\n\nDentro, Tommaso preparava il pane, Nina puliva i tavoli e Briciola dormiva su un sacco di farina, benché fosse vietato. Avevano lavorato tutto l'inverno: avevano riparato il tetto, cambiato le finestre e ridipinto la porta. Azzurra, naturalmente.\n\nAda era seduta all'ingresso, con il cappotto rosso sulle ginocchia. Faceva finta di essere tranquilla.\n\nAlle quattro si è fermato un taxi. È scesa una signora con i capelli corti e una valigia piccolissima. Ha guardato la porta, la luce, le finestre. Poi ha visto Ada. Per qualche secondo nessuna delle due ha parlato.\n\n«Sei in ritardo» ha detto infine Ada.\n\n«Di sessantacinque anni» ha risposto Lucia. «C'era traffico.»\n\nSi sono abbracciate a lungo. Poi Ada le ha messo il cappotto sulle spalle. «È tuo. Qui la notte fa ancora freddo.»\n\n«E tu, che cosa metterai?»\n\n«Io sto vicino al forno.»\n\nAlle sette, quando il paese si è svegliato, nell'aria c'era un profumo che molti avevano dimenticato. La gente è uscita di casa e l'ha seguito fino al porto. Davanti alla porta azzurra c'era già la fila. E da dentro arrivavano due voci che cantavano, tutte e due malissimo.",
+          "questions": [
+            {
+              "question": "Che cosa avevano fatto durante l'inverno?",
+              "options": [
+                "Avevano riparato il forno",
+                "Erano andati in Argentina",
+                "Avevano cercato un altro locale"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché Lucia dice «C'era traffico»?",
+              "options": [
+                "Scherza sul lungo ritardo",
+                "Il taxi ha avuto un incidente",
+                "Vuole tornare a casa"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa fa Ada con il cappotto?",
+              "options": [
+                "Lo restituisce a Lucia",
+                "Lo regala a Nina",
+                "Lo vende al mercato"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Come finisce la storia?",
+              "options": [
+                "Lucia riparte la mattina dopo",
+                "Il forno chiude per sempre",
+                "Le due amiche cantano di nuovo insieme"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b1-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Erano le tre di una ___ d'aprile e a Pietrachiara una sola finestra era illuminata: ___ del vecchio forno. Dentro, Tommaso ___ il pane, Nina puliva i ___ e Briciola dormiva su un ___ di farina, benché fosse vietato.",
+          "gaps": [
+            {
+              "answers": [
+                "notte"
+              ],
+              "options": [
+                "quella",
+                "sacco",
+                "preparava",
+                "notte",
+                "tavoli"
+              ]
+            },
+            {
+              "answers": [
+                "quella"
+              ],
+              "options": [
+                "quella",
+                "sacco",
+                "preparava",
+                "notte",
+                "tavoli"
+              ]
+            },
+            {
+              "answers": [
+                "preparava"
+              ],
+              "options": [
+                "quella",
+                "sacco",
+                "preparava",
+                "notte",
+                "tavoli"
+              ]
+            },
+            {
+              "answers": [
+                "tavoli"
+              ],
+              "options": [
+                "quella",
+                "sacco",
+                "preparava",
+                "notte",
+                "tavoli"
+              ]
+            },
+            {
+              "answers": [
+                "sacco"
+              ],
+              "options": [
+                "quella",
+                "sacco",
+                "preparava",
+                "notte",
+                "tavoli"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l4-c1",
+          "stage": "learn",
+          "front": "riparare",
+          "back": "to repair"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l4-c2",
+          "stage": "learn",
+          "front": "fare finta di",
+          "back": "to pretend to"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l4-c3",
+          "stage": "learn",
+          "front": "la fila",
+          "back": "queue, line",
+          "example": "Davanti alla porta azzurra c'era già la fila."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b1-l4-c4",
+          "stage": "learn",
+          "front": "il ritardo",
+          "back": "delay",
+          "example": "«Sei in ritardo» ha detto infine Ada."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b1-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Ti è piaciuta la storia? Racconta il finale e di' che cosa ne pensi.",
+          "keywords": [
+            "piaciut|penso|secondo me|finale|bell",
+            "ada|lucia|forno|amiche"
+          ],
+          "modelAnswer": "La storia mi è piaciuta molto. Alla fine Lucia torna in paese e incontra Ada davanti al forno. Penso che il finale sia bello, perché le due amiche cantano di nuovo insieme."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "perdonare",
+      "en": "to forgive"
+    },
+    {
+      "it": "mi manca",
+      "en": "I miss him / her"
+    },
+    {
+      "it": "ad alta voce",
+      "en": "aloud",
+      "example": "Nina ha aperto la busta e ha cominciato a leggere ad alta voce."
+    },
+    {
+      "it": "provare",
+      "en": "to try; to feel"
+    },
+    {
+      "it": "la sorpresa",
+      "en": "surprise",
+      "example": "Con loro grande sorpresa, La Estrella esisteva ancora: aveva perfino una pagina piena di fotografie di pane e di torte."
+    },
+    {
+      "it": "non mi importa",
+      "en": "I don't care"
+    },
+    {
+      "it": "il nipote",
+      "en": "grandson; nephew",
+      "example": "«Buongiorno, mi chiamo Martín e sono il nipote di Lucia Moretti."
+    },
+    {
+      "it": "come se",
+      "en": "as if (+ congiuntivo)"
+    },
+    {
+      "it": "il cartello",
+      "en": "sign",
+      "example": "Sulla porta azzurra c'era un cartello: «Vendesi»."
+    },
+    {
+      "it": "la firma",
+      "en": "signature"
+    },
+    {
+      "it": "il sindaco",
+      "en": "mayor",
+      "example": "Nelle settimane seguenti hanno raccolto firme, hanno scritto al sindaco e hanno organizzato una cena in piazza."
+    },
+    {
+      "it": "l'affitto",
+      "en": "rent",
+      "example": "«Se riuscite a pagare l'affitto» ha detto con la bocca piena «il forno è vostro.»"
+    },
+    {
+      "it": "riparare",
+      "en": "to repair"
+    },
+    {
+      "it": "fare finta di",
+      "en": "to pretend to"
+    },
+    {
+      "it": "la fila",
+      "en": "queue, line",
+      "example": "Davanti alla porta azzurra c'era già la fila."
+    },
+    {
+      "it": "il ritardo",
+      "en": "delay",
+      "example": "«Sei in ritardo» ha detto infine Ada."
+    }
+  ]
+}

@@ -190,7 +190,7 @@ class ConversationEngine(
 
     /** The partner's answer when the learner asked something the scene knows about. */
     private fun answerTo(guesses: List<Heard>, hit: Hit?): String? {
-        val faq = scenario.faq.firstOrNull { f -> guesses.any { g -> g.isQuestion && IntentMatch.best(g.tokens, f.match) > 0 } }
+        val faq = scenario.faq.firstOrNull { f -> guesses.any { g -> (g.isQuestion || hit == null) && IntentMatch.best(g.tokens, f.match) > 0 } }
         // "Quanto costa?" when the bill is on the table is an answer the scene expects, not an aside.
         if (faq != null && !current.invitesQuestions && hit != null && !hit.denied) {
             val asked = faq.match.flatMap(IntentMatch::tokens).filterTo(HashSet()) { it.length > 2 }

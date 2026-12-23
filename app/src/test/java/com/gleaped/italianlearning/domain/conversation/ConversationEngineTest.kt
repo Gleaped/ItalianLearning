@@ -374,4 +374,27 @@ class ConversationEngineTest {
         assertEquals("pay", e.current.id)
         assertEquals("un cappuccino", e.slots["drink"])
     }
+
+    /** The phone's own recogniser writes no commas and no question marks. */
+    @Test
+    fun withoutPunctuationTheSameThingsAreUnderstood() {
+        fun at(scene: String, state: String): ConversationEngine {
+            val e = ConversationEngine(scenarios().first { it.second.id == scene }.second, Random(8))
+            e.open()
+            while (e.current.id != state) e.respond(listOf(e.current.model!!))
+            return e
+        }
+        assertEquals("Domenica va benissimo.", at("a2-telefono", "day").respond(listOf("sabato non posso facciamo domenica")).lines.first())
+        for ((scene, state, said) in listOf(
+            Triple("a1-gelateria", "flavour", "che gusti avete"),
+            Triple("a2-negozio", "colour", "non c'è in rosso"),
+            Triple("a2-stazione", "train", "qual è il più veloce"),
+            Triple("b1-albergo", "confirm", "devo pagare subito"),
+        )) {
+            assertEquals(said, Response.Kind.ANSWERED, at(scene, state).respond(listOf(said)).kind)
+        }
+        assertFalse(Heard.of("che bel bambino").isQuestion)
+        assertTrue("casa" in Heard.of("non ho tempo libero ho una casa grande").affirmed)
+        assertFalse("casa" in Heard.of("non credo che mi serva una casa").affirmed)
+    }
 }
