@@ -24,19 +24,19 @@ class SnapshotStore(filesDir: File, private val backup: BackupRepository) {
 
     /** Makes the week's copy when it is due. */
     suspend fun takeIfDue() {
-        val days = all().mapNotNull(::dayOf).map { it.toEpochDay() }
+        val days = all().filter { Snapshots.isWeekly(it.name) }.mapNotNull(::dayOf).map { it.toEpochDay() }
         if (Snapshots.due(days, LocalDate.now().toEpochDay())) take()
     }
 
-    /** Makes a copy now. True when it was saved or there was nothing to keep. */
-    suspend fun take(): Boolean = mutex.withLock {
+    /** Makes a copy now, [beforeChange] when a restore or reset follows. True when it was saved or there was nothing to keep. */
+    suspend fun take(beforeChange: Boolean = false): Boolean = mutex.withLock {
         try {
             val now = backup.export(System.currentTimeMillis())
             if (now.lessons.isEmpty() && now.cards.isEmpty() && now.writing.isEmpty() && now.files.isEmpty()) return@withLock true
             withContext(Dispatchers.IO) {
                 dir.mkdirs()
-                val saved = SideFile.write(File(dir, Snapshots.fileName(LocalDateTime.now())), BackupCodec.encode(now))
-                if (saved) list().drop(Snapshots.KEEP).forEach { it.delete() }
+                val saved = SideFile.write(File(dir, Snapshots.fileName(LocalDateTime.now(), beforeChange)), BackupCodec.encode(now))
+                if (saved) Snapshots.surplus(list().map { it.name }, LocalDate.now()).forEach { File(dir, it).delete() }
                 saved
             }
         } catch (e: CancellationException) {

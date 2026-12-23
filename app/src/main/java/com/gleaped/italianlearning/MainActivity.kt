@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
         val container = (application as ItalianoApp).container
         lifecycleScope.launch {
             container.settings.markOpened(System.currentTimeMillis())
-            container.reminderScheduler.reschedule()
+            runCatching { container.reminderScheduler.reschedule() }
             // A few new core words a day; a failure here must not affect the app.
             runCatching { container.coreDeck.topUp() }
         }

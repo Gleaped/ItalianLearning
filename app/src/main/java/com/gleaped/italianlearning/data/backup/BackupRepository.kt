@@ -61,10 +61,19 @@ class BackupRepository(
     }
 
     /**
-     * Replaces the progress on this phone with [backup]. The database part is all or nothing.
-     * Returns true when side files were written: the stores that cache them need an app restart.
+     * Replaces the progress on this phone with [backup]. The files come first, since they are what a full phone
+     * refuses; the database part is all or nothing; the settings come last, because they end the welcome.
+     * What the backup knows nothing of is cleared, so two histories never mix.
+     * Returns true when side files changed: the stores that cache them need an app restart.
      */
     suspend fun restore(backup: Backup): Boolean {
+        val files = BackupCodec.restorableFiles(backup)
+        val cleared = withContext(Dispatchers.IO) {
+            files.forEach { (name, text) ->
+                if (!SideFile.write(File(filesDir, name), text)) error("$name could not be saved")
+            }
+            (BackupCodec.PROGRESS_FILES - files.keys).count { File(filesDir, it).delete() }
+        }
         val progress = db.progressDao()
         val srs = db.srsDao()
         db.withTransaction {
@@ -110,15 +119,10 @@ class BackupRepository(
                 },
             )
         }
-        writing.replaceAll(backup.writing)
+        if (!writing.replaceAll(backup.writing)) error("the saved texts could not be saved")
         settings.clearLessonCheckpoints()
+        if (backup.settings.isNotEmpty()) settings.clearLearnerData()
         settings.importFromBackup(backup.settings)
-        val files = BackupCodec.restorableFiles(backup)
-        withContext(Dispatchers.IO) {
-            files.forEach { (name, text) ->
-                if (!SideFile.write(File(filesDir, name), text)) error("$name could not be saved")
-            }
-        }
-        return files.isNotEmpty()
+        return files.isNotEmpty() || cleared > 0
     }
 }

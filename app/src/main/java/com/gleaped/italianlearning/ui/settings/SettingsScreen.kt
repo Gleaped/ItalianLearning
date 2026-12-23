@@ -17,6 +17,7 @@ import android.content.ContentResolver
 import android.net.Uri
 import com.gleaped.italianlearning.domain.backup.Backup
 import com.gleaped.italianlearning.domain.backup.BackupCodec
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -206,11 +207,33 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         if (backup == null) _backupMessage.value = "That copy could not be read." else _pendingRestore.value = backup
     }
 
-    fun resetProgress() = update {
+    private val _working = MutableStateFlow<String?>(null)
+
+    /** Said over the screen while the progress is being replaced; nothing else may be done meanwhile. */
+    val working: StateFlow<String?> = _working.asStateFlow()
+
+    /** Runs to its end even when the screen is left: half a restore would be worse than none. */
+    private fun replaceProgress(what: String, block: suspend () -> Unit) {
+        if (_working.value != null) return
+        _working.value = what
+        container.appScope.launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _backupMessage.value = "That did not work. What you had before is under \"Safety copies\" below."
+            }
+            // The dialog stays up until the restart, so that no open store writes its old copy back.
+            if (_restartNeeded.value) container.restartSoon() else _working.value = null
+        }
+    }
+
+    fun resetProgress() = replaceProgress("Resetting…") {
         // One last copy first, in case it was a slip of the thumb.
-        if (!container.snapshots.take()) {
+        if (!container.snapshots.take(beforeChange = true)) {
             _backupMessage.value = "Nothing was reset, because the safety copy could not be saved. Free some space and try again."
-            return@update
+            return@replaceProgress
         }
         container.backup.clearFiles()
         container.learning.resetProgress()
@@ -224,10 +247,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     /** What the last backup or restore did, for a line under the buttons. */
     val backupMessage: StateFlow<String?> = _backupMessage.asStateFlow()
 
-    private val _restartNeeded = MutableStateFlow(false)
-
     /** A restore wrote files that open stores have cached: the app restarts to load them. */
-    val restartNeeded: StateFlow<Boolean> = _restartNeeded.asStateFlow()
+    private val _restartNeeded = MutableStateFlow(false)
 
     private val _pendingRestore = MutableStateFlow<Backup?>(null)
 
@@ -250,8 +271,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun readBackup(resolver: ContentResolver, uri: Uri) = update {
         val backup = try {
             withContext(Dispatchers.IO) {
-                resolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
-            }.let(BackupCodec::decode)
+                resolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }.let(BackupCodec::decode)
+            }
         } catch (e: Exception) {
             null
         }
@@ -269,10 +290,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun confirmRestore() {
         val backup = _pendingRestore.value ?: return
         _pendingRestore.value = null
-        update {
+        replaceProgress("Restoring…") {
             var copied = false
             _backupMessage.value = try {
-                check(container.snapshots.take()) { "no safety copy" }
+                check(container.snapshots.take(beforeChange = true)) { "no safety copy" }
                 copied = true
                 val restart = container.backup.restore(backup)
                 _restartNeeded.value = restart
@@ -281,7 +302,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 if (copied) {
                     "The backup could not be restored completely. A copy of your progress from just before is under \"Safety copies\" below."
                 } else {
-                    "The backup could not be restored completely. What you had before is kept as a safety copy, under Dati e backup."
+                    "The backup was not restored. Nothing was changed, because the safety copy could not be saved. Free some space and try again."
                 }
             }
         }
@@ -799,13 +820,14 @@ private fun DataSettings(vm: SettingsViewModel) {
     val context = LocalContext.current
     var confirmReset by remember { mutableStateOf(false) }
     val backupMessage by vm.backupMessage.collectAsStateWithLifecycle()
-    val restartNeeded by vm.restartNeeded.collectAsStateWithLifecycle()
-    val restartContext = LocalContext.current
-    LaunchedEffect(restartNeeded) {
-        if (restartNeeded) {
-            kotlinx.coroutines.delay(1500)
-            restartApp(restartContext)
-        }
+    val working by vm.working.collectAsStateWithLifecycle()
+    working?.let { what ->
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(what) },
+            text = { Text("One moment, please. The app may start again by itself.") },
+            confirmButton = {},
+        )
     }
     val pendingRestore by vm.pendingRestore.collectAsStateWithLifecycle()
     val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
