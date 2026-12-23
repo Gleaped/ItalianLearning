@@ -36,7 +36,7 @@ class PhaseBTest {
         }
     }
 
-    private fun notes(text: String) = WritingChecker.check(text, dictionary).notes
+    private fun notes(text: String) = WritingChecker.check(text, dictionary, readings = null).notes
 
     @Test
     fun cleanTextHasNoNotes() {
@@ -90,9 +90,9 @@ class PhaseBTest {
         assertTrue(notes(repeated).any { it.kind == NoteKind.STYLE && it.quote == "macchina" })
         val long = (1..70).joinToString(" ") { "parola" } + "."
         assertEquals(70, WritingChecker.wordTokens(long).size)
-        assertTrue(WritingChecker.check(long, null).notes.any { it.message.contains("linking") })
-        assertFalse(WritingChecker.check("Ciao.", null).spellingChecked)
-        assertTrue(WritingChecker.check("Ciao.", dictionary).spellingChecked)
+        assertTrue(WritingChecker.check(long, null, readings = null).notes.any { it.message.contains("linking") })
+        assertFalse(WritingChecker.check("Ciao.", null, readings = null).spellingChecked)
+        assertTrue(WritingChecker.check("Ciao.", dictionary, readings = null).spellingChecked)
     }
 
     @Test

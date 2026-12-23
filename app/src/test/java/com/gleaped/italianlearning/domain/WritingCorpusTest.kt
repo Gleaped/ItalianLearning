@@ -5,6 +5,7 @@ import com.gleaped.italianlearning.domain.dictionary.DictionaryStore
 import com.gleaped.italianlearning.domain.dictionary.FormMatch
 import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.dictionary.Spelling
+import com.gleaped.italianlearning.domain.dictionary.SpellingResult
 import com.gleaped.italianlearning.domain.writing.NoteKind
 import com.gleaped.italianlearning.domain.writing.WritingChecker
 import kotlinx.serialization.json.Json
@@ -71,6 +72,21 @@ class WritingCorpusTest {
         assertEquals("“a” and the article become one word: alla.", message("Vado a la stazione."))
         assertEquals("“arrivare” takes “essere” in compound tenses: siamo arrivati.", message("Abbiamo arrivato tardi."))
         assertTrue(message("Vorrei un caffè e una cornetto.").endsWith("un cornetto."))
+    }
+
+    @Test
+    fun formsBuiltByTheWrongPatternSayWhatWasMeant() {
+        val known = setOf("mangerò", "pagherò", "comincerò", "mangi", "finisco", "capiscono")
+        val spelling = { word: String -> SpellingResult(if (word in known) Spelling.KNOWN else Spelling.UNKNOWN) }
+        val meant = mapOf(
+            "Domani andarò via." to "andrò", "Venirò da te." to "verrò", "Lui poterebbe venire." to "potrebbe", "Pagarò io." to "pagherò", "Cominciarò lunedì." to "comincerò",
+            "Tu mangii troppo." to "mangi", "Io finio adesso." to "finisco", "Loro capiono tutto." to "capiscono", "Noi esciamo." to "usciamo", "Ho aprito la porta." to "aperto", "Vorrebbi un tè." to "vorrei",
+            "Ha trentaotto anni." to "trentotto",
+        )
+        for ((text, right) in meant) {
+            val messages = WritingChecker.check(text, spelling, readings = null).notes.map { it.message }
+            assertTrue("$text $messages", messages.any { right in it })
+        }
     }
 
     @Test

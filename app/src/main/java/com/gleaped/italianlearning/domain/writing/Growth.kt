@@ -192,7 +192,7 @@ object Growth {
 
     fun profile(text: String): TextProfile {
         val w = words(text)
-        val slips = WritingChecker.check(text, spelling = null).notes.count { it.kind == NoteKind.PATTERN || it.kind == NoteKind.REGISTER }
+        val slips = WritingChecker.check(text, spelling = null, readings = null).notes.count { it.kind == NoteKind.PATTERN || it.kind == NoteKind.REGISTER }
         return TextProfile(w.size, sentences(text).coerceAtLeast(if (w.isEmpty()) 0 else 1), connectors(text), structures(text), variety(w), slips)
     }
 
