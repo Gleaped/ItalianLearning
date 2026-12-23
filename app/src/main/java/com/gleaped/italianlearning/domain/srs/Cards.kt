@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.srs
 
+import com.gleaped.italianlearning.domain.speech.ItalianNumbers
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
@@ -120,7 +121,8 @@ object Cards {
         if (heard.isEmpty()) return null
         val accepted = acceptedRecall(front).map { AnswerNormalizer.tokens(it) }.filter { it.isNotEmpty() }
         fun verdictOf(alt: String): Verdict {
-            if (gradeRecall(alt, front) != Verdict.WRONG) return Verdict.CORRECT
+            // Recognisers write "sette" as "7".
+            if (ItalianNumbers.spellOut(alt).any { gradeRecall(it, front) != Verdict.WRONG }) return Verdict.CORRECT
             val words = AnswerNormalizer.tokens(alt)
             return if (accepted.any { containsRun(words, it) }) Verdict.CORRECT else Verdict.WRONG
         }

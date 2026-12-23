@@ -87,8 +87,12 @@ object SoundDrill {
         bits[0] to SoundScore(right, total)
     }.toMap()
 
+    private const val RECENT = 40
+
     fun record(scores: Map<String, SoundScore>, contrastId: String, right: Boolean): Map<String, SoundScore> {
-        val old = scores[contrastId] ?: SoundScore(0, 0)
+        val all = scores[contrastId] ?: SoundScore(0, 0)
+        // Older answers count for less and less, so the score shows how the ear is now.
+        val old = if (all.total >= RECENT) SoundScore(all.right / 2, all.total / 2) else all
         return scores + (contrastId to SoundScore(old.right + if (right) 1 else 0, old.total + 1))
     }
 }

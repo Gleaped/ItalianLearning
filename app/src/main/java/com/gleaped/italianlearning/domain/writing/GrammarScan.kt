@@ -310,6 +310,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
                 if (noun.none { it.fits(own) }) note(i, i + 1, "“$q” agrees with its noun, and “${words[i + 1].text}” is ${noun.first().english}.")
             }
             "qualche", "ogni" -> if (allPlural) note(i, i + 1, "“$q” is followed by a singular noun, even when the meaning is plural.")
+            in SMALL_NUMBERS -> if (allSingular && lower(i + 1) !in NOT_AFTER_NUMBERS && !(follows(i) && (lower(i - 1) in Rules.JOINED || lower(i - 1) in Rules.ARTICLES))) note(i, i + 1, "After “$q” the noun is plural: due libri, tre case.")
             "alcuni", "alcune" -> if (allSingular) note(i, i + 1, "“$q” is followed by a plural noun. With a singular one use “qualche”.")
             "tutti", "tutte" -> if (allPlural && lower(i + 1) in TIMES) note(i, i + 1, "“$q” keeps the article: $q ${if (q == "tutte") "le" else article(lower(i + 1), feminine = false, plural = true, indefinite = false)} ${words[i + 1].text}.")
         }
@@ -508,7 +509,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (!afterVerb && !conjunction || follows(i) && lower(i - 1) == "ciò") return
         var v = i + 1
         var steps = 0
-        while (follows(v) && steps < 7 && (lower(v) in SMALL || lower(v) in Rules.SIMPLE_PREPOSITIONS || lower(v) in Rules.JOINED || isAdjectiveOnly(v) || lower(v) in PLAIN_ADJECTIVES || lower(v) in SUBJECTS || lower(v) in Rules.ARTICLES || lower(v) in Rules.POSSESSIVES || isNounOnly(v) || words[v].capital)) {
+        while (follows(v) && steps < 7 && !(lower(v) == "se" && lower(v + 1) != "ne") && (lower(v) in SMALL || lower(v) in Rules.SIMPLE_PREPOSITIONS || lower(v) in Rules.JOINED || isAdjectiveOnly(v) || lower(v) in PLAIN_ADJECTIVES || lower(v) in SUBJECTS || lower(v) in Rules.ARTICLES || lower(v) in Rules.POSSESSIVES || isNounOnly(v) || words[v].capital)) {
             // A noun with its own "che" or "di" starts something longer than this rule can follow.
             v++
             steps++
@@ -772,8 +773,11 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** Verbs of signs and notices: vendesi, affittasi. */
         val SOLD = setOf("vende", "affitta", "cerca", "parla", "vede", "usa", "mangia", "compra", "accetta", "offre", "organizza", "fa", "trova", "sente", "produce")
         val DAYS = setOf("lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica")
-        val OPINION = setOf("vorrei", "vorremmo", "pensavo", "credevo", "speravo", "impressione", "penso", "credo", "ritengo", "immagino", "dubito", "temo", "spero", "sembra", "pare", "voglio", "vuole", "preferisco", "bisogna", "desidero")
+        val OPINION = setOf("pensi", "pensiamo", "credi", "crede", "crediamo", "speri", "spera", "speriamo", "temiamo", "dubiti", "aspettavo", "immaginavo", "sembrava", "vorrei", "vorremmo", "pensavo", "credevo", "speravo", "impressione", "penso", "credo", "ritengo", "immagino", "dubito", "temo", "spero", "sembra", "pare", "voglio", "vuole", "preferisco", "bisogna", "desidero")
         val PLURAL_WORDS = setOf("molti", "molte", "tanti", "tante", "troppi", "troppe", "pochi", "poche", "alcuni", "alcune", "diversi", "diverse", "due", "tre", "quattro", "cinque", "dei", "delle", "degli")
+        /** Dates and decimals: "due giugno", "due virgola cinque". */
+        val NOT_AFTER_NUMBERS = setOf("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre", "virgola", "punto", "euro")
+        val SMALL_NUMBERS = setOf("due", "tre", "quattro", "cinque", "sette", "otto", "nove", "dieci")
         val STATES = setOf("fame", "sete", "sonno", "paura", "fretta", "voglia")
         val WEAK_SINGULAR_POSSESSIVE = setOf("mio", "mia", "tuo", "tua", "suo", "sua", "nostro", "nostra", "vostro", "vostra")
         val WEAK_POSSESSIVE = Rules.POSSESSIVES - "loro"

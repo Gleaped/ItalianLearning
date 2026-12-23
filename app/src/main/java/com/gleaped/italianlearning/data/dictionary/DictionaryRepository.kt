@@ -93,6 +93,19 @@ class DictionaryRepository(context: Context) {
     /** Italian words for an English one. */
     suspend fun fromEnglish(query: String): List<LemmaRow> = withStore { it.fromEnglish(query) }
 
+    /** The one slip worth naming in a spoken answer (see [SpokenGrammar.slip]); null without a dictionary. */
+    suspend fun spokenSlip(guesses: List<String>, topics: Set<String>): SpokenGrammar.Slip? {
+        val lookup = (availability() as? DictionaryAvailability.Ready)?.lookup ?: return null
+        return withContext(Dispatchers.IO) {
+            try {
+                SpokenGrammar.slip(guesses, topics) { word -> lookup.readings(word) }
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "spoken check failed", e)
+                null
+            }
+        }
+    }
+
     /** Grammar slips in what was said aloud (see [SpokenGrammar]); empty when the dictionary is not available. */
     suspend fun checkSpoken(answers: List<String>, already: List<String>): List<WritingNote> {
         val lookup = (availability() as? DictionaryAvailability.Ready)?.lookup ?: return emptyList()

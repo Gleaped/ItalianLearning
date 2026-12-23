@@ -74,6 +74,12 @@ data class Feedback(
     val canOverride: Boolean = false,
     /** A spoken answer word by word: [expected] is then shown with the missed words marked. */
     val spoken: List<SpokenWord>? = null,
+    /** What to do with the mouth, when a missed word was heard as its near twin. */
+    val soundHint: String? = null,
+    /** What the recogniser made of a free spoken answer, best first; the lesson player reads its grammar. */
+    val guesses: List<String> = emptyList(),
+    /** One grammar slip in a free spoken answer. */
+    val slip: String? = null,
     /** Italian the learner can repeat aloud from the feedback panel; set by the lesson player. */
     val sayIt: String? = null,
     /**
@@ -514,6 +520,14 @@ class LessonViewModel(
     fun answer(feedback: Feedback) {
         val running = _state.value as? LessonUiState.Running ?: return
         if (running.feedback != null) return
+        if (feedback.guesses.isNotEmpty() && !running.lesson.timed && !isCheck) {
+            viewModelScope.launch {
+                val checked = withGrammar(running, feedback)
+                val now = _state.value as? LessonUiState.Running ?: return@launch
+                if (now.step == running.step && now.feedback == null) answer(checked)
+            }
+            return
+        }
         val index = running.index
         // Timed papers and test-out checks are scored as first attempts only.
         val typed = canOverride(running.exercise) && !running.lesson.timed && !isCheck &&
@@ -530,6 +544,22 @@ class LessonViewModel(
             feedback
         }
         settle(running, settled)
+    }
+
+    /**
+     * A free spoken answer with its one grammar slip named. What the lesson teaches and the learner
+     * clearly said wrong makes a right answer "almost"; anything else is only pointed out.
+     */
+    private suspend fun withGrammar(running: LessonUiState.Running, feedback: Feedback): Feedback {
+        val heard = feedback.copy(guesses = emptyList())
+        val topics = running.lesson.exercises.filterIsInstance<GrammarNote>().mapNotNull { it.topic }.toSet()
+        val slip = withTimeoutOrNull(EXPLAIN_MILLIS) { container.dictionary.spokenSlip(feedback.guesses, topics) } ?: return heard
+        val caps = slip.counts && feedback.verdict == Verdict.CORRECT
+        val lead = if (caps) "Message understood. One thing" else "One thing to look at"
+        return heard.copy(
+            verdict = if (caps) Verdict.ALMOST else feedback.verdict,
+            slip = "$lead: “${slip.note.quote}”. ${slip.note.message}",
+        )
     }
 
     /** The learner's answer beside the expected one; null when there is nothing to compare or they are too far apart. */
