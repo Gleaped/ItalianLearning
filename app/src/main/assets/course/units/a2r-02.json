@@ -526,7 +526,7 @@
           "id": "a2r-02-l4-e01",
           "stage": "warmup",
           "instruction": "Riscaldamento: scegli la forma giusta.",
-          "prompt": "Ogni domenica noi ___ dai nonni.",
+          "prompt": "Da bambini, ogni domenica noi ___ dai nonni.",
           "options": [
             "andavamo",
             "siamo andati",
@@ -534,7 +534,7 @@
             "andavano"
           ],
           "answer": 0,
-          "explanation": "Ogni domenica = habit; the subject is noi: andavamo."
+          "explanation": "Da bambini, ogni domenica = a habit in the past; the subject is noi: andavamo."
         },
         {
           "type": "grammar_note",

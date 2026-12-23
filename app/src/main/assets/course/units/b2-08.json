@@ -204,7 +204,7 @@
           "instruction": "Scegli la risposta giusta.",
           "prompt": "«Verrò domani.» → Anna ha detto che ___.",
           "options": [
-            "verrà domani",
+            "verrebbe il giorno dopo",
             "sarebbe venuta il giorno dopo",
             "veniva domani",
             "è venuta il giorno dopo"

@@ -57,7 +57,7 @@
           "instruction": "Scegli la frase giusta.",
           "prompt": "«Ho mal di schiena.» → Il paziente ha detto che ___ mal di schiena.",
           "options": [
-            "ha",
+            "avesse",
             "aveva",
             "avrà",
             "abbia"
@@ -271,7 +271,7 @@
           "instruction": "Scegli la risposta giusta.",
           "prompt": "«Ho chiamato il tecnico.» → Mi ha detto che ___ il tecnico.",
           "options": [
-            "ha chiamato",
+            "abbia chiamato",
             "chiamava",
             "aveva chiamato",
             "chiamerebbe"
@@ -349,7 +349,7 @@
           "prompt": "Mi ha detto che ___ presto.",
           "options": [
             "sarebbe tornato",
-            "tornerà",
+            "fosse tornato",
             "tornava",
             "tornasse"
           ],
@@ -523,7 +523,7 @@
           "prompt": "«Sono libero.» → Ha detto che ___ libero.",
           "options": [
             "era",
-            "è",
+            "sia",
             "sarebbe",
             "fosse stato"
           ],
@@ -1008,7 +1008,7 @@
         "instruction": "Scegli la risposta giusta.",
         "prompt": "«Ho perso il treno.» → Ha detto che ___ il treno.",
         "options": [
-          "ha perso",
+          "abbia perso",
           "aveva perso",
           "perdeva"
         ],

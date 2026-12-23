@@ -212,7 +212,7 @@
           "id": "b1-04-l2-e02",
           "stage": "practise",
           "instruction": "Scegli la forma giusta.",
-          "prompt": "Ieri ___ andare in banca, ma era chiusa: ci torno domani.",
+          "prompt": "Ieri ___ andare in banca, ma non ho avuto tempo: ci vado domani.",
           "options": [
             "dovevo",
             "sono dovuto",
