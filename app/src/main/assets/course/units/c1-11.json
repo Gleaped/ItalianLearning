@@ -225,7 +225,8 @@
             "solo",
             "anche",
             "soltanto",
-            "pure"
+            "pure",
+            "proprio"
           ],
           "explanation": "Ci mancava solo… presents one more problem on top of the others."
         },
@@ -518,7 +519,7 @@
             },
             {
               "speaker": "you",
-              "text": "Hai provato a chiedere a Davide? Magari la prossima volta organizziamoci prima.",
+              "text": "Hai provato a chiedere a Davide? Magari la prossima volta ci organizziamo prima.",
               "hint": "Proponi un'alternativa.",
               "keywords": [
                 "hai provato",

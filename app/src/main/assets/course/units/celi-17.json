@@ -304,7 +304,7 @@
      "type": "free_write",
      "id": "celi-17-l6-e02",
      "instruction": "Prova B.2. Scrivi la lettera o l'e-mail (80–100 parole).",
-     "prompt": "Durante un viaggio in treno hai dimenticato una valigia. Scrivi all'ufficio oggetti smarriti: spiega dove e quando è successo, descrivi la valigia e il contenuto, chiedi che cosa devi fare e lascia un recapito. (Usa il Lei.)",
+     "prompt": "Durante un viaggio in treno hai dimenticato una valigia. Scrivi all'ufficio oggetti smarriti: spiega dove e quando è successo, descrivi la valigia e il contenuto, chiedi che cosa devi fare e lascia un recapito. (Scrivi in modo formale: a un ufficio si usa il Voi.)",
      "minWords": 80,
      "checklist": [
       "Di' dove e quando è successo",
@@ -528,7 +528,7 @@
       "Fai un piccolo suggerimento",
       "80–100 parole"
      ],
-     "modelAnswer": "Gentile direttore,\n\nla settimana scorsa ho soggiornato nel Suo albergo e desidero raccontarLe un episodio.\n\nLa seconda notte mio figlio ha avuto la febbre alta. Il portiere di notte, il signor Marchetti, ha chiamato subito un medico, ci ha accompagnato in farmacia con la sua macchina e la mattina dopo ha perfino portato in camera una spremuta. Senza il suo aiuto non avremmo saputo che cosa fare.\n\nMi permetto un solo suggerimento: sarebbe utile lasciare in camera i numeri di emergenza, scritti anche in inglese.\n\nVi ringrazio di cuore. Torneremo senz'altro.\n\nCordiali saluti"
+     "modelAnswer": "Gentile direttore,\n\nla settimana scorsa ho soggiornato nel Suo albergo e desidero raccontarLe un episodio.\n\nLa seconda notte mio figlio ha avuto la febbre alta. Il portiere di notte, il signor Marchetti, ha chiamato subito un medico, ci ha accompagnato in farmacia con la sua macchina e la mattina dopo ha perfino portato in camera una spremuta. Senza il suo aiuto non avremmo saputo che cosa fare.\n\nMi permetto un solo suggerimento: sarebbe utile lasciare in camera i numeri di emergenza, scritti anche in inglese.\n\nLa ringrazio di cuore. Torneremo senz'altro.\n\nCordiali saluti"
     }
    ]
   },

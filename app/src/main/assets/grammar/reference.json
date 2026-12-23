@@ -107,7 +107,7 @@
       }
      ],
      "pitfalls": [
-      "Every vowel is heard, also at the end: **sette** has two syllables, never one.",
+      "Vowels at the end of a word are always heard: **sette** has two syllables, never one.",
       "**è** (is) and **e** (and) are two different words: the accent matters."
      ],
      "relatedUnitIds": [
@@ -1319,7 +1319,7 @@
      "title": "Passato remoto",
      "level": "C1",
      "summary": "The narrative past of books, history and biographies; in the north rarely spoken.",
-     "body": "Il **passato remoto** racconta fatti conclusi, sentiti come lontani o staccati dal presente. Si trova soprattutto **nello scritto**: romanzi, fiabe, biografie, libri di storia. Nel parlato è vivo soprattutto in Toscana e nel Sud; al Nord si usa il passato prossimo.\n\n- nel racconto prende il posto del passato prossimo: **passato remoto** = eventi, **imperfetto** = sfondo\n- molti verbi irregolari seguono lo schema **1-3-3**: sono irregolari solo **io**, **lui/lei** e **loro**; le altre persone si formano dall'infinito (prendere: **presi**, prendesti, **prese**, prendemmo, prendeste, **presero**)\n- nei verbi in -ere la forma in **-etti / -ette / -ettero** è comune quanto quella in -ei / -é / -erono (credetti, credette, credettero)\n- l'accento sulla 3ª singolare è obbligatorio: **parlò, credé, dormì**",
+     "body": "Il **passato remoto** racconta fatti conclusi, sentiti come lontani o staccati dal presente. Si trova soprattutto **nello scritto**: romanzi, fiabe, biografie, libri di storia. Nel parlato è vivo soprattutto in Toscana e nel Sud; al Nord si usa il passato prossimo.\n\n- nel racconto prende il posto del passato prossimo: **passato remoto** = eventi, **imperfetto** = sfondo\n- molti verbi irregolari seguono lo schema **1-3-3**: sono irregolari solo **io**, **lui/lei** e **loro**; le altre persone si formano dall'infinito (prendere: **presi**, prendesti, **prese**, prendemmo, prendeste, **presero**)\n- nei verbi in -ere la forma in **-etti / -ette / -ettero** è comune quanto quella in -ei / -é / -erono (credetti, credette, credettero)\n- nei verbi regolari l'accento sulla 3ª singolare è obbligatorio: **parlò, credé, dormì** (ma **prese, disse, credette**)",
      "tables": [
       {
        "title": "Verbi regolari",
@@ -1729,7 +1729,7 @@
       }
      ],
      "pitfalls": [
-      "After quando/appena referring to the future, Italian uses the future, not the present: Quando sarò a Roma, ti scriverò.",
+      "After quando/appena referring to the future, Italian can use the future where English cannot: Quando sarò a Roma, ti scriverò. In speech the present is common too: Quando arrivo, ti chiamo.",
       "Sarà vero? means 'Can it be true?' – a doubt, not a prediction."
      ],
      "relatedUnitIds": [
@@ -1951,7 +1951,7 @@
      ],
      "pitfalls": [
       "noi form has double m: parleremmo (conditional) vs parleremo (future) – the difference is audible.",
-      "Never after se: Se avrei… is wrong; use se + congiuntivo imperfetto (Se avessi…)."
+      "Never after se = “if”: Se avrei… is wrong; use se + congiuntivo imperfetto (Se avessi…). After non so se (whether) it is fine: Non so se accetterei."
      ],
      "relatedUnitIds": [
       "a2-02",
@@ -3004,7 +3004,7 @@
      "title": "Verbi pronominali",
      "level": "C1",
      "summary": "Verbs with fixed particles (ci, la, ne, se) and an idiomatic meaning: farcela, andarsene.",
-     "body": "Alcuni verbi si uniscono alle particelle **ci, la, ne, si** e prendono un significato nuovo, spesso idiomatico. **La** e **ne** qui non si riferiscono a niente di preciso: fanno parte del verbo.\n\n- nei verbi con **si** il passato vuole **essere**: **me ne sono andato**, **me la sono cavata** (participio femminile, perché accorda con la)\n- **farcela** e **avercela** usano **avere**: **ce l'ho fatta**, **ce l'aveva con me**\n- davanti a la / ne: mi → **me**, ti → **te**, si → **se**, ci → **ce**, vi → **ve**\n- all'imperativo le particelle si attaccano: **vattene!, andatevene!, smettila!**",
+     "body": "Alcuni verbi si uniscono alle particelle **ci, la, ne, si** e prendono un significato nuovo, spesso idiomatico. **La** e **ne** qui non si riferiscono a niente di preciso: fanno parte del verbo.\n\n- nei verbi con **si** il passato vuole **essere**: **me ne sono andato**, **me la sono cavata** (participio femminile, perché si accorda con la)\n- **farcela** e **avercela** usano **avere**: **ce l'ho fatta**, **ce l'aveva con me**\n- davanti a la / ne: mi → **me**, ti → **te**, si → **se**, ci → **ce**, vi → **ve**\n- all'imperativo con tu, noi e voi le particelle si attaccano: **vattene!, andatevene!, smettila!** Con il Lei vanno prima: **se ne vada!, la smetta!**",
      "tables": [
       {
        "title": "Significati",
@@ -3060,9 +3060,9 @@
          "Smettila!"
         ],
         [
-         "fregarsene",
+         "infischiarsene",
          "not to care (informal)",
-         "Me ne frego."
+         "Me ne infischio."
         ]
        ]
       },
@@ -3160,7 +3160,7 @@
      ],
      "pitfalls": [
       "metterci has a personal subject (Ci metto dieci minuti), volerci is impersonal (Ci vogliono dieci minuti).",
-      "fregarsene is very colloquial – avoid it in formal speech and writing."
+      "fregarsene means the same as infischiarsene but is rude: recognise it, don’t use it."
      ],
      "relatedUnitIds": [
       "b1-02",
@@ -3172,7 +3172,7 @@
      "title": "Fare e lasciare + infinito",
      "level": "B2",
      "summary": "Having something done, making someone do it, letting it happen.",
-     "body": "**Fare + infinito** means that somebody else does the action:\n\n- to have something done: **Ho fatto riparare la bici.** (I had the bike repaired)\n- to make somebody do it: **Il film mi ha fatto piangere.**\n\n**Lasciare + infinito** is \"to let\": **Lascia dormire il bambino.**\n\nNothing comes between the two verbs except a few small words such as **non, più, sempre, subito**: **Ho fatto riparare la macchina**, not *ho fatto la macchina riparare*.\n\n- pronouns go before fare, or attach to its infinitive, gerundio or tu imperative: **L'ho fatta riparare. Voglio farla riparare. Falla riparare!**\n- when there is both a doer and a thing, the doer takes **a** (or **da**): **Faccio leggere il testo a Marta. Glielo faccio leggere.**\n- **farsi + infinito**: done for yourself: **Mi sono fatto tagliare i capelli.**",
+     "body": "**Fare + infinito** means that somebody else does the action:\n\n- to have something done: **Ho fatto riparare la bici.** (I had the bike repaired)\n- to make somebody do it: **Il film mi ha fatto piangere.**\n\n**Lasciare + infinito** is \"to let\": **Lascia dormire il bambino.**\n\nWith **fare**, nothing comes between the two verbs except a few small words such as **non, più, sempre, subito**: **Ho fatto riparare la macchina**, not *ho fatto la macchina riparare*.\n\n- pronouns go before fare, or attach to its infinitive, gerundio or tu imperative: **L'ho fatta riparare. Voglio farla riparare. Falla riparare!**\n- when there is both a doer and a thing, the doer takes **a** (or **da**): **Faccio leggere il testo a Marta. Glielo faccio leggere.**\n- **farsi + infinito**: done for yourself: **Mi sono fatto tagliare i capelli.**",
      "tables": [
       {
        "title": "A confronto",
@@ -5150,7 +5150,7 @@
      "title": "Quando si usa il congiuntivo",
      "level": "B2",
      "summary": "The verbs, expressions and conjunctions that require the congiuntivo – and those that don't.",
-     "body": "The congiuntivo marks what is **subjective, uncertain, wished or hypothetical**. It is required:\n- after verbs of opinion, doubt, wish, hope, fear and emotion + **che**, when the subject changes\n- after impersonal expressions of necessity, possibility and judgement\n- after certain conjunctions (chart)\n- after indefinites (**chiunque, qualunque, dovunque, comunque**), after **come se**, in relative clauses describing something still sought (**Cerco una casa che abbia un giardino**), after a relative superlative (**il film più bello che abbia mai visto**), after **il fatto che**\n\nSame subject → **di + infinito**; no subject at all after impersonal expressions → **infinito**: **È importante dormire.**",
+     "body": "The congiuntivo marks what is **subjective, uncertain, wished or hypothetical**. It is required:\n- after verbs of opinion, doubt, wish, hope, fear and emotion + **che**, when the subject changes\n- after impersonal expressions of necessity, possibility and judgement\n- after certain conjunctions (chart)\n- after indefinites (**chiunque, qualunque, dovunque, comunque**), after **come se**, in relative clauses describing something still sought (**Cerco una casa che abbia un giardino**), after a relative superlative (**il film più bello che abbia mai visto**), often after **il fatto che** (the indicative is also correct when the fact is certain)\n\nSame subject → **di + infinito**; no subject at all after impersonal expressions → **infinito**: **È importante dormire.**",
      "tables": [
       {
        "title": "Verbi ed espressioni + che",
@@ -5729,7 +5729,7 @@
         [
          "modale + infinito",
          "prima o attaccato",
-         "Lo voglio / Voglio comprarlo."
+         "Lo voglio comprare. / Voglio comprarlo."
         ],
         [
          "gerundio",
@@ -5930,7 +5930,7 @@
       }
      ],
      "pitfalls": [
-      "No article for 'some' in questions and negatives is common: Hai pane? Non ho soldi.",
+      "In questions and negatives Italian often leaves out 'some/any': Hai pane? Non ho soldi.",
       "un amico (m) has no apostrophe; un'amica (f) does.",
       "Professions after essere: Sono medico (no article), but Sono un buon medico."
      ],
@@ -6390,7 +6390,7 @@
      "title": "Genere e numero dei nomi",
      "level": "A1",
      "summary": "Masculine or feminine, singular or plural: the regular patterns and spelling rules.",
-     "body": "- **-o** is usually masculine (plural **-i**); **-a** usually feminine (plural **-e**)\n- **-e** can be either: il fiore, la chiave – both plural **-i**; learn the gender with the article\n- masculine nouns in **-a** (often from Greek) take **-i**: il problema → i problemi, il programma, il sistema, il tema\n- **-ista** nouns are both genders: il/la turista → i turisti / le turiste\n\n**Invariable nouns** (same in the plural): stressed final vowel (la città, il caffè), one-syllable words (il re), foreign words (il bar, il computer), shortened words (la foto, la moto, il cinema, la radio), nouns in **-i** and **-ie** (la crisi, la serie).",
+     "body": "- **-o** is usually masculine (plural **-i**); **-a** usually feminine (plural **-e**)\n- **-e** can be either: il fiore, la chiave – both plural **-i**; learn the gender with the article\n- masculine nouns in **-a** (often from Greek) take **-i**: il problema → i problemi, il programma, il sistema, il tema\n- **-ista** nouns are both genders: il/la turista → i turisti / le turiste\n\n**Invariable nouns** (same in the plural): stressed final vowel (la città, il caffè), one-syllable words (il re), foreign words (il bar, il computer), shortened words (la foto, la moto, il cinema, la radio), nouns in **-i** and most in **-ie** (la crisi, la serie; but la moglie → le mogli).",
      "tables": [
       {
        "title": "Plurali regolari",
@@ -6854,7 +6854,7 @@
       },
       {
        "it": "Quei ragazzi sono i figli di Marta.",
-       "en": "Those boys are Marta's sons."
+       "en": "Those kids are Marta's children."
       },
       {
        "it": "Che bella giornata!",

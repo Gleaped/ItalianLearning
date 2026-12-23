@@ -1066,7 +1066,7 @@
           "id": "a1-08-l6-e01",
           "stage": "warmup",
           "instruction": "Riscaldamento: scegli la forma giusta.",
-          "prompt": "Il sabato di solito ___ con gli amici.",
+          "prompt": "Io il sabato di solito ___ con gli amici.",
           "options": [
             "esco",
             "esce",
@@ -1168,7 +1168,11 @@
             "sono",
             "lavoro"
           ],
-          "explanation": "Ho lavorato: I worked. Fino alle sei: until six."
+          "explanation": "Ho lavorato: I worked. Fino alle sei: until six.",
+          "accepted": [
+            "ho lavorato fino alle sei ieri",
+            "ieri fino alle sei ho lavorato"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -1193,8 +1197,9 @@
           ],
           "explanation": "Hai fatto: you did.",
           "also": [
-            "[Che cosa|Cosa|Che] hai fatto ieri",
-            "Ieri [che cosa|cosa|che] hai fatto"
+            "[Che cosa|Cosa|Che] [hai|ha|avete] fatto ieri",
+            "[Che cos'hai|Cos'hai|Che cos'ha|Cos'ha] fatto ieri",
+            "Ieri [che cosa|cosa|che] [hai|ha|avete] fatto"
           ]
         },
         {
@@ -1389,7 +1394,7 @@
     {
       "id": "a1-08-t3",
       "rule": "Non … mai",
-      "tip": "Never needs non before the verb: non vado mai.",
+      "tip": "To say “never”, put non before the verb and mai after it: non vado mai.",
       "example": {
         "it": "Non vado mai al cinema.",
         "en": "I never go to the cinema."

@@ -336,7 +336,7 @@
       "title": "Che giorno è?",
       "minutes": 8,
       "goal": "You can say the day, the month and the date.",
-      "takeaway": "Il + number + month: il due maggio. Only the first is different: il primo.",
+      "takeaway": "Il + number + month: il due maggio. The first is il primo; before otto and undici use l': l'otto maggio.",
       "added": true,
       "exercises": [
         {

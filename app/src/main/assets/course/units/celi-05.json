@@ -682,7 +682,7 @@
           "type": "listen_choose",
           "id": "celi-05-l3-e10",
           "instruction": "Ascolta la consegna del role-play e rispondi.",
-          "audioText": "Lei ha prenotato un tavolo per dieci persone in un ristorante per una cena di compleanno. Il giorno prima scopre che verranno solo sei persone. Telefoni al ristorante, spieghi la situazione e chieda se è possibile cambiare la prenotazione senza pagare la caparra.",
+          "audioText": "Lei ha prenotato un tavolo per dieci persone in un ristorante per una cena di compleanno. Il giorno prima scopre che verranno solo sei persone. Telefoni al ristorante, spieghi la situazione e chieda se è possibile cambiare la prenotazione senza perdere la caparra.",
           "question": "Qual è il tuo obiettivo nel role-play?",
           "options": [
             "Annullare la cena",
@@ -697,13 +697,13 @@
           "type": "speak_respond",
           "id": "celi-05-l3-e11",
           "instruction": "Ora fai tu la telefonata al ristorante (3–4 frasi).",
-          "prompt": "Telefona al ristorante: spiega che sarete in sei invece che in dieci e chiedi di modificare la prenotazione senza pagare la caparra.",
+          "prompt": "Telefona al ristorante: spiega che sarete in sei invece che in dieci e chiedi di modificare la prenotazione senza perdere la caparra.",
           "keywords": [
             "prenotazione",
             "sarebbe possibile|potrei|potremmo|si potrebbe",
             "caparra"
           ],
-          "modelAnswer": "Buonasera, ho prenotato un tavolo per dieci persone per domani sera, a nome Smith. Purtroppo alcuni amici non possono venire e saremo solo in sei. Sarebbe possibile modificare la prenotazione? Spero che non sia necessario pagare la caparra, visto che vi avviso con un giorno di anticipo.",
+          "modelAnswer": "Buonasera, ho prenotato un tavolo per dieci persone per domani sera, a nome Smith. Purtroppo alcuni amici non possono venire e saremo solo in sei. Sarebbe possibile modificare la prenotazione? Spero di non perdere la caparra, visto che vi avviso con un giorno di anticipo.",
           "explanation": "Presentazione, problema, richiesta cortese, motivazione: la sequenza di ogni role-play."
         },
         {
@@ -868,7 +868,7 @@
     {
       "id": "celi-05-t3",
       "rule": "Discorso indiretto al passato",
-      "tip": "Con ha detto che, il passato prossimo diventa trapassato: «è andato» → aveva detto che era andato.",
+      "tip": "Con ha detto che, il passato prossimo diventa trapassato: «è andato» → ha detto che era andato.",
       "example": {
         "it": "Ha detto che il progetto aveva avuto successo.",
         "en": "He said the project had been successful."

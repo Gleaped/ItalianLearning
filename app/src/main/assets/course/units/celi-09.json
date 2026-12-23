@@ -109,7 +109,7 @@
           "type": "reading",
           "instruction": "A.1 – Testo 2. Leggi la lettera e scegli la risposta giusta (4 domande).",
           "title": "Lettera da un Erasmus",
-          "passage": "Caro Matteo,\n\nti scrivo dall'aeroporto, in attesa dell'ultimo volo per Madrid. Sono passati quasi cinque mesi dall'inizio dell'Erasmus e non ho ancora finito di stupirmi. All'inizio non è stato facile: la lingua, le lezioni in aule enormi e un appartamento condiviso con cinque persone di cinque Paesi diversi. La prima sera, ricordo, non riuscivo nemmeno a ordinare una pizza senza essere imbarazzato.\n\nPoi, a poco a poco, le cose sono cambiate. Ho capito che l'università qui non ti spiega tutto: devi cercare da solo, organizzare gruppi di studio e, quando non capisci, chiedere. All'inizio lo trovavo faticoso, ma ora mi sembra il modo migliore per imparare davvero. Quanto alla lingua, il vero salto l'ho fatto grazie ai coinquilini: la sera cucinavamo insieme e potevamo parlare solo in spagnolo, perché nessuno conosceva l'italiano.\n\nTi consiglio di partire anche tu, se ne avrai l'occasione. Non pensare ai costi: con la borsa di studio e un lavoretto serale ce la si fa. L'unica cosa che mi manca sono le domeniche in famiglia. Per il resto, tornerei domani!\n\nUn abbraccio,\nLuca",
+          "passage": "Caro Matteo,\n\nti scrivo dall'aeroporto di Madrid, in attesa del volo per tornare a casa. Sono passati quasi cinque mesi dall'inizio dell'Erasmus e non ho ancora finito di stupirmi. All'inizio non è stato facile: la lingua, le lezioni in aule enormi e un appartamento condiviso con cinque persone di cinque Paesi diversi. La prima sera, ricordo, non riuscivo nemmeno a ordinare una pizza senza essere imbarazzato.\n\nPoi, a poco a poco, le cose sono cambiate. Ho capito che l'università qui non ti spiega tutto: devi cercare da solo, organizzare gruppi di studio e, quando non capisci, chiedere. All'inizio lo trovavo faticoso, ma ora mi sembra il modo migliore per imparare davvero. Quanto alla lingua, il vero salto l'ho fatto grazie ai coinquilini: la sera cucinavamo insieme e potevamo parlare solo in spagnolo, perché nessuno conosceva l'italiano.\n\nTi consiglio di partire anche tu, se ne avrai l'occasione. Non pensare ai costi: con la borsa di studio e un lavoretto serale ce la si fa. L'unica cosa che mi è mancata sono le domeniche in famiglia. Per il resto, tornerei domani!\n\nUn abbraccio,\nLuca",
           "questions": [
             {
               "question": "Come si sentiva Luca all'inizio dell'esperienza?",
@@ -159,7 +159,7 @@
           "type": "reading",
           "instruction": "A.2 – Leggi i due testi. A quale testo si riferisce ogni affermazione? (10 affermazioni)",
           "title": "Città o campagna?",
-          "passage": "TESTO 1 – Vivere in città\nIo non tornerei mai a vivere in un paese piccolo. In città ho tutto a portata di mano: il lavoro è a venti minuti di metropolitana, i negozi restano aperti fino a tardi e se mi viene voglia di un film o di una mostra non devo organizzare niente. Certo, si paga con l'affitto alto e con l'aria meno pulita. Ma il vero vantaggio è l'anonimato: nessuno si interessa dei fatti miei e posso conoscere gente nuova ogni settimana. Una città, per me, è anche una promessa: puoi diventare chi vuoi.\n\nTESTO 2 – Vivere in campagna\nDopo dieci anni a Milano mi sono trasferita in un paesino dell'Umbria e non rimpiango niente. Le giornate hanno un altro ritmo: al mattino porto i bambini a scuola a piedi, il pomeriggio lavoro dal giardino. Spendo molto meno, perché la casa costa la metà, e i vicini si conoscono davvero. Certo, per vedere un cinema bisogna prendere la macchina e d'inverno ci si sente un po' isolati. Ma l'idea di tornare al traffico e alla fretta non mi sfiora nemmeno: oggi ho più tempo per me di quanto ne abbia mai avuto.",
+          "passage": "TESTO 1 – Vivere in città\nIo non tornerei mai a vivere in un paese piccolo. In città ho tutto a portata di mano: il lavoro è a venti minuti di metropolitana, i negozi restano aperti fino a tardi e se mi viene voglia di un film o di una mostra non devo organizzare niente. Certo, si paga con l'affitto alto e con l'aria meno pulita. Ma il vero vantaggio è l'anonimato: nessuno si interessa dei fatti miei e posso conoscere gente nuova ogni settimana. Una città, per me, è anche una promessa: puoi diventare chi vuoi.\n\nTESTO 2 – Vivere in campagna\nDopo dieci anni a Milano mi sono trasferita in un paesino dell'Umbria e non rimpiango niente. Le giornate hanno un altro ritmo: al mattino porto i bambini a scuola a piedi, il pomeriggio lavoro dal giardino. Spendo molto meno, perché la casa costa la metà, e i vicini si conoscono davvero. Certo, per andare al cinema bisogna prendere la macchina e d'inverno ci si sente un po' isolati. Ma l'idea di tornare al traffico e alla fretta non mi sfiora nemmeno: oggi ho più tempo per me di quanto ne abbia mai avuto.",
           "questions": [
             {
               "question": "Vuole conoscere sempre persone nuove.",
@@ -178,7 +178,7 @@
               "answer": 1
             },
             {
-              "question": "Considera un vantaggio il fatto che gli altri non si occupano di lui.",
+              "question": "Considera un vantaggio il fatto che gli altri non si interessino alla sua vita.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -210,7 +210,7 @@
               "answer": 0
             },
             {
-              "question": "Si sente a volte isolata.",
+              "question": "A volte soffre l'isolamento.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -234,7 +234,7 @@
               "answer": 1
             },
             {
-              "question": "Si sente libero di cambiare identità.",
+              "question": "Pensa di poter cambiare identità.",
               "options": [
                 "Testo 1",
                 "Testo 2"
@@ -1040,7 +1040,7 @@
             "secondo me|penso che|credo che|a mio parere"
           ],
           "modelAnswer": "Il testo parla del ritorno dei piccoli cinema di quartiere, spesso gestiti da cooperative di soci. Offrono film, dibattiti e incontri, non solo la proiezione. Non sono frequentati solo da giovani, ma anche da persone anziane. Il problema è che senza contributi non riuscirebbero a pagare le spese. Secondo me è un'iniziativa utile, perché crea occasioni per incontrarsi.",
-          "explanation": "Riassumere + opinione è la seconda parte dell'esame.",
+          "explanation": "Riassumere + opinione è una delle prove dell'orale.",
           "id": "celi-09-l4-e05"
         },
         {
@@ -1064,11 +1064,11 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buonasera, mi dica."
+              "text": "Buonasera. Mi dispiace, ma a Suo nome non trovo nessuna prenotazione."
             },
             {
               "speaker": "you",
-              "text": "Buonasera. Ho prenotato una camera singola per due notti a nome mio, ma lei non trova la prenotazione.",
+              "text": "Buonasera. È strano: ho prenotato una camera singola per due notti a nome mio. Può ricontrollare la prenotazione?",
               "hint": "Explain the problem.",
               "keywords": [
                 "ho prenotato",

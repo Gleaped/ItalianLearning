@@ -329,7 +329,7 @@
   {
    "id": "non-saprei",
    "it": "non saprei",
-   "en": "I wouldn't know",
+   "en": "I'm not sure, I couldn't say",
    "function": "hedge",
    "level": "B1",
    "forms": [
@@ -372,7 +372,7 @@
   {
    "id": "in-primo-luogo",
    "it": "in primo luogo",
-   "en": "in the first place",
+   "en": "firstly",
    "function": "structure",
    "level": "B1",
    "forms": [

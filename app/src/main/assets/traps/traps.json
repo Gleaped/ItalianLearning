@@ -84,9 +84,9 @@
    "en": "Does it contain preservatives?",
    "right": "Contiene conservanti?",
    "wrong": [
-    "Contiene preservativi?"
+    "Contiene preservanti?"
    ],
-   "why": "A preservativo is a contraceptive. Preservatives in food are conservanti."
+   "why": "Preservatives in food are conservanti. Learn it as a set phrase: senza conservanti."
   },
   {
    "id": "ff-annoiato",
@@ -284,7 +284,7 @@
    "wrong": [
     "Era un albergo lussurioso."
    ],
-   "why": "Lussurioso does not mean luxurious; it describes someone led by desire. Luxury is il lusso."
+   "why": "Lussurioso does not mean luxurious: it means lustful, so avoid it here. Luxury is il lusso."
   },
   {
    "id": "ff-diario",
@@ -548,7 +548,7 @@
    "wrong": [
     "L'ultimo anno siamo andati in Sicilia."
    ],
-   "why": "L'ultimo anno is the final year of something. Last year is l'anno scorso (or l'anno passato)."
+   "why": "L'ultimo anno is the final year of something, or the past twelve months (nell'ultimo anno). Last year is l'anno scorso (or l'anno passato)."
   },
   {
    "id": "c-fa",
