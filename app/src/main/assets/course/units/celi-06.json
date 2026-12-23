@@ -367,248 +367,152 @@
           ]
         },
         {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e03",
-          "instruction": "C.1 – Testo 1 (1/12). Completa con una parola.",
-          "sentence": "Ciao Giulia! Ti scrivo da Perugia, ___ sono arrivato venerdì sera per un corso d'italiano.",
-          "answers": [
-            "dove"
+          "type": "cloze_text",
+          "id": "celi-06-l2-e41",
+          "instruction": "C.1 – Testo 1. Completa ogni spazio con una sola parola (12 spazi).",
+          "title": "Una lettera da Perugia",
+          "text": "Ciao Giulia! Ti scrivo da Perugia, ___ sono arrivato venerdì sera per un corso d'italiano. La città è bellissima, anche ___ ci sono salite dappertutto! Abito in un appartamento ___ centro con altri due studenti. Uno è spagnolo e l'altro giapponese, quindi tra ___ parliamo solo italiano. Le lezioni cominciano ___ nove e finiscono all'una. L'insegnante è molto brava: vuole che ___ sempre, anche quando sbagliamo.\nSabato scorso la scuola ___ ha organizzato una gita ad Assisi. Mentre ___ la basilica, ha cominciato a piovere fortissimo. Per fortuna una signora ci ha prestato degli ombrelli e ___ abbiamo restituiti al ritorno. Se avessi più tempo, ___ qui un altro mese. Credo che il corso ___ proprio quello che mi serviva per l'esame. Ti mando qualche foto. Un abbraccio e ___ presto!",
+          "gaps": [
+            {
+              "answers": [
+                "dove"
+              ]
+            },
+            {
+              "answers": [
+                "se"
+              ]
+            },
+            {
+              "answers": [
+                "in",
+                "del"
+              ]
+            },
+            {
+              "answers": [
+                "noi"
+              ]
+            },
+            {
+              "answers": [
+                "alle"
+              ]
+            },
+            {
+              "answers": [
+                "parliamo"
+              ]
+            },
+            {
+              "answers": [
+                "ci"
+              ]
+            },
+            {
+              "answers": [
+                "visitavamo",
+                "guardavamo"
+              ]
+            },
+            {
+              "answers": [
+                "glieli",
+                "li"
+              ]
+            },
+            {
+              "answers": [
+                "resterei",
+                "rimarrei",
+                "starei"
+              ]
+            },
+            {
+              "answers": [
+                "sia"
+              ]
+            },
+            {
+              "answers": [
+                "a"
+              ]
+            }
           ],
-          "explanation": "Chiave: dove (dove = in cui (luogo))."
+          "explanation": "Vuole che e credo che + congiuntivo; mentre + imperfetto; se avessi → condizionale; restituire qualcosa a qualcuno: glieli, o solo li."
         },
         {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e04",
-          "instruction": "C.1 – Testo 1 (2/12). Completa con una parola.",
-          "sentence": "La città è bellissima, anche ___ ci sono salite dappertutto!",
-          "answers": [
-            "se"
+          "type": "cloze_text",
+          "id": "celi-06-l2-e42",
+          "instruction": "C.1 – Testo 2. Completa ogni spazio con una sola parola (11 spazi).",
+          "title": "Un gesto napoletano",
+          "text": "A Napoli esiste da molto tempo una tradizione generosa: il caffè ___. Chi entra in un bar paga due caffè ma ne beve ___ uno. Il secondo rimane pagato per una persona ___ non può permetterselo. Negli ultimi anni questa usanza si è diffusa ___ altre città italiane, e perfino all'estero, ___ è nata la giornata internazionale del caffè sospeso.\nOggi alcuni negozi offrono anche il pane sospeso o la spesa sospesa, ___ funzionano allo stesso modo. Secondo alcuni, è un gesto bellissimo ___ aiuta senza umiliare. Altri, invece, temono che i baristi non ___ sempre onesti. Per questo in alcuni bar si scrive su una lavagna quanti caffè sospesi ___ disponibili. In questo modo tutti possono controllare e l'iniziativa diventa ___ trasparente.\nInsomma, un piccolo gesto che, ___ semplice, dice molto sulla solidarietà.",
+          "gaps": [
+            {
+              "answers": [
+                "sospeso"
+              ]
+            },
+            {
+              "answers": [
+                "solo",
+                "soltanto"
+              ]
+            },
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "answers": [
+                "dove"
+              ]
+            },
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "perché",
+                "poiché",
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "siano"
+              ]
+            },
+            {
+              "answers": [
+                "sono",
+                "siano"
+              ]
+            },
+            {
+              "answers": [
+                "più"
+              ]
+            },
+            {
+              "answers": [
+                "pur",
+                "seppur",
+                "seppure",
+                "sebbene",
+                "benché"
+              ]
+            }
           ],
-          "explanation": "Chiave: se (anche se + indicativo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e05",
-          "instruction": "C.1 – Testo 1 (3/12). Completa con una parola.",
-          "sentence": "Abito in un appartamento ___ centro con altri due studenti.",
-          "answers": [
-            "in",
-            "del"
-          ],
-          "explanation": "Chiave: in (in centro / l'appartamento del centro)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e06",
-          "instruction": "C.1 – Testo 1 (4/12). Completa con una parola.",
-          "sentence": "Uno è spagnolo e l'altro giapponese, quindi tra ___ parliamo solo italiano.",
-          "answers": [
-            "noi"
-          ],
-          "explanation": "Chiave: noi (tra noi)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e07",
-          "instruction": "C.1 – Testo 1 (5/12). Completa con una parola.",
-          "sentence": "Le lezioni cominciano ___ nove e finiscono all'una.",
-          "answers": [
-            "alle"
-          ],
-          "explanation": "Chiave: alle (a + le nove)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e08",
-          "instruction": "C.1 – Testo 1 (6/12). Completa con una parola.",
-          "sentence": "L'insegnante è molto brava: vuole che ___ sempre, anche quando sbagliamo.",
-          "answers": [
-            "parliamo"
-          ],
-          "explanation": "Chiave: parliamo (vuole che + congiuntivo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e09",
-          "instruction": "C.1 – Testo 1 (7/12). Completa con una parola.",
-          "sentence": "Sabato scorso la scuola ___ ha organizzato una gita ad Assisi.",
-          "answers": [
-            "ci"
-          ],
-          "explanation": "Chiave: ci (ci = a noi)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e10",
-          "instruction": "C.1 – Testo 1 (8/12). Completa con una parola.",
-          "sentence": "Mentre ___ la basilica, ha cominciato a piovere fortissimo.",
-          "answers": [
-            "visitavamo",
-            "guardavamo"
-          ],
-          "explanation": "Chiave: visitavamo (mentre + imperfetto)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e11",
-          "instruction": "C.1 – Testo 1 (9/12). Completa con una parola.",
-          "sentence": "Per fortuna una signora ci ha prestato degli ombrelli e ___ abbiamo restituiti al ritorno.",
-          "answers": [
-            "glieli",
-            "li"
-          ],
-          "explanation": "Chiave: glieli (a lei + li = glieli). Anche solo «li» è corretto."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e12",
-          "instruction": "C.1 – Testo 1 (10/12). Completa con una parola.",
-          "sentence": "Se avessi più tempo, ___ qui un altro mese.",
-          "answers": [
-            "resterei",
-            "rimarrei",
-            "starei"
-          ],
-          "explanation": "Chiave: resterei (periodo ipotetico: condizionale)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e13",
-          "instruction": "C.1 – Testo 1 (11/12). Completa con una parola.",
-          "sentence": "Credo che il corso ___ proprio quello che mi serviva per l'esame.",
-          "answers": [
-            "sia"
-          ],
-          "explanation": "Chiave: sia (credo che + congiuntivo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e14",
-          "instruction": "C.1 – Testo 1 (12/12). Completa con una parola.",
-          "sentence": "Ti mando qualche foto. Un abbraccio e ___ presto!",
-          "answers": [
-            "a"
-          ],
-          "explanation": "Chiave: a (a presto)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e15",
-          "instruction": "C.1 – Testo 2 (1/11). Completa con una parola.",
-          "sentence": "A Napoli esiste da molto tempo una tradizione generosa: il caffè ___.",
-          "answers": [
-            "sospeso"
-          ],
-          "explanation": "Chiave: sospeso (titolo/tema del testo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e16",
-          "instruction": "C.1 – Testo 2 (2/11). Completa con una parola.",
-          "sentence": "Chi entra in un bar paga due caffè ma ne beve ___ uno.",
-          "answers": [
-            "solo",
-            "soltanto"
-          ],
-          "explanation": "Chiave: solo (solo/soltanto)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e17",
-          "instruction": "C.1 – Testo 2 (3/11). Completa con una parola.",
-          "sentence": "Il secondo rimane pagato per una persona ___ non può permetterselo.",
-          "answers": [
-            "che"
-          ],
-          "explanation": "Chiave: che (relativo soggetto)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e18",
-          "instruction": "C.1 – Testo 2 (4/11). Completa con una parola.",
-          "sentence": "Negli ultimi anni questa usanza si è diffusa ___ altre città italiane.",
-          "answers": [
-            "in"
-          ],
-          "explanation": "Chiave: in (diffondersi in)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e19",
-          "instruction": "C.1 – Testo 2 (5/11). Completa con una parola.",
-          "sentence": "e perfino all'estero, ___ è nata la giornata internazionale del caffè sospeso.",
-          "answers": [
-            "dove"
-          ],
-          "explanation": "Chiave: dove (dove = in cui)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e20",
-          "instruction": "C.1 – Testo 2 (6/11). Completa con una parola.",
-          "sentence": "Oggi alcuni negozi offrono anche il pane sospeso o la spesa sospesa, ___ funzionano allo stesso modo.",
-          "answers": [
-            "che"
-          ],
-          "explanation": "Chiave: che (relativo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e21",
-          "instruction": "C.1 – Testo 2 (7/11). Completa con una parola.",
-          "sentence": "Secondo alcuni, è un gesto bellissimo ___ aiuta senza umiliare.",
-          "answers": [
-            "perché",
-            "poiché",
-            "che"
-          ],
-          "explanation": "Chiave: perché (causa)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e22",
-          "instruction": "C.1 – Testo 2 (8/11). Completa con una parola.",
-          "sentence": "Altri, invece, temono che i baristi non ___ sempre onesti.",
-          "answers": [
-            "siano"
-          ],
-          "explanation": "Chiave: siano (temere che + congiuntivo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e23",
-          "instruction": "C.1 – Testo 2 (9/11). Completa con una parola.",
-          "sentence": "Per questo in alcuni bar si scrive su una lavagna quanti caffè sospesi ___ disponibili.",
-          "answers": [
-            "sono",
-            "siano"
-          ],
-          "explanation": "Chiave: sono (interrogativa indiretta, indicativo possibile)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e24",
-          "instruction": "C.1 – Testo 2 (10/11). Completa con una parola.",
-          "sentence": "In questo modo tutti possono controllare e l'iniziativa diventa ___ trasparente.",
-          "answers": [
-            "più"
-          ],
-          "explanation": "Chiave: più (comparativo)."
-        },
-        {
-          "type": "gap_fill",
-          "id": "celi-06-l2-e25",
-          "instruction": "C.1 – Testo 2 (11/11). Completa con una parola.",
-          "sentence": "Insomma, un piccolo gesto che, ___ semplice, dice molto sulla solidarietà.",
-          "answers": [
-            "pur",
-            "seppur",
-            "seppure",
-            "sebbene",
-            "benché",
-            "anche se"
-          ],
-          "explanation": "Chiave: pur (pur + aggettivo)."
+          "explanation": "Temono che + congiuntivo; dove = in cui; pur + aggettivo; che riprende un nome, perché dà il motivo."
         },
         {
           "type": "gap_fill",
@@ -811,7 +715,7 @@
           "topic": "",
           "id": "celi-06-l3-e02",
           "title": "Istruzioni della simulazione",
-          "body": "Metti un timer di **25 minuti**. Ascolta ogni registrazione **una volta sola** se riesci, come allenamento più duro dell'esame *(how many plays the real exam allows is not stated in the official description)*.\n\n- **D.1** – due testi, 10 domande a scelta multipla (3 punti l'una)\n- **D.2** – 10 frasi: scrivi le parole esatte che senti (1 punto l'una)\n\nIn questa app ogni domanda ha il suo pezzo di registrazione.",
+          "body": "Metti un timer di **25 minuti**. Ascolta ogni registrazione **una volta sola** se riesci, come allenamento più duro dell'esame *(how many plays the real exam allows is not stated in the official description)*.\n\n- **D.1** – due testi, 10 domande a scelta multipla (3 punti l'una)\n- **D.2** – 10 frasi: scrivi la parola esatta che senti (1 punto l'una)\n\nIn questa app ogni domanda ripete l'intera registrazione: se l'hai già capita, rispondi senza riascoltarla.",
           "examples": [
             {
               "it": "Ascolta, segna parole chiave, scegli.",
@@ -823,7 +727,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e03",
           "instruction": "D.1 – Testo 1 (1/5). Ascolta e rispondi.",
-          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente.",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente. — E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava. — E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare. — Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura. — Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Che lavoro faceva Sandro prima?",
           "options": [
             "Faceva consegne a domicilio",
@@ -837,7 +741,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e04",
           "instruction": "D.1 – Testo 1 (2/5). Ascolta e rispondi.",
-          "audioText": "— E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava.",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente. — E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava. — E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare. — Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura. — Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Perché all'inizio hanno lavorato gratis?",
           "options": [
             "Per farsi conoscere dai turisti",
@@ -851,7 +755,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e05",
           "instruction": "D.1 – Testo 1 (3/5). Ascolta e rispondi.",
-          "audioText": "— E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare.",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente. — E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava. — E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare. — Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura. — Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Di che cosa è più orgoglioso Sandro?",
           "options": [
             "Del numero di clienti",
@@ -865,7 +769,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e06",
           "instruction": "D.1 – Testo 1 (4/5). Ascolta e rispondi.",
-          "audioText": "— Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura.",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente. — E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava. — E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare. — Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura. — Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Qual è, secondo Sandro, la difficoltà principale?",
           "options": [
             "Il prezzo delle biciclette",
@@ -879,7 +783,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e07",
           "instruction": "D.1 – Testo 1 (5/5). Ascolta e rispondi.",
-          "audioText": "— Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
+          "audioText": "Buongiorno e benvenuti a «Città che cambiano». Oggi siamo con Sandro Conti, che ha fondato un servizio di consegne in bicicletta. Sandro, come è nata l'idea? — Guardi, lavoravo in un'agenzia pubblicitaria e passavo un'ora al giorno in coda in macchina. Un giorno ho pensato: le merci in centro potrebbero viaggiare in bici molto più velocemente. — E all'inizio com'è andata? — Malissimo! I negozianti non si fidavano, pensavano che la bicicletta non fosse adatta ai pacchi pesanti. Così per tre mesi abbiamo fatto le consegne gratis, per dimostrare che funzionava. — E oggi? — Oggi siamo dodici, abbiamo bici con un cassone che porta fino a cento chili e lavoriamo con farmacie, librerie e ristoranti. La cosa che mi rende più orgoglioso è che tutti hanno un contratto regolare. — Ci sono difficoltà? — Il traffico, naturalmente, e le piste ciclabili che si interrompono all'improvviso. Ma soprattutto l'inverno: quando piove per giorni, i ragazzi arrivano bagnati fradici. Abbiamo comprato attrezzatura impermeabile, ma resta dura. — Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Che cosa chiede Sandro al Comune?",
           "options": [
             "Contributi per comprare biciclette elettriche e assumere altri giovani",
@@ -893,7 +797,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e08",
           "instruction": "D.1 – Testo 2 (1/5). Ascolta e rispondi.",
-          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota.",
+          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota. Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare. Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni! L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca. E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Come si sente Franca all'idea di non partire?",
           "options": [
             "Delusa",
@@ -907,7 +811,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e09",
           "instruction": "D.1 – Testo 2 (2/5). Ascolta e rispondi.",
-          "audioText": "Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare.",
+          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota. Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare. Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni! L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca. E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Perché la famiglia non parte in agosto?",
           "options": [
             "Per motivi economici",
@@ -921,7 +825,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e10",
           "instruction": "D.1 – Testo 2 (3/5). Ascolta e rispondi.",
-          "audioText": "Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni!",
+          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota. Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare. Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni! L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca. E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Che cosa ha fatto Franca ieri?",
           "options": [
             "È andata al mare",
@@ -935,7 +839,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e11",
           "instruction": "D.1 – Testo 2 (4/5). Ascolta e rispondi.",
-          "audioText": "L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca.",
+          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota. Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare. Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni! L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca. E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Come affronta Franca il caldo?",
           "options": [
             "Ha comprato un condizionatore",
@@ -949,7 +853,7 @@
           "type": "listen_choose",
           "id": "celi-06-l3-e12",
           "instruction": "D.1 – Testo 2 (5/5). Ascolta e rispondi.",
-          "audioText": "E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
+          "audioText": "Pronto, Radio Città? Sì, buongiorno, sono Franca, chiamo per il vostro sondaggio sulle vacanze. Io quest'anno non parto, e sa una cosa? Sono contentissima. Per una volta mi godo la città vuota. Di solito andavamo al mare in agosto, sempre nello stesso posto, con le code in autostrada e le spiagge piene. Quest'anno mio figlio fa uno stage e mio marito ha le ferie a settembre, quindi abbiamo deciso di rimandare. Intanto io scopro la mia città: musei aperti la sera, concerti gratis nei cortili, e posso andare in centro in bicicletta senza traffico. Ieri sono andata in un museo dove non ero mai entrata, nonostante abiti qui da trent'anni! L'unica cosa è il caldo: l'appartamento è al quarto piano senza aria condizionata. Ma la mattina presto vado al parco a camminare e il pomeriggio mi chiudo in biblioteca, che è fresca. E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Che cosa consiglia Franca agli ascoltatori?",
           "options": [
             "Di andare in montagna a luglio, quando costa meno",
@@ -960,107 +864,114 @@
           "answer": 1
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e13",
-          "instruction": "D.2 (1/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e31",
+          "instruction": "D.2 (1/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Il festival si terrà dal dodici al quindici giugno.",
+          "text": "Il festival si ___ dal dodici al quindici giugno.",
           "answers": [
-            "Il festival si terrà dal dodici al quindici giugno.",
-            "Il festival si terrà dal 12 al 15 giugno."
+            "terrà"
           ],
-          "slow": false
+          "explanation": "La parola è «terrà»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e14",
-          "instruction": "D.2 (2/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e32",
+          "instruction": "D.2 (2/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Gli spettacoli si svolgeranno nel cortile del castello.",
+          "text": "Gli spettacoli si svolgeranno nel ___ del castello.",
           "answers": [
-            "Gli spettacoli si svolgeranno nel cortile del castello."
+            "cortile"
           ],
-          "slow": false
+          "explanation": "La parola è «cortile»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e15",
-          "instruction": "D.2 (3/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e33",
+          "instruction": "D.2 (3/10). Ascolta e scrivi la parola che manca.",
           "audioText": "L'ingresso è gratuito per i minori di quattordici anni.",
+          "text": "L'ingresso è gratuito per i ___ di quattordici anni.",
           "answers": [
-            "L'ingresso è gratuito per i minori di quattordici anni.",
-            "L'ingresso è gratuito per i minori di 14 anni."
+            "minori"
           ],
-          "slow": false
+          "explanation": "La parola è «minori»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e16",
-          "instruction": "D.2 (4/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e34",
+          "instruction": "D.2 (4/10). Ascolta e scrivi la parola che manca.",
           "audioText": "I biglietti si comprano online o alla biglietteria del teatro.",
+          "text": "I biglietti si comprano online o alla ___ del teatro.",
           "answers": [
-            "I biglietti si comprano online o alla biglietteria del teatro."
+            "biglietteria"
           ],
-          "slow": false
+          "explanation": "La parola è «biglietteria»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e17",
-          "instruction": "D.2 (5/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e35",
+          "instruction": "D.2 (5/10). Ascolta e scrivi la parola che manca.",
           "audioText": "In caso di pioggia gli spettacoli saranno spostati al palazzetto.",
+          "text": "In caso di pioggia gli spettacoli saranno ___ al palazzetto.",
           "answers": [
-            "In caso di pioggia gli spettacoli saranno spostati al palazzetto."
+            "spostati"
           ],
-          "slow": false
+          "explanation": "La parola è «spostati»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e18",
-          "instruction": "D.2 (6/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e36",
+          "instruction": "D.2 (6/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Il programma comprende concerti, letture e laboratori per bambini.",
+          "text": "Il programma comprende concerti, ___ e laboratori per bambini.",
           "answers": [
-            "Il programma comprende concerti, letture e laboratori per bambini."
+            "letture"
           ],
-          "slow": false
+          "explanation": "La parola è «letture»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e19",
-          "instruction": "D.2 (7/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e37",
+          "instruction": "D.2 (7/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Sabato sera è previsto un concerto dell'orchestra giovanile.",
+          "text": "Sabato sera è previsto un concerto dell'orchestra ___.",
           "answers": [
-            "Sabato sera è previsto un concerto dell'orchestra giovanile."
+            "giovanile"
           ],
-          "slow": false
+          "explanation": "La parola è «giovanile»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e20",
-          "instruction": "D.2 (8/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e38",
+          "instruction": "D.2 (8/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Per raggiungere il castello conviene lasciare l'auto al parcheggio della stazione.",
+          "text": "Per raggiungere il castello ___ lasciare l'auto al parcheggio della stazione.",
           "answers": [
-            "Per raggiungere il castello conviene lasciare l'auto al parcheggio della stazione."
+            "conviene"
           ],
-          "slow": false
+          "explanation": "La parola è «conviene»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e21",
-          "instruction": "D.2 (9/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e39",
+          "instruction": "D.2 (9/10). Ascolta e scrivi la parola che manca.",
           "audioText": "È disponibile una navetta gratuita ogni venti minuti.",
+          "text": "È disponibile una ___ gratuita ogni venti minuti.",
           "answers": [
-            "È disponibile una navetta gratuita ogni venti minuti.",
-            "È disponibile una navetta gratuita ogni 20 minuti."
+            "navetta"
           ],
-          "slow": false
+          "explanation": "La parola è «navetta»."
         },
         {
-          "type": "listen_transcribe",
-          "id": "celi-06-l3-e22",
-          "instruction": "D.2 (10/10). Ascolta il pezzo del comunicato sul festival e scrivi esattamente le parole.",
+          "type": "gap_listen",
+          "id": "celi-06-l3-e40",
+          "instruction": "D.2 (10/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Le persone con disabilità possono prenotare un posto riservato.",
+          "text": "Le persone con disabilità possono ___ un posto riservato.",
           "answers": [
-            "Le persone con disabilità possono prenotare un posto riservato."
+            "prenotare"
           ],
-          "slow": false
+          "explanation": "La parola è «prenotare»."
         },
         {
           "type": "speak_respond",

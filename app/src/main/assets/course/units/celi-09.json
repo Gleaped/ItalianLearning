@@ -339,7 +339,7 @@
         {
           "type": "grammar_note",
           "title": "Istruzioni della simulazione 2",
-          "body": "Hai **45 minuti**. Completa ogni spazio con **una parola** nella C.1, ricostruisci le frasi nella C.2 e forma le parole nella C.3.\n\nIn questa simulazione trovi una versione più breve della C.1 (12 spazi).",
+          "body": "Hai **45 minuti**.\n\n- **C.1** – due testi, 23 spazi: **una sola parola** per spazio (1 punto l'uno)\n- **C.2** – 7 frasi da ricostruire (2 punti l'una)\n- **C.3** – 5 parole da formare (1 punto l'una)\n\nTotale: 42 punti grezzi.",
           "examples": [
             {
               "it": "Leggi la frase intera prima di scrivere.",
@@ -350,134 +350,219 @@
           "id": "celi-09-l2-e02"
         },
         {
-          "type": "gap_fill",
-          "instruction": "C.1 (1/12). Completa con una parola.",
-          "sentence": "Caro Paolo, scusa se non ti ho scritto prima: ___ ultime settimane sono state davvero piene.",
-          "answers": [
-            "le",
-            "queste",
-            "quelle"
+          "type": "cloze_text",
+          "id": "celi-09-l2-e31",
+          "instruction": "C.1 – Testo 1. Completa ogni spazio con una sola parola (12 spazi).",
+          "title": "Un lavoro nuovo",
+          "text": "Caro Paolo,\nscusa ___ non ti ho scritto prima, ma ho cambiato lavoro e sono state settimane piene. Adesso lavoro in una piccola casa editrice ___ pubblica libri per bambini. L'ufficio è a Bologna, quindi ogni mattina prendo il treno ___ sette e dieci: all'inizio mi pesava, ora invece è il momento ___ cui leggo di più.\nI colleghi mi hanno accolto benissimo: il primo giorno non ___ ancora trovato la mia scrivania e già mi invitavano a pranzo! La direttrice è esigente, ma vuole che ognuno ___ quello che pensa, e questo mi piace. Se ___ saputo che era un ambiente così, avrei cambiato molto prima.\nSenti, a maggio vengo a Roma ___ una fiera del libro. Mi fermo tre giorni e non ___ l'ora di rivederti. Che ne ___ di cenare insieme il venerdì? Potremmo tornare nella trattoria ___ abbiamo festeggiato la tua laurea. E salutami Marta: è un secolo che non ___ vedo!\nUn abbraccio,\nLuca",
+          "gaps": [
+            {
+              "answers": [
+                "se"
+              ]
+            },
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "delle"
+              ]
+            },
+            {
+              "answers": [
+                "in"
+              ]
+            },
+            {
+              "answers": [
+                "avevo"
+              ]
+            },
+            {
+              "answers": [
+                "dica",
+                "esprima"
+              ]
+            },
+            {
+              "answers": [
+                "avessi"
+              ]
+            },
+            {
+              "answers": [
+                "per"
+              ]
+            },
+            {
+              "answers": [
+                "vedo"
+              ]
+            },
+            {
+              "answers": [
+                "dici",
+                "diresti",
+                "pensi"
+              ]
+            },
+            {
+              "answers": [
+                "dove"
+              ]
+            },
+            {
+              "answers": [
+                "la"
+              ]
+            }
           ],
-          "explanation": "le: articolo plurale femminile.",
-          "id": "celi-09-l2-e03"
+          "explanation": "Vuole che + congiuntivo (dica); se avessi saputo → avrei cambiato; il treno delle sette; il momento in cui; non vedere l'ora di."
+        },
+        {
+          "type": "cloze_text",
+          "id": "celi-09-l2-e32",
+          "instruction": "C.1 – Testo 2. Completa ogni spazio con una sola parola (11 spazi).",
+          "title": "La seconda vita dei cellulari",
+          "text": "Nei cassetti degli italiani dormono milioni di vecchi cellulari. Molti di noi ___ hanno almeno uno che non usano più, ma pochi sanno che cosa farne. Eppure dentro questi oggetti ci ___ metalli preziosi, che si possono recuperare. Il problema è che, ___ un telefono finisce nella spazzatura normale, questi materiali vanno persi.\nPer questo in alcune città sono nati dei laboratori ___ i volontari insegnano ___ riparare gli apparecchi invece ___ buttarli. All'inizio molti pensavano che aggiustare un telefono ___ troppo difficile; oggi, per trovare posto, bisogna prenotare con settimane ___ anticipo. «Non siamo contro la tecnologia», spiega una volontaria. «Vorremmo solo che la gente ___ quanto vale quello che butta via.»\nC'è anche ___ porta un cellulare rotto solo per salvare le foto di famiglia. E se un apparecchio, nonostante tutto, non funziona ___, viene smontato, e i suoi pezzi servono per ripararne altri.",
+          "gaps": [
+            {
+              "answers": [
+                "ne"
+              ]
+            },
+            {
+              "answers": [
+                "sono"
+              ]
+            },
+            {
+              "answers": [
+                "se",
+                "quando"
+              ]
+            },
+            {
+              "answers": [
+                "dove"
+              ]
+            },
+            {
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "answers": [
+                "di"
+              ]
+            },
+            {
+              "answers": [
+                "fosse"
+              ]
+            },
+            {
+              "answers": [
+                "di",
+                "d'"
+              ]
+            },
+            {
+              "answers": [
+                "capisse",
+                "sapesse",
+                "scoprisse",
+                "ricordasse"
+              ]
+            },
+            {
+              "answers": [
+                "chi"
+              ]
+            },
+            {
+              "answers": [
+                "più"
+              ]
+            }
+          ],
+          "explanation": "Pensavano che e vorremmo che + congiuntivo imperfetto; insegnare a, invece di; ne hanno uno; c'è chi + verbo singolare."
         },
         {
           "type": "gap_fill",
-          "instruction": "C.1 (2/12). Completa con una parola.",
-          "sentence": "Ho cambiato lavoro e adesso passo molto tempo in treno, il ___ mi permette però di leggere.",
+          "id": "celi-09-l2-e33",
+          "instruction": "C.2 (1/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "noi / andare al mare domenica / a meno che / non piovere → ___",
           "answers": [
-            "che"
+            "Andiamo al mare domenica a meno che non piova.",
+            "Domenica andiamo al mare a meno che non piova.",
+            "Noi andiamo al mare domenica a meno che non piova.",
+            "Domenica noi andiamo al mare a meno che non piova.",
+            "A meno che non piova, domenica andiamo al mare.",
+            "A meno che non piova, andiamo al mare domenica.",
+            "Andremo al mare domenica a meno che non piova.",
+            "Domenica andremo al mare a meno che non piova.",
+            "Noi andremo al mare domenica a meno che non piova.",
+            "Domenica noi andremo al mare a meno che non piova.",
+            "A meno che non piova, domenica andremo al mare.",
+            "A meno che non piova, andremo al mare domenica."
           ],
-          "explanation": "il che: riprende tutta la frase.",
-          "id": "celi-09-l2-e04"
+          "explanation": "A meno che + non + congiuntivo presente."
         },
         {
           "type": "gap_fill",
-          "instruction": "C.1 (3/12). Completa con una parola.",
-          "sentence": "Se avessi saputo che venivi a Roma, ti ___ aspettato alla stazione.",
+          "id": "celi-09-l2-e34",
+          "instruction": "C.2 (2/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "la città / essere molto tranquilla / io / nascere lì (in cui) → ___",
           "answers": [
-            "avrei"
+            "La città in cui sono nato è molto tranquilla.",
+            "La città in cui sono nata è molto tranquilla.",
+            "La città in cui io sono nato è molto tranquilla.",
+            "La città in cui io sono nata è molto tranquilla."
           ],
-          "explanation": "Periodo ipotetico del terzo tipo: avessi saputo → avrei aspettato.",
-          "id": "celi-09-l2-e05"
+          "explanation": "In cui riprende la città: sono nato o nata lì, nella città."
         },
         {
           "type": "gap_fill",
-          "instruction": "C.1 (4/12). Completa con una parola.",
-          "sentence": "Spero che tu ___ bene e che i tuoi esami siano andati come volevi.",
+          "id": "celi-09-l2-e35",
+          "instruction": "C.2 (3/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "mio fratello / parlare al telefono / io / preparare la cena (mentre, passato) → ___",
           "answers": [
-            "stia"
+            "Mentre mio fratello parlava al telefono, preparavo la cena.",
+            "Mentre mio fratello parlava al telefono, io preparavo la cena.",
+            "Mentre mio fratello parlava al telefono, ho preparato la cena.",
+            "Mentre mio fratello parlava al telefono, io ho preparato la cena.",
+            "Preparavo la cena mentre mio fratello parlava al telefono.",
+            "Io preparavo la cena mentre mio fratello parlava al telefono.",
+            "Ho preparato la cena mentre mio fratello parlava al telefono.",
+            "Io ho preparato la cena mentre mio fratello parlava al telefono."
           ],
-          "explanation": "Spero che + congiuntivo (stia).",
-          "id": "celi-09-l2-e06"
+          "explanation": "Mentre + imperfetto: l'azione che continua."
         },
         {
           "type": "gap_fill",
-          "instruction": "C.1 (5/12). Completa con una parola.",
-          "sentence": "Non vedo l'___ di rivederti: che ne dici di sabato prossimo?",
+          "id": "celi-09-l2-e36",
+          "instruction": "C.2 (4/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
+          "sentence": "il film / essere noioso / noi / uscire prima della fine (così… che, passato) → ___",
           "answers": [
-            "ora"
+            "Il film era così noioso che siamo usciti prima della fine.",
+            "Il film era così noioso che siamo uscite prima della fine.",
+            "Il film era così noioso che noi siamo usciti prima della fine.",
+            "Il film era così noioso che noi siamo uscite prima della fine.",
+            "Il film è stato così noioso che siamo usciti prima della fine.",
+            "Il film è stato così noioso che siamo uscite prima della fine.",
+            "Il film è stato così noioso che noi siamo usciti prima della fine.",
+            "Il film è stato così noioso che noi siamo uscite prima della fine."
           ],
-          "explanation": "non vedere l'ora di + infinito.",
-          "id": "celi-09-l2-e07"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (6/12). Completa con una parola.",
-          "sentence": "Il museo, ___ ho visitato domenica, ha una collezione splendida di arte moderna.",
-          "answers": [
-            "che"
-          ],
-          "explanation": "che: relativo oggetto. «Il quale» non può fare da oggetto.",
-          "id": "celi-09-l2-e08"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (7/12). Completa con una parola.",
-          "sentence": "Mi hanno detto che la mostra sarà aperta fino ___ fine del mese.",
-          "answers": [
-            "alla"
-          ],
-          "explanation": "fino a + la = fino alla fine.",
-          "id": "celi-09-l2-e09"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (8/12). Completa con una parola.",
-          "sentence": "Sebbene piovesse a dirotto, siamo ___ lo stesso a fare una passeggiata.",
-          "answers": [
-            "usciti",
-            "andati",
-            "stati"
-          ],
-          "explanation": "Sebbene + congiuntivo; passato prossimo con essere.",
-          "id": "celi-09-l2-e10"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (9/12). Completa con una parola.",
-          "sentence": "Appena ___ i risultati, ti telefonerò per raccontarti tutto.",
-          "answers": [
-            "avrò",
-            "saprò"
-          ],
-          "explanation": "Appena + futuro (avrò i risultati / saprò i risultati).",
-          "id": "celi-09-l2-e11"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (10/12). Completa con una parola.",
-          "sentence": "Mi dispiace, ma non ho ancora avuto il ___ di rispondere alla tua lettera.",
-          "answers": [
-            "tempo",
-            "modo"
-          ],
-          "explanation": "avere il tempo di + infinito.",
-          "id": "celi-09-l2-e12"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (11/12). Completa con una parola.",
-          "sentence": "Marta mi ha chiesto ___ potevo aiutarla con il trasloco.",
-          "answers": [
-            "se"
-          ],
-          "explanation": "Domanda indiretta: chiedere se + indicativo.",
-          "id": "celi-09-l2-e13"
-        },
-        {
-          "type": "gap_fill",
-          "instruction": "C.1 (12/12). Completa con una parola.",
-          "sentence": "Penso che sia giusto che tutti ___ la possibilità di studiare.",
-          "answers": [
-            "abbiano"
-          ],
-          "explanation": "Pensare che / essere giusto che + congiuntivo.",
-          "id": "celi-09-l2-e14"
+          "explanation": "Così + aggettivo + che: la conseguenza, con un fatto al passato prossimo."
         },
         {
           "type": "sentence_build",
-          "instruction": "C.2 (1/3). Ricostruisci la frase.",
+          "instruction": "C.2 (5/7). Ricostruisci la frase.",
           "translation": "They told me they would have come if they had known.",
           "tiles": [
             "Mi",
@@ -499,7 +584,7 @@
         },
         {
           "type": "sentence_build",
-          "instruction": "C.2 (2/3). Ricostruisci la frase.",
+          "instruction": "C.2 (6/7). Ricostruisci la frase.",
           "translation": "Although he was tired, he kept working until midnight.",
           "tiles": [
             "Benché",
@@ -525,7 +610,7 @@
         },
         {
           "type": "sentence_build",
-          "instruction": "C.2 (3/3). Ricostruisci la frase.",
+          "instruction": "C.2 (7/7). Ricostruisci la frase.",
           "translation": "The house that we visited yesterday is too expensive for us.",
           "tiles": [
             "La",
@@ -625,7 +710,7 @@
         {
           "type": "grammar_note",
           "title": "Istruzioni della simulazione 2",
-          "body": "Hai **25 minuti**.\n\n- **D.1** – due registrazioni, 10 domande (3 punti l'una)\n- **D.2** – 5 frasi (all'esame sono 10): scrivi la parola esatta che senti (1 punto)\n\nIn questa app ogni domanda ripete l'intera registrazione.",
+          "body": "Hai **25 minuti**.\n\n- **D.1** – due registrazioni, 10 domande (3 punti l'una)\n- **D.2** – 10 frasi: scrivi la parola esatta che senti (1 punto l'una)\n\nIn questa app ogni domanda ripete l'intera registrazione.",
           "examples": [
             {
               "it": "Ascolta, segna le parole chiave, poi scegli.",
@@ -786,64 +871,114 @@
           "id": "celi-09-l3-e12"
         },
         {
-          "type": "listen_transcribe",
-          "instruction": "D.2 (1/5). Ascolta e scrivi la frase.",
+          "type": "gap_listen",
+          "id": "celi-09-l3-e31",
+          "instruction": "D.2 (1/10). Ascolta e scrivi la parola che manca.",
           "audioText": "I treni saranno sostituiti da autobus tra Novara e Vercelli.",
+          "text": "I treni saranno ___ da autobus tra Novara e Vercelli.",
           "answers": [
-            "I treni saranno sostituiti da autobus tra Novara e Vercelli.",
-            "I treni saranno sostituiti da autobus tra Novara e Vercelli"
+            "sostituiti"
           ],
-          "slow": false,
-          "explanation": "Controlla doppie, accenti e preposizioni.",
-          "id": "celi-09-l3-e13"
+          "explanation": "La parola è «sostituiti»."
         },
         {
-          "type": "listen_transcribe",
-          "instruction": "D.2 (2/5). Ascolta e scrivi la frase.",
+          "type": "gap_listen",
+          "id": "celi-09-l3-e32",
+          "instruction": "D.2 (2/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Il comitato dei pendolari protesta per il ritardo.",
+          "text": "Il comitato dei pendolari protesta per il ___.",
           "answers": [
-            "Il comitato dei pendolari protesta per il ritardo.",
-            "Il comitato dei pendolari protesta per il ritardo"
+            "ritardo"
           ],
-          "slow": false,
-          "explanation": "Controlla doppie, accenti e preposizioni.",
-          "id": "celi-09-l3-e14"
+          "explanation": "La parola è «ritardo»."
         },
         {
-          "type": "listen_transcribe",
-          "instruction": "D.2 (3/5). Ascolta e scrivi la frase.",
+          "type": "gap_listen",
+          "id": "celi-09-l3-e33",
+          "instruction": "D.2 (3/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Senza rumori, i pensieri diventavano più chiari.",
+          "text": "Senza ___, i pensieri diventavano più chiari.",
           "answers": [
-            "Senza rumori, i pensieri diventavano più chiari.",
-            "Senza rumori, i pensieri diventavano più chiari"
+            "rumori"
           ],
-          "slow": false,
-          "explanation": "Controlla doppie, accenti e preposizioni.",
-          "id": "celi-09-l3-e15"
+          "explanation": "La parola è «rumori»."
         },
         {
-          "type": "listen_transcribe",
-          "instruction": "D.2 (4/5). Ascolta e scrivi la frase.",
+          "type": "gap_listen",
+          "id": "celi-09-l3-e34",
+          "instruction": "D.2 (4/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Dieci minuti al giorno senza telefono, musica e televisione.",
+          "text": "Dieci minuti al giorno senza telefono, ___ e televisione.",
           "answers": [
-            "Dieci minuti al giorno senza telefono, musica e televisione.",
-            "Dieci minuti al giorno senza telefono, musica e televisione"
+            "musica"
           ],
-          "slow": false,
-          "explanation": "Controlla doppie, accenti e preposizioni.",
-          "id": "celi-09-l3-e16"
+          "explanation": "La parola è «musica»."
         },
         {
-          "type": "listen_transcribe",
-          "instruction": "D.2 (5/5). Ascolta e scrivi la frase.",
+          "type": "gap_listen",
+          "id": "celi-09-l3-e35",
+          "instruction": "D.2 (5/10). Ascolta e scrivi la parola che manca.",
           "audioText": "Dopo qualche settimana molte persone dicono di dormire meglio.",
+          "text": "Dopo qualche ___ molte persone dicono di dormire meglio.",
           "answers": [
-            "Dopo qualche settimana molte persone dicono di dormire meglio.",
-            "Dopo qualche settimana molte persone dicono di dormire meglio"
+            "settimana"
           ],
-          "slow": false,
-          "explanation": "Controlla doppie, accenti e preposizioni.",
-          "id": "celi-09-l3-e17"
+          "explanation": "La parola è «settimana»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-09-l3-e36",
+          "instruction": "D.2 (6/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Il mercato del sabato si sposta in piazza Garibaldi.",
+          "text": "Il mercato del sabato si ___ in piazza Garibaldi.",
+          "answers": [
+            "sposta"
+          ],
+          "explanation": "La parola è «sposta»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-09-l3-e37",
+          "instruction": "D.2 (7/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Per ricevere il rimborso bisogna presentare la ricevuta.",
+          "text": "Per ricevere il ___ bisogna presentare la ricevuta.",
+          "answers": [
+            "rimborso"
+          ],
+          "explanation": "La parola è «rimborso»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-09-l3-e38",
+          "instruction": "D.2 (8/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "Gli uffici sono aperti al pubblico dal lunedì al venerdì.",
+          "text": "Gli uffici sono aperti al ___ dal lunedì al venerdì.",
+          "answers": [
+            "pubblico"
+          ],
+          "explanation": "La parola è «pubblico»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-09-l3-e39",
+          "instruction": "D.2 (9/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "La raccolta dei vestiti usati comincia alle nove.",
+          "text": "La raccolta dei ___ usati comincia alle nove.",
+          "answers": [
+            "vestiti"
+          ],
+          "explanation": "La parola è «vestiti»."
+        },
+        {
+          "type": "gap_listen",
+          "id": "celi-09-l3-e40",
+          "instruction": "D.2 (10/10). Ascolta e scrivi la parola che manca.",
+          "audioText": "In caso di emergenza usare le scale e non l'ascensore.",
+          "text": "In caso di emergenza usare le ___ e non l'ascensore.",
+          "answers": [
+            "scale"
+          ],
+          "explanation": "La parola è «scale»."
         }
       ]
     },
