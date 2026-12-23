@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.ui.theme.LocalUiStyle
 import com.gleaped.italianlearning.ui.theme.Majorca
-import com.gleaped.italianlearning.ui.theme.UiStyle
+import com.gleaped.italianlearning.data.settings.UiStyle
 
 /** True on a step of the day's session, where the session strip is the header and a screen's own bar stays plain. */
 val LocalOnSessionStep = staticCompositionLocalOf { false }
