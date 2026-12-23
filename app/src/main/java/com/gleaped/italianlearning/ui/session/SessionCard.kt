@@ -84,8 +84,8 @@ fun SessionCard(
                             ChoiceChip(
                                 selected = l == length,
                                 onClick = { onLength(l) },
-                                label = { Text("${l.label} · ${l.minutes} min") },
-                                modifier = Modifier.semantics { contentDescription = "${l.label}, ${l.minutes} minutes" },
+                                label = { Text(l.label) },
+                                modifier = Modifier.semantics { contentDescription = "${l.label}, about ${l.minutes} minutes" },
                             )
                         }
                     }

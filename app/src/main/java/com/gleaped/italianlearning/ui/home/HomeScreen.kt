@@ -250,7 +250,10 @@ private const val TEXT_MINUTES = 5
 /** One line under the greeting: a welcome back, the days of Italian so far, or a word of calm. */
 @Composable
 private fun Welcome(o: Overview) {
+    val examIn = o.examDateEpochDay.takeIf { it > 0L }?.let { (it - LocalDate.now().toEpochDay()).toInt() }
     val (italian, english) = when {
+        examIn == 0 -> "In bocca al lupo!" to "Your exam is today. Three minutes aloud to warm up your voice, if you like."
+        examIn in -2..-1 -> "Com'è andata?" to "The exam is behind you. Tell your diary how it went, if you like."
         o.daysAway >= SessionLength.LONG_GAP_DAYS -> "Che bello rivederti" to "Nothing to catch up on. A short one today."
         o.daysAway >= SOME_DAYS_AWAY -> "Che bello rivederti" to "Nothing to catch up on. Pick up wherever you like."
         // Every day counts and none is ever lost, which cannot be said of days in a row.

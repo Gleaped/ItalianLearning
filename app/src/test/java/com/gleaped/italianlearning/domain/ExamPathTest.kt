@@ -30,10 +30,11 @@ class ExamPathTest {
         // Reading, speaking, listening, language, writing.
         assertEquals(listOf("celi-01", "celi-13", "celi-02", "celi-03", "celi-04"), done.take(5).map { it.first })
         assertTrue("speaking comes early", done.indexOfFirst { it.second == "celi-05-l1" } < 25)
-        val all = course.units.filter { u -> course.levels.any { it.isExam && it.id == u.level } && u.id !in listOf("celi-16", "celi-17") }
+        val all = course.units.filter { u -> course.levels.any { it.isExam && it.id == u.level } && u.id !in listOf("celi-14", "celi-16", "celi-17") }
             .flatMap { units[it.id]!!.lessons }.filter { !it.timed && it.minutes <= 20 }.map { it.id }.toSet()
         assertEquals(all, done.map { it.second }.toSet())
         assertEquals(done.size, all.size)
+        assertTrue(CourseProgress(course, units, emptySet()).nextTimedPaper()!!.second.timed)
     }
 
     @Test

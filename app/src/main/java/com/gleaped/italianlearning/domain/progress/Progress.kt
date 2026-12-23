@@ -143,7 +143,7 @@ class CourseProgress(
      */
     fun nextExamLesson(maxMinutes: Int = EXAM_STEP_MINUTES): kotlin.Pair<CourseUnit, Lesson>? {
         val examLevels = course.levels.filter { it.isExam }.map { it.id }.toSet()
-        val open = course.units.filter { it.level in examLevels && it.available && it.id !in WRITING_UNITS }.sortedBy { it.order }.mapNotNull { units[it.id] }
+        val open = course.units.filter { it.level in examLevels && it.available && it.id !in WRITING_UNITS && it.id != LEVEL_TEST }.sortedBy { it.order }.mapNotNull { units[it.id] }
         val papers = EXAM_PAPERS.map { ids -> ids.mapNotNull { id -> open.firstOrNull { it.id == id } } } +
             listOf(open.filter { unit -> EXAM_PAPERS.none { unit.id in it } })
         return papers
@@ -152,6 +152,14 @@ class CourseProgress(
             // Whichever paper has had the fewest lessons so far.
             .minByOrNull { paper -> paper.count { it.second.id in completedLessons } }
             ?.first { it.second.id !in completedLessons }
+    }
+
+    /** The next part of a full mock paper, done against the clock: for a day with an hour to spare. */
+    fun nextTimedPaper(): kotlin.Pair<CourseUnit, Lesson>? {
+        val examLevels = course.levels.filter { it.isExam }.map { it.id }.toSet()
+        val timed = course.units.filter { it.level in examLevels && it.available }.sortedBy { it.order }.mapNotNull { units[it.id] }
+            .flatMap { unit -> unit.lessons.filter { it.timed }.map { unit to it } }
+        return timed.firstOrNull { it.second.id !in completedLessons } ?: timed.firstOrNull()
     }
 
     /** The next weekly writing task: a composition and a letter in turn. */
@@ -192,6 +200,9 @@ class CourseProgress(
             listOf("celi-03", "celi-10"),
             listOf("celi-04"),
         )
+
+        /** The C-tests measure a level once a month (Progressi says when); they are no exam paper. */
+        private const val LEVEL_TEST = "celi-14"
 
         /** One writing task a week (tools/authoring/scrivere.py); the day's plan gives them turns of their own. */
         private val WRITING_UNITS = listOf("celi-16", "celi-17")

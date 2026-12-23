@@ -60,16 +60,16 @@ class TextSuggestionsTest {
     }
 
     @Test
-    fun theStoryIsReadInOrder() {
+    fun theStoryIsNeverAmongTheTexts() {
         val a = "lib-r-storia-a1"
         val b = "lib-r-storia-b1"
         val story = Course(units = listOf(UnitRef(a, "LET", 1, a, module = "storia"), UnitRef(b, "LET", 2, b, module = "storia"), UnitRef("u3", "LET", 3, "u3", module = "let-b1")))
         val units = mapOf(a to unit(a, 9, 3), b to unit(b, 3, 3), "u3" to unit("u3", 5))
-        fun next(vararg done: String) = TextSuggestions.suggest(story, units, "LET", done.toSet(), KnownWords(known), "B1")!!.lessonId
-        assertEquals("its later part never comes first", "u3-l0", next())
-        assertEquals("$a-l0", next("u3-l0"))
-        assertEquals("once begun, it goes on", "$a-l1", next("$a-l0"))
-        assertEquals("$b-l0", next("$a-l0", "$a-l1"))
+        fun next(vararg done: String) = TextSuggestions.suggest(story, units, "LET", done.toSet(), KnownWords(known), "B1")?.lessonId
+        assertEquals("u3-l0", next())
+        // Whoever joined it at B1 was once sent back to its first episode from here.
+        assertEquals("u3-l0", next("$b-l0"))
+        assertNull(next("$b-l0", "u3-l0"))
     }
 
     @Test
