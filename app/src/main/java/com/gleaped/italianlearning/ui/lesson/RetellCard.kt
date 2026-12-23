@@ -35,7 +35,10 @@ import com.gleaped.italianlearning.domain.oral.FluencyMeter
 import com.gleaped.italianlearning.domain.oral.OralFeedback
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.speech.AnswerRecorder
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.RichText
 import com.gleaped.italianlearning.ui.oral.WrittenDown
 import kotlinx.coroutines.delay
@@ -154,6 +157,10 @@ private fun TellItCard(
             problem = "Nothing was recorded. Try once more."
         }
     }
+
+    KeepScreenOn(recording)
+    // Leaving the app ends the take: the phone would record silence from there on.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (recording) finish() }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) begin() else problem = "The microphone is not allowed. You can allow it in the phone's app settings."

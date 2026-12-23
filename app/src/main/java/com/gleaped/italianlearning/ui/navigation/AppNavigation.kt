@@ -23,6 +23,7 @@ import com.gleaped.italianlearning.ui.theme.Majorca
 import androidx.compose.material3.BadgedBox
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.ui.components.LeaveGuards
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -87,7 +88,6 @@ import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionStrip
-import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -204,7 +204,6 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             .map { it.first + it.second }
     }.collectAsStateWithLifecycle(0)
     val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
     val userName by remember(container) { container.settings.settings.map { it.userName.trim() }.distinctUntilChanged() }
         .collectAsStateWithLifecycle("")
 
@@ -242,8 +241,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         if (nav.currentBackStackEntry?.destination?.route == Routes.LESSON) nav.popBackStack()
         if (ended == null || !ended.daily) return
         nav.navigateTopLevel(Routes.TODAY)
-        if (ended.completed.isEmpty()) return
-        scope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay()) }
+        val stepDone = ended.completed.isNotEmpty()
+        if (!stepDone && !ended.touched) return
+        container.appScope.launch { container.settings.markSessionDone(LocalDate.now().toEpochDay(), nextRound = stepDone) }
         nav.navigate(Routes.SESSION_END) { launchSingleTop = true }
     }
 
@@ -685,13 +685,16 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {
                 val link = deepLink ?: return@LaunchedEffect
-                when (val target = link.target) {
-                    ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
-                    ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
-                    ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
-                    is ReminderTarget.Challenge -> nav.navigate(Routes.challenge(target.unitId, target.tipId)) {
-                        // A newer challenge replaces one that is still open.
-                        popUpTo(Routes.CHALLENGE) { inclusive = true }
+                // A reminder tapped during an oral exam or a conversation must not throw it away.
+                LeaveGuards.ask {
+                    when (val target = link.target) {
+                        ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
+                        ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
+                        ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
+                        is ReminderTarget.Challenge -> nav.navigate(Routes.challenge(target.unitId, target.tipId)) {
+                            // A newer challenge replaces one that is still open.
+                            popUpTo(Routes.CHALLENGE) { inclusive = true }
+                        }
                     }
                 }
                 onDeepLinkHandled(link)

@@ -9,6 +9,7 @@ import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.Practice
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionLog
+import com.gleaped.italianlearning.domain.practice.SessionSave
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.domain.srs.ReviewLoad
 import org.junit.Assert.assertEquals
@@ -225,5 +226,18 @@ class GuidedSessionTest {
         assertTrue(steps.all { it.kind == StepKind.DRILL })
         assertTrue(GuidedSession.revisit(emptyMap()).isEmpty())
         assertFalse(ActiveSession(steps, daily = false).daily)
+    }
+
+    @Test
+    fun aSessionSurvivesTheAppBeingClosedOnTheSameDayOnly() {
+        val steps = DayPlan.plan(SessionLength.NORMAL, day(1))
+        val now = ActiveSession(steps).advance().copy(log = SessionLog().withSaid("Ieri sera ho mangiato una pizza"), touched = true)
+        val text = SessionSave.encode(now, 20_000)
+        assertEquals(now, SessionSave.decode(text, 20_000))
+        assertEquals(null, SessionSave.decode(text, 20_001))
+        assertEquals(null, SessionSave.decode("{broken", 20_000))
+        assertEquals(null, SessionSave.decode(null, 20_000))
+        val over = steps.fold(ActiveSession(steps)) { s, _ -> s.advance() }
+        assertEquals(null, SessionSave.decode(SessionSave.encode(over, 20_000), 20_000))
     }
 }

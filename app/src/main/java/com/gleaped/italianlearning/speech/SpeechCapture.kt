@@ -34,6 +34,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
@@ -75,6 +78,8 @@ fun SpeechCapture(
     listenNow: Int = 0,
     /** Nothing was said while listening. */
     onSilence: () -> Unit = {},
+    /** Listening ended with an error, so no answer is coming: hands-free then waits for a tap. */
+    onFailure: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -100,6 +105,7 @@ fun SpeechCapture(
     val currentOnUnavailable by rememberUpdatedState(onUnavailable)
     val currentExpected by rememberUpdatedState(expected)
     val currentOnSilence by rememberUpdatedState(onSilence)
+    val currentOnFailure by rememberUpdatedState(onFailure)
     val earlyStop = remember { AtomicBoolean(false) }
     var listening by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
@@ -121,6 +127,21 @@ fun SpeechCapture(
             whisperJob?.cancel()
             recognizer?.destroy()
             recognizer = null
+        }
+    }
+
+    KeepScreenOn(listening || transcribing)
+    // In the background the phone silences the microphone, and nobody expects the app to go on listening
+    // from a pocket: leaving the app ends the turn, and a tap starts it again.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (listening || transcribing) {
+            whisperJob?.cancel()
+            recognizer?.cancel()
+            listening = false
+            transcribing = false
+            level = 0f
+            partial = ""
+            status = null
         }
     }
 
@@ -170,12 +191,16 @@ fun SpeechCapture(
                         {
                             status = "Speech recognition isn't available offline. Try typing instead."
                             offerOfflinePack = true
+                            currentOnFailure()
                         }
                         SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                             status = "Didn't catch that. Tap the mic and try again."
                             currentOnSilence()
                         }
-                        else -> status = "Something went wrong. Try again or type instead."
+                        else -> {
+                            status = "Something went wrong. Try again or type instead."
+                            currentOnFailure()
+                        }
                     }
                 }
 
@@ -186,6 +211,7 @@ fun SpeechCapture(
                     val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
                     if (list.isEmpty()) {
                         status = "Didn't catch that. Tap the mic and try again."
+                        currentOnSilence()
                     } else {
                         status = null
                         currentOnResult(list)
@@ -277,6 +303,7 @@ fun SpeechCapture(
                 level = 0f
                 if (recording == null) {
                     status = "The microphone could not be opened. Try again or type instead."
+                    currentOnFailure()
                     return@launch
                 }
                 if (!recording.heardSpeech) {
@@ -311,6 +338,7 @@ fun SpeechCapture(
                     } else {
                         "Didn't catch that. Tap the mic and try again."
                     }
+                    if (text == null) currentOnFailure() else currentOnSilence()
                 } else {
                     status = null
                     currentOnResult(listOf(text))

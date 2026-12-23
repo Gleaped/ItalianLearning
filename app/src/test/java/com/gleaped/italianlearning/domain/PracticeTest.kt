@@ -135,6 +135,9 @@ class PracticeTest {
         assertEquals(c, LessonCheckpointCodec.decode(LessonCheckpointCodec.encode(c)))
         val empty = LessonCheckpoint("b1-05", "b1-05-l1", 1, emptyMap())
         assertEquals(empty, LessonCheckpointCodec.decode(LessonCheckpointCodec.encode(empty)))
+        val marks = c.copy(elapsedSeconds = 60, shares = mapOf(0 to 0.75, 3 to 0.5))
+        assertEquals(marks, LessonCheckpointCodec.decode(LessonCheckpointCodec.encode(marks)))
+        assertEquals(c, LessonCheckpointCodec.decode("b1-05\nb1-05-l1\n4\n0:C,1:-,2:W,3:A\n0"))
     }
 
     @Test

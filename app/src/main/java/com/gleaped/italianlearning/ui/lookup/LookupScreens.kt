@@ -319,7 +319,7 @@ private fun NotInstalledMessage(modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Dictionary not installed", style = MaterialTheme.typography.titleMedium)
         Text(
-            "The offline dictionary isn’t installed in this version of the app (or couldn’t be opened). Everything else works as usual.",
+            "The offline dictionary couldn’t be opened. It needs about 200 MB of free space on the phone: make some room, then open this page again. Everything else works as usual.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

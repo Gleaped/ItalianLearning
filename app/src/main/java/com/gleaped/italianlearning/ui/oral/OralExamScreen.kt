@@ -60,7 +60,11 @@ import com.gleaped.italianlearning.domain.oral.OralPaper
 import com.gleaped.italianlearning.domain.oral.SavedOral
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.speech.AnswerRecorder
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.rememberLeaveGuard
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import kotlinx.coroutines.delay
@@ -110,13 +114,20 @@ fun OralExamScreen(onBack: () -> Unit) {
         micAllowed = granted
         phase = Phase.PREPARE
     }
+    val leave = rememberLeaveGuard(
+        active = phase == Phase.PREPARE || phase == Phase.EXAM || phase == Phase.REVIEW,
+        title = "Leave the exam?",
+        text = "Your notes and recordings of this rehearsal will be deleted.",
+        onLeave = onBack,
+    )
+    KeepScreenOn(phase == Phase.PREPARE || phase == Phase.EXAM)
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Esame orale") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
             )
         },
@@ -385,6 +396,16 @@ private fun ExamRun(
         val ok = if (micAllowed) recorderFor(key).stop() else false
         val take = Take(index, followUp, key, if (ok) meter.result() else null)
         onTake(take)
+    }
+    // A locked phone or another app silences the microphone: the answer ends there and can be given again.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        tts.stop()
+        if (recording) {
+            recording = false
+            recorderFor(meterKey).stop()
+            stage = if (stage == Stage.FOLLOW_SPEAK) Stage.FOLLOW_LISTEN else Stage.LISTEN
+            problem = "The recording stopped when you left the app. Give this answer once more."
+        }
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {

@@ -25,6 +25,7 @@ import com.gleaped.italianlearning.speech.TtsManager
 import com.gleaped.italianlearning.speech.VoicePack
 import com.gleaped.italianlearning.speech.ParakeetEngine
 import com.gleaped.italianlearning.speech.WhisperEngine
+import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -92,5 +93,6 @@ class ItalianoApp : Application() {
         container = AppContainer(this)
         Notifications.createChannels(this)
         Shortcuts.publish(this)
+        GuidedSessionHolder.attach(this)
     }
 }

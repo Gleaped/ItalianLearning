@@ -702,6 +702,7 @@ internal fun SpeakOrType(
     /** See SpeechCapture: each new number opens the microphone. */
     listenNow: Int = 0,
     onSilence: () -> Unit = {},
+    onFailure: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -724,6 +725,7 @@ internal fun SpeakOrType(
                 expected = expected,
                 listenNow = listenNow,
                 onSilence = onSilence,
+                onFailure = onFailure,
                 onUnavailable = { reason ->
                     unavailableReason = when (reason) {
                         com.gleaped.italianlearning.speech.SpeechUnavailable.PERMISSION_DENIED ->

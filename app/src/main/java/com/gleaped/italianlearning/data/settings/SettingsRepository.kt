@@ -320,9 +320,10 @@ class SettingsRepository(context: Context) {
     /** How many guided sessions have been finished; what alternates between sessions goes by this. */
     val sessionCount: Flow<Int> = store.data.map { it[Keys.sessionCount] ?: 0 }.distinctUntilChanged()
 
-    suspend fun markSessionDone(epochDay: Long) = store.edit {
+    /** The day counts as done; [nextRound] false keeps the plan where it was, for a session stopped before its first step was over. */
+    suspend fun markSessionDone(epochDay: Long, nextRound: Boolean = true) = store.edit {
         it[Keys.lastSessionDay] = epochDay
-        it[Keys.sessionCount] = (it[Keys.sessionCount] ?: 0) + 1
+        if (nextRound) it[Keys.sessionCount] = (it[Keys.sessionCount] ?: 0) + 1
     }
 
     /** The length the learner chose last for the day's session. */

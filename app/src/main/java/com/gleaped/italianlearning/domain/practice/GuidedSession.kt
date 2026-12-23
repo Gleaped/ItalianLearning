@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.feedback.ErrorKind
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK }
 
@@ -8,6 +10,7 @@ enum class StepKind { REVIEW, LESSON, TEXT, WEAK, DRILL, MIX, EXAM, SPEAK, TALK 
  * One step of the guided session. Review opens the deck, a drill or a conversation opens its own
  * screen at [route], and every other step runs in the lesson player as [unitId]/[lessonId].
  */
+@Serializable
 data class SessionStep(
     val kind: StepKind,
     val label: String,
@@ -89,6 +92,7 @@ object GuidedSession {
 }
 
 /** A guided session under way: its steps and the one being done now. */
+@Serializable
 data class ActiveSession(
     val steps: List<SessionStep>,
     val index: Int = 0,
@@ -97,6 +101,8 @@ data class ActiveSession(
     /** The steps that were done rather than skipped. */
     val completed: Set<Int> = emptySet(),
     val log: SessionLog = SessionLog(),
+    /** Something was answered, said or rated, even if no step was finished: the day counts. */
+    val touched: Boolean = false,
 ) {
     val current: SessionStep? get() = steps.getOrNull(index)
     val finished: Boolean get() = index >= steps.size
@@ -115,4 +121,21 @@ data class ActiveSession(
     fun isCurrentDrill(route: String?): Boolean = current?.let { it.route.isNotEmpty() && it.route == route } == true
 
     val onReview: Boolean get() = current?.kind == StepKind.REVIEW
+}
+
+/** The day's session as text, so a phone call or a closed app does not lose the place in it. */
+object SessionSave {
+    @Serializable
+    private data class Saved(val epochDay: Long, val session: ActiveSession)
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun encode(session: ActiveSession, epochDay: Long): String = json.encodeToString(Saved.serializer(), Saved(epochDay, session))
+
+    /** The saved session when it is from [today] and not over; null for an older, finished or damaged one. */
+    fun decode(raw: String?, today: Long): ActiveSession? {
+        if (raw.isNullOrBlank()) return null
+        val saved = runCatching { json.decodeFromString(Saved.serializer(), raw) }.getOrNull() ?: return null
+        return saved.session.takeIf { saved.epochDay == today && it.steps.isNotEmpty() && !it.finished }
+    }
 }

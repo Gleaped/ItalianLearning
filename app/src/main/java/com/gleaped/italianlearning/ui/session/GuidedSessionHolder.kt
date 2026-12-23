@@ -1,14 +1,37 @@
 package com.gleaped.italianlearning.ui.session
 
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.gleaped.italianlearning.domain.practice.ActiveSession
 import com.gleaped.italianlearning.domain.practice.SessionLog
+import com.gleaped.italianlearning.domain.practice.SessionSave
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import java.time.LocalDate
 
-/** The guided session under way, if any. Kept in memory: after the app is closed, Today offers a fresh plan. */
+/**
+ * The guided session under way, if any. The day's session is also kept on the phone, so it goes on
+ * where it was after the app has been closed; the next day starts with a fresh plan.
+ */
 object GuidedSessionHolder {
+    private var prefs: SharedPreferences? = null
+
+    /** Picks up the day's session after the app was closed, and keeps it from here on. Called once, at start. */
+    fun attach(context: Context) {
+        val store = context.applicationContext.getSharedPreferences("guided_session", Context.MODE_PRIVATE)
+        prefs = store
+        if (_state.value == null) _state.value = SessionSave.decode(store.getString(KEY, null), LocalDate.now().toEpochDay())
+    }
+
+    private fun keep() {
+        val now = _state.value?.takeIf { it.daily }
+        prefs?.edit { if (now == null) remove(KEY) else putString(KEY, SessionSave.encode(now, LocalDate.now().toEpochDay())) }
+    }
+
+    private const val KEY = "session"
     private val _state = MutableStateFlow<ActiveSession?>(null)
     val state: StateFlow<ActiveSession?> = _state
 
@@ -20,6 +43,7 @@ object GuidedSessionHolder {
     fun start(steps: List<SessionStep>, daily: Boolean = true): SessionStep? {
         if (steps.isEmpty()) return null
         _state.value = ActiveSession(steps, daily = daily)
+        keep()
         return steps.first()
     }
 
@@ -35,12 +59,21 @@ object GuidedSessionHolder {
         } else {
             _state.value = next
         }
+        keep()
         return next.current
     }
 
     /** Notes something that went well; nothing happens outside a session. */
     fun note(change: (SessionLog) -> SessionLog) {
         _state.update { it?.copy(log = change(it.log)) }
+        keep()
+    }
+
+    /** The learner answered, said or rated something: from now on, stopping still counts the day. */
+    fun touch() {
+        if (_state.value?.touched != false) return
+        _state.update { it?.copy(touched = true) }
+        keep()
     }
 
     /** Ends the session here and returns it as it stood. */
@@ -48,6 +81,7 @@ object GuidedSessionHolder {
         val now = _state.value
         ended = now
         _state.value = null
+        keep()
         return now
     }
 }
