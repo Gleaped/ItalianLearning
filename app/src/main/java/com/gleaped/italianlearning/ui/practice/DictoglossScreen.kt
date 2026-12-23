@@ -31,9 +31,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.data.writing.Drafts
 import com.gleaped.italianlearning.domain.practice.Dictogloss
 import com.gleaped.italianlearning.domain.practice.GlossResult
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
@@ -63,8 +65,12 @@ fun DictoglossScreen(onBack: () -> Unit) {
     val texts = remember(units, level) { units?.let { Dictogloss.texts(it, level) } }
     val text = texts?.let { Dictogloss.pick(it, today, shift) }
 
-    var plays by remember(text) { mutableIntStateOf(0) }
-    var attempt by remember(text) { mutableStateOf("") }
+    // Kept as it is typed, so a back swipe or a call never costs the text; it then goes on from the writing.
+    val context = LocalContext.current
+    val drafts = remember { Drafts(context) }
+    val draftKey = text?.let { "gloss:${it.id}" }
+    var attempt by remember(text) { mutableStateOf(drafts.read(draftKey)) }
+    var plays by remember(text) { mutableIntStateOf(if (attempt.isBlank()) 0 else Dictogloss.PLAYS) }
     var result by remember(text) { mutableStateOf<GlossResult?>(null) }
 
     fun play() {
@@ -112,7 +118,10 @@ fun DictoglossScreen(onBack: () -> Unit) {
                 } else {
                     AnswerField(
                         value = attempt,
-                        onValueChange = { attempt = it },
+                        onValueChange = {
+                            attempt = it
+                            drafts.keep(draftKey, it)
+                        },
                         enabled = true,
                         onDone = {},
                         label = "The text, as you remember it",
@@ -125,6 +134,7 @@ fun DictoglossScreen(onBack: () -> Unit) {
                             tts.stop()
                             val scored = Dictogloss.score(attempt, text)
                             result = scored
+                            drafts.keep(draftKey, "")
                             container.appScope.launch { container.learning.recordExtraPractice(scored.keyCaught.coerceAtLeast(1)) }
                         },
                         label = "Compare",
