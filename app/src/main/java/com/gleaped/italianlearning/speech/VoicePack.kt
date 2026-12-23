@@ -110,9 +110,15 @@ class VoicePack(context: Context) {
         val zip = File(cache, "download-" + voice.pack)
         val dir = dirFor(voice.pack)
         val fresh = File(root, dir.name + ".new")
+        val onPercent: (Int) -> Unit = { p -> if (p != _state.value.percent) _state.update { it.copy(percent = p) } }
         try {
+            if (patch(voice.pack, dir, onPercent)) {
+                refresh()
+                _state.update { it.copy(downloading = null, percent = 100, updates = it.updates - voice.pack) }
+                return@withContext true
+            }
             val download = ResumableDownload(RecordedVoices.BASE_URL + voice.pack, zip)
-            download.run(onPercent = { p -> if (p != _state.value.percent) _state.update { it.copy(percent = p) } }, cancelled = { cancelled })
+            download.run(onPercent, cancelled = { cancelled })
             fresh.deleteRecursively()
             fresh.mkdirs()
             var count = 0
@@ -146,6 +152,15 @@ class VoicePack(context: Context) {
         } finally {
             zip.delete()
         }
+    }
+
+    /** Fetches only the new recordings of a pack that is already here. False when the whole pack has to come. */
+    private fun patch(pack: String, dir: File, onPercent: (Int) -> Unit): Boolean {
+        if (dir.listFiles { f -> AudioKey.isPackFile(f.name) }.isNullOrEmpty()) return false
+        val patch = PackPatch(RecordedVoices.BASE_URL + pack, dir)
+        if (!patch.run(onPercent, cancelled = { cancelled })) return false
+        File(dir, VERSION_FILE).writeText(patch.etag)
+        return true
     }
 
     /** Asks the server whether newer recordings exist for the packs on this phone. Quiet when offline. */
