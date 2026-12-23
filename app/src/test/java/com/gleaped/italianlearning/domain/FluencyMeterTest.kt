@@ -53,7 +53,8 @@ class FluencyMeterTest {
         assertTrue(OralFeedback.comments(good, task).first().contains("good length"))
         assertNull(OralFeedback.estimate(emptyMap()))
         assertEquals(60, OralFeedback.estimate(mapOf("lessico" to 5, "grammatica" to 5, "sociolinguistica" to 5, "fonetica" to 5)))
-        assertTrue(OralFeedback.passes(OralFeedback.estimate(mapOf("lessico" to 3, "grammatica" to 3))!!))
-        assertEquals(false, OralFeedback.passes(OralFeedback.estimate(mapOf("lessico" to 2))!!))
+        assertTrue(OralFeedback.passes(OralFeedback.estimate(mapOf("lessico" to 3, "grammatica" to 3, "sociolinguistica" to 3, "fonetica" to 3))!!))
+        assertEquals(false, OralFeedback.passes(OralFeedback.estimate(mapOf("lessico" to 2, "grammatica" to 2, "sociolinguistica" to 2, "fonetica" to 2))!!))
+        assertNull(OralFeedback.estimate(mapOf("lessico" to 5, "grammatica" to 5)))
     }
 }

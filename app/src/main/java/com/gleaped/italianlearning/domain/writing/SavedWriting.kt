@@ -35,6 +35,35 @@ enum class CeliCriterion(val key: String, val italian: String, val question: Str
     }
 }
 
+/**
+ * The mark of a written task on the exam's own scales, from the learner's scores. Without all four
+ * scores there is no mark: a number made of half the criteria would only mislead. Pure Kotlin.
+ */
+object WritingMarks {
+    const val MAX = 20
+
+    /** Too short a text cannot cover the task ("one or more instructions missing" = 2 of 5). */
+    private const val SHORT_COHERENCE = 2
+    private val LETTER = Regex("\\bB\\.2\\b")
+
+    /** B.2 weighs the register more and the grammar less (docs/celi3-exam.md). */
+    private fun weight(criterion: CeliCriterion, letter: Boolean): Int = when {
+        letter && criterion == CeliCriterion.APPROPRIATENESS -> 6
+        letter && criterion == CeliCriterion.GRAMMAR -> 4
+        else -> 5
+    }
+
+    /** Points out of [MAX]; null until every criterion is scored. [instruction] says which task it is. */
+    fun points(scores: Map<String, Int>, instruction: String?, words: Int, minWords: Int): Double? {
+        val letter = LETTER.containsMatchIn(instruction.orEmpty())
+        return CeliCriterion.entries.sumOf { c ->
+            var score = scores[c.key]?.takeIf { it in 1..CeliCriterion.MAX_SCORE } ?: return null
+            if (c == CeliCriterion.COHERENCE && words < minWords) score = minOf(score, SHORT_COHERENCE)
+            score.toDouble() / CeliCriterion.MAX_SCORE * weight(c, letter)
+        }
+    }
+}
+
 /** The list of saved texts and its storage format. Pure Kotlin. */
 object WritingLog {
     /** Oldest texts are dropped beyond this many. */

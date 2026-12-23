@@ -10,7 +10,9 @@ import androidx.compose.material3.Slider
 import androidx.compose.runtime.mutableStateMapOf
 import kotlinx.coroutines.launch
 import com.gleaped.italianlearning.domain.writing.SavedWriting
+import com.gleaped.italianlearning.domain.progress.MockMarks
 import com.gleaped.italianlearning.domain.writing.CeliCriterion
+import com.gleaped.italianlearning.domain.writing.WritingMarks
 import com.gleaped.italianlearning.domain.speech.PairSaid
 import com.gleaped.italianlearning.domain.speech.SoundHint
 import com.gleaped.italianlearning.domain.speech.SpokenWord
@@ -340,12 +342,14 @@ private fun ListenControls(
                 Spacer(Modifier.width(8.dp))
                 Text("Play")
             }
-            OutlinedButton(onClick = { play(true) }) {
-                Icon(painterResource(R.drawable.ic_slow), contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text("Slowly")
+            if (!LocalExamConditions.current) {
+                OutlinedButton(onClick = { play(true) }) {
+                    Icon(painterResource(R.drawable.ic_slow), contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Slowly")
+                }
+                OutlinedButton(onClick = { tts.speak(audioText, second = second, dialogue = true, fast = true) }) { Text("Faster") }
             }
-            OutlinedButton(onClick = { tts.speak(audioText, second = second, dialogue = true, fast = true) }) { Text("Faster") }
         }
         when (status) {
             TtsStatus.NO_ITALIAN_VOICE, TtsStatus.UNAVAILABLE -> {
@@ -632,9 +636,10 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
     val orders = remember(e) { e.questions.map { shuffledOrder(it.options.size) } }
     val known = com.gleaped.italianlearning.ui.components.rememberKnownWords()
     var markNew by remember { mutableStateOf(MarkNewWords.on) }
-    val audible = com.gleaped.italianlearning.domain.reading.ReadAlong.canBeRead(e.passage)
+    val exam = LocalExamConditions.current
+    val audible = !exam && com.gleaped.italianlearning.domain.reading.ReadAlong.canBeRead(e.passage)
     var readAlong by remember(e) { mutableStateOf(false) }
-    val newWords = remember(e, known) { known?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
+    val newWords = remember(e, known) { known?.takeIf { !exam }?.let { com.gleaped.italianlearning.domain.coverage.TextCoverage.unknownWords(e.passage, it) }.orEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -657,7 +662,7 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
                 if (readAlong) {
                     ReadAlongPassage(e.passage)
                 } else {
-                    RichText(e.passage, markUnknown = known?.takeIf { markNew })
+                    RichText(e.passage, markUnknown = known?.takeIf { markNew && !exam })
                     if (audible) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { SpeakerButton(e.passage) }
                 }
             }
@@ -1298,8 +1303,16 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
                     }
                 }
             }
-            SectionLabel("Score it like the exam (optional)")
-            CeliCriterion.entries.forEach { criterion ->
+            // Four short answers about a text (A.3) are not marked on the scales of a composition.
+            val answersOnText = e.instruction.orEmpty().trimStart().startsWith("A.3")
+            val points = if (answersOnText) null else WritingMarks.points(scores, e.instruction, words, e.minWords)
+            if (!answersOnText) SectionLabel("Score it like the exam (optional)")
+            if (!answersOnText) Text(
+                if (points == null) "Non valutato. Score all four to see a mark out of ${WritingMarks.MAX}." else "Your mark: about ${points.roundToInt()}/${WritingMarks.MAX}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (!answersOnText) CeliCriterion.entries.forEach { criterion ->
                 val value = scores[criterion.key] ?: 0
                 Column {
                     Text(
@@ -1324,7 +1337,9 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
                 }
             }
             CheckButton(enabled = !answered, label = "Finish", onClick = {
-                val verdict = Grader.gradeFreeWrite(words, e.minWords, checked.count { it }, e.checklist.size)
+                // The list is there to reread by, so an honest unticked box costs nothing outside A.3.
+                val ticks = if (answersOnText) checked.count { it } else e.checklist.size
+                val verdict = Grader.gradeFreeWrite(words, e.minWords, ticks, e.checklist.size)
                 val now = System.currentTimeMillis()
                 val saved = SavedWriting(
                     id = "$now-${e.id.orEmpty()}",
@@ -1341,7 +1356,12 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
                 val short = if (words < e.minWords) "Aim for at least ${e.minWords} words next time. " else ""
                 val note = short + "Your text is saved under Progress, I miei testi."
                 val ticked = if (e.checklist.isEmpty()) 1.0 else checked.count { it }.toDouble() / e.checklist.size
-                actions.answer(Feedback(verdict, note = note, share = if (words < e.minWords) ticked / 2 else ticked))
+                val share = when {
+                    answersOnText -> if (words < e.minWords) ticked / 2 else ticked
+                    points == null -> MockMarks.NOT_SCORED
+                    else -> points / WritingMarks.MAX
+                }
+                actions.answer(Feedback(verdict, note = note, share = share))
             })
             if (answered && sayIt) SayWhatYouWroteCard(text.trim(), words)
         }

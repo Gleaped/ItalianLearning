@@ -268,7 +268,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                         val estimate = OralFeedback.estimate(scores)
                         Text("Esame finito", style = MaterialTheme.typography.titleLarge)
                         if (estimate == null) {
-                            Text("You did not score yourself, so nothing was saved.", style = MaterialTheme.typography.bodyMedium)
+                            Text(if (scores.isEmpty()) "You did not score yourself, so nothing was saved." else "Your scores are saved. Score all four criteria to see an estimate out of ${OralFeedback.MAX_MARK}.", style = MaterialTheme.typography.bodyMedium)
                         } else {
                             Text(
                                 "Your own scores suggest about $estimate out of ${OralFeedback.MAX_MARK} for the oral " +

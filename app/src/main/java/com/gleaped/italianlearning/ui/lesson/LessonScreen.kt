@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.LocalWordLookup
+import androidx.compose.runtime.CompositionLocalProvider
 import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.domain.progress.MockResult
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
@@ -214,7 +216,13 @@ fun LessonScreen(
                         Button(onClick = onClose) { Text("Back") }
                     }
                     is LessonUiState.Intro -> IntroView(s)
-                    is LessonUiState.Running -> RunningLesson(s, vm, ruleFor)
+                    is LessonUiState.Running -> {
+                        val exam = s.lesson.timed
+                        val lookup = LocalWordLookup.current
+                        CompositionLocalProvider(LocalExamConditions provides exam, LocalWordLookup provides lookup.takeIf { !exam }) {
+                            RunningLesson(s, vm, ruleFor)
+                        }
+                    }
                     is LessonUiState.Finished -> SummaryView(
                         s,
                         onClose = onClose,

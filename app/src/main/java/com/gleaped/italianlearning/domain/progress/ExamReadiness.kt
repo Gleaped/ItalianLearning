@@ -78,7 +78,12 @@ object ExamReadiness {
         return total(
             older.parts.map { old ->
                 val marked = if (old.part == ExamPart.ORAL) oralPoints else results.lastOrNull { it.part == old.part }?.points
-                if (marked != null) PartEstimate(old.part, marked) else old
+                when {
+                    marked != null -> PartEstimate(old.part, marked)
+                    // Handing in a text or speaking says nothing about its mark: only the four criteria do.
+                    old.part == ExamPart.WRITING || old.part == ExamPart.ORAL -> PartEstimate(old.part, null)
+                    else -> old
+                }
             },
         )
     }
