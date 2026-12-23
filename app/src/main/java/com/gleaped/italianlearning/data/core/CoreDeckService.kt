@@ -27,6 +27,7 @@ class CoreDeckService(
         if (!refreshed) {
             refreshed = true
             learning.refreshCoreWords(dictionary::entry)
+            learning.parkDuplicates()
         }
         val perDay = settings.current().coreWordsPerDay
         if (perDay <= 0) return 0

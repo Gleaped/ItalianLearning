@@ -1,7 +1,10 @@
 package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.content.Exercise
 import com.gleaped.italianlearning.content.ExerciseTypes
+import com.gleaped.italianlearning.content.Shadow
+import com.gleaped.italianlearning.content.SpeakRepeat
 import kotlin.random.Random
 
 /**
@@ -31,25 +34,40 @@ object SpeakingMix {
             }
         }
 
-    /** Up to [size] exercises, ones not asked recently first, no type filling more than about half the round. */
+    /** An item asked within this many days waits while there are others. */
+    const val REST_DAYS = 14
+
+    /**
+     * Up to [size] exercises: those not asked in the last [REST_DAYS] days first, no type filling more than about
+     * half of these, then the ones asked longest ago. [lastAsked] holds the day each item was last answered.
+     */
     fun pick(
         candidates: List<MixCandidate>,
-        recent: Set<Pair<String, Int>>,
+        lastAsked: Map<Pair<String, Int>, Long>,
+        today: Long,
         random: Random,
         size: Int = SIZE,
     ): List<MixCandidate> {
         if (candidates.isEmpty() || size <= 0) return emptyList()
-        val (seen, fresh) = candidates.shuffled(random).partition { it.key in recent }
-        val queue = ArrayDeque(fresh + seen)
+        // "Ciao!" is said once in its lesson; a whole sentence is worth saying again.
+        val worth = candidates.filter { words(it.exercise) > 1 }.ifEmpty { candidates }
+        val (rested, tired) = worth.shuffled(random).partition { c -> lastAsked[c.key].let { it == null || it <= today - REST_DAYS } }
         val perType = HashMap<String, Int>()
         val maxPerType = (size + 1) / 2
         val picked = ArrayList<MixCandidate>()
-        while (picked.size < size && queue.isNotEmpty()) {
-            val at = queue.indexOfFirst { (perType[it.type] ?: 0) < maxPerType }.coerceAtLeast(0)
-            val candidate = queue.removeAt(at)
-            perType[candidate.type] = (perType[candidate.type] ?: 0) + 1
-            picked += candidate
+        for (c in rested) {
+            if (picked.size == size) break
+            if ((perType[c.type] ?: 0) >= maxPerType) continue
+            perType[c.type] = (perType[c.type] ?: 0) + 1
+            picked += c
         }
-        return picked
+        val rest = (rested - picked.toSet()) + tired.sortedBy { lastAsked[it.key] ?: 0L }
+        return picked + rest.take(size - picked.size)
+    }
+
+    private fun words(exercise: Exercise): Int = when (exercise) {
+        is SpeakRepeat -> exercise.text.trim().split(' ').size
+        is Shadow -> exercise.text.trim().split(' ').size
+        else -> Int.MAX_VALUE
     }
 }

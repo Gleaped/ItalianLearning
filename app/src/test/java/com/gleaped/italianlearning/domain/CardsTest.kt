@@ -9,6 +9,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CardsTest {
+    @Test
+    fun oneWordIsOneCardAndTheBestPractisedStays() {
+        fun card(id: String, front: String, reps: Int) = Cards.Known(id, front, reps, reps * 3, reviewed = reps > 0)
+        val deck = listOf(
+            card("v:lib-r-a1-01:il pane", "il pane", 0), card("f:lib-r-a1-01-l1:il pane", "Il pane", 3),
+            card("r:v:x:il pane", "il pane", 1), card("c:12", "il pane", 0), card("d:7", "il pane", 0),
+            card("v:a:la mela", "la mela", 0), card("f:a-l1:la mela", "la mela", 0),
+        )
+        assertEquals(setOf("v:lib-r-a1-01:il pane", "f:a-l1:la mela"), Cards.duplicates(deck).toSet())
+    }
+
 
     @Test
     fun `kind is read from the card id`() {

@@ -126,7 +126,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
             val settings = container.settings.current()
             // Grammar cards for lessons finished before the deck held grammar.
             runCatching { container.learning.syncGrammarCards { container.content.unit(it) } }
-            val queue = container.learning.reviewQueue(settings.dailyNewCards)
+            val queue = container.learning.reviewQueue(settings.dailyNewCards, limit = sessionCards())
             val tips = HashMap<String, GrammarTip>()
             for (card in queue) {
                 if (Cards.kindOf(card.id) != CardKind.GRAMMAR) continue
@@ -150,6 +150,9 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
             )
         }
     }
+
+    /** A short session asks for fewer cards than the day allows; 0 for no limit. */
+    private fun sessionCards(): Int = GuidedSessionHolder.state.value?.takeIf { it.onReview }?.current?.cards ?: 0
 
     fun reveal() {
         _state.value = _state.value.copy(revealed = true)

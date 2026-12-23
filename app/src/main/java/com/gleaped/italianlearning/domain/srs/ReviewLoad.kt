@@ -38,6 +38,23 @@ object ReviewLoad {
     fun newLeft(due: Int, reviewedToday: Int, perDay: Int, introducedToday: Int): Int =
         (newAllowance(due, reviewedToday, perDay) - introducedToday).coerceAtLeast(0)
 
+    /** New cards in a session that shows only a few cards, so the old ones still get most of the room. */
+    private const val SMALL_NEW = 6
+
+    /** How many (old, new) cards a session limited to [limit] cards shows, out of what the day allows; 0 means no limit. */
+    fun split(due: Int, fresh: Int, limit: Int): Pair<Int, Int> {
+        if (limit <= 0) return due to fresh
+        val new = minOf(fresh, SMALL_NEW, limit / 3)
+        val old = minOf(due, limit - new)
+        return old to minOf(fresh, limit - old, if (due > limit - new) new else limit)
+    }
+
+    /**
+     * True when there is room for the other direction of a word (meaning shown, Italian asked). On a full day
+     * the twin waits for the next time its word is known: it would only push the words behind it further back.
+     */
+    fun roomForTwin(due: Int, reviewedToday: Int): Boolean = due + reviewedToday <= DAILY_CAP
+
     /** True when no more core words should join the deck today. */
     fun pauseCoreWords(due: Int, reviewedToday: Int): Boolean = due + reviewedToday > CORE_WORDS_LIMIT
 

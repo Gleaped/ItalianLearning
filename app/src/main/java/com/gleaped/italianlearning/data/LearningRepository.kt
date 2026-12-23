@@ -244,10 +244,27 @@ class LearningRepository(private val db: AppDatabase) {
         val cards = unit.vocabulary.map { v ->
             newCard(id = "v:${unit.id}:${v.it}", front = v.it, back = v.en, example = v.example, unitId = unit.id)
         }
-        if (cards.isNotEmpty()) srs.insertIfAbsent(cards)
+        val there = courseFronts()
+        val fresh = cards.filter { it.front.trim().lowercase() !in there }
+        if (fresh.isNotEmpty()) srs.insertIfAbsent(fresh)
     }
 
-    suspend fun addFlashcard(unitId: String, lessonId: String, card: Flashcard) {
+    private suspend fun courseFronts(): Set<String> = srs.courseFronts().map { it.trim().lowercase() }.toSet()
+
+    /** Sets aside cards that ask a word twice; a word with the same front is one word to learn. */
+    suspend fun parkDuplicates() {
+        val cards = srs.all().filter { it.dueEpochDay < Cards.PARKED_DAY }
+        val twice = Cards.duplicates(
+            cards.map { Cards.Known(it.id, it.front, it.repetitions, it.intervalDays, it.firstReviewedEpochDay != null) },
+        )
+        // SQLite takes a limited number of values in one statement.
+        twice.chunked(500).forEach { srs.park(it) }
+    }
+
+    /** Adds a flashcard met in a lesson, unless its [unit]'s vocabulary brings the same word or the deck has it. */
+    suspend fun addFlashcard(unitId: String, lessonId: String, card: Flashcard, unit: CourseUnit? = null) {
+        val front = card.front.trim().lowercase()
+        if (unit?.vocabulary.orEmpty().any { it.it.trim().lowercase() == front } || front in courseFronts()) return
         srs.insertIfAbsent(
             listOf(newCard("f:$lessonId:${card.front}", card.front, card.back, card.example, unitId)),
         )
@@ -311,13 +328,17 @@ class LearningRepository(private val db: AppDatabase) {
         lastReviewedEpochDay = null,
     )
 
-    /** Due reviews plus today's allowance of new cards. */
-    suspend fun reviewQueue(dailyNewCards: Int): List<SrsCardEntity> {
+    /** Due reviews plus today's allowance of new cards; at most [limit] in all when a short session asks for fewer. */
+    suspend fun reviewQueue(dailyNewCards: Int, limit: Int = 0): List<SrsCardEntity> {
         val day = today()
         val waiting = srs.dueReviews(day)
         val reviewedToday = srs.reviewedOldOn(day)
-        val due = waiting.take(ReviewLoad.allowance(reviewedToday))
-        val allowance = ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))
+        val (old, allowance) = ReviewLoad.split(
+            due = ReviewLoad.shown(waiting.size, reviewedToday),
+            fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day))),
+            limit = limit,
+        )
+        val due = waiting.take(old)
         if (allowance == 0) return due
         // About a quarter of the day's new cards are grammar, so rules are not stuck behind the vocabulary.
         val grammar = srs.newGrammarCards((allowance + 3) / 4)
@@ -342,7 +363,9 @@ class LearningRepository(private val db: AppDatabase) {
         srs.update(updated)
         // A word known twice running gets its produce twin: meaning shown, Italian asked.
         // Core words are for understanding, so they stay one card each.
-        if (!CoreDeck.isCoreCard(card.id) && Cards.kindOf(card.id) == CardKind.RECOGNISE && next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS) {
+        if (!CoreDeck.isCoreCard(card.id) && Cards.wantsTwin(card.sourceUnitId) && Cards.kindOf(card.id) == CardKind.RECOGNISE &&
+            next.repetitions >= Cards.PRODUCE_AFTER_REPETITIONS && ReviewLoad.roomForTwin(srs.dueReviewCount(day), srs.reviewedOldOn(day))
+        ) {
             // It starts tomorrow as an ordinary review: the word is not new, only the direction is.
             val twin = newCard(Cards.produceId(card.id), card.front, card.back, card.example, card.sourceUnitId)
                 .copy(dueEpochDay = day + 1, firstReviewedEpochDay = day)
@@ -392,7 +415,7 @@ class LearningRepository(private val db: AppDatabase) {
     /** Deck words for the hands-free round ([WalkRound]): word cards only, Italian ready to be spoken. */
     suspend fun walkCards(): List<com.gleaped.italianlearning.domain.practice.WalkCard> =
         srs.all()
-            .filter { Cards.kindOf(it.id) == CardKind.RECOGNISE }
+            .filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.dueEpochDay < Cards.PARKED_DAY }
             .map { c ->
                 com.gleaped.italianlearning.domain.practice.WalkCard(
                     id = c.id,

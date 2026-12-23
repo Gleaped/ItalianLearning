@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.domain.practice.ActiveSession
+import com.gleaped.italianlearning.domain.practice.GuidedSession
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
 
@@ -43,7 +44,7 @@ fun SessionCard(
     length: SessionLength,
     onLength: (SessionLength) -> Unit,
     doneToday: Boolean,
-    /** The title of the next lesson, for "Domani". */
+    /** What to look forward to in the next session, for "Domani". */
     tomorrow: String?,
     onStart: () -> Unit,
     onResume: () -> Unit,
@@ -72,7 +73,7 @@ fun SessionCard(
                 else -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { Title("La sessione di oggi") }
-                        Text("${length.minutes} min", style = MaterialTheme.typography.labelLarge)
+                        Text("circa ${GuidedSession.minutes(planned)} min", style = MaterialTheme.typography.labelLarge)
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SessionLength.entries.forEach { l ->

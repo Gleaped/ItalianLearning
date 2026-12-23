@@ -68,6 +68,30 @@ object TextSuggestions {
         return best
     }
 
+    /**
+     * The next episode of the story, always in order, for a learner at [learnerLevel] or above the episode's own level.
+     * At the same level it waits until most of its words are known.
+     */
+    fun nextEpisode(
+        course: Course,
+        units: Map<String, CourseUnit>,
+        completedLessonIds: Set<String>,
+        known: KnownWords,
+        learnerLevel: String,
+    ): TextSuggestion? {
+        val learner = StartLevel.LEVEL_ORDER.indexOf(learnerLevel)
+        course.units.filter { it.module == STORY && it.available }.sortedBy { it.order }.forEach { ref ->
+            val unit = units[ref.id] ?: return@forEach
+            val lesson = unit.lessons.firstOrNull { it.id !in completedLessonIds } ?: return@forEach
+            val level = StartLevel.LEVEL_ORDER.indexOf(ref.id.substringAfterLast('-').uppercase())
+            val percent = TextCoverage.coverage(TextCoverage.passageOf(lesson), known).percent
+            return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= EPISODE_KNOWN) }
+        }
+        return null
+    }
+
+    private const val EPISODE_KNOWN = 80
+
     /** What a text's own level ("let-b1", "lib-r-storia-b1") costs it: nothing at the learner's level, little one below, more further off. */
     private fun levelPenalty(id: String?, learnerLevel: String?): Double {
         val text = StartLevel.LEVEL_ORDER.indexOf(id?.substringAfterLast('-')?.uppercase())

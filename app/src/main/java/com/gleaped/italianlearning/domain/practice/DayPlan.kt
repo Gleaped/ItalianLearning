@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 
 /** How much time the learner has today. */
 enum class SessionLength(val label: String, val minutes: Int) {
-    SHORT("Breve", 5),
+    SHORT("Breve", 8),
     NORMAL("Normale", 15),
     FULL("Completa", 25),
     ;
@@ -34,6 +34,8 @@ data class DayInput(
     val level: String,
     val reviewReady: Int = 0,
     val lesson: PlanItem? = null,
+    /** The next episode of the serial story. */
+    val story: PlanItem? = null,
     val reading: PlanItem? = null,
     val listening: PlanItem? = null,
     val weakDue: Int = 0,
@@ -44,20 +46,28 @@ data class DayInput(
     val speakDoneToday: Boolean = false,
     /** A conversation; null while someone starting from zero has no lessons behind them. */
     val scene: PlanItem? = null,
+    /** A conversation played before, for whoever comes back after a break. */
+    val knownScene: PlanItem? = null,
     val examWork: PlanItem? = null,
+    /** A writing task like those of the exam. */
+    val writing: PlanItem? = null,
     /** Days until the exam; null when no date is set. */
     val examDaysLeft: Int? = null,
+    /** Days since the last practice; 0 when practised today or never. */
+    val daysAway: Int = 0,
 )
 
 /**
- * The day's one plan, at most four steps: old cards as a warm-up, something new, one thing that
- * changes from session to session (a text, a recording, a drill or older questions), and speaking to use it all.
- * One session in four is built around a text, which takes the lesson's place when there is no room for both:
- * reading and listening at length would otherwise never fit beside a lesson.
+ * The day's one plan, at most four steps, by turns of eight sessions: old cards as a warm-up, then a lesson,
+ * the next episode of the story, a recording or a round of repair, and somebody to talk to.
+ * Every step has its own turn, so nothing waits for room that a busy day never has.
  * Pure Kotlin.
  */
 object DayPlan {
     const val MAX_STEPS = 4
+
+    /** Sessions before the turns begin again. */
+    const val TURNS = 8
 
     /** Exam work comes one session in three, and every other one from ten weeks before the exam. */
     const val EXAM_SEASON_DAYS = 70
@@ -65,120 +75,159 @@ object DayPlan {
     /** A learner still at B1 starts on the exam's papers this long before it; they are written for B2. */
     const val EARLY_EXAM_DAYS = 180
 
-    /** Missed items waiting before they take the drill's place. */
+    /** One exam turn in this many is a writing task of its own. */
+    private const val WRITING_EVERY = 3
+
+    /** Missed items waiting before they are worth a step. */
     private const val WEAK_MIN = 3
 
-    /** Minutes a plan may run over its length before its middle step gets shorter or goes. */
-    private const val SLACK = 7
+    /** Minutes a plan may run over its length for the sake of one more step. */
+    private const val SLACK = 5
 
-    fun plan(length: SessionLength, input: DayInput): List<SessionStep> = when (length) {
-        SessionLength.SHORT -> short(input)
-        else -> full(length, input)
+    /** Cards beside something else in the short session, and after a long break. */
+    private const val SHORT_CARDS = 20
+    private const val SHORT_CARDS_MAIN = 30
+    private const val SHORT_CARDS_TEXT = 15
+    private const val RETURN_CARDS = 10
+
+    fun plan(length: SessionLength, input: DayInput): List<SessionStep> {
+        val steps = when (length) {
+            SessionLength.SHORT -> if (input.daysAway >= SessionLength.LONG_GAP_DAYS) comeback(input) else short(input)
+            else -> full(length, input)
+        }
+        // Whatever there is, when the turn has nothing to offer.
+        return steps.ifEmpty { listOfNotNull(input.lesson?.let(::lessonStep) ?: text(input, listenFirst = false) ?: review(input)) }
     }
 
-    /** Five minutes: a lesson one time, cards and speaking the next. */
+    /** After a long break: somebody who remembers the learner, and a handful of cards. */
+    private fun comeback(d: DayInput): List<SessionStep> {
+        val talk = (d.knownScene ?: d.scene)?.let(::talkStep) ?: return short(d)
+        return listOfNotNull(talk, review(d, RETURN_CARDS))
+    }
+
+    /** About eight minutes: a lesson every other time, and in between a conversation, cards and speaking, or the story. */
     private fun short(d: DayInput): List<SessionStep> {
         val lesson = d.lesson?.let(::lessonStep)
-        val keepUp = listOfNotNull(review(d), speaking(d, preferScene = false))
-        return if (lesson != null && (d.round % 2 == 0 || keepUp.isEmpty())) listOf(lesson) else keepUp
+        // From zero there is nobody to talk to yet and nothing to say.
+        if (d.scene == null && !d.speakAvailable) return listOfNotNull(lesson)
+        return when (Math.floorMod(d.round, TURNS)) {
+            1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
+            3 -> listOfNotNull(review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            7 -> listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = false) ?: speaking(d, preferScene = true))
+            else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
+        }
     }
 
     private fun full(length: SessionLength, d: DayInput): List<SessionStep> {
+        val room = length.minutes + SLACK
+        val slot = slot(d)
         val review = review(d)
         val lesson = d.lesson?.let(::lessonStep)
         // The longer session always ends in a conversation, the normal one every other time.
-        // Close to the exam its work takes the odd turns, so the conversations move to some of the others.
-        val sceneTurn = d.round % 2 == 1 || (inSeason(d) && d.round % 4 == 0)
-        val planned = speaking(d, preferScene = length == SessionLength.FULL || sceneTurn)
-        val exam = examStep(d)
-        // An exam task and a long conversation are too much for one sitting: the short speaking round then.
-        val speaking = if (exam != null && listOfNotNull(review, exam, planned).sumOf { it.minutes } > length.minutes + SLACK) {
-            speaking(d, preferScene = false)
-        } else {
-            planned
+        val speaking = speaking(d, preferScene = length == SessionLength.FULL || slot % 2 == 1)
+        if (isExamTurn(d)) {
+            val n = d.round / examEvery(d)
+            // Writing takes a quiet quarter of an hour, so it comes alone.
+            if (d.writing != null && (n % WRITING_EVERY == WRITING_EVERY - 1 || d.examWork == null)) return listOf(examStep(d.writing))
+            if (d.examWork != null) return listOfNotNull(review, examStep(d.examWork), speaking(d, preferScene = false))
         }
-        val fixed = listOfNotNull(review, lesson, speaking).sumOf { it.minutes }
-        if (exam != null) {
-            // Exam work takes the middle place, and the new lesson's too when both would be too much.
-            val both = fixed + exam.minutes <= length.minutes + SLACK
-            return listOfNotNull(review, lesson.takeIf { both }, exam, speaking)
-        }
-        val text = mainText(d)
-        if (text != null) {
-            val both = fixed + text.minutes <= length.minutes + SLACK
-            return listOfNotNull(review, lesson.takeIf { both }, text, speaking)
-        }
-        val room = length.minutes + SLACK - fixed
-        val options = middle(d)
-        val middle = options.firstOrNull { it.minutes <= room } ?: options.firstOrNull().takeIf { lesson == null }
-        return listOfNotNull(review, lesson, middle, speaking).take(MAX_STEPS)
-    }
-
-    private fun read(d: DayInput) = d.reading?.let { textStep("Leggi: ${it.title}", it) }
-
-    private fun listen(d: DayInput) = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
-
-    /** The text of a session built around one: every fourth, reading and listening in turn. */
-    private fun mainText(d: DayInput): SessionStep? = when (Math.floorMod(d.round, 8)) {
-        2 -> read(d) ?: listen(d)
-        6 -> listen(d) ?: read(d)
-        else -> null
-    }
-
-    /** What the changing step can be this time, the one whose turn it is first. */
-    private fun middle(d: DayInput): List<SessionStep> {
-        val drill = when {
-            d.weakDue >= WEAK_MIN -> {
-                val items = minOf(d.weakDue, WeakSpots.SESSION_SIZE)
-                SessionStep(StepKind.WEAK, Practice.TITLE, ((items + 1) / 2).coerceAtLeast(1), Practice.UNIT_ID, Practice.WEAK_LESSON_ID)
+        val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
+        val main: List<SessionStep> = when (slot) {
+            2 -> listOfNotNull(text(d, listenFirst = false) ?: lesson)
+            6 -> listOfNotNull(text(d, listenFirst = true) ?: lesson)
+            3 -> {
+                // A round of repair instead of something new: what was missed, and a drill.
+                val repair = weak(d) ?: mix(d)
+                if (repair == null) listOfNotNull(lesson, drill) else listOfNotNull(repair, drill)
             }
-            else -> d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
+            else -> listOfNotNull(lesson ?: text(d, listenFirst = slot % 2 == 1))
         }
-        // What earlier lessons taught comes back mixed up; otherwise a rule is met in its own unit and then dropped.
-        val older = if (d.mixAvailable) {
-            SessionStep(StepKind.MIX, Practice.MIX_TITLE, (DailyMix.SIZE + 1) / 2, Practice.UNIT_ID, Practice.MIX_LESSON_ID)
-        } else {
-            null
-        }
-        val turns = listOf(drill, listen(d), null, drill, older, read(d), null, older)
-        // When it cannot come today, a drill or older questions, not the same one twice running for long.
-        val fallback = if (d.round % 2 == 0) listOf(drill, older) else listOf(older, drill)
-        return (listOf(turns[Math.floorMod(d.round, turns.size)]) + fallback + read(d) + listen(d)).filterNotNull().distinct()
+        val used = listOfNotNull(review, speaking).sumOf { it.minutes } + main.sumOf { it.minutes }
+        val extra = when (slot) {
+            2, 6 -> listOf(lesson)
+            3 -> emptyList()
+            // What earlier lessons taught comes back mixed up; otherwise a rule is met in its own unit and then dropped.
+            4 -> listOf(mix(d), drill)
+            else -> listOf(drill, mix(d))
+        }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
+        return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
     }
 
-    /** True when this session has room for the exam: only with a date, from B1 up. */
-    fun isExamTurn(d: DayInput): Boolean {
-        val left = d.examDaysLeft ?: return false
+    /** Whose turn it is, 0 to 7. Exam sessions stand outside the turns, so no turn is always lost to them. */
+    private fun slot(d: DayInput): Int {
+        val every = examEvery(d)
+        return Math.floorMod(if (every == 0) d.round else d.round - d.round / every, TURNS)
+    }
+
+    /** The next episode; close to the exam, and once the story is read, a text or a recording at the learner's level. */
+    private fun text(d: DayInput, listenFirst: Boolean): SessionStep? {
+        val read = d.reading?.let { textStep("Leggi: ${it.title}", it) }
+        val listen = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
+        val story = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) }
+        return when {
+            listenFirst -> listen ?: read ?: story
+            inSeason(d) -> read ?: listen ?: story
+            else -> story ?: read ?: listen
+        }
+    }
+
+    private fun weak(d: DayInput): SessionStep? {
+        if (d.weakDue < WEAK_MIN) return null
+        val items = minOf(d.weakDue, WeakSpots.SESSION_SIZE)
+        return SessionStep(StepKind.WEAK, Practice.TITLE, ((items + 1) / 2).coerceAtLeast(1), Practice.UNIT_ID, Practice.WEAK_LESSON_ID)
+    }
+
+    private fun mix(d: DayInput): SessionStep? =
+        if (d.mixAvailable) SessionStep(StepKind.MIX, Practice.MIX_TITLE, (DailyMix.SIZE + 1) / 2, Practice.UNIT_ID, Practice.MIX_LESSON_ID) else null
+
+    /** One session in this many is for the exam; 0 when it is not on the learner's mind yet. Only with a date, from B1 up. */
+    private fun examEvery(d: DayInput): Int {
+        val left = d.examDaysLeft ?: return 0
         val level = StartLevel.LEVEL_ORDER.indexOf(d.level)
         val b1 = StartLevel.LEVEL_ORDER.indexOf("B1")
-        if (left < 0 || level < b1 || (level == b1 && left > EARLY_EXAM_DAYS)) return false
-        val every = if (inSeason(d)) 2 else 3
-        return d.round % every == every - 1
+        if (d.examWork == null && d.writing == null) return 0
+        if (left < 0 || level < b1 || (level == b1 && left > EARLY_EXAM_DAYS)) return 0
+        return if (inSeason(d)) 2 else 3
     }
 
-    private fun inSeason(d: DayInput): Boolean = d.examWork != null && d.examDaysLeft in 0..EXAM_SEASON_DAYS
+    /** True when this session is for the exam. */
+    fun isExamTurn(d: DayInput): Boolean {
+        val every = examEvery(d)
+        return every > 0 && d.round % every == every - 1
+    }
 
-    private fun examStep(d: DayInput): SessionStep? =
-        d.examWork?.takeIf { isExamTurn(d) }?.let { SessionStep(StepKind.EXAM, it.title, it.minutes.coerceAtLeast(1), it.unitId, it.id) }
+    private fun inSeason(d: DayInput): Boolean = (d.examWork != null || d.writing != null) && d.examDaysLeft in 0..EXAM_SEASON_DAYS
 
-    private fun review(d: DayInput): SessionStep? {
+    private fun examStep(l: PlanItem) = SessionStep(StepKind.EXAM, l.title, l.minutes.coerceAtLeast(1), l.unitId, l.id)
+
+    private fun review(d: DayInput, limit: Int = 0): SessionStep? {
         if (d.reviewReady <= 0) return null
-        val cards = minOf(d.reviewReady, ReviewLoad.DAILY_CAP)
-        return SessionStep(StepKind.REVIEW, "Ripasso", ((cards + 5) / 6).coerceAtLeast(1))
+        val cards = minOf(d.reviewReady, if (limit > 0) limit else ReviewLoad.DAILY_CAP)
+        return SessionStep(StepKind.REVIEW, "Ripasso", ((cards + 5) / 6).coerceAtLeast(1), cards = limit)
     }
 
     private fun lessonStep(l: PlanItem) = SessionStep(StepKind.LESSON, l.title, l.minutes.coerceAtLeast(1), l.unitId, l.id)
 
     private fun textStep(label: String, t: PlanItem) = SessionStep(StepKind.TEXT, label, t.minutes.coerceAtLeast(1), t.unitId, t.id)
 
+    private fun talkStep(s: PlanItem) =
+        SessionStep(StepKind.TALK, "Conversazione: ${s.title}", s.minutes.coerceAtLeast(1), route = TALK_ROUTE, scene = s.id)
+
     private fun speaking(d: DayInput, preferScene: Boolean): SessionStep? {
         val round = SessionStep(StepKind.SPEAK, Practice.SPEAK_TITLE, 3, Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)
             .takeIf { d.speakAvailable && !d.speakDoneToday }
-        val scene = d.scene
-            ?.let { SessionStep(StepKind.TALK, "Conversazione: ${it.title}", it.minutes.coerceAtLeast(1), route = TALK_ROUTE, scene = it.id) }
+        val scene = d.scene?.let(::talkStep)
         return if (preferScene) scene ?: round else round ?: scene
     }
 
+    /** What to look forward to in a plan: the story, then somebody to talk to, then the lesson. */
+    fun highlight(steps: List<SessionStep>): SessionStep? =
+        steps.firstOrNull { it.kind == StepKind.TEXT }
+            ?: steps.firstOrNull { it.kind == StepKind.TALK }
+            ?: steps.firstOrNull { it.kind == StepKind.LESSON }
+            ?: steps.firstOrNull()
+
+    const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
 
     /** The scene to play next: the least played at the learner's level or the one below; easier ones only when there are none. */
@@ -186,7 +235,10 @@ object DayPlan {
         val order = StartLevel.LEVEL_ORDER
         val mine = order.indexOf(level)
         val open = scenes.filter { order.indexOf(it.level) in 0..mine }
-        return open.filter { order.indexOf(it.level) >= mine - 1 }.ifEmpty { open }
+        val mineNow = open.filter { order.indexOf(it.level) >= mine - 1 }.ifEmpty { open }
+        // Every one of them played twice: time for the people one level up.
+        val harder = scenes.filter { order.indexOf(it.level) == mine + 1 }
+        return (if (mineNow.isNotEmpty() && mineNow.all { (timesDone[it.id] ?: 0) >= PLAYS_ENOUGH }) mineNow + harder else mineNow)
             .sortedWith(
                 compareBy<Scenario> { timesDone[it.id] ?: 0 }
                     .thenByDescending { order.indexOf(it.level) }
@@ -195,6 +247,14 @@ object DayPlan {
             .firstOrNull()
             ?.let { PlanItem(it.id, it.title, it.minutes) }
     }
+
+    /** A scene the learner has played, the least often first: its people say "so we meet again". */
+    fun knownScene(scenes: List<Scenario>, timesDone: Map<String, Int>): PlanItem? =
+        scenes.filter { (timesDone[it.id] ?: 0) > 0 }
+            .minWithOrNull(compareBy<Scenario> { timesDone[it.id] ?: 0 }.thenBy { it.title })
+            ?.let { PlanItem(it.id, it.title, it.minutes) }
+
+    private const val PLAYS_ENOUGH = 2
 }
 
 /**

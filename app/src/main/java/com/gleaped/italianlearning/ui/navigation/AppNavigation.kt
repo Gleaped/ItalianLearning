@@ -226,7 +226,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         if (step.kind == StepKind.REVIEW) {
             if (onLesson) nav.popBackStack()
             nav.navigateTopLevel(Routes.REVIEW)
-        } else if (step.kind == StepKind.DRILL) {
+        } else if (step.route.isNotEmpty()) {
+            // A drill or a conversation: each has a screen of its own.
             if (onLesson) nav.popBackStack()
             nav.navigate(step.route) { launchSingleTop = true }
         } else {

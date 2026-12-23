@@ -7,6 +7,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReviewLoadTest {
+    @Test
+    fun aShortSessionShowsOldCardsFirstAndAFewNewOnes() {
+        assertEquals(40 to 10, ReviewLoad.split(due = 40, fresh = 10, limit = 0))
+        assertEquals(14 to 6, ReviewLoad.split(due = 40, fresh = 10, limit = 20))
+        assertEquals(5 to 10, ReviewLoad.split(due = 5, fresh = 10, limit = 20))
+        assertEquals(7 to 3, ReviewLoad.split(due = 40, fresh = 10, limit = 10))
+        assertEquals(20 to 0, ReviewLoad.split(due = 40, fresh = 0, limit = 20))
+    }
+
     @Test fun smallBacklogIsShownInFull() {
         assertEquals(20, ReviewLoad.shown(20, 0))
         assertFalse(ReviewLoad.eased(20, 0))
