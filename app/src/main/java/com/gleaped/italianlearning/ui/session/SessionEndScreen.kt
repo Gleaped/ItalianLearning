@@ -99,7 +99,7 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: () -> Unit) {
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                if (session?.whole == false) "That was enough for today." else "That's today's Italian done.",
+                if (session?.whole == false) "You did some Italian today. Your place is saved." else "That's today's Italian done.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

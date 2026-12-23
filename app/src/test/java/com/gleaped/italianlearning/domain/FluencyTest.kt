@@ -59,4 +59,17 @@ class FluencyTest {
         assertNotNull(v)
         assertEquals(true, v!!.startsWith("More speech and fewer"))
     }
+
+    @Test
+    fun speakingWithoutStoppingIsNotTakenForNoise() {
+        // Nine seconds of speech at changing loudness, with one quiet frame in ten between words.
+        val busy = (1..9).flatMap { frames(12000 to 3, 5000 to 4, 7000 to 2, 400 to 1) }
+        val nonStop = Fluency.measure(busy)
+        assertEquals(0, nonStop.longPauses)
+        assertEquals(true, nonStop.speakingShare >= 95)
+        // The same with a two-second stop after each three seconds must never score higher.
+        val halting = Fluency.measure(busy.chunked(30).flatMap { it + frames(400 to 20) })
+        assertEquals(true, halting.speakingShare < nonStop.speakingShare)
+        assertEquals(2, halting.longPauses)
+    }
 }

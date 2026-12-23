@@ -42,14 +42,20 @@ object Fluency {
     const val BRIDGE_MS = 300
 
     /** The level below which a frame is never speech (the recorder reports 0 to 32767). */
-    const val MIN_LEVEL = 1200
+    const val MIN_LEVEL = 900
 
-    /** Frames at or above this level count as speech: well above the room's own noise. */
+    /**
+     * Frames at or above this level count as speech: a share of how loudly this learner speaks, as in
+     * the oral exam. It must not be worked out from the quieter frames: someone who hardly pauses has
+     * no quiet frames, and their own voice would be taken for the noise of the room.
+     */
     fun threshold(levels: List<Int>): Int {
         if (levels.isEmpty()) return MIN_LEVEL
         val sorted = levels.sorted()
-        val floor = sorted[(sorted.size * 0.2).toInt().coerceAtMost(sorted.lastIndex)]
-        return max(MIN_LEVEL, floor * 3)
+        val loud = sorted[(sorted.size * 0.9).toInt().coerceAtMost(sorted.lastIndex)]
+        // Even in fluent speech one frame in twenty falls between words, and shows how loud the room is.
+        val room = sorted[(sorted.size * 0.05).toInt()]
+        return maxOf(MIN_LEVEL, (loud * 0.15).toInt(), minOf(room * 2, loud / 2))
     }
 
     fun measure(levels: List<Int>): FluencyMeasure {

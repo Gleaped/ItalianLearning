@@ -52,7 +52,11 @@ import com.gleaped.italianlearning.domain.oral.OralPrompt
 import com.gleaped.italianlearning.domain.oral.SavedOral
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.speech.AnswerRecorder
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
+import com.gleaped.italianlearning.ui.components.rememberLeaveGuard
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import kotlinx.coroutines.delay
@@ -92,12 +96,19 @@ fun OralScreen(onBack: () -> Unit) {
     val scores = remember { mutableStateMapOf<String, Int>() }
     val roundScores = remember { mutableStateMapOf<Int, Map<String, Int>>() }
 
+    val leave = rememberLeaveGuard(
+        active = step == Step.SPEAK || step == Step.REVIEW,
+        title = "Leave the practice?",
+        text = "Your recording and scores for this round won't be kept.",
+        onLeave = onBack,
+    )
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Prova orale") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
             )
         },
@@ -307,6 +318,14 @@ private fun RecordPanel(recorder: AnswerRecorder, onRecorded: () -> Unit) {
         while (recording) {
             delay(1000)
             seconds++
+        }
+    }
+    KeepScreenOn(recording)
+    // What was said before a call or a switch to another app is kept.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (recording) {
+            recording = false
+            if (recorder.stop()) onRecorded() else problem = "The recording stopped when you left the app. Try again."
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {

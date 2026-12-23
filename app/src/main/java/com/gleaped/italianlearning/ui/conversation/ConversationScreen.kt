@@ -7,7 +7,6 @@ import com.gleaped.italianlearning.domain.conversation.Response
 import com.gleaped.italianlearning.domain.conversation.PartnerLines
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.Lifecycle
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,10 +61,13 @@ import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.Repertoire
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.writing.WritingNote
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
+import com.gleaped.italianlearning.ui.components.rememberLeaveGuard
+import androidx.activity.compose.BackHandler
 import com.gleaped.italianlearning.ui.lesson.SpeakOrType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -96,15 +98,27 @@ fun ConversationScreen(
     }
     DisposableEffect(Unit) { onDispose { container.tts.stop() } }
 
+    // The learner has spoken in this scene and it is not over yet: leaving would lose the talk.
+    var underWay by remember { mutableStateOf(false) }
+    val leave = rememberLeaveGuard(
+        active = underWay,
+        title = "Leave this conversation?",
+        text = "It isn't finished, so it won't be kept. You can start it again whenever you like.",
+        onLeave = {
+            container.tts.stop()
+            underWay = false
+            if (chosen != null && first == null) chosen = null else onBack()
+        },
+    )
+    // In a scene opened from the list, Back goes to the list.
+    BackHandler(enabled = !underWay && chosen != null && first == null) { leave() }
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(chosen?.title ?: "Conversazione") },
                 navigationIcon = {
-                    IconButton(onClick = {
-                        container.tts.stop()
-                        if (chosen != null && first == null) chosen = null else onBack()
-                    }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
                 },
             )
         },
@@ -113,7 +127,10 @@ fun ConversationScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                chosen != null -> ScenePlayer(scenario = chosen!!, lines = lines, onExit = { chosen = null }, onFinished = onFinished, finishLabel = finishLabel)
+                chosen != null -> ScenePlayer(
+                    scenario = chosen!!, lines = lines, onUnderWay = { underWay = it }, onExit = { chosen = null }, onFinished = onFinished,
+                    finishLabel = finishLabel,
+                )
                 else -> ScenarioList(list, level, onLevel = { level = it }, onChoose = { chosen = it })
             }
         }
@@ -168,7 +185,14 @@ private class Message(val who: Who, val text: String, val sub: String? = null)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> Unit, onFinished: (() -> Unit)?, finishLabel: String) {
+private fun ScenePlayer(
+    scenario: Scenario,
+    lines: PartnerLines,
+    onUnderWay: (Boolean) -> Unit,
+    onExit: () -> Unit,
+    onFinished: (() -> Unit)?,
+    finishLabel: String,
+) {
     val container = LocalAppContainer.current
     val tts = container.tts
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -205,13 +229,35 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
     var silences by remember(scenario, round) { mutableIntStateOf(0) }
     var paused by remember(scenario, round) { mutableStateOf(false) }
     var lastLine by remember(scenario, round) { mutableStateOf("") }
+    // Counts the partner's turns; [awaiting] is the one after which the microphone still has to open.
+    var turn by remember(scenario, round) { mutableIntStateOf(0) }
+    var awaiting by remember(scenario, round) { mutableIntStateOf(0) }
+
+    fun openMic(ofTurn: Int) {
+        if (awaiting != ofTurn) return
+        awaiting = 0
+        if (handsFreeNow && !paused) listenNow++
+    }
 
     fun speakThenListen(spoken: List<String>, slow: Boolean, readingMillis: Long = 0L) {
+        val mine = ++turn
+        awaiting = mine
         tts.speakSequence(spoken, slow = slow, second = partnerIsMan) {
             scope.launch {
                 delay(MIC_DELAY_MS + readingMillis)
-                if (handsFreeNow && !paused) listenNow++
+                openMic(mine)
             }
+        }
+    }
+    // Another line tapped while the partner speaks cuts the partner short, and nothing would open the
+    // microphone: once all is quiet for a while, it opens anyway.
+    LaunchedEffect(turn, handsFree) {
+        val mine = turn
+        var quiet = 0L
+        while (handsFree && awaiting == mine && mine > 0) {
+            delay(QUIET_STEP_MS)
+            quiet = if (tts.isSpeaking) 0L else quiet + QUIET_STEP_MS
+            if (quiet >= QUIET_MS) openMic(mine)
         }
     }
 
@@ -245,21 +291,17 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
     val context = LocalContext.current
     // Listening takes the sound too, so only a loss while the partner speaks means a call or another app.
     val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) pause() } }
-    val view = LocalView.current
+    KeepScreenOn(handsFree && !ended && !paused)
     DisposableEffect(handsFree, ended, paused) {
-        val running = handsFree && !ended && !paused
-        if (running) focus.take()
-        view.keepScreenOn = running
-        onDispose {
-            view.keepScreenOn = false
-            focus.release()
-        }
+        if (handsFree && !ended && !paused) focus.take()
+        onDispose { focus.release() }
     }
     // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }
 
     fun finish() {
         ended = true
+        onUnderWay(false)
         val d = engine.debrief()
         debrief = d
         val now = System.currentTimeMillis()
@@ -293,6 +335,9 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
 
     fun learnerSaid(alternatives: List<String>, skipped: Boolean) {
         if (ended) return
+        onUnderWay(true)
+        GuidedSessionHolder.touch()
+        awaiting = 0
         silences = 0
         paused = false
         val said = alternatives.firstOrNull { it.isNotBlank() }
@@ -390,6 +435,7 @@ private fun ScenePlayer(scenario: Scenario, lines: PartnerLines, onExit: () -> U
                     clearAfterAnswer = true,
                     listenNow = if (handsFree) listenNow else 0,
                     onSilence = { silence() },
+                    onFailure = { if (handsFreeNow) pause() },
                 )
                 if (showHints) {
                     TextButton(
@@ -410,6 +456,10 @@ private const val MIC_DELAY_MS = 250L
 
 /** Extra time to read a hint before the microphone opens. */
 private const val READING_MS = 3_000L
+
+/** Hands-free: this long without any speech means the partner was cut short. Longer than [READING_MS], so a hint can be read. */
+private const val QUIET_MS = 4_000L
+private const val QUIET_STEP_MS = 400L
 private const val ANSWERS_SHOWN = 3
 
 @Composable
@@ -541,7 +591,8 @@ private fun DebriefCard(
 /** "Prova a usare": three phrases from the repertoire to work into this scene, ticked once said. */
 @Composable
 private fun PhraseTargets(targets: List<Phrase>, usedIds: Set<String>) {
-    var open by remember { mutableStateOf(true) }
+    // Closed at first: the conversation comes before the phrases one might fit into it.
+    var open by remember { mutableStateOf(false) }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

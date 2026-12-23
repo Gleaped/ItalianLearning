@@ -266,13 +266,19 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         val backup = _pendingRestore.value ?: return
         _pendingRestore.value = null
         update {
+            var copied = false
             _backupMessage.value = try {
                 check(container.snapshots.take()) { "no safety copy" }
+                copied = true
                 val restart = container.backup.restore(backup)
                 _restartNeeded.value = restart
                 "Restored: ${BackupCodec.summary(backup)}." + if (restart) " Restarting to load it all…" else ""
             } catch (e: Exception) {
-                "The backup could not be restored. Your progress was left as it was."
+                if (copied) {
+                    "The backup could not be restored completely. A copy of your progress from just before is under \"Safety copies\" below."
+                } else {
+                    "The backup could not be restored. Your progress was left as it was."
+                }
             }
         }
     }
@@ -1011,7 +1017,28 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        OutlinedButton(onClick = { container.voicePack.deleteAll() }) { Text("Remove recorded voices") }
+        var confirmRemove by remember { mutableStateOf(false) }
+        var removing by remember { mutableStateOf(false) }
+        OutlinedButton(onClick = { confirmRemove = true }, enabled = !removing) { Text(if (removing) "Removing…" else "Remove recorded voices") }
+        if (confirmRemove) {
+            AlertDialog(
+                onDismissRequest = { confirmRemove = false },
+                title = { Text("Remove the recorded voices?") },
+                text = { Text("This frees ${state.megabytes} MB. The app then speaks with the phone's own voice until you download them again.") },
+                confirmButton = {
+                    TextButton(onClick = {
+                        confirmRemove = false
+                        removing = true
+                        container.tts.stop()
+                        container.appScope.launch {
+                            withContext(Dispatchers.IO) { container.voicePack.deleteAll() }
+                            removing = false
+                        }
+                    }) { Text("Remove") }
+                },
+                dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Keep them") } },
+            )
+        }
     }
     state.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
 }

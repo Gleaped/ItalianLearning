@@ -15,6 +15,8 @@ data class LessonCheckpoint(
     val verdicts: Map<Int, Verdict?>,
     /** Timed papers only: seconds already used. */
     val elapsedSeconds: Int = 0,
+    /** How much of each many-part exercise was right, 0 to 1: without it, a resumed paper would lose part marks. */
+    val shares: Map<Int, Double> = emptyMap(),
 )
 
 /** Text form of a [LessonCheckpoint] for the settings store. */
@@ -30,7 +32,8 @@ object LessonCheckpointCodec {
                 null -> "-"
             }
         }
-        return listOf(c.unitId, c.lessonId, c.index.toString(), verdicts, c.elapsedSeconds.toString())
+        val shares = c.shares.entries.sortedBy { it.key }.joinToString(",") { (i, s) -> "$i:$s" }
+        return listOf(c.unitId, c.lessonId, c.index.toString(), verdicts, c.elapsedSeconds.toString(), shares)
             .joinToString(FIELD.toString())
     }
 
@@ -38,9 +41,9 @@ object LessonCheckpointCodec {
     fun decode(raw: String?): LessonCheckpoint? {
         if (raw.isNullOrBlank()) return null
         val parts = raw.split(FIELD)
-        // The fifth field (time used) was added later; text saved before that has four.
-        if (parts.size != 4 && parts.size != 5) return null
-        val elapsed = if (parts.size == 5) parts[4].toIntOrNull()?.takeIf { it >= 0 } ?: return null else 0
+        // The fifth field (time used) and the sixth (part marks) were added later; older text has fewer.
+        if (parts.size !in 4..6) return null
+        val elapsed = if (parts.size >= 5) parts[4].toIntOrNull()?.takeIf { it >= 0 } ?: return null else 0
         val index = parts[2].toIntOrNull() ?: return null
         if (parts[0].isBlank() || parts[1].isBlank() || index < 0) return null
         val verdicts = LinkedHashMap<Int, Verdict?>()
@@ -55,6 +58,11 @@ object LessonCheckpointCodec {
                 else -> return null
             }
         }
-        return LessonCheckpoint(parts[0], parts[1], index, verdicts, elapsed)
+        val shares = parts.getOrNull(5).orEmpty().split(',').mapNotNull { item ->
+            val i = item.substringBefore(':').toIntOrNull() ?: return@mapNotNull null
+            val share = item.substringAfter(':', "").toDoubleOrNull()?.takeIf { it in 0.0..1.0 } ?: return@mapNotNull null
+            i to share
+        }.toMap()
+        return LessonCheckpoint(parts[0], parts[1], index, verdicts, elapsed, shares)
     }
 }

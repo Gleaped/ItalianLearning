@@ -51,13 +51,16 @@ import com.gleaped.italianlearning.domain.practice.FluencySession
 import com.gleaped.italianlearning.domain.progress.ExamClock
 import com.gleaped.italianlearning.domain.writing.Diary
 import com.gleaped.italianlearning.speech.AnswerRecorder
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
-private enum class FluencyPhase { SETUP, SPEAKING, BETWEEN, DONE }
+private enum class FluencyPhase { SETUP, SPEAKING, PAUSED, BETWEEN, DONE }
 
 /**
  * Scioltezza: tell the same story three times, in 2:00, 1:30 and 1:00. Each round is measured from
@@ -141,6 +144,15 @@ fun FluencyScreen(onBack: () -> Unit) {
         }
         finishRound()
     }
+    KeepScreenOn(phase == FluencyPhase.SPEAKING)
+    // A round cut off by a call or a locked phone is not measured: its silence was not the learner's.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (phase == FluencyPhase.SPEAKING) {
+            recorder.stop()
+            phase = if (round == 0) FluencyPhase.SETUP else FluencyPhase.PAUSED
+            problem = "The round stopped when you left the app, so it doesn't count. Start it again when you're ready."
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -187,6 +199,10 @@ fun FluencyScreen(onBack: () -> Unit) {
                         )
                     }
                     Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Round 1 · 2:00") }
+                }
+                FluencyPhase.PAUSED -> {
+                    Text("Round ${round + 1} of 3", style = MaterialTheme.typography.titleMedium)
+                    Button(onClick = { start() }, modifier = Modifier.fillMaxWidth()) { Text("Start round ${round + 1} again") }
                 }
                 FluencyPhase.SPEAKING -> {
                     Text("Round ${round + 1} of 3", style = MaterialTheme.typography.titleMedium)

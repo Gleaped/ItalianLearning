@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.writing.Diary
 import com.gleaped.italianlearning.domain.writing.SavedWriting
+import com.gleaped.italianlearning.data.writing.Drafts
+import androidx.compose.ui.platform.LocalContext
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
@@ -69,7 +71,11 @@ fun DiaryScreen(onBack: () -> Unit) {
     val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     var editing by rememberSaveable { mutableStateOf(false) }
-    var draft by rememberSaveable { mutableStateOf("") }
+    // Kept as it is typed, so a back swipe or a call never costs today's entry.
+    val context = LocalContext.current
+    val drafts = remember { Drafts(context) }
+    val draftKey = Diary.idFor(today)
+    var draft by rememberSaveable { mutableStateOf(drafts.read(draftKey)) }
     val prompt = Diary.promptFor(today, level, shift)
 
     Scaffold(
@@ -99,7 +105,7 @@ fun DiaryScreen(onBack: () -> Unit) {
                 WritingNotes(todayEntry.latest)
                 OutlinedButton(
                     onClick = {
-                        draft = todayEntry.text
+                        draft = drafts.read(draftKey).ifBlank { todayEntry.text }
                         editing = true
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -128,7 +134,10 @@ fun DiaryScreen(onBack: () -> Unit) {
                 }
                 AnswerField(
                     value = draft,
-                    onValueChange = { draft = it },
+                    onValueChange = {
+                        draft = it
+                        drafts.keep(draftKey, it)
+                    },
                     enabled = true,
                     onDone = {},
                     label = "Scrivi qui",
@@ -162,6 +171,7 @@ fun DiaryScreen(onBack: () -> Unit) {
                             )
                             editing = false
                             draft = ""
+                            drafts.keep(draftKey, "")
                         }
                     },
                     enabled = sentences >= 1,

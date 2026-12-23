@@ -55,6 +55,7 @@ class DictionaryRepository(context: Context) {
     private val appContext = context.applicationContext
     private val mutex = Mutex()
     @Volatile private var availability: DictionaryAvailability? = null
+    @Volatile private var triedAt = 0L
 
     /** Short meanings and sentences for the common words; without them the dictionary's own are shown. */
     private val coreWords: CoreWords by lazy {
@@ -64,9 +65,16 @@ class DictionaryRepository(context: Context) {
     }
 
     suspend fun availability(): DictionaryAvailability {
-        availability?.let { return it }
+        availability?.let { known ->
+            // A failure is usually a full phone. It is tried again now and then, not on every word: unpacking takes a while.
+            if (known !is DictionaryAvailability.Broken || System.currentTimeMillis() - triedAt < RETRY_MILLIS) return known
+            availability = null
+        }
         return mutex.withLock {
-            availability ?: withContext(Dispatchers.IO) { openOrInstall() }.also { availability = it }
+            availability ?: withContext(Dispatchers.IO) { openOrInstall() }.also {
+                triedAt = System.currentTimeMillis()
+                availability = it
+            }
         }
     }
 
@@ -299,7 +307,13 @@ class DictionaryRepository(context: Context) {
         val raw = appContext.assets.open("$ASSET_DIR/$name")
         val input = if (name.endsWith(".gz")) GZIPInputStream(raw, 64 * 1024) else raw
         input.use { stream ->
-            tmp.outputStream().use { output -> stream.copyTo(output, 64 * 1024) }
+            try {
+                tmp.outputStream().use { output -> stream.copyTo(output, 64 * 1024) }
+            } catch (e: IOException) {
+                // Usually a full phone: a half-written copy must not take the last free space too.
+                tmp.delete()
+                throw e
+            }
         }
         return tmp
     }
@@ -329,6 +343,9 @@ class DictionaryRepository(context: Context) {
         const val DB_GZ_NAME = "dictionary.db.gz"
         const val VERSION_NAME = "dictionary.version"
         const val STAMP_NAME = "installed.stamp"
+
+        /** How long a failed installation is left alone before the next look-up tries again. */
+        const val RETRY_MILLIS = 60_000L
     }
 }
 

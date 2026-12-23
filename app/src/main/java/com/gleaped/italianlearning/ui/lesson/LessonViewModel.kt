@@ -188,7 +188,7 @@ class LessonViewModel(
     /** First-attempt results, one per exercise; the re-ask round does not change them. */
     private val outcomes = mutableListOf<ExerciseOutcome>()
 
-    /** How much of each many-part exercise was right, by index. After a pause the verdict stands in for it. */
+    /** How much of each many-part exercise was right, by index; kept with the checkpoint. */
     private val shares = HashMap<Int, Double>()
     private var autoPlay = true
     private var speechEnabled = true
@@ -489,6 +489,7 @@ class LessonViewModel(
             val ex = intro.lesson.exercises.getOrNull(index) ?: return@forEach
             outcomes += ExerciseOutcome(index, ex.id, ExerciseTypes.of(ex), if (ex.scored) verdict else null)
         }
+        shares.putAll(saved.shares)
         if (saved.index < intro.lesson.exercises.size) {
             _state.value = first.copy(index = saved.index, step = ++steps)
         } else {
@@ -606,6 +607,7 @@ class LessonViewModel(
     }
 
     private fun settle(running: LessonUiState.Running, feedback: Feedback) {
+        GuidedSessionHolder.touch()
         record(running, feedback.verdict)
         if (!running.inRetry) feedback.share?.let { shares[running.index] = it }
         noteSuccess(running, feedback)
@@ -762,6 +764,7 @@ class LessonViewModel(
             index = nextIndex,
             verdicts = outcomes.associate { it.index to it.verdict },
             elapsedSeconds = clock?.elapsedSeconds(SystemClock.elapsedRealtime()) ?: 0,
+            shares = shares.toMap(),
         )
         checkpoint = saved
         viewModelScope.launch { container.settings.saveLessonCheckpoint(saved) }

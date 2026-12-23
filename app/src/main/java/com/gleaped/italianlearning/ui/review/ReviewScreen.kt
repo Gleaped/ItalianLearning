@@ -230,6 +230,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         val card = s.current ?: return
         // Hide the rating buttons immediately so a double tap cannot rate twice.
         _state.value = s.copy(revealed = false, grammarDone = false, grammarFeedback = null)
+        GuidedSessionHolder.touch()
         viewModelScope.launch {
             val updated = container.learning.review(card, rating)
             // A word that used to slip and came back today is worth showing at the end of the session.

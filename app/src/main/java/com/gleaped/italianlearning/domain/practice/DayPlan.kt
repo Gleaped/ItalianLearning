@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.domain.practice
 import com.gleaped.italianlearning.domain.conversation.Scenario
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.srs.ReviewLoad
+import kotlinx.serialization.Serializable
 
 /** How much time the learner has today. */
 enum class SessionLength(val label: String, val minutes: Int) {
@@ -200,6 +201,7 @@ object DayPlan {
  * What the learner did well during one session, collected as it happens, for the closing screen.
  * Never what went wrong. Pure Kotlin.
  */
+@Serializable
 data class SessionLog(
     /** Sentences the learner said or wrote correctly. */
     val said: List<String> = emptyList(),
