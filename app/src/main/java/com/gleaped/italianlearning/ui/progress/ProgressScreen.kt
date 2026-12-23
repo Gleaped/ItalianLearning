@@ -402,7 +402,7 @@ private fun OralSummary() {
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
-            "Your own scores over the last ${minOf(entries.size, 10)} answers",
+            "Your own scores over the last ${minOf(entries.count { it.scores.isNotEmpty() }, 10)} answers",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

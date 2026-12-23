@@ -50,8 +50,8 @@ class JoinSentencesTest {
         File(assets, "oral").listFiles()!!.filter { it.extension == "json" }.forEach { f ->
             val paper = json.decodeFromString(OralPaper.serializer(), f.readText())
             paper.tasks.forEach { t ->
-                val asked = t.questions(Random(1))
-                if (t.kind == "roleplay") assertEquals(f.name, t.turns, asked) else assertEquals(f.name, 1, asked.size)
+                val asked = t.questions()
+                if (t.kind == "roleplay") assertEquals(f.name, t.turns, asked) else assertEquals(f.name, 2, asked.size)
                 if (t.kind == "roleplay") assertTrue(f.name, asked.size in 3..4 && asked.all { "?" in it })
             }
         }

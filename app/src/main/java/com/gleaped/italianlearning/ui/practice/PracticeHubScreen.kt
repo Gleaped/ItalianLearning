@@ -197,8 +197,8 @@ fun PracticeHubScreen(
         Drill("I miei testi", "Everything you have written, with its model answer", "", onTexts),
     )
     val exam = buildList {
-        add(Drill("Esame orale", "The CELI 3 oral, rehearsed with an examiner", "15 min", onOralExam))
-        add(Drill("Prova orale", "Record one task, listen back and score yourself", "5 min", onOral))
+        add(Drill("Esame orale", "With an examiner: the whole of it, or one part", "8–30 min", onOralExam))
+        add(Drill("Prova orale", "Three short tasks: record, listen back, score yourself", "15 min", onOral))
         o?.nextExam?.let { (unit, lesson) -> add(Drill(lesson.title, unit.title, "", { onOpenLesson(unit.id, lesson.id) })) }
         add(Drill("Prove ufficiali", "Score a past paper you did on paper", "", onPapers))
     }
