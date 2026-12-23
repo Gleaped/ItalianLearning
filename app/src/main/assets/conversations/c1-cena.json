@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Allora, finalmente possiamo parlarne! Io sono ancora commossa. A te che impressione ha fatto?"
+    "Allora, finalmente possiamo parlarne! Io sono ancora commossa. A te che impressione ha fatto?",
+    "Che silenzio, in macchina! Dai, sputa il rospo: che cosa ne pensi, davvero?"
    ],
    "expect": [
     {
@@ -67,7 +68,7 @@
       "triste",
       "deprimente"
      ],
-     "next": "why",
+     "next": "cut",
      "reply": [
       "Ah! Finalmente qualcuno che non dice sempre di sì."
      ]
@@ -99,9 +100,93 @@
    "minContent": 3
   },
   {
+   "id": "cut",
+   "say": [
+    "Allora provocami: se il film fosse tuo, che cosa cambieresti?",
+    "Non te la cavi così. Che cosa avresti tagliato, tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "finale",
+      "fine",
+      "conclusione"
+     ],
+     "next": "char",
+     "reply": [
+      "Il finale! Ma se è la cosa più bella!"
+     ]
+    },
+    {
+     "match": [
+      "musica",
+      "colonna sonora",
+      "silenzi",
+      "silenzio"
+     ],
+     "next": "char",
+     "reply": [
+      "Toccami tutto, ma non i silenzi."
+     ]
+    },
+    {
+     "match": [
+      "mezz'ora",
+      "minuti",
+      "lento",
+      "lunga",
+      "lungo",
+      "scene",
+      "scena",
+      "ritmo",
+      "accorciato",
+      "tagliato"
+     ],
+     "next": "char",
+     "reply": [
+      "Qualche minuto in meno, va bene, te lo concedo."
+     ]
+    },
+    {
+     "match": [
+      "dialoghi",
+      "attori",
+      "attrice",
+      "storia",
+      "trama",
+      "sceneggiatura",
+      "personaggi"
+     ],
+     "next": "char",
+     "reply": [
+      "Insomma, avresti girato un altro film!"
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "tutto"
+     ],
+     "next": "char",
+     "reply": [
+      "Risposta netta. Almeno sei una persona sincera."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una scena, la musica, il finale?"
+   ],
+   "hint": "Say what you would have done: Avrei tagliato almeno mezz'ora, per quanto le immagini siano belle.",
+   "model": "Avrei tagliato almeno mezz'ora, per quanto le immagini siano belle.",
+   "otherwise": "char",
+   "open": true,
+   "minContent": 3
+  },
+  {
    "id": "why",
    "say": [
-    "Fammi capire meglio: che cosa ti ha convinto di più, o di meno?"
+    "Fammi capire meglio: che cosa ti ha convinto di più, o di meno?",
+    "E se dovessi spiegarlo a chi non l'ha visto? Che cosa funziona e che cosa no?"
    ],
    "expect": [
     {
@@ -189,7 +274,8 @@
   {
    "id": "char",
    "say": [
-    "A me ha fatto riflettere la protagonista, che lascia tutto e non dà spiegazioni a nessuno. Tu l'hai trovata coraggiosa o egoista?"
+    "A me ha fatto riflettere la protagonista, che lascia tutto e non dà spiegazioni a nessuno. Tu l'hai trovata coraggiosa o egoista?",
+    "Parliamo di lei, della protagonista. Un bel giorno se ne va senza una parola. Per te è coraggio o è egoismo?"
    ],
    "expect": [
     {
@@ -270,7 +356,8 @@
   {
    "id": "end",
    "say": [
-    "E il finale? Quella porta che resta aperta… Secondo te che cosa voleva dirci?"
+    "E il finale? Quella porta che resta aperta… Secondo te che cosa voleva dirci?",
+    "Ma quella porta aperta, alla fine? Io ci sto ancora pensando. Tu come la interpreti?"
    ],
    "expect": [
     {
@@ -363,7 +450,8 @@
   {
    "id": "art",
    "say": [
-    "Mio fratello sostiene che un film debba prima di tutto divertire. Io non sono d'accordo. Tu da che parte stai?"
+    "Mio fratello sostiene che un film debba prima di tutto divertire. Io non sono d'accordo. Tu da che parte stai?",
+    "Mio fratello direbbe che al cinema si va per divertirsi, e basta. Gli daresti ragione?"
    ],
    "expect": [
     {
@@ -439,7 +527,8 @@
   {
    "id": "advice",
    "say": [
-    "La prossima volta scegli tu. Che film mi faresti vedere, e perché proprio quello?"
+    "La prossima volta scegli tu. Che film mi faresti vedere, e perché proprio quello?",
+    "Bene, il prossimo tocca a te. Che cosa mi porti a vedere, e perché?"
    ],
    "expect": [
     {
@@ -534,7 +623,8 @@
   {
    "id": "bye",
    "say": [
-    "Affare fatto. E comunque è questo che amo del cinema: dura due ore, ma se ne parla per tutta la cena. Ordiniamo il dolce?"
+    "Affare fatto. E comunque è questo che amo del cinema: dura due ore, ma se ne parla per tutta la cena. Ordiniamo il dolce?",
+    "Ci sto! Vedi, un film così continua anche a tavola. E adesso il dolce, che ce lo siamo meritato."
    ],
    "end": true
   }

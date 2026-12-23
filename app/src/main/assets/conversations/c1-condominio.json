@@ -15,7 +15,8 @@
   {
    "id": "greet",
    "say": [
-    "Buonasera a tutti. Primo punto: il rifacimento della facciata, quarantamila euro in tutto. Sentiamo Lei: qual è la Sua posizione?"
+    "Buonasera a tutti. Primo punto: il rifacimento della facciata, quarantamila euro in tutto. Sentiamo Lei: qual è la Sua posizione?",
+    "Bene, ci siamo tutti. La facciata va rifatta, e il preventivo è di quarantamila euro. Lei come la vede?"
    ],
    "expect": [
     {
@@ -77,7 +78,8 @@
   {
    "id": "why",
    "say": [
-    "Mi permetta: due anni fa è caduto un pezzo di intonaco. Se qualcuno si facesse male, ne risponderemmo tutti. Che cosa La lascia ancora in dubbio?"
+    "Mi permetta: due anni fa è caduto un pezzo di intonaco. Se qualcuno si facesse male, ne risponderemmo tutti. Che cosa La lascia ancora in dubbio?",
+    "Le ricordo che due anni fa è venuto giù un pezzo di intonaco: se succede qualcosa, la responsabilità è di tutti. Che cosa non La convince?"
    ],
    "expect": [
     {
@@ -137,7 +139,8 @@
   {
    "id": "quotes",
    "say": [
-    "Però chiedere altri preventivi vuol dire perdere tre mesi, e intanto arriva l'inverno. Come risponde a questa obiezione?"
+    "Però chiedere altri preventivi vuol dire perdere tre mesi, e intanto arriva l'inverno. Come risponde a questa obiezione?",
+    "Altri preventivi significano altri tre mesi, con l'inverno alle porte. Che cosa mi risponde?"
    ],
    "expect": [
     {
@@ -199,7 +202,8 @@
   {
    "id": "instal",
    "say": [
-    "Potremmo pagare a rate. Secondo Lei quale soluzione sarebbe accettabile per tutti?"
+    "Potremmo pagare a rate. Secondo Lei quale soluzione sarebbe accettabile per tutti?",
+    "Si potrebbe dividere la spesa in rate. Quale soluzione andrebbe bene a tutti, secondo Lei?"
    ],
    "expect": [
     {
@@ -244,7 +248,8 @@
   {
    "id": "terms",
    "say": [
-    "Arriviamo al dunque. A quali condizioni voterebbe a favore?"
+    "Arriviamo al dunque. A quali condizioni voterebbe a favore?",
+    "Veniamo al punto. Che cosa Le serve per votare a favore?"
    ],
    "expect": [
     {
@@ -303,7 +308,8 @@
   {
    "id": "noise",
    "say": [
-    "Un'ultima cosa: la signora del secondo piano lavora di notte e teme il rumore. Che cosa si può fare per venirle incontro?"
+    "Un'ultima cosa: la signora del secondo piano lavora di notte e teme il rumore. Che cosa si può fare per venirle incontro?",
+    "Resta un problema: al secondo piano c'è chi lavora di notte e di giorno dorme. Come possiamo aiutarla?"
    ],
    "expect": [
     {
@@ -359,7 +365,8 @@
   {
    "id": "vote",
    "say": [
-    "Allora riassumo: preventivi, garanzie scritte e orari concordati. Possiamo mettere ai voti la proposta in questi termini?"
+    "Allora riassumo: preventivi, garanzie scritte e orari concordati. Possiamo mettere ai voti la proposta in questi termini?",
+    "Ricapitolando: preventivi, garanzie scritte, orari concordati. Se siamo d'accordo, si vota. Che ne dice?"
    ],
    "expect": [
     {
@@ -410,7 +417,8 @@
   {
    "id": "bye",
    "say": [
-    "La proposta è approvata. Magari tutte le assemblee fossero così civili. Buona serata a tutti!"
+    "La proposta è approvata. Magari tutte le assemblee fossero così civili. Buona serata a tutti!",
+    "Approvata! Se fosse sempre così semplice, farei questo lavoro gratis. Quasi. Buona serata!"
    ],
    "end": true
   }

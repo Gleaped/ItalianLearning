@@ -80,7 +80,8 @@
   {
    "id": "agree1",
    "say": [
-    "E secondo te qual è la causa principale del problema?"
+    "E secondo te qual è la causa principale del problema?",
+    "Allora la vediamo allo stesso modo. Ma da dove nasce il problema, secondo te?"
    ],
    "expect": [
     {
@@ -117,7 +118,8 @@
   {
    "id": "disagree1",
    "say": [
-    "Però non puoi negare che i residenti siano costretti ad andarsene. Come lo spieghi?"
+    "Però non puoi negare che i residenti siano costretti ad andarsene. Come lo spieghi?",
+    "Mah. E a chi ha dovuto lasciare il centro perché gli affitti sono alle stelle, che cosa diresti?"
    ],
    "expect": [
     {
@@ -163,7 +165,8 @@
   {
    "id": "nuance1",
    "say": [
-    "E in che senso è più complesso? Spiegati meglio."
+    "E in che senso è più complesso? Spiegati meglio.",
+    "Più complesso, dici. Va bene, ti ascolto: in che senso?"
    ],
    "expect": [
     {
@@ -261,7 +264,8 @@
   {
    "id": "measure",
    "say": [
-    "E che misure adotteresti, tu?"
+    "E che misure adotteresti, tu?",
+    "Mettiamo che il sindaco sia tu. Da dove cominceresti?"
    ],
    "expect": [
     {
@@ -335,7 +339,8 @@
   {
    "id": "end",
    "say": [
-    "Alla prossima, allora!"
+    "Alla prossima, allora!",
+    "Che bella chiacchierata! A presto."
    ],
    "end": true
   }

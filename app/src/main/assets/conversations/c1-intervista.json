@@ -14,7 +14,8 @@
   {
    "id": "greet",
    "say": [
-    "Buongiorno! Radio Città, due minuti per un'opinione? Parliamo del turismo di massa nelle città d'arte: secondo lei è più una risorsa o un problema?"
+    "Buongiorno! Radio Città, due minuti per un'opinione? Parliamo del turismo di massa nelle città d'arte: secondo lei è più una risorsa o un problema?",
+    "Scusi, siamo in diretta su Radio Città! Le città d'arte piene di turisti: per lei sono una fortuna o una condanna?"
    ],
    "expect": [
     {
@@ -61,7 +62,8 @@
   {
    "id": "example",
    "say": [
-    "Interessante. Può farci un esempio concreto?"
+    "Interessante. Può farci un esempio concreto?",
+    "Mi piace. E ai nostri ascoltatori che esempio farebbe?"
    ],
    "expect": [
     {
@@ -96,7 +98,8 @@
   {
    "id": "concede",
    "say": [
-    "Però c'è chi dice che senza turisti molte di queste città non potrebbero mantenere i loro monumenti. Che cosa risponde?"
+    "Però c'è chi dice che senza turisti molte di queste città non potrebbero mantenere i loro monumenti. Che cosa risponde?",
+    "C'è però chi obietta: senza i soldi dei turisti, addio restauri. Lei come risponde?"
    ],
    "expect": [
     {
@@ -133,7 +136,8 @@
   {
    "id": "solution",
    "say": [
-    "E quindi, che cosa si potrebbe fare, concretamente?"
+    "E quindi, che cosa si potrebbe fare, concretamente?",
+    "D'accordo, ma dalle parole ai fatti: lei che cosa farebbe?"
    ],
    "expect": [
     {
@@ -168,7 +172,8 @@
   {
    "id": "conclude",
    "say": [
-    "Grazie. Per chiudere, una frase per i nostri ascoltatori?"
+    "Grazie. Per chiudere, una frase per i nostri ascoltatori?",
+    "Il tempo stringe. Ci lascia con una frase da ricordare?"
    ],
    "expect": [
     {
@@ -205,7 +210,8 @@
   {
    "id": "bye",
    "say": [
-    "Grazie mille, buona giornata!"
+    "Grazie mille, buona giornata!",
+    "Meglio di così non si poteva dire. Grazie e buona giornata!"
    ],
    "end": true
   }
