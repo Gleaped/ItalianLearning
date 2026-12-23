@@ -44,6 +44,8 @@ import com.gleaped.italianlearning.speech.HandsFreeVoice
 import com.gleaped.italianlearning.speech.SpokenPrompt
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * "In cammino": a hands-free round for a walk or the commute. The phone says an English cue,
@@ -63,14 +65,19 @@ fun WalkScreen(onBack: () -> Unit) {
     val current by voice.current.collectAsState()
     val playing by voice.playing.collectAsState()
     val finished by voice.finished.collectAsState()
+    val answered by voice.answered.collectAsState()
 
     var cards by remember { mutableStateOf<List<WalkCard>?>(null) }
     var round by remember { mutableIntStateOf(0) }
     var rate by remember { mutableStateOf(0.9f) }
-    LaunchedEffect(round) {
+    val ready = status == HandsFreeStatus.READY
+    LaunchedEffect(round, ready) {
+        if (!ready) return@LaunchedEffect
         voice.reset()
         rate = container.settings.current().speechRate
-        val all = container.learning.walkCards()
+        val deck = container.learning.walkCards()
+        // Without an Italian phone voice, a round is made of the words that have a recording.
+        val all = if (voice.italianMissing) withContext(Dispatchers.IO) { deck.filter { voice.canSay(it.italian) } } else deck
         // A fresh round leaves out the words of the last one, so "another round" is new material.
         val previous = cards?.map { it.id }?.toSet().orEmpty()
         val fresh = all.filter { it.id !in previous }
@@ -108,13 +115,13 @@ fun WalkScreen(onBack: () -> Unit) {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                chosen == null || status == HandsFreeStatus.STARTING ->
+                status == HandsFreeStatus.STARTING || (ready && chosen == null) ->
                     CircularProgressIndicator(Modifier.align(Alignment.Center))
                 status != HandsFreeStatus.READY -> WalkMessage(
-                    "Hands-free practice needs the phone's Italian voice. Install it in Android settings " +
-                        "(Text-to-speech output, Speech Services by Google, Install voice data, Italian), then come back.",
+                    "Hands-free practice needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, " +
+                        "or install Italian for the phone's own voice in Android settings, then come back.",
                 )
-                chosen.isEmpty() -> WalkMessage(
+                chosen.isNullOrEmpty() -> WalkMessage(
                     "Nothing to practise yet. Words join this round once you have reviewed them at least once.",
                 )
                 else -> Column(
@@ -154,9 +161,9 @@ fun WalkScreen(onBack: () -> Unit) {
                         }
                         current >= 0 -> {
                             Text(prompts[index].english, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-                            // The answer is shown small and late: the point is to say it before hearing it.
+                            // The answer waits until it is spoken: the point is to say it first.
                             Text(
-                                prompts[index].italian,
+                                if (answered) prompts[index].italian else "…",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.primary,
                                 textAlign = TextAlign.Center,

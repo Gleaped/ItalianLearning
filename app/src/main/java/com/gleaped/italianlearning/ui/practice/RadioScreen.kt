@@ -64,6 +64,7 @@ fun RadioScreen(onBack: () -> Unit) {
     val current by radio.current.collectAsState()
     val playing by radio.playing.collectAsState()
     val finished by radio.finished.collectAsState()
+    val voiceless by radio.voiceless.collectAsState()
 
     var all by remember { mutableStateOf<List<RadioLine>?>(null) }
     var episodeNo by remember { mutableIntStateOf(0) }
@@ -112,6 +113,12 @@ fun RadioScreen(onBack: () -> Unit) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 all == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                voiceless && !container.tts.hasRecordings -> Text(
+                    "Radio needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, or install Italian for the phone's own voice in Android settings.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(24.dp),
+                )
                 episode.isEmpty() -> Text(
                     "Radio plays the recordings of lessons you have finished. Finish a lesson with listening in it and come back.",
                     style = MaterialTheme.typography.bodyLarge,

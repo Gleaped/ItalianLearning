@@ -58,6 +58,16 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
     var englishMissing = false
         private set
 
+    /** True when only the recorded voices speak Italian here: [canSay] tells which answers they have. */
+    var italianMissing = false
+        private set
+
+    fun canSay(text: String): Boolean = !italianMissing || shared.packFiles(text) != null
+
+    /** True from the moment the answer is given, so the screen does not show it before. */
+    private val _answered = MutableStateFlow(false)
+    val answered: StateFlow<Boolean> = _answered.asStateFlow()
+
     private val italian = Locale.forLanguageTag("it-IT")
     private var english: Locale? = null
 
@@ -69,8 +79,12 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
             return
         }
         if (tts.isLanguageAvailable(italian) < TextToSpeech.LANG_AVAILABLE) {
-            _status.value = HandsFreeStatus.NO_ITALIAN
-            return
+            // The recorded voices can say the answers on their own.
+            if (!shared.hasRecordings) {
+                _status.value = HandsFreeStatus.NO_ITALIAN
+                return
+            }
+            italianMissing = true
         }
         english = listOf(Locale.UK, Locale.US, Locale.ENGLISH).firstOrNull { tts.isLanguageAvailable(it) >= TextToSpeech.LANG_AVAILABLE }
         englishMissing = english == null
@@ -109,6 +123,7 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
             _playing.value = false
             return
         }
+        _answered.value = false
         _current.value = index
         val en = english
         if (en == null) {
@@ -132,9 +147,12 @@ class HandsFreeVoice(context: Context, private val shared: TtsManager) {
                 after(r.repeatPauseMs, mine) { answer(index, mine, again = true) }
             }
         }
+        _answered.value = true
         val files = shared.packFiles(text)
         if (files != null) {
             player.play(files, speed = (r.rate / 0.9f).coerceIn(0.6f, 1.4f), onDone = next)
+        } else if (italianMissing) {
+            next()
         } else {
             say(text, italian, r.rate, "h$mine-$index-$again", next)
         }

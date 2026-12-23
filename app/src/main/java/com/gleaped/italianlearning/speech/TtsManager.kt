@@ -141,6 +141,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     @Volatile
     var learnerName: String = ""
 
+    /** Whether the recorded voices are on this phone. */
+    val hasRecordings: Boolean get() = pack?.state?.value?.installed == true
+
     /**
      * The natural-voice recordings of [text] read as a dialogue (turns alternate voices), in the
      * chosen style; null unless the pack has every turn. Used by players that sequence lines themselves.
