@@ -262,7 +262,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
         if (next != null) openStep(next) else if (daily) closeSession(GuidedSessionHolder.ended)
     }
 
-    /** "Basta per oggi": the steps done so far count, and the rest is let go. */
+    /** "Stop for today": the steps done so far count, and the rest is let go. */
     fun endSession() {
         if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
         closeSession(GuidedSessionHolder.stop())
@@ -272,7 +272,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     fun nextLabel(): String {
         val s = session ?: return ""
         val next = s.steps.getOrNull(s.index + 1)
-        return if (next == null) "Fine" else "Avanti: ${next.label}"
+        return if (next == null) "Finish" else "Avanti: ${next.label}"
     }
 
     Scaffold(
@@ -364,7 +364,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
           Column(Modifier.fillMaxSize()) {
             val active = session
             if (active != null && onStep) {
-                SessionStrip(active, onSkip = { advanceSession(skipped = true) }, onEnd = { endSession() })
+                SessionStrip(active, onSkip = { advanceSession(skipped = true) }, onEnd = { endSession() }, onPause = { nav.navigateTopLevel(Routes.TODAY) })
             }
             // Long-press an Italian word on any screen to look it up.
             CompositionLocalProvider(LocalOnSessionStep provides onStep) {

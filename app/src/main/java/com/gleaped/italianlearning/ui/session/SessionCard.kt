@@ -64,7 +64,7 @@ fun SessionCard(
                     Title(if (active.daily) "La sessione di oggi" else "Ripassa tutto")
                     StepList(active.steps, doneCount = active.index)
                     BigButton("Continua", onResume)
-                    TextButton(onClick = onEnd, modifier = Modifier.fillMaxWidth()) { Text("Basta per oggi") }
+                    TextButton(onClick = onEnd, modifier = Modifier.fillMaxWidth()) { Text("Stop for today") }
                 }
                 doneToday && !more -> {
                     Title("Per oggi è fatta")
@@ -82,7 +82,7 @@ fun SessionCard(
                             FilterChip(
                                 selected = l == length,
                                 onClick = { onLength(l) },
-                                label = { Text(l.label) },
+                                label = { Text("${l.label} · ${l.minutes} min") },
                                 modifier = Modifier.semantics { contentDescription = "${l.label}, ${l.minutes} minutes" },
                             )
                         }

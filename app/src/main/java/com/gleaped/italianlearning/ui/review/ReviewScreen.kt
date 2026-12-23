@@ -1,8 +1,10 @@
 package com.gleaped.italianlearning.ui.review
 
 import android.os.SystemClock
+import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.domain.practice.FreshChallenge
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.InstructionText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -289,6 +291,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val container = LocalAppContainer.current
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
+    val level = rememberLearnerLevel()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle() }
 
     if (state.loading) {
@@ -339,12 +342,13 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
         )
         val kind = Cards.kindOf(card.id)
         val tip = state.currentTip
+        val beginner = level in BEGINNER_LEVELS
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 when {
-                    kind == CardKind.PRODUCE -> "Dillo in italiano"
+                    kind == CardKind.PRODUCE -> if (beginner) "Say it in Italian" else "Dillo in italiano"
                     kind == CardKind.GRAMMAR -> "Grammatica"
-                    else -> "Che cosa significa?"
+                    else -> if (beginner) "What does it mean?" else "Che cosa significa?"
                 },
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
@@ -534,7 +538,7 @@ private fun GrammarCard(
         )
     }
     Text(tip.rule, style = MaterialTheme.typography.titleLarge)
-    InstructionText(challenge)
+    InstructionText(challenge, rememberLearnerLevel())
     ExerciseView(
         exercise = challenge,
         answered = state.grammarDone,

@@ -299,7 +299,7 @@ class LessonViewModel(
                 minutes = (picked.size + 1) / 2,
                 exercises = picked.map { it.exercise },
                 goal = "${picked.size} questions from across the module. Score 85% or more and its lessons are marked as known; " +
-                    "you can still open any of them. Misses come back in Punti deboli.",
+                    "you can still open any of them. Misses come back in Pratica, under I tuoi errori.",
             ),
         )
     }
@@ -357,7 +357,7 @@ class LessonViewModel(
                 minutes = (picked.size + 1) / 2,
                 exercises = picked.map { it.exercise },
                 goal = "Questions you first answered three or more weeks ago. They show what has really stayed, " +
-                    "and what you miss comes back in Punti deboli.",
+                    "and what you miss comes back in Pratica, under I tuoi errori.",
             ),
         )
     }
@@ -423,9 +423,13 @@ class LessonViewModel(
         val today = LocalDate.now().toEpochDay()
         val content = container.content.load()
         val attempts = container.learning.attemptsNow()
+        val settings = container.settings.current()
+        val level = CourseProgress(
+            content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel,
+        ).learnerLevel()
         val picked = DailyMix.pick(
             candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
-            weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today),
+            weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today) + DailyMix.nearUnits(content.units.values, level),
             recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
             random = Random(System.nanoTime()),
             old = Retention.eligibleKeys(attempts, today),

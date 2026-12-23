@@ -1,9 +1,11 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.LocalWordLookup
 import androidx.compose.runtime.CompositionLocalProvider
 import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.domain.progress.MockResult
+import com.gleaped.italianlearning.ui.components.LookupHint
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.feedback.FeedbackReasons
@@ -278,7 +280,7 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                     if (s.inRetry) {
                         "Riproviamo  ·  ${s.retryLeft} to get right"
                     } else {
-                        listOfNotNull(stageLabel(s.exercise.stage), "${s.index + 1} of ${s.lesson.exercises.size}").joinToString("  ·  ")
+                        listOfNotNull(stageLabel(s.exercise.stage, s.unit.level), "${s.index + 1} of ${s.lesson.exercises.size}").joinToString("  ·  ")
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -286,7 +288,7 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                 )
                 if (earlierRules.isNotEmpty() && s.exercise !is GrammarNote) {
                     var showRules by remember { mutableStateOf(false) }
-                    TextButton(onClick = { showRules = true }) { Text("Rivedi la regola") }
+                    TextButton(onClick = { showRules = true }) { Text("See the rule") }
                     if (showRules) RuleRecallSheet(earlierRules, onDismiss = { showRules = false })
                 }
                 FlagExerciseButton(
@@ -297,6 +299,7 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                     type = ExerciseTypes.of(s.exercise),
                 )
             }
+            if (s.exercise is GrammarNote && s.unit.level in BEGINNER_LEVELS) LookupHint()
             // Mixed rounds have no level of their own, so they follow the learner's.
             val learner = rememberLearnerLevel()
             InstructionText(s.exercise, s.unit.level.takeIf { it in StartLevel.LEVEL_ORDER } ?: learner)
@@ -436,8 +439,8 @@ private fun SayIt(text: String) {
 /** Widest text column in lessons: about 60 characters per line on tablets and in landscape. */
 val ReadableWidth = 640.dp
 
-fun stageLabel(stage: String?): String? = when (stage?.lowercase()) {
-    "warmup" -> "Riscaldamento"
+fun stageLabel(stage: String?, level: String? = null): String? = when (stage?.lowercase()) {
+    "warmup" -> if (level in BEGINNER_LEVELS) "Riscaldamento (warm-up)" else "Riscaldamento"
     "learn" -> "La regola"
     "practise", "practice" -> "Pratica"
     "use" -> "Usalo"
@@ -589,7 +592,7 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
         }
         // One line on the grammar, or else one on the sound: never both.
         (feedback.slip ?: feedback.soundHint)?.let { LookupText(it, style = MaterialTheme.typography.bodyMedium) }
-        // One reason at a glance; the others, the explanation and the rule wait behind "Perché?".
+        // One reason at a glance; the others, the explanation and the rule wait behind "Why?".
         val reasons = FeedbackReasons.of(
             whys = if (feedback.held == null) feedback.corrections.map { it.why } else emptyList(),
             explanation = feedback.explanation,
@@ -603,7 +606,7 @@ fun FeedbackBody(feedback: Feedback, ruleOf: (topicId: String) -> RuleLink? = { 
                 onClick = { more = true },
                 contentPadding = PaddingValues(0.dp),
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-            ) { Text(if (reasons.shown == null) "Perché?" else "Altro", textDecoration = TextDecoration.Underline) }
+            ) { Text(if (reasons.shown == null) "Why?" else "More", textDecoration = TextDecoration.Underline) }
         }
         if (more) {
             reasons.more.forEach { LookupText(it, style = MaterialTheme.typography.bodyMedium) }
@@ -707,7 +710,7 @@ private fun SummaryView(
                     pct >= 0.7 -> "Molto bene! Solid work."
                     pct >= 0.5 -> "Bene! A little review will make it stick."
                     s.practice -> "Good effort. These will come back tomorrow for another go."
-                    else -> "Good effort. The items you missed will come back in Punti deboli, under Pratica."
+                    else -> "Good effort. The items you missed come back tomorrow in Pratica, under I tuoi errori (your mistakes)."
                 },
                 textAlign = TextAlign.Center,
             )
@@ -733,7 +736,7 @@ private fun SummaryView(
                 if (passed) {
                     "Module passed. Its lessons are marked as known and its words are in your review deck. You can still open any lesson."
                 } else {
-                    "Not yet 85%, so nothing was marked. Misses come back in Punti deboli, and you can try again any time."
+                    "Not yet 85%, so nothing was marked. Misses come back in Pratica, under I tuoi errori (your mistakes), and you can try again any time."
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
@@ -741,9 +744,9 @@ private fun SummaryView(
         }
         Text(
             when {
-                mix -> "Anything you missed comes back tomorrow in Punti deboli. A fresh mix is ready whenever you like."
+                mix -> "Anything you missed comes back tomorrow in Pratica, under I tuoi errori (your mistakes). A fresh mix is ready whenever you like."
                 s.practice -> "Items you got right come back after a longer gap; three in a row and they are done."
-                sum.wrong > 0 -> "New words from this unit are now in your review deck. The items you missed come back tomorrow in Punti deboli."
+                sum.wrong > 0 -> "New words from this unit are now in your review deck. The items you missed come back tomorrow in Pratica, under I tuoi errori (your mistakes)."
                 else -> "New words from this unit are now in your review deck."
             },
             style = MaterialTheme.typography.bodySmall,

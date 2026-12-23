@@ -2,6 +2,7 @@
  "id": "a1-bar",
  "title": "Al bar",
  "level": "A1",
+ "after": "a1-05",
  "setting": "You are in a café in Italy at breakfast time.",
  "goal": "Order a drink and a snack, and pay.",
  "partner": "il barista",

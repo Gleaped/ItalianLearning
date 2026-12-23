@@ -13,6 +13,8 @@ data class Scenario(
     val id: String,
     val title: String,
     val level: String = "",
+    /** The beginner unit that teaches what this scene needs: the day's plan offers the scene once that unit is done. */
+    val after: String = "",
     /** One English sentence that sets the scene. */
     val setting: String = "",
     /** What the learner is trying to achieve, in English. */

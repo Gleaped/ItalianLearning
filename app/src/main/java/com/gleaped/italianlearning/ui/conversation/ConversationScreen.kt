@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
+import com.gleaped.italianlearning.ui.components.LookupHint
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import androidx.compose.ui.platform.LocalContext
 import com.gleaped.italianlearning.speech.SpeechFocus
@@ -100,6 +102,8 @@ fun ConversationScreen(
 
     // The learner has spoken in this scene and it is not over yet: leaving would lose the talk.
     var underWay by remember { mutableStateOf(false) }
+    LaunchedEffect(underWay) { GuidedSessionHolder.talking.value = underWay }
+    DisposableEffect(Unit) { onDispose { GuidedSessionHolder.talking.value = false } }
     val leave = rememberLeaveGuard(
         active = underWay,
         title = "Leave this conversation?",
@@ -392,6 +396,7 @@ private fun ScenePlayer(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+            if (scenario.level in BEGINNER_LEVELS) LookupHint()
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -209,7 +209,7 @@ class ScreenTourTest {
         // Moving on from the review opens the lesson step, straight at its first exercise; one step done, the session can close.
         tab("Oggi", "Today")
         open("Continua")
-        open("Salta")
+        open("Skip")
         shot("lesson-step1")
         scrollShot("lesson-step1-lower")
 
@@ -221,7 +221,7 @@ class ScreenTourTest {
             leaveLesson()
             tab("Oggi", "Today")
             shot("today-under-way")
-            open("Basta per oggi")
+            open("Stop for today")
             shot("session-end")
             open("A domani")
             shot("today-done")
@@ -259,7 +259,7 @@ class ScreenTourTest {
         open("Show the answer")
         settle()
         shot("mistake-explained")
-        open("Altro", scroll = false)
+        open("More", scroll = false)
         shot("mistake-explained-more")
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         open("Errori", scroll = false)

@@ -53,7 +53,9 @@ class GuidedSessionTest {
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }
         fun turnsWith(kind: StepKind) = plans.indices.filter { i -> plans[i].any { it.kind == kind } }
         assertTrue(plans.all { it.size <= DayPlan.MAX_STEPS && it.first().kind == StepKind.REVIEW })
-        assertEquals(listOf(0, 1, 4, 5, 7), turnsWith(StepKind.LESSON))
+        assertEquals(listOf(0, 1, 5, 7), turnsWith(StepKind.LESSON))
+        // Older questions have a day of their own, however busy it is.
+        assertEquals(listOf(4), turnsWith(StepKind.MIX))
         assertEquals(listOf(2, 6), turnsWith(StepKind.TEXT))
         assertEquals("s1e1", plans[2][1].lessonId)
         assertEquals("s1", plans[6][1].lessonId)
@@ -159,6 +161,22 @@ class GuidedSessionTest {
         assertEquals("job", DayPlan.sceneFor(scenes, mapOf("bar" to 2, "shop" to 2), "A2")?.id)
         assertEquals("shop", DayPlan.knownScene(scenes, mapOf("job" to 2, "shop" to 1))?.id)
         assertNull(DayPlan.sceneFor(emptyList(), emptyMap(), "A1"))
+    }
+
+    @Test
+    fun aBeginnerMeetsTheScenesOfTheUnitsDone() {
+        fun s(id: String, level: String, after: String = "") = com.gleaped.italianlearning.domain.conversation.Scenario(
+            id = id, title = id, level = level, after = after, start = "a", states = emptyList(),
+        )
+        val scenes = listOf(s("albergo", "A1", "a1-06"), s("bar", "A1", "a1-05"), s("presentarsi", "A1", "a1-01"), s("shop", "A2"))
+        fun next(done: Set<String>, played: Map<String, Int> = emptyMap()) = DayPlan.sceneFor(scenes, played, "A1") { it in done }?.id
+        assertNull(next(emptySet()))
+        assertEquals("presentarsi", next(setOf("a1-01")))
+        assertNull("twice is enough while the others wait for their lessons", next(setOf("a1-01"), mapOf("presentarsi" to 2)))
+        assertEquals("bar", next(setOf("a1-01", "a1-05", "a1-06"), mapOf("presentarsi" to 1)))
+        assertEquals("shop", next(setOf("a1-01", "a1-05", "a1-06"), mapOf("presentarsi" to 2, "bar" to 2, "albergo" to 2)))
+        // Whoever starts higher has the words already.
+        assertEquals("shop", DayPlan.sceneFor(scenes, emptyMap(), "A2") { false }?.id)
     }
 
     @Test

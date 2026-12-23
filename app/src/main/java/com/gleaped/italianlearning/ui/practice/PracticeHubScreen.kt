@@ -1,5 +1,11 @@
 package com.gleaped.italianlearning.ui.practice
 
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.gleaped.italianlearning.domain.practice.DailyDrill
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.gleaped.italianlearning.ui.progress.NotebookSection
@@ -150,6 +156,22 @@ fun PracticeHubScreen(
             add(Drill("Ripasso a distanza", "Questions from weeks ago, to see what has stayed", "5 min", onProbe))
         }
     }
+    val (suited, later) = listOf(
+        DailyDrill.VERBS to Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs),
+        DailyDrill.PRONOUNS to Drill("Pronomi", "From lo to gliel'ha data and dammelo", "3 min", onPronouns),
+        DailyDrill.PREPOSITIONS to Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions),
+        DailyDrill.CONNECTORS to Drill("Connettivi", "Perché, invece, sebbene, purché", "3 min", onConnectors),
+        DailyDrill.COLLOCATIONS to Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, avere fretta", "3 min", onCollocations),
+        DailyDrill.FORMAL to Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!", "3 min", onFormal),
+        DailyDrill.TRAPS to Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps),
+        DailyDrill.EARS to Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars),
+        DailyDrill.NUMBERS to Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers),
+    ).let { all ->
+        // At A1 and A2 the drills that need later grammar wait behind one line, so the first one offered can be done.
+        val fits = DailyDrill.suited(o?.learnerLevel ?: StartLevel.DEFAULT.id)
+        all.partition { it.first in fits }
+    }
+    var showLater by remember { mutableStateOf(false) }
     val training = buildList {
         val steps = GuidedSession.revisit(revisit)
         // Not while the day's session is running: starting this would replace it.
@@ -166,15 +188,7 @@ fun PracticeHubScreen(
                 ),
             )
         }
-        add(Drill("Coniuga", "Ten verb forms in the tenses you choose", "3 min", onVerbs))
-        add(Drill("Pronomi", "From lo to gliel'ha data and dammelo", "3 min", onPronouns))
-        add(Drill("Preposizioni", "A Milano, in Spagna, dal medico, finire di", "3 min", onPrepositions))
-        add(Drill("Connettivi", "Perché, invece, sebbene, purché", "3 min", onConnectors))
-        add(Drill("Collocazioni", "Fare una passeggiata, dare un'occhiata, avere fretta", "3 min", onCollocations))
-        add(Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!", "3 min", onFormal))
-        add(Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps))
-        add(Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars))
-        add(Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers))
+        addAll(suited.map { it.second })
     }
     val writing = listOf(
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
@@ -250,6 +264,25 @@ fun PracticeHubScreen(
                         if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                         DrillRow(drill)
                     }
+                }
+            }
+            if (door == PracticeDoor.TRAIN && later.isNotEmpty()) {
+                if (showLater) {
+                    Text("Più avanti", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                    Text(
+                        "For later: these use grammar from A2 and B1.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        later.forEachIndexed { i, (_, drill) ->
+                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                            DrillRow(drill)
+                        }
+                    }
+                } else {
+                    TextButton(onClick = { showLater = true }) { Text("More drills, for later") }
                 }
             }
             if (door == PracticeDoor.ERRORS) {

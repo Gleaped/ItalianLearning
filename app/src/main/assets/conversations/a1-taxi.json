@@ -2,6 +2,7 @@
  "id": "a1-taxi",
  "title": "In taxi",
  "level": "A1",
+ "after": "a1-06",
  "setting": "You get into a taxi. The driver likes to talk.",
  "goal": "Say where you are going, chat a little, and pay.",
  "partner": "il tassista",
