@@ -195,6 +195,7 @@ class GuidedSessionTest {
         for (d in 20_000L..20_010L) {
             assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.NUMBERS, DailyDrill.EARS))
             assertTrue(DailyDrill.choose(d, null, emptyMap(), DailyDrill.suited("A2")) in DailyDrill.suited("A2"))
+            assertTrue(DailyDrill.VERBS in DailyDrill.suited("A1") { it == "a1-04" })
         }
     }
 

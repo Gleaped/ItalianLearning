@@ -23,7 +23,7 @@ data class FluencySession(val epochDay: Long, val rounds: List<FluencyMeasure>)
 
 /**
  * "Scioltezza", a 4/3/2-style fluency task: the same topic is told three times, in two minutes,
- * then ninety seconds, then one. Saying the same content again under time pressure moves the
+ * then ninety seconds, then one (less at A1). Saying the same content again under time pressure moves the
  * effort from finding words to saying them, and speech gets faster with fewer long pauses
  * (Nation's fluency strand; studies of the 4/3/2 technique).
  *
@@ -33,7 +33,11 @@ data class FluencySession(val epochDay: Long, val rounds: List<FluencyMeasure>)
  */
 object Fluency {
     const val SAMPLE_MS = 100
-    val ROUND_SECONDS = listOf(120, 90, 60)
+    private val ROUND_SECONDS = listOf(120, 90, 60)
+    private val BEGINNER_SECONDS = listOf(45, 35, 25)
+
+    /** How long each of the three rounds lasts; at A1 nobody has two minutes to say yet. */
+    fun roundSeconds(level: String): List<Int> = if (level == "A1") BEGINNER_SECONDS else ROUND_SECONDS
 
     /** A silence at least this long between words counts as a breakdown. */
     const val LONG_PAUSE_MS = 1500

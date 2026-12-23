@@ -91,6 +91,7 @@ fun FluencyScreen(
     val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     val prompt = Diary.promptFor(today + PROMPT_OFFSET, level, shift)
+    val seconds = Fluency.roundSeconds(level)
 
     var phase by remember { mutableStateOf(FluencyPhase.SETUP) }
     var round by remember { mutableIntStateOf(0) }
@@ -101,13 +102,13 @@ fun FluencyScreen(
     var last by remember { mutableStateOf<FluencySession?>(null) }
     LaunchedEffect(Unit) { last = repo.sessions().lastOrNull() }
 
-    val limit = Fluency.ROUND_SECONDS.getOrElse(round) { 60 }
+    val limit = seconds.getOrElse(round) { 60 }
     val levels = remember { ArrayList<Int>() }
 
     fun finishRound() {
         recorder.stop()
         results += Fluency.measure(levels.toList())
-        if (round >= Fluency.ROUND_SECONDS.lastIndex) {
+        if (round >= seconds.lastIndex) {
             phase = FluencyPhase.DONE
             val session = FluencySession(today, results.toList())
             container.appScope.launch {
@@ -184,7 +185,7 @@ fun FluencyScreen(
             when (phase) {
                 FluencyPhase.SETUP -> {
                     Text(
-                        "Tell the same story three times: in two minutes, then ninety seconds, then one. Keep the content and say it faster each time. " +
+                        "Tell the same story three times: in ${seconds[0]} seconds, then ${seconds[1]}, then ${seconds[2]}. Keep the content and say it faster each time. " +
                             "Repeating under time pressure moves the effort from finding words to saying them, and that is fluency.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -225,7 +226,7 @@ fun FluencyScreen(
                 }
                 FluencyPhase.BETWEEN -> {
                     results.lastOrNull()?.let { RoundLine(round + 1, it) }
-                    val next = Fluency.ROUND_SECONDS[round + 1]
+                    val next = seconds[round + 1]
                     Text("Now the same story again, in ${ExamClock.format(next)}.", style = MaterialTheme.typography.bodyMedium)
                     Button(onClick = { round++; start() }, modifier = Modifier.fillMaxWidth()) {
                         Text("Round ${round + 2} · ${ExamClock.format(next)}")

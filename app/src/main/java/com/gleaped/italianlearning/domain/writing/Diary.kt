@@ -12,9 +12,22 @@ data class DiaryPrompt(val level: String, val italian: String, val english: Stri
 object Diary {
     const val ID_PREFIX = "diario:"
     const val TARGET_SENTENCES = 3
-    val LEVELS = listOf("A2", "B1", "B2", "C1")
+    val LEVELS = listOf("A1", "A2", "B1", "B2", "C1")
 
     val PROMPTS: List<DiaryPrompt> = listOf(
+        DiaryPrompt("A1", "Come stai oggi? Perché?", "How are you today? Why?", "sto bene, sto male, sono stanco"),
+        DiaryPrompt("A1", "Che cosa fai la mattina?", "What do you do in the morning?", "presente: mi alzo, faccio, prendo"),
+        DiaryPrompt("A1", "Dove abiti? Com'è la tua città?", "Where do you live? What's your town like?", "abito a, è grande, c'è"),
+        DiaryPrompt("A1", "Che cosa c'è nella tua cucina?", "What's in your kitchen?", "c'è, ci sono"),
+        DiaryPrompt("A1", "Parla di un amico o di un'amica.", "Talk about a friend.", "si chiama, ha, è simpatico"),
+        DiaryPrompt("A1", "Che cosa ti piace mangiare?", "What do you like eating?", "mi piace, mi piacciono"),
+        DiaryPrompt("A1", "Che cosa fai questa settimana?", "What are you doing this week?", "lunedì, martedì, devo, vado"),
+        DiaryPrompt("A1", "Che cosa prendi al bar?", "What do you have at the bar?", "prendo, vorrei, un, una"),
+        DiaryPrompt("A1", "Come sono i tuoi genitori, o i tuoi amici?", "What are your parents, or your friends, like?", "alto, simpatico, hanno i capelli"),
+        DiaryPrompt("A1", "Che cosa sai fare bene?", "What are you good at?", "so + infinito"),
+        DiaryPrompt("A1", "Che cosa hai fatto ieri? Due o tre cose.", "What did you do yesterday? Two or three things.", "ho mangiato, ho visto, sono andato"),
+        DiaryPrompt("A1", "Di che colore sono i tuoi vestiti oggi?", "What colour are your clothes today?", "rosso, blu, una maglietta bianca"),
+
         DiaryPrompt("A2", "Che cosa hai fatto ieri sera?", "What did you do last night?", "passato prossimo"),
         DiaryPrompt("A2", "Che cosa hai mangiato oggi?", "What have you eaten today?", "passato prossimo"),
         DiaryPrompt("A2", "Com'è il tempo oggi dove sei?", "What's the weather like where you are?", "che tempo fa, presente"),

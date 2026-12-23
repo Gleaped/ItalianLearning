@@ -170,7 +170,7 @@ fun PracticeHubScreen(
         DailyDrill.NUMBERS to Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers),
     ).let { all ->
         // At A1 and A2 the drills that need later grammar wait behind one line, so the first one offered can be done.
-        val fits = DailyDrill.suited(o?.learnerLevel ?: StartLevel.DEFAULT.id)
+        val fits = DailyDrill.suited(o?.learnerLevel ?: StartLevel.DEFAULT.id) { o?.progress?.isUnitComplete(it) == true }
         all.partition { it.first in fits }
     }
     var showLater by remember { mutableStateOf(false) }

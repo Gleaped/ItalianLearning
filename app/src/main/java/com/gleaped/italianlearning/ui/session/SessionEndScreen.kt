@@ -109,7 +109,7 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
     // The round has moved on by now, so this is tomorrow's plan, and the line below names what it really holds.
     val plan = overview?.let { dayInput(it, round, LocalDate.now().toEpochDay()) }
     val tomorrow = plan?.let { DayPlan.highlight(DayPlan.plan(length, it.copy(speakDoneToday = false, daysAway = 0))) }
-    val more = plan?.let(DayPlan::more)
+    val more = plan?.let { DayPlan.more(it, lessonToday = (overview?.lessonsToday ?: 1) > 0) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 32.dp),

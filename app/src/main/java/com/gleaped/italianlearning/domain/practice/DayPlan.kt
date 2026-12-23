@@ -270,9 +270,11 @@ object DayPlan {
 
     /**
      * "Ancora un po'?": every other time the next episode (somebody to talk to once the story is read), and in between
-     * the rounds that no plan holds, one after another, so that they are met at all.
+     * the rounds that no plan holds, one after another, so that they are met at all. A day whose plan had no
+     * lesson ([lessonToday] false) offers that first: whoever has time left mostly wants to get on.
      */
-    fun more(d: DayInput): SessionStep? {
+    fun more(d: DayInput, lessonToday: Boolean = true): SessionStep? {
+        if (!lessonToday) d.lesson?.let { return lessonStep(it) }
         val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(

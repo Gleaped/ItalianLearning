@@ -229,7 +229,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
         val drill = if (!ready) DailyDrill.EARS else {
-            DailyDrill.choose(DayPlan.turn(d).toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level))
+            DailyDrill.choose(DayPlan.turn(d).toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level, o.progress::isUnitComplete))
         }
         d.copy(drill = drill)
     }
