@@ -1,5 +1,13 @@
 package com.gleaped.italianlearning.ui.home
 
+import com.gleaped.italianlearning.domain.progress.VoiceTimeline
+import com.gleaped.italianlearning.domain.progress.MonthlyLook
+import com.gleaped.italianlearning.data.progress.CTestRepository
+import java.io.File
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -141,6 +149,7 @@ fun HomeScreen(
             o.completedLessons.isEmpty() -> Unit
             news != null -> Notice("Novità", news.text, "Got it") { scope.launch { container.settings.markWhatsNewSeen(news.id) } }
             week != null -> Notice("La tua settimana", week.text, "OK") { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
+            else -> MonthlyNotice(today, onProgress)
         }
         Spacer(Modifier.height(8.dp))
     }
@@ -212,14 +221,52 @@ private fun Welcome(o: Overview) {
     }
 }
 
-/** One dismissible notice (what's new, the weekly recap). */
+/** A month after a voice recording or a C-test: the moment to do it again and compare. */
 @Composable
-private fun Notice(title: String, text: String, dismiss: String, onDismiss: () -> Unit) {
+private fun MonthlyNotice(today: Long, onProgress: () -> Unit) {
+    val context = LocalContext.current
+    val settings = LocalAppContainer.current.settings
+    val scope = rememberCoroutineScope()
+    val putOff by settings.monthlyPutOffDay.collectAsStateWithLifecycle(null)
+    val due by produceState<MonthlyLook.Kind?>(null, putOff, today) {
+        val day = putOff
+        value = if (day == null) {
+            null
+        } else {
+            val takes = withContext(Dispatchers.IO) {
+                VoiceTimeline.takes(File(context.filesDir, VoiceTimeline.FOLDER).list()?.toList().orEmpty())
+            }
+            MonthlyLook.due(takes, CTestRepository.get(context).load(), today, day)
+        }
+    }
+    val text = when (due) {
+        MonthlyLook.Kind.VOICE -> "Time to answer the same question again, and hear your voice then and now."
+        MonthlyLook.Kind.C_TEST -> "Time for another C-test. Ten minutes show how far your Italian has come."
+        null -> return
+    }
+    Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {
+        scope.launch { settings.putOffMonthly(today) }
+    }
+}
+
+/** One dismissible notice (what's new, the weekly recap, the look back after a month). */
+@Composable
+private fun Notice(
+    title: String,
+    text: String,
+    dismiss: String,
+    action: String? = null,
+    onAction: () -> Unit = {},
+    onDismiss: () -> Unit,
+) {
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp, top = 2.dp))
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(dismiss) }
+            Row(Modifier.align(Alignment.End)) {
+                TextButton(onClick = onDismiss) { Text(dismiss) }
+                if (action != null) TextButton(onClick = onAction) { Text(action) }
+            }
         }
     }
 }

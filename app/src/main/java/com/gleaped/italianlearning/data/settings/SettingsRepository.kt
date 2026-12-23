@@ -168,6 +168,7 @@ class SettingsRepository(context: Context) {
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
         val lastSessionDay = longPreferencesKey("last_session_day")
+        val monthlyPutOffDay = longPreferencesKey("monthly_put_off_day")
         val sessionCount = intPreferencesKey("session_count")
         val sessionLength = stringPreferencesKey("session_length")
         val reminderAsked = booleanPreferencesKey("reminder_asked")
@@ -223,6 +224,7 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
+            Keys.monthlyPutOffDay,
         ).forEach { p.remove(it) }
     }
 
@@ -309,6 +311,11 @@ class SettingsRepository(context: Context) {
 
     /** The day (epoch day) a guided session was last finished; 0 = never. */
     val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
+
+    /** The day (epoch day) the monthly look back was last put off; 0 = never. */
+    val monthlyPutOffDay: Flow<Long> = store.data.map { it[Keys.monthlyPutOffDay] ?: 0L }.distinctUntilChanged()
+
+    suspend fun putOffMonthly(epochDay: Long) = store.edit { it[Keys.monthlyPutOffDay] = epochDay }
 
     /** How many guided sessions have been finished; what alternates between sessions goes by this. */
     val sessionCount: Flow<Int> = store.data.map { it[Keys.sessionCount] ?: 0 }.distinctUntilChanged()
