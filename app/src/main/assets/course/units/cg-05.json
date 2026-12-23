@@ -529,6 +529,18 @@
           "explanation": "a patto che = on condition that"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-05-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Hai mai aiutato qualcuno a imparare qualcosa? Che cosa hai fatto affinché ci riuscisse? E perché l'hai fatto?",
+          "keywords": [
+            "affinché|perché",
+            "riuscisse|imparasse|potesse|capisse|fosse|avesse|riesca|possa|impari"
+          ],
+          "modelAnswer": "Ho aiutato mia nonna a usare il telefono. Le ho scritto tutto su un foglio affinché potesse riprovare da sola. L'ho fatto perché abita lontano e così adesso ci vediamo in video."
+        },
+        {
           "type": "reading",
           "title": "Una lettera alla preside",
           "passage": "Gentile Preside,\nle scriviamo a nome dei genitori della classe 3ª B. Benché la scuola abbia fatto molto per la sicurezza, l'uscita di via Roma resta pericolosa. Chiediamo un incontro affinché si trovi una soluzione prima che arrivi l'inverno. Siamo disponibili a collaborare, purché il Comune sia coinvolto. Non vogliamo scrivere ai giornali, a meno che non sia necessario.\nCordiali saluti,\n{name}, rappresentante dei genitori",
@@ -912,6 +924,18 @@
           ],
           "hint": "quote, estimate · p…",
           "explanation": "il preventivo = quote, estimate"
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-05-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Sei all'assemblea del tuo palazzo: si parla di rifare il tetto. Di' se sei d'accordo, a quale condizione, e perché bisogna decidere presto.",
+          "keywords": [
+            "purché|a patto che|a condizione che",
+            "benché|nonostante|sebbene|affinché|prima che"
+          ],
+          "modelAnswer": "Sono d'accordo con i lavori, purché il costo sia diviso in modo giusto. Benché la spesa sia alta, il tetto è vecchio. Dobbiamo decidere prima che arrivi l'inverno, affinché nessuno abbia l'acqua in casa."
         }
       ]
     }

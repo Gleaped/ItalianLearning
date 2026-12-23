@@ -173,6 +173,19 @@
           ],
           "hint": "to meet (us) halfway · i…",
           "explanation": "venire incontro a qualcuno = to meet someone halfway"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-04-l1-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Racconta una vacanza o un acquisto che ti ha deluso: che cosa ti aspettavi e com'era davvero?",
+          "keywords": [
+            "mi aspettavo che|pensavo che|speravo che|credevo che",
+            "fosse|avesse|ci fosse|ci fossero|funzionasse",
+            "invece|in realtà|purtroppo"
+          ],
+          "modelAnswer": "Pensavo che l'albergo fosse vicino al mare, come diceva l'annuncio. Mi aspettavo che la camera avesse un balcone. Invece era a venti minuti dalla spiaggia e la finestra dava su un parcheggio."
         }
       ]
     },
@@ -367,6 +380,19 @@
           ],
           "hint": "to demand, to expect, io · p…",
           "explanation": "pretendere = to demand, expect (strongly)"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-04-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Telefoni all'agenzia: la casa delle vacanze non corrispondeva all'annuncio. Spiega il problema e chiedi un rimborso, con cortesia ma con decisione.",
+          "keywords": [
+            "vorrei|le sarei|la chiamo|chiamo",
+            "non corrispondeva|non funzionava|mancava|era",
+            "rimborso|rimborsare|rimborsaste|risarcimento"
+          ],
+          "modelAnswer": "Buongiorno, chiamo per un reclamo. L'appartamento non corrispondeva all'annuncio: mancava l'aria condizionata e la cucina non funzionava. Vi sarei grata se mi rimborsaste almeno una parte della somma entro dieci giorni."
         }
       ]
     },

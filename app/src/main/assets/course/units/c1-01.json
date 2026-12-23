@@ -360,6 +360,19 @@
           "explanation": "la richiesta = request"
         },
         {
+          "type": "speak_respond",
+          "id": "c1-01-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Telefoni a un ufficio pubblico. Chiedi con molta cortesia un documento e di riceverlo per email. Usa il Lei.",
+          "keywords": [
+            "le sarei|sarebbe possibile|potrebbe|vorrei",
+            "se potesse|se mi potesse|inviarmi|inviarmelo|mandarmi|mandarmelo|inviare",
+            "ringrazio|grazie|gentilezza"
+          ],
+          "modelAnswer": "Buongiorno, avrei bisogno di un certificato di residenza. Non dispongo di un'auto e non riesco a passare di persona. Le sarei grata se potesse inviarmelo per email. La ringrazio per la Sua gentilezza."
+        },
+        {
           "type": "free_write",
           "id": "c1-01-l2-e09",
           "stage": "use",
@@ -694,6 +707,19 @@
             "Ho chiesto il rimborso del biglietto."
           ],
           "explanation": "il rimborso = refund"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-01-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Hai pagato un corso che poi è stato annullato. Al telefono spiega i fatti, chiedi il rimborso e di' che cosa farai se non rispondono. Usa «pertanto» e «qualora».",
+          "keywords": [
+            "pertanto|di conseguenza|perciò",
+            "qualora",
+            "rimborso|rimborsare|somma"
+          ],
+          "modelAnswer": "Il mese scorso ho versato la quota per un corso che è stato annullato. Chiedo pertanto il rimborso dell'intera somma. Qualora non ricevessi risposta entro dieci giorni, mi rivolgerei a un'associazione di consumatori."
         },
         {
           "type": "free_write",

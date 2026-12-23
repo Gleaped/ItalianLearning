@@ -501,6 +501,19 @@
           "explanation": "arrivare = to arrive"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-04-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Un'amica è partita ieri per un viaggio lungo e non ha ancora scritto. Che cosa pensi che sia successo? E come speri che stia adesso?",
+          "keywords": [
+            "penso che|credo che|immagino che|spero che",
+            "sia arrivata|abbia|sia partita|sia andata|sia andato",
+            "stia|sia|si diverta"
+          ],
+          "modelAnswer": "Credo che sia arrivata molto tardi e penso che abbia dormito fino a mezzogiorno. Spero che stia bene e che si diverta. Forse ha solo il telefono scarico."
+        },
+        {
           "type": "free_write",
           "id": "cg-04-l3-e09",
           "stage": "use",
@@ -682,6 +695,19 @@
           ],
           "hint": "ha → abbia",
           "explanation": "A feeling trigger plus an earlier action: abbia trovato."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cg-04-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Un vicino nuovo è arrivato nel tuo palazzo. Di' che cosa sai di lui, che cosa pensi e che cosa vuoi che faccia.",
+          "keywords": [
+            "so che|è chiaro che|ho visto che",
+            "penso che|credo che|mi sembra che|può darsi che",
+            "voglio che|vorrei che|spero che"
+          ],
+          "modelAnswer": "So che il nuovo vicino si chiama Luca e che ha un cane. Mi sembra che sia una persona simpatica. Credo che abbia cambiato città per lavoro. Spero che venga alla prossima cena del palazzo."
         },
         {
           "type": "reading",

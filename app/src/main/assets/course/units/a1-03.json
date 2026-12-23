@@ -669,6 +669,17 @@
           "explanation": "Noi goes with -iamo: cuciniamo."
         },
         {
+          "type": "speak_respond",
+          "id": "a1-03-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa fai ogni giorno? Say two or three things (Ascolto…, cucino…, guardo…).",
+          "keywords": [
+            "ascolto|guardo|cucino|compro|mangio|studio|lavoro|parlo"
+          ],
+          "modelAnswer": "Ogni giorno lavoro, ascolto la musica e cucino la cena."
+        },
+        {
           "type": "free_write",
           "id": "a1-03-l4-e10",
           "stage": "use",

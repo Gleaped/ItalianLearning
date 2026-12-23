@@ -586,6 +586,19 @@
           "explanation": "pulire (il pesce) = to clean, to gut (fish)"
         },
         {
+          "type": "speak_respond",
+          "id": "b1-04-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Racconta una giornata piena di commissioni: dove dovevi andare, che cosa è successo e com'è finita.",
+          "keywords": [
+            "dovevo|volevo|era|c'era",
+            "ho|sono",
+            "alla fine|poi|per fortuna"
+          ],
+          "modelAnswer": "Sabato dovevo passare in banca e in posta. In banca c'era una fila lunghissima, così ho aspettato quasi un'ora. In posta l'impiegata è stata gentile e mi ha aiutato con il modulo. Alla fine ho fatto tutto e ho preso un caffè."
+        },
+        {
           "type": "free_write",
           "id": "b1-04-l3-e09",
           "stage": "use",

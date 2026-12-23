@@ -517,6 +517,19 @@
           "slow": true
         },
         {
+          "type": "speak_respond",
+          "id": "a2r-05-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa hai fatto stamattina? A che ora ti sei svegliato o svegliata, e poi?",
+          "keywords": [
+            "mi sono",
+            "ho|sono",
+            "alle|poi"
+          ],
+          "modelAnswer": "Stamattina mi sono svegliato alle sette. Mi sono fatto la doccia, mi sono vestito e poi ho fatto colazione in fretta."
+        },
+        {
           "type": "free_write",
           "id": "a2r-05-l3-e09",
           "stage": "use",

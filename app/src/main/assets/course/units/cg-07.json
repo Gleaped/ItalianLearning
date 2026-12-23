@@ -560,6 +560,19 @@
           "explanation": "se non fosse stato per = if it hadn't been for"
         },
         {
+          "type": "speak_respond",
+          "id": "cg-07-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Pensa a una scelta importante della tua vita. Se avessi scelto diversamente, come vivresti adesso?",
+          "keywords": [
+            "se avessi|se fossi|se non avessi|se non fossi",
+            "ora|adesso|oggi",
+            "sarei|avrei|vivrei|abiterei|lavorerei|parlerei|farei"
+          ],
+          "modelAnswer": "Se avessi studiato medicina, adesso lavorerei in un ospedale. Se non avessi cambiato città, oggi abiterei ancora vicino ai miei genitori. Però non avrei gli amici che ho adesso."
+        },
+        {
           "type": "free_write",
           "id": "cg-07-l3-e09",
           "stage": "use",

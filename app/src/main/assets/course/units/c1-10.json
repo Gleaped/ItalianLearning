@@ -445,6 +445,19 @@
           "explanation": "The message says the signed form is missing."
         },
         {
+          "type": "speak_respond",
+          "id": "c1-10-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Hai un appuntamento con una dottoressa e non puoi andarci. Lascia un messaggio in segreteria: spiega il motivo e chiedi un'altra data. Registro formale.",
+          "keywords": [
+            "la chiamo in merito|chiamo in merito|la chiamo per|chiamo per|in merito",
+            "sarebbe possibile|le sarei|vorrei|potrebbe",
+            "cordiali saluti|la ringrazio|ringrazio"
+          ],
+          "modelAnswer": "Buongiorno, dottoressa. La chiamo in merito all'appuntamento di giovedì. Purtroppo un impegno di lavoro mi impedisce di venire. Sarebbe possibile spostarlo alla settimana prossima? La ringrazio e Le porgo cordiali saluti."
+        },
+        {
           "type": "free_write",
           "id": "c1-10-l2-e12",
           "prompt": "Hai comprato online una lavatrice che è arrivata danneggiata. Hai scritto al servizio clienti due settimane fa, ma nessuno ti ha risposto. Scrivi un'email formale di reclamo (120–160 parole): descrivi il problema, ricorda il contatto precedente, chiedi una soluzione precisa (sostituzione o rimborso) entro una data.",

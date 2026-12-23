@@ -515,6 +515,18 @@
           ],
           "hint": "to get bored, io · a…",
           "explanation": "annoiarsi = to get bored"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-02-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa facevi sempre d'estate quando avevi dieci anni?",
+          "keywords": [
+            "andavo|andavamo|facevo|facevamo|giocavo|giocavamo|passavo|passavamo",
+            "sempre|ogni|di solito|spesso"
+          ],
+          "modelAnswer": "Ogni estate andavamo al mare con i miei cugini. Di solito giocavo sulla spiaggia tutto il giorno e la sera mangiavamo un gelato."
         }
       ]
     },
@@ -658,6 +670,18 @@
           ],
           "explanation": "ogni estate = every summer",
           "slow": true
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-02-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Descrivi la casa o la scuola di quando avevi dieci anni. Com'era? Che cosa c'era?",
+          "keywords": [
+            "era|erano",
+            "c'era|c'erano|aveva"
+          ],
+          "modelAnswer": "La mia scuola era vecchia ma molto bella. C'era un grande giardino e c'erano tanti alberi. I maestri erano gentili."
         },
         {
           "type": "reading",

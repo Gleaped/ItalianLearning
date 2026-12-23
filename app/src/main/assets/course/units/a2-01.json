@@ -715,6 +715,18 @@
           "slow": true
         },
         {
+          "type": "speak_respond",
+          "id": "a2-01-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa stai per fare adesso, dopo questa lezione? E poi?",
+          "keywords": [
+            "sto per",
+            "poi|dopo"
+          ],
+          "modelAnswer": "Sto per preparare la cena. Poi sto per chiamare mia sorella, perché domani è il suo compleanno."
+        },
+        {
           "type": "reading",
           "id": "a2-01-l4-e09",
           "stage": "use",
@@ -910,6 +922,18 @@
           ],
           "explanation": "proprio ora = right now",
           "slow": true
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2-01-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa stai facendo in questo momento? E che cosa fai di solito a quest'ora?",
+          "keywords": [
+            "sto|stiamo",
+            "di solito|normalmente|ogni giorno"
+          ],
+          "modelAnswer": "In questo momento sto studiando italiano. Di solito a quest'ora preparo la cena o leggo un libro."
         },
         {
           "type": "free_write",

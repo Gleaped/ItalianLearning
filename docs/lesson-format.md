@@ -144,7 +144,7 @@ Every exercise may carry `"stage"`: `warmup`, `learn`, `practise` or `use`. The 
 
 Rules enforced for format 2:
 
-- at most 10 exercises per lesson, `minutes` between 5 and 10;
+- at most 10 exercises per lesson, or 11 when one is a spoken answer (`speak_respond`), `minutes` between 5 and 10;
 - a `grammar_note` body has at most 60 words outside its table rows;
 - every scored exercise has an `explanation`: one plain sentence that names the rule;
 - every lesson has `goal` and `takeaway`.

@@ -863,6 +863,19 @@
           "explanation": "i lavori in corso = work in progress, roadworks"
         },
         {
+          "type": "speak_respond",
+          "id": "b2-05-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
+          "prompt": "Domani in ufficio mancherà la corrente per due ore. Dai l'avviso a voce ai colleghi: quando succede, che cosa si deve fare e a chi ci si rivolge.",
+          "keywords": [
+            "si avvisa|si informa|si comunica|si ricorda|si prega",
+            "si deve|si devono|si può|si possono|verrà|verranno|sarà|saranno",
+            "rivolgersi|ci si rivolge|contattare"
+          ],
+          "modelAnswer": "Attenzione, per favore: si comunica che domani dalle nove alle undici verrà tolta la corrente. Si prega di spegnere tutti i computer stasera. Durante i lavori si possono usare le sale al primo piano. Per informazioni ci si rivolge alla segreteria."
+        },
+        {
           "type": "free_write",
           "id": "b2-05-l5-e09",
           "stage": "use",

@@ -698,6 +698,18 @@
           "slow": true
         },
         {
+          "type": "speak_respond",
+          "id": "a2r-06-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Qual è il posto più bello che conosci? E il piatto più buono? Usa anche una parola in -issimo.",
+          "keywords": [
+            "il più|la più|il posto più|il piatto più",
+            "bellissimo|bellissima|buonissimo|buonissima|carissimo|grandissimo|grandissima"
+          ],
+          "modelAnswer": "Per me il posto più bello del mondo è Venezia: è bellissima anche d'inverno. Il piatto più buono è la lasagna di mia nonna."
+        },
+        {
           "type": "reading",
           "id": "a2r-06-l4-e09",
           "stage": "use",
