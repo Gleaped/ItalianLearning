@@ -93,7 +93,8 @@
    "s": "Ci vediamo ___ Marco stasera.",
    "blanks": [
     [
-     "da"
+     "da",
+     "con"
     ]
    ],
    "why": "At someone's home: da Marco.",
@@ -115,7 +116,9 @@
    "s": "Vado ___ treno.",
    "blanks": [
     [
-     "in"
+     "in",
+     "col",
+     "con il"
     ]
    ],
    "why": "Means of transport take in: in treno, in aereo.",
@@ -148,7 +151,8 @@
    "s": "Le chiavi sono ___ borsa.",
    "blanks": [
     [
-     "nella"
+     "nella",
+     "in"
     ]
    ],
    "why": "In + la = nella.",
@@ -206,7 +210,8 @@
    "s": "Torno ___ dieci minuti.",
    "blanks": [
     [
-     "tra"
+     "tra",
+     "fra"
     ]
    ],
    "why": "In ten minutes' time: tra (or fra) dieci minuti.",
@@ -559,7 +564,8 @@
    "s": "Esco ___ casa alle otto.",
    "blanks": [
     [
-     "di"
+     "di",
+     "da"
     ]
    ],
    "why": "Uscire di casa (or da casa).",
@@ -592,7 +598,8 @@
    "s": "Metti il latte ___ frigo.",
    "blanks": [
     [
-     "nel"
+     "nel",
+     "in"
     ]
    ],
    "why": "In + il = nel.",
@@ -614,7 +621,8 @@
    "s": "Ho letto la notizia ___ giornale.",
    "blanks": [
     [
-     "sul"
+     "sul",
+     "nel"
     ]
    ],
    "why": "On a newspaper or magazine: sul giornale.",
@@ -625,7 +633,8 @@
    "s": "L'ho sentito ___ radio.",
    "blanks": [
     [
-     "alla"
+     "alla",
+     "per"
     ]
    ],
    "why": "Alla radio, alla televisione (in tv).",
@@ -648,7 +657,8 @@
    "s": "Una torta ___ cioccolato.",
    "blanks": [
     [
-     "al"
+     "al",
+     "di"
     ]
    ],
    "why": "Flavours and recipes: al cioccolato, alla carbonara.",
@@ -659,7 +669,8 @@
    "s": "Gli spaghetti ___ vongole.",
    "blanks": [
     [
-     "alle"
+     "alle",
+     "con le"
     ]
    ],
    "why": "Alle vongole: with clams.",
@@ -737,7 +748,8 @@
    "s": "Lavoro ___ casa oggi.",
    "blanks": [
     [
-     "da"
+     "da",
+     "a"
     ]
    ],
    "why": "Working from home: lavorare da casa.",
@@ -771,7 +783,9 @@
    "s": "Siamo usciti ___ pioggia.",
    "blanks": [
     [
-     "sotto la"
+     "sotto la",
+     "con la",
+     "nella"
     ]
    ],
    "why": "Sotto la pioggia: in the rain.",
@@ -782,7 +796,8 @@
    "s": "L'ho fatto ___ te.",
    "blanks": [
     [
-     "per"
+     "per",
+     "con"
     ]
    ],
    "why": "For someone: per.",
@@ -805,7 +820,8 @@
    "blanks": [
     [
      "per",
-     "da"
+     "da",
+     "di"
     ]
    ],
    "why": "Per Firenze is going to Florence; da Firenze is coming from it.",
@@ -975,7 +991,8 @@
    "s": "Mi sono abituato ___ alzarmi presto.",
    "blanks": [
     [
-     "ad"
+     "ad",
+     "a"
     ]
    ],
    "why": "Abituarsi a; before a vowel a often becomes ad.",
@@ -1041,7 +1058,9 @@
    "s": "Parlo ___ studenti.",
    "blanks": [
     [
-     "agli"
+     "agli",
+     "con gli",
+     "degli"
     ]
    ],
    "why": "A + gli = agli.",
@@ -1107,7 +1126,8 @@
    "s": "C'è qualcosa ___ scarpe.",
    "blanks": [
     [
-     "nelle"
+     "nelle",
+     "sulle"
     ]
    ],
    "why": "In + le = nelle.",

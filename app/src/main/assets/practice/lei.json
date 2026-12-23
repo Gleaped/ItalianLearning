@@ -129,6 +129,9 @@
   {
    "id": "l14",
    "tu": "Ti posso aiutare?",
+   "tuAlso": [
+    "Posso aiutarti?"
+   ],
    "lei": [
     "La posso aiutare?",
     "Posso aiutarLa?",
@@ -179,6 +182,9 @@
   {
    "id": "l19",
    "tu": "Mi dai il tuo numero?",
+   "tuAlso": [
+    "Mi dai il numero?"
+   ],
    "lei": [
     "Mi dà il Suo numero?",
     "Mi dà il suo numero?"
@@ -270,6 +276,9 @@
   {
    "id": "l29",
    "tu": "Fai attenzione!",
+   "tuAlso": [
+    "Fa' attenzione!"
+   ],
    "lei": [
     "Faccia attenzione!"
    ],
@@ -298,6 +307,9 @@
   {
    "id": "l32",
    "tu": "Vai sempre dritto.",
+   "tuAlso": [
+    "Va' sempre dritto."
+   ],
    "lei": [
     "Vada sempre dritto."
    ],
@@ -325,6 +337,9 @@
   {
    "id": "l35",
    "tu": "Non preoccuparti!",
+   "tuAlso": [
+    "Non ti preoccupare!"
+   ],
    "lei": [
     "Non si preoccupi!"
    ],
@@ -388,8 +403,12 @@
   {
    "id": "l42",
    "tu": "Dove sei stato in vacanza?",
+   "tuAlso": [
+    "Dove sei stata in vacanza?"
+   ],
    "lei": [
-    "Dov'è stato in vacanza?"
+    "Dov'è stato in vacanza?",
+    "Dov'è stata in vacanza?"
    ],
    "why": "Sei stato → è stato.",
    "level": "A2"
@@ -406,8 +425,12 @@
   {
    "id": "l44",
    "tu": "Ti sei divertito?",
+   "tuAlso": [
+    "Ti sei divertita?"
+   ],
    "lei": [
-    "Si è divertito?"
+    "Si è divertito?",
+    "Si è divertita?"
    ],
    "why": "Ti sei → si è.",
    "level": "B1"
@@ -415,8 +438,12 @@
   {
    "id": "l45",
    "tu": "Ti sei trovato bene?",
+   "tuAlso": [
+    "Ti sei trovata bene?"
+   ],
    "lei": [
-    "Si è trovato bene?"
+    "Si è trovato bene?",
+    "Si è trovata bene?"
    ],
    "why": "Ti sei → si è.",
    "level": "B1"
@@ -489,8 +516,12 @@
   {
    "id": "l53",
    "tu": "Potresti aiutarmi?",
+   "tuAlso": [
+    "Mi potresti aiutare?"
+   ],
    "lei": [
-    "Potrebbe aiutarmi?"
+    "Potrebbe aiutarmi?",
+    "Mi potrebbe aiutare?"
    ],
    "why": "Conditional potresti → potrebbe.",
    "level": "B1"
@@ -557,6 +588,9 @@
   {
    "id": "l60",
    "tu": "Ti mando in allegato il documento.",
+   "tuAlso": [
+    "Ti invio in allegato il documento."
+   ],
    "lei": [
     "Le mando in allegato il documento.",
     "Le invio in allegato il documento."
@@ -576,6 +610,9 @@
   {
    "id": "l62",
    "tu": "Aspetto una tua risposta.",
+   "tuAlso": [
+    "Attendo una tua risposta."
+   ],
    "lei": [
     "Attendo una Sua risposta.",
     "Aspetto una Sua risposta.",
@@ -627,6 +664,9 @@
   {
    "id": "l67",
    "tu": "Ciao, a presto!",
+   "tuAlso": [
+    "A presto!"
+   ],
    "lei": [
     "Arrivederci, a presto!",
     "Buongiorno, a presto!",

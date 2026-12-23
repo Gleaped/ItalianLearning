@@ -4,9 +4,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
 
-/** One connector gap: [s] has ___ for each blank; [answer] and each of [wrong] fill them, blanks joined by |. */
+/** One connector gap: [s] has ___ for each blank; [answer] and each of [wrong] fill them, blanks joined by |. [en] is the meaning asked for, where more than one word would fit. */
 @Serializable
-data class ConnectorGap(val id: String, val s: String, val answer: String, val wrong: List<String>, val why: String, val level: String)
+data class ConnectorGap(val id: String, val s: String, val answer: String, val wrong: List<String>, val why: String, val level: String, val en: String = "")
 
 @Serializable
 private data class ConnectorFile(val gaps: List<ConnectorGap>)

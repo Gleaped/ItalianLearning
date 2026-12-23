@@ -185,7 +185,7 @@
    "s": "Arriverò lunedì, ___ tra tre giorni.",
    "answer": "cioè",
    "wrong": [
-    "anzi",
+    "benché",
     "eppure",
     "tuttavia"
    ],
@@ -233,7 +233,7 @@
    "s": "Ti chiamo ___ arrivo.",
    "answer": "appena",
    "wrong": [
-    "mentre",
+    "benché",
     "finché",
     "sebbene"
    ],
@@ -473,7 +473,7 @@
    "s": "___, vorrei ringraziare tutti per la pazienza.",
    "answer": "Infine",
    "wrong": [
-    "Innanzitutto",
+    "Benché",
     "Eppure",
     "Anzi"
    ],
@@ -497,7 +497,7 @@
    "s": "___, non sono d'accordo con te.",
    "answer": "Secondo me",
    "wrong": [
-    "Invece",
+    "Affinché",
     "Perciò",
     "Finché"
    ],

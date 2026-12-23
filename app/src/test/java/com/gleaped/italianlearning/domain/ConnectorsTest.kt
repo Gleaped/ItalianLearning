@@ -47,7 +47,9 @@ class ConnectorsTest {
     fun collocationBankIsWellFormedAndUnambiguous() {
         val coll = ConnectorDrill.parse(File("src/main/assets/practice/collocations.json").readText())
         assertTrue(coll.size >= 60)
-        assertEquals(coll.size, coll.map { it.s }.toSet().size)
+        assertEquals(coll.size, coll.map { it.s to it.en }.toSet().size)
+        // "___ ragione" can be avere or dare: only the English says which.
+        coll.forEach { assertTrue(it.s, it.en.isNotBlank()) }
         coll.forEach { g ->
             assertEquals(g.s, 1, g.s.split("___").size - 1)
             assertTrue(g.s, g.wrong.size == 3 && g.answer !in g.wrong)
