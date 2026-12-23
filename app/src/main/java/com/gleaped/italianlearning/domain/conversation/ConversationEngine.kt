@@ -330,9 +330,16 @@ class ConversationEngine(
     /**
      * Word for word too: "la connessione è molto lenta" does not ask the partner to slow down, and
      * "non ho capito il finale" is an opinion, so the vaguer requests count only when little else is said.
+     * "Un'altra volta" turns down a coffee where the scene listens for it, and "al primo piano" is a floor.
      */
     private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { heard ->
-        says(heard, REPEAT_REQUESTS) || (heard.tokens.size <= SHORT_ASIDE && says(heard, SHORT_REPEAT_REQUESTS))
+        says(heard, REPEAT_REQUESTS) || (heard.tokens.size <= SHORT_ASIDE && !isAnswerHere(heard) &&
+            (says(heard, SHORT_REPEAT_REQUESTS) || ("piano" in heard.tokens && heard.tokens.all { it in SLOWLY_PLEASE })))
+    }
+
+    /** Whether this moment lists one of the vaguer repeat requests among its own answers, and it was said. */
+    private fun isAnswerHere(heard: Heard): Boolean = current.expect.any { b ->
+        b.match.any { it in SHORT_REPEAT_REQUESTS && says(heard, listOf(it)) }
     }
 
     /** "Come si dice receipt?" and "che cosa significa scontrino?": what is asked, and the word. */
@@ -395,7 +402,10 @@ class ConversationEngine(
         private val REPEAT_REQUESTS = listOf(
             "può ripetere", "puoi ripetere", "ripeti", "ripeta", "ripetere", "ripetermi", "ripeterlo", "ripeterla", "più piano", "più lentamente",
         )
-        private val SHORT_REPEAT_REQUESTS = listOf("non ho capito", "lentamente", "piano", "un'altra volta", "ancora una volta", "come scusi", "come scusa")
+        private val SHORT_REPEAT_REQUESTS = listOf("non ho capito", "lentamente", "un'altra volta", "ancora una volta", "come scusi", "come scusa")
+        private val SLOWLY_PLEASE = IntentMatch.tokens(
+            "piano più un po' per favore grazie scusi scusa può puoi potrebbe parlare parli parla piacere"
+        ).toSet()
         private val WAIT_REQUESTS = listOf(
             "un momento", "un attimo", "aspetti", "aspetta", "mi faccia pensare", "fammi pensare", "ci devo pensare", "ci penso un attimo",
         )
