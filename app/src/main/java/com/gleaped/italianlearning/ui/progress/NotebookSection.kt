@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,7 +39,7 @@ fun NotebookSection(onOpenRule: (topicId: String) -> Unit) {
     val notebook by produceState<List<NotedMistake>?>(null, container) { value = container.mistakes.all() }
     val reference by produceState<GrammarReference?>(null, container) { value = container.reference.load() }
     val all = notebook ?: return
-    Text("Quaderno degli errori", style = MaterialTheme.typography.titleLarge)
+    Text("Quaderno degli errori", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     if (all.isEmpty()) {
         Text(
             "Nothing here yet. When a typed answer goes wrong, or the check finds a slip in what you wrote or said, it is kept here with the reason.",

@@ -194,7 +194,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
                             ) { Text("Pause") }
                         } else {
                             Button(onClick = { start(current.coerceAtLeast(0)) }, modifier = Modifier.fillMaxWidth()) {
-                                Text(if (current > 0) "Resume" else "Start")
+                                Text(if (current > 0) "Continua" else "Inizia")
                             }
                         }
                     }

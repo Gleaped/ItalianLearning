@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -148,7 +149,7 @@ fun NumbersScreen(
                         }
                         Switch(checked = fast, onCheckedChange = { fast = it })
                     }
-                    CheckButton(enabled = ready, onClick = { start() }, label = "Start")
+                    CheckButton(enabled = ready, onClick = { start() }, label = "Inizia")
                 }
 
                 NumPhase.ASKING -> {
@@ -193,11 +194,7 @@ fun NumbersScreen(
                     if (r == null) {
                         CheckButton(enabled = typed.isNotBlank(), onClick = check)
                     } else {
-                        Text(
-                            if (r) "Preso!" else "Non proprio.",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (r) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
+                        VerdictLine(if (r) "Preso!" else "Non proprio.", good = r)
                         Text(item.shown, style = MaterialTheme.typography.headlineMedium)
                         Text(item.spoken, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         CheckButton(
@@ -214,7 +211,7 @@ fun NumbersScreen(
                                     else -> phase = NumPhase.SUMMARY
                                 }
                             },
-                            label = "Continue",
+                            label = "Continua",
                         )
                     }
                 }

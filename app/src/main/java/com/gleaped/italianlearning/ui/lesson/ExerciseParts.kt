@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.ui.semantics.heading
+import com.gleaped.italianlearning.ui.components.inItalian
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.ui.semantics.selected
@@ -66,6 +68,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -120,6 +123,8 @@ fun AnswerField(
     imeAction: ImeAction = if (singleLine) ImeAction.Done else ImeAction.Default,
     /** Shows one-tap accented vowels under the field while it is focused; off for English answers. */
     accentKeys: Boolean = true,
+    /** For a screen reader where the field shows no label: what it is for, and how the answer went. */
+    spoken: Pair<String, String?>? = null,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -189,7 +194,12 @@ fun AnswerField(
                 },
                 onNext = { focusManager.moveFocus(FocusDirection.Next) },
             ),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().then(
+                if (spoken == null) Modifier else Modifier.semantics {
+                    contentDescription = spoken.first
+                    spoken.second?.let { stateDescription = it }
+                },
+            ),
         )
         if (accentKeys && enabled && focused) {
             AccentKeys(onKey = { accent ->
@@ -366,7 +376,7 @@ fun OptionButton(
             if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
         ),
     ) {
-        Text(text, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(vertical = 4.dp))
+        Text(remember(text) { inItalian(text) }, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(vertical = 4.dp))
         if (mark != null) {
             Text(mark, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp))
         }
@@ -402,7 +412,7 @@ fun SectionLabel(text: String) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 8.dp),
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
     )
 }
 

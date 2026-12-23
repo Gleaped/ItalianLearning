@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.TextButton
@@ -75,7 +77,7 @@ fun VocabSection() {
     val fromStart by produceState(true) { value = container.settings.current().startLevel == StartLevel.A1 }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Il tuo vocabolario", style = MaterialTheme.typography.titleLarge)
+        Text("Il tuo vocabolario", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         when (val l = load) {
             VocabLoad.Loading -> Text("Counting…", style = MaterialTheme.typography.bodyMedium)
             VocabLoad.NoDictionary -> Text(

@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.SceneImage
 import com.gleaped.italianlearning.domain.practice.FollowUp
 import com.gleaped.italianlearning.data.writing.Drafts
@@ -48,7 +51,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -203,7 +205,7 @@ private fun GrammarNoteView(e: GrammarNote, rule: RuleLink?, onContinue: () -> U
         } else {
             Spacer(Modifier.height(8.dp))
         }
-        CheckButton(enabled = true, onClick = onContinue, label = "Continue")
+        CheckButton(enabled = true, onClick = onContinue, label = "Continua")
     }
 }
 
@@ -305,6 +307,7 @@ internal fun shuffledOrder(size: Int): List<Int> = (0 until size).shuffled()
 
 // ---------------------------------------------------------------- listening helpers
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ListenControls(
     audioText: String,
@@ -336,7 +339,7 @@ private fun ListenControls(
         }
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             FilledTonalButton(onClick = { play(slowByDefault) }) {
                 Icon(painterResource(R.drawable.ic_volume), contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -439,6 +442,12 @@ private fun ConjugationView(e: Conjugation, answered: Boolean, actions: Exercise
                     onDone = { if (last && inputs.any { it.isNotBlank() }) check() },
                     label = "",
                     modifier = Modifier.weight(1f),
+                    spoken = item.person to when (results[i]) {
+                        Verdict.CORRECT -> "Correct"
+                        Verdict.ALMOST -> "Almost"
+                        Verdict.WRONG -> "Not correct"
+                        null -> null
+                    },
                     imeAction = if (last) ImeAction.Done else ImeAction.Next,
                 )
                 val v = results[i]
@@ -646,10 +655,10 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.headlineSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Reading while listening: one sentence at a time, highlighted as it is heard.
-            if (audible) FilterChip(selected = readAlong, onClick = { readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
+            if (audible) ChoiceChip(selected = readAlong, onClick = { readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
             if (newWords.isNotEmpty() && !readAlong) {
                 // New words marked: the learner sees at a glance where the stretch is, and long-presses only those.
-                FilterChip(
+                ChoiceChip(
                     selected = markNew,
                     onClick = {
                         markNew = !markNew
@@ -682,7 +691,7 @@ private fun ReadingView(e: Reading, answered: Boolean, actions: ExerciseActions)
             }
         }
         if (e.questions.isEmpty()) {
-            CheckButton(enabled = true, onClick = { actions.continueWith(null) }, label = "Continue")
+            CheckButton(enabled = true, onClick = { actions.continueWith(null) }, label = "Continua")
         } else {
             CheckButton(enabled = !answered && picks.none { it < 0 }, onClick = {
                 val verdicts = e.questions.mapIndexed { i, q -> if (picks[i] == q.answer) Verdict.CORRECT else Verdict.WRONG }
@@ -761,17 +770,28 @@ internal fun SpeakOrType(
                     textAlign = TextAlign.Center,
                 )
             }
-            AnswerField(
-                value = input,
-                onValueChange = { input = it },
-                enabled = !answered,
-                onDone = { if (input.isNotBlank()) submitTyped() },
-                label = "Type your answer in Italian",
-                singleLine = false,
-                minLines = 2,
-            )
-            // In a conversation the words are said to somebody, not checked.
-            CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() }, label = if (clearAfterAnswer) "Send" else "Check")
+            val field = @Composable { modifier: Modifier ->
+                AnswerField(
+                    value = input,
+                    onValueChange = { input = it },
+                    enabled = !answered,
+                    onDone = { if (input.isNotBlank()) submitTyped() },
+                    modifier = modifier,
+                    label = "Type your answer in Italian",
+                    singleLine = false,
+                    minLines = if (clearAfterAnswer) 1 else 2,
+                )
+            }
+            if (clearAfterAnswer) {
+                // In a conversation the words are said to somebody, not checked. One line high, so the scene stays in view above the keyboard.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    field(Modifier.weight(1f))
+                    Button(onClick = { submitTyped() }, enabled = !answered && input.isNotBlank()) { Text("Send") }
+                }
+            } else {
+                field(Modifier)
+                CheckButton(enabled = !answered && input.isNotBlank(), onClick = { submitTyped() })
+            }
         }
         if (!answered) {
             SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true, between = between)
@@ -952,14 +972,17 @@ private fun ListenOrderView(e: ListenOrder, answered: Boolean, actions: Exercise
     val picked = remember(e) { mutableStateListOf<Int>() }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(e.question, style = MaterialTheme.typography.titleMedium)
-        order.forEach { i ->
+        order.forEachIndexed { line, i ->
             val place = picked.indexOf(i)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SpeakerButton(e.sentences[i])
+                SpeakerButton(e.sentences[i], label = "Listen to line ${line + 1}")
                 OutlinedButton(
-                    onClick = { if (!answered && place < 0) picked.add(i) },
-                    enabled = !answered && place < 0,
-                    modifier = Modifier.weight(1f),
+                    // A second tap takes the line back.
+                    onClick = { if (place < 0) picked.add(i) else picked.remove(i) },
+                    enabled = !answered,
+                    modifier = Modifier.weight(1f).semantics {
+                        contentDescription = if (place < 0) "Place line ${line + 1}" else "Line ${line + 1} is number ${place + 1}. Tap to take it back"
+                    },
                 ) { Text(if (place >= 0) "${place + 1}" else "Tap to place") }
                 if (answered) LookupText(e.sentences[i], style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(2f))
             }
@@ -1210,7 +1233,7 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
         if (!answered && current != null) {
             if (current.isNpc) {
                 if (awaitingNext) {
-                    CheckButton(enabled = true, onClick = { advance() }, label = "Continue")
+                    CheckButton(enabled = true, onClick = { advance() }, label = "Continua")
                 }
             } else if (!awaitingNext) {
                 Text("Your turn", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
@@ -1241,7 +1264,7 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
                     },
                 )
             } else {
-                CheckButton(enabled = true, onClick = { advance() }, label = "Continue")
+                CheckButton(enabled = true, onClick = { advance() }, label = "Continua")
             }
         }
     }

@@ -321,7 +321,7 @@ private fun RecommendedCard(drill: Drill) {
             Text(drill.title, style = MaterialTheme.typography.titleMedium)
             Text(drill.detail, style = MaterialTheme.typography.bodyMedium)
             Button(onClick = drill.onOpen, modifier = Modifier.fillMaxWidth()) {
-                Text(if (drill.minutes.isBlank()) "Comincia" else "Comincia · ${drill.minutes}")
+                Text(if (drill.minutes.isBlank()) "Inizia" else "Inizia · ${drill.minutes}")
             }
         }
     }

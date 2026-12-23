@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.oral
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.SceneImage
 import android.Manifest
@@ -20,7 +21,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -143,7 +143,7 @@ fun OralScreen(onBack: () -> Unit) {
                     Text("Preparation time per task", style = MaterialTheme.typography.titleSmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OralLog.PREP_MINUTES.forEach { m ->
-                            FilterChip(selected = prepMinutes == m, onClick = { prepMinutes = m }, label = { Text("$m min") })
+                            ChoiceChip(selected = prepMinutes == m, onClick = { prepMinutes = m }, label = { Text("$m min") })
                         }
                     }
                     Text(
@@ -151,7 +151,7 @@ fun OralScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Button(onClick = { step = Step.PREPARE }, modifier = Modifier.fillMaxWidth()) { Text("Start") }
+                    Button(onClick = { step = Step.PREPARE }, modifier = Modifier.fillMaxWidth()) { Text("Inizia") }
                 }
 
                 Step.PREPARE -> if (current != null) {

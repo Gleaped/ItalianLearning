@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lookup
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,7 +42,7 @@ private const val PHRASES_SHOWN = 6
 /** A small heading for one part of an entry, in the same style as "Forme". */
 @Composable
 internal fun SectionTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
 }
 
 /** Usage labels ("literary", "regional") as quiet chips under the headword. */

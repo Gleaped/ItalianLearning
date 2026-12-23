@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.navigation
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.navigation.navArgument
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
@@ -320,7 +322,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             icon = {
                                 // A quiet dot, not a count: a big number reads as a pile to get through.
                                 if (item.route == Routes.REVIEW && reviewReady > 0) {
-                                    BadgedBox(badge = { if (majorca) Badge(containerColor = Majorca.Lemon) else Badge() }) {
+                                    BadgedBox(
+                                        badge = {
+                                            val named = Modifier.semantics { contentDescription = "Cards ready" }
+                                            if (majorca) Badge(named, containerColor = Majorca.Lemon) else Badge(named)
+                                        },
+                                    ) {
                                         Icon(painterResource(item.icon), contentDescription = null)
                                     }
                                 } else {

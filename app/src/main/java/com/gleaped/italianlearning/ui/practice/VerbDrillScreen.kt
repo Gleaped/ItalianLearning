@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
@@ -174,7 +175,7 @@ fun VerbDrillScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    CheckButton(enabled = true, onClick = { startRound() }, label = "Start")
+                    CheckButton(enabled = true, onClick = { startRound() }, label = "Inizia")
                 }
 
                 Phase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -227,14 +228,13 @@ fun VerbDrillScreen(
                             check()
                         }
                     } else {
-                        Text(
+                        VerdictLine(
                             when (v) {
                                 Verdict.CORRECT -> "Giusto!"
                                 Verdict.ALMOST -> "Quasi: check the accent."
                                 Verdict.WRONG -> "Non proprio."
                             },
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (v == Verdict.WRONG) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                            good = v != Verdict.WRONG,
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("${q.person} ${q.form}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
@@ -258,7 +258,7 @@ fun VerbDrillScreen(
                                     phase = Phase.SUMMARY
                                 }
                             },
-                            label = "Continue",
+                            label = "Continua",
                         )
                     }
                 }

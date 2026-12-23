@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
@@ -124,7 +126,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
                 )
             }
 
-            Text("Structures", style = MaterialTheme.typography.titleLarge)
+            Text("Structures", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Structure.entries.forEach { st ->
                 val used = st in report.structuresUsed
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -145,7 +147,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
                 }
             }
 
-            Text("Connectors", style = MaterialTheme.typography.titleLarge)
+            Text("Connectors", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             if (report.connectorsUsed.isEmpty()) {
                 Text("None yet. Perché, poi and quindi are a good start.", style = MaterialTheme.typography.bodyMedium)
             } else {
@@ -164,7 +166,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
             }
 
             if (report.months.size > 1) {
-                Text("Month by month", style = MaterialTheme.typography.titleLarge)
+                Text("Month by month", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                 val longest = report.months.maxOf { it.wordsPerSentence }.coerceAtLeast(1.0)
                 report.months.forEach { m ->
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -179,7 +181,7 @@ fun GrowthScreen(onBack: () -> Unit, onOpenDiary: () -> Unit) {
             }
 
             if (report.firsts.isNotEmpty()) {
-                Text("Firsts", style = MaterialTheme.typography.titleLarge)
+                Text("Firsts", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                 report.firsts.take(15).forEach { f ->
                     Column {
                         Text(

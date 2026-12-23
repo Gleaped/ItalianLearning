@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,7 +47,7 @@ fun RepertoireSection(onPractise: () -> Unit) {
     val owned = bank.count { (uses[it.id]?.days ?: 0) >= Repertoire.OWNED_DAYS }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Il tuo repertorio", style = MaterialTheme.typography.titleLarge)
+        Text("Il tuo repertorio", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
         Text(
             if (used == 0) {
                 "Fluent speakers lean on ready-made phrases: secondo me, d'altra parte, non so se mi spiego. " +

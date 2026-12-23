@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -142,7 +143,7 @@ fun PrepositionsScreen(
                         }
                     }
                     DrillMemoryNote(MemoryDrill.PREPOSITIONS, gaps.size)
-                    CheckButton(enabled = true, onClick = { start() }, label = "Start")
+                    CheckButton(enabled = true, onClick = { start() }, label = "Inizia")
                 }
 
                 PrepPhase.ASKING -> {
@@ -199,11 +200,7 @@ fun PrepositionsScreen(
                         )
                     } else {
                         val ok = m.all { it }
-                        Text(
-                            if (ok) "Giusto!" else "Non proprio.",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
+                        VerdictLine(if (ok) "Giusto!" else "Non proprio.", good = ok)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(q.model, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                             if (!q.sentence.contains(" + ")) SpeakerButton(q.model)
@@ -234,7 +231,7 @@ fun PrepositionsScreen(
                                     else -> phase = PrepPhase.SUMMARY
                                 }
                             },
-                            label = "Continue",
+                            label = "Continua",
                         )
                     }
                 }

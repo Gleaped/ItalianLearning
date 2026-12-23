@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
@@ -22,7 +23,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -188,7 +188,7 @@ fun FluencyScreen(onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Diary.LEVELS.forEach { l -> FilterChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
+                        Diary.LEVELS.forEach { l -> ChoiceChip(selected = level == l, onClick = { picked = l; shift = 0 }, label = { Text(l) }) }
                     }
                     TextButton(onClick = { shift++ }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Another topic") }
                     last?.let { s ->

@@ -1,5 +1,10 @@
 package com.gleaped.italianlearning.ui.settings
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.gleaped.italianlearning.ui.components.LARGE_TEXT
 import androidx.compose.ui.platform.LocalDensity
@@ -57,7 +62,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -553,7 +557,7 @@ private fun ReminderSettings(vm: SettingsViewModel, settings: Settings, reminder
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     DayOfWeek.entries.forEach { day ->
-                        FilterChip(
+                        ChoiceChip(
                             selected = day in days,
                             onClick = { vm.toggleDay(r, day) },
                             label = { Text(DAY_LABELS.getValue(day)) },
@@ -694,7 +698,7 @@ private fun StudySettings(vm: SettingsViewModel, settings: Settings) {
     SectionTitle("Starting level")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         StartLevel.entries.forEach { level ->
-            FilterChip(selected = settings.startLevel == level, onClick = { vm.setStartLevel(level) }, label = { Text(level.id) })
+            ChoiceChip(selected = settings.startLevel == level, onClick = { vm.setStartLevel(level) }, label = { Text(level.id) })
         }
     }
     Text(
@@ -747,7 +751,7 @@ private fun LookSettings(vm: SettingsViewModel, settings: Settings) {
     SectionTitle("Design")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         UiStyle.entries.forEach { style ->
-            FilterChip(
+            ChoiceChip(
                 selected = settings.uiStyle == style,
                 onClick = { vm.setUiStyle(style) },
                 label = { Text(if (style == UiStyle.MAJORCA) "Maiolica" else "Classic") },
@@ -756,7 +760,7 @@ private fun LookSettings(vm: SettingsViewModel, settings: Settings) {
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ThemeMode.entries.forEach { mode ->
-            FilterChip(
+            ChoiceChip(
                 selected = settings.themeMode == mode,
                 onClick = { vm.setTheme(mode) },
                 label = {
@@ -775,7 +779,7 @@ private fun LookSettings(vm: SettingsViewModel, settings: Settings) {
     SectionTitle("Text size")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextSize.entries.forEach { size ->
-            FilterChip(
+            ChoiceChip(
                 selected = settings.textSize == size,
                 onClick = { vm.setTextSize(size) },
                 label = { Text(size.label) },
@@ -907,7 +911,7 @@ private fun MoreOptions(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
 }
 
 @Composable
@@ -923,14 +927,18 @@ private fun VoiceRow(label: String, selected: Boolean, onSelect: () -> Unit) {
 
 @Composable
 private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    // The whole row is the switch, so its name is read with it and it is easy to hit.
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (subtitle != null) {
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
@@ -1074,7 +1082,7 @@ private fun WhisperSection(
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
         if (whisperState.supported) {
             WhisperModel.entries.forEach { m ->
-                FilterChip(
+                ChoiceChip(
                     selected = !parakeetChosen && m == whisperModel,
                     onClick = { onModel(m.id) },
                     label = { Text("Whisper ${m.label} (${m.approxMb} MB)") },
@@ -1082,7 +1090,7 @@ private fun WhisperSection(
             }
         }
         if (parakeetState.supported) {
-            FilterChip(
+            ChoiceChip(
                 selected = parakeetChosen,
                 onClick = { onModel(ParakeetEngine.ID) },
                 label = { Text("${ParakeetEngine.LABEL} (${ParakeetEngine.APPROX_MB} MB)") },

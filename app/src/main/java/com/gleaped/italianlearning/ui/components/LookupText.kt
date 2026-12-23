@@ -1,5 +1,10 @@
 package com.gleaped.italianlearning.ui.components
 
+import com.gleaped.italianlearning.domain.speech.TextLanguage
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -52,6 +57,14 @@ fun LookupText(
     textAlign: TextAlign? = null,
 ) = LookupText(AnnotatedString(text), modifier, style, color, fontWeight, fontStyle, textAlign)
 
+/** [text] marked as Italian where it is, so that a screen reader says it with an Italian voice; anything else is left as it was. */
+fun inItalian(text: AnnotatedString): AnnotatedString =
+    if (!TextLanguage.isItalian(text.text)) text else buildAnnotatedString {
+        withStyle(SpanStyle(localeList = LocaleList("it"))) { append(text) }
+    }
+
+fun inItalian(text: String): AnnotatedString = inItalian(AnnotatedString(text))
+
 /**
  * Text whose words can be looked up with a long press (when [LocalWordLookup] is provided).
  * Taps and scrolls pass through untouched: the gesture only consumes events once a long
@@ -68,15 +81,16 @@ fun LookupText(
     textAlign: TextAlign? = null,
 ) {
     val onLookup = LocalWordLookup.current
+    val marked = remember(text) { inItalian(text) }
     if (onLookup == null) {
-        Text(text, modifier = modifier, color = color, fontWeight = fontWeight, fontStyle = fontStyle, textAlign = textAlign, style = style)
+        Text(marked, modifier = modifier, color = color, fontWeight = fontWeight, fontStyle = fontStyle, textAlign = textAlign, style = style)
         return
     }
     val currentLookup by rememberUpdatedState(onLookup)
     val haptics = LocalHapticFeedback.current
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     Text(
-        text = text,
+        text = marked,
         color = color,
         fontWeight = fontWeight,
         fontStyle = fontStyle,

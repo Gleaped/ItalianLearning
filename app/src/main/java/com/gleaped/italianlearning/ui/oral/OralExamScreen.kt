@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.oral
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.SceneImage
 import com.gleaped.italianlearning.domain.oral.OralLog
@@ -21,7 +22,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -155,7 +155,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                         Text("Preparation time", style = MaterialTheme.typography.titleSmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(5, 10, 15).forEach { m ->
-                                FilterChip(selected = prepMinutes == m, onClick = { prepMinutes = m }, label = { Text("$m min") })
+                                ChoiceChip(selected = prepMinutes == m, onClick = { prepMinutes = m }, label = { Text("$m min") })
                             }
                         }
                         Text(

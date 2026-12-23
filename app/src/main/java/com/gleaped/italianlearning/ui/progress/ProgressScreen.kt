@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.progress
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.LARGE_TEXT
 import androidx.compose.ui.platform.LocalDensity
@@ -211,7 +213,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                     // Only what has something to say: empty sections would just be homework.
                     if (s.totalAnswers > 0) {
-                        Text("Abilità", style = MaterialTheme.typography.titleLarge)
+                        Text("Abilità", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         s.skills.filter { it.overall.percent != null }.forEach { SkillRow(it) }
                         Text(
                             "How often your lesson answers were right. Writing and speaking are a rough guide.",
@@ -221,13 +223,13 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                     }
 
                     if (!s.volume.isEmpty) {
-                        Text("Quanto italiano", style = MaterialTheme.typography.titleLarge)
+                        Text("Quanto italiano", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
                         Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
                     }
 
                     s.delayed.percent?.let {
-                        Text("Quello che resta", style = MaterialTheme.typography.titleLarge)
+                        Text("Quello che resta", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         Text("Asked again three weeks later or more, you get $it% right.", style = MaterialTheme.typography.bodyLarge)
                     }
 
@@ -238,7 +240,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                     NotebookSection(onOpenRule = onOpenRule)
 
-                    if (s.weak.isNotEmpty()) Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge)
+                    if (s.weak.isNotEmpty()) Text("Weakest grammar topics", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     s.weak.forEach { row ->
                         Card(onClick = { onOpenUnit(row.topic.unitId) }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -262,17 +264,17 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                 }
                 ProgressTab.EXAM -> {
-                    Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge)
+                    Text("CELI 3 estimate by part", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     ReadinessTable(s.readiness)
 
-                    Text("Real practice papers", style = MaterialTheme.typography.titleLarge)
+                    Text("Real practice papers", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(
                         "Score a past paper you did on paper and compare it with the pass marks.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     OutlinedButton(onClick = onOpenPapers, modifier = Modifier.fillMaxWidth()) { Text("Prove ufficiali: log a paper") }
 
-                    Text("Speaking practice", style = MaterialTheme.typography.titleLarge)
+                    Text("Speaking practice", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     OralSummary()
                     OutlinedButton(onClick = onOpenOral, modifier = Modifier.fillMaxWidth()) { Text("Prova orale: record and score yourself") }
 
@@ -280,7 +282,7 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                 }
                 ProgressTab.TEXTS -> {
-                    Text("Writing", style = MaterialTheme.typography.titleLarge)
+                    Text("Writing", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(
                         "Every text you finish in a writing exercise is kept, with the model answer and your own scores.",
                         style = MaterialTheme.typography.bodyMedium,
@@ -423,7 +425,7 @@ private fun CTestSection(onTake: () -> Unit) {
     val today = java.time.LocalDate.now().toEpochDay()
     val levels = com.gleaped.italianlearning.domain.progress.CTestHistory.levels(all)
     val wait = com.gleaped.italianlearning.domain.progress.CTestHistory.daysUntilRetake(all, today)
-    Text("C-test", style = MaterialTheme.typography.titleLarge)
+    Text("C-test", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
         "Three short texts with half of every other word missing. Taken every four weeks, the score tracks your general level between mock papers.",
         style = MaterialTheme.typography.bodyMedium,

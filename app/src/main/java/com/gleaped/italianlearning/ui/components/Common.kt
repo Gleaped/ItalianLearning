@@ -49,12 +49,14 @@ fun SpeakerButton(
     slow: Boolean = false,
     /** True: the man's voice; false: the woman's; null: no set speaker, the line's text chooses (half each). */
     second: Boolean? = null,
+    /** For a screen reader, when several stand together. */
+    label: String = if (slow) "Listen slowly" else "Listen",
 ) {
     val tts = LocalAppContainer.current.tts
     IconButton(onClick = { tts.speak(text, slow, second = second) }, modifier = modifier) {
         Icon(
             painter = painterResource(if (slow) R.drawable.ic_slow else R.drawable.ic_volume),
-            contentDescription = if (slow) "Listen slowly" else "Listen",
+            contentDescription = label,
             tint = LocalContentColor.current,
         )
     }

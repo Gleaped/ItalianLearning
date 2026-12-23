@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -171,8 +171,8 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
-                        FilterChip(
+                        ChoiceChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
+                        ChoiceChip(
                             selected = slow,
                             onClick = {
                                 slow = !slow
@@ -225,7 +225,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                         Button(
                             onClick = { play(current) },
                             modifier = Modifier.fillMaxWidth(),
-                        ) { Text(if (current > 0) "Resume" else "Play") }
+                        ) { Text(if (current > 0) "Continua" else "Play") }
                     }
                 }
             }

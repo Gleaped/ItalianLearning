@@ -154,9 +154,9 @@ class ScreenTourTest {
             open("Allenamento")
             shot("practice-door")
             // The verb drill is the round the door starts with.
-            open("Comincia")
+            open("Inizia")
             shot("drill-verbs")
-            open("Start")
+            open("Inizia")
             shot("drill-verbs-question")
             type("parlerebbe")
             open("Check")
@@ -234,7 +234,7 @@ class ScreenTourTest {
         open(" lessons")
         shot("unit")
         show(app) { LessonScreen(unitId = "a1-01", lessonId = "a1-01-l1", onClose = {}, onOpenLesson = { _, _ -> }, onReview = {}) }
-        open("Cominciamo", scroll = false)
+        open("Inizia", scroll = false)
         shot("grammar-lesson-step1")
 
         mistakes(app)
