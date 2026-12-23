@@ -187,7 +187,8 @@
    ],
    "lei": [
     "Mi dà il Suo numero?",
-    "Mi dà il suo numero?"
+    "Mi dà il suo numero?",
+    "Mi dà il numero?"
    ],
    "why": "Dai → dà (with the accent), tuo → Suo.",
    "level": "A2"
@@ -214,7 +215,8 @@
    "id": "l22",
    "tu": "Scusa!",
    "lei": [
-    "Scusi!"
+    "Scusi!",
+    "Mi scusi!"
    ],
    "why": "Scusa → scusi.",
    "level": "A1"
@@ -368,7 +370,8 @@
    "id": "l38",
    "tu": "Mettiti comodo.",
    "lei": [
-    "Si metta comodo."
+    "Si metta comodo.",
+    "Si metta comoda."
    ],
    "why": "Mettiti → si metta.",
    "level": "B1"
@@ -408,7 +411,9 @@
    ],
    "lei": [
     "Dov'è stato in vacanza?",
-    "Dov'è stata in vacanza?"
+    "Dov'è stata in vacanza?",
+    "Dove è stato in vacanza?",
+    "Dove è stata in vacanza?"
    ],
    "why": "Sei stato → è stato.",
    "level": "A2"

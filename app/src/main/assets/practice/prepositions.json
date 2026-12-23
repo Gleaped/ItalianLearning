@@ -24,7 +24,7 @@
   },
   {
    "id": "p2",
-   "s": "Sono ___ Roma, ma vivo a Londra.",
+   "s": "Di dove sei? Sono ___ Roma.",
    "blanks": [
     [
      "di"
@@ -442,7 +442,8 @@
    "s": "Sono bravo ___ cucinare.",
    "blanks": [
     [
-     "a"
+     "a",
+     "nel"
     ]
    ],
    "why": "Bravo a + infinitive (bravo in + subject: bravo in matematica).",
@@ -542,10 +543,11 @@
    "s": "___ estate fa caldo.",
    "blanks": [
     [
-     "d'"
+     "d'",
+     "in"
     ]
    ],
-   "why": "D'estate, d'inverno (or in estate).",
+   "why": "D'estate, d'inverno; in estate and in inverno are just as good.",
    "level": "A2"
   },
   {
@@ -646,7 +648,8 @@
    "blanks": [
     [
      "a",
-     "con la"
+     "con la",
+     "con una"
     ]
    ],
    "why": "A penna, a matita: written with.",
@@ -715,10 +718,11 @@
    "s": "Sono ___ casa tutto il giorno.",
    "blanks": [
     [
-     "a"
+     "a",
+     "in"
     ]
    ],
-   "why": "Essere a casa.",
+   "why": "Essere a casa. In casa also works: inside the house.",
    "level": "A1"
   },
   {
@@ -808,10 +812,11 @@
    "s": "Parto ___ Parigi domani.",
    "blanks": [
     [
-     "per"
+     "per",
+     "da"
     ]
    ],
-   "why": "Leaving for: partire per.",
+   "why": "Partire per Parigi is leaving for Paris; partire da Parigi is leaving from it.",
    "level": "A2"
   },
   {
@@ -1036,10 +1041,11 @@
    "s": "Sono arrivati ___ aeroporto.",
    "blanks": [
     [
-     "all'"
+     "all'",
+     "in"
     ]
    ],
-   "why": "A + l' = all'aeroporto.",
+   "why": "A + l' = all'aeroporto. In aeroporto also works.",
    "level": "A2"
   },
   {
@@ -1149,10 +1155,11 @@
    "s": "Vado ___ farmacia.",
    "blanks": [
     [
-     "in"
+     "in",
+     "alla"
     ]
    ],
-   "why": "Shops named by place: in farmacia, in panetteria.",
+   "why": "Shops named by place: in farmacia, in panetteria. Alla farmacia is one particular chemist's.",
    "level": "A2"
   }
  ]

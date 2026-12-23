@@ -86,7 +86,7 @@
    "wrong": [
     "Contiene preservativi?"
    ],
-   "why": "A preservativo is a condom. Preservatives in food are conservanti."
+   "why": "A preservativo is a contraceptive. Preservatives in food are conservanti."
   },
   {
    "id": "ff-annoiato",
@@ -279,12 +279,12 @@
    "id": "ff-lusso",
    "kind": "FALSE_FRIEND",
    "level": "B1",
-   "en": "We stayed in a luxury hotel.",
-   "right": "Siamo stati in un albergo di lusso.",
+   "en": "It was a luxury hotel.",
+   "right": "Era un albergo di lusso.",
    "wrong": [
-    "Siamo stati in un albergo di lussuria."
+    "Era un albergo lussurioso."
    ],
-   "why": "Lussuria is lust. Luxury is il lusso."
+   "why": "Lussurioso does not mean luxurious; it describes someone led by desire. Luxury is il lusso."
   },
   {
    "id": "ff-diario",
@@ -339,7 +339,7 @@
    "wrong": [
     "Sono eccitato per il viaggio."
    ],
-   "why": "Eccitato usually sounds sexual. Say non vedo l'ora, or sono emozionato."
+   "why": "Eccitato is easily taken the wrong way. Say non vedo l'ora, or sono emozionato."
   },
   {
    "id": "ff-romanzo",
@@ -447,9 +447,9 @@
    "en": "I'm having a shower.",
    "right": "Faccio la doccia.",
    "wrong": [
-    "Prendo la doccia."
+    "Ho una doccia."
    ],
-   "why": "Showers and baths are made: fare la doccia, fare il bagno."
+   "why": "Ho una doccia means you own one. Showers and baths are made: fare la doccia, fare il bagno."
   },
   {
    "id": "c-colazione",
@@ -1303,9 +1303,9 @@
    "kind": "TENSE",
    "level": "A2",
    "en": "I didn't know you were here.",
-   "right": "Non sapevo che eri qui.",
+   "right": "Non sapevo che fossi qui.",
    "wrong": [
-    "Non ho saputo che eri qui."
+    "Non ho saputo che fossi qui."
    ],
    "why": "Not knowing is a state: non sapevo. Ho saputo means “I found out”."
   }
