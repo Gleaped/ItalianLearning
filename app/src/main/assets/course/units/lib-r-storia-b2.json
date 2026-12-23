@@ -1,0 +1,785 @@
+{
+  "id": "lib-r-storia-b2",
+  "level": "LET",
+  "title": "La chiave di ottone, quarta parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «La chiave di ottone» (livello B2).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e i fatti.",
+  "lessons": [
+    {
+      "id": "lib-r-storia-b2-l1",
+      "title": "13. La pagina strappata",
+      "minutes": 8,
+      "goal": "Finora: Il forno ha riaperto e Lucia è tornata. È passato un anno.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b2-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "13. La pagina strappata",
+          "passage": "Da un anno il forno del porto non chiudeva mai. La gente veniva anche dai paesi vicini, e Ada e Lucia, che avrebbero dovuto riposarsi, erano dietro il banco ogni mattina a dare ordini a tutti.\n\nUn lunedì di marzo entrò una signora elegante con una borsa di pelle. Assaggiò un pezzo di pane, chiuse gli occhi e rimase immobile per qualche secondo.\n\n«Mi chiamo Valli e lavoro per una grande azienda alimentare» disse. «Vorremmo comprare la ricetta del vostro pane. Vi pagheremmo molto bene. Se foste d'accordo, potremmo firmare già venerdì.»\n\nLucia scoppiò a ridere. Ada, invece, diventò seria. Nina pensò al tetto, che perdeva di nuovo, e al forno nuovo che non potevano permettersi.\n\n«Prima di rispondere, vorrei rileggere la ricetta» disse Tommaso, e andò a prendere il quaderno.\n\nLo sfogliò una volta, poi una seconda, più lentamente. C'erano il pane con le olive, la focaccia, i biscotti di Natale. Ma tra la pagina ventidue e la pagina venticinque non c'era niente. Rimaneva soltanto un bordo di carta irregolare.\n\n«Qualcuno l'ha strappata» mormorò Nina.\n\nNessuno parlò. La signora Valli posò il suo biglietto da visita sul banco. «Tornerò venerdì» disse. «Spero che per allora la ritroviate.»",
+          "questions": [
+            {
+              "question": "Perché la signora Valli torna venerdì?",
+              "options": [
+                "Vuole comprare il forno",
+                "Vuole comprare la ricetta",
+                "Deve riparare il tetto",
+                "Ha ordinato molto pane"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Nina è tentata dalla proposta?",
+              "options": [
+                "Vuole cambiare lavoro",
+                "Servono soldi per il tetto e il forno",
+                "Il pane non si vende più",
+                "Ada e Lucia vogliono riposarsi"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa scopre Tommaso?",
+              "options": [
+                "Che il quaderno è sparito",
+                "Che la ricetta è sbagliata",
+                "Che qualcuno ha copiato il quaderno",
+                "Che nel quaderno manca una pagina"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Come reagisce Ada alla proposta?",
+              "options": [
+                "Scoppia a ridere",
+                "Accetta subito",
+                "Esce dal forno",
+                "Si fa seria"
+              ],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b2-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Da un anno il ___ del porto non ___ mai. La gente veniva ___ dai paesi vicini, e Ada e Lucia, che avrebbero ___ riposarsi, erano dietro il ___ ogni mattina a dare ordini a tutti.",
+          "gaps": [
+            {
+              "answers": [
+                "forno"
+              ],
+              "options": [
+                "banco",
+                "forno",
+                "chiudeva",
+                "dovuto",
+                "anche"
+              ]
+            },
+            {
+              "answers": [
+                "chiudeva"
+              ],
+              "options": [
+                "banco",
+                "forno",
+                "chiudeva",
+                "dovuto",
+                "anche"
+              ]
+            },
+            {
+              "answers": [
+                "anche"
+              ],
+              "options": [
+                "banco",
+                "forno",
+                "chiudeva",
+                "dovuto",
+                "anche"
+              ]
+            },
+            {
+              "answers": [
+                "dovuto"
+              ],
+              "options": [
+                "banco",
+                "forno",
+                "chiudeva",
+                "dovuto",
+                "anche"
+              ]
+            },
+            {
+              "answers": [
+                "banco"
+              ],
+              "options": [
+                "banco",
+                "forno",
+                "chiudeva",
+                "dovuto",
+                "anche"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l1-c1",
+          "stage": "learn",
+          "front": "strappare",
+          "back": "to tear, to tear out",
+          "example": "Qualcuno ha strappato una pagina."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l1-c2",
+          "stage": "learn",
+          "front": "sfogliare",
+          "back": "to leaf through",
+          "example": "Tommaso sfogliò il quaderno due volte."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l1-c3",
+          "stage": "learn",
+          "front": "il banco",
+          "back": "counter",
+          "example": "La signora Valli posò il suo biglietto da visita sul banco."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l1-c4",
+          "stage": "learn",
+          "front": "permettersi",
+          "back": "to afford",
+          "example": "Non potevano permettersi un forno nuovo."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b2-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Tu venderesti la ricetta? Spiega perché.",
+          "keywords": [
+            "vender|accetter|ricetta|soldi|secondo me|penso",
+            "perché|se|così"
+          ],
+          "modelAnswer": "Io non la venderei. Se la vendessi, il pane del forno si troverebbe in tutti i supermercati e nessuno verrebbe più a Pietrachiara. Cercherei piuttosto i soldi per il tetto in un altro modo."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b2-l2",
+      "title": "14. Tutti sospettano di tutti",
+      "minutes": 8,
+      "goal": "Finora: Una grande azienda vuole comprare la ricetta del pane, ma la pagina è stata strappata dal quaderno.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b2-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "14. Tutti sospettano di tutti",
+          "passage": "Il giorno dopo, in paese non si parlava d'altro. Il signor Piero sosteneva che fosse stata la signora Valli, sebbene lei non avesse mai toccato il quaderno. La farmacista era convinta che la colpa fosse del gatto.\n\nNina decise di fare le cose con ordine. Chiese a Piero dove fosse stato domenica sera. Lui rispose, un po' offeso, che aveva giocato a carte fino a mezzanotte e che, se avesse voluto rubare qualcosa, avrebbe rubato i biscotti.\n\nRestava una persona a cui Nina non aveva il coraggio di fare domande. Da settimane Tommaso si comportava in modo strano. Spariva dopo pranzo, tornava con le mani sporche e, quando squillava il telefono, usciva in strada a parlare.\n\nQuel pomeriggio lo sentì per caso, dietro la porta azzurra.\n\n«No, Nina non sa niente» diceva a bassa voce. «Mi raccomando, non glielo dica. Sarà tutto pronto venerdì.»\n\nVenerdì. Lo stesso giorno in cui sarebbe tornata la signora Valli.\n\nQuando lui rientrò, Nina gli chiese con chi stesse parlando. «Con nessuno» rispose Tommaso, e diventò rosso come il cappotto di Lucia.\n\n«Pensavo che tra noi non ci fossero segreti» disse lei. Prese la giacca e se ne andò senza aspettare la risposta.",
+          "questions": [
+            {
+              "question": "Che cosa pensa il signor Piero?",
+              "options": [
+                "Che il colpevole sia Tommaso",
+                "Che la colpa sia del gatto",
+                "Che la pagina non sia mai esistita",
+                "Che la colpevole sia la signora Valli"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa risponde Piero a Nina?",
+              "options": [
+                "Che domenica sera giocava a carte",
+                "Che domenica sera era al forno",
+                "Che ha preso dei biscotti",
+                "Che non vuole rispondere"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché Nina sospetta di Tommaso?",
+              "options": [
+                "Ha chiesto soldi alla signora Valli",
+                "Ha nascosto il quaderno",
+                "Ha litigato con Ada",
+                "Ha un segreto e parla di venerdì"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Come finisce la conversazione tra i due?",
+              "options": [
+                "Nina va via delusa",
+                "Tommaso confessa tutto",
+                "Decidono di cercare insieme",
+                "Tommaso se ne va arrabbiato"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b2-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Il ___ dopo, in paese non si parlava d'altro. Il ___ Piero sosteneva che fosse ___ la signora Valli, sebbene lei non ___ mai toccato il quaderno. La farmacista era ___ che la colpa fosse del gatto.",
+          "gaps": [
+            {
+              "answers": [
+                "giorno"
+              ],
+              "options": [
+                "convinta",
+                "giorno",
+                "signor",
+                "stata",
+                "avesse"
+              ]
+            },
+            {
+              "answers": [
+                "signor"
+              ],
+              "options": [
+                "convinta",
+                "giorno",
+                "signor",
+                "stata",
+                "avesse"
+              ]
+            },
+            {
+              "answers": [
+                "stata"
+              ],
+              "options": [
+                "convinta",
+                "giorno",
+                "signor",
+                "stata",
+                "avesse"
+              ]
+            },
+            {
+              "answers": [
+                "avesse"
+              ],
+              "options": [
+                "convinta",
+                "giorno",
+                "signor",
+                "stata",
+                "avesse"
+              ]
+            },
+            {
+              "answers": [
+                "convinta"
+              ],
+              "options": [
+                "convinta",
+                "giorno",
+                "signor",
+                "stata",
+                "avesse"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l2-c1",
+          "stage": "learn",
+          "front": "sospettare",
+          "back": "to suspect",
+          "example": "In paese tutti sospettano di tutti."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l2-c2",
+          "stage": "learn",
+          "front": "sostenere",
+          "back": "to claim, to maintain",
+          "example": "Piero sosteneva che fosse stata la signora Valli."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l2-c3",
+          "stage": "learn",
+          "front": "rubare",
+          "back": "to steal",
+          "example": "Se avesse voluto rubare qualcosa, avrebbe rubato i biscotti."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l2-c4",
+          "stage": "learn",
+          "front": "offeso",
+          "back": "offended",
+          "example": "Piero rispose, un po' offeso, che aveva giocato a carte."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b2-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Secondo te, qual è il segreto di Tommaso? Fai un'ipotesi.",
+          "keywords": [
+            "penso|credo|secondo me|forse|potrebbe|può darsi|sembra"
+          ],
+          "modelAnswer": "Secondo me Tommaso non ha strappato la pagina. Credo che stia preparando una sorpresa per Nina, perché torna sempre con le mani sporche, come se avesse lavorato."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b2-l3",
+      "title": "15. Il bordo ingiallito",
+      "minutes": 8,
+      "goal": "Finora: Nina ha litigato con Tommaso: crede che le nasconda qualcosa.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b2-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "15. Il bordo ingiallito",
+          "passage": "Quella notte Nina non riuscì a dormire. Alle quattro si alzò, andò al forno e chiese ad Ada di poter guardare il quaderno ancora una volta. Lo mise sotto la lampada e osservò il bordo strappato.\n\nEra giallo. Giallo e fragile, come tutte le altre pagine.\n\n«Se qualcuno l'avesse strappata domenica» disse piano «qui la carta sarebbe più chiara. Questa pagina manca da moltissimo tempo.»\n\nAda smise di impastare. Per un po' si sentì soltanto il rumore del mare.\n\n«Da sessantasei anni» disse infine. «Sono stata io.»\n\nLucia, che stava entrando con la farina, si fermò sulla porta.\n\n«La mattina in cui sei partita ero così arrabbiata che ho strappato la pagina e l'ho buttata nel fuoco. Me ne sono pentita dopo un minuto, ma ormai era tardi. Quando il forno ha riaperto, non ho avuto il coraggio di dirvelo. Ho fatto il pane a memoria, sperando che nessuno se ne accorgesse.»\n\nNina si aspettava che Lucia si offendesse. Lucia, invece, posò il sacco e si sedette, perché rideva troppo per stare in piedi.\n\n«Ecco perché c'era troppo sale!» gridò. «Ti ho detto per un anno che la ricetta non era quella, e tu giuravi di averla sotto gli occhi!»\n\n«Troppo sale? Sei tu che a Rosario hai imparato a farlo senza sapore!»",
+          "questions": [
+            {
+              "question": "Che cosa capisce Nina guardando il bordo?",
+              "options": [
+                "Che la pagina è stata tagliata bene",
+                "Che il quaderno è una copia",
+                "Che la carta si è bagnata",
+                "Che la pagina manca da molti anni"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa fece Ada con la pagina?",
+              "options": [
+                "La spedì a Lucia",
+                "La nascose nel cappotto",
+                "La bruciò",
+                "La diede a sua madre"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Ada non ha detto la verità?",
+              "options": [
+                "Se n'era dimenticata",
+                "Voleva proteggere Tommaso",
+                "Le è mancato il coraggio",
+                "Aveva paura della signora Valli"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Come reagisce Lucia?",
+              "options": [
+                "Si offende",
+                "Torna in Argentina",
+                "Ride di gusto",
+                "Si mette a piangere"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b2-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Quella ___ Nina non riuscì a dormire. Alle ___ si alzò, andò al forno e chiese ad Ada di ___ guardare il ___ ancora una volta. Lo mise sotto la ___ e osservò il bordo strappato.",
+          "gaps": [
+            {
+              "answers": [
+                "notte"
+              ],
+              "options": [
+                "lampada",
+                "poter",
+                "notte",
+                "quattro",
+                "quaderno"
+              ]
+            },
+            {
+              "answers": [
+                "quattro"
+              ],
+              "options": [
+                "lampada",
+                "poter",
+                "notte",
+                "quattro",
+                "quaderno"
+              ]
+            },
+            {
+              "answers": [
+                "poter"
+              ],
+              "options": [
+                "lampada",
+                "poter",
+                "notte",
+                "quattro",
+                "quaderno"
+              ]
+            },
+            {
+              "answers": [
+                "quaderno"
+              ],
+              "options": [
+                "lampada",
+                "poter",
+                "notte",
+                "quattro",
+                "quaderno"
+              ]
+            },
+            {
+              "answers": [
+                "lampada"
+              ],
+              "options": [
+                "lampada",
+                "poter",
+                "notte",
+                "quattro",
+                "quaderno"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l3-c1",
+          "stage": "learn",
+          "front": "il bordo",
+          "back": "edge",
+          "example": "Lo mise sotto la lampada e osservò il bordo strappato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l3-c2",
+          "stage": "learn",
+          "front": "impastare",
+          "back": "to knead",
+          "example": "Ada smise di impastare."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l3-c3",
+          "stage": "learn",
+          "front": "pentirsi",
+          "back": "to regret",
+          "example": "Me ne sono pentita dopo un minuto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l3-c4",
+          "stage": "learn",
+          "front": "accorgersi",
+          "back": "to notice",
+          "example": "Speravo che nessuno se ne accorgesse."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b2-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta che cosa è successo davvero alla pagina.",
+          "keywords": [
+            "ada",
+            "strappat|bruciat|fuoco|arrabbiata"
+          ],
+          "modelAnswer": "La pagina è stata strappata da Ada la mattina in cui Lucia è partita. Era molto arrabbiata e l'ha buttata nel fuoco. Poi se n'è pentita, ma non ha mai avuto il coraggio di dirlo."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-storia-b2-l4",
+      "title": "16. Due pani e una porta",
+      "minutes": 8,
+      "goal": "Finora: È stata Ada a bruciare la ricetta, tanti anni fa. Ormai è venerdì.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-storia-b2-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "16. Due pani e una porta",
+          "passage": "Venerdì mattina la signora Valli trovò due pani sul banco: quello di Ada e quello di Lucia. Davanti alla porta azzurra c'era mezzo paese.\n\n«Prima di firmare bisogna che scegliate la ricetta giusta» annunciò Lucia. «Noi due non ci siamo mai messe d'accordo.»\n\nLa signora Valli assaggiò il primo, poi il secondo, poi di nuovo il primo. Il sindaco li assaggiò più volte, affinché il giudizio fosse serio. Il paese si divise in due metà esatte, e Piero propose di ripetere la prova ogni domenica.\n\n«Ho l'impressione che non vogliate vendere» disse la signora Valli sorridendo.\n\n«Se la vendessimo,» rispose Ada «di che cosa litigheremmo?»\n\nLa signora comprò quattro pani, due per tipo, e promise di tornare: come cliente. La fila arrivava fino al porto. Per il tetto, disse Lucia, sarebbe bastata una buona estate.\n\nQuando tutti se ne furono andati, Tommaso si avvicinò a Nina. Aveva ancora le mani sporche, e questa volta lei vide di che cosa: era vernice azzurra.\n\n«Metti una mano in tasca» le disse.\n\nNella tasca della giacca c'erano una chiave piccola, di ottone, e un biglietto: «La porta è azzurra».\n\n«È la casa sopra il forno» spiegò Tommaso. «L'ho presa in affitto un mese fa e l'ho sistemata di nascosto. È piccola, e alle tre di notte si sente cantare. Ma se tu volessi…»\n\nNina non lo lasciò finire. Salì le scale di corsa, con la chiave in mano. Briciola, naturalmente, era già davanti alla porta.",
+          "questions": [
+            {
+              "question": "Perché ci sono due pani sul banco?",
+              "options": [
+                "Uno è per il sindaco",
+                "Uno è del giorno prima",
+                "La signora Valli ne ha portato uno",
+                "Ada e Lucia hanno due ricette diverse"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Come va a finire con la signora Valli?",
+              "options": [
+                "Compra le due ricette",
+                "Se ne va offesa",
+                "Tornerà come cliente",
+                "Affitta la casa sopra il forno"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Tommaso aveva le mani sporche?",
+              "options": [
+                "Aveva riparato il tetto",
+                "Aveva bruciato la carta",
+                "Aveva dipinto una porta",
+                "Aveva preparato la focaccia"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa propone Tommaso a Nina?",
+              "options": [
+                "Di aprire un altro forno",
+                "Di abitare nella casa sopra il forno",
+                "Di partire per l'Argentina",
+                "Di vendere la ricetta"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-storia-b2-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Venerdì ___ la signora Valli ___ due pani sul banco: quello di Ada e quello di Lucia. Davanti alla ___ azzurra c'era ___ paese. «Prima di firmare bisogna che ___ la ricetta giusta» annunciò Lucia.",
+          "gaps": [
+            {
+              "answers": [
+                "mattina"
+              ],
+              "options": [
+                "mattina",
+                "mezzo",
+                "scegliate",
+                "trovò",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "trovò"
+              ],
+              "options": [
+                "mattina",
+                "mezzo",
+                "scegliate",
+                "trovò",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "porta"
+              ],
+              "options": [
+                "mattina",
+                "mezzo",
+                "scegliate",
+                "trovò",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "mezzo"
+              ],
+              "options": [
+                "mattina",
+                "mezzo",
+                "scegliate",
+                "trovò",
+                "porta"
+              ]
+            },
+            {
+              "answers": [
+                "scegliate"
+              ],
+              "options": [
+                "mattina",
+                "mezzo",
+                "scegliate",
+                "trovò",
+                "porta"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l4-c1",
+          "stage": "learn",
+          "front": "mettersi d'accordo",
+          "back": "to come to an agreement",
+          "example": "Noi due non ci siamo mai messe d'accordo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l4-c2",
+          "stage": "learn",
+          "front": "la vernice",
+          "back": "paint",
+          "example": "Aveva le mani sporche di vernice azzurra."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l4-c3",
+          "stage": "learn",
+          "front": "di nascosto",
+          "back": "in secret",
+          "example": "Tommaso ha sistemato la casa di nascosto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-storia-b2-l4-c4",
+          "stage": "learn",
+          "front": "il giudizio",
+          "back": "judgement",
+          "example": "Il sindaco li assaggiò più volte, affinché il giudizio fosse serio."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-storia-b2-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Se fossi Nina, che cosa risponderesti a Tommaso?",
+          "keywords": [
+            "fossi|risponderei|direi|accetterei|andrei|sì|no"
+          ],
+          "modelAnswer": "Se fossi Nina, direi subito di sì. Gli chiederei però di non avere più segreti, e vorrei che ogni mattina mi portasse un pane caldo."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "strappare",
+      "en": "to tear, to tear out",
+      "example": "Qualcuno ha strappato una pagina."
+    },
+    {
+      "it": "sfogliare",
+      "en": "to leaf through",
+      "example": "Tommaso sfogliò il quaderno due volte."
+    },
+    {
+      "it": "il banco",
+      "en": "counter",
+      "example": "La signora Valli posò il suo biglietto da visita sul banco."
+    },
+    {
+      "it": "permettersi",
+      "en": "to afford",
+      "example": "Non potevano permettersi un forno nuovo."
+    },
+    {
+      "it": "sospettare",
+      "en": "to suspect",
+      "example": "In paese tutti sospettano di tutti."
+    },
+    {
+      "it": "sostenere",
+      "en": "to claim, to maintain",
+      "example": "Piero sosteneva che fosse stata la signora Valli."
+    },
+    {
+      "it": "rubare",
+      "en": "to steal",
+      "example": "Se avesse voluto rubare qualcosa, avrebbe rubato i biscotti."
+    },
+    {
+      "it": "offeso",
+      "en": "offended",
+      "example": "Piero rispose, un po' offeso, che aveva giocato a carte."
+    },
+    {
+      "it": "il bordo",
+      "en": "edge",
+      "example": "Lo mise sotto la lampada e osservò il bordo strappato."
+    },
+    {
+      "it": "impastare",
+      "en": "to knead",
+      "example": "Ada smise di impastare."
+    },
+    {
+      "it": "pentirsi",
+      "en": "to regret",
+      "example": "Me ne sono pentita dopo un minuto."
+    },
+    {
+      "it": "accorgersi",
+      "en": "to notice",
+      "example": "Speravo che nessuno se ne accorgesse."
+    },
+    {
+      "it": "mettersi d'accordo",
+      "en": "to come to an agreement",
+      "example": "Noi due non ci siamo mai messe d'accordo."
+    },
+    {
+      "it": "la vernice",
+      "en": "paint",
+      "example": "Aveva le mani sporche di vernice azzurra."
+    },
+    {
+      "it": "di nascosto",
+      "en": "in secret",
+      "example": "Tommaso ha sistemato la casa di nascosto."
+    },
+    {
+      "it": "il giudizio",
+      "en": "judgement",
+      "example": "Il sindaco li assaggiò più volte, affinché il giudizio fosse serio."
+    }
+  ]
+}

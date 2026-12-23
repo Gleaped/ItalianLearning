@@ -134,7 +134,8 @@
           "id": "lib-r-storia-a2-l1-c1",
           "stage": "learn",
           "front": "smettere",
-          "back": "to stop (doing something)"
+          "back": "to stop (doing something)",
+          "example": "Il signor Piero ha smesso di sorridere."
         },
         {
           "type": "flashcard",
@@ -142,7 +143,7 @@
           "stage": "learn",
           "front": "la collina",
           "back": "hill",
-          "example": "Abita ancora qui?»  «Sì, sulla collina, nella casa con il giardino."
+          "example": "Sì, sulla collina, nella casa con il giardino."
         },
         {
           "type": "flashcard",
@@ -150,7 +151,7 @@
           "stage": "learn",
           "front": "volentieri",
           "back": "gladly",
-          "example": "Ma non parla volentieri di quei tempi.»"
+          "example": "Ma non parla volentieri di quei tempi."
         },
         {
           "type": "flashcard",
@@ -158,7 +159,7 @@
           "stage": "learn",
           "front": "nessuno",
           "back": "nobody",
-          "example": "Nessuno ha mai saputo perché.»  «E Ada?"
+          "example": "Nessuno ha mai saputo perché."
         },
         {
           "type": "speak_respond",
@@ -303,7 +304,8 @@
           "id": "lib-r-storia-a2-l2-c1",
           "stage": "learn",
           "front": "pallido",
-          "back": "pale"
+          "back": "pale",
+          "example": "Ada ha visto il cappotto ed è diventata pallida."
         },
         {
           "type": "flashcard",
@@ -311,7 +313,7 @@
           "stage": "learn",
           "front": "il profumo",
           "back": "nice smell; perfume",
-          "example": "Faccio un caffè.»  In cucina c'era un buon profumo di pane."
+          "example": "In cucina c'era un buon profumo di pane."
         },
         {
           "type": "flashcard",
@@ -326,7 +328,8 @@
           "id": "lib-r-storia-a2-l2-c4",
           "stage": "learn",
           "front": "sedersi",
-          "back": "to sit down"
+          "back": "to sit down",
+          "example": "Ada si è seduta in cucina."
         },
         {
           "type": "speak_respond",
@@ -470,7 +473,8 @@
           "id": "lib-r-storia-a2-l3-c1",
           "stage": "learn",
           "front": "litigare",
-          "back": "to argue"
+          "back": "to argue",
+          "example": "Ada e Lucia hanno litigato."
         },
         {
           "type": "flashcard",
@@ -478,7 +482,7 @@
           "stage": "learn",
           "front": "il sogno",
           "back": "dream",
-          "example": "«Eravamo povere, ma avevamo un sogno: aprire un forno."
+          "example": "Eravamo povere, ma avevamo un sogno: aprire un forno."
         },
         {
           "type": "flashcard",
@@ -493,7 +497,8 @@
           "id": "lib-r-storia-a2-l3-c4",
           "stage": "learn",
           "front": "dimenticare",
-          "back": "to forget"
+          "back": "to forget",
+          "example": "Ho pensato: mi ha dimenticata."
         },
         {
           "type": "speak_respond",
@@ -654,14 +659,16 @@
           "id": "lib-r-storia-a2-l4-c3",
           "stage": "learn",
           "front": "tremare",
-          "back": "to shake, to tremble"
+          "back": "to shake, to tremble",
+          "example": "Le tremavano le mani."
         },
         {
           "type": "flashcard",
           "id": "lib-r-storia-a2-l4-c4",
           "stage": "learn",
           "front": "arrabbiato",
-          "back": "angry"
+          "back": "angry",
+          "example": "Teresa era arrabbiata con Ada."
         },
         {
           "type": "speak_respond",
@@ -680,31 +687,33 @@
   "vocabulary": [
     {
       "it": "smettere",
-      "en": "to stop (doing something)"
+      "en": "to stop (doing something)",
+      "example": "Il signor Piero ha smesso di sorridere."
     },
     {
       "it": "la collina",
       "en": "hill",
-      "example": "Abita ancora qui?»  «Sì, sulla collina, nella casa con il giardino."
+      "example": "Sì, sulla collina, nella casa con il giardino."
     },
     {
       "it": "volentieri",
       "en": "gladly",
-      "example": "Ma non parla volentieri di quei tempi.»"
+      "example": "Ma non parla volentieri di quei tempi."
     },
     {
       "it": "nessuno",
       "en": "nobody",
-      "example": "Nessuno ha mai saputo perché.»  «E Ada?"
+      "example": "Nessuno ha mai saputo perché."
     },
     {
       "it": "pallido",
-      "en": "pale"
+      "en": "pale",
+      "example": "Ada ha visto il cappotto ed è diventata pallida."
     },
     {
       "it": "il profumo",
       "en": "nice smell; perfume",
-      "example": "Faccio un caffè.»  In cucina c'era un buon profumo di pane."
+      "example": "In cucina c'era un buon profumo di pane."
     },
     {
       "it": "la manica",
@@ -713,16 +722,18 @@
     },
     {
       "it": "sedersi",
-      "en": "to sit down"
+      "en": "to sit down",
+      "example": "Ada si è seduta in cucina."
     },
     {
       "it": "litigare",
-      "en": "to argue"
+      "en": "to argue",
+      "example": "Ada e Lucia hanno litigato."
     },
     {
       "it": "il sogno",
       "en": "dream",
-      "example": "«Eravamo povere, ma avevamo un sogno: aprire un forno."
+      "example": "Eravamo povere, ma avevamo un sogno: aprire un forno."
     },
     {
       "it": "la stoffa",
@@ -731,7 +742,8 @@
     },
     {
       "it": "dimenticare",
-      "en": "to forget"
+      "en": "to forget",
+      "example": "Ho pensato: mi ha dimenticata."
     },
     {
       "it": "le forbici",
@@ -745,11 +757,13 @@
     },
     {
       "it": "tremare",
-      "en": "to shake, to tremble"
+      "en": "to shake, to tremble",
+      "example": "Le tremavano le mani."
     },
     {
       "it": "arrabbiato",
-      "en": "angry"
+      "en": "angry",
+      "example": "Teresa era arrabbiata con Ada."
     }
   ]
 }

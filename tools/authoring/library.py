@@ -36,20 +36,34 @@ def _shuffle(uid, q, right, wrongs):
     return opts, k
 
 
+def _whole_quotes(s):
+    """A sentence cut out of a longer speech, without the quotation mark whose partner stayed behind."""
+    if s.count("«") == s.count("»"):
+        return s
+    if s.startswith("«") and "»" not in s:
+        return s[1:]
+    if "«" not in s:
+        # «Cerchiamo insieme?» chiede Nina: only what was said, not who said it.
+        return s.split("»")[0]
+    return s
+
+
 def _example(front, text):
     key = re.sub(r"\s*\(.*?\)", "", front).strip().lower()
     key = re.sub(r"^(il|lo|la|l'|i|gli|le|un|uno|una|un')\s*", "", key)
-    for s in re.split(r"(?<=[.!?])\s+", text.replace("\n", " ")):
+    # A sentence may end inside quotation marks («…è bellissima.» Sul tavolo…), and never runs over a new paragraph.
+    for s in re.split(r"(?<=[.!?…])\s+|(?<=[.!?…]»)\s+|\n+", text):
+        s = _whole_quotes(s.strip())
         if key and key in s.lower() and len(s) < 140:
-            return s.strip()
+            return s
     return ""
 
 
 def _cards(prefix, cards, text):
     out = []
-    for i, (front, back) in enumerate(cards):
+    for i, (front, back, *own) in enumerate(cards):
         c = {"type": "flashcard", "id": f"{prefix}-c{i + 1}", "stage": "learn", "front": front, "back": back}
-        ex = _example(front, text)
+        ex = own[0] if own else _example(front, text)
         if ex:
             c["example"] = ex
         out.append(c)
