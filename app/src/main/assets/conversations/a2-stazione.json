@@ -468,5 +468,180 @@
     "Sì, ce n'è uno ogni ora."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: there is a rail strike.",
+   "states": [
+    {
+     "id": "train",
+     "say": [
+      "Mi dispiace, quel giorno c'è uno sciopero dei treni. Parte solo il regionale delle sei di mattina, oppure c'è l'autobus delle dieci. Che cosa preferisce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "autobus",
+        "pullman",
+        "bus",
+        "alle dieci",
+        "dieci",
+        "troppo presto",
+        "è troppo presto"
+       ],
+       "next": "busreturn",
+       "reply": [
+        "L'autobus, va bene."
+       ]
+      },
+      {
+       "match": [
+        "regionale",
+        "treno",
+        "sei",
+        "mattina",
+        "presto",
+        "primo"
+       ],
+       "next": "return",
+       "reply": [
+        "Il regionale delle sei: allora la sveglia è alle cinque!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Il treno delle sei o l'autobus delle dieci?"
+     ],
+     "hint": "Choose: Prendo l'autobus, è meno presto.",
+     "model": "Prendo l'autobus delle dieci, le sei è troppo presto.",
+     "otherwise": "busreturn"
+    },
+    {
+     "id": "trainpm",
+     "say": [
+      "Mi dispiace, quel giorno c'è uno sciopero dei treni. Parte solo il regionale delle sei di mattina, oppure c'è l'autobus delle dieci. Che cosa preferisce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "autobus",
+        "pullman",
+        "bus",
+        "alle dieci",
+        "dieci",
+        "troppo presto",
+        "è troppo presto"
+       ],
+       "next": "busreturn",
+       "reply": [
+        "L'autobus, va bene."
+       ]
+      },
+      {
+       "match": [
+        "regionale",
+        "treno",
+        "sei",
+        "mattina",
+        "presto",
+        "primo"
+       ],
+       "next": "return",
+       "reply": [
+        "Il regionale delle sei: allora la sveglia è alle cinque!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Il treno delle sei o l'autobus delle dieci?"
+     ],
+     "hint": "Choose: Prendo l'autobus, è meno presto.",
+     "model": "Prendo l'autobus delle dieci, le sei è troppo presto.",
+     "otherwise": "busreturn"
+    },
+    {
+     "id": "busreturn",
+     "say": [
+      "Solo andata o andata e ritorno?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "ritorno",
+        "torno",
+        "tornare"
+       ],
+       "next": "buspay",
+       "reply": [
+        "Andata e ritorno."
+       ]
+      },
+      {
+       "match": [
+        "solo andata",
+        "andata",
+        "solo"
+       ],
+       "next": "buspay",
+       "reply": [
+        "Solo andata."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Solo andata, o anche il ritorno?"
+     ],
+     "hint": "Say one way (solo andata) or return (andata e ritorno).",
+     "model": "Andata e ritorno, per favore.",
+     "otherwise": "buspay"
+    },
+    {
+     "id": "buspay",
+     "say": [
+      "Allora sono diciotto euro. L'autobus parte dalla piazza qui davanti."
+     ],
+     "expect": [
+      {
+       "match": [
+        "quanto costa",
+        "quanto",
+        "quant'è",
+        "costa"
+       ],
+       "next": "busbye",
+       "reply": [
+        "Diciotto euro, grazie."
+       ]
+      },
+      {
+       "match": [
+        "carta",
+        "contanti",
+        "ecco",
+        "euro",
+        "binario",
+        "grazie",
+        "tenga"
+       ],
+       "next": "busbye"
+      }
+     ],
+     "reprompt": [
+      "Sono diciotto euro, prego."
+     ],
+     "hint": "Pay, or ask: Dove si ferma l'autobus?",
+     "model": "Ecco la carta. Dove si ferma, di preciso?",
+     "otherwise": "busbye",
+     "goal": true
+    },
+    {
+     "id": "busbye",
+     "say": [
+      "Si ferma davanti alla farmacia. Arrivi dieci minuti prima, oggi c'è molta gente. Buon viaggio!"
+     ],
+     "end": true
+    }
+   ]
+  }
  ]
 }

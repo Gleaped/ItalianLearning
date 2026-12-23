@@ -142,7 +142,7 @@ fun ConversationScreen(
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 chosen != null -> ScenePlayer(
-                    scenario = chosen!!, lines = lines, onUnderWay = { underWay = it }, onExit = { chosen = null }, onFinished = onFinished,
+                    plain = chosen!!, lines = lines, onUnderWay = { underWay = it }, onExit = { chosen = null }, onFinished = onFinished,
                     finishLabel = finishLabel,
                 )
                 else -> ScenarioList(list, level, onLevel = { level = it }, onChoose = { chosen = it })
@@ -199,7 +199,7 @@ private class Message(val who: Who, val text: String, val sub: String? = null)
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScenePlayer(
-    scenario: Scenario,
+    plain: Scenario,
     lines: PartnerLines,
     onUnderWay: (Boolean) -> Unit,
     onExit: () -> Unit,
@@ -213,6 +213,9 @@ private fun ScenePlayer(
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
     var round by remember { mutableIntStateOf(0) }
+    // Played before: something may go differently this time.
+    val twist = remember(plain, round) { plain.twistAt(ConversationLog.completions(container.conversations.entries.value)[plain.id] ?: 0) }
+    val scenario = remember(plain, twist) { plain.with(twist) }
     val partnerIsMan = scenario.partnerVoice != "woman"
     val engine = remember(scenario, round) {
         ConversationEngine(
@@ -414,7 +417,11 @@ private fun ScenePlayer(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+            Text(
+                listOfNotNull(scenario.setting, twist?.setting).joinToString(" "),
+                style = MaterialTheme.typography.bodyMedium,
+                fontStyle = FontStyle.Italic,
+            )
             if (scenario.level in BEGINNER_LEVELS) LookupHint()
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

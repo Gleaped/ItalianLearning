@@ -685,5 +685,81 @@
     "Siamo a cinque minuti a piedi dal mare e dal centro."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the room you want is not free.",
+   "states": [
+    {
+     "id": "price",
+     "say": [
+      "Mi dispiace, per quei giorni non è più libera. Ho solo una camera più piccola, che dà sul cortile, a settanta euro. Le interessa?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "troppo piccola",
+        "non mi interessa",
+        "cerco altro",
+        "ci devo pensare",
+        "ci penso",
+        "peccato"
+       ],
+       "next": "byeno"
+      },
+      {
+       "match": [
+        "rumore",
+        "rumorosa",
+        "silenziosa",
+        "tranquilla",
+        "finestra",
+        "bagno",
+        "letto",
+        "cortile",
+        "buia"
+       ],
+       "next": "breakfast",
+       "reply": [
+        "È piccola, ma silenziosa e con il bagno in camera."
+       ]
+      },
+      {
+       "match": [
+        "colazione",
+        "inclusa"
+       ],
+       "next": "breakfast",
+       "reply": [
+        "Sì, è inclusa."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "la prendo",
+        "perfetto",
+        "d'accordo",
+        "certo",
+        "okay",
+        "benissimo"
+       ],
+       "next": "name",
+       "reply": [
+        "Bene, gliela tengo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "La camera piccola, a settanta euro: va bene?"
+     ],
+     "hint": "Ask about it, accept or refuse: È silenziosa? / Va bene, la prendo.",
+     "model": "È una camera silenziosa, almeno?",
+     "otherwise": "breakfast"
+    }
+   ]
+  }
  ]
 }

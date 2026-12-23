@@ -577,5 +577,164 @@
     "Un po' sì: per due giorni è meglio non vedere troppa gente."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the doctor wants a blood test.",
+   "states": [
+    {
+     "id": "advice",
+     "say": [
+      "La visito… Non mi sembra grave, ma vorrei un esame del sangue. Domani mattina, senza mangiare niente prima. Ci può andare?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "allergico",
+        "allergica",
+        "allergia",
+        "incinta"
+       ],
+       "next": "test",
+       "reply": [
+        "Grazie, è importante: lo scrivo nella scheda."
+       ]
+      },
+      {
+       "match": [
+        "bere",
+        "acqua",
+        "caffè",
+        "mangiare",
+        "colazione"
+       ],
+       "next": "test",
+       "reply": [
+        "Solo un po' d'acqua: niente caffè e niente colazione."
+       ]
+      },
+      {
+       "match": [
+        "a che ora",
+        "dove",
+        "quando",
+        "orario",
+        "prenotare",
+        "appuntamento"
+       ],
+       "next": "test",
+       "reply": [
+        "Dalle sette alle nove, qui al piano terra, senza appuntamento."
+       ]
+      },
+      {
+       "match": [
+        "paura",
+        "ago",
+        "svengo"
+       ],
+       "next": "test",
+       "reply": [
+        "Dura un minuto, e può guardare dall'altra parte."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "non posso",
+        "lavoro",
+        "lavorare",
+        "impegno",
+        "domani no"
+       ],
+       "next": "test",
+       "reply": [
+        "Allora dopodomani, ma non più tardi."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "certo",
+        "posso",
+        "d'accordo",
+        "okay"
+       ],
+       "next": "test",
+       "reply": [
+        "Bene."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Domani mattina va bene?"
+     ],
+     "hint": "Say if you can, or ask: Posso bere un caffè prima?",
+     "model": "Sì, va bene. Ma posso bere un caffè prima?",
+     "otherwise": "test"
+    },
+    {
+     "id": "test",
+     "say": [
+      "Ecco il foglio per l'esame. Intanto riposi e beva molta acqua, e quando ha i risultati mi telefoni. Tutto chiaro?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "quando",
+        "risultati",
+        "quanto tempo"
+       ],
+       "next": "done",
+       "reply": [
+        "I risultati arrivano in due giorni."
+       ]
+      },
+      {
+       "match": [
+        "lavorare",
+        "lavoro",
+        "uscire"
+       ],
+       "next": "done",
+       "reply": [
+        "Oggi e domani resti a casa, se può."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "grazie",
+        "chiaro",
+        "capito",
+        "va bene",
+        "d'accordo",
+        "okay",
+        "perfetto"
+       ],
+       "next": "done"
+      },
+      {
+       "match": [
+        "no",
+        "non ho capito",
+        "ripetere"
+       ],
+       "next": "done",
+       "reply": [
+        "Domani l'esame, poi mi telefona: è tutto qui."
+       ]
+      }
+     ],
+     "reprompt": [
+      "È tutto chiaro?"
+     ],
+     "hint": "Say yes, or ask: Quando arrivano i risultati?",
+     "model": "Sì, grazie. Quando arrivano i risultati?",
+     "otherwise": "done"
+    }
+   ]
+  }
  ]
 }

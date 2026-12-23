@@ -697,5 +697,151 @@
     "Mi chiamo Franco e sono nato qui."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the road is closed.",
+   "states": [
+    {
+     "id": "first",
+     "say": [
+      "Oh no, la strada è chiusa! Aspettiamo qui, o va a piedi? È vicino."
+     ],
+     "expect": [
+      {
+       "match": [
+        "a piedi",
+        "piedi",
+        "scendo",
+        "cammino",
+        "camminare",
+        "vado"
+       ],
+       "next": "paywalk",
+       "reply": [
+        "Va bene, sono solo dieci minuti."
+       ]
+      },
+      {
+       "match": [
+        "aspettiamo",
+        "aspetto",
+        "aspettare",
+        "taxi",
+        "no",
+        "resto",
+        "valigia",
+        "un'altra strada"
+       ],
+       "next": "where",
+       "reply": [
+        "Va bene. Così parliamo un po'!"
+       ]
+      },
+      {
+       "match": [
+        "quanto",
+        "tempo",
+        "minuti",
+        "quanto tempo ci vuole",
+        "quanto ci vuole",
+        "quanto tempo"
+       ],
+       "next": "where",
+       "reply": [
+        "Cinque minuti, non di più."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Aspettiamo in macchina?"
+     ],
+     "hint": "Say you wait (aspettiamo) or walk (vado a piedi).",
+     "model": "Aspettiamo, ho una valigia pesante.",
+     "otherwise": "where"
+    },
+    {
+     "id": "paywalk",
+     "say": [
+      "Allora, fino a qui sono otto euro."
+     ],
+     "expect": [
+      {
+       "match": [
+        "carta",
+        "bancomat",
+        "telefono",
+        "non ho contanti"
+       ],
+       "next": "bag",
+       "reply": [
+        "Certo, ecco la macchinetta."
+       ]
+      },
+      {
+       "match": [
+        "ricevuta",
+        "scontrino"
+       ],
+       "next": "bag",
+       "reply": [
+        "Ecco la ricevuta."
+       ]
+      },
+      {
+       "match": [
+        "tenga il resto",
+        "tenga pure il resto",
+        "il resto è per lei"
+       ],
+       "next": "bag",
+       "reply": [
+        "Grazie, molto gentile!"
+       ]
+      },
+      {
+       "match": [
+        "caro",
+        "troppo",
+        "tanto"
+       ],
+       "next": "bag",
+       "reply": [
+        "Eh, lo so, ma c'era traffico."
+       ]
+      },
+      {
+       "match": [
+        "ecco",
+        "tenga",
+        "euro",
+        "contanti",
+        "grazie"
+       ],
+       "next": "bag",
+       "reply": [
+        "Grazie!"
+       ]
+      },
+      {
+       "match": [
+        "quanto",
+        "quant è"
+       ],
+       "next": "bag",
+       "reply": [
+        "Quindici euro, grazie."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Sono otto euro."
+     ],
+     "hint": "Pay: Ecco dieci euro. / Con la carta.",
+     "model": "Ecco dieci euro, tenga il resto.",
+     "otherwise": "bag"
+    }
+   ]
+  }
  ]
 }

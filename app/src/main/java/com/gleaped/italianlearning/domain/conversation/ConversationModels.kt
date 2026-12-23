@@ -35,6 +35,35 @@ data class Scenario(
     val faq: List<Faq> = emptyList(),
     /** Useful phrases shown at the end. */
     val phrases: List<ItEn> = emptyList(),
+    /** What goes differently when the scene is played again. */
+    val twists: List<Twist> = emptyList(),
+) {
+    /** The twist for a learner who has played the scene [times] times: none the first time, then each in turn with the plain scene. */
+    fun twistAt(times: Int): Twist? = if (times <= 0) null else twists.getOrNull((times - 1) % (twists.size + 1))
+
+    /** The scene with [twist] in it. */
+    fun with(twist: Twist?): Scenario {
+        if (twist == null) return this
+        val changed = twist.states.associateBy { it.id }
+        val known = states.map { it.id }.toSet()
+        val all = states.map { changed[it.id] ?: it } + twist.states.filter { it.id !in known }
+        // The moments the twist leads around are gone.
+        val reached = HashSet<String>()
+        fun walk(id: String) {
+            if (!reached.add(id)) return
+            all.firstOrNull { it.id == id }?.let { s -> s.expect.forEach { walk(it.next) }; s.otherwise?.let(::walk) }
+        }
+        walk(start)
+        return copy(states = all.filter { it.id in reached }, twists = emptyList())
+    }
+}
+
+/** "The croissants are finished": moments that take the place of the scene's own, or are added to them. */
+@Serializable
+data class Twist(
+    /** One English sentence that says so before the talk begins. */
+    val setting: String,
+    val states: List<ConvState>,
 )
 
 /** A question the learner may ask, and what the partner answers. */

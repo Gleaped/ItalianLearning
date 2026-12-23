@@ -74,6 +74,10 @@ object ScenarioCheck {
         (ids - reachable).forEach { out += "$it is never reached" }
         if (reachable.none { id -> s.states.first { it.id == id }.end }) out += "no end state is reachable"
         if (s.states.none { it.goal }) out += "no state marks the goal"
+        s.twists.forEachIndexed { i, t ->
+            if (t.states.any { it.id == s.start }) out += "twist $i changes the opening, which has its own greeting for a second visit"
+            problems(s.with(t)).forEach { out += "twist $i: $it" }
+        }
         return out
     }
 }

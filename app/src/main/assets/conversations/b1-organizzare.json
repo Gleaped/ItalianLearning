@@ -341,5 +341,130 @@
     "Ognuno porta qualcosa, è più semplice."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: something goes wrong.",
+   "states": [
+    {
+     "id": "cost",
+     "say": [
+      "Oh no, mi scrive proprio Marco: quel giorno parte per lavoro! E adesso che cosa facciamo?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "spostare",
+        "spostiamo",
+        "cambiare",
+        "cambiamo",
+        "un altro giorno",
+        "altro giorno",
+        "prima",
+        "dopo",
+        "quando torna",
+        "settimana",
+        "rimandare",
+        "rimandiamo",
+        "aspettiamo"
+       ],
+       "next": "confirm",
+       "reply": [
+        "Hai ragione, la data si cambia. E lui non sospetta niente."
+       ]
+      },
+      {
+       "match": [
+        "video",
+        "videochiamata",
+        "telefono",
+        "online",
+        "collegare"
+       ],
+       "next": "confirm",
+       "reply": [
+        "Lui in video e noi con la torta: povero Marco!"
+       ]
+      },
+      {
+       "match": [
+        "dirgli",
+        "diciamo",
+        "dire",
+        "chiedere",
+        "chiediamo",
+        "parlare"
+       ],
+       "next": "confirm",
+       "reply": [
+        "Addio sorpresa, ma almeno lui c'è."
+       ]
+      },
+      {
+       "match": [
+        "stazione",
+        "aeroporto",
+        "treno",
+        "raggiungiamo",
+        "andiamo da lui",
+        "con lui"
+       ],
+       "next": "confirm",
+       "reply": [
+        "Una sorpresa in viaggio! Mi piace da morire."
+       ]
+      },
+      {
+       "match": [
+        "senza di lui",
+        "lo stesso",
+        "annullare",
+        "annulliamo"
+       ],
+       "next": "confirm",
+       "reply": [
+        "Una festa senza il festeggiato? Dai, troviamo una soluzione."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Cambiamo giorno?"
+     ],
+     "hint": "Propose: Spostiamo la cena alla settimana dopo.",
+     "model": "Spostiamo la cena alla settimana dopo, quando torna.",
+     "otherwise": "confirm",
+     "open": true,
+     "minContent": 1
+    },
+    {
+     "id": "confirm",
+     "say": [
+      "Allora siamo d'accordo. Lo scrivo io agli altri, o lo fai tu?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "io",
+        "scrivo",
+        "faccio",
+        "ci penso",
+        "tu",
+        "pensaci",
+        "mandi",
+        "gruppo"
+       ],
+       "next": "bye"
+      }
+     ],
+     "reprompt": [
+      "Chi scrive agli altri?"
+     ],
+     "hint": "Say who does it: Scrivo io nel gruppo stasera.",
+     "model": "Scrivo io nel gruppo stasera.",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
  ]
 }
