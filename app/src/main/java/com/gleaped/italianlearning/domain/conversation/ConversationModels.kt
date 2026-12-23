@@ -148,5 +148,9 @@ data class Debrief(
     val corrections: List<Correction>,
     /** Model answers of the questions that needed help, to hear again. */
     val practise: List<String> = emptyList(),
+    /** Answers to say once more: the ones with a slip first, then the ones that needed help. */
+    val secondGoes: List<SecondGo> = emptyList(),
+    /** One answer that fitted at the first try, without a slip: the longest. */
+    val wellSaid: String? = null,
     val phrases: List<ItEn>,
 )

@@ -33,7 +33,11 @@ class ConversationEngine(
     private var neededHelp = 0
     private var passedOver = 0
     private var triesHere = 0
-    private val stuckAt = LinkedHashSet<String>()
+    /** Model answers of the questions that needed help, each with the question. */
+    private val stuckAt = LinkedHashMap<String, String>()
+    private val slips = ArrayList<SecondGo>()
+    private var wellSaid: String? = null
+    private val manVoice = scenario.partnerVoice != "woman"
     private var asidesHere = 0
     private var followedUpHere = false
     private var followUps = 0
@@ -58,7 +62,12 @@ class ConversationEngine(
     fun respond(alternatives: List<String>, skipped: Boolean = false): Response {
         val guesses = alternatives.map { Heard.of(it) }.filterNot { it.isEmpty }.take(MAX_GUESSES)
         val corrections = alternatives.firstOrNull()?.let { LearnerErrors.find(it) }.orEmpty()
-            .also { list -> list.forEach { found.putIfAbsent(it.id, it) } }
+            .also { list ->
+                val new = list.filter { found.putIfAbsent(it.id, it) == null }
+                if (new.isNotEmpty()) {
+                    slips += SecondGo(lastSaid, new.joinToString(", ") { it.said }, SayAgain.repaired(alternatives.first(), new), new.first().better, manVoice)
+                }
+            }
         if (skipped || guesses.isEmpty()) return notUnderstood(guesses, skipped, corrections)
 
         // Asking about the language itself comes before anything the words could match.
@@ -121,7 +130,9 @@ class ConversationEngine(
         uncounted = unplaced,
         missed = neededHelp + passedOver,
         corrections = found.values.toList(),
-        practise = stuckAt.toList(),
+        practise = stuckAt.keys.toList(),
+        secondGoes = (slips + stuckAt.map { (model, question) -> SecondGo(question, null, model, null, manVoice) }).filter { it.question.isNotBlank() }.take(MAX_SECOND_GOES),
+        wellSaid = wellSaid,
         phrases = scenario.phrases,
     )
 
@@ -175,6 +186,9 @@ class ConversationEngine(
         if (understood && !repeated) {
             placed++
             if (triesHere == 0) firstTry++ else neededHelp++
+            if (triesHere == 0 && corrections.isEmpty() && answer.tokens.size in maxOf(WELL_SAID_WORDS, wellSaid?.split(' ')?.size?.plus(1) ?: 0)..WELL_SAID_MAX) {
+                wellSaid = answer.text.trim()
+            }
         } else {
             unplaced++
         }
@@ -269,7 +283,7 @@ class ConversationEngine(
 
     private fun notUnderstood(guesses: List<Heard>, skipped: Boolean, corrections: List<Correction>): Response {
         triesHere = if (skipped) MAX_TRIES else triesHere + 1
-        if (triesHere >= HELP_FROM) current.model?.let { stuckAt += fill(it) }
+        if (triesHere >= HELP_FROM) current.model?.let { stuckAt.putIfAbsent(fill(it), lastSaid) }
         val otherwise = current.otherwise?.let { states[it] }
         if (triesHere >= MAX_TRIES && otherwise != null) {
             passedOver++
@@ -418,6 +432,11 @@ class ConversationEngine(
         /** The miss from which the help is shown. */
         private const val HELP_FROM = 2
         private const val MAX_GUESSES = 3
+        private const val MAX_SECOND_GOES = 4
+
+        /** An answer worth quoting at the end has at least so many words, and few enough to read at a glance. */
+        private const val WELL_SAID_WORDS = 5
+        private const val WELL_SAID_MAX = 18
         private const val MAX_FOLLOW_UPS = 2
 
         /** Answers that fit, at least, for a scene's goal to count as reached. */

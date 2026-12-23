@@ -1,0 +1,553 @@
+{
+ "id": "b1-idraulico",
+ "title": "L'idraulico",
+ "level": "B1",
+ "setting": "There is water on your bathroom floor. You phone a plumber.",
+ "goal": "Describe the problem, say how urgent it is and agree on a time.",
+ "partner": "l'idraulico",
+ "partnerVoice": "man",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Pronto, idraulica Ferri. Ah, è di nuovo Lei! Che cosa è successo questa volta?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Pronto, idraulica Ferri. Mi dica.",
+    "Idraulica Ferri, buongiorno. Che cosa è successo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "caldaia",
+      "acqua calda",
+      "acqua fredda",
+      "riscaldamento",
+      "termosifone",
+      "non ho acqua calda",
+      "non c'è acqua calda",
+      "niente acqua calda",
+      "senza acqua calda",
+      "non funziona la caldaia"
+     ],
+     "next": "since",
+     "reply": [
+      "Senza acqua calda non si può stare, capisco."
+     ]
+    },
+    {
+     "match": [
+      "perde",
+      "perdita",
+      "acqua",
+      "tubo",
+      "lavandino",
+      "rubinetto",
+      "doccia",
+      "bagno",
+      "lavello",
+      "allagato",
+      "allagata",
+      "bagnato",
+      "pavimento",
+      "water",
+      "lavatrice",
+      "goccia",
+      "gocce"
+     ],
+     "next": "since",
+     "reply": [
+      "Ho capito, una perdita.",
+      "Va bene, vediamo di che si tratta."
+     ]
+    },
+    {
+     "match": [
+      "otturato",
+      "intasato",
+      "bloccato",
+      "scarico",
+      "non scende"
+     ],
+     "next": "since",
+     "reply": [
+      "Uno scarico bloccato: succede spesso."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È una perdita d'acqua?"
+   ],
+   "hint": "Say what is wrong: Il tubo del lavandino perde. / C'è acqua sul pavimento.",
+   "model": "Buongiorno, il tubo del lavandino perde e c'è acqua sul pavimento.",
+   "otherwise": "since"
+  },
+  {
+   "id": "since",
+   "say": [
+    "Da quando succede?",
+    "Da quanto tempo va avanti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "adesso",
+      "ora",
+      "stamattina",
+      "oggi",
+      "stanotte",
+      "ieri",
+      "poco",
+      "mezz'ora",
+      "un'ora",
+      "ore",
+      "minuti",
+      "subito"
+     ],
+     "next": "water",
+     "reply": [
+      "Ha fatto bene a chiamare subito."
+     ]
+    },
+    {
+     "match": [
+      "giorni",
+      "settimana",
+      "settimane",
+      "mese",
+      "mesi",
+      "tempo",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica"
+     ],
+     "next": "water",
+     "reply": [
+      "Allora è meglio non aspettare ancora."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da oggi, o da qualche giorno?"
+   ],
+   "hint": "Say since when: Da stamattina. / Da due giorni.",
+   "model": "Da ieri sera, e adesso è peggio.",
+   "otherwise": "water",
+   "anything": true
+  },
+  {
+   "id": "water",
+   "say": [
+    "Ha già chiuso l'acqua? Il rubinetto generale di solito è in cucina, sotto il lavello."
+   ],
+   "expect": [
+    {
+     "match": [
+      "non lo trovo",
+      "dov'è",
+      "non so",
+      "no",
+      "non ancora",
+      "non l'ho",
+      "non ho",
+      "dove"
+     ],
+     "next": "close"
+    },
+    {
+     "match": [
+      "sì",
+      "chiusa",
+      "chiuso",
+      "già",
+      "fatto",
+      "certo"
+     ],
+     "next": "when",
+     "reply": [
+      "Perfetto, così non fa altri danni."
+     ]
+    }
+   ],
+   "reprompt": [
+    "L'acqua è chiusa o è ancora aperta?"
+   ],
+   "hint": "Say whether you did: Sì, l'ho chiusa. / No, non so dov'è il rubinetto.",
+   "model": "No, non trovo il rubinetto generale.",
+   "otherwise": "when"
+  },
+  {
+   "id": "close",
+   "say": [
+    "Lo cerchi con calma: è una manopola, si gira verso destra. Ci riesce?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ci riesco",
+      "no",
+      "non gira",
+      "duro",
+      "bloccato",
+      "bloccata",
+      "non riesco",
+      "non lo trovo"
+     ],
+     "next": "when",
+     "reply": [
+      "Non lo forzi. Metta un secchio sotto e per ora va bene così."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "fatto",
+      "trovato",
+      "trovata",
+      "ok",
+      "ecco",
+      "girato",
+      "chiuso",
+      "chiusa",
+      "riesco",
+      "certo"
+     ],
+     "next": "when",
+     "reply": [
+      "Perfetto, il peggio è passato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Gira?"
+   ],
+   "hint": "Say if it works: Sì, fatto. / No, è bloccato.",
+   "model": "Sì, l'ho trovato, adesso è chiuso.",
+   "otherwise": "when"
+  },
+  {
+   "id": "when",
+   "say": [
+    "Guardi, prima di giovedì non ce la faccio. Giovedì mattina Le va bene?",
+    "Questa settimana ho il calendario pieno: prima di giovedì mattina non riesco. Va bene per Lei?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "urgente",
+      "prima",
+      "oggi",
+      "domani",
+      "subito",
+      "non posso aspettare",
+      "impossibile",
+      "troppo tardi",
+      "stasera",
+      "emergenza",
+      "allagato",
+      "allagata",
+      "adesso"
+     ],
+     "next": "urgent"
+    },
+    {
+     "match": [
+      "pomeriggio",
+      "lavoro",
+      "mattina no",
+      "mattina non posso",
+      "giovedì non posso",
+      "venerdì",
+      "non ci sono",
+      "sera",
+      "dopo le",
+      "sabato"
+     ],
+     "next": "price",
+     "reply": [
+      "Allora facciamo nel pomeriggio, dopo le cinque: finisco da un altro cliente e arrivo."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "va bene",
+      "giovedì",
+      "d'accordo",
+      "perfetto",
+      "benissimo",
+      "certo",
+      "okay"
+     ],
+     "next": "price",
+     "reply": [
+      "Bene, lo segno."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Giovedì mattina può andare, o è urgente?"
+   ],
+   "hint": "Accept or push back: È urgente, non può venire prima?",
+   "model": "Mi dispiace, ma è urgente. Non può venire prima?",
+   "otherwise": "price"
+  },
+  {
+   "id": "urgent",
+   "say": [
+    "Capisco, ma sono dall'altra parte della città. Mi spieghi: che danni sta facendo l'acqua?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "poco",
+      "pochi",
+      "niente",
+      "nessuno",
+      "secchio",
+      "qualche goccia",
+      "gocce",
+      "chiuso l'acqua",
+      "acqua chiusa"
+     ],
+     "next": "price",
+     "reply": [
+      "Allora con un secchio arriviamo a giovedì senza problemi."
+     ]
+    },
+    {
+     "match": [
+      "vicino",
+      "vicina",
+      "vicini",
+      "sotto",
+      "soffitto",
+      "piano di sotto",
+      "muro",
+      "parete",
+      "pavimento",
+      "parquet",
+      "bagno",
+      "cucina",
+      "corridoio",
+      "mobili",
+      "corrente",
+      "elettricità",
+      "luce",
+      "bambini",
+      "bambino",
+      "neonato",
+      "tutto",
+      "dappertutto",
+      "casa"
+     ],
+     "next": "price",
+     "reply": [
+      "Va bene, mi ha convinto: passo stasera dopo le otto. È una chiamata urgente, però, e costa di più."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Arriva anche dai vicini?"
+   ],
+   "hint": "Give a good reason: L'acqua arriva dal vicino di sotto.",
+   "model": "L'acqua sta arrivando nel soffitto del vicino di sotto.",
+   "otherwise": "price",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "price",
+   "say": [
+    "Le dico subito il prezzo: cinquanta euro solo per venire, più il lavoro. D'accordo?",
+    "La chiamata costa cinquanta euro, il lavoro è a parte. Le va bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chiamo un altro",
+      "un altro idraulico",
+      "lascio perdere",
+      "lasciamo stare",
+      "ci devo pensare",
+      "no grazie",
+      "non mi va bene"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
+      "caro",
+      "cara",
+      "troppo",
+      "sconto",
+      "tanto"
+     ],
+     "next": "address",
+     "reply": [
+      "Lo so, ma i cinquanta euro li tolgo dal conto se il lavoro lo faccio io."
+     ]
+    },
+    {
+     "match": [
+      "preventivo",
+      "quanto in tutto",
+      "totale",
+      "quanto costa il lavoro",
+      "in tutto",
+      "più o meno"
+     ],
+     "next": "address",
+     "reply": [
+      "Le faccio il preventivo sul posto, prima di toccare qualcosa."
+     ]
+    },
+    {
+     "match": [
+      "fattura",
+      "ricevuta"
+     ],
+     "next": "address",
+     "reply": [
+      "Certo, Le faccio la fattura."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "va bene",
+      "d'accordo",
+      "okay",
+      "certo",
+      "perfetto"
+     ],
+     "next": "address",
+     "reply": [
+      "Bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Cinquanta euro per la chiamata: va bene?"
+   ],
+   "hint": "Agree, or ask: Va bene, ma mi può fare un preventivo?",
+   "model": "Va bene, ma mi può fare un preventivo prima di cominciare?",
+   "otherwise": "address"
+  },
+  {
+   "id": "address",
+   "say": [
+    "Mi dà l'indirizzo e il nome sul campanello?",
+    "Allora mi dica via, numero e nome sul campanello."
+   ],
+   "expect": [
+    {
+     "match": [
+      "via",
+      "viale",
+      "piazza",
+      "corso",
+      "campanello"
+     ],
+     "next": "bye",
+     "reply": [
+      "Segnato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "In che via abita?"
+   ],
+   "hint": "Give street, number and name: Via Roma, otto. Sul campanello c'è scritto Bianchi.",
+   "model": "Via Roma, numero otto. Sul campanello c'è scritto Bianchi.",
+   "otherwise": "bye",
+   "anything": true,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Bene, La chiamo mezz'ora prima di arrivare. E tenga un secchio a portata di mano! A presto.",
+    "Perfetto. Prima di partire Le faccio uno squillo. Arrivederci!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Come vuole, nessun problema. Se cambia idea, sa dove trovarmi. Arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa",
+    "quanto viene",
+    "che prezzo"
+   ],
+   "say": [
+    "Cinquanta euro la chiamata, più il lavoro."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto dura",
+    "quanto ci mette"
+   ],
+   "say": [
+    "Di solito un'ora, se ho il pezzo giusto."
+   ]
+  },
+  {
+   "match": [
+    "cosa devo fare",
+    "che cosa faccio",
+    "cosa faccio intanto"
+   ],
+   "say": [
+    "Intanto chiuda l'acqua e metta un secchio sotto."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "contanti",
+    "bancomat"
+   ],
+   "say": [
+    "Può pagare come vuole, anche con la carta."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Il rubinetto perde.",
+   "en": "The tap is leaking."
+  },
+  {
+   "it": "Ho chiuso l'acqua.",
+   "en": "I've turned the water off."
+  },
+  {
+   "it": "È urgente.",
+   "en": "It's urgent."
+  },
+  {
+   "it": "Non può venire prima?",
+   "en": "Can't you come sooner?"
+  },
+  {
+   "it": "Mi può fare un preventivo?",
+   "en": "Can you give me a quote?"
+  }
+ ]
+}

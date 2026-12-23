@@ -858,7 +858,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
             ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, speak = said, second = e.manVoice)
         }
         e.promptHelp?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        if (e.keywords.isNotEmpty()) {
+        if (e.keywords.isNotEmpty() && e.showKeywords) {
             Text(
                 "Try to use: " + e.keywords.joinToString(", ") { Grader.keywordLabel(it) },
                 style = MaterialTheme.typography.bodyMedium,
@@ -873,7 +873,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
                 val (verdict, used) = Grader.gradeKeywords(alternatives, e.keywords)
                 val heard = alternatives.firstOrNull().orEmpty()
                 val note = heardNote(heard) +
-                    (if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else "") +
+                    (if (e.keywords.isNotEmpty() && e.showKeywords) "\nKeywords used: ${used.size} of ${e.keywords.size}" else "") +
                     SaidEnough.nudge(heard, e.modelAnswer)?.let { "\n$it" }.orEmpty()
                 if (followUp) question = FollowUp.after(heard)
                 actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer", guesses = alternatives))

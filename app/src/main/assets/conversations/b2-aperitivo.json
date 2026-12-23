@@ -1,0 +1,769 @@
+{
+ "id": "b2-aperitivo",
+ "title": "Un aperitivo con sconosciuti",
+ "level": "B2",
+ "setting": "At Marta's aperitivo you know nobody but her. Davide, a cook, starts talking to you.",
+ "goal": "Keep a conversation going with someone new: tell something, react, and decide whether to meet again.",
+ "partner": "Davide",
+ "partnerVoice": "man",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Ma guarda chi si rivede! Agli aperitivi di Marta ci si ritrova sempre. Non te l'ho mai chiesto: tu come la conosci, Marta?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ciao! Mi sa che non ci conosciamo: io sono Davide. E tu come conosci Marta?",
+    "Finalmente una faccia nuova! Piacere, Davide. Tu come conosci Marta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non la conosco",
+      "appena",
+      "conosco poco",
+      "accompagno",
+      "accompagnato",
+      "accompagnata",
+      "mi ha portato",
+      "nessuno"
+     ],
+     "next": "italy",
+     "reply": [
+      "Allora siamo in due a sentirci un po' fuori posto."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "lavoriamo",
+      "collega",
+      "colleghi",
+      "colleghe",
+      "ufficio",
+      "azienda"
+     ],
+     "next": "italy",
+     "reply": [
+      "Colleghi! Allora sai com'è prima del caffè."
+     ]
+    },
+    {
+     "match": [
+      "università",
+      "scuola",
+      "studiato",
+      "liceo",
+      "compagna",
+      "compagni",
+      "corso",
+      "lezioni"
+     ],
+     "next": "italy",
+     "reply": [
+      "Dai banchi di scuola: chissà quante ne sapete l'uno dell'altra."
+     ]
+    },
+    {
+     "match": [
+      "amico",
+      "amica",
+      "amici",
+      "vicina",
+      "vicino",
+      "vicini",
+      "palestra",
+      "coro",
+      "vacanza",
+      "viaggio",
+      "tramite",
+      "attraverso",
+      "festa",
+      "coinquilina",
+      "abita"
+     ],
+     "next": "italy",
+     "reply": [
+      "Com'è piccolo il mondo.",
+      "Marta conosce mezza città, non c'è niente da fare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vi siete conosciuti al lavoro, o per caso?"
+   ],
+   "hint": "Say how you met: L'ho conosciuta a un corso di yoga. / Siamo colleghi.",
+   "model": "L'ho conosciuta tre anni fa a un corso, e da allora siamo amici.",
+   "otherwise": "italy",
+   "open": true,
+   "followUp": [
+    "E vi vedete spesso?"
+   ],
+   "minContent": 1
+  },
+  {
+   "id": "italy",
+   "say": [
+    "Io con Marta ho fatto il liceo, ti lascio immaginare. Senti, toglimi una curiosità: visti da fuori, noi italiani come siamo?",
+    "Io la conosco dai tempi del liceo. Ma dimmi una cosa, sinceramente: che effetto ti fanno gli italiani?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "rumorosi",
+      "rumore",
+      "gridate",
+      "parlate forte",
+      "ritardo",
+      "traffico",
+      "burocrazia",
+      "disordine",
+      "disordinati",
+      "caotici",
+      "caos",
+      "lenti",
+      "complicati",
+      "politica",
+      "non siete puntuali",
+      "non puntuali",
+      "parlate troppo",
+      "troppo"
+     ],
+     "next": "job",
+     "reply": [
+      "Non posso darti torto, purtroppo."
+     ]
+    },
+    {
+     "match": [
+      "simpatici",
+      "gentili",
+      "aperti",
+      "accoglienti",
+      "calorosi",
+      "generosi",
+      "ospitali",
+      "bravi",
+      "allegri",
+      "cordiali",
+      "amichevoli"
+     ],
+     "next": "job",
+     "reply": [
+      "Questo lo dico a mia madre! Aspetta di vederci in coda alle poste."
+     ]
+    },
+    {
+     "match": [
+      "mangiare",
+      "cibo",
+      "cucina",
+      "cucinare",
+      "mangiate",
+      "caffè",
+      "vino"
+     ],
+     "next": "job",
+     "reply": [
+      "Eh, a tavola diamo il meglio."
+     ]
+    },
+    {
+     "match": [
+      "gesti",
+      "mani",
+      "famiglia",
+      "mamma",
+      "belli",
+      "eleganti",
+      "moda",
+      "vestiti"
+     ],
+     "next": "job",
+     "reply": [
+      "Vedi? Certe leggende hanno un fondo di verità."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dai, un pregio e un difetto."
+   ],
+   "hint": "Give one good and one bad side: Siete molto aperti, ma arrivate sempre in ritardo.",
+   "model": "Siete molto accoglienti, anche se a volte arrivate un po' in ritardo.",
+   "otherwise": "job",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "job",
+   "say": [
+    "Io faccio il cuoco, quindi stasera è la prima volta in un mese che mangio seduto. E tu di che cosa ti occupi?",
+    "Io lavoro in cucina, in un ristorante. E tu, che cosa fai nella vita?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "cerco lavoro",
+      "cercando lavoro",
+      "cercando un lavoro",
+      "senza lavoro",
+      "disoccupato",
+      "disoccupata",
+      "licenziato",
+      "licenziata"
+     ],
+     "next": "story",
+     "reply": [
+      "In bocca al lupo, allora. Al ristorante cercano sempre qualcuno, se ti va."
+     ]
+    },
+    {
+     "match": [
+      "studio",
+      "studente",
+      "studentessa",
+      "università",
+      "dottorato"
+     ],
+     "next": "story",
+     "reply": [
+      "Studiare: allora sai che cosa vuol dire dormire poco."
+     ]
+    },
+    {
+     "match": [
+      "pensione",
+      "pensionato",
+      "pensionata"
+     ],
+     "next": "story",
+     "reply": [
+      "Che invidia! Io conto gli anni."
+     ]
+    },
+    {
+     "match": [
+      "casa",
+      "figli",
+      "bambini",
+      "mamma",
+      "papà"
+     ],
+     "next": "story",
+     "reply": [
+      "Quello è un lavoro a tempo pieno, altro che cucina."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "lavoro in",
+      "lavoro per",
+      "faccio",
+      "insegno",
+      "insegnante",
+      "ingegnere",
+      "medico",
+      "infermiere",
+      "infermiera",
+      "ufficio",
+      "banca",
+      "azienda",
+      "mi occupo",
+      "programmatore",
+      "informatica",
+      "avvocato",
+      "commesso",
+      "commessa",
+      "artista",
+      "sono un",
+      "sono una"
+     ],
+     "next": "story",
+     "reply": [
+      "Ah, un mondo che conosco poco. Un giorno me lo spieghi bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lavori, studi?"
+   ],
+   "hint": "Say what you do and add a detail: Lavoro in una banca, ma sogno di aprire una libreria.",
+   "model": "Mi occupo di informatica: lavoro quasi sempre da casa.",
+   "otherwise": "story",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "story",
+   "say": [
+    "Una volta, a un matrimonio, la torta è caduta davanti a duecento persone, e l'avevo fatta io. A te è mai capitata una figuraccia del genere?",
+    "La mia figuraccia peggiore? Una torta nuziale finita per terra davanti a tutti. E la tua?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "mai",
+      "non mi ricordo",
+      "non ricordo",
+      "non mi viene",
+      "nessuna"
+     ],
+     "next": "walk",
+     "reply": [
+      "Beh, meglio così. O forse hai solo buoni amici che non te lo dicono."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "una volta",
+      "quando",
+      "ero",
+      "ho detto",
+      "ho sbagliato",
+      "ho dimenticato",
+      "ho confuso",
+      "sono caduto",
+      "sono caduta",
+      "anno scorso",
+      "capitato",
+      "capitata",
+      "tante volte",
+      "spesso",
+      "sempre",
+      "continuamente",
+      "molte volte"
+     ],
+     "next": "ending"
+    }
+   ],
+   "reprompt": [
+    "Dai, almeno una piccola."
+   ],
+   "hint": "Tell it: Una volta ho confuso due parole e tutti hanno riso.",
+   "model": "Una volta ho sbagliato parola, e invece di anni ho detto un'altra cosa: tutti hanno riso.",
+   "otherwise": "walk",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "ending",
+   "say": [
+    "No, non ci credo! E tu come hai reagito?",
+    "Ma dai! E poi com'è finita?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "finta",
+      "finta di niente"
+     ],
+     "next": "walk",
+     "reply": [
+      "Fare finta di niente: un classico, e funziona sempre."
+     ]
+    },
+    {
+     "match": [
+      "riso",
+      "ridere",
+      "risata",
+      "scherzo",
+      "divertente",
+      "scherzato"
+     ],
+     "next": "walk",
+     "reply": [
+      "È l'unico modo: riderci sopra."
+     ]
+    },
+    {
+     "match": [
+      "vergogna",
+      "vergognato",
+      "vergognata",
+      "rosso",
+      "rossa",
+      "scappato",
+      "scappata",
+      "imbarazzo",
+      "imbarazzato",
+      "imbarazzata",
+      "morire",
+      "andato via",
+      "andata via"
+     ],
+     "next": "walk",
+     "reply": [
+      "Ti capisco, io volevo nascondermi in cucina."
+     ]
+    },
+    {
+     "match": [
+      "scusa",
+      "scusato",
+      "scusata",
+      "chiesto scusa"
+     ],
+     "next": "walk",
+     "reply": [
+      "Chiedere scusa è sempre la mossa giusta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "E gli altri che cosa hanno detto?"
+   ],
+   "hint": "Finish the story: Alla fine ci abbiamo riso sopra.",
+   "model": "Volevo sparire, ma alla fine ci abbiamo riso sopra tutti.",
+   "otherwise": "walk",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "walk",
+   "say": [
+    "Senti, domenica andiamo in cinque o sei a camminare in collina, e dopo si mangia da me. Ti va di venire?",
+    "Domenica facciamo una camminata tra amici, e poi cucino io. Perché non vieni anche tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "impegno",
+      "impegni",
+      "parto",
+      "domenica lavoro",
+      "non mi piace camminare",
+      "peccato",
+      "purtroppo",
+      "non amo",
+      "non cammino",
+      "non mi va",
+      "non sono il tipo",
+      "non sono in forma"
+     ],
+     "next": "other"
+    },
+    {
+     "match": [
+      "dipende",
+      "lunga",
+      "lontano",
+      "difficile",
+      "a che ora",
+      "quanto",
+      "quanti chilometri",
+      "forse",
+      "allenamento"
+     ],
+     "next": "bring",
+     "reply": [
+      "Niente paura: sono due ore con calma, e la metà del tempo si chiacchiera."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "volentieri",
+      "certo",
+      "perché no",
+      "mi piacerebbe",
+      "con piacere",
+      "bella idea",
+      "ci sto",
+      "ci vengo",
+      "vengo",
+      "buona idea"
+     ],
+     "next": "bring",
+     "reply": [
+      "Evviva!",
+      "Grande, più siamo meglio è."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Domenica, in collina: ci stai?"
+   ],
+   "hint": "Accept, or refuse kindly: Mi piacerebbe, ma domenica ho già un impegno.",
+   "model": "Volentieri! È una camminata lunga?",
+   "otherwise": "bring"
+  },
+  {
+   "id": "other",
+   "say": [
+    "Peccato! Allora facciamo un'altra volta. Quando ti va meglio, durante la settimana o nel weekend?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "settimana",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sera",
+      "sere"
+     ],
+     "next": "number",
+     "reply": [
+      "Una sera si può fare: il lunedì il ristorante è chiuso."
+     ]
+    },
+    {
+     "match": [
+      "weekend",
+      "sabato",
+      "domenica",
+      "fine settimana",
+      "prossima"
+     ],
+     "next": "number",
+     "reply": [
+      "Allora ti avviso per la prossima camminata."
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "dipende",
+      "ti faccio sapere",
+      "vediamo"
+     ],
+     "next": "number",
+     "reply": [
+      "Nessuna fretta, quando capita."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una sera, magari?"
+   ],
+   "hint": "Suggest a moment: Per me va meglio una sera in settimana.",
+   "model": "Per me va meglio una sera in settimana.",
+   "otherwise": "number"
+  },
+  {
+   "id": "bring",
+   "say": [
+    "Allora è deciso. Ognuno porta qualcosa: tu che cosa porteresti?",
+    "Perfetto. Unica regola: ognuno porta qualcosa. Tu a che cosa pensi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non so cucinare",
+      "non cucino",
+      "comprare",
+      "compro",
+      "pane",
+      "non so",
+      "non lo so"
+     ],
+     "next": "number",
+     "reply": [
+      "Il pane! Nessuno ci pensa mai, e invece serve sempre."
+     ]
+    },
+    {
+     "match": [
+      "vino",
+      "birra",
+      "bere",
+      "bottiglia",
+      "acqua"
+     ],
+     "next": "number",
+     "reply": [
+      "Con quello non si sbaglia mai."
+     ]
+    },
+    {
+     "match": [
+      "dolce",
+      "torta",
+      "tiramisù",
+      "biscotti",
+      "gelato",
+      "cioccolato",
+      "frutta"
+     ],
+     "next": "number",
+     "reply": [
+      "Il dolce! Purché non cada, questa volta."
+     ]
+    },
+    {
+     "match": [
+      "insalata",
+      "formaggio",
+      "salame",
+      "prosciutto",
+      "olive",
+      "piatto",
+      "ricetta",
+      "specialità",
+      "pasta",
+      "verdura"
+     ],
+     "next": "number",
+     "reply": [
+      "Mi hai già fatto venire fame."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un dolce, qualcosa da bere?"
+   ],
+   "hint": "Say what you'd bring: Potrei portare un dolce tipico del mio paese.",
+   "model": "Potrei portare un dolce tipico del mio paese.",
+   "otherwise": "number",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "number",
+   "say": [
+    "Ti scrivo io, così hai il mio numero? O preferisci che ci sentiamo tramite Marta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "tramite marta",
+      "con marta",
+      "marta",
+      "preferisco marta"
+     ],
+     "next": "bye",
+     "reply": [
+      "Nessun problema, ci pensa lei come sempre."
+     ]
+    },
+    {
+     "match": [
+      "ti scrivo io",
+      "ti chiamo io",
+      "dammi il tuo",
+      "il tuo numero"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, allora te lo detto prima di andare via."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "scrivimi",
+      "certo",
+      "va bene",
+      "okay",
+      "volentieri",
+      "il mio numero",
+      "d'accordo",
+      "perfetto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ci scriviamo?"
+   ],
+   "hint": "Choose: Scrivimi pure, ti do il mio numero.",
+   "model": "Scrivimi pure, ti do il mio numero.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Adesso vado a salvare le ultime olive prima che finiscano. Mi ha fatto piacere parlare con te!",
+    "Vado a cercare qualcosa da bere. È stato bello conoscerti un po' meglio!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "come ti chiami",
+    "qual è il tuo nome"
+   ],
+   "say": [
+    "Davide, te l'ho detto troppo in fretta!"
+   ]
+  },
+  {
+   "match": [
+    "dove lavori",
+    "quale ristorante",
+    "che ristorante"
+   ],
+   "say": [
+    "In un ristorante piccolo dietro la stazione, dieci tavoli in tutto."
+   ]
+  },
+  {
+   "match": [
+    "cosa cucini",
+    "che cosa cucini",
+    "il tuo piatto"
+   ],
+   "say": [
+    "La mia passione sono le paste fatte in casa."
+   ]
+  },
+  {
+   "match": [
+    "ti piace il tuo lavoro",
+    "ti piace cucinare",
+    "ti piace fare il cuoco"
+   ],
+   "say": [
+    "Lo adoro, ma a fine serata non chiedermi di cucinare."
+   ]
+  },
+  {
+   "match": [
+    "sei di qui",
+    "di dove sei",
+    "da dove vieni"
+   ],
+   "say": [
+    "Sono nato qui a due strade, non sono andato lontano."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "L'ho conosciuta tramite un'amica.",
+   "en": "I met her through a friend."
+  },
+  {
+   "it": "Toglimi una curiosità.",
+   "en": "Satisfy my curiosity."
+  },
+  {
+   "it": "Di che cosa ti occupi?",
+   "en": "What do you do?"
+  },
+  {
+   "it": "Alla fine ci abbiamo riso sopra.",
+   "en": "In the end we laughed about it."
+  },
+  {
+   "it": "Mi piacerebbe, ma ho già un impegno.",
+   "en": "I'd love to, but I already have plans."
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+ "id": "b1-anagrafe",
+ "title": "All'anagrafe",
+ "level": "B1",
+ "setting": "You have just moved to a new town. At the town hall you register your new address.",
+ "goal": "Say what you need, give your details and ask the clerk one question.",
+ "partner": "l'impiegata",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Buongiorno, ci rivediamo! Mi dica, di che cosa ha bisogno oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, numero quarantadue? Prego, mi dica.",
+    "Il prossimo! Buongiorno, di che cosa ha bisogno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "residenza",
+      "trasferito",
+      "trasferita",
+      "traslocato",
+      "cambiato casa",
+      "cambiare casa",
+      "cambio di indirizzo",
+      "nuovo indirizzo",
+      "nuova casa"
+     ],
+     "next": "docs",
+     "reply": [
+      "La residenza: è lo sportello giusto.",
+      "Va bene, facciamo il cambio di residenza."
+     ]
+    },
+    {
+     "match": [
+      "carta d'identità",
+      "carta di identità",
+      "certificato",
+      "documento"
+     ],
+     "next": "docs",
+     "reply": [
+      "Per quello serve prima la residenza qui. Cominciamo da lì."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mi scusi, è qui per la residenza?"
+   ],
+   "hint": "Say you have moved: Mi sono trasferito qui e vorrei cambiare la residenza.",
+   "model": "Buongiorno, ho cambiato casa e vorrei chiedere la residenza.",
+   "otherwise": "docs"
+  },
+  {
+   "id": "docs",
+   "say": [
+    "Mi servono un documento e il codice fiscale. Li ha con sé?",
+    "Ha con sé un documento e il codice fiscale?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non ho",
+      "non ce l'ho",
+      "non li ho",
+      "manca",
+      "dimenticato",
+      "dimenticata",
+      "a casa",
+      "solo il passaporto",
+      "solo la carta",
+      "solo il documento",
+      "no",
+      "codice fiscale no",
+      "codice no",
+      "passaporto no",
+      "documento no",
+      "non li ho tutti"
+     ],
+     "next": "missing"
+    },
+    {
+     "match": [
+      "sì",
+      "ecco",
+      "eccoli",
+      "certo",
+      "ho tutto",
+      "passaporto",
+      "carta d'identità",
+      "codice fiscale"
+     ],
+     "next": "address",
+     "reply": [
+      "Perfetto, grazie.",
+      "Grazie, è tutto in ordine."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha il documento e il codice fiscale?"
+   ],
+   "hint": "Say whether you have them: Sì, eccoli. / Ho solo il passaporto.",
+   "model": "Ho solo il passaporto, il codice fiscale non ce l'ho.",
+   "otherwise": "address"
+  },
+  {
+   "id": "missing",
+   "say": [
+    "Allora Le manca un documento, e senza quello la pratica si ferma. Come possiamo fare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "telefono",
+      "foto",
+      "fotografia",
+      "cellulare"
+     ],
+     "next": "address",
+     "reply": [
+      "Una foto va benissimo, per oggi."
+     ]
+    },
+    {
+     "match": [
+      "mandare",
+      "mando",
+      "email",
+      "posta",
+      "spedire",
+      "inviare"
+     ],
+     "next": "address",
+     "reply": [
+      "Sì, me lo può mandare per posta elettronica."
+     ]
+    },
+    {
+     "match": [
+      "tornare",
+      "torno",
+      "domani",
+      "ripassare",
+      "ripasso",
+      "portare",
+      "porto",
+      "più tardi",
+      "dopo"
+     ],
+     "next": "address",
+     "reply": [
+      "Va bene. Intanto comincio la pratica, così domani facciamo prima."
+     ]
+    },
+    {
+     "match": [
+      "a memoria",
+      "numero"
+     ],
+     "next": "address",
+     "reply": [
+      "Con il numero posso cominciare, il documento me lo porta domani."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Può mandarmelo, o preferisce tornare?"
+   ],
+   "hint": "Find a way: Posso mandarlo per email? / Posso tornare domani?",
+   "model": "Posso tornare domani mattina con il documento?",
+   "otherwise": "address",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "address",
+   "say": [
+    "Mi dice il nuovo indirizzo, per favore?",
+    "Qual è il nuovo indirizzo? Via e numero."
+   ],
+   "expect": [
+    {
+     "match": [
+      "via",
+      "viale",
+      "piazza",
+      "corso",
+      "vicolo",
+      "largo"
+     ],
+     "next": "since",
+     "reply": [
+      "Ecco fatto, l'ho scritto.",
+      "Bene, scritto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Come si chiama la via?"
+   ],
+   "hint": "Give a street and a number: Via Garibaldi, dodici.",
+   "model": "Via Garibaldi, numero dodici.",
+   "otherwise": "since",
+   "anything": true
+  },
+  {
+   "id": "since",
+   "say": [
+    "E da quando abita lì?",
+    "Da quanto tempo ci abita?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mese",
+      "mesi",
+      "anno",
+      "anni",
+      "estate",
+      "tanto tempo"
+     ],
+     "next": "home",
+     "reply": [
+      "È un po' in ritardo, ma si sistema."
+     ]
+    },
+    {
+     "match": [
+      "ieri",
+      "giorno",
+      "giorni",
+      "settimana",
+      "settimane",
+      "oggi",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "poco",
+      "appena"
+     ],
+     "next": "home",
+     "reply": [
+      "Allora è in tempo: ci sono venti giorni per dirlo al Comune."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da una settimana, da un mese?"
+   ],
+   "hint": "Say since when: Da una settimana. / Dal primo del mese.",
+   "model": "Abito lì da una settimana.",
+   "otherwise": "home",
+   "anything": true
+  },
+  {
+   "id": "home",
+   "say": [
+    "La casa è sua o è in affitto?",
+    "È in affitto, o la casa è di sua proprietà?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "amico",
+      "amica",
+      "genitori",
+      "famiglia",
+      "ragazzo",
+      "ragazza",
+      "marito",
+      "moglie",
+      "compagno",
+      "compagna",
+      "parenti",
+      "ospite",
+      "coinquilino",
+      "coinquilina",
+      "coinquilini"
+     ],
+     "next": "visit",
+     "reply": [
+      "Allora serve anche la firma di chi abita già lì."
+     ]
+    },
+    {
+     "match": [
+      "affitto",
+      "contratto",
+      "inquilino",
+      "inquilina",
+      "proprietario",
+      "in affitto",
+      "affittata"
+     ],
+     "next": "visit",
+     "reply": [
+      "Allora mi serve una copia del contratto. Me la può portare con calma."
+     ]
+    },
+    {
+     "match": [
+      "mia",
+      "nostra",
+      "comprata",
+      "comprato",
+      "proprietà",
+      "mutuo"
+     ],
+     "next": "visit",
+     "reply": [
+      "Auguri per la casa nuova!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Paga un affitto?"
+   ],
+   "hint": "Say whose it is: È in affitto. / È mia. / Abito da un amico.",
+   "model": "È in affitto, ho un contratto di un anno.",
+   "otherwise": "visit"
+  },
+  {
+   "id": "visit",
+   "say": [
+    "Nei prossimi giorni passerà un vigile a controllare che abita davvero lì. Quando è in casa, di solito?",
+    "Un vigile verrà a vedere se abita lì. In quali orari La trova in casa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sempre",
+      "lavoro da casa",
+      "tutto il giorno"
+     ],
+     "next": "ask",
+     "reply": [
+      "Benissimo, così è facile."
+     ]
+    },
+    {
+     "match": [
+      "mattina",
+      "pomeriggio",
+      "sera",
+      "dopo le",
+      "alle",
+      "dalle",
+      "prima delle",
+      "weekend",
+      "fine settimana",
+      "sabato",
+      "domenica",
+      "pranzo",
+      "cena",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì"
+     ],
+     "next": "ask",
+     "reply": [
+      "Lo scrivo nelle note.",
+      "Bene, lo segno per il vigile."
+     ]
+    },
+    {
+     "match": [
+      "mai",
+      "lavoro",
+      "non ci sono",
+      "non sono",
+      "non lo so",
+      "dipende",
+      "turni"
+     ],
+     "next": "ask",
+     "reply": [
+      "Allora scrivo il suo numero di telefono, così La chiama prima."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È in casa la mattina o la sera?"
+   ],
+   "hint": "Say when you are at home: Di solito sono in casa dopo le sei.",
+   "model": "Lavoro fino alle cinque, di solito sono in casa dopo le sei.",
+   "otherwise": "ask",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "ask",
+   "say": [
+    "Ecco, manca solo la firma. C'è qualcosa che vuole chiedermi?",
+    "Abbiamo quasi finito. Ha qualche domanda?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "quanto tempo",
+      "quanto ci vuole",
+      "quando è pronta",
+      "quando sarà",
+      "giorni"
+     ],
+     "next": "bye",
+     "reply": [
+      "La registrazione è pronta in due giorni, poi c'è il controllo."
+     ]
+    },
+    {
+     "match": [
+      "quanto costa",
+      "pagare",
+      "costa"
+     ],
+     "next": "bye",
+     "reply": [
+      "Niente, la residenza è gratuita."
+     ]
+    },
+    {
+     "match": [
+      "medico",
+      "dottore",
+      "tessera sanitaria"
+     ],
+     "next": "bye",
+     "reply": [
+      "Per il medico deve andare alla ASL, con la ricevuta di oggi."
+     ]
+    },
+    {
+     "match": [
+      "carta d'identità",
+      "appuntamento"
+     ],
+     "next": "bye",
+     "reply": [
+      "Per la carta d'identità si prende un appuntamento sul sito del Comune."
+     ]
+    },
+    {
+     "match": [
+      "rifiuti",
+      "spazzatura",
+      "bidoni"
+     ],
+     "next": "bye",
+     "reply": [
+      "Per i rifiuti c'è l'ufficio al primo piano, qui sopra."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "tutto chiaro",
+      "a posto",
+      "niente",
+      "nessuna",
+      "va bene così",
+      "grazie"
+     ],
+     "next": "bye",
+     "reply": [
+      "Benissimo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vuole sapere altro, per esempio i tempi?"
+   ],
+   "hint": "Ask something: Quanto tempo ci vuole? / Devo pagare qualcosa?",
+   "model": "Sì, quanto tempo ci vuole?",
+   "otherwise": "bye",
+   "invitesQuestions": true,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Firmi qui, per favore. Ecco la ricevuta: la conservi bene. Arrivederci!",
+    "Una firma qui e abbiamo finito. Questa è la ricevuta. Buona giornata, e buona permanenza in città!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto ci vuole"
+   ],
+   "say": [
+    "La registrazione è pronta in due giorni."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "devo pagare",
+    "si paga"
+   ],
+   "say": [
+    "No, la residenza è gratuita."
+   ]
+  },
+  {
+   "match": [
+    "che cos'è il codice fiscale",
+    "cosa è il codice fiscale",
+    "dove prendo il codice fiscale"
+   ],
+   "say": [
+    "È il numero che usa il fisco. Se non ce l'ha, lo dà l'Agenzia delle Entrate."
+   ]
+  },
+  {
+   "match": [
+    "appuntamento"
+   ],
+   "say": [
+    "Per la residenza no, basta prendere il numero."
+   ]
+  },
+  {
+   "match": [
+    "quali documenti",
+    "che documenti",
+    "quale documento"
+   ],
+   "say": [
+    "Un documento d'identità e il codice fiscale."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei cambiare la residenza.",
+   "en": "I'd like to change my registered address."
+  },
+  {
+   "it": "Ecco il documento.",
+   "en": "Here is my ID."
+  },
+  {
+   "it": "Quali documenti servono?",
+   "en": "Which documents are needed?"
+  },
+  {
+   "it": "Abito in affitto.",
+   "en": "I live in a rented place."
+  },
+  {
+   "it": "Quanto tempo ci vuole?",
+   "en": "How long does it take?"
+  }
+ ]
+}

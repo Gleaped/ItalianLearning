@@ -1,0 +1,739 @@
+{
+ "id": "c1-turisti",
+ "title": "Turisti in centro",
+ "level": "C1",
+ "setting": "The mayor wants visitors to pay for a ticket to enter the old town. The owner of a bar on the square disagrees with whatever you say.",
+ "goal": "Defend your view against two objections, concede a point and find common ground.",
+ "partner": "il proprietario del bar",
+ "partnerVoice": "man",
+ "minutes": 8,
+ "start": "greet",
+ "again": [
+  "Rieccola! Il solito caffè, e la solita discussione: il biglietto per entrare in centro. Nel frattempo ha cambiato idea? Lei è a favore o contro?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ha letto il giornale? Il sindaco vuole far pagare un biglietto a chi visita il centro: cinque euro, e numero chiuso. Lei che cosa ne pensa?",
+    "Ecco il caffè. Ha sentito la novità? Un biglietto per entrare in centro, come al museo. Lei è a favore o contro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non sono favorevole",
+      "non sono a favore",
+      "non è giusto",
+      "non è una buona idea"
+     ],
+     "next": "con1",
+     "reply": [
+      "Oh, finalmente qualcuno che ragiona!"
+     ]
+    },
+    {
+     "match": [
+      "non sono contrario",
+      "non sono contraria",
+      "non ho niente in contrario"
+     ],
+     "next": "pro1",
+     "reply": [
+      "Me lo aspettavo. Ma mi lasci dire una cosa."
+     ]
+    },
+    {
+     "match": [
+      "contrario",
+      "contraria",
+      "contro",
+      "assurdo",
+      "assurda",
+      "ridicolo",
+      "sbagliato",
+      "sbagliata",
+      "ingiusto",
+      "ingiusta",
+      "non sono d'accordo",
+      "non mi convince",
+      "inutile",
+      "non serve"
+     ],
+     "next": "con1",
+     "reply": [
+      "Oh, finalmente qualcuno che ragiona!"
+     ]
+    },
+    {
+     "match": [
+      "a favore",
+      "favore",
+      "favorevole",
+      "giusto",
+      "giusta",
+      "d'accordo",
+      "necessario",
+      "necessaria",
+      "troppi",
+      "buona idea",
+      "ottima idea",
+      "sensato",
+      "ragionevole"
+     ],
+     "next": "pro1",
+     "reply": [
+      "Me lo aspettavo. Ma mi lasci dire una cosa."
+     ]
+    },
+    {
+     "match": [
+      "dipende",
+      "da un lato",
+      "da una parte",
+      "capisco",
+      "entrambi",
+      "non saprei"
+     ],
+     "next": "pro1",
+     "reply": [
+      "Un colpo al cerchio e uno alla botte, eh?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "In due parole: a favore o contro?"
+   ],
+   "hint": "Take a position with a nuance: Di per sé non sono contrario, anche se temo che non basti.",
+   "model": "Di per sé mi sembra una misura giusta, anche se temo che da sola non basti.",
+   "otherwise": "pro1",
+   "open": true
+  },
+  {
+   "id": "pro1",
+   "say": [
+    "Lei parla bene, ma io con i turisti ci pago l'affitto. Se ne arrivano la metà, chi me lo paga?",
+    "Bello, sulla carta. Però io vivo di chi passa in questa piazza: se passano in pochi, che cosa faccio, chiudo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "restano",
+      "fermano",
+      "più a lungo",
+      "spendono di più",
+      "qualità",
+      "di più",
+      "mordi e fuggi",
+      "tranquilli",
+      "con calma"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Meno gente, ma che si siede e ordina: sulla carta fila."
+     ]
+    },
+    {
+     "match": [
+      "residenti",
+      "abitanti",
+      "chi vive",
+      "chi ci abita",
+      "tutto l'anno",
+      "gente del posto",
+      "clienti fissi"
+     ],
+     "next": "pro2",
+     "reply": [
+      "I residenti? Ne sono rimasti quattro gatti, e il caffè se lo fanno a casa."
+     ]
+    },
+    {
+     "match": [
+      "comune",
+      "aiuti",
+      "incentivi",
+      "soldi del biglietto",
+      "ricavato",
+      "incasso",
+      "sostegno",
+      "tasse",
+      "finanziare"
+     ],
+     "next": "pro2",
+     "reply": [
+      "Se quei soldi arrivassero davvero a noi, sarei il primo a firmare."
+     ]
+    },
+    {
+     "match": [
+      "capisco",
+      "preoccupazione",
+      "è vero",
+      "ha ragione",
+      "ammetto"
+     ],
+     "next": "pro2",
+     "reply": [
+      "La ringrazio, ma con la comprensione non ci pago le bollette."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Se incasso la metà, come vado avanti?"
+   ],
+   "hint": "Concede, then turn it round: Capisco la Sua preoccupazione, ma chi resta più a lungo spende di più.",
+   "model": "Capisco la Sua preoccupazione, ma chi si ferma più a lungo spende anche di più.",
+   "otherwise": "pro2",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "pro2",
+   "say": [
+    "E poi, mi scusi, una città con la biglietteria non è più una città: è un parco giochi. O sbaglio?",
+    "Un'altra cosa: se per vedere una piazza serve il biglietto, che cosa resta di una città? Un museo a cielo aperto."
+   ],
+   "expect": [
+    {
+     "match": [
+      "già",
+      "lo è già",
+      "museo",
+      "parco giochi",
+      "souvenir",
+      "negozi di",
+      "nessuno ci vive",
+      "svuotata",
+      "svuotato",
+      "affitti",
+      "ha ragione"
+     ],
+     "next": "decide",
+     "reply": [
+      "Su questo, mi costa ammetterlo, ha ragione."
+     ]
+    },
+    {
+     "match": [
+      "sbaglia",
+      "esagera",
+      "non sono d'accordo",
+      "non direi",
+      "cinque euro",
+      "simbolico",
+      "simbolica",
+      "poco",
+      "anche i musei",
+      "altre città"
+     ],
+     "next": "decide",
+     "reply": [
+      "Oggi cinque euro. E domani?"
+     ]
+    },
+    {
+     "match": [
+      "residenti",
+      "gratis",
+      "gratuito",
+      "gratuita",
+      "eccezioni",
+      "chi ci lavora",
+      "esenti"
+     ],
+     "next": "decide",
+     "reply": [
+      "Per chi ci vive resterebbe gratis, va bene. E mia cugina che viene a trovarmi?"
+     ]
+    },
+    {
+     "match": [
+      "proteggere",
+      "tutelare",
+      "patrimonio",
+      "salvaguardare",
+      "conservare",
+      "rispetto"
+     ],
+     "next": "decide",
+     "reply": [
+      "Tutelare, sì. Purché non diventi una scusa per fare cassa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Le sembra normale pagare per una piazza?"
+   ],
+   "hint": "Answer the image: A dire il vero, un parco giochi lo è già.",
+   "model": "A dire il vero, senza più abitanti il centro è già una specie di museo.",
+   "otherwise": "decide",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "con1",
+   "say": [
+    "Però, per onestà: chi ci abita non ne può più. Di notte non si dorme e gli affitti sono alle stelle. A loro che cosa diciamo?",
+    "Attenzione, però: i miei vicini non chiudono occhio e le case costano il doppio di prima. Che cosa rispondiamo a loro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "affitti brevi",
+      "case vacanza",
+      "limitare gli affitti",
+      "appartamenti",
+      "affitti",
+      "piattaforme",
+      "proprietari"
+     ],
+     "next": "con2",
+     "reply": [
+      "Ecco, il nodo vero sono gli affitti, non chi beve un caffè."
+     ]
+    },
+    {
+     "match": [
+      "controlli",
+      "controllare",
+      "multe",
+      "vigili",
+      "orari",
+      "regole",
+      "chiudere prima",
+      "musica",
+      "polizia"
+     ],
+     "next": "con2",
+     "reply": [
+      "Più controlli la notte: li chiedo da anni, e io chiudo a mezzanotte."
+     ]
+    },
+    {
+     "match": [
+      "lavoro",
+      "economia",
+      "posti di lavoro",
+      "vivono di",
+      "soldi",
+      "guadagno"
+     ],
+     "next": "con2",
+     "reply": [
+      "È quello che ripeto sempre. Ma vallo a dire a chi si alza alle sei."
+     ]
+    },
+    {
+     "match": [
+      "ragione",
+      "hanno ragione",
+      "capisco",
+      "comprensibile",
+      "ascoltare",
+      "coinvolgere"
+     ],
+     "next": "con2",
+     "reply": [
+      "Ascoltarli, sì. Anche perché poi votano."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vicini stanchi e case care: che cosa proponiamo?"
+   ],
+   "hint": "Shift the blame: Il vero problema non sono i visitatori, bensì gli affitti brevi.",
+   "model": "Il vero problema non sono tanto i visitatori, quanto gli affitti brevi.",
+   "otherwise": "con2",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "con2",
+   "say": [
+    "E ad agosto, quando in piazza non si riesce nemmeno a camminare? Non mi dirà che va bene così.",
+    "Ammetterà, però, che ad agosto qui davanti non si passa. Senza un limite, come se ne esce?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "altri quartieri",
+      "quartieri",
+      "periferia",
+      "dintorni",
+      "paesi vicini",
+      "distribuire",
+      "altre zone",
+      "altri posti"
+     ],
+     "next": "decide",
+     "reply": [
+      "Mandarli anche altrove: ci sono borghi bellissimi a mezz'ora da qui."
+     ]
+    },
+    {
+     "match": [
+      "bassa stagione",
+      "primavera",
+      "autunno",
+      "inverno",
+      "tutto l'anno",
+      "stagione",
+      "altri mesi"
+     ],
+     "next": "decide",
+     "reply": [
+      "Se venissero a novembre, metterei un altro tavolino fuori."
+     ]
+    },
+    {
+     "match": [
+      "prenotazione",
+      "prenotare",
+      "prenotazioni",
+      "orari",
+      "scaglionare",
+      "gruppi",
+      "autobus",
+      "pullman",
+      "navi"
+     ],
+     "next": "decide",
+     "reply": [
+      "Sui gruppi enormi con l'ombrellino, guardi, Le do ragione."
+     ]
+    },
+    {
+     "match": [
+      "è vero",
+      "ammetto",
+      "ha ragione",
+      "troppi",
+      "limite",
+      "non va bene"
+     ],
+     "next": "decide",
+     "reply": [
+      "Vede? Un limite ci vuole, il punto è quale."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un limite, o più servizi?"
+   ],
+   "hint": "Concede and propose: È innegabile, ma si potrebbero distribuire i visitatori durante l'anno.",
+   "model": "È innegabile, ma basterebbe distribuire meglio i visitatori durante l'anno.",
+   "otherwise": "decide",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "decide",
+   "say": [
+    "Allora facciamo che il sindaco è Lei. Qual è il primo provvedimento che prende?",
+    "Mettiamo che domani tocchi a Lei decidere. Da dove comincerebbe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "affitti",
+      "affitti brevi",
+      "case",
+      "appartamenti",
+      "residenti",
+      "abitanti",
+      "giovani",
+      "famiglie"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Riportare gente ad abitare qui: su questo mi trova d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "biglietto",
+      "ticket",
+      "numero chiuso",
+      "prenotazione",
+      "limite",
+      "agosto",
+      "tassa"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Almeno sia solo nei giorni peggiori, e non tutto l'anno."
+     ]
+    },
+    {
+     "match": [
+      "trasporti",
+      "autobus",
+      "parcheggi",
+      "bagni",
+      "pulizia",
+      "cestini",
+      "servizi",
+      "panchine",
+      "rifiuti"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Bagni pubblici e cestini! Guardi, La voto subito."
+     ]
+    },
+    {
+     "match": [
+      "ascoltare",
+      "assemblea",
+      "parlare",
+      "consultare",
+      "cittadini",
+      "commercianti",
+      "referendum",
+      "tavolo"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Sentire chi ci vive e chi ci lavora: sarebbe una rivoluzione."
+     ]
+    },
+    {
+     "match": [
+      "orari",
+      "rumore",
+      "notte",
+      "controlli",
+      "musica"
+     ],
+     "next": "traveller",
+     "reply": [
+      "Il silenzio dopo mezzanotte lo firmo anch'io."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La prima cosa, la più urgente."
+   ],
+   "hint": "Use the conditional: Comincerei col limitare gli affitti brevi.",
+   "model": "Comincerei col limitare gli affitti brevi, affinché la gente torni ad abitare in centro.",
+   "otherwise": "traveller",
+   "open": true
+  },
+  {
+   "id": "traveller",
+   "say": [
+    "Mi tolga una curiosità: quando è Lei a viaggiare, la foto davanti al monumento con altre mille persone la fa?",
+    "E Lei, quando parte, che tipo di turista è? Uno di quelli in fila alle dieci del mattino?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non viaggio",
+      "non parto",
+      "resto a casa",
+      "viaggio poco",
+      "mai"
+     ],
+     "next": "common",
+     "reply": [
+      "Allora L'aspetto qui ogni mattina."
+     ]
+    },
+    {
+     "match": [
+      "evito",
+      "evitare",
+      "fuori stagione",
+      "bassa stagione",
+      "posti meno",
+      "piccoli",
+      "borghi",
+      "di nascosto",
+      "presto",
+      "alba",
+      "no",
+      "mercati",
+      "gente del posto"
+     ],
+     "next": "common",
+     "reply": [
+      "Se facessero tutti così, noi due non avremmo niente di cui discutere."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "anch'io",
+      "confesso",
+      "ammetto",
+      "faccio",
+      "fila",
+      "colpevole",
+      "come tutti",
+      "purtroppo"
+     ],
+     "next": "common",
+     "reply": [
+      "Almeno è una risposta onesta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Fa la fila come tutti, o la evita?"
+   ],
+   "hint": "Admit it or explain: Confesso che la foto la faccio anch'io, sebbene detesti le code.",
+   "model": "Confesso che la foto la faccio anch'io, sebbene cerchi di partire fuori stagione.",
+   "otherwise": "common",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "common",
+   "say": [
+    "Tutto sommato, su un punto mi pare che siamo d'accordo. Secondo Lei, quale?",
+    "Prima che si raffreddi il caffè: alla fine, su che cosa siamo d'accordo noi due?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "nessuno",
+      "niente",
+      "nessun punto",
+      "non siamo d'accordo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Pazienza! Ci riproviamo al prossimo caffè."
+     ]
+    },
+    {
+     "match": [
+      "affitti",
+      "case",
+      "residenti",
+      "abitanti",
+      "città viva",
+      "vivere",
+      "abitare"
+     ],
+     "next": "bye",
+     "reply": [
+      "Che una città è fatta di chi ci abita: sì, qui Le stringo la mano."
+     ]
+    },
+    {
+     "match": [
+      "limite",
+      "regole",
+      "equilibrio",
+      "misura",
+      "troppi",
+      "controlli",
+      "agosto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Una misura ci vuole. Sulla misura, litighiamo la prossima volta."
+     ]
+    },
+    {
+     "match": [
+      "turismo",
+      "turisti",
+      "lavoro",
+      "economia",
+      "importante",
+      "risorsa",
+      "rispetto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Che senza chi viaggia saremmo tutti più poveri, e non solo in tasca."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Su un punto solo: quale?"
+   ],
+   "hint": "Sum up the common ground: Siamo d'accordo sul fatto che il centro debba restare vivo.",
+   "model": "Direi che siamo d'accordo sul fatto che il centro debba restare abitato.",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 2,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Il caffè lo offro io: discutere con Lei è un piacere, anche quando ha torto. Torni presto!",
+    "Sa che cosa Le dico? Questo caffè è offerto dalla casa. Alla prossima discussione!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa il biglietto",
+    "quanto costerebbe",
+    "quanto si paga"
+   ],
+   "say": [
+    "Cinque euro al giorno, dicono. Per ora."
+   ]
+  },
+  {
+   "match": [
+    "da quando ha il bar",
+    "da quanto tempo ha",
+    "da quanti anni"
+   ],
+   "say": [
+    "Da ventidue anni, e prima di me c'era mio padre."
+   ]
+  },
+  {
+   "match": [
+    "chi non paga",
+    "chi sarebbe esente",
+    "i residenti pagano"
+   ],
+   "say": [
+    "Chi abita o lavora qui non pagherebbe, almeno così scrivono."
+   ]
+  },
+  {
+   "match": [
+    "e lei cosa farebbe",
+    "lei cosa farebbe",
+    "lei che cosa propone"
+   ],
+   "say": [
+    "Io metterei un limite ai gruppi, e lascerei in pace gli altri."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Di per sé mi sembra giusto, anche se…",
+   "en": "In itself it seems right to me, although…"
+  },
+  {
+   "it": "Il vero problema non è tanto…, quanto…",
+   "en": "The real problem isn't so much… as…"
+  },
+  {
+   "it": "È innegabile, ma…",
+   "en": "It's undeniable, but…"
+  },
+  {
+   "it": "Comincerei col limitare gli affitti brevi.",
+   "en": "I would begin by limiting short lets."
+  },
+  {
+   "it": "Siamo d'accordo sul fatto che…",
+   "en": "We agree that…"
+  }
+ ]
+}

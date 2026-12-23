@@ -66,6 +66,24 @@ class RepliesThatFitTest {
         b2-opinione/objection | no non credo | whynot
         b2-sogni/dinner | einstein | you
         b1-assistenza/tech | quando può venire | tech
+        b1-anagrafe/docs | il passaporto sì ma il codice fiscale no | missing
+        b1-anagrafe/visit | non sono mai in casa di giorno | ask
+        b1-idraulico/greet | non ho acqua calda | since
+        b1-idraulico/when | non può venire oggi | urgent
+        b1-idraulico/urgent | per ora niente ho messo un secchio | price
+        b1-idraulico/price | no, troppo caro, chiamo un altro | byeno
+        b1-pronto-soccorso/where | mi fa male il petto | red
+        b1-pronto-soccorso/scale | non è molto forte forse tre | since
+        b1-pronto-soccorso/allergy | non sono allergica a niente ma prendo una pastiglia per la pressione | alone
+        b2-aperitivo/story | sì tante volte | ending
+        b2-aperitivo/walk | mi piacerebbe ma domenica non posso | other
+        b2-aperitivo/walk | non amo camminare | other
+        b2-aperitivo/bring | non so cucinare | number
+        b2-cellulare/greet | non è troppo presto | pro1
+        b2-cellulare/greet | non sono contraria | pro1
+        b2-cellulare/rules | non di notte | mirror
+        c1-turisti/greet | non sono favorevole | con1
+        c1-turisti/decide | niente biglietto ma più autobus | traveller
     """.trimIndent().lines().map { line -> line.split(" | ").map { it.trim() } }
 
     @Test
