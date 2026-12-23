@@ -59,6 +59,26 @@
      "reply": [
       "Che bello!"
      ]
+    },
+    {
+     "match": [
+      "di Londra",
+      "di Roma",
+      "di Milano",
+      "di Manchester",
+      "di Parigi",
+      "di New York",
+      "Inghilterra",
+      "Scozia",
+      "Irlanda",
+      "America",
+      "Stati Uniti",
+      "Germania",
+      "Francia",
+      "Spagna",
+      "Australia"
+     ],
+     "next": "job"
     }
    ],
    "reprompt": [

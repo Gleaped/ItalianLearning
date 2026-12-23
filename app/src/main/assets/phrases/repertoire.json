@@ -1112,6 +1112,135 @@
    "forms": [
     "non mi va"
    ]
+  },
+  {
+   "id": "ci-sta",
+   "it": "ci sta",
+   "en": "sounds good, fair enough",
+   "function": "agree",
+   "level": "B1",
+   "forms": [
+    "ci sta",
+    "ci può stare"
+   ]
+  },
+  {
+   "id": "ci-sto",
+   "it": "ci sto",
+   "en": "count me in",
+   "function": "agree",
+   "level": "B1",
+   "forms": [
+    "ci sto",
+    "ci stiamo"
+   ]
+  },
+  {
+   "id": "dai-va-bene",
+   "it": "dai, va bene",
+   "en": "OK then, go on",
+   "function": "agree",
+   "level": "A2",
+   "forms": [
+    "dai va bene",
+    "dai, va bene",
+    "va bene dai"
+   ]
+  },
+  {
+   "id": "boh",
+   "it": "boh",
+   "en": "no idea (with friends)",
+   "function": "hedge",
+   "level": "A2",
+   "forms": [
+    "boh"
+   ]
+  },
+  {
+   "id": "mah",
+   "it": "mah",
+   "en": "hmm, I'm not so sure",
+   "function": "hedge",
+   "level": "B1",
+   "forms": [
+    "mah"
+   ]
+  },
+  {
+   "id": "mi-sa-che",
+   "it": "mi sa che",
+   "en": "I reckon, I have a feeling that",
+   "function": "hedge",
+   "level": "B1",
+   "forms": [
+    "mi sa che",
+    "mi sa di"
+   ]
+  },
+  {
+   "id": "mica-male",
+   "it": "mica male",
+   "en": "not bad at all",
+   "function": "react",
+   "level": "B1",
+   "forms": [
+    "mica male"
+   ]
+  },
+  {
+   "id": "vabbe",
+   "it": "vabbè",
+   "en": "oh well, never mind",
+   "function": "react",
+   "level": "A2",
+   "forms": [
+    "vabbè",
+    "vabbe",
+    "vabbeh"
+   ]
+  },
+  {
+   "id": "un-sacco",
+   "it": "un sacco di",
+   "en": "loads of",
+   "function": "react",
+   "level": "A2",
+   "forms": [
+    "un sacco"
+   ]
+  },
+  {
+   "id": "niente-di-che",
+   "it": "niente di che",
+   "en": "nothing special",
+   "function": "react",
+   "level": "B1",
+   "forms": [
+    "niente di che"
+   ]
+  },
+  {
+   "id": "a-posto",
+   "it": "a posto",
+   "en": "all good, sorted",
+   "function": "agree",
+   "level": "A2",
+   "forms": [
+    "a posto"
+   ]
+  },
+  {
+   "id": "non-ce-la-faccio",
+   "it": "non ce la faccio",
+   "en": "I can't manage it",
+   "function": "disagree",
+   "level": "B1",
+   "forms": [
+    "non ce la faccio",
+    "non ce la fa",
+    "non ce la facciamo"
+   ]
   }
  ]
 }

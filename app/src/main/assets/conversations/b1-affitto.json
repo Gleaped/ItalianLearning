@@ -344,12 +344,25 @@
    "expect": [
     {
      "match": [
+      "non mi interessa",
+      "ci ho ripensato",
+      "preferisco di no",
+      "ho cambiato idea"
+     ],
+     "next": "noDeal"
+    },
+    {
+     "match": [
       "chiamo",
       "nome",
       "numero",
       "sono",
       "telefono",
-      "cellulare"
+      "cellulare",
+      "tre",
+      "due",
+      "quattro",
+      "cinque"
      ],
      "next": "bye"
     }

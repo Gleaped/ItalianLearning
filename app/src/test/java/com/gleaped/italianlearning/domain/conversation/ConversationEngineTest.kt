@@ -170,6 +170,60 @@ class ConversationEngineTest {
         }
     }
 
+    private fun bare(text: String) = text.lowercase().replace(Regex("[^\\p{L}\\d' ]+"), " ").replace(Regex(" +"), " ").trim()
+
+    /** How many scenes reach their goal when every turn gets the answer of [say]. */
+    private fun goals(say: (scene: String, state: ConvState, turn: Int) -> String?): List<String> = scenarios().map { it.second }.filter { s ->
+        listOf(false, true).any { stripped ->
+            val e = ConversationEngine(s, Random(5))
+            e.open()
+            var turns = 0
+            while (!e.ended && turns < 80) {
+                val text = say(s.id, e.current, turns++) ?: e.fill(e.current.model ?: "Sì, grazie")
+                e.respond(listOf(if (stripped) bare(text) else text))
+            }
+            e.debrief().goalReached
+        }
+    }.map { it.id }
+
+    @Test
+    fun italianThatAnswersNothingReachesNoGoal() {
+        assertEquals(emptyList<String>(), goals { _, _, _ -> "Il mio gatto è sul tavolo" })
+        assertEquals(emptyList<String>(), goals { _, _, _ -> "No, non voglio" })
+        assertEquals(emptyList<String>(), goals { _, _, _ -> "Come si chiama il tuo cane?" })
+        val rambling = listOf(
+            "Ho comprato le scarpe nuove", "Mi piace la pizza", "Fa molto freddo", "Ho sete", "Il treno è in ritardo",
+            "Mio figlio gioca a calcio", "Oggi è martedì", "Ho una bicicletta", "Il mio gatto è sul tavolo",
+        )
+        assertTrue(goals { _, _, turn -> rambling[turn % rambling.size] }.size <= 2)
+    }
+
+    @Test
+    fun goodAnswersInAnybodysWordsReachTheGoal() {
+        val replies = File("src/test/resources/conversation/replies.txt").readLines().filter { ": " in it }
+            .associate { it.substringBefore(": ") to it.substringAfter(": ").split(" | ") }
+        val all = scenarios().map { it.second.id }
+        assertEquals(all, goals { _, _, _ -> null })
+        for (kind in 0..2) assertEquals("kind $kind", all, goals { scene, state, _ -> replies["$scene/${state.id}"]?.get(kind) })
+    }
+
+    @Test
+    fun aRefusalIsNotTakenForAYes() {
+        fun end(scene: String, state: String, said: String): Response {
+            val s = scenarios().first { it.second.id == scene }.second
+            return ConversationEngine(s.copy(start = state), Random(1)).also { it.open() }.respond(listOf(said))
+        }
+        assertTrue(end("b1-affitto", "name", "Ci ho ripensato, non mi interessa più").lines.last().startsWith("Capisco, nessun problema"))
+        assertTrue(end("b1-affitto", "visit", "giovedì non ce la faccio").lines.none { "Perfetto" in it })
+        assertTrue(end("b2-vicino", "react", "Non importa, lasci stare").ended)
+        assertTrue(end("b1-assistenza", "phone", "Non voglio un tecnico").ended)
+        assertFalse(end("a1-presentarsi", "job", "Lavoro in un ospedale come infermiera").lines.any { "dispiace" in it })
+        // A sentence of the learner's own, not a question about the word "torna".
+        assertFalse(end("c1-cena", "end", "Significa che lei torna").kind == Response.Kind.MEANING)
+        assertEquals(Response.Kind.MATCHED, end("b1-vocale", "otherday", "ci sta, dai").kind)
+        assertEquals(Response.Kind.ANSWERED, end("b2-sogni", "place", "e tu cosa faresti").kind)
+    }
+
     @Test
     fun anOpenQuestionTakesAnyRealAnswerAndAsksForMoreAfterAShortOne() {
         val e = scene("c1-intervista")
@@ -286,7 +340,7 @@ class ConversationEngineTest {
     fun theSharedLinesAreShortAndComplete() {
         val lines = PartnerLines.parse(File("src/main/assets/partner/lines.json").readText())
         assertTrue(lines.all.all { it.isNotBlank() && it.length < 45 })
-        assertEquals(lines.all.toSet(), lines.all.toSet() + PartnerLines().run { neutral + interest + followUp.take(1) })
+        assertEquals(lines.all.toSet(), lines.all.toSet() + PartnerLines().run { neutral + followUp.take(1) })
         // Nobody is addressed as tu or Lei, so one set fits every scene.
         assertTrue(lines.all.none { Regex("(?i)\\b(scusi|scusa|dimmi|mi dica|preoccuparti|preoccupi)\\b").containsMatchIn(it) })
     }

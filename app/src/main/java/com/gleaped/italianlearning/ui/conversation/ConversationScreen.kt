@@ -528,6 +528,17 @@ private fun DebriefCard(
                 "Goal: ${scenario.goal}\nAnswered at the first try: ${d.understood}\nNeeded help: ${d.missed}",
                 style = MaterialTheme.typography.bodyMedium,
             )
+            if (d.uncounted > 0) {
+                Text(
+                    if (d.uncounted == 1) {
+                        "One answer went beyond what this scene listens for, so it isn't counted. It may well be fine."
+                    } else {
+                        "${d.uncounted} answers went beyond what this scene listens for, so they aren't counted. They may well be fine."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (d.corrections.isNotEmpty() || grammar.isNotEmpty()) {
                 Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                 d.corrections.forEach { c ->

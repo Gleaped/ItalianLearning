@@ -190,7 +190,13 @@
       "dimenticato",
       "dimenticata",
       "non ci ho pensato",
-      "dormivo"
+      "dormivo",
+      "addormentato",
+      "addormentata",
+      "stanco",
+      "stanca",
+      "lavoro",
+      "riunione"
      ],
      "next": "imagine",
      "reply": [
@@ -247,8 +253,8 @@
     },
     {
      "match": [
-      "comprato",
-      "comprata",
+      "avrei comprato",
+      "comprato una foto",
       "foto",
       "fotografie",
       "quadro"

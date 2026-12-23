@@ -304,6 +304,15 @@
      "reply": [
       "All'aria aperta, che bello!"
      ]
+    },
+    {
+     "match": [
+      "mai a casa",
+      "mai insieme",
+      "lavoriamo",
+      "dormiamo"
+     ],
+     "next": "photo"
     }
    ],
    "reprompt": [
@@ -347,7 +356,8 @@
       "sorride",
       "grande",
       "sembra",
-      "Le somiglia"
+      "Le somiglia",
+      "nipote"
      ],
      "next": "coffee",
      "reply": [

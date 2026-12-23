@@ -376,7 +376,9 @@
       "rilassarsi",
       "ridere",
       "ha ragione tuo fratello",
-      "evasione"
+      "evasione",
+      "con tuo fratello",
+      "con suo fratello"
      ],
      "next": "advice",
      "reply": [
@@ -509,6 +511,14 @@
      "reply": [
       "Segnato. Voglio vedere se i nostri gusti si incontrano."
      ]
+    },
+    {
+     "match": [
+      "non me ne viene in mente",
+      "nessuno",
+      "non saprei quale"
+     ],
+     "next": "bye"
     }
    ],
    "reprompt": [

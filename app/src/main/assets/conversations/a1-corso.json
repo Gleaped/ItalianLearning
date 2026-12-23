@@ -128,7 +128,8 @@
       "cucina",
       "cultura",
       "arte",
-      "opera"
+      "opera",
+      "piace"
      ],
      "next": "free",
      "reply": [
@@ -294,6 +295,13 @@
      "reply": [
       "Bello! Io amo il mare."
      ]
+    },
+    {
+     "match": [
+      "non ho tempo",
+      "poco tempo"
+     ],
+     "next": "morning"
     }
    ],
    "reprompt": [

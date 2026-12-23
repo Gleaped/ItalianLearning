@@ -1,11 +1,10 @@
 {
   "neutral": ["Capisco.", "Ah, capisco."],
   "sorry": ["Mi dispiace.", "Oh, mi dispiace."],
-  "interest": ["Capisco.", "Interessante.", "Ah, interessante."],
-  "followUp": ["Come mai?", "In che senso?", "Per esempio?"],
+  "followUp": ["Cioè?", "E quindi?", "In che senso?"],
   "wait": ["Certo, con calma.", "Nessuna fretta."],
-  "noProblem": ["Non c'è problema.", "Non importa, capita."],
-  "dontKnow": ["Questo non lo so, mi dispiace.", "Questo dovrei controllarlo."],
+  "noProblem": ["Non c'è problema.", "Nessun problema."],
+  "dontKnow": ["Questo non lo so, mi dispiace.", "Mah, non saprei."],
   "inItalian": ["Proviamo in italiano.", "In italiano, piano piano."],
   "moveOn": ["Va bene, andiamo avanti.", "Non importa, andiamo avanti."],
   "howToSay": ["Certo.", "Ecco."]

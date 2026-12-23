@@ -28,7 +28,14 @@
       "opinione",
       "trovo",
       "mi sembra",
-      "parere"
+      "parere",
+      "d'accordo",
+      "contrario",
+      "contraria",
+      "favorevole",
+      "buona idea",
+      "pessima idea",
+      "secondo me"
      ],
      "next": "why",
      "reply": [
@@ -74,7 +81,12 @@
       "ufficio",
       "tempo",
       "dove",
-      "azienda"
+      "azienda",
+      "tante cose",
+      "molte cose",
+      "colleghi",
+      "figli",
+      "capo"
      ],
      "next": "why",
      "reply": [

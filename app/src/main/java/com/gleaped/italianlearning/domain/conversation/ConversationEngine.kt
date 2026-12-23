@@ -25,7 +25,11 @@ class ConversationEngine(
     val slots: MutableMap<String, String> = linkedMapOf()
 
     private var firstTry = 0
-    private var answered = 0
+
+    /** Turns that answered what was asked, on whatever try, and turns the scene could only take as they came. */
+    private var placed = 0
+    private var unplaced = 0
+    private val saidBefore = HashSet<List<String>>()
     private var neededHelp = 0
     private var passedOver = 0
     private var triesHere = 0
@@ -76,19 +80,19 @@ class ConversationEngine(
         // A question of the learner's own, unless it is just what this moment is waiting for.
         answerTo(guesses, hit)?.let { answer ->
             // "Di Londra, e tu?": the answer counts, and so does the question.
-            answeredBeforeAsking(guesses.first())?.let { return enter(it, listOf(answer), corrections) }
+            answeredBeforeAsking(guesses.first())?.let { (next, understood) -> return enter(next, listOf(answer), corrections, guesses.first(), understood) }
             val next = current.otherwise?.takeIf { current.invitesQuestions }?.let { states[it] }
-            if (next != null) return enter(next, listOf(answer), corrections)
+            if (next != null) return enter(next, listOf(answer), corrections, guesses.first(), understood = false)
             if (asidesHere++ < MAX_ASIDES) return Response(listOf(answer) + shortQuestion(), Response.Kind.ANSWERED, corrections)
         }
         if (hit == null || hit.denied || onlyStalls(hit)) aside(guesses, corrections)?.let { return it }
         if (hit != null) {
-            if (current.open && tooShort(hit.heard) && !hit.heard.isRefusal) followUp(corrections)?.let { return it }
+            if (current.open && tooShort(hit.heard) && !hit.heard.isRefusal && !hit.heard.isAgreement) followUp(corrections)?.let { return it }
             return goOn(hit, corrections)
         }
         // "Come si chiama?" "Sì.": not an answer, so the question is asked again.
         if (current.anything && '?' !in guesses.first().text && !guesses.first().isEnglish && !guesses.first().isBareYesNo) {
-            current.otherwise?.let { states[it] }?.let { return enter(it, emptyList(), corrections) }
+            current.otherwise?.let { states[it] }?.let { return enter(it, emptyList(), corrections, guesses.first(), understood = false) }
         }
         if (current.open) {
             val answer = guesses.firstOrNull { it.isItalian && (!tooShort(it) || (followedUpHere && it.contentWords > 0)) }
@@ -103,8 +107,9 @@ class ConversationEngine(
     fun help(): Pair<String?, String?> = current.hint to current.model?.let { fill(it) }
 
     fun debrief(): Debrief = Debrief(
-        goalReached = goalSeen && answered > 0 && answered >= passedOver,
+        goalReached = goalSeen && placed >= MIN_PLACED && placed * 2 >= placed + unplaced + passedOver,
         understood = firstTry,
+        uncounted = unplaced,
         missed = neededHelp + passedOver,
         corrections = found.values.toList(),
         practise = stuckAt.toList(),
@@ -128,7 +133,7 @@ class ConversationEngine(
             hit.heard.isNegativeNear(hit.words) && PRAISE.containsMatchIn(reply) -> optional(lines.neutral, "neutral")
             else -> reply
         }
-        return enter(states.getValue(branch.next), listOfNotNull(reaction), corrections)
+        return enter(states.getValue(branch.next), listOfNotNull(reaction), corrections, hit.heard, understood = true)
     }
 
     private fun expectsThisNo(hit: Hit): Boolean = hit.branch.match.any { pattern ->
@@ -139,15 +144,31 @@ class ConversationEngine(
     private fun accept(answer: Heard, next: ConvState, corrections: List<Correction>): Response {
         val options = when {
             answer.isBadNews -> lines.sorry
-            answer.isNegative -> lines.neutral
-            else -> lines.interest
+            // Not "Interessante": the partner cannot know whether it is.
+            else -> lines.neutral
         }
-        return enter(next, listOfNotNull(optional(options, "interest")), corrections, dropDoubleReaction = true)
+        return enter(next, listOfNotNull(optional(options, "interest")), corrections, answer, understood = false, dropDoubleReaction = true)
     }
 
-    private fun enter(next: ConvState, reaction: List<String>, corrections: List<Correction>, dropDoubleReaction: Boolean = false): Response {
-        answered++
-        if (triesHere == 0) firstTry++ else neededHelp++
+    /**
+     * On to [next]. [understood] says whether [answer] was what this moment listens for. Anything else is let through
+     * all the same, since it may be a fine answer nobody thought of, but it earns nothing; nor does the same sentence twice.
+     */
+    private fun enter(
+        next: ConvState,
+        reaction: List<String>,
+        corrections: List<Correction>,
+        answer: Heard,
+        understood: Boolean,
+        dropDoubleReaction: Boolean = false,
+    ): Response {
+        val repeated = !saidBefore.add(answer.tokens) && answer.tokens.size >= REPEAT_WORDS
+        if (understood && !repeated) {
+            placed++
+            if (triesHere == 0) firstTry++ else neededHelp++
+        } else {
+            unplaced++
+        }
         moveTo(next)
         val line = say(next)
         // "Capisco. Capisco. Su quali basi…" sounds like a machine: a next line that reacts by itself is enough.
@@ -181,12 +202,11 @@ class ConversationEngine(
     }
 
     /** Where the scene goes when the learner answered and then asked something in the same breath; null when they only asked. */
-    private fun answeredBeforeAsking(heard: Heard): ConvState? {
+    private fun answeredBeforeAsking(heard: Heard): Pair<ConvState, Boolean>? {
         val said = heard.beforeQuestion?.let { Heard.of(it) } ?: return null
         if (said.isQuestion || said.isGreeting) return null
-        val next = bestBranch(listOf(said))?.takeIf { !it.denied }?.branch?.next
-            ?: current.otherwise.takeIf { (current.open || current.anything) && said.contentWords > 0 }
-        return next?.let { states[it] }
+        bestBranch(listOf(said))?.takeIf { !it.denied }?.let { return states.getValue(it.branch.next) to true }
+        return current.otherwise.takeIf { (current.open || current.anything) && said.contentWords > 0 }?.let { states[it] }?.let { it to false }
     }
 
     /** The partner's answer when the learner asked something the scene knows about. */
@@ -216,11 +236,11 @@ class ConversationEngine(
             heard.tokens.size <= SHORT_ASIDE && says(heard, WAIT_REQUESTS) ->
                 Response(listOfNotNull(optional(lines.wait, "wait")), Response.Kind.WAIT, corrections)
             heard.tokens.size <= SHORT_ASIDE && says(heard, DONT_KNOW) && !triesAnyway(heard) -> Response(
-                listOfNotNull(optional(lines.noProblem, "noProblem")) + lastQuestion(), Response.Kind.WAIT, corrections,
+                listOfNotNull(optional(lines.noProblem, "noProblem")) + shortQuestion(), Response.Kind.WAIT, corrections,
                 hint = current.hint, model = current.model?.let { fill(it) }, slow = true,
             )
             // An open question may be answered with "Forse il mare?", but not with "Quando mi chiamate?".
-            '?' in heard.text && heard.isItalian && (!current.open || heard.startsAsQuestion) -> Response(
+            heard.asksBack || ('?' in heard.text && heard.isItalian && (!current.open || heard.startsAsQuestion)) -> Response(
                 listOfNotNull(optional(lines.dontKnow, "dontKnow")) + shortQuestion(), Response.Kind.ANSWERED, corrections,
             )
             else -> null
@@ -345,7 +365,7 @@ class ConversationEngine(
     /** "Come si dice receipt?" and "che cosa significa scontrino?": what is asked, and the word. */
     private fun askedAbout(text: String): Pair<Response.Kind, String>? {
         HOW_TO_SAY.find(text)?.let { return Response.Kind.HOW_TO_SAY to it.groupValues[1].trim() }
-        MEANING.find(text)?.let { return Response.Kind.MEANING to it.groupValues[1].trim() }
+        MEANING.find(text)?.takeIf { it.groupValues[1].isNotEmpty() || text.trimEnd().endsWith('?') }?.let { return Response.Kind.MEANING to it.groupValues[2].trim() }
         return null
     }
 
@@ -386,6 +406,12 @@ class ConversationEngine(
         private const val HELP_FROM = 2
         private const val MAX_GUESSES = 3
         private const val MAX_FOLLOW_UPS = 2
+
+        /** Answers that fit, at least, for a scene's goal to count as reached. */
+        private const val MIN_PLACED = 2
+
+        /** "Sì, grazie" may come twice; a whole sentence said twice answers only once. */
+        private const val REPEAT_WORDS = 3
         private const val MAX_ASIDES = 3
         private const val SHORT_ASIDE = 6
         private const val SHORT_STALL = 4
@@ -398,7 +424,7 @@ class ConversationEngine(
         private val APOLOGY = Regex("scus|capito|^come|sentito", RegexOption.IGNORE_CASE)
         private val REACTS = Regex("^(?:interessante|capisco|bene|benissimo|va bene|molto bene|piacere|grazie|perfetto|certo|sì|ah|però|ottimo)(?!\\p{L})", RegexOption.IGNORE_CASE)
         private val HOW_TO_SAY = Regex("come\\s+si\\s+dice\\s+[\"“«]?(.+?)[\"”»]?(?:\\s+in\\s+italiano)?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
-        private val MEANING = Regex("(?:che\\s+)?(?:cosa\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
+        private val MEANING = Regex("((?:che\\s+)?cosa\\s+|che\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
         private val REPEAT_REQUESTS = listOf(
             "può ripetere", "puoi ripetere", "ripeti", "ripeta", "ripetere", "ripetermi", "ripeterlo", "ripeterla", "più piano", "più lentamente",
         )

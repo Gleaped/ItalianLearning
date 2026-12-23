@@ -111,7 +111,13 @@
       "tuttavia",
       "però",
       "ciononostante",
-      "detto questo"
+      "detto questo",
+      "esistevano",
+      "monumenti",
+      "fondi",
+      "stato",
+      "soldi",
+      "biglietti"
      ],
      "next": "solution"
     }
@@ -175,7 +181,13 @@
       "quindi",
       "credo",
       "bisogna",
-      "turismo"
+      "turismo",
+      "viaggiate",
+      "viaggiare",
+      "rispetto",
+      "rispettare",
+      "visitate",
+      "ricordatevi"
      ],
      "next": "bye"
     }

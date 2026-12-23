@@ -176,7 +176,12 @@
       "custodia",
       "colore",
       "italiano",
-      "inglese"
+      "inglese",
+      "pelle",
+      "plastica",
+      "stoffa",
+      "metallo",
+      "tela"
      ],
      "next": "form",
      "reply": [

@@ -58,6 +58,7 @@ object WhatsNew {
         WhatsNewNote(47, "New: four more people to talk to in Conversazione: a chatty hairdresser, a helpline when the internet is down, a friend planning a surprise party, and Beatrice, who wants to argue about a film."),
         WhatsNewNote(48, "New: every lesson from A1 to C1 now has something to say aloud. 42 lessons had only reading and writing until now. In Conversazione, people hear certo, un'altra volta and al primo piano for what they are."),
         WhatsNewNote(49, "New: La chiave di ottone now comes to you, one episode at a time, in the session of the day. Breve has people to talk to as well, no word is asked twice, and Oggi says how many minutes today's plan really takes. A session you leave halfway is still there when you come back."),
+        WhatsNewNote(50, "New: the people in Conversazione understand ci sta, boh, fai tu and non ce la faccio, take a no for a no, and a scene only counts as finished when your answers fit. And Matteo sends you one of his endless voice messages."),
     )
 
     /** The newest note the learner has not dismissed yet. */

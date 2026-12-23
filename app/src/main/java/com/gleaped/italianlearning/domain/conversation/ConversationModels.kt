@@ -135,12 +135,14 @@ data class Response(
 
 /** The result of one scene, for the debrief and the progress log. */
 data class Debrief(
-    /** The goal was reached by the learner's own answers: at least half of them were understood. */
+    /** The goal was reached by the learner's own answers: at least half of what was asked got an answer that fits. */
     val goalReached: Boolean,
     /** Questions answered at the first try. */
     val understood: Int,
     /** Questions that needed another try, help or were passed over. */
     val missed: Int,
+    /** Answers beyond what the scene listens for: let through, not counted either way. */
+    val uncounted: Int = 0,
     val corrections: List<Correction>,
     /** Model answers of the questions that needed help, to hear again. */
     val practise: List<String> = emptyList(),

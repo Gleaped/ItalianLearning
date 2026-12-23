@@ -20,6 +20,17 @@
    "expect": [
     {
      "match": [
+      "nessun problema",
+      "tutto funziona",
+      "funziona tutto"
+     ],
+     "next": "since",
+     "reply": [
+      "Ah, bene. Però vedo un guasto sulla linea."
+     ]
+    },
+    {
+     "match": [
       "internet",
       "connessione",
       "rete",
@@ -429,6 +440,16 @@
    "expect": [
     {
      "match": [
+      "non voglio un tecnico",
+      "niente tecnico",
+      "non serve un tecnico",
+      "annullare",
+      "ci ho ripensato"
+     ],
+     "next": "cancel"
+    },
+    {
+     "match": [
       "cane",
       "gatto",
       "cani"
@@ -491,6 +512,21 @@
      "next": "sum",
      "reply": [
       "D'accordo."
+     ]
+    },
+    {
+     "match": [
+      "mattina",
+      "pomeriggio",
+      "sera",
+      "a casa",
+      "dopo le",
+      "domani",
+      "giovedì"
+     ],
+     "next": "sum",
+     "reply": [
+      "Va bene, lo segno."
      ]
     }
    ],
@@ -564,6 +600,13 @@
    "id": "bye",
    "say": [
     "Buona giornata, e speriamo di non sentirci presto!"
+   ],
+   "end": true
+  },
+  {
+   "id": "cancel",
+   "say": [
+    "Va bene, annullo l'appuntamento. Se il problema continua, ci richiami pure. Buona giornata!"
    ],
    "end": true
   }
