@@ -194,6 +194,55 @@ class ConversationEngineTest {
         assertEquals("greet", e.current.id)
     }
 
+    /** Natural replies that once got a wrong reaction, or none. */
+    @Test
+    fun ordinaryRepliesAreUnderstood() {
+        fun check(scene: String, state: String, said: String, next: String, reaction: String? = null) {
+            val e = ConversationEngine(scenarios().first { it.second.id == scene }.second.copy(start = state), Random(11)).also { it.open() }
+            val r = e.respond(listOf(said))
+            assertEquals("$scene/$state: $said", next, e.current.id)
+            if (reaction != null) assertEquals("$scene/$state: $said", reaction, r.lines.first())
+        }
+        // Bad news is never praised.
+        check("a1-famiglia", "who", "Mia madre è morta l'anno scorso", "like", "Oh, mi dispiace tanto.")
+        check("a1-presentarsi", "job", "Sono disoccupato", "nice", "In bocca al lupo, allora!")
+        check("b1-vacanza", "solve", "Male, abbiamo pagato un altro biglietto", "best", "Che peccato, mi dispiace.")
+        // What is turned down is not what was chosen, wherever the "non" stands.
+        check("a2-telefono", "idea", "Il cinema non mi piace, preferisco il concerto", "music")
+        check("a2-telefono", "day", "Venerdì non posso, facciamo sabato", "where", "Sabato va benissimo.")
+        check("a2-telefono", "film", "Odio le commedie", "day", "Capisco.")
+        // The fuller match wins over a word that happens to fill a slot.
+        check("a1-famiglia", "who", "Sono figlio unico", "where", "Allora tutto l'amore è per Lei!")
+        // "Aspetto" is not "aspetta".
+        check("a1-bar", "greet", "Niente, grazie, aspetto un'amica", "what", "Va bene, con calma.")
+        // Names and towns no list can hold.
+        check("b1-albergo", "name", "Mario Verdi", "confirm")
+        check("b1-affitto", "name", "Anna Rossi, tre tre tre quattro cinque sei", "bye")
+        check("a2-stazione", "where", "Per Orvieto", "when")
+        // Other wishes than the obvious ones.
+        check("a2-indicazioni", "ask", "Cerco il museo", "directions", "È proprio vicino alla stazione.")
+        check("a1-farmacia", "greet", "Mi fa male la schiena", "since")
+        check("a2-negozio", "try", "Non mi piace", "think")
+        check("a2-negozio", "try", "Mi sta benissimo", "price")
+        check("a2-ristorante", "ask", "È freddo", "bill", "Mi scusi tanto, glielo cambio subito.")
+        check("b1-albergo", "greet", "Vorrei cancellare la mia prenotazione", "bye")
+        check("b1-affitto", "visit", "Alle sei non posso, alle sette?", "name", "Alle sette, va bene.")
+        // An answer and a question in one breath: both count.
+        check("a1-presentarsi", "where", "Di Londra, e tu?", "job", "Io sono di Bologna e faccio il cuoco.")
+        // "Non saprei" can open an answer, and "quando" is not "quanto".
+        check("b2-sogni", "greet", "Non saprei, forse girerei il mondo", "place")
+        check("b1-affitto", "free", "Da quando è libero?", "free", "È libero dal primo del mese.")
+        check("b2-reclamo", "receipt", "No, l'ho buttato", "want", "Non è un problema, cerchiamo il suo ordine nel sistema.")
+    }
+
+    @Test
+    fun afterAnAnswerThePartnerDoesNotRepeatAWholeSpeech() {
+        val r = scene("b1-affitto").goTo("free").respond(listOf("C'è il balcone?"))
+        assertEquals(Response.Kind.ANSWERED, r.kind)
+        assertEquals("Sì, c'è un piccolo balcone sul cortile.", r.lines.first())
+        assertTrue(r.lines.last(), r.lines.last().length < 60 && r.lines.last().endsWith("?"))
+    }
+
     @Test
     fun theLearnersOwnQuestionsAreAnswered() {
         val menu = scene("a2-ristorante").goTo("table").respond(listOf("Avete qualcosa senza carne?"))

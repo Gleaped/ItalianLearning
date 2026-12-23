@@ -115,28 +115,32 @@
    "expect": [
     {
      "match": [
-      "sì",
-      "si",
-      "ho",
-      "scontrino",
-      "fattura",
-      "ricevuta",
-      "ancora"
-     ],
-     "next": "want",
-     "reply": [
-      "Ottimo."
-     ]
-    },
-    {
-     "match": [
       "no",
       "perso",
-      "non"
+      "non",
+      "buttato",
+      "non lo trovo",
+      "non ce l'ho",
+      "non ce l'ho più"
      ],
      "next": "want",
      "reply": [
       "Non è un problema, cerchiamo il suo ordine nel sistema."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "si",
+      "scontrino",
+      "fattura",
+      "ricevuta",
+      "ancora",
+      "ce l'ho"
+     ],
+     "next": "want",
+     "reply": [
+      "Ottimo."
      ]
     }
    ],
@@ -206,6 +210,21 @@
     "Il rimborso arriva entro quindici giorni sulla carta con cui ha pagato. Le va bene?"
    ],
    "expect": [
+    {
+     "match": [
+      "no",
+      "troppi",
+      "troppo",
+      "tanto",
+      "tanti",
+      "lungo",
+      "prima"
+     ],
+     "next": "end_ok",
+     "reply": [
+      "Ha ragione. Chiedo di farlo entro una settimana."
+     ]
+    },
     {
      "match": [
       "sì",
@@ -282,6 +301,18 @@
     "Posso provare a fare una consegna prioritaria entro tre giorni. Va meglio?"
    ],
    "expect": [
+    {
+     "match": [
+      "no",
+      "non basta",
+      "troppo",
+      "tardi"
+     ],
+     "next": "end_ok",
+     "reply": [
+      "Allora le rimborsiamo anche la consegna."
+     ]
+    },
     {
      "match": [
       "sì",
@@ -406,6 +437,15 @@
    ],
    "say": [
     "Sì, la garanzia dura due anni."
+   ]
+  },
+  {
+   "match": [
+    "conviene",
+    "consiglia"
+   ],
+   "say": [
+    "Se non ha fretta, la riparazione è la soluzione più semplice."
    ]
   }
  ]

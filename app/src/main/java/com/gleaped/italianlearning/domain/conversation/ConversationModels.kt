@@ -60,6 +60,8 @@ data class ConvState(
      */
     val open: Boolean = false,
     val minContent: Int = 3,
+    /** True when whatever is said is the answer: a name, a number, a town no list can hold. */
+    val anything: Boolean = false,
     /** True when the partner has just invited questions: once one is answered, the scene goes on. */
     val invitesQuestions: Boolean = false,
     /** What the partner asks after a very short answer to an [open] question; empty = a general line. */

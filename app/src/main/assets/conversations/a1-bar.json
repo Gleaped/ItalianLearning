@@ -13,7 +13,10 @@
    "un tè",
    "un succo",
    "un'acqua",
-   "una spremuta"
+   "una spremuta",
+   "un macchiato",
+   "un latte macchiato",
+   "una cioccolata"
   ]
  },
  "start": "greet",
@@ -55,7 +58,10 @@
       "tè",
       "succo",
       "acqua",
-      "spremuta"
+      "spremuta",
+      "macchiato",
+      "cioccolata",
+      "latte"
      ],
      "next": "food",
      "reply": [
@@ -68,6 +74,39 @@
       "vorrei",
       "prendo",
       "per favore"
+     ],
+     "next": "what"
+    },
+    {
+     "match": [
+      "fame",
+      "mangiare",
+      "panino",
+      "panini",
+      "cornetto",
+      "cornetti",
+      "brioche"
+     ],
+     "next": "what",
+     "reply": [
+      "Certo! E da bere?"
+     ]
+    },
+    {
+     "match": [
+      "aspetto",
+      "sto aspettando"
+     ],
+     "next": "what",
+     "reply": [
+      "Va bene, con calma."
+     ]
+    },
+    {
+     "match": [
+      "cosa avete",
+      "che cosa avete",
+      "cosa c è da bere"
      ],
      "next": "what"
     }
@@ -142,7 +181,11 @@
       "niente",
       "basta",
       "no grazie",
-      "solo"
+      "solo",
+      "dopo",
+      "magari dopo",
+      "più tardi",
+      "non adesso"
      ],
      "next": "pay",
      "reply": [
@@ -187,11 +230,34 @@
    "expect": [
     {
      "match": [
+      "carta",
+      "bancomat",
+      "telefono",
+      "non ho contanti",
+      "non ho monete"
+     ],
+     "next": "bye",
+     "reply": [
+      "Appoggia pure la carta qui."
+     ]
+    },
+    {
+     "match": [
+      "tenga il resto",
+      "tieni il resto",
+      "tieni pure il resto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie mille, sei molto gentile!"
+     ]
+    },
+    {
+     "match": [
       "ecco",
       "tieni",
       "grazie",
       "euro",
-      "carta",
       "contanti"
      ],
      "next": "bye",
@@ -271,6 +337,17 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "quanto costa un panino",
+    "quanto costano i panini",
+    "quanto costa un cornetto",
+    "quanto costano i cornetti"
+   ],
+   "say": [
+    "Un cornetto costa un euro e trenta, un panino quattro euro."
+   ]
+  },
   {
    "match": [
     "carta",

@@ -69,7 +69,12 @@
       "non ho fatto vacanze",
       "non sono partito",
       "non sono partita",
-      "da nessuna parte"
+      "da nessuna parte",
+      "non sono andato in vacanza",
+      "non sono andata in vacanza",
+      "sono rimasto a casa",
+      "sono rimasta a casa",
+      "niente vacanze"
      ],
      "next": "home",
      "reply": [
@@ -252,6 +257,20 @@
    "expect": [
     {
      "match": [
+      "rubato",
+      "rubata",
+      "rubati",
+      "ladro",
+      "ladri",
+      "furto"
+     ],
+     "next": "solve",
+     "reply": [
+      "Oddio, che brutta esperienza!"
+     ]
+    },
+    {
+     "match": [
       "ho perso",
       "perso",
       "perduto",
@@ -302,7 +321,11 @@
       "tutto bene",
       "nessun problema",
       "niente di strano",
-      "benissimo"
+      "benissimo",
+      "tutto tranquillo",
+      "tranquillo",
+      "tutto liscio",
+      "niente"
      ],
      "next": "best",
      "reply": [
@@ -325,6 +348,19 @@
     "E alla fine come è andata?"
    ],
    "expect": [
+    {
+     "match": [
+      "male",
+      "malissimo",
+      "purtroppo",
+      "non è andata bene",
+      "mai più"
+     ],
+     "next": "best",
+     "reply": [
+      "Che peccato, mi dispiace."
+     ]
+    },
     {
      "match": [
       "ho trovato",

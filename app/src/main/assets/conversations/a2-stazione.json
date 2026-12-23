@@ -1,290 +1,386 @@
 {
-  "id": "a2-stazione",
-  "title": "Alla stazione",
-  "level": "A2",
-  "setting": "You are at the ticket office of a big Italian railway station.",
-  "goal": "Buy a train ticket: where to, when, which train, one way or return.",
-  "partner": "l'impiegato",
-  "minutes": 5,
-  "slots": {
-    "dest": [
-      "Firenze",
-      "Bologna",
-      "Napoli",
-      "Venezia",
-      "Milano",
-      "Roma",
-      "Torino",
-      "Verona",
-      "Pisa"
-    ]
-  },
-  "start": "greet",
-  "again": [
-    "Buongiorno! Un altro viaggio? Mi dica, per dove?",
-    "Buongiorno di nuovo! Dove deve andare oggi?"
-  ],
-  "states": [
-    {
-      "id": "greet",
-      "say": [
-        "Buongiorno, dove deve andare?",
-        "Buongiorno! Mi dica, per dove?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "firenze",
-            "bologna",
-            "napoli",
-            "venezia",
-            "milano",
-            "roma",
-            "torino",
-            "verona",
-            "pisa"
-          ],
-          "next": "when",
-          "reply": [
-            "{dest|Bene}, d'accordo."
-          ],
-          "capture": "dest"
-        },
-        {
-          "match": [
-            "biglietto",
-            "vorrei",
-            "treno"
-          ],
-          "next": "where"
-        }
-      ],
-      "reprompt": [
-        "Scusi, per quale città?",
-        "Dove deve andare?"
-      ],
-      "hint": "Say where you are going: Un biglietto per Firenze, per favore.",
-      "model": "Buongiorno, un biglietto per Firenze, per favore.",
-      "otherwise": "where"
-    },
-    {
-      "id": "where",
-      "say": [
-        "Certo. Per quale città?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "firenze",
-            "bologna",
-            "napoli",
-            "venezia",
-            "milano",
-            "roma",
-            "torino",
-            "verona",
-            "pisa"
-          ],
-          "next": "when",
-          "reply": [
-            "{dest|Bene}, d'accordo."
-          ],
-          "capture": "dest"
-        }
-      ],
-      "reprompt": [
-        "Firenze, Bologna, Napoli…? Dove?"
-      ],
-      "hint": "Name a city: Per Bologna.",
-      "model": "Per Bologna.",
-      "otherwise": "when"
-    },
-    {
-      "id": "when",
-      "say": [
-        "Quando vuole partire? Oggi o un altro giorno?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "oggi",
-            "subito",
-            "adesso",
-            "prossimo",
-            "stasera",
-            "stamattina",
-            "pomeriggio",
-            "domani",
-            "sabato",
-            "domenica",
-            "lunedì",
-            "venerdì"
-          ],
-          "next": "train"
-        }
-      ],
-      "reprompt": [
-        "Oggi? Domani?"
-      ],
-      "hint": "Say when: Oggi, con il prossimo treno.",
-      "model": "Oggi, con il prossimo treno.",
-      "otherwise": "train"
-    },
-    {
-      "id": "train",
-      "say": [
-        "C'è un Frecciarossa alle dieci e venti e un regionale alle dieci e quaranta. Il regionale costa meno ma ci mette di più. Quale preferisce?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "regionale",
-            "costa meno",
-            "economico",
-            "secondo"
-          ],
-          "next": "return",
-          "reply": [
-            "Il regionale, va bene."
-          ]
-        },
-        {
-          "match": [
-            "frecciarossa",
-            "veloce",
-            "primo",
-            "dieci e venti"
-          ],
-          "next": "return",
-          "reply": [
-            "Il Frecciarossa, va bene."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Il Frecciarossa o il regionale?"
-      ],
-      "hint": "Choose a train: Prendo il regionale / il Frecciarossa.",
-      "model": "Prendo il regionale, costa meno.",
-      "otherwise": "return"
-    },
-    {
-      "id": "return",
-      "say": [
-        "Solo andata o andata e ritorno?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "ritorno"
-          ],
-          "next": "pay",
-          "reply": [
-            "Andata e ritorno."
-          ]
-        },
-        {
-          "match": [
-            "solo andata",
-            "andata",
-            "solo"
-          ],
-          "next": "pay",
-          "reply": [
-            "Solo andata."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Solo andata, o anche il ritorno?"
-      ],
-      "hint": "Say one way (solo andata) or return (andata e ritorno).",
-      "model": "Andata e ritorno, per favore.",
-      "otherwise": "pay"
-    },
-    {
-      "id": "pay",
-      "say": [
-        "Allora, per {dest|il viaggio} sono trentadue euro. Il treno parte dal binario sette."
-      ],
-      "expect": [
-        {
-          "match": [
-            "carta",
-            "contanti",
-            "ecco",
-            "euro",
-            "binario",
-            "grazie",
-            "tenga"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Sono trentadue euro, prego."
-      ],
-      "hint": "Pay: Ecco la carta.",
-      "model": "Ecco la carta. Da che binario parte?",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Dal binario sette. Se ha preso il regionale con il biglietto di carta, lo convalidi prima di salire. Buon viaggio!"
-      ],
-      "end": true
-    }
-  ],
-  "phrases": [
-    {
-      "it": "Un biglietto per Firenze, per favore.",
-      "en": "A ticket to Florence, please."
-    },
-    {
-      "it": "Andata e ritorno.",
-      "en": "Return."
-    },
-    {
-      "it": "A che ora parte il prossimo treno?",
-      "en": "What time does the next train leave?"
-    },
-    {
-      "it": "Da che binario parte?",
-      "en": "Which platform does it leave from?"
-    },
-    {
-      "it": "Devo convalidare il biglietto?",
-      "en": "Do I have to validate the ticket?"
-    }
-  ],
-  "faq": [
-    {
-      "match": [
-        "binario"
-      ],
-      "say": [
-        "Dal binario sette."
-      ]
-    },
-    {
-      "match": [
-        "quanto costa",
-        "quanto costano"
-      ],
-      "say": [
-        "Il biglietto costa trentadue euro."
-      ]
-    },
-    {
-      "match": [
-        "cambiare",
-        "diretto"
-      ],
-      "say": [
-        "No, è un treno diretto."
-      ]
-    }
+ "id": "a2-stazione",
+ "title": "Alla stazione",
+ "level": "A2",
+ "setting": "You are at the ticket office of a big Italian railway station.",
+ "goal": "Buy a train ticket: where to, when, which train, one way or return.",
+ "partner": "l'impiegato",
+ "minutes": 5,
+ "slots": {
+  "dest": [
+   "Firenze",
+   "Bologna",
+   "Napoli",
+   "Venezia",
+   "Milano",
+   "Roma",
+   "Torino",
+   "Verona",
+   "Pisa",
+   "Siena",
+   "Genova",
+   "Bari",
+   "Palermo",
+   "Lecce",
+   "Perugia",
+   "Rimini",
+   "Trieste",
+   "Bergamo",
+   "Padova",
+   "Lucca",
+   "Como"
   ]
+ },
+ "start": "greet",
+ "again": [
+  "Buongiorno! Un altro viaggio? Mi dica, per dove?",
+  "Buongiorno di nuovo! Dove deve andare oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno, dove deve andare?",
+    "Buongiorno! Mi dica, per dove?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "aeroporto"
+     ],
+     "next": "when",
+     "reply": [
+      "L'aeroporto, d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "firenze",
+      "bologna",
+      "napoli",
+      "venezia",
+      "milano",
+      "roma",
+      "torino",
+      "verona",
+      "pisa",
+      "siena",
+      "genova",
+      "bari",
+      "palermo",
+      "lecce",
+      "perugia",
+      "rimini",
+      "trieste",
+      "bergamo",
+      "padova",
+      "lucca",
+      "como"
+     ],
+     "next": "when",
+     "reply": [
+      "{dest|Bene}, d'accordo."
+     ],
+     "capture": "dest"
+    },
+    {
+     "match": [
+      "biglietto",
+      "vorrei",
+      "treno"
+     ],
+     "next": "where"
+    }
+   ],
+   "reprompt": [
+    "Scusi, per quale città?",
+    "Dove deve andare?"
+   ],
+   "hint": "Say where you are going: Un biglietto per Firenze, per favore.",
+   "model": "Buongiorno, un biglietto per Firenze, per favore.",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "Certo. Per quale città?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "aeroporto"
+     ],
+     "next": "when",
+     "reply": [
+      "L'aeroporto, d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "firenze",
+      "bologna",
+      "napoli",
+      "venezia",
+      "milano",
+      "roma",
+      "torino",
+      "verona",
+      "pisa",
+      "siena",
+      "genova",
+      "bari",
+      "palermo",
+      "lecce",
+      "perugia",
+      "rimini",
+      "trieste",
+      "bergamo",
+      "padova",
+      "lucca",
+      "como"
+     ],
+     "next": "when",
+     "reply": [
+      "{dest|Bene}, d'accordo."
+     ],
+     "capture": "dest"
+    }
+   ],
+   "reprompt": [
+    "Firenze, Bologna, Napoli…? Dove?"
+   ],
+   "hint": "Name a city: Per Bologna.",
+   "model": "Per Bologna.",
+   "otherwise": "when",
+   "anything": true
+  },
+  {
+   "id": "when",
+   "say": [
+    "Quando vuole partire? Oggi o un altro giorno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "oggi",
+      "subito",
+      "adesso",
+      "prossimo",
+      "stasera",
+      "stamattina",
+      "pomeriggio",
+      "domani",
+      "sabato",
+      "domenica",
+      "lunedì",
+      "venerdì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "dopodomani",
+      "mattina",
+      "sera",
+      "settimana",
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+     ],
+     "next": "train"
+    }
+   ],
+   "reprompt": [
+    "Oggi? Domani?"
+   ],
+   "hint": "Say when: Oggi, con il prossimo treno.",
+   "model": "Oggi, con il prossimo treno.",
+   "otherwise": "train"
+  },
+  {
+   "id": "train",
+   "say": [
+    "C'è un Frecciarossa alle dieci e venti e un regionale alle dieci e quaranta. Il regionale costa meno ma ci mette di più. Quale preferisce?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "regionale",
+      "costa meno",
+      "economico",
+      "secondo"
+     ],
+     "next": "return",
+     "reply": [
+      "Il regionale, va bene."
+     ]
+    },
+    {
+     "match": [
+      "frecciarossa",
+      "veloce",
+      "primo",
+      "dieci e venti"
+     ],
+     "next": "return",
+     "reply": [
+      "Il Frecciarossa, va bene."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il Frecciarossa o il regionale?"
+   ],
+   "hint": "Choose a train: Prendo il regionale / il Frecciarossa.",
+   "model": "Prendo il regionale, costa meno.",
+   "otherwise": "return"
+  },
+  {
+   "id": "return",
+   "say": [
+    "Solo andata o andata e ritorno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ritorno",
+      "torno",
+      "tornare"
+     ],
+     "next": "pay",
+     "reply": [
+      "Andata e ritorno."
+     ]
+    },
+    {
+     "match": [
+      "solo andata",
+      "andata",
+      "solo"
+     ],
+     "next": "pay",
+     "reply": [
+      "Solo andata."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Solo andata, o anche il ritorno?"
+   ],
+   "hint": "Say one way (solo andata) or return (andata e ritorno).",
+   "model": "Andata e ritorno, per favore.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Allora, per {dest|il viaggio} sono trentadue euro. Il treno parte dal binario sette."
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "contanti",
+      "ecco",
+      "euro",
+      "binario",
+      "grazie",
+      "tenga"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Sono trentadue euro, prego."
+   ],
+   "hint": "Pay: Ecco la carta.",
+   "model": "Ecco la carta. Da che binario parte?",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Dal binario sette. Se ha preso il regionale con il biglietto di carta, lo convalidi prima di salire. Buon viaggio!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Un biglietto per Firenze, per favore.",
+   "en": "A ticket to Florence, please."
+  },
+  {
+   "it": "Andata e ritorno.",
+   "en": "Return."
+  },
+  {
+   "it": "A che ora parte il prossimo treno?",
+   "en": "What time does the next train leave?"
+  },
+  {
+   "it": "Da che binario parte?",
+   "en": "Which platform does it leave from?"
+  },
+  {
+   "it": "Devo convalidare il biglietto?",
+   "en": "Do I have to validate the ticket?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "binario"
+   ],
+   "say": [
+    "Dal binario sette."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa",
+    "quanto costano"
+   ],
+   "say": [
+    "Il biglietto costa trentadue euro."
+   ]
+  },
+  {
+   "match": [
+    "cambiare",
+    "diretto"
+   ],
+   "say": [
+    "No, è un treno diretto."
+   ]
+  },
+  {
+   "match": [
+    "ritardo",
+    "orario"
+   ],
+   "say": [
+    "No, per ora è in orario."
+   ]
+  },
+  {
+   "match": [
+    "più tardi",
+    "altri treni",
+    "altro treno",
+    "prossimo"
+   ],
+   "say": [
+    "Sì, ce n'è uno ogni ora."
+   ]
+  }
+ ]
 }

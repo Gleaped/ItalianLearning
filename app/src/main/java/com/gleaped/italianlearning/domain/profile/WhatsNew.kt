@@ -35,6 +35,7 @@ object WhatsNew {
         WhatsNewNote(27, "New: the photo tasks of the oral exam now have a picture to describe, drawn for the app, in the exams and in the lessons. Oggi also shows the week as a row of painted tiles, one for each day you practised."),
         WhatsNewNote(28, "New: six more people to talk to in Conversazione: a chat about family, an invitation by phone, telling a holiday, a friend moving house, impossible questions on a train and a residents' meeting. Two of them are made for the congiuntivo. After a writing task or a listening lesson you can now tell it aloud and hear yourself."),
         WhatsNewNote(29, "New: updating a recorded voice now fetches only the new lines instead of the whole voice. A month after you record your voice, Oggi offers to do it again so you can hear the difference."),
+        WhatsNewNote(30, "New: the people in Conversazione understand far more of what you say. They notice bad news, hear what you turned down, answer more of your questions, and take any name or town."),
     )
 
     /** The newest note the learner has not dismissed yet. */

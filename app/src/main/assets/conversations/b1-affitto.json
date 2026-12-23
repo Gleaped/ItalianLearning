@@ -1,336 +1,458 @@
 {
-  "id": "b1-affitto",
-  "title": "Cercare casa",
-  "level": "B1",
-  "setting": "You phone the owner of a flat you saw advertised online.",
-  "goal": "Ask about the rent and the rooms, and book a viewing.",
-  "partner": "la signora Bianchi",
-  "partnerVoice": "woman",
-  "minutes": 6,
-  "start": "greet",
-  "again": [
-    "Pronto, sono Laura Bianchi. Ma la sua voce la conosco! Mi dica."
-  ],
-  "states": [
+ "id": "b1-affitto",
+ "title": "Cercare casa",
+ "level": "B1",
+ "setting": "You phone the owner of a flat you saw advertised online.",
+ "goal": "Ask about the rent and the rooms, and book a viewing.",
+ "partner": "la signora Bianchi",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Pronto, sono Laura Bianchi. Ma la sua voce la conosco! Mi dica."
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Pronto, sono Laura Bianchi.",
+    "Pronto? Bianchi."
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Pronto, sono Laura Bianchi.",
-        "Pronto? Bianchi."
-      ],
-      "expect": [
-        {
-          "match": [
-            "annuncio",
-            "appartamento",
-            "affitto",
-            "casa",
-            "chiamo"
-          ],
-          "next": "free"
-        }
-      ],
-      "reprompt": [
-        "Pronto? Chi parla?",
-        "Scusi, per cosa chiama?"
-      ],
-      "hint": "Say why you are calling: La chiamo per l'annuncio dell'appartamento.",
-      "model": "Buongiorno, la chiamo per l'annuncio dell'appartamento in affitto.",
-      "otherwise": "free"
-    },
-    {
-      "id": "free",
-      "say": [
-        "Ah sì, l'appartamento in via Garibaldi. È ancora libero. Cosa vuole sapere?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "quanto",
-            "costa",
-            "prezzo",
-            "euro",
-            "mese",
-            "spese",
-            "bollette"
-          ],
-          "next": "price"
-        },
-        {
-          "match": [
-            "stanze",
-            "camere",
-            "grande",
-            "metri",
-            "piano"
-          ],
-          "next": "rooms"
-        }
-      ],
-      "reprompt": [
-        "Cosa le interessa sapere? Il prezzo, le stanze?"
-      ],
-      "hint": "Ask about the rent: Quanto costa al mese?",
-      "model": "Quanto costa al mese?",
-      "otherwise": "price"
-    },
-    {
-      "id": "price",
-      "say": [
-        "Sono seicentocinquanta euro al mese, più ottanta di spese condominiali. Il riscaldamento è autonomo."
-      ],
-      "expect": [
-        {
-          "match": [
-            "caro",
-            "sconto",
-            "meno",
-            "trattare",
-            "trattabile"
-          ],
-          "next": "discount"
-        },
-        {
-          "match": [
-            "stanze",
-            "camere",
-            "grande",
-            "metri",
-            "quante",
-            "piano"
-          ],
-          "next": "rooms"
-        },
-        {
-          "match": [
-            "vedere",
-            "vederlo",
-            "visita",
-            "visitare",
-            "appuntamento",
-            "venire",
-            "passare"
-          ],
-          "next": "visit"
-        }
-      ],
-      "reprompt": [
-        "Seicentocinquanta più le spese. Altre domande?"
-      ],
-      "hint": "Ask about the rooms (Quante stanze ci sono?) or ask to see it.",
-      "model": "Quante stanze ci sono?",
-      "otherwise": "rooms"
-    },
-    {
-      "id": "rooms",
-      "say": [
-        "Ci sono due camere da letto, un soggiorno con angolo cottura e un bagno. Sono settanta metri quadri, al terzo piano con ascensore."
-      ],
-      "expect": [
-        {
-          "match": [
-            "animali",
-            "cane",
-            "gatto"
-          ],
-          "next": "pets"
-        },
-        {
-          "match": [
-            "vedere",
-            "vederlo",
-            "visita",
-            "visitare",
-            "appuntamento",
-            "venire",
-            "passare"
-          ],
-          "next": "visit"
-        }
-      ],
-      "reprompt": [
-        "Vuole venire a vederlo?"
-      ],
-      "hint": "Ask to see it: Posso venire a vederlo?",
-      "model": "Posso venire a vederlo?",
-      "otherwise": "visit"
-    },
-    {
-      "id": "pets",
-      "say": [
-        "Gli animali piccoli sono ammessi, purché non facciano danni. Vuole vederlo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "vedere",
-            "vederlo",
-            "visita",
-            "visitare",
-            "appuntamento",
-            "venire",
-            "passare",
-            "sì",
-            "volentieri",
-            "certo"
-          ],
-          "next": "visit"
-        }
-      ],
-      "reprompt": [
-        "Vuole venire a vederlo?"
-      ],
-      "hint": "Say yes: Sì, volentieri.",
-      "model": "Sì, volentieri, posso venire a vederlo?",
-      "otherwise": "visit"
-    },
-    {
-      "id": "discount",
-      "say": [
-        "Il prezzo è quello, mi dispiace, ma comprende una cantina. Vuole venire a vederlo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "vedere",
-            "vederlo",
-            "visita",
-            "visitare",
-            "appuntamento",
-            "venire",
-            "passare",
-            "sì",
-            "volentieri",
-            "certo",
-            "va bene"
-          ],
-          "next": "visit"
-        }
-      ],
-      "reprompt": [
-        "Allora, vuole vederlo?"
-      ],
-      "hint": "Say yes: Sì, volentieri.",
-      "model": "Sì, volentieri.",
-      "otherwise": "visit"
-    },
-    {
-      "id": "visit",
-      "say": [
-        "Certo. Le va bene giovedì alle sei del pomeriggio?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "non posso",
-            "altro giorno",
-            "venerdì",
-            "sabato",
-            "impegno",
-            "lavoro"
-          ],
-          "next": "other"
-        },
-        {
-          "match": [
-            "va bene",
-            "perfetto",
-            "d'accordo",
-            "benissimo",
-            "sì",
-            "certo",
-            "giovedì"
-          ],
-          "next": "name"
-        }
-      ],
-      "reprompt": [
-        "Giovedì alle sei, le va bene?"
-      ],
-      "hint": "Accept (Sì, giovedì alle sei va benissimo) or ask for another day.",
-      "model": "Sì, giovedì alle sei va benissimo.",
-      "otherwise": "name"
-    },
-    {
-      "id": "other",
-      "say": [
-        "Allora facciamo sabato mattina alle dieci?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "va bene",
-            "perfetto",
-            "d'accordo",
-            "benissimo",
-            "sì",
-            "certo",
-            "sabato"
-          ],
-          "next": "name"
-        }
-      ],
-      "reprompt": [
-        "Sabato alle dieci?"
-      ],
-      "hint": "Accept: Sì, sabato alle dieci va bene.",
-      "model": "Sì, sabato alle dieci va bene.",
-      "otherwise": "name"
-    },
-    {
-      "id": "name",
-      "say": [
-        "Perfetto. Mi lascia il suo nome e un numero di telefono?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "chiamo",
-            "nome",
-            "numero",
-            "sono",
-            "telefono",
-            "cellulare"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Il suo nome, per favore?"
-      ],
-      "hint": "Give your name and number: Mi chiamo…, il mio numero è…",
-      "model": "Mi chiamo Marco Rossi e il mio numero è tre quattro sette, uno due tre, quattro cinque sei.",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Benissimo, l'aspetto allora. Il portone è il numero dodici. Arrivederci!"
-      ],
-      "end": true
+     "match": [
+      "annuncio",
+      "appartamento",
+      "affitto",
+      "casa",
+      "chiamo"
+     ],
+     "next": "free"
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Pronto? Chi parla?",
+    "Scusi, per cosa chiama?"
+   ],
+   "hint": "Say why you are calling: La chiamo per l'annuncio dell'appartamento.",
+   "model": "Buongiorno, la chiamo per l'annuncio dell'appartamento in affitto.",
+   "otherwise": "free"
+  },
+  {
+   "id": "free",
+   "say": [
+    "Ah sì, l'appartamento in via Garibaldi. È ancora libero. Cosa vuole sapere?"
+   ],
+   "expect": [
     {
-      "it": "La chiamo per l'annuncio.",
-      "en": "I'm calling about the advert."
+     "match": [
+      "quanto",
+      "costa",
+      "prezzo",
+      "euro",
+      "mese",
+      "spese",
+      "bollette"
+     ],
+     "next": "price"
     },
     {
-      "it": "Quanto costa al mese, spese comprese?",
-      "en": "How much is it a month, including bills?"
+     "match": [
+      "stanze",
+      "camere",
+      "grande",
+      "metri",
+      "piano",
+      "metri quadri",
+      "quante stanze",
+      "quante camere",
+      "quanti metri"
+     ],
+     "next": "rooms"
     },
     {
-      "it": "Quante stanze ci sono?",
-      "en": "How many rooms are there?"
-    },
-    {
-      "it": "Sono ammessi gli animali?",
-      "en": "Are pets allowed?"
-    },
-    {
-      "it": "Posso venire a vederlo?",
-      "en": "Can I come and see it?"
+     "match": [
+      "vedere",
+      "vederlo",
+      "visita",
+      "visitare",
+      "visitarlo",
+      "appuntamento"
+     ],
+     "next": "visit"
     }
-  ]
+   ],
+   "reprompt": [
+    "Cosa le interessa sapere? Il prezzo, le stanze?"
+   ],
+   "hint": "Ask about the rent: Quanto costa al mese?",
+   "model": "Quanto costa al mese?",
+   "otherwise": "price"
+  },
+  {
+   "id": "price",
+   "say": [
+    "Sono seicentocinquanta euro al mese, più ottanta di spese condominiali. Il riscaldamento è autonomo."
+   ],
+   "expect": [
+    {
+     "match": [
+      "caro",
+      "sconto",
+      "meno",
+      "trattare",
+      "trattabile"
+     ],
+     "next": "discount"
+    },
+    {
+     "match": [
+      "stanze",
+      "camere",
+      "grande",
+      "metri",
+      "quante",
+      "piano"
+     ],
+     "next": "rooms"
+    },
+    {
+     "match": [
+      "vedere",
+      "vederlo",
+      "visita",
+      "visitare",
+      "appuntamento",
+      "venire",
+      "passare"
+     ],
+     "next": "visit"
+    }
+   ],
+   "reprompt": [
+    "Seicentocinquanta più le spese. Altre domande?"
+   ],
+   "hint": "Ask about the rooms (Quante stanze ci sono?) or ask to see it.",
+   "model": "Quante stanze ci sono?",
+   "otherwise": "rooms"
+  },
+  {
+   "id": "rooms",
+   "say": [
+    "Ci sono due camere da letto, un soggiorno con angolo cottura e un bagno. Sono settanta metri quadri, al terzo piano con ascensore."
+   ],
+   "expect": [
+    {
+     "match": [
+      "animali",
+      "cane",
+      "gatto"
+     ],
+     "next": "pets"
+    },
+    {
+     "match": [
+      "vedere",
+      "vederlo",
+      "visita",
+      "visitare",
+      "appuntamento",
+      "venire",
+      "passare"
+     ],
+     "next": "visit"
+    }
+   ],
+   "reprompt": [
+    "Vuole venire a vederlo?"
+   ],
+   "hint": "Ask to see it: Posso venire a vederlo?",
+   "model": "Posso venire a vederlo?",
+   "otherwise": "visit"
+  },
+  {
+   "id": "pets",
+   "say": [
+    "Gli animali piccoli sono ammessi, purché non facciano danni. Vuole vederlo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "vedere",
+      "vederlo",
+      "visita",
+      "visitare",
+      "appuntamento",
+      "venire",
+      "passare",
+      "sì",
+      "volentieri",
+      "certo"
+     ],
+     "next": "visit"
+    },
+    {
+     "match": [
+      "no",
+      "volevo solo sapere",
+      "ci penso",
+      "ci devo pensare"
+     ],
+     "next": "noDeal"
+    }
+   ],
+   "reprompt": [
+    "Vuole venire a vederlo?"
+   ],
+   "hint": "Say yes: Sì, volentieri.",
+   "model": "Sì, volentieri, posso venire a vederlo?",
+   "otherwise": "visit"
+  },
+  {
+   "id": "discount",
+   "say": [
+    "Il prezzo è quello, mi dispiace, ma comprende una cantina. Vuole venire a vederlo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "cerco altro",
+      "troppo caro",
+      "troppo",
+      "ci devo pensare",
+      "ci penso"
+     ],
+     "next": "noDeal"
+    },
+    {
+     "match": [
+      "vedere",
+      "vederlo",
+      "visita",
+      "visitare",
+      "appuntamento",
+      "venire",
+      "passare",
+      "sì",
+      "volentieri",
+      "certo",
+      "va bene"
+     ],
+     "next": "visit"
+    }
+   ],
+   "reprompt": [
+    "Allora, vuole vederlo?"
+   ],
+   "hint": "Say yes: Sì, volentieri.",
+   "model": "Sì, volentieri.",
+   "otherwise": "visit"
+  },
+  {
+   "id": "visit",
+   "say": [
+    "Certo. Le va bene giovedì alle sei del pomeriggio?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "alle sette",
+      "alle otto",
+      "più tardi",
+      "la sera"
+     ],
+     "next": "name",
+     "reply": [
+      "Alle sette, va bene."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "altro giorno",
+      "venerdì",
+      "sabato",
+      "impegno",
+      "lavoro"
+     ],
+     "next": "other"
+    },
+    {
+     "match": [
+      "va bene",
+      "perfetto",
+      "d'accordo",
+      "benissimo",
+      "sì",
+      "certo",
+      "giovedì"
+     ],
+     "next": "name"
+    }
+   ],
+   "reprompt": [
+    "Giovedì alle sei, le va bene?"
+   ],
+   "hint": "Accept (Sì, giovedì alle sei va benissimo) or ask for another day.",
+   "model": "Sì, giovedì alle sei va benissimo.",
+   "otherwise": "name"
+  },
+  {
+   "id": "other",
+   "say": [
+    "Allora facciamo sabato mattina alle dieci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "sono via",
+      "non ci sono"
+     ],
+     "next": "name",
+     "reply": [
+      "Allora ci sentiamo per un altro giorno."
+     ]
+    },
+    {
+     "match": [
+      "va bene",
+      "perfetto",
+      "d'accordo",
+      "benissimo",
+      "sì",
+      "certo",
+      "sabato"
+     ],
+     "next": "name"
+    }
+   ],
+   "reprompt": [
+    "Sabato alle dieci?"
+   ],
+   "hint": "Accept: Sì, sabato alle dieci va bene.",
+   "model": "Sì, sabato alle dieci va bene.",
+   "otherwise": "name"
+  },
+  {
+   "id": "name",
+   "say": [
+    "Perfetto. Mi lascia il suo nome e un numero di telefono?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chiamo",
+      "nome",
+      "numero",
+      "sono",
+      "telefono",
+      "cellulare"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Il suo nome, per favore?"
+   ],
+   "hint": "Give your name and number: Mi chiamo…, il mio numero è…",
+   "model": "Mi chiamo Marco Rossi e il mio numero è tre quattro sette, uno due tre, quattro cinque sei.",
+   "otherwise": "bye",
+   "goal": true,
+   "anything": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Benissimo, l'aspetto allora. Il portone è il numero dodici. Arrivederci!"
+   ],
+   "end": true
+  },
+  {
+   "id": "noDeal",
+   "say": [
+    "Capisco, nessun problema. In bocca al lupo con la ricerca! Arrivederci."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "La chiamo per l'annuncio.",
+   "en": "I'm calling about the advert."
+  },
+  {
+   "it": "Quanto costa al mese, spese comprese?",
+   "en": "How much is it a month, including bills?"
+  },
+  {
+   "it": "Quante stanze ci sono?",
+   "en": "How many rooms are there?"
+  },
+  {
+   "it": "Sono ammessi gli animali?",
+   "en": "Are pets allowed?"
+  },
+  {
+   "it": "Posso venire a vederlo?",
+   "en": "Can I come and see it?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "balcone",
+    "terrazza",
+    "terrazzo"
+   ],
+   "say": [
+    "Sì, c'è un piccolo balcone sul cortile."
+   ]
+  },
+  {
+   "match": [
+    "metropolitana",
+    "autobus",
+    "mezzi",
+    "centro",
+    "zona",
+    "quartiere"
+   ],
+   "say": [
+    "La zona è comoda: la metropolitana è a cinque minuti a piedi."
+   ]
+  },
+  {
+   "match": [
+    "arredato",
+    "ammobiliato",
+    "mobili"
+   ],
+   "say": [
+    "Sì, è già arredato, e la cucina è nuova."
+   ]
+  },
+  {
+   "match": [
+    "contratto",
+    "caparra",
+    "deposito"
+   ],
+   "say": [
+    "Il contratto è di quattro anni, con due mesi di caparra."
+   ]
+  },
+  {
+   "match": [
+    "da quando è libero",
+    "quando è libero",
+    "quando si libera"
+   ],
+   "say": [
+    "È libero dal primo del mese."
+   ]
+  }
+ ]
 }

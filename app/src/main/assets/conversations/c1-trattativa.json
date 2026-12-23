@@ -1,277 +1,295 @@
 {
-  "id": "c1-trattativa",
-  "title": "Negoziare un aumento",
-  "level": "C1",
-  "setting": "You have asked your manager for a meeting to discuss your pay.",
-  "goal": "Make the case for a raise, make a proposal, and reach an agreement.",
-  "partner": "la dottoressa Ferri",
-  "partnerVoice": "woman",
-  "minutes": 7,
-  "start": "greet",
-  "again": [
-    "Prego, si accomodi. Immagino che voglia riprendere il discorso dell'altra volta. Voleva parlarmi?"
-  ],
-  "states": [
+ "id": "c1-trattativa",
+ "title": "Negoziare un aumento",
+ "level": "C1",
+ "setting": "You have asked your manager for a meeting to discuss your pay.",
+ "goal": "Make the case for a raise, make a proposal, and reach an agreement.",
+ "partner": "la dottoressa Ferri",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Prego, si accomodi. Immagino che voglia riprendere il discorso dell'altra volta. Voleva parlarmi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Prego, si accomodi. Voleva parlarmi?"
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Prego, si accomodi. Voleva parlarmi?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "stipendio",
-            "aumento",
-            "retribuzione",
-            "contratto",
-            "compenso",
-            "adeguamento"
-          ],
-          "next": "why"
-        },
-        {
-          "match": [
-            "sì",
-            "volevo",
-            "parlare",
-            "parlarle"
-          ],
-          "next": "ask"
-        }
-      ],
-      "reprompt": [
-        "Mi dica pure, di cosa si tratta?"
-      ],
-      "hint": "Raise the topic: Volevo parlarle della mia retribuzione.",
-      "model": "Sì, grazie. Volevo parlarle della mia retribuzione.",
-      "otherwise": "ask"
+     "match": [
+      "stipendio",
+      "aumento",
+      "retribuzione",
+      "contratto",
+      "compenso",
+      "adeguamento"
+     ],
+     "next": "why"
     },
     {
-      "id": "ask",
-      "say": [
-        "Mi dica pure, di che cosa si tratta?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "stipendio",
-            "aumento",
-            "retribuzione",
-            "contratto",
-            "compenso",
-            "adeguamento"
-          ],
-          "next": "why"
-        }
-      ],
-      "reprompt": [
-        "Di cosa voleva parlare?"
-      ],
-      "hint": "Name the topic: Vorrei discutere di un adeguamento dello stipendio.",
-      "model": "Vorrei discutere di un adeguamento dello stipendio.",
-      "otherwise": "why"
-    },
-    {
-      "id": "why",
-      "say": [
-        "Capisco. Su quali basi ritiene di meritare un aumento?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "risultati",
-            "progetto",
-            "progetti",
-            "responsabilità",
-            "clienti",
-            "fatturato",
-            "obiettivi",
-            "anni",
-            "esperienza",
-            "squadra",
-            "formazione",
-            "competenze"
-          ],
-          "next": "budget"
-        }
-      ],
-      "reprompt": [
-        "Quali sono i suoi argomenti?"
-      ],
-      "hint": "Give reasons: results, responsibility, experience.",
-      "model": "Negli ultimi due anni ho raggiunto tutti gli obiettivi e ho assunto la responsabilità di un progetto importante.",
-      "otherwise": "budget",
-      "open": true
-    },
-    {
-      "id": "budget",
-      "say": [
-        "Non lo metto in dubbio, ma quest'anno il budget è piuttosto limitato."
-      ],
-      "expect": [
-        {
-          "match": [
-            "percento",
-            "per cento",
-            "euro",
-            "mercato",
-            "media",
-            "proposta",
-            "propongo",
-            "proporre",
-            "alternativa",
-            "benefit",
-            "formazione",
-            "agile"
-          ],
-          "next": "counter"
-        }
-      ],
-      "reprompt": [
-        "Lei che cosa propone, concretamente?"
-      ],
-      "hint": "Make a concrete proposal: Le propongo un aumento del cinque per cento.",
-      "model": "Lo capisco. Le propongo un aumento del cinque per cento, in linea con la media di mercato.",
-      "otherwise": "counter",
-      "open": true
-    },
-    {
-      "id": "counter",
-      "say": [
-        "Il cinque per cento adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "non basta",
-            "troppo poco",
-            "insufficiente",
-            "lavoro agile",
-            "smart working",
-            "formazione",
-            "benefit",
-            "giorni"
-          ],
-          "next": "extras"
-        },
-        {
-          "match": [
-            "accetto",
-            "accettare",
-            "d'accordo",
-            "va bene",
-            "compromesso",
-            "sì",
-            "giusto",
-            "perfetto",
-            "condizione",
-            "purché",
-            "iscritto",
-            "revisione",
-            "giugno"
-          ],
-          "next": "close"
-        }
-      ],
-      "reprompt": [
-        "Allora, il tre per cento e la revisione a giugno?"
-      ],
-      "hint": "Accept with a condition (Posso accettare, a condizione che…) or ask for more.",
-      "model": "Posso accettare, a condizione che la revisione di giugno sia messa per iscritto.",
-      "otherwise": "close"
-    },
-    {
-      "id": "extras",
-      "say": [
-        "Capisco. Oltre al tre per cento, potrei aggiungere un giorno di lavoro agile a settimana. Le andrebbe bene?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "accetto",
-            "accettare",
-            "d'accordo",
-            "va bene",
-            "compromesso",
-            "sì",
-            "giusto",
-            "perfetto"
-          ],
-          "next": "close"
-        }
-      ],
-      "reprompt": [
-        "Le andrebbe bene così?"
-      ],
-      "hint": "Accept: Sì, mi sembra un buon compromesso.",
-      "model": "Sì, mi sembra un buon compromesso.",
-      "otherwise": "close"
-    },
-    {
-      "id": "close",
-      "say": [
-        "Bene. Preparo una lettera con l'accordo e gliela mando entro venerdì."
-      ],
-      "expect": [
-        {
-          "match": [
-            "grazie",
-            "ringrazio",
-            "perfetto",
-            "benissimo",
-            "ottimo",
-            "attendo",
-            "aspetto"
-          ],
-          "next": "bye"
-        }
-      ],
-      "reprompt": [
-        "Siamo d'accordo, allora?"
-      ],
-      "hint": "Thank her: La ringrazio per la disponibilità.",
-      "model": "Perfetto, la ringrazio per la disponibilità.",
-      "otherwise": "bye",
-      "goal": true
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Grazie a lei. Continui così."
-      ],
-      "end": true
+     "match": [
+      "sì",
+      "volevo",
+      "parlare",
+      "parlarle"
+     ],
+     "next": "ask"
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Mi dica pure, di cosa si tratta?"
+   ],
+   "hint": "Raise the topic: Volevo parlarle della mia retribuzione.",
+   "model": "Sì, grazie. Volevo parlarle della mia retribuzione.",
+   "otherwise": "ask"
+  },
+  {
+   "id": "ask",
+   "say": [
+    "Mi dica pure, di che cosa si tratta?"
+   ],
+   "expect": [
     {
-      "it": "Volevo parlarle della mia retribuzione.",
-      "en": "I wanted to talk to you about my pay."
-    },
-    {
-      "it": "Negli ultimi due anni ho raggiunto tutti gli obiettivi.",
-      "en": "In the last two years I've met all my targets."
-    },
-    {
-      "it": "Le propongo un aumento del cinque per cento.",
-      "en": "I'd suggest a five per cent raise."
-    },
-    {
-      "it": "Posso accettare, a condizione che…",
-      "en": "I can accept, on condition that…"
-    },
-    {
-      "it": "Mi sembra un buon compromesso.",
-      "en": "That seems a fair compromise."
+     "match": [
+      "stipendio",
+      "aumento",
+      "retribuzione",
+      "contratto",
+      "compenso",
+      "adeguamento"
+     ],
+     "next": "why"
     }
-  ],
-  "faq": [
+   ],
+   "reprompt": [
+    "Di cosa voleva parlare?"
+   ],
+   "hint": "Name the topic: Vorrei discutere di un adeguamento dello stipendio.",
+   "model": "Vorrei discutere di un adeguamento dello stipendio.",
+   "otherwise": "why"
+  },
+  {
+   "id": "why",
+   "say": [
+    "Capisco. Su quali basi ritiene di meritare un aumento?"
+   ],
+   "expect": [
     {
-      "match": [
-        "quando"
-      ],
-      "say": [
-        "Potremmo partire già dal mese prossimo."
-      ]
+     "match": [
+      "risultati",
+      "progetto",
+      "progetti",
+      "responsabilità",
+      "clienti",
+      "fatturato",
+      "obiettivi",
+      "anni",
+      "esperienza",
+      "squadra",
+      "formazione",
+      "competenze"
+     ],
+     "next": "budget"
     }
-  ]
+   ],
+   "reprompt": [
+    "Quali sono i suoi argomenti?"
+   ],
+   "hint": "Give reasons: results, responsibility, experience.",
+   "model": "Negli ultimi due anni ho raggiunto tutti gli obiettivi e ho assunto la responsabilità di un progetto importante.",
+   "otherwise": "budget",
+   "open": true
+  },
+  {
+   "id": "budget",
+   "say": [
+    "Non lo metto in dubbio, ma quest'anno il budget è piuttosto limitato."
+   ],
+   "expect": [
+    {
+     "match": [
+      "percento",
+      "per cento",
+      "euro",
+      "mercato",
+      "media",
+      "proposta",
+      "propongo",
+      "proporre",
+      "alternativa",
+      "benefit",
+      "formazione",
+      "agile"
+     ],
+     "next": "counter"
+    }
+   ],
+   "reprompt": [
+    "Lei che cosa propone, concretamente?"
+   ],
+   "hint": "Make a concrete proposal: Le propongo un aumento del cinque per cento.",
+   "model": "Lo capisco. Le propongo un aumento del cinque per cento, in linea con la media di mercato.",
+   "otherwise": "counter",
+   "open": true
+  },
+  {
+   "id": "counter",
+   "say": [
+    "Il cinque per cento adesso non è possibile. Potrei offrirle il tre per cento subito e una revisione a giugno, legata agli obiettivi. Che ne pensa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non basta",
+      "troppo poco",
+      "insufficiente",
+      "lavoro agile",
+      "smart working",
+      "formazione",
+      "benefit",
+      "giorni"
+     ],
+     "next": "extras"
+    },
+    {
+     "match": [
+      "accetto",
+      "accettare",
+      "d'accordo",
+      "va bene",
+      "compromesso",
+      "sì",
+      "giusto",
+      "perfetto",
+      "condizione",
+      "purché",
+      "iscritto",
+      "revisione",
+      "giugno"
+     ],
+     "next": "close"
+    }
+   ],
+   "reprompt": [
+    "Allora, il tre per cento e la revisione a giugno?"
+   ],
+   "hint": "Accept with a condition (Posso accettare, a condizione che…) or ask for more.",
+   "model": "Posso accettare, a condizione che la revisione di giugno sia messa per iscritto.",
+   "otherwise": "close"
+  },
+  {
+   "id": "extras",
+   "say": [
+    "Capisco. Oltre al tre per cento, potrei aggiungere un giorno di lavoro agile a settimana. Le andrebbe bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "due giorni",
+      "tre giorni",
+      "non basta",
+      "non mi basta",
+      "di più"
+     ],
+     "next": "close",
+     "reply": [
+      "Per ora non posso fare di più, ma ne riparliamo a giugno."
+     ]
+    },
+    {
+     "match": [
+      "accetto",
+      "accettare",
+      "d'accordo",
+      "va bene",
+      "compromesso",
+      "sì",
+      "giusto",
+      "perfetto",
+      "affare fatto",
+      "volentieri",
+      "ottimo",
+      "ragionevole"
+     ],
+     "next": "close"
+    }
+   ],
+   "reprompt": [
+    "Le andrebbe bene così?"
+   ],
+   "hint": "Accept: Sì, mi sembra un buon compromesso.",
+   "model": "Sì, mi sembra un buon compromesso.",
+   "otherwise": "close"
+  },
+  {
+   "id": "close",
+   "say": [
+    "Bene. Preparo una lettera con l'accordo e gliela mando entro venerdì."
+   ],
+   "expect": [
+    {
+     "match": [
+      "grazie",
+      "ringrazio",
+      "perfetto",
+      "benissimo",
+      "ottimo",
+      "attendo",
+      "aspetto"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Siamo d'accordo, allora?"
+   ],
+   "hint": "Thank her: La ringrazio per la disponibilità.",
+   "model": "Perfetto, la ringrazio per la disponibilità.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie a lei. Continui così."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Volevo parlarle della mia retribuzione.",
+   "en": "I wanted to talk to you about my pay."
+  },
+  {
+   "it": "Negli ultimi due anni ho raggiunto tutti gli obiettivi.",
+   "en": "In the last two years I've met all my targets."
+  },
+  {
+   "it": "Le propongo un aumento del cinque per cento.",
+   "en": "I'd suggest a five per cent raise."
+  },
+  {
+   "it": "Posso accettare, a condizione che…",
+   "en": "I can accept, on condition that…"
+  },
+  {
+   "it": "Mi sembra un buon compromesso.",
+   "en": "That seems a fair compromise."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quando"
+   ],
+   "say": [
+    "Potremmo partire già dal mese prossimo."
+   ]
+  }
+ ]
 }

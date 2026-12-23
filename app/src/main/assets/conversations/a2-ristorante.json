@@ -35,7 +35,9 @@
      "match": [
       "prenotato",
       "prenotazione",
-      "prenotare"
+      "prenotare",
+      "a nome",
+      "nome"
      ],
      "next": "table",
      "reply": [
@@ -125,6 +127,37 @@
     },
     {
      "match": [
+      "spaghetti",
+      "vongole",
+      "pesce",
+      "carne",
+      "bistecca",
+      "insalata",
+      "gnocchi",
+      "ravioli",
+      "zuppa",
+      "pollo"
+     ],
+     "next": "which",
+     "reply": [
+      "Quello oggi non c'è, ma la pasta al pomodoro è buonissima."
+     ]
+    },
+    {
+     "match": [
+      "vegetariano",
+      "vegetariana",
+      "vegetariani",
+      "vegano",
+      "vegana"
+     ],
+     "next": "which",
+     "reply": [
+      "Allora le consiglio la pizza o la pasta al pomodoro."
+     ]
+    },
+    {
+     "match": [
       "vorrei",
       "prendo",
       "per me"
@@ -185,6 +218,24 @@
       "La pasta, perfetto."
      ],
      "capture": "dish"
+    },
+    {
+     "match": [
+      "spaghetti",
+      "vongole",
+      "pesce",
+      "carne",
+      "bistecca",
+      "insalata",
+      "gnocchi",
+      "ravioli",
+      "zuppa",
+      "pollo"
+     ],
+     "next": "drink",
+     "reply": [
+      "Quello oggi non c'è, ma la pasta al pomodoro è buonissima."
+     ]
     }
    ],
    "reprompt": [
@@ -234,6 +285,34 @@
       "Una birra fresca, arriva subito."
      ],
      "capture": "drink"
+    },
+    {
+     "match": [
+      "coca",
+      "cola",
+      "aranciata",
+      "succo",
+      "tè",
+      "limonata"
+     ],
+     "next": "ask",
+     "reply": [
+      "Arriva subito."
+     ]
+    },
+    {
+     "match": [
+      "niente alcol",
+      "senza alcol",
+      "niente",
+      "nulla",
+      "astemio",
+      "astemia"
+     ],
+     "next": "ask",
+     "reply": [
+      "Allora le porto dell'acqua."
+     ]
     }
    ],
    "reprompt": [
@@ -250,6 +329,46 @@
     "Buon appetito! Le piace? Vuole altro?"
    ],
    "expect": [
+    {
+     "match": [
+      "manca",
+      "mancano",
+      "forchetta",
+      "coltello",
+      "cucchiaio",
+      "tovagliolo",
+      "bicchiere",
+      "pane",
+      "olio",
+      "parmigiano"
+     ],
+     "next": "bill",
+     "reply": [
+      "Glielo porto subito."
+     ]
+    },
+    {
+     "match": [
+      "freddo",
+      "fredda",
+      "fredde",
+      "freddi",
+      "crudo",
+      "cruda",
+      "bruciato",
+      "bruciata",
+      "salato",
+      "salata",
+      "troppo sale",
+      "non è buono",
+      "non è buona",
+      "non mi piace"
+     ],
+     "next": "bill",
+     "reply": [
+      "Mi scusi tanto, glielo cambio subito."
+     ]
+    },
     {
      "match": [
       "buonissimo",
@@ -338,6 +457,20 @@
     "Ecco il conto: sono ventotto euro. Paga con la carta o in contanti?"
    ],
    "expect": [
+    {
+     "match": [
+      "dividere",
+      "conti separati",
+      "separati",
+      "separatamente",
+      "alla romana",
+      "metà"
+     ],
+     "next": "bye",
+     "reply": [
+      "Certo, faccio due conti separati."
+     ]
+    },
     {
      "match": [
       "carta",
@@ -448,6 +581,26 @@
    ],
    "say": [
     "I primi costano dodici euro."
+   ]
+  },
+  {
+   "match": [
+    "consiglia",
+    "consigli",
+    "consigliate",
+    "specialità"
+   ],
+   "say": [
+    "Le lasagne: da noi sono famose."
+   ]
+  },
+  {
+   "match": [
+    "un tavolo libero",
+    "posto"
+   ],
+   "say": [
+    "Sì, abbiamo ancora due tavoli."
    ]
   }
  ]

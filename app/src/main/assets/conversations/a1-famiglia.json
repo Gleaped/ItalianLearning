@@ -85,6 +85,21 @@
    "expect": [
     {
      "match": [
+      "è morto",
+      "è morta",
+      "sono morti",
+      "non c è più",
+      "non ci sono più",
+      "vedovo",
+      "vedova"
+     ],
+     "next": "like",
+     "reply": [
+      "Oh, mi dispiace tanto."
+     ]
+    },
+    {
+     "match": [
       "non ho fratelli",
       "non ho sorelle",
       "figlio unico",
@@ -145,7 +160,26 @@
       "papà",
       "genitori",
       "nonna",
-      "nonno"
+      "nonno",
+      "cugino",
+      "cugina",
+      "cugini",
+      "cugine",
+      "zio",
+      "zia",
+      "zii",
+      "nipote",
+      "nipoti",
+      "cane",
+      "gatto",
+      "compagno",
+      "compagna",
+      "ragazzo",
+      "ragazza",
+      "fidanzato",
+      "fidanzata",
+      "sposato",
+      "sposata"
      ],
      "next": "where",
      "reply": [
