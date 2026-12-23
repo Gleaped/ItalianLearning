@@ -207,7 +207,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         speakDoneToday = o.speakDoneToday,
-        scene = DayPlan.sceneFor(scenes, timesPlayed, level).takeIf { ready },
+        scene = DayPlan.sceneFor(scenes, timesPlayed, level, o.progress::isUnitComplete).takeIf { ready },
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },

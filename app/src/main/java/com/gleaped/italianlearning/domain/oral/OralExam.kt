@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain.oral
 
 import kotlinx.serialization.Serializable
+import kotlin.random.Random
 
 /** One part of a rehearsal oral: the presentation, the photo, the text or the role-play. */
 @Serializable
@@ -16,13 +17,21 @@ data class ExamTask(
     val cues: List<String> = emptyList(),
     /** Questions the examiner may ask after the first answer. */
     val followUps: List<String> = emptyList(),
+    /**
+     * The examiner's lines of a role-play after the candidate's opening, always all of them and in this order. Each one
+     * must follow whatever was said before, since nobody checks it.
+     */
+    val turns: List<String> = emptyList(),
     val modelAnswer: String = "",
     /** The length of a good answer, in seconds. */
     val minSeconds: Int = 60,
     val maxSeconds: Int = 150,
     /** A picture in assets/scenes, without its ending. [material] then says what it shows and stays folded. */
     val image: String? = null,
-)
+) {
+    /** What the examiner says after the first answer: the role-play's own lines, else one question of [followUps]. */
+    fun questions(random: Random): List<String> = turns.ifEmpty { listOfNotNull(followUps.randomOrNull(random)) }
+}
 
 /** A full rehearsal oral in the shape of the CELI 3 oral (see docs/celi3-exam.md). */
 @Serializable
@@ -100,11 +109,12 @@ object OralFeedback {
     private const val PASS_ORAL = 33
     private const val ORAL_MAX = 60
 
-    fun comments(f: Fluency, task: ExamTask): List<String> {
+    /** [reply]: a short answer to one question of the examiner's, which has no set length. */
+    fun comments(f: Fluency, task: ExamTask, reply: Boolean = false): List<String> {
         val out = ArrayList<String>()
         if (f.seconds == 0) return listOf("No answer was recorded.")
         val len = "${f.seconds / 60}:${"%02d".format(f.seconds % 60)}"
-        out += when {
+        if (!reply) out += when {
             f.seconds < task.minSeconds -> "You spoke for $len. Aim for at least ${task.minSeconds / 60}:${"%02d".format(task.minSeconds % 60)}: add a reason or an example."
             f.seconds > task.maxSeconds -> "You spoke for $len, a little long. In the exam you can be stopped; keep to the main points."
             else -> "You spoke for $len, a good length."

@@ -892,6 +892,186 @@
           "modelAnswer": "AVVISO AI CONDOMINI\n\nSi informano i signori condomini che da lunedì 17 a venerdì 21 novembre l'ascensore sarà fuori servizio per lavori di manutenzione. I lavori verranno eseguiti dalla ditta Ascensori Rossi e comprenderanno la sostituzione delle porte e del motore.\n\nDurante quei giorni l'ascensore non potrà essere usato. La spesa e gli oggetti ingombranti vanno portati a mano; le biciclette vanno lasciate in cortile. Si prega di non ostruire le scale e di fare attenzione ai lavori. Il portone viene chiuso alle ore 22.\n\nRingraziamo per la collaborazione e ci scusiamo per il disagio.\nL'amministratore"
         }
       ]
+    },
+    {
+      "id": "b2-05-l6",
+      "title": "L'ho fatto riparare",
+      "minutes": 10,
+      "goal": "You can say that you have something done, or let someone do it.",
+      "takeaway": "Fare + infinito: someone else does it (ho fatto riparare la caldaia). Lasciare + infinito: to let (lasciami finire).",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "b2-05-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Il modulo ___ entro lunedì.",
+          "options": [
+            "va consegnato",
+            "è andato consegnare",
+            "va consegnare",
+            "viene consegnando"
+          ],
+          "answer": 0,
+          "explanation": "Va + participio = deve essere consegnato."
+        },
+        {
+          "type": "grammar_note",
+          "id": "b2-05-l6-e02",
+          "topic": "fare-lasciare",
+          "stage": "learn",
+          "title": "Fare + infinito",
+          "body": "When **somebody else** does the action, use ==fare + infinito==.\n\n| chi lo fa | frase |\n|---|---|\n| io | Riparo la bici. |\n| il meccanico, per me | ==Faccio riparare== la bici. |\n| il parrucchiere, a me | ==Mi faccio tagliare== i capelli. |\n\nThe two verbs stay together. The pronoun goes before fare: **L'ho fatta riparare**.\n\n> Not *ho avuto la bici riparata*.",
+          "examples": [
+            {
+              "it": "Ho fatto controllare la caldaia.",
+              "en": "I had the boiler checked."
+            },
+            {
+              "it": "Mi sono fatto spiegare tutto.",
+              "en": "I had everything explained to me."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "b2-05-l6-e03",
+          "topic": "fare-lasciare",
+          "stage": "learn",
+          "title": "Lasciare + infinito",
+          "body": "**Lasciare + infinito** means *to let*.\n\n| frase | significato |\n|---|---|\n| ==Lasciami finire==. | Let me finish. |\n| Non mi ==lasciano parcheggiare== qui. | They won't let me park here. |\n| ==Fammi sapere==. | Let me know. |\n| ==Lascia perdere==. | Forget it. |\n\nThe person takes **a** when there is an object too: **Faccio firmare il contratto a Marta. Glielo faccio firmare.**",
+          "examples": [
+            {
+              "it": "Lasciala dormire, è stanca.",
+              "en": "Let her sleep, she is tired."
+            },
+            {
+              "it": "Mi fa vedere un documento?",
+              "en": "Could you show me some ID?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "b2-05-l6-e04",
+          "stage": "practise",
+          "instruction": "Abbina ogni frase al suo significato.",
+          "pairs": [
+            {
+              "left": "Riparo la lavatrice.",
+              "right": "Lo faccio io."
+            },
+            {
+              "left": "Faccio riparare la lavatrice.",
+              "right": "Lo fa un tecnico."
+            },
+            {
+              "left": "Mi lasciano uscire prima.",
+              "right": "Ho il permesso."
+            },
+            {
+              "left": "Lascia perdere.",
+              "right": "Non importa più."
+            }
+          ],
+          "explanation": "Fare + infinito: someone else does it. Lasciare + infinito: permission."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "b2-05-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "La caldaia non va: dobbiamo ___.",
+          "options": [
+            "farla controllata",
+            "la fare controllare",
+            "farla controllare",
+            "averla controllata"
+          ],
+          "answer": 2,
+          "explanation": "Fare + infinito, with the pronoun on the end of fare: farla controllare."
+        },
+        {
+          "type": "transform",
+          "id": "b2-05-l6-e06",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "Un tecnico ha riparato il mio computer.",
+          "cue": "Ho fatto…",
+          "answers": [
+            "Ho fatto riparare il mio computer da un tecnico.",
+            "Ho fatto riparare il mio computer.",
+            "Ho fatto riparare il computer da un tecnico.",
+            "Ho fatto riparare il mio computer a un tecnico.",
+            "Ho fatto riparare il computer."
+          ],
+          "explanation": "Ho fatto + infinito + the thing; the person takes da (or a)."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b2-05-l6-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "I capelli? Me li ___ (fare) tagliare ieri.",
+          "answers": [
+            "sono fatti"
+          ],
+          "explanation": "Farsi takes essere, and with li the participle is fatti: me li sono fatti tagliare.",
+          "hint": "passato prossimo di farsi"
+        },
+        {
+          "type": "error_correction",
+          "id": "b2-05-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Ho fatto il tetto riparare dopo la tempesta.",
+          "answers": [
+            "Ho fatto riparare il tetto dopo la tempesta.",
+            "Dopo la tempesta ho fatto riparare il tetto."
+          ],
+          "explanation": "Nothing comes between fare and the infinitive."
+        },
+        {
+          "type": "translate",
+          "id": "b2-05-l6-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "Let me speak! (tu)",
+          "answers": [
+            "Lasciami parlare!",
+            "Fammi parlare!"
+          ],
+          "explanation": "Lasciami or fammi + infinito.",
+          "also": [
+            "[Lasciami|Fammi|Mi lasci|Mi fai] parlare"
+          ]
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "b2-05-l6-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Le faccio sapere appena arriva il pezzo.",
+          "answers": [
+            "Le faccio sapere appena arriva il pezzo."
+          ],
+          "explanation": "far sapere a qualcuno = to let someone know"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b2-05-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2–3 frasi.",
+          "prompt": "Telefoni al padrone di casa: in bagno c'è un guasto. Spiega che cosa bisogna far riparare e chi può venire.",
+          "keywords": [
+            "far|fare|farlo|farla|fatto",
+            "riparare|controllare|vedere|sistemare|cambiare"
+          ],
+          "modelAnswer": "Buongiorno, la chiamo perché in bagno perde un tubo. Bisogna farlo riparare al più presto. Conosco un idraulico: se vuole lo faccio venire domani e le faccio sapere quanto costa."
+        }
+      ]
     }
   ],
   "vocabulary": [

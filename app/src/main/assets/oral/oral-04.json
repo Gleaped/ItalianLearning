@@ -95,6 +95,12 @@
     "Si ricorda il numero dell'autobus e l'ora?",
     "Come possiamo contattarla, se troviamo la borsa?"
    ],
+   "turns": [
+    "Mi dispiace, vediamo che cosa si può fare. Mi può dire a che ora ha preso l'autobus, e dove?",
+    "Ho capito. E la borsa com'è? Me la descriva bene, per favore.",
+    "Guardo subito. No, purtroppo oggi non l'ha portata nessuno. Dentro c'era qualcosa di importante?",
+    "Di solito ci vogliono tre o quattro giorni. Come possiamo fare, se lei non può aspettare?"
+   ],
    "modelAnswer": "Buongiorno, ieri pomeriggio ho dimenticato una borsa sull'autobus numero dodici, verso le cinque e mezza. Sono scesa in piazza Cavour e me ne sono accorta solo a casa. È una borsa di pelle marrone, non molto grande, con una tasca davanti. Dentro c'erano gli occhiali e dei documenti di cui ho assolutamente bisogno entro venerdì. Sarebbe possibile controllare se qualcuno l'ha consegnata? Altrimenti, potrebbe dirmi a chi mi devo rivolgere? Le lascio il mio numero di telefono, così può chiamarmi in qualsiasi momento.",
    "minSeconds": 60,
    "maxSeconds": 120

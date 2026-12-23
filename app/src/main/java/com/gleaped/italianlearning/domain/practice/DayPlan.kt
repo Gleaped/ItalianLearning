@@ -140,14 +140,15 @@ object DayPlan {
                 val repair = weak(d) ?: mix(d)
                 if (repair == null) listOfNotNull(lesson, drill) else listOfNotNull(repair, drill)
             }
+            // What earlier lessons taught comes back mixed up, on a day of its own: otherwise a rule is met in its unit and then dropped.
+            4 -> listOfNotNull(mix(d) ?: lesson ?: text(d, listenFirst = false))
             else -> listOfNotNull(lesson ?: text(d, listenFirst = slot % 2 == 1))
         }
         val used = listOfNotNull(review, speaking).sumOf { it.minutes } + main.sumOf { it.minutes }
         val extra = when (slot) {
             2, 6 -> listOf(lesson)
             3 -> emptyList()
-            // What earlier lessons taught comes back mixed up; otherwise a rule is met in its own unit and then dropped.
-            4 -> listOf(mix(d), drill)
+            4 -> listOf(lesson, drill)
             else -> listOf(drill, mix(d))
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         return listOfNotNull(review).plus(main).plus(listOfNotNull(extra, speaking)).take(MAX_STEPS)
@@ -233,8 +234,21 @@ object DayPlan {
     const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
 
-    /** The scene to play next: the least played at the learner's level or the one below; easier ones only when there are none. */
-    fun sceneFor(scenes: List<Scenario>, timesDone: Map<String, Int>, level: String): PlanItem? {
+    /**
+     * The scene to play next: the least played at the learner's level or the one below; easier ones only when there
+     * are none. At A1 only the scenes whose unit is done ([unitDone]), in the order of the course: nobody has to ask
+     * for a coffee before the lesson that teaches it. Null when those few have been played often enough for now.
+     */
+    fun sceneFor(scenes: List<Scenario>, timesDone: Map<String, Int>, level: String, unitDone: (String) -> Boolean = { true }): PlanItem? {
+        if (level == StartLevel.A1.id) {
+            val here = scenes.filter { it.level == level }
+            val taught = here.filter { it.after.isEmpty() || unitDone(it.after) }
+            if (taught.size < here.size) {
+                return taught.filter { (timesDone[it.id] ?: 0) < PLAYS_ENOUGH }
+                    .minWithOrNull(compareBy<Scenario> { timesDone[it.id] ?: 0 }.thenBy { it.after }.thenBy { it.title })
+                    ?.let { PlanItem(it.id, it.title, it.minutes) }
+            }
+        }
         val order = StartLevel.LEVEL_ORDER
         val mine = order.indexOf(level)
         val open = scenes.filter { order.indexOf(it.level) in 0..mine }
@@ -245,6 +259,7 @@ object DayPlan {
             .sortedWith(
                 compareBy<Scenario> { timesDone[it.id] ?: 0 }
                     .thenByDescending { order.indexOf(it.level) }
+                    .thenBy { it.after }
                     .thenBy { it.title },
             )
             .firstOrNull()

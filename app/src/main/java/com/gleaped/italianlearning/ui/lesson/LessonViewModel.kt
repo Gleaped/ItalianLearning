@@ -248,8 +248,8 @@ class LessonViewModel(
             _state.value = LessonUiState.Error("This lesson has no exercises yet.")
             return
         }
-        val saved = container.settings.currentLessonCheckpoint()
-            ?.takeIf { it.lessonId == lessonId && it.unitId == unitId && it.index in 1..lesson.exercises.size }
+        val saved = container.settings.lessonCheckpoint(lessonId)
+            ?.takeIf { it.unitId == unitId && it.index in 1..lesson.exercises.size }
         checkpoint = saved
         _state.value = LessonUiState.Intro(
             unit = unit,
@@ -299,7 +299,7 @@ class LessonViewModel(
                 minutes = (picked.size + 1) / 2,
                 exercises = picked.map { it.exercise },
                 goal = "${picked.size} questions from across the module. Score 85% or more and its lessons are marked as known; " +
-                    "you can still open any of them. Misses come back in Punti deboli.",
+                    "you can still open any of them. Misses come back in Pratica, under I tuoi errori.",
             ),
         )
     }
@@ -357,7 +357,7 @@ class LessonViewModel(
                 minutes = (picked.size + 1) / 2,
                 exercises = picked.map { it.exercise },
                 goal = "Questions you first answered three or more weeks ago. They show what has really stayed, " +
-                    "and what you miss comes back in Punti deboli.",
+                    "and what you miss comes back in Pratica, under I tuoi errori.",
             ),
         )
     }
@@ -396,7 +396,7 @@ class LessonViewModel(
         val attempts = container.learning.attemptsNow()
         val picked = topic?.let {
             com.gleaped.italianlearning.domain.practice.RuleCheck.pick(
-                candidates = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(content.units.values, it.relatedUnitIds),
+                candidates = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(content.units.values, it.id),
                 recent = attempts.filter { a -> a.epochDay > today - DailyMix.RECENT_DAYS }.map { a -> a.lessonId to a.exerciseIndex }.toSet(),
                 random = Random(System.nanoTime()),
             )
@@ -423,9 +423,13 @@ class LessonViewModel(
         val today = LocalDate.now().toEpochDay()
         val content = container.content.load()
         val attempts = container.learning.attemptsNow()
+        val settings = container.settings.current()
+        val level = CourseProgress(
+            content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel,
+        ).learnerLevel()
         val picked = DailyMix.pick(
             candidates = DailyMix.candidates(content.units.values, container.learning.completedLessonIds.first()),
-            weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today),
+            weakUnitIds = SkillStats.recentlyMissedUnits(attempts, today) + DailyMix.nearUnits(content.units.values, level),
             recent = attempts.filter { it.epochDay > today - DailyMix.RECENT_DAYS }.map { it.lessonId to it.exerciseIndex }.toSet(),
             random = Random(System.nanoTime()),
             old = Retention.eligibleKeys(attempts, today),
@@ -488,7 +492,7 @@ class LessonViewModel(
         if (saved == null) {
             if (checkpoint != null) {
                 checkpoint = null
-                viewModelScope.launch { container.settings.clearLessonCheckpoint() }
+                viewModelScope.launch { container.settings.clearLessonCheckpoint(lessonId) }
             }
             _state.value = first
             return
@@ -761,6 +765,7 @@ class LessonViewModel(
         }
         val nextIndex = running.index + 1
         saveCheckpoint(running, nextIndex)
+        keepPracticeAnswer(running.index)
         if (nextIndex < running.lesson.exercises.size) {
             _state.value = running.copy(index = nextIndex, feedback = null, step = ++steps)
             return
@@ -788,6 +793,14 @@ class LessonViewModel(
         _state.value = running.copy(index = index, feedback = null, step = ++steps, retryLeft = retryQueue.size + 1)
     }
 
+    /** Each answer of a round counts as it is given, so leaving halfway loses none of them. */
+    private fun keepPracticeAnswer(index: Int) {
+        if (!isPractice) return
+        val spot = origins.getOrNull(index) ?: return
+        val verdict = outcomes.firstOrNull { it.index == index }?.verdict ?: return
+        container.appScope.launch { container.learning.recordPractice(listOf(spot to verdict)) }
+    }
+
     private fun saveCheckpoint(running: LessonUiState.Running, nextIndex: Int) {
         if (isPractice) return
         val saved = LessonCheckpoint(
@@ -797,9 +810,10 @@ class LessonViewModel(
             verdicts = outcomes.associate { it.index to it.verdict },
             elapsedSeconds = clock?.elapsedSeconds(SystemClock.elapsedRealtime()) ?: 0,
             shares = shares.toMap(),
+            savedDay = LocalDate.now().toEpochDay(),
         )
         checkpoint = saved
-        viewModelScope.launch { container.settings.saveLessonCheckpoint(saved) }
+        container.appScope.launch { container.settings.saveLessonCheckpoint(saved) }
     }
 
     private fun finish(running: LessonUiState.Running) {
@@ -810,13 +824,6 @@ class LessonViewModel(
             var checkPassed: Boolean? = null
             var marks: List<MockResult> = emptyList()
             if (isPractice) {
-                container.learning.recordPractice(
-                    outcomes.mapNotNull { o ->
-                        val spot = origins.getOrNull(o.index) ?: return@mapNotNull null
-                        val verdict = o.verdict ?: return@mapNotNull null
-                        spot to verdict
-                    },
-                )
                 if (isMix) container.settings.markMixDone(LocalDate.now().toEpochDay())
                 if (isSpeak) container.settings.markSpeakDone(LocalDate.now().toEpochDay())
                 if (isCheck) {
@@ -837,7 +844,7 @@ class LessonViewModel(
                 )
                 if (marks.isNotEmpty()) container.mocks.record(marks)
                 checkpoint = null
-                container.settings.clearLessonCheckpoint()
+                container.settings.clearLessonCheckpoint(lessonId)
                 val content = container.content.load()
                 val completed = container.learning.completedLessonIds.first() + running.lesson.id
                 val settings = container.settings.current()

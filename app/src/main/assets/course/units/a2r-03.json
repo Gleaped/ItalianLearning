@@ -706,6 +706,390 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a2r-03-l5",
+      "title": "Quel bar, quei bei posti",
+      "minutes": 9,
+      "goal": "You can say that, those and beautiful before any noun.",
+      "takeaway": "Quello and bello before a noun follow the article: il → quel, bel; i → quei, bei; gli → quegli, begli.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a2r-03-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Metto le chiavi ___ zaino.",
+          "options": [
+            "nel",
+            "nella",
+            "nello",
+            "nei"
+          ],
+          "answer": 2,
+          "explanation": "In + lo = nello: nello zaino."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-03-l5-e02",
+          "topic": "dimostrativi",
+          "stage": "learn",
+          "title": "Quello prima di un nome",
+          "body": "Before a noun, **quello** changes like the article.\n\n| articolo | quello |\n|---|---|\n| il bar | ==quel== bar |\n| lo zaino | ==quello== zaino |\n| l'albergo | ==quell'==albergo |\n| i ragazzi | ==quei== ragazzi |\n| gli amici | ==quegli== amici |\n| la casa, le case | ==quella== casa, ==quelle== case |\n\n> With no noun it stays whole: *quel libro*, but *quello è mio*.",
+          "examples": [
+            {
+              "it": "Chi sono quei ragazzi?",
+              "en": "Who are those boys?"
+            },
+            {
+              "it": "Quell'albergo è troppo caro.",
+              "en": "That hotel is too expensive."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-03-l5-e03",
+          "topic": "dimostrativi",
+          "stage": "learn",
+          "title": "Bello prima di un nome",
+          "body": "**Bello** before a noun works in the same way.\n\n| articolo | bello |\n|---|---|\n| il posto | un ==bel== posto |\n| lo specchio | un ==bello== specchio |\n| i posti | dei ==bei== posti |\n| gli occhi | dei ==begli== occhi |\n| la giornata | una ==bella== giornata |\n\n> After the noun or the verb it is regular: *Il posto è bello. Gli occhi sono belli.*",
+          "examples": [
+            {
+              "it": "Che bel posto!",
+              "en": "What a beautiful place!"
+            },
+            {
+              "it": "Hai dei begli occhi.",
+              "en": "You have beautiful eyes."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a2r-03-l5-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "quel",
+            "quei",
+            "quegli"
+          ],
+          "items": [
+            {
+              "text": "bar",
+              "bucket": 0
+            },
+            {
+              "text": "ristoranti",
+              "bucket": 1
+            },
+            {
+              "text": "studenti",
+              "bucket": 2
+            },
+            {
+              "text": "treno",
+              "bucket": 0
+            },
+            {
+              "text": "libri",
+              "bucket": 1
+            },
+            {
+              "text": "alberghi",
+              "bucket": 2
+            }
+          ],
+          "explanation": "Think of the article: il bar → quel, i libri → quei, gli studenti → quegli."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a2r-03-l5-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Chi sono ___ signori al tavolo?",
+          "options": [
+            "quelli",
+            "quegli",
+            "quei",
+            "quel"
+          ],
+          "answer": 2,
+          "explanation": "I signori → quei signori. Quelli stands alone, without a noun."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-03-l5-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Che ___ giardino! È tuo?",
+          "answers": [
+            "bel"
+          ],
+          "explanation": "Il giardino → bel giardino.",
+          "hint": "bello"
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-03-l5-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ti ricordi di ___ (quello) amici di Bologna?",
+          "answers": [
+            "quegli"
+          ],
+          "explanation": "Gli amici → quegli amici."
+        },
+        {
+          "type": "error_correction",
+          "id": "a2r-03-l5-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Ho visto dei belli posti in Sicilia.",
+          "answers": [
+            "Ho visto dei bei posti in Sicilia.",
+            "Ho visto bei posti in Sicilia.",
+            "Ho visto dei posti belli in Sicilia."
+          ],
+          "explanation": "I posti → bei posti. After the noun it is regular: posti belli."
+        },
+        {
+          "type": "transform",
+          "id": "a2r-03-l5-e09",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "Quel ragazzo è mio cugino.",
+          "cue": "Al plurale: Quei…",
+          "answers": [
+            "Quei ragazzi sono i miei cugini.",
+            "Quei ragazzi sono miei cugini."
+          ],
+          "explanation": "I ragazzi → quei ragazzi."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a2r-03-l5-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "In quel bar fanno un bel cappuccino.",
+          "answers": [
+            "In quel bar fanno un bel cappuccino."
+          ],
+          "explanation": "il bar → quel bar, il cappuccino → bel cappuccino"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-03-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Descrivi un posto che ti piace: che cosa c'è di bello?",
+          "keywords": [
+            "bel|bello|bella|bei|begli|belle",
+            "quel|quello|quella|quei|quegli|quelle|c'è|ci sono"
+          ],
+          "modelAnswer": "Mi piace molto un paese al mare. È un bel posto, con delle belle spiagge. In quel paese ci sono dei bei ristoranti e la sera si sta bene."
+        }
+      ]
+    },
+    {
+      "id": "a2r-03-l6",
+      "title": "Qualche amico, alcuni amici",
+      "minutes": 8,
+      "goal": "You can say some, every and all.",
+      "takeaway": "Qualche and ogni + singular; alcuni, alcune + plural; tutti i, tutte le = all the, every.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "a2r-03-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "___ ragazzi abitano qui.",
+          "options": [
+            "Quel",
+            "Quelli",
+            "Quei",
+            "Quegli"
+          ],
+          "answer": 2,
+          "explanation": "I ragazzi → quei ragazzi."
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-03-l6-e02",
+          "topic": "indefiniti",
+          "stage": "learn",
+          "title": "Qualche e alcuni",
+          "body": "Two ways to say *some, a few*.\n\n| parola | + | esempio |\n|---|---|---|\n| ==qualche== | singolare | qualche libr==o== |\n| ==alcuni== | plurale maschile | alcuni libr==i== |\n| ==alcune== | plurale femminile | alcune amich==e== |\n\nQualche never changes, and its noun and verb stay singular, even though it means more than one.\n\n> Not *qualche libri*: say *qualche libro* or *alcuni libri*.",
+          "examples": [
+            {
+              "it": "Resto qualche giorno.",
+              "en": "I'm staying for a few days."
+            },
+            {
+              "it": "Alcuni negozi sono chiusi.",
+              "en": "Some shops are closed."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "a2r-03-l6-e03",
+          "topic": "indefiniti",
+          "stage": "learn",
+          "title": "Ogni e tutti",
+          "body": "Two ways to say *every*.\n\n| parola | + | esempio |\n|---|---|---|\n| ==ogni== | singolare, senza articolo | ogni giorno |\n| ==tutti i / tutte le== | plurale, con l'articolo | tutti i giorni |\n| ==tutto il / tutta la== | singolare: the whole | tutto il giorno |\n\n> Keep the article after tutto: *tutti i negozi*, not *tutti negozi*.",
+          "examples": [
+            {
+              "it": "Ogni mattina prendo il treno.",
+              "en": "Every morning I take the train."
+            },
+            {
+              "it": "Ho lavorato tutta la settimana.",
+              "en": "I worked the whole week."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "a2r-03-l6-e04",
+          "stage": "practise",
+          "instruction": "Metti ogni parola nel gruppo giusto.",
+          "buckets": [
+            "qualche",
+            "alcuni",
+            "alcune"
+          ],
+          "items": [
+            {
+              "text": "settimana",
+              "bucket": 0
+            },
+            {
+              "text": "amici",
+              "bucket": 1
+            },
+            {
+              "text": "volte",
+              "bucket": 2
+            },
+            {
+              "text": "problema",
+              "bucket": 0
+            },
+            {
+              "text": "domande",
+              "bucket": 2
+            },
+            {
+              "text": "negozi",
+              "bucket": 1
+            },
+            {
+              "text": "idea",
+              "bucket": 0
+            },
+            {
+              "text": "treni",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Singular nouns take qualche. Plural ones take alcuni or alcune."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "a2r-03-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Ho ancora qualche ___ da fare.",
+          "options": [
+            "cose",
+            "cosa",
+            "le cose",
+            "delle cose"
+          ],
+          "answer": 1,
+          "explanation": "Qualche always takes a singular noun: qualche cosa."
+        },
+        {
+          "type": "gap_fill",
+          "id": "a2r-03-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Vado in palestra ___ i giorni.",
+          "answers": [
+            "tutti"
+          ],
+          "explanation": "Tutti i giorni = every day.",
+          "hint": "every day"
+        },
+        {
+          "type": "transform",
+          "id": "a2r-03-l6-e07",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase come indicato.",
+          "source": "Ho comprato alcuni libri.",
+          "cue": "Con qualche…",
+          "answers": [
+            "Ho comprato qualche libro."
+          ],
+          "explanation": "Qualche + singular: qualche libro."
+        },
+        {
+          "type": "error_correction",
+          "id": "a2r-03-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Ogni giorni bevo un caffè.",
+          "answers": [
+            "Ogni giorno bevo un caffè.",
+            "Tutti i giorni bevo un caffè."
+          ],
+          "explanation": "Ogni takes a singular noun: ogni giorno."
+        },
+        {
+          "type": "translate",
+          "id": "a2r-03-l6-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "Some friends are coming to dinner.",
+          "answers": [
+            "Alcuni amici vengono a cena."
+          ],
+          "explanation": "Alcuni + plural and a plural verb: alcuni amici vengono.",
+          "also": [
+            "[Qualche amico viene|Alcuni amici vengono|Alcune amiche vengono|Qualche amica viene|Degli amici vengono] a cena",
+            "Vengono a cena [alcuni amici|degli amici|alcune amiche]",
+            "Viene a cena [qualche amico|qualche amica]"
+          ]
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "a2r-03-l6-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Tutti i negozi del centro sono aperti.",
+          "answers": [
+            "Tutti i negozi del centro sono aperti."
+          ],
+          "explanation": "tutti + article + plural noun"
+        },
+        {
+          "type": "speak_respond",
+          "id": "a2r-03-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa fai ogni giorno, e che cosa fai solo qualche volta?",
+          "keywords": [
+            "ogni|tutti i|tutte le",
+            "qualche|alcuni|alcune|a volte"
+          ],
+          "modelAnswer": "Ogni mattina faccio colazione al bar. Tutti i giorni parlo con mia sorella. Qualche volta vado al cinema con alcuni amici."
+        }
+      ]
     }
   ],
   "vocabulary": [

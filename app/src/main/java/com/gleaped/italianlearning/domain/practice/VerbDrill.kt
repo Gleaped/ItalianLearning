@@ -9,6 +9,7 @@ import kotlin.random.Random
 
 /** Which tenses a round asks about. */
 enum class TenseSet(val label: String, val description: String, val titles: List<String>) {
+    PRESENT("Presente", "The present tense only", listOf("Indicativo presente")),
     EVERYDAY(
         "Tempi di base", "Presente, passato prossimo, imperfetto, futuro",
         listOf("Indicativo presente", "Indicativo passato prossimo", "Indicativo imperfetto", "Indicativo futuro semplice"),

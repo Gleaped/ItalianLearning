@@ -518,7 +518,9 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         )
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (e.fromItalian) {
+        if (e.joins) {
+            LookupText(e.source, style = MaterialTheme.typography.titleLarge)
+        } else if (e.fromItalian) {
             ItalianText(e.source, style = MaterialTheme.typography.titleLarge)
         } else {
             Text(e.source, style = MaterialTheme.typography.titleLarge)
@@ -1055,6 +1057,26 @@ private fun GapWords(parts: List<String>, inputs: MutableList<String>, bank: Lis
     }
 }
 
+/** One gap of a corrected text: its number, what the learner wrote and whether it was right. */
+@Composable
+private fun GapMark(index: Int, given: String, verdict: Verdict?) {
+    val right = verdict == Verdict.CORRECT
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text("[${index + 1}]", modifier = Modifier.width(48.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(given.trim(), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            when (verdict) {
+                Verdict.CORRECT -> "✓"
+                Verdict.ALMOST -> "≈"
+                Verdict.WRONG -> "✗"
+                null -> ""
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = if (right) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        )
+    }
+}
+
 @Composable
 private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActions) {
     val parts = remember(e) { e.text.split("___") }
@@ -1064,8 +1086,11 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
     val placed = remember(e) { mutableStateListOf(*Array(e.gaps.size) { NOT_PLACED }) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val marks = remember(e) { mutableStateListOf<Verdict>() }
     val check = {
         val results = e.gaps.mapIndexed { i, g -> Grader.gradeTyped(inputs.getOrElse(i) { "" }, g.answers, allowSlip = true).verdict }
+        marks.clear()
+        marks.addAll(results)
         val right = results.count { it == Verdict.CORRECT }
         // A C-test text: its score joins the history in Progress, so growth shows between takes.
         com.gleaped.italianlearning.domain.progress.CTestHistory.levelOf(e.id)?.let { level ->
@@ -1075,7 +1100,9 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
         actions.answer(
             Feedback(
                 Grader.combine(results),
-                expected = e.gaps.joinToString(", ") { it.answers.firstOrNull().orEmpty() },
+                // Only the gaps that went wrong, each with its number: the right ones already show a tick.
+                expected = e.gaps.withIndex().filter { (i, _) -> results[i] != Verdict.CORRECT }
+                    .joinToString("\n") { (i, g) -> "${i + 1}: ${g.answers.firstOrNull().orEmpty()}" }.ifBlank { null },
                 expectedLabel = "Missing words",
                 note = "$right of ${results.size} gaps right",
                 share = right.toDouble() / results.size,
@@ -1086,6 +1113,9 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
         if (e.title.isNotBlank()) Text(e.title, style = MaterialTheme.typography.titleMedium)
         if (bank != null) {
             GapWords(parts, inputs, bank, placed, answered)
+            if (answered) {
+                e.gaps.indices.forEach { i -> GapMark(i, inputs[i], marks.getOrNull(i)) }
+            }
             CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
             return@Column
         }
@@ -1096,13 +1126,17 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
         e.gaps.indices.forEach { i ->
             val options = e.gaps[i].options
             if (options.isNotEmpty()) Hint("[${i + 1}] " + options.joinToString(" / "))
-            AnswerField(
-                value = inputs[i],
-                onValueChange = { inputs[i] = it },
-                enabled = !answered,
-                onDone = { if (i == e.gaps.lastIndex) check() },
-                label = "Gap ${i + 1}",
-            )
+            if (answered && marks.isNotEmpty()) {
+                GapMark(i, inputs[i], marks.getOrNull(i))
+            } else {
+                AnswerField(
+                    value = inputs[i],
+                    onValueChange = { inputs[i] = it },
+                    enabled = !answered,
+                    onDone = { if (i == e.gaps.lastIndex) check() },
+                    label = "Gap ${i + 1}",
+                )
+            }
         }
         CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
     }

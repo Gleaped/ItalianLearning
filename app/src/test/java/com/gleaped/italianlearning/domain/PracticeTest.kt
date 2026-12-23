@@ -141,6 +141,20 @@ class PracticeTest {
     }
 
     @Test
+    fun `opening other lessons keeps the place in a paper and in the last five`() {
+        fun at(id: String, seconds: Int = 0) = LessonCheckpoint("u", id, 3, mapOf(0 to Verdict.CORRECT), elapsedSeconds = seconds, savedDay = 20_000)
+        var saved = LessonCheckpointCodec.put(emptyList(), at("paper", 900))
+        for (i in 1..7) saved = LessonCheckpointCodec.put(saved, at("l$i"))
+        assertEquals(listOf("l7", "l6", "l5", "l4", "l3", "paper"), saved.map { it.lessonId })
+        assertEquals(saved, LessonCheckpointCodec.decodeAll(LessonCheckpointCodec.encodeAll(saved)))
+        assertEquals("l4", LessonCheckpointCodec.put(saved, at("l4").copy(index = 5)).first().lessonId)
+        assertEquals(5, LessonCheckpointCodec.remove(saved, "paper").size)
+        // One lesson saved by an older version.
+        assertEquals(listOf("b1-05-l1"), LessonCheckpointCodec.decodeAll("b1-05\nb1-05-l1\n2\n0:C").map { it.lessonId })
+        assertTrue(LessonCheckpointCodec.decodeAll(null).isEmpty())
+    }
+
+    @Test
     fun `damaged checkpoint text is ignored`() {
         assertNull(LessonCheckpointCodec.decode(null))
         assertNull(LessonCheckpointCodec.decode(""))

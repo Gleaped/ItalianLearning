@@ -123,4 +123,6 @@ data class Lesson(
     val takeaway: String = "",
     /** An exam paper: [minutes] is its time limit and the lesson player shows a countdown. */
     val timed: Boolean = false,
+    /** Written after the unit came out: a learner who is already past the unit is not sent back for it. */
+    val added: Boolean = false,
 )

@@ -449,7 +449,7 @@
           "options": [
             "ci vogliono",
             "ci vuole",
-            "ci metto",
+            "mi vogliono",
             "ne vogliono"
           ],
           "answer": 0,
@@ -961,6 +961,204 @@
             "ci vado|ne"
           ],
           "modelAnswer": "Nel mio quartiere ci sono due bar, una farmacia e un mercato: ci vado ogni sabato. Per arrivare in centro ci vogliono dieci minuti in autobus."
+        }
+      ]
+    },
+    {
+      "id": "b1-02-l6",
+      "title": "Comincio a capire, finisco di lavorare",
+      "minutes": 9,
+      "goal": "You can join two verbs with a, di or nothing.",
+      "takeaway": "Starting, going on, learning, managing: a. Finishing, stopping, deciding, trying, hoping: di. Dovere, potere, volere, preferire: nothing.",
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "b1-02-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli la forma giusta.",
+          "prompt": "Pensi al lavoro? — Sì, ___ penso sempre.",
+          "options": [
+            "ne",
+            "ci",
+            "lo",
+            "gli"
+          ],
+          "answer": 1,
+          "explanation": "Pensare a qualcosa → ci: ci penso."
+        },
+        {
+          "type": "grammar_note",
+          "id": "b1-02-l6-e02",
+          "topic": "verbi-preposizioni",
+          "stage": "learn",
+          "title": "Con a",
+          "body": "After these verbs, the next verb needs **a**.\n\n| idea | verbi |\n|---|---|\n| begin, go on | ==cominciare a, continuare a== |\n| learn, manage | ==imparare a, riuscire a, provare a== |\n| help | ==aiutare a== |\n| go, come | ==andare a, venire a== |\n\n> Think of moving **towards** the action.",
+          "examples": [
+            {
+              "it": "Comincio a capire.",
+              "en": "I'm starting to understand."
+            },
+            {
+              "it": "Non riesco a dormire.",
+              "en": "I can't sleep."
+            }
+          ]
+        },
+        {
+          "type": "grammar_note",
+          "id": "b1-02-l6-e03",
+          "topic": "verbi-preposizioni",
+          "stage": "learn",
+          "title": "Con di, o senza niente",
+          "body": "| con di | senza niente |\n|---|---|\n| ==finire di, smettere di== | ==dovere, potere, volere== |\n| ==decidere di, cercare di== | ==preferire, sapere== |\n| ==sperare di, pensare di== | ==mi piace, bisogna== |\n\nWith a person: **chiedere a** qualcuno **di** fare qualcosa.\n\n> Same person in both halves: *Spero di venire*. Two people: *Spero che tu venga*.",
+          "examples": [
+            {
+              "it": "Ho smesso di fumare.",
+              "en": "I have stopped smoking."
+            },
+            {
+              "it": "Preferisco restare a casa.",
+              "en": "I'd rather stay at home."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "b1-02-l6-e04",
+          "stage": "practise",
+          "instruction": "Prima di un altro verbo: a, di o niente?",
+          "buckets": [
+            "a",
+            "di",
+            "niente"
+          ],
+          "items": [
+            {
+              "text": "cominciare",
+              "bucket": 0
+            },
+            {
+              "text": "smettere",
+              "bucket": 1
+            },
+            {
+              "text": "preferire",
+              "bucket": 2
+            },
+            {
+              "text": "riuscire",
+              "bucket": 0
+            },
+            {
+              "text": "decidere",
+              "bucket": 1
+            },
+            {
+              "text": "dovere",
+              "bucket": 2
+            },
+            {
+              "text": "imparare",
+              "bucket": 0
+            },
+            {
+              "text": "cercare",
+              "bucket": 1
+            },
+            {
+              "text": "bisogna",
+              "bucket": 2
+            }
+          ],
+          "explanation": "Starting, managing and learning take a; stopping, deciding and trying take di; dovere, preferire and bisogna take nothing."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "b1-02-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Ho deciso ___ cambiare lavoro.",
+          "options": [
+            "a",
+            "di",
+            "per",
+            "da"
+          ],
+          "answer": 1,
+          "explanation": "Decidere di + infinito."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-02-l6-e06",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Sto imparando ___ guidare.",
+          "answers": [
+            "a"
+          ],
+          "explanation": "Imparare a + infinito."
+        },
+        {
+          "type": "gap_fill",
+          "id": "b1-02-l6-e07",
+          "stage": "practise",
+          "instruction": "Scrivi la parola che manca.",
+          "sentence": "Ho chiesto a Paolo ___ aiutarmi.",
+          "answers": [
+            "di"
+          ],
+          "explanation": "Chiedere a qualcuno di fare qualcosa."
+        },
+        {
+          "type": "error_correction",
+          "id": "b1-02-l6-e08",
+          "stage": "practise",
+          "instruction": "Trova l'errore e scrivi la frase giusta.",
+          "sentence": "Preferisco di prendere il treno.",
+          "answers": [
+            "Preferisco prendere il treno."
+          ],
+          "explanation": "Preferire takes the infinitive with nothing in between."
+        },
+        {
+          "type": "translate",
+          "id": "b1-02-l6-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "I can't find my keys. (riuscire)",
+          "answers": [
+            "Non riesco a trovare le chiavi.",
+            "Non riesco a trovare le mie chiavi."
+          ],
+          "explanation": "Riuscire a + infinito.",
+          "also": [
+            "Non riesco a trovare [le chiavi|le mie chiavi]"
+          ]
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "b1-02-l6-e10",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Ha smesso di piovere, possiamo uscire.",
+          "answers": [
+            "Ha smesso di piovere, possiamo uscire."
+          ],
+          "explanation": "smettere di + infinito; potere + infinito"
+        },
+        {
+          "type": "speak_respond",
+          "id": "b1-02-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
+          "prompt": "Che cosa stai imparando a fare? Che cosa hai deciso di cambiare quest'anno?",
+          "keywords": [
+            "imparando a|imparare a|imparo a",
+            "ho deciso di|decido di|cerco di|spero di|voglio"
+          ],
+          "modelAnswer": "Sto imparando a cucinare e comincio a divertirmi. Quest'anno ho deciso di camminare di più. Cerco di uscire ogni sera dopo cena."
         }
       ]
     }

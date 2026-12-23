@@ -28,6 +28,7 @@ object ContentParser {
         val goal: String = "",
         val takeaway: String = "",
         val timed: Boolean = false,
+        val added: Boolean = false,
     )
 
     @Serializable
@@ -81,6 +82,7 @@ object ContentParser {
                     goal = l.goal.trim(),
                     takeaway = l.takeaway.trim(),
                     timed = l.timed,
+                    added = l.added,
                 )
             },
             vocabulary = dto.vocabulary,

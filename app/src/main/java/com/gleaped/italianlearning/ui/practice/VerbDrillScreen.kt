@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -64,7 +65,10 @@ fun VerbDrillScreen(
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
     var phase by remember { mutableStateOf(Phase.SETUP) }
-    var set by remember { mutableStateOf(TenseSet.EVERYDAY) }
+    var chosen by remember { mutableStateOf<TenseSet?>(null) }
+    val level = rememberLearnerLevel()
+    // At A1 only the present has been taught.
+    val set = chosen ?: if (level == "A1") TenseSet.PRESENT else TenseSet.EVERYDAY
     var verbs by remember { mutableStateOf<List<com.gleaped.italianlearning.domain.dictionary.LemmaRow>>(emptyList()) }
     var questions by remember { mutableStateOf<List<VerbQuestion>>(emptyList()) }
     var index by remember { mutableIntStateOf(0) }
@@ -116,8 +120,8 @@ fun VerbDrillScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(true) {
-        if (onFinished != null && !autoStarted && true && phase == Phase.SETUP) {
+    LaunchedEffect(level) {
+        if (onFinished != null && !autoStarted && level != null && phase == Phase.SETUP) {
             autoStarted = true
             startRound()
         }
@@ -148,7 +152,7 @@ fun VerbDrillScreen(
                         )
                     }
                     TenseSet.entries.forEach { option ->
-                        Card(onClick = { set = option }, modifier = Modifier.fillMaxWidth().semantics { selected = set == option }) {
+                        Card(onClick = { chosen = option }, modifier = Modifier.fillMaxWidth().semantics { selected = set == option }) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(option.label, style = MaterialTheme.typography.titleMedium)

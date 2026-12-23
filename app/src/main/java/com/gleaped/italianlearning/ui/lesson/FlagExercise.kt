@@ -2,7 +2,10 @@ package com.gleaped.italianlearning.ui.lesson
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -13,14 +16,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.domain.flags.ExerciseFlag
 import com.gleaped.italianlearning.domain.flags.FlagLog
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import kotlinx.coroutines.launch
 
 /**
- * "Segnala": marks the exercise on screen as wrong, unclear or too strict, with an optional
+ * A small flag: marks the exercise on screen as wrong, unclear or too strict, with an optional
  * note. Flags are kept on the phone and can be sent on from Settings.
  */
 @Composable
@@ -30,11 +36,18 @@ fun FlagExerciseButton(unitId: String, lessonId: String, index: Int, exerciseId:
     var open by remember { mutableStateOf(false) }
     var done by remember(unitId, lessonId, index, exerciseId) { mutableStateOf(false) }
     var note by remember(unitId, lessonId, index, exerciseId) { mutableStateOf("") }
-    TextButton(onClick = { open = true }) { Text(if (done) "Segnalato" else "Segnala") }
+    IconButton(onClick = { open = true }) {
+        Icon(
+            painterResource(R.drawable.ic_flag),
+            contentDescription = if (done) "Reported" else "Report a problem",
+            tint = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+        )
+    }
     if (open) {
         AlertDialog(
             onDismissRequest = { open = false },
-            title = { Text("Flag this exercise") },
+            title = { Text("Report a problem") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(

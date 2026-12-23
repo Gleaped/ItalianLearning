@@ -95,6 +95,12 @@
     "E se il gatto non mangia, che cosa faccio?",
     "Dove mi lascia le chiavi?"
    ],
+   "turns": [
+    "Buonasera! Ma certo, mi dica. Per quanto tempo sta via?",
+    "Va bene, per le piante non c'è problema. Con i gatti, invece, non ho molta esperienza. Che cosa devo fare esattamente?",
+    "E se il gatto non mangia, o se sta male, che cosa faccio?",
+    "D'accordo, ci penso io. Però il secondo fine settimana non ci sono. Come facciamo?"
+   ],
    "modelAnswer": "Buonasera, signora, la disturbo? Avrei bisogno di un favore. Parto sabato e starò via due settimane. Le dispiacerebbe annaffiare le piante e dare da mangiare al gatto? Le piante hanno bisogno d'acqua ogni due giorni, il gatto invece mangia la mattina: le lascio tutto pronto in cucina. È molto tranquillo, non si preoccupi, e per qualsiasi problema può chiamarmi. Naturalmente ricambierò volentieri quando partirà lei. E al ritorno le porto una bottiglia del vino dei miei genitori, così lo assaggiamo insieme.",
    "minSeconds": 60,
    "maxSeconds": 120

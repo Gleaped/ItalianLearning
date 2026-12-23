@@ -71,6 +71,19 @@ class ProgressTest {
     }
 
     @Test
+    fun aLessonAddedLaterHoldsNobodyUp() {
+        val b1 = units.getValue("b1-01").let { u -> u.copy(lessons = u.lessons + Lesson("b1-new", "New", 5, emptyList(), added = true)) }
+        val later = units + ("b1-01" to b1)
+        val refs = course.units.associateBy { it.id }
+        // Still in the unit, or just done with it: the new lesson comes next.
+        assertEquals("b1-new", CourseProgress(course, later, setOf("b1-l1", "b1-l2")).nextLesson()?.second?.id)
+        // Once past it, the course goes on, and what was open stays open.
+        val past = CourseProgress(course, later, setOf("b1-l1", "b1-l2", "b2-l1"))
+        assertEquals(UnitStatus.UNLOCKED, past.status(refs.getValue("b1-02")))
+        assertEquals("at the end of the course it is something new", "b1-new", past.nextLesson()?.second?.id)
+    }
+
+    @Test
     fun levelProgress() {
         val lp = CourseProgress(course, units, setOf("b1-l1")).levelProgress().first { it.levelId == "B1" }
         assertEquals(1, lp.completed)

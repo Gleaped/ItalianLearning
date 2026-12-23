@@ -364,7 +364,7 @@
           "options": [
             "sarebbe tornato",
             "fosse tornato",
-            "tornava",
+            "tornerebbe",
             "tornasse"
           ],
           "answer": 0,
@@ -376,7 +376,7 @@
           "id": "b2-06-l3-e02",
           "stage": "learn",
           "title": "Il futuro nel passato",
-          "body": "A plan or promise becomes the **condizionale passato**: the future seen from a past moment.\n\n| diretto | indiretto |\n|---|---|\n| «Verrò giovedì.» | Ha detto che ==sarebbe venuto== giovedì. |\n| «Ti richiamerò.» | Ha detto che mi ==avrebbe richiamato==. |\n| «Sarà pronto.» | Ha detto che ==sarebbe stato== pronto. |\n\n> Not *ha detto che verrà* about a past promise: the plan is already in the past.",
+          "body": "A plan or promise becomes the **condizionale passato**: the future seen from a past moment.\n\n| diretto | indiretto |\n|---|---|\n| «Verrò giovedì.» | Ha detto che ==sarebbe venuto== giovedì. |\n| «Ti richiamerò.» | Ha detto che mi ==avrebbe richiamato==. |\n| «Sarà pronto.» | Ha detto che ==sarebbe stato== pronto. |\n\n> When the day has still not come, the future is right too: *ha detto che verrà domani*. Once it is over, only *sarebbe venuto* works.",
           "examples": [
             {
               "it": "La dottoressa ha detto che avrebbe mandato i risultati per email.",

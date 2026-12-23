@@ -2,6 +2,7 @@
  "id": "a1-famiglia",
  "title": "La famiglia",
  "level": "A1",
+ "after": "a1-09",
  "setting": "You sit down on a bench next to signora Rosa, who loves to talk about families.",
  "goal": "Say who is in your family, where they live and what they like, and accept a coffee.",
  "partner": "la signora Rosa",
@@ -253,7 +254,7 @@
    "model": "Mia sorella abita lontano, a Londra.",
    "otherwise": "like",
    "open": true,
-   "minContent": 2
+   "minContent": 0
   },
   {
    "id": "like",

@@ -368,7 +368,8 @@
             },
             {
               "answers": [
-                "delle"
+                "delle",
+                "alle"
               ]
             },
             {
@@ -493,147 +494,132 @@
           "explanation": "Pensavano che e vorremmo che + congiuntivo imperfetto; insegnare a, invece di; ne hanno uno; c'è chi + verbo singolare."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-09-l2-e33",
-          "instruction": "C.2 (1/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "noi / andare al mare domenica / a meno che / non piovere → ___",
+          "instruction": "C.2 (1/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Domenica andiamo al mare.\nSe piove, però, restiamo a casa.",
           "answers": [
-            "Andiamo al mare domenica a meno che non piova.",
-            "Domenica andiamo al mare a meno che non piova.",
-            "Noi andiamo al mare domenica a meno che non piova.",
-            "Domenica noi andiamo al mare a meno che non piova.",
-            "A meno che non piova, domenica andiamo al mare.",
-            "A meno che non piova, andiamo al mare domenica.",
-            "Andremo al mare domenica a meno che non piova.",
-            "Domenica andremo al mare a meno che non piova.",
-            "Noi andremo al mare domenica a meno che non piova.",
-            "Domenica noi andremo al mare a meno che non piova.",
-            "A meno che non piova, domenica andremo al mare.",
-            "A meno che non piova, andremo al mare domenica."
+            "Domenica andiamo al mare a meno che non piova."
           ],
-          "explanation": "A meno che + non + congiuntivo presente."
+          "also": [
+            "Domenica [noi|] [andiamo|andremo] al mare [a meno che|salvo che|tranne che] non piova",
+            "[Andiamo|Andremo] al mare domenica a meno che non piova",
+            "A meno che non piova domenica [andiamo|andremo] al mare",
+            "A meno che non piova [andiamo|andremo] al mare domenica",
+            "Domenica [andiamo|andremo] al mare [ma|però] se [piove|pioverà] [restiamo|resteremo|rimaniamo] a casa",
+            "Domenica se [piove|pioverà] [restiamo|resteremo] a casa altrimenti [andiamo|andremo] al mare",
+            "[Se domenica non piove|Domenica se non piove] andiamo al mare",
+            "Domenica andiamo al mare [purché non piova|se non piove]",
+            "Se domenica non piove andiamo al mare altrimenti restiamo a casa"
+          ],
+          "explanation": "A meno che + non + congiuntivo: a meno che non piova. Il non è d'abitudine e non nega niente."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-09-l2-e34",
-          "instruction": "C.2 (2/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "la città / essere molto tranquilla / io / nascere lì (in cui) → ___",
+          "instruction": "C.2 (2/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Sono nato in una città.\nQuesta città è molto tranquilla.",
           "answers": [
-            "La città in cui sono nato è molto tranquilla.",
-            "La città in cui sono nata è molto tranquilla.",
-            "La città in cui io sono nato è molto tranquilla.",
-            "La città in cui io sono nata è molto tranquilla."
+            "La città in cui sono nato è molto tranquilla."
           ],
-          "explanation": "In cui riprende la città: sono nato o nata lì, nella città."
+          "also": [
+            "La città [in cui|dove|nella quale] [io|] sono [nato|nata] è molto tranquilla",
+            "Sono [nato|nata] in una città [che è|] molto tranquilla",
+            "[Questa città in cui|Questa città dove] sono [nato|nata] è molto tranquilla"
+          ],
+          "explanation": "Nascere in una città: in cui, nella quale oppure dove."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-09-l2-e35",
-          "instruction": "C.2 (3/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "mio fratello / parlare al telefono / io / preparare la cena (mentre, passato) → ___",
+          "instruction": "C.2 (3/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Mio fratello parlava al telefono.\nNello stesso momento io preparavo la cena.",
           "answers": [
-            "Mentre mio fratello parlava al telefono, preparavo la cena.",
-            "Mentre mio fratello parlava al telefono, io preparavo la cena.",
-            "Mentre mio fratello parlava al telefono, ho preparato la cena.",
-            "Mentre mio fratello parlava al telefono, io ho preparato la cena.",
-            "Preparavo la cena mentre mio fratello parlava al telefono.",
-            "Io preparavo la cena mentre mio fratello parlava al telefono.",
-            "Ho preparato la cena mentre mio fratello parlava al telefono.",
-            "Io ho preparato la cena mentre mio fratello parlava al telefono."
+            "Mentre mio fratello parlava al telefono, io preparavo la cena."
           ],
-          "explanation": "Mentre + imperfetto: l'azione che continua."
+          "also": [
+            "[Mentre|Quando] mio fratello parlava al telefono [io|] preparavo la cena",
+            "[Io|] preparavo la cena mentre mio fratello parlava al telefono",
+            "Mentre [io|] preparavo la cena mio fratello parlava al telefono",
+            "Mio fratello parlava al telefono [mentre|e intanto|e nel frattempo] [io|] preparavo la cena"
+          ],
+          "explanation": "Mentre + imperfetto: due azioni che continuano insieme."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-09-l2-e36",
-          "instruction": "C.2 (4/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "il film / essere noioso / noi / uscire prima della fine (così… che, passato) → ___",
+          "instruction": "C.2 (4/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Il film era molto noioso.\nSiamo usciti prima della fine.",
           "answers": [
-            "Il film era così noioso che siamo usciti prima della fine.",
-            "Il film era così noioso che siamo uscite prima della fine.",
-            "Il film era così noioso che noi siamo usciti prima della fine.",
-            "Il film era così noioso che noi siamo uscite prima della fine.",
-            "Il film è stato così noioso che siamo usciti prima della fine.",
-            "Il film è stato così noioso che siamo uscite prima della fine.",
-            "Il film è stato così noioso che noi siamo usciti prima della fine.",
-            "Il film è stato così noioso che noi siamo uscite prima della fine."
+            "Il film era così noioso che siamo usciti prima della fine."
           ],
-          "explanation": "Così + aggettivo + che: la conseguenza, con un fatto al passato prossimo."
+          "also": [
+            "Il film era [così|talmente|tanto] noioso che siamo [usciti|uscite] prima della fine",
+            "[siccome|poiché|dato che|visto che|dal momento che] il film era [molto|] noioso siamo [usciti|uscite] prima della fine",
+            "Siamo [usciti|uscite] prima della fine [perché|poiché|dato che|visto che|dal momento che] il film era [molto|] noioso",
+            "Il film era molto noioso [e|] [quindi|perciò|così|per questo|dunque] siamo [usciti|uscite] prima della fine",
+            "Essendo il film molto noioso siamo [usciti|uscite] prima della fine"
+          ],
+          "explanation": "Così o talmente + aggettivo + che: la seconda frase dice il risultato."
         },
         {
-          "type": "sentence_build",
-          "instruction": "C.2 (5/7). Ricostruisci la frase.",
-          "translation": "They told me they would have come if they had known.",
-          "tiles": [
-            "Mi",
-            "hanno",
-            "detto",
-            "che",
-            "sarebbero",
-            "venuti",
-            "se",
-            "avessero",
-            "saputo"
+          "type": "translate",
+          "id": "celi-09-l2-e15",
+          "instruction": "C.2 (5/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ho comprato un telefono nuovo.\nQuello vecchio non funzionava più.",
+          "answers": [
+            "Ho comprato un telefono nuovo perché quello vecchio non funzionava più."
           ],
-          "distractors": [
-            "verrebbero",
-            "avevano"
+          "also": [
+            "Ho comprato un telefono nuovo [perché|poiché|dato che|visto che|dal momento che] quello vecchio non funzionava più",
+            "[siccome|poiché|dato che|visto che|dal momento che] il telefono vecchio non funzionava più ne ho comprato uno nuovo",
+            "[siccome|poiché|dato che|visto che|dal momento che] [quello|il] vecchio non funzionava più ho comprato un telefono nuovo",
+            "Il telefono vecchio non funzionava più [e|] [quindi|perciò|così|per questo|dunque] ne ho comprato uno nuovo"
           ],
-          "explanation": "Controlla il modo del verbo dopo la congiunzione.",
-          "id": "celi-09-l2-e15"
+          "explanation": "Perché di solito sta in mezzo; siccome apre la frase."
         },
         {
-          "type": "sentence_build",
-          "instruction": "C.2 (6/7). Ricostruisci la frase.",
-          "translation": "Although he was tired, he kept working until midnight.",
-          "tiles": [
-            "Benché",
-            "fosse",
-            "stanco",
-            "ha",
-            "continuato",
-            "a",
-            "lavorare",
-            "fino",
-            "a",
-            "mezzanotte"
-          ],
-          "distractors": [
-            "è",
-            "perché"
-          ],
-          "explanation": "Controlla il modo del verbo dopo la congiunzione.",
+          "type": "translate",
           "id": "celi-09-l2-e16",
-          "accepted": [
-            "Ha continuato a lavorare fino a mezzanotte benché fosse stanco"
-          ]
+          "instruction": "C.2 (6/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Marta aveva studiato poco.\nMarta ha superato l'esame lo stesso.",
+          "answers": [
+            "Marta ha superato l'esame pur avendo studiato poco."
+          ],
+          "also": [
+            "Pur avendo studiato poco Marta ha superato [lo stesso|] l'esame [lo stesso|comunque|]",
+            "Marta pur avendo studiato poco ha superato l'esame [lo stesso|]",
+            "Marta ha superato l'esame [lo stesso|] pur avendo studiato poco",
+            "[benché|sebbene|nonostante|malgrado] [Marta|] avesse studiato poco [Marta|] ha superato l'esame [lo stesso|comunque|]",
+            "Marta ha superato l'esame [lo stesso|] [benché|sebbene|nonostante|malgrado] avesse studiato poco",
+            "Anche se [Marta|] [aveva|ha] studiato poco [Marta|] ha superato l'esame [lo stesso|comunque|]",
+            "Marta ha superato l'esame [lo stesso|] anche se [aveva|ha] studiato poco",
+            "Marta aveva studiato poco [ma|però|eppure|tuttavia] ha superato l'esame [lo stesso|comunque|]"
+          ],
+          "explanation": "Pur + gerundio passato, se il soggetto è lo stesso: pur avendo studiato. Benché vuole il congiuntivo: benché avesse studiato."
         },
         {
-          "type": "sentence_build",
-          "instruction": "C.2 (7/7). Ricostruisci la frase.",
-          "translation": "The house that we visited yesterday is too expensive for us.",
-          "tiles": [
-            "La",
-            "casa",
-            "che",
-            "abbiamo",
-            "visitato",
-            "ieri",
-            "è",
-            "troppo",
-            "cara",
-            "per",
-            "noi"
-          ],
-          "distractors": [
-            "cui",
-            "molto"
-          ],
-          "explanation": "Che: relativo, soggetto o oggetto.",
+          "type": "translate",
           "id": "celi-09-l2-e17",
-          "accepted": [
-            "La casa che ieri abbiamo visitato è troppo cara per noi"
-          ]
+          "instruction": "C.2 (7/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ieri abbiamo visitato una casa.\nLa casa è troppo cara per noi.",
+          "answers": [
+            "La casa che abbiamo visitato ieri è troppo cara per noi."
+          ],
+          "also": [
+            "La casa che [ieri abbiamo visitato|abbiamo visitato ieri] è troppo cara per noi",
+            "Ieri abbiamo visitato una casa [che è|] troppo cara per noi",
+            "Abbiamo visitato ieri una casa [che è|] troppo cara per noi",
+            "Ieri abbiamo visitato una casa [ma|però] è troppo cara per noi"
+          ],
+          "explanation": "Visitare qualcosa, senza preposizione: che."
         },
         {
           "type": "gap_fill",

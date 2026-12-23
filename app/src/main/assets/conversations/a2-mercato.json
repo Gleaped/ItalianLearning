@@ -359,6 +359,17 @@
    "say": [
     "Le fragole: oggi sono speciali."
    ]
+  },
+  {
+   "match": [
+    "avete",
+    "hai",
+    "c'è",
+    "ci sono"
+   ],
+   "say": [
+    "Oggi no, ma guardi che belle arance!"
+   ]
   }
  ]
 }

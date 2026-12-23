@@ -3256,7 +3256,9 @@
       "\"I had my car repaired\" is not *ho avuto la macchina riparata*: use **ho fatto riparare la macchina**.",
       "**Lasciare che** takes the congiuntivo: **Lascia che ti aiuti.**"
      ],
-     "relatedUnitIds": []
+     "relatedUnitIds": [
+      "b2-05"
+     ]
     },
     {
      "id": "si-impersonale",
@@ -5690,6 +5692,7 @@
       "'what' as a relative is quello che / ciò che, not che: Dimmi quello che vuoi."
      ],
      "relatedUnitIds": [
+      "b2-10",
       "b1-10"
      ]
     },
@@ -6372,8 +6375,8 @@
       "**Provare a** is to try, **provare** alone is to try on: **Provo a chiamarlo. Provo le scarpe.**"
      ],
      "relatedUnitIds": [
-      "a2r-03",
-      "b1-02"
+      "b1-02",
+      "a2r-03"
      ]
     }
    ]
@@ -6619,6 +6622,7 @@
       "Agreement follows the feminine plural: le uova sono fresche, not freschi."
      ],
      "relatedUnitIds": [
+      "a2r-05",
       "a2r-03",
       "b1-02"
      ]
@@ -6754,6 +6758,117 @@
       "a1-09",
       "a2r-03",
       "a2r-06"
+     ]
+    },
+    {
+     "id": "dimostrativi",
+     "title": "Questo, quello, bello",
+     "level": "A1",
+     "summary": "This and that, and why it is quel bar but quello zaino.",
+     "body": "**Questo** (this) is near you, **quello** (that) is further away. Both agree with the noun, and both can stand alone: **Prendo questo. Vorrei quella lì.**\n\nBefore a noun, **quello** changes like the article: il bar → **quel bar**, gli amici → **quegli amici**. **Bello** does the same: **un bel posto, dei begli occhi**.\n\nAlone, or after the noun, they are regular: **Quelli sono i miei. Che occhi belli!**\n\nWith times: **questa mattina** or **stamattina**, **quel giorno** (that day, in a story).",
+     "tables": [
+      {
+       "title": "Prima di un nome",
+       "columns": [
+        "articolo",
+        "questo",
+        "quello",
+        "bello"
+       ],
+       "rows": [
+        [
+         "il posto",
+         "questo posto",
+         "quel posto",
+         "bel posto"
+        ],
+        [
+         "lo zaino",
+         "questo zaino",
+         "quello zaino",
+         "bello zaino"
+        ],
+        [
+         "l'albero",
+         "quest'albero",
+         "quell'albero",
+         "bell'albero"
+        ],
+        [
+         "i posti",
+         "questi posti",
+         "quei posti",
+         "bei posti"
+        ],
+        [
+         "gli occhi",
+         "questi occhi",
+         "quegli occhi",
+         "begli occhi"
+        ],
+        [
+         "la casa",
+         "questa casa",
+         "quella casa",
+         "bella casa"
+        ],
+        [
+         "l'idea",
+         "quest'idea",
+         "quell'idea",
+         "bell'idea"
+        ],
+        [
+         "le case",
+         "queste case",
+         "quelle case",
+         "belle case"
+        ]
+       ]
+      },
+      {
+       "title": "Da soli",
+       "columns": [
+        "",
+        "singolare",
+        "plurale"
+       ],
+       "rows": [
+        [
+         "maschile",
+         "questo, quello",
+         "questi, quelli"
+        ],
+        [
+         "femminile",
+         "questa, quella",
+         "queste, quelle"
+        ]
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "it": "Quanto costa quel vestito in vetrina?",
+       "en": "How much is that dress in the window?"
+      },
+      {
+       "it": "Quei ragazzi sono i figli di Marta.",
+       "en": "Those boys are Marta's sons."
+      },
+      {
+       "it": "Che bella giornata!",
+       "en": "What a beautiful day!"
+      }
+     ],
+     "pitfalls": [
+      "\"That one\" is just **quello**: Italian adds no word for *one*.",
+      "**Quelli** never stands before a noun: **quei libri** or **quegli amici**.",
+      "\"What I want\" is **quello che voglio**, not *cosa che voglio*."
+     ],
+     "relatedUnitIds": [
+      "a1-05",
+      "a2r-03"
      ]
     },
     {
@@ -7043,6 +7158,7 @@
       "**Qualcosa di** + adjective, **qualcosa da** + infinitive: **qualcosa di buono, qualcosa da mangiare**."
      ],
      "relatedUnitIds": [
+      "a2r-03",
       "a2-04"
      ]
     },
@@ -7263,7 +7379,9 @@
       "Some words only look like diminutives: **mattino** (morning) is not a small matto, **bottone** (button) is not a big botte.",
       "With people, endings can hurt or sound familiar: recognise them first, use them with friends."
      ],
-     "relatedUnitIds": []
+     "relatedUnitIds": [
+      "b1-11"
+     ]
     }
    ]
   },

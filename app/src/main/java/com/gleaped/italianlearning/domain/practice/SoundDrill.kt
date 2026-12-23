@@ -7,7 +7,24 @@ import kotlin.random.Random
 
 /** Sounds that English speakers mix up in Italian, as minimal pairs (assets/sounds/pairs.json). */
 @Serializable
-data class SoundContrast(val id: String, val title: String, val note: String = "", val pairs: List<List<String>>)
+data class SoundContrast(
+    val id: String,
+    val title: String,
+    val note: String = "",
+    val pairs: List<List<String>>,
+    /**
+     * For a contrast that is all in the melody: which talkers (a to f) were measured to say each pair the
+     * way it should sound (tools/audio/check_melody.py). A pair with none is not used. Empty: every talker is fine.
+     */
+    val talkers: List<String> = emptyList(),
+) {
+    /** The talkers who may say pair [index], as numbers from 0. */
+    fun talkersOf(index: Int): List<Int> =
+        if (talkers.isEmpty()) (0 until SoundDrill.TALKERS).toList() else talkers.getOrNull(index).orEmpty().map { it - 'a' }.filter { it in 0 until SoundDrill.TALKERS }
+
+    /** The pairs that can be used now. */
+    val ready: List<Int> get() = pairs.indices.filter { pairs[it].size == 2 && talkersOf(it).isNotEmpty() }
+}
 
 /** One trial: a word from a pair is played by one talker; the learner picks which of the two it was. */
 data class SoundTrial(val contrastId: String, val options: List<String>, val answer: Int, val talker: Int) {
@@ -34,7 +51,7 @@ object SoundDrill {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): List<SoundContrast> =
-        json.decodeFromString(ListSerializer(SoundContrast.serializer()), text).filter { c -> c.pairs.any { it.size == 2 } }
+        json.decodeFromString(ListSerializer(SoundContrast.serializer()), text).filter { it.ready.isNotEmpty() }
 
     /**
      * A round of [size] trials over [contrasts] (or only [focus]). Contrasts the learner gets wrong
@@ -47,7 +64,7 @@ object SoundDrill {
         focus: String? = null,
         size: Int = ROUND,
     ): List<SoundTrial> {
-        val pool = contrasts.filter { focus == null || it.id == focus }.filter { c -> c.pairs.any { it.size == 2 } }
+        val pool = contrasts.filter { focus == null || it.id == focus }.filter { it.ready.isNotEmpty() }
         if (pool.isEmpty()) return emptyList()
         val weights = pool.map { c ->
             val s = scores[c.id]
@@ -64,15 +81,15 @@ object SoundDrill {
             var i = 0
             while (i < pool.lastIndex && r >= weights[i]) { r -= weights[i]; i++ }
             val contrast = pool[i]
-            val pairs = contrast.pairs.filter { it.size == 2 }
+            val pairs = contrast.ready
             var pair = pairs[random.nextInt(pairs.size)]
             var answer = random.nextInt(2)
             // Never the same word twice in a row.
-            if (pair[answer] == lastWord) {
+            if (contrast.pairs[pair][answer] == lastWord) {
                 if (pairs.size > 1) pair = pairs.filter { it != pair }.random(random) else answer = 1 - answer
             }
-            lastWord = pair[answer]
-            SoundTrial(contrast.id, pair, answer, random.nextInt(TALKERS))
+            lastWord = contrast.pairs[pair][answer]
+            SoundTrial(contrast.id, contrast.pairs[pair], answer, contrast.talkersOf(pair).random(random))
         }
     }
 

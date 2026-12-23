@@ -30,7 +30,7 @@ fun FlagsSection() {
         Text("Flagged exercises", style = MaterialTheme.typography.titleSmall)
         Text(
             if (flags.isEmpty()) {
-                "Tap Segnala in a lesson when an answer is marked wrong but was right, or an exercise is unclear. Flags are listed here."
+                "Tap the small flag in a lesson when an answer is marked wrong but was right, or an exercise is unclear. Flags are listed here."
             } else {
                 "${flags.size} flagged. Send the list so the exercises can be corrected."
             },

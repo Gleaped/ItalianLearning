@@ -83,6 +83,8 @@ object Fsrs {
         // Difficulty drifts toward the mean-reverted target; Good leaves it roughly where it was.
         val d1 = (w[7] * initialDifficulty(Rating.GOOD) + (1 - w[7]) * (d - w[6] * (rating.grade - 3))).coerceIn(1.0, 10.0)
         if (rating == Rating.AGAIN) {
+            // Missed again minutes later, in the same evening: one lapse, not two.
+            if (relearning && elapsed == 0.0) return state.copy(dueEpochDay = todayEpochDay + 1)
             // A lapse always comes back tomorrow; the review screen re-queues it within the session too.
             // But a word known for months is not a new word: part of its stability survives, and the
             // next pass carries on from there instead of climbing up from one day again.

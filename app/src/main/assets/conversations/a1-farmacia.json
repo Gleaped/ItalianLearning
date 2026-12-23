@@ -2,6 +2,7 @@
  "id": "a1-farmacia",
  "title": "In farmacia",
  "level": "A1",
+ "after": "a1-07",
  "setting": "You feel unwell and go into a pharmacy.",
  "goal": "Say what is wrong, understand how to take the medicine, and pay.",
  "partner": "la farmacista",
@@ -276,7 +277,20 @@
       "sempre",
       "spesso",
       "tanto tempo",
-      "molto tempo"
+      "molto tempo",
+      "mese",
+      "mesi",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "un'ora",
+      "notte",
+      "mattina",
+      "sera"
      ],
      "next": "advice",
      "reply": [
@@ -301,11 +315,13 @@
      "match": [
       "allergico",
       "allergica",
-      "allergia"
+      "allergia",
+      "incinta",
+      "aspetto un bambino"
      ],
      "next": "pay",
      "reply": [
-      "Nessun problema: queste pastiglie vanno bene per tutti."
+      "Allora le do un'altra medicina, più adatta a lei."
      ]
     },
     {
@@ -337,7 +353,9 @@
       "capito",
       "certo",
       "ottimo",
-      "okay"
+      "okay",
+      "sì",
+      "chiaro"
      ],
      "next": "pay"
     }
@@ -364,7 +382,9 @@
       "grazie",
       "capito",
       "certo",
-      "ottimo"
+      "ottimo",
+      "sì",
+      "chiaro"
      ],
      "next": "pay"
     }

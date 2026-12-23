@@ -1121,10 +1121,11 @@
    "s": "Ho messo i libri ___ scaffali.",
    "blanks": [
     [
-     "sugli"
+     "sugli",
+     "negli"
     ]
    ],
-   "why": "Su + gli = sugli.",
+   "why": "Su + gli = sugli; in + gli = negli is right too.",
    "level": "B1"
   },
   {
@@ -1161,6 +1162,472 @@
    ],
    "why": "Shops named by place: in farmacia, in panetteria. Alla farmacia is one particular chemist's.",
    "level": "A2"
+  },
+  {
+   "id": "p104",
+   "s": "Non voglio rinunciare ___ vacanza.",
+   "blanks": [
+    [
+     "alla"
+    ]
+   ],
+   "why": "Rinunciare a: to give something up. Rinuncio al viaggio, rinuncio a partire.",
+   "level": "B1"
+  },
+  {
+   "id": "p105",
+   "s": "Mi sono accorto ___ errore troppo tardi.",
+   "blanks": [
+    [
+     "dell'"
+    ]
+   ],
+   "why": "Accorgersi di: to notice something. Me ne sono accorto.",
+   "level": "B1"
+  },
+  {
+   "id": "p106",
+   "s": "Approfitta ___ sconti di gennaio!",
+   "blanks": [
+    [
+     "degli"
+    ]
+   ],
+   "why": "Approfittare di: to take advantage of something.",
+   "level": "B2"
+  },
+  {
+   "id": "p107",
+   "s": "L'esame consiste ___ una prova scritta e una orale.",
+   "blanks": [
+    [
+     "in"
+    ]
+   ],
+   "why": "Consistere in: to consist of. Italian says in, not di.",
+   "level": "B2"
+  },
+  {
+   "id": "p108",
+   "s": "Tutti hanno contribuito ___ successo della festa.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Contribuire a: to contribute to something.",
+   "level": "B2"
+  },
+  {
+   "id": "p109",
+   "s": "Si lamenta sempre ___ rumore.",
+   "blanks": [
+    [
+     "del",
+     "per il"
+    ]
+   ],
+   "why": "Lamentarsi di: to complain about something or somebody. Per gives the reason.",
+   "level": "B1"
+  },
+  {
+   "id": "p110",
+   "s": "La pioggia ci ha costretto ___ restare in casa.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Costringere qualcuno a fare: to force somebody to do something.",
+   "level": "B2"
+  },
+  {
+   "id": "p111",
+   "s": "Il traffico mi ha impedito ___ arrivare in tempo.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Impedire a qualcuno di fare: to stop somebody doing something.",
+   "level": "B2"
+  },
+  {
+   "id": "p112",
+   "s": "Mi ha convinto ___ cambiare lavoro.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Convincere qualcuno a fare something; convincere qualcuno di a fact.",
+   "level": "B1"
+  },
+  {
+   "id": "p113",
+   "s": "I prezzi tendono ___ salire.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Tendere a + infinitive: to tend to.",
+   "level": "B2"
+  },
+  {
+   "id": "p114",
+   "s": "Ho rinunciato ___ discutere con lui.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Rinunciare a + infinitive: to give up doing something.",
+   "level": "B2"
+  },
+  {
+   "id": "p115",
+   "s": "Assomigli molto ___ tuo padre.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Assomigliare a: to look like somebody. Italian needs the a.",
+   "level": "B1"
+  },
+  {
+   "id": "p116",
+   "s": "Partecipi ___ riunione di domani?",
+   "blanks": [
+    [
+     "alla"
+    ]
+   ],
+   "why": "Partecipare a: to take part in something.",
+   "level": "B1"
+  },
+  {
+   "id": "p117",
+   "s": "Mi sono pentito ___ aver venduto la macchina.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Pentirsi di + past infinitive: to regret having done something.",
+   "level": "B2"
+  },
+  {
+   "id": "p118",
+   "s": "Non mi sono reso conto ___ ora.",
+   "blanks": [
+    [
+     "dell'"
+    ]
+   ],
+   "why": "Rendersi conto di: to realise. Non me ne sono reso conto.",
+   "level": "B1"
+  },
+  {
+   "id": "p119",
+   "s": "Bisogna tenere conto ___ tutte le spese.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Tenere conto di: to take something into account.",
+   "level": "B2"
+  },
+  {
+   "id": "p120",
+   "s": "Vi siete accorti ___ aver dimenticato le chiavi?",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Accorgersi di + infinitive when it is the same person: to notice you have done something.",
+   "level": "B2"
+  },
+  {
+   "id": "p121",
+   "s": "Non sono abituato ___ svegliarmi così presto.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Essere abituato a + infinitive: to be used to doing.",
+   "level": "B1"
+  },
+  {
+   "id": "p122",
+   "s": "Sono pronto ___ ricominciare.",
+   "blanks": [
+    [
+     "a",
+     "per"
+    ]
+   ],
+   "why": "Pronto a + infinitive: ready to. Per is heard too.",
+   "level": "B1"
+  },
+  {
+   "id": "p123",
+   "s": "È una persona capace ___ ascoltare.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Capace di + infinitive: able to; in the same way incapace di.",
+   "level": "B1"
+  },
+  {
+   "id": "p124",
+   "s": "Marta è molto diversa ___ sua sorella.",
+   "blanks": [
+    [
+     "da"
+    ]
+   ],
+   "why": "Diverso da: different from.",
+   "level": "B1"
+  },
+  {
+   "id": "p125",
+   "s": "Non sono responsabile ___ questo ritardo.",
+   "blanks": [
+    [
+     "di",
+     "per"
+    ]
+   ],
+   "why": "Responsabile di: responsible for.",
+   "level": "B2"
+  },
+  {
+   "id": "p126",
+   "s": "È un piatto tipico ___ questa regione.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Tipico di: typical of a place.",
+   "level": "B1"
+  },
+  {
+   "id": "p127",
+   "s": "Il vino è compreso ___ prezzo.",
+   "blanks": [
+    [
+     "nel"
+    ]
+   ],
+   "why": "Compreso in: included in, compreso nel prezzo.",
+   "level": "B1"
+  },
+  {
+   "id": "p128",
+   "s": "Mia zia è allergica ___ fragole.",
+   "blanks": [
+    [
+     "alle"
+    ]
+   ],
+   "why": "Allergico a: allergic to.",
+   "level": "B1"
+  },
+  {
+   "id": "p129",
+   "s": "Sei fiero ___ tuoi figli?",
+   "blanks": [
+    [
+     "dei"
+    ]
+   ],
+   "why": "Fiero di, orgoglioso di: proud of.",
+   "level": "B2"
+  },
+  {
+   "id": "p130",
+   "s": "Il bicchiere è pieno ___ acqua.",
+   "blanks": [
+    [
+     "d'",
+     "di"
+    ]
+   ],
+   "why": "Pieno di: full of. Di often becomes d' before a vowel.",
+   "level": "B1"
+  },
+  {
+   "id": "p131",
+   "s": "Sei sicuro ___ voler partire?",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Sicuro di + infinitive: sure you want to.",
+   "level": "B1"
+  },
+  {
+   "id": "p132",
+   "s": "Non c'è bisogno ___ prenotare.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "C'è bisogno di: there is a need to, with a plain infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p133",
+   "s": "Ho l'abitudine ___ leggere prima di dormire.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "L'abitudine di fare: the habit of doing; but essere abituato a.",
+   "level": "B2"
+  },
+  {
+   "id": "p134",
+   "s": "Non ho avuto il coraggio ___ dirglielo.",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "Il coraggio di, la paura di, la voglia di + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p135",
+   "s": "Hai la possibilità ___ lavorare da casa?",
+   "blanks": [
+    [
+     "di"
+    ]
+   ],
+   "why": "La possibilità di, l'occasione di + infinitive.",
+   "level": "B1"
+  },
+  {
+   "id": "p136",
+   "s": "In media beviamo tre caffè ___ giorno.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "How often: tre al giorno, due alla settimana.",
+   "level": "A2"
+  },
+  {
+   "id": "p137",
+   "s": "Siamo riusciti a partire nonostante lo sciopero, grazie ___ tuo aiuto.",
+   "blanks": [
+    [
+     "al"
+    ]
+   ],
+   "why": "Grazie a: thanks to something or somebody.",
+   "level": "B1"
+  },
+  {
+   "id": "p138",
+   "s": "Rispetto ___ anno scorso fa più caldo.",
+   "blanks": [
+    [
+     "all'"
+    ]
+   ],
+   "why": "Rispetto a: compared with.",
+   "level": "B2"
+  },
+  {
+   "id": "p139",
+   "s": "Oltre ___ inglese parla anche il cinese.",
+   "blanks": [
+    [
+     "all'"
+    ]
+   ],
+   "why": "Oltre a: besides, as well as.",
+   "level": "B1"
+  },
+  {
+   "id": "p140",
+   "s": "Il volo è stato cancellato a causa ___ nebbia.",
+   "blanks": [
+    [
+     "della"
+    ]
+   ],
+   "why": "A causa di: because of, for something unwelcome.",
+   "level": "B1"
+  },
+  {
+   "id": "p141",
+   "s": "Fino ___ settembre l'ufficio è chiuso.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Fino a: until a time, as far as a place.",
+   "level": "A2"
+  },
+  {
+   "id": "p142",
+   "s": "Il paese si trova ___ due chilometri dal mare.",
+   "blanks": [
+    [
+     "a"
+    ]
+   ],
+   "why": "Distance: a due chilometri da.",
+   "level": "B1"
+  },
+  {
+   "id": "p143",
+   "s": "Ha smesso di piovere: approfittiamone ___ uscire.",
+   "blanks": [
+    [
+     "per"
+    ]
+   ],
+   "why": "Approfittarne per + infinitive: to take the chance to do something.",
+   "level": "B2"
+  },
+  {
+   "id": "p144",
+   "s": "Dedica molto tempo ___ musica.",
+   "blanks": [
+    [
+     "alla"
+    ]
+   ],
+   "why": "Dedicare tempo a: to devote time to something.",
+   "level": "B1"
+  },
+  {
+   "id": "p145",
+   "s": "Mi occupo ___ clienti stranieri.",
+   "blanks": [
+    [
+     "dei"
+    ]
+   ],
+   "why": "Occuparsi di: to deal with, to look after.",
+   "level": "B1"
   }
  ]
 }

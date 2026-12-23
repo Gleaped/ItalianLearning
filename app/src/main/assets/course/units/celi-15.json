@@ -395,7 +395,8 @@
             {
               "answers": [
                 "ogni",
-                "il"
+                "il",
+                "di"
               ]
             },
             {
@@ -440,8 +441,7 @@
             },
             {
               "answers": [
-                "che",
-                "la quale"
+                "che"
               ]
             },
             {
@@ -461,8 +461,7 @@
             },
             {
               "answers": [
-                "che",
-                "la quale"
+                "che"
               ]
             },
             {
@@ -494,134 +493,133 @@
           "explanation": "si trasforma (forma passiva); nascere vuole essere; tornare di moda; pensano che sia; c'è chi + verbo singolare; per necessità / per scelta."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-15-l2-e05",
-          "instruction": "C.2 (1/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "nonostante / piovere / noi / uscire lo stesso (ieri) → ___",
+          "instruction": "C.2 (1/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Il ristorante era pieno.\nAbbiamo trovato un tavolo lo stesso.",
           "answers": [
-            "Nonostante piovesse, siamo usciti lo stesso.",
-            "Nonostante piovesse siamo usciti lo stesso.",
-            "Siamo usciti lo stesso nonostante piovesse.",
-            "Nonostante piovesse, ieri siamo usciti lo stesso.",
-            "Ieri siamo usciti lo stesso nonostante piovesse.",
-            "Ieri, nonostante piovesse, siamo usciti lo stesso.",
-            "Nonostante piovesse, noi siamo usciti lo stesso.",
-            "Nonostante piovesse, siamo uscite lo stesso."
+            "Nonostante il ristorante fosse pieno, abbiamo trovato un tavolo."
           ],
-          "explanation": "Nonostante + congiuntivo: ieri, quindi imperfetto (piovesse)."
+          "also": [
+            "[benché|sebbene|nonostante|malgrado] il ristorante fosse pieno abbiamo trovato [lo stesso|] un tavolo [lo stesso|comunque|]",
+            "Abbiamo trovato un tavolo [lo stesso|] [benché|sebbene|nonostante|malgrado] il ristorante fosse pieno",
+            "Anche se il ristorante era pieno abbiamo trovato [lo stesso|] un tavolo [lo stesso|comunque|]",
+            "Abbiamo trovato un tavolo [lo stesso|] anche se il ristorante era pieno",
+            "Il ristorante era pieno [ma|però|eppure|tuttavia] abbiamo trovato [lo stesso|] un tavolo [lo stesso|comunque|]"
+          ],
+          "explanation": "Nonostante + congiuntivo imperfetto, perché la frase principale è al passato. Pur + gerundio qui non va: i soggetti sono due."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-15-l2-e06",
-          "instruction": "C.2 (2/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "io / prestarti il libro / a condizione che / tu / restituirmelo entro lunedì → ___",
+          "instruction": "C.2 (2/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Parlo piano.\nNon voglio svegliare il bambino.",
           "answers": [
-            "Ti presto il libro a condizione che tu me lo restituisca entro lunedì.",
-            "Ti presto il libro, a condizione che tu me lo restituisca entro lunedì.",
-            "Ti presto il libro a condizione che me lo restituisca entro lunedì.",
-            "Ti presterò il libro a condizione che tu me lo restituisca entro lunedì.",
-            "Io ti presto il libro a condizione che tu me lo restituisca entro lunedì."
+            "Parlo piano per non svegliare il bambino."
           ],
-          "explanation": "A condizione che + congiuntivo presente; i pronomi vanno prima del verbo: me lo restituisca."
+          "also": [
+            "Per non svegliare il bambino parlo piano",
+            "Parlo piano [perché|poiché|dato che|visto che|dal momento che] non voglio svegliare il bambino",
+            "[siccome|poiché|dato che|visto che|dal momento che] non voglio svegliare il bambino parlo piano",
+            "Parlo piano [in modo da|così da|allo scopo di] non svegliare il bambino",
+            "Non voglio svegliare il bambino [e|] [quindi|perciò|così|per questo|dunque] parlo piano",
+            "Non volendo svegliare il bambino parlo piano"
+          ],
+          "explanation": "Per + infinito dice lo scopo, quando il soggetto è lo stesso."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-15-l2-e07",
-          "instruction": "C.2 (3/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "essere tardi / noi / decidere di prendere un taxi (dato che) → ___",
+          "instruction": "C.2 (3/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Era tardi.\nAbbiamo deciso di prendere un taxi.",
           "answers": [
-            "Dato che era tardi, abbiamo deciso di prendere un taxi.",
-            "Dato che era tardi abbiamo deciso di prendere un taxi.",
-            "Abbiamo deciso di prendere un taxi dato che era tardi.",
-            "Abbiamo deciso di prendere un taxi, dato che era tardi.",
-            "Dato che era tardi, noi abbiamo deciso di prendere un taxi."
+            "Dato che era tardi, abbiamo deciso di prendere un taxi."
           ],
-          "explanation": "Dato che + indicativo: è un motivo reale."
+          "also": [
+            "[siccome|poiché|dato che|visto che|dal momento che] era tardi abbiamo deciso di prendere un taxi",
+            "Abbiamo deciso di prendere un taxi [perché|poiché|dato che|visto che|dal momento che] era tardi",
+            "Era tardi [e|] [quindi|perciò|così|per questo|dunque] abbiamo deciso di prendere un taxi",
+            "Essendo tardi abbiamo deciso di prendere un taxi",
+            "Era [così|talmente] tardi che abbiamo deciso di prendere un taxi"
+          ],
+          "explanation": "Dato che, visto che, siccome e poiché + indicativo: dicono la causa."
         },
         {
-          "type": "gap_fill",
+          "type": "translate",
           "id": "celi-15-l2-e08",
-          "instruction": "C.2 (4/7). Ricostruisci la frase: collega le parti e scrivila intera, a partire da queste parole.",
-          "sentence": "prima di / partire / Carla / chiudere il gas (passato) → ___",
+          "instruction": "C.2 (4/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Carla ha chiuso il gas.\nPoi è partita.",
           "answers": [
-            "Prima di partire, Carla ha chiuso il gas.",
-            "Prima di partire Carla ha chiuso il gas.",
-            "Carla ha chiuso il gas prima di partire.",
-            "Carla, prima di partire, ha chiuso il gas."
+            "Prima di partire, Carla ha chiuso il gas."
           ],
-          "explanation": "Stesso soggetto: prima di + infinito."
+          "also": [
+            "Carla ha chiuso il gas prima di partire",
+            "Carla prima di partire ha chiuso il gas",
+            "Dopo [aver|avere] chiuso il gas Carla è partita",
+            "Carla è partita dopo [aver|avere] chiuso il gas",
+            "Carla dopo [aver|avere] chiuso il gas è partita",
+            "Carla ha chiuso il gas e [poi|dopo] è partita",
+            "Chiuso il gas Carla è partita",
+            "Dopo che ha chiuso il gas Carla è partita"
+          ],
+          "explanation": "Prima di + infinito, se il soggetto è lo stesso; prima che + congiuntivo, se i soggetti sono due."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-15-l2-e09",
-          "instruction": "C.2 (5/7). Ricostruisci la frase.",
-          "translation": "If I had known you were ill, I would have called you.",
-          "tiles": [
-            "Se",
-            "avessi",
-            "saputo",
-            "che",
-            "eri",
-            "malato",
-            "ti",
-            "avrei",
-            "chiamato"
+          "instruction": "C.2 (5/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Non sapevo che eri malato.\nNon ti ho chiamato.",
+          "answers": [
+            "Se avessi saputo che eri malato, ti avrei chiamato."
           ],
-          "distractors": [
-            "avrò",
-            "sapessi"
+          "also": [
+            "Se avessi saputo che [eri|fossi] malato ti avrei chiamato",
+            "Ti avrei chiamato se avessi saputo che [eri|fossi] malato",
+            "Non ti ho chiamato perché non sapevo che [eri|fossi] malato",
+            "[siccome|poiché|dato che|visto che|dal momento che] non sapevo che [eri|fossi] malato non ti ho chiamato",
+            "Non sapendo che [eri|fossi] malato non ti ho chiamato",
+            "Non sapevo che [eri|fossi] malato [e|] [quindi|perciò|così|per questo|dunque] non ti ho chiamato"
           ],
-          "explanation": "Passato irreale: se + congiuntivo trapassato, condizionale passato.",
-          "accepted": [
-            "Ti avrei chiamato se avessi saputo che eri malato"
-          ]
+          "explanation": "Un fatto passato che non è successo: se avessi saputo, ti avrei chiamato."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-15-l2-e10",
-          "instruction": "C.2 (6/7). Ricostruisci la frase.",
-          "translation": "The colleague I told you about has changed offices.",
-          "tiles": [
-            "Il",
-            "collega",
-            "di",
-            "cui",
-            "ti",
-            "ho",
-            "parlato",
-            "ha",
-            "cambiato",
-            "ufficio"
+          "instruction": "C.2 (6/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ho un collega francese.\nGrazie a lui ho trovato casa.",
+          "answers": [
+            "Ho un collega francese grazie al quale ho trovato casa."
           ],
-          "distractors": [
-            "che",
-            "quale"
+          "also": [
+            "Ho un collega francese grazie a cui ho trovato casa",
+            "[Grazie a un|Grazie a un mio|Grazie al mio] collega francese ho trovato casa",
+            "Ho trovato casa [grazie a un|grazie a un mio|grazie al mio] collega francese",
+            "[Il|Il mio] collega [grazie al quale|grazie a cui] ho trovato casa è francese"
           ],
-          "explanation": "Parlare di qualcuno: di cui."
+          "explanation": "Dopo una preposizione: cui oppure il quale. Grazie a: grazie a cui, grazie al quale."
         },
         {
-          "type": "sentence_build",
+          "type": "translate",
           "id": "celi-15-l2-e11",
-          "instruction": "C.2 (7/7). Ricostruisci la frase.",
-          "translation": "I'd like you to explain it to me once more.",
-          "tiles": [
-            "Vorrei",
-            "che",
-            "me",
-            "lo",
-            "spiegassi",
-            "ancora",
-            "una",
-            "volta"
+          "instruction": "C.2 (7/7). Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Il signor Riva lascia sempre la porta aperta.\nQuesta cosa mi dà fastidio.",
+          "answers": [
+            "Mi dà fastidio che il signor Riva lasci sempre la porta aperta."
           ],
-          "distractors": [
-            "spieghi",
-            "mi"
+          "also": [
+            "Il fatto che il signor Riva [lasci|lascia] sempre la porta aperta mi dà fastidio",
+            "Che il signor Riva lasci sempre la porta aperta mi dà fastidio",
+            "Il signor Riva lascia sempre la porta aperta [il che|cosa che|e questo|e questa cosa|e ciò] mi dà fastidio",
+            "Mi dà fastidio il fatto che il signor Riva [lascia|lasci] sempre la porta aperta"
           ],
-          "explanation": "Vorrei che + congiuntivo imperfetto; me lo, non mi lo.",
-          "accepted": [
-            "Vorrei che me lo spiegassi una volta ancora"
-          ]
+          "explanation": "Mi dà fastidio che + congiuntivo: lasci. Oppure riprendi tutta la frase con il che."
         },
         {
           "type": "gap_fill",

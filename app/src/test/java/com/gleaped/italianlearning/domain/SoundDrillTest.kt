@@ -33,6 +33,16 @@ class SoundDrillTest {
     }
 
     @Test
+    fun aMelodyPairNeedsATalkerWhoSaysItRight() {
+        val pairs = listOf(listOf("Parte domani.", "Parte domani?"), listOf("Hai finito.", "Hai finito?"))
+        val measured = SoundContrast("domanda", "Frase o domanda", pairs = pairs, talkers = listOf("bd", ""))
+        val round = SoundDrill.round(listOf(measured), emptyMap(), Random(5), size = 60)
+        assertTrue(round.all { it.options == pairs[0] })
+        assertEquals(setOf(1, 3), round.map { it.talker }.toSet())
+        assertTrue(SoundDrill.round(listOf(measured.copy(talkers = listOf("", ""))), emptyMap(), Random(5)).isEmpty())
+    }
+
+    @Test
     fun scoresRoundTrip() {
         var s = SoundDrill.record(emptyMap(), "n-nn", true)
         s = SoundDrill.record(s, "n-nn", false)

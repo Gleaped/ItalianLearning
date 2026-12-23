@@ -433,6 +433,14 @@
      "reply": [
       "Sì, c'è, senza problemi."
      ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "una domanda"
+     ],
+     "next": "confirm_more"
     }
    ],
    "reprompt": [
@@ -441,6 +449,45 @@
    "hint": "Say no more questions: No, grazie, è tutto.",
    "model": "No, grazie, è tutto chiaro.",
    "otherwise": "bye"
+  },
+  {
+   "id": "confirm_more",
+   "say": [
+    "Mi dica pure."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "niente",
+      "nessuna",
+      "grazie",
+      "tutto",
+      "a posto"
+     ],
+     "next": "bye"
+    },
+    {
+     "match": [
+      "parcheggio",
+      "wifi",
+      "colazione",
+      "animali",
+      "cena"
+     ],
+     "next": "bye",
+     "reply": [
+      "Sì, c'è, senza problemi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha altre domande?"
+   ],
+   "hint": "Ask about parking, breakfast or wifi.",
+   "model": "C'è un parcheggio?",
+   "otherwise": "bye",
+   "invitesQuestions": true
   },
   {
    "id": "bye",

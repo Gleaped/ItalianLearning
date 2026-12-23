@@ -426,7 +426,7 @@
           "id": "a2r-06-l3-e03",
           "stage": "learn",
           "title": "Più / meno … che",
-          "body": "Use ==che== when you compare **two adjectives, two verbs, or two places**.\n\n| what you compare | example |\n|---|---|\n| two adjectives | È più comodo ==che== elegante. |\n| two verbs | È più facile parlare ==che== scrivere. |\n| two places | Fa più caldo in città ==che== al mare. |\n\n> Compare a quality in two things: di. Two qualities, actions or places: che.",
+          "body": "Use ==che== when you compare **two adjectives, two verbs, two places, or two amounts**.\n\n| what you compare | example |\n|---|---|\n| two adjectives | È più comodo ==che== elegante. |\n| two verbs | È più facile parlare ==che== scrivere. |\n| two places | Fa più caldo in città ==che== al mare. |\n| two amounts | Mangio più pasta ==che== riso. |\n\n> Compare a quality in two things: di. Two qualities, actions, places or amounts: che.",
           "examples": [
             {
               "it": "In città fa più caldo che al mare.",
@@ -486,9 +486,17 @@
             {
               "text": "È più bello … comodo.",
               "bucket": 1
+            },
+            {
+              "text": "Compro più frutta … carne.",
+              "bucket": 1
+            },
+            {
+              "text": "Roma è più grande … Firenze.",
+              "bucket": 0
             }
           ],
-          "explanation": "Di compares two nouns or pronouns; che compares adjectives, verbs or places."
+          "explanation": "Di compares two people or things; che compares two adjectives, verbs, places or amounts."
         },
         {
           "type": "minimal_pair",

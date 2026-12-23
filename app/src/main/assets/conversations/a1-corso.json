@@ -2,6 +2,7 @@
  "id": "a1-corso",
  "title": "Una compagna di corso",
  "level": "A1",
+ "after": "a1-08",
  "setting": "It's the break at your Italian class. Giulia sits next to you.",
  "goal": "Talk about your days and what you like, and arrange a coffee.",
  "partner": "Giulia",

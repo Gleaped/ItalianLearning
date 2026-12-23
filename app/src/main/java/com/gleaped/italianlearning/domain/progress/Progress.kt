@@ -86,8 +86,21 @@ class CourseProgress(
 
     fun isUnitComplete(unitId: String): Boolean {
         val unit = units[unitId] ?: return false
-        return unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessons }
+        return unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessons || skipped(unitId, it) }
     }
+
+    /** The furthest unit of the study order in which a lesson has been done. */
+    private val furthest: Int by lazy {
+        order.indexOfLast { id -> units[id]?.lessons.orEmpty().any { it.id in completedLessons } }
+    }
+
+    private val order: List<String> = course.units
+        .filter { it.level in StartLevel.LEVEL_ORDER }
+        .sortedWith(compareBy({ StartLevel.LEVEL_ORDER.indexOf(it.level) }, { it.order }))
+        .map { it.id }
+
+    /** A lesson added to a unit the learner has already gone past: open to anyone who wants it, but it holds nobody up. */
+    private fun skipped(unitId: String, lesson: Lesson): Boolean = lesson.added && order.indexOf(unitId) < furthest
 
     fun status(ref: UnitRef): UnitStatus {
         if (!ref.available || units[ref.id] == null) return UnitStatus.COMING_SOON
@@ -108,10 +121,13 @@ class CourseProgress(
         for (ref in studyPath) {
             if (status(ref) != UnitStatus.UNLOCKED) continue
             val unit = units[ref.id] ?: continue
-            val lesson = unit.lessons.firstOrNull { it.id !in completedLessons } ?: continue
+            val lesson = unit.lessons.firstOrNull { it.id !in completedLessons && !skipped(unit.id, it) } ?: continue
             return unit to lesson
         }
-        return null
+        // The whole course is done: now the lessons added since are new.
+        return studyPath.mapNotNull { units[it.id] }.firstNotNullOfOrNull { unit ->
+            unit.lessons.firstOrNull { it.added && it.id !in completedLessons }?.let { unit to it }
+        }
     }
 
     /**

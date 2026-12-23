@@ -95,6 +95,12 @@
     "Ha animali? Il contratto non li permette.",
     "Quando potrebbe vedere l'appartamento?"
    ],
+   "turns": [
+    "Buongiorno. Sì, l'appartamento è ancora libero. Costa ottocento euro al mese, più le spese. Che ne pensa?",
+    "La capisco. Posso farle una domanda? Chi abiterebbe nell'appartamento?",
+    "Bene. Devo dirle una cosa, però: sotto c'è un bar, e il sabato sera si sente un po' di musica. È un problema per lei?",
+    "Allora venga a vederlo. Io ci sono solo la mattina: quando potrebbe passare?"
+   ],
    "modelAnswer": "Buongiorno, la chiamo per l'annuncio dell'appartamento in affitto. Mi può dire quanto costa al mese e se le spese sono incluse? Lavoro in centro e cerco una casa tranquilla, vicina a una fermata della metropolitana. Sarebbe possibile visitare l'appartamento questo sabato mattina? Grazie, è stato molto gentile.",
    "minSeconds": 60,
    "maxSeconds": 120

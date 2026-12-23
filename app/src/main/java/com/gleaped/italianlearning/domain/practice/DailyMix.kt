@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.domain.practice
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Exercise
 import com.gleaped.italianlearning.content.ExerciseTypes
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlin.random.Random
 
 /** An exercise from a finished lesson that the daily mix may ask again. */
@@ -31,15 +32,26 @@ object DailyMix {
     /** Exercises answered within this many days are kept for later when there are others. */
     const val RECENT_DAYS = 3
 
-    /** Every self-contained exercise of the finished lessons. */
+    /** Every self-contained exercise of the finished lessons. The story and the texts of the library are for reading. */
     fun candidates(units: Collection<CourseUnit>, completedLessonIds: Set<String>): List<MixCandidate> =
-        units.flatMap { unit ->
+        units.filterNot { it.id.startsWith(LIBRARY) }.flatMap { unit ->
             unit.lessons.filter { it.id in completedLessonIds }.flatMap { lesson ->
                 lesson.exercises.mapIndexedNotNull { index, exercise ->
                     if (WeakSpots.isRetryable(exercise)) MixCandidate(unit.id, lesson.id, index, exercise) else null
                 }
             }
         }
+
+    private const val LIBRARY = "lib-"
+
+    /** Whether enough of the course itself is done; episodes and texts of the library give no questions. */
+    fun available(completedLessonIds: Set<String>): Boolean = completedLessonIds.count { !it.startsWith(LIBRARY) } >= MIN_LESSONS
+
+    /** The units of [level] and of the one below it: what the learner is building on now, and so asked more often. */
+    fun nearUnits(units: Collection<CourseUnit>, level: String): Set<String> {
+        val mine = StartLevel.LEVEL_ORDER.indexOf(level)
+        return units.filter { StartLevel.LEVEL_ORDER.indexOf(it.level).let { l -> l >= 0 && l in mine - 1..mine } }.map { it.id }.toSet()
+    }
 
     /**
      * Picks up to [size] exercises: the units take turns (units in [weakUnitIds] get two turns

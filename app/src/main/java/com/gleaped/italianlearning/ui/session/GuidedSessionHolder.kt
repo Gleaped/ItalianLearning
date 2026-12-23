@@ -35,6 +35,9 @@ object GuidedSessionHolder {
     private val _state = MutableStateFlow<ActiveSession?>(null)
     val state: StateFlow<ActiveSession?> = _state
 
+    /** A conversation has begun and is not over: skipping it now would lose it. */
+    val talking = MutableStateFlow(false)
+
     /** The day's session that has just ended, for the closing screen. */
     var ended: ActiveSession? = null
         private set

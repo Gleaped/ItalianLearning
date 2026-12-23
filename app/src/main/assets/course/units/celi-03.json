@@ -440,6 +440,222 @@
       ]
     },
     {
+      "id": "celi-03-l4",
+      "title": "C.2 – Unire due frasi",
+      "minutes": 15,
+      "added": true,
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: quale frase unisce bene le due informazioni?",
+          "prompt": "Ho una sorella. Mia sorella lavora in ospedale.",
+          "options": [
+            "Ho una sorella che lavora in ospedale.",
+            "Ho una sorella cui lavora in ospedale.",
+            "Ho una sorella dove lavora in ospedale."
+          ],
+          "answer": 0,
+          "explanation": "La sorella è chi lavora, senza preposizione: che.",
+          "id": "celi-03-l4-e01"
+        },
+        {
+          "type": "grammar_note",
+          "topic": "",
+          "stage": "learn",
+          "title": "Due frasi, una sola",
+          "body": "Nella **C.2** trovi due o tre frasi brevi e ne scrivi **una**. Il collegamento **non è dato**: lo scegli tu.\n\n**1. Chiediti che rapporto c'è.** Causa, scopo, contrasto, tempo, risultato, oppure la stessa persona nominata due volte?\n**2. Scegli il collegamento**, poi il modo del verbo.\n**3. Togli quello che si ripete**: un nome ripetuto diventa *che* o *cui*; *lo stesso* e *per questo* di solito cadono.\n\nCon **un solo soggetto** spesso basta l'infinito o il gerundio: *per dormire*, *prima di uscire*, *dopo aver mangiato*, *pur sapendo*. Con **due soggetti** serve una frase intera, spesso al congiuntivo: *perché tu possa dormire*, *prima che tu esca*.",
+          "examples": [
+            {
+              "it": "Ho mangiato. Poi sono uscito. → Dopo aver mangiato, sono uscito.",
+              "en": "Same person: dopo + past infinitive"
+            },
+            {
+              "it": "Piove. Esco lo stesso. → Esco anche se piove.",
+              "en": "Contrast, with the indicative"
+            }
+          ],
+          "id": "celi-03-l4-e02"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Il treno era in ritardo.\nHo perso l'aereo.",
+          "answers": [
+            "Siccome il treno era in ritardo, ho perso l'aereo."
+          ],
+          "also": [
+            "[siccome|poiché|dato che|visto che|dal momento che] il treno era in ritardo ho perso l'aereo",
+            "Ho perso l'aereo [perché|poiché|dato che|visto che|dal momento che] il treno era in ritardo",
+            "Ho perso l'aereo [a causa del|per il] ritardo del treno",
+            "Il treno era in ritardo [e|] [quindi|perciò|così|per questo|dunque] ho perso l'aereo",
+            "Essendo il treno in ritardo ho perso l'aereo"
+          ],
+          "explanation": "Siccome apre la frase e vuole l'indicativo. In mezzo usa perché.",
+          "id": "celi-03-l4-e03"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Fa freddo.\nI bambini giocano in giardino lo stesso.",
+          "answers": [
+            "Benché faccia freddo, i bambini giocano in giardino."
+          ],
+          "also": [
+            "[benché|sebbene|nonostante|malgrado] faccia freddo i bambini giocano [lo stesso|] in giardino [lo stesso|comunque|]",
+            "I bambini giocano in giardino [lo stesso|] [benché|sebbene|nonostante|malgrado] faccia freddo",
+            "Anche se fa freddo i bambini giocano [lo stesso|] in giardino [lo stesso|comunque|]",
+            "I bambini giocano in giardino [lo stesso|] anche se fa freddo",
+            "Fa freddo [ma|però|eppure|tuttavia] i bambini giocano [lo stesso|] in giardino [lo stesso|comunque|]"
+          ],
+          "explanation": "Frase principale al presente: congiuntivo presente. Benché faccia freddo.",
+          "id": "celi-03-l4-e04"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ho scritto a un'amica.\nQuesta amica vive a Lisbona.",
+          "answers": [
+            "L'amica a cui ho scritto vive a Lisbona."
+          ],
+          "also": [
+            "L'amica [a cui|cui|alla quale] ho scritto vive a Lisbona",
+            "Ho scritto a un'amica che vive a Lisbona"
+          ],
+          "explanation": "Scrivere a qualcuno: a cui oppure alla quale.",
+          "id": "celi-03-l4-e05"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Abbasso la voce.\nVoglio farti dormire.",
+          "answers": [
+            "Abbasso la voce perché tu possa dormire."
+          ],
+          "also": [
+            "Abbasso la voce [perché|affinché|così che|in modo che] [tu|] [possa dormire|dorma]",
+            "Abbasso la voce così [tu|] puoi dormire"
+          ],
+          "explanation": "Io abbasso la voce, tu dormi: con due soggetti lo scopo vuole perché o affinché + congiuntivo. Per + infinito va solo con un soggetto.",
+          "id": "celi-03-l4-e06"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Tra poco fa buio.\nTorniamo a casa prima di quel momento.",
+          "answers": [
+            "Torniamo a casa prima che faccia buio."
+          ],
+          "also": [
+            "Prima che faccia buio torniamo a casa",
+            "[Dobbiamo tornare|Torneremo] a casa prima che faccia buio",
+            "Torniamo a casa [perché|dato che|visto che] tra poco fa buio",
+            "[Siccome|Dato che|Visto che] tra poco fa buio torniamo a casa"
+          ],
+          "explanation": "Prima che + congiuntivo: prima che faccia buio.",
+          "id": "celi-03-l4-e07"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Non avevo l'ombrello.\nMi sono bagnato.",
+          "answers": [
+            "Se avessi avuto l'ombrello, non mi sarei bagnato."
+          ],
+          "also": [
+            "Se avessi avuto l'ombrello non mi sarei [bagnato|bagnata]",
+            "Non mi sarei [bagnato|bagnata] se avessi avuto l'ombrello",
+            "[siccome|poiché|dato che|visto che|dal momento che] non avevo l'ombrello mi sono [bagnato|bagnata]",
+            "Mi sono [bagnato|bagnata] [perché|poiché|dato che|visto che|dal momento che] non avevo l'ombrello",
+            "Non avendo l'ombrello mi sono [bagnato|bagnata]",
+            "Non avevo l'ombrello [e|] [quindi|perciò|così|per questo|dunque] mi sono [bagnato|bagnata]",
+            "Non avevo l'ombrello e mi sono [bagnato|bagnata]"
+          ],
+          "explanation": "I fatti si rovesciano: non avevo l'ombrello, quindi se avessi avuto l'ombrello; mi sono bagnato, quindi non mi sarei bagnato.",
+          "id": "celi-03-l4-e08"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Ho conosciuto una scrittrice.\nI suoi libri sono tradotti in tutto il mondo.",
+          "answers": [
+            "Ho conosciuto una scrittrice i cui libri sono tradotti in tutto il mondo."
+          ],
+          "also": [
+            "I libri della scrittrice che ho conosciuto sono tradotti in tutto il mondo",
+            "Ho conosciuto una scrittrice i libri della quale sono tradotti in tutto il mondo"
+          ],
+          "explanation": "I suoi libri: i cui libri. L'articolo va con libri, non con la scrittrice.",
+          "id": "celi-03-l4-e09"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "C'era tanto rumore.\nNon riuscivo a dormire.",
+          "answers": [
+            "C'era così tanto rumore che non riuscivo a dormire."
+          ],
+          "also": [
+            "C'era [tanto|talmente tanto|un tale] rumore che non riuscivo a dormire",
+            "[siccome|poiché|dato che|visto che|dal momento che] c'era [tanto|] rumore non riuscivo a dormire",
+            "Non riuscivo a dormire [perché|poiché|dato che|visto che|dal momento che] c'era [tanto|troppo] rumore",
+            "C'era tanto rumore [e|] [quindi|perciò|così|per questo|dunque] non riuscivo a dormire",
+            "Non riuscivo a dormire [per il|a causa del] rumore",
+            "C'era troppo rumore per dormire"
+          ],
+          "explanation": "Così tanto + nome + che: la seconda frase dice il risultato.",
+          "id": "celi-03-l4-e10"
+        },
+        {
+          "type": "translate",
+          "stage": "practise",
+          "instruction": "Unisci le frasi in una sola, con il collegamento giusto. Cambia o togli quello che serve.",
+          "direction": "join",
+          "source": "Marco non ha studiato.\nHa guardato la televisione tutta la sera.",
+          "answers": [
+            "Invece di studiare, Marco ha guardato la televisione tutta la sera."
+          ],
+          "also": [
+            "[Invece di|Anziché|Al posto di] studiare Marco ha guardato la [televisione|tv] tutta la sera",
+            "Marco [invece di|anziché] studiare ha guardato la [televisione|tv] tutta la sera",
+            "Marco ha guardato la [televisione|tv] tutta la sera [invece di|anziché] studiare",
+            "Marco non ha studiato [perché|ma] ha guardato la [televisione|tv] tutta la sera"
+          ],
+          "explanation": "Invece di o anziché + infinito, senza non: invece di studiare.",
+          "id": "celi-03-l4-e11"
+        },
+        {
+          "type": "speak_respond",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce in due o tre frasi, usando almeno due collegamenti.",
+          "prompt": "Racconta una giornata andata storta: che cosa è successo e perché?",
+          "keywords": [
+            "perché|siccome|dato che|visto che|poiché",
+            "ma|però|anche se|benché|nonostante|quindi|così|dopo|prima"
+          ],
+          "modelAnswer": "Siccome la sveglia non ha suonato, mi sono alzato tardissimo. Sono corso alla stazione, ma il treno era già partito. Benché fossi in ritardo, il capo non si è arrabbiato, così la giornata è finita bene.",
+          "explanation": "Un collegamento per frase basta: conta che sia quello giusto.",
+          "id": "celi-03-l4-e12"
+        }
+      ]
+    },
+    {
       "id": "celi-03-l3",
       "title": "C.3 – Famiglie di parole",
       "minutes": 14,
@@ -462,7 +678,7 @@
           "topic": "",
           "id": "celi-03-l3-e02",
           "title": "C.3: formare le parole",
-          "body": "Nella prova **C.3** completi **5 frasi** con una parola formata da una **parola data della stessa famiglia** (per esempio *GENTILE → gentilezza*). Ogni parola vale **1 punto**. Guarda la frase: ti dice se serve un **nome**, un **aggettivo**, un **verbo** o un **avverbio**, e con quale **genere e numero**.\n\n**Suffissi utili:**\n- verbo → nome: **-zione** (*organizzare → organizzazione*), **-mento** (*aumentare → aumento*, *pagare → pagamento*), **-tura** (*chiudere → chiusura*), **-enza/-anza** (*partire → partenza*), forme brevi (*raccogliere → raccolta*, *firmare → firma*)\n- aggettivo → nome: **-ità** (*libero → libertà*), **-ezza** (*gentile → gentilezza*), **-ia** (*allegro → allegria*), **-tudine** (*solo → solitudine*)\n- nome → aggettivo: **-oso** (*coraggio → coraggioso*), **-ale** (*nazione → nazionale*), **-ico** (*economia → economico*), **-ivo** (*sport → sportivo*)\n- verbo → aggettivo: **-bile** (*leggere → leggibile*)\n- persone: **-tore/-trice** (*dirigere → direttore, direttrice*), **-ista** (*giornale → giornalista*), **-ante/-ente** (*abitare → abitante*)\n- contrari: **in-/im-/il-/ir-** (*possibile → impossibile*), **s-** (*comodo → scomodo*), **dis-** (*onesto → disonesto*)",
+          "body": "Nella prova **C.3** completi **5 frasi** con una parola formata da una **parola data della stessa famiglia** (per esempio *GENTILE → gentilezza*). Ogni parola vale **1 punto**. Guarda la frase: ti dice se serve un **nome**, un **aggettivo**, un **verbo** o un **avverbio**, e con quale **genere e numero**.\n\n**Suffissi utili:**\n- verbo → nome: **-zione** (*organizzare → organizzazione*), **-mento** (*pagare → pagamento*), **-tura** (*chiudere → chiusura*), **-enza/-anza** (*partire → partenza*), forme brevi (*aumentare → aumento*, *raccogliere → raccolta*, *firmare → firma*)\n- aggettivo → nome: **-ità** (*libero → libertà*), **-ezza** (*gentile → gentilezza*), **-ia** (*allegro → allegria*), **-tudine** (*solo → solitudine*)\n- nome → aggettivo: **-oso** (*coraggio → coraggioso*), **-ale** (*nazione → nazionale*), **-ico** (*economia → economico*), **-ivo** (*sport → sportivo*)\n- verbo → aggettivo: **-bile** (*leggere → leggibile*)\n- persone: **-tore/-trice** (*dirigere → direttore, direttrice*), **-ista** (*giornale → giornalista*), **-ante/-ente** (*abitare → abitante*)\n- contrari: **in-/im-/il-/ir-** (*possibile → impossibile*), **s-** (*comodo → scomodo*), **dis-** (*onesto → disonesto*)",
           "examples": [
             {
               "it": "La raccolta dei rifiuti è il martedì. (RACCOGLIERE)",

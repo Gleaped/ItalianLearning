@@ -1,8 +1,10 @@
 package com.gleaped.italianlearning.ui.review
 
 import android.os.SystemClock
+import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.domain.practice.FreshChallenge
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.InstructionText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -39,8 +41,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -122,7 +126,13 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         reload()
     }
 
+    /** The day and the session length the queue was made for. */
+    private var loadedFor: Pair<Long, Int>? = null
+
+    private fun today(): Long = LocalDate.now().toEpochDay()
+
     fun reload() {
+        loadedFor = today() to sessionCards()
         viewModelScope.launch {
             val settings = container.settings.current()
             // Grammar cards for lessons finished before the deck held grammar.
@@ -191,12 +201,16 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     /**
      * Called when the screen is shown again. The tab keeps this view model alive, so without
      * this a queue loaded earlier (often empty) would hide cards added by a lesson since.
-     * A session in progress is left alone.
+     * A session in progress is left alone, and so is a finished one when only the app comes back ([entering] false):
+     * the round just done must not fill up again.
      */
-    fun refreshIfIdle() {
+    fun refreshIfIdle(entering: Boolean) {
         val s = _state.value
         if (s.loading) return
-        if (s.current == null || (s.reviewed == 0 && !s.revealed && !s.grammarDone)) reload()
+        val untouched = s.reviewed == 0 && !s.revealed && !s.grammarDone
+        // Left open overnight, or with a session of another length: the queue is not today's any more.
+        val stale = !s.revealed && !s.grammarDone && loadedFor != today() to sessionCards()
+        if ((s.current == null && entering) || untouched || stale) reload()
     }
 
     /** Starts the next set after a break. */
@@ -279,7 +293,9 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     val container = LocalAppContainer.current
     val vm: ReviewViewModel = viewModel(factory = ReviewViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
-    LaunchedEffect(vm) { vm.refreshIfIdle() }
+    val level = rememberLearnerLevel()
+    LaunchedEffect(vm) { vm.refreshIfIdle(entering = true) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle(entering = false) }
 
     if (state.loading) {
         Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
@@ -329,12 +345,13 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
         )
         val kind = Cards.kindOf(card.id)
         val tip = state.currentTip
+        val beginner = level in BEGINNER_LEVELS
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 when {
-                    kind == CardKind.PRODUCE -> "Dillo in italiano"
+                    kind == CardKind.PRODUCE -> if (beginner) "Say it in Italian" else "Dillo in italiano"
                     kind == CardKind.GRAMMAR -> "Grammatica"
-                    else -> "Che cosa significa?"
+                    else -> if (beginner) "What does it mean?" else "Che cosa significa?"
                 },
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
@@ -524,7 +541,7 @@ private fun GrammarCard(
         )
     }
     Text(tip.rule, style = MaterialTheme.typography.titleLarge)
-    InstructionText(challenge)
+    InstructionText(challenge, rememberLearnerLevel())
     ExerciseView(
         exercise = challenge,
         answered = state.grammarDone,

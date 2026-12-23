@@ -2,6 +2,7 @@
  "id": "a1-presentarsi",
  "title": "Ci presentiamo",
  "level": "A1",
+ "after": "a1-01",
  "setting": "You meet a new neighbour at a party.",
  "goal": "Say your name, where you are from and what you do.",
  "partner": "Marco",
@@ -88,7 +89,8 @@
    "model": "Sono di Londra, e tu?",
    "otherwise": "job",
    "open": true,
-   "minContent": 1
+   "minContent": 1,
+   "anything": true
   },
   {
    "id": "job",
@@ -147,7 +149,8 @@
    "model": "Sono insegnante.",
    "otherwise": "nice",
    "open": true,
-   "minContent": 1
+   "minContent": 1,
+   "anything": true
   },
   {
    "id": "nice",

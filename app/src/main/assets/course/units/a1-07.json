@@ -309,11 +309,12 @@
           "id": "a1-07-l2-e07",
           "stage": "practise",
           "instruction": "Scrivi la parola che manca.",
-          "sentence": "Oggi ___ freddo.",
+          "sentence": "Oggi ___ freddo a Milano.",
           "answers": [
             "fa"
           ],
-          "explanation": "The weather uses fare: fa freddo."
+          "explanation": "The weather uses fare: fa freddo.",
+          "hint": "the weather · fare"
         },
         {
           "type": "translate",

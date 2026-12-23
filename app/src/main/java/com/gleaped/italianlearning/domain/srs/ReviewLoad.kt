@@ -50,10 +50,14 @@ object ReviewLoad {
     }
 
     /**
-     * True when there is room for the other direction of a word (meaning shown, Italian asked). On a full day
-     * the twin waits for the next time its word is known: it would only push the words behind it further back.
+     * True when there is room for the other direction of a word (meaning shown, Italian asked) beside the word itself.
+     * On a full day the twin takes the word's own turn instead, and the word waits one more interval ([afterTwin]):
+     * saying a word matters most to whoever has many cards, and the pile gets no higher.
      */
     fun roomForTwin(due: Int, reviewedToday: Int): Boolean = due + reviewedToday <= DAILY_CAP
+
+    /** The day a word comes back when its twin has taken the turn it had on [due], [interval] days after its last one. */
+    fun afterTwin(due: Long, interval: Int): Long = due + interval.coerceAtLeast(1)
 
     /** True when no more core words should join the deck today. */
     fun pauseCoreWords(due: Int, reviewedToday: Int): Boolean = due + reviewedToday > CORE_WORDS_LIMIT

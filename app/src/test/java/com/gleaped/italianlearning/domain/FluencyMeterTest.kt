@@ -50,6 +50,7 @@ class FluencyMeterTest {
         val short = meter(8000 to 100).result() // 20 s
         assertTrue(OralFeedback.comments(short, task).first().contains("Aim for at least"))
         val good = meter(8000 to 400).result() // 80 s
+        assertTrue("a reply to one question may be short", OralFeedback.comments(short, task, reply = true).none { "Aim for" in it })
         assertTrue(OralFeedback.comments(good, task).first().contains("good length"))
         assertNull(OralFeedback.estimate(emptyMap()))
         assertEquals(60, OralFeedback.estimate(mapOf("lessico" to 5, "grammatica" to 5, "sociolinguistica" to 5, "fonetica" to 5)))

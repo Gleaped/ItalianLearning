@@ -234,7 +234,7 @@
    "model": "Preferisco il concerto, perché mi piace la musica.",
    "otherwise": "day",
    "open": true,
-   "minContent": 2,
+   "minContent": 1,
    "followUp": [
     "E allora? Cinema o concerto?"
    ]
@@ -392,7 +392,21 @@
      "next": "where",
      "reply": [
       "Va bene, a quell'ora ci sono."
-     ]
+     ],
+     "capture": "day"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "va bene",
+      "perfetto"
+     ],
+     "next": "where",
+     "reply": [
+      "Va bene, a quell'ora ci sono."
+     ],
+     "capture": "day"
     }
    ],
    "reprompt": [
@@ -479,7 +493,7 @@
    "model": "Ci vediamo davanti al bar, in piazza.",
    "otherwise": "late",
    "open": true,
-   "minContent": 2
+   "minContent": 1
   },
   {
    "id": "late",

@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.ui.challenge
 
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.InstructionText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -235,7 +236,7 @@ private fun ChallengeContent(s: ChallengeUiState.Ready, vm: ChallengeViewModel) 
         Text(s.tip.rule, style = MaterialTheme.typography.headlineSmall)
         val challenge = s.tip.challenge
         if (challenge != null) {
-            InstructionText(challenge)
+            InstructionText(challenge, rememberLearnerLevel())
             key(s.tip.id) {
                 ExerciseView(
                     exercise = challenge,

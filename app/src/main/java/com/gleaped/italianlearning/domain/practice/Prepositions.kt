@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
@@ -88,7 +89,10 @@ object PrepositionDrill {
         return PrepQuestion(gap.s, gap.blanks, gap.why, model, gap.id)
     }
 
-    /** A round. Curated gaps come from [DrillMemory.pick]: the ones due first, then new ones. */
+    /**
+     * A round. Curated gaps come from [DrillMemory.pick]: the ones due first, then new ones, those at or below
+     * [maxLevel] before harder ones.
+     */
     fun round(
         gaps: List<PrepGap>,
         mode: PrepMode,
@@ -96,13 +100,16 @@ object PrepositionDrill {
         size: Int = ROUND,
         memory: Map<String, ItemMemory> = emptyMap(),
         today: Long = 0,
+        maxLevel: String = "C1",
     ): List<PrepQuestion> {
         val joins = when (mode) {
             PrepMode.USE -> 0
             PrepMode.JOIN -> size
             PrepMode.MIX -> size * 3 / 10
         }.let { if (gaps.isEmpty()) size else it }
-        val fromGaps = DrillMemory.pick(gaps.shuffled(random), { it.id }, memory, today, size - joins, random).map { gapQuestion(it) }
+        val cap = StartLevel.LEVEL_ORDER.indexOf(maxLevel).let { if (it < 0) StartLevel.LEVEL_ORDER.size else it }
+        val (fit, above) = gaps.partition { StartLevel.LEVEL_ORDER.indexOf(it.level) <= cap }
+        val fromGaps = DrillMemory.pick(fit.shuffled(random) + above.shuffled(random), { it.id }, memory, today, size - joins, random).map { gapQuestion(it) }
         val seen = mutableSetOf<String>()
         val fromJoins = generateSequence { joinQuestion(random) }.filter { seen.add(it.sentence) }.take(joins).toList()
         return (fromGaps + fromJoins).shuffled(random)

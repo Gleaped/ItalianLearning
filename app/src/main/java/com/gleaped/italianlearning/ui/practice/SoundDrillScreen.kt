@@ -171,7 +171,7 @@ fun SoundDrillScreen(
                     FilledTonalButton(onClick = { play(trial.word, trial.talker) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                         Text("Ascolta di nuovo")
                     }
-                    Text("Which word did you hear?", style = MaterialTheme.typography.titleMedium)
+                    Text("Which one did you hear?", style = MaterialTheme.typography.titleMedium)
                     trial.options.forEachIndexed { i, word ->
                         val answered = picked >= 0
                         val colors = when {
@@ -195,7 +195,7 @@ fun SoundDrillScreen(
                     if (picked >= 0) {
                         val ok = picked == trial.answer
                         Text(
-                            if (ok) "Giusto: ${trial.word}." else "It was ${trial.word}. Listen to both.",
+                            if (ok) "Giusto: “${trial.word}”" else "It was “${trial.word}”. Listen to both.",
                             style = MaterialTheme.typography.titleMedium,
                         )
                         contrast?.note?.takeIf { !ok && it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }

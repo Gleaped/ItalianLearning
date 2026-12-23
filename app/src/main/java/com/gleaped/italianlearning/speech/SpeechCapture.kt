@@ -42,6 +42,7 @@ import com.gleaped.italianlearning.data.settings.Settings as AppSettings
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
@@ -108,6 +109,7 @@ fun SpeechCapture(
     val currentOnFailure by rememberUpdatedState(onFailure)
     val earlyStop = remember { AtomicBoolean(false) }
     var listening by remember { mutableStateOf(false) }
+    var heardOut by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var partial by remember { mutableStateOf("") }
     var level by remember { mutableStateOf(0f) }
@@ -133,16 +135,21 @@ fun SpeechCapture(
     KeepScreenOn(listening || transcribing)
     // In the background the phone silences the microphone, and nobody expects the app to go on listening
     // from a pocket: leaving the app ends the turn, and a tap starts it again.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (listening || transcribing) {
-            whisperJob?.cancel()
-            recognizer?.cancel()
-            listening = false
-            transcribing = false
-            level = 0f
-            partial = ""
-            status = null
-        }
+    fun giveUpTurn() {
+        whisperJob?.cancel()
+        recognizer?.cancel()
+        listening = false
+        transcribing = false
+        level = 0f
+        partial = ""
+        status = null
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (listening || transcribing) giveUpTurn() }
+
+    // A tap on a model while the microphone is open: the app must not take its own voice for the answer.
+    LaunchedEffect(tts) {
+        // Once the learner has finished speaking the microphone is closed and the answer on its way: that is kept.
+        tts.started.drop(1).collect { if (listening && !transcribing && !heardOut) giveUpTurn() }
     }
 
     fun start() {
@@ -166,6 +173,7 @@ fun SpeechCapture(
                 }
                 override fun onBufferReceived(buffer: ByteArray?) = Unit
                 override fun onEndOfSpeech() {
+                    heardOut = true
                     status = "Un attimo…"
                 }
 
@@ -245,6 +253,7 @@ fun SpeechCapture(
         // The microphone must not pick up the app's own voice.
         tts.stop()
         listening = true
+        heardOut = false
         partial = ""
         offerOfflinePack = false
         status = "Ascolto…"

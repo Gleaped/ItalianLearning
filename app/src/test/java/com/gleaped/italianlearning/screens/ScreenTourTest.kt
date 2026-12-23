@@ -1,5 +1,11 @@
 package com.gleaped.italianlearning.screens
 
+import com.gleaped.italianlearning.ui.lesson.TakeStrips
+import com.gleaped.italianlearning.domain.speech.TakeLook
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Column
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.ViewModelStore
@@ -203,7 +209,7 @@ class ScreenTourTest {
         // Moving on from the review opens the lesson step, straight at its first exercise; one step done, the session can close.
         tab("Oggi", "Today")
         open("Continua")
-        open("Salta")
+        open("Skip")
         shot("lesson-step1")
         scrollShot("lesson-step1-lower")
 
@@ -215,7 +221,7 @@ class ScreenTourTest {
             leaveLesson()
             tab("Oggi", "Today")
             shot("today-under-way")
-            open("Basta per oggi")
+            open("Stop for today")
             shot("session-end")
             open("A domani")
             shot("today-done")
@@ -253,7 +259,7 @@ class ScreenTourTest {
         open("Show the answer")
         settle()
         shot("mistake-explained")
-        open("Altro", scroll = false)
+        open("More", scroll = false)
         shot("mistake-explained-more")
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         open("Errori", scroll = false)
@@ -312,6 +318,11 @@ class ScreenTourTest {
             if (rule.onAllNodes(hasText("Skip") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) open("Skip", scroll = false)
         }
         shot("scene-end")
+        // What "Registra e confronta" draws; the tour has no microphone, so the two takes are made up.
+        val model = List(34) { i -> if (i in 13..15) 0.05f else 0.35f + 0.6f * kotlin.math.abs(kotlin.math.sin(i * 0.75)).toFloat() }
+        val mine = List(41) { i -> if (i == 17) 0.05f else 0.25f + 0.6f * kotlin.math.abs(kotlin.math.sin(i * 0.6)).toFloat() }
+        show(app) { Column(Modifier.padding(20.dp)) { TakeStrips(TakeLook(model, mine, "Your voice goes down at the end, so this sounds like a statement. In the model it goes up.")) } }
+        shot("take-strips")
     }
 
     private fun show(app: ItalianoApp, fontScale: Float = 1f, content: @Composable () -> Unit) {

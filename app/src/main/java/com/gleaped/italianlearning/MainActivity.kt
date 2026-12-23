@@ -125,6 +125,8 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         // The Whisper model takes memory about the size of its file; it is reloaded in a moment when next used.
         val container = (application as ItalianoApp).container
+        // A lesson does not read on from a pocket; Radio and In cammino, which are meant to, have players of their own.
+        container.tts.stop()
         container.appScope.launch {
             runCatching { container.whisper.release() }
             runCatching { container.parakeet.release() }

@@ -352,5 +352,134 @@
     "bachi"
    ]
   ]
+ },
+ {
+  "id": "domanda",
+  "title": "Frase o domanda",
+  "note": "The words are the same: only the melody changes. A question that yes or no can answer goes up at the end, a statement goes down.",
+  "pairs": [
+   [
+    "Parte domani.",
+    "Parte domani?"
+   ],
+   [
+    "Ti piace il caffè.",
+    "Ti piace il caffè?"
+   ],
+   [
+    "È già arrivato.",
+    "È già arrivato?"
+   ],
+   [
+    "Vieni anche tu.",
+    "Vieni anche tu?"
+   ],
+   [
+    "Hai finito.",
+    "Hai finito?"
+   ],
+   [
+    "Il treno è in ritardo.",
+    "Il treno è in ritardo?"
+   ],
+   [
+    "Abita qui vicino.",
+    "Abita qui vicino?"
+   ],
+   [
+    "Marco è a casa.",
+    "Marco è a casa?"
+   ],
+   [
+    "Siete stanchi.",
+    "Siete stanchi?"
+   ],
+   [
+    "C'è ancora tempo.",
+    "C'è ancora tempo?"
+   ],
+   [
+    "Possiamo entrare.",
+    "Possiamo entrare?"
+   ],
+   [
+    "Il negozio è aperto.",
+    "Il negozio è aperto?"
+   ],
+   [
+    "Lavori anche sabato.",
+    "Lavori anche sabato?"
+   ],
+   [
+    "Hanno due figli.",
+    "Hanno due figli?"
+   ],
+   [
+    "Va tutto bene.",
+    "Va tutto bene?"
+   ],
+   [
+    "Costa venti euro.",
+    "Costa venti euro?"
+   ],
+   [
+    "La banca è chiusa.",
+    "La banca è chiusa?"
+   ],
+   [
+    "Prendete l'autobus.",
+    "Prendete l'autobus?"
+   ],
+   [
+    "È tua sorella.",
+    "È tua sorella?"
+   ],
+   [
+    "Avete già mangiato.",
+    "Avete già mangiato?"
+   ],
+   [
+    "Comincia alle nove.",
+    "Comincia alle nove?"
+   ],
+   [
+    "Parli italiano.",
+    "Parli italiano?"
+   ],
+   [
+    "Andiamo a piedi.",
+    "Andiamo a piedi?"
+   ],
+   [
+    "Resti a cena.",
+    "Resti a cena?"
+   ]
+  ],
+  "talkers": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
  }
 ]

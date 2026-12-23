@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain.practice
 
+import com.gleaped.italianlearning.domain.grading.GradeResult
+import com.gleaped.italianlearning.domain.grading.Grader
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
@@ -38,6 +40,21 @@ object ConnectorDrill {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): List<ConnectorGap> = runCatching { json.decodeFromString(ConnectorFile.serializer(), text).gaps }.getOrDefault(emptyList())
+
+    /** From this box on (right twice running) the word is written, not picked. */
+    private const val WRITE_FROM = 2
+    private const val SHORT_WORD = 3
+
+    /**
+     * How the word to write begins ("si…"), once [state] says it has been picked right often enough; null when the
+     * four choices are shown. The first two letters keep a word that would fit as well from being marked wrong. Very
+     * short words and pairs (né … né) are always picked.
+     */
+    fun cue(gap: ConnectorGap, state: ItemMemory?): String? =
+        if ((state?.box ?: 0) < WRITE_FROM || '|' in gap.answer || gap.answer.length <= SHORT_WORD) null else gap.answer.take(2).lowercase() + "…"
+
+    /** The verdict on a written word; a missing accent or one slip in a longer phrase is "almost". */
+    fun grade(input: String, gap: ConnectorGap): GradeResult = Grader.gradeTyped(input, listOf(gap.answer), allowSlip = true)
 
     fun question(gap: ConnectorGap, random: Random = Random.Default): ConnectorQuestion =
         ConnectorQuestion(gap, (listOf(gap.answer) + gap.wrong).distinct().shuffled(random))

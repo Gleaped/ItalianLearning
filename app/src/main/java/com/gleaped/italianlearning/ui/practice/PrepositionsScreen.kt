@@ -34,6 +34,7 @@ import com.gleaped.italianlearning.domain.practice.PrepQuestion
 import com.gleaped.italianlearning.domain.practice.PrepositionDrill
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.AnswerField
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
 import com.gleaped.italianlearning.domain.practice.DrillMemory
@@ -60,6 +61,7 @@ fun PrepositionsScreen(
 ) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
+    val level = rememberLearnerLevel()
     var gaps by remember { mutableStateOf<List<PrepGap>>(emptyList()) }
     var phase by remember { mutableStateOf(PrepPhase.SETUP) }
     var mode by remember { mutableStateOf(PrepMode.MIX) }
@@ -92,7 +94,7 @@ fun PrepositionsScreen(
 
     fun start() {
         hint = null
-        items = PrepositionDrill.round(gaps, mode, memory = DrillMemory.of(MemoryDrill.PREPOSITIONS, memory.all.value), today = today)
+        items = PrepositionDrill.round(gaps, mode, memory = DrillMemory.of(MemoryDrill.PREPOSITIONS, memory.all.value), today = today, maxLevel = level ?: "C1")
         firstRun = items.size
         index = 0
         typed = listOf("", "")
@@ -104,8 +106,8 @@ fun PrepositionsScreen(
     }
 
     var autoStarted by remember { mutableStateOf(false) }
-    LaunchedEffect(gaps.isNotEmpty()) {
-        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && phase == PrepPhase.SETUP) {
+    LaunchedEffect(gaps.isNotEmpty(), level != null) {
+        if (onFinished != null && !autoStarted && gaps.isNotEmpty() && level != null && phase == PrepPhase.SETUP) {
             autoStarted = true
             start()
         }

@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import com.gleaped.italianlearning.ui.components.BEGINNER_LEVELS
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
+import com.gleaped.italianlearning.ui.components.LookupHint
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import androidx.compose.ui.platform.LocalContext
 import com.gleaped.italianlearning.speech.SpeechFocus
@@ -70,6 +72,7 @@ import com.gleaped.italianlearning.ui.components.rememberLeaveGuard
 import androidx.activity.compose.BackHandler
 import com.gleaped.italianlearning.ui.lesson.SpeakOrType
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /** The conversation practice: pick a scene, then talk with a partner who reacts to what you say. */
@@ -100,6 +103,8 @@ fun ConversationScreen(
 
     // The learner has spoken in this scene and it is not over yet: leaving would lose the talk.
     var underWay by remember { mutableStateOf(false) }
+    LaunchedEffect(underWay) { GuidedSessionHolder.talking.value = underWay }
+    DisposableEffect(Unit) { onDispose { GuidedSessionHolder.talking.value = false } }
     val leave = rememberLeaveGuard(
         active = underWay,
         title = "Leave this conversation?",
@@ -292,8 +297,18 @@ private fun ScenePlayer(
     val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) pause() } }
     KeepScreenOn(handsFree && !ended && !paused)
     DisposableEffect(handsFree, ended, paused) {
-        if (handsFree && !ended && !paused) focus.take()
-        onDispose { focus.release() }
+        if (handsFree && !ended && !paused) {
+            tts.soundHeldByTalk = true
+            focus.take()
+        }
+        onDispose {
+            tts.soundHeldByTalk = false
+            focus.release()
+        }
+    }
+    // Earbuds pulled out: the talk waits for a tap instead of going on aloud.
+    LaunchedEffect(tts) {
+        tts.unplugged.drop(1).collect { if (handsFreeNow) pause() }
     }
     // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }
@@ -386,6 +401,7 @@ private fun ScenePlayer(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(scenario.setting, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+            if (scenario.level in BEGINNER_LEVELS) LookupHint()
             Text("Goal: ${scenario.goal}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (targets.isNotEmpty()) PhraseTargets(targets, used.map { it.id }.toSet())
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

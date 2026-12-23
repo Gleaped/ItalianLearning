@@ -95,6 +95,12 @@
     "Preferisce il corso serale o quello del sabato?",
     "Ha intolleranze alimentari?"
    ],
+   "turns": [
+    "Buonasera. Sì, il corso comincia il mese prossimo, sono sei lezioni. Posso chiederle se ha già cucinato la pasta fresca?",
+    "Bene. Il corso della sera è già pieno, purtroppo: resta quello del sabato mattina. Le andrebbe bene lo stesso?",
+    "Il prezzo è di duecento euro, tutto compreso. Come preferisce pagare?",
+    "Un'ultima cosa: alla fine di ogni lezione mangiamo insieme. C'è qualcosa che non può mangiare?"
+   ],
    "modelAnswer": "Buonasera, vorrei informazioni sul corso di pasta fresca. Quanto dura e in quali giorni si tiene? Qual è il prezzo e che cosa devo portare? Sono un principiante: è adatto anche a me? Preferirei il corso serale perché lavoro tutto il giorno. Posso iscrivermi anche per telefono? La ringrazio molto!",
    "minSeconds": 60,
    "maxSeconds": 120

@@ -146,7 +146,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                         Text("A full rehearsal of the CELI 3 oral", style = MaterialTheme.typography.titleLarge)
                         Text(
                             "You get your materials and time to prepare, then an examiner talks with you: a short presentation, " +
-                                "a photo, a text and a role-play, each with a follow-up question. It takes about 15 minutes. " +
+                                "a photo and a text, each with a follow-up question, and a role-play in which she answers you. It takes about 15 minutes. " +
                                 "You are recorded on this phone only; you listen back, see how long you spoke and where you paused, " +
                                 "and score yourself like an examiner. Nothing is sent anywhere.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -342,7 +342,10 @@ private fun ExamRun(
     var problem by remember { mutableStateOf<String?>(null) }
     val random = remember { Random.Default }
     var greeting by remember { mutableStateOf("") }
-    var question by remember { mutableStateOf("") }
+    // What is still to be asked in this part, and how many of its questions have been.
+    var questions by remember { mutableStateOf<List<String>>(emptyList()) }
+    var asked by remember { mutableIntStateOf(0) }
+    val question = questions.getOrElse(asked) { "" }
     var closing by remember { mutableStateOf("") }
     var meter by remember { mutableStateOf(FluencyMeter()) }
     var meterKey by remember { mutableStateOf("") }
@@ -359,6 +362,8 @@ private fun ExamRun(
     LaunchedEffect(index) {
         val t = paper.tasks.getOrNull(index) ?: return@LaunchedEffect
         stage = Stage.LISTEN
+        questions = t.questions(random)
+        asked = 0
         spoken = t.examiner.random(random)
         tts.speakSequence(listOf(spoken), second = EXAMINER_IS_MAN)
     }
@@ -389,7 +394,7 @@ private fun ExamRun(
     }
 
     fun endTake(followUp: String?) {
-        val key = "$index-${if (followUp == null) 0 else 1}"
+        val key = "$index-${if (followUp == null) 0 else asked + 1}"
         recording = false
         val ok = if (micAllowed) recorderFor(key).stop() else false
         val take = Take(index, followUp, key, if (ok) meter.result() else null)
@@ -442,25 +447,29 @@ private fun ExamRun(
             }, modifier = Modifier.fillMaxWidth()) { Text("Start my answer") }
 
             Stage.SPEAK -> Button(onClick = {
-                val follow = task.followUps.randomOrNull(random)
                 endTake(null)
-                if (follow == null) {
+                if (questions.isEmpty()) {
                     index++
                 } else {
-                    question = follow
                     stage = Stage.FOLLOW_LISTEN
-                    tts.speakSequence(listOf(follow), second = EXAMINER_IS_MAN)
+                    tts.speakSequence(listOf(question), second = EXAMINER_IS_MAN)
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("I've finished") }
 
             Stage.FOLLOW_LISTEN -> Button(onClick = {
                 stage = Stage.FOLLOW_SPEAK
-                beginTake("$index-1")
-            }, modifier = Modifier.fillMaxWidth()) { Text("Answer the question") }
+                beginTake("$index-${asked + 1}")
+            }, modifier = Modifier.fillMaxWidth()) { Text(if (task.turns.isEmpty()) "Answer the question" else "Answer") }
 
             Stage.FOLLOW_SPEAK -> Button(onClick = {
                 endTake(question)
-                index++
+                if (asked < questions.lastIndex) {
+                    asked++
+                    stage = Stage.FOLLOW_LISTEN
+                    tts.speakSequence(listOf(questions[asked]), second = EXAMINER_IS_MAN)
+                } else {
+                    index++
+                }
             }, modifier = Modifier.fillMaxWidth()) { Text("I've finished") }
         }
         if (stage == Stage.LISTEN || stage == Stage.FOLLOW_LISTEN) {
@@ -504,7 +513,7 @@ private fun Review(
                     PlayTake(recorder)
                     if (recorder != null) WrittenDown(recorder, take = take.key, seconds = take.fluency?.seconds)
                     take.fluency?.let { f ->
-                        OralFeedback.comments(f, task).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                        OralFeedback.comments(f, task, reply = take.question != null).forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
                     }
                 }
                 if (mine.isEmpty()) Text("No answer was recorded for this part.", style = MaterialTheme.typography.bodySmall)

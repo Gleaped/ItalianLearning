@@ -4,10 +4,15 @@ import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import android.speech.tts.UtteranceProgressListener
 import android.os.Looper
 import android.os.Handler
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice
 import android.util.Log
+import androidx.core.content.ContextCompat
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.domain.speech.NameInAudio
 import com.gleaped.italianlearning.domain.speech.SpeakableText
@@ -35,6 +40,70 @@ data class VoiceOption(val name: String, val label: String)
 class TtsManager(context: Context, private val pack: VoicePack? = null) {
     private val packPlayer = VoicePlayer()
     private val main = Handler(Looper.getMainLooper())
+
+    /** Music turns down while a line is spoken; a call or another app that takes the sound ends it. */
+    private val focus = SpeechFocus(context, duck = true) { if (isSpeaking && !soundHeldByTalk) stop() }
+    private var focusTaken = false
+
+    /**
+     * A hands-free talk holds the sound for its whole length, so its lines must not ask for it again. It is given
+     * back here before the talk takes it: otherwise the talk's own request would cut off the line being spoken.
+     */
+    var soundHeldByTalk = false
+        set(value) {
+            field = value
+            if (value && focusTaken) {
+                main.removeCallbacks(giveBack)
+                focusTaken = false
+                focus.release()
+            }
+        }
+
+    private val _unplugged = MutableStateFlow(0)
+
+    /** Goes up each time earbuds are pulled out: a talk that goes on by itself should wait. */
+    val unplugged: StateFlow<Int> = _unplugged.asStateFlow()
+
+    private val _started = MutableStateFlow(0)
+
+    /** Goes up each time the app starts to speak: an open microphone would hear it. */
+    val started: StateFlow<Int> = _started.asStateFlow()
+
+    private val giveBack = object : Runnable {
+        override fun run() {
+            if (isSpeaking) {
+                main.postDelayed(this, FOCUS_CHECK_MS)
+            } else if (focusTaken) {
+                focusTaken = false
+                focus.release()
+            }
+        }
+    }
+
+    init {
+        // Earbuds pulled out: the lesson does not go on aloud for everyone around.
+        ContextCompat.registerReceiver(
+            context.applicationContext,
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context?, intent: Intent?) {
+                    _unplugged.value++
+                    stop()
+                }
+            },
+            IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+    }
+
+    /** Before anything is spoken. */
+    private fun aboutToSpeak() {
+        _started.value++
+        if (soundHeldByTalk) return
+        focusTaken = true
+        focus.take()
+        main.removeCallbacks(giveBack)
+        main.postDelayed(giveBack, FOCUS_CHECK_MS)
+    }
 
     /** The last utterance of a phone-voice sequence, and what to run once it has been said. */
     @Volatile
@@ -184,6 +253,13 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         return null
     }
 
+    /** The recording that [speakSequence] plays for the single line [text], or null when the phone's voice reads it. */
+    fun recordingFor(text: String, second: Boolean?): java.io.File? {
+        val voicePack = pack ?: return null
+        val voice = second?.let { if (it) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN }
+        return runCatching { fileFor(voicePack, text, voice) }.getOrNull()
+    }
+
     /** The voice of turn [index]: a lone line with no set speaker goes by [AudioKey.autoVoice]; a dialogue alternates, from [SpeakerGender.startsSecond]. */
     private fun turnVoice(index: Int, turns: List<String>, second: Boolean?): String? =
         if (second == null && turns.size == 1) null else AudioKey.voiceForTurn(index, second ?: SpeakerGender.startsSecond(turns))
@@ -203,6 +279,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         val files = listOfNotNull(voicePack.sampleOf(voice))
         if (files.isEmpty()) return false
         if (_status.value == TtsStatus.READY) tts.stop()
+        aboutToSpeak()
         packPlayer.play(files, speed = (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
         return true
     }
@@ -224,6 +301,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             TtsStatus.INITIALISING -> pending = text to slow
             TtsStatus.READY -> {
                 packPlayer.stop()
+                aboutToSpeak()
                 tts.setSpeechRate(if (slow) baseRate * 0.7f else if (fast) baseRate * FAST_FACTOR else baseRate)
                 val turns = turnsOf(text, second, dialogue)
                 turns.forEachIndexed { index, turn ->
@@ -246,6 +324,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         val code = TALKER_VOICES.getOrNull(talker)?.toString() ?: return false
         val file = runCatching { voicePack.fileFor(text, code) }.getOrNull() ?: return false
         if (_status.value == TtsStatus.READY) tts.stop()
+        aboutToSpeak()
         packPlayer.play(listOf(file), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f))
         return true
     }
@@ -266,6 +345,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         // An older pack holds a question and its answer as one line.
         val files = turnFiles(voicePack, turnsOf(text, second, dialogue), second) ?: turnFiles(voicePack, listOf(text), second) ?: return false
         if (_status.value == TtsStatus.READY) tts.stop()
+        aboutToSpeak()
         packPlayer.play(
             files,
             speed = (if (slow) 0.75f else if (fast) FAST_FACTOR else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f),
@@ -296,6 +376,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             val files = spoken.map { pack?.let { p -> fileFor(p, it, voice, partOf) } }
             if (files.none { it == null }) {
                 if (_status.value == TtsStatus.READY) tts.stop()
+                aboutToSpeak()
                 packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f), onDone = onDone)
                 true
             } else {
@@ -308,6 +389,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             return
         }
         packPlayer.stop()
+        aboutToSpeak()
         tts.setSpeechRate(if (slow) baseRate * 0.7f else baseRate)
         useVoice(second ?: (AudioKey.autoVoice(partOf ?: spoken.first()) == AudioKey.VOICE_SECOND))
         spoken.forEachIndexed { index, line ->
@@ -338,6 +420,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     private companion object {
         const val SECOND_SPEAKER_PITCH = 0.8f
+
+        /** How soon after the last word other apps get their sound back. */
+        const val FOCUS_CHECK_MS = 800L
 
         /** Voice codes of the extra talkers in the pack: a and b are the main and second voice. */
         const val TALKER_VOICES = "abcdef"
