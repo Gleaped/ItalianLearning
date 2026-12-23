@@ -277,7 +277,7 @@
           "sentence": "È il primo studente che abbia finito il test.",
           "trigger": "il primo",
           "instruction": "Tocca le parole che portano al congiuntivo.",
-          "explanation": "After il primo / l'unico / l'ultimo, the relative takes the congiuntivo."
+          "explanation": "After il primo / l'unico / l'ultimo, careful Italian puts the relative in the congiuntivo. For a plain fact the indicativo is common too: il primo studente che ha finito."
         },
         {
           "type": "choose_mood",
