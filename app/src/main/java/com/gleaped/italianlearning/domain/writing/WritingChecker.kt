@@ -93,6 +93,8 @@ object WritingChecker {
     /** "milleduecento", "quattrocentocinquanta": every number is one word, and no dictionary lists them. */
     private val NUMBER_WORD = Regex("(?:mille|cento|mila|milione|milioni|due|tre|tré|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|sedici|diciassette|diciotto|diciannove|vent[ioe]?|trent[ae]?|quarant[ae]?|cinquant[ae]?|sessant[ae]?|settant[ae]?|ottant[ae]?|novant[ae]?|un|uno|una){2,}")
 
+    private val NUMBER_CLASH = Regex("(?:venti|nta)(?:un|otto)")
+
     /** Words everyone uses that are too new or too foreign for the dictionary. */
     private val EVERYDAY_WORDS = setOf("coworking", "pilates", "spinning", "fi", "wi", "kit", "deadline", "whatsapp", "podcast", "smartphone", "selfie", "streaming", "online", "euro")
 
@@ -106,7 +108,7 @@ object WritingChecker {
         text: String,
         spelling: ((String) -> SpellingResult)?,
         /** What each word can be, from the dictionary; without it only the fixed patterns are checked. */
-        readings: ((String) -> List<Reading>)? = null,
+        readings: ((String) -> List<Reading>)?,
     ): WritingReport {
         val trimmed = text.trim()
         val tokens = wordTokens(trimmed)
@@ -153,6 +155,11 @@ object WritingChecker {
                 if (after < trimmed.length && trimmed[after] in "'’" && (after + 1 >= trimmed.length || !trimmed[after + 1].isLetter())) continue
                 // A capital letter in the middle of a sentence is most likely a name.
                 if (word[0].isUpperCase() && !startsSentence(trimmed, match.range.first)) continue
+                if (NUMBER_CLASH.containsMatchIn(word.lowercase()) && NUMBER_WORD.matches(word.lowercase())) {
+                    notes += WritingNote(NoteKind.SPELLING, "Before uno and otto the ten loses its last vowel: ventuno, trentotto.", word)
+                    count++
+                    continue
+                }
                 if (NUMBER_WORD.matches(word.lowercase()) || word.lowercase() in EVERYDAY_WORDS) continue
                 val result = spelling(word)
                 when (result.kind) {
@@ -162,7 +169,7 @@ object WritingChecker {
                         count++
                     }
                     Spelling.UNKNOWN -> {
-                        notes += WritingNote(NoteKind.SPELLING, "Not in the dictionary. A typo, a name or a word to check?", word)
+                        notes += WritingNote(NoteKind.SPELLING, Misshapen.explain(word.lowercase()) { spelling(it).kind == Spelling.KNOWN } ?: "Not in the dictionary. A typo, a name or a word to check?", word)
                         count++
                     }
                 }

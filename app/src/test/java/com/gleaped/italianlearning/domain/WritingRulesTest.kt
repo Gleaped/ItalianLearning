@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WritingRulesTest {
-    private fun messages(text: String) = WritingChecker.check(text, null).notes.map { it.message }
+    private fun messages(text: String) = WritingChecker.check(text, null, readings = null).notes.map { it.message }
 
     @Test
     fun catchesCommonEnglishSpeakerErrors() {

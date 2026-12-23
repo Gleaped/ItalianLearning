@@ -91,10 +91,15 @@ class DictionaryRepository(context: Context) {
         val ready = availability() as? DictionaryAvailability.Ready
         return withContext(Dispatchers.IO) {
             try {
-                WritingChecker.check(text, ready?.lookup?.let { lookup -> { word: String -> lookup.spelling(word) } })
+                val lookup = ready?.lookup
+                WritingChecker.check(
+                    text,
+                    spelling = lookup?.let { l -> { word: String -> l.spelling(word) } },
+                    readings = lookup?.let { l -> { word: String -> l.readings(word) } },
+                )
             } catch (e: SQLiteException) {
                 Log.w(TAG, "writing check failed", e)
-                WritingChecker.check(text, null)
+                WritingChecker.check(text, spelling = null, readings = null)
             }
         }
     }
