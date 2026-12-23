@@ -160,7 +160,7 @@ object FeedbackColors {
     val almostLight = Color(0xFFFFF0C2)
     val almostDark = Color(0xFF574A12)
     val wrongLight = Color(0xFFF8DDD3)
-    val wrongDark = Color(0xFF6B2219)
+    val wrongDark = Color(0xFF4F2822)
 }
 
 /** Atkinson Hyperlegible (SIL OFL 1.1), bundled so it works offline: designed for clear letter shapes. */

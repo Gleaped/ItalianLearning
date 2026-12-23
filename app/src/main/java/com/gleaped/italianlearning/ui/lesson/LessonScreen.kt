@@ -17,6 +17,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import com.gleaped.italianlearning.ui.components.ProgressBar
+import com.gleaped.italianlearning.domain.practice.RuleCheck
 import com.gleaped.italianlearning.domain.practice.ListeningStrategy
 import com.gleaped.italianlearning.content.ListenChoose
 import androidx.compose.runtime.mutableStateListOf
@@ -495,7 +496,8 @@ private fun IntroView(s: LessonUiState.Intro) {
             )
         }
         val stages = lesson.exercises.mapNotNull { stageLabel(it.stage) }.distinct()
-        if (stages.size > 1) {
+        // A mix of questions from several lessons has no order of its own.
+        if (stages.size > 1 && RuleCheck.topicOf(lesson.id) == null) {
             Text(stages.joinToString("  →  "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
     }

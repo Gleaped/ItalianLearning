@@ -161,6 +161,14 @@ class MistakeExplainer(private val readings: (String) -> List<Reading> = { empty
         if (given != null && expected != null && given.verb == expected.verb && g.size != e.size && given.tense != expected.tense) {
             return tense(given.tense, expected.tense, givenText, expectedText, at, s)
         }
+        // Another verb altogether, "parlerebbe" for "ho temuto": the auxiliary is not what is missing.
+        if (given != null && expected != null && g.size != e.size) {
+            val need = s.look(e.last()).filter { it.isVerb }
+            val wrote = s.look(g.last()).filter { it.isVerb }
+            if (wrote.none { w -> need.any { it.lemma.id == w.lemma.id } }) {
+                return choice(wrote, need, c.given.first().copy(text = givenText), c.expected.first().copy(text = expectedText)) { kind, nudge, why, topic -> span(kind, nudge, why, topic) }
+            }
+        }
         return null
     }
 
