@@ -875,6 +875,7 @@ def cmd_publish(args):
         manifest = {"voices": voices, "count": len(members), "wanted": wanted,
                     "names": {v: VOICE_DEFS[v]["name"] for v in voices},
                     "stale": sorted(k for k, _ in members if k in stale)}
+        # Stored, not compressed: the app updates a voice by cutting only the new lines out of the zip (RemoteZip.kt).
         with zipfile.ZipFile(out / pack, "w", zipfile.ZIP_STORED) as z:
             for k, f in members:
                 z.write(f, f"{k}.m4a")

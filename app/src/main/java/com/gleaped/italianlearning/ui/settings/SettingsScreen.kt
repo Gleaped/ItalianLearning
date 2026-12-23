@@ -990,7 +990,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
     LaunchedEffect(state.voices) { container.voicePack.checkUpdates() }
     if (state.updates.isNotEmpty()) {
         Text(
-            "New recordings are ready: more of the app now speaks in these voices. Update when you are on Wi-Fi.",
+            "New recordings are ready: more of the app now speaks in these voices. An update fetches only what is new.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.primary,
         )
