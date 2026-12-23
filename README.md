@@ -216,6 +216,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Partners who remember you*: a scene you have finished before opens with a different greeting (`again` in the scene file).
   - *La tua voce nel tempo* (Progressi): the same question answered aloud every few weeks, first and latest side by side. Kept
     in the app's private files, never in a backup, deletable one by one.
+  - *È passato un mese* (Oggi): four weeks after a recording or a C-test, one quiet card offers to do it again; *Non ora* hides
+    it for two weeks (`MonthlyLook`).
   - *Any word, anywhere*: long-press an Italian word on any screen to look it up; *Tutte le forme* opens the tables at the form
     you met, and a verb's page has *Allena questo verbo* (a round on its forms) and your own slips with it.
   - *Who is talking*: a line whose words show the speaker ("Mi chiamo Elisa", "sono arrivato", "Grazie, dottore") gets the
