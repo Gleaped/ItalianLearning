@@ -321,7 +321,7 @@
           "id": "c1-01-l2-e07",
           "stage": "practise",
           "instruction": "Completa con il congiuntivo imperfetto.",
-          "sentence": "Le sarei grato/a se mi ___ (potere) inviare il modulo.",
+          "sentence": "Le sarei grato se mi ___ (potere) inviare il modulo.",
           "answers": [
             "potesse"
           ],
@@ -364,7 +364,7 @@
             "Ho usato un verbo formale (richiedere, inviare, fornire).",
             "Ho usato potrebbe o Le sarei grato/a se potesse…"
           ],
-          "modelAnswer": "Gentile Ufficio Anagrafe,\n\nLe scrivo per richiedere un certificato di residenza. Potrebbe inviarmelo per email all'indirizzo indicato di seguito? Le sarei grato/a se potesse fornirmi anche l'importo dei diritti di segreteria.\n\nLa ringrazio per l'attenzione e porgo distinti saluti.\n\n{name}"
+          "modelAnswer": "Gentile Ufficio Anagrafe,\n\nLe scrivo per richiedere un certificato di residenza. Potrebbe inviarmelo per email all'indirizzo indicato di seguito? Le sarei grato se potesse fornirmi anche l'importo dei diritti di segreteria.\n\nLa ringrazio per l'attenzione e porgo distinti saluti.\n\n{name}"
         }
       ]
     },
@@ -1026,7 +1026,7 @@
       "challenge": {
         "type": "gap_fill",
         "instruction": "Completa.",
-        "sentence": "Le sarei grato/a se mi ___ (potere) richiamare.",
+        "sentence": "Le sarei grata se mi ___ (potere) richiamare.",
         "answers": [
           "potesse"
         ],

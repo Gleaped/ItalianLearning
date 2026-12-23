@@ -123,7 +123,7 @@
             },
             {
               "speaker": "you",
-              "text": "Non benissimo. Pioveva e il treno era già partito quando sono arrivato/a in stazione.",
+              "text": "Non benissimo. Pioveva e il treno era già partito quando sono arrivato in stazione.",
               "hint": "Pioveva… il treno era già partito…",
               "keywords": [
                 "pioveva",
@@ -137,7 +137,7 @@
             },
             {
               "speaker": "you",
-              "text": "Ne ho preso un altro, ma sono arrivato/a tardi.",
+              "text": "Ne ho preso un altro, ma sono arrivato tardi.",
               "hint": "Ne ho preso un altro.",
               "keywords": [
                 "ne",

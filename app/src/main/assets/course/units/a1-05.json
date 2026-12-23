@@ -158,7 +158,7 @@
           "type": "speak_respond",
           "id": "a1-05-l1-e09",
           "stage": "use",
-          "instruction": "Dì i numeri ad alta voce.",
+          "instruction": "Di' i numeri ad alta voce.",
           "prompt": "Conta da uno a dieci ad alta voce.",
           "keywords": [
             "uno",

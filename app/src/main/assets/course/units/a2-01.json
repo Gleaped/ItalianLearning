@@ -161,7 +161,7 @@
             "sta dormendo"
           ],
           "explanation": "Right now: sta + gerundio of dormire, which ends in -endo.",
-          "hint": "dormire – lei"
+          "hint": "stare + gerundio – lei"
         },
         {
           "type": "transform",
@@ -221,7 +221,7 @@
             "stiamo aspettando"
           ],
           "explanation": "Stare (stiamo) + gerundio in -ando.",
-          "hint": "aspettare – noi"
+          "hint": "stare + gerundio – noi"
         },
         {
           "type": "grammar_note",
@@ -511,7 +511,7 @@
             "stanno preparandosi"
           ],
           "explanation": "Reflexive pronoun si goes before stanno.",
-          "hint": "prepararsi – loro"
+          "hint": "stare + gerundio – loro"
         },
         {
           "type": "transform",
@@ -872,7 +872,7 @@
             "sto studiando"
           ],
           "explanation": "Right now: sto + gerundio.",
-          "hint": "studiare – io"
+          "hint": "stare + gerundio – io"
         },
         {
           "type": "error_correction",

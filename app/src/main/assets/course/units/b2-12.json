@@ -621,7 +621,10 @@
             "Benché il servizio sia migliorato, ci sono ancora molti problemi.",
             "Benché il servizio sia migliorato ci sono ancora molti problemi.",
             "Sebbene il servizio sia migliorato, ci sono ancora molti problemi.",
-            "Benché il servizio sia migliorato, restano ancora molti problemi."
+            "Benché il servizio sia migliorato, restano ancora molti problemi.",
+            "Nonostante il servizio sia migliorato, ci sono ancora molti problemi.",
+            "Anche se il servizio è migliorato, ci sono ancora molti problemi.",
+            "Malgrado il servizio sia migliorato, ci sono ancora molti problemi."
           ],
           "explanation": "Benché + congiuntivo passato for an earlier event."
         },

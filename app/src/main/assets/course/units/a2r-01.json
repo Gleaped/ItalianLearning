@@ -374,7 +374,7 @@
             "sono",
             "siamo"
           ],
-          "modelAnswer": "Sabato scorso sono andato/a al mare con degli amici. Siamo tornati la sera tardi."
+          "modelAnswer": "Sabato scorso sono andata al mare con degli amici. Siamo tornati la sera tardi."
         }
       ]
     },
@@ -692,7 +692,7 @@
             "Il participio concorda con me (-o o -a).",
             "Ho usato anche un verbo con avere (ho fatto, ho preso…)."
           ],
-          "modelAnswer": "Stamattina mi sono svegliato/a alle sei e mezza. Mi sono lavato/a e mi sono vestito/a, poi ho fatto colazione con un caffè e due biscotti. Sono uscito/a di casa alle sette e ho preso l'autobus per andare al lavoro."
+          "modelAnswer": "Stamattina mi sono svegliato alle sei e mezza. Mi sono lavato e mi sono vestito, poi ho fatto colazione con un caffè e due biscotti. Sono uscito di casa alle sette e ho preso l'autobus per andare al lavoro."
         },
         {
           "type": "gap_fill",

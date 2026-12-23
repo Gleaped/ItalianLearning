@@ -110,7 +110,8 @@
             "prenderemmo"
           ],
           "explanation": "Noi form of the conditional: -emmo, with double m.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "condizionale"
         },
         {
           "type": "conjugation",
@@ -205,7 +206,7 @@
           "answers": [
             "andrò"
           ],
-          "hint": "andare – io",
+          "hint": "andare – io, futuro",
           "explanation": "Andare has a short future stem: andr-. The conditional uses the same stem.",
           "stage": "warmup"
         },
@@ -331,7 +332,8 @@
             "andrei"
           ],
           "explanation": "Andare → andrei (irregular stem andr-).",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "condizionale"
         },
         {
           "type": "error_correction",
@@ -388,7 +390,8 @@
             "potremmo"
           ],
           "explanation": "Potere → potremmo: stem potr- + -emmo.",
-          "stage": "warmup"
+          "stage": "warmup",
+          "hint": "condizionale"
         },
         {
           "type": "grammar_note",
@@ -448,7 +451,8 @@
             "potrebbe"
           ],
           "explanation": "Polite request to a stranger: Potrebbe…?",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "potere – Lei, condizionale"
         },
         {
           "type": "sentence_build",
@@ -613,7 +617,8 @@
             "prenderei"
           ],
           "explanation": "Al tuo posto io + conditional: prenderei.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "condizionale"
         },
         {
           "type": "translate",
@@ -752,7 +757,8 @@
             "Dovresti"
           ],
           "explanation": "Advice to a friend: dovresti (+ riposarti).",
-          "stage": "warmup"
+          "stage": "warmup",
+          "hint": "dovere – tu, condizionale"
         },
         {
           "type": "grammar_note",
@@ -827,7 +833,8 @@
             "Avrei"
           ],
           "explanation": "Avere → avrei; avere voglia di = to feel like.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "avere – io, condizionale"
         },
         {
           "type": "translate",

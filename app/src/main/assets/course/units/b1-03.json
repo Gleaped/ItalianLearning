@@ -315,7 +315,7 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno, {name}. Mi dica."
+              "text": "Buongiorno. Mi dica."
             },
             {
               "speaker": "you",
@@ -525,7 +525,7 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno, {name}, posso aiutarla?"
+              "text": "Buongiorno, posso aiutarla?"
             },
             {
               "speaker": "you",

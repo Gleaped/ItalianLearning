@@ -793,7 +793,12 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
     var question by remember { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         e.image?.let { SceneImage(it, e.imageText) }
-        ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, second = e.manVoice)
+        val said = remember(e) { SpeakableText.italianPart(e.prompt) }
+        if (said.isEmpty()) {
+            LookupText(e.prompt, style = MaterialTheme.typography.titleLarge)
+        } else {
+            ItalianText(e.prompt, style = MaterialTheme.typography.titleLarge, speak = said, second = e.manVoice)
+        }
         if (e.keywords.isNotEmpty()) {
             Text(
                 "Try to use: " + e.keywords.joinToString(", "),
@@ -1042,6 +1047,8 @@ private data class RoleplayLine(
     val revealed: Boolean = true,
     /** A partner's line in the man's voice; false for a woman partner. */
     val man: Boolean = true,
+    /** What is heard: the line without the name of who says it. */
+    val said: String = text,
 )
 
 @Composable
@@ -1062,8 +1069,8 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
         val t = e.turns.getOrNull(turn) ?: return@LaunchedEffect
         if (t.isNpc) {
             val man = e.manVoice(t)
-            transcript.add(RoleplayLine(true, t.text, revealed = false, man = man))
-            if (autoPlay) tts.speak(t.text, second = man)
+            transcript.add(RoleplayLine(true, t.text, revealed = false, man = man, said = t.said))
+            if (autoPlay) tts.speak(t.said, second = man)
             awaitingNext = true
         }
     }
@@ -1153,7 +1160,7 @@ private fun ChatBubble(line: RoleplayLine, hidden: Boolean, onReveal: () -> Unit
                     } else {
                         LookupText(line.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     }
-                    if (line.npc) SpeakerButton(line.text, second = line.man)
+                    if (line.npc) SpeakerButton(line.said, second = line.man)
                 }
                 line.sub?.let { sub ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

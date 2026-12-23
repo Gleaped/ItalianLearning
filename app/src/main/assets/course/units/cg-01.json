@@ -912,7 +912,7 @@
           "id": "cg-01-l5-e08",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in due frasi.",
-          "prompt": "Parla di un collega o di un amico. Dì che cosa pensi e che cosa speri, con penso che e spero che.",
+          "prompt": "Parla di un collega o di un amico. Di' che cosa pensi e che cosa speri, con penso che e spero che.",
           "keywords": [
             "penso che",
             "spero che"

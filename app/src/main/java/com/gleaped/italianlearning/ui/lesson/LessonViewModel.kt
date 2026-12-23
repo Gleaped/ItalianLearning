@@ -843,7 +843,8 @@ class LessonViewModel(
 
         /** The Italian answer to repeat aloud after a written exercise, if it has one. */
         fun sayable(exercise: Exercise, feedback: Feedback): String? = when (exercise) {
-            is GapFill, is Transform, is ErrorCorrection, is ListenTranscribe, is Conjugation, is SentenceBuild ->
+            is GapFill -> feedback.expected?.let { SpeakableText.gapPart(exercise.sentence, it) }
+            is Transform, is ErrorCorrection, is ListenTranscribe, is Conjugation, is SentenceBuild ->
                 feedback.expected
             is Translate -> feedback.expected.takeIf { !exercise.fromItalian }
             else -> null

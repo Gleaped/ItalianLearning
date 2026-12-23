@@ -247,7 +247,7 @@
           "type": "listen_choose",
           "id": "c1-05-l2-e06",
           "instruction": "Ascolta il dialogo e rispondi.",
-          "audioText": "Vieni a cena fuori stasera? Mi piacerebbe, ma sono al verde fino a venerdì. Dai, offro io! Non vedo l'ora di raccontarti del nuovo lavoro.",
+          "audioText": "Vieni a cena fuori stasera? — Mi piacerebbe, ma sono al verde fino a venerdì. — Dai, offro io! Non vedo l'ora di raccontarti del nuovo lavoro.",
           "question": "Perché all'inizio la persona non vuole uscire?",
           "options": [
             "È stanca.",

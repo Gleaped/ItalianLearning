@@ -168,7 +168,7 @@
             "avevano già",
             "ero"
           ],
-          "modelAnswer": "Una volta sono arrivato/a al cinema in ritardo. Il film era già cominciato e tutti si erano già seduti. Avevo perso l'autobus e ho dovuto camminare."
+          "modelAnswer": "Una volta sono arrivata al cinema in ritardo. Il film era già cominciato e tutti si erano già seduti. Avevo perso l'autobus e ho dovuto camminare."
         }
       ]
     },
@@ -312,7 +312,7 @@
             "non ero mai",
             "non avevo mai"
           ],
-          "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stato/a in Italia, ma avevo già visto molti film italiani."
+          "modelAnswer": "Prima di studiare l'italiano sapevo già qualcosa sul cibo. Non ero mai stato in Italia, ma avevo già visto molti film italiani."
         },
         {
           "type": "gap_fill",
@@ -470,7 +470,7 @@
             "dopo essere",
             "appena"
           ],
-          "modelAnswer": "Prima di uscire ho bevuto un caffè. Appena sono arrivato/a in ufficio ho letto le email. Dopo aver finito la riunione sono andato a pranzo."
+          "modelAnswer": "Prima di uscire ho bevuto un caffè. Appena sono arrivato in ufficio ho letto le email. Dopo aver finito la riunione sono andato a pranzo."
         },
         {
           "type": "gap_fill",
@@ -649,7 +649,7 @@
           "turns": [
             {
               "speaker": "npc",
-              "text": "Buongiorno {name}, mi dica."
+              "text": "Buongiorno, mi dica."
             },
             {
               "speaker": "you",
@@ -666,7 +666,7 @@
             },
             {
               "speaker": "you",
-              "text": "Ero in autobus. Quando sono sceso/a, ho visto che non avevo più il portafoglio.",
+              "text": "Ero in autobus. Quando sono scesa, ho visto che non avevo più il portafoglio.",
               "hint": "Quando sono sceso…",
               "keywords": [
                 "autobus",
@@ -680,7 +680,7 @@
             },
             {
               "speaker": "you",
-              "text": "Appena me ne sono accorto/a, ho bloccato la carta. Poi sono venuto/a qui.",
+              "text": "Appena me ne sono accorta, ho bloccato la carta. Poi sono venuta qui.",
               "hint": "Appena me ne sono accorto…",
               "keywords": [
                 "appena",

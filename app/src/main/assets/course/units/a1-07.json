@@ -570,7 +570,7 @@
           "id": "a1-07-l4-e04",
           "stage": "practise",
           "instruction": "Scegli la forma giusta.",
-          "prompt": "Scusi, ___ entrare?",
+          "prompt": "Scusi, io ___ entrare?",
           "options": [
             "posso",
             "possiamo",
@@ -578,7 +578,7 @@
             "può"
           ],
           "answer": 0,
-          "explanation": "The speaker is one person, so posso."
+          "explanation": "Io goes with posso."
         },
         {
           "type": "minimal_pair",

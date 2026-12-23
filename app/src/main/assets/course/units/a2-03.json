@@ -125,7 +125,7 @@
             "ascolta"
           ],
           "explanation": "Tu imperative of an -are verb ends in -a.",
-          "hint": "ascoltare"
+          "hint": "imperativo – tu"
         },
         {
           "type": "transform",
@@ -194,7 +194,8 @@
           "answers": [
             "mangiare"
           ],
-          "explanation": "Negative tu imperative: non + infinitive."
+          "explanation": "Negative tu imperative: non + infinitive.",
+          "hint": "imperativo – tu"
         },
         {
           "type": "grammar_note",
@@ -290,7 +291,7 @@
             "Di'"
           ],
           "explanation": "The tu imperative of dire is di' (with an apostrophe).",
-          "hint": "dire"
+          "hint": "imperativo – tu"
         },
         {
           "type": "error_correction",
@@ -503,7 +504,7 @@
             "andiamo"
           ],
           "explanation": "Let's go: the noi imperative is andiamo.",
-          "hint": "andare"
+          "hint": "imperativo – noi"
         },
         {
           "type": "transform",
@@ -688,7 +689,9 @@
           "direction": "en_it",
           "source": "Tell me the truth.",
           "answers": [
-            "Dimmi la verità."
+            "Dimmi la verità.",
+            "Mi dica la verità.",
+            "Ditemi la verità."
           ],
           "explanation": "Di' + mi gives dimmi."
         },

@@ -159,7 +159,7 @@
           "id": "a1-06-l1-e09",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Descrivi la tua strada. Dì una frase con «c'è» e una con «ci sono».",
+          "prompt": "Descrivi la tua strada. Di' una frase con «c'è» e una con «ci sono».",
           "keywords": [
             "c'è",
             "ci sono"
@@ -465,7 +465,7 @@
           "id": "a1-06-l3-e08",
           "stage": "use",
           "instruction": "Rispondi ad alta voce.",
-          "prompt": "Sei in centro. Dì dove sei: al bar, alla stazione, all'ufficio postale.",
+          "prompt": "Sei in centro. Di' dove sei: al bar, alla stazione, all'ufficio postale.",
           "keywords": [
             "sono",
             "al",

@@ -229,7 +229,7 @@
             "Perdendo",
             "Avendo perso",
             "Aver perso",
-            "Perso"
+            "Essendo perso"
           ],
           "answer": 1,
           "explanation": "An earlier action with a cause value takes avendo + participio."
@@ -256,7 +256,9 @@
           "instruction": "Completa con il gerundio passato.",
           "sentence": "___ il lavoro, sono uscito con i colleghi. (finire)",
           "answers": [
-            "Avendo finito"
+            "Avendo finito",
+            "Finito",
+            "Una volta finito"
           ],
           "explanation": "Gerundio passato: avendo + participio."
         },
@@ -399,7 +401,9 @@
           "sentence": "___ a casa, Giulia ha chiamato sua madre. (arrivare)",
           "answers": [
             "Arrivata",
-            "Una volta arrivata"
+            "Una volta arrivata",
+            "Appena arrivata",
+            "Essendo arrivata"
           ],
           "explanation": "With essere verbs the participle agrees with the subject: arrivata."
         },
@@ -651,7 +655,7 @@
           "prompt": "Voglio ___ al mare.",
           "options": [
             "andare",
-            "che vada",
+            "di andare",
             "che io vada",
             "andato"
           ],

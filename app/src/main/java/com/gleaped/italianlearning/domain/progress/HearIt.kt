@@ -39,7 +39,7 @@ object HearIt {
             ?: lesson.exercises.firstNotNullOfOrNull { e -> sentence(e)?.takeIf { it.text.length <= MAX_TASTE } }
 
     private fun beginning(e: Exercise): HeardLine? = when (e) {
-        is Roleplay -> e.turns.firstOrNull { it.isNpc }?.takeIf { tells(it.text) }?.let { HeardLine(it.text, e.manVoice(it)) }
+        is Roleplay -> e.turns.firstOrNull { it.isNpc }?.takeIf { tells(it.text) }?.let { HeardLine(it.said, e.manVoice(it)) }
         is ListenChoose -> opening(e.audioText)
         // A sentence of its own recording, as in "Leggi e ascolta"; letters and notices start with a greeting or a heading.
         is Reading -> ReadAlong.sentences(e.passage).firstOrNull { tells(it) && '\n' !in it }?.let { HeardLine(it, null) }

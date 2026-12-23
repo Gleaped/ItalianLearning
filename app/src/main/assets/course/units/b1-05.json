@@ -128,7 +128,8 @@
             "si mette"
           ],
           "explanation": "La carta is singular: si mette.",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "si + mettere"
         },
         {
           "type": "translate",
@@ -284,7 +285,8 @@
             "ci si sveglia"
           ],
           "explanation": "Svegliarsi is reflexive: ci si sveglia (never si si).",
-          "stage": "practise"
+          "stage": "practise",
+          "hint": "svegliarsi, impersonale con si"
         },
         {
           "type": "error_correction",
@@ -380,7 +382,8 @@
             "si vendono"
           ],
           "explanation": "Le sigarette is plural: si vendono.",
-          "stage": "warmup"
+          "stage": "warmup",
+          "hint": "si + vendere"
         },
         {
           "type": "grammar_note",

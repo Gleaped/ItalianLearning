@@ -373,7 +373,7 @@
           "id": "b1-01-l2-e10",
           "stage": "use",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
-          "prompt": "Com'è andata la tua giornata di ieri? Dì com'era il tempo e che cosa hai fatto.",
+          "prompt": "Com'è andata la tua giornata di ieri? Di' com'era il tempo e che cosa hai fatto.",
           "keywords": [
             "ieri",
             "era",

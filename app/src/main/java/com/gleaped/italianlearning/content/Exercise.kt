@@ -242,7 +242,11 @@ data class RoleplayTurn(
 ) {
     val isNpc: Boolean get() = !speaker.equals(SPEAKER_YOU, ignoreCase = true)
 
+    /** The line as spoken: with two partners each line opens with a name ("Sara: Esatto."), which is only for the eye. */
+    val said: String get() = if (isNpc) SPEAKER_LABEL.replace(text, "") else text
+
     companion object {
+        private val SPEAKER_LABEL = Regex("^[A-Z][a-z]+: (?=[A-Z])")
         const val SPEAKER_NPC = "npc"
         const val SPEAKER_YOU = "you"
     }
