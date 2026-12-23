@@ -6,7 +6,7 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.util.Log
 import com.gleaped.italianlearning.data.dictionary.DictionaryRepository
-import com.gleaped.italianlearning.data.settings.AppSettings
+import com.gleaped.italianlearning.data.settings.Settings
 import com.gleaped.italianlearning.domain.speech.LanguageCheck
 import com.gleaped.italianlearning.domain.speech.LongRecording
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +31,7 @@ class RecordingTranscriber(
     private fun bestWhisper(): WhisperModel? = WhisperModel.byAccuracy.firstOrNull { whisper.isReady(it) }
 
     /** The words in [file], or null when it could not be read or no recogniser could start. */
-    suspend fun transcribe(file: File, settings: AppSettings): String? = withContext(Dispatchers.Default) {
+    suspend fun transcribe(file: File, settings: Settings): String? = withContext(Dispatchers.Default) {
         val samples = try {
             decode(file)
         } catch (e: Exception) {
