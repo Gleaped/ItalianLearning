@@ -300,7 +300,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 "Restored: ${BackupCodec.summary(backup)}." + if (restart) " Restarting to load it all…" else ""
             } catch (e: Exception) {
                 if (copied) {
-                    "The backup could not be restored completely. A copy of your progress from just before is under \"Safety copies\" below."
+                    "The backup could not be restored, so your progress is as it was. The phone may be full: free some space and try again."
                 } else {
                     "The backup was not restored. Nothing was changed, because the safety copy could not be saved. Free some space and try again."
                 }

@@ -44,6 +44,7 @@ import com.gleaped.italianlearning.domain.writing.Diary
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.data.writing.Drafts
 import androidx.compose.ui.platform.LocalContext
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
@@ -60,11 +61,19 @@ import java.util.Locale
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DiaryScreen(onBack: () -> Unit) {
+fun DiaryScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: it then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val entries by container.writing.entries.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { container.writing.load() }
-    var today by rememberSaveable { mutableLongStateOf(LocalDate.now().toEpochDay()) }
+    // Kept as it is typed, so a back swipe or a call never costs today's entry.
+    val context = LocalContext.current
+    val drafts = remember { Drafts(context) }
+    var today by rememberSaveable { mutableLongStateOf(openDay(drafts)) }
     val diary = entries.filter { Diary.isDiary(it) }
     val todayEntry = diary.firstOrNull { Diary.dayOf(it) == today }
 
@@ -72,9 +81,6 @@ fun DiaryScreen(onBack: () -> Unit) {
     val level = picked ?: rememberPracticeLevel(Diary.LEVELS)
     var shift by rememberSaveable { mutableIntStateOf(0) }
     var editing by rememberSaveable { mutableStateOf(false) }
-    // Kept as it is typed, so a back swipe or a call never costs today's entry.
-    val context = LocalContext.current
-    val drafts = remember { Drafts(context) }
     val draftKey = Diary.idFor(today)
     var draft by rememberSaveable { mutableStateOf(drafts.read(draftKey)) }
     var notSaved by rememberSaveable { mutableStateOf(false) }
@@ -103,6 +109,13 @@ fun DiaryScreen(onBack: () -> Unit) {
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            if (today < LocalDate.now().toEpochDay()) {
+                Text(
+                    "La pagina di ieri. You began this yesterday; today's question comes when it is saved.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             val streak = Diary.streak(diary, today)
             Text(
                 if (streak >= 2) "$streak giorni di fila. A few sentences a day about your own life." else "A few sentences a day about your own life.",
@@ -121,6 +134,7 @@ fun DiaryScreen(onBack: () -> Unit) {
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text("Edit today's entry") }
+                onFinished?.let { CheckButton(enabled = true, onClick = it, label = finishLabel) }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Diary.LEVELS.forEach { l ->
@@ -215,6 +229,12 @@ fun DiaryScreen(onBack: () -> Unit) {
             }
         }
     }
+}
+
+/** Today, or yesterday while a text begun then still waits to be finished. */
+private fun openDay(drafts: Drafts): Long {
+    val now = LocalDate.now().toEpochDay()
+    return if (drafts.read(Diary.idFor(now)).isBlank() && drafts.read(Diary.idFor(now - 1)).isNotBlank()) now - 1 else now
 }
 
 private val dayFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ITALIAN)

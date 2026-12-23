@@ -128,6 +128,7 @@ object Routes {
     const val PREPOSITIONS = "prepositions"
     const val CONNECTORS = "connectors"
     const val COLLOCATIONS = "collocations"
+    const val FAMILIES = "families"
     const val WORD = "word/{lemmaId}?form={form}"
     const val PROGRESS = "progress"
     const val WRITING = "writing"
@@ -425,7 +426,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.DIARY) {
-                    com.gleaped.italianlearning.ui.diary.DiaryScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.diary.DiaryScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DIARY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.WRITING) {
                     WritingScreen(onBack = { nav.popBackStack() })
@@ -460,6 +465,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onPrepositions = { go(Routes.PREPOSITIONS) },
                             onConnectors = { go(Routes.CONNECTORS) },
                             onCollocations = { go(Routes.COLLOCATIONS) },
+                            onFamilies = { go(Routes.FAMILIES) },
                             onTraps = { go(Routes.TRAPS) },
                             onDiary = { go(Routes.DIARY) },
                             onFormal = { go(Routes.FORMAL) },
@@ -471,10 +477,18 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     }
                 }
                 composable(Routes.DICTOGLOSS) {
-                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.DictoglossScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DICTOGLOSS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.FLUENCY) {
-                    com.gleaped.italianlearning.ui.practice.FluencyScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.FluencyScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.FLUENCY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.FORMAL) {
                     com.gleaped.italianlearning.ui.practice.FormalScreen(
@@ -556,6 +570,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.CollocationsScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.COLLOCATIONS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.FAMILIES) {
+                    com.gleaped.italianlearning.ui.practice.FamiliesScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.FAMILIES) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }

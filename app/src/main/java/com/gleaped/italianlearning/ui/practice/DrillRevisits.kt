@@ -21,6 +21,7 @@ val MemoryDrill.daily: DailyDrill
         MemoryDrill.PREPOSITIONS -> DailyDrill.PREPOSITIONS
         MemoryDrill.CONNECTORS -> DailyDrill.CONNECTORS
         MemoryDrill.COLLOCATIONS -> DailyDrill.COLLOCATIONS
+        MemoryDrill.FAMILIES -> DailyDrill.FAMILIES
         MemoryDrill.FORMAL -> DailyDrill.FORMAL
         MemoryDrill.VERBS -> DailyDrill.VERBS
     }

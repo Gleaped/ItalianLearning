@@ -474,15 +474,16 @@ class SettingsRepository(context: Context) {
 
     /**
      * Changes the settings. On a full phone the change is lost rather than the app: none of these is worth a crash
-     * in the middle of a lesson.
+     * in the middle of a lesson. False when it was lost.
      */
-    private suspend fun edit(change: (MutablePreferences) -> Unit) {
+    private suspend fun edit(change: (MutablePreferences) -> Unit): Boolean =
         try {
             store.edit { change(it) }
+            true
         } catch (e: IOException) {
             // Nothing was changed; the next one may fit.
+            false
         }
-    }
 
     private companion object {
         /** Tied to this phone or this moment, so neither saved in a backup nor taken from one. */

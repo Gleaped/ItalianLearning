@@ -10,6 +10,7 @@ enum class MemoryDrill(val key: String) {
     PREPOSITIONS("prep"),
     CONNECTORS("conn"),
     COLLOCATIONS("coll"),
+    FAMILIES("fam"),
     FORMAL("lei"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),

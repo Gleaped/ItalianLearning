@@ -1,0 +1,745 @@
+{
+  "id": "c1-11",
+  "level": "C1",
+  "title": "Tra le righe",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità riconosci l'ironia, sai dire di no senza offendere e trovi le parole giuste nei momenti delicati.",
+  "grammarFocus": "Ironia (una meraviglia, guarda; ci mancava solo…; figuriamoci se…), non è che + congiuntivo, è che…, attenuare un rifiuto, formule di vicinanza e condoglianze.",
+  "remedialUnitIds": [
+    "c1-09",
+    "cg-08",
+    "c1-05"
+  ],
+  "vocabulary": [
+    {
+      "it": "figuriamoci",
+      "en": "as if! no chance",
+      "example": "Figuriamoci se Paolo arriva in orario!"
+    },
+    {
+      "it": "ci mancava solo…",
+      "en": "just what we needed (ironic)",
+      "example": "Ci mancava solo la pioggia."
+    },
+    {
+      "it": "fare una bella figura",
+      "en": "to make a good impression",
+      "example": "Con quel discorso hai fatto una bella figura."
+    },
+    {
+      "it": "non per contraddirti",
+      "en": "not to contradict you",
+      "example": "Non per contraddirti, ma la riunione era martedì."
+    },
+    {
+      "it": "solo che…",
+      "en": "it's just that…",
+      "example": "Mi piacerebbe, solo che sabato è complicato."
+    },
+    {
+      "it": "con garbo",
+      "en": "gracefully, politely",
+      "example": "Ha detto di no con garbo."
+    },
+    {
+      "it": "la vicinanza",
+      "en": "closeness, support",
+      "example": "Grazie a tutti per la vicinanza."
+    },
+    {
+      "it": "le condoglianze (f. pl.)",
+      "en": "condolences",
+      "example": "Le faccio le mie condoglianze."
+    },
+    {
+      "it": "il lutto",
+      "en": "mourning, bereavement",
+      "example": "La famiglia è in lutto."
+    },
+    {
+      "it": "farsi perdonare",
+      "en": "to make it up to somebody",
+      "example": "Porto io il dolce, così mi faccio perdonare."
+    },
+    {
+      "it": "bussare",
+      "en": "to knock",
+      "example": "Bussi pure alla mia porta."
+    },
+    {
+      "it": "chiudere occhio",
+      "en": "to sleep a wink",
+      "example": "Stanotte non ho chiuso occhio."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "c1-11-t1",
+      "rule": "Non è che + congiuntivo",
+      "tip": "It's not that…: the reason you deny goes in the congiuntivo, the real one in the indicativo. Non è che non voglia, è che non posso.",
+      "example": {
+        "it": "Non è che sia difficile, è che ci vuole tempo.",
+        "en": "It's not that it's difficult, it's that it takes time."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "Non è che non ___, è che costa troppo.",
+        "options": [
+          "mi piaccia",
+          "mi piace",
+          "mi piacerà"
+        ],
+        "answer": 0,
+        "instruction": "Scegli la forma giusta."
+      }
+    },
+    {
+      "id": "c1-11-t2",
+      "rule": "Figuriamoci se…",
+      "tip": "Figuriamoci se + indicativo says that something is out of the question.",
+      "example": {
+        "it": "Figuriamoci se mi ascolta!",
+        "en": "As if he'd listen to me!"
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "___ se il treno arriva puntuale!",
+        "answers": [
+          "Figuriamoci",
+          "Figurati"
+        ],
+        "instruction": "Completa: non ci credi affatto."
+      }
+    },
+    {
+      "id": "c1-11-t3",
+      "rule": "Non c'è bisogno che…",
+      "tip": "With a new subject: che + congiuntivo (che tu venga). With no subject: di + infinito (di correre).",
+      "example": {
+        "it": "Non c'è bisogno che tu risponda.",
+        "en": "There's no need for you to reply."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Non c'è bisogno che voi ___ (portare) niente.",
+        "answers": [
+          "portiate"
+        ],
+        "instruction": "Completa con il congiuntivo."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c1-11-l1",
+      "title": "L'ironia",
+      "minutes": 10,
+      "goal": "You can tell when Italians say the opposite of what they mean, and answer in kind.",
+      "takeaway": "Listen for the details: una meraviglia, guarda… is followed by the disaster.",
+      "exercises": [
+        {
+          "type": "listen_choose",
+          "id": "c1-11-l1-e01",
+          "stage": "warmup",
+          "instruction": "Ascolta e rispondi: che cosa pensa davvero?",
+          "audioText": "Allora, com'è andato il trasloco? — Una meraviglia, guarda: l'ascensore rotto e il pianoforte al quarto piano.",
+          "question": "Com'è andato davvero il trasloco?",
+          "options": [
+            "Malissimo.",
+            "Benissimo.",
+            "Non c'è stato."
+          ],
+          "answer": 0,
+          "explanation": "Una meraviglia is ironic: the details that follow say the opposite."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-11-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dire il contrario di quello che si pensa",
+          "body": "Italians often say something **positive** to mean the opposite. The words alone don't tell you; the situation does.\n\n| signal | example |\n|---|---|\n| ==guarda==, ==proprio== | Una meraviglia, guarda. |\n| ==bello / bella== before the noun | Bella idea! Siamo chiusi fuori. |\n| ==certo che==… | Certo che ti sei sprecato! |\n| ==ci mancava solo==… | Ci mancava solo la pioggia. |\n| ==figuriamoci se==… | Figuriamoci se arriva in orario! |\n\n> Irony is for people you know. With a stranger or a boss it can sound rude.",
+          "examples": [
+            {
+              "it": "Ci mancava solo la pioggia.",
+              "en": "Rain: just what we needed."
+            },
+            {
+              "it": "Figuriamoci se Paolo arriva in orario!",
+              "en": "As if Paolo would ever be on time!"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-11-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la frase ironica a quello che vuol dire.",
+          "pairs": [
+            {
+              "left": "Bella figura abbiamo fatto!",
+              "right": "Che vergogna."
+            },
+            {
+              "left": "Ci mancava solo questa!",
+              "right": "Un altro problema, e proprio adesso."
+            },
+            {
+              "left": "Ti sei sprecato!",
+              "right": "Potevi essere più generoso."
+            },
+            {
+              "left": "Capirai, che sforzo!",
+              "right": "Non hai fatto quasi niente."
+            },
+            {
+              "left": "Sì, domani!",
+              "right": "Non succederà mai."
+            }
+          ],
+          "explanation": "Learn these whole: said with a flat or drawn-out voice, they mean the opposite of what the words say."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-11-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Il treno porta due ore di ritardo. — Ah, perfetto. Proprio oggi che ho il colloquio.",
+          "question": "Come si sente la persona che risponde?",
+          "options": [
+            "Tranquilla: ha più tempo.",
+            "Contenta della notizia.",
+            "Preoccupata e irritata."
+          ],
+          "answer": 2,
+          "explanation": "Ah, perfetto is ironic. The reason comes right after: proprio oggi che ho il colloquio."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-11-l1-e05",
+          "stage": "practise",
+          "instruction": "Completa la frase ironica: piove e sei senza ombrello.",
+          "sentence": "Ci mancava ___ la pioggia!",
+          "answers": [
+            "solo",
+            "anche",
+            "soltanto",
+            "pure"
+          ],
+          "explanation": "Ci mancava solo… presents one more problem on top of the others."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-11-l1-e06",
+          "stage": "practise",
+          "instruction": "Leggi la situazione e decidi: la frase è sincera o ironica?",
+          "buckets": [
+            "sincera",
+            "ironica"
+          ],
+          "items": [
+            {
+              "text": "Hai cucinato per tutti: ti sei superato!",
+              "bucket": 0
+            },
+            {
+              "text": "Hai bruciato anche l'acqua: ti sei superato!",
+              "bucket": 1
+            },
+            {
+              "text": "Hai vinto? Complimenti!",
+              "bucket": 0
+            },
+            {
+              "text": "Hai perso di nuovo le chiavi? Complimenti!",
+              "bucket": 1
+            },
+            {
+              "text": "Tre ore in fila: un piacere, proprio.",
+              "bucket": 1
+            },
+            {
+              "text": "Rivederti dopo tanto tempo: un vero piacere.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "The same words can go either way: look at what has just happened."
+        },
+        {
+          "type": "sentence_build",
+          "id": "c1-11-l1-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "As if he had ever asked for my opinion!",
+          "tiles": [
+            "Figuriamoci",
+            "se",
+            "ha",
+            "mai",
+            "chiesto",
+            "il",
+            "mio",
+            "parere!"
+          ],
+          "distractors": [
+            "che",
+            "chiedere"
+          ],
+          "explanation": "Figuriamoci se + indicative: something the speaker finds impossible to believe."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-11-l1-e08",
+          "stage": "practise",
+          "instruction": "Scegli la risposta ironica adatta.",
+          "prompt": "«Ho finito tutto il gelato, ma ti ho lasciato il cucchiaio.» Che cosa rispondi?",
+          "options": [
+            "Che peccato, il gelato fa male.",
+            "Che pensiero gentile, grazie!",
+            "Il cucchiaio è nel cassetto."
+          ],
+          "answer": 1,
+          "explanation": "Thanking somebody warmly for nothing is classic irony."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-11-l1-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Una meraviglia, guarda: due ore in fila e poi hanno chiuso.",
+          "translation": "Wonderful, honestly: two hours in a queue and then they closed."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-11-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, con un po' di ironia.",
+          "prompt": "Un amico ti chiede com'è andata una giornata in cui è andato storto tutto. Racconta due cose, con ironia.",
+          "keywords": [
+            "meraviglia|perfetto|splendida|bella|fantastica|benissimo|indimenticabile",
+            "ci mancava|guarda|figuriamoci|proprio"
+          ],
+          "modelAnswer": "Una giornata splendida, guarda. Prima ho perso l'autobus, poi si è rotto il computer. Ci mancava solo la pioggia, e infatti è arrivata."
+        }
+      ]
+    },
+    {
+      "id": "c1-11-l2",
+      "title": "Dire di no senza offendere",
+      "minutes": 10,
+      "goal": "You can refuse and disagree kindly, and recognise a kind no.",
+      "takeaway": "Piacere, limite, ragione, alternativa: mi piacerebbe, solo che…",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-11-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'espressione ironica della lezione scorsa.",
+          "sentence": "___ se risponde al telefono! Non risponde mai.",
+          "answers": [
+            "Figuriamoci",
+            "Figurati"
+          ],
+          "explanation": "Figuriamoci se…: something you don't believe will happen."
+        },
+        {
+          "type": "reading",
+          "id": "c1-11-l2-e02",
+          "stage": "practise",
+          "instruction": "Leggi i tre messaggi e rispondi.",
+          "title": "Un no gentile",
+          "passage": "Luca scrive a tre amici: «Sabato faccio una cena a casa mia. Ci siete?»\n\nMarta risponde: «Che bella idea! Mi piacerebbe tantissimo, solo che sabato è un po' complicato. Magari la prossima volta!»\n\nPietro risponde: «Dipende da come va con il lavoro. Ti faccio sapere entro giovedì, promesso.»\n\nIrene risponde: «Vediamo, dai. Ci sentiamo!»\n\nLuca apparecchia per due.",
+          "questions": [
+            {
+              "question": "Chi ha detto di no in modo gentile, dando una ragione?",
+              "options": [
+                "Pietro",
+                "Marta",
+                "Nessuno"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa vuol dire, molto probabilmente, «Vediamo, dai»?",
+              "options": [
+                "Che Irene viene di sicuro.",
+                "Che Irene deve guardare un film.",
+                "Che Irene non verrà."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Luca apparecchia per due?",
+              "options": [
+                "Spera ancora in Pietro.",
+                "Vuole mangiare due volte.",
+                "Ha una casa troppo piccola."
+              ],
+              "answer": 0
+            }
+          ],
+          "explanation": "Magari la prossima volta and vediamo are ways of saying no without the word. Pietro gives a date, so his answer is open."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-11-l2-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dire di no senza offendere",
+          "body": "A bare **no** sounds hard between people who know each other. Build the refusal in three steps.\n\n| step | how |\n|---|---|\n| 1. appreciate | Che bella idea! Mi farebbe molto piacere, |\n| 2. soften | ==solo che==… / ==non è che non== + congiuntivo, ==è che==… |\n| 3. leave a door open | ==magari== un'altra volta. |\n\nTo contradict somebody, announce it first: ==Non per contraddirti, ma==…\n\n> When someone tells you **vediamo**, **ci penso** or **magari ci sentiamo** and names no day, take it as a no.",
+          "examples": [
+            {
+              "it": "Non è che non voglia venire, è che domani mi alzo alle cinque.",
+              "en": "It's not that I don't want to come, it's that I'm up at five tomorrow."
+            },
+            {
+              "it": "Non per contraddirti, ma la riunione era martedì.",
+              "en": "Not to contradict you, but the meeting was on Tuesday."
+            }
+          ]
+        },
+        {
+          "type": "transform",
+          "id": "c1-11-l2-e04",
+          "stage": "practise",
+          "instruction": "Riscrivi la frase in modo più gentile, con l'inizio indicato.",
+          "source": "Non voglio aiutarti.",
+          "cue": "Non è che…",
+          "answers": [
+            "Non è che non voglia aiutarti.",
+            "Non è che non ti voglia aiutare."
+          ],
+          "explanation": "Non è che + congiuntivo: voglio becomes voglia. Then give the real reason: è che…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-11-l2-e05",
+          "stage": "practise",
+          "instruction": "Completa con il congiuntivo.",
+          "sentence": "Non è che la tua proposta non mi ___ (piacere), è che costa troppo.",
+          "answers": [
+            "piaccia"
+          ],
+          "explanation": "After non è che the verb is in the congiuntivo: piaccia. After è che it is a plain fact: costa."
+        },
+        {
+          "type": "error_correction",
+          "id": "c1-11-l2-e06",
+          "stage": "practise",
+          "instruction": "C'è un errore. Correggilo.",
+          "sentence": "Non per contraddirti, ma mi sembra che i conti non tornano.",
+          "answers": [
+            "Non per contraddirti, ma mi sembra che i conti non tornino."
+          ],
+          "explanation": "Mi sembra che takes the congiuntivo: tornino."
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-11-l2-e07",
+          "stage": "practise",
+          "instruction": "Abbina la frase dura alla sua versione gentile.",
+          "pairs": [
+            {
+              "left": "Hai torto.",
+              "right": "Non per contraddirti, ma io ricordavo altro."
+            },
+            {
+              "left": "Non vengo.",
+              "right": "Mi piacerebbe, solo che quel giorno non ci sono."
+            },
+            {
+              "left": "Il testo è brutto.",
+              "right": "Forse il testo si potrebbe rivedere un po'."
+            },
+            {
+              "left": "Parli troppo.",
+              "right": "Aspetta, sentiamo anche gli altri."
+            },
+            {
+              "left": "Non sono affari tuoi.",
+              "right": "Preferirei non parlarne, se non ti dispiace."
+            }
+          ],
+          "explanation": "Conditionals, forse and a reason take the edge off without hiding the message."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-11-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi: che cosa succederà?",
+          "audioText": "Vieni sabato alla mia mostra? — Guarda, mi farebbe un piacere enorme, solo che sabato è complicato. Magari ci sentiamo.",
+          "question": "La persona andrà alla mostra?",
+          "options": [
+            "Sì, sabato.",
+            "Quasi certamente no.",
+            "Sì, ma un altro giorno già deciso."
+          ],
+          "answer": 1,
+          "explanation": "Solo che… and magari ci sentiamo with no day: it's a kind no."
+        },
+        {
+          "type": "roleplay",
+          "id": "c1-11-l2-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce quando tocca a te.",
+          "scenario": "Una collega ti chiede per la terza volta questo mese di fare il turno al posto suo. Questa volta vuoi dire di no, ma restare in buoni rapporti.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Senti, sabato non è che faresti il turno al posto mio? Lo so, è la terza volta."
+            },
+            {
+              "speaker": "you",
+              "text": "Ti aiuterei volentieri, solo che sabato ho già un impegno.",
+              "hint": "Prima la gentilezza, poi il limite.",
+              "keywords": [
+                "volentieri",
+                "solo che"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ah. E non puoi spostarlo? È solo per mezza giornata."
+            },
+            {
+              "speaker": "you",
+              "text": "Non è che non voglia, è che l'ho promesso a mia sorella da un mese.",
+              "hint": "Usa non è che + congiuntivo, poi la ragione vera.",
+              "keywords": [
+                "non è che",
+                "è che"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Capisco. E adesso come faccio?"
+            },
+            {
+              "speaker": "you",
+              "text": "Hai provato a chiedere a Davide? Magari la prossima volta organizziamoci prima.",
+              "hint": "Proponi un'alternativa.",
+              "keywords": [
+                "hai provato",
+                "magari"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Hai ragione, chiedo a lui. Grazie lo stesso!"
+            }
+          ],
+          "explanation": "Piacere, limite, ragione, alternativa: a no that keeps the friendship."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-11-l2-e10",
+          "stage": "use",
+          "prompt": "Un amico ti ha invitato a passare una settimana in campeggio. Tu il campeggio non lo sopporti. Scrivi un messaggio (60–80 parole): ringrazia, di' di no con garbo e proponi qualcos'altro.",
+          "minWords": 60,
+          "checklist": [
+            "Ho ringraziato per l'invito.",
+            "Ho detto di no con solo che… oppure non è che… è che…",
+            "Ho proposto un'alternativa.",
+            "Il tono è affettuoso."
+          ],
+          "modelAnswer": "Ciao Dario, grazie di aver pensato a me! Una settimana con voi mi farebbe un gran piacere, solo che io e la tenda non andiamo d'accordo: l'ultima volta non ho chiuso occhio. Non è che non voglia vedervi, anzi! E se vi raggiungessi per una giornata al lago? Porto io il pranzo, così mi faccio perdonare. Fammi sapere quale giorno vi va bene. Un abbraccio a tutti!"
+        }
+      ]
+    },
+    {
+      "id": "c1-11-l3",
+      "title": "Momenti delicati",
+      "minutes": 10,
+      "goal": "You can offer condolences and support in the right register.",
+      "takeaway": "Short and plain: mi dispiace tanto, ti sono vicino. Then offer something concrete.",
+      "exercises": [
+        {
+          "type": "error_correction",
+          "id": "c1-11-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: c'è un errore. Correggilo.",
+          "sentence": "Non è che non mi interessa, è che non ho tempo.",
+          "answers": [
+            "Non è che non mi interessi, è che non ho tempo."
+          ],
+          "explanation": "Non è che + congiuntivo: interessi."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-11-l3-e02",
+          "stage": "practise",
+          "instruction": "Ascolta il messaggio e rispondi.",
+          "audioText": "Ho saputo di tuo padre. Non trovo le parole, mi dispiace tanto. Non c'è bisogno che tu risponda: volevo solo dirti che ti penso. Se ti va di parlare, a qualsiasi ora, io ci sono.",
+          "question": "Che cosa chiede chi parla?",
+          "options": [
+            "Una risposta al più presto.",
+            "Niente: offre solo la sua vicinanza.",
+            "Notizie sul funerale."
+          ],
+          "answer": 1,
+          "explanation": "Non c'è bisogno che tu risponda: the message asks for nothing."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-11-l3-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Le parole nei momenti difficili",
+          "body": "When somebody is grieving or ill, short and plain is best.\n\n| to a friend | formal |\n|---|---|\n| Mi dispiace tanto. | Le faccio le mie condoglianze. |\n| ==Ti sono vicino / vicina.== | ==Le sono vicino / vicina== in questo momento. |\n| Se ti va di parlare, io ci sono. | Resto a disposizione per qualsiasi cosa. |\n\nTo wish somebody well, use ==spero che== or ==ti auguro di==: Spero che tu possa riposare un po'.\n\n> Avoid advice and comparisons: **Fatti forza**, **So come ti senti**, **Poteva andare peggio**.",
+          "examples": [
+            {
+              "it": "Ti siamo vicini, tutti noi.",
+              "en": "We are all thinking of you."
+            },
+            {
+              "it": "Spero che tu possa riposare un po'.",
+              "en": "I hope you can get some rest."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-11-l3-e04",
+          "stage": "practise",
+          "instruction": "Un'amica ha perso il nonno. Quali frasi aiutano, e quali è meglio evitare?",
+          "buckets": [
+            "aiuta",
+            "meglio evitare"
+          ],
+          "items": [
+            {
+              "text": "Mi dispiace tanto.",
+              "bucket": 0
+            },
+            {
+              "text": "Se ti va di parlare, io ci sono.",
+              "bucket": 0
+            },
+            {
+              "text": "Ti porto qualcosa da mangiare stasera?",
+              "bucket": 0
+            },
+            {
+              "text": "Su, il tempo cura tutto.",
+              "bucket": 1
+            },
+            {
+              "text": "Almeno era anziano.",
+              "bucket": 1
+            },
+            {
+              "text": "So esattamente come ti senti.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "An offer of something concrete helps more than a saying."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-11-l3-e05",
+          "stage": "practise",
+          "instruction": "Scegli il messaggio adatto.",
+          "prompt": "È morta la madre del tuo direttore, con cui vi date del Lei. Che cosa scrivi?",
+          "options": [
+            "Ciao, ho sentito. Che brutta storia, fatti forza!",
+            "Le faccio le mie più sentite condoglianze.",
+            "Egregio direttore, in merito al lutto porgo distinti saluti."
+          ],
+          "answer": 1,
+          "explanation": "Formal, but human: the last one sounds like a letter from an office, the first is far too familiar."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-11-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa con il congiuntivo.",
+          "sentence": "Spero che tu ___ (riuscire) a riposare un po'.",
+          "answers": [
+            "riesca"
+          ],
+          "explanation": "Spero che + congiuntivo: riesca."
+        },
+        {
+          "type": "transform",
+          "id": "c1-11-l3-e07",
+          "stage": "practise",
+          "instruction": "Trasforma dal tu al Lei.",
+          "source": "Ti sono vicino in questo momento.",
+          "cue": "→ Lei",
+          "answers": [
+            "Le sono vicino in questo momento.",
+            "Le sono vicina in questo momento."
+          ],
+          "explanation": "Ti becomes Le: vicino a Lei."
+        },
+        {
+          "type": "sentence_build",
+          "id": "c1-11-l3-e08",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "There's no need for you to reply right away.",
+          "tiles": [
+            "Non",
+            "c'è",
+            "bisogno",
+            "che",
+            "tu",
+            "risponda",
+            "subito."
+          ],
+          "distractors": [
+            "rispondi",
+            "di"
+          ],
+          "explanation": "Non c'è bisogno che + congiuntivo: risponda."
+        },
+        {
+          "type": "translate",
+          "id": "c1-11-l3-e09",
+          "stage": "practise",
+          "direction": "it_en",
+          "instruction": "Traduci in inglese.",
+          "source": "Se ti va di parlare, io ci sono.",
+          "answers": [
+            "If you feel like talking, I'm here.",
+            "If you want to talk, I'm here.",
+            "If you'd like to talk, I'm here."
+          ],
+          "also": [
+            "If [you feel like|you want to|you'd like to|you would like to|you fancy] [talking|talk|a chat|a talk] [I'm|I am|I'll be|I will be] here [|for you]"
+          ],
+          "explanation": "Ti va di = you feel like; io ci sono = you can count on me."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-11-l3-e10",
+          "stage": "use",
+          "instruction": "Lascia un messaggio vocale, con calma.",
+          "prompt": "Un'amica ha perso il lavoro e non risponde ai messaggi. Lasciale un vocale breve: dille che ti dispiace, che non deve rispondere e proponi una cosa concreta.",
+          "keywords": [
+            "mi dispiace",
+            "non c'è bisogno|non devi|senza fretta|quando vuoi",
+            "ti porto|passo|ci vediamo|andiamo|ti va|ti aiuto"
+          ],
+          "modelAnswer": "Ciao, ho saputo del lavoro e mi dispiace tanto. Non c'è bisogno che tu risponda. Giovedì passo dalle tue parti: se ti va, ti porto un caffè e facciamo due passi."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-11-l3-e11",
+          "stage": "use",
+          "prompt": "È morto il marito di una vicina di casa, la signora Conti, a cui dai del Lei. Scrivi un biglietto (40–60 parole): esprimi le condoglianze, ricorda una cosa bella di lui e offri un aiuto concreto.",
+          "minWords": 40,
+          "checklist": [
+            "Ho usato il Lei dall'inizio alla fine.",
+            "Ho espresso le condoglianze con parole semplici.",
+            "Ho ricordato qualcosa di lui.",
+            "Ho offerto un aiuto concreto."
+          ],
+          "modelAnswer": "Gentile signora Conti, ho saputo con grande dolore di Suo marito e Le faccio le mie condoglianze più sentite. Lo ricordo ogni mattina in giardino, sempre con una parola gentile per tutti. Se nei prossimi giorni avesse bisogno della spesa o di un passaggio, bussi pure alla mia porta, a qualsiasi ora. Le sono vicino."
+        }
+      ]
+    }
+  ]
+}

@@ -88,6 +88,19 @@ private val COLLOCATIONS = GapChoiceConfig(
     memory = MemoryDrill.COLLOCATIONS,
 )
 
+private val FAMILIES = GapChoiceConfig(
+    title = "Famiglie di parole",
+    heading = "One root, many words",
+    intro = "Decidere, la decisione, deciso, decisivo: whoever knows one word can guess its family. Choose the member " +
+        "that fits the sentence. After two right answers you write it yourself, as in the word-formation task of the CELI.",
+    asset = "practice/families.json",
+    levels = listOf(
+        Triple("B2", "Fino al B2", "decisione, gentilezza, iscrizione, comprensibile"),
+        Triple("C1", "Tutte", "vincita, affidabile, dimezzare, memorabile"),
+    ),
+    memory = MemoryDrill.FAMILIES,
+)
+
 /** "Connettivi": pick the word that holds the sentence together. */
 @Composable
 fun ConnectorsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Next") =
@@ -97,6 +110,11 @@ fun ConnectorsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finis
 @Composable
 fun CollocationsScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Next") =
     GapChoiceScreen(COLLOCATIONS, onBack, onFinished, finishLabel)
+
+/** "Famiglie di parole": pick the member of the word family that fits (decidere, decisione, deciso). */
+@Composable
+fun FamiliesScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel: String = "Next") =
+    GapChoiceScreen(FAMILIES, onBack, onFinished, finishLabel)
 
 /** A gap to fill by choosing one of four. The ones missed come round again at the end of the round. */
 @Composable

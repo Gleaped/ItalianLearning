@@ -53,7 +53,12 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun DictoglossScreen(onBack: () -> Unit) {
+fun DictoglossScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: it then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val tts = container.tts
     DisposableEffect(Unit) { onDispose { tts.stop() } }
@@ -168,7 +173,12 @@ fun DictoglossScreen(onBack: () -> Unit) {
                 Text("You wrote:", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(attempt, style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = { play() }, modifier = Modifier.fillMaxWidth()) { Text("Listen with the text") }
-                CheckButton(enabled = true, onClick = { shift++ }, label = "Another text")
+                if (onFinished != null) {
+                    OutlinedButton(onClick = { shift++ }, modifier = Modifier.fillMaxWidth()) { Text("Another text") }
+                    CheckButton(enabled = true, onClick = onFinished, label = finishLabel)
+                } else {
+                    CheckButton(enabled = true, onClick = { shift++ }, label = "Another text")
+                }
             }
         }
     }

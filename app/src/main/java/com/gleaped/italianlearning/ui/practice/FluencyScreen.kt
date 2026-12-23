@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.RectangleShape
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.rememberPracticeLevel
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -72,7 +73,12 @@ private enum class FluencyPhase { SETUP, SPEAKING, PAUSED, BETWEEN, DONE }
  */
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun FluencyScreen(onBack: () -> Unit) {
+fun FluencyScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: it then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
@@ -252,7 +258,11 @@ fun FluencyScreen(onBack: () -> Unit) {
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) { Text("Another topic") }
-                    TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    if (onFinished != null) {
+                        CheckButton(enabled = true, onClick = onFinished, label = finishLabel)
+                    } else {
+                        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Done") }
+                    }
                 }
             }
             problem?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }

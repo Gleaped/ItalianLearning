@@ -520,8 +520,8 @@ def capitalise(text: str) -> str:
 def collect_practice(out: Lines):
     """The Pratica drills' model sentences, each with its own speaker button."""
     practice = ASSETS / "practice"
-    # Connettivi and Collocazioni: ConnectorQuestion.model.
-    for name in ("connectors.json", "collocations.json"):
+    # Connettivi, Collocazioni and Famiglie di parole: ConnectorQuestion.model.
+    for name in ("connectors.json", "collocations.json", "families.json"):
         f = practice / name
         if f.exists():
             for g in json.loads(f.read_text(encoding="utf-8")).get("gaps", []):
