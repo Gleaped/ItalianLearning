@@ -487,7 +487,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.EARS) {
-                    SoundDrillScreen(onBack = { nav.popBackStack() })
+                    SoundDrillScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.EARS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.WALK) {
                     com.gleaped.italianlearning.ui.practice.WalkScreen(onBack = { nav.popBackStack() })

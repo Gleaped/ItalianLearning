@@ -174,8 +174,9 @@ class ConversationEngine(
     /** Where the scene goes when the learner answered and then asked something in the same breath; null when they only asked. */
     private fun answeredBeforeAsking(heard: Heard): ConvState? {
         val said = heard.beforeQuestion?.let { Heard.of(it) } ?: return null
-        if (said.contentWords == 0 || said.isQuestion || said.isGreeting) return null
-        val next = bestBranch(listOf(said))?.takeIf { !it.denied }?.branch?.next ?: current.otherwise.takeIf { current.open }
+        if (said.isQuestion || said.isGreeting) return null
+        val next = bestBranch(listOf(said))?.takeIf { !it.denied }?.branch?.next
+            ?: current.otherwise.takeIf { (current.open || current.anything) && said.contentWords > 0 }
         return next?.let { states[it] }
     }
 

@@ -2,14 +2,23 @@ package com.gleaped.italianlearning.domain.coverage
 
 import com.gleaped.italianlearning.content.Course
 import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.domain.profile.StartLevel
 
 /** A library lesson picked for today, with the share of its words the learner already knows. */
-data class TextSuggestion(val unitId: String, val lessonId: String, val title: String, val percent: Int)
+data class TextSuggestion(val unitId: String, val lessonId: String, val title: String, val percent: Int) {
+    /** Few enough new words to follow it, so it can be part of the day's plan and not only a suggestion. */
+    val readable: Boolean get() = percent >= READABLE
+
+    private companion object {
+        const val READABLE = 90
+    }
+}
 
 /**
  * Picks the next library text for a learner: one whose words are about 97 percent known, the
  * middle of the 95 to 98 percent range where reading and listening work without help yet still
- * teach something. Falls back to the easiest text when none is that close.
+ * teach something. Falls back to the easiest text when none is that close. With the learner's level
+ * known, a text written for that level wins over a much simpler one with the same share of known words.
  */
 object TextSuggestions {
     private const val TARGET = 0.97
@@ -29,17 +38,19 @@ object TextSuggestions {
         libraryLevel: String,
         completedLessonIds: Set<String>,
         known: KnownWords,
+        learnerLevel: String? = null,
     ): TextSuggestion? {
         var best: TextSuggestion? = null
         var bestScore = Double.MAX_VALUE
         course.units.filter { it.level == libraryLevel && it.available }.sortedBy { it.order }.forEach { ref ->
             val unit = units[ref.id] ?: return@forEach
+            val distance = levelPenalty(ref.module, learnerLevel)
             unit.lessons.filter { it.id !in completedLessonIds }.forEach { lesson ->
                 val coverage = TextCoverage.coverage(TextCoverage.passageOf(lesson), known)
                 if (coverage.total < MIN_WORDS) return@forEach
                 // Too hard counts double against, so a slightly easy text beats a slightly hard one.
                 val gap = coverage.share - TARGET
-                val score = if (gap < 0) -gap * 2 else gap
+                val score = distance + if (gap < 0) -gap * 2 else gap
                 if (score < bestScore) {
                     bestScore = score
                     best = TextSuggestion(unit.id, lesson.id, lesson.title, coverage.percent)
@@ -48,4 +59,21 @@ object TextSuggestions {
         }
         return best
     }
+
+    /** What a text's own level ("let-b1") costs it: nothing at the learner's level, little one below, more further off. */
+    private fun levelPenalty(module: String?, learnerLevel: String?): Double {
+        val text = StartLevel.LEVEL_ORDER.indexOf(module?.substringAfterLast('-')?.uppercase())
+        val learner = StartLevel.LEVEL_ORDER.indexOf(learnerLevel)
+        if (text < 0 || learner < 0) return 0.0
+        val below = learner - text
+        return when {
+            below < 0 -> -below * ABOVE
+            below <= 1 -> below * ONE_BELOW
+            else -> (below - 1) * FAR_BELOW
+        }
+    }
+
+    private const val ABOVE = 0.03
+    private const val ONE_BELOW = 0.01
+    private const val FAR_BELOW = 0.05
 }

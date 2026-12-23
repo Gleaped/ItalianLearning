@@ -57,7 +57,12 @@ import kotlin.random.Random
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SoundDrillScreen(onBack: () -> Unit) {
+fun SoundDrillScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the guided session: it starts at once and ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "Next",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -91,6 +96,10 @@ fun SoundDrillScreen(onBack: () -> Unit) {
         started = SystemClock.elapsedRealtime()
     }
 
+    LaunchedEffect(contrasts) {
+        if (onFinished != null && contrasts.isNotEmpty() && trials.isEmpty()) start(null)
+    }
+
     fun endRound() {
         finished = true
         val spent = ((SystemClock.elapsedRealtime() - started) / 1000).coerceIn(0, 30L * trials.size)
@@ -120,6 +129,9 @@ fun SoundDrillScreen(onBack: () -> Unit) {
                 trials.isEmpty() || finished -> {
                     if (finished) {
                         Text("Fatto! $right of ${trials.size} right.", style = MaterialTheme.typography.headlineSmall)
+                    }
+                    if (finished && onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(finishLabel) }
                     }
                     val minutes = (seconds / 60).toInt()
                     Text(

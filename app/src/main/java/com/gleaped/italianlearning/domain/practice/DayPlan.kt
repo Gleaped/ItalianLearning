@@ -50,6 +50,8 @@ data class DayInput(
 /**
  * The day's one plan, at most four steps: old cards as a warm-up, something new, one thing that
  * changes from session to session (a text, a recording, a drill or older questions), and speaking to use it all.
+ * One session in four is built around a text, which takes the lesson's place when there is no room for both:
+ * reading and listening at length would otherwise never fit beside a lesson.
  * Pure Kotlin.
  */
 object DayPlan {
@@ -58,11 +60,14 @@ object DayPlan {
     /** Exam work comes one session in three, and every other one from ten weeks before the exam. */
     const val EXAM_SEASON_DAYS = 70
 
+    /** A learner still at B1 starts on the exam's papers this long before it; they are written for B2. */
+    const val EARLY_EXAM_DAYS = 180
+
     /** Missed items waiting before they take the drill's place. */
     private const val WEAK_MIN = 3
 
     /** Minutes a plan may run over its length before its middle step gets shorter or goes. */
-    private const val SLACK = 6
+    private const val SLACK = 7
 
     fun plan(length: SessionLength, input: DayInput): List<SessionStep> = when (length) {
         SessionLength.SHORT -> short(input)
@@ -80,13 +85,26 @@ object DayPlan {
         val review = review(d)
         val lesson = d.lesson?.let(::lessonStep)
         // The longer session always ends in a conversation, the normal one every other time.
-        val speaking = speaking(d, preferScene = length == SessionLength.FULL || d.round % 2 == 1)
+        // Close to the exam its work takes the odd turns, so the conversations move to some of the others.
+        val sceneTurn = d.round % 2 == 1 || (inSeason(d) && d.round % 4 == 0)
+        val planned = speaking(d, preferScene = length == SessionLength.FULL || sceneTurn)
         val exam = examStep(d)
+        // An exam task and a long conversation are too much for one sitting: the short speaking round then.
+        val speaking = if (exam != null && listOfNotNull(review, exam, planned).sumOf { it.minutes } > length.minutes + SLACK) {
+            speaking(d, preferScene = false)
+        } else {
+            planned
+        }
         val fixed = listOfNotNull(review, lesson, speaking).sumOf { it.minutes }
         if (exam != null) {
             // Exam work takes the middle place, and the new lesson's too when both would be too much.
             val both = fixed + exam.minutes <= length.minutes + SLACK
             return listOfNotNull(review, lesson.takeIf { both }, exam, speaking)
+        }
+        val text = mainText(d)
+        if (text != null) {
+            val both = fixed + text.minutes <= length.minutes + SLACK
+            return listOfNotNull(review, lesson.takeIf { both }, text, speaking)
         }
         val room = length.minutes + SLACK - fixed
         val options = middle(d)
@@ -94,10 +112,19 @@ object DayPlan {
         return listOfNotNull(review, lesson, middle, speaking).take(MAX_STEPS)
     }
 
+    private fun read(d: DayInput) = d.reading?.let { textStep("Leggi: ${it.title}", it) }
+
+    private fun listen(d: DayInput) = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
+
+    /** The text of a session built around one: every fourth, reading and listening in turn. */
+    private fun mainText(d: DayInput): SessionStep? = when (Math.floorMod(d.round, 8)) {
+        2 -> read(d) ?: listen(d)
+        6 -> listen(d) ?: read(d)
+        else -> null
+    }
+
     /** What the changing step can be this time, the one whose turn it is first. */
     private fun middle(d: DayInput): List<SessionStep> {
-        val read = d.reading?.let { textStep("Leggi: ${it.title}", it) }
-        val listen = d.listening?.let { textStep("Ascolta: ${it.title}", it) }
         val drill = when {
             d.weakDue >= WEAK_MIN -> {
                 val items = minOf(d.weakDue, WeakSpots.SESSION_SIZE)
@@ -111,18 +138,23 @@ object DayPlan {
         } else {
             null
         }
-        val turns = listOf(read, listen, drill, older)
-        val first = Math.floorMod(d.round, turns.size)
-        return turns.indices.mapNotNull { turns[(first + it) % turns.size] }
+        val turns = listOf(drill, listen(d), null, drill, older, read(d), null, older)
+        // When it cannot come today, a drill or older questions, not the same one twice running for long.
+        val fallback = if (d.round % 2 == 0) listOf(drill, older) else listOf(older, drill)
+        return (listOf(turns[Math.floorMod(d.round, turns.size)]) + fallback + read(d) + listen(d)).filterNotNull().distinct()
     }
 
     /** True when this session has room for the exam: only with a date, from B1 up. */
     fun isExamTurn(d: DayInput): Boolean {
         val left = d.examDaysLeft ?: return false
-        if (left < 0 || StartLevel.LEVEL_ORDER.indexOf(d.level) < StartLevel.LEVEL_ORDER.indexOf("B1")) return false
-        val every = if (left <= EXAM_SEASON_DAYS) 2 else 3
+        val level = StartLevel.LEVEL_ORDER.indexOf(d.level)
+        val b1 = StartLevel.LEVEL_ORDER.indexOf("B1")
+        if (left < 0 || level < b1 || (level == b1 && left > EARLY_EXAM_DAYS)) return false
+        val every = if (inSeason(d)) 2 else 3
         return d.round % every == every - 1
     }
+
+    private fun inSeason(d: DayInput): Boolean = d.examWork != null && d.examDaysLeft in 0..EXAM_SEASON_DAYS
 
     private fun examStep(d: DayInput): SessionStep? =
         d.examWork?.takeIf { isExamTurn(d) }?.let { SessionStep(StepKind.EXAM, it.title, it.minutes.coerceAtLeast(1), it.unitId, it.id) }
@@ -148,11 +180,12 @@ object DayPlan {
 
     const val TALK_ROUTE = "conversation"
 
-    /** The scene to play next: at the learner's level or the nearest one below, the least played first. */
+    /** The scene to play next: the least played at the learner's level or the one below; easier ones only when there are none. */
     fun sceneFor(scenes: List<Scenario>, timesDone: Map<String, Int>, level: String): PlanItem? {
         val order = StartLevel.LEVEL_ORDER
         val mine = order.indexOf(level)
-        return scenes.filter { order.indexOf(it.level) in 0..mine }
+        val open = scenes.filter { order.indexOf(it.level) in 0..mine }
+        return open.filter { order.indexOf(it.level) >= mine - 1 }.ifEmpty { open }
             .sortedWith(
                 compareBy<Scenario> { timesDone[it.id] ?: 0 }
                     .thenByDescending { order.indexOf(it.level) }

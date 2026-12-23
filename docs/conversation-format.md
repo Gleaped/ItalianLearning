@@ -35,6 +35,7 @@ Scenes live in `app/src/main/assets/conversations/<id>.json`, rehearsal orals in
 - Exactly the states reached by the learner's answers must reach a `goal` state and then an `end`.
 - Every non-end state needs a `model` that the engine understands; the test feeds the models through the scene and checks it finishes with the goal reached.
 - `"open": true` marks a question that any real answer satisfies (an opinion, an experience). An answer of at least `minContent` content words (default 3) that no branch lists goes to `otherwise`; a shorter one is met once with a line of `followUp`, or a general one.
+- `"anything": true` marks a question where whatever is said is right (a name, a town, a phone number): it always goes on, with no praise unless a branch fits.
 - `"invitesQuestions": true` marks "Ha qualche domanda?": once a `faq` question is answered the scene goes on.
 - `"faq": [{ "match": ["carta"], "say": ["Sì, può pagare con la carta."] }]` on the scene answers the learner's own questions at any moment; the pending question is then repeated.
 - `assets/partner/lines.json` holds the short lines every partner shares. Keep them free of tu and Lei, since they serve every scene.

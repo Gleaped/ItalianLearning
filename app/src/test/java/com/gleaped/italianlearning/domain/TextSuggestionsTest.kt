@@ -5,6 +5,7 @@ import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Lesson
 import com.gleaped.italianlearning.content.Reading
 import com.gleaped.italianlearning.content.UnitRef
+import com.gleaped.italianlearning.domain.coverage.KnownWords
 import com.gleaped.italianlearning.domain.coverage.TextSuggestions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -40,6 +41,15 @@ class TextSuggestionsTest {
         val units = mapOf("u1" to unit("u1", 40, 30), "u2" to unit("u2", 50))
         val s = TextSuggestions.suggest(course, units, "LET", setOf("u1-l1"), known)!!
         assertEquals("u1-l0", s.lessonId)
+    }
+
+    @Test
+    fun aTextOfTheLearnersLevelBeatsAMuchSimplerOne() {
+        val levels = Course(units = listOf(UnitRef("u1", "LET", 1, "u1", module = "let-a1"), UnitRef("u2", "LET", 2, "u2", module = "let-b1")))
+        val units = mapOf("u1" to unit("u1", 3), "u2" to unit("u2", 5))
+        assertEquals("u1-l0", TextSuggestions.suggest(levels, units, "LET", emptySet(), KnownWords(known))!!.lessonId)
+        assertEquals("u2-l0", TextSuggestions.suggest(levels, units, "LET", emptySet(), KnownWords(known), "B1")!!.lessonId)
+        assertEquals("u1-l0", TextSuggestions.suggest(levels, units, "LET", emptySet(), KnownWords(known), "A1")!!.lessonId)
     }
 
     @Test
