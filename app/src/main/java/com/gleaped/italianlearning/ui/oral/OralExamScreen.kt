@@ -42,7 +42,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,7 +86,6 @@ private class Take(val task: Int, val question: String?, val key: String, var fl
 fun OralExamScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     var papers by remember { mutableStateOf<List<OralPaper>?>(null) }
     var paper by remember { mutableStateOf<OralPaper?>(null) }
     var phase by remember { mutableStateOf(Phase.PICK) }
@@ -255,7 +253,7 @@ fun OralExamScreen(onBack: () -> Unit) {
                                 val given = scores.toMap()
                                 if (given.isNotEmpty()) {
                                     val now = System.currentTimeMillis()
-                                    scope.launch { container.oral.save(SavedOral("$now-${p.id}", OralLog.REHEARSAL + p.title, given, now)) }
+                                    container.appScope.launch { container.oral.save(SavedOral("$now-${p.id}", OralLog.REHEARSAL + p.title, given, now)) }
                                 }
                                 val answers = takes.size
                                 container.appScope.launch { container.learning.recordExtraPractice(answers) }

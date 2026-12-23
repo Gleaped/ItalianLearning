@@ -28,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,7 +52,6 @@ import java.time.format.FormatStyle
 @Composable
 fun PapersScreen(onBack: () -> Unit) {
     val container = LocalAppContainer.current
-    val scope = rememberCoroutineScope()
     val papers by container.papers.papers.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { container.papers.load() }
     var label by remember { mutableStateOf("") }
@@ -105,7 +103,7 @@ fun PapersScreen(onBack: () -> Unit) {
                         epochDay = LocalDate.now().toEpochDay(),
                         scores = entered,
                     )
-                    scope.launch { container.papers.save(paper) }
+                    container.appScope.launch { container.papers.save(paper) }
                     label = ""
                     fields.clear()
                 },
@@ -124,7 +122,7 @@ fun PapersScreen(onBack: () -> Unit) {
                 PaperCard(
                     paper = paper,
                     date = LocalDate.ofEpochDay(paper.epochDay).format(format),
-                    onDelete = { scope.launch { container.papers.delete(paper.id) } },
+                    onDelete = { container.appScope.launch { container.papers.delete(paper.id) } },
                 )
             }
         }

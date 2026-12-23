@@ -1053,7 +1053,6 @@ private fun WhisperSection(
 ) {
     val whisperState by container.whisper.state.collectAsStateWithLifecycle()
     val parakeetState by container.parakeet.state.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
     SwitchRow(
         "On-device speech recognition",
         "A recogniser that runs on this phone, offline, instead of Android's. It needs a one-off model download, " +
@@ -1115,7 +1114,7 @@ private fun WhisperSection(
             }
             parakeetState.installed -> {
                 Text("Ready: Parakeet is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = { scope.launch { container.parakeet.delete() } }) { Text("Remove Parakeet model") }
+                OutlinedButton(onClick = { container.appScope.launch { container.parakeet.delete() } }) { Text("Remove Parakeet model") }
             }
             else -> {
                 Text(
@@ -1123,7 +1122,7 @@ private fun WhisperSection(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = { scope.launch { container.parakeet.download() } }) { Text("Download Parakeet model") }
+                Button(onClick = { container.appScope.launch { container.parakeet.download() } }) { Text("Download Parakeet model") }
             }
         }
         parakeetState.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
@@ -1142,7 +1141,7 @@ private fun WhisperSection(
             ProgressBar(progress = { whisperState.percent / 100f }, modifier = Modifier.fillMaxWidth())
         whisperModel in whisperState.installed -> {
             Text("Ready: Whisper ${whisperModel.label} is installed. Speaking steps now use it.", style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = { scope.launch { container.whisper.delete(whisperModel) } }) { Text("Remove Whisper ${whisperModel.label}") }
+            OutlinedButton(onClick = { container.appScope.launch { container.whisper.delete(whisperModel) } }) { Text("Remove Whisper ${whisperModel.label}") }
         }
         else -> {
             Text(
@@ -1150,7 +1149,7 @@ private fun WhisperSection(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(onClick = { scope.launch { container.whisper.download(whisperModel) } }) { Text("Download Whisper ${whisperModel.label}") }
+            Button(onClick = { container.appScope.launch { container.whisper.download(whisperModel) } }) { Text("Download Whisper ${whisperModel.label}") }
         }
     }
     whisperState.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

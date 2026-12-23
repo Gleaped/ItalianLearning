@@ -29,7 +29,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -39,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.data.writing.Drafts
 import com.gleaped.italianlearning.domain.writing.CeliCriterion
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.domain.writing.WritingLog
@@ -74,7 +74,8 @@ fun WritingScreen(onBack: () -> Unit) {
     }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var deleting by remember { mutableStateOf<SavedWriting?>(null) }
-    val scope = rememberCoroutineScope()
+    val screenContext = LocalContext.current
+    val drafts = remember { Drafts(screenContext) }
     val dateFormat = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM) }
 
     Scaffold(
@@ -111,7 +112,7 @@ fun WritingScreen(onBack: () -> Unit) {
                     open = openId == entry.id,
                     onToggle = { openId = if (openId == entry.id) null else entry.id },
                     onDelete = { deleting = entry },
-                    onRevise = { revised -> scope.launch { container.writing.save(entry.copy(revision = revised.trim())) } },
+                    onRevise = { revised -> container.appScope.launch { container.writing.save(entry.copy(revision = revised.trim())) } },
                 )
             }
         }
@@ -125,7 +126,8 @@ fun WritingScreen(onBack: () -> Unit) {
             confirmButton = {
                 TextButton(onClick = {
                     deleting = null
-                    scope.launch { container.writing.delete(entry.id) }
+                    drafts.keep("second:${entry.id}", "")
+                    container.appScope.launch { container.writing.delete(entry.id) }
                 }) { Text("Delete") }
             },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("Keep") } },
@@ -144,8 +146,11 @@ private fun WritingCard(
 ) {
     val context = LocalContext.current
     var checking by remember(entry.id) { mutableStateOf(false) }
-    var rewriting by remember(entry.id) { mutableStateOf(false) }
-    var draft by remember(entry.id) { mutableStateOf(entry.latest) }
+    // Kept as it is typed, like the first version, so a back swipe or a call never costs the second one.
+    val drafts = remember { Drafts(context) }
+    val draftKey = "second:${entry.id}"
+    var rewriting by remember(entry.id) { mutableStateOf(drafts.read(draftKey).isNotBlank()) }
+    var draft by remember(entry.id) { mutableStateOf(drafts.read(draftKey).ifBlank { entry.latest }) }
     Card(onClick = onToggle, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(date, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -184,9 +189,9 @@ private fun WritingCard(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = { checking = !checking }) { Text(if (checking) "Hide notes" else "Check my text") }
                 TextButton(onClick = {
-                    draft = entry.latest
+                    draft = drafts.read(draftKey).ifBlank { entry.latest }
                     rewriting = !rewriting
-                }) { Text(if (rewriting) "Cancel" else "Rewrite") }
+                }) { Text(if (rewriting) "Close" else "Rewrite") }
                 TextButton(onClick = { share(context, WritingLog.feedbackRequest(entry)) }) { Text("Ask for feedback") }
             }
             if (checking) WritingNotes(entry.latest, countPhrases = false)
@@ -198,7 +203,10 @@ private fun WritingCard(
                 )
                 OutlinedTextField(
                     value = draft,
-                    onValueChange = { draft = it },
+                    onValueChange = {
+                        draft = it
+                        drafts.keep(draftKey, it)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 6,
                     label = { Text("Second draft") },
@@ -208,6 +216,7 @@ private fun WritingCard(
                         enabled = draft.isNotBlank(),
                         onClick = {
                             onRevise(draft)
+                            drafts.keep(draftKey, "")
                             rewriting = false
                         },
                     ) { Text("Save second draft") }
