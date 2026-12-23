@@ -195,13 +195,8 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Hai fratelli o sorelle? Di' una frase.",
           "keywords": [
-            "ho",
-            "fratello",
-            "sorella",
-            "fratelli",
-            "sorelle",
-            "figlio unico",
-            "figlia unica"
+            "ho|non ho",
+            "fratello|sorella|fratelli|sorelle|figlio unico|figlia unica"
           ],
           "modelAnswer": "Ho una sorella e un fratello."
         }
@@ -532,10 +527,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Parla di una persona della tua famiglia. Di' due frasi.",
           "keywords": [
-            "mia",
-            "mio",
-            "i miei",
-            "le mie"
+            "mia|mio|i miei|le mie"
           ],
           "modelAnswer": "Mia sorella si chiama Laura. Abita a Roma."
         }
@@ -707,9 +699,8 @@
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Parla di un'amica o di un amico: come si chiamano le persone della sua famiglia?",
           "keywords": [
-            "suo",
-            "sua",
-            "si chiama"
+            "suo|sua|i suoi|le sue",
+            "si chiama|si chiamano"
           ],
           "modelAnswer": "La mia amica Laura ha una famiglia grande. Suo padre si chiama Piero, sua madre si chiama Anna e i suoi fratelli si chiamano Luca e Paolo."
         }
@@ -868,8 +859,8 @@
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Com'è una persona della tua famiglia? Parla dei capelli, degli occhi e del carattere.",
           "keywords": [
-            "ha i capelli",
-            "gli occhi",
+            "capelli",
+            "occhi",
             "è"
           ],
           "modelAnswer": "Mia sorella è alta e simpatica. Ha i capelli castani e gli occhi verdi."

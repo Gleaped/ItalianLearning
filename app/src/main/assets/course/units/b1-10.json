@@ -150,10 +150,7 @@
           "prompt": "Descrivi una persona che conosci bene: un amico, un collega o un vicino. Usa «che».",
           "keywords": [
             "che",
-            "persona",
-            "amico",
-            "collega",
-            "vicino"
+            "persona|amico|amica|collega|vicino|vicina"
           ],
           "modelAnswer": "Ho un amico che si chiama Marco. È una persona che ascolta sempre e che ha sempre tempo per gli altri. È il tipo di amico che chiama anche quando sei lontano."
         },
@@ -324,10 +321,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Parla di una persona con cui lavori o studi, o di un posto a cui torni volentieri. Usa «con cui», «di cui» o «a cui».",
           "keywords": [
-            "con cui",
-            "di cui",
-            "a cui",
-            "in cui"
+            "con cui|di cui|a cui|in cui|dove"
           ],
           "modelAnswer": "La collega con cui lavoro si chiama Elena. È una persona di cui mi fido molto. Il bar a cui torno sempre è quello sotto l'ufficio."
         }
@@ -412,7 +406,8 @@
           "sentence": "Ti ringrazio per tutto ___ hai fatto per me.",
           "answers": [
             "quello che",
-            "ciò che"
+            "ciò che",
+            "quel che"
           ],
           "explanation": "Tutto quello che / tutto ciò che means 'everything that'."
         },
@@ -476,8 +471,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa ti piace di più della vita in Italia? E che cosa ti piace di meno? Usa «quello che» e «chi».",
           "keywords": [
-            "quello che",
-            "ciò che",
+            "quello che|ciò che|quel che",
             "chi"
           ],
           "modelAnswer": "Quello che mi piace di più è il cibo. Chi vive qui sa che la gente è molto socievole. Ciò che mi piace di meno è la burocrazia."
@@ -560,7 +554,8 @@
           "instruction": "Scrivi le parole che mancano.",
           "sentence": "Mi serve una cosa ___ si puliscono i vetri.",
           "answers": [
-            "con cui"
+            "con cui",
+            "con la quale"
           ],
           "explanation": "You clean windows with something, so the preposition con goes before cui."
         },

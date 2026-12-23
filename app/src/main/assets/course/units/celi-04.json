@@ -413,9 +413,9 @@
           "instruction": "Prepara la composizione a voce: dai la tua opinione con due argomenti.",
           "prompt": "Traccia: «La tecnologia ci rende più soli?» Di' in 3–4 frasi qual è la tua posizione e quali due argomenti useresti.",
           "keywords": [
-            "secondo me",
-            "innanzitutto",
-            "inoltre"
+            "secondo me|a mio parere|a mio avviso|penso che|credo che",
+            "innanzitutto|prima di tutto|in primo luogo",
+            "inoltre|poi|in secondo luogo"
           ],
           "modelAnswer": "Secondo me la tecnologia non ci rende più soli, se la usiamo bene. Innanzitutto permette di restare in contatto con amici e parenti lontani. Inoltre aiuta a trovare persone con gli stessi interessi. D'altra parte, è vero che a volte passiamo troppo tempo davanti allo schermo.",
           "explanation": "Pianificare ad alta voce aiuta anche all'orale, dove devi argomentare in modo semplice ma logico."

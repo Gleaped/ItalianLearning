@@ -193,8 +193,8 @@
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
             "piste ciclabili",
-            "negozianti",
-            "sicurezza",
+            "negozianti|commercianti",
+            "sicurezza|protette",
             "candidati"
           ],
           "modelAnswer": "Il giornale sostiene che le piste ciclabili sono utili e che le paure dei commercianti sono spesso esagerate, come mostra il caso di Lungomare. Però devono essere continue, protette e ben mantenute. Alla fine invita i candidati a dire concretamente dove le costruiranno.",

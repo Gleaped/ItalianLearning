@@ -175,7 +175,7 @@
           "prompt": "Un amico ti scrive: «Mi mandi le foto di sabato?». Rispondi di sì e di' quando gliele mandi.",
           "keywords": [
             "te le",
-            "mando"
+            "mando|manderò|invio|spedisco"
           ],
           "modelAnswer": "Sì, certo! Te le mando stasera, appena torno a casa. Sono venute benissimo!"
         }
@@ -330,7 +330,7 @@
               "text": "Buongiorno, vorrei spedire questo pacco in Germania.",
               "hint": "Say you would like to send this parcel to Germany.",
               "keywords": [
-                "spedire",
+                "spedire|mandare|inviare",
                 "pacco"
               ]
             },
@@ -574,7 +574,7 @@
               "text": "Sì, grazie. Posso provarmelo prima?",
               "hint": "Ask if you can try it on first (provarmelo).",
               "keywords": [
-                "provarmelo"
+                "provarmelo|provarlo|me lo posso provare|lo posso provare"
               ]
             },
             {
@@ -586,8 +586,8 @@
               "text": "Va benissimo, me lo prendo. Me lo può mettere in una busta?",
               "hint": "It fits: say you will take it and ask for a bag.",
               "keywords": [
-                "me lo",
-                "busta"
+                "lo prendo|me lo",
+                "busta|sacchetto"
               ]
             },
             {

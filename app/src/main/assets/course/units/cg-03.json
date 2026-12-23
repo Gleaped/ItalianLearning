@@ -135,9 +135,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa pensi della cucina italiana? Usa «Penso che…» e «Secondo me…».",
           "keywords": [
-            "penso che",
-            "secondo me",
-            "credo che"
+            "penso che|credo che",
+            "secondo me"
           ],
           "modelAnswer": "Penso che la cucina italiana sia molto varia. Secondo me la pasta è ottima, ma credo che la cucina del sud sia più piccante.",
           "explanation": "Penso / credo che take the congiuntivo; secondo me takes the indicativo."
@@ -323,8 +322,7 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Hai un nuovo coinquilino. Di' due cose che vuoi che faccia. Usa «Voglio che…» o «Preferisco che…».",
           "keywords": [
-            "voglio che",
-            "preferisco che"
+            "voglio che|preferisco che|vorrei che"
           ],
           "modelAnswer": "Voglio che tu pulisca la cucina dopo cena. Preferisco che la musica non sia troppo alta dopo le dieci.",
           "explanation": "Wishes about another person take che + congiuntivo."
@@ -675,9 +673,7 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Un'amica dice: «Domani andiamo al lago, fa sicuramente bel tempo!» Esprimi un dubbio con «Dubito che…» o «Non penso che…».",
           "keywords": [
-            "dubito che",
-            "non penso che",
-            "non sono sicuro"
+            "dubito che|non penso che|non credo che|non sono sicuro che"
           ],
           "modelAnswer": "Dubito che domani faccia bel tempo. Non penso che sia una buona idea, ma so che il lago è bellissimo!",
           "explanation": "Doubt takes the congiuntivo; so che states a fact with the indicativo."
@@ -872,8 +868,7 @@
               "text": "Bisogna che tu avvisi il padrone di casa ed è meglio che tu chieda aiuto a un amico.",
               "hint": "Bisogna che / è meglio che + congiuntivo.",
               "keywords": [
-                "bisogna che",
-                "è meglio che"
+                "bisogna che|è meglio che|è importante che|è necessario che"
               ]
             },
             {

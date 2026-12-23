@@ -159,8 +159,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Un amico ti chiede: «Hai già fatto il cambio di residenza? E la carta d'identità?» Rispondi con i pronomi.",
           "keywords": [
-            "l'ho fatto",
-            "la devo"
+            "l'ho fatto|l'ho già|non l'ho",
+            "la devo|l'ho|devo farla|la faccio"
           ],
           "modelAnswer": "Il cambio di residenza l'ho fatto la settimana scorsa, ma la carta d'identità la devo ancora rinnovare."
         }
@@ -325,8 +325,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Un'amica ti chiede: «Quanto caffè bevi al giorno? E in palestra ci vai spesso?» Rispondi con ne e ci.",
           "keywords": [
-            "ne bevo",
-            "ci vado"
+            "ne bevo|non ne",
+            "ci vado|non ci"
           ],
           "modelAnswer": "Di caffè ne bevo due al giorno. In palestra ci vado tre volte alla settimana."
         }

@@ -342,9 +342,9 @@
           "id": "c1-07-l2-e09",
           "prompt": "Un'amica straniera ti mostra questo avviso: «Si comunica che, a decorrere dal 1° ottobre, l'accesso agli sportelli sarà consentito esclusivamente previa prenotazione.» Spiegale con parole semplici che cosa significa.",
           "keywords": [
-            "dal primo ottobre",
-            "prenotare",
-            "solo"
+            "dal primo ottobre|da ottobre",
+            "prenotare|prenotazione|appuntamento",
+            "solo|soltanto"
           ],
           "modelAnswer": "Vuol dire che dal primo ottobre puoi andare allo sportello solo se prima prenoti un appuntamento. Senza prenotazione non ti fanno entrare, quindi conviene prenotare online o per telefono qualche giorno prima.",
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
@@ -546,9 +546,9 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un'amica vuole lasciare il suo appartamento in affitto. Spiegale con parole semplici che cosa dice il contratto.",
           "keywords": [
-            "puoi",
+            "puoi|può",
             "sei mesi",
-            "lettera"
+            "lettera|raccomandata"
           ],
           "modelAnswer": "Puoi lasciare la casa quando vuoi, ma devi avvisare il proprietario almeno sei mesi prima. Non basta una telefonata: devi mandare una lettera raccomandata o una PEC. Se non lo fai in tempo, rischi di pagare altri mesi d'affitto."
         }

@@ -17,6 +17,8 @@ data class PronounItem(
     val replace: String,
     val answers: List<String>,
     val why: String,
+    /** Right as well, but not what the drill teaches: "Marta dà loro il libro". */
+    val also: List<String> = emptyList(),
 ) {
     val model: String get() = answers.first()
 }
@@ -100,12 +102,13 @@ object PronounDrill {
                     listOf("$subject ${person.single} ${verb.third} ${obj.phrase}."),
                     "${person.phrase.cap()} → ${person.single}, before the verb." +
                         if (person.phrase == "ai ragazzi") " (Formal writing also has: ${verb.third} loro ${obj.phrase}.)" else "",
+                    if (person.phrase == "ai ragazzi") listOf("$subject ${verb.third} loro ${obj.phrase}.") else emptyList(),
                 )
                 else -> {
                     val (v, phrase, amount) = NE_ITEMS.random(random)
                     PronounItem(
                         "$subject $v $phrase.", phrase,
-                        listOf("$subject ne $v $amount."),
+                        listOfNotNull("$subject ne $v $amount.", if (amount == "uno") "$subject ne $v un ${phrase.split(' ')[1]}." else null),
                         "A quantity of something is ne, and the quantity stays: ne $v $amount.",
                     )
                 }
@@ -175,8 +178,11 @@ object PronounDrill {
     /** Accents are not the point here (da / dà), so they are ignored; apostrophes still count (l'ha / lo ha). */
     private fun norm(s: String) = AnswerNormalizer.stripAccents(AnswerNormalizer.withoutPunctuation(s))
 
+    /** Italian drops the subject freely, so "Glielo dà" counts as much as "Marta glielo dà". */
+    private fun withoutSubject(s: String): String = SUBJECTS.firstOrNull { s.startsWith("$it ") }?.let { s.removePrefix("$it ") } ?: s
+
     fun check(input: String, item: PronounItem): Boolean {
         val typed = norm(input)
-        return item.answers.any { norm(it) == typed }
+        return (item.answers + item.also).any { norm(it) == typed || norm(withoutSubject(it)) == typed }
     }
 }

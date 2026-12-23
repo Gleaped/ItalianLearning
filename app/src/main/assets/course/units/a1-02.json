@@ -162,8 +162,7 @@
           "instruction": "Rispondi ad alta voce con una o due frasi.",
           "prompt": "Che cosa c'è sul tavolo al bar? Di' tre cose con il o la.",
           "keywords": [
-            "il",
-            "la"
+            "il|la|l'|lo"
           ],
           "modelAnswer": "Il caffè, il cornetto e la spremuta."
         }
@@ -849,7 +848,7 @@
               "hint": "Say no thanks and goodbye.",
               "keywords": [
                 "grazie",
-                "arrivederci"
+                "arrivederci|ciao|buona giornata"
               ]
             }
           ]

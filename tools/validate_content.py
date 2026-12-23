@@ -127,6 +127,9 @@ def check_exercise(e, where, r: Report, strict: bool, quick_only=False):
     for p in e.get("also", []):
         if t != "translate" or not 0 < pattern_size(p) <= PATTERN_MAX:
             r.error(where, f"also: not a usable pattern: {p[:60]!r}")
+    for k in list(e.get("keywords") or []) + [k for turn in e.get("turns") or [] for k in turn.get("keywords") or []]:
+        if any(not part.strip() for part in k.split("|")):
+            r.error(where, f"empty keyword in {k!r}")
     stage = e.get("stage")
     if stage is not None and stage not in STAGES:
         r.error(where, f"unknown stage {stage!r}")

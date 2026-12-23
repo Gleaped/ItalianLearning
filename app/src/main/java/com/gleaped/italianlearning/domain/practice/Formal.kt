@@ -7,7 +7,15 @@ import kotlinx.serialization.json.Json
 import kotlin.random.Random
 
 @Serializable
-data class FormalPair(val id: String, val tu: String, val lei: List<String>, val why: String, val level: String)
+data class FormalPair(
+    val id: String,
+    val tu: String,
+    val lei: List<String>,
+    val why: String,
+    val level: String,
+    /** Other ways to say [tu] that are just as right: "Non ti preoccupare!" beside "Non preoccuparti!". */
+    val tuAlso: List<String> = emptyList(),
+)
 
 @Serializable
 private data class FormalFile(val pairs: List<FormalPair>)
@@ -34,7 +42,7 @@ object FormalDrill {
     fun parse(text: String): List<FormalPair> = runCatching { json.decodeFromString(FormalFile.serializer(), text).pairs }.getOrDefault(emptyList())
 
     fun question(pair: FormalPair, toLei: Boolean): FormalQuestion =
-        if (toLei) FormalQuestion(pair.tu, true, pair.lei, pair.why, pair.id) else FormalQuestion(pair.lei.first(), false, listOf(pair.tu), pair.why, pair.id)
+        if (toLei) FormalQuestion(pair.tu, true, pair.lei, pair.why, pair.id) else FormalQuestion(pair.lei.first(), false, listOf(pair.tu) + pair.tuAlso, pair.why, pair.id)
 
     /** A round: the pairs due again first ([DrillMemory.pick]), then new ones. */
     fun round(

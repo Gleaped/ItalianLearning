@@ -177,7 +177,7 @@
           "keywords": [
             "sciopero",
             "venerdì",
-            "metropolitana"
+            "metropolitana|treno|macchina|taxi|bici|a piedi"
           ],
           "modelAnswer": "Ciao Luca, ho sentito alla radio che venerdì c'è sciopero dei trasporti per tutto il giorno. Gli autobus non passano, ma la metropolitana funziona dalle sei alle nove e dalle diciotto alle ventuno. Se vuoi, vengo a prenderti io in macchina. Fammi sapere!",
           "explanation": "Riferire un'informazione ascoltata è anche un modo per ripassare: hai riusato sciopero, orari e fasce di garanzia."

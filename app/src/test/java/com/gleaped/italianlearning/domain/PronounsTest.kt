@@ -32,6 +32,17 @@ class PronounsTest {
     }
 
     @Test
+    fun theSubjectMayBeLeftOut() {
+        val item = all(PronounLevel.TWO).first { it.prompt == "Marta dà il libro a Paolo." }
+        assertTrue(PronounDrill.check("Glielo dà.", item))
+        assertFalse(PronounDrill.check("Lo dà.", item))
+        val loro = all(PronounLevel.ONE).first { it.prompt == "Marta dà il libro ai ragazzi." && it.replace == "ai ragazzi" }
+        assertTrue(PronounDrill.check("Marta dà loro il libro.", loro))
+        val glass = all(PronounLevel.ONE).first { it.prompt == "Luca beve un bicchiere d'acqua." }
+        assertTrue(PronounDrill.check("Ne beve un bicchiere", glass))
+    }
+
+    @Test
     fun attachedForms() {
         val imps = all(PronounLevel.VERB_END).map { it.prompt to it.model }.toMap()
         assertEquals("Dammelo!", imps["Da' il libro a me!"])

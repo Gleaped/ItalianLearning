@@ -816,7 +816,7 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
         }
         if (e.keywords.isNotEmpty()) {
             Text(
-                "Try to use: " + e.keywords.joinToString(", "),
+                "Try to use: " + e.keywords.joinToString(", ") { Grader.keywordLabel(it) },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

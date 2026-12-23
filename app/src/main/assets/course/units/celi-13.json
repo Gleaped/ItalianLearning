@@ -107,8 +107,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi e prova a usare le formule della lezione.",
           "prompt": "«Lei pensa che i giovani oggi viaggino abbastanza? Che cosa ne pensa?»",
           "keywords": [
-            "a mio avviso",
-            "per quanto riguarda",
+            "a mio avviso|secondo me|penso che|credo che|a mio parere",
+            "per quanto riguarda|oggi|i giovani",
             "perché"
           ],
           "modelAnswer": "Dunque, a mio avviso i giovani oggi viaggiano molto, perché i voli costano meno di un tempo. Per quanto riguarda i viaggi lunghi, però, direi che molti non hanno abbastanza tempo o denaro. Dal mio punto di vista, viaggiare resta una delle cose più utili per imparare."
@@ -215,9 +215,9 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi e prova a usare le formule della lezione.",
           "prompt": "«Secondo Lei, è meglio vivere in città o in campagna? Spieghi i pro e i contro.»",
           "keywords": [
-            "inoltre",
-            "tuttavia",
-            "tutto sommato"
+            "inoltre|poi|in più",
+            "tuttavia|però|invece|d'altra parte",
+            "tutto sommato|in conclusione|quindi|per me"
           ],
           "modelAnswer": "In città si trova tutto: lavoro, servizi, cultura. Inoltre i trasporti funzionano meglio. Tuttavia c'è molto traffico e la vita costa di più. D'altra parte, in campagna si vive con più calma, ma è difficile spostarsi senza macchina. Tutto sommato, preferisco la città, almeno finché lavoro."
         }
@@ -322,7 +322,7 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi, con almeno una formula per prendere tempo.",
           "prompt": "«Che cosa pensa dei social network?» Prendi tempo con una formula, poi rispondi e correggiti una volta con «anzi».",
           "keywords": [
-            "bella domanda",
+            "bella domanda|mi faccia pensare|vediamo",
             "anzi",
             "perché"
           ],

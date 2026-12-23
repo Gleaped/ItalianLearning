@@ -320,8 +320,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "A che ora esci dal lavoro, o da casa la mattina? Che cosa c'è nella tua borsa?",
           "keywords": [
-            "esco dal",
-            "nella"
+            "esco",
+            "nella|nel|c'è|ci sono"
           ],
           "modelAnswer": "Di solito esco da casa alle otto. Nella borsa ho le chiavi, il telefono e il portafoglio."
         }
@@ -497,8 +497,7 @@
           "prompt": "Che programmi hai per domani? Di' dove vai (almeno tre posti).",
           "keywords": [
             "vado",
-            "in",
-            "al"
+            "in|al|alla|dal|da|a"
           ],
           "modelAnswer": "Domani mattina passo in banca, poi vado al supermercato. Nel pomeriggio vado dal dentista e la sera resto a casa."
         }

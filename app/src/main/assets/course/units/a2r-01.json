@@ -172,8 +172,7 @@
           "prompt": "Che cosa hai mangiato ieri a pranzo? E che cosa hai bevuto?",
           "keywords": [
             "ho mangiato",
-            "ho bevuto",
-            "ieri"
+            "ho bevuto"
           ],
           "modelAnswer": "Ieri a pranzo ho mangiato un panino e ho bevuto un'acqua frizzante."
         }
@@ -373,10 +372,8 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Dove sei andato o andata sabato scorso? Con chi?",
           "keywords": [
-            "sono andato",
-            "sono andata",
-            "sono",
-            "siamo"
+            "sono andato|sono andata|siamo andati|siamo andate|sono uscito|sono uscita",
+            "con|da solo|da sola"
           ],
           "modelAnswer": "Sabato scorso sono andata al mare con degli amici. Siamo tornati la sera tardi."
         }
@@ -548,9 +545,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa hai letto, visto o scritto questa settimana?",
           "keywords": [
-            "ho letto",
-            "ho visto",
-            "ho scritto"
+            "ho letto|ho visto|ho scritto"
           ],
           "modelAnswer": "Questa settimana ho letto un libro, ho visto un film e ho scritto una mail al mio capo."
         }
@@ -724,7 +719,7 @@
           "prompt": "Racconta la mattina di una persona della tua famiglia: a che ora si è svegliata e che cosa ha fatto?",
           "keywords": [
             "si è",
-            "ha"
+            "ha|è uscito|è uscita|è andato|è andata"
           ],
           "modelAnswer": "Mia sorella si è svegliata alle sette. Si è lavata, si è vestita in fretta e ha bevuto un caffè. Poi è uscita per andare al lavoro."
         }
@@ -940,8 +935,7 @@
               "text": "Sì, siamo usciti con dei colleghi e abbiamo mangiato una pizza.",
               "hint": "Uscire takes essere.",
               "keywords": [
-                "siamo",
-                "abbiamo"
+                "siamo|sono"
               ]
             },
             {

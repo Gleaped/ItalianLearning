@@ -175,8 +175,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un amico appena arrivato nel tuo palazzo ti chiede: «Come si fa la raccolta differenziata qui?». Spiegaglielo con il si impersonale.",
           "keywords": [
-            "si mette",
-            "si porta"
+            "si mette|si mettono|si butta|si buttano",
+            "si porta|si portano|si deve|si devono|si separa"
           ],
           "modelAnswer": "È facile: l'umido si mette nel bidone marrone e la carta si porta giù il martedì sera. Il vetro invece si butta nelle campane in fondo alla strada.",
           "explanation": "Explain procedures with si: si mette, si porta, si butta.",
@@ -561,11 +561,7 @@
           "instruction": "Rispondi ad alta voce con l'imperativo (tu).",
           "prompt": "Un amico arriva a casa tua in autobus. Spiegagli in 3 frasi come arrivare dalla fermata.",
           "keywords": [
-            "gira",
-            "prendi",
-            "va'",
-            "vai",
-            "attraversa"
+            "gira|prendi|va'|vai|attraversa|continua|scendi"
           ],
           "modelAnswer": "Scendi alla fermata davanti alla farmacia e attraversa la strada. Va' dritto fino al semaforo e gira a sinistra. Casa mia è il numero 12, il portone verde.",
           "stage": "use"
@@ -894,8 +890,8 @@
               "text": "Sì, vada dritto fino al semaforo, poi giri a destra.",
               "hint": "Go straight to the traffic lights, then turn right.",
               "keywords": [
-                "vada",
-                "giri"
+                "vada|continui|prosegua",
+                "giri|destra"
               ]
             },
             {
@@ -907,8 +903,8 @@
               "text": "No, ci vogliono cinque minuti a piedi. È all'angolo, accanto alla banca.",
               "hint": "Say it takes five minutes; it's on the corner by the bank.",
               "keywords": [
-                "ci vogliono",
-                "accanto"
+                "ci vogliono|cinque minuti",
+                "accanto|vicino|angolo"
               ]
             },
             {
@@ -932,7 +928,7 @@
               "text": "Si figuri! Buona giornata.",
               "hint": "Reply politely.",
               "keywords": [
-                "si figuri"
+                "si figuri|prego|di niente"
               ]
             }
           ],

@@ -242,9 +242,13 @@ object Grader {
     /**
      * Whether a keyword (possibly several words, possibly with apostrophes like "c'era")
      * occurs in the response. Accent-insensitive. A single long word also matches by
-     * stem, so "prenotare" accepts "prenotato".
+     * stem, so "prenotare" accepts "prenotato". Where several words do the same job they are
+     * written together, "penso che|secondo me", and one of them is enough.
      */
-    fun containsKeyword(response: String, keyword: String): Boolean {
+    fun containsKeyword(response: String, keyword: String): Boolean =
+        keyword.split('|').any { containsPhrase(response, it) }
+
+    private fun containsPhrase(response: String, keyword: String): Boolean {
         val words = AnswerNormalizer.tokens(response)
         val kw = AnswerNormalizer.tokens(keyword)
         if (kw.isEmpty()) return true
@@ -266,6 +270,13 @@ object Grader {
         return false
     }
 
+    /** An answer of this many words says something, whichever words it uses. */
+    private const val OWN_WORDS = 5
+
+    /** The suggested words as a learner reads them: "penso che / secondo me". */
+    fun keywordLabel(keyword: String): String = keyword.split('|').take(LABEL_CHOICES).joinToString(" / ")
+    private const val LABEL_CHOICES = 3
+
     /** Returns the keywords used and the verdict. */
     fun gradeKeywords(alternatives: List<String>, keywords: List<String>): Pair<Verdict, List<String>> {
         val responses = alternatives.filter { it.isNotBlank() }
@@ -279,6 +290,8 @@ object Grader {
         val verdict = when {
             ratio >= 0.66 -> Verdict.CORRECT
             best.isNotEmpty() -> Verdict.ALMOST
+            // A whole sentence of the learner's own is an answer, even without any of the suggested words.
+            responses.any { AnswerNormalizer.tokens(it).size >= OWN_WORDS } -> Verdict.ALMOST
             else -> Verdict.WRONG
         }
         return verdict to best

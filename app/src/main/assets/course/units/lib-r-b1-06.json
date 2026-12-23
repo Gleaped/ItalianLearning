@@ -387,9 +387,9 @@
           "prompt": "Riassumi l'intervista in tre o quattro frasi, senza guardarla.",
           "keywords": [
             "ceramica",
-            "corso",
-            "argilla",
-            "consiglio"
+            "corso|turni|infermiera",
+            "argilla|mani",
+            "consiglio|consiglia|pazienza"
           ],
           "modelAnswer": "Marta è infermiera e fa la ceramica per rilassarsi dopo i turni di notte. Le piace lavorare con le mani e ha imparato ad aspettare. Vende qualche pezzo e dà il ricavato a un'associazione, e consiglia ai principianti di avere pazienza.",
           "explanation": "Riassumere a voce senza guardare il testo allena la comprensione e il compito della prova orale."

@@ -426,9 +426,11 @@
           "instruction": "Scrivi la parola che manca.",
           "sentence": "___ un caffè, per favore.",
           "answers": [
-            "Vorrei"
+            "Vorrei",
+            "Prendo"
           ],
-          "explanation": "Vorrei is the polite way to ask for something."
+          "explanation": "Vorrei is the polite way to ask for something.",
+          "hint": "I'd like"
         },
         {
           "type": "error_correction",
@@ -474,9 +476,8 @@
               "speaker": "you",
               "text": "Buongiorno! Vorrei un caffè e un cornetto, per favore.",
               "keywords": [
-                "vorrei",
-                "caffè",
-                "cornetto"
+                "vorrei|prendo|un caffè",
+                "caffè|cappuccino|tè|cornetto"
               ]
             },
             {
@@ -487,8 +488,7 @@
               "speaker": "you",
               "text": "No, basta così, grazie.",
               "keywords": [
-                "basta così",
-                "grazie"
+                "basta|no|così|grazie"
               ]
             },
             {

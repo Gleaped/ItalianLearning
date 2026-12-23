@@ -96,9 +96,9 @@
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
             "maestra",
-            "insegnante",
-            "bambini",
-            "invito"
+            "insegnante|insegnare|insegna",
+            "bambini|paese",
+            "invito|invita"
           ],
           "modelAnswer": "Anna scrive alla sua vecchia maestra perché ha cominciato a insegnare in un paese di montagna. La ringrazia per un consiglio e per una frase che non ha mai dimenticato. Alla fine la invita a scuola e a pranzo.",
           "explanation": "Riassumere a voce senza guardare il testo allena la comprensione e il compito della prova orale."
@@ -289,10 +289,10 @@
           "stage": "use",
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
-            "linea",
-            "orari",
+            "linea|autobus",
+            "orari|ultima corsa|ore di punta|ogni dieci minuti",
             "biglietto",
-            "multa"
+            "multa|convalidare|convalidato"
           ],
           "modelAnswer": "L'azienda dei trasporti annuncia che dal 3 settembre cambia la linea 12. Nelle ore di punta l'autobus passerà ogni dieci minuti e l'ultima corsa sarà alle 23.30. Il biglietto costa sempre 1,50 euro, ma quello dell'applicazione va convalidato prima di salire.",
           "explanation": "Riassumere a voce senza guardare il testo allena la comprensione e il compito della prova orale."

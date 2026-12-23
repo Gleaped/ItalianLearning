@@ -370,7 +370,7 @@
           "keywords": [
             "più",
             "che",
-            "abbia"
+            "abbia|sia"
           ],
           "modelAnswer": "Il posto più bello che io abbia mai visitato è la Costiera Amalfitana. È l'unico luogo dove il tempo sembra fermarsi. L'unica cosa che mi manca è il profumo dei limoni la sera.",
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi."

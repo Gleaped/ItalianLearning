@@ -163,8 +163,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa mangerai stasera? E chi chiamerai?",
           "keywords": [
-            "mangerò",
-            "chiamerò"
+            "mangerò|prenderò|cucinerò",
+            "chiamerò|telefonerò"
           ],
           "modelAnswer": "Stasera mangerò una pizza con degli amici. Poi chiamerò mia madre per sapere come sta."
         }
@@ -370,9 +370,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa farai il prossimo fine settimana?",
           "keywords": [
-            "farò",
-            "andrò",
-            "sarò"
+            "farò|andrò|sarò|uscirò|resterò|lavorerò|visiterò"
           ],
           "modelAnswer": "Sabato mattina farò la spesa e poi andrò in palestra. Domenica, se farà bel tempo, andrò al lago con degli amici e la sera mi riposerò."
         }
@@ -546,9 +544,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Confronta il treno e la macchina. Che cosa è più comodo? Che cosa è più economico?",
           "keywords": [
-            "più comodo",
-            "più economico",
-            "della"
+            "più comodo|più comoda",
+            "più economico|più economica|costa meno|costa di più"
           ],
           "modelAnswer": "Secondo me il treno è più comodo della macchina. Ma la macchina è più economica se siamo in quattro."
         }
@@ -908,7 +905,7 @@
               "text": "Non credo. Con la benzina e il parcheggio, la macchina costa quanto il treno.",
               "hint": "Equality: costa quanto…",
               "keywords": [
-                "quanto"
+                "quanto|come"
               ]
             },
             {
@@ -920,8 +917,8 @@
               "text": "Prenderemo il treno delle otto e arriveremo verso le dieci.",
               "hint": "Futuro: prenderemo, arriveremo.",
               "keywords": [
-                "prenderemo",
-                "arriveremo"
+                "prenderemo|partiremo",
+                "arriveremo|saremo"
               ]
             },
             {

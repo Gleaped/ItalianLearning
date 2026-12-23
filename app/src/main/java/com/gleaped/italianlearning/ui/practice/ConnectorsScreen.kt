@@ -81,7 +81,7 @@ private val COLLOCATIONS = GapChoiceConfig(
     title = "Collocazioni",
     heading = "Words that go together",
     intro = "Italian makes a walk (fare una passeggiata), gives a look (dare un'occhiata), takes a decision " +
-        "(prendere una decisione) and has hunger (avere fame). Pick the verb that goes with the words.",
+        "(prendere una decisione) and has hunger (avere fame). Pick the verb that gives the meaning in English.",
     asset = "practice/collocations.json",
     levels = listOf(
         Triple("A2", "Fino all'A2", "fare colazione, prendere il treno, avere fretta"),
@@ -206,6 +206,9 @@ private fun GapChoiceScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(q.gap.s.replace("___", "_____"), style = MaterialTheme.typography.headlineSmall)
+                    if (q.gap.en.isNotBlank()) {
+                        Text(q.gap.en, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     q.options.forEach { option ->
                         val scheme = MaterialTheme.colorScheme
                         val isRight = option == q.gap.answer

@@ -137,7 +137,7 @@
           "prompt": "Un'amica torna da un viaggio. Di' due cose che speri che abbia fatto. Usa «Spero che tu abbia…».",
           "keywords": [
             "spero che",
-            "abbia"
+            "abbia|sia"
           ],
           "modelAnswer": "Spero che tu abbia visitato tanti posti e che tu abbia mangiato bene!",
           "explanation": "Spero che + abbia + participio looks back at what the other person did."

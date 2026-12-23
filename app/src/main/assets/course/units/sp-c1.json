@@ -80,8 +80,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Spiega con tono formale a un cliente che la consegna sarà in ritardo e proponi una soluzione.",
           "keywords": [
-            "purtroppo",
-            "potremmo"
+            "purtroppo|mi dispiace|ci scusiamo",
+            "potremmo|potrei|possiamo|le propongo"
           ],
           "modelAnswer": "Purtroppo la consegna subirà un ritardo di alcuni giorni. Potremmo offrirle uno sconto sul prossimo ordine come segno di scuse."
         }

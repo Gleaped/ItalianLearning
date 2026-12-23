@@ -546,8 +546,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Pensa a un amico o a un'amica che vive lontano. Che cosa pensi che faccia in questo momento?",
           "keywords": [
-            "penso che",
-            "credo che"
+            "penso che|credo che"
           ],
           "modelAnswer": "Penso che Sara prenda il treno a quest'ora. Credo che legga un libro durante il viaggio. Spero che stasera dorma bene, perché lavora molto."
         }

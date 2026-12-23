@@ -323,9 +323,9 @@
           "instruction": "Allenamento per l'orale (fuori tempo): riassumi a voce il testo A.3.",
           "prompt": "Riassumi in 4–5 frasi il testo «La biblioteca degli attrezzi», come faresti all'orale.",
           "keywords": [
-            "il testo parla",
-            "prestito",
-            "risparmiare"
+            "il testo parla|l'articolo parla|nel testo",
+            "prestito|prestare|prestano",
+            "risparmiare|risparmia|spendere"
           ],
           "modelAnswer": "Il testo parla di una biblioteca degli attrezzi aperta in un quartiere di periferia. Con una tessera annuale si possono prendere in prestito per una settimana attrezzi come trapani, scale e tagliaerba. L'hanno fondata tre amici, con oggetti regalati dai vicini. L'obiettivo è far risparmiare le famiglie e sprecare meno, ma il progetto ha anche insegnato a molte persone a fare piccoli lavori da sole. L'unico problema è che alcuni oggetti tornano rotti, quindi pensano di introdurre una cauzione.",
           "explanation": "Riassumere un testo letto è proprio la seconda parte dell'orale: allenarti qui ti fa risparmiare preparazione."
@@ -1115,8 +1115,8 @@
           "instruction": "1. Presentazione (1–2 minuti).",
           "prompt": "«Buongiorno, si accomodi. Ci dica qualcosa di sé: dove vive, che cosa fa nel tempo libero, perché ha deciso di fare questo esame.»",
           "keywords": [
-            "vivo",
-            "nel tempo libero",
+            "vivo|abito",
+            "nel tempo libero|mi piace",
             "perché"
           ],
           "modelAnswer": "Buongiorno. Mi chiamo {name}, sono inglese e vivo in Italia da qualche anno. Nel tempo libero mi piace camminare in collina e provare ricette nuove. Ho deciso di fare il CELI 3 perché vorrei una certificazione ufficiale e perché, studiando per l'esame, sono diventato più sicuro quando parlo con i vicini o negli uffici.",
@@ -1128,9 +1128,9 @@
           "instruction": "2. Foto: descrivi e commenta (2–3 minuti).",
           "prompt": "Descrivi la foto del treno regionale: scena, dettagli, ipotesi.",
           "keywords": [
-            "in primo piano",
-            "sullo sfondo",
-            "sembra che"
+            "in primo piano|davanti|al centro",
+            "sullo sfondo|dietro|fuori",
+            "sembra|forse|probabilmente|credo che|penso che"
           ],
           "modelAnswer": "Nella foto si vede l'interno di un treno regionale, probabilmente la mattina presto, perché fuori c'è la nebbia. È molto affollato. In primo piano c'è una ragazza seduta che lavora al computer: sembra che stia finendo qualcosa prima di arrivare in ufficio. Accanto a lei un uomo in piedi legge il giornale. Sullo sfondo, dal finestrino, si vedono campi e colline. Secondo me sono pendolari che vanno a lavorare in città.",
           "explanation": "Hai seguito l'ordine scena → dettagli → ipotesi?",
@@ -1143,9 +1143,9 @@
           "instruction": "2b. L'esaminatore chiede (1–2 minuti).",
           "prompt": "«Lei usa spesso il treno? Secondo Lei, che cosa si dovrebbe migliorare nei trasporti per i pendolari?»",
           "keywords": [
-            "secondo me",
-            "dovrebbe",
-            "per esempio"
+            "secondo me|a mio parere|penso che|credo che",
+            "dovrebbe|dovrebbero|bisognerebbe",
+            "per esempio|ad esempio"
           ],
           "modelAnswer": "Uso il treno quando vado in città, ma non tutti i giorni. Secondo me bisognerebbe aumentare il numero dei treni nelle ore di punta, perché sono sempre troppo pieni. Per esempio, la mattina tra le sette e le nove ci dovrebbe essere un treno ogni quarto d'ora. Inoltre sarebbe utile avere internet su tutti i treni regionali.",
           "explanation": "Condizionale per le proposte (bisognerebbe, dovrebbe, sarebbe utile)."
@@ -1156,9 +1156,9 @@
           "instruction": "3. Testo: riassumi (2 minuti).",
           "prompt": "Riassumi con parole tue il testo sulle scuole trasformate in coworking (vedi i materiali).",
           "keywords": [
-            "il testo parla",
+            "il testo parla|l'articolo parla|nel testo",
             "coworking",
-            "però"
+            "però|tuttavia|ma|invece"
           ],
           "modelAnswer": "Il testo parla di alcuni comuni che trasformano le scuole chiuse in spazi di coworking, perché non ci sono più abbastanza alunni. Chi lavora a distanza può affittare una scrivania a poco prezzo, con una buona connessione. I sindaci sperano di attirare giovani e famiglie e di ripopolare i paesi. Non tutti però sono d'accordo: alcuni abitanti avrebbero voluto che la scuola riaprisse.",
           "explanation": "Formula d'apertura, terza persona, connettivo di contrasto."
@@ -1169,9 +1169,9 @@
           "instruction": "3b. Discussione sul testo (2 minuti).",
           "prompt": "«Lei lavorerebbe in uno spazio di coworking in un piccolo paese? Pensa che queste iniziative possano funzionare?»",
           "keywords": [
-            "se",
-            "credo che",
-            "però"
+            "se|lavorerei",
+            "credo che|penso che|secondo me",
+            "però|ma|perché"
           ],
           "modelAnswer": "Se lavorassi da remoto, ci andrei volentieri, perché a casa è difficile separare il lavoro dalla vita privata. Credo che queste iniziative possano funzionare, purché ci siano anche altri servizi, come un medico e dei trasporti. Però capisco gli abitanti: una scuola chiusa è un segno che il paese si sta svuotando.",
           "explanation": "Periodo ipotetico, credo che + congiuntivo, purché: varietà grammaticale."
@@ -1234,8 +1234,8 @@
               "text": "Perfetto, mi sembra una soluzione ragionevole. La ringrazio per la disponibilità.",
               "hint": "Accept and close.",
               "keywords": [
-                "ragionevole",
-                "ringrazio"
+                "ragionevole|perfetto|d'accordo|va bene",
+                "ringrazio|grazie"
               ]
             }
           ],

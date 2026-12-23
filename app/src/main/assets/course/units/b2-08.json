@@ -79,7 +79,7 @@
           "id": "b2-08-l1-e03",
           "stage": "practise",
           "instruction": "Completa con il passivo.",
-          "sentence": "La strada ___ dal comune.",
+          "sentence": "La strada ___ (chiudere) dal comune.",
           "answers": [
             "è stata chiusa"
           ],
@@ -91,7 +91,7 @@
           "id": "b2-08-l1-e04",
           "stage": "practise",
           "instruction": "Completa con il passivo.",
-          "sentence": "I treni ___ dagli autobus.",
+          "sentence": "I treni ___ (sostituire) dagli autobus.",
           "answers": [
             "vengono sostituiti"
           ],
@@ -155,9 +155,9 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Riassumi la notizia: che cosa succede, perché, e come hanno reagito i pendolari. Usa almeno un passivo.",
           "keywords": [
-            "chiusa",
-            "sostituiti",
-            "pendolari"
+            "chiusa|interrotta|sospesa",
+            "sostituiti|autobus",
+            "pendolari|viaggiatori|passeggeri"
           ],
           "modelAnswer": "La linea ferroviaria sarà chiusa per tre settimane per dei lavori. I treni verranno sostituiti da autobus. I pendolari hanno protestato perché non erano stati consultati."
         },
@@ -297,9 +297,9 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Riferisci a un amico il messaggio del centro prelievi: che cosa ti hanno detto?",
           "keywords": [
-            "mi hanno detto",
-            "spostata",
-            "di portare"
+            "mi hanno detto|hanno detto",
+            "spostata|spostato",
+            "di portare|devo portare"
           ],
           "modelAnswer": "Mi hanno chiamato dal centro prelievi e mi hanno detto che la prenotazione era stata spostata a venerdì. Mi hanno detto di venire a digiuno e di portare la tessera sanitaria."
         },
@@ -403,7 +403,8 @@
             "siano finiti",
             "siano terminati"
           ],
-          "explanation": "A present main verb with a past event takes the congiuntivo passato: siano finiti."
+          "explanation": "A present main verb with a past event takes the congiuntivo passato: siano finiti.",
+          "hint": "finire – congiuntivo passato"
         },
         {
           "type": "error_correction",
@@ -446,8 +447,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa pensavi della tua città prima di andarci? E adesso?",
           "keywords": [
-            "pensavo che",
-            "penso che"
+            "pensavo che|credevo che|immaginavo che",
+            "penso che|adesso|ora"
           ],
           "modelAnswer": "Pensavo che la città fosse più piccola. Adesso penso che sia molto bella ma cara."
         },
@@ -579,8 +580,8 @@
               "text": "Sì, la linea sarà chiusa per tre settimane per dei lavori.",
               "hint": "Passive, future.",
               "keywords": [
-                "sarà chiusa",
-                "lavori"
+                "sarà chiusa|verrà chiusa|resterà chiusa",
+                "lavori|settimane"
               ]
             },
             {
@@ -593,7 +594,7 @@
               "hint": "Hanno detto che + condizionale passato.",
               "keywords": [
                 "hanno detto",
-                "sostituiti"
+                "sostituiti|autobus"
               ]
             },
             {

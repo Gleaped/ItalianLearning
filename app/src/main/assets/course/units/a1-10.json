@@ -125,10 +125,9 @@
           "instruction": "Presentati ad alta voce.",
           "prompt": "Presentati: nome, città, lavoro.",
           "keywords": [
-            "mi chiamo",
-            "sono",
-            "abito",
-            "lavoro"
+            "mi chiamo|sono",
+            "abito|vivo|sono di",
+            "lavoro|studio|faccio"
           ],
           "modelAnswer": "Mi chiamo {name}. Sono di Manchester e abito a Torino. Lavoro in un ufficio."
         },
@@ -204,7 +203,8 @@
           "instruction": "Scrivi la parola giusta.",
           "sentence": "Quanto ___ un caffè?",
           "answers": [
-            "costa"
+            "costa",
+            "viene"
           ],
           "explanation": "Costare with one thing: costa."
         },
@@ -380,10 +380,8 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa fai il sabato? Di' tre frasi.",
           "keywords": [
-            "il sabato",
-            "di solito",
-            "esco",
-            "vado"
+            "sabato",
+            "di solito|esco|vado|faccio|mangio|lavoro"
           ],
           "modelAnswer": "Il sabato di solito dormo fino alle nove. Poi vado al mercato. La sera esco con gli amici."
         }
@@ -575,8 +573,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Presentati: come ti chiami, dove abiti e che cosa ti piace fare?",
           "keywords": [
-            "mi chiamo",
-            "abito",
+            "mi chiamo|sono",
+            "abito|vivo",
             "mi piace"
           ],
           "modelAnswer": "Ciao, mi chiamo Andrea e abito a Verona. Ho un fratello e una sorella. Mi piace cucinare e la domenica vado al parco."

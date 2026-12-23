@@ -261,9 +261,9 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi, come all'orale quando commenti un testo.",
           "prompt": "Sei d'accordo con l'autore della lettera? Nella tua esperienza, i monopattini sono più un vantaggio o un problema?",
           "keywords": [
-            "secondo me",
-            "però",
-            "per esempio"
+            "secondo me|a mio parere|a mio avviso|penso che|sono d'accordo",
+            "però|ma|tuttavia|invece",
+            "per esempio|ad esempio|nella mia"
           ],
           "modelAnswer": "Secondo me l'autore ha ragione, anche se i monopattini sono utili. Per esempio, per i tragitti brevi sono più comodi dell'autobus. Però bisognerebbe introdurre delle aree di parcheggio, perché lasciarli sui marciapiedi è pericoloso per gli anziani.",
           "explanation": "Dai un'opinione, motivala e porta un esempio: è la stessa struttura che ti serve nella discussione orale e nella composizione B.1."
@@ -534,9 +534,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi: confronta le due esperienze.",
           "prompt": "Che cosa hanno in comune Marco ed Elena e in che cosa sono diverse le loro esperienze?",
           "keywords": [
-            "entrambi",
-            "mentre",
-            "invece"
+            "entrambi|tutti e due|in comune",
+            "mentre|invece|al contrario"
           ],
           "modelAnswer": "Entrambi hanno lasciato Milano per vivere in un piccolo paese. Marco però ha avuto problemi con il lavoro e deve viaggiare molto, mentre Elena lavora da casa. Lei invece si è integrata subito grazie al coro e non tornerebbe mai in città.",
           "explanation": "Entrambi, mentre, invece, a differenza di: il lessico del confronto ti serve in A.2, nella composizione e all'orale."

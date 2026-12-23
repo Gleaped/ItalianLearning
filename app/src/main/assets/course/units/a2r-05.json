@@ -320,9 +320,8 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Domani devi alzarti presto? Perché?",
           "keywords": [
-            "devo alzarmi",
-            "mi devo alzare",
-            "presto"
+            "devo alzarmi|mi devo alzare|mi alzo",
+            "presto|tardi|perché"
           ],
           "modelAnswer": "Sì, domani devo alzarmi alle cinque perché ho il treno per Milano."
         },
@@ -678,7 +677,7 @@
               "text": "Che giornata! Mi sento a pezzi, ho corso tutto il giorno.",
               "hint": "Mi sento = I feel.",
               "keywords": [
-                "mi sento"
+                "mi sento|sono stanco|sono stanca"
               ]
             },
             {
@@ -690,7 +689,7 @@
               "text": "Sì, adesso mi riposo un po'.",
               "hint": "Riposarsi: mi riposo.",
               "keywords": [
-                "mi riposo"
+                "mi riposo|mi rilasso|riposarmi"
               ]
             },
             {

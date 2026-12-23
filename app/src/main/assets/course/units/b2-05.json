@@ -157,9 +157,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta due novità della tua città o del tuo quartiere con il passivo (è stato aperto, è stata chiusa, sarà costruito…).",
           "keywords": [
-            "è stato",
-            "è stata",
-            "sarà"
+            "è stato|è stata|sono stati|sono state",
+            "sarà|è stata|sono state|verrà"
           ],
           "modelAnswer": "Il mese scorso è stato aperto un nuovo supermercato vicino a casa mia. Invece la vecchia piscina è stata chiusa per lavori e sarà riaperta solo l'anno prossimo."
         }
@@ -363,9 +362,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa è cambiato nella tua città negli ultimi anni? Usa il passivo.",
           "keywords": [
-            "è stato",
-            "è stata",
-            "sono stati"
+            "è stato|è stata|sono stati|sono state"
           ],
           "modelAnswer": "Nella mia città è stato aperto un parco nuovo e la piazza è stata chiusa alle auto. Alcune scuole sono state ristrutturate dal comune, ma la biblioteca non è ancora stata riaperta."
         }
@@ -500,8 +497,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Descrivi che cosa viene fatto ogni giorno nel tuo luogo di lavoro, a scuola o in un negozio. Usa viene / vengono + participio.",
           "keywords": [
-            "viene",
-            "vengono"
+            "viene|vengono"
           ],
           "modelAnswer": "Nel mio ufficio la posta viene ritirata alle nove e le riunioni vengono fissate il lunedì. Il portone viene chiuso alle otto di sera."
         },
@@ -699,8 +695,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un vicino nuovo ti chiede come funzionano le regole del palazzo. Spiegagli che cosa va fatto.",
           "keywords": [
-            "va",
-            "vanno"
+            "va|vanno"
           ],
           "modelAnswer": "I rifiuti vanno separati e portati in cortile la sera. Il portone va chiuso sempre, anche di giorno. Le biciclette vanno lasciate in cantina e la musica va abbassata dopo le undici."
         }

@@ -386,10 +386,10 @@
           "stage": "use",
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
-            "privacy",
+            "privacy|condividere|online",
             "piattaforme",
             "dati",
-            "regola"
+            "regola|immaginare"
           ],
           "modelAnswer": "L'autore sostiene che condividere troppo online è rischioso, anche se si pensa di non avere nulla da nascondere. Le piattaforme guadagnano con i dati, ma anche noi siamo responsabili. Propone di immaginare chi leggerà ciò che pubblichiamo.",
           "explanation": "Riassumere a voce senza guardare il testo allena il compito della prova orale."

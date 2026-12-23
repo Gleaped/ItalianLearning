@@ -180,8 +180,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Racconta l'ultima volta che sei andato a fare la spesa: com'era il posto, che cosa hai comprato e quanto ne hai preso?",
           "keywords": [
-            "c'era",
-            "ci sono andato",
+            "c'era|c'erano|era",
+            "ci sono andato|ho comprato",
             "ne ho"
           ],
           "modelAnswer": "L'ultima volta sono andato al supermercato venerdì sera. Ci sono andato tardi e c'era pochissima gente. Ho comprato un po' di frutta: di mele ne ho prese sei. Il pane invece non c'era più, quindi ci sono tornato sabato mattina."
@@ -358,8 +358,8 @@
               "text": "Buongiorno. Ieri sono passato per uno sciroppo per la tosse, ma non ce l'avevate.",
               "hint": "Say you came yesterday but they did not have the syrup.",
               "keywords": [
-                "sono passato",
-                "ce l'avevate"
+                "sono passato|sono venuto|ieri",
+                "ce l'avevate|non c'era|sciroppo"
               ]
             },
             {
@@ -396,8 +396,8 @@
               "text": "Me li può mettere in una busta, per favore?",
               "hint": "Ask her to put them in a bag (me li).",
               "keywords": [
-                "me li",
-                "busta"
+                "me li|me le|può metterli",
+                "busta|sacchetto"
               ]
             },
             {
@@ -734,9 +734,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Hai mai cambiato o restituito qualcosa in un negozio? Racconta che cosa era, che problema c'era e come è andata.",
           "keywords": [
-            "me l'hanno",
-            "ce l'avevo",
-            "era"
+            "ho comprato|ho cambiato|ho restituito|l'ho|me l'hanno|ce l'avevo",
+            "era|c'era"
           ],
           "modelAnswer": "Sì, il mese scorso ho comprato una giacca, ma a casa ho visto che era troppo stretta. Il giorno dopo l'ho riportata al negozio. Per fortuna lo scontrino ce l'avevo ancora, quindi me l'hanno cambiata subito con una taglia più grande."
         },

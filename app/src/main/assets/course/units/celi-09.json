@@ -884,10 +884,10 @@
           "instruction": "1. Presentazione (2–3 minuti).",
           "prompt": "Presentati: chi sei, che cosa fai nella vita, perché studi l'italiano e che cosa ti piace fare nel tempo libero.",
           "keywords": [
-            "mi chiamo",
-            "lavoro",
-            "studio italiano",
-            "nel tempo libero"
+            "mi chiamo|sono",
+            "lavoro|studio|faccio",
+            "italiano",
+            "nel tempo libero|mi piace"
           ],
           "modelAnswer": "Mi chiamo {name} e lavoro nel settore informatico. Studio italiano da qualche anno perché mi piace molto la cultura italiana e vorrei vivere qualche mese a Perugia. Nel tempo libero cammino in montagna, leggo e cucino spesso per gli amici. Il mio obiettivo è superare l'esame CELI 3 entro l'anno.",
           "explanation": "Prepara la presentazione: è la parte in cui ti senti più sicuro.",
@@ -898,10 +898,9 @@
           "instruction": "2. Descrivi e commenta una foto.",
           "prompt": "Descrivi la foto della famiglia in cucina: che cosa vedi, che cosa pensi che stiano festeggiando e se nella tua famiglia succede lo stesso.",
           "keywords": [
-            "nella foto",
-            "sembra",
-            "forse",
-            "nella mia famiglia"
+            "nella foto|vedo|si vede",
+            "sembra|forse|probabilmente|penso che|credo che",
+            "nella mia famiglia|da noi|anche noi"
           ],
           "modelAnswer": "Nella foto vedo una famiglia numerosa in una cucina luminosa: una donna taglia le verdure, un uomo mescola qualcosa in una pentola e i bambini apparecchiano la tavola. Sembrano felici. Forse stanno festeggiando un compleanno o una festa tradizionale. Nella mia famiglia, di solito, cucina chi è più bravo e gli altri aiutano a pulire.",
           "explanation": "Usa «sembra», «forse», «probabilmente» per fare ipotesi.",
@@ -914,9 +913,9 @@
           "instruction": "3. Riassumi e commenta un testo breve.",
           "prompt": "Riassumi in 4–5 frasi il testo «Il ritorno del cinema di quartiere» e di' che cosa ne pensi.",
           "keywords": [
-            "il testo parla",
+            "il testo parla|l'articolo parla|nel testo",
             "cooperativa",
-            "secondo me"
+            "secondo me|penso che|credo che|a mio parere"
           ],
           "modelAnswer": "Il testo parla del ritorno dei piccoli cinema di quartiere, spesso gestiti da cooperative di soci. Offrono film, dibattiti e incontri, non solo la proiezione. Non sono frequentati solo da giovani, ma anche da persone anziane. Il problema è che senza contributi non riuscirebbero a pagare le spese. Secondo me è un'iniziativa utile, perché crea occasioni per incontrarsi.",
           "explanation": "Riassumere + opinione è la seconda parte dell'esame.",
@@ -927,9 +926,9 @@
           "instruction": "Domanda di discussione.",
           "prompt": "Il commissario ti chiede: «Pensa che i cinema di quartiere abbiano un futuro?». Rispondi con un'opinione e un esempio.",
           "keywords": [
-            "credo che",
-            "per esempio",
-            "d'altra parte"
+            "credo che|penso che|secondo me|a mio parere",
+            "per esempio|ad esempio|nella mia città",
+            "d'altra parte|però|ma"
           ],
           "modelAnswer": "Credo che abbiano un futuro, se riescono a offrire qualcosa che la televisione non dà. Per esempio, un incontro con il regista dopo il film. D'altra parte, senza aiuti pubblici sarà difficile andare avanti.",
           "explanation": "Usa «credo che» + congiuntivo.",

@@ -387,9 +387,9 @@
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
             "sagra",
-            "castagne",
-            "volontari",
-            "corteo"
+            "castagne|castagna",
+            "volontari|giovani",
+            "corteo|traffico|polemiche"
           ],
           "modelAnswer": "Un reportage racconta la sagra della castagna in un borgo dell'Appennino, nata come festa del raccolto e oggi molto frequentata. Ci sono polemiche su traffico e prezzi, ma i giovani riscoprono la storia del paese.",
           "explanation": "Riassumere a voce senza guardare il testo allena il compito della prova orale."

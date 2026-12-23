@@ -96,8 +96,8 @@
           "instruction": "Rispondi a voce, con frasi complete.",
           "prompt": "Racconta che cosa hai fatto lo scorso fine settimana e che cosa avresti voluto fare.",
           "keywords": [
-            "ho",
-            "avrei"
+            "ho|sono",
+            "avrei|sarei"
           ],
           "modelAnswer": "Sabato ho visitato un museo e poi ho cenato fuori. Avrei voluto fare una gita, ma pioveva."
         }
@@ -184,7 +184,7 @@
           "prompt": "Un amico ti dice che ha perso il lavoro. Reagisci e offri aiuto.",
           "keywords": [
             "mi dispiace",
-            "posso"
+            "posso|ti aiuto|se hai bisogno|se vuoi"
           ],
           "modelAnswer": "Mi dispiace molto! Se vuoi, posso aiutarti a cercare un nuovo lavoro."
         }

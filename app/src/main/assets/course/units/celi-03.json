@@ -422,8 +422,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi, usando almeno due connettivi della lezione.",
           "prompt": "Parla di una cosa che hai fatto anche se non avevi voglia, e spiega perché l'hai fatta.",
           "keywords": [
-            "benché",
-            "pur",
+            "benché|pur|sebbene|anche se|nonostante",
             "perché"
           ],
           "modelAnswer": "Benché fossi stanchissimo, sabato sono andato a correre con un amico. Pur non avendo voglia, ci sono andato perché gliel'avevo promesso. Alla fine sono stato contento, perché mi sono sentito meglio.",
@@ -636,7 +635,7 @@
               "text": "Perfetto. C'è una scadenza per la dichiarazione?",
               "hint": "Ask if there's a deadline (la scadenza).",
               "keywords": [
-                "scadenza"
+                "scadenza|entro quando|termine"
               ]
             },
             {
@@ -652,9 +651,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Quali qualità apprezzi di più in un amico o in un vicino di casa? Usa almeno due nomi astratti (gentilezza, sincerità, disponibilità…).",
           "keywords": [
-            "gentilezza",
-            "sincerità",
-            "disponibilità"
+            "gentilezza|sincerità|disponibilità|onestà|generosità|pazienza|simpatia|lealtà"
           ],
           "modelAnswer": "In un vicino di casa apprezzo soprattutto la gentilezza e la disponibilità, perché fa piacere sapere di poter chiedere aiuto. In un amico, invece, per me conta di più la sincerità.",
           "explanation": "Gentile → gentilezza, sincero → sincerità, disponibile → disponibilità."

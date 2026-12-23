@@ -289,10 +289,10 @@
           "stage": "use",
           "prompt": "Riassumi il testo in tre o quattro frasi, senza guardarlo.",
           "keywords": [
-            "orario",
+            "orario|aperta fino a|mezzanotte",
             "studenti",
-            "critiche",
-            "due mesi"
+            "critiche|rumore|residenti",
+            "due mesi|esperimento"
           ],
           "modelAnswer": "La biblioteca di un quartiere resta aperta fino a mezzanotte per gli studenti, dopo una raccolta di firme. Le prime serate sono andate bene, ma alcuni residenti temono rumore. L'esperimento dura due mesi e, se funziona, potrebbe diventare permanente.",
           "explanation": "Riassumere a voce senza guardare il testo allena la comprensione e il compito della prova orale."

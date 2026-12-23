@@ -329,9 +329,8 @@
           "instruction": "Rispondi ad alta voce in due frasi.",
           "prompt": "Dove abiti? Dove lavori o studi?",
           "keywords": [
-            "abito",
-            "lavoro",
-            "studio"
+            "abito|vivo",
+            "lavoro|studio"
           ],
           "modelAnswer": "Abito a Roma. Lavoro in un ufficio."
         }
@@ -472,9 +471,7 @@
           "prompt": "Sei in centro. Di' dove sei: al bar, alla stazione, all'ufficio postale.",
           "keywords": [
             "sono",
-            "al",
-            "alla",
-            "all'"
+            "al|alla|all'|allo|in"
           ],
           "modelAnswer": "Sono al bar. Poi sono alla stazione."
         }
@@ -665,9 +662,7 @@
           "prompt": "Una persona per strada ti chiede: scusi, dov'è la farmacia? Rispondi.",
           "keywords": [
             "è",
-            "vicino",
-            "accanto",
-            "di fronte"
+            "vicino|accanto|di fronte|a destra|a sinistra|dritto|in piazza|in via"
           ],
           "modelAnswer": "La farmacia è qui vicino, accanto al bar, di fronte alla stazione."
         }
@@ -843,7 +838,7 @@
               "speaker": "you",
               "text": "Grazie mille! È lontano?",
               "keywords": [
-                "lontano"
+                "lontano|quanto|grazie"
               ]
             },
             {

@@ -148,10 +148,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa ti è piaciuto di più nell'ultima vacanza o nell'ultima serata fuori? Di' due cose.",
           "keywords": [
-            "mi è piaciuto",
-            "mi è piaciuta",
-            "mi sono piaciuti",
-            "mi sono piaciute"
+            "mi è piaciuto|mi è piaciuta|mi sono piaciuti|mi sono piaciute"
           ],
           "modelAnswer": "Della mia ultima vacanza mi è piaciuto molto il mare. Mi sono piaciute anche le città piccole."
         }
@@ -317,8 +314,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa ti piaceva fare da bambino o da bambina?",
           "keywords": [
-            "mi piaceva",
-            "mi piacevano"
+            "mi piaceva|mi piacevano"
           ],
           "modelAnswer": "Mi piaceva molto giocare all'aperto con gli amici. Mi piacevano anche i cartoni, ma non mi piaceva fare i compiti!"
         }
@@ -498,7 +494,7 @@
               "hint": "Vorrei + infinito.",
               "keywords": [
                 "vorrei",
-                "prenotare"
+                "prenotare|camera"
               ]
             },
             {
@@ -510,8 +506,8 @@
               "text": "Dal dieci al dodici maggio. Mi chiamo {name}.",
               "hint": "Dal … al …",
               "keywords": [
-                "dal",
-                "mi chiamo"
+                "dal|da|fino",
+                "mi chiamo|sono"
               ]
             },
             {
@@ -523,8 +519,7 @@
               "text": "Sì, mi piacerebbe avere una camera tranquilla, se possibile.",
               "hint": "Mi piacerebbe + infinito.",
               "keywords": [
-                "mi piacerebbe",
-                "camera"
+                "mi piacerebbe|vorrei"
               ]
             },
             {

@@ -156,8 +156,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa ti piace mangiare? Di' due cose.",
           "keywords": [
-            "mi piace",
-            "mi piacciono"
+            "mi piace|mi piacciono"
           ],
           "modelAnswer": "Mi piace la pasta. Mi piacciono anche i dolci."
         }
@@ -681,10 +680,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Quante volte alla settimana fai sport? Di' una frase.",
           "keywords": [
-            "volte",
-            "settimana",
-            "mai",
-            "spesso"
+            "volta|volte|mai|spesso|ogni|tutti i giorni|sempre"
           ],
           "modelAnswer": "Faccio sport due volte alla settimana."
         }
@@ -833,7 +829,8 @@
           "answers": [
             "mai"
           ],
-          "explanation": "Non … mai means never."
+          "explanation": "Non … mai means never.",
+          "hint": "never"
         },
         {
           "type": "roleplay",

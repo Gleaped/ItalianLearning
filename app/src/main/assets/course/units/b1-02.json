@@ -163,8 +163,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Dove fai la spesa di solito: al mercato, al supermercato o nei negozi sotto casa? Quando ci vai e come ci vai?",
           "keywords": [
-            "ci vado",
-            "di solito"
+            "ci vado|ci vengo|ci passo",
+            "di solito|spesso|sempre"
           ],
           "modelAnswer": "Di solito faccio la spesa al supermercato vicino a casa. Ci vado il venerdì sera, a piedi. Al mercato invece ci vado solo il sabato, quando ho più tempo."
         }
@@ -345,7 +345,7 @@
               "text": "Buongiorno. Vorrei dei pomodori per l'insalata.",
               "hint": "Ask for some tomatoes (dei pomodori).",
               "keywords": [
-                "vorrei",
+                "vorrei|mi dà|prendo",
                 "pomodori"
               ]
             },
@@ -384,8 +384,8 @@
               "text": "Sì, basta così, grazie. Quant'è?",
               "hint": "That is all; ask how much.",
               "keywords": [
-                "basta così",
-                "quant'è"
+                "basta|nient'altro",
+                "quant'è|quanto"
               ]
             },
             {
@@ -555,7 +555,7 @@
           "prompt": "Quanto tempo ci metti per andare al supermercato o al mercato più vicino? E con i mezzi pubblici, quanto ci vuole?",
           "keywords": [
             "ci metto",
-            "ci vogliono"
+            "ci vogliono|ci vuole"
           ],
           "modelAnswer": "A piedi ci metto dieci minuti, quindi ci vado quasi sempre a piedi. Con l'autobus ci vogliono solo cinque minuti, ma bisogna aspettarlo e spesso è in ritardo."
         }
@@ -747,8 +747,8 @@
               "text": "Mi sembra una bella idea. Ci pensi tu o ci penso io?",
               "hint": "Say it is a nice idea and ask who takes care of it.",
               "keywords": [
-                "ci pensi",
-                "ci penso"
+                "bella idea|buona idea|ottima idea",
+                "ci pensi|ci penso"
               ]
             },
             {

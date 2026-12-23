@@ -157,8 +157,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Ieri sei andato dal medico. Riferisci a un amico due cose che ti ha detto.",
           "keywords": [
-            "mi ha detto che",
-            "aveva"
+            "mi ha detto|ha detto",
+            "aveva|avevo|era|dovevo|di"
           ],
           "modelAnswer": "Il medico mi ha detto che avevo solo un'influenza. Mi ha detto anche che non era niente di grave."
         }
@@ -497,7 +497,7 @@
               "hint": "Report a second promise.",
               "keywords": [
                 "avrebbe",
-                "richiamato"
+                "richiamato|telefonato|chiamato"
               ]
             },
             {
@@ -676,8 +676,8 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Ricordi la tua prima lezione di italiano? Riferisci due domande dell'insegnante e un consiglio.",
           "keywords": [
-            "mi ha chiesto",
-            "di"
+            "mi ha chiesto|ci ha chiesto",
+            "mi ha detto di|ci ha detto di|mi ha consigliato di|ci ha consigliato di"
           ],
           "modelAnswer": "L'insegnante mi ha chiesto da dove venivo e perché studiavo l'italiano. Poi mi ha detto di ascoltare la radio italiana ogni giorno."
         }
@@ -786,7 +786,8 @@
           "instruction": "Completa la frase.",
           "sentence": "«Ho visto Anna ieri.» → Marco ha detto che aveva visto Anna ___.",
           "answers": [
-            "il giorno prima"
+            "il giorno prima",
+            "il giorno precedente"
           ],
           "explanation": "Ieri becomes il giorno prima in reported speech."
         },

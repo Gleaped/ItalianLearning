@@ -505,7 +505,7 @@
               "text": "Mi rendo conto che non è colpa sua, ma mi aspettavo che l'annuncio fosse corretto. Il venti per cento mi sembra poco.",
               "hint": "Riconosci il suo punto, poi esprimi l'aspettativa delusa.",
               "keywords": [
-                "mi aspettavo che",
+                "mi aspettavo che|speravo che|pensavo che",
                 "fosse"
               ]
             },
@@ -518,8 +518,8 @@
               "text": "Se mi rimborsaste il quaranta per cento, considererei chiusa la questione.",
               "hint": "Fai una proposta con se + congiuntivo imperfetto.",
               "keywords": [
-                "se mi rimborsaste",
-                "considererei"
+                "se mi rimborsaste|se mi restituiste|se mi deste",
+                "considererei|accetterei|sarei"
               ]
             },
             {
@@ -531,8 +531,8 @@
               "text": "Va bene, accetto il trenta per cento, purché mi mandiate la conferma per email.",
               "hint": "Accetta, ma metti una condizione con purché.",
               "keywords": [
-                "purché",
-                "conferma"
+                "purché|a condizione che|a patto che",
+                "conferma|mandiate|email"
               ]
             }
           ]
@@ -713,8 +713,8 @@
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",
           "prompt": "Racconta una vacanza o una giornata che è andata diversamente da come pensavi.",
           "keywords": [
-            "pensavo che",
-            "avrei"
+            "pensavo che|credevo che|speravo che|mi aspettavo che|pensavo di",
+            "avrei|sarei|invece|avrebbe|sarebbe"
           ],
           "modelAnswer": "Pensavo che l'albergo fosse vicino al mare, invece era a cinque chilometri. In più ha piovuto per tre giorni. Se l'avessi saputo, avrei scelto un altro posto. Alla fine, però, abbiamo mangiato benissimo e ci siamo divertiti lo stesso."
         }

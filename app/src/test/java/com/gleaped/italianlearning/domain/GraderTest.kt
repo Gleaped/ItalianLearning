@@ -136,4 +136,16 @@ class GraderTest {
         assertEquals(Verdict.WRONG, Grader.gradeFreeWrite(40, 30, 0, 3))
         assertEquals(4, AnswerNormalizer.wordCount("Il mio bar preferito — "))
     }
+
+    @Test
+    fun oneOfSeveralWordsForTheSameJobIsEnough() {
+        val words = listOf("penso che|secondo me", "perché")
+        assertEquals(Verdict.CORRECT, Grader.gradeKeywords(listOf("Secondo me è bello perché è tranquillo"), words).first)
+        assertEquals("penso che / secondo me", Grader.keywordLabel(words.first()))
+    }
+
+    @Test
+    fun aWholeSentenceWithoutTheSuggestedWordsIsNotWrong() {
+        assertEquals(Verdict.ALMOST, Grader.gradeKeywords(listOf("la mia casa era grande e luminosa"), listOf("abitavo")).first)
+    }
 }

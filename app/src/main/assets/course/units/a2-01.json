@@ -197,8 +197,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Che cosa stai facendo adesso? Dillo in due frasi.",
           "keywords": [
-            "sto",
-            "stiamo"
+            "sto|stiamo|mi sto"
           ],
           "modelAnswer": "Sto studiando italiano e sto ascoltando la musica."
         }
@@ -386,7 +385,7 @@
               "text": "Sto preparando la pasta.",
               "hint": "Same verb as the question: preparare.",
               "keywords": [
-                "sto preparando"
+                "sto preparando|sto cucinando|sto facendo"
               ]
             },
             {
@@ -561,8 +560,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Sei in ritardo e un amico ti telefona. Spiega che cosa stai facendo.",
           "keywords": [
-            "mi sto",
-            "sto"
+            "mi sto|sto"
           ],
           "modelAnswer": "Scusa, sto arrivando! Mi sto mettendo le scarpe e poi esco."
         }
