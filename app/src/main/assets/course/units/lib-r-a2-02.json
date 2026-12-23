@@ -25,7 +25,7 @@
               "options": [
                 "Domani",
                 "Il mese prossimo",
-                "Tra un anno"
+                "Tra un anno esatto"
               ],
               "answer": 1
             },
@@ -43,7 +43,7 @@
               "options": [
                 "Un profumo",
                 "Un corso di cucina",
-                "Un viaggio"
+                "Un viaggio con le amiche"
               ],
               "answer": 1
             },
@@ -51,7 +51,7 @@
               "question": "Dove si fanno le lezioni?",
               "options": [
                 "In una scuola in centro",
-                "A casa di Giulia",
+                "A casa di una sua amica",
                 "Al ristorante"
               ],
               "answer": 0
@@ -191,7 +191,7 @@
             {
               "question": "Che cosa farà ad agosto?",
               "options": [
-                "Un viaggio",
+                "Un viaggio in Inghilterra",
                 "Un corso d'inglese",
                 "Niente"
               ],
@@ -333,7 +333,7 @@
             {
               "question": "Che cosa pensa la moglie?",
               "options": [
-                "Che la bici è meglio",
+                "Che la bici fa bene alla salute",
                 "Che la macchina è più sicura",
                 "Che costa troppo"
               ],
@@ -456,7 +456,7 @@
             {
               "question": "Che cosa farà sul balcone?",
               "options": [
-                "Una festa",
+                "Una festa con i vicini",
                 "Il bucato",
                 "Colazione e piante"
               ],

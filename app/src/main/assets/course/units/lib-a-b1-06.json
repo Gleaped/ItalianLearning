@@ -33,7 +33,7 @@
             "Per chi ama l'orto, anche con un balcone",
             "Per chi ha un grande giardino",
             "Per i cuochi professionisti",
-            "Per chi vende pomodori"
+            "Per chi vende frutta e verdura al mercato"
           ],
           "answer": 0,
           "explanation": "Si sente: «Benvenuti a un nuovo episodio di Mani nella terra, il podcast per chi ama l'orto, anche se ha solo un balcone.»"
@@ -45,7 +45,7 @@
           "audioText": "Benvenuti a un nuovo episodio di Mani nella terra, il podcast per chi ama l'orto, anche se ha solo un balcone. Oggi parliamo di pomodori, ehm, perché ho ricevuto tante domande. Primo: i pomodori vogliono sole, almeno sei ore al giorno, quindi mettete i vasi a sud. Secondo: non annaffiate le foglie, ma solo la terra, e meglio la mattina presto. Terzo errore comune, quello che faccio anch'io ogni anno: piantare troppo presto. Il freddo di aprile fa male alle piantine, quindi aspettate maggio. Se avete poco spazio, scegliete i pomodorini, che crescono bene anche in un vaso di quaranta centimetri. Alla fine dell'estate, lasciate seccare un pomodoro e conservate i semi per l'anno dopo. Nella prossima puntata parleremo di basilico. Ciao a tutti, e buon lavoro nell'orto.",
           "question": "Quante ore di sole vogliono i pomodori?",
           "options": [
-            "Almeno due ore",
+            "Almeno due ore la mattina",
             "Otto ore al giorno",
             "Almeno sei ore al giorno",
             "Solo la mattina"
@@ -77,7 +77,7 @@
           "options": [
             "Mangiarlo subito",
             "Metterlo nel basilico",
-            "Venderlo al mercato",
+            "Venderlo al mercato insieme al basilico",
             "Conservare i semi per l'anno dopo"
           ],
           "answer": 3,
@@ -232,7 +232,7 @@
           "question": "Com'è il sentiero dopo la prima ora?",
           "options": [
             "Ripido e con molte pietre",
-            "Facile e in discesa",
+            "Facile, in discesa e all'ombra",
             "Largo e pianeggiante",
             "Chiuso per lavori"
           ],
@@ -247,7 +247,7 @@
           "question": "Dove si trova l'acqua?",
           "options": [
             "Al parcheggio",
-            "Dopo il rifugio",
+            "Subito dopo il rifugio, sulla destra",
             "In cima alla valle",
             "A una fontana a metà strada"
           ],
@@ -261,7 +261,7 @@
           "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate anche una giacca, anche se fa caldo. Alla prossima!",
           "question": "Perché conviene partire presto?",
           "options": [
-            "Il rifugio chiude alle otto",
+            "Il rifugio chiude alle otto e poi non si mangia",
             "Nel pomeriggio ci sono spesso temporali",
             "Fa troppo freddo la mattina",
             "Il parcheggio è piccolo"
@@ -327,7 +327,7 @@
             "Sciolto, ma non caldo",
             "Freddo e duro",
             "Molto caldo",
-            "In pezzi"
+            "Tagliato in piccoli pezzi"
           ],
           "answer": 0,
           "explanation": "Si sente: «In una ciotola mescolate due uova con centocinquanta grammi di zucchero, finché diventano chiare, quindi aggiungete cento grammi di burro sciolto, ma non caldo, mi raccomando.»"
@@ -403,7 +403,7 @@
           "question": "Perché l'orario è diverso dal solito?",
           "options": [
             "Silvia ha un impegno",
-            "La biblioteca chiude presto",
+            "La biblioteca chiude presto per tutta l'estate",
             "C'è poco tempo per leggere",
             "La sala è occupata da un corso di disegno"
           ],
@@ -447,7 +447,7 @@
           "audioText": "Ciao a tutti, sono Silvia, del club del libro della biblioteca di quartiere. Vi scrivo per l'incontro di questo mese. Ci vediamo giovedì sera, alle venti e trenta, e non alle venti come al solito, perché la sala è occupata da un corso di disegno. Il libro è, ehm, quello che abbiamo scelto a giugno, un romanzo sulla vita di una famiglia di pescatori. Chi non è riuscito a finirlo non deve preoccuparsi, perché parleremo soprattutto dei primi capitoli. Come sempre, ognuno porta qualcosa da bere o da mangiare, ma questa volta niente dolci, perché ne abbiamo già troppi! Ah, una novità: il mese prossimo l'autrice del libro verrà a trovarci, quindi preparate tante domande. Rispondete a questo messaggio se venite, così sappiamo quante sedie servono. Grazie, a giovedì!",
           "question": "Quale novità annuncia Silvia?",
           "options": [
-            "Cambia il libro",
+            "Dal prossimo mese cambia il libro",
             "Il mese prossimo verrà l'autrice",
             "Si cambia sala per sempre",
             "Ci sarà una cena"
@@ -512,7 +512,7 @@
           "options": [
             "Una sfilata di trattori antichi",
             "La messa",
-            "Il pranzo con musica",
+            "Il pranzo con la musica in piazza",
             "Una gara di corsa"
           ],
           "answer": 0,

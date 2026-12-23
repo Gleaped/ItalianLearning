@@ -315,7 +315,7 @@
             {
               "question": "Quando sarà chiuso il centro alle auto?",
               "options": [
-                "Ogni giorno.",
+                "Tutti i giorni dell'anno.",
                 "Nei giorni festivi.",
                 "Solo d'estate.",
                 "Solo di notte."
@@ -338,7 +338,7 @@
                 "Il sindaco.",
                 "L'assessore alla mobilità.",
                 "I residenti.",
-                "L'ufficio traffico."
+                "L'ufficio traffico del Comune."
               ],
               "answer": 1
             }
@@ -653,7 +653,7 @@
             {
               "question": "Che cosa bisogna fare con le biciclette?",
               "options": [
-                "Lasciarle nel cortile.",
+                "Lasciarle nel cortile, lontano dal muro.",
                 "Spostarle in cantina entro domenica 9.",
                 "Portarle alla ditta.",
                 "Venderle."

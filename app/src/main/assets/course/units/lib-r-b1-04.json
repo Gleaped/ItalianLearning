@@ -27,7 +27,7 @@
               "question": "Che cosa consigliano i medici in caso di dolore improvviso?",
               "options": [
                 "Restare a letto per giorni",
-                "Prendere medicine per un mese",
+                "Prendere medicine per un mese, senza interrompere",
                 "Muoversi un po', per esempio camminare",
                 "Non fare nessuna attività"
               ],
@@ -38,7 +38,7 @@
               "options": [
                 "Se il dolore dura più di due settimane",
                 "Se il materasso è duro",
-                "Se si lavora al computer",
+                "Se si lavora al computer più di otto ore",
                 "Se si solleva un peso"
               ],
               "answer": 0
@@ -56,7 +56,7 @@
             {
               "question": "Che cosa offre l'ambulatorio?",
               "options": [
-                "Visite a pagamento il sabato",
+                "Visite a pagamento il sabato mattina, su prenotazione",
                 "Medicine gratuite",
                 "Incontri gratuiti di ginnastica dolce, senza prenotazione",
                 "Un corso di cucina"
@@ -125,7 +125,7 @@
               "options": [
                 "Voleva vincere una gara",
                 "Una collega l'ha invitata e si sentiva stanca",
-                "Il medico gliel'aveva ordinato",
+                "Il medico gliel'aveva ordinato dopo una visita",
                 "Suo marito correva già"
               ],
               "answer": 1
@@ -133,7 +133,7 @@
             {
               "question": "Quando si allenava durante la settimana?",
               "options": [
-                "Di sera, dopo il lavoro",
+                "Di sera, dopo il lavoro, quando il marito stava con i bambini",
                 "Nella pausa pranzo",
                 "Di notte",
                 "Quasi sempre alle sei, prima che i bambini si svegliassero"
@@ -146,7 +146,7 @@
                 "Ha avuto una crisi, ma è arrivata al traguardo",
                 "Si è fermata e ha abbandonato la gara",
                 "Ha vinto la gara",
-                "È caduta e si è fatta male"
+                "È caduta, si è fatta male e l'hanno portata via"
               ],
               "answer": 0
             },
@@ -223,7 +223,7 @@
                 "La palestra chiude un'ora prima",
                 "La palestra apre un'ora prima, alle 6.30",
                 "La palestra apre solo di pomeriggio",
-                "Il sabato la palestra resta chiusa"
+                "Il sabato la palestra resta chiusa per lavori"
               ],
               "answer": 1
             },
@@ -231,7 +231,7 @@
               "question": "Che cosa succede la domenica?",
               "options": [
                 "La palestra apre dalle 9 alle 18",
-                "Ci sono solo corsi di yoga",
+                "Ci sono solo corsi di yoga, la mattina presto",
                 "L'ingresso è gratuito",
                 "La palestra resta chiusa tutto il giorno"
               ],
@@ -240,7 +240,7 @@
             {
               "question": "Che cosa succede dopo tre assenze senza avviso?",
               "options": [
-                "Si paga una multa",
+                "Si paga una multa di dieci euro alla reception",
                 "Non si può prenotare per una settimana",
                 "Si perde l'iscrizione",
                 "Si cambia corso"
@@ -317,7 +317,7 @@
             {
               "question": "Che cosa faceva Franco ogni domenica prima?",
               "options": [
-                "Andava in collina con il cane",
+                "Andava in collina con il cane di un vicino",
                 "Comprava il giornale e tornava a casa",
                 "Cucinava per i vicini",
                 "Visitava la moglie"
@@ -328,7 +328,7 @@
               "question": "Perché è andato al paese vicino?",
               "options": [
                 "Perché voleva incontrare una donna",
-                "Perché doveva andare dal veterinario",
+                "Perché doveva portare il cane dal veterinario di quel paese",
                 "Perché aveva sete",
                 "Perché l'edicola sotto casa non aveva più copie del giornale"
               ],
@@ -348,7 +348,7 @@
               "question": "Che cosa ha capito alla fine?",
               "options": [
                 "Che il paese vicino è meglio",
-                "Che i cani sono difficili da educare",
+                "Che i cani sono più difficili da educare di quanto pensava",
                 "Che le cose più belle sono spesso quelle non programmate",
                 "Che bisogna sempre comprare il giornale"
               ],

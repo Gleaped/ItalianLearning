@@ -55,7 +55,7 @@
           "audioText": "Allora, ragazzi, questo è il programma per il weekend. Sabato mattina ci troviamo alle nove alla stazione e prendiamo il treno per Bergamo. Visitiamo la città alta e pranziamo in una trattoria tipica. Nel pomeriggio facciamo una passeggiata sulle mura. Domenica, invece, ci riposiamo: chi vuole può andare in piscina, chi preferisce può restare in albergo. La cena di domenica è alle otto in un ristorante vicino al mare. Se avete domande, scrivetemi un messaggio entro giovedì.",
           "question": "Che cosa si può fare domenica?",
           "options": [
-            "Visitare un museo",
+            "Visitare un museo con una guida",
             "Andare in piscina o riposare",
             "Prendere il treno"
           ],
@@ -131,7 +131,7 @@
           "question": "Quando è il colloquio?",
           "options": [
             "Giovedì alle nove",
-            "Lunedì alle undici",
+            "Lunedì alle undici e trenta",
             "Martedì alle dieci e trenta"
           ],
           "answer": 2,
@@ -158,7 +158,7 @@
           "audioText": "Buongiorno, parlo con la signora Fabbri? Sono Luca Ricci, dell'azienda Tecnomed. Ho letto il suo curriculum e vorrei invitarla a un colloquio. Il colloquio è fissato per martedì prossimo alle dieci e trenta, nel nostro ufficio in via Milano, numero ventidue. Porti il documento di identità e una copia del curriculum. Il colloquio dura circa quarantacinque minuti e incontrerà due persone. Se la data non va bene, può scrivermi una mail. Grazie e a presto.",
           "question": "Quanto dura il colloquio?",
           "options": [
-            "Due ore",
+            "Un po' più di due ore e mezza",
             "Circa quarantacinque minuti",
             "Dieci minuti"
           ],
@@ -248,7 +248,7 @@
           "question": "Dov'è il negozio?",
           "options": [
             "In piazza",
-            "Vicino alla stazione",
+            "In piazza, davanti alla stazione",
             "In via Dante, vicino al cinema"
           ],
           "answer": 2,
@@ -309,7 +309,7 @@
           "question": "Che cosa cucina?",
           "options": [
             "Una pizza",
-            "Del pesce",
+            "Del pesce con le patate",
             "Una lasagna e un dolce"
           ],
           "answer": 2,
@@ -324,7 +324,7 @@
           "options": [
             "Il dolce",
             "Una bottiglia di vino rosso",
-            "Il pane"
+            "Il pane e una bottiglia d'acqua"
           ],
           "answer": 1,
           "explanation": "Si sente: «Se hai tempo, portane una bottiglia di rosso.»"

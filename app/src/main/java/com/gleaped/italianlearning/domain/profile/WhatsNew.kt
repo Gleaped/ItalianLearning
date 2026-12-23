@@ -38,6 +38,7 @@ object WhatsNew {
         WhatsNewNote(30, "New: the people in Conversazione understand far more of what you say. They notice bad news, hear what you turned down, answer more of your questions, and take any name or town."),
         WhatsNewNote(31, "New: four more conversations for beginners (an ice cream, a taxi, a classmate, a hotel). And one session in four is now built around a text to read or listen to."),
         WhatsNewNote(32, "New: fill-in questions say which form they want, and questions with two possible answers now accept both. The voices read only the Italian: no names, slashes or English tasks."),
+        WhatsNewNote(33, "New: tap words into a text instead of typing them, and other good word orders count as right. The first day is a full session, and the longest answer is no longer a giveaway."),
     )
 
     /** The newest note the learner has not dismissed yet. */

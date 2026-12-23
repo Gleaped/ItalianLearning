@@ -56,7 +56,7 @@
             {
               "question": "Che cosa farà a dicembre?",
               "options": [
-                "Riprenderà l'auto ogni giorno",
+                "Riprenderà l'auto ogni giorno, anche in centro",
                 "Userà l'autobus due giorni a settimana",
                 "Smetterà di scrivere il blog",
                 "Andrà al lavoro a piedi"
@@ -123,7 +123,7 @@
             {
               "question": "Perché scrive Elena?",
               "options": [
-                "Per disdire il contratto d'affitto",
+                "Per disdire il contratto d'affitto prima della fine",
                 "Per chiedere di risolvere un problema alla caldaia",
                 "Per chiedere uno sconto sull'affitto",
                 "Per invitare il padrone di casa"
@@ -133,7 +133,7 @@
             {
               "question": "Che cosa ha risposto la segreteria dell'assistenza?",
               "options": [
-                "Il tecnico verrà domani mattina",
+                "Il tecnico verrà domani mattina, ma soltanto se lei è in casa",
                 "Il numero non è più attivo",
                 "La caldaia è ancora in garanzia",
                 "Il tecnico potrebbe venire solo la settimana prossima"
@@ -146,14 +146,14 @@
                 "In casa ci sono la figlia con la tosse e il freddo",
                 "Deve lasciare l'appartamento",
                 "Aspetta degli ospiti",
-                "Il tecnico costa troppo"
+                "Il tecnico costa troppo e lei non può pagare"
               ],
               "answer": 0
             },
             {
               "question": "A quale condizione può anticipare la spesa?",
               "options": [
-                "Se il padrone di casa viene di persona",
+                "Se il padrone di casa viene di persona a vedere la caldaia",
                 "Se il tecnico lavora di sera",
                 "Se viene rimborsata con l'affitto e riceve la fattura",
                 "Se può cambiare appartamento"
@@ -223,7 +223,7 @@
                 "Il comune ha ricevuto fondi europei",
                 "Alcuni studenti hanno raccolto duecento firme",
                 "I custodi hanno fatto una proposta",
-                "Un'università ha imposto il nuovo orario"
+                "Un'università ha imposto il nuovo orario al comune"
               ],
               "answer": 1
             },
@@ -242,7 +242,7 @@
               "options": [
                 "Temono rumore e disordine fuori dalla biblioteca",
                 "Pensano che la biblioteca costi troppo",
-                "Credono che ci siano pochi custodi",
+                "Credono che ci siano pochi custodi per tanti studenti",
                 "Non sono stati avvisati dell'orario"
               ],
               "answer": 0
@@ -251,7 +251,7 @@
               "question": "Che cosa succederà se l'esperimento andrà bene?",
               "options": [
                 "La caffetteria chiuderà",
-                "L'esperimento durerà due anni",
+                "L'esperimento durerà due anni, con gli stessi orari",
                 "Si aprirà una seconda biblioteca",
                 "Gli orari lunghi potranno diventare permanenti"
               ],
@@ -328,7 +328,7 @@
               "question": "Come descrive l'ufficio?",
               "options": [
                 "Piccolo e luminoso, con una finestra sul cortile",
-                "Grande e moderno, in centro",
+                "Grande e moderno, in centro, con molti colleghi giovani",
                 "Buio e rumoroso",
                 "Piccolo e senza finestre"
               ],
@@ -339,7 +339,7 @@
               "options": [
                 "Anche lei era arrivata in ritardo",
                 "Anche lei, il primo giorno, aveva sbagliato il nome del direttore",
-                "Anche lei aveva perso dei documenti",
+                "Anche lei aveva perso dei documenti importanti il primo giorno",
                 "Anche lei aveva saltato il pranzo"
               ],
               "answer": 1

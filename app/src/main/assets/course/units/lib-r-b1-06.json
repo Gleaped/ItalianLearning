@@ -38,7 +38,7 @@
               "options": [
                 "Osservava i vicini",
                 "Guardava le macchine in strada",
-                "Cercava gli uccelli",
+                "Cercava gli uccelli sugli alberi e li disegnava su un quaderno",
                 "Guardava la luna e fingeva di essere un astronauta"
               ],
               "answer": 3
@@ -47,7 +47,7 @@
               "question": "Com'era il gioco quando era bambino?",
               "options": [
                 "Costoso e moderno",
-                "Solo in casa, davanti alla televisione",
+                "Solo in casa: passava i pomeriggi davanti alla televisione",
                 "Semplice: bastavano un pallone, del gesso e la fantasia",
                 "Sempre con un adulto"
               ],
@@ -58,7 +58,7 @@
               "options": [
                 "Sentire i racconti dei giochi del cortile",
                 "Vendere le macchinine",
-                "Comprare un telescopio",
+                "Comprare un telescopio nuovo con il nonno",
                 "Dormire in soffitta"
               ],
               "answer": 0
@@ -155,7 +155,7 @@
               "options": [
                 "Entrando in macchina in piazza",
                 "Lasciando l'auto al campo sportivo e usando la navetta",
-                "Pagando un parcheggio vicino al municipio",
+                "Pagando un parcheggio vicino al municipio prima di mezzogiorno",
                 "Arrivando dopo mezzanotte"
               ],
               "answer": 1
@@ -221,7 +221,7 @@
               "question": "Perché l'autrice è entrata nel negozio?",
               "options": [
                 "Voleva vendere dei vestiti",
-                "Cercava un regalo di compleanno",
+                "Cercava un regalo di compleanno per un'amica",
                 "Aspettava un'amica",
                 "Cercava una giacca di jeans a poco prezzo"
               ],
@@ -230,7 +230,7 @@
             {
               "question": "Quali sono i punti di forza del negozio?",
               "options": [
-                "La grandezza e i camerini",
+                "La grandezza del locale e i camerini molto comodi",
                 "I prezzi bassi e la qualità degli articoli",
                 "L'orario di apertura",
                 "I vestiti di marca nuovi"
@@ -250,7 +250,7 @@
             {
               "question": "Che cosa consiglia di fare l'autrice?",
               "options": [
-                "Andare il sabato pomeriggio",
+                "Andare il sabato pomeriggio con un'amica",
                 "Comprare solo borse",
                 "Andare di mattina nei giorni feriali",
                 "Portare una tenda"
@@ -318,7 +318,7 @@
               "question": "Perché Marta si è iscritta al corso?",
               "options": [
                 "Voleva cambiare lavoro",
-                "Un'amica glielo aveva consigliato",
+                "Un'amica infermiera glielo aveva consigliato",
                 "Dopo i turni di notte non riusciva a rilassarsi",
                 "Cercava un modo per guadagnare"
               ],
@@ -340,7 +340,7 @@
                 "Compra nuovi attrezzi",
                 "Li dà a un'associazione che aiuta le famiglie dei malati",
                 "Paga il corso",
-                "Li tiene per le vacanze"
+                "Li tiene per le vacanze che farà con i colleghi dell'ospedale"
               ],
               "answer": 1
             },
@@ -349,7 +349,7 @@
               "options": [
                 "Comprare un forno",
                 "Lasciare il lavoro",
-                "Vendere subito i pezzi",
+                "Vendere subito i primi pezzi ai mercatini",
                 "Non aspettarsi subito risultati perfetti"
               ],
               "answer": 3

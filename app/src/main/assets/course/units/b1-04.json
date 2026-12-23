@@ -108,7 +108,7 @@
             {
               "question": "Che cosa è successo lunedì?",
               "options": [
-                "Davide ha cambiato l'indirizzo in banca.",
+                "Davide ha cambiato l'indirizzo in banca e alle poste.",
                 "Davide non è riuscito a fare quello che voleva.",
                 "Davide ha ritirato un pacco.",
                 "Davide ha conosciuto i vicini."
@@ -131,7 +131,7 @@
                 "Li ho incontrati per la prima volta.",
                 "Sapevo già chi erano.",
                 "Ho saputo che erano arrivati.",
-                "Li ho aiutati a traslocare."
+                "Li ho aiutati a portare le scatole in casa."
               ],
               "answer": 0
             },

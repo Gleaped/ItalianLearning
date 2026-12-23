@@ -60,7 +60,7 @@
           "audioText": "Ciao nonna, sono Chiara, tanti auguri di buon compleanno! Settantacinque anni, non ci credo, non li dimostri per niente. Ehm, ti chiamo perché stamattina non sono riuscita a venire: ho l'esame alle dieci, e sono ancora in università. Però vengo stasera, verso le sei, e porto la torta che ti piace, quella al cioccolato con le nocciole. Ho chiamato anche lo zio Franco, mi ha detto che arriva da Torino con il treno delle quattro. Non dire niente a mamma, ma ho comprato anche un regalo, una sciarpa azzurra, spero che ti piaccia. Se hai bisogno di qualcosa dal supermercato, scrivimi, passo prima di arrivare. Non ti stancare in cucina, per favore: ordiniamo la pizza. Un bacione grande, a stasera!",
           "question": "Che torta porta Chiara?",
           "options": [
-            "Alla frutta",
+            "Alla frutta, con la panna fresca",
             "Al cioccolato con le nocciole",
             "Alla crema",
             "Di mele"
@@ -123,7 +123,7 @@
           "audioText": "Ciao Paola, sono Andrea, hai un minuto? Ti volevo dare una bella notizia: ci sposiamo! Io e Laura abbiamo deciso di fare la festa il ventitré maggio, un sabato, in una cascina vicino al fiume. La cerimonia è alle quattro del pomeriggio, ehm, nel giardino, e poi c'è la cena. Se piove, ci spostiamo nella sala interna, quindi non preoccuparti. Ti prego, non portare regali grandi: abbiamo già tutto in casa, e preferiamo un contributo per il viaggio di nozze. Vestito? Elegante ma comodo, perché alla fine si balla! Per la cascina ci sono pochi posti, quindi ti chiedo di confermare entro la fine del mese. Se vuoi dormire lì, ci sono sei camere, però si prenotano subito. Ti abbraccio forte, e scusa se sono emozionato.",
           "question": "Dove si fa la festa?",
           "options": [
-            "In un ristorante in città",
+            "In un ristorante elegante in città",
             "In una cascina vicino al fiume",
             "In una chiesa",
             "Al mare"
@@ -139,7 +139,7 @@
           "question": "A che ora è la cerimonia?",
           "options": [
             "Alle quattro del pomeriggio",
-            "Alle sei di sera",
+            "Alle sei e mezza di sera",
             "A mezzogiorno",
             "Alle tre di notte"
           ],
@@ -153,7 +153,7 @@
           "audioText": "Ciao Paola, sono Andrea, hai un minuto? Ti volevo dare una bella notizia: ci sposiamo! Io e Laura abbiamo deciso di fare la festa il ventitré maggio, un sabato, in una cascina vicino al fiume. La cerimonia è alle quattro del pomeriggio, ehm, nel giardino, e poi c'è la cena. Se piove, ci spostiamo nella sala interna, quindi non preoccuparti. Ti prego, non portare regali grandi: abbiamo già tutto in casa, e preferiamo un contributo per il viaggio di nozze. Vestito? Elegante ma comodo, perché alla fine si balla! Per la cascina ci sono pochi posti, quindi ti chiedo di confermare entro la fine del mese. Se vuoi dormire lì, ci sono sei camere, però si prenotano subito. Ti abbraccio forte, e scusa se sono emozionato.",
           "question": "Che cosa preferiscono gli sposi come regalo?",
           "options": [
-            "Un oggetto per la casa",
+            "Un oggetto per la casa scelto da una lista",
             "Un grande regalo",
             "Dei fiori",
             "Un contributo per il viaggio di nozze"
@@ -219,7 +219,7 @@
             "Nelle classi",
             "In mensa",
             "Nell'aula magna",
-            "In palestra"
+            "Nella palestra della scuola"
           ],
           "answer": 2,
           "explanation": "Si sente: «L'incontro è alle diciassette e trenta, nell'aula magna, e non nelle classi, perché ci sono tanti argomenti.»"
@@ -247,7 +247,7 @@
           "question": "Che cosa può fare un genitore che non può venire?",
           "options": [
             "Portare i bambini",
-            "Chiamare la preside",
+            "Chiamare la preside la sera",
             "Venire il giorno dopo",
             "Mandare una delega firmata"
           ],
@@ -355,7 +355,7 @@
           "question": "Che cosa ha visto il bambino dopo due ore?",
           "options": [
             "Una casa illuminata",
-            "La luce di un'auto",
+            "La luce di un'auto lontana",
             "La lanterna della madre",
             "La luna"
           ],
@@ -403,7 +403,7 @@
           "question": "Qual è la notizia buona?",
           "options": [
             "Hanno una camera con vista sul mare senza costi in più",
-            "Il volo parte prima",
+            "Il volo parte due ore prima e non devono pagare niente",
             "L'auto è gratis",
             "L'albergo costa meno"
           ],
@@ -432,7 +432,7 @@
           "audioText": "Buongiorno, signor Bianchi, sono Elena dell'agenzia Orizzonti, la chiamo per il viaggio in Puglia. Ho una notizia buona e una meno buona. Quella buona è che l'albergo ci ha dato una camera con vista sul mare, senza costi in più. Quella meno buona è che il volo di andata è stato spostato: non parte più alle otto, ma alle dieci e venti, ehm, quindi arriverete a Bari verso mezzogiorno. Il noleggio dell'auto resta prenotato, con ritiro in aeroporto, e costa trecento euro per cinque giorni. Vi ricordo che serve la patente e una carta di credito, non basta il bancomat. Il saldo, cioè il resto da pagare, è di ottocento euro, e va versato entro dieci giorni. Se ha dubbi, mi scriva, oppure venga in agenzia: siamo aperti anche il sabato mattina. Buona giornata e grazie.",
           "question": "Che cosa serve per noleggiare l'auto?",
           "options": [
-            "Il passaporto e il bancomat",
+            "Il passaporto e il bancomat, più un documento",
             "La patente e una carta di credito",
             "Solo la patente",
             "Una prenotazione dell'albergo"

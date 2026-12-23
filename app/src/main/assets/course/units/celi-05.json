@@ -246,7 +246,7 @@
             {
               "question": "Che cosa dovevano fare gli acquirenti?",
               "options": [
-                "Pagare le tasse per dieci anni",
+                "Pagare le tasse comunali per dieci anni",
                 "Ristrutturare la casa entro tre anni",
                 "Aprire un bed and breakfast",
                 "Iscrivere i figli alla scuola"
@@ -673,7 +673,7 @@
           "options": [
             "Annullare la cena",
             "Modificare la prenotazione senza perdere la caparra",
-            "Prenotare per altre dieci persone",
+            "Prenotare un secondo tavolo per altre dieci persone",
             "Lamentarsi del cibo"
           ],
           "answer": 1,

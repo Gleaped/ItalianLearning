@@ -336,7 +336,7 @@
               "question": "Qual è la posizione dell'autore?",
               "options": [
                 "È favorevole e propone una sperimentazione.",
-                "È contrario alla zona pedonale.",
+                "È contrario perché i commercianti ci perderebbero.",
                 "Non ha un'opinione.",
                 "Vuole più parcheggi in centro."
               ],
@@ -348,7 +348,7 @@
                 "rafforzare l'idea che il centro diventa più vivo.",
                 "introdurre un esempio.",
                 "concludere il ragionamento.",
-                "riportare l'opinione dei commercianti."
+                "riportare l'opinione dei commercianti del centro."
               ],
               "answer": 0
             },
@@ -357,7 +357,7 @@
               "options": [
                 "Una spiegazione del perché il dibattito si blocca.",
                 "Una proposta concreta.",
-                "Un'opinione contraria.",
+                "Un'opinione contraria a quella detta nella frase prima.",
                 "Un dato statistico."
               ],
               "answer": 0
@@ -695,7 +695,7 @@
           "options": [
             "È d'accordo sull'idea, ma pensa che i tempi non siano realistici.",
             "È completamente d'accordo.",
-            "È contrario all'idea.",
+            "È contrario all'idea, ma non vuole dirlo davanti ai colleghi.",
             "Vuole aumentare il budget."
           ],
           "answer": 0,
@@ -838,7 +838,7 @@
           "question": "Che cosa propone il mediatore?",
           "options": [
             "Una rastrelliera in un angolo del cortile.",
-            "Vietare le biciclette nel palazzo.",
+            "Vietare per sempre le biciclette nel palazzo.",
             "Lasciare le biciclette sulle scale.",
             "Spostare il cancello."
           ],

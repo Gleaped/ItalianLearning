@@ -33,7 +33,7 @@
             "In aereo, la mattina",
             "In treno, di sera",
             "Con il traghetto, di notte",
-            "In macchina, di giorno"
+            "In macchina, tutta di giorno"
           ],
           "answer": 2,
           "explanation": "Si sente: «Siamo partiti da Napoli la sera, con il traghetto, e abbiamo viaggiato tutta la notte.»"
@@ -76,7 +76,7 @@
           "question": "Che cosa è successo alle chiavi?",
           "options": [
             "Le hanno trovate in albergo",
-            "Le hanno dimenticate sul traghetto",
+            "Le hanno dimenticate sul traghetto e sono tornati indietro",
             "Non le hanno più trovate",
             "Una signora le ha ritrovate e riportate"
           ],
@@ -123,7 +123,7 @@
           "audioText": "Allora, oggi facciamo una pasta al forno semplice, per quattro persone. Prima di tutto, mettete a bollire l'acqua e, nel frattempo, in una padella fate soffriggere una cipolla con un po' d'olio, per cinque minuti. Poi aggiungete trecento grammi di carne macinata e, dopo, una bottiglia di passata di pomodoro. Lasciate cuocere il sugo per venti minuti a fuoco basso, ma mi raccomando, non dimenticate il sale. Buttate la pasta, trecentocinquanta grammi, e scolatela due minuti prima, perché finisce di cuocere in forno. Mescolate la pasta con il sugo e con la mozzarella tagliata a pezzetti, e mettete tutto in una teglia. Infine, in forno a centottanta gradi per venticinque minuti. Fatela riposare un po' prima di servire, altrimenti scotta!",
           "question": "Per quante persone è la ricetta?",
           "options": [
-            "Per due persone",
+            "Per due o tre persone",
             "Per sei persone",
             "Per otto persone",
             "Per quattro persone"
@@ -156,7 +156,7 @@
             "Due minuti prima del tempo normale",
             "Quando il sugo è freddo",
             "Dopo il forno",
-            "Cinque minuti dopo"
+            "Cinque minuti dopo aver messo il sugo"
           ],
           "answer": 0,
           "explanation": "Si sente: «Buttate la pasta, trecentocinquanta grammi, e scolatela due minuti prima, perché finisce di cuocere in forno.»"
@@ -233,7 +233,7 @@
           "options": [
             "Andare a letto presto la sera",
             "Alzarsi alle sei",
-            "Parlare con i clienti",
+            "Parlare ogni giorno con i clienti",
             "Lavorare la domenica"
           ],
           "answer": 0,
@@ -262,7 +262,7 @@
           "question": "Che cosa è cambiato negli anni?",
           "options": [
             "Il negozio apre più tardi",
-            "Si vende solo pane bianco",
+            "Si vende solo pane bianco, più economico",
             "Ci sono meno clienti",
             "I clienti chiedono pane integrale e senza glutine"
           ],
@@ -311,7 +311,7 @@
           "options": [
             "Circa mezz'ora",
             "Circa due ore",
-            "Circa tre ore",
+            "Quasi tre ore con la pausa",
             "Circa un'ora e mezza"
           ],
           "answer": 3,
@@ -326,7 +326,7 @@
           "options": [
             "Una famiglia di commercianti",
             "Un duca",
-            "Un gruppo di soldati",
+            "Un gruppo di soldati stranieri",
             "Un architetto famoso"
           ],
           "answer": 0,
@@ -342,7 +342,7 @@
             "Fare domande",
             "Comprare un caffè",
             "Usare il flash per le foto",
-            "Salire al primo piano"
+            "Salire da soli al primo piano"
           ],
           "answer": 2,
           "explanation": "Si sente: «Vi chiedo solo di non usare il flash per le foto e di non toccare i muri.»"
@@ -354,7 +354,7 @@
           "audioText": "Benvenuti al castello! Io sono Elena e vi accompagno per la visita, che dura circa un'ora e mezza. Allora, il castello è stato costruito nel milleduecento da una famiglia di commercianti e poi, ehm, nel Cinquecento è diventato la residenza di un duca. Entriamo dalla torre: qui a sinistra vedete la sala delle armi, dove ci sono più di cento oggetti originali. Salendo al primo piano c'è la sala degli specchi, che è stata restaurata l'anno scorso. Vi chiedo solo di non usare il flash per le foto e di non toccare i muri. Alla fine, verso mezzogiorno, ci fermiamo nel giardino, dove potete comprare un caffè al bar, o i ricordi nel negozio. Se avete domande, chiedete pure durante la visita. Bene, seguitemi!",
           "question": "Quale sala è stata restaurata l'anno scorso?",
           "options": [
-            "La sala delle armi",
+            "La sala delle armi antiche",
             "La sala degli specchi",
             "La torre",
             "Il giardino"
@@ -420,7 +420,7 @@
             "Gli studenti non trovavano posto per studiare",
             "La biblioteca ha nuovi libri",
             "Ci sono più turisti",
-            "Il Comune vuole risparmiare"
+            "Il Comune vuole attirare più visitatori in centro"
           ],
           "answer": 0,
           "explanation": "Si sente: «… dopo le richieste di molti giovani, che non trovavano posto nelle aule studio.»"
@@ -511,7 +511,7 @@
           "question": "Che cosa devono portare i bambini?",
           "options": [
             "Un panino, la frutta e l'acqua",
-            "Patatine e dolci",
+            "Patatine, dolci e una bibita",
             "Solo i soldi",
             "Un panino e un libro"
           ],
@@ -528,7 +528,7 @@
             "Venerdì mattina",
             "Entro mercoledì, in una busta",
             "Entro lunedì",
-            "Alla fine della gita"
+            "Alla fine della gita, sull'autobus"
           ],
           "answer": 1,
           "explanation": "Si sente: «Il costo della gita è dodici euro a bambino, da portare in una busta entro mercoledì.»"
@@ -541,7 +541,7 @@
           "question": "Che cosa succede se piove?",
           "options": [
             "La gita è annullata",
-            "Si va lo stesso in autobus",
+            "Si va lo stesso, ma in un museo della città",
             "La gita si fa a scuola",
             "La gita è rimandata alla settimana dopo"
           ],

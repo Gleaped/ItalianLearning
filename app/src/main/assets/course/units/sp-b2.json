@@ -72,7 +72,7 @@
           "question": "What did he do?",
           "options": [
             "He helped, though tired",
-            "He refused",
+            "He refused, being tired",
             "He fell asleep"
           ],
           "answer": 0,

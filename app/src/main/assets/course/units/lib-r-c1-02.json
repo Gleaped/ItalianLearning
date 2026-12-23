@@ -24,8 +24,8 @@
               "question": "Perché è stato dedicato un anno ai borghi?",
               "options": [
                 "Perché molti piccoli comuni rischiano lo spopolamento",
-                "Per promuovere le grandi città",
-                "Per ridurre i costi",
+                "Perché le grandi città hanno chiesto di ridurre il turismo",
+                "Per ridurre i costi dei comuni più piccoli",
                 "Per aumentare le tasse"
               ],
               "answer": 0
@@ -43,10 +43,10 @@
             {
               "question": "Che cos'è l'albergo diffuso?",
               "options": [
-                "Un grande hotel",
+                "Un grande hotel costruito appena fuori dal centro storico",
                 "Camere distribuite in case restaurate del paese",
                 "Un campeggio",
-                "Un ostello giovanile"
+                "Un ostello gestito dai giovani del borgo"
               ],
               "answer": 1
             },
@@ -55,8 +55,8 @@
               "options": [
                 "Che siano dimenticati",
                 "Che i borghi diventino scenografie senza abitanti",
-                "Che costino troppo",
-                "Che siano troppo affollati"
+                "Che costino troppo allo Stato",
+                "Che i borghi siano troppo affollati per tutto l'anno"
               ],
               "answer": 1
             }
@@ -177,9 +177,9 @@
             {
               "question": "Che cosa ricordano i linguisti come De Mauro?",
               "options": [
-                "Le lingue non cambiano",
+                "Le lingue cambiano solo per legge",
                 "Le lingue vive si arricchiscono con il contatto",
-                "L'italiano è una lingua pura",
+                "L'italiano è una lingua che va protetta dalle altre",
                 "Le parole straniere vanno vietate"
               ],
               "answer": 1
@@ -188,9 +188,9 @@
               "question": "Qual è il vero problema secondo il testo?",
               "options": [
                 "La sostituzione rapida di termini esistenti",
-                "L'ingresso di parole straniere",
+                "L'ingresso di parole straniere nei dizionari",
                 "Il costo dei dizionari",
-                "L'uso di dialetti"
+                "L'uso dei dialetti nelle comunicazioni ufficiali"
               ],
               "answer": 0
             },
@@ -312,8 +312,8 @@
             {
               "question": "Quanti lavoratori dovranno cambiare mansione entro dieci anni?",
               "options": [
-                "Quasi tutti",
-                "Uno su dieci",
+                "Più della metà di tutti",
+                "Circa uno su dieci",
                 "Quasi uno su quattro",
                 "Nessuno"
               ],
@@ -342,8 +342,8 @@
             {
               "question": "Qual è il rischio finale?",
               "options": [
-                "Una crisi energetica",
-                "Una crescita eccessiva",
+                "Una crisi delle aziende che producono tecnologie",
+                "Una crescita eccessiva delle professioni creative rispetto alle altre",
                 "Un'ondata di assunzioni",
                 "Una frattura tra chi usa le tecnologie e chi ne è escluso"
               ],
@@ -457,9 +457,9 @@
             {
               "question": "Che cos'è il cibo per le comunità italiane?",
               "options": [
-                "Solo nutrimento",
+                "Un nutrimento semplice, senza altri significati",
                 "Un linguaggio che racconta la comunità",
-                "Un'industria",
+                "Un'industria rivolta ai turisti",
                 "Un lusso"
               ],
               "answer": 1
@@ -467,10 +467,10 @@
             {
               "question": "Chi era Pellegrino Artusi?",
               "options": [
-                "Un ristoratore",
+                "Il cuoco di una famosa corte dell'Italia rinascimentale",
                 "L'autore di un celebre manuale di cucina",
                 "Un cuoco televisivo",
-                "Un politico"
+                "Un politico che scrisse sull'unità d'Italia"
               ],
               "answer": 1
             },
@@ -478,8 +478,8 @@
               "question": "Che cosa fanno i marchi di origine?",
               "options": [
                 "Proteggono i prodotti tipici",
-                "Vietano le novità",
-                "Limitano l'esportazione",
+                "Vietano ogni novità nelle ricette",
+                "Limitano l'esportazione all'estero",
                 "Fissano i prezzi"
               ],
               "answer": 0
@@ -487,10 +487,10 @@
             {
               "question": "Qual è la conclusione del testo?",
               "options": [
-                "La tradizione è un museo",
+                "La tradizione è un museo da conservare intatto",
                 "La tradizione è un laboratorio permanente",
                 "La cucina non cambia",
-                "L'identità è perduta"
+                "L'identità gastronomica è perduta"
               ],
               "answer": 1
             }

@@ -48,7 +48,7 @@
               "options": [
                 "Sceglie il legno e immagina il mobile",
                 "Taglia le tavole",
-                "Manda le foto ai clienti",
+                "Manda le foto dei mobili finiti ai clienti",
                 "Dipinge i mobili"
               ],
               "answer": 0
@@ -57,7 +57,7 @@
               "question": "Che consiglio dà ai giovani?",
               "options": [
                 "Comprare macchine moderne",
-                "Studiare all'università prima",
+                "Studiare all'università prima di aprire una bottega",
                 "Non avere fretta e accettare gli errori",
                 "Lavorare solo per clienti ricchi"
               ],
@@ -126,7 +126,7 @@
                 "Vendere piante e fiori",
                 "Annunciare la chiusura del parco",
                 "Cercare volontari per curare il parco",
-                "Pubblicizzare un corso di disegno"
+                "Pubblicizzare un corso di disegno all'aperto"
               ],
               "answer": 2
             },
@@ -136,7 +136,7 @@
                 "Decorare un vaso e portarlo a casa",
                 "Raccogliere i rifiuti da soli",
                 "Piantare un albero",
-                "Ridipingere le panchine"
+                "Ridipingere le panchine insieme ai loro genitori"
               ],
               "answer": 0
             },
@@ -145,7 +145,7 @@
               "options": [
                 "Guanti e sacchi",
                 "Abiti comodi e scarpe chiuse",
-                "Un contributo in denaro",
+                "Un piccolo contributo in denaro per le piante",
                 "Il pranzo"
               ],
               "answer": 1
@@ -155,7 +155,7 @@
               "options": [
                 "Si svolge in una sala chiusa",
                 "Viene cancellata",
-                "Si anticipa a venerdì",
+                "Si anticipa a venerdì pomeriggio, alla stessa ora",
                 "La giornata si sposta alla domenica successiva"
               ],
               "answer": 3
@@ -221,7 +221,7 @@
               "question": "Perché la lettrice era scettica all'inizio?",
               "options": [
                 "Non conosceva la collega",
-                "Il libro era troppo lungo",
+                "Il libro era molto più lungo di quelli che legge di solito",
                 "Di solito non ama i romanzi con troppi misteri",
                 "La copertina non le piaceva"
               ],
@@ -232,7 +232,7 @@
               "options": [
                 "Della vita quotidiana dei pendolari",
                 "Di un crimine violento",
-                "Di un viaggio all'estero",
+                "Di un lungo viaggio in treno all'estero",
                 "Della storia delle ferrovie"
               ],
               "answer": 0
@@ -241,7 +241,7 @@
               "question": "Che cosa non le è piaciuto?",
               "options": [
                 "Lo stile",
-                "Le descrizioni",
+                "Le descrizioni dei passeggeri",
                 "Il titolo",
                 "Il finale troppo rapido"
               ],
@@ -250,7 +250,7 @@
             {
               "question": "A chi consiglia il libro?",
               "options": [
-                "A chi ama le trame piene di azione",
+                "A chi ama i gialli pieni di azione e di colpi di scena",
                 "A chi vuole una lettura leggera ma non superficiale",
                 "A chi non ama leggere",
                 "Solo a chi lavora come insegnante"
@@ -320,7 +320,7 @@
                 "Non ne ha uno suo",
                 "Gli piace il colore",
                 "Pensa che qualcuno tornerà a cercarlo",
-                "Vuole venderlo"
+                "Vuole venderlo al mercato la domenica"
               ],
               "answer": 2
             },
@@ -347,7 +347,7 @@
             {
               "question": "Che cosa racconta la signora al bar?",
               "options": [
-                "Ha comprato l'ombrello in un mercato",
+                "Ha comprato l'ombrello in un mercato durante un viaggio con il marito",
                 "Ha conosciuto suo marito sotto quell'ombrello durante un temporale",
                 "Ha perso l'ombrello altre volte",
                 "Suo marito lavora in stazione"

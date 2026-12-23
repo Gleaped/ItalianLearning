@@ -59,7 +59,7 @@
                 "Il modello è già stato confermato",
                 "Il futuro dell'esperimento è ancora incerto",
                 "Il lavoro arretrato non è un problema",
-                "Altre aziende hanno copiato l'idea"
+                "Altre aziende hanno già copiato l'idea con successo"
               ],
               "answer": 1
             }
@@ -125,7 +125,7 @@
               "options": [
                 "Per raccontare una vacanza",
                 "Per chiedere regole più efficaci sui monopattini",
-                "Per vietare i monopattini",
+                "Per chiedere di vietare i monopattini in tutto il centro",
                 "Per criticare i pedoni distratti"
               ],
               "answer": 1
@@ -134,7 +134,7 @@
               "question": "Che cosa propone riguardo alle società di noleggio?",
               "options": [
                 "Che riducano i prezzi",
-                "Che abbiano meno mezzi",
+                "Che abbiano meno mezzi e soltanto in periferia",
                 "Che organizzino corsi gratuiti",
                 "Che siano responsabili dei mezzi lasciati male"
               ],
@@ -146,7 +146,7 @@
                 "Favorevole ai monopattini, ma con più controlli",
                 "Contraria a ogni tipo di monopattino",
                 "Indifferente al problema",
-                "Favorevole a un divieto totale"
+                "Favorevole a un divieto totale, almeno nelle ore di punta"
               ],
               "answer": 0
             },
@@ -156,7 +156,7 @@
                 "Perché i monopattini sono economici",
                 "Perché nessuno rispetterebbe il divieto",
                 "Perché sarebbe una soluzione troppo rapida e superficiale",
-                "Perché il traffico aumenterebbe"
+                "Perché il traffico aumenterebbe e gli autobus sono già pieni"
               ],
               "answer": 2
             }
@@ -222,7 +222,7 @@
               "options": [
                 "Il poco sonno degli adolescenti ha cause diverse e richiede più interventi",
                 "La colpa è soltanto dei social",
-                "Gli adolescenti hanno bisogno di meno sonno degli adulti",
+                "Gli adolescenti hanno bisogno di meno sonno di quanto pensino gli adulti",
                 "La scuola dovrebbe finire più tardi"
               ],
               "answer": 0
@@ -231,7 +231,7 @@
               "question": "Perché i ragazzi faticano ad alzarsi presto?",
               "options": [
                 "Hanno troppi compiti",
-                "Dormono in camere troppo calde",
+                "Dormono in camere troppo calde e rumorose",
                 "Il loro orologio biologico si sposta più avanti",
                 "Usano il telefono a scuola"
               ],
@@ -242,7 +242,7 @@
               "options": [
                 "Non hanno alcun effetto",
                 "Sono una delle cause, ma non l'unica",
-                "Sono la causa principale",
+                "Sono la causa principale, più dei compiti e dello sport",
                 "Sono utili prima di dormire"
               ],
               "answer": 1
@@ -251,7 +251,7 @@
               "question": "Che cosa dice sullo spostamento dell'inizio delle lezioni?",
               "options": [
                 "Non ha mai funzionato",
-                "È già stato adottato in Italia",
+                "È già stato adottato in molte scuole italiane, con ottimi risultati",
                 "Peggiorerebbe l'attenzione",
                 "Altrove ha dato buoni risultati, ma da noi sarebbe complicato"
               ],
@@ -318,7 +318,7 @@
               "question": "Qual è la tesi dell'autore?",
               "options": [
                 "Gli smartphone vanno sempre permessi",
-                "Il divieto è un ritorno al passato",
+                "Il divieto totale è un ritorno al passato che danneggia gli studenti",
                 "I professori devono usare più il telefono",
                 "Né il divieto totale né la libertà totale sono la soluzione"
               ],
@@ -327,7 +327,7 @@
             {
               "question": "Che cosa dovrebbe insegnare la scuola, secondo l'autore?",
               "options": [
-                "A non usare mai il telefono",
+                "A lasciare sempre il telefono a casa",
                 "A usare il telefono in modo critico",
                 "A scrivere più velocemente",
                 "A rispettare gli adulti"
@@ -338,7 +338,7 @@
               "question": "Perché l'autore cita i docenti che controllano la posta?",
               "options": [
                 "Per criticare i consigli di classe",
-                "Per difendere gli studenti",
+                "Per difendere gli studenti che usano il telefono durante le lezioni",
                 "Per dire che le regole devono valere anche per gli adulti",
                 "Per chiedere più tecnologia"
               ],
@@ -349,7 +349,7 @@
               "options": [
                 "Un limite durante le spiegazioni gli sembra ragionevole",
                 "Preferisce lezioni senza regole",
-                "Vorrebbe più ore di lezione",
+                "Vorrebbe più ore di lezione dedicate al telefono",
                 "Pensa che le lezioni siano inutili"
               ],
               "answer": 0

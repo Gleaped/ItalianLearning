@@ -30,7 +30,7 @@
           "audioText": "Ecco i titoli di questa mattina. Sciopero dei treni regionali: dalle nove di stasera fino alle diciassette di domani si fermano i convogli in tutta la Lombardia. Saranno garantiti soltanto i servizi essenziali, tra le sei e le nove e tra le diciotto e le ventuno. Chi ha già acquistato un biglietto potrà chiedere il rimborso entro trenta giorni, oppure usarlo nei sette giorni successivi. Passiamo al maltempo. Da questo pomeriggio una perturbazione proveniente dall'Atlantico porterà piogge intense sul Nord-Ovest, con possibili temporali sulle zone alpine. La protezione civile invita a evitare spostamenti non necessari e a non lasciare l'auto vicino ai corsi d'acqua. Al Sud, invece, il cielo resterà sereno, con temperature superiori alla media del periodo. Infine, una buona notizia per gli studenti: il Comune di Torino ha deciso di estendere fino a mezzanotte l'orario di apertura delle sale studio. L'iniziativa partirà lunedì prossimo e sarà gratuita per chi ha meno di ventisei anni.",
           "question": "Fino a quando durerà lo sciopero dei treni?",
           "options": [
-            "Fino alle nove di stasera",
+            "Fino alle nove di stasera, tranne i regionali",
             "Fino alle diciassette di domani",
             "Fino alle ventuno di domani",
             "Per trenta giorni"
@@ -47,7 +47,7 @@
           "options": [
             "Solo usarlo il giorno stesso",
             "Chiedere il rimborso o usarlo nei sette giorni successivi",
-            "Cambiarlo con un abbonamento",
+            "Cambiarlo con un abbonamento per tutto il mese successivo",
             "Perderlo senza rimborso"
           ],
           "answer": 1,
@@ -63,7 +63,7 @@
             "Di partire presto",
             "Di evitare spostamenti non necessari",
             "Di salire in montagna",
-            "Di non uscire per una settimana"
+            "Di non uscire di casa per una settimana"
           ],
           "answer": 1,
           "explanation": "Evitare spostamenti non necessari e non lasciare l'auto vicino ai corsi d'acqua."
@@ -78,7 +78,7 @@
             "Piovoso",
             "Freddo",
             "Sereno e più caldo del solito",
-            "Con temporali forti"
+            "Con forti temporali al pomeriggio"
           ],
           "answer": 2,
           "explanation": "Cielo sereno, temperature superiori alla media."
@@ -92,7 +92,7 @@
           "options": [
             "Chiuderanno prima",
             "Resteranno aperte fino a mezzanotte",
-            "Saranno a pagamento per tutti",
+            "Saranno a pagamento dopo le venti",
             "Apriranno solo il lunedì"
           ],
           "answer": 1,
@@ -162,7 +162,7 @@
           "options": [
             "Si paga di meno",
             "Non serve l'appuntamento, ma si potrebbe aspettare",
-            "La visita è fatta dal dottor Gallo",
+            "La visita è fatta dal dottor Gallo, senza la dottoressa",
             "Lo studio è chiuso"
           ],
           "answer": 1,
@@ -190,7 +190,7 @@
           "audioText": "Buongiorno, sono Elena Moretti, la chiamo da parte dello studio dentistico del dottor Gallo. Le telefono perché l'appuntamento che aveva fissato per giovedì alle quindici purtroppo non è più possibile: il dottore è dovuto partire per un convegno e tornerà soltanto lunedì. Ci scusiamo molto per il disagio. Le proponiamo due alternative. La prima è martedì della settimana prossima, alle dieci e trenta; la seconda è mercoledì alle diciassette, ma in quel caso la visita sarebbe con la dottoressa Neri, che lavora con il dottor Gallo da molti anni. Se preferisce, può anche venire senza appuntamento venerdì mattina, ma potrebbe dover aspettare. La prego di richiamarci entro domani sera al numero zero due, tre quattro cinque, sei sette otto nove, oppure di rispondere a questo messaggio. Ricordo che per la visita serve portare la tessera sanitaria e la radiografia dell'anno scorso. Grazie e buona giornata.",
           "question": "Che cosa bisogna portare alla visita?",
           "options": [
-            "Il certificato medico e un documento",
+            "Il certificato medico e un documento d'identità",
             "La tessera sanitaria e una vecchia radiografia",
             "Solo la tessera sanitaria",
             "I risultati delle analisi del sangue"
@@ -245,7 +245,7 @@
           "audioText": "Benvenuti al Museo della Seta. Prima di cominciare la visita, qualche informazione pratica. La visita dura circa un'ora e un quarto e si svolge su due piani: al pianoterra vedremo gli antichi telai, al primo piano la sezione dedicata alla moda. Vi chiedo di non toccare i tessuti esposti e di non usare il flash, perché la luce rovina i colori. Un po' di storia: la produzione della seta in questa valle è documentata fin dal Quattrocento. All'inizio i bachi venivano allevati nelle case dei contadini, spesso nella stessa stanza in cui si dormiva. Soltanto nell'Ottocento sono nate le prime grandi filande, dove lavoravano soprattutto donne, a volte bambine, per dodici ore al giorno. Il museo è nato quarant'anni fa, quando l'ultima fabbrica ha chiuso e un gruppo di ex operaie ha chiesto di conservare i macchinari. Alla fine del percorso troverete un piccolo negozio e un caffè. Se qualcuno ha bisogno di sedersi, c'è un ascensore vicino alle scale.",
           "question": "Perché non si può usare il flash?",
           "options": [
-            "Disturba gli altri visitatori",
+            "Disturba gli altri visitatori della sala",
             "La luce rovina i colori dei tessuti",
             "È vietato dalla legge",
             "Si rompono i telai"
@@ -278,7 +278,7 @@
             "Per iniziativa del Comune",
             "Su richiesta di ex operaie dell'ultima fabbrica",
             "Grazie a un'eredità",
-            "Dopo una mostra a Milano"
+            "Dopo una mostra organizzata a Milano da una fabbrica"
           ],
           "answer": 1,
           "explanation": "Un gruppo di ex operaie ha chiesto di conservare i macchinari."
@@ -332,7 +332,7 @@
           "options": [
             "Il giorno di partenza",
             "Il gate di imbarco e l'orario",
-            "La destinazione",
+            "La destinazione, per il maltempo",
             "La compagnia aerea"
           ],
           "answer": 1,
@@ -363,7 +363,7 @@
             "Al gate dodici",
             "Al banco informazioni",
             "Al parcheggio",
-            "All'uscita"
+            "All'uscita con i bagagli"
           ],
           "answer": 1,
           "explanation": "Al banco informazioni, in fondo al corridoio a sinistra."
@@ -376,7 +376,7 @@
           "question": "Dopo quanto ritardo si ha diritto al rimborso del biglietto?",
           "options": [
             "Oltre un'ora",
-            "Oltre due ore",
+            "Oltre due ore e mezza",
             "Oltre quattro ore",
             "Mai"
           ],
@@ -393,7 +393,7 @@
             "Il banco informazioni",
             "Il parcheggio a lunga sosta",
             "Il terminal",
-            "Il gate ventitré"
+            "Il gate ventitré e quello accanto"
           ],
           "answer": 1,
           "explanation": "Il parcheggio a lunga sosta è chiuso per lavori."
@@ -430,7 +430,7 @@
           "audioText": "Siamo tornati con la rubrica «Soldi in tasca», e oggi parliamo di un problema che riguarda molti giovani: come mettere da parte qualcosa quando lo stipendio è basso. Ospite in studio è la consulente finanziaria Paola Villani. Paola, da dove si comincia? — Dalla cosa più noiosa: scrivere, per un mese, tutto ciò che si spende. Quasi nessuno lo fa, e quasi tutti rimangono sorpresi. Il caffè al bar, gli abbonamenti dimenticati, le consegne a domicilio: sono piccole cifre che, sommate, pesano più dell'affitto. Il secondo passo è decidere una somma fissa da risparmiare appena arriva lo stipendio, anche solo cinquanta euro, e non quella che avanza a fine mese, perché a fine mese non avanza mai niente. Meglio un conto separato, che non si veda ogni giorno. E se arriva un imprevisto, come una riparazione dell'auto, quei soldi servono proprio a questo. Il terzo consiglio, infine, è non investire mai in qualcosa che non si capisce: se qualcuno promette guadagni facili e sicuri, bisogna diffidare.",
           "question": "Di che cosa parla la rubrica di oggi?",
           "options": [
-            "Come cercare lavoro",
+            "Come cercare un lavoro pagato meglio",
             "Come risparmiare con uno stipendio basso",
             "Come comprare casa",
             "Come investire in borsa"
@@ -448,7 +448,7 @@
             "Aprire un conto in banca",
             "Annotare tutte le spese per un mese",
             "Cambiare lavoro",
-            "Ridurre l'affitto"
+            "Ridurre l'affitto cambiando quartiere"
           ],
           "answer": 1,
           "explanation": "Scrivere, per un mese, tutto ciò che si spende."
@@ -462,7 +462,7 @@
           "options": [
             "Perché le banche lo richiedono",
             "Perché a fine mese di solito non avanza niente",
-            "Perché gli interessi sono più alti",
+            "Perché gli interessi della banca sono più alti",
             "Perché è obbligatorio per legge"
           ],
           "answer": 1,
@@ -477,7 +477,7 @@
           "options": [
             "A fare regali",
             "A coprire gli imprevisti",
-            "A pagare l'affitto",
+            "A pagare l'affitto e le bollette",
             "A investire in borsa"
           ],
           "answer": 1,
@@ -530,7 +530,7 @@
           "audioText": "Quell'estate avevo deciso di fare il Cammino di Santiago da solo, senza dire niente a nessuno. Pensavo che dopo una settimana sarei tornato a casa, e invece sono arrivato in fondo, in trentacinque giorni. Il primo giorno è stato il peggiore: avevo uno zaino pesantissimo, e dopo dieci chilometri ho dovuto lasciare per strada metà delle mie cose, compreso un libro che avevo comprato apposta. Ho imparato presto che quello che conta non è la distanza, ma il ritmo. Mi svegliavo alle cinque, partivo prima del caldo e a mezzogiorno ero già in un ostello, a lavare i vestiti e a parlare con gli altri pellegrini. Ho conosciuto una signora di settant'anni che camminava da due mesi e un ragazzo giapponese che non sapeva una parola di spagnolo ma sorrideva sempre. A metà strada mi sono fatto male a un piede e sono rimasto fermo quattro giorni in un paesino con una sola strada. Allora mi è sembrato un disastro; oggi penso che sia stata la parte più bella, perché ho dovuto smettere di correre. Quando sono arrivato alla cattedrale non ho provato la grande emozione che mi aspettavo: ho provato soprattutto stanchezza e una strana calma.",
           "question": "Perché il primo giorno è stato il peggiore?",
           "options": [
-            "Pioveva troppo",
+            "Pioveva e il sentiero era chiuso",
             "Lo zaino era troppo pesante",
             "Si è perso",
             "Aveva freddo"
@@ -547,7 +547,7 @@
           "options": [
             "Arrivare in fondo",
             "Tornare a casa dopo una settimana",
-            "Camminare per due mesi",
+            "Camminare per due mesi con un amico",
             "Fermarsi in un ostello"
           ],
           "answer": 1,

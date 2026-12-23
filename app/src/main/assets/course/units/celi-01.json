@@ -107,7 +107,7 @@
               "options": [
                 "Per volontà della direttrice della biblioteca",
                 "Perché alcuni studenti avevano chiesto spazi per studiare la sera",
-                "Per ridurre i costi del riscaldamento negli appartamenti",
+                "Perché molte famiglie volevano ridurre i costi del riscaldamento",
                 "Perché l'università aveva chiuso la sua biblioteca"
               ],
               "answer": 1
@@ -116,7 +116,7 @@
               "question": "Secondo la direttrice, che cosa offre la biblioteca ai ragazzi?",
               "options": [
                 "Un posto letto per la notte",
-                "Corsi serali gratuiti",
+                "Corsi serali gratuiti e un tutor per gli esami",
                 "Un luogo silenzioso e confortevole",
                 "Lavoro a tempo determinato"
               ],
@@ -137,7 +137,7 @@
               "options": [
                 "Nessuno, perché lavorano dei volontari",
                 "Ha dovuto assumere personale e prolungare la vigilanza",
-                "Ha dovuto ristrutturare il centro storico",
+                "Ha dovuto ristrutturare le sale e comprare nuovi computer",
                 "Ha aumentato il prezzo dell'iscrizione"
               ],
               "answer": 1
@@ -145,7 +145,7 @@
             {
               "question": "Che cosa succederà a marzo?",
               "options": [
-                "La biblioteca chiuderà alle 23",
+                "La biblioteca tornerà a chiudere alle 23 per risparmiare",
                 "Si deciderà se l'apertura serale diventerà stabile",
                 "Finirà il contratto dei residenti",
                 "Inizieranno i lavori di ristrutturazione"
@@ -221,7 +221,7 @@
             {
               "question": "Che cosa è successo alla madre dell'autore?",
               "options": [
-                "È stata investita da un monopattino in corsa",
+                "È stata investita da un monopattino in corsa sul marciapiede",
                 "È caduta a causa di un monopattino lasciato per terra",
                 "Si è rotta una gamba in farmacia",
                 "Ha perso la carrozzina"
@@ -243,7 +243,7 @@
               "options": [
                 "Di aspettare la fine dell'estate",
                 "Di intervenire con regole prima dell'estate",
-                "Di aumentare il numero dei monopattini",
+                "Di aumentare i monopattini fuori dal centro",
                 "Di chiudere il centro alle auto"
               ],
               "answer": 1
@@ -628,7 +628,7 @@
               "options": [
                 "In un negozio di elettrodomestici",
                 "In una sala messa a disposizione da una parrocchia",
-                "In un laboratorio aperto tutti i giorni",
+                "In un laboratorio aperto tutti i giorni fino a sera",
                 "In Olanda"
               ],
               "answer": 1

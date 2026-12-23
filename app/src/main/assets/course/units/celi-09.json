@@ -55,7 +55,7 @@
               "options": [
                 "Sono stati sostituiti da cooperative",
                 "Rischiavano di sparire, ma ora alcuni stanno riaprendo",
-                "Sono stati trasformati in centri commerciali",
+                "Quasi tutti sono stati trasformati in centri commerciali",
                 "Hanno aumentato i prezzi dei biglietti"
               ],
               "answer": 1
@@ -65,7 +65,7 @@
               "options": [
                 "Lavorano solo alla cassa",
                 "Scelgono i film e partecipano alla vita del cinema",
-                "Pagano un biglietto più basso",
+                "Pagano un biglietto più basso e lavorano alla cassa",
                 "Dirigono il Comune"
               ],
               "answer": 1
@@ -75,7 +75,7 @@
               "options": [
                 "Che i loro biglietti costano meno",
                 "Che offrono un'esperienza diversa dalla semplice proiezione",
-                "Che non proiettano film recenti",
+                "Che proiettano solo film vecchi, che i multisala non vogliono",
                 "Che chiuderanno presto"
               ],
               "answer": 1
@@ -84,7 +84,7 @@
               "question": "Secondo il testo, chi frequenta questi cinema?",
               "options": [
                 "Soltanto studenti",
-                "Soprattutto bambini delle scuole",
+                "Soprattutto bambini delle scuole con gli insegnanti",
                 "Anche persone anziane che tornano a uscire la sera",
                 "Solo i soci fondatori"
               ],
@@ -95,7 +95,7 @@
               "options": [
                 "La mancanza di film",
                 "I conti, che dipendono da contributi e donazioni",
-                "La concorrenza della televisione",
+                "La concorrenza della televisione e delle piattaforme",
                 "Il rumore per i vicini"
               ],
               "answer": 1
@@ -115,7 +115,7 @@
               "options": [
                 "Del tutto a suo agio",
                 "In difficoltà con la lingua e con la nuova vita",
-                "Arrabbiato con i coinquilini",
+                "Arrabbiato con i coinquilini, che parlavano solo inglese",
                 "Annoiato dalle lezioni"
               ],
               "answer": 1
@@ -125,7 +125,7 @@
               "options": [
                 "Che è più facile di quella italiana",
                 "Che bisogna studiare molto da soli e chiedere quando serve",
-                "Che le lezioni sono sempre in piccoli gruppi",
+                "Che le lezioni sono sempre in piccoli gruppi e si parla molto",
                 "Che gli esami sono facoltativi"
               ],
               "answer": 1
@@ -135,7 +135,7 @@
               "options": [
                 "Un corso intensivo",
                 "Le serate in cucina con i coinquilini",
-                "Le lezioni in aula",
+                "Le lezioni in aula con i compagni spagnoli",
                 "Un libro di grammatica"
               ],
               "answer": 1
@@ -146,7 +146,7 @@
                 "Di aspettare un anno",
                 "Di partire, perché i costi sono sostenibili",
                 "Di non lasciare la famiglia",
-                "Di studiare prima lo spagnolo"
+                "Di studiare prima lo spagnolo per un anno"
               ],
               "answer": 1
             }
@@ -255,7 +255,7 @@
               "options": [
                 "Quaranta appezzamenti di terreno affittati a poco",
                 "Un parco giochi",
-                "Corsi di cucina",
+                "Corsi di cucina con i prodotti degli orti",
                 "Una mensa gratuita"
               ],
               "answer": 0
@@ -643,7 +643,7 @@
           "options": [
             "I treni saranno più frequenti",
             "Alcuni treni saranno sostituiti da autobus",
-            "La stazione di Novara chiuderà",
+            "La stazione di Novara chiuderà per lavori",
             "I biglietti costeranno meno"
           ],
           "answer": 1,
@@ -657,7 +657,7 @@
           "question": "Per quanto tempo durerà il servizio sostitutivo?",
           "options": [
             "Una settimana",
-            "Due settimane",
+            "Poco più di due settimane",
             "Quattro settimane",
             "Un anno"
           ],
@@ -688,7 +688,7 @@
           "options": [
             "Di pagare di più",
             "Di arrivare tardi al lavoro",
-            "Di non trovare posto",
+            "Di non trovare posto a sedere",
             "Di perdere l'abbonamento"
           ],
           "answer": 1,
@@ -704,7 +704,7 @@
             "Biglietti gratuiti",
             "Una linea speciale per gli studenti",
             "Un parcheggio più grande",
-            "Un rimborso agli utenti"
+            "Un rimborso a chi ha l'abbonamento"
           ],
           "answer": 1,
           "explanation": "Controlla: «Una linea speciale per gli studenti».",
@@ -733,7 +733,7 @@
           "options": [
             "Un libro letto in vacanza",
             "Un viaggio in montagna senza segnale telefonico",
-            "Un consiglio di un medico",
+            "Il consiglio di un medico dopo un periodo difficile",
             "Una trasmissione radiofonica"
           ],
           "answer": 1,
@@ -748,7 +748,7 @@
           "options": [
             "Andare a vivere in un eremo",
             "Passare dieci minuti al giorno senza telefono né musica",
-            "Smettere di guardare la televisione",
+            "Smettere di guardare la televisione prima di andare a letto",
             "Dormire di più"
           ],
           "answer": 1,
@@ -763,7 +763,7 @@
           "options": [
             "Peggiora il sonno",
             "Rende meno nervosi e fa dormire meglio",
-            "Fa sentire soli",
+            "Fa sentire più soli chi vive in città",
             "Riduce il lavoro"
           ],
           "answer": 1,

@@ -824,7 +824,7 @@
                 "Il passaporto.",
                 "Una copia del contratto d'affitto.",
                 "La domanda.",
-                "La ricevuta."
+                "La ricevuta del pagamento della tassa."
               ],
               "answer": 1
             },
@@ -833,7 +833,7 @@
               "options": [
                 "La pratica sarebbe stata archiviata.",
                 "Avrebbe pagato una multa.",
-                "Sarebbe andato in Comune.",
+                "Sarebbe dovuto andare in Comune.",
                 "Nulla."
               ],
               "answer": 0

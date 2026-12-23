@@ -672,7 +672,7 @@
               "options": [
                 "Doveva andare a scuola",
                 "Voleva andare nei campi con il nonno",
-                "La nonna cucinava presto",
+                "Doveva aiutare la nonna in cucina",
                 "C'era rumore"
               ],
               "answer": 1
@@ -681,7 +681,7 @@
               "question": "Che cosa succedeva la domenica?",
               "options": [
                 "Andavano al ristorante",
-                "Guardavano la televisione",
+                "Guardavano la televisione tutti insieme in salotto",
                 "La nonna preparava le lasagne e venivano gli zii",
                 "Il nonno lavorava tutto il giorno"
               ],

@@ -57,7 +57,7 @@
           "options": [
             "Solo sabato",
             "Domani alle diciassette o venerdì alle dieci",
-            "Lunedì mattina"
+            "Lunedì mattina o mercoledì alle diciotto"
           ],
           "answer": 1,
           "explanation": "Si sente: «Se vuole, può visitare l'appartamento domani alle diciassette oppure venerdì mattina alle dieci.»"
@@ -160,7 +160,7 @@
           "options": [
             "Un concerto",
             "Un mercatino dell'usato",
-            "Una gara di corsa"
+            "Una gara di corsa per bambini"
           ],
           "answer": 1,
           "explanation": "Si sente: «Infine, sabato prossimo c'è il mercatino dell'usato in piazza, dalle otto alle sei.»"
@@ -233,7 +233,7 @@
           "question": "Che cosa ha comprato il figlio?",
           "options": [
             "Un gelato",
-            "Un libro",
+            "Un libro sugli animali",
             "Una barca di legno"
           ],
           "answer": 2,
@@ -247,7 +247,7 @@
           "question": "Perché sono tornati prima?",
           "options": [
             "Ha cominciato a piovere",
-            "Erano stanchi",
+            "I bambini erano molto stanchi",
             "Era tardi"
           ],
           "answer": 0,

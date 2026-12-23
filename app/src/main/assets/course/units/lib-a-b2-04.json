@@ -138,7 +138,7 @@
           "audioText": "Allora, partiamo dai numeri: nel centro storico ci sono ormai più posti letto per turisti che residenti. Signora Moretti, lei è assessora: è un problema? — Sì, lo è, e non lo dico per moda. Il commercio di quartiere sta sparendo: in cinque anni hanno chiuso trenta botteghe, sostituite da negozi di souvenir. — Mi permetta, assessora, ma i turisti portano lavoro. Io ho quindici dipendenti, quasi tutti giovani del posto. — Certo, signor Greco, nessuno lo nega, ma si tratta di lavoro stagionale e spesso precario. — Sì, però se limitiamo gli arrivi, che cosa facciamo? Chiudiamo la città? — Non propongo di chiuderla, propongo di governare i flussi: per esempio, una tassa di soggiorno più alta d'estate e un tetto agli affitti brevi nelle vie più piccole. — Un tetto? Rischiamo di danneggiare chi affitta una stanza per arrotondare. — Ecco, su questo punto possiamo trovare un compromesso: regole severe per chi possiede molti appartamenti, più flessibili per i piccoli proprietari. — Su questo sono d'accordo.",
           "question": "Qual è l'argomento principale del signor Greco?",
           "options": [
-            "Il turismo è dannoso per la città",
+            "Il turismo è dannoso per la città e per chi ci abita",
             "Il turismo crea posti di lavoro per i giovani locali",
             "Gli affitti brevi vanno vietati",
             "Le tasse di soggiorno sono troppo basse"
@@ -155,7 +155,7 @@
           "options": [
             "Chiudere il centro ai turisti",
             "Governare i flussi con tasse e limiti agli affitti brevi",
-            "Costruire più alberghi",
+            "Costruire più alberghi fuori dal centro storico della città",
             "Eliminare ogni tassa di soggiorno"
           ],
           "answer": 1,
@@ -171,7 +171,7 @@
             "Regole diverse per grandi e piccoli proprietari",
             "Un divieto totale per gli affitti brevi",
             "Nessuna regola per nessuno",
-            "Una tassa uguale per tutti i turisti"
+            "Una tassa di soggiorno uguale per tutti i turisti"
           ],
           "answer": 0,
           "explanation": "Regole severe per chi ha molti appartamenti, più flessibili per i piccoli proprietari."
@@ -218,7 +218,7 @@
           "options": [
             "La perdita di un lavoro",
             "Un consiglio di un medico",
-            "Un viaggio in un paese povero",
+            "Un viaggio in un paese dove la gente viveva con pochissimo",
             "Un trasloco in cui ha scoperto di avere troppe magliette"
           ],
           "answer": 3,
@@ -234,7 +234,7 @@
             "Si tiene solo ciò che costa molto",
             "Si butta tutto ogni sei mesi",
             "Si regala o si vende ciò che non si usa da un anno",
-            "Si tiene un solo oggetto per categoria"
+            "Si tiene un solo oggetto per categoria, il più nuovo"
           ],
           "answer": 2,
           "explanation": "La regola è: se non uso un oggetto da un anno, lo regalo o lo vendo."
@@ -354,7 +354,7 @@
           "audioText": "Pronto, signor Villa? Sono Marta Conti, l'inquilina del terzo piano. La disturbo perché è la terza volta che le telefono per la caldaia. — Ah, signora, mi dispiace, ma l'idraulico era in ferie. — Capisco, ma sono quasi due settimane che non abbiamo acqua calda, e con questo freddo non è accettabile. Non lo dico per polemica: è che ho un bambino piccolo. — Certo, certo, ha ragione. Senta, domani mattina le mando qualcuno. — Domani sarò al lavoro fino alle cinque; se può venire nel pomeriggio, meglio, altrimenti lascio le chiavi alla vicina. — Va bene, passa nel pomeriggio. — E c'è un'altra cosa: sul soffitto del bagno c'è una macchia di umidità che si sta allargando. Le mando una foto per email. — Ah, questa non la sapevo. Mi faccia vedere e valutiamo. — Inoltre, se il guasto non si risolve entro venerdì, le chiedo una riduzione dell'affitto per questo mese. — Eh, non esageriamo, ne parliamo venerdì. — D'accordo, a venerdì allora.",
           "question": "Come reagisce il signor Villa alla richiesta di riduzione dell'affitto?",
           "options": [
-            "Accetta subito",
+            "Accetta subito, ma solo per i primi sei mesi",
             "La rifiuta definitivamente",
             "Non è entusiasta e rimanda la discussione",
             "Offre il doppio della riduzione"
@@ -434,7 +434,7 @@
           "options": [
             "Lo considera nella media, non eccezionale",
             "Lo definisce straordinario",
-            "Lo giudica molto deludente",
+            "Lo giudica molto deludente per tutti i laureati",
             "Dice che è il migliore del paese"
           ],
           "answer": 0,
@@ -512,7 +512,7 @@
           "options": [
             "La frutta gratis il lunedì",
             "Un prezzo più basso del dieci per cento rispetto ai grossisti",
-            "Una consegna in meno di un'ora",
+            "Una consegna in meno di un'ora, anche la domenica e nei giorni di festa",
             "Una frutta più grande"
           ],
           "answer": 1,
@@ -527,7 +527,7 @@
           "options": [
             "Perché ha pochi clienti",
             "Perché ha investito molto nei furgoni refrigerati",
-            "Perché gli agricoltori vogliono più denaro",
+            "Perché gli agricoltori vogliono essere pagati in anticipo",
             "Perché i ristoranti non pagano"
           ],
           "answer": 1,
@@ -542,7 +542,7 @@
           "options": [
             "A comprare quattro furgoni e aprire un magazzino",
             "A pagare i debiti con i grossisti",
-            "A cercare nuovi agricoltori in Africa",
+            "A cercare nuovi agricoltori in altre regioni d'Italia",
             "A comprare un ristorante"
           ],
           "answer": 0,

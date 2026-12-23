@@ -43,7 +43,7 @@
               "options": [
                 "In una trattoria",
                 "A casa",
-                "Al bar"
+                "Al bar dell'università"
               ],
               "answer": 0
             }
@@ -296,7 +296,7 @@
             {
               "question": "Dove dorme?",
               "options": [
-                "A casa di amici",
+                "A casa di amici, vicino alla stazione",
                 "In campeggio",
                 "In un albergo vicino al Colosseo"
               ],
@@ -439,7 +439,7 @@
               "question": "Che cosa porti in montagna?",
               "options": [
                 "Il costume",
-                "La crema solare",
+                "Gli occhiali e la crema solare",
                 "Una giacca e un ombrello"
               ],
               "answer": 2

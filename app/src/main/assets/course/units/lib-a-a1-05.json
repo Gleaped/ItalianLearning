@@ -192,7 +192,7 @@
           "question": "Dov'è il museo?",
           "options": [
             "A sinistra",
-            "Dietro la stazione",
+            "Dietro la stazione, a sinistra",
             "A destra, vicino alla chiesa"
           ],
           "answer": 2,
@@ -282,7 +282,7 @@
           "options": [
             "Suo fratello",
             "La sua amica Elisa",
-            "Un collega"
+            "Un collega di lavoro"
           ],
           "answer": 1,
           "explanation": "Si sente: «Posso portare la mia amica Elisa?»"

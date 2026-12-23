@@ -24,7 +24,7 @@
               "question": "Perché l'autore era nervoso?",
               "options": [
                 "Era in ritardo",
-                "Non conosceva la città",
+                "Non conosceva bene la città",
                 "Era il suo primo giorno di lavoro"
               ],
               "answer": 2
@@ -51,7 +51,7 @@
               "question": "Come si sentiva alle sei?",
               "options": [
                 "Stanco ma contento",
-                "Nervoso",
+                "Nervoso e un po' triste",
                 "Arrabbiato"
               ],
               "answer": 0
@@ -314,7 +314,7 @@
               "options": [
                 "In montagna",
                 "In un paese in Liguria",
-                "In Sicilia"
+                "In un albergo in Sicilia"
               ],
               "answer": 1
             },
@@ -445,7 +445,7 @@
               "options": [
                 "A scuola",
                 "Alla fermata dell'autobus",
-                "In ufficio"
+                "In ufficio, durante la pausa"
               ],
               "answer": 1
             },

@@ -118,7 +118,7 @@
           "options": [
             "Un museo del design",
             "Un cinema",
-            "Un parco"
+            "Un parco per i bambini"
           ],
           "answer": 0,
           "explanation": "Si sente: «A Milano è stato inaugurato il nuovo museo del design: è aperto da oggi e il biglietto costa dodici euro.»"
@@ -145,7 +145,7 @@
           "question": "Che cosa è successo a Firenze?",
           "options": [
             "Un temporale ha causato allagamenti",
-            "C'è stato un incendio",
+            "C'è stato un incendio in un museo",
             "C'è stata una festa"
           ],
           "answer": 0,
@@ -204,7 +204,7 @@
           "question": "Che piatto prepara la radio?",
           "options": [
             "Una zuppa di verdure",
-            "Una pasta",
+            "Una pasta con le verdure",
             "Un dolce"
           ],
           "answer": 0,
@@ -231,7 +231,7 @@
           "audioText": "Oggi prepariamo una zuppa di verdure, perfetta per le sere d'inverno. Servono due carote, due patate, una zucchina, una cipolla e un po' di sedano. Tagliate tutte le verdure a pezzetti. In una pentola scaldate l'olio e fate cuocere la cipolla per due minuti. Poi aggiungete le altre verdure e mezzo litro di acqua. Fate bollire per trenta minuti. Alla fine aggiungete sale, pepe e un po' di formaggio grattugiato. Servite la zuppa calda con una fetta di pane tostato. Buon appetito!",
           "question": "Che cosa si aggiunge alla fine?",
           "options": [
-            "Pomodoro",
+            "Pomodoro, olio e basilico",
             "Sale, pepe e formaggio",
             "Vino"
           ],
@@ -246,7 +246,7 @@
           "question": "Con che cosa si serve?",
           "options": [
             "Con riso",
-            "Con insalata",
+            "Con un'insalata mista",
             "Con pane tostato"
           ],
           "answer": 2,

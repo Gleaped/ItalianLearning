@@ -28,7 +28,7 @@
           "question": "Su che cosa fu costruita la basilica?",
           "options": [
             "Sulle rovine di un tempio romano",
-            "Su un castello",
+            "Accanto alle mura di un castello medievale",
             "Su un palazzo"
           ],
           "answer": 0,
@@ -131,7 +131,7 @@
           "question": "Dove sono possibili temporali?",
           "options": [
             "Sulla costa tirrenica",
-            "Al nord",
+            "Al nord, vicino alle Alpi",
             "In Sicilia"
           ],
           "answer": 0,
@@ -145,7 +145,7 @@
           "question": "Com'è la temperatura al sud?",
           "options": [
             "Insolitamente alta",
-            "Molto bassa",
+            "Molto bassa per la stagione",
             "Normale"
           ],
           "answer": 0,
@@ -220,7 +220,7 @@
           "options": [
             "Era troppo caro",
             "La nonna cucinava quel che aveva",
-            "Era vietato"
+            "Si poteva scegliere tutto quello che si voleva"
           ],
           "answer": 1,
           "explanation": "Si sente: «Non c'era un menù: la nonna cucinava quel che aveva, e i clienti, per lo più contadini, mangiavano ciò che trovavano nel piatto.»"
@@ -234,7 +234,7 @@
           "options": [
             "Per la guerra",
             "Per l'emigrazione verso le città",
-            "Per un incendio"
+            "Per un incendio che distrusse la cucina"
           ],
           "answer": 1,
           "explanation": "Si sente: «Negli anni Settanta, con l'emigrazione verso le città, l'osteria cominciò a svuotarsi, e il nonno la chiuse.»"
@@ -247,7 +247,7 @@
           "question": "Che cosa c'è oggi nel locale?",
           "options": [
             "Una casa",
-            "Un museo",
+            "Un piccolo museo contadino",
             "Un bar moderno"
           ],
           "answer": 2,
@@ -307,7 +307,7 @@
           "audioText": "Ogni anno, a metà agosto, il nostro paese celebra la festa del patrono con una processione che attraversa le vie del centro storico. Le famiglie espongono alle finestre coperte ricamate, e le strade si riempiono di bancarelle. Il momento più atteso è la corsa dei carretti, una gara che risale a prima dell'Ottocento. Negli ultimi anni, tuttavia, la festa ha rischiato di scomparire: molti giovani lavorano altrove e i costi di organizzazione sono saliti. Per questo l'associazione culturale ha lanciato una raccolta fondi e ha coinvolto le scuole, perché i ragazzi imparino le tradizioni. L'obiettivo è tramandarle senza trasformarle in uno spettacolo per turisti.",
           "question": "Che cosa espongono le famiglie?",
           "options": [
-            "Bandiere",
+            "Bandiere dei quartieri",
             "Coperte ricamate",
             "Fiori"
           ],
@@ -322,7 +322,7 @@
           "question": "Perché la festa ha rischiato di scomparire?",
           "options": [
             "Il maltempo",
-            "Mancanza di turisti",
+            "Mancanza di turisti e di spazio",
             "Giovani lontani e costi alti"
           ],
           "answer": 2,
@@ -335,7 +335,7 @@
           "audioText": "Ogni anno, a metà agosto, il nostro paese celebra la festa del patrono con una processione che attraversa le vie del centro storico. Le famiglie espongono alle finestre coperte ricamate, e le strade si riempiono di bancarelle. Il momento più atteso è la corsa dei carretti, una gara che risale a prima dell'Ottocento. Negli ultimi anni, tuttavia, la festa ha rischiato di scomparire: molti giovani lavorano altrove e i costi di organizzazione sono saliti. Per questo l'associazione culturale ha lanciato una raccolta fondi e ha coinvolto le scuole, perché i ragazzi imparino le tradizioni. L'obiettivo è tramandarle senza trasformarle in uno spettacolo per turisti.",
           "question": "Qual è l'obiettivo dell'associazione?",
           "options": [
-            "Attirare più turisti",
+            "Attirare più turisti e far conoscere il paese all'estero",
             "Tramandare le tradizioni senza spettacolarizzarle",
             "Aumentare i prezzi"
           ],

@@ -46,7 +46,7 @@
           "question": "In quali fasce orarie il servizio è garantito?",
           "options": [
             "Dalle sei alle nove e dalle diciassette alle venti",
-            "Dalle otto alle tredici",
+            "Dalle otto alle tredici e dalle sedici alle diciotto",
             "Solo dalle nove alle diciassette",
             "Per tutta la giornata"
           ],
@@ -62,7 +62,7 @@
           "options": [
             "Che le due parti valutano la partecipazione in modo molto diverso",
             "Che lo sciopero è finito",
-            "Che i lavoratori non vogliono scioperare",
+            "Che i lavoratori più giovani non vogliono più partecipare agli scioperi",
             "Che i dati ufficiali sono già stati verificati"
           ],
           "answer": 0,
@@ -75,7 +75,7 @@
           "audioText": "Passiamo alla cronaca. Da stamattina alle otto è in corso lo sciopero dei trasporti pubblici proclamato dai sindacati per il rinnovo del contratto, scaduto ormai da due anni. Lo stop durerà ventiquattro ore e riguarda autobus, metropolitana e tram, mentre i treni regionali circoleranno regolarmente. Sono garantiti i servizi essenziali nelle fasce dalle sei alle nove e dalle diciassette alle venti, ma l'azienda ha già annunciato forti disagi. Secondo i sindacati, ha aderito oltre il settanta per cento dei lavoratori; l'azienda, invece, parla di meno della metà. Una differenza non da poco, che sarà difficile chiarire prima di stasera. Le richieste dei lavoratori sono tre: un aumento di centocinquanta euro al mese, più sicurezza per gli autisti e meno turni notturni. Il ministro ha invitato le parti a riaprire il dialogo, ma finora non è stato fissato alcun incontro. Intanto, in centro il traffico è molto intenso e i taxi sono introvabili. Consigliamo, se possibile, di lavorare da casa o di usare la bicicletta. Torneremo sull'argomento nel notiziario delle tredici.",
           "question": "Com'è la situazione delle trattative?",
           "options": [
-            "Le parti hanno firmato un accordo",
+            "Le parti hanno firmato un accordo, ma lo sciopero resta confermato",
             "Il ministro ha cancellato lo sciopero",
             "L'incontro è fissato per stasera",
             "Il conflitto non è ancora risolto e non c'è nessun incontro fissato"
@@ -123,7 +123,7 @@
           "audioText": "Chiara Rinaldi, il suo nuovo romanzo, «Le stagioni della valle», è già alla terza ristampa. Se lo aspettava? — Sinceramente no. Quando l'ho consegnato all'editore ero convinta che sarebbe stato un libro per pochi, perché racconta la vita in un paese di montagna e non succede quasi niente. Eppure i lettori lo amano. Credo perché parla di cose universali, come l'attesa o la memoria, anche se i luoghi sono molto precisi. Ho scritto la prima versione in sei mesi, ma poi ne ho impiegati quasi due anni per riscriverla: ho tagliato circa un terzo del testo. — Un terzo! Non le è dispiaciuto? — All'inizio sì, tantissimo. Poi ho capito che le pagine più belle, spesso, sono quelle che non si leggono. — È un libro autobiografico? — Solo in parte. La protagonista è ispirata a mia nonna, ma ho cambiato nomi ed eventi: non volevo scrivere una biografia. — E il prossimo libro? — Per ora non ne parlo, porta male. Se ne riparla tra un anno.",
           "question": "Che cosa pensava la scrittrice del suo romanzo prima della pubblicazione?",
           "options": [
-            "Era sicura di un grande successo",
+            "Era sicura di un grande successo anche all'estero",
             "Pensava di non pubblicarlo",
             "Pensava che avrebbe interessato pochi lettori",
             "Voleva vincere un premio"
@@ -138,7 +138,7 @@
           "audioText": "Chiara Rinaldi, il suo nuovo romanzo, «Le stagioni della valle», è già alla terza ristampa. Se lo aspettava? — Sinceramente no. Quando l'ho consegnato all'editore ero convinta che sarebbe stato un libro per pochi, perché racconta la vita in un paese di montagna e non succede quasi niente. Eppure i lettori lo amano. Credo perché parla di cose universali, come l'attesa o la memoria, anche se i luoghi sono molto precisi. Ho scritto la prima versione in sei mesi, ma poi ne ho impiegati quasi due anni per riscriverla: ho tagliato circa un terzo del testo. — Un terzo! Non le è dispiaciuto? — All'inizio sì, tantissimo. Poi ho capito che le pagine più belle, spesso, sono quelle che non si leggono. — È un libro autobiografico? — Solo in parte. La protagonista è ispirata a mia nonna, ma ho cambiato nomi ed eventi: non volevo scrivere una biografia. — E il prossimo libro? — Per ora non ne parlo, porta male. Se ne riparla tra un anno.",
           "question": "Perché, secondo lei, il romanzo piace ai lettori?",
           "options": [
-            "Perché ha molte avventure",
+            "Perché ha molte avventure e un finale che sorprende tutti",
             "Parla di temi universali, anche se i luoghi sono precisi",
             "Perché è molto breve",
             "Perché è scritto in dialetto"
@@ -169,7 +169,7 @@
           "question": "Che rapporto c'è tra il libro e la vita della scrittrice?",
           "options": [
             "La protagonista è ispirata alla nonna, ma gli eventi sono cambiati",
-            "Il libro è un'autobiografia fedele",
+            "Il libro è un'autobiografia fedele, con i nomi veri delle persone",
             "Non ha nessun legame con la sua vita",
             "È la biografia di una persona famosa"
           ],
@@ -246,7 +246,7 @@
           "audioText": "Bollettino meteorologico e agricolo per la pianura, a cura del servizio regionale. Dopo una settimana di tempo stabile, da domani sera una perturbazione atlantica porterà piogge diffuse, con temporali anche forti nella notte tra giovedì e venerdì. Le precipitazioni attese sono tra trenta e cinquanta millimetri in ventiquattro ore, abbastanza da creare problemi nei campi già saturi. Per chi coltiva cereali, il consiglio è di rimandare la semina dei prossimi giorni, perché il terreno troppo bagnato rischia di far marcire i semi. I frutticoltori, invece, dovrebbero approfittare delle ore asciutte di domani per i trattamenti, ma solo prima delle sedici, quando il vento comincerà a rinforzare. Le temperature scenderanno di circa sei gradi, con minime vicine allo zero in collina: attenzione quindi al rischio di gelate sulle fioriture precoci, che quest'anno sono in anticipo di una decina di giorni. Da sabato è previsto un miglioramento, ma l'incertezza è ancora alta, e il prossimo aggiornamento sarà diffuso domani alle diciotto.",
           "question": "Perché i frutticoltori devono fare i trattamenti entro le sedici?",
           "options": [
-            "Perché comincerà a piovere",
+            "Perché nel pomeriggio comincerà a piovere",
             "Perché farà troppo caldo",
             "Perché dopo le sedici il vento rinforzerà",
             "Perché i negozi chiuderanno"
@@ -310,7 +310,7 @@
           "question": "Che cosa pensa l'esperta di chi si vanta di dormire poco?",
           "options": [
             "Che si sbagli, perché i dati dicono il contrario",
-            "Che sia una persona molto forte",
+            "Che sia una persona molto forte, con una dote naturale",
             "Che abbia una dote naturale",
             "Che non abbia bisogno di nessun consiglio"
           ],
@@ -326,7 +326,7 @@
           "options": [
             "Che funziona sempre",
             "Che è raccomandato ogni giorno",
-            "Che è meglio dormire dodici ore",
+            "Che è meglio dormire dodici ore il sabato e otto la domenica",
             "Che non basta per restituire tutto il sonno perso"
           ],
           "answer": 3,
@@ -341,7 +341,7 @@
           "options": [
             "Perché il caffè è troppo caro",
             "Perché il caffè rovina i denti",
-            "Perché fa venire fame",
+            "Perché il caffè fa venire fame prima di andare a letto",
             "Perché la caffeina resta a lungo nel corpo"
           ],
           "answer": 3,
@@ -355,7 +355,7 @@
           "question": "Che cosa consiglia se non si riesce a dormire?",
           "options": [
             "Guardare spesso l'orologio",
-            "Restare a letto con il telefono",
+            "Restare a letto con il telefono al buio",
             "Alzarsi e leggere qualcosa di tranquillo",
             "Bere una tazza di caffè"
           ],
@@ -402,7 +402,7 @@
           "audioText": "Buonasera a entrambi. Sono la mediatrice del Comune: il mio ruolo non è dare ragione a qualcuno, ma aiutarvi a trovare un accordo. Signor Pace, comincia lei: qual è il problema? — Il problema, secondo me, è che dal piano di sopra arrivano rumori quasi ogni sera dopo le dieci: sedie spostate, passi, a volte musica. Io mi alzo alle cinque per lavoro. — Signora Leone, vuole rispondere? Guardi, mi dispiace sinceramente, non sapevo di disturbare. Però devo dire che ho due bambini piccoli e, quando li metto a letto, è difficile impedire che corrano per casa. Non lo faccio apposta. Capisco. Ci sono soluzioni pratiche? Per esempio, dei tappeti? Sì, potrei mettere dei tappeti nelle stanze dei bambini e spostare i mobili lontano dalla camera del signor Pace. — Per me sarebbe già un bel passo avanti. Vorrei però un po' di silenzio dopo le ventidue. — Per i bambini ci vuole un po' di tempo: potremmo dire le ventidue e trenta? — Va bene, proviamo. — Perfetto. Ci rivediamo tra un mese per verificare.",
           "question": "Qual è il ruolo della mediatrice?",
           "options": [
-            "Decidere chi ha ragione",
+            "Decidere chi dei due vicini ha ragione",
             "Aiutare i vicini a trovare un accordo",
             "Multare chi fa rumore",
             "Parlare solo con il signor Pace"
@@ -418,7 +418,7 @@
           "question": "Perché i rumori disturbano particolarmente il signor Pace?",
           "options": [
             "Perché si alza molto presto per lavoro",
-            "Perché lavora di notte",
+            "Perché lavora di notte e dorme di giorno",
             "Perché è malato",
             "Perché ha un bambino piccolo"
           ],
@@ -433,7 +433,7 @@
           "question": "Com'è l'atteggiamento della signora Leone?",
           "options": [
             "Dispiaciuta, ma spiega le sue difficoltà con i bambini",
-            "Aggressivo e senza scuse",
+            "Aggressivo: dà la colpa al signor Pace e non chiede scusa",
             "Indifferente",
             "Sorpreso, perché pensa che non ci siano rumori"
           ],
@@ -447,7 +447,7 @@
           "audioText": "Buonasera a entrambi. Sono la mediatrice del Comune: il mio ruolo non è dare ragione a qualcuno, ma aiutarvi a trovare un accordo. Signor Pace, comincia lei: qual è il problema? — Il problema, secondo me, è che dal piano di sopra arrivano rumori quasi ogni sera dopo le dieci: sedie spostate, passi, a volte musica. Io mi alzo alle cinque per lavoro. — Signora Leone, vuole rispondere? Guardi, mi dispiace sinceramente, non sapevo di disturbare. Però devo dire che ho due bambini piccoli e, quando li metto a letto, è difficile impedire che corrano per casa. Non lo faccio apposta. Capisco. Ci sono soluzioni pratiche? Per esempio, dei tappeti? Sì, potrei mettere dei tappeti nelle stanze dei bambini e spostare i mobili lontano dalla camera del signor Pace. — Per me sarebbe già un bel passo avanti. Vorrei però un po' di silenzio dopo le ventidue. — Per i bambini ci vuole un po' di tempo: potremmo dire le ventidue e trenta? — Va bene, proviamo. — Perfetto. Ci rivediamo tra un mese per verificare.",
           "question": "Che accordo raggiungono alla fine?",
           "options": [
-            "Silenzio assoluto dalle ventuno",
+            "Silenzio assoluto dalle ventuno e niente giochi in casa la domenica",
             "Nessun cambiamento fino al prossimo mese",
             "Un trasloco della signora Leone",
             "Tappeti, mobili spostati e silenzio dalle ventidue e trenta"
@@ -495,7 +495,7 @@
           "audioText": "L'anno scorso, a settembre, ho fatto a piedi un cammino di duecentoventi chilometri, da una piccola pieve di montagna fino al mare. Non sono una persona sportiva e, a dire il vero, partivo con molti dubbi: avevo paura di non farcela, di annoiarmi, di sentirmi sola. La prima settimana è stata durissima: avevo le vesciche, lo zaino pesava otto chili e ho persino pensato di tornare a casa dopo il terzo giorno. Poi, a poco a poco, qualcosa è cambiato. Ho imparato a dormire negli ostelli, a mangiare quello che c'era e a camminare in silenzio per ore. La cosa più bella sono state le persone: una coppia di pensionati, che incontravo ogni sera e con cui ho condiviso tante cene, e un ragazzo che mi ha prestato i bastoncini quando mi faceva male il ginocchio. Non direi di aver vissuto un'esperienza religiosa, ma di certo spirituale, nel senso che ho avuto tempo per pensare. Sono arrivata in diciassette giorni. Rifarei tutto? Sì, anche se, la prossima volta, porterei meno cose.",
           "question": "Perché la narratrice aveva dei dubbi prima di partire?",
           "options": [
-            "Perché non conosceva la strada",
+            "Perché non conosceva la strada e aveva letto notizie poco rassicuranti",
             "Perché non aveva soldi",
             "Perché non è una persona sportiva e temeva di non farcela",
             "Perché doveva partire da sola per lavoro"
@@ -525,7 +525,7 @@
           "audioText": "L'anno scorso, a settembre, ho fatto a piedi un cammino di duecentoventi chilometri, da una piccola pieve di montagna fino al mare. Non sono una persona sportiva e, a dire il vero, partivo con molti dubbi: avevo paura di non farcela, di annoiarmi, di sentirmi sola. La prima settimana è stata durissima: avevo le vesciche, lo zaino pesava otto chili e ho persino pensato di tornare a casa dopo il terzo giorno. Poi, a poco a poco, qualcosa è cambiato. Ho imparato a dormire negli ostelli, a mangiare quello che c'era e a camminare in silenzio per ore. La cosa più bella sono state le persone: una coppia di pensionati, che incontravo ogni sera e con cui ho condiviso tante cene, e un ragazzo che mi ha prestato i bastoncini quando mi faceva male il ginocchio. Non direi di aver vissuto un'esperienza religiosa, ma di certo spirituale, nel senso che ho avuto tempo per pensare. Sono arrivata in diciassette giorni. Rifarei tutto? Sì, anche se, la prossima volta, porterei meno cose.",
           "question": "Che cosa ricorda come la parte più bella?",
           "options": [
-            "I paesaggi di montagna",
+            "I paesaggi di montagna al mattino",
             "Le persone che ha incontrato",
             "Il cibo degli ostelli",
             "L'arrivo al mare"

@@ -27,7 +27,7 @@
               "question": "Che cosa ha rilevato l'indagine?",
               "options": [
                 "Che molti abbonamenti sono troppo cari",
-                "Che le palestre sono il servizio più usato",
+                "Che le palestre e le piattaforme di film sono i servizi più usati dagli italiani",
                 "Che le prove gratuite sono vietate",
                 "Che circa un abbonamento su tre si rinnova senza che il cliente lo sappia"
               ],
@@ -49,7 +49,7 @@
                 "Perché le prove gratuite sono troppo lunghe",
                 "Perché i clienti non usano il telefono",
                 "Perché disdire è spesso molto più difficile che iscriversi",
-                "Perché le aziende non inviano nessuna email"
+                "Perché le aziende non inviano nessuna email prima del rinnovo"
               ],
               "answer": 2
             },
@@ -59,7 +59,7 @@
                 "Le leggi attuali sono sufficienti",
                 "Servirebbe una regola che renda la disdetta facile come l'iscrizione",
                 "Le aziende hanno ragione",
-                "Bisognerebbe vietare ogni abbonamento"
+                "Bisognerebbe vietare ogni abbonamento che comincia con una prova gratuita"
               ],
               "answer": 1
             }
@@ -123,7 +123,7 @@
             {
               "question": "Su quale principio si basa la «cucina di recupero»?",
               "options": [
-                "Sui piatti preparati in anticipo",
+                "Sui piatti preparati in anticipo e serviti il giorno dopo",
                 "Sui prodotti più costosi del mercato",
                 "Sull'uso di ciò che i fornitori non hanno venduto",
                 "Sulle ricette dei nonni"
@@ -154,7 +154,7 @@
               "question": "Qual è il dubbio finale del recensore?",
               "options": [
                 "Se il cibo sia sano",
-                "Se il locale abbia abbastanza tavoli",
+                "Se il locale abbia abbastanza tavoli per tutti",
                 "Se i prezzi siano onesti",
                 "Se la tendenza sia solo una moda passeggera"
               ],
@@ -220,7 +220,7 @@
             {
               "question": "Qual è lo scopo dell'avviso?",
               "options": [
-                "Annunciare la chiusura definitiva di via Mazzini",
+                "Annunciare la chiusura definitiva di via Mazzini alle auto a partire da gennaio",
                 "Informare i cittadini su una consultazione riguardo alla chiusura al traffico",
                 "Chiedere denaro ai residenti",
                 "Presentare i candidati a sindaco"
@@ -232,7 +232,7 @@
               "options": [
                 "Solo i cittadini italiani",
                 "Chi ha più di sessant'anni",
-                "Chi possiede un'auto",
+                "Chi possiede un'auto e abita o lavora in via Mazzini",
                 "I residenti maggiorenni iscritti all'anagrafe, anche stranieri"
               ],
               "answer": 3
@@ -243,7 +243,7 @@
                 "Non è vincolante, ma il consiglio ne terrà conto",
                 "Decide automaticamente il progetto",
                 "Non verrà mai pubblicato",
-                "Vale solo se vota la metà dei residenti"
+                "Vale soltanto se partecipa almeno la metà dei residenti"
               ],
               "answer": 0
             },
@@ -319,7 +319,7 @@
               "options": [
                 "Per promuovere il turismo",
                 "Come gara tra le contrade",
-                "Per vendere le castagne in città",
+                "Come mercato per vendere le castagne in città",
                 "Come festa di ringraziamento dopo il raccolto"
               ],
               "answer": 3
@@ -330,14 +330,14 @@
                 "Che bisogna dare tempo anche ai giovani per imparare",
                 "Che la ricetta va tenuta segreta",
                 "Che le frittelle si fanno in primavera",
-                "Che i giovani non sanno cucinare"
+                "Che i giovani non sanno più cucinare e comprano tutto pronto"
               ],
               "answer": 0
             },
             {
               "question": "Che cosa teme il commerciante?",
               "options": [
-                "Che i visitatori diminuiscano",
+                "Che i visitatori diminuiscano per colpa delle feste dei paesi vicini",
                 "Che i prezzi scendano troppo",
                 "Che la festa perda la sua anima diventando troppo commerciale",
                 "Che la pro loco chiuda"
@@ -350,7 +350,7 @@
                 "Le castagne sono il prodotto più venduto",
                 "Il vero valore della festa è il legame dei giovani con il paese",
                 "La festa è ormai troppo grande",
-                "I ragazzi non vogliono partecipare"
+                "I ragazzi partecipano solo perché lo vogliono le loro famiglie"
               ],
               "answer": 1
             }

@@ -23,7 +23,7 @@
             {
               "question": "Che cosa ha Giulia?",
               "options": [
-                "Mal di denti",
+                "Mal di denti e tosse",
                 "Mal di schiena",
                 "Mal di testa e febbre"
               ],
@@ -32,7 +32,7 @@
             {
               "question": "Che cosa deve fare?",
               "options": [
-                "Andare al lavoro",
+                "Andare al lavoro domani",
                 "Riposare e bere acqua",
                 "Correre"
               ],
@@ -423,14 +423,14 @@
               "options": [
                 "In un negozio di abbigliamento",
                 "In una banca",
-                "In un ristorante"
+                "In un ristorante del centro"
               ],
               "answer": 0
             },
             {
               "question": "Quando arriva Sara?",
               "options": [
-                "In ritardo",
+                "In ritardo di dieci minuti",
                 "Alle dieci",
                 "Dieci minuti prima"
               ],

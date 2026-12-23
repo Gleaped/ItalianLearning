@@ -27,7 +27,7 @@
           "audioText": "Pronto, Pronto soccorso? Sono la signora Bianchi. Mio marito è caduto dalle scale e si è fatto male a una gamba. Non riesce a camminare e ha molto dolore. Siamo in via Roma, numero otto, al secondo piano. Sì, è cosciente e parla normalmente. No, non ha battuto la testa. L'ambulanza arriva tra dieci minuti? Va bene. Intanto lo lascio sdraiato sul divano e non lo muovo. Grazie mille, vi aspetto.",
           "question": "Che cosa è successo al marito?",
           "options": [
-            "Ha mal di testa",
+            "Ha un forte mal di testa",
             "È caduto dalle scale",
             "Ha la febbre"
           ],
@@ -118,7 +118,7 @@
           "options": [
             "A Milano",
             "Tra Bologna e Firenze",
-            "A Roma centro"
+            "A Roma, vicino all'aeroporto"
           ],
           "answer": 1,
           "explanation": "Si sente: «Sull'autostrada A uno, tra Bologna e Firenze, ci sono code per un incidente: il traffico è rallentato per otto chilometri.»"
@@ -309,7 +309,7 @@
           "options": [
             "A casa propria",
             "Dai nonni in Toscana",
-            "In montagna"
+            "In montagna con gli amici"
           ],
           "answer": 1,
           "explanation": "Si sente: «A Natale saremo a casa dei nonni, in Toscana…»"

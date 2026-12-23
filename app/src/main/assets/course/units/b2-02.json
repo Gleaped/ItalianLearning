@@ -710,7 +710,7 @@
               "question": "Qual è uno svantaggio del paese?",
               "options": [
                 "Le case sono piccole.",
-                "È molto rumoroso.",
+                "È molto rumoroso, soprattutto di sera.",
                 "La sera ci sono pochi treni.",
                 "Non c'è la stazione."
               ],
@@ -721,7 +721,7 @@
               "options": [
                 "La possibilità di lavorare da casa due giorni.",
                 "Un aumento di stipendio.",
-                "Un collega che va a vivere con lui.",
+                "Un collega che vuole dividere con lui un appartamento.",
                 "Un nuovo bilocale in centro."
               ],
               "answer": 0

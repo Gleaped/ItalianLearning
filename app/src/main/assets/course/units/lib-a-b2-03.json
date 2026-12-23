@@ -32,7 +32,7 @@
           "options": [
             "Di una nuova cura per l'asma",
             "Della prevenzione dell'influenza e del vaccino",
-            "Dell'organizzazione dell'ospedale",
+            "Dell'organizzazione dell'ospedale durante l'inverno",
             "Dei costi dei farmaci in farmacia"
           ],
           "answer": 1,
@@ -47,7 +47,7 @@
           "options": [
             "Da metà ottobre alla fine di novembre",
             "Solo a dicembre",
-            "Da gennaio a marzo",
+            "Da gennaio a marzo, quando fa più freddo",
             "Soltanto in estate"
           ],
           "answer": 0,
@@ -76,7 +76,7 @@
           "question": "Perché, secondo lei, si vaccina anche chi non si ammala mai?",
           "options": [
             "Perché il vaccino è obbligatorio",
-            "Perché così non avrà mai la febbre",
+            "Perché così è sicuro di non avere la febbre durante l'inverno",
             "Per evitare di andare dal medico",
             "Per proteggere le persone più fragili vicine a lui"
           ],
@@ -124,7 +124,7 @@
           "question": "Qual è lo scopo dell'avviso?",
           "options": [
             "Annunciare nuove tasse comunali",
-            "Chiedere volontari per pulire il parco",
+            "Chiedere volontari per pulire il parco una volta al mese",
             "Informare i cittadini del nuovo calendario dei rifiuti",
             "Spiegare come riciclare i vestiti"
           ],
@@ -156,7 +156,7 @@
             "Perché il Comune non ha i vigili",
             "Perché ai cittadini serve tempo per cambiare abitudini",
             "Perché la multa non esiste ancora",
-            "Perché i sacchetti non sono pronti"
+            "Perché i nuovi sacchetti non sono ancora pronti per tutti"
           ],
           "answer": 1,
           "explanation": "Il Comune sa che cambiare abitudini richiede un po' di tempo."
@@ -216,7 +216,7 @@
           "audioText": "Nella mia relazione vorrei guardare la didattica a distanza senza entusiasmi eccessivi, ma anche senza pregiudizi. Partiamo dai vantaggi: secondo un'indagine condotta in tre università del nord, il settanta per cento degli studenti lavoratori dichiara di riuscire a seguire più lezioni, perché non perde ore in viaggio. Questo è un dato importante, anzi direi decisivo, per chi ha un'occupazione. Però, ed ecco il punto, lo stesso studio mostra che il tasso di abbandono dei corsi interamente online è quasi il doppio rispetto a quello dei corsi in presenza: il quattordici per cento contro l'otto. Perché? Probabilmente, anche se non abbiamo ancora prove definitive, perché manca il contatto informale: la chiacchierata dopo la lezione, il caffè, il compagno che ti dice «guarda che l'esame è difficile». La soluzione che propongo non è tornare indietro, ma costruire formule miste: lezioni registrate da vedere quando si vuole e incontri in aula, pochi ma obbligatori, dedicati alla discussione. Insomma, la tecnologia serve, a patto che non sostituisca le relazioni.",
           "question": "Qual è l'atteggiamento generale del relatore verso la didattica a distanza?",
           "options": [
-            "Entusiasta e senza dubbi",
+            "Entusiasta: ne vede soltanto i vantaggi",
             "Totalmente contrario",
             "Indifferente al problema",
             "Equilibrato: vede vantaggi e limiti"
@@ -234,7 +234,7 @@
             "Perché le lezioni sono più facili",
             "Perché pagano meno tasse",
             "Perché non perdono tempo negli spostamenti",
-            "Perché possono saltare gli esami"
+            "Perché possono rivedere le lezioni la sera"
           ],
           "answer": 2,
           "explanation": "Il dato è collegato alle «ore in viaggio» che non si perdono."
@@ -261,7 +261,7 @@
           "audioText": "Nella mia relazione vorrei guardare la didattica a distanza senza entusiasmi eccessivi, ma anche senza pregiudizi. Partiamo dai vantaggi: secondo un'indagine condotta in tre università del nord, il settanta per cento degli studenti lavoratori dichiara di riuscire a seguire più lezioni, perché non perde ore in viaggio. Questo è un dato importante, anzi direi decisivo, per chi ha un'occupazione. Però, ed ecco il punto, lo stesso studio mostra che il tasso di abbandono dei corsi interamente online è quasi il doppio rispetto a quello dei corsi in presenza: il quattordici per cento contro l'otto. Perché? Probabilmente, anche se non abbiamo ancora prove definitive, perché manca il contatto informale: la chiacchierata dopo la lezione, il caffè, il compagno che ti dice «guarda che l'esame è difficile». La soluzione che propongo non è tornare indietro, ma costruire formule miste: lezioni registrate da vedere quando si vuole e incontri in aula, pochi ma obbligatori, dedicati alla discussione. Insomma, la tecnologia serve, a patto che non sostituisca le relazioni.",
           "question": "Che cosa propone alla fine?",
           "options": [
-            "Di tornare soltanto alle lezioni in aula",
+            "Di tornare alle lezioni in aula per tutti gli studenti dal prossimo anno",
             "Un modello misto con pochi incontri in aula obbligatori",
             "Di eliminare gli incontri dal vivo",
             "Di rendere facoltative tutte le lezioni"
@@ -310,7 +310,7 @@
           "question": "Di che cosa parla la rubrica?",
           "options": [
             "Del diritto di restituire gli acquisti fatti online",
-            "Di come confrontare i prezzi dei supermercati",
+            "Di come confrontare i prezzi tra supermercati e negozi online",
             "Di come aprire un negozio su internet",
             "Di come scegliere un telefono nuovo"
           ],
@@ -326,7 +326,7 @@
           "options": [
             "Dal giorno dell'ordine",
             "Dal giorno del pagamento",
-            "Dal giorno della spedizione",
+            "Dal giorno in cui parte la spedizione",
             "Dal giorno in cui si riceve la merce"
           ],
           "answer": 3,
@@ -419,7 +419,7 @@
           "options": [
             "È una possibile guida, ma gli studiosi non sono d'accordo",
             "È l'unico sistema di orientamento certo",
-            "È stato escluso da tutti gli studi",
+            "È stato escluso da tutti gli studi più recenti sugli uccelli",
             "Serve solo di giorno"
           ],
           "answer": 0,
@@ -498,7 +498,7 @@
             "Vuole uno stipendio più alto",
             "Non le piace la logistica",
             "Dopo la vendita dell'azienda l'ambiente è peggiorato",
-            "Ha litigato con i colleghi"
+            "Ha litigato con i colleghi dopo l'arrivo di un nuovo capo"
           ],
           "answer": 2,
           "explanation": "Dice che l'azienda è stata venduta e l'ambiente non è più quello di prima; non è una questione di stipendio."

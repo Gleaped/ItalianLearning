@@ -445,7 +445,7 @@
           "question": "Che cosa succede subito dopo l'invio del modulo?",
           "options": [
             "Si riceve un codice via email.",
-            "Si prenota allo sportello.",
+            "Si prenota un appuntamento.",
             "Si paga la tessera.",
             "Si porta un documento."
           ],
@@ -783,7 +783,7 @@
               "options": [
                 "Le chiavi.",
                 "Una conferma via email.",
-                "Un contratto nuovo.",
+                "Un contratto nuovo da firmare.",
                 "Una multa."
               ],
               "answer": 1

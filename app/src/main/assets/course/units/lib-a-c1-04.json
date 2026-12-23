@@ -27,7 +27,7 @@
           "audioText": "Colleghi, la proposta in discussione riguarda la pedonalizzazione del centro storico. Chi è favorevole sostiene che ridurrebbe lo smog e renderebbe la città più vivibile. I commercianti, tuttavia, temono un calo degli incassi, e non possiamo ignorarli. Propongo dunque una fase sperimentale di sei mesi, con monitoraggio dei dati su traffico, inquinamento e vendite. Se i risultati saranno negativi, la misura sarà rivista. Prima di votare, però, chiedo che si garantisca l'accesso ai residenti e ai mezzi di soccorso, e che il trasporto pubblico venga potenziato. Metto ai voti l'emendamento: chi è favorevole alzi la mano.",
           "question": "Che cosa si discute?",
           "options": [
-            "Un nuovo ospedale",
+            "La costruzione di un nuovo ospedale",
             "Il bilancio",
             "La pedonalizzazione del centro"
           ],
@@ -70,7 +70,7 @@
           "question": "Che cosa si deve garantire?",
           "options": [
             "Accesso a residenti e soccorsi",
-            "Parcheggi gratis",
+            "Parcheggi gratis per i clienti dei negozi",
             "Più vigili"
           ],
           "answer": 0,
@@ -116,7 +116,7 @@
           "audioText": "Informiamo i cittadini che, a partire da lunedì, sarà attiva la campagna di vaccinazione antinfluenzale. Il vaccino è gratuito per gli over sessantacinque e per le persone con patologie croniche. Per prenotare è necessario contattare il proprio medico di base oppure utilizzare il portale regionale, previa registrazione con le credenziali digitali. Si raccomanda di presentarsi con la tessera sanitaria e di segnalare eventuali allergie. In caso di febbre alta nei giorni precedenti, occorre rimandare l'appuntamento. Gli ambulatori resteranno aperti anche il sabato mattina fino a fine dicembre, per ridurre i tempi di attesa.",
           "question": "Chi ha il vaccino gratuito?",
           "options": [
-            "Tutti i cittadini",
+            "Tutti i cittadini che lo chiedono entro dicembre",
             "Over sessantacinque e malati cronici",
             "Solo i bambini"
           ],
@@ -132,7 +132,7 @@
           "options": [
             "Solo per telefono",
             "Tramite medico o portale regionale",
-            "Di persona in ospedale"
+            "Di persona, allo sportello dell'ospedale"
           ],
           "answer": 1,
           "explanation": "Si sente: «Per prenotare è necessario contattare il proprio medico di base oppure utilizzare il portale regionale, previa registrazione con le credenziali digitali.»"
@@ -145,7 +145,7 @@
           "question": "Che cosa fare con la febbre alta?",
           "options": [
             "Rimandare l'appuntamento",
-            "Andare comunque",
+            "Andare comunque e avvisare il medico",
             "Chiamare l'ambulanza"
           ],
           "answer": 0,
@@ -158,7 +158,7 @@
           "audioText": "Informiamo i cittadini che, a partire da lunedì, sarà attiva la campagna di vaccinazione antinfluenzale. Il vaccino è gratuito per gli over sessantacinque e per le persone con patologie croniche. Per prenotare è necessario contattare il proprio medico di base oppure utilizzare il portale regionale, previa registrazione con le credenziali digitali. Si raccomanda di presentarsi con la tessera sanitaria e di segnalare eventuali allergie. In caso di febbre alta nei giorni precedenti, occorre rimandare l'appuntamento. Gli ambulatori resteranno aperti anche il sabato mattina fino a fine dicembre, per ridurre i tempi di attesa.",
           "question": "Quando aprono anche gli ambulatori?",
           "options": [
-            "La domenica",
+            "La domenica pomeriggio",
             "Il sabato mattina",
             "Di notte"
           ],
@@ -219,7 +219,7 @@
           "options": [
             "Parte fissa e parte variabile",
             "Solo fisso",
-            "Solo a provvigione"
+            "Soltanto provvigioni sulle vendite"
           ],
           "answer": 0,
           "explanation": "Si sente: «Lo stipendio comprende una parte fissa e una variabile, legata al raggiungimento di obiettivi concordati ogni anno.»"
@@ -246,7 +246,7 @@
           "question": "Che cosa vieta la clausola di non concorrenza?",
           "options": [
             "Cambiare città",
-            "Fare un secondo lavoro",
+            "Fare un secondo lavoro durante il contratto",
             "Lavorare per concorrenti per un anno"
           ],
           "answer": 2,
@@ -291,7 +291,7 @@
           "audioText": "Colleghi, i dati che vi mostro sono inequivocabili: negli ultimi trent'anni la temperatura media è aumentata di quasi un grado e mezzo, e i fenomeni estremi si sono fatti più frequenti. Le soluzioni non mancano, ma richiedono volontà politica. Da un lato, la transizione verso le rinnovabili, che in Italia procede troppo lentamente; dall'altro, l'adattamento: città più verdi, reti idriche con meno perdite, agricoltura meno assetata. Qualcuno obietta che i costi siano proibitivi. Rispondo che inazione costerebbe molto di più, come dimostrano i danni delle recenti alluvioni. Concludo con un invito: smettiamo di considerare la sostenibilità un lusso, e cominciamo a trattarla come un investimento.",
           "question": "Di quanto è salita la temperatura media?",
           "options": [
-            "Dieci gradi",
+            "Un po' più di due gradi",
             "Quasi un grado e mezzo",
             "Mezzo grado"
           ],
@@ -306,7 +306,7 @@
           "question": "Quali due strade indica il relatore?",
           "options": [
             "Nucleare e carbone",
-            "Tasse e divieti",
+            "Tasse più alte e nuovi divieti",
             "Rinnovabili e adattamento"
           ],
           "answer": 2,
@@ -320,7 +320,7 @@
           "question": "Che cosa risponde a chi parla di costi?",
           "options": [
             "Ha ragione",
-            "I costi sono bassi",
+            "I costi sono più bassi di quanto si pensi",
             "Non agire costerebbe di più"
           ],
           "answer": 2,

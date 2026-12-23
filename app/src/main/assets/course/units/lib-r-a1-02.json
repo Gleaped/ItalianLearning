@@ -33,7 +33,7 @@
               "question": "Che cosa prende al bar?",
               "options": [
                 "Un tè e un panino",
-                "Un caffè e un succo",
+                "Un caffè e un succo di frutta",
                 "Un cappuccino e un cornetto"
               ],
               "answer": 2
@@ -290,7 +290,7 @@
               "question": "Che cosa cucina l'autore?",
               "options": [
                 "La pasta e la carne",
-                "La pizza",
+                "La pizza e il pesce",
                 "Il pesce"
               ],
               "answer": 0
@@ -300,7 +300,7 @@
               "options": [
                 "Apparecchiano la tavola",
                 "Lavano i piatti",
-                "Comprano il vino"
+                "Comprano il vino e il pane"
               ],
               "answer": 0
             },

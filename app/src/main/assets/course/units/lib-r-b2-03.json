@@ -38,7 +38,7 @@
               "options": [
                 "Con l'aumento degli studenti iscritti",
                 "Con le richieste dei docenti",
-                "Con la volontà di costruire nuove aule",
+                "Con la volontà di costruire nuove aule e una biblioteca più grande",
                 "Con costi cresciuti molto più dei finanziamenti pubblici"
               ],
               "answer": 3
@@ -49,14 +49,14 @@
                 "Non ha diritto alle esenzioni ma ha comunque difficoltà a pagare",
                 "Non potrà più iscriversi online",
                 "Dovrà pagare anche l'affitto all'università",
-                "Riceverà meno borse di studio dei ricchi"
+                "Riceverà meno borse di studio delle famiglie con redditi più alti"
               ],
               "answer": 0
             },
             {
               "question": "Che cosa si può dedurre dalla fine del testo?",
               "options": [
-                "Il consiglio cambierà presto idea",
+                "Il consiglio cambierà presto idea a causa delle proteste",
                 "La discussione continuerà, ma la decisione resta valida",
                 "Le tasse saranno ridotte a gennaio",
                 "Gli studenti hanno accettato il risultato"
@@ -124,7 +124,7 @@
               "question": "Perché l'autore scrive al direttore?",
               "options": [
                 "Per elogiare il personale del treno",
-                "Per proporre una nuova linea ferroviaria",
+                "Per proporre una nuova linea ferroviaria tra i paesi della zona",
                 "Per protestare contro ritardi e comunicazioni poco chiare",
                 "Per chiedere un lavoro più vicino a casa"
               ],
@@ -143,7 +143,7 @@
             {
               "question": "Perché secondo l'autore molti viaggiatori usano l'auto?",
               "options": [
-                "Perché costa meno del treno",
+                "Perché l'auto costa meno del treno e si trova sempre parcheggio",
                 "Perché i parcheggi sono gratuiti",
                 "Perché il treno è troppo veloce",
                 "Perché il treno viene spesso soppresso senza alternative"
@@ -222,7 +222,7 @@
               "options": [
                 "Il modo di accogliere i visitatori",
                 "Il prezzo del biglietto",
-                "Il numero di opere celebri",
+                "Il numero di opere celebri esposte",
                 "L'orario di apertura"
               ],
               "answer": 0
@@ -230,7 +230,7 @@
             {
               "question": "Perché la direttrice non teme di perdere prestigio?",
               "options": [
-                "Perché i colleghi hanno approvato i lavori",
+                "Perché i colleghi degli altri musei hanno approvato i lavori",
                 "Perché il museo è molto antico",
                 "Perché le opere sono più costose",
                 "Perché il prestigio nasce dal coinvolgere pubblici diversi"
@@ -243,14 +243,14 @@
                 "Ne ha esposte di più, senza spiegazioni",
                 "Ne ha mostrate meno, con spiegazioni migliori",
                 "Le ha vendute per finanziare i restauri",
-                "Le ha spostate nel cortile"
+                "Le ha spostate nel cortile durante i lavori di restauro"
               ],
               "answer": 1
             },
             {
               "question": "Qual è l'obiettivo per il futuro?",
               "options": [
-                "Attirare soltanto turisti stranieri",
+                "Attirare soprattutto turisti stranieri nei mesi invernali",
                 "Chiudere i depositi al pubblico",
                 "Far diventare la visita scolastica un'abitudine mensile",
                 "Raddoppiare il prezzo dei biglietti"
@@ -317,7 +317,7 @@
             {
               "question": "Perché l'autore racconta la scena con la figlia?",
               "options": [
-                "Per criticare le fotografie di sua figlia",
+                "Per criticare i genitori che pubblicano le fotografie dei figli",
                 "Per rimpiangere il passato",
                 "Per introdurre la domanda su chi vede ciò che pubblichiamo",
                 "Per consigliare un nuovo social"
@@ -330,7 +330,7 @@
                 "Perché condividiamo molte informazioni che non vorremmo rendere pubbliche",
                 "Perché nessuno ha davvero qualcosa da nascondere",
                 "Perché le leggi lo vietano",
-                "Perché i vicini non sono interessati"
+                "Perché i vicini e i conoscenti non sono davvero interessati alla nostra vita"
               ],
               "answer": 0
             },
@@ -338,7 +338,7 @@
               "question": "Perché le piattaforme non limitano la raccolta dei dati?",
               "options": [
                 "Perché la legge lo impone",
-                "Perché gli utenti lo chiedono",
+                "Perché sono gli utenti stessi a chiederlo",
                 "Perché i dati sono pochi",
                 "Perché guadagnano proprio grazie ai dati"
               ],
@@ -350,7 +350,7 @@
                 "Cancellare tutti i profili",
                 "Immaginare chi leggerà ciò che pubblichiamo",
                 "Pubblicare soltanto di sera",
-                "Evitare di usare il telefono a cena"
+                "Evitare di usare il telefono durante la cena"
               ],
               "answer": 1
             }

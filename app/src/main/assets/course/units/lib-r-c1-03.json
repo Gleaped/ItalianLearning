@@ -25,8 +25,8 @@
               "options": [
                 "Di una guerra",
                 "Di amici trentenni tra precarietà e desiderio di stabilità",
-                "Di un viaggio",
-                "Di una famiglia nobile"
+                "Di un viaggio che cambia la vita di due amici",
+                "Di una famiglia milanese che perde tutto durante la crisi economica"
               ],
               "answer": 1
             },
@@ -34,9 +34,9 @@
               "question": "Che cosa rimproverano al libro alcuni critici?",
               "options": [
                 "La lunghezza",
-                "Lo stile troppo elevato",
+                "Lo stile troppo elevato e i dialoghi poco naturali",
                 "I luoghi comuni e il finale prevedibile",
-                "L'ambientazione"
+                "L'ambientazione milanese"
               ],
               "answer": 2
             },
@@ -53,9 +53,9 @@
             {
               "question": "Che cosa resta da vedere?",
               "options": [
-                "Se sarà tradotto",
+                "Se sarà tradotto all'estero",
                 "Se il romanzo reggerà alla prova del tempo",
-                "Se vincerà un premio",
+                "Se vincerà uno dei premi letterari dell'anno",
                 "Se avrà un seguito"
               ],
               "answer": 1
@@ -167,9 +167,9 @@
             {
               "question": "Che cosa si ricorda a Bologna il due agosto?",
               "options": [
-                "La liberazione",
+                "La liberazione della città nel 1945",
                 "La fondazione della città",
-                "Un terremoto",
+                "Un terremoto che distrusse la stazione",
                 "Le vittime dell'attentato del 1980"
               ],
               "answer": 3
@@ -187,10 +187,10 @@
             {
               "question": "Perché la memoria va rielaborata?",
               "options": [
-                "Perché è falsa",
+                "Perché i testimoni raccontano spesso cose false",
                 "Perché non è un patrimonio acquisito una volta per tutte",
                 "Perché si dimentica subito",
-                "Perché è troppo dolorosa"
+                "Perché è troppo dolorosa per chi ha vissuto quei fatti"
               ],
               "answer": 1
             },
@@ -198,8 +198,8 @@
               "question": "Chi ha un ruolo prezioso?",
               "options": [
                 "Scuole, musei e associazioni dei familiari",
-                "Solo i politici",
-                "I giornalisti",
+                "I politici che partecipano alle cerimonie",
+                "I giornalisti che seguono i processi",
                 "I turisti"
               ],
               "answer": 0
@@ -313,9 +313,9 @@
               "question": "Perché il silenzio è prezioso oggi?",
               "options": [
                 "Perché c'è rumore continuo",
-                "Perché è gratuito",
+                "Perché costa molto ottenerlo",
                 "Perché è facile",
-                "Perché è obbligatorio"
+                "Perché è richiesto per legge"
               ],
               "answer": 0
             },
@@ -333,8 +333,8 @@
               "question": "Come la considerano alcuni?",
               "options": [
                 "Una legge",
-                "Un obbligo",
-                "Una scienza",
+                "Un obbligo sociale",
+                "Una scienza ancora giovane",
                 "Una moda passeggera"
               ],
               "answer": 3
@@ -342,9 +342,9 @@
             {
               "question": "Che cos'è il silenzio per l'autore?",
               "options": [
-                "Una cura",
+                "Una cura prescritta dai medici",
                 "Un'abitudine da coltivare",
-                "Un lusso",
+                "Un lusso per pochi",
                 "Un danno"
               ],
               "answer": 1
@@ -451,13 +451,13 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "L'ultimo viaggio di Pavese",
-          "passage": "Cesare Pavese, nato nel 1908 nelle Langhe, fu uno dei grandi scrittori del Novecento italiano. Traduttore dall'inglese, curatore per la casa editrice Einaudi e autore di romanzi come «La luna e i falò», visse con una malinconia profonda che attraversa tutta la sua opera. Nel 1950, a quarantadue anni, dopo aver vinto il premio Strega, si tolse la vita in una camera d'albergo a Torino. Molti hanno cercato di leggere in quel gesto una chiave per interpretare la sua scrittura, ma i critici più attenti invitano alla cautela: l'opera di Pavese è troppo ricca per essere ridotta a una biografia. Rimane la lezione di uno scrittore che ha saputo dire, con una lingua semplice e densa, la solitudine e la ricerca di un'appartenenza.",
+          "passage": "Cesare Pavese, nato nel 1908 nelle Langhe, fu uno dei grandi scrittori del Novecento italiano. Traduttore dall'inglese, curatore per la casa editrice Einaudi e autore di romanzi come «La luna e i falò», visse con una malinconia profonda che attraversa tutta la sua opera. Morì a Torino nel 1950, a quarantadue anni, poco dopo aver vinto il premio Strega. Molti hanno cercato di leggere nella sua vita difficile una chiave per interpretare la sua scrittura, ma i critici più attenti invitano alla cautela: l'opera di Pavese è troppo ricca per essere ridotta a una biografia. Rimane la lezione di uno scrittore che ha saputo dire, con una lingua semplice e densa, la solitudine e la ricerca di un'appartenenza.",
           "questions": [
             {
               "question": "Dove nacque Pavese?",
               "options": [
                 "A Roma",
-                "A Napoli",
+                "Nel centro di Torino",
                 "A Palermo",
                 "Nelle Langhe"
               ],
@@ -476,9 +476,9 @@
             {
               "question": "Che cosa invitano a fare i critici più attenti?",
               "options": [
-                "A dimenticare l'opera",
+                "A leggere soltanto i romanzi più noti",
                 "A tradurre l'opera",
-                "A studiare solo la vita",
+                "A studiare la vita dell'autore prima dell'opera",
                 "A non ridurre l'opera alla biografia"
               ],
               "answer": 3
@@ -487,8 +487,8 @@
               "question": "Che cosa esprime la sua lingua?",
               "options": [
                 "La solitudine e la ricerca di un'appartenenza",
-                "La gioia",
-                "La politica",
+                "La gioia della vita in campagna",
+                "L'impegno politico e la fiducia nel futuro del paese",
                 "La storia antica"
               ],
               "answer": 0

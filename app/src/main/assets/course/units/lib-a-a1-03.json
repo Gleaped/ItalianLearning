@@ -176,7 +176,7 @@
           "audioText": "Ecco il tempo per domani. Al Nord il cielo è nuvoloso, con pioggia nel pomeriggio. Le temperature sono basse: dieci gradi a Torino e undici a Milano. Al Centro c'è il sole, con quindici gradi a Roma. Al Sud fa caldo: venti gradi a Napoli e ventidue a Palermo. Nel fine settimana il tempo migliora in tutta Italia.",
           "question": "Che tempo fa al Nord?",
           "options": [
-            "Sole",
+            "Sole, ma con molto vento",
             "Nuvoloso, con pioggia",
             "Neve"
           ],
@@ -280,7 +280,7 @@
           "options": [
             "Tra una settimana",
             "Domani",
-            "Tra un mese"
+            "Tra un mese circa"
           ],
           "answer": 0,
           "explanation": "Si sente: «Torni da me tra una settimana.»"

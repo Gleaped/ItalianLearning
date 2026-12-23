@@ -70,7 +70,7 @@
           "question": "Qual è la posizione finale della dottoressa?",
           "options": [
             "Va adottato da tutti",
-            "Va abbandonato",
+            "Va abbandonato, almeno per i dipendenti più giovani",
             "Va adattato a ogni azienda"
           ],
           "answer": 2,
@@ -130,7 +130,7 @@
           "question": "Qual è la preoccupazione sui giovani?",
           "options": [
             "Parlano troppi dialetti",
-            "Non studiano l'italiano",
+            "Studiano l'italiano soltanto a scuola",
             "Non parlano più il dialetto"
           ],
           "answer": 2,
@@ -157,7 +157,7 @@
           "audioText": "Io non sono d'accordo con chi considera i dialetti un residuo del passato. Sono lingue vive, con una storia letteraria che risale al Medioevo. Certo, l'italiano standard ha unificato il paese, e sarebbe assurdo negarlo, ma l'unità non ha bisogno dell'uniformità. — Ribatto, però, che molti giovani non parlano più il dialetto dei nonni, e la scuola ha poche risorse per recuperarlo. — Verissimo, ma proprio per questo bisognerebbe intervenire: una lingua che muore porta con sé un modo di guardare il mondo. — Concordo sul valore culturale, ma temo che imporre il dialetto a scuola creerebbe disparità tra le regioni. — Forse la soluzione sta nel mezzo: laboratori facoltativi, senza obbligo né voti.",
           "question": "Quale soluzione propongono alla fine?",
           "options": [
-            "Corsi obbligatori",
+            "Corsi obbligatori in tutte le scuole elementari",
             "Laboratori facoltativi senza voti",
             "Abolire i dialetti"
           ],
@@ -205,7 +205,7 @@
           "options": [
             "Per aprire un contratto",
             "Per un reclamo senza risposta",
-            "Per cambiare numero"
+            "Per cambiare numero di telefono e contratto"
           ],
           "answer": 1,
           "explanation": "Si sente: «Scusi se la disturbo, ma sto ancora aspettando la risposta al mio reclamo di tre settimane fa.»"
@@ -218,7 +218,7 @@
           "question": "Che cosa ha causato il ritardo?",
           "options": [
             "Il fascicolo è finito nel reparto sbagliato",
-            "Un guasto informatico",
+            "Un guasto informatico ha cancellato i dati",
             "Le ferie del personale"
           ],
           "answer": 0,
@@ -232,7 +232,7 @@
           "question": "Che cosa promette Elisa?",
           "options": [
             "Un rimborso immediato",
-            "Una telefonata ogni giorno",
+            "Una telefonata ogni giorno fino alla soluzione",
             "Una risposta scritta in quarantotto ore"
           ],
           "answer": 2,
@@ -335,7 +335,7 @@
           "question": "Come giudicano gli incentivi i sindacati?",
           "options": [
             "Utili ma insufficienti",
-            "Inutili",
+            "Inutili e troppo costosi",
             "Eccellenti"
           ],
           "answer": 0,

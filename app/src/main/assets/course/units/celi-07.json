@@ -29,7 +29,7 @@
                 "Che sarebbe diventato la norma",
                 "Che sarebbe stato necessario solo per breve tempo",
                 "Che avrebbe fatto crollare la produttività",
-                "Che avrebbe costretto le aziende a chiudere"
+                "Che avrebbe costretto molte piccole aziende a chiudere"
               ],
               "answer": 1
             },
@@ -38,7 +38,7 @@
               "options": [
                 "Uno stipendio più alto",
                 "Meno tempo perso negli spostamenti",
-                "Più incontri con i colleghi",
+                "Più incontri con i colleghi giovani",
                 "Una scrivania più grande"
               ],
               "answer": 1
@@ -49,7 +49,7 @@
                 "Lavora meno di prima",
                 "Non ha più un momento preciso in cui smettere",
                 "Il computer è troppo vecchio",
-                "Non può più accompagnare i figli"
+                "Non può più accompagnare i figli a scuola la mattina"
               ],
               "answer": 1
             },
@@ -69,7 +69,7 @@
                 "Più giorni in ufficio",
                 "Regole chiare, come il diritto a non rispondere fuori orario",
                 "Meno spazio negli uffici",
-                "Un controllo costante dei dipendenti"
+                "Un controllo costante dei dipendenti, anche quando lavorano da casa"
               ],
               "answer": 1
             }
@@ -136,7 +136,7 @@
               "options": [
                 "Ha ragione",
                 "Sbaglia, perché le piste sono aumentate",
-                "Non ha mai usato la bicicletta",
+                "Non lo ascolta, perché non ha mai usato la bici",
                 "Dovrebbe scrivere al sindaco"
               ],
               "answer": 1
@@ -144,7 +144,7 @@
             {
               "question": "Qual è il difetto principale delle piste secondo l'autrice?",
               "options": [
-                "Sono troppo strette",
+                "Sono troppo strette e buie",
                 "Non sono collegate tra loro",
                 "Sono troppo costose",
                 "Sono poco usate"
@@ -157,14 +157,14 @@
                 "Perché costa di più",
                 "Perché dà una falsa sensazione di sicurezza",
                 "Perché le auto vanno più veloci",
-                "Perché è più difficile da mantenere"
+                "Perché è più difficile e costosa da mantenere"
               ],
               "answer": 1
             },
             {
               "question": "Che cosa succede, secondo il testo, nei Paesi dove la bici è diffusa?",
               "options": [
-                "Le auto sono vietate",
+                "Le auto sono vietate nelle ore di punta in centro",
                 "I limiti di velocità sono bassi e rispettati",
                 "Non servono parcheggi per le bici",
                 "Le piste sono sempre gratuite"
@@ -174,7 +174,7 @@
             {
               "question": "Che cosa chiede l'autrice all'amministrazione?",
               "options": [
-                "Di costruire molte nuove piste",
+                "Di costruire molte nuove piste, soprattutto nei quartieri più lontani",
                 "Di sistemare i collegamenti esistenti, a partire da un incrocio",
                 "Di vietare le auto in centro",
                 "Di rimuovere le piste inutili"
@@ -245,7 +245,7 @@
                 "Perché era stato licenziato dalla banca",
                 "Perché in quella vita non si sentiva davvero utile",
                 "Perché guadagnava troppo poco",
-                "Perché voleva studiare agricoltura"
+                "Perché voleva studiare agricoltura all'università"
               ],
               "answer": 1
             },
@@ -254,7 +254,7 @@
               "options": [
                 "La vendita della casa dei nonni",
                 "La malattia del nonno e il rischio di perdere il gregge",
-                "Una proposta di lavoro a Torino",
+                "Una proposta di lavoro a Torino che non gli piaceva",
                 "La chiusura della banca"
               ],
               "answer": 1
@@ -263,7 +263,7 @@
               "question": "Che cosa lo ha aiutato durante il primo inverno?",
               "options": [
                 "Un prestito della banca",
-                "Il consiglio di un amico di Milano",
+                "Il consiglio di un amico rimasto a Milano",
                 "Un vicino che gli ha insegnato il mestiere",
                 "Un corso gratuito"
               ],
@@ -285,7 +285,7 @@
                 "Di partire subito, perché è facile",
                 "Di andare solo se è pronto a rinunciare alle comodità",
                 "Di non lasciare mai la città",
-                "Di aspettare di diventare ricco"
+                "Di aspettare di avere abbastanza soldi per vivere senza lavorare"
               ],
               "answer": 1
             }
@@ -351,7 +351,7 @@
               "question": "Che cosa è stato introdotto a Venezia?",
               "options": [
                 "Un biglietto per entrare nel centro storico in certi giorni",
-                "Il divieto di visitare la città a chi non prenota",
+                "Il divieto di entrare in città per chi non dorme in albergo",
                 "Una tassa sugli alberghi",
                 "Un limite di orario per i negozi"
               ],
@@ -372,7 +372,7 @@
               "options": [
                 "Le presenze sono calate molto",
                 "Le presenze non sono diminuite in modo evidente",
-                "I turisti hanno chiesto di pagare di più",
+                "I turisti hanno chiesto di pagare anche in inverno",
                 "I negozi hanno aumentato i prezzi"
               ],
               "answer": 1
@@ -380,7 +380,7 @@
             {
               "question": "Quale altro problema segnala l'associazione dei residenti?",
               "options": [
-                "La chiusura dei musei",
+                "La chiusura dei musei più piccoli durante l'inverno",
                 "La perdita dei negozi di vicinato e gli affitti alti",
                 "La mancanza di hotel",
                 "Il numero troppo basso di turisti"
@@ -392,7 +392,7 @@
               "options": [
                 "Che il biglietto è troppo costoso",
                 "Che il biglietto da solo non risolve i problemi di fondo",
-                "Che il Comune deve chiudere la città",
+                "Che il Comune dovrebbe chiudere la città ai turisti d'estate",
                 "Che i turisti sono la vera causa"
               ],
               "answer": 1

@@ -50,7 +50,7 @@
             {
               "question": "Quanto dura il viaggio?",
               "options": [
-                "Tre ore",
+                "Quasi tre ore e mezza",
                 "Mezz'ora",
                 "Poco più di un'ora"
               ],
@@ -193,7 +193,7 @@
               "question": "Quando deve tornare dal dottore?",
               "options": [
                 "Domani",
-                "Tra un mese",
+                "Tra un mese, per un controllo",
                 "Se sta ancora male lunedì"
               ],
               "answer": 2
@@ -317,7 +317,7 @@
               "question": "Che cosa chiede l'impiegato?",
               "options": [
                 "Solo i soldi",
-                "Il contratto di lavoro",
+                "Il contratto di lavoro e una foto",
                 "Un documento e il codice fiscale"
               ],
               "answer": 2
@@ -336,7 +336,7 @@
               "options": [
                 "Cambiare banca",
                 "Pagare e controllare il saldo",
-                "Chiedere un prestito"
+                "Chiedere un prestito alla banca"
               ],
               "answer": 1
             }
@@ -468,7 +468,7 @@
               "question": "Che cosa hanno mangiato?",
               "options": [
                 "Una pizza",
-                "Del pesce",
+                "Del pesce in un ristorante sul mare",
                 "Una bistecca alla fiorentina"
               ],
               "answer": 2
