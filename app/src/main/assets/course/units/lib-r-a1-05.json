@@ -18,7 +18,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Dal medico",
-          "passage": "Giulia non sta bene. Ha mal di testa e un po' di febbre. Va dal medico, il dottor Neri. Il dottore le controlla la gola e le dice: «Hai un'influenza. Devi riposare e bere molta acqua». Giulia prende una medicina due volte al giorno. Dopo tre giorni sta meglio.",
+          "passage": "Giulia non sta bene. Ha mal di testa e un po' di febbre. Va dal medico, il dottor Neri. Il dottore le controlla la gola e le dice: «Ha l'influenza. Deve riposare e bere molta acqua». Giulia prende una medicina due volte al giorno. Dopo tre giorni sta meglio.",
           "questions": [
             {
               "question": "Che cosa ha Giulia?",
@@ -55,7 +55,7 @@
           "stage": "practise",
           "title": "Completa il testo",
           "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
-          "text": "Giulia non sta bene. Ha mal di ___ e un po' di febbre. Va dal medico, il ___ Neri. Il ___ le ___ la gola e le dice: «Hai un'influenza. Devi ___ e bere molta acqua».",
+          "text": "Giulia non sta bene. Ha mal di ___ e un po' di febbre. Va dal medico, il ___ Neri. Il ___ le ___ la gola e le dice: «Ha l'influenza. Deve ___ e bere molta acqua».",
           "gaps": [
             {
               "answers": [
@@ -166,13 +166,13 @@
               "question": "Quanto dura il viaggio?",
               "options": [
                 "Due ore",
-                "Una ora",
+                "Un'ora",
                 "Quattro ore"
               ],
               "answer": 0
             },
             {
-              "question": "Dove è il posto?",
+              "question": "Dov'è il posto?",
               "options": [
                 "Vicino al finestrino",
                 "In prima classe",
@@ -419,7 +419,7 @@
           "passage": "Oggi Sara ha un colloquio di lavoro in un negozio di abbigliamento. Si veste bene e arriva dieci minuti prima. Il direttore le chiede: «Parla inglese?». Lei risponde: «Sì, abbastanza bene». Il direttore sorride e dice: «Può cominciare lunedì». Sara è felicissima e telefona subito a sua madre.",
           "questions": [
             {
-              "question": "Dove è il colloquio?",
+              "question": "Dov'è il colloquio?",
               "options": [
                 "In un negozio di abbigliamento",
                 "In una banca",

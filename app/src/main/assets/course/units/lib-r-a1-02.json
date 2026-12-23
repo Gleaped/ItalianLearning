@@ -284,7 +284,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Una cena in famiglia",
-          "passage": "Stasera cucino io. Preparo la pasta al pomodoro e poi una carne con le patate. Mia moglie compra il vino e il dolce. I bambini apparecchiano la tavola: mettono i piatti, i bicchieri e le forchette. Alle otto siamo tutti a tavola. Dopo cena guardiamo un film insieme.",
+          "passage": "Stasera cucino io. Preparo la pasta al pomodoro e poi la carne con le patate. Mia moglie compra il vino e il dolce. I bambini apparecchiano la tavola: mettono i piatti, i bicchieri e le forchette. Alle otto siamo tutti a tavola. Dopo cena guardiamo un film insieme.",
           "questions": [
             {
               "question": "Che cosa cucina l'autore?",
@@ -321,7 +321,7 @@
           "stage": "practise",
           "title": "Completa il testo",
           "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
-          "text": "Stasera ___ io. Preparo la pasta al ___ e poi una carne con le patate. Mia ___ compra il vino e il dolce. I ___ apparecchiano la tavola: ___ i piatti, i bicchieri e le forchette.",
+          "text": "Stasera ___ io. Preparo la pasta al ___ e poi la carne con le patate. Mia ___ compra il vino e il dolce. I ___ apparecchiano la tavola: ___ i piatti, i bicchieri e le forchette.",
           "gaps": [
             {
               "answers": [
@@ -422,7 +422,7 @@
               "options": [
                 "La pizza margherita",
                 "Gli spaghetti alle vongole",
-                "Una carne"
+                "La carne"
               ],
               "answer": 1
             },

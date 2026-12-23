@@ -163,7 +163,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "Un'idea di giustizia",
-          "passage": "Il sistema giudiziario italiano è da tempo oggetto di critiche per la lentezza dei processi: in media un procedimento civile dura più di cinque anni, ben oltre la media europea. Le cause sono molteplici: un numero elevato di cause, personale insufficiente e procedure complesse. Le riforme degli ultimi anni hanno cercato di accelerare i tempi, introducendo limiti di durata e incentivi alla conciliazione. Alcuni giuristi, tuttavia, avvertono che la rapidità non può diventare un fine in sé: la giustizia deve essere anche accurata, perché una sentenza sbrigativa rischia di sacrificare i diritti delle parti. L'equilibrio tra efficienza e garanzie resta, dunque, la vera sfida, e richiede investimenti, ma anche una cultura della legalità condivisa.",
+          "passage": "Il sistema giudiziario italiano è da tempo oggetto di critiche per la lentezza dei processi: in media un procedimento civile dura più di cinque anni, ben oltre la media europea. I motivi sono molteplici: un numero elevato di cause, personale insufficiente e procedure complesse. Le riforme degli ultimi anni hanno cercato di accelerare i tempi, introducendo limiti di durata e incentivi alla conciliazione. Alcuni giuristi, tuttavia, avvertono che la rapidità non può diventare un fine in sé: la giustizia deve essere anche accurata, perché una sentenza sbrigativa rischia di sacrificare i diritti delle parti. L'equilibrio tra efficienza e garanzie resta, dunque, la vera sfida, e richiede investimenti, ma anche una cultura della legalità condivisa.",
           "questions": [
             {
               "question": "Quanto dura in media un procedimento civile?",
@@ -213,7 +213,7 @@
           "stage": "practise",
           "title": "Completa il testo",
           "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
-          "text": "Il ___ giudiziario italiano è da ___ oggetto di critiche per la lentezza dei processi: in ___ un procedimento civile dura più di cinque anni, ben ___ la media europea. Le cause sono molteplici: un numero ___ di cause, personale insufficiente e procedure complesse.",
+          "text": "Il ___ giudiziario italiano è da ___ oggetto di critiche per la lentezza dei processi: in ___ un procedimento civile dura più di cinque anni, ben ___ la media europea. I motivi sono molteplici: un numero ___ di cause, personale insufficiente e procedure complesse.",
           "gaps": [
             {
               "answers": [
@@ -316,7 +316,7 @@
                 "Un luogo di passaggio tra due strade",
                 "Uno spazio libero pensato soltanto per il mercato",
                 "Il cuore civile, religioso e commerciale",
-                "Un mercato soltanto"
+                "Una zona di periferia"
               ],
               "answer": 2
             },
@@ -452,7 +452,7 @@
           "stage": "practise",
           "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
           "title": "La scuola e il merito",
-          "passage": "Il dibattito sul merito nella scuola italiana è antico e carico di significati politici. Per i sostenitori, premiare i risultati dei migliori stimola l'impegno e riconosce il valore dello studio. I critici, invece, ricordano che il punto di partenza degli studenti non è uguale: chi proviene da famiglie con meno risorse parte spesso da una condizione di svantaggio, che non dipende dall'impegno. L'articolo 34 della Costituzione, che garantisce ai «capaci e meritevoli», anche se privi di mezzi, il diritto di raggiungere i gradi più alti degli studi, tiene insieme le due istanze. Il problema, dunque, non è scegliere tra merito ed equità, ma costruire un sistema in cui il merito sia davvero misurabile, perché le condizioni di partenza siano il più possibile riequilibrate.",
+          "passage": "Il dibattito sul merito nella scuola italiana è antico e carico di significati politici. Per i sostenitori, premiare i risultati dei migliori stimola l'impegno e riconosce il valore dello studio. I critici, invece, ricordano che il punto di partenza degli studenti non è uguale: chi proviene da famiglie con meno risorse parte spesso da una condizione di svantaggio, che non dipende dall'impegno. L'articolo 34 della Costituzione, che garantisce ai «capaci e meritevoli», anche se privi di mezzi, il diritto di raggiungere i gradi più alti degli studi, tiene insieme le due istanze. Il problema, dunque, non è scegliere tra merito ed equità, ma costruire un sistema in cui il merito sia davvero misurabile e in cui le condizioni di partenza siano il più possibile riequilibrate.",
           "questions": [
             {
               "question": "Che cosa sostengono i fautori del merito?",

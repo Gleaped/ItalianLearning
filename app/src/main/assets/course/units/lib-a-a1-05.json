@@ -101,7 +101,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l2-e2",
           "stage": "practise",
-          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio alle una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
+          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio all'una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
           "question": "Come va al lavoro?",
           "options": [
             "In autobus",
@@ -115,7 +115,7 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l2-e3",
           "stage": "practise",
-          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio alle una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
+          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio all'una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
           "question": "Dove va la sera?",
           "options": [
             "In palestra",
@@ -129,12 +129,12 @@
           "type": "listen_choose",
           "id": "lib-a-a1-05-l2-e4",
           "stage": "practise",
-          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio alle una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
+          "audioText": "Mi alzo alle sei e mezza e faccio una doccia. Bevo un caffè e vado al lavoro in bicicletta. Lavoro in un ufficio in centro. Mangio all'una con i colleghi. La sera vado in palestra e poi torno a casa. Guardo un po' di televisione e dormo alle undici.",
           "question": "A che ora dorme?",
           "options": [
             "Alle undici",
             "Alle dieci",
-            "Alla mezzanotte"
+            "A mezzanotte"
           ],
           "answer": 0,
           "explanation": "Si sente: «Guardo un po' di televisione e dormo alle undici.»"

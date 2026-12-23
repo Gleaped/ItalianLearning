@@ -216,13 +216,13 @@
           "type": "listen_choose",
           "id": "lib-a-b1-06-l3-e02",
           "stage": "practise",
-          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate anche una giacca, anche se fa caldo. Alla prossima!",
+          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate una giacca, anche se fa caldo. Alla prossima!",
           "question": "Quanto dura la camminata fino al rifugio?",
           "options": [
             "Circa un'ora",
             "Circa cinque ore",
             "Circa tre ore",
-            "Circa milleduecento minuti"
+            "Mezza giornata"
           ],
           "answer": 2,
           "explanation": "Si sente: «Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio.»"
@@ -231,7 +231,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-06-l3-e03",
           "stage": "practise",
-          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate anche una giacca, anche se fa caldo. Alla prossima!",
+          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate una giacca, anche se fa caldo. Alla prossima!",
           "question": "Com'è il sentiero dopo la prima ora?",
           "options": [
             "Ripido e con molte pietre",
@@ -246,7 +246,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-06-l3-e04",
           "stage": "practise",
-          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate anche una giacca, anche se fa caldo. Alla prossima!",
+          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate una giacca, anche se fa caldo. Alla prossima!",
           "question": "Dove si trova l'acqua?",
           "options": [
             "Al parcheggio",
@@ -261,7 +261,7 @@
           "type": "listen_choose",
           "id": "lib-a-b1-06-l3-e05",
           "stage": "practise",
-          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate anche una giacca, anche se fa caldo. Alla prossima!",
+          "audioText": "Allora, oggi vi racconto un'escursione che ho fatto domenica scorsa, il sentiero del Falco. Si parte dal parcheggio del paese, a milleduecento metri, e si cammina per circa tre ore fino al rifugio. All'inizio il sentiero è facile, in mezzo ai boschi, ma dopo un'ora, ehm, diventa ripido e ci sono molte pietre, quindi servono scarponi buoni. A metà strada c'è una fontana, dove si può riempire la borraccia, perché dopo non c'è più acqua. Dal rifugio si vede tutta la valle, ed è uno spettacolo, specialmente al tramonto. Io ho mangiato una zuppa calda, costa otto euro. Consiglio di partire presto, prima delle otto, perché nel pomeriggio d'estate arrivano spesso i temporali. Portate una giacca, anche se fa caldo. Alla prossima!",
           "question": "Perché conviene partire presto?",
           "options": [
             "Il rifugio chiude alle otto e poi non si mangia",
