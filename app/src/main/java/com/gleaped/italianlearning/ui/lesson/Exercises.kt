@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.lesson
 
+import com.gleaped.italianlearning.domain.speech.Patience
+import com.gleaped.italianlearning.domain.speech.SaidEnough
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.gleaped.italianlearning.ui.components.ChoiceChip
@@ -721,6 +723,8 @@ internal fun SpeakOrType(
     listenNow: Int = 0,
     onSilence: () -> Unit = {},
     onFailure: () -> Unit = {},
+    /** See SpeechCapture: longer where the words are the learner's own. */
+    patience: Patience = Patience.REPEATING,
     /** See [SpeechFallbackRow]. */
     between: (@Composable () -> Unit)? = null,
 ) {
@@ -746,6 +750,7 @@ internal fun SpeakOrType(
                 listenNow = listenNow,
                 onSilence = onSilence,
                 onFailure = onFailure,
+                patience = patience,
                 onUnavailable = { reason ->
                     unavailableReason = when (reason) {
                         com.gleaped.italianlearning.speech.SpeechUnavailable.PERMISSION_DENIED ->
@@ -863,11 +868,13 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
         SpeakOrType(
             answered = answered,
             speechEnabled = speechEnabled,
+            patience = Patience.THINKING,
             onResponses = { alternatives ->
                 val (verdict, used) = Grader.gradeKeywords(alternatives, e.keywords)
                 val heard = alternatives.firstOrNull().orEmpty()
                 val note = heardNote(heard) +
-                    if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else ""
+                    (if (e.keywords.isNotEmpty()) "\nKeywords used: ${used.size} of ${e.keywords.size}" else "") +
+                    SaidEnough.nudge(heard, e.modelAnswer)?.let { "\n$it" }.orEmpty()
                 if (followUp) question = FollowUp.after(heard)
                 actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer", guesses = alternatives))
             },
@@ -891,6 +898,7 @@ private fun FollowUpCard(question: String, manVoice: Boolean, speechEnabled: Boo
                 SpeakOrType(
                     answered = false,
                     speechEnabled = speechEnabled,
+                    patience = Patience.THINKING,
                     onResponses = { reply = it.firstOrNull().orEmpty() },
                     onSkip = { closed = true },
                 )
@@ -1245,6 +1253,7 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
                     answered = false,
                     speechEnabled = speechEnabled,
                     expected = current.text.takeIf { current.keywords.isEmpty() },
+                    patience = if (current.keywords.isEmpty()) Patience.REPEATING else Patience.TALKING,
                     onResponses = { alternatives ->
                         val exact = current.keywords.isEmpty()
                         val verdict = if (exact) {

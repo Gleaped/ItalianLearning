@@ -12,6 +12,20 @@ object WhisperText {
 }
 
 /**
+ * How long the microphone waits while the learner thinks. A sentence that is only repeated is over at the first
+ * pause; an answer of one's own is looked for word by word, and half a sentence must not be taken for the whole.
+ */
+enum class Patience(val silenceMs: Int, val maxMs: Int) {
+    REPEATING(1_300, 30_000),
+    TALKING(2_200, 45_000),
+    THINKING(4_000, 90_000),
+    ;
+
+    /** Android's own recogniser stops at the first pause whatever it is asked, so its results are joined into one answer. */
+    val joins: Boolean get() = this == THINKING
+}
+
+/**
  * Decides when to stop listening from the loudness (RMS, 0 to 1) of consecutive audio frames:
  * after speech has begun and then fallen quiet for [silenceMs], when nothing is said for
  * [noSpeechMs], or at [maxMs].

@@ -6,6 +6,7 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import com.gleaped.italianlearning.domain.speech.Endpointer
+import com.gleaped.italianlearning.domain.speech.Patience
 import com.gleaped.italianlearning.domain.speech.WhisperText
 import com.gleaped.italianlearning.domain.speech.WhisperTuning
 import kotlinx.coroutines.Dispatchers
@@ -194,8 +195,8 @@ class WhisperEngine(context: Context) {
  * The recording as it grows, so it can be transcribed while the learner is still speaking. The recorder
  * writes [buffer] and then publishes how many samples are ready; readers copy only that many.
  */
-class LiveAudio {
-    val buffer = FloatArray(WhisperRecorder.BUFFER_SAMPLES)
+class LiveAudio(patience: Patience = Patience.REPEATING) {
+    val buffer = FloatArray(WhisperRecorder.bufferSamples(patience))
 
     @Volatile var ready: Int = 0
         private set
@@ -220,8 +221,8 @@ class LiveAudio {
 object WhisperRecorder {
     private const val RATE = 16_000
     private const val FRAME = RATE / 10
-    /** 31 s at 16 kHz: the endpointer stops at 30 s. */
-    const val BUFFER_SAMPLES = RATE * 31
+    /** A second more than the endpointer allows. */
+    fun bufferSamples(patience: Patience): Int = RATE * (patience.maxMs / 1000 + 1)
 
     /** Returns null if the microphone could not be opened. [stopRequested] is polled every 100 ms. */
     @SuppressLint("MissingPermission") // the caller checks RECORD_AUDIO first
@@ -229,6 +230,7 @@ object WhisperRecorder {
         onLevel: (Float) -> Unit,
         stopRequested: () -> Boolean,
         live: LiveAudio? = null,
+        patience: Patience = Patience.REPEATING,
     ): Recording? = withContext(Dispatchers.IO) {
         val minBuffer = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (minBuffer <= 0) return@withContext null
@@ -244,8 +246,8 @@ object WhisperRecorder {
             recorder.release()
             return@withContext null
         }
-        val endpointer = Endpointer()
-        val all = live?.buffer ?: FloatArray(BUFFER_SAMPLES)
+        val endpointer = Endpointer(silenceMs = patience.silenceMs, maxMs = patience.maxMs)
+        val all = live?.buffer ?: FloatArray(bufferSamples(patience))
         var count = 0
         val buffer = ShortArray(FRAME)
         try {

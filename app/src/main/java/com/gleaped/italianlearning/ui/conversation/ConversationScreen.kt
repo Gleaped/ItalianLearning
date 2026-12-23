@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.conversation
 
+import com.gleaped.italianlearning.domain.speech.Patience
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -451,6 +452,7 @@ private fun ScenePlayer(
                     onResponses = { learnerSaid(it, skipped = false) },
                     onSkip = { learnerSaid(emptyList(), skipped = true) },
                     clearAfterAnswer = true,
+                    patience = Patience.TALKING,
                     listenNow = if (handsFree) listenNow else 0,
                     onSilence = { silence() },
                     onFailure = { if (handsFreeNow) pause() },
