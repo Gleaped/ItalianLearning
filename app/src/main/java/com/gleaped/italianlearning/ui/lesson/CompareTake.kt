@@ -22,8 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.gleaped.italianlearning.domain.speech.ListenFor
 import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * "Registra e confronta": after a repeat or shadowing item, record yourself and play the model and
@@ -38,11 +40,18 @@ fun CompareTake(text: String, second: Boolean? = null) {
     var recording by remember(text) { mutableStateOf(false) }
     var hasTake by remember(text) { mutableStateOf(false) }
     var problem by remember(text) { mutableStateOf<String?>(null) }
+    val here = remember(text) { AtomicBoolean(true) }
     DisposableEffect(text) {
         onDispose {
+            here.set(false)
             recorder.stop()
             recorder.stopPlayback()
         }
+    }
+    // The model first, then the learner: heard back to back, the difference is plain.
+    fun playBoth() {
+        recorder.stopPlayback()
+        tts.speakSequence(listOf(text), second = second) { if (here.get()) recorder.play {} }
     }
     val allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
     if (!allowed) return
@@ -51,7 +60,7 @@ fun CompareTake(text: String, second: Boolean? = null) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Registra e confronta", style = MaterialTheme.typography.titleSmall)
             Text(
-                "Record yourself, then play the model and your take. Listen for long and short consonants and the melody.",
+                if (hasTake && !recording) ListenFor.of(text) else "Record yourself, then hear the model and your own voice one after the other.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -60,6 +69,7 @@ fun CompareTake(text: String, second: Boolean? = null) {
                     Button(onClick = {
                         hasTake = recorder.stop()
                         recording = false
+                        if (hasTake) playBoth()
                     }, modifier = Modifier.weight(1f)) { Text("■ Stop") }
                 } else {
                     OutlinedButton(onClick = {
@@ -72,6 +82,7 @@ fun CompareTake(text: String, second: Boolean? = null) {
             }
             if (hasTake && !recording) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { playBoth() }, modifier = Modifier.weight(1f)) { Text("Both") }
                     OutlinedButton(onClick = {
                         recorder.stopPlayback()
                         tts.speak(text, second = second)
