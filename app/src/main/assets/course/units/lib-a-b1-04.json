@@ -30,7 +30,7 @@
           "audioText": "Buongiorno, sono Paolo Ferrari, il proprietario dell'appartamento di via dei Gelsi. La chiamo perché domani mattina viene l'idraulico per riparare la perdita nel bagno. Arriverà tra le otto e le nove e il lavoro dura circa due ore. Se lei non è a casa, può lasciare le chiavi alla portinaia, la signora Rosa, che sta al piano terra. Poi, un'altra cosa: l'affitto di questo mese è arrivato con tre giorni di ritardo. Non è un problema, ma la prossima volta mi avvisi. Infine, la caldaia va controllata entro la fine del mese: il tecnico telefonerà direttamente a lei per fissare l'appuntamento. Mi richiami quando può, ma non dopo le sette di sera. Grazie e buona giornata.",
           "question": "Perché viene l'idraulico?",
           "options": [
-            "Per cambiare la caldaia",
+            "Per cambiare la vecchia caldaia in cucina",
             "Per controllare il gas",
             "Per montare la cucina",
             "Per riparare una perdita nel bagno"
@@ -63,7 +63,7 @@
             "Non è stato pagato",
             "È arrivato con tre giorni di ritardo",
             "È aumentato",
-            "È arrivato in anticipo"
+            "È arrivato in anticipo di una settimana"
           ],
           "answer": 1,
           "explanation": "Si sente: «Poi, un'altra cosa: l'affitto di questo mese è arrivato con tre giorni di ritardo.»"
@@ -139,7 +139,7 @@
           "question": "Quanto dura circa il colloquio?",
           "options": [
             "Quindici minuti",
-            "Un'ora e mezza",
+            "Un'ora e mezza con il test",
             "Quarantacinque minuti",
             "Venti minuti"
           ],
@@ -263,7 +263,7 @@
           "options": [
             "Il preventivo finale",
             "Il curriculum",
-            "La fattura del cliente",
+            "La fattura del cliente di Torino",
             "Le ricevute per i rimborsi"
           ],
           "answer": 3,
@@ -341,7 +341,7 @@
           "options": [
             "Per chi ha la tessera",
             "Il sabato mattina",
-            "Se si ordina dopo le due",
+            "Se si ordina online prima delle due",
             "Se si spendono più di quaranta euro"
           ],
           "answer": 3,
@@ -435,7 +435,7 @@
             "Un film in lingua originale con sottotitoli",
             "Una commedia italiana",
             "Un film per bambini",
-            "Un documentario in italiano"
+            "Un documentario in italiano sulla storia del cinema"
           ],
           "answer": 0,
           "explanation": "Si sente: «Il lunedì è la serata del cinema d'autore: un film in lingua originale con i sottotitoli in italiano, alle venti e quarantacinque.»"
@@ -447,7 +447,7 @@
           "audioText": "Benvenuti al cinema Stella, ecco il programma della settimana. Da giovedì a domenica proiettiamo Il ritorno dell'estate, una commedia italiana sulla vita di una famiglia al mare: le proiezioni sono alle diciotto e alle venti e trenta. Il film d'animazione per tutta la famiglia, La luna di Pietro, si vede solo sabato e domenica alle quindici. Il lunedì è la serata del cinema d'autore: un film in lingua originale con i sottotitoli in italiano, alle venti e quarantacinque. Il biglietto costa otto euro, sei per i ragazzi sotto i diciotto anni e per chi ha la tessera del cinema. Il mercoledì il prezzo è ridotto a cinque euro per tutti. I biglietti si possono comprare alla cassa oppure sul sito. Il bar apre mezz'ora prima del primo spettacolo. Buona visione!",
           "question": "Chi paga sei euro?",
           "options": [
-            "Gli studenti universitari",
+            "Gli studenti universitari con la tessera",
             "Chi compra online",
             "Chi arriva presto",
             "I ragazzi sotto i diciotto anni"

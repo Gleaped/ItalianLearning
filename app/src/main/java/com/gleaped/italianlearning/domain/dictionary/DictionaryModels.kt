@@ -32,6 +32,20 @@ data class LemmaRow(
     val baseVerb: String?
         get() = notes?.let { PRONOMINAL_OF.find(it)?.groupValues?.get(1) }
 
+    /** [notes] for a reader: "irregular; aux: essere" → "Irregular · past with essere". */
+    val notesText: String?
+        get() = notes?.takeIf { it.isNotBlank() }?.split("; ")?.joinToString(" · ") { part ->
+            when {
+                part == "aux: avere (transitive) / essere (intransitive)" -> "past with avere when it has an object, otherwise essere"
+                part.startsWith("aux: ") -> "past with ${part.removePrefix("aux: ")}"
+                part == "avere when transitive" -> "avere when it has an object"
+                part == "-isc- verb" -> "-isc- verb (io finisco)"
+                part == "invariable" -> "does not change"
+                part.startsWith("pronominal form of ") -> "from ${part.removePrefix("pronominal form of ")}"
+                else -> part
+            }
+        }?.replaceFirstChar { it.uppercase() }
+
     /** No frequency rank: a rare, technical, literary or regional word, an idiom or a name. */
     val isRare: Boolean get() = freqRank == null
 

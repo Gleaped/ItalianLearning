@@ -60,7 +60,7 @@
               "options": [
                 "Un giardino abbandonato",
                 "Uno spazio di cemento usato per le biciclette",
-                "Un parcheggio per le auto dei condomini",
+                "Un parcheggio coperto per le auto dei condomini",
                 "Un campo da gioco per bambini"
               ],
               "answer": 1
@@ -70,7 +70,7 @@
               "options": [
                 "Pensavano che l'orto costasse troppo",
                 "Avevano paura di problemi pratici e di litigi",
-                "Volevano usare il cortile per le feste",
+                "Volevano usare il cortile per le feste dei bambini",
                 "Non conoscevano Teresa"
               ],
               "answer": 1
@@ -80,7 +80,7 @@
               "options": [
                 "Ha pagato i cassoni di legno",
                 "Ha offerto consigli tecnici e materiale per iniziare",
-                "Ha organizzato l'assemblea condominiale",
+                "Ha organizzato l'assemblea e convinto tutti i vicini",
                 "Ha innaffiato l'orto ogni giorno"
               ],
               "answer": 1
@@ -91,7 +91,7 @@
                 "Il risparmio sulla spesa",
                 "La qualità delle verdure",
                 "I rapporti migliori tra i vicini",
-                "Il laboratorio per i bambini"
+                "Il laboratorio per i bambini della scuola"
               ],
               "answer": 2
             },
@@ -101,7 +101,7 @@
                 "Ha vietato gli orti nei cortili",
                 "Prepara un finanziamento per iniziative simili",
                 "Ha comprato il raccolto del condominio",
-                "Ha premiato Teresa con un riconoscimento"
+                "Ha premiato Teresa con un riconoscimento pubblico"
               ],
               "answer": 1
             }
@@ -131,7 +131,7 @@
                 "È il mezzo più usato",
                 "È poco usata, anche se le piste ciclabili aumentano",
                 "È stata superata dal lavoro da casa",
-                "È usata soprattutto per tragitti lunghi"
+                "È usata da molti, ma quasi soltanto per i tragitti lunghi"
               ],
               "answer": 1
             },
@@ -141,7 +141,7 @@
                 "La durata del viaggio",
                 "Il costo della benzina",
                 "Il non sapere quanto traffico troveranno",
-                "La mancanza di parcheggi"
+                "La mancanza di parcheggi vicino al posto di lavoro"
               ],
               "answer": 2
             },
@@ -151,7 +151,7 @@
                 "Cambierebbero lavoro per guadagnare di più",
                 "Rinuncerebbero a una parte dello stipendio per lavorare un po' da casa",
                 "Comprerebbero una bicicletta elettrica",
-                "Si trasferirebbero vicino all'ufficio"
+                "Si trasferirebbero vicino all'ufficio, anche pagando un affitto più alto"
               ],
               "answer": 1
             }
@@ -258,7 +258,7 @@
             {
               "question": "Quanto dura il prestito di un attrezzo?",
               "options": [
-                "Un giorno",
+                "Un giorno solo",
                 "Una settimana",
                 "Un mese",
                 "Un anno"
@@ -697,7 +697,10 @@
             "avrei",
             "sapevo"
           ],
-          "explanation": "Periodo ipotetico dell'irrealtà nel passato."
+          "explanation": "Periodo ipotetico dell'irrealtà nel passato.",
+          "accepted": [
+            "Sarei venuto prima se l'avessi saputo"
+          ]
         },
         {
           "type": "sentence_build",
@@ -833,7 +836,7 @@
           "options": [
             "Per farsi conoscere dai turisti",
             "Per convincere i negozianti che il servizio funzionava",
-            "Perché non avevano ancora la licenza",
+            "Perché non avevano ancora la licenza per lavorare in centro",
             "Perché le biciclette erano in prova"
           ],
           "answer": 1
@@ -846,7 +849,7 @@
           "question": "Di che cosa è più orgoglioso Sandro?",
           "options": [
             "Del numero di clienti",
-            "Della velocità delle consegne",
+            "Della velocità delle consegne anche nei giorni di pioggia",
             "Del fatto che i collaboratori siano assunti regolarmente",
             "Delle biciclette elettriche"
           ],
@@ -873,7 +876,7 @@
           "audioText": "— Progetti per il futuro? — Vorremmo aprire in altre due città il prossimo anno. E stiamo parlando con il Comune perché nella zona pedonale le consegne con i furgoni vengano vietate dopo le dieci di mattina.",
           "question": "Che cosa chiede Sandro al Comune?",
           "options": [
-            "Contributi per comprare biciclette",
+            "Contributi per comprare biciclette elettriche e assumere altri giovani",
             "Di vietare i furgoni nella zona pedonale dopo una certa ora",
             "Di costruire nuove piste ciclabili",
             "Di aprire un ufficio in un'altra città"
@@ -917,7 +920,7 @@
           "options": [
             "È andata al mare",
             "Ha visitato un museo per la prima volta",
-            "Ha suonato in un concerto",
+            "Ha suonato in un concerto all'aperto",
             "Ha comprato una bicicletta"
           ],
           "answer": 1
@@ -931,7 +934,7 @@
           "options": [
             "Ha comprato un condizionatore",
             "Esce presto la mattina e passa il pomeriggio in biblioteca",
-            "Va dalla sorella in montagna",
+            "Va dalla sorella in montagna e torna in città alla fine di agosto",
             "Resta a casa con le finestre chiuse"
           ],
           "answer": 1
@@ -943,7 +946,7 @@
           "audioText": "E a settembre partiamo per una settimana, ma in un posto nuovo, in montagna. Insomma, consiglio a tutti di provare almeno una volta le vacanze in città. Grazie, buona giornata!",
           "question": "Che cosa consiglia Franca agli ascoltatori?",
           "options": [
-            "Di andare sempre in montagna",
+            "Di andare in montagna a luglio, quando costa meno",
             "Di provare a passare le vacanze nella propria città",
             "Di partire solo a settembre",
             "Di evitare i musei d'estate"

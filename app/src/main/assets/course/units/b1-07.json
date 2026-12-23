@@ -469,11 +469,14 @@
             "supermercato"
           ],
           "distractors": [
-            "finisco",
+            "finivo",
             "andavo"
           ],
           "explanation": "Quando + future, future: quando finirò…, andrò…",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Andrò al supermercato quando finirò di lavorare"
+          ]
         },
         {
           "type": "listen_transcribe",
@@ -517,7 +520,7 @@
               "question": "Che cosa consiglia il testo?",
               "options": [
                 "Andare al mare domenica.",
-                "Restare a casa tutto il weekend.",
+                "Restare a casa tutto il weekend per la pioggia.",
                 "Rimandare la gita in barca a lunedì.",
                 "Partire sabato mattina presto."
               ],

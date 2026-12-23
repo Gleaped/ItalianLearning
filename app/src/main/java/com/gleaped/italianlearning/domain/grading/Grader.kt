@@ -158,11 +158,12 @@ object Grader {
     }
 
     /** Sentence build: tiles are joined with spaces and compared ignoring punctuation. */
-    fun gradeSentenceBuild(selectedTiles: List<String>, correctTiles: List<String>): GradeResult {
+    fun gradeSentenceBuild(selectedTiles: List<String>, correctTiles: List<String>, accepted: List<String> = emptyList()): GradeResult {
         val expected = correctTiles.joinToString(" ")
         val user = selectedTiles.joinToString(" ")
-        val ok = AnswerNormalizer.withoutPunctuation(user) == AnswerNormalizer.withoutPunctuation(expected)
-        return GradeResult(if (ok) Verdict.CORRECT else Verdict.WRONG, expected)
+        val order = AnswerNormalizer.withoutPunctuation(user)
+        val match = (listOf(expected) + accepted).firstOrNull { AnswerNormalizer.withoutPunctuation(it).equals(order, ignoreCase = true) }
+        return GradeResult(if (match != null) Verdict.CORRECT else Verdict.WRONG, match ?: expected)
     }
 
     fun gradeChoice(selected: Int, answer: Int, options: List<String>): GradeResult =

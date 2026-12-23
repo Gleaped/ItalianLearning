@@ -56,7 +56,7 @@
           "question": "Che cosa fanno dopo il film?",
           "options": [
             "Mangiano una pizza",
-            "Tornano a casa",
+            "Tornano subito a casa",
             "Vanno al bar"
           ],
           "answer": 0,
@@ -130,7 +130,7 @@
           "audioText": "Pronto? — Buongiorno, parlo con il signor Rossi? Sono Chiara, della scuola di lingue Dante. Il corso di italiano comincia lunedì prossimo, il quattro ottobre, alle diciotto. L'aula è la numero sette, al secondo piano. Porti un quaderno e una penna. Se ha domande, mi può chiamare al numero zero sei, due tre quattro, cinque sei sette. Grazie e buona giornata!",
           "question": "Che cosa deve portare il signor Rossi?",
           "options": [
-            "Un libro",
+            "Un libro e un dizionario",
             "Un quaderno e una penna",
             "Il computer"
           ],
@@ -207,7 +207,7 @@
           "options": [
             "Alla biglietteria o alla macchinetta",
             "Sul treno",
-            "Al bar"
+            "Al bar davanti al binario"
           ],
           "answer": 0,
           "explanation": "Si sente: «Il biglietto si compra alla biglietteria o alla macchinetta automatica.»"

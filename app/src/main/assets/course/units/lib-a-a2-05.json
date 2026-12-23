@@ -131,7 +131,7 @@
           "question": "Che cosa è successo?",
           "options": [
             "Un'auto non si è fermata allo stop",
-            "È caduto da solo",
+            "È caduto da solo in una curva",
             "Ha preso una buca"
           ],
           "answer": 0,
@@ -158,7 +158,7 @@
           "audioText": "Ieri mattina, mentre tornavo dal lavoro in bicicletta, un'auto non si è fermata allo stop e mi è venuta addosso. Non mi sono fatto niente di grave, solo qualche graffio e un po' di paura. Il conducente è sceso subito e si è scusato più volte. Abbiamo compilato il modulo dell'assicurazione e poi lui mi ha accompagnato a casa. La bicicletta, invece, è da buttare: la ruota è completamente storta. Ora devo comprarne una nuova.",
           "question": "Che cosa deve fare ora?",
           "options": [
-            "Andare in ospedale",
+            "Andare in ospedale per un controllo",
             "Chiamare la polizia",
             "Comprare una bicicletta nuova"
           ],
@@ -205,7 +205,7 @@
           "question": "Perché Giulia è andata all'estero?",
           "options": [
             "Per migliorare l'inglese",
-            "Per lavoro",
+            "Per lavorare in un albergo",
             "Per una vacanza"
           ],
           "answer": 0,
@@ -232,7 +232,7 @@
           "audioText": "Allora Giulia, perché hai scelto di studiare all'estero? — Volevo migliorare il mio inglese e conoscere un'altra cultura. Sono stata un anno a Dublino con il programma Erasmus. All'inizio è stato difficile: non capivo l'accento e mi sentivo sola. Poi ho trovato un gruppo di amici internazionali e tutto è cambiato. — Rifaresti questa esperienza? — Sicuramente, e la consiglio a tutti. Ora so cavarmela da sola e ho più fiducia in me stessa.",
           "question": "Che cosa era difficile all'inizio?",
           "options": [
-            "Il cibo",
+            "Mangiare cose diverse",
             "Il clima",
             "Capire l'accento"
           ],
@@ -293,7 +293,7 @@
           "question": "Com'è il tempo martedì?",
           "options": [
             "Soleggiato",
-            "Con la neve",
+            "Freddo, con la neve al Nord",
             "Nuvoloso con piogge deboli"
           ],
           "answer": 2,

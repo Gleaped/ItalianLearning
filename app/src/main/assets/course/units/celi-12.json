@@ -155,7 +155,7 @@
           "options": [
             "Porzioni più piccole",
             "Coinvolgere i bambini nella scelta e nell'orto",
-            "Menù uguali ogni giorno",
+            "Menù uguali ogni giorno e porzioni più piccole",
             "Orari più lunghi"
           ],
           "answer": 1,
@@ -171,7 +171,7 @@
             "Non criticare il cibo della mensa davanti ai figli",
             "Preparare il pranzo a casa",
             "Portare dolci a scuola",
-            "Parlare con il cuoco ogni giorno"
+            "Parlare ogni giorno con il cuoco di quello che si mangia"
           ],
           "answer": 0,
           "explanation": "Si sente: «Non commentate in modo negativo il cibo della mensa davanti ai figli, e chiedete alla scuola di poter assaggiare i piatti.»"
@@ -249,7 +249,7 @@
             "Il biglietto costa meno",
             "I gruppi sono limitati a venti persone",
             "La visita dura di più",
-            "Ci sono più guide"
+            "Ci sono più guide che negli altri giorni"
           ],
           "answer": 1,
           "explanation": "Si sente: «Consiglio di sì, soprattutto il sabato, perché i gruppi sono di venti persone al massimo.»"
@@ -264,7 +264,7 @@
             "La visita si fa lo stesso",
             "La visita non si fa e li avvisano con un messaggio",
             "Il biglietto costa meno",
-            "La visita si sposta alla sera"
+            "La visita si sposta alla sera, con lo stesso biglietto"
           ],
           "answer": 1,
           "explanation": "Si sente: «Un'ultima cosa: la visita non si fa se piove forte, e in quel caso vi avvisiamo con un messaggio un'ora prima.»"
@@ -326,7 +326,7 @@
           "options": [
             "Fare sport",
             "Spegnere il telefono mezz'ora prima",
-            "Mangiare molto",
+            "Mangiare presto e bere una tisana",
             "Leggere al computer"
           ],
           "answer": 1,
@@ -356,7 +356,7 @@
           "options": [
             "Se i problemi continuano dopo un mese",
             "Dopo una notte difficile",
-            "Solo se si dorme meno di tre ore",
+            "Solo se si dorme meno di tre ore per notte",
             "Quando si fa un pisolino"
           ],
           "answer": 0,
@@ -420,7 +420,7 @@
             "Gli affitti erano alti e cercavano soprattutto studenti",
             "Non c'erano appartamenti",
             "Il padrone era antipatico",
-            "Le stanze erano piccole"
+            "Le stanze erano piccole e tutte lontane dal lavoro"
           ],
           "answer": 0,
           "explanation": "Si sente: «Ho cercato una stanza per due mesi, perché gli affitti erano altissimi e quasi tutti volevano studenti.»"
@@ -435,7 +435,7 @@
             "La pizza",
             "La pasta alla norma",
             "Il risotto",
-            "Le lasagne"
+            "Le lasagne della nonna"
           ],
           "answer": 1,
           "explanation": "Si sente: «Il momento più bello è stato la prima cena insieme: abbiamo cucinato la pasta alla norma e le mie coinquiline non volevano più smettere di mangiare.»"
@@ -513,7 +513,7 @@
             "A costruire nuove strade",
             "A sostenere le piccole imprese che assumono",
             "A pagare gli studenti",
-            "A ridurre le tasse"
+            "A ridurre le tasse alle famiglie con figli"
           ],
           "answer": 1,
           "explanation": "Si sente: «Il governo ha annunciato un fondo di cento milioni di euro per sostenere le piccole imprese che assumono a tempo indeterminato.»"
@@ -541,7 +541,7 @@
           "question": "Che tempo farà domani al Centro?",
           "options": [
             "Nebbia",
-            "Pioggia",
+            "Pioggia debole e temperature in calo",
             "Sole e temperature in lieve aumento",
             "Temporali"
           ],

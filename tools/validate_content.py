@@ -124,6 +124,12 @@ def check_exercise(e, where, r: Report, strict: bool, quick_only=False):
         idx_ok("options")
         if len(set(e.get("options", []))) != len(e.get("options", [])):
             r.error(where, "duplicate options")
+    if t == "sentence_build":
+        def words(s):
+            return sorted(re.sub(r"[.,;:?!]", "", s).lower().split())
+        for a in e.get("accepted", []):
+            if words(a) != words(" ".join(e["tiles"])):
+                r.error(where, f"accepted order uses other words than the tiles: {a!r}")
     if t == "gap_fill" and "___" not in e.get("sentence", ""):
         r.error(where, "gap_fill sentence has no ___")
     if t == "choose_mood":

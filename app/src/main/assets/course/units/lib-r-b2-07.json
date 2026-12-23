@@ -29,14 +29,14 @@
                 "Credeva di fare un favore, ma ha imparato molto dagli altri",
                 "Di non aver mai fatto volontariato",
                 "Di essere stato pagato per i primi anni",
-                "Di aver cambiato lavoro vent'anni fa"
+                "Di aver cambiato lavoro vent'anni fa per fare il volontario"
               ],
               "answer": 0
             },
             {
               "question": "Che cosa significa che il volontariato non deve sostituire lo Stato?",
               "options": [
-                "Lo Stato deve chiudere i servizi sociali",
+                "Lo Stato può chiudere i servizi sociali che funzionano meno bene",
                 "I volontari devono essere pagati",
                 "Il volontariato è inutile",
                 "I servizi essenziali restano una responsabilità delle istituzioni"
@@ -59,7 +59,7 @@
                 "Chiedere un finanziamento allo Stato",
                 "Annunciare lo scioglimento dell'associazione",
                 "Invitare ciascuno ad avvicinare nuove persone all'associazione",
-                "Criticare chi non partecipa"
+                "Criticare chi, nel quartiere, non partecipa mai alle attività"
               ],
               "answer": 2
             }
@@ -133,7 +133,7 @@
             {
               "question": "Che cosa è successo a Lungomare, secondo la ricerca citata?",
               "options": [
-                "I negozi hanno chiuso",
+                "Molti negozi hanno chiuso o si sono trasferiti",
                 "Il traffico è raddoppiato",
                 "Gli incassi dei negozi sono aumentati",
                 "Le biciclette sono state vietate"
@@ -144,7 +144,7 @@
               "question": "Perché l'editoriale critica le piste «a pezzi»?",
               "options": [
                 "Se non sono continue e protette, la gente non si sente sicura",
-                "Costano troppo poco",
+                "Costano molto e vengono finite sempre dopo le elezioni",
                 "Sono troppo larghe",
                 "Sono usate solo dai turisti"
               ],
@@ -155,7 +155,7 @@
               "options": [
                 "Di vietare la bicicletta",
                 "Di non parlare di mobilità",
-                "Di aumentare i parcheggi per auto",
+                "Di aumentare i parcheggi per le auto vicino alla stazione",
                 "Di spiegare concretamente dove costruiranno i percorsi"
               ],
               "answer": 3
@@ -222,7 +222,7 @@
               "options": [
                 "Si può consumare, se è integro e ben conservato",
                 "Va buttato subito",
-                "Si deve restituire al produttore",
+                "Si deve restituire al produttore, che lo sostituisce",
                 "Si può solo cucinare"
               ],
               "answer": 0
@@ -231,7 +231,7 @@
               "question": "Come sono elencati gli ingredienti?",
               "options": [
                 "In ordine alfabetico",
-                "In ordine di prezzo",
+                "In ordine di prezzo, dal più caro",
                 "In ordine decrescente di quantità",
                 "In ordine casuale"
               ],
@@ -242,7 +242,7 @@
               "options": [
                 "Tutti gli ingredienti sono locali",
                 "Le materie prime possono non essere italiane",
-                "Il prodotto è biologico",
+                "Il prodotto è biologico e controllato",
                 "Il prodotto è privo di allergeni"
               ],
               "answer": 1
@@ -252,7 +252,7 @@
               "options": [
                 "È vietata dalla legge",
                 "Significa sempre biologico",
-                "Indica una data di scadenza",
+                "Indica soltanto che il prodotto ha una scadenza vicina",
                 "Non ha una definizione uniforme ed è spesso uno slogan"
               ],
               "answer": 3
@@ -328,7 +328,7 @@
               "question": "Quale conseguenza ha avuto il declino demografico?",
               "options": [
                 "Servizi ridotti o accorpati, come scuola e ufficio postale",
-                "Un aumento dei negozi",
+                "Un aumento dei negozi aperti dai nuovi abitanti stranieri",
                 "Nuove scuole in paese",
                 "Più medici di base"
               ],
@@ -339,7 +339,7 @@
               "options": [
                 "Ha attirato molti turisti",
                 "Gli anziani possono restare in paese con assistenza",
-                "Ha ridotto i prezzi delle case",
+                "Ha ridotto i prezzi delle case nel centro del paese",
                 "Ha sostituito la scuola"
               ],
               "answer": 1
@@ -350,7 +350,7 @@
                 "Che gli stranieri non resteranno",
                 "Che l'identità non conta",
                 "Che senza abitanti l'identità rischia di sparire",
-                "Che la decisione spetta alla Regione"
+                "Che la decisione spetta alla Regione, non al Comune"
               ],
               "answer": 2
             }

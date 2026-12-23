@@ -28,7 +28,7 @@
               "options": [
                 "Vuole chiedere un lavoro",
                 "Ha cominciato a insegnare e vuole ringraziarla",
-                "Cerca un vecchio compagno di classe",
+                "Cerca un vecchio compagno di classe delle elementari",
                 "Vuole vendere un libro"
               ],
               "answer": 1
@@ -36,7 +36,7 @@
             {
               "question": "Dove lavora adesso Anna?",
               "options": [
-                "In una scuola media di città",
+                "In una scuola media di città, vicino alla biblioteca",
                 "In una biblioteca",
                 "In una scuola elementare di un paese di montagna",
                 "In un asilo al mare"
@@ -56,7 +56,7 @@
             {
               "question": "Che cosa propone Anna alla fine?",
               "options": [
-                "Di organizzare una riunione di classe",
+                "Di organizzare una riunione con i vecchi compagni di classe",
                 "Di scrivere un libro insieme",
                 "Di andare in vacanza in montagna",
                 "Di invitare la maestra a scuola e a pranzo"
@@ -125,7 +125,7 @@
               "options": [
                 "Il comune aveva aumentato l'affitto",
                 "Non c'erano più clienti",
-                "Il locale era stato danneggiato",
+                "Il locale era stato danneggiato e nessuno pagava i lavori",
                 "I proprietari erano andati in pensione e nessuno continuava"
               ],
               "answer": 3
@@ -134,7 +134,7 @@
               "question": "Chi ha salvato il bar?",
               "options": [
                 "Una cooperativa di dodici persone del paese",
-                "Un grande gruppo di ristoranti",
+                "Un grande gruppo di ristoranti di Milano",
                 "Il vecchio proprietario",
                 "Un'azienda straniera"
               ],
@@ -144,7 +144,7 @@
               "question": "Perché il bar vende anche pane e giornali?",
               "options": [
                 "Perché costa meno",
-                "Perché lo chiede il comune",
+                "Perché il comune lo chiede a tutti i bar della provincia",
                 "Perché in paese non ci sono più il panificio e l'edicola",
                 "Perché i clienti sono turisti"
               ],
@@ -155,7 +155,7 @@
               "options": [
                 "Il cinema all'aperto",
                 "Un corso gratuito di computer per anziani",
-                "Una partita a carte",
+                "Una partita a carte tra i soci della cooperativa",
                 "Una festa per i ragazzi"
               ],
               "answer": 1
@@ -241,7 +241,7 @@
               "question": "Che cosa cambia per la fermata di via Roma?",
               "options": [
                 "Sarà eliminata",
-                "Sarà davanti all'ospedale",
+                "Sarà spostata davanti all'ospedale, a un chilometro",
                 "Resterà dov'è",
                 "Sarà spostata di cento metri, davanti alla biblioteca"
               ],
@@ -339,7 +339,7 @@
               "options": [
                 "Una cena gratis ogni sera",
                 "Bambini sotto i dodici anni gratis e ombrellone gratuito",
-                "Il noleggio di una barca",
+                "Il noleggio di una barca e la colazione in camera",
                 "Uno sconto del cinquanta per cento"
               ],
               "answer": 1
@@ -347,7 +347,7 @@
             {
               "question": "Fino a quando si può annullare senza spese?",
               "options": [
-                "Fino al giorno prima",
+                "Fino al giorno prima dell'arrivo",
                 "Fino al 30 aprile",
                 "Fino a quindici giorni prima",
                 "Non si può annullare"

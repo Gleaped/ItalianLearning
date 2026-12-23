@@ -28,7 +28,7 @@
               "options": [
                 "Pochi vogliono lavorare da casa",
                 "Molti lavoratori vorrebbero lavorare da remoto per alcuni giorni",
-                "La maggioranza preferisce l'ufficio",
+                "La maggioranza preferisce lavorare sempre in ufficio con i colleghi",
                 "Tutti i lavoratori sono isolati"
               ],
               "answer": 1
@@ -37,7 +37,7 @@
               "question": "Che cosa lamenta uno su quattro degli intervistati?",
               "options": [
                 "Gli stipendi troppo bassi",
-                "I tempi di viaggio",
+                "I tempi di viaggio sempre più lunghi",
                 "Di sentirsi isolato dai colleghi",
                 "La mancanza di computer"
               ],
@@ -49,7 +49,7 @@
                 "Hanno meno occasioni di imparare dai colleghi",
                 "Guadagnano meno degli altri",
                 "Non sanno usare il computer",
-                "Devono lavorare più ore"
+                "Devono lavorare più ore dei colleghi anziani"
               ],
               "answer": 0
             },
@@ -58,7 +58,7 @@
               "options": [
                 "Il lavoro ibrido costa troppo",
                 "Le imprese dovrebbero chiudere gli uffici",
-                "I lavoratori sono sempre disponibili per scelta",
+                "I lavoratori sono sempre disponibili perché lo hanno scelto liberamente",
                 "Senza regole, il lavoro agile può non avere più limiti di orario"
               ],
               "answer": 3
@@ -123,7 +123,7 @@
             {
               "question": "Che giudizio dà il recensore sul documentario?",
               "options": [
-                "Totalmente negativo",
+                "Negativo, tranne che per la musica",
                 "Indifferente",
                 "Molto divertente",
                 "Positivo, ma con alcune riserve"
@@ -134,7 +134,7 @@
               "question": "Quale scelta della regia viene lodata?",
               "options": [
                 "Mostrare le situazioni senza spiegarle",
-                "Usare un narratore famoso",
+                "Affidare il racconto a un narratore famoso",
                 "Inserire molti grafici",
                 "Cambiare spesso ritmo"
               ],
@@ -144,7 +144,7 @@
               "question": "Quale critica viene rivolta al film?",
               "options": [
                 "Dura troppo poco",
-                "Ha troppi commenti",
+                "Ha troppi commenti che spiegano ogni immagine",
                 "Tratta in modo superficiale le cause della siccità",
                 "Non ha immagini belle"
               ],
@@ -153,7 +153,7 @@
             {
               "question": "A chi consiglia il documentario?",
               "options": [
-                "A chi vuole informazioni tecniche",
+                "A chi vuole informazioni tecniche e dati sulla siccità",
                 "A chi apprezza un cinema lento e di osservazione",
                 "A chi cerca un film d'azione",
                 "A chi non ama i documentari"
@@ -220,7 +220,7 @@
             {
               "question": "Qual è lo scopo dell'avviso?",
               "options": [
-                "Annunciare nuove tasse",
+                "Annunciare nuove tasse sui rifiuti per le famiglie",
                 "Chiedere volontari",
                 "Informare sul nuovo sistema di raccolta dei rifiuti",
                 "Aprire un concorso"
@@ -233,7 +233,7 @@
                 "Solo il codice fiscale",
                 "Un documento di identità e l'ultima bolletta dei rifiuti",
                 "Una richiesta scritta",
-                "Un appuntamento telefonico"
+                "Un appuntamento telefonico e il contratto d'affitto della casa"
               ],
               "answer": 1
             },
@@ -241,7 +241,7 @@
               "question": "Che cosa possono fare le persone che non possono andare allo sportello?",
               "options": [
                 "Rinunciare al servizio",
-                "Chiedere a un vicino",
+                "Mandare un vicino con una delega",
                 "Aspettare il 28 febbraio",
                 "Chiedere la consegna a domicilio"
               ],
@@ -251,7 +251,7 @@
               "question": "Che cosa è previsto per i primi due mesi del nuovo sistema?",
               "options": [
                 "Chi sbaglia non riceve ancora multe, se rispetta gli orari",
-                "Le multe sono raddoppiate",
+                "Le multe sono raddoppiate per chi espone i sacchi in ritardo",
                 "Il servizio è sospeso",
                 "Il ritiro è solo il sabato"
               ],
@@ -318,7 +318,7 @@
               "question": "Che cosa è cambiato nella vita di Elena?",
               "options": [
                 "Ha cambiato lavoro e ora coltiva un orto sul tetto",
-                "Ha aperto un ristorante",
+                "Ha aperto un ristorante che usa verdure del suo orto",
                 "Si è trasferita in campagna",
                 "È diventata insegnante"
               ],
@@ -328,7 +328,7 @@
               "question": "Come è nato il progetto dell'orto?",
               "options": [
                 "Con un prestito bancario",
-                "Con i risparmi di una società",
+                "Con i risparmi di Elena e di una vecchia collega",
                 "Con la vendita di un'assicurazione",
                 "Con un bando regionale e l'aiuto di volontari"
               ],
@@ -348,7 +348,7 @@
               "question": "Quale problema è citato nel testo?",
               "options": [
                 "La mancanza di volontari",
-                "Il costo dell'acqua",
+                "Il costo dell'acqua durante i mesi estivi",
                 "I tempi lunghi per ottenere i permessi",
                 "La scarsità di clienti"
               ],

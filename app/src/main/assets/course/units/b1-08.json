@@ -258,7 +258,7 @@
               "question": "Che cosa si porta se il vecchio documento è stato rubato?",
               "options": [
                 "Niente.",
-                "Due fototessere.",
+                "Due fototessere recenti.",
                 "La copia della denuncia.",
                 "Il passaporto."
               ],
@@ -489,7 +489,10 @@
             "prenotavo"
           ],
           "explanation": "Futuro anteriore for the first action, futuro semplice for the second.",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Prenoterò la visita appena avrò ricevuto i risultati"
+          ]
         },
         {
           "type": "error_correction",

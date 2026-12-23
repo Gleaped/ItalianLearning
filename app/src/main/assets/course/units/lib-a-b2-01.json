@@ -30,7 +30,7 @@
           "audioText": "Buongiorno, ecco le notizie locali delle sette e trenta. Comincio dai trasporti: da domani, per tre settimane, la linea tranviaria sarà sospesa tra la stazione e il viale dei Tigli, a causa di lavori sui binari. Al suo posto circoleranno autobus sostitutivi, uno ogni otto minuti, ma l'azienda avverte che nelle ore di punta i tempi di viaggio potrebbero aumentare di un quarto d'ora. Passiamo alla sanità: l'ospedale cittadino ha aperto un nuovo ambulatorio per le visite senza prenotazione, attivo dal lunedì al sabato, dalle otto alle dodici. La direzione spera che in questo modo l'attesa al pronto soccorso si riduca, ma ammette che per ora è presto per dirlo. Chiudiamo con una notizia curiosa: ieri sera, durante il temporale, un gruppo di cittadini ha salvato tre anatre rimaste intrappolate in un sottopasso allagato. Gli animali stanno bene. Per il momento non sono previsti altri disagi. Ci risentiamo alle otto.",
           "question": "Di che cosa parla il notiziario?",
           "options": [
-            "Di politica nazionale e di economia",
+            "Di politica nazionale, di economia e delle nuove tasse",
             "Di trasporti, sanità e un fatto di cronaca locale",
             "Di sport e di spettacolo",
             "Di meteo e di agricoltura"
@@ -155,7 +155,7 @@
           "options": [
             "La considera inutile",
             "La rende obbligatoria per tutti",
-            "È indifferente al problema",
+            "Pensa che ognuno impari meglio studiando da solo a casa",
             "Non è obbligatoria, ma la ritiene molto utile"
           ],
           "answer": 3,
@@ -170,7 +170,7 @@
           "options": [
             "È obbligatorio comprarlo",
             "Si può superare il corso anche senza, ma conviene averlo",
-            "Il docente lo sconsiglia",
+            "Il docente lo sconsiglia perché alcune parti sono vecchie",
             "Non esiste un libro di testo"
           ],
           "answer": 1,
@@ -325,7 +325,7 @@
           "question": "Quando conviene sostituire il frigorifero?",
           "options": [
             "Ogni cinque anni",
-            "Solo quando si rompe",
+            "Solo quando si rompe del tutto",
             "Quando ha più di quindici anni",
             "Mai"
           ],
@@ -354,7 +354,7 @@
           "audioText": "Ingegnera, molte famiglie si lamentano delle bollette. Da dove si comincia? — Beh, innanzitutto dalle cose semplici, quelle che non costano niente. Per esempio, abbassare il riscaldamento di un grado può far risparmiare circa il sette per cento, e non è poco. — E gli elettrodomestici? — Qui bisogna distinguere: sostituire il frigorifero, se ha più di quindici anni, conviene quasi sempre, perché i modelli nuovi consumano la metà. La lavatrice, invece, no, a meno che non sia proprio rotta. — E i pannelli solari? — Ecco, su questo sono prudente: dipende dal tetto, dall'orientamento e, in condominio, le decisioni sono più complicate. Quindi, diciamo, non li consiglio a tutti. — Un ultimo errore frequente? — Lasciare gli apparecchi sempre in attesa, con la lucina rossa accesa. Sembra poco, ma in un anno può pesare per una cinquantina di euro. Insomma, prima di spendere molto, conviene guardare dove si spreca già adesso. — Grazie, ingegnera. — Grazie a voi.",
           "question": "Che cosa si può dedurre sulla lavatrice?",
           "options": [
-            "Consuma più del frigorifero",
+            "Consuma più del frigorifero e della lavastoviglie",
             "Va sostituita ogni anno",
             "È l'apparecchio più costoso",
             "Se funziona ancora, non serve cambiarla"
@@ -418,7 +418,7 @@
           "question": "Perché alcune api escono troppo presto dall'alveare?",
           "options": [
             "Hanno finito il miele",
-            "Sono disturbate dagli apicoltori",
+            "Sono disturbate dagli apicoltori che controllano gli alveari",
             "Non trovano più l'alveare",
             "Il clima cambia e le inganna prima della fioritura"
           ],
@@ -448,7 +448,7 @@
           "question": "Che cosa aiuta le api secondo il documentario?",
           "options": [
             "Lasciare prati fioriti ai bordi dei campi",
-            "Spostare gli alveari in città",
+            "Spostare gli alveari dalla campagna in città",
             "Usare più pesticidi",
             "Coprire gli alveari d'inverno"
           ],
@@ -495,7 +495,7 @@
           "audioText": "Buonasera a tutti e grazie di essere venuti. Vi presento brevemente il progetto «Orti sui tetti», che abbiamo preparato insieme alla scuola media del quartiere. L'idea è semplice: trasformare il tetto piatto della scuola in un orto didattico di circa duecento metri quadrati. Lì i ragazzi, seguiti da due agronomi, coltiveranno ortaggi e aromi, che poi useranno nella mensa. I vantaggi sono almeno tre: primo, un tetto verde isola meglio l'edificio e riduce i costi del riscaldamento; secondo, i ragazzi imparano da dove viene il cibo; terzo, si crea uno spazio di incontro anche per le famiglie. Quanto costa? Il preventivo è di circa quarantamila euro, di cui metà già coperta da un bando regionale. Per il resto, contiamo su donazioni e su una raccolta di fondi che partirà a gennaio. Il rischio principale, lo dico con sincerità, è il peso: prima dei lavori, un ingegnere dovrà verificare che il tetto regga. Se la verifica andrà bene, partiremo in primavera.",
           "question": "Qual è l'idea del progetto?",
           "options": [
-            "Costruire una nuova mensa",
+            "Costruire una nuova mensa accanto alla palestra",
             "Aprire un negozio di ortaggi",
             "Fare un orto didattico sul tetto della scuola",
             "Piantare alberi in cortile"
@@ -540,7 +540,7 @@
           "audioText": "Buonasera a tutti e grazie di essere venuti. Vi presento brevemente il progetto «Orti sui tetti», che abbiamo preparato insieme alla scuola media del quartiere. L'idea è semplice: trasformare il tetto piatto della scuola in un orto didattico di circa duecento metri quadrati. Lì i ragazzi, seguiti da due agronomi, coltiveranno ortaggi e aromi, che poi useranno nella mensa. I vantaggi sono almeno tre: primo, un tetto verde isola meglio l'edificio e riduce i costi del riscaldamento; secondo, i ragazzi imparano da dove viene il cibo; terzo, si crea uno spazio di incontro anche per le famiglie. Quanto costa? Il preventivo è di circa quarantamila euro, di cui metà già coperta da un bando regionale. Per il resto, contiamo su donazioni e su una raccolta di fondi che partirà a gennaio. Il rischio principale, lo dico con sincerità, è il peso: prima dei lavori, un ingegnere dovrà verificare che il tetto regga. Se la verifica andrà bene, partiremo in primavera.",
           "question": "Che cosa si può dedurre sull'inizio dei lavori?",
           "options": [
-            "Partiranno a gennaio",
+            "Partiranno a gennaio, dopo le vacanze di Natale degli studenti",
             "Dipende dal controllo sulla resistenza del tetto",
             "Sono già cominciati",
             "Non sono previsti per quest'anno"

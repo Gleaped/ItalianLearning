@@ -28,7 +28,7 @@
               "options": [
                 "Per organizzare una festa a sorpresa per la nonna",
                 "Per annunciare un matrimonio",
-                "Per invitare i parenti in vacanza",
+                "Per invitare tutti i parenti in vacanza al mare",
                 "Per chiedere dei soldi in prestito"
               ],
               "answer": 0
@@ -57,7 +57,7 @@
               "question": "Che cosa devono fare i parenti per l'album?",
               "options": [
                 "Comprare una cornice",
-                "Scrivere una poesia",
+                "Scrivere una breve poesia per la nonna",
                 "Portare l'album sabato",
                 "Mandare le vecchie foto entro domenica"
               ],
@@ -125,7 +125,7 @@
               "options": [
                 "Circa un'ora",
                 "Quasi quattro ore",
-                "Tutta la notte",
+                "Tutta la notte, a fuoco basso",
                 "Una mezz'ora"
               ],
               "answer": 1
@@ -134,7 +134,7 @@
               "question": "Perché l'autrice ha dovuto fare molti tentativi?",
               "options": [
                 "Non aveva gli ingredienti giusti",
-                "Il quaderno era scritto in dialetto",
+                "Il quaderno era scritto in dialetto e lei non lo capiva",
                 "La pentola era troppo piccola",
                 "Nel quaderno non c'erano le quantità precise"
               ],
@@ -232,7 +232,7 @@
               "options": [
                 "Le zone umide sono state protette e c'è più cibo",
                 "Il paese ha meno abitanti",
-                "Il clima è diventato più freddo",
+                "Il clima è diventato più freddo e piove più spesso",
                 "Ci sono meno rane nei campi"
               ],
               "answer": 0
@@ -250,7 +250,7 @@
             {
               "question": "A che cosa servirà la telecamera?",
               "options": [
-                "A controllare il traffico in piazza",
+                "A controllare il traffico in piazza durante l'estate",
                 "A fotografare i turisti",
                 "A contare le rane",
                 "A seguire la vita delle cicogne dal sito internet"
@@ -319,7 +319,7 @@
               "options": [
                 "La sera, tra le otto e le dieci",
                 "Al mattino presto",
-                "Solo nel fine settimana",
+                "Solo nel fine settimana, quando piove",
                 "Tutto il giorno"
               ],
               "answer": 0
@@ -330,7 +330,7 @@
                 "Ha comprato un ripetitore",
                 "Ha riavviato tutto e ha chiamato il servizio clienti",
                 "Ha cambiato il modem",
-                "Ha spostato il computer in cucina"
+                "Ha spostato il computer in cucina e ha comprato un cavo nuovo"
               ],
               "answer": 1
             },
@@ -338,7 +338,7 @@
               "question": "Dove si trova il modem?",
               "options": [
                 "In un ripostiglio in fondo al corridoio",
-                "In salotto vicino alla televisione",
+                "In salotto, vicino alla televisione nuova",
                 "Nella camera del figlio",
                 "Sul balcone"
               ],
@@ -347,7 +347,7 @@
             {
               "question": "Che cosa consiglia Franco?",
               "options": [
-                "Cambiare subito operatore",
+                "Cambiare subito operatore e chiedere un modem più moderno",
                 "Spegnere il modem la sera",
                 "Usare la rete a 5 GHz e mettere il modem in un posto aperto",
                 "Collegare il computer al telefono"

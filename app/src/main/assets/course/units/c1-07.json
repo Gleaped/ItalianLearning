@@ -161,7 +161,7 @@
               "options": [
                 "Lasciare i rubinetti aperti.",
                 "Fare una scorta d'acqua e tenere chiusi i rubinetti.",
-                "Chiamare l'amministratore prima dei lavori.",
+                "Chiamare l'amministratore prima e dopo la fine dei lavori.",
                 "Uscire di casa durante i lavori."
               ],
               "answer": 1
@@ -172,7 +172,7 @@
                 "L'amministrazione pagherà i danni.",
                 "L'amministrazione non sarà responsabile dei danni.",
                 "I danni saranno impossibili.",
-                "L'amministrazione controllerà i danni."
+                "L'amministrazione controllerà i danni casa per casa."
               ],
               "answer": 1
             }
@@ -421,7 +421,7 @@
           "options": [
             "Mandare la copia di due documenti.",
             "Firmare il contratto.",
-            "Pagare la prima rata.",
+            "Pagare la prima rata con la carta.",
             "Andare in agenzia."
           ],
           "answer": 0,
@@ -496,7 +496,7 @@
               "question": "Che cosa deve fare l'inquilino per lasciare l'appartamento?",
               "options": [
                 "Avvisare il proprietario per iscritto almeno sei mesi prima.",
-                "Aspettare la fine dei quattro anni.",
+                "Aspettare la fine dei quattro anni e poi riconsegnare le chiavi.",
                 "Pagare sei mesi di affitto in più.",
                 "Telefonare al proprietario un mese prima."
               ],
@@ -505,7 +505,7 @@
             {
               "question": "Come e quando si paga l'affitto?",
               "options": [
-                "In contanti alla fine del mese.",
+                "In contanti al proprietario, alla fine di ogni mese.",
                 "Con un bonifico, ogni mese in anticipo, entro il 5.",
                 "Una volta all'anno, a marzo.",
                 "Con un assegno ogni tre mesi."
@@ -515,7 +515,7 @@
             {
               "question": "L'inquilino può affittare una stanza a un'altra persona?",
               "options": [
-                "Sì, sempre.",
+                "Sì, sempre, se il contratto è già registrato.",
                 "No, mai.",
                 "Solo se il proprietario è d'accordo per iscritto.",
                 "Solo per sei mesi."
@@ -773,7 +773,7 @@
               "options": [
                 "Per chiedere il pagamento di una rata non pagata.",
                 "Per comunicare un rimborso.",
-                "Per annunciare un aumento della tassa.",
+                "Per annunciare un aumento della tassa dal prossimo anno.",
                 "Per invitare il cittadino a una riunione."
               ],
               "answer": 0
@@ -781,7 +781,7 @@
             {
               "question": "Che cosa succede se non si paga entro 30 giorni?",
               "options": [
-                "Niente, si può pagare l'anno dopo.",
+                "Niente: la somma si può pagare l'anno dopo senza sanzioni.",
                 "Il Comune riscuoterà la somma con sanzioni e interessi.",
                 "Il contratto della casa viene annullato.",
                 "Si riceve un altro sollecito gratuito."
@@ -792,7 +792,7 @@
               "question": "Che cosa deve fare chi ha già pagato?",
               "options": [
                 "Pagare di nuovo e chiedere il rimborso.",
-                "Andare di persona all'ufficio.",
+                "Andare di persona all'ufficio con un documento valido.",
                 "Ignorare la lettera e mandare la ricevuta via PEC.",
                 "Telefonare entro 30 giorni."
               ],
@@ -871,7 +871,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Apertura classica di una lettera formale: In riferimento a… / In merito a…",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Le scrivo per chiedere chiarimenti in riferimento alla Sua lettera del 3 marzo"
+          ]
         },
         {
           "type": "listen_transcribe",

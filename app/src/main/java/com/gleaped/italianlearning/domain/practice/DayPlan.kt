@@ -41,6 +41,7 @@ data class DayInput(
     val mixAvailable: Boolean = false,
     val speakAvailable: Boolean = false,
     val speakDoneToday: Boolean = false,
+    /** A conversation; null while someone starting from zero has no lessons behind them. */
     val scene: PlanItem? = null,
     val examWork: PlanItem? = null,
     /** Days until the exam; null when no date is set. */
@@ -172,8 +173,7 @@ object DayPlan {
     private fun speaking(d: DayInput, preferScene: Boolean): SessionStep? {
         val round = SessionStep(StepKind.SPEAK, Practice.SPEAK_TITLE, 3, Practice.UNIT_ID, Practice.SPEAK_LESSON_ID)
             .takeIf { d.speakAvailable && !d.speakDoneToday }
-        // A conversation needs a few lessons behind it, like the speaking round.
-        val scene = d.scene?.takeIf { d.speakAvailable }
+        val scene = d.scene
             ?.let { SessionStep(StepKind.TALK, "Conversazione: ${it.title}", it.minutes.coerceAtLeast(1), route = TALK_ROUTE, scene = it.id) }
         return if (preferScene) scene ?: round else round ?: scene
     }

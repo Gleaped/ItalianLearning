@@ -48,7 +48,7 @@
               "options": [
                 "Permette di lavorare da lontano senza perdere i clienti",
                 "Fa diminuire il costo delle case",
-                "Attira più turisti d'estate",
+                "Attira più turisti d'estate, soprattutto quelli stranieri",
                 "Sostituisce i servizi essenziali"
               ],
               "answer": 0
@@ -58,7 +58,7 @@
               "options": [
                 "Molte seconde case",
                 "Servizi essenziali come un medico e un autobus",
-                "Più eventi culturali",
+                "Più eventi culturali e più feste durante l'estate",
                 "Prezzi delle case più alti"
               ],
               "answer": 1
@@ -146,7 +146,7 @@
                 "Non le usa mai",
                 "Le usa per andare al lavoro",
                 "Vorrebbe vietarle",
-                "Le trova pericolose"
+                "Le trova pericolose in centro"
               ],
               "answer": 1
             },
@@ -156,7 +156,7 @@
                 "Sono sbagliati",
                 "Mostrano che la pista ha avuto successo",
                 "Non sono mai stati pubblicati",
-                "Riguardano solo i residenti"
+                "Riguardano solo i residenti del centro storico"
               ],
               "answer": 1
             }
@@ -242,7 +242,7 @@
               "options": [
                 "Il pane costa meno",
                 "Molti pensano che tutto il pane sia uguale",
-                "Nessuno compra più pane artigianale",
+                "Quasi nessuno compra più il pane artigianale",
                 "I forni aprono più tardi"
               ],
               "answer": 1
@@ -252,7 +252,7 @@
               "options": [
                 "È troppo giovane",
                 "Potrebbe prendere il suo posto",
-                "Vuole cambiare lavoro",
+                "Vuole aprire un altro negozio",
                 "Non ha ancora cominciato"
               ],
               "answer": 1
@@ -319,7 +319,7 @@
               "options": [
                 "Solo libri e riviste",
                 "Attrezzi e oggetti di uso occasionale",
-                "Vestiti usati",
+                "Vestiti usati e giocattoli per bambini",
                 "Biciclette elettriche"
               ],
               "answer": 1
@@ -330,7 +330,7 @@
                 "Con fondi europei",
                 "Per iniziativa del comune",
                 "Grazie a volontari e a oggetti donati",
-                "Da un'azienda di attrezzi"
+                "Da un'azienda che vende attrezzi"
               ],
               "answer": 2
             },
@@ -338,7 +338,7 @@
               "question": "Quale vantaggio NON è citato nel testo?",
               "options": [
                 "Si risparmia denaro",
-                "Si produce meno spazzatura",
+                "Si produce meno spazzatura in casa",
                 "Si conoscono persone nuove",
                 "Si ottengono sconti nei negozi"
               ],

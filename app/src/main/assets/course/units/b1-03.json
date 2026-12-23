@@ -498,7 +498,10 @@
             "si",
             "lo"
           ],
-          "explanation": "Si becomes se before la: se la mette."
+          "explanation": "Si becomes se before la: se la mette.",
+          "accepted": [
+            "Prima di uscire se la mette sempre"
+          ]
         },
         {
           "type": "listen_choose",
@@ -510,7 +513,7 @@
           "options": [
             "La stessa camicia in un altro colore",
             "Un rimborso",
-            "Una camicia più piccola",
+            "Una camicia di una taglia più piccola",
             "Di tornare la settimana prossima"
           ],
           "answer": 0,
@@ -727,7 +730,7 @@
               "question": "Che cosa mostra il cliente all'impiegato?",
               "options": [
                 "Solo l'avviso",
-                "L'avviso e il passaporto di Paolo",
+                "L'avviso e il passaporto di Paolo, senza la delega",
                 "L'avviso, la carta d'identità e la delega",
                 "La carta d'identità di Paolo"
               ],

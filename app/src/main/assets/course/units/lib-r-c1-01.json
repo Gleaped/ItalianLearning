@@ -23,18 +23,18 @@
             {
               "question": "Come descrive i dialetti l'autore?",
               "options": [
-                "Come errori dell'italiano",
+                "Come errori dell'italiano che la scuola deve correggere",
                 "Come sistemi linguistici autonomi derivati dal latino",
                 "Come lingue straniere",
-                "Come gerghi giovanili"
+                "Come gerghi nati tra i giovani delle periferie"
               ],
               "answer": 1
             },
             {
               "question": "Quali fattori hanno cambiato la situazione linguistica?",
               "options": [
-                "Le migrazioni e le guerre",
-                "Le leggi regionali",
+                "Le migrazioni interne, la guerra e l'emigrazione",
+                "Le leggi regionali sulla lingua",
                 "Il turismo",
                 "Televisione, urbanizzazione e scuola"
               ],
@@ -43,20 +43,20 @@
             {
               "question": "Che cosa temono alcuni linguisti?",
               "options": [
-                "L'eccesso di inglese",
+                "Una presenza eccessiva dell'inglese",
                 "Il declino della scuola",
                 "Una perdita del patrimonio culturale",
-                "La scomparsa dell'italiano"
+                "Il ritorno del dialetto nelle scuole"
               ],
               "answer": 2
             },
             {
               "question": "Che cosa sostengono gli altri studiosi?",
               "options": [
-                "Il dialetto deve essere vietato",
+                "Il dialetto rallenta l'apprendimento dell'italiano",
                 "L'italiano è in crisi",
                 "Il dialetto sopravvive in forme nuove",
-                "Il bilinguismo è dannoso"
+                "Il dialetto è ormai scomparso ovunque"
               ],
               "answer": 2
             }
@@ -168,9 +168,9 @@
               "question": "Quanto pesa l'economia non osservata?",
               "options": [
                 "Circa il dodici per cento del PIL",
-                "Circa il due per cento",
+                "Circa il due per cento del PIL",
                 "Circa la metà",
-                "Più del cinquanta per cento"
+                "Più del venti per cento del PIL"
               ],
               "answer": 0
             },
@@ -178,29 +178,29 @@
               "question": "In quali settori è più diffuso il lavoro irregolare?",
               "options": [
                 "Agricoltura, edilizia e servizi alla persona",
-                "Informatica e banche",
+                "Informatica, banche e assicurazioni private",
                 "Moda e turismo",
-                "Industria e sanità"
+                "Industria pesante, sanità e trasporti pubblici"
               ],
               "answer": 0
             },
             {
               "question": "Qual è il paradosso?",
               "options": [
-                "Aumenta lo stipendio",
+                "Fa aumentare gli stipendi di chi è in regola",
                 "Viene tollerato anche da chi lo subisce",
                 "È legale ma vietato",
-                "Non danneggia lo Stato"
+                "Danneggia lo Stato, che però non lo misura"
               ],
               "answer": 1
             },
             {
               "question": "Che cosa avvertono gli esperti?",
               "options": [
-                "Basta aumentare i controlli",
+                "Basta aumentare i controlli nelle aziende agricole ed edili",
                 "Senza cambiamento culturale le misure restano sulla carta",
                 "Il problema è già risolto",
-                "Servono più tasse"
+                "Servono più tasse sulle imprese che assumono"
               ],
               "answer": 1
             }
@@ -313,9 +313,9 @@
             {
               "question": "Che cosa sorgeva un tempo nel quartiere?",
               "options": [
-                "Case popolari",
+                "Case popolari del dopoguerra",
                 "Stabilimenti industriali",
-                "Un porto",
+                "Un grande mercato ortofrutticolo",
                 "Un parco"
               ],
               "answer": 1
@@ -324,18 +324,18 @@
               "question": "Che cosa sostengono i promotori?",
               "options": [
                 "Che sia stato un errore",
-                "Che sia troppo lento",
+                "Che sia un progetto troppo lento e ancora incompiuto",
                 "Che sia un modello di rigenerazione urbana",
-                "Che sia solo estetico"
+                "Che sia un intervento soltanto estetico"
               ],
               "answer": 2
             },
             {
               "question": "Quale critica viene fatta?",
               "options": [
-                "Ha costruito poco",
+                "Ha costruito troppo pochi alloggi per gli studenti",
                 "Ha spinto fuori molti residenti storici",
-                "Ha distrutto il verde",
+                "Ha distrutto il verde che c'era",
                 "Non ha servizi"
               ],
               "answer": 1
@@ -344,9 +344,9 @@
               "question": "Che cosa potrebbe aiutare, secondo il testo?",
               "options": [
                 "Edilizia convenzionata e affitti calmierati",
-                "Più tasse",
+                "Più tasse per chi compra una seconda casa",
                 "Meno servizi",
-                "Nuove fabbriche"
+                "Nuove fabbriche al posto degli uffici"
               ],
               "answer": 0
             }
@@ -458,7 +458,7 @@
             {
               "question": "Quali sono i tre livelli distinti?",
               "options": [
-                "Voce, gesti e abbigliamento",
+                "Voce, gesti e abbigliamento dell'oratore",
                 "Introduzione, tesi e prove",
                 "Studio, esercizio e pubblico",
                 "Contenuti, struttura e presenza"
@@ -468,8 +468,8 @@
             {
               "question": "Che cosa deve fare l'apertura?",
               "options": [
-                "Riassumere tutto",
-                "Presentare i dati",
+                "Riassumere tutto il discorso",
+                "Presentare subito i dati",
                 "Chiedere scusa",
                 "Catturare l'attenzione"
               ],
@@ -489,8 +489,8 @@
               "question": "Qual è l'errore più comune?",
               "options": [
                 "Usare diapositive sovraccariche di testo",
-                "Non usare il microfono",
-                "Parlare di troppi temi",
+                "Imparare il discorso a memoria parola per parola",
+                "Parlare di troppi temi diversi",
                 "Non salutare"
               ],
               "answer": 0

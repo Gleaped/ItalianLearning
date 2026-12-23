@@ -56,7 +56,7 @@
           "question": "Che cosa fa la sera?",
           "options": [
             "Va al cinema",
-            "Studia",
+            "Studia o telefona a un'amica",
             "Cucina e guarda la televisione"
           ],
           "answer": 2,
@@ -193,7 +193,7 @@
           "options": [
             "Il latte",
             "La quarta bottiglia d'acqua",
-            "La pasta"
+            "Il secondo pacco di pasta"
           ],
           "answer": 1,
           "explanation": "Si sente: «Se compri tre bottiglie di acqua, la quarta è gratis.»"
@@ -267,7 +267,7 @@
           "question": "Che cosa prepara l'autore?",
           "options": [
             "Una torta al cioccolato",
-            "Le bevande",
+            "Le bevande per tutti gli amici",
             "I palloncini"
           ],
           "answer": 0,
@@ -282,7 +282,7 @@
           "options": [
             "Una borsa rossa",
             "Un libro",
-            "Un vestito"
+            "Un vestito rosso"
           ],
           "answer": 0,
           "explanation": "Si sente: «Il regalo è una borsa rossa, perché Sara ama il colore rosso.»"

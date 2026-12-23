@@ -37,7 +37,7 @@
               "question": "Perché molti proprietari scelgono gli affitti brevi?",
               "options": [
                 "Sono vietati ai turisti stranieri",
-                "Richiedono lavori di ristrutturazione",
+                "Richiedono meno lavori e nessuna dichiarazione al Comune",
                 "Sono obbligatori per legge nel centro",
                 "Garantiscono guadagni più alti e più flessibilità"
               ],
@@ -47,7 +47,7 @@
               "question": "Qual è la critica delle associazioni degli inquilini al piano del Comune?",
               "options": [
                 "Gli sconti non basteranno a convincere i proprietari",
-                "Il piano favorisce solo gli studenti",
+                "Il piano favorisce gli studenti e dimentica le famiglie",
                 "Il Comune non ha previsto alcun incentivo",
                 "Il piano costa troppo ai cittadini"
               ],
@@ -59,7 +59,7 @@
                 "Bisogna vietare ogni nuova costruzione",
                 "I costi dei lavori sono diminuiti",
                 "Conviene recuperare gli edifici abbandonati, se la burocrazia è più rapida",
-                "Gli appartamenti sfitti sono già pronti per essere affittati"
+                "Gli appartamenti sfitti sono già pronti per essere affittati a prezzi bassi"
               ],
               "answer": 2
             }
@@ -126,14 +126,14 @@
                 "Per ringraziare un medico di base",
                 "Per proporre l'apertura di un nuovo ospedale",
                 "Per protestare contro i tempi di attesa per una visita",
-                "Per raccontare la malattia di un parente lontano"
+                "Per raccontare la lunga malattia di un parente lontano"
               ],
               "answer": 2
             },
             {
               "question": "Che cosa è successo dopo il numero verde della Regione?",
               "options": [
-                "Ha ottenuto subito la data di otto mesi dopo",
+                "Ha ottenuto subito un appuntamento, ma in un'altra provincia",
                 "Ha controllato le disdette finché si è liberato un posto",
                 "Ha prenotato una visita privata",
                 "Ha rinunciato alla visita"
@@ -154,7 +154,7 @@
               "question": "Qual è l'atteggiamento finale della lettera?",
               "options": [
                 "Critico ma fiducioso nella sanità pubblica",
-                "Rassegnato e ostile ai medici",
+                "Rassegnato, e ostile ai medici dell'ospedale",
                 "Entusiasta del servizio ricevuto",
                 "Indifferente verso le proposte"
               ],
@@ -223,7 +223,7 @@
                 "Con un esperimento progettato da anni",
                 "Un frammento di plastica era quasi sparito in una provetta",
                 "Analizzando l'acqua di un fiume",
-                "Grazie a un articolo di un altro gruppo"
+                "Un altro gruppo di ricerca l'aveva descritta in un articolo"
               ],
               "answer": 1
             },
@@ -232,7 +232,7 @@
               "options": [
                 "La degradazione è lenta e avviene solo in certe condizioni",
                 "Il fungo mangia troppa plastica",
-                "Il fungo è già usato su larga scala",
+                "Il fungo è già usato su larga scala, ma i risultati sono scarsi",
                 "Gli esperimenti non sono mai stati ripetuti"
               ],
               "answer": 0
@@ -241,7 +241,7 @@
               "question": "Qual è la sua critica ai giornali?",
               "options": [
                 "Non hanno parlato della scoperta",
-                "Hanno attribuito la scoperta a un'altra squadra",
+                "Hanno attribuito la scoperta a un'altra squadra e a un altro istituto",
                 "Hanno criticato la studentessa",
                 "Hanno trasformato un risultato di laboratorio in una promessa eccessiva"
               ],
@@ -253,7 +253,7 @@
                 "Il progetto è ormai concluso",
                 "I fondi sono più che sufficienti",
                 "Servono tempo e finanziamenti prima di ottenere applicazioni concrete",
-                "Il fungo sarà liberato presto nell'ambiente"
+                "Il fungo sarà liberato presto nell'ambiente per pulire i terreni"
               ],
               "answer": 2
             }
@@ -319,7 +319,7 @@
               "options": [
                 "L'ora della stazione e quella del campanile non coincidevano",
                 "Il treno non si fermava mai in paese",
-                "Le campane erano state tolte dal campanile",
+                "Le campane erano state tolte e nessuno sapeva più che ora fosse",
                 "Il sindaco aveva vietato i treni"
               ],
               "answer": 0
@@ -330,7 +330,7 @@
                 "Applaudirono la decisione",
                 "Smisero di prendere il treno",
                 "Si rifiutarono di adeguarsi, ritenendo vera l'ora del sole",
-                "Chiesero di costruire un nuovo campanile"
+                "Chiesero di costruire un nuovo campanile vicino alla stazione"
               ],
               "answer": 2
             },
@@ -339,7 +339,7 @@
               "options": [
                 "Il passato era migliore del presente",
                 "Le innovazioni cambiano anche le abitudini più radicate",
-                "La tecnologia non cambia mai la vita quotidiana",
+                "La tecnologia, in fondo, non cambia mai la vita quotidiana",
                 "Il tempo è sempre misurato dal sole"
               ],
               "answer": 1
@@ -349,7 +349,7 @@
               "options": [
                 "Un rimpianto per il passato",
                 "Un rifiuto netto degli schermi",
-                "Una critica al sindaco",
+                "Una critica al sindaco per le sue decisioni",
                 "Un invito a guardare le novità con meno ansia"
               ],
               "answer": 3

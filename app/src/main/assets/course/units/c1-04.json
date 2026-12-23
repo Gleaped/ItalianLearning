@@ -47,7 +47,7 @@
               "options": [
                 "Non avevano abbastanza soldi.",
                 "Le piene del fiume distruggevano i lavori.",
-                "Il sindaco non voleva il ponte.",
+                "Il sindaco non voleva spendere i soldi del paese.",
                 "Mancavano i materiali."
               ],
               "answer": 1
@@ -56,7 +56,7 @@
               "question": "Che cosa chiese il forestiero in cambio?",
               "options": [
                 "Una grande somma di denaro",
-                "Di diventare sindaco",
+                "Di diventare sindaco dopo la fine dei lavori",
                 "Di essere il primo ad attraversare il ponte",
                 "Il cane del sindaco"
               ],
@@ -76,7 +76,7 @@
               "question": "Che cosa significa «resiste a ogni piena»?",
               "options": [
                 "Non viene distrutto quando il fiume si ingrossa.",
-                "Viene ricostruito dopo ogni piena.",
+                "Viene ricostruito dopo ogni piena da tutto il paese.",
                 "È chiuso quando piove.",
                 "Si allaga facilmente."
               ],
@@ -288,7 +288,12 @@
             "le",
             "Ci"
           ],
-          "explanation": "Avere in speech takes ce: ce l'hai, with la ricevuta as the topic."
+          "explanation": "Avere in speech takes ce: ce l'hai, with la ricevuta as the topic.",
+          "accepted": [
+            "La ricevuta ce l'hai tu",
+            "Tu ce l'hai la ricevuta",
+            "Ce l'hai la ricevuta tu"
+          ]
         },
         {
           "type": "listen_choose",
@@ -301,7 +306,7 @@
             "Gli scatoloni sono arrivati rotti.",
             "La lavatrice non è ancora arrivata, anche se l'ha pagata.",
             "Il trasloco è durato due giorni.",
-            "Ha dovuto pagare in anticipo gli scatoloni."
+            "Ha dovuto pagare in anticipo gli scatoloni e anche il trasporto."
           ],
           "answer": 1,
           "explanation": "È questo che… names the real problem: the washing machine was paid for but not delivered."
@@ -451,7 +456,7 @@
               "options": [
                 "Per il traffico",
                 "Per un guasto al mezzo di trasporto",
-                "Per un errore nell'indirizzo",
+                "Per un errore nell'indirizzo di consegna",
                 "Per la pioggia"
               ],
               "answer": 1
@@ -462,14 +467,14 @@
                 "Solo una lettera di reclamo",
                 "Foto del danno e fattura d'acquisto o preventivo",
                 "Il contratto firmato",
-                "Una denuncia ai carabinieri"
+                "Una denuncia ai carabinieri con l'elenco degli oggetti rotti"
               ],
               "answer": 1
             },
             {
               "question": "Che cosa significa «previa presentazione di»?",
               "options": [
-                "Senza bisogno di presentare",
+                "Senza che sia necessario presentare nessun documento",
                 "Dopo aver presentato, a condizione di presentare",
                 "Prima di aver ricevuto",
                 "Al posto di presentare"

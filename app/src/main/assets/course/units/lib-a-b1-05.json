@@ -47,7 +47,7 @@
           "options": [
             "Alle sei e quarantacinque",
             "Alle sette",
-            "Alle sei e un quarto",
+            "Alle sei e un quarto di mattina",
             "Alle sette e quaranta"
           ],
           "answer": 0,
@@ -61,7 +61,7 @@
           "question": "Perché conviene partire presto?",
           "options": [
             "Il taxi è molto lento",
-            "L'aeroporto chiude presto",
+            "L'aeroporto chiude presto la domenica",
             "Ci sono poche macchine",
             "Il mercato può rallentare il traffico"
           ],
@@ -77,7 +77,7 @@
           "options": [
             "Solo in contanti",
             "Con la carta, con un prezzo fisso",
-            "Con il tassametro",
+            "Con il tassametro, alla fine della corsa",
             "Al ritorno"
           ],
           "answer": 1,
@@ -154,7 +154,7 @@
           "question": "Che cosa deve dire il cliente?",
           "options": [
             "Che cosa c'era nella tasca davanti",
-            "Dove ha perso lo zaino",
+            "Dove e a che ora ha perso lo zaino",
             "Il suo numero di telefono",
             "Il colore degli occhiali"
           ],
@@ -168,7 +168,7 @@
           "audioText": "Buongiorno, qui è l'ufficio oggetti smarriti del comune, ehm, parla Marta. Lei ha lasciato una denuncia per uno zaino blu perso sull'autobus, giusto? Ecco, abbiamo trovato uno zaino che somiglia al suo. Dentro ci sono un quaderno, una bottiglia d'acqua e un paio di occhiali da sole, ma non c'è nessun documento. Per controllare che sia davvero il suo, deve dirci che cosa c'era nella tasca davanti. L'ufficio è aperto dal lunedì al venerdì, dalle nove a mezzogiorno e dalle quindici alle diciassette, mentre il sabato è chiuso. Attenzione: dopo trenta giorni gli oggetti vengono dati a un'associazione, quindi non aspetti troppo. Si trova in via Garibaldi, al secondo piano, e c'è anche l'ascensore. A presto, grazie.",
           "question": "Quando l'ufficio è aperto al pomeriggio?",
           "options": [
-            "Dalle nove a mezzogiorno",
+            "Dalle tredici alle quattordici e trenta",
             "Il sabato dopo le quindici",
             "Dalle diciassette in poi",
             "Dalle quindici alle diciassette"
@@ -262,7 +262,7 @@
           "question": "Che cosa deve fare il cliente prima di venire?",
           "options": [
             "Pagare in anticipo",
-            "Comprare una custodia",
+            "Comprare una custodia nuova",
             "Cancellare i dati",
             "Fare una copia delle foto"
           ],
@@ -312,7 +312,7 @@
             "I freni",
             "La ruota dietro",
             "Il cestino",
-            "La catena"
+            "La catena vecchia"
           ],
           "answer": 1,
           "explanation": "Si sente: «Allora, la ruota dietro era storta e l'ho sistemata, ho cambiato anche la camera d'aria, perché c'era un buco.»"
@@ -355,7 +355,7 @@
           "question": "Che consiglio dà Tommaso?",
           "options": [
             "Cambiare i freni",
-            "Usare la bici di meno",
+            "Usare la bici di meno quando piove",
             "Comprare un lucchetto più robusto",
             "Passare dopo le sei"
           ],
@@ -405,7 +405,7 @@
             "La sala piccola è più calda",
             "Ci sono meno iscritti",
             "La sala grande è in ristrutturazione",
-            "L'istruttore è in vacanza"
+            "L'istruttore preferisce una sala più tranquilla"
           ],
           "answer": 2,
           "explanation": "Si sente: «Da lunedì il corso di yoga si sposta dalla sala grande alla sala piccola, perché la sala grande è in ristrutturazione.»"
@@ -432,7 +432,7 @@
           "audioText": "Buonasera a tutti, qui la palestra Energia. Vi ricordiamo alcune novità per il nuovo mese. Da lunedì il corso di yoga si sposta dalla sala grande alla sala piccola, perché la sala grande è in ristrutturazione. Il corso resta alle diciotto e trenta, ma dura cinquanta minuti, non più un'ora. Invece il corso di spinning del martedì, ehm, è cancellato, perché l'istruttore è in vacanza fino al quindici. Lo sostituiamo con una lezione di stretching, sempre alle venti. Per le lezioni bisogna prenotarsi sull'applicazione entro le due del pomeriggio, altrimenti si perde il posto. Ricordiamo anche che gli armadietti devono essere liberati ogni sera: gli oggetti lasciati vengono tolti il venerdì. Grazie e buon allenamento.",
           "question": "Che cosa sostituisce lo spinning del martedì?",
           "options": [
-            "Un corso di yoga",
+            "Un corso di yoga per principianti",
             "Una lezione di stretching",
             "Una lezione di nuoto",
             "Niente"
@@ -448,7 +448,7 @@
           "question": "Entro quando bisogna prenotarsi?",
           "options": [
             "Entro le otto di sera",
-            "Entro il venerdì",
+            "Entro il venerdì precedente",
             "Entro mezzogiorno",
             "Entro le due del pomeriggio"
           ],

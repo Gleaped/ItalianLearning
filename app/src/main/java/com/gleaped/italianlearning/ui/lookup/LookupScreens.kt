@@ -462,7 +462,8 @@ fun WordEntryScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val detail = l.detail?.takeUnless { it.isEmpty }
-                    EntryBody(l.lemma, allGlosses = true, detail = detail)
+                    // With the forms first, the meanings are far below: the main ones are then said here too.
+                    EntryBody(l.lemma, allGlosses = form == null, detail = detail)
                     DeckButton(l.lemma)
                     // Above the tables: below them nobody would find the round on this verb.
                     if (l.lemma.pos == "verb") VerbPractice(l.lemma, onDrill)
@@ -555,7 +556,7 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail?
             }
         }
         lemma.glossIt?.takeIf { it.isNotBlank() && !lemma.glossesAreItalian }?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(it.replace(" ;", ";"), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         lemma.exampleIt?.takeIf { it.isNotBlank() }?.let { ex ->
             Column {
@@ -565,7 +566,7 @@ private fun EntryBody(lemma: LemmaRow, allGlosses: Boolean, detail: LemmaDetail?
                 }
             }
         }
-        lemma.notes?.takeIf { it.isNotBlank() }?.let {
+        lemma.notesText?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
         }
     }

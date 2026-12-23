@@ -134,6 +134,8 @@ class ScreenTourTest {
         Thread.sleep(1500)
         open("andare")
         shot("lookup-form")
+        // A first card for the deck, so the day's session begins with a review.
+        open("Add to my review deck", scroll = false)
         open("Allena questo verbo", scroll = false)
         shot("drill-one-verb")
         back()
@@ -224,8 +226,8 @@ class ScreenTourTest {
         open("A1 –")
         open(" lessons")
         shot("unit")
-        open("Ciao e buongiorno", scroll = false)
-        open("Cominciamo")
+        show(app) { LessonScreen(unitId = "a1-01", lessonId = "a1-01-l1", onClose = {}, onOpenLesson = { _, _ -> }, onReview = {}) }
+        open("Cominciamo", scroll = false)
         shot("grammar-lesson-step1")
 
         mistakes(app)

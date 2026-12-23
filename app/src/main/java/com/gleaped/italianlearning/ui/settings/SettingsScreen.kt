@@ -938,7 +938,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
         if (state.outdated) {
             "New, far more natural voices are available. Download them again to replace the old recordings."
         } else {
-            "Real Italian voices for every lesson line, dialogue and role-play. Lines are spoken by a woman or a man, " +
+            "Natural Italian voices, made with a speech model, for every lesson line, dialogue and role-play. Lines are spoken by a woman or a man, " +
                 "about half each, so choose the woman's and the man's voice you like best. Each downloads once on Wi-Fi, then works offline."
         },
         style = MaterialTheme.typography.bodySmall,

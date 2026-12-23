@@ -414,7 +414,10 @@
             "Voglio",
             "una"
           ],
-          "explanation": "Vorrei + un + noun, then per favore."
+          "explanation": "Vorrei + un + noun, then per favore.",
+          "accepted": [
+            "Per favore vorrei un caffè"
+          ]
         },
         {
           "type": "gap_fill",

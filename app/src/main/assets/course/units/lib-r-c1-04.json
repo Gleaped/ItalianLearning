@@ -33,9 +33,9 @@
             {
               "question": "Quali lingue si usano di più nelle riunioni?",
               "options": [
-                "Italiano e spagnolo",
+                "Inglese, italiano e spagnolo",
                 "Latino e greco",
-                "Polacco e olandese",
+                "Inglese, polacco e olandese",
                 "Inglese, francese e tedesco"
               ],
               "answer": 3
@@ -43,9 +43,9 @@
             {
               "question": "Che cosa ribattono i sostenitori del sistema?",
               "options": [
-                "Il costo è irrilevante",
+                "Il costo è minore di quello di una lingua sola per tutti",
                 "Basta una lingua sola",
-                "Le traduzioni sono gratuite",
+                "Le traduzioni sono ormai automatiche",
                 "Ogni cittadino ha diritto di usare la propria lingua"
               ],
               "answer": 3
@@ -53,9 +53,9 @@
             {
               "question": "Che cos'è una lingua, secondo il testo?",
               "options": [
-                "Solo uno strumento",
+                "Uno strumento per lavorare meglio",
                 "Una moda",
-                "Un costo",
+                "Un costo che gli Stati dividono",
                 "Un modo di guardare il mondo"
               ],
               "answer": 3
@@ -179,9 +179,9 @@
               "question": "Che cosa hanno introdotto le riforme?",
               "options": [
                 "Limiti di durata e incentivi alla conciliazione",
-                "Più tribunali",
+                "Più tribunali e più giudici nelle grandi città",
                 "Meno giudici",
-                "Nuove tasse"
+                "Nuove tasse per chi perde la causa"
               ],
               "answer": 0
             },
@@ -189,9 +189,9 @@
               "question": "Che cosa avvertono alcuni giuristi?",
               "options": [
                 "La rapidità non può diventare un fine in sé",
-                "Bisogna abolire i processi",
+                "Bisogna abolire i processi che durano più di cinque anni",
                 "Servono più avvocati",
-                "Le sentenze devono essere brevi"
+                "Le sentenze brevi sono spesso sbagliate"
               ],
               "answer": 0
             },
@@ -199,8 +199,8 @@
               "question": "Qual è la vera sfida?",
               "options": [
                 "Equilibrare efficienza e garanzie",
-                "Costruire tribunali",
-                "Ridurre le cause",
+                "Costruire tribunali più moderni",
+                "Ridurre il numero delle cause",
                 "Cambiare le leggi"
               ],
               "answer": 0
@@ -313,8 +313,8 @@
             {
               "question": "Che cos'è la piazza nell'urbanistica italiana?",
               "options": [
-                "Un parcheggio",
-                "Uno spazio senza funzione",
+                "Un luogo di passaggio tra due strade",
+                "Uno spazio libero pensato soltanto per il mercato",
                 "Il cuore civile, religioso e commerciale",
                 "Un mercato soltanto"
               ],
@@ -323,9 +323,9 @@
             {
               "question": "Che cos'è la «passeggiata»?",
               "options": [
-                "Una gara",
+                "Una gara tra i quartieri",
                 "Un obbligo",
-                "Una festa religiosa",
+                "Una festa religiosa del paese",
                 "Una pratica sociale serale"
               ],
               "answer": 3
@@ -333,19 +333,19 @@
             {
               "question": "Quali sono alcune sfide attuali?",
               "options": [
-                "Mancanza di verde",
+                "Mancanza di verde e di panchine per gli anziani",
                 "Troppe chiese",
                 "Traffico, turismo e catene commerciali",
-                "Il clima"
+                "Il clima e i costi dei restauri"
               ],
               "answer": 2
             },
             {
               "question": "Come hanno risposto alcune amministrazioni?",
               "options": [
-                "Costruendo parcheggi",
+                "Costruendo parcheggi sotterranei accanto ai monumenti",
                 "Limitando i veicoli e promuovendo eventi culturali",
-                "Vietando i locali",
+                "Vietando i tavolini dei locali",
                 "Chiudendo le piazze"
               ],
               "answer": 1
@@ -458,8 +458,8 @@
               "question": "Che cosa sostengono i fautori del merito?",
               "options": [
                 "Il merito non esiste",
-                "Tutti devono avere lo stesso voto",
-                "Serve solo equità",
+                "Tutti gli studenti devono avere le stesse borse",
+                "L'equità conta più dei risultati",
                 "Premiare i migliori stimola l'impegno"
               ],
               "answer": 3
@@ -468,8 +468,8 @@
               "question": "Che cosa ricordano i critici?",
               "options": [
                 "I voti sono troppo alti",
-                "Gli insegnanti sono pochi",
-                "Gli studenti non studiano",
+                "Gli insegnanti valutano in modo troppo severo",
+                "Gli studenti di oggi studiano meno di ieri",
                 "Gli studenti partono da condizioni diverse"
               ],
               "answer": 3
@@ -479,18 +479,18 @@
               "options": [
                 "Il diritto agli studi più alti ai capaci e meritevoli privi di mezzi",
                 "Il voto minimo",
-                "La scuola privata",
-                "L'esame di maturità"
+                "La libertà di scegliere una scuola privata",
+                "L'accesso gratuito all'università per tutti gli studenti italiani"
               ],
               "answer": 0
             },
             {
               "question": "Qual è la conclusione?",
               "options": [
-                "Abolire il merito",
+                "Abolire il merito, perché non si può misurare in modo giusto per tutti gli studenti",
                 "Costruire un sistema in cui il merito sia misurabile e le condizioni riequilibrate",
                 "Eliminare i voti",
-                "Aumentare le tasse"
+                "Aumentare le tasse a chi può pagare"
               ],
               "answer": 1
             }

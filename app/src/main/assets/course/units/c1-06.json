@@ -157,7 +157,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Dopo credo di si usa l'infinito, e le particelle si attaccano alla fine: farcela.",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Entro venerdì non credo di farcela"
+          ]
         },
         {
           "type": "gap_fill",

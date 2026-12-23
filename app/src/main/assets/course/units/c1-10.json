@@ -168,7 +168,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Frase scissa: essere + elemento messo in rilievo + a + infinito.",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "A decidere è stato il direttore non noi"
+          ]
         },
         {
           "type": "conjugation",
@@ -276,7 +279,7 @@
               "options": [
                 "Chi ha poca familiarità con la tecnologia.",
                 "Chi lavora la mattina.",
-                "I funzionari degli sportelli.",
+                "I funzionari che lavorano ancora agli sportelli.",
                 "Chi abita in città."
               ],
               "answer": 0
@@ -284,7 +287,7 @@
             {
               "question": "Che cosa critica l'autore riguardo ai portali?",
               "options": [
-                "Sono troppo lenti.",
+                "Sono lenti e spesso non funzionano di notte.",
                 "Usano ancora un linguaggio burocratico.",
                 "Costano troppo.",
                 "Non funzionano di notte."
@@ -297,7 +300,7 @@
                 "La tecnologia va abbandonata.",
                 "Gli sportelli fisici vanno chiusi.",
                 "Servono chiarezza e assistenza oltre alla tecnologia.",
-                "Bisogna tornare alla carta."
+                "Bisogna tornare alla carta, più semplice per tutti."
               ],
               "answer": 2
             }
@@ -510,7 +513,7 @@
               "options": [
                 "Che si lavora anche fuori orario.",
                 "Che si va in ufficio la sera.",
-                "Che l'ufficio è a casa.",
+                "Che l'ufficio è dentro casa.",
                 "Che si lavora meno."
               ],
               "answer": 0
@@ -520,7 +523,7 @@
               "options": [
                 "Propone un modello misto con regole chiare.",
                 "È contrario al lavoro da remoto.",
-                "Vuole il lavoro da remoto per tutti.",
+                "Vuole il lavoro da remoto per tutti, ogni giorno.",
                 "Non esprime un'opinione."
               ],
               "answer": 0

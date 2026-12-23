@@ -297,7 +297,10 @@
             "fosse",
             "benché"
           ],
-          "explanation": "Pur + gerundio = benché + congiuntivo, con lo stesso soggetto."
+          "explanation": "Pur + gerundio = benché + congiuntivo, con lo stesso soggetto.",
+          "accepted": [
+            "Marco è uscito con gli amici pur essendo stanco"
+          ]
         },
         {
           "type": "gap_fill",
@@ -404,7 +407,10 @@
             "Lavorare",
             "per"
           ],
-          "explanation": "Il gerundio esprime qui causa o modo: lavorando da casa = poiché lavoro da casa."
+          "explanation": "Il gerundio esprime qui causa o modo: lavorando da casa = poiché lavoro da casa.",
+          "accepted": [
+            "Risparmio due ore al giorno lavorando da casa"
+          ]
         },
         {
           "type": "speak_respond",

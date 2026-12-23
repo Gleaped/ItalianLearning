@@ -27,7 +27,7 @@
               "question": "Chi frequenta il corso serale di Borgalto?",
               "options": [
                 "Soltanto bambini stranieri",
-                "Insegnanti italiani in pensione",
+                "Insegnanti italiani in pensione che vogliono tenersi occupati",
                 "Studenti universitari fuori sede",
                 "Adulti provenienti da molti paesi e con mestieri diversi"
               ],
@@ -39,7 +39,7 @@
                 "I turni di lavoro rendono difficile frequentare con regolarità",
                 "Il corso costa troppo",
                 "Le lezioni sono troppo facili",
-                "I volontari sono poco preparati"
+                "I volontari sono poco preparati e cambiano quasi ogni settimana"
               ],
               "answer": 0
             },
@@ -48,7 +48,7 @@
               "options": [
                 "Il corso garantisce un contratto a tutti",
                 "Chi studia per un anno trova lavoro con più facilità",
-                "Gli ex allievi lasciano il quartiere",
+                "Gli ex allievi lasciano il quartiere dopo il diploma",
                 "Il corso è meno utile di un tempo"
               ],
               "answer": 1
@@ -59,7 +59,7 @@
                 "Sostituire il corso serale",
                 "Raccogliere nuovi fondi",
                 "Offrire occasioni di conversazione fuori dall'aula",
-                "Formare nuovi volontari come insegnanti"
+                "Formare nuovi volontari che diventino insegnanti"
               ],
               "answer": 2
             }
@@ -136,7 +136,7 @@
                 "Le pagine dedicate allo sport",
                 "Le notizie di politica nazionale",
                 "Chi controlla ciò che accade nelle istituzioni locali",
-                "Gli annunci dei negozi soltanto"
+                "Gli annunci dei negozi e il programma delle feste di paese"
               ],
               "answer": 2
             },
@@ -145,7 +145,7 @@
               "options": [
                 "Non sono verificati e nessuno ne risponde",
                 "Sono troppo costosi",
-                "Non circolano abbastanza",
+                "Arrivano a poche persone e spesso troppo tardi",
                 "Sono scritti solo da giornalisti"
               ],
               "answer": 0
@@ -154,7 +154,7 @@
               "question": "Qual è la proposta dell'autore?",
               "options": [
                 "Tornare a stampare solo su carta",
-                "Chiedere più pubblicità ai negozi",
+                "Chiedere più pubblicità ai negozi del quartiere",
                 "Affidare l'informazione ai social",
                 "Sostenere economicamente un notiziario di quartiere"
               ],
@@ -221,7 +221,7 @@
               "question": "Qual è lo scopo del nuovo regolamento?",
               "options": [
                 "Aumentare il numero dei turisti",
-                "Chiudere definitivamente il centro",
+                "Chiudere definitivamente il centro alle automobili",
                 "Proteggere residenti, monumenti e qualità della visita",
                 "Costruire un nuovo parcheggio"
               ],
@@ -233,14 +233,14 @@
                 "I residenti e i bambini fino a dodici anni",
                 "Tutti i turisti stranieri",
                 "I gruppi organizzati",
-                "I clienti degli alberghi soltanto"
+                "I clienti degli alberghi e dei ristoranti del centro"
               ],
               "answer": 0
             },
             {
               "question": "Quale persona può entrare senza prenotazione?",
               "options": [
-                "Chi ha una guida turistica",
+                "Chi visita il centro con una guida turistica autorizzata",
                 "Chi arriva con un autobus turistico",
                 "Chi non vuole pagare il contributo",
                 "Chi ha un appuntamento presso un ufficio pubblico"
@@ -252,7 +252,7 @@
               "options": [
                 "Sarà abolito automaticamente",
                 "Il regolamento sarà valutato anche con i commenti dei cittadini",
-                "Sarà esteso ad altre città",
+                "Il regolamento sarà esteso ad altre città della regione",
                 "Sarà trasformato in legge nazionale"
               ],
               "answer": 1
@@ -320,7 +320,7 @@
                 "Della costruzione di un museo moderno",
                 "Del restauro di un teatro ottocentesco rimasto chiuso a lungo",
                 "Della storia di una filanda",
-                "Di un nuovo stile di architettura contemporanea"
+                "Di un nuovo stile di architettura nato intorno a un teatro moderno"
               ],
               "answer": 1
             },
@@ -328,7 +328,7 @@
               "question": "Quale pregio principale riconosce il recensore?",
               "options": [
                 "La chiarezza con cui si spiega il lavoro dei restauratori",
-                "La ricchezza dei testi tecnici",
+                "La ricchezza dei testi tecnici, utili anche agli specialisti",
                 "Il prezzo basso del biglietto",
                 "L'originalità delle opere esposte"
               ],
@@ -337,7 +337,7 @@
             {
               "question": "Che cosa pensa il recensore della sala sulle scelte difficili?",
               "options": [
-                "Pensa che imponga una sola soluzione",
+                "Pensa che imponga al visitatore una sola soluzione, quella del curatore",
                 "La trova superflua",
                 "La considera troppo breve",
                 "Apprezza che il curatore lasci il visitatore libero di riflettere"
@@ -348,7 +348,7 @@
               "question": "Quali sono i difetti segnalati?",
               "options": [
                 "Mancanza di fotografie",
-                "Orari troppo ridotti",
+                "Orari troppo ridotti, biglietti cari e poche fotografie d'epoca",
                 "Testi troppo tecnici, didascalie piccole e code nei fine settimana",
                 "Prezzi molto elevati"
               ],

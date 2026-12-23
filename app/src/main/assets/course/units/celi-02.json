@@ -87,7 +87,7 @@
           "question": "Che cosa si consiglia di fare?",
           "options": [
             "Arrivare presto la mattina",
-            "Comprare il biglietto in anticipo",
+            "Comprare il biglietto alla cassa il giorno prima",
             "Prenotare online per i siti più visitati",
             "Visitare solo i parchi archeologici"
           ],
@@ -101,7 +101,7 @@
           "audioText": "Allerta meteo arancione da domani mattina su gran parte della regione. Sono attesi temporali anche forti, con possibili grandinate. Le scuole resteranno aperte, ma il sindaco invita i cittadini a limitare gli spostamenti e a non sostare vicino agli alberi.",
           "question": "Che cosa chiede il sindaco?",
           "options": [
-            "Di chiudere le scuole",
+            "Di tenere i bambini a casa da scuola",
             "Di uscire di casa il meno possibile",
             "Di tagliare gli alberi",
             "Di non andare al lavoro"
@@ -146,7 +146,7 @@
           "options": [
             "Se si frequenta la prima lezione",
             "Se ci si iscrive entro una certa data",
-            "Se si porta un amico",
+            "Se ci si iscrive insieme a un amico",
             "Se si paga in contanti"
           ],
           "answer": 1,
@@ -307,7 +307,7 @@
           "question": "Qual è la posizione di chi parla?",
           "options": [
             "È completamente favorevole",
-            "È completamente contrario",
+            "È contrario, perché teme per gli stipendi",
             "La ritiene possibile solo in alcuni settori",
             "Pensa che riduca la produttività"
           ],
@@ -469,7 +469,7 @@
           "audioText": "Benvenuti alla mostra sulla storia del cinema italiano. Il percorso è diviso in sei sale e dura circa un'ora. Nella prima sala trovate i manifesti originali degli anni Cinquanta; nell'ultima, i costumi di scena di alcuni film famosi. Vi ricordo che non è consentito fotografare con il flash. La mostra resterà aperta fino al trenta gennaio, e ogni sabato alle undici c'è una visita guidata gratuita. Per i gruppi superiori a dieci persone è obbligatorio prenotare.",
           "question": "Di che cosa parla principalmente la guida?",
           "options": [
-            "Della storia del teatro",
+            "Della storia del teatro e dei suoi attori più famosi",
             "Dell'organizzazione e delle regole della mostra",
             "Dei prezzi dei biglietti",
             "Dei film più recenti"

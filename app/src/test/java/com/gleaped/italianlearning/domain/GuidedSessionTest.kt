@@ -53,6 +53,14 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun theFirstDayAboveA1IsAWholeSession() {
+        val first = day(0).copy(reviewReady = 0, speakAvailable = false)
+        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL, StepKind.TALK), DayPlan.plan(SessionLength.NORMAL, first).map { it.kind })
+        val zero = DayInput(round = 0, level = "A1", lesson = lesson, drill = DailyDrill.EARS)
+        assertEquals(listOf(StepKind.LESSON, StepKind.DRILL), DayPlan.plan(SessionLength.NORMAL, zero).map { it.kind })
+    }
+
+    @Test
     fun olderQuestionsComeTwiceInEightSessions() {
         val kinds = (0..7).map { DayPlan.plan(SessionLength.NORMAL, day(it).copy(mixAvailable = true))[2] }
         assertEquals(listOf(4, 7), kinds.indices.filter { kinds[it].kind == StepKind.MIX })
@@ -111,8 +119,8 @@ class GuidedSessionTest {
     }
 
     @Test
-    fun theFirstDayIsJustTheLesson() {
-        val first = DayInput(round = 0, level = "A1", lesson = lesson, scene = scene)
+    fun withNothingElseToOfferItIsJustTheLesson() {
+        val first = DayInput(round = 0, level = "A1", lesson = lesson)
         for (length in SessionLength.entries) assertEquals(listOf(StepKind.LESSON), DayPlan.plan(length, first).map { it.kind })
         assertTrue(DayPlan.plan(SessionLength.FULL, DayInput(round = 0, level = "C1")).isEmpty())
     }
@@ -148,7 +156,7 @@ class GuidedSessionTest {
 
     @Test
     fun sessionAdvancesAndRemembersWhatWasDone() {
-        var s = ActiveSession(DayPlan.plan(SessionLength.NORMAL, day(0).copy(reading = null, listening = null, drill = null, speakAvailable = false)))
+        var s = ActiveSession(DayPlan.plan(SessionLength.NORMAL, day(0).copy(reading = null, listening = null, drill = null, speakAvailable = false, scene = null)))
         assertTrue(s.onReview)
         assertFalse(s.isCurrentLesson("a1-01", "l2"))
         assertFalse(s.isCurrentLesson("", ""))

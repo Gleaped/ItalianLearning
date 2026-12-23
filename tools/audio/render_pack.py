@@ -347,6 +347,8 @@ def collect_say_it(e, out: Lines):
             out.add(a)
     elif t == "sentence_build":
         out.add(" ".join(e.get("tiles", [])))
+        for a in e.get("accepted", []):
+            out.add(a)
 
 
 def collect_units(out: Lines):

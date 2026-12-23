@@ -52,7 +52,7 @@
               "options": [
                 "Stanchi ma contenti",
                 "Tristi",
-                "Arrabbiati"
+                "Arrabbiati per la pioggia"
               ],
               "answer": 0
             }
@@ -184,7 +184,7 @@
               "question": "Com'è la casa?",
               "options": [
                 "Grandissima",
-                "Vecchia e buia",
+                "Vecchia, buia e rumorosa",
                 "Luminosa e silenziosa"
               ],
               "answer": 2
@@ -333,7 +333,7 @@
             {
               "question": "Che cosa farà l'anno prossimo?",
               "options": [
-                "Cambierà corso",
+                "Cambierà corso e insegnante",
                 "Continuerà il corso",
                 "Smetterà"
               ],
@@ -449,7 +449,7 @@
               "question": "Perché è arrivato in ritardo?",
               "options": [
                 "C'era sciopero",
-                "Ha trovato traffico",
+                "Ha trovato molto traffico",
                 "La sveglia non ha suonato"
               ],
               "answer": 2

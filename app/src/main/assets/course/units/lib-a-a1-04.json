@@ -179,7 +179,7 @@
           "options": [
             "Un caffè e un cornetto",
             "Un tè",
-            "Un panino"
+            "Un tè e un panino al formaggio"
           ],
           "answer": 0,
           "explanation": "Si sente: «Vorrei un caffè e un cornetto, per favore.»"
@@ -192,7 +192,7 @@
           "question": "Che cosa chiede in più?",
           "options": [
             "Un succo",
-            "Un gelato",
+            "Un gelato alla fragola",
             "Un bicchiere d'acqua"
           ],
           "answer": 2,
@@ -253,7 +253,7 @@
           "question": "Quando arriva Giorgio?",
           "options": [
             "Oggi",
-            "Stasera",
+            "Stasera dopo le otto",
             "Domani alle quattro"
           ],
           "answer": 2,

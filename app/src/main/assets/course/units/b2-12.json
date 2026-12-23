@@ -60,7 +60,7 @@
               "options": [
                 "Si conoscono più colleghi.",
                 "Si risparmiano tempo e denaro.",
-                "Si lavora meno ore.",
+                "Si lavora meno ore al giorno.",
                 "Si guadagna di più."
               ],
               "answer": 1
@@ -71,7 +71,7 @@
                 "Di aver lasciato l'agenzia.",
                 "Di non aver organizzato meglio i suoi spazi.",
                 "Di aver scelto il lavoro da casa.",
-                "Di non aver chiesto un aumento."
+                "Di non aver chiesto un aumento quando poteva."
               ],
               "answer": 1
             },
@@ -80,7 +80,7 @@
               "options": [
                 "si lavori due giorni.",
                 "sia scelto e non imposto.",
-                "si abiti lontano.",
+                "si abiti lontano dalla sede.",
                 "ci siano più uffici."
               ],
               "answer": 1

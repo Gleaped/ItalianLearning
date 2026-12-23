@@ -45,7 +45,7 @@
           "audioText": "Gentili passeggeri, vi informiamo che, a causa della festa del quartiere, domenica prossima la linea dodici cambia percorso. Dalle otto del mattino alle sei di sera l'autobus non passa da via Roma e da piazza del Mercato. Le fermate provvisorie sono davanti alla biblioteca e vicino al parco. Chi deve andare all'ospedale può prendere la linea quattordici, che passa ogni dieci minuti e costa come un biglietto normale. Ricordiamo che il biglietto si può comprare anche con l'applicazione del telefono, ma bisogna convalidarlo prima di salire. I bambini sotto i sei anni viaggiano gratis. Per informazioni, telefonate al numero verde dell'azienda dei trasporti, aperto tutti i giorni fino alle otto di sera. Ci scusiamo per il disagio e vi auguriamo buon viaggio.",
           "question": "Quale linea può prendere chi va all'ospedale?",
           "options": [
-            "La dodici",
+            "La linea dodici",
             "La quattro",
             "La quattordici",
             "La quaranta"
@@ -76,7 +76,7 @@
           "question": "Chi viaggia gratis?",
           "options": [
             "Gli studenti",
-            "Gli anziani",
+            "Gli anziani con la tessera",
             "Tutti la domenica",
             "I bambini sotto i sei anni"
           ],
@@ -123,7 +123,7 @@
           "audioText": "Banca Colle Verde, buongiorno, sono Elena, come posso aiutarla? — Buongiorno, ehm, ho ricevuto un messaggio: dice che la mia carta è stata bloccata. — Sì, signor Neri, abbiamo notato due pagamenti strani, uno a Madrid e uno a Berlino, la scorsa notte. Lei li ha fatti? — No, assolutamente, io sono a casa da lunedì. — Allora è meglio lasciare la carta bloccata. Le mandiamo una carta nuova per posta, arriverà entro cinque giorni lavorativi e non costa niente. — E intanto come faccio a pagare? — Può usare l'applicazione sul telefono oppure venire in filiale con un documento: ritira i contanti allo sportello. La filiale chiude alle quattro e un quarto. — Va bene, passo oggi pomeriggio. Grazie mille.",
           "question": "Perché la carta è stata bloccata?",
           "options": [
-            "Il cliente l'ha persa",
+            "Il cliente l'ha persa durante un viaggio",
             "È scaduta",
             "Ci sono stati pagamenti strani all'estero",
             "Il conto è vuoto"
@@ -155,7 +155,7 @@
           "options": [
             "Domani mattina",
             "Entro cinque giorni lavorativi",
-            "Entro due settimane",
+            "Entro due settimane, per posta",
             "Il lunedì prossimo"
           ],
           "answer": 1,
@@ -170,7 +170,7 @@
           "options": [
             "Alle quattro e mezza",
             "Alle cinque",
-            "Alle tre e un quarto",
+            "Alle tre e un quarto del pomeriggio",
             "Alle quattro e un quarto"
           ],
           "answer": 3,
@@ -234,7 +234,7 @@
             "Una piazzetta con una fontana",
             "Una panetteria",
             "Il semaforo",
-            "Il parcheggio"
+            "Il parcheggio di un supermercato"
           ],
           "answer": 0,
           "explanation": "Si sente: «Dopo la farmacia c'è una piazzetta con una fontana: attraversala e prendi la seconda strada a destra, via dei Tigli.»"
@@ -264,7 +264,7 @@
             "Davanti al negozio",
             "In via Mazzini",
             "Nel parcheggio del mercato",
-            "Davanti alla stazione"
+            "Davanti alla stazione dei treni"
           ],
           "answer": 2,
           "explanation": "Si sente: «Se arrivi in macchina, non parcheggiare davanti, perché c'è la zona a traffico limitato: lascia l'auto nel parcheggio del mercato, che è a cinque minuti a piedi.»"
@@ -340,7 +340,7 @@
           "question": "Perché la farmacista non dà l'antibiotico?",
           "options": [
             "È troppo caro",
-            "È finito",
+            "È finito e arriva domani mattina",
             "Serve la ricetta del medico",
             "Il cliente non ha soldi"
           ],
@@ -404,7 +404,7 @@
           "options": [
             "Il ristorante è chiuso",
             "Mancano i camerieri",
-            "C'è un problema in cucina",
+            "C'è un problema in cucina e si chiude prima",
             "La sala è prenotata per una festa privata"
           ],
           "answer": 3,
@@ -448,7 +448,7 @@
           "question": "Entro quando bisogna richiamare?",
           "options": [
             "Stasera",
-            "Sabato mattina",
+            "Sabato prima di pranzo",
             "Domani a mezzogiorno",
             "Domani sera"
           ],

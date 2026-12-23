@@ -33,7 +33,7 @@
             "Bisogna cambiare le pastiglie dei freni",
             "La macchina è già pronta",
             "Ha perso il libretto del cliente",
-            "Deve spostare l'appuntamento"
+            "Deve spostare l'appuntamento a venerdì"
           ],
           "answer": 0,
           "explanation": "Si sente: «Allora, abbiamo controllato i freni e purtroppo bisogna cambiare le pastiglie.»"
@@ -62,7 +62,7 @@
           "options": [
             "Giovedì alle otto",
             "Giovedì verso le diciassette e trenta",
-            "Venerdì sera",
+            "Venerdì sera, dopo le diciotto",
             "Mercoledì pomeriggio"
           ],
           "answer": 1,
@@ -123,7 +123,7 @@
           "audioText": "Attenzione, prego. Il treno regionale per Bologna delle nove e quaranta, in partenza dal binario sette, viaggia con circa venti minuti di ritardo. Ci scusiamo per il disagio. Si informano i signori viaggiatori che il treno per Firenze delle dieci e dieci è stato soppresso a causa di un guasto sulla linea. I passeggeri possono prendere il treno delle dieci e cinquanta dal binario tre, senza pagare nessun supplemento. Il bar della stazione è chiuso fino a mezzogiorno, ma i distributori automatici sono aperti. Inoltre vi ricordiamo che, per ragioni di sicurezza, non si possono lasciare i bagagli senza sorveglianza. Per qualsiasi informazione, rivolgetevi allo sportello al piano terra, vicino all'uscita. Grazie per l'attenzione.",
           "question": "Quanto ritardo ha il treno per Bologna?",
           "options": [
-            "Dieci minuti",
+            "Meno di dieci minuti",
             "Circa venti minuti",
             "Quaranta minuti",
             "Un'ora"
@@ -217,7 +217,7 @@
           "question": "Com'è il tempo al nord domani mattina?",
           "options": [
             "Piove molto",
-            "C'è un forte vento",
+            "C'è un forte vento sulle coste",
             "C'è nebbia in pianura",
             "Fa molto caldo"
           ],
@@ -234,7 +234,7 @@
             "Torna il sole",
             "Arrivano piogge anche forti",
             "Si alza la nebbia",
-            "Nevica sulle montagne"
+            "Nevica sulle montagne più alte"
           ],
           "answer": 1,
           "explanation": "Si sente: «Al centro, invece, il tempo peggiora: dalla sera arriveranno piogge, anche forti, sulla Toscana e sul Lazio, e la temperatura scenderà a nove gradi.»"
@@ -262,7 +262,7 @@
           "question": "Come sarà il tempo sabato?",
           "options": [
             "Soleggiato, con temperature più miti",
-            "Piovoso e freddo",
+            "Piovoso e freddo, con neve in montagna",
             "Ancora nebbioso",
             "Con vento molto forte"
           ],
@@ -354,7 +354,7 @@
           "audioText": "Hai la casa piena di cose che non usi più? Vieni al mercatino del libro usato di via Garibaldi! Questo sabato e domenica, dalle dieci alle venti, trovi più di cinquemila libri, ehm, romanzi, fumetti, libri per bambini, a prezzi veramente bassi: da uno a cinque euro. Se porti dieci libri da casa tua, ricevi uno sconto di tre euro sui tuoi acquisti. L'ingresso è gratuito e per i bambini c'è un laboratorio di disegno ogni ora, ma bisogna prenotare. Ci sono anche il caffè e i dolci della pasticceria del quartiere e, la domenica alle sedici, un autore locale legge alcune pagine del suo ultimo libro. Per prenotare il laboratorio vai sul sito, mercatino punto it. Non perdere l'occasione: ti aspettiamo!",
           "question": "Per quale attività bisogna prenotare?",
           "options": [
-            "La lettura dell'autore",
+            "L'incontro con l'autore del libro",
             "L'ingresso al mercatino",
             "Il caffè con i dolci",
             "Il laboratorio di disegno per bambini"
@@ -420,7 +420,7 @@
             "Mercoledì alle nove e mezza",
             "Giovedì alle undici",
             "Martedì mattina",
-            "Mercoledì alle undici"
+            "Mercoledì alle undici e mezza"
           ],
           "answer": 0,
           "explanation": "Si sente: «Mercoledì alle nove e mezza va benissimo.»"
@@ -512,7 +512,7 @@
           "options": [
             "Vanno a cena da Marco",
             "Vanno al cinema",
-            "Cucinano a casa",
+            "Cucinano a casa con gli amici",
             "Restano al lago"
           ],
           "answer": 0,

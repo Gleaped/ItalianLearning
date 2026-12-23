@@ -29,7 +29,7 @@
                 "Il treno è arrivato in anticipo",
                 "Ha preso un taxi fino all'appartamento",
                 "Il treno era in ritardo e ha camminato con la valigia",
-                "Nessuno l'ha aspettata"
+                "Nessuno l'ha aspettata e ha dormito in stazione"
               ],
               "answer": 2
             },
@@ -59,7 +59,7 @@
                 "Di venire a trovarla e girare in macchina",
                 "Di prenotare un albergo a Otranto",
                 "Di scrivere a Gianni e Lucia",
-                "Di prendere il treno per Torino"
+                "Di prendere insieme il treno per tornare a Torino"
               ],
               "answer": 0
             }
@@ -136,7 +136,7 @@
                 "Il letto era rotto",
                 "Non c'era la colazione",
                 "La doccia non scaldava l'acqua",
-                "La camera era sporca"
+                "La camera era sporca e senza asciugamani"
               ],
               "answer": 2
             },
@@ -144,7 +144,7 @@
               "question": "Perché consigliano di scendere presto a colazione?",
               "options": [
                 "Perché la colazione finisce alle otto",
-                "Perché il direttore aspetta gli ospiti",
+                "Perché il direttore aspetta tutti gli ospiti per un saluto",
                 "Perché il bar chiude presto",
                 "Perché dopo le nove è difficile trovare un tavolo"
               ],
@@ -220,7 +220,7 @@
             {
               "question": "Perché la guida consiglia il treno?",
               "options": [
-                "Perché il biglietto costa poco",
+                "Perché il biglietto costa poco e i treni partono ogni mezz'ora",
                 "Perché in macchina il parcheggio è caro e quasi sempre pieno",
                 "Perché la stazione è lontana dal centro",
                 "Perché la strada è chiusa"
@@ -230,7 +230,7 @@
             {
               "question": "Che cosa si può fare al mercato coperto?",
               "options": [
-                "Mangiare nelle trattorie",
+                "Mangiare nelle trattorie dei pescatori all'ora di pranzo",
                 "Prendere il treno",
                 "Visitare il castello",
                 "Vedere il pesce appena arrivato e la frutta"
@@ -241,7 +241,7 @@
               "question": "Dove consiglia di mangiare la guida?",
               "options": [
                 "Nelle stradine dietro la chiesa",
-                "Sul lungomare",
+                "Sul lungomare, vicino al castello",
                 "Al mercato coperto",
                 "Sul molo"
               ],
@@ -317,7 +317,7 @@
             {
               "question": "Che cosa collega la nuova pista ciclabile?",
               "options": [
-                "Il centro e il mare",
+                "Il centro storico, la spiaggia e il porto turistico della città",
                 "La stazione, la zona industriale e le scuole superiori",
                 "Due paesi vicini",
                 "Il parco e il mercato"
@@ -328,7 +328,7 @@
               "question": "Perché alcuni commercianti sono preoccupati?",
               "options": [
                 "Perché la pista è troppo lunga",
-                "Perché i lavori sono durati due anni",
+                "Perché i lavori sono durati due anni e hanno chiuso la strada",
                 "Perché i clienti non hanno la bicicletta",
                 "Perché sono spariti venti posti auto davanti ai negozi"
               ],
@@ -339,7 +339,7 @@
               "options": [
                 "Aprirà un parcheggio gratuito con una navetta",
                 "Chiuderà via Roma al traffico",
-                "Pagherà i commercianti",
+                "Pagherà i commercianti per le vendite che hanno perso",
                 "Toglierà la pista"
               ],
               "answer": 0
@@ -348,7 +348,7 @@
               "question": "Che cosa succederà se la pista avrà molti utenti?",
               "options": [
                 "Sarà chiusa la sera",
-                "Costerà di più",
+                "I ciclisti pagheranno un biglietto per usarla",
                 "Il percorso si allungherà fino ai paesi vicini",
                 "Il sindaco si dimetterà"
               ],

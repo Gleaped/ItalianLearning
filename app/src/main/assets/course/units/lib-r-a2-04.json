@@ -24,7 +24,7 @@
               "question": "Perché ha comprato un telefono nuovo?",
               "options": [
                 "Il vecchio aveva la batteria debole",
-                "Il vecchio si è rotto",
+                "Il vecchio si è rotto dopo una caduta",
                 "Voleva un regalo"
               ],
               "answer": 0
@@ -43,7 +43,7 @@
               "options": [
                 "I contatti e le foto",
                 "Solo le foto",
-                "I giochi"
+                "I giochi e la musica"
               ],
               "answer": 0
             },
@@ -174,7 +174,7 @@
             {
               "question": "Dove giocano?",
               "options": [
-                "In palestra",
+                "Nella palestra della scuola",
                 "In un campo vicino all'ufficio",
                 "Al parco"
               ],
@@ -475,7 +475,7 @@
             {
               "question": "Che cosa ha già comprato Davide?",
               "options": [
-                "Un regalo",
+                "Un regalo per gli amici",
                 "Una casa",
                 "Il biglietto dell'aereo"
               ],

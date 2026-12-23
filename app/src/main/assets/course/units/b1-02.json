@@ -109,7 +109,10 @@
             "ne",
             "andarci"
           ],
-          "explanation": "Ci goes before the modal verb devo."
+          "explanation": "Ci goes before the modal verb devo.",
+          "accepted": [
+            "Domani ci devo andare"
+          ]
         },
         {
           "type": "error_correction",
@@ -806,7 +809,7 @@
               "question": "Qual è il problema del quartiere?",
               "options": [
                 "Il forno è chiuso.",
-                "Il mercato è caro.",
+                "Il mercato è caro e piccolo.",
                 "Il supermercato è lontano.",
                 "Non c'è un mercato."
               ],
