@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.ui.settings
 
+import com.gleaped.italianlearning.ui.components.LARGE_TEXT
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material.icons.filled.PlayArrow
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -952,6 +954,18 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
         voices.forEach { voice ->
             val installed = voice.code in state.voices
             val downloading = state.downloading == voice.pack
+            val buttons = @Composable {
+                IconButton(onClick = { container.tts.playSample(voice) }) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = "Listen to ${voice.name}")
+                }
+                when {
+                    downloading -> TextButton(onClick = { container.voicePack.cancelDownload() }) { Text("Stop") }
+                    !installed -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
+                    voice.pack in state.updates -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Update") }
+                }
+            }
+            // With large text the buttons go below, or the description gets a column one word wide.
+            val largeText = LocalDensity.current.fontScale > LARGE_TEXT
             Row(
                 Modifier.fillMaxWidth().selectable(selected = chosen == voice.code, role = Role.RadioButton) {
                     onSelect(voice, woman)
@@ -966,15 +980,9 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
                     if (downloading) {
                         ProgressBar(progress = { state.percent / 100f }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                     }
+                    if (largeText) Row(verticalAlignment = Alignment.CenterVertically) { buttons() }
                 }
-                IconButton(onClick = { container.tts.playSample(voice) }) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = "Listen to ${voice.name}")
-                }
-                when {
-                    downloading -> TextButton(onClick = { container.voicePack.cancelDownload() }) { Text("Stop") }
-                    !installed -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Download") }
-                    voice.pack in state.updates -> TextButton(enabled = state.downloading == null, onClick = { download(voice) }) { Text("Update") }
-                }
+                if (!largeText) buttons()
             }
         }
     }
