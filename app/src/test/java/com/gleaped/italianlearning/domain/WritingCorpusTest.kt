@@ -1,0 +1,91 @@
+package com.gleaped.italianlearning.domain
+
+import com.gleaped.italianlearning.domain.dictionary.DictionaryLookup
+import com.gleaped.italianlearning.domain.dictionary.DictionaryStore
+import com.gleaped.italianlearning.domain.dictionary.FormMatch
+import com.gleaped.italianlearning.domain.dictionary.LemmaRow
+import com.gleaped.italianlearning.domain.dictionary.Spelling
+import com.gleaped.italianlearning.domain.writing.NoteKind
+import com.gleaped.italianlearning.domain.writing.WritingChecker
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.util.zip.GZIPInputStream
+
+/**
+ * The writing check against real Italian: nothing it says about grammar may touch a text the course
+ * holds up as right, and it must see the slips in slips.txt. The dictionary rows come from the real
+ * one (tools/dictionary/test_fixture.py).
+ */
+class WritingCorpusTest {
+    private object Store : DictionaryStore {
+        private val rows: Map<String, List<Pair<FormMatch, LemmaRow>>> =
+            GZIPInputStream(WritingCorpusTest::class.java.getResourceAsStream("/writing/forms.tsv.gz")!!).bufferedReader().readLines().filter { it.isNotEmpty() }.map { line ->
+                val c = line.split('\t')
+                val row = LemmaRow(c[3].toLong(), c[4], c[5], c[6].ifEmpty { null }, "", null, null, null, c[7].toIntOrNull(), c[8].ifEmpty { null }, "")
+                c[0] to (FormMatch(c[1], c[2], row.id) to row)
+            }.groupBy({ it.first }, { it.second })
+
+        override fun formsByNorm(norm: String, limit: Int) = rows[norm].orEmpty().take(limit)
+        override fun lemmasInRange(lower: String, upper: String, limit: Int) = emptyList<LemmaRow>()
+        override fun lemma(id: Long): LemmaRow? = null
+        override fun meta() = emptyMap<String, String>()
+    }
+
+    private val lookup = DictionaryLookup(Store)
+
+    private fun notes(text: String, kind: NoteKind = NoteKind.PATTERN) =
+        WritingChecker.check(text, lookup::spelling, lookup::readings).notes.filter { it.kind == kind }
+
+    private fun texts(node: JsonElement, key: String = ""): List<String> = when (node) {
+        is JsonObject -> node.flatMap { (k, v) -> texts(v, k) }
+        is JsonArray -> node.flatMap { texts(it, key) }
+        is JsonPrimitive -> if (key in KEYS && node.isString) listOf(node.content) else emptyList()
+    }
+
+    @Test
+    fun correctItalianIsLeftAlone() {
+        val course = File("src/main/assets").walk().filter { it.extension == "json" }.flatMap { texts(Json.parseToJsonElement(it.readText())) }.distinct().toList()
+        assertTrue(course.size > 2_000)
+        assertEquals(emptyList<String>(), course.flatMap { text -> notes(text.replace("**", "")).map { "${it.quote}: ${it.message} (${text.take(60)})" } })
+    }
+
+    @Test
+    fun everySlipIsFound() {
+        val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+        assertTrue(slips.size > 90)
+        assertEquals(emptyList<String>(), slips.filter { notes(it).isEmpty() })
+    }
+
+    private fun message(text: String) = notes(text).joinToString(" / ") { it.message }
+
+    @Test
+    fun saysWhatBelongsThere() {
+        assertEquals("“casa” is feminine: la casa.", message("Ho comprato il casa nuova."))
+        assertEquals("“a” and the article become one word: alla.", message("Vado a la stazione."))
+        assertEquals("“arrivare” takes “essere” in compound tenses: siamo arrivati.", message("Abbiamo arrivato tardi."))
+        assertTrue(message("Vorrei un caffè e una cornetto.").endsWith("un cornetto."))
+    }
+
+    @Test
+    fun wordsWithPronounsAndReflexivesAreKnown() {
+        for (word in listOf("trasferirmi", "accorgerci", "salutarti", "accorga", "ricevette", "popolari", "milleduecento")) {
+            assertEquals(word, emptyList<String>(), notes("Dice $word oggi.", NoteKind.SPELLING).mapNotNull { it.quote })
+        }
+        assertEquals(Spelling.UNKNOWN, lookup.spelling("mercatto").kind)
+        assertEquals("trasferire", lookup.entryFor("trasferirmi")?.lemma)
+        assertEquals("infinito + mi", lookup.search("trasferirmi").first().matches.first().tags)
+        assertEquals("trasferirmi", lookup.search("trasferirmi").first().matches.first().form)
+    }
+
+    private companion object {
+        /** The same as in tools/dictionary/test_fixture.py. */
+        val KEYS = setOf("modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again")
+    }
+}

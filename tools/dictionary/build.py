@@ -29,7 +29,7 @@ sys.path.insert(0, HERE)
 import italian_morph as M  # noqa: E402
 from italian_morph import norm  # noqa: E402
 
-DB_VERSION = "4"
+DB_VERSION = "5"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 # The app ships the database gzipped (the plain file is over GitHub's 100 MB limit) next to a
 # one-line version file, and unpacks it on first use.
@@ -852,6 +852,9 @@ def main():
     print(f"ids kept from previous database: {kept} of {len(set(previous_ids.values()))}", file=sys.stderr)
 
     # ---- forms --------------------------------------------------------------------------------
+    extra = {}
+    for form, lemma, tags in load_tsv("extra_forms.tsv"):
+        extra.setdefault(lemma, []).append((form, tags))
     for b in allb:
         tagmap = {}
         is_verb_top = b["pos"] == "verb" and b["rank"] is not None and b["rank"] <= args.enclitic_top
@@ -862,6 +865,8 @@ def main():
             tagmap.setdefault(w, [])
             if t not in tagmap[w]:
                 tagmap[w].append(t)
+        for w, t in extra.get(b["lemma"], []):
+            tagmap.setdefault(w, [t])
         b["form_rows"] = [(w, norm(w), b["id"], compact_tags(ts)) for w, ts in tagmap.items()]
 
     # ---- detail, examples, phrases ------------------------------------------------------------

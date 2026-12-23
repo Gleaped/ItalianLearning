@@ -102,13 +102,16 @@ Options:
 ### Small corrections without a rebuild
 
 `refresh.py` applies a change to `data/aux_essere.tsv`, `data/noun_gender.tsv`, `data/noun_plural.tsv`,
-`data/plural_only.tsv`, `data/adj_invariable.tsv` or the irregular-verb table to the committed database in a few seconds, with nothing to download. It lists every word it
+`data/plural_only.tsv`, `data/adj_invariable.tsv`, `data/extra_forms.tsv` (second forms and
+small or feminine versions the charts do not show: *ricevette*, *popolari*, *casetta*) or the irregular-verb table to the committed database in a few seconds, with nothing to download. It lists every word it
 changes and keeps ids, glosses and examples. Version 4 is version 3 with 262 verb charts, about 2,300 noun
-genders and plurals and 430 adjectives corrected that way, and 520 coarse example sentences left out (`family_friendly.py`), against the head lines of the English Wiktionary.
+genders and plurals and 430 adjectives corrected that way, and 520 coarse example sentences left out (`family_friendly.py`), against the head lines of the English
+Wiktionary. Version 5 adds about 1,400 second forms and leaves out some 80 example sentences whose Italian is wrong
+(`data/wrong_examples.tsv`, found by running the app's writing check over every example).
 
 ```sh
-python3 tools/dictionary/refresh.py --version 5 --dry-run   # look first
-python3 tools/dictionary/refresh.py --version 5
+python3 tools/dictionary/refresh.py --version 6 --dry-run   # look first
+python3 tools/dictionary/refresh.py --version 6
 ```
 
 Raise `DB_VERSION` in `build.py` whenever the contents change, so the app re-copies the asset.

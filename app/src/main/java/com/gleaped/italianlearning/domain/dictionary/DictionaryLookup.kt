@@ -100,6 +100,30 @@ class DictionaryLookup(private val store: DictionaryStore) {
     fun verbsUpTo(maxRank: Int, limit: Int): List<LemmaRow> = store.verbsUpTo(maxRank, limit)
 
     /**
+     * The forms spelled [norm]; when there are none, those of a verb that is always reflexive
+     * ("accorgo": accorgersi) or of the verb inside a word with its pronouns on the end
+     * ("trasferirmi": trasferire), which the dictionary does not list for every verb.
+     */
+    private fun forms(norm: String, limit: Int): List<Pair<FormMatch, LemmaRow>> {
+        val listed = store.formsByNorm(norm, limit)
+        if (listed.isNotEmpty() || norm.length < 3 || ' ' in norm) return listed
+        // "accorgo" is only listed with its pronoun: mi accorgo.
+        val reflexive = listOf("mi", "ti", "si", "ci", "vi").firstNotNullOfOrNull { p -> store.formsByNorm("$p $norm", limit).filter { it.second.pos == "verb" }.takeIf { it.isNotEmpty() } }
+        if (reflexive != null) return reflexive.map { (form, row) -> form.copy(form = form.form.substringAfter(' ')) to row }
+        return Enclitics.bases(norm).firstNotNullOfOrNull { (base, pronouns) ->
+            store.formsByNorm(base, limit)
+                .filter { (form, row) -> row.pos == "verb" && Enclitics.canCarry(form.tags) && WordNormalizer.normalize(form.form) == base }
+                .map { (form, row) ->
+                    val part = form.tags.split(';').map { it.trim() }.first { Enclitics.canCarry(it) }
+                    val verb = WordNormalizer.lowerKeepAccents(form.form)
+                    val host = if ("infinito" in part) verb.removeSuffix("si").removeSuffix("e").replace(Regex("rr$"), "r") else verb
+                    FormMatch(host + pronouns, "$part + $pronouns", form.lemmaId) to row
+                }
+                .takeIf { it.isNotEmpty() }
+        }.orEmpty()
+    }
+
+    /**
      * Whether [word] is a spelling the dictionary knows: [Spelling.KNOWN] when one of its forms
      * matches exactly, [Spelling.ACCENT] when only the accents differ (with the form that matches),
      * [Spelling.UNKNOWN] when no form matches even without accents.
@@ -107,7 +131,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
     fun spelling(word: String): SpellingResult {
         val norm = WordNormalizer.normalize(word)
         if (norm.isEmpty()) return SpellingResult(Spelling.KNOWN)
-        val forms = store.formsByNorm(norm, 12).map { it.first.form.let { f -> WordNormalizer.lowerKeepAccents(f) } }
+        val forms = forms(norm, 12).map { it.first.form.let { f -> WordNormalizer.lowerKeepAccents(f) } }
         if (forms.isEmpty()) return SpellingResult(Spelling.UNKNOWN)
         val typed = WordNormalizer.lowerKeepAccents(word)
         return if (typed in forms) SpellingResult(Spelling.KNOWN) else SpellingResult(Spelling.ACCENT, forms.first())
@@ -116,7 +140,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
     fun search(query: String, maxGroups: Int = MAX_GROUPS): List<LookupGroup> {
         val plan = plan(query)
         if (plan.isEmpty) return emptyList()
-        val exact = store.formsByNorm(plan.norm, EXACT_LIMIT)
+        val exact = forms(plan.norm, EXACT_LIMIT)
         val prefix = plan.prefixes.flatMap { p ->
             store.lemmasInRange(p, DictionarySql.prefixUpperBound(p), PREFIX_LIMIT)
         }
@@ -132,7 +156,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
 
     /** Every entry [word] is a form of, with what the form is, commonest first. */
     fun readings(word: String): List<com.gleaped.italianlearning.domain.tutor.Reading> =
-        com.gleaped.italianlearning.domain.tutor.Reading.of(word, store.formsByNorm(WordNormalizer.normalize(word), READINGS_LIMIT))
+        com.gleaped.italianlearning.domain.tutor.Reading.of(word, forms(WordNormalizer.normalize(word), READINGS_LIMIT))
 
     fun entry(id: Long): LemmaRow? = store.lemma(id)
 
@@ -147,7 +171,7 @@ class DictionaryLookup(private val store: DictionaryStore) {
     fun entryFor(word: String): LemmaRow? {
         val norm = WordNormalizer.normalize(word)
         if (norm.isEmpty()) return null
-        val rows = store.formsByNorm(norm, EXACT_LIMIT).map { it.second }
+        val rows = forms(norm, EXACT_LIMIT).map { it.second }
         val typed = WordNormalizer.lowerKeepAccents(word)
         return rows.firstOrNull { WordNormalizer.lowerKeepAccents(it.lemma) == typed }
             ?: rows.firstOrNull { WordNormalizer.normalize(it.lemma) == norm }

@@ -22,7 +22,7 @@ import com.gleaped.italianlearning.domain.writing.WritingReport
 
 /**
  * "Da rivedere": what an offline check of [text] found. It is a list of things to look at, not a mark:
- * the check knows spelling and a few frequent errors, not whether the grammar is right.
+ * the check knows spelling, grammar between neighbouring words and frequent slips, not whether the whole text is right.
  */
 @Composable
 fun WritingNotes(

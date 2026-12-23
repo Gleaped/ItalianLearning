@@ -173,10 +173,10 @@ for w, want in {"canzone": ["la canzone", "le canzoni"], "vita": ["la vita", "le
     row = json.loads(db.execute("SELECT forms_json FROM lemma WHERE lemma = ? AND pos = 'noun'", (w,)).fetchone()[0])["tables"][0]["rows"][0]
     check(row[1:] == want, f"{w}: {row[1:]}")
 
-from family_friendly import fit_for_everyone  # noqa: E402
-coarse = [it for it, en in db.execute("SELECT example_it, example_en FROM lemma WHERE example_it IS NOT NULL") if not fit_for_everyone(it, en)]
+from family_friendly import good_example  # noqa: E402
+coarse = [it for it, en in db.execute("SELECT example_it, example_en FROM lemma WHERE example_it IS NOT NULL") if not good_example(it, en)]
 coarse += [x[0] for (ex,) in db.execute("SELECT examples_json FROM lemma_detail WHERE examples_json IS NOT NULL")
-           for x in json.loads(ex) if not fit_for_everyone(*x[:2])]
+           for x in json.loads(ex) if not good_example(*x[:2])]
 check(not coarse, f"example sentences not fit for everyone: {coarse[:3]}")
 
 # 4. reflexive / pronominal verbs ---------------------------------------------------------------
@@ -263,7 +263,8 @@ for v, voi in (("avere", "aveste"), ("parlare", "parlaste"), ("fare", "faceste")
     check(cell(tables(v, "verb")[0], "Congiuntivo imperfetto", "voi") == voi, f"{v} cong. imperfetto voi")
 check(db.execute("SELECT count(*) FROM form WHERE form LIKE '%sste'").fetchone()[0] == 0, "*-sste forms")
 for form, lemma in (("in bocca al lupo", "in bocca al lupo"), ("abalienato", "abalienare"), ("roma", "Roma"),
-                    ("carte di credito", "carta di credito"), ("diegetiche", "diegetico")):
+                    ("carte di credito", "carta di credito"), ("diegetiche", "diegetico"),
+                    ("ricevette", "ricevere"), ("popolari", "popolare"), ("casette", "casa"), ("panettiera", "panettiere")):
     lemmas = [g[0] for g in lookup(form)]
     check(lemma in lemmas, f"lookup {form!r}: expected {lemma}, got {lemmas[:5]}")
 row = db.execute("SELECT d.ipa, d.senses_json, d.synonyms, d.examples_json FROM lemma_detail d JOIN lemma l "

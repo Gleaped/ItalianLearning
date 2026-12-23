@@ -4,6 +4,7 @@ The dictionary explains coarse words like any other, but its example sentences c
 collections (Tatoeba, Wiktionary), where a sentence about sex, suicide or assault can turn up under a
 word as plain as "combinare" or "tentare". Those sentences are left out; the words stay.
 """
+import os
 import re
 
 _EN = re.compile(
@@ -20,3 +21,12 @@ _IT = re.compile(
 
 def fit_for_everyone(italian: str, english: str = "") -> bool:
     return not (_IT.search(italian or "") or _EN.search(english or ""))
+
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wrong_examples.tsv"), encoding="utf-8") as _fh:
+    _WRONG = {line.rstrip("\n") for line in _fh if not line.startswith("#")}
+
+
+def good_example(italian: str, english: str = "") -> bool:
+    """Fit for everyone, and not one of the sentences whose Italian is wrong (data/wrong_examples.tsv)."""
+    return fit_for_everyone(italian, english) and " ".join((italian or "").split()) not in _WRONG

@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain.writing
 
 import com.gleaped.italianlearning.domain.dictionary.Spelling
 import com.gleaped.italianlearning.domain.dictionary.SpellingResult
+import com.gleaped.italianlearning.domain.tutor.Reading
 
 /** What kind of thing a note is about. */
 enum class NoteKind { SPELLING, PATTERN, REGISTER, STYLE }
@@ -21,9 +22,9 @@ data class WritingReport(
 )
 
 /**
- * An offline "things to look at" check for a written text. It cannot judge whether grammar is
+ * An offline "things to look at" check for a written text. It cannot judge whether a text is
  * right; it finds what a rule can find: words the dictionary does not know, missing accents,
- * a short list of frequent learner errors, mixed formal and informal address, repeated words,
+ * grammar slips between neighbouring words ([GrammarScan]), other frequent learner errors, mixed formal and informal address, repeated words,
  * very long or very choppy sentences, and few linking words. Pure Kotlin.
  */
 object WritingChecker {
@@ -45,7 +46,7 @@ object WritingChecker {
         "nonostante", "sebbene", "benché", "anche se", "mentre", "perché", "poiché", "siccome", "affinché",
         "in conclusione", "in primo luogo", "da un lato", "dall'altro", "d'altra parte", "per esempio",
         "ad esempio", "innanzitutto", "infine", "prima di tutto", "per questo", "di conseguenza", "pertanto",
-        "oppure", "cioè", "ovvero", "comunque", "purtroppo", "fortunatamente",
+        "poi", "quando", "così", "allora", "intanto", "dato che", "visto che", "oppure", "cioè", "ovvero", "comunque", "purtroppo", "fortunatamente",
     )
 
     // Words that are repeated naturally and are not worth a note.
@@ -58,11 +59,11 @@ object WritingChecker {
     )
 
     private val FORMAL_MARKERS = Regex(
-        w("(gentile|egregio|spettabile|gentilissim[oa]|la ringrazio|le scrivo|le chiedo|la prego|distinti saluti|cordiali saluti|in attesa di un suo)"),
+        "(?:^|\\n)\\s*(?:gentile|gentilissim[oa])(?!\\p{L})|" + w("(egregio|spettabile|la ringrazio|le scrivo|le chiedo|la prego|distinti saluti|cordiali saluti|in attesa di un suo)"),
         RegexOption.IGNORE_CASE,
     )
     private val INFORMAL_MARKERS = Regex(
-        w("(ciao|caro|cara|ti scrivo|ti ringrazio|ti chiedo|un abbraccio|baci|a presto|tvb|ci sentiamo)"),
+        "(?:^|\\n)\\s*(?:car[oaie]|carissim[oa])(?!\\p{L})|" + w("(ciao|ti scrivo|ti ringrazio|ti chiedo|un abbraccio|baci|tvb)"),
         RegexOption.IGNORE_CASE,
     )
 
@@ -79,33 +80,53 @@ object WritingChecker {
         Rule(Regex(w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
         Rule(Regex(w("un['’](?:amico|altro|anno|aereo|albergo|appuntamento|ufficio|uomo|albero|esempio|errore|orario|incontro|impiegato|ospedale)"), RegexOption.IGNORE_CASE), "A masculine noun takes “un”, without an apostrophe (un amico, un altro)."),
         Rule(Regex(w("(?:più meglio|più peggio|più migliore|più peggiore)"), RegexOption.IGNORE_CASE), "“meglio”, “peggio”, “migliore” and “peggiore” are already comparatives: no “più”."),
-        Rule(Regex(w("piuttosto che"), RegexOption.IGNORE_CASE), "“piuttosto che” means “rather than”. For “or” use “oppure”, “o”."),
         Rule(Regex(w("pò"), RegexOption.IGNORE_CASE), "“un po’” is written with an apostrophe, not an accent."),
         Rule(Regex(w("(?:penso|credo|ritengo|immagino|dubito|temo|spero|sembra|pare)\\s+che\\s+(?:è|sono|ha|hanno|fa|fanno|va|vanno|può|possono|deve|devono|vuole|vogliono|sa|sanno|viene|vengono|sta|stanno)"), RegexOption.IGNORE_CASE), "After verbs of opinion, doubt, fear or hope, “che” is usually followed by the congiuntivo (sia, abbiano, faccia…)."),
         Rule(Regex("(?:^|[.,;!?]\\s*)se\\s+(?:sarei|avrei|potrei|vorrei|farei|direi|andrei|verrei)\\b", RegexOption.IGNORE_CASE), "After “se” the condizionale is not used. Try the imperfetto or trapassato congiuntivo (se fossi, se avessi avuto)."),
     )
 
     /** Word-final apostrophes that are right (po', mo', be') and need no note. */
-    private val FINAL_APOSTROPHE_OK = setOf("po", "mo", "be", "di", "da", "fa", "va", "sta")
+    private val FINAL_APOSTROPHE_OK = setOf("po", "mo", "be", "di", "da", "fa", "va", "sta", "fra", "de", "i", "ca", "to")
 
-    private val ACCENT_APOSTROPHE = Regex("(\\p{L}+)['’](?=\\s|[.,;:!?)]|$)")
+    private val ACCENT_APOSTROPHE = Regex("(\\p{L}*[aeiouAEIOU])['’](?=\\s|[.,;:!?)]|$)")
+
+    /** "milleduecento", "quattrocentocinquanta": every number is one word, and no dictionary lists them. */
+    private val NUMBER_WORD = Regex("(?:mille|cento|mila|milione|milioni|due|tre|tré|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|sedici|diciassette|diciotto|diciannove|vent[ioe]?|trent[ae]?|quarant[ae]?|cinquant[ae]?|sessant[ae]?|settant[ae]?|ottant[ae]?|novant[ae]?|un|uno|una){2,}")
+
+    /** Words everyone uses that are too new or too foreign for the dictionary. */
+    private val EVERYDAY_WORDS = setOf("coworking", "pilates", "spinning", "fi", "wi", "kit", "deadline", "whatsapp", "podcast", "smartphone", "selfie", "streaming", "online", "euro")
+
+    private val OPENING_QUOTE = Regex("(?:^|[\\s(])['‘](?:\\p{L}|$)")
 
     /**
      * Checks [text]. [spelling] looks a word up (null when the dictionary is not available);
      * it is only called for words that need it.
      */
-    fun check(text: String, spelling: ((String) -> SpellingResult)?): WritingReport {
+    fun check(
+        text: String,
+        spelling: ((String) -> SpellingResult)?,
+        /** What each word can be, from the dictionary; without it only the fixed patterns are checked. */
+        readings: ((String) -> List<Reading>)? = null,
+    ): WritingReport {
         val trimmed = text.trim()
         val tokens = wordTokens(trimmed)
         val words = tokens.size
         val sentences = sentences(trimmed)
         val notes = ArrayList<WritingNote>()
 
-        // Frequent errors.
+        // Grammar, with the dictionary's help, then frequent errors that need no dictionary.
+        if (readings != null) notes += GrammarScan(trimmed, readings).run()
         for (rule in RULES) {
-            rule.pattern.find(trimmed)?.let { notes += WritingNote(NoteKind.PATTERN, rule.message, it.value) }
+            rule.pattern.find(trimmed)?.let { m ->
+                // The scan has usually seen the same slip and can say more about it.
+                if (notes.none { n -> n.quote != null && (m.value.contains(n.quote, ignoreCase = true) || n.quote.contains(m.value, ignoreCase = true)) }) {
+                    notes += WritingNote(NoteKind.PATTERN, rule.message, m.value)
+                }
+            }
         }
         ACCENT_APOSTROPHE.findAll(trimmed)
+            // 'così' in single quotes, or the end of a phrase in them.
+            .filterNot { OPENING_QUOTE.containsMatchIn(trimmed.substring(0, it.range.first)) }
             .filter { it.groupValues[1].lowercase() !in FINAL_APOSTROPHE_OK }
             .take(3)
             .forEach {
@@ -132,6 +153,7 @@ object WritingChecker {
                 if (after < trimmed.length && trimmed[after] in "'’" && (after + 1 >= trimmed.length || !trimmed[after + 1].isLetter())) continue
                 // A capital letter in the middle of a sentence is most likely a name.
                 if (word[0].isUpperCase() && !startsSentence(trimmed, match.range.first)) continue
+                if (NUMBER_WORD.matches(word.lowercase()) || word.lowercase() in EVERYDAY_WORDS) continue
                 val result = spelling(word)
                 when (result.kind) {
                     Spelling.KNOWN -> Unit
@@ -148,8 +170,8 @@ object WritingChecker {
         }
 
         // Register.
-        val formal = FORMAL_MARKERS.findAll(trimmed).map { it.value.lowercase() }.toList()
-        val informal = INFORMAL_MARKERS.findAll(trimmed).map { it.value.lowercase() }.toList()
+        val formal = FORMAL_MARKERS.findAll(trimmed).map { it.value.trim().lowercase() }.toList()
+        val informal = INFORMAL_MARKERS.findAll(trimmed).map { it.value.trim().lowercase() }.toList()
         if (formal.isNotEmpty() && informal.isNotEmpty()) {
             notes += WritingNote(
                 NoteKind.REGISTER,

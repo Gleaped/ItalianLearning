@@ -43,6 +43,7 @@ object WhatsNew {
         WhatsNewNote(35, "New: translations accept far more ways to say the same thing. Vengo da Londra is as right as sono di Londra, and when you use your own words the app shows you the other way to say it."),
         WhatsNewNote(36, "New: spoken answers are judged more fairly. Penso che or secondo me, either is enough, and a whole sentence in your own words is never simply wrong."),
         WhatsNewNote(37, "Corrected: almost 3,000 dictionary entries. Ho seguito, sono esistito, la canzone, gli occhiali. Coniuga now takes ho finito and sono finito alike."),
+        WhatsNewNote(38, "New: the check on your writing now sees grammar too: la problema, ho andato, voglio vado, ho bisogno comprare. It says what belongs there and why. Looking up trasferirmi, accorgo or casetta now finds the word."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -80,8 +80,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Flag an exercise** — *Segnala* on any exercise saves it, with a note, to a list in Settings that can be sent on so
   the content can be corrected. *Ask for feedback* on a saved text shares it with a request for corrections and exam-style scores.
 - **Writing check and second draft** — after a writing exercise, and on any saved text, *Da rivedere* lists what an
-  offline check found: unknown words and missing accents (against the dictionary), frequent errors (*qual'è*,
-  *un'amico*, *penso che è*…), mixed formal and informal address, repeated words, very long or short sentences and
+  offline check found: unknown words and missing accents (against the dictionary), grammar slips between neighbouring
+  words (*la problema*, *ho andato*, *voglio vado*, *penso che è*…; `GrammarScan`, held to zero false alarms on the course's own
+  texts by `WritingCorpusTest`), mixed formal and informal address, repeated words, very long or short sentences and
   few linking words. It is a list of things to look at, not a mark. *Rewrite* keeps the first text and saves a second draft.
   The list is focused: three points first (usage before spelling, register and style; the same note on several words
   becomes one), with the rest one tap away, because a few points at a time get acted on.
