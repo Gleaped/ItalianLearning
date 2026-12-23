@@ -54,6 +54,19 @@ data class ChartTable(
     val rows: List<List<String>> = emptyList(),
     val note: String? = null,
 ) {
+    /**
+     * This chart with only the tenses met by [level]: a beginner looking up "essere" needs "sono", not
+     * "fossero". Charts that are not of verbs stay whole; null when nothing would be left.
+     */
+    fun upTo(level: String): ChartTable? {
+        val reached = LEVELS.indexOf(level)
+        if (reached < 0 || columns.firstOrNull() != "" || rows.none { it.firstOrNull() == "io" }) return this
+        val keep = columns.indices.filter { i -> i == 0 || TENSES.entries.firstOrNull { columns[i].startsWith(it.key) }?.let { LEVELS.indexOf(it.value) <= reached } != false }
+        if (keep.size == columns.size) return this
+        if (keep.size < 2) return null
+        return copy(columns = keep.map { columns[it] }, rows = rows.map { r -> keep.mapNotNull(r::getOrNull) })
+    }
+
     /** Number of columns to draw: the header or the widest row, whichever is wider. */
     val width: Int get() = maxOf(columns.size, rows.maxOfOrNull { it.size } ?: 0)
 
@@ -67,6 +80,12 @@ data class ChartTable(
     }
 
     companion object {
+        private val LEVELS = listOf("A1", "A2", "B1", "B2", "C1")
+        private val TENSES = mapOf(
+            "imperfetto" to "A2", "pass. prossimo" to "A2", "futuro" to "A2", "condizionale" to "B1", "cong. pres" to "B1",
+            "trapassato" to "B1", "cong. imperf" to "B2", "cond. passato" to "B2", "pass. remoto" to "B2",
+        )
+
         /** Spec limit so a chart fits a phone screen. */
         const val MAX_COLUMNS = 5
     }

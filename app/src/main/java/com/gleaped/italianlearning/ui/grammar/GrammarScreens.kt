@@ -288,7 +288,14 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
                         Text(topic.summary, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (topic.body.isNotBlank()) RichText(topic.body)
-                    topic.tables.forEach { ChartTableView(it) }
+                    // The tenses met so far; the rest is one tap away and does not greet a beginner.
+                    val level = com.gleaped.italianlearning.ui.components.rememberLearnerLevel() ?: topic.level
+                    var allTenses by remember(topic.id) { mutableStateOf(false) }
+                    val charts = remember(topic.id, level) { topic.tables.mapNotNull { it.upTo(level) } }
+                    (if (allTenses) topic.tables else charts).forEach { ChartTableView(it) }
+                    if (!allTenses && charts != topic.tables) {
+                        TextButton(onClick = { allTenses = true }) { Text("Tutti i tempi") }
+                    }
                     if (topic.examples.isNotEmpty()) {
                         Column {
                             SectionHeading("Esempi")

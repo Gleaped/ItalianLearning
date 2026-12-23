@@ -52,6 +52,13 @@ class MistakeExplainerTest {
         assertEquals("articoli", c.topicId)
     }
 
+    @Test fun cheForCuiIsOneMistake() {
+        val all = explain("La ragazza che parlo", "La ragazza con cui parlo")
+        assertEquals(1, all.size)
+        assertEquals("pronomi-relativi", all.first().topicId)
+        assertTrue(all.first().why.contains("“con cui parlo”"))
+    }
+
     @Test fun articleSound() {
         assertTrue(one("il studente", "lo studente").why.startsWith("Before s + consonant"))
     }

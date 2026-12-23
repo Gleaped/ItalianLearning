@@ -127,6 +127,11 @@ class MistakeExplainer(private val readings: (String) -> List<Reading> = { empty
             }
         }
         val span = { kind: ErrorKind, nudge: String, why: String, topic: String? -> Correction(kind, givenText, expectedText, nudge, why, topic) }
+        // "la ragazza che parlo" for "con cui parlo": one rule, not a wrong word and a missing one.
+        if (g == listOf("che") && e.size == 2 && e[1] == "cui" && Rules.prepositionOf(e[0]) != null) {
+            return span(ErrorKind.WORD_CHOICE, "This verb needs a preposition, and the relative after it is not “che”.",
+                "After a preposition the relative is “cui”, and the preposition comes first: ${q(s.chunk(at, at + 2))}.", "pronomi-relativi")
+        }
         // "gli lo" for "glielo".
         if (e.size == 1 && g.size == 2 && e[0].startsWith("glie") && g[0] in setOf("gli", "le")) {
             return span(ErrorKind.WORD_ORDER, "These two pronouns join into one word.", "Gli and le join the next pronoun as glie-: ${q(s.chunk(at, at + 1))}.", "pronomi-combinati")

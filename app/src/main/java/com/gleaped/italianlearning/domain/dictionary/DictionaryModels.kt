@@ -70,7 +70,14 @@ data class LemmaRow(
                 "mf" -> "m./f."
                 else -> null
             }
-            return if (g != null) "$p $g" else p
+            if (g != null) return "$p $g"
+            // "incidente", "piatto": the entry is the adjective, but the everyday word is the noun.
+            val noun = core?.front.orEmpty()
+            return when {
+                pos == "adj" && noun.endsWith("(m.)") -> "nome m., $p"
+                pos == "adj" && noun.endsWith("(f.)") -> "nome f., $p"
+                else -> p
+            }
         }
 
     companion object {
