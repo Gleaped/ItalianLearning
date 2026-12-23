@@ -46,6 +46,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,10 +60,12 @@ import com.gleaped.italianlearning.domain.conversation.SavedConversation
 import com.gleaped.italianlearning.domain.conversation.Scenario
 import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.phrases.Repertoire
+import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.writing.WritingNote
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.SpeakOrType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -82,6 +85,8 @@ fun ConversationScreen(
     var lines by remember { mutableStateOf(PartnerLines()) }
     var chosen by remember { mutableStateOf<Scenario?>(null) }
     val first = remember { startScene }
+    // The level the learner picked in the list, kept while a scene is played.
+    var level by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
         container.conversations.loadLog()
         lines = container.conversations.partnerLines()
@@ -109,17 +114,22 @@ fun ConversationScreen(
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 chosen != null -> ScenePlayer(scenario = chosen!!, lines = lines, onExit = { chosen = null }, onFinished = onFinished, finishLabel = finishLabel)
-                else -> ScenarioList(list, onChoose = { chosen = it })
+                else -> ScenarioList(list, level, onLevel = { level = it }, onChoose = { chosen = it })
             }
         }
     }
 }
 
+/** One level at a time, the learner's own first: the scenes not yet finished stand before the others. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit) {
+private fun ScenarioList(scenarios: List<Scenario>, picked: String?, onLevel: (String) -> Unit, onChoose: (Scenario) -> Unit) {
     val container = LocalAppContainer.current
     val log by container.conversations.entries.collectAsStateWithLifecycle()
     val done = ConversationLog.completions(log)
+    val levels = remember(scenarios) { scenarios.map { it.level }.distinct() }
+    val learner = rememberLearnerLevel()
+    val level = picked ?: learner?.takeIf { levels.isNotEmpty() }?.let { StartLevel.fit(it, levels) }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -130,12 +140,10 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
             style = MaterialTheme.typography.bodyMedium,
         )
         if (scenarios.isEmpty()) Text("No scenes were found.", style = MaterialTheme.typography.bodyLarge)
-        var level = ""
-        scenarios.forEach { s ->
-            if (s.level != level) {
-                level = s.level
-                Text(level, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            levels.forEach { l -> FilterChip(selected = l == level, onClick = { onLevel(l) }, label = { Text(l) }) }
+        }
+        scenarios.filter { it.level == level }.sortedBy { (done[it.id] ?: 0) > 0 }.forEach { s ->
             OutlinedCard(onClick = { onChoose(s) }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -144,8 +152,7 @@ private fun ScenarioList(scenarios: List<Scenario>, onChoose: (Scenario) -> Unit
                         if (count > 0) Text("done $count×", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
                     Text(s.setting, style = MaterialTheme.typography.bodyMedium)
-                    Text("Goal: ${s.goal}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("about ${s.minutes} min", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${s.partner.replaceFirstChar { it.uppercase() }} · about ${s.minutes} min", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
