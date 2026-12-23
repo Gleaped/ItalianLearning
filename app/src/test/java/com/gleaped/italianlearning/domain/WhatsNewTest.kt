@@ -14,6 +14,12 @@ class WhatsNewTest {
         assertEquals(2, WhatsNew.pending(1, notes)?.id)
     }
 
+    @Test fun aLateReaderSeesEveryNoteTheyMissedNewestFirst() {
+        assertEquals(listOf(2, 1), WhatsNew.unseen(0, notes).map { it.id })
+        assertEquals(listOf(2), WhatsNew.unseen(1, notes).map { it.id })
+        assertEquals("Four more people", WhatsNewNote(3, "New: four more people").plain)
+    }
+
     @Test fun nothingWhenAllSeen() {
         assertNull(WhatsNew.pending(2, notes))
         assertNull(WhatsNew.pending(5, notes))

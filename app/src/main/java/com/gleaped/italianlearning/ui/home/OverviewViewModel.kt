@@ -88,8 +88,8 @@ data class Overview(
     val readiness: Readiness = Readiness(emptyList(), null, null),
     /** Lessons still to do on the way to B2. */
     val remainingLessons: Int = 0,
-    /** A one-time note about what changed in the last update. */
-    val whatsNew: WhatsNewNote? = null,
+    /** What changed since the learner last dismissed the note about it, newest first. */
+    val whatsNew: List<WhatsNewNote> = emptyList(),
 )
 
 class OverviewViewModel(container: AppContainer) : ViewModel() {
@@ -180,7 +180,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
                 todayEpochDay = today,
             ),
             remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
-            whatsNew = WhatsNew.pending(settings.whatsNewSeen),
+            whatsNew = WhatsNew.unseen(settings.whatsNewSeen),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

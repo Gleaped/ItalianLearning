@@ -1,7 +1,10 @@
 package com.gleaped.italianlearning.domain.profile
 
 /** A one-time note after an update. Obtainium installs updates silently, so changes would otherwise go unnoticed. */
-data class WhatsNewNote(val id: Int, val text: String)
+data class WhatsNewNote(val id: Int, val text: String) {
+    /** The note in a list, where every line is new: "New: four more people" becomes "Four more people". */
+    val plain: String get() = text.removePrefix("New: ").replaceFirstChar { it.uppercase() }
+}
 
 object WhatsNew {
     /** Oldest first. Add a note with the next id when a release changes something a learner would notice. */
@@ -57,5 +60,9 @@ object WhatsNew {
 
     /** The newest note the learner has not dismissed yet. */
     fun pending(seen: Int, all: List<WhatsNewNote> = notes): WhatsNewNote? =
-        all.filter { it.id > seen }.maxByOrNull { it.id }
+        unseen(seen, all).firstOrNull()
+
+    /** Everything new since the last note the learner dismissed, newest first. One update can bring many. */
+    fun unseen(seen: Int, all: List<WhatsNewNote> = notes): List<WhatsNewNote> =
+        all.filter { it.id > seen }.sortedByDescending { it.id }
 }
