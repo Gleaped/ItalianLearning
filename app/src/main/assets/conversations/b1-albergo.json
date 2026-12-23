@@ -698,6 +698,20 @@
      "expect": [
       {
        "match": [
+        "caro",
+        "cara",
+        "sconto",
+        "meno",
+        "troppo cara",
+        "troppo caro"
+       ],
+       "next": "discount",
+       "reply": [
+        "Capisco."
+       ]
+      },
+      {
+       "match": [
         "no",
         "troppo piccola",
         "non mi interessa",
@@ -758,6 +772,95 @@
      "hint": "Ask about it, accept or refuse: È silenziosa? / Va bene, la prendo.",
      "model": "È una camera silenziosa, almeno?",
      "otherwise": "breakfast"
+    },
+    {
+     "id": "nights",
+     "say": [
+      "Per quante notti? E da quale giorno?",
+      "Quando arriva e quante notti si ferma?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "una",
+        "due",
+        "tre",
+        "quattro",
+        "cinque",
+        "sei",
+        "sette",
+        "notte",
+        "notti",
+        "giorni",
+        "settimana"
+       ],
+       "next": "price",
+       "reply": [
+        "Un attimo, controllo la disponibilità…"
+       ],
+       "capture": "nights"
+      },
+      {
+       "match": [
+        "venerdì",
+        "sabato",
+        "domenica",
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "domani",
+        "luglio",
+        "agosto",
+        "settembre"
+       ],
+       "next": "nights2",
+       "reply": [
+        "Perfetto."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Per quante notti?"
+     ],
+     "hint": "Say how many nights: Per tre notti.",
+     "model": "Per tre notti, da venerdì.",
+     "otherwise": "price"
+    },
+    {
+     "id": "nights2",
+     "say": [
+      "E quante notti si ferma?",
+      "Bene. E quante notti pensa di restare?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "una",
+        "due",
+        "tre",
+        "quattro",
+        "cinque",
+        "sei",
+        "sette",
+        "notte",
+        "notti",
+        "giorni",
+        "settimana"
+       ],
+       "next": "price",
+       "reply": [
+        "Un attimo, controllo la disponibilità…"
+       ],
+       "capture": "nights"
+      }
+     ],
+     "reprompt": [
+      "Quante notti?"
+     ],
+     "hint": "Say how many nights.",
+     "model": "Per tre notti.",
+     "otherwise": "price"
     }
    ]
   }

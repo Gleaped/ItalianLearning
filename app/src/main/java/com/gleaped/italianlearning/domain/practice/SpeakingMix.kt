@@ -51,7 +51,7 @@ object SpeakingMix {
                         if (!fits) return@mapNotNull null
                         val turn = SpeakRespond(
                             id = e.id, prompt = asked.said, promptHelp = e.scenario.ifBlank { null }, keywords = answer.keywords,
-                            modelAnswer = answer.text, manVoice = e.manVoice(asked),
+                            modelAnswer = answer.text, manVoice = e.manVoice(asked), modelInOwnVoice = true,
                         )
                         MixCandidate(unit.id, lesson.id, index, turn)
                     }

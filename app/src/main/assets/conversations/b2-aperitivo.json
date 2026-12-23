@@ -32,7 +32,7 @@
      ],
      "next": "italy",
      "reply": [
-      "Allora siamo in due a sentirci un po' fuori posto."
+      "Allora stasera ti presento un po' di gente io."
      ]
     },
     {
@@ -55,15 +55,11 @@
       "università",
       "scuola",
       "studiato",
-      "liceo",
-      "compagna",
-      "compagni",
-      "corso",
-      "lezioni"
+      "liceo"
      ],
      "next": "italy",
      "reply": [
-      "Dai banchi di scuola: chissà quante ne sapete l'uno dell'altra."
+      "Dai banchi di scuola: chissà quante ne avete combinate."
      ]
     },
     {
@@ -82,7 +78,9 @@
       "attraverso",
       "festa",
       "coinquilina",
-      "abita"
+      "abita",
+      "corso",
+      "lezioni"
      ],
      "next": "italy",
      "reply": [
@@ -94,8 +92,8 @@
    "reprompt": [
     "Vi siete conosciuti al lavoro, o per caso?"
    ],
-   "hint": "Say how you met: L'ho conosciuta a un corso di yoga. / Siamo colleghi.",
-   "model": "L'ho conosciuta tre anni fa a un corso, e da allora siamo amici.",
+   "hint": "Say how you met: L'ho conosciuta a un corso di yoga. / Lavoriamo insieme.",
+   "model": "L'ho conosciuta tre anni fa a un corso, e da allora ci vediamo spesso.",
    "otherwise": "italy",
    "open": true,
    "followUp": [
@@ -224,8 +222,9 @@
       "studio",
       "studente",
       "studentessa",
-      "università",
-      "dottorato"
+      "dottorato",
+      "vado all'università",
+      "faccio l'università"
      ],
      "next": "story",
      "reply": [
@@ -245,11 +244,13 @@
     },
     {
      "match": [
-      "casa",
-      "figli",
-      "bambini",
-      "mamma",
-      "papà"
+      "casalinga",
+      "casalingo",
+      "sto a casa",
+      "miei figli",
+      "miei bambini",
+      "faccio la mamma",
+      "faccio il papà"
      ],
      "next": "story",
      "reply": [
@@ -314,7 +315,20 @@
      ],
      "next": "walk",
      "reply": [
-      "Beh, meglio così. O forse hai solo buoni amici che non te lo dicono."
+      "Beh, meglio così. O forse hai amici troppo gentili per dirtelo."
+     ]
+    },
+    {
+     "match": [
+      "tante volte",
+      "spesso",
+      "sempre",
+      "continuamente",
+      "molte volte"
+     ],
+     "next": "walk",
+     "reply": [
+      "Allora siamo in due! Un giorno me le racconti tutte."
      ]
     },
     {
@@ -332,11 +346,10 @@
       "anno scorso",
       "capitato",
       "capitata",
-      "tante volte",
-      "spesso",
-      "sempre",
-      "continuamente",
-      "molte volte"
+      "mi sono",
+      "sono arrivato",
+      "sono arrivata",
+      "ho rovesciato"
      ],
      "next": "ending"
     }
@@ -446,7 +459,9 @@
       "non cammino",
       "non mi va",
       "non sono il tipo",
-      "non sono in forma"
+      "non sono in forma",
+      "mi piacerebbe ma",
+      "devo lavorare"
      ],
      "next": "other"
     },
@@ -559,13 +574,9 @@
    "expect": [
     {
      "match": [
-      "non so cucinare",
-      "non cucino",
-      "comprare",
-      "compro",
       "pane",
-      "non so",
-      "non lo so"
+      "focaccia",
+      "grissini"
      ],
      "next": "number",
      "reply": [
@@ -617,6 +628,20 @@
      "reply": [
       "Mi hai già fatto venire fame."
      ]
+    },
+    {
+     "match": [
+      "non so cucinare",
+      "non cucino",
+      "comprare",
+      "compro",
+      "non so",
+      "non lo so"
+     ],
+     "next": "number",
+     "reply": [
+      "Allora porta il pane: nessuno ci pensa mai, e invece serve sempre."
+     ]
     }
    ],
    "reprompt": [
@@ -631,7 +656,7 @@
   {
    "id": "number",
    "say": [
-    "Ti scrivo io, così hai il mio numero? O preferisci che ci sentiamo tramite Marta?"
+    "Mi dai il tuo numero, così ti scrivo? O preferisci che ci sentiamo tramite Marta?"
    ],
    "expect": [
     {
@@ -639,7 +664,8 @@
       "tramite marta",
       "con marta",
       "marta",
-      "preferisco marta"
+      "preferisco marta",
+      "no"
      ],
      "next": "bye",
      "reply": [
@@ -668,7 +694,8 @@
       "volentieri",
       "il mio numero",
       "d'accordo",
-      "perfetto"
+      "perfetto",
+      "te lo do"
      ],
      "next": "bye",
      "reply": [

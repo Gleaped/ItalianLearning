@@ -456,8 +456,27 @@
        ],
        "next": "pay",
        "reply": [
-        "Le zucchine? Due euro al chilo, e sono già nel conto."
+        "Le zucchine? Solo due euro al chilo!"
        ]
+      },
+      {
+       "match": [
+        "anche",
+        "mele",
+        "pere",
+        "arance",
+        "fragole",
+        "pomodori",
+        "pesche",
+        "banane",
+        "uva",
+        "ciliegie",
+        "insalata",
+        "patate",
+        "cipolle",
+        "limoni"
+       ],
+       "next": "extra"
       }
      ],
      "reprompt": [

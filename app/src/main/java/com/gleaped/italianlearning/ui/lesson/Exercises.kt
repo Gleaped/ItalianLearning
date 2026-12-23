@@ -97,6 +97,7 @@ import com.gleaped.italianlearning.content.SpeakRepeat
 import com.gleaped.italianlearning.content.SpeakRespond
 import com.gleaped.italianlearning.content.Translate
 import com.gleaped.italianlearning.content.Unsupported
+import com.gleaped.italianlearning.domain.conversation.LearnerErrors
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
 import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
@@ -870,13 +871,16 @@ private fun SpeakRespondView(e: SpeakRespond, answered: Boolean, speechEnabled: 
             speechEnabled = speechEnabled,
             patience = Patience.THINKING,
             onResponses = { alternatives ->
-                val (verdict, used) = Grader.gradeKeywords(alternatives, e.keywords)
+                val (marked, used) = Grader.gradeKeywords(alternatives, e.keywords)
                 val heard = alternatives.firstOrNull().orEmpty()
+                // "È più meglio" has the right word in it and is still the old slip.
+                val sameSlip = !e.showKeywords && LearnerErrors.find(heard).any { it.better in e.keywords }
+                val verdict = if (sameSlip && marked == Verdict.CORRECT) Verdict.ALMOST else marked
                 val note = heardNote(heard) +
                     (if (e.keywords.isNotEmpty() && e.showKeywords) "\nKeywords used: ${used.size} of ${e.keywords.size}" else "") +
                     SaidEnough.nudge(heard, e.modelAnswer)?.let { "\n$it" }.orEmpty()
                 if (followUp) question = FollowUp.after(heard)
-                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice, note = note, expectedLabel = "Model answer", guesses = alternatives))
+                actions.answer(Feedback(verdict, expected = e.modelAnswer.ifBlank { null }, secondVoice = e.manVoice.takeUnless { e.modelInOwnVoice }, note = note, expectedLabel = "Model answer", guesses = alternatives))
             },
             onSkip = { actions.continueWith(null) },
         )

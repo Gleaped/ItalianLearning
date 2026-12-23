@@ -81,7 +81,9 @@
       "codice no",
       "passaporto no",
       "documento no",
-      "non li ho tutti"
+      "non li ho tutti",
+      "non il codice fiscale",
+      "non codice fiscale"
      ],
      "next": "missing"
     },
@@ -113,7 +115,7 @@
   {
    "id": "missing",
    "say": [
-    "Allora Le manca un documento, e senza quello la pratica si ferma. Come possiamo fare?"
+    "Allora manca qualcosa, e senza tutti i documenti la pratica si ferma. Come possiamo fare?"
    ],
    "expect": [
     {
@@ -156,7 +158,7 @@
      ],
      "next": "address",
      "reply": [
-      "Va bene. Intanto comincio la pratica, così domani facciamo prima."
+      "Va bene. Intanto comincio la pratica, così poi facciamo prima."
      ]
     },
     {
@@ -247,7 +249,10 @@
       "sabato",
       "domenica",
       "poco",
-      "appena"
+      "appena",
+      "primo del mese",
+      "inizio del mese",
+      "dal primo"
      ],
      "next": "home",
      "reply": [
@@ -266,8 +271,8 @@
   {
    "id": "home",
    "say": [
-    "La casa è sua o è in affitto?",
-    "È in affitto, o la casa è di sua proprietà?"
+    "La casa è Sua o è in affitto?",
+    "È in affitto, o la casa è di Sua proprietà?"
    ],
    "expect": [
     {
@@ -299,7 +304,6 @@
       "contratto",
       "inquilino",
       "inquilina",
-      "proprietario",
       "in affitto",
       "affittata"
      ],
@@ -333,7 +337,7 @@
   {
    "id": "visit",
    "say": [
-    "Nei prossimi giorni passerà un vigile a controllare che abita davvero lì. Quando è in casa, di solito?",
+    "Nei prossimi giorni passerà un vigile a controllare se abita davvero lì. Quando è in casa, di solito?",
     "Un vigile verrà a vedere se abita lì. In quali orari La trova in casa?"
    ],
    "expect": [
@@ -383,11 +387,13 @@
       "non sono",
       "non lo so",
       "dipende",
-      "turni"
+      "turni",
+      "sempre fuori",
+      "sempre al lavoro"
      ],
      "next": "ask",
      "reply": [
-      "Allora scrivo il suo numero di telefono, così La chiama prima."
+      "Allora scrivo il Suo numero di telefono, così La chiama prima."
      ]
     }
    ],
@@ -492,7 +498,7 @@
    "id": "bye",
    "say": [
     "Firmi qui, per favore. Ecco la ricevuta: la conservi bene. Arrivederci!",
-    "Una firma qui e abbiamo finito. Questa è la ricevuta. Buona giornata, e buona permanenza in città!"
+    "Una firma qui e abbiamo finito. Questa è la ricevuta. Buona giornata, e buon inizio in città!"
    ],
    "end": true
   }

@@ -457,7 +457,10 @@
         "straordinari",
         "extra",
         "recuperare",
-        "giorno libero"
+        "giorno libero",
+        "sabato è pagato di più",
+        "è pagato di più",
+        "sabato pagato"
        ],
        "next": "question",
        "reply": [

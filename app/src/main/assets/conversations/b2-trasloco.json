@@ -471,7 +471,10 @@
         "rimango",
         "stanotte",
         "stasera",
-        "notte"
+        "notte",
+        "chiama amici",
+        "chiamare amici",
+        "chiamiamo amici"
        ],
        "next": "thanks",
        "reply": [
@@ -524,10 +527,87 @@
       "Li richiamo, o cominciamo stanotte?"
      ],
      "hint": "Take charge: È meglio che tu li richiami subito.",
-     "model": "È meglio che tu li richiami subito e che chieda di venire sabato.",
+     "model": "È meglio che tu li richiami subito e chieda loro di venire sabato.",
      "otherwise": "thanks",
      "open": true,
      "minContent": 1
+    },
+    {
+     "id": "thanks",
+     "say": [
+      "Adesso sì che sono più tranquilla. E quando è tutto finito, che cosa vuoi che ti prepari da mangiare, per ringraziarti?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non ci sono",
+        "non posso venire",
+        "non vengo"
+       ],
+       "next": "byeno"
+      },
+      {
+       "match": [
+        "voglio che",
+        "vorrei che"
+       ],
+       "next": "bye",
+       "reply": [
+        "Ai tuoi ordini!"
+       ]
+      },
+      {
+       "match": [
+        "pizza",
+        "pasta",
+        "lasagne",
+        "panini",
+        "gelato",
+        "torta",
+        "dolce",
+        "birra",
+        "vino",
+        "qualsiasi cosa",
+        "quello che vuoi",
+        "risotto",
+        "pesce",
+        "insalata"
+       ],
+       "next": "bye",
+       "reply": [
+        "Affare fatto, è il minimo."
+       ]
+      },
+      {
+       "match": [
+        "niente",
+        "non devi",
+        "non serve",
+        "non importa",
+        "basta un caffè"
+       ],
+       "next": "bye",
+       "reply": [
+        "Non se ne parla: dopo si mangia tutti insieme."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Pizza per tutti?"
+     ],
+     "hint": "Ask for something: Voglio che tu prepari le tue lasagne!",
+     "model": "Voglio che tu prepari le tue lasagne!",
+     "otherwise": "bye",
+     "open": true,
+     "minContent": 1,
+     "goal": true
+    },
+    {
+     "id": "bye",
+     "say": [
+      "Allora a prestissimo! E porta le scarpe comode!"
+     ],
+     "end": true
     }
    ]
   }

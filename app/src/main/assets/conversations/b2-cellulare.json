@@ -16,7 +16,7 @@
    "id": "greet",
    "say": [
     "Tommaso compie dieci anni e vuole un cellulare. Io non so più che cosa rispondergli. Tu glielo regaleresti?",
-    "Senti, mio figlio compie dieci anni e chiede un cellulare. Secondo te è troppo presto?"
+    "Senti, mio figlio compie dieci anni e chiede un cellulare. Secondo te faccio bene a regalarglielo?"
    ],
    "expect": [
     {
@@ -78,7 +78,7 @@
      ],
      "next": "pro1",
      "reply": [
-      "Davvero? Credevo di essere l'unica a pensarci."
+      "Davvero? Credevo di essere l'unica a pensarlo."
      ]
     }
    ],
@@ -176,7 +176,6 @@
       "parlare con",
       "mettersi d'accordo",
       "accordo",
-      "scuola",
       "maestra",
       "insegnanti"
      ],
@@ -192,12 +191,11 @@
       "vecchio",
       "solo per chiamare",
       "solo chiamate",
-      "orologio",
-      "tablet"
+      "orologio"
      ],
      "next": "con2",
      "reply": [
-      "Uno solo per le chiamate? Lui farà una faccia lunga, ma potrebbe funzionare."
+      "Uno solo per le chiamate? Lui metterà il muso, ma potrebbe funzionare."
      ]
     },
     {
@@ -304,7 +302,7 @@
      ],
      "next": "rules",
      "reply": [
-      "Potrebbe tornare con i compagni, sì."
+      "Se non torna da solo, sono più tranquilla anch'io, è vero."
      ]
     },
     {
@@ -313,7 +311,6 @@
       "ai nostri tempi",
       "una volta",
       "quando ero",
-      "prima",
       "generazione"
      ],
      "next": "rules",
@@ -347,7 +344,7 @@
    "id": "pro1",
    "say": [
     "Mia madre però dice che non alzerà più gli occhi dallo schermo. Che cosa le rispondo?",
-    "Ho solo paura che poi stia tutto il giorno attaccato allo schermo. Tu come faresti?"
+    "Mia madre ha paura che poi stia tutto il giorno attaccato allo schermo. Tu che cosa le diresti?"
    ],
    "expect": [
     {
@@ -486,7 +483,7 @@
      ],
      "next": "rules",
      "reply": [
-      "Niente social fino alle medie, su questo non discuto."
+      "Niente social fino ai quattordici anni, su questo non discuto."
      ]
     },
     {
@@ -516,7 +513,7 @@
   {
    "id": "rules",
    "say": [
-    "Facciamo un'ipotesi: il nonno glielo regala senza dirci niente. Lo conosco, è capace. Quali regole metteresti?",
+    "Facciamo un'ipotesi: il nonno glielo regala senza dirci niente. Lo conosco, ne è capace. Quali regole metteresti?",
     "Mettiamo che il telefono arrivi comunque, magari dal nonno. Tu che regole daresti?"
    ],
    "expect": [
@@ -583,15 +580,23 @@
     },
     {
      "match": [
+      "social",
+      "niente social",
+      "non social"
+     ],
+     "next": "mirror",
+     "reply": [
+      "Niente social: su questo siamo d'accordo."
+     ]
+    },
+    {
+     "match": [
       "password",
       "controllare",
       "controllo",
       "filtro",
-      "social",
       "insieme",
-      "applicazioni",
-      "niente social",
-      "non social"
+      "applicazioni"
      ],
      "next": "mirror",
      "reply": [
@@ -623,7 +628,7 @@
   {
    "id": "mirror",
    "say": [
-    "Lo scrivo sul frigorifero. E tu, dimmi la verità, quanto tempo ci stai, al telefono?",
+    "Le regole le scrivo sul frigorifero. E tu, dimmi la verità, quanto tempo ci stai, al telefono?",
     "E noi due? Io ci passo tre ore al giorno, lo ammetto. Tu?"
    ],
    "expect": [

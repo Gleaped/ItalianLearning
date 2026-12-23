@@ -82,11 +82,13 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
     var cards by remember { mutableStateOf<List<WalkCard>?>(null) }
     var questions by remember { mutableStateOf<List<WalkQuestion>>(emptyList()) }
     var asking by rememberSaveable { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(true) }
     var round by remember { mutableIntStateOf(0) }
     var rate by remember { mutableStateOf(0.9f) }
     val ready = status == HandsFreeStatus.READY
     LaunchedEffect(round, ready) {
         if (!ready) return@LaunchedEffect
+        loading = true
         voice.reset()
         rate = container.settings.current().speechRate
         val today = LocalDate.now().toEpochDay()
@@ -108,6 +110,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         // Nothing to choose between: whichever round can be played.
         if (picked.isEmpty()) asking = true else if (questions.size < WalkRound.MIN_QUESTIONS) asking = false
         cards = picked
+        loading = false
     }
     val chosen = cards
     val steps = remember(chosen) { WalkRound.sequence(chosen?.size ?: 0) }
@@ -133,10 +136,10 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
     ScreenOffListening(
         title = "In cammino",
         playing = voice.playing,
-        onPlay = { start(if (voice.finished.value) 0 else voice.current.value.coerceAtLeast(0)) },
+        onPlay = { if (!loading) start(if (voice.finished.value) 0 else voice.current.value.coerceAtLeast(0)) },
         onPause = { voice.stop() },
         onNext = { voice.skip() },
-        onAgain = { start(voice.current.value.coerceAtLeast(0)) },
+        onAgain = { if (!loading) start(voice.current.value.coerceAtLeast(0)) },
     )
 
     Scaffold(
@@ -151,7 +154,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                status == HandsFreeStatus.STARTING || (ready && chosen == null) ->
+                status == HandsFreeStatus.STARTING || (ready && (chosen == null || loading)) ->
                     CircularProgressIndicator(Modifier.align(Alignment.Center))
                 status != HandsFreeStatus.READY -> WalkMessage(
                     "Hands-free practice needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, " +

@@ -75,7 +75,7 @@ class RepliesThatFitTest {
         b1-pronto-soccorso/where | mi fa male il petto | red
         b1-pronto-soccorso/scale | non è molto forte forse tre | since
         b1-pronto-soccorso/allergy | non sono allergica a niente ma prendo una pastiglia per la pressione | alone
-        b2-aperitivo/story | sì tante volte | ending
+        b2-aperitivo/story | sì tante volte | walk
         b2-aperitivo/walk | mi piacerebbe ma domenica non posso | other
         b2-aperitivo/walk | non amo camminare | other
         b2-aperitivo/bring | non so cucinare | number

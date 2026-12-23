@@ -476,7 +476,7 @@
     {
      "id": "train",
      "say": [
-      "Mi dispiace, quel giorno c'è uno sciopero dei treni. Parte solo il regionale delle sei di mattina, oppure c'è l'autobus delle dieci. Che cosa preferisce?"
+      "Mi dispiace, c'è uno sciopero dei treni. C'è solo un regionale alle sei, oppure l'autobus delle dieci. Che cosa preferisce?"
      ],
      "expect": [
       {
@@ -505,21 +505,21 @@
        ],
        "next": "return",
        "reply": [
-        "Il regionale delle sei: allora la sveglia è alle cinque!"
+        "Il regionale delle sei, va bene."
        ]
       }
      ],
      "reprompt": [
       "Il treno delle sei o l'autobus delle dieci?"
      ],
-     "hint": "Choose: Prendo l'autobus, è meno presto.",
-     "model": "Prendo l'autobus delle dieci, le sei è troppo presto.",
+     "hint": "Choose: Prendo l'autobus delle dieci.",
+     "model": "Prendo l'autobus delle dieci, alle sei è troppo presto.",
      "otherwise": "busreturn"
     },
     {
      "id": "trainpm",
      "say": [
-      "Mi dispiace, quel giorno c'è uno sciopero dei treni. Parte solo il regionale delle sei di mattina, oppure c'è l'autobus delle dieci. Che cosa preferisce?"
+      "Mi dispiace, c'è uno sciopero dei treni. C'è solo un regionale alle diciotto, oppure l'autobus delle venti. Che cosa preferisce?"
      ],
      "expect": [
       {
@@ -527,10 +527,8 @@
         "autobus",
         "pullman",
         "bus",
-        "alle dieci",
-        "dieci",
-        "troppo presto",
-        "è troppo presto"
+        "alle venti",
+        "venti"
        ],
        "next": "busreturn",
        "reply": [
@@ -541,22 +539,20 @@
        "match": [
         "regionale",
         "treno",
-        "sei",
-        "mattina",
-        "presto",
+        "diciotto",
         "primo"
        ],
        "next": "return",
        "reply": [
-        "Il regionale delle sei: allora la sveglia è alle cinque!"
+        "Il regionale delle diciotto, va bene."
        ]
       }
      ],
      "reprompt": [
-      "Il treno delle sei o l'autobus delle dieci?"
+      "Il treno delle diciotto o l'autobus delle venti?"
      ],
-     "hint": "Choose: Prendo l'autobus, è meno presto.",
-     "model": "Prendo l'autobus delle dieci, le sei è troppo presto.",
+     "hint": "Choose: Prendo l'autobus delle venti.",
+     "model": "Prendo l'autobus delle venti, per favore.",
      "otherwise": "busreturn"
     },
     {
@@ -637,7 +633,7 @@
     {
      "id": "busbye",
      "say": [
-      "Si ferma davanti alla farmacia. Arrivi dieci minuti prima, oggi c'è molta gente. Buon viaggio!"
+      "Si ferma davanti alla farmacia. Arrivi dieci minuti prima, ci sarà molta gente. Buon viaggio!"
      ],
      "end": true
     }

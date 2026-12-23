@@ -237,6 +237,8 @@ data class SpeakRespond(
     override val explanation: String? = null,
     override val stage: String? = null,
     val prompt: String,
+    /** The model answer is the learner's own line, in the voice its words ask for, and not in that of whoever asks. */
+    val modelInOwnVoice: Boolean = false,
     /** The prompt in English, for beginners. */
     val promptHelp: String? = null,
     val keywords: List<String> = emptyList(),
