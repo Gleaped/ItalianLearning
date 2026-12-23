@@ -53,4 +53,16 @@ class SpeakingMixTest {
     fun emptyInputGivesEmptyRound() {
         assertTrue(SpeakingMix.pick(emptyList(), emptyMap(), 100, Random(1)).isEmpty())
     }
+
+    @Test
+    fun rolePlayTurnsComeBackOneAtATime() {
+        val units = java.io.File("src/main/assets/course/units").listFiles()!!.map { com.gleaped.italianlearning.content.ContentParser.parseUnit(it.readText()) }
+        val finished = units.flatMap { u -> u.lessons.map { it.id } }.toSet()
+        val turns = SpeakingMix.roleplayTurns(units, finished)
+        assertTrue("${turns.size}", turns.size >= 100)
+        assertTrue(turns.all { val e = it.exercise as com.gleaped.italianlearning.content.SpeakRespond; e.prompt.endsWith("?") && e.modelAnswer.isNotBlank() && '{' !in e.prompt })
+        val round = SpeakingMix.pick(turns, emptyMap(), 10, kotlin.random.Random(3))
+        assertEquals(round.size, round.map { it.key }.toSet().size)
+        assertTrue(SpeakingMix.roleplayTurns(units, emptySet()).isEmpty())
+    }
 }

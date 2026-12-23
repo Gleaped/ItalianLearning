@@ -10,6 +10,7 @@
   "lessons": [
     {
       "id": "sp-b2-l1",
+      "added": true,
       "title": "Ascoltare un'argomentazione",
       "minutes": 9,
       "goal": "You can follow the structure of a spoken argument.",
@@ -94,6 +95,7 @@
     },
     {
       "id": "sp-b2-l2",
+      "added": true,
       "title": "Dire la propria opinione",
       "minutes": 9,
       "goal": "You can give an opinion fluently, with linking phrases.",

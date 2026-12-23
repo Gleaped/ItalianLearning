@@ -398,7 +398,7 @@
     {
       "id": "b2-03",
       "level": "B2",
-      "order": 4,
+      "order": 5,
       "title": "Avrei voluto…",
       "summary": "Condizionale passato to express regrets, the future in the past and unconfirmed news.",
       "available": true,
@@ -407,7 +407,7 @@
     {
       "id": "b2-04",
       "level": "B2",
-      "order": 5,
+      "order": 6,
       "title": "Ripasso 3",
       "summary": "Checkpoint reviewing subjunctive, conditional and hypotheticals through a complaint-and-negotiation task.",
       "available": true,
@@ -416,7 +416,7 @@
     {
       "id": "b2-05",
       "level": "B2",
-      "order": 6,
+      "order": 7,
       "title": "Si comunica che…",
       "summary": "The passive (essere, venire, andare + participle, si passivante) to understand and write news, notices and official announcements.",
       "available": true,
@@ -425,7 +425,7 @@
     {
       "id": "b2-06",
       "level": "B2",
-      "order": 7,
+      "order": 8,
       "title": "Mi ha detto che…",
       "summary": "Reported speech with tense shifts to pass on what a doctor, teacher or official said.",
       "available": true,
@@ -434,7 +434,7 @@
     {
       "id": "b2-08",
       "level": "B2",
-      "order": 8,
+      "order": 9,
       "title": "Ripasso 4",
       "summary": "Checkpoint reviewing passive, reported speech and sequence of tenses through a news-and-retell task.",
       "available": true,
@@ -443,7 +443,7 @@
     {
       "id": "cg-07",
       "level": "B2",
-      "order": 9,
+      "order": 10,
       "title": "Se l'avessi saputo…",
       "summary": "Hypotheticals with the congiuntivo: se fosse… sarebbe, se avessi saputo… avrei, mixed conditionals, magari and come se.",
       "available": true,
@@ -453,7 +453,7 @@
     {
       "id": "b2-10",
       "level": "B2",
-      "order": 10,
+      "order": 11,
       "title": "Detto fatto",
       "summary": "Gerundio, participio and infinito in implicit clauses to make sentences shorter and more fluent.",
       "available": true,
@@ -462,7 +462,7 @@
     {
       "id": "b2-12",
       "level": "B2",
-      "order": 11,
+      "order": 12,
       "title": "Ripasso B2",
       "summary": "End-of-B2 checkpoint: argue, report and hypothesise in extended speech and writing.",
       "available": true,
@@ -706,11 +706,11 @@
     {
       "id": "sp-b2",
       "level": "B2",
-      "order": 12,
+      "order": 4,
       "title": "Ascolto veloce e opinioni",
       "summary": "Follow natural-speed speech, rebuild an argument and say your opinion fluently.",
       "available": true,
-      "module": "b2-m4"
+      "module": "b2-m2"
     },
     {
       "id": "sp-c1",
