@@ -148,7 +148,8 @@
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "sentence": "Non parla così forte!",
           "answers": [
-            "Non parlare così forte!"
+            "Non parlare così forte!",
+            "Non parli così forte!"
           ],
           "explanation": "The negative with tu uses non + infinitive."
         },
@@ -1051,7 +1052,8 @@
         "type": "error_correction",
         "sentence": "Non mangia tutto il dolce!",
         "answers": [
-          "Non mangiare tutto il dolce!"
+          "Non mangiare tutto il dolce!",
+          "Non mangi tutto il dolce!"
         ],
         "explanation": "Negative tu: non + infinitive."
       }

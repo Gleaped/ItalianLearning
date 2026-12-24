@@ -624,7 +624,13 @@
           "id": "c1-07-l4-e05",
           "sentence": "___ il pagamento non avvenga entro dieci giorni, il contratto si intenderà risolto.",
           "answers": [
-            "Qualora"
+            "Qualora",
+            "Nel caso in cui",
+            "Nel caso",
+            "Ove",
+            "Laddove",
+            "Nell'eventualità che",
+            "Nell'eventualità in cui"
           ],
           "hint": "= se (formale) + congiuntivo",
           "instruction": "Completa con la congiunzione formale.",
@@ -1060,6 +1066,10 @@
           "l'importo da versare",
           "la somma da pagare",
           "la somma da versare"
+        ],
+        "also": [
+          "[l'importo|la somma|la cifra|l'ammontare|il totale] [da pagare|da versare|da corrispondere]",
+          "[l'importo dovuto|la somma dovuta|la cifra dovuta]"
         ],
         "instruction": "Traduci in italiano."
       }

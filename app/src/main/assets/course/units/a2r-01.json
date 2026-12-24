@@ -136,7 +136,10 @@
           "sentence": "Ieri io ha aspettato l'autobus per mezz'ora.",
           "answers": [
             "Ieri io ho aspettato l'autobus per mezz'ora.",
-            "Ieri ho aspettato l'autobus per mezz'ora."
+            "Ieri ho aspettato l'autobus per mezz'ora.",
+            "Ieri lui ha aspettato l'autobus per mezz'ora.",
+            "Ieri lei ha aspettato l'autobus per mezz'ora.",
+            "Ieri ha aspettato l'autobus per mezz'ora."
           ],
           "explanation": "Io goes with ho, not ha: the auxiliary must match the subject."
         },

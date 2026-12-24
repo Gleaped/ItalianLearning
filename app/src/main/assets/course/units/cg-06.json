@@ -678,7 +678,8 @@
           "type": "error_correction",
           "sentence": "Vorrei che tu vieni con noi.",
           "answers": [
-            "Vorrei che tu venissi con noi."
+            "Vorrei che tu venissi con noi.",
+            "Voglio che tu venga con noi."
           ],
           "instruction": "C'è un errore. Riscrivi la frase.",
           "explanation": "Vorrei che + imperfetto: venissi.",
@@ -1019,7 +1020,9 @@
         "type": "gap_fill",
         "sentence": "Pensavo che Anna ___ (partire) presto.",
         "answers": [
-          "partisse"
+          "partisse",
+          "fosse partita",
+          "sarebbe partita"
         ],
         "hint": "partire – lei"
       }

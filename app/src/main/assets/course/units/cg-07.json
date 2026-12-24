@@ -407,7 +407,9 @@
           "stage": "warmup",
           "sentence": "Se ___ (sapere – io), ti avrei chiamato.",
           "answers": [
-            "avessi saputo"
+            "avessi saputo",
+            "l'avessi saputo",
+            "lo avessi saputo"
           ],
           "hint": "sapere – io",
           "instruction": "Riscaldamento: completa la frase.",
@@ -882,7 +884,9 @@
         "type": "gap_fill",
         "sentence": "Se ___ (sapere), ti avrei chiamato.",
         "answers": [
-          "avessi saputo"
+          "avessi saputo",
+          "l'avessi saputo",
+          "lo avessi saputo"
         ]
       }
     },
