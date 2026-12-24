@@ -34,7 +34,10 @@ import subprocess
 import sys
 import time
 import zipfile
+import zlib
 from pathlib import Path
+
+import stress
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS = ROOT / "app" / "src" / "main" / "assets"
@@ -46,6 +49,8 @@ DEFAULT_BASE_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 LANGUAGE = "Italian"
 SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
+# How often a line with a wrongly stressed word is recorded again.
+REPAIRS = 4
 
 CONFIG = json.loads(VOICES_FILE.read_text(encoding="utf-8"))
 VOICE_DEFS = CONFIG["voices"]
@@ -747,9 +752,14 @@ class Cloner:
 # ---------------------------------------------------------------- previous packs
 
 
+def retakes():
+    """The recordings that stress a word wrongly (stress.py check --retake): key -> CRC of the file to replace."""
+    return json.loads(stress.RETAKE.read_text()) if stress.RETAKE.exists() else {}
+
+
 def kept_files(previous: Path, items, sigs):
-    """Files of earlier packs still valid: the line is still in the course and its voice is unchanged."""
-    kept = {}
+    """Files of earlier packs still valid: the line is still in the course, its voice is unchanged and it is not to be recorded again."""
+    kept, again = {}, retakes()
     if not previous or not previous.exists():
         return kept
     for manifest in previous.glob("*/manifest.json"):
@@ -760,7 +770,9 @@ def kept_files(previous: Path, items, sigs):
         old, stale = data.get("voices", {}), set(data.get("stale", []))
         for f in manifest.parent.glob("*.m4a"):
             item = items.get(f.stem)
-            if item and f.stem not in stale and old.get(item[1]) == sigs.get(item[1]):
+            if item and f.stem not in stale and old.get(item[1]) == sigs.get(item[1]) and (
+                f.stem not in again or again[f.stem] != zlib.crc32(f.read_bytes())
+            ):
                 kept[f.stem] = f
     return kept
 
@@ -849,7 +861,54 @@ def cmd_design(args):
         print(f"preview in {preview}", file=sys.stderr)
 
 
+def repair(takes, items, cloner, out: Path, sr, deadline):
+    """Listens to what was just recorded and records again, up to REPAIRS times, every chunk with a word stressed
+    wrongly. The best take is kept."""
+    import numpy as np
+    import soundfile as sf
+
+    def heard(samples):
+        recordings = {}
+        for (k, i), w in samples.items():
+            wav = io.BytesIO()
+            sf.write(wav, w, sr, format="WAV")
+            recordings[f"{k}-{i}"] = wav.getvalue()
+        scores = stress.listen(recordings, {f"{k}-{i}": chunks(items[k][0])[i] for k, i in samples})
+        return {(k, i): stress.worst(scores.get(f"{k}-{i}")) for k, i in samples}
+
+    try:
+        score = heard(takes)
+        first = sum(s < stress.SURE for s in score.values())
+        changed = set()
+        for attempt in range(1, REPAIRS + 1):
+            wrong = sorted((c for c in takes if score[c] < stress.SURE), key=lambda c: (items[c[0]][1], len(chunks(items[c[0]][0])[c[1]])))
+            print(f"stress, take {attempt}: {len(wrong)} of {len(takes)} chunks to record again", file=sys.stderr)
+            fresh = {}
+            for voice, group in itertools.groupby(wrong, key=lambda c: items[c[0]][1]):
+                group = list(group)
+                for at in range(0, len(group), 3):
+                    if time.time() > deadline:
+                        break
+                    batch = group[at : at + 3]
+                    texts = [chunks(items[k][0])[i] for k, i in batch]
+                    wavs, _ = cloner.speak(voice, [stress.with_accents(t) if attempt % 2 else t for t in texts], salt=100 + attempt)
+                    fresh.update({c: np.asarray(w, dtype=np.float32) for c, w in zip(batch, wavs) if w is not None})
+            for c, s in heard(fresh).items() if fresh else ():
+                if s > score[c]:
+                    score[c], takes[c] = s, fresh[c]
+                    changed.add(c[0])
+        for k in changed:
+            parts = [takes[(k, i)] for i in range(len(chunks(items[k][0]))) if (k, i) in takes]
+            if len(parts) == len(chunks(items[k][0])):
+                (out / f"{k}.m4a").write_bytes(encode(finish(parts, sr), sr))
+        print(f"stress: {first} chunks were wrong, {sum(s < stress.WRONG for s in score.values())} still are", file=sys.stderr)
+    except Exception as ex:  # the lines are recorded; a failed check must not lose them
+        print(f"stress not checked: {ex}", file=sys.stderr)
+
+
 def cmd_render(args):
+    import numpy as np
+
     refs = Path(args.refs)
     lines = collect_all(args.voices)
     items = lines.items
@@ -870,9 +929,11 @@ def cmd_render(args):
           f"({sum(len(t) for _, t, _ in todo)} characters)", file=sys.stderr)
     if not todo:
         return
-    deadline = time.time() + args.deadline_minutes * 60
+    # The last part of the time is for hearing the lines and repairing them.
+    deadline = time.time() + args.deadline_minutes * 60 * 0.8
     cloner = Cloner(args.base_model, refs)
     started, done_chars, skipped = time.time(), 0, 0
+    takes = {}  # (key, chunk) -> samples, for the lines with words that are easily stressed wrongly
     for voice, group in itertools.groupby(todo, key=lambda x: x[2]):
         group = list(group)
         pieces = {}  # (key, index) -> samples
@@ -908,6 +969,8 @@ def cmd_render(args):
                     need.pop(k, None)
                     continue
                 pieces[(k, i)] = w
+                if stress.available() and stress.early_words(items[k][0]):
+                    takes[(k, i)] = np.asarray(w, dtype=np.float32)
                 done_chars += len(c)
                 if k in need and all((k, j) in pieces for j in range(need[k])):
                     parts = [pieces.pop((k, j)) for j in range(need.pop(k))]
@@ -917,6 +980,8 @@ def cmd_render(args):
         else:
             continue
         break
+    if takes:
+        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.2)
     print(f"shard done: {len(list(out.glob('*.m4a')))} files, {skipped} skipped", file=sys.stderr)
 
 
