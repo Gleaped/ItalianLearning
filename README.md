@@ -91,6 +91,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
+  Every word on a card, up to rank 6,000, has a short meaning and an everyday sentence written by hand
+  (`practice/core_words.json`, about 5,300 words); a word without an entry was left out on purpose.
 - **Pratica** — for after today's session, "Quando ne hai voglia": a few doors, *Parlare*, *Leggere e ascoltare*,
   *I tuoi errori*, *Allenamento* (the mixed round and every single-skill drill), *Scrivere*, and *Esame* from B1 or
   once an exam date is set. Each opens with one recommended round, then its list. Diario, Ricostruisci, Scioltezza,
