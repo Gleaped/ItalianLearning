@@ -185,7 +185,7 @@ class VoicePack(context: Context) {
     fun deleteAll() {
         RecordedVoices.all.map { it.pack }.distinct().forEach { pack ->
             dirFor(pack).deleteRecursively()
-            listOf(".part", ".etag").forEach { File(cache, "download-$pack$it").delete() }
+            listOf("", ".part", ".etag").forEach { File(cache, "download-$pack$it").delete() }
         }
         refresh()
     }

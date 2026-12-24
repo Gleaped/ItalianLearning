@@ -34,6 +34,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.domain.speech.ListenFor
 import com.gleaped.italianlearning.domain.speech.LongRecording
 import com.gleaped.italianlearning.domain.speech.TakeLook
@@ -65,6 +67,13 @@ fun CompareTake(text: String, second: Boolean? = null) {
             here.set(false)
             recorder.stop()
             recorder.stopPlayback()
+        }
+    }
+    // Leaving the app closes the microphone; what was said so far can still be heard.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (recording) {
+            hasTake = recorder.stop()
+            recording = false
         }
     }
     LaunchedEffect(takes) {

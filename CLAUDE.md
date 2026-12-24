@@ -8,3 +8,4 @@ Richard wants an even split between the woman's and the man's recorded voice eve
 - **Lesson role-plays**: `partnerVoice` (`woman` or `man`, default `man`) matches the partner, a turn's `voice` covers a second partner, and the course stays within two of even (`SpeakingVoicesTest`).
 - **Recorded lines must match what the app says, character for character.** `tools/audio/render_pack.py` collects every line the app speaks; when a feature speaks new text (or changes how text is built, like `{name}` or `{slot}` filling), mirror it there or the app falls back to the phone's voice.
 - Any new feature that speaks two roles should offer both voices about equally.
+- **Stress:** the voices sometimes say "sabàto". `tools/audio/stress.py` hears it, and the voice run records such a line again by itself. `stress.py check <packs> --retake` lists the wrong recordings already published, so that the next run replaces them.

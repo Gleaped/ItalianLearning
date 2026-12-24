@@ -63,6 +63,9 @@ class ParakeetEngine(context: Context) {
         return ParakeetState(supported = reason == null, unsupportedReason = reason, installed = installedOnDisk())
     }
 
+    /** True on phones where a second model beside this one could get the app closed. */
+    val shortOfMemory: Boolean by lazy { totalMemoryBytes() < ROOMY_MEMORY_BYTES }
+
     private fun totalMemoryBytes(): Long = runCatching {
         val info = ActivityManager.MemoryInfo()
         (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(info)
@@ -75,43 +78,29 @@ class ParakeetEngine(context: Context) {
     fun isReady(): Boolean = _state.value.supported && _state.value.installed
 
     /**
-     * Downloads the upstream release archive and unpacks the four model files as it arrives, so the
-     * archive itself is never stored. About 490 MB to download and 640 MB on the phone.
+     * Downloads the upstream release archive, about 490 MB, and unpacks its four model files, 640 MB. With room
+     * for both, the archive is kept until then, so a dropped line only costs the rest; on a fuller phone the
+     * files are unpacked as they arrive.
      */
     suspend fun download(): Boolean = withContext(Dispatchers.IO) {
         _state.value = _state.value.copy(downloading = true, percent = 0, error = null)
         val staging = File(app.filesDir, "parakeet.part")
+        val archive = File(app.filesDir, "parakeet.tar.bz2")
+        val archivePart = File(app.filesDir, "parakeet.tar.bz2.part")
         try {
             staging.deleteRecursively()
             staging.mkdirs()
             val free = StatFs(app.filesDir.absolutePath).availableBytes
-            if (free < NEEDED_FREE_BYTES) {
+            // A download carried on needs less than one begun: what has arrived already takes its place.
+            if (free + archive.length() + archivePart.length() < NEEDED_FREE_BYTES) {
                 error("it needs about ${NEEDED_FREE_BYTES / 1_000_000} MB free and the phone has ${free / 1_000_000} MB")
             }
-            val connection = URL(URL_ARCHIVE).openConnection() as HttpURLConnection
-            connection.connectTimeout = 20_000
-            connection.readTimeout = 60_000
-            connection.instanceFollowRedirects = true
-            try {
-                if (connection.responseCode != 200) error("server answered ${connection.responseCode}")
-                val total = connection.contentLengthLong
-                val counted = Counting(BufferedInputStream(connection.inputStream, 1 shl 16)) { done ->
-                    if (total > 0) {
-                        val p = (done * 100 / total).toInt()
-                        if (p != _state.value.percent) _state.value = _state.value.copy(percent = p)
-                    }
-                }
-                TarArchiveInputStream(BZip2CompressorInputStream(counted)).use { tar ->
-                    while (true) {
-                        val entry = tar.nextEntry ?: break
-                        if (entry.isDirectory) continue
-                        val name = entry.name.substringAfterLast('/')
-                        if (FILES.none { it.first == name }) continue
-                        File(staging, name).outputStream().use { out -> tar.copyTo(out, 1 shl 16) }
-                    }
-                }
-            } finally {
-                connection.disconnect()
+            if (free >= FREE_BYTES_FOR_ARCHIVE || archive.exists() || archivePart.exists()) {
+                ResumableDownload(URL_ARCHIVE, archive).run(onPercent = { showPercent(it * 9 / 10) }, cancelled = { false })
+                val total = archive.length()
+                unpack(Counting(BufferedInputStream(archive.inputStream(), 1 shl 16)) { done -> showPercent((90 + done * 10 / total).toInt()) }, staging)
+            } else {
+                unpackAsItArrives(staging)
             }
             FILES.forEach { (name, minBytes) ->
                 if (File(staging, name).length() < minBytes) error("the archive did not hold $name")
@@ -121,15 +110,48 @@ class ParakeetEngine(context: Context) {
                 dir.deleteRecursively()
                 if (!staging.renameTo(dir)) error("the model could not be saved")
             }
+            archive.delete()
             _state.value = _state.value.copy(downloading = false, percent = 100, installed = true)
             true
         } catch (e: Exception) {
             staging.deleteRecursively()
+            // A whole archive that cannot be unpacked is of no use; a part of one is where the next attempt starts.
+            archive.delete()
             _state.value = _state.value.copy(
                 downloading = false,
                 error = "Could not download Parakeet (${e.message ?: "no connection"}). Try again on Wi-Fi.",
             )
             false
+        }
+    }
+
+    private fun showPercent(p: Int) {
+        if (p != _state.value.percent) _state.value = _state.value.copy(percent = p)
+    }
+
+    private fun unpackAsItArrives(staging: File) {
+        val connection = URL(URL_ARCHIVE).openConnection() as HttpURLConnection
+        connection.connectTimeout = 20_000
+        connection.readTimeout = 60_000
+        connection.instanceFollowRedirects = true
+        try {
+            if (connection.responseCode != 200) error("server answered ${connection.responseCode}")
+            val total = connection.contentLengthLong
+            unpack(Counting(BufferedInputStream(connection.inputStream, 1 shl 16)) { done -> if (total > 0) showPercent((done * 100 / total).toInt()) }, staging)
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun unpack(input: InputStream, staging: File) {
+        TarArchiveInputStream(BZip2CompressorInputStream(input)).use { tar ->
+            while (true) {
+                val entry = tar.nextEntry ?: break
+                if (entry.isDirectory) continue
+                val name = entry.name.substringAfterLast('/')
+                if (FILES.none { it.first == name }) continue
+                File(staging, name).outputStream().use { out -> tar.copyTo(out, 1 shl 16) }
+            }
         }
     }
 
@@ -215,6 +237,10 @@ class ParakeetEngine(context: Context) {
         private const val SAMPLE_RATE = 16_000
         private const val MIN_MEMORY_BYTES = 3_500_000_000L
         private const val NEEDED_FREE_BYTES = 900_000_000L
+        private const val FREE_BYTES_FOR_ARCHIVE = 1_400_000_000L
+
+        /** Below this the phone does not hold Parakeet and Whisper at the same time. */
+        private const val ROOMY_MEMORY_BYTES = 7_000_000_000L
         private const val URL_ARCHIVE =
             "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2"
         private const val ENCODER = "encoder.int8.onnx"

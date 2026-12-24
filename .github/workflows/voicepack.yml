@@ -11,6 +11,9 @@ name: Voice pack
 # Lines already rendered with the same voice are kept, so a run after a content change only
 # renders what is new. A shard that runs out of time stops cleanly; run "full" again and it
 # carries on where it stopped.
+#
+# Every shard then listens to its own lines: a word stressed on the wrong syllable ("sabàto") is recorded
+# again (tools/audio/stress.py). Recordings listed in tools/audio/retake.json are made anew.
 on:
   workflow_dispatch:
     inputs:
@@ -115,8 +118,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/audio/fetch_previous.sh build/previous
+      - name: What it takes to hear a wrong stress
+        # Without it the lines are rendered all the same, only unchecked.
+        continue-on-error: true
+        run: |
+          bash tools/audio/setup_aligner.sh build/mfa
+          curl -fsSL -o build/kaikki.jsonl.gz https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl.gz
+          python3 tools/audio/stress.py words build/kaikki.jsonl.gz
       - name: Render
         env:
+          MFA_HOME: build/mfa
           # PyTorch on CPU fragments glibc's heap over hours of batches of different lengths; fewer arenas keep it flat.
           MALLOC_ARENA_MAX: "2"
         run: |

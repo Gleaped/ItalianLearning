@@ -52,6 +52,8 @@ class RecordingTranscriber(
         if (text.isBlank()) return text
         val known = dictionary.ranks(LanguageCheck.forms(text)).keys
         if (!LanguageCheck.looksForeign(text, known)) return text
-        return whisper.transcribe(model, piece)?.takeIf { it.isNotBlank() } ?: text
+        val again = whisper.transcribe(model, piece)
+        if (parakeet.shortOfMemory) whisper.release()
+        return again?.takeIf { it.isNotBlank() } ?: text
     }
 }

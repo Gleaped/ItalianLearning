@@ -15,6 +15,8 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
     private val file = File(context.cacheDir, name)
     private var recorder: MediaRecorder? = null
     private var player: MediaPlayer? = null
+    private var onEnd: (() -> Unit)? = null
+    private val focus = SpeechFocus(context) { interrupt() }
 
     /** True once a recording has been made and can be played. */
     var hasRecording: Boolean = false
@@ -91,6 +93,9 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
             p.prepare()
             p.start()
             player = p
+            onEnd = onDone
+            focus.take()
+            playing = this
             true
         } catch (e: Exception) {
             stopPlayback()
@@ -101,8 +106,18 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
     fun stopPlayback() {
         val p = player ?: return
         player = null
+        onEnd = null
+        focus.release()
+        if (playing === this) playing = null
         runCatching { p.stop() }
         runCatching { p.release() }
+    }
+
+    /** A call, pulled-out earbuds or leaving the app: the recording stops and its button goes back to "play". */
+    private fun interrupt() {
+        val done = onEnd
+        stopPlayback()
+        done?.invoke()
     }
 
     private fun releaseRecorder() {
@@ -117,5 +132,15 @@ class AnswerRecorder(private val context: Context, name: String = "oral-answer.m
         releaseRecorder()
         hasRecording = false
         runCatching { file.delete() }
+    }
+
+    companion object {
+        /** The one recording being played; used on the main thread only. */
+        private var playing: AnswerRecorder? = null
+
+        /** Stops whatever recording is playing, whichever screen it belongs to. */
+        fun interruptPlayback() {
+            playing?.interrupt()
+        }
     }
 }
