@@ -45,4 +45,18 @@ class TwistTest {
             assertEquals("${s.id}/${st.id}", Response.Kind.MATCHED, e.respond(listOf(st.model!!)).kind)
         }
     }
+
+    /** The screen puts back a talk cut short by saying the same answers again. */
+    @Test
+    fun theSameAnswersAndTheSameChanceGiveTheSameTalk() {
+        for (s in scenes) {
+            fun talk(): List<Response> {
+                val e = ConversationEngine(s, Random(7))
+                return listOf(e.open()) + (0 until 12).mapNotNull { i ->
+                    if (e.ended) null else if (i % 4 == 2) e.respond(emptyList(), skipped = true) else e.respond(listOf(e.current.model.orEmpty(), "Come stai?"))
+                }
+            }
+            assertEquals(s.id, talk(), talk())
+        }
+    }
 }

@@ -83,6 +83,7 @@ import com.gleaped.italianlearning.ui.lesson.SpeakOrType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 /** The conversation practice: pick a scene, then talk with a partner who reacts to what you say. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -217,9 +218,14 @@ private fun ScenePlayer(
     val twist = remember(plain, round) { plain.twistAt(ConversationLog.completions(container.conversations.entries.value)[plain.id] ?: 0) }
     val scenario = remember(plain, twist) { plain.with(twist) }
     val partnerIsMan = scenario.partnerVoice != "woman"
+    // When Android closes the app behind another one, the talk is played through again up to where it was:
+    // the same answers and the same chance give the same scene.
+    val chance = rememberSaveable(round) { Random.nextInt() }
+    var heardSoFar by rememberSaveable(round) { mutableStateOf<List<String>>(emptyList()) }
     val engine = remember(scenario, round) {
         ConversationEngine(
             scenario,
+            random = Random(chance),
             lines = lines,
             canSay = { tts.hasVoiceFor(it, second = partnerIsMan) },
             metBefore = container.conversations.entries.value.any { it.scenarioId == scenario.id },
@@ -278,11 +284,11 @@ private fun ScenePlayer(
         }
     }
 
-    fun partnerSays(said: List<String>, slow: Boolean, readingMillis: Long = 0L) {
+    fun partnerSays(said: List<String>, slow: Boolean, readingMillis: Long = 0L, aloud: Boolean = true) {
         val spoken = said.filter { it.isNotBlank() }
         spoken.forEach { messages.add(Message(Who.PARTNER, it)) }
         spoken.lastOrNull()?.let { lastLine = it }
-        speakThenListen(spoken, slow, readingMillis)
+        if (aloud) speakThenListen(spoken, slow, readingMillis)
     }
 
     fun pause() {
@@ -330,6 +336,7 @@ private fun ScenePlayer(
 
     fun finish() {
         ended = true
+        heardSoFar = emptyList()
         onUnderWay(false)
         val d = engine.debrief()
         debrief = d
@@ -352,9 +359,6 @@ private fun ScenePlayer(
     }
 
     LaunchedEffect(scenario, round) {
-        partnerSays(engine.open().lines, slow = false)
-    }
-    LaunchedEffect(scenario, round) {
         container.phrases.load()
         val text = (scenario.states.mapNotNull { it.model } + scenario.phrases.map { it.it }).joinToString(". ")
         target = Repertoire.forScene(
@@ -366,21 +370,25 @@ private fun ScenePlayer(
         scroll.animateScrollTo(scroll.maxValue)
     }
 
-    fun learnerSaid(alternatives: List<String>, skipped: Boolean) {
+    /** One turn of the learner. [again] when a talk cut short is being put back: nothing is spoken or counted twice. */
+    fun learnerSaid(alternatives: List<String>, skipped: Boolean, again: Boolean = false) {
         if (ended) return
         onUnderWay(true)
-        GuidedSessionHolder.touch()
+        if (!again) {
+            GuidedSessionHolder.touch()
+            heardSoFar = heardSoFar + if (skipped) SKIPPED else alternatives.joinToString("\n")
+        }
         awaiting = 0
         silences = 0
         paused = false
         val said = alternatives.firstOrNull { it.isNotBlank() }
         val r = engine.respond(alternatives, skipped)
-        if (r.kind == Response.Kind.MATCHED && r.corrections.isEmpty() && said != null) {
+        if (!again && r.kind == Response.Kind.MATCHED && r.corrections.isEmpty() && said != null) {
             GuidedSessionHolder.note { it.withSaid(said, aloud = true) }
         }
         // A slip gets one quiet line under the answer; its explanation waits until the end.
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
-        if (!skipped && !said.isNullOrBlank()) {
+        if (!again && !skipped && !said.isNullOrBlank()) {
             scope.launch {
                 val caught = container.phrases.record(said)
                 caught.found.filter { f -> used.none { it.id == f.id } }.forEach { used.add(it) }
@@ -389,7 +397,7 @@ private fun ScenePlayer(
                 }
             }
         }
-        r.asked?.let { asked ->
+        if (!again) r.asked?.let { asked ->
             scope.launch {
                 val meaning = r.kind == Response.Kind.MEANING
                 val found = if (meaning) {
@@ -407,11 +415,19 @@ private fun ScenePlayer(
             }
         }
         val helpShown = r.hint != null && showHints
-        partnerSays(r.lines, slow = r.slow, readingMillis = if (helpShown || r.asked != null) READING_MS else 0L)
+        partnerSays(r.lines, slow = r.slow, readingMillis = if (helpShown || r.asked != null) READING_MS else 0L, aloud = !again)
         if (helpShown) {
             messages.add(Message(Who.HELP, r.hint.orEmpty(), r.model?.let { "Try: $it" }))
         }
         if (r.ended) finish()
+    }
+
+    LaunchedEffect(scenario, round) {
+        val before = heardSoFar
+        partnerSays(engine.open().lines, slow = false, aloud = before.isEmpty())
+        before.forEach { t -> learnerSaid(if (t == SKIPPED) emptyList() else t.split("\n"), skipped = t == SKIPPED, again = true) }
+        // Back after a while: hands-free waits for a tap.
+        if (before.isNotEmpty()) paused = true
     }
 
     Column(Modifier.fillMaxSize()) {
