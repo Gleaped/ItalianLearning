@@ -1,0 +1,690 @@
+{
+  "id": "c1-15",
+  "level": "C1",
+  "title": "Suonare italiano",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità usi la melodia per domandare, elencare e aprire incisi, riconosci le parole legate del parlato veloce e leggi un testo ad alta voce con le pause giuste.",
+  "grammarFocus": "Intonazione di domande, elenchi e incisi; troncamento (signor, aver, mal di) ed elisione; pause e punteggiatura nella lettura ad alta voce.",
+  "remedialUnitIds": [
+    "c1-12",
+    "c1-11"
+  ],
+  "vocabulary": [
+    {
+      "it": "l'inciso",
+      "en": "aside, parenthetical phrase",
+      "example": "L'inciso si dice con la voce più bassa."
+    },
+    {
+      "it": "ad alta voce",
+      "en": "aloud",
+      "example": "Leggi il testo ad alta voce."
+    },
+    {
+      "it": "prendere fiato",
+      "en": "to take a breath",
+      "example": "Prendi fiato alla fine della frase."
+    },
+    {
+      "it": "mal di testa",
+      "en": "headache",
+      "example": "Ho un mal di testa terribile."
+    },
+    {
+      "it": "dev'essere",
+      "en": "it must be",
+      "example": "Dev'essere tardi."
+    },
+    {
+      "it": "bell'e fatto",
+      "en": "done already, all done",
+      "example": "Il lavoro è bell'e fatto."
+    },
+    {
+      "it": "mi sa che",
+      "en": "I have a feeling that",
+      "example": "Mi sa che piove."
+    },
+    {
+      "it": "i due punti",
+      "en": "colon",
+      "example": "Dopo i due punti fermati un attimo."
+    },
+    {
+      "it": "inciampare",
+      "en": "to stumble",
+      "example": "Ho letto tutto senza inciampare."
+    },
+    {
+      "it": "in sospeso",
+      "en": "up in the air, unfinished",
+      "example": "Ha lasciato la frase in sospeso."
+    },
+    {
+      "it": "scorrevole",
+      "en": "flowing, fluent",
+      "example": "È una lettura scorrevole."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "c1-15-t1",
+      "rule": "Signor Neri, buongiorno signore",
+      "tip": "Before a name the title drops its last vowel: signor Neri, dottor Riva. On its own it stays whole.",
+      "example": {
+        "it": "Il dottor Riva è qui. Prego, dottore.",
+        "en": "Dr Riva is here. This way, doctor."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Il ___ Riva riceve il martedì. (dottore)",
+        "answers": [
+          "dottor",
+          "dott."
+        ],
+        "instruction": "Completa con la forma giusta."
+      }
+    },
+    {
+      "id": "c1-15-t2",
+      "rule": "Qual è, senza apostrofo",
+      "tip": "Qual is a short form that also stands before consonants (qual buon vento), so qual è has no apostrophe.",
+      "example": {
+        "it": "Qual è il tuo ombrello?",
+        "en": "Which is your umbrella?"
+      },
+      "challenge": {
+        "type": "error_correction",
+        "sentence": "Qual'è la tua opinione?",
+        "answers": [
+          "Qual è la tua opinione?"
+        ],
+        "instruction": "Correggi l'errore."
+      }
+    },
+    {
+      "id": "c1-15-t3",
+      "rule": "L'inciso va più in basso",
+      "tip": "Say an aside lower and quicker, then come back to your note. In writing it needs two commas, not one.",
+      "example": {
+        "it": "Mio zio, che ha novant'anni, guida ancora.",
+        "en": "My uncle, who is ninety, still drives."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "Quale frase dice che tutti gli ospiti avevano fame?",
+        "options": [
+          "Gli ospiti, che avevano fame, sono arrivati presto.",
+          "Gli ospiti che avevano fame sono arrivati presto."
+        ],
+        "answer": 0,
+        "instruction": "Guarda le virgole."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c1-15-l1",
+      "title": "La melodia della frase",
+      "minutes": 10,
+      "goal": "You can hear and use the rise, the fall and the drop that tell a question from a statement, and a list from its end.",
+      "takeaway": "Up at the end: I'm asking, or I haven't finished. Down: I'm done. An aside goes lower and quicker.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-15-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo al tempo giusto.",
+          "sentence": "Pensavo che la riunione ___ (finire) prima, e invece eccoci qui.",
+          "answers": [
+            "finisse",
+            "sarebbe finita"
+          ],
+          "explanation": "Pensavo che + congiuntivo imperfetto. The condizionale passato is possible too, for a future seen from the past."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-15-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dove va la voce",
+          "body": "In Italian a yes/no question often has the same words as a statement. Only the melody changes.\n\n| frase | la voce |\n|---|---|\n| Hai finito. | ==scende== |\n| Hai finito? | ==sale== alla fine |\n| Quando hai finito? | forte su quando, poi ==scende== |\n| Pane, latte, uova. | sale, sale, ==scende== |\n| Marta, ==la più piccola==, dorme. | l'inciso va più in basso |\n\n> Up on every sentence sounds like asking for permission. Finish low when you have finished.",
+          "examples": [
+            {
+              "it": "Vieni con noi?",
+              "en": "Are you coming with us?"
+            },
+            {
+              "it": "Vieni con noi.",
+              "en": "You're coming with us."
+            },
+            {
+              "it": "Mio fratello, che di solito tace, ha parlato per un'ora.",
+              "en": "My brother, who's usually quiet, talked for an hour."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-15-l1-e03",
+          "stage": "practise",
+          "instruction": "Ascolta bene la fine della frase.",
+          "audioText": "Domani lavori fino alle otto?",
+          "question": "Che cosa fa chi parla?",
+          "options": [
+            "Informa l'altro dell'orario.",
+            "Vuole sapere l'orario dell'altro.",
+            "Ordina all'altro di restare fino a tardi."
+          ],
+          "answer": 1,
+          "explanation": "The voice rises on otto: a question, with the same words as the statement."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-15-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta: la lista è finita?",
+          "audioText": "Allora, ho preso il pane, il latte, le uova…",
+          "question": "Che cosa si capisce dalla voce?",
+          "options": [
+            "Che manca solo il latte.",
+            "Che la spesa è finita.",
+            "Che la lista potrebbe continuare."
+          ],
+          "answer": 2,
+          "explanation": "The voice stays up in the air on uova. In a finished list the last item falls: il pane, il latte e le uova."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-15-l1-e05",
+          "stage": "practise",
+          "instruction": "Alla fine della frase la voce di solito sale o scende?",
+          "buckets": [
+            "sale",
+            "scende"
+          ],
+          "items": [
+            {
+              "text": "Hai chiamato l'idraulico?",
+              "bucket": 0
+            },
+            {
+              "text": "A che ora parte il treno?",
+              "bucket": 1
+            },
+            {
+              "text": "C'è ancora posto?",
+              "bucket": 0
+            },
+            {
+              "text": "Chi te l'ha detto?",
+              "bucket": 1
+            },
+            {
+              "text": "Ho chiuso io la porta.",
+              "bucket": 1
+            },
+            {
+              "text": "Ti va un caffè?",
+              "bucket": 0
+            }
+          ],
+          "explanation": "With a question word (a che ora, chi) that word already asks, so the voice can fall. Without one, only the rise shows the question."
+        },
+        {
+          "type": "minimal_pair",
+          "id": "c1-15-l1-e06",
+          "stage": "practise",
+          "instruction": "Le virgole abbassano la voce, e cambiano il senso.",
+          "sentences": [
+            "I bambini che avevano sonno sono andati a letto.",
+            "I bambini, che avevano sonno, sono andati a letto."
+          ],
+          "question": "In quale frase sono andati a letto tutti i bambini?",
+          "answer": 1,
+          "translations": [
+            "The children who were sleepy went to bed.",
+            "The children, who were sleepy, went to bed."
+          ],
+          "explanation": "Between commas the clause is an aside, said lower: it adds a detail about all of them. Without commas it picks out only the sleepy ones."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-15-l1-e07",
+          "stage": "practise",
+          "instruction": "Completa la domanda: chi parla si aspetta un sì.",
+          "sentence": "L'appuntamento è alle nove, ___?",
+          "answers": [
+            "vero",
+            "no",
+            "giusto",
+            "sì"
+          ],
+          "explanation": "Vero? or no? after a statement: the sentence falls and only the little word rises."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-15-l1-e08",
+          "stage": "practise",
+          "instruction": "Scegli la situazione.",
+          "prompt": "«E tu saresti il nuovo direttore…» La voce non sale e non scende: resta sospesa. Che cosa comunica?",
+          "options": [
+            "Che chi parla è sorpreso, o non ci crede del tutto.",
+            "Che chi parla non ha sentito bene il nome e chiede di ripeterlo.",
+            "Che chi parla offre un lavoro."
+          ],
+          "answer": 0,
+          "explanation": "Saresti with a voice left hanging: so you are supposed to be the director."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l1-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Abbassa la voce sull'inciso.",
+          "text": "Il mio vicino, che ha novant'anni, va ancora in bicicletta.",
+          "translation": "My neighbour, who's ninety, still rides a bicycle."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l1-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Sali sulle prime tre parole, scendi sull'ultima.",
+          "text": "Servono pazienza, tempo, un buon caffè e un po' di fortuna.",
+          "translation": "You need patience, time, a good coffee and a bit of luck."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-15-l1-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Un'amica ti chiede che cosa serve per organizzare una cena da te. Fai una lista di almeno quattro cose, infila un inciso (…, che di solito dimentico, …) e chiudi con una domanda per lei.",
+          "keywords": [
+            "serve|servono|ci vuole|ci vogliono|bisogna|compro|comprare",
+            "che|di solito|sempre|tra parentesi",
+            "tu|porti|vieni|pensi|dici|va bene|puoi"
+          ],
+          "modelAnswer": "Allora, servono sei sedie, una tovaglia pulita, il pane, che di solito dimentico, e due bottiglie di vino. Per il primo faccio le lasagne, così le preparo la mattina. Il dolce, invece, che per me è sempre un disastro, lo lascerei a qualcuno più bravo. Lo porti tu?"
+        }
+      ]
+    },
+    {
+      "id": "c1-15-l2",
+      "title": "Parole legate",
+      "minutes": 10,
+      "goal": "You can recognise words that lean on each other in fast speech, and use the short forms that are natural in Italian.",
+      "takeaway": "Italians don't stop between words: vowels slide together, and after l, n, r the last vowel often drops: signor Neri, aver fatto, mal di testa.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-15-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "Non ___ la faccio più: ho bisogno di una pausa.",
+          "answers": [
+            "ce"
+          ],
+          "explanation": "Farcela: ce la faccio. Ci becomes ce before la."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-15-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "La vocale che cade",
+          "body": "After **l, m, n, r** Italian often drops a final **-e** or **-o** before the next word. No apostrophe.\n\n| per intero | di solito |\n|---|---|\n| il signore Neri | il ==signor== Neri |\n| il male di testa | il ==mal di testa== |\n| avere fatto | ==aver fatto== |\n| andare via | ==andar via== |\n| quale è | ==qual è== |\n\n> With a title it is a must: **il dottor Riva**, **il professor Sala**, but *buongiorno, dottore*. With infinitives it is a matter of rhythm.",
+          "examples": [
+            {
+              "it": "Dopo aver mangiato, il signor Neri è andato via.",
+              "en": "After eating, Mr Neri left."
+            },
+            {
+              "it": "Qual è il problema?",
+              "en": "What's the problem?"
+            },
+            {
+              "it": "Un po' di mal di gola, niente di grave.",
+              "en": "A bit of a sore throat, nothing serious."
+            }
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-15-l2-e03",
+          "stage": "practise",
+          "instruction": "Scegli la frase scritta bene.",
+          "prompt": "Quale frase è corretta?",
+          "options": [
+            "Buongiorno, signore Neri, qual'è il problema?",
+            "Buongiorno, signor Neri, qual'è il problema?",
+            "Buongiorno, signor Neri, qual è il problema?",
+            "Buongiorno, signore Neri, qual è il problema?"
+          ],
+          "answer": 2,
+          "explanation": "Signor before a name, and qual è without an apostrophe: qual is a shortened word, not an elided one."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-15-l2-e04",
+          "stage": "practise",
+          "instruction": "Prima di un nome proprio il titolo si accorcia. E qui?",
+          "buckets": [
+            "forma breve",
+            "forma intera"
+          ],
+          "items": [
+            {
+              "text": "___ Bianchi, c'è posta per lei! (signor / signore)",
+              "bucket": 0
+            },
+            {
+              "text": "Scusi, ___, è suo questo ombrello? (signor / signore)",
+              "bucket": 1
+            },
+            {
+              "text": "Il ___ Conti riceve il lunedì. (dottor / dottore)",
+              "bucket": 0
+            },
+            {
+              "text": "Il ___ è in ferie. (dottor / dottore)",
+              "bucket": 1
+            },
+            {
+              "text": "Ho parlato con il ___ Sala. (professor / professore)",
+              "bucket": 0
+            },
+            {
+              "text": "Mi dica, ___. (professor / professore)",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Right before a name: signor, dottor, professor. On its own the word stays whole."
+        },
+        {
+          "type": "gap_listen",
+          "id": "c1-15-l2-e05",
+          "stage": "practise",
+          "instruction": "Ascolta: le parole corrono insieme. Scrivi quelle che mancano.",
+          "audioText": "Dopo aver visto il conto, gli è venuto il mal di stomaco e se n'è andato.",
+          "text": "Dopo ___ visto il conto, gli è venuto il ___ di stomaco e se ___ andato.",
+          "answers": [
+            "aver",
+            "mal",
+            "n'è"
+          ],
+          "explanation": "Aver visto, mal di stomaco: the vowel has dropped. Se n'è is se ne è, written with an apostrophe because a vowel follows."
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-15-l2-e06",
+          "stage": "practise",
+          "instruction": "Abbina quello che senti a quello che vuol dire.",
+          "pairs": [
+            {
+              "left": "va be'",
+              "right": "va bene, d'accordo"
+            },
+            {
+              "left": "un po'",
+              "right": "un poco"
+            },
+            {
+              "left": "'sta storia",
+              "right": "questa storia"
+            },
+            {
+              "left": "bell'e fatto",
+              "right": "già fatto"
+            },
+            {
+              "left": "mi sa che",
+              "right": "credo che"
+            }
+          ],
+          "explanation": "All common in speech. 'Sta and va be' stay out of formal writing; un po' is fine almost everywhere."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "c1-15-l2-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi la frase intera.",
+          "audioText": "Dev'essere andato via senza dir niente.",
+          "answers": [
+            "Dev'essere andato via senza dir niente.",
+            "Deve essere andato via senza dire niente.",
+            "Dev'essere andato via senza dire niente.",
+            "Deve essere andato via senza dir niente."
+          ],
+          "explanation": "Deve essere is heard as dev'essere, and dire niente as dir niente."
+        },
+        {
+          "type": "transform",
+          "id": "c1-15-l2-e08",
+          "stage": "practise",
+          "instruction": "Rendila più scorrevole: accorcia dove puoi.",
+          "source": "Dopo avere letto la lettera, il signore Riva ha voluto fare colazione.",
+          "cue": "Dopo aver…",
+          "answers": [
+            "Dopo aver letto la lettera, il signor Riva ha voluto far colazione.",
+            "Dopo aver letto la lettera, il signor Riva ha voluto fare colazione."
+          ],
+          "explanation": "Aver letto and signor Riva; far colazione is common too, but fare is just as good."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l2-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, senza pause tra le parole.",
+          "text": "Dev'essere un po' che aspetta, il signor Riva.",
+          "translation": "Mr Riva must have been waiting for a while."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l2-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo: le vocali scivolano una nell'altra.",
+          "text": "Ha aperto una lettera ed è rimasta in silenzio.",
+          "translation": "She opened a letter and stayed silent."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-15-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Racconta di una volta in cui hai avuto mal di testa, mal di gola o mal di denti proprio nel giorno sbagliato. Che cosa hai fatto, dopo aver capito che non passava?",
+          "keywords": [
+            "mal di",
+            "dopo aver|dopo essere|quando ho|appena",
+            "farmacia|dottore|dottoressa|dentista|medico|letto|casa|tè"
+          ],
+          "modelAnswer": "Avevo un mal di denti terribile proprio il giorno del matrimonio di mia cugina. Dopo aver provato con il ghiaccio, con il tè e perfino con un po' di grappa, ho chiamato il dottor Sala, il dentista. Mi ha detto: se riesce ad arrivare entro mezz'ora, la vedo subito. Mezz'ora dopo ero sulla sua poltrona, già in abito elegante. Alla cerimonia avevo mezza faccia addormentata, ma nelle foto sembra un sorriso misterioso."
+        }
+      ]
+    },
+    {
+      "id": "c1-15-l3",
+      "title": "Leggere ad alta voce",
+      "minutes": 10,
+      "goal": "You can read a text aloud so that a listener understands it the first time.",
+      "takeaway": "Breathe at the full stops, not where the line ends. Keep the subject with its verb, and slow down before the word that counts.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-15-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "Il testo ___ letto ad alta voce prima di essere pubblicato.",
+          "answers": [
+            "va",
+            "andrebbe",
+            "è",
+            "viene"
+          ],
+          "explanation": "Va letto: it must be read. Andrebbe letto is softer; è letto simply describes what happens."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-15-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dove si respira",
+          "body": "| segno | che cosa fai |\n|---|---|\n| punto | la voce scende, ==respiri== |\n| virgola | una piccola pausa, senza respirare |\n| due punti | ti fermi e ==fai aspettare== |\n| parentesi, incisi | più basso e più veloce |\n\nThere are pauses with no sign at all: after a long subject, or before the word that counts.\n\n> Never stop between an article and its noun, or between *non* and the verb. **Il / treno** makes the listener stumble.",
+          "examples": [
+            {
+              "it": "Aveva un solo difetto: parlava.",
+              "en": "He had just one flaw: he talked."
+            },
+            {
+              "it": "Quello che non ti ho detto | è che parto domani.",
+              "en": "What I didn't tell you is that I'm leaving tomorrow."
+            }
+          ]
+        },
+        {
+          "type": "minimal_pair",
+          "id": "c1-15-l3-e03",
+          "stage": "practise",
+          "instruction": "Una virgola, un respiro, e il senso cambia.",
+          "sentences": [
+            "Non aspetto qui.",
+            "No, aspetto qui."
+          ],
+          "question": "Quale persona resta?",
+          "answer": 1,
+          "translations": [
+            "I'm not waiting here.",
+            "No, I'll wait here."
+          ],
+          "explanation": "No, aspetto and non aspetto are almost the same sounds. Only the pause after no keeps the person there."
+        },
+        {
+          "type": "minimal_pair",
+          "id": "c1-15-l3-e04",
+          "stage": "practise",
+          "instruction": "Dove cade la pausa?",
+          "sentences": [
+            "Mentre Ada cucinava, il pesce la guardava.",
+            "Mentre Ada cucinava il pesce, la guardava."
+          ],
+          "question": "In quale frase il pesce è ancora vivo?",
+          "answer": 0,
+          "translations": [
+            "While Ada was cooking, the fish was watching her.",
+            "While Ada was cooking the fish, he was watching her."
+          ],
+          "explanation": "The pause decides who il pesce belongs to: after cucinava it starts a new clause, and the fish is doing the watching."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-15-l3-e05",
+          "stage": "practise",
+          "instruction": "Questa pausa aiuta chi ascolta?",
+          "buckets": [
+            "sì, aiuta",
+            "no, disturba"
+          ],
+          "items": [
+            {
+              "text": "Chi arriva tardi | resta fuori.",
+              "bucket": 0
+            },
+            {
+              "text": "Ho comprato una | bicicletta.",
+              "bucket": 1
+            },
+            {
+              "text": "Aveva una sola paura: | il silenzio.",
+              "bucket": 0
+            },
+            {
+              "text": "Non | sono d'accordo con te.",
+              "bucket": 1
+            },
+            {
+              "text": "Il giorno dopo, | nessuno ne parlò.",
+              "bucket": 0
+            },
+            {
+              "text": "Mi hanno | detto tutto.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "A pause goes between blocks of meaning, never inside one: una bicicletta, non sono, hanno detto stay whole."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-15-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta come si crea l'attesa.",
+          "audioText": "Nella valigia c'erano due camicie, un libro e, in fondo a tutto, una chiave.",
+          "question": "Quale parola aspetta chi ascolta?",
+          "options": [
+            "camicie",
+            "libro",
+            "chiave"
+          ],
+          "answer": 2,
+          "explanation": "The aside in fondo a tutto holds the listener back, and chiave arrives alone at the end."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-15-l3-e07",
+          "stage": "practise",
+          "instruction": "Completa: il segno che promette qualcosa.",
+          "sentence": "Prima di una spiegazione o di una sorpresa si mettono i due ___.",
+          "answers": [
+            "punti"
+          ],
+          "explanation": "I due punti: the colon. When you read it aloud, stop for a moment before what follows."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-15-l3-e08",
+          "stage": "practise",
+          "instruction": "Leggi mentalmente: dove ti fermi?",
+          "prompt": "«Il fatto che nessuno avesse risposto alla lettera la preoccupava.» Qual è la pausa migliore?",
+          "options": [
+            "Dopo «avesse»",
+            "Dopo «lettera»",
+            "Dopo «nessuno»",
+            "Dopo «la»"
+          ],
+          "answer": 1,
+          "explanation": "The subject is very long and ends at lettera. No comma is allowed there in writing, but the voice may rest."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l3-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Fermati ai due punti.",
+          "text": "Aveva imparato una cosa sola: aspettare.",
+          "translation": "There was only one thing he had learned: to wait."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-15-l3-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Una sola pausa, dopo aspettavamo.",
+          "text": "Il treno che aspettavamo non esisteva più.",
+          "translation": "The train we were waiting for no longer existed."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-15-l3-e11",
+          "stage": "use",
+          "instruction": "Leggi il testo ad alta voce, come alla radio.",
+          "prompt": "Leggi due volte: la prima per capire dove fermarti, la seconda per chi ti ascolta.\n\n«Alle sei del mattino il porto è già sveglio. Le barche tornano una alla volta, cariche, e sul molo nessuno parla: si fanno segni, si tirano corde. Poi arriva il primo camion, e il silenzio, che sembrava eterno, finisce.»",
+          "keywords": [
+            "porto",
+            "barche",
+            "nessuno",
+            "camion",
+            "silenzio",
+            "finisce"
+          ],
+          "modelAnswer": "Alle sei del mattino il porto è già sveglio. Le barche tornano una alla volta, cariche, e sul molo nessuno parla: si fanno segni, si tirano corde. Poi arriva il primo camion, e il silenzio, che sembrava eterno, finisce."
+        }
+      ]
+    }
+  ]
+}

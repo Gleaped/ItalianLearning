@@ -1,0 +1,1017 @@
+{
+  "id": "c1-16",
+  "level": "C1",
+  "title": "Sfumature di grammatica",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità scegli il posto dell'aggettivo, mostri come si svolge un'azione, usi l'imperfetto e il futuro per attenuare e supporre, parli in generale con «si» e riconosci l'indiretto libero.",
+  "grammarFocus": "Posizione dell'aggettivo, perifrasi aspettuali (finire per, andare + gerundio, non fare che), usi modali dell'imperfetto e del futuro, si impersonale con aggettivi e riflessivi, discorso indiretto libero.",
+  "remedialUnitIds": [
+    "b1-05",
+    "b2-06",
+    "c1-02"
+  ],
+  "vocabulary": [
+    {
+      "it": "finire per",
+      "en": "to end up doing",
+      "example": "Ho finito per restare."
+    },
+    {
+      "it": "non fare che",
+      "en": "to do nothing but",
+      "example": "Non fa che lamentarsi."
+    },
+    {
+      "it": "essere lì lì per",
+      "en": "to be on the very point of",
+      "example": "Ero lì lì per partire."
+    },
+    {
+      "it": "mettersi a",
+      "en": "to start, to set about",
+      "example": "Si è messa a ridere."
+    },
+    {
+      "it": "a poco a poco",
+      "en": "little by little",
+      "example": "A poco a poco ci si abitua."
+    },
+    {
+      "it": "affezionarsi a",
+      "en": "to grow fond of",
+      "example": "Mi sono affezionato a questa casa."
+    },
+    {
+      "it": "restarci male",
+      "en": "to be hurt, to be upset",
+      "example": "Non dirglielo: ci resta male."
+    },
+    {
+      "it": "sul conto di",
+      "en": "about (a person)",
+      "example": "Girano strane voci sul suo conto."
+    },
+    {
+      "it": "la soglia",
+      "en": "threshold, doorway",
+      "example": "È rimasta sulla soglia."
+    },
+    {
+      "it": "cascarci",
+      "en": "to fall for it",
+      "example": "Ci sono cascato di nuovo."
+    },
+    {
+      "it": "a vuoto",
+      "en": "in vain, with no answer",
+      "example": "Il telefono squilla a vuoto."
+    },
+    {
+      "it": "fare i difficili",
+      "en": "to be fussy",
+      "example": "Non fare il difficile: mangia."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "c1-16-t1",
+      "rule": "Vecchio amico o amico vecchio?",
+      "tip": "Before the noun an adjective comments, after it it sorts: un vecchio amico, un amico vecchio.",
+      "example": {
+        "it": "È un vecchio amico, ha trent'anni.",
+        "en": "He's an old friend, he's thirty."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "«Ho ricevuto diverse offerte» significa che le offerte sono ___.",
+        "options": [
+          "parecchie",
+          "tutte differenti tra loro",
+          "strane"
+        ],
+        "answer": 0,
+        "instruction": "Scegli il significato."
+      }
+    },
+    {
+      "id": "c1-16-t2",
+      "rule": "Finire di, finire per",
+      "tip": "Finire di is the end of the action, finire per is the end of the story: I ended up doing it.",
+      "example": {
+        "it": "Ho finito per comprarlo.",
+        "en": "I ended up buying it."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Non volevamo litigare, ma abbiamo finito ___ farlo.",
+        "answers": [
+          "per",
+          "con il",
+          "col"
+        ],
+        "instruction": "Completa: alla fine è successo."
+      }
+    },
+    {
+      "id": "c1-16-t3",
+      "rule": "Si è stanchi",
+      "tip": "The impersonal si takes a singular verb and a plural adjective: quando si è stanchi, si sbaglia.",
+      "example": {
+        "it": "Quando si è felici, il tempo vola.",
+        "en": "When you're happy, time flies."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Quando si è ___ (giovane), si ha fretta.",
+        "answers": [
+          "giovani"
+        ],
+        "instruction": "Completa con la forma giusta."
+      }
+    },
+    {
+      "id": "c1-16-t4",
+      "rule": "Se lo sapevo, venivo",
+      "tip": "Two imperfetti are normal in speech. In writing: se l'avessi saputo, sarei venuto.",
+      "example": {
+        "it": "Se l'avessi saputo, sarei venuto prima.",
+        "en": "If I'd known, I'd have come sooner."
+      },
+      "challenge": {
+        "type": "transform",
+        "source": "Se me lo dicevi, restavo.",
+        "cue": "Se me lo avessi…",
+        "answers": [
+          "Se me lo avessi detto, sarei restato.",
+          "Se me lo avessi detto, sarei restata.",
+          "Se me lo avessi detto, sarei rimasto.",
+          "Se me lo avessi detto, sarei rimasta."
+        ],
+        "instruction": "Scrivilo in una lettera."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c1-16-l1",
+      "title": "Un vecchio amico, un amico vecchio",
+      "minutes": 10,
+      "goal": "You can hear and choose what an adjective says before the noun and what it says after it.",
+      "takeaway": "After the noun it sorts: which one? Before the noun it colours: what is it to me?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'ausiliare.",
+          "sentence": "È la città più bella che io ___ mai visto.",
+          "answers": [
+            "abbia"
+          ],
+          "explanation": "Superlative + che + congiuntivo passato: abbia mai visto."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-16-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Prima o dopo?",
+          "body": "After the noun an adjective **selects**; before it, it comments. Sometimes the meaning changes.\n\n| prima | dopo |\n|---|---|\n| un ==vecchio== amico (da anni) | un amico ==vecchio== (anziano) |\n| un ==grand'==uomo (importante) | un uomo ==grande== (alto, robusto) |\n| un ==pover'==uomo (fa pena) | un uomo ==povero== (senza soldi) |\n| ==certe== notizie (alcune) | notizie ==certe== (sicure) |\n| ==diverse== persone (parecchie) | persone ==diverse== (non uguali) |\n\n> Colour, shape, nationality and participles normally follow the noun: *un tavolo rotondo, una porta chiusa*.",
+          "examples": [
+            {
+              "it": "Siamo vecchi amici: ci conosciamo dall'asilo.",
+              "en": "We're old friends: we've known each other since nursery school."
+            },
+            {
+              "it": "Ho ricevuto diverse proposte, tutte uguali.",
+              "en": "I've had several proposals, all the same."
+            },
+            {
+              "it": "Le bianche cime delle Alpi.",
+              "en": "The white peaks of the Alps. (literary: we know they are white)"
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-16-l1-e03",
+          "stage": "practise",
+          "instruction": "L'aggettivo conta o descrive?",
+          "buckets": [
+            "conta: parecchi, alcuni",
+            "descrive"
+          ],
+          "items": [
+            {
+              "text": "Diverse persone hanno protestato.",
+              "bucket": 0
+            },
+            {
+              "text": "Sono due persone molto diverse.",
+              "bucket": 1
+            },
+            {
+              "text": "Certi giorni non risponde nessuno.",
+              "bucket": 0
+            },
+            {
+              "text": "Non abbiamo ancora notizie certe.",
+              "bucket": 1
+            },
+            {
+              "text": "Ha cambiato casa numerose volte.",
+              "bucket": 0
+            },
+            {
+              "text": "Viene da una famiglia numerosa.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Before the noun diversi, certi and numerosi count; after it they describe."
+        },
+        {
+          "type": "minimal_pair",
+          "id": "c1-16-l1-e04",
+          "stage": "practise",
+          "instruction": "Una sola frase parla di soldi.",
+          "sentences": [
+            "Quel pover'uomo ha perso il treno.",
+            "Quell'uomo povero ha perso il treno."
+          ],
+          "question": "In quale frase l'uomo ha pochi soldi?",
+          "answer": 1,
+          "translations": [
+            "That poor man missed the train.",
+            "That man, who has little money, missed the train."
+          ],
+          "explanation": "After the noun povero has its basic meaning. Before it, it expresses pity: he could be very rich."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l1-e05",
+          "stage": "practise",
+          "instruction": "Dillo con un aggettivo prima del nome.",
+          "source": "Lucia è un'amica che conosco da trent'anni.",
+          "cue": "Lucia è una…",
+          "answers": [
+            "Lucia è una vecchia amica.",
+            "Lucia è una mia vecchia amica.",
+            "Lucia è una carissima vecchia amica."
+          ],
+          "explanation": "Una vecchia amica: the friendship is old, not Lucia.",
+          "hint": "vecchia"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l1-e06",
+          "stage": "practise",
+          "instruction": "Completa: non è sicuro, ma qualcuno lo dice.",
+          "sentence": "Girano ___ voci sul suo conto, ma nessuna prova.",
+          "answers": [
+            "certe",
+            "alcune",
+            "diverse",
+            "strane",
+            "tante",
+            "molte"
+          ],
+          "explanation": "Certe voci: some rumours. Voci certe would be the opposite, reliable ones."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-16-l1-e07",
+          "stage": "practise",
+          "instruction": "Che cosa intende?",
+          "prompt": "«È una bella domanda.» Lo dice un conferenziere dopo dieci secondi di silenzio. Che cosa vuol dire, di solito?",
+          "options": [
+            "Che la domanda è formulata in modo elegante.",
+            "Che la domanda non c'entra con l'argomento.",
+            "Che la domanda è difficile e non sa bene che cosa rispondere.",
+            "Che nessuno aveva ancora fatto domande."
+          ],
+          "answer": 2,
+          "explanation": "Bella before domanda comments: that's a tricky one. Before the noun, bello is often ironic too: bel guaio!"
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-16-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Com'è il nuovo direttore? — Un uomo grande. — Grande in che senso? — Nel senso che passa dalla porta di lato. Se sia anche un grand'uomo, lo vedremo.",
+          "question": "Che cosa sappiamo del direttore?",
+          "options": [
+            "Che è grande e grosso.",
+            "Che è famoso per il suo lavoro.",
+            "Che è molto più anziano degli altri."
+          ],
+          "answer": 0,
+          "explanation": "Un uomo grande is about size. Whether he is un grand'uomo, a great man, remains to be seen."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-16-l1-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo.",
+          "text": "È un caro amico, ma ha aperto un ristorante caro.",
+          "translation": "He's a dear friend, but he's opened an expensive restaurant."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-16-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Parla di una vecchia amicizia: come è cominciata, in che cosa siete persone diverse e perché dura ancora.",
+          "keywords": [
+            "vecchio amico|vecchia amica|vecchi amici|vecchie amiche|vecchia amicizia",
+            "diverse|diversi|diverso|diversa",
+            "anni|scuola|asilo|conosco|conosciamo"
+          ],
+          "modelAnswer": "Irene è una vecchia amica, anche se ha solo trentadue anni: ci conosciamo dall'asilo. Siamo persone molto diverse. Lei organizza le vacanze con sei mesi di anticipo, io preparo la valigia sul taxi. Ci sono stati certi periodi di silenzio, anche lunghi, eppure ogni volta riprendiamo il discorso dal punto esatto in cui l'avevamo lasciato. Credo che duri proprio per questo: nessuno deve spiegare niente a nessuno."
+        }
+      ]
+    },
+    {
+      "id": "c1-16-l2",
+      "title": "Finire per, non fare che",
+      "minutes": 10,
+      "goal": "You can show how an action unfolds: about to start, slowly growing, never stopping, ending up.",
+      "takeaway": "Sto per, mi metto a, va migliorando, non fa che, finisco per: the second verb is what happens, the first is how.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "Ci abbiamo ___ tre ore ad arrivare, con quel traffico.",
+          "answers": [
+            "messo"
+          ],
+          "explanation": "Metterci: to take time. The past is ci abbiamo messo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-16-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Il verbo che dice «come»",
+          "body": "| forma | che cosa dice |\n|---|---|\n| ==essere lì lì per== + infinito | a un passo dal farlo |\n| ==mettersi a== + infinito | comincia, spesso di colpo |\n| ==andare== + gerundio | cresce a poco a poco |\n| ==non fare (altro) che== + infinito | di continuo, e dà fastidio |\n| ==finire per== + infinito | succede, anche se non volevi |\n\n> **Finire di** is the end of the action (*ho finito di mangiare*). **Finire per** is the end of the story (*ho finito per mangiare anche il suo*).",
+          "examples": [
+            {
+              "it": "La situazione va migliorando.",
+              "en": "The situation is gradually improving."
+            },
+            {
+              "it": "Non fa che lamentarsi.",
+              "en": "He does nothing but complain."
+            },
+            {
+              "it": "Eravamo lì lì per rinunciare.",
+              "en": "We were on the very point of giving up."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-16-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina la frase a quello che vuol dire.",
+          "pairs": [
+            {
+              "left": "Ho finito per dargli ragione.",
+              "right": "Non volevo, ma alla fine l'ho fatto."
+            },
+            {
+              "left": "Ho finito di dargli ragione.",
+              "right": "Adesso basta, non lo faccio più."
+            },
+            {
+              "left": "Ero lì lì per dargli ragione.",
+              "right": "Mancava poco, ma non l'ho fatto."
+            },
+            {
+              "left": "Non faccio che dargli ragione.",
+              "right": "Lo faccio in continuazione."
+            },
+            {
+              "left": "Mi sono messa a dargli ragione.",
+              "right": "A un certo punto ho cominciato."
+            }
+          ],
+          "explanation": "The same second verb, dargli ragione, five different moments of the action."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa con la preposizione giusta.",
+          "sentence": "Cercavo un regalo per lei e ho finito ___ comprare un maglione per me.",
+          "answers": [
+            "per",
+            "con il",
+            "col"
+          ],
+          "explanation": "Finire per + infinito: to end up doing. Finire con il + infinito means the same."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l2-e05",
+          "stage": "practise",
+          "instruction": "Rendi l'idea che succede a poco a poco.",
+          "source": "I prezzi aumentano di mese in mese.",
+          "cue": "I prezzi vanno…",
+          "answers": [
+            "I prezzi vanno aumentando.",
+            "I prezzi vanno aumentando di mese in mese."
+          ],
+          "explanation": "Andare + gerundio shows a gradual change, often in news and essays.",
+          "hint": "gerundio di aumentare"
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l2-e06",
+          "stage": "practise",
+          "instruction": "Mostra che la cosa ti dà fastidio.",
+          "source": "Il mio vicino parla sempre di soldi.",
+          "cue": "Il mio vicino non fa…",
+          "answers": [
+            "Il mio vicino non fa che parlare di soldi.",
+            "Il mio vicino non fa altro che parlare di soldi."
+          ],
+          "explanation": "Non fare che + infinito: does nothing but. Sempre drops out, because the form already says it.",
+          "hint": "non fa che…"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-16-l2-e07",
+          "stage": "practise",
+          "instruction": "Scegli la frase che descrive una cosa che NON è successa.",
+          "prompt": "Quale azione è rimasta a metà strada?",
+          "options": [
+            "Si è messo a piovere proprio mentre uscivamo.",
+            "Ero lì lì per telefonarti, poi ho visto l'ora.",
+            "Ho finito per telefonarti alle undici.",
+            "Non facevo che telefonarti."
+          ],
+          "answer": 1,
+          "explanation": "Essere lì lì per: on the very point of. The rest of the sentence usually says why it did not happen."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-16-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, l'hai venduta, la macchina? — Guarda, ero lì lì per firmare. Poi il compratore si è messo a criticarla: i sedili, il rumore, il colore… — E tu? — E io ho finito per difenderla. Me la tengo.",
+          "question": "Come è andata a finire?",
+          "options": [
+            "La macchina è stata venduta a un prezzo più basso.",
+            "Il compratore ci sta ancora pensando.",
+            "La vendita non si è fatta, per orgoglio."
+          ],
+          "answer": 2,
+          "explanation": "Ero lì lì per firmare: it did not happen. Ho finito per difenderla: that is where the story ended up."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-16-l2-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo.",
+          "text": "Dice che non ha fame, e finisce sempre per mangiare dal mio piatto.",
+          "translation": "She says she isn't hungry, and always ends up eating from my plate."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-16-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Racconta di una volta in cui volevi fare una cosa e hai finito per farne un'altra: un acquisto, una serata, un viaggio.",
+          "keywords": [
+            "finito per|finito con|finiamo per|finisco per",
+            "lì lì per|stavo per|messo a|messa a|messi a|non faceva che|non facevo che",
+            "poi|così|invece|alla fine"
+          ],
+          "modelAnswer": "Sabato volevo restare a casa a leggere. Ero lì lì per spegnere il telefono quando ha chiamato mio cugino, che non fa che inventare programmi all'ultimo momento. Dovevamo bere solo un caffè. Poi si è messo a piovere, siamo entrati nel primo portone aperto, e dentro c'era un corso di tango. Abbiamo finito per iscriverci. Il libro è ancora sul divano, aperto a pagina dodici, e io ho un livido sul piede sinistro."
+        }
+      ]
+    },
+    {
+      "id": "c1-16-l3",
+      "title": "L'imperfetto che non è passato",
+      "minutes": 10,
+      "goal": "You can use the imperfetto for politeness, games, plans and regrets, and the future for guesses.",
+      "takeaway": "Volevo chiederle, partivo domani, se lo sapevo: the imperfetto steps back from the fact. Sarà: I'm guessing.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "Quando siamo arrivati, il film era già ___ da mezz'ora.",
+          "answers": [
+            "cominciato",
+            "iniziato"
+          ],
+          "explanation": "Trapassato prossimo: the film began before we arrived."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-16-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Fare un passo indietro",
+          "body": "The imperfetto can move you away from the **fact**, not from the present.\n\n| uso | esempio |\n|---|---|\n| cortesia | ==Volevo== chiederle un favore. |\n| gioco | Facciamo che io ==ero== il drago. |\n| programma incerto | Domani non ==partivi==? |\n| ipotesi, nel parlato | Se lo ==sapevo==, ==venivo== prima. |\n\nThe **future** does the opposite job, a guess about now: *Saranno le tre. Avrà perso il treno.*\n\n> In writing the hypothesis stays *se l'avessi saputo, sarei venuto*.",
+          "examples": [
+            {
+              "it": "Cercava qualcuno?",
+              "en": "Were you looking for somebody? (polite, now)"
+            },
+            {
+              "it": "Non rispondono: staranno cenando.",
+              "en": "They're not answering: they must be having dinner."
+            },
+            {
+              "it": "Ma tu non eri vegetariana?",
+              "en": "Weren't you a vegetarian? (I thought you were)"
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-16-l3-e03",
+          "stage": "practise",
+          "instruction": "Di quando si parla, davvero?",
+          "buckets": [
+            "del passato",
+            "di adesso o del futuro"
+          ],
+          "items": [
+            {
+              "text": "Da piccola abitavo vicino al porto.",
+              "bucket": 0
+            },
+            {
+              "text": "Buongiorno, volevo un'informazione.",
+              "bucket": 1
+            },
+            {
+              "text": "Ma domani non c'era lo sciopero?",
+              "bucket": 1
+            },
+            {
+              "text": "Ogni estate affittavamo la stessa casa.",
+              "bucket": 0
+            },
+            {
+              "text": "Scusi, cercava me?",
+              "bucket": 1
+            },
+            {
+              "text": "Pioveva e nessuno aveva l'ombrello.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Volevo, non c'era and cercava are about now or tomorrow: the imperfetto only softens them."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l3-e04",
+          "stage": "practise",
+          "instruction": "Rendila più cortese con l'imperfetto.",
+          "source": "Voglio sapere se la camera è libera.",
+          "cue": "Volevo…",
+          "answers": [
+            "Volevo sapere se la camera è libera.",
+            "Volevo sapere se la camera era libera."
+          ],
+          "explanation": "Volevo is the everyday polite form. Vorrei works too, and is a little more formal."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l3-e05",
+          "stage": "practise",
+          "instruction": "Scrivilo come in una lettera, non come si dice al bar.",
+          "source": "Se me lo dicevi, ti aiutavo.",
+          "cue": "Se me lo avessi…",
+          "answers": [
+            "Se me lo avessi detto, ti avrei aiutato.",
+            "Se me lo avessi detto, ti avrei aiutata.",
+            "Se me lo avessi detto, ti avrei dato una mano."
+          ],
+          "explanation": "Se + congiuntivo trapassato, condizionale passato. The double imperfetto is normal in speech only.",
+          "hint": "avessi… , avrei…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa: è solo una supposizione su adesso.",
+          "sentence": "Il telefono squilla a vuoto: ___ (loro, essere) in riunione.",
+          "answers": [
+            "saranno"
+          ],
+          "explanation": "The future of probability: they must be in a meeting."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l3-e07",
+          "stage": "practise",
+          "instruction": "Completa: una supposizione sul passato.",
+          "sentence": "Non è ancora qui? ___ (lui, perdere) l'autobus.",
+          "answers": [
+            "Avrà perso"
+          ],
+          "explanation": "Futuro anteriore for a guess about something already over: he must have missed the bus."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-16-l3-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Scusa, ma tu domani non andavi a Torino? — Ci andavo, sì. Poi hanno spostato tutto a lunedì. — Ah, quindi domani sera ci sei? — Dipende. Che cosa volevi propormi?",
+          "question": "Che cosa si capisce?",
+          "options": [
+            "Chi risponde è già stato a Torino e adesso è di ritorno.",
+            "Il viaggio di domani non si farà più.",
+            "Chi fa la domanda voleva andare a Torino anche lui."
+          ],
+          "answer": 1,
+          "explanation": "Ci andavo: that was the plan. The imperfetto tells you that it has changed."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-16-l3-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo.",
+          "text": "Volevo solo dirle che non c'era bisogno di disturbarsi.",
+          "translation": "I just wanted to say that you needn't have gone to any trouble."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-16-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Aspetti un amico da quaranta minuti e non risponde al telefono. Fai almeno tre supposizioni, poi di' che cosa avresti fatto se lo avessi saputo prima.",
+          "keywords": [
+            "sarà|avrà|starà|saranno|staranno",
+            "se|sapevo|saputo|avvisava|avvisato",
+            "restavo|venivo|avrei|sarei|portavo|uscivo"
+          ],
+          "modelAnswer": "Quaranta minuti. Avrà perso l'autobus, come al solito. Oppure starà ancora cercando le chiavi: una volta le ha trovate nel frigorifero. Il telefono sarà scarico, o sarà rimasto sul tavolo della cucina. Certo che, se lo sapevo, portavo un libro. Anzi, se mi avesse avvisato, sarei rimasto volentieri al caldo ancora un po'. Quando arriva, il caffè lo paga lui. E anche il cornetto."
+        }
+      ]
+    },
+    {
+      "id": "c1-16-l4",
+      "title": "Quando si è stanchi",
+      "minutes": 10,
+      "goal": "You can speak about people in general with si, uno and tu, and get the endings right.",
+      "takeaway": "Si + essere takes a plural adjective: quando si è stanchi. With a reflexive verb, si si becomes ci si.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "In questa casa ___ mangia sempre troppo.",
+          "answers": [
+            "si"
+          ],
+          "explanation": "Si impersonale: people in general, us included."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-16-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Tutti e nessuno",
+          "body": "| forma | esempio |\n|---|---|\n| si + aggettivo ==plurale== | Quando si è ==stanchi==, si sbaglia. |\n| ==ci si== + riflessivo | La domenica ==ci si== alza tardi. |\n| si + passato, verbo con avere | Si è ==mangiato== bene. |\n| si + passato, verbo con essere | Si è ==partiti== all'alba. |\n| uno + ==singolare== | Se ==uno== è ==stanco==, sbaglia. |\n| tu, nel parlato | ==Lavori== tutto il giorno e poi… |\n\n> The verb stays singular, è, but the adjective is plural: *si è liberi, si diventa vecchi*.",
+          "examples": [
+            {
+              "it": "Quando si è giovani, si dorme ovunque.",
+              "en": "When you're young, you sleep anywhere."
+            },
+            {
+              "it": "Ci si abitua a tutto.",
+              "en": "You get used to everything."
+            },
+            {
+              "it": "Si è arrivati tardi, ma si è riso molto.",
+              "en": "We arrived late, but we laughed a lot."
+            }
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-16-l4-e03",
+          "stage": "practise",
+          "instruction": "Scegli la frase corretta.",
+          "prompt": "Quale frase va bene?",
+          "options": [
+            "Quando si è solo, si parla con il gatto.",
+            "Quando si sono soli, si parla con il gatto.",
+            "Quando si è soli, ci si parla con il gatto.",
+            "Quando si è soli, si parla con il gatto."
+          ],
+          "answer": 3,
+          "explanation": "Si è + plural adjective: soli. The verb stays singular, and parlare is not reflexive here."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l4-e04",
+          "stage": "practise",
+          "instruction": "Completa con «si» e il verbo riflessivo.",
+          "sentence": "In montagna ___ (svegliarsi) presto, anche in vacanza.",
+          "answers": [
+            "ci si sveglia"
+          ],
+          "explanation": "Si + si sveglia would clash: Italian says ci si sveglia."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa con l'aggettivo nella forma giusta.",
+          "sentence": "Dopo tre notti così si diventa ___ (nervoso).",
+          "answers": [
+            "nervosi"
+          ],
+          "explanation": "With the impersonal si, the adjective goes in the masculine plural."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l4-e06",
+          "stage": "practise",
+          "instruction": "Trasforma: parla di tutti, non di qualcuno.",
+          "source": "Quando uno è innamorato, non si accorge del freddo.",
+          "cue": "Quando si è…",
+          "answers": [
+            "Quando si è innamorati, non ci si accorge del freddo."
+          ],
+          "explanation": "Uno è innamorato becomes si è innamorati, and uno si accorge becomes ci si accorge.",
+          "hint": "innamorati… ci si…"
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l4-e07",
+          "stage": "practise",
+          "instruction": "Trasforma al passato prossimo.",
+          "source": "Alla festa si balla fino a tardi.",
+          "cue": "Alla festa si è…",
+          "answers": [
+            "Alla festa si è ballato fino a tardi."
+          ],
+          "explanation": "Ballare takes avere, so the participle does not change: si è ballato. Compare si è partiti."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-16-l4-e08",
+          "stage": "practise",
+          "instruction": "Ascolta: con chi ce l'ha, davvero?",
+          "audioText": "Uno cucina, apparecchia, sparecchia, e nessuno che dica grazie. — Ma chi, uno? — Uno. — Ho capito. Lascia, i piatti li lavo io.",
+          "question": "Chi è «uno»?",
+          "options": [
+            "Chi parla, che si lamenta senza dirlo apertamente.",
+            "Una persona qualsiasi, che nessuno dei due conosce.",
+            "Un amico che la sera prima ha cucinato per loro."
+          ],
+          "answer": 0,
+          "explanation": "Uno can hide io. It keeps the complaint general, and everybody understands."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-16-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo.",
+          "text": "Più si invecchia, più ci si affeziona alle proprie abitudini.",
+          "translation": "The older you get, the fonder you grow of your own habits."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-16-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Racconta a un amico straniero come si passa la domenica dalle tue parti: a che ora ci si alza, che cosa si fa, come si è alla fine della giornata.",
+          "keywords": [
+            "ci si",
+            "si mangia|si va|si fa|si sta|si esce|si dorme|si pranza|si guarda",
+            "si è|si arriva|si resta|si diventa|stanchi|contenti"
+          ],
+          "modelAnswer": "Dalle mie parti la domenica ci si alza tardi, ma non troppo, perché verso l'una si pranza tutti insieme. Si mangia per due ore, si litiga di calcio e si fa pace con il dolce. Poi si va a camminare lungo il fiume, più che altro per giustificare il dolce. La sera si è stanchi senza aver fatto niente, e ci si promette che la domenica dopo si resterà leggeri. Naturalmente non ci crede nessuno."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-16-l4-e11",
+          "stage": "use",
+          "prompt": "Scrivi un breve testo (100–130 parole) su un'abitudine del tuo Paese che uno straniero farebbe fatica a capire. Parla in generale, con si, ci si, uno: niente io e niente noi.",
+          "minWords": 100,
+          "checklist": [
+            "Ho usato almeno una volta ci si.",
+            "Gli aggettivi dopo si è sono al plurale.",
+            "Ho usato uno con il verbo al singolare.",
+            "Io e noi non compaiono mai.",
+            "Un lettore straniero capirebbe perché si fa così."
+          ],
+          "modelAnswer": "In Italia, quando si è invitati a cena, non ci si alza da tavola dopo il caffè. Il caffè, anzi, è l'inizio della seconda parte. Si parla, si apre una bottiglia dimenticata, si raccontano le stesse storie dell'anno prima.\n\nVerso mezzanotte uno guarda l'orologio e dice: «Si è fatto tardi». Nessuno si muove. È una formula, serve a far sapere che entro un'ora si andrà via.\n\nPoi ci si saluta, e qui lo straniero si perde. Ci si saluta in salotto, ci si risaluta all'ingresso e sulle scale ci si ricorda di una cosa importantissima. Se uno se ne va in fretta, i padroni di casa ci restano male: penseranno che si sia annoiato.\n\nCi si vuole bene così, con il cappotto addosso."
+        }
+      ]
+    },
+    {
+      "id": "c1-16-l5",
+      "title": "La voce di un altro",
+      "minutes": 10,
+      "goal": "You can recognise and write free indirect speech: a character's thoughts with no «pensò che».",
+      "takeaway": "Third person, past tenses, but the exclamations, the questions and the words are the character's own.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-16-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo al tempo giusto.",
+          "sentence": "Disse che ___ (tornare) il giorno dopo, e invece sparì.",
+          "answers": [
+            "sarebbe tornato",
+            "sarebbe tornata"
+          ],
+          "explanation": "The future seen from the past: condizionale passato."
+        },
+        {
+          "type": "reading",
+          "id": "c1-16-l5-e02",
+          "stage": "practise",
+          "instruction": "Leggi il racconto: quando parla il narratore e quando pensa Ettore?",
+          "title": "La sedia vuota",
+          "passage": "Ettore arrivò alle otto in punto e trovò la sala già piena. Otto in punto! Eppure sull'invito c'era scritto così, lo aveva letto tre volte. Tutti si voltarono. Benissimo, adesso lo guardavano anche.\n\nCercò un posto. In prima fila ce n'era uno libero, naturalmente, perché nessuno al mondo si siede volentieri in prima fila. Attraversò la sala scusandosi con persone a cui non aveva fatto niente. E quella signora con il cappello, doveva proprio tenere la borsa in mezzo ai piedi?\n\nSi sedette. Sul palco un uomo parlava di api. Di api? Ettore guardò l'invito. «Il futuro della città», diceva, sala B. Un momento. Che sala era, quella?\n\nL'uomo sul palco sorrise nella sua direzione. No, non poteva alzarsi adesso, con la signora, la borsa e tutto il resto. Del resto, a pensarci bene, che cosa sapeva lui delle api? Quasi nulla. Era una vergogna, alla sua età.\n\nQuando, un'ora dopo, chiesero se ci fossero domande, Ettore alzò la mano.",
+          "questions": [
+            {
+              "question": "Chi dice «Otto in punto!»?",
+              "options": [
+                "Il narratore, per informarci dell'orario.",
+                "Ettore, dentro di sé.",
+                "Una persona seduta in sala."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Ettore non se ne va?",
+              "options": [
+                "Si vergogna di disturbare di nuovo tutti.",
+                "È venuto apposta per sentire parlare di api.",
+                "La signora gli ha chiesto di restare seduto."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa è successo, in realtà?",
+              "options": [
+                "È arrivato con un'ora di ritardo.",
+                "Ha perso l'invito.",
+                "È entrato nella sala sbagliata."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa fa capire l'ultima frase?",
+              "options": [
+                "Ettore vuole protestare per l'errore.",
+                "Le api hanno finito per interessarlo.",
+                "Ettore è stanco e vuole uscire."
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "Otto in punto!, Un momento, Era una vergogna: nobody says Ettore pensò, and yet we hear him think."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-16-l5-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Tre modi di far parlare",
+          "body": "| modo | esempio |\n|---|---|\n| ==diretto== | Pensò: «Non posso alzarmi adesso». |\n| ==indiretto== | Pensò che non poteva alzarsi in quel momento. |\n| ==indiretto libero== | No, non poteva alzarsi ==adesso==. |\n\nThe free form keeps the **third person** and the **imperfetto**, and drops *pensò che*. *Adesso*, *domani*, questions, exclamations and sighs all stay.\n\n> The future becomes a condizionale passato: *Domani gli avrebbe telefonato. Forse.*",
+          "examples": [
+            {
+              "it": "Che cosa doveva fare, adesso?",
+              "en": "What was she supposed to do now?"
+            },
+            {
+              "it": "Ah, no, questa volta non ci sarebbe cascato.",
+              "en": "Oh no, this time he wasn't going to fall for it."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-16-l5-e04",
+          "stage": "practise",
+          "instruction": "Chi parla?",
+          "buckets": [
+            "il narratore",
+            "il personaggio, dentro di sé"
+          ],
+          "items": [
+            {
+              "text": "Marina chiuse la finestra e accese la luce.",
+              "bucket": 0
+            },
+            {
+              "text": "E adesso chi glielo diceva, a sua madre?",
+              "bucket": 1
+            },
+            {
+              "text": "Il treno partì con dieci minuti di ritardo.",
+              "bucket": 0
+            },
+            {
+              "text": "Dieci minuti! Figurarsi, era già un miracolo.",
+              "bucket": 1
+            },
+            {
+              "text": "Sul tavolo c'erano due bicchieri.",
+              "bucket": 0
+            },
+            {
+              "text": "Due bicchieri. Ma lui non viveva da solo?",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Questions, exclamations and spoken words like figurarsi belong to the character."
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l5-e05",
+          "stage": "practise",
+          "instruction": "Passa all'indiretto libero: togli «pensò» e le virgolette.",
+          "source": "Pensò: «Che cosa faccio, adesso?»",
+          "cue": "Che cosa…",
+          "answers": [
+            "Che cosa faceva, adesso?",
+            "Che cosa faceva adesso?",
+            "Che cosa avrebbe fatto, adesso?",
+            "Che cosa avrebbe fatto adesso?",
+            "Che cosa doveva fare, adesso?",
+            "Che cosa doveva fare adesso?"
+          ],
+          "explanation": "First person, present becomes third person, imperfetto; adesso and the question mark stay.",
+          "hint": "faccio → …"
+        },
+        {
+          "type": "transform",
+          "id": "c1-16-l5-e06",
+          "stage": "practise",
+          "instruction": "Passa all'indiretto libero.",
+          "source": "Pensò: «Domani gli telefonerò.»",
+          "cue": "Domani…",
+          "answers": [
+            "Domani gli avrebbe telefonato.",
+            "Domani gli avrebbe telefonato, certo."
+          ],
+          "explanation": "The future seen from the past: condizionale passato. Domani stays, because we are inside the character's head.",
+          "hint": "condizionale passato"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-16-l5-e07",
+          "stage": "practise",
+          "instruction": "Trova la frase in indiretto libero.",
+          "prompt": "Quale frase ci fa sentire il pensiero di Nora senza dirlo?",
+          "options": [
+            "Nora pensò che la festa era noiosa.",
+            "«Che noia», pensò Nora guardando l'orologio.",
+            "Nora si annoiava e uscì sul balcone a prendere aria.",
+            "Nora guardò l'orologio. Le dieci. Ma non finiva mai, quella festa?"
+          ],
+          "answer": 3,
+          "explanation": "No pensò and no quotation marks, but the impatience is hers: ma non finiva mai?"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-16-l5-e08",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Continua a voce, in terza persona e senza mai dire «pensò»: Livia aprì la porta di casa e trovò la luce accesa. Eppure…",
+          "keywords": [
+            "eppure|ma|no|possibile|strano",
+            "aveva|era|c'era|poteva",
+            "chi|che cosa|dove|perché"
+          ],
+          "modelAnswer": "Eppure l'aveva spenta, ne era sicura. O no? Livia restò sulla soglia con le chiavi in mano. Dalla cucina veniva un rumore di piatti. Ladri che lavavano i piatti? Possibile? Fece un passo. E se era sua sorella? No, sua sorella non aveva mai lavato un piatto in vita sua. Si affacciò. Sua madre, naturalmente. E chi altro poteva essere, con due ore di anticipo e senza telefonare?"
+        },
+        {
+          "type": "free_write",
+          "id": "c1-16-l5-e09",
+          "stage": "use",
+          "prompt": "Scrivi una scena di 120–150 parole in terza persona e al passato: qualcuno aspetta (una telefonata, un esame, una persona). Alterna il narratore e i pensieri del personaggio, senza mai usare pensò, si chiese o le virgolette.",
+          "minWords": 120,
+          "checklist": [
+            "La scena è in terza persona, al passato.",
+            "Ci sono almeno tre pensieri in indiretto libero.",
+            "Ho tenuto adesso, domani, le domande e le esclamazioni del personaggio.",
+            "Pensò e si chiese non compaiono.",
+            "Dai pensieri si capisce il carattere di chi aspetta."
+          ],
+          "modelAnswer": "Il medico aveva detto alle tre. Erano le tre e venti. Che cosa voleva dire, venti minuti? Niente, voleva dire. I medici erano sempre in ritardo, lo sapevano tutti.\n\nDario prese una rivista. Parlava di barche. Da quanto tempo era lì, quella rivista? Nella fotografia c'era un attore morto da anni. Ecco, un bel segno. No, che sciocchezza: era solo una rivista vecchia.\n\nDi fronte a lui una bambina mangiava un biscotto e lo fissava. Aveva una macchia sulla camicia, forse? Controllò. Nessuna macchia. La bambina, allora, gli sorrise e gli offrì l'altra metà. La prese. Era umida, ma non era il momento di fare i difficili.\n\nLa porta si aprì. «Signor Lodi?» Dario si alzò così in fretta che la rivista cadde. Il medico sorrideva. Sorrideva, vero? Sì, sorrideva. Alla bambina, però."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "id": "lib-a-c1-07",
+  "level": "ASC",
+  "title": "Ascolti lunghi",
+  "objective": "Alla fine dell'unità hai seguito 4 registrazioni di circa 200 parole, con le loro svolte e i loro sottintesi.",
+  "grammarFocus": "Ascolto esteso: scopo di chi parla, svolte del discorso, sottintesi.",
+  "lessons": [
+    {
+      "id": "lib-a-c1-07-l1",
+      "title": "La biblioteca di notte",
+      "minutes": 10,
+      "goal": "Seguire una registrazione lunga e capire anche quello che resta sottinteso.",
+      "takeaway": "Segui le svolte del discorso: però, anzi, detto questo.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-07-l1-e1",
+          "stage": "learn",
+          "title": "Ascoltare a lungo",
+          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l1-e2",
+          "stage": "practise",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "question": "Chi non si aspettava di vedere, la direttrice?",
+          "options": [
+            "Studenti che preparano gli esami fino a tardi e chiedono silenzio.",
+            "Persone che lavorano di notte o che non riescono a dormire.",
+            "Il sindaco e i suoi collaboratori."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l1-e3",
+          "stage": "practise",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "question": "Che cosa risponde alla domanda sui costi?",
+          "options": [
+            "Si offende, perché la trova una domanda antipatica.",
+            "Ammette che sarebbe stato meglio comprare altri libri.",
+            "La accetta e dà un paragone preciso."
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l1-e4",
+          "stage": "practise",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "question": "Perché dice che chi finge di leggere «va benissimo»?",
+          "options": [
+            "Perché molti cercano soprattutto compagnia e un posto accogliente.",
+            "Perché le statistiche contano anche chi non apre nemmeno un libro.",
+            "Perché non se ne accorge nessuno."
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l1-e5",
+          "stage": "practise",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "question": "Che cosa l'ha convinta a non ridurre l'orario?",
+          "options": [
+            "La paura delle critiche del sindaco sui giornali.",
+            "Un ragazzo che non voleva tornare a casa.",
+            "Il numero degli iscritti, cresciuto a febbraio."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c1",
+          "stage": "learn",
+          "front": "in diretta",
+          "back": "live (on air)",
+          "example": "Buonasera, siamo in diretta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c2",
+          "stage": "learn",
+          "front": "fingere",
+          "back": "to pretend",
+          "example": "Altri fingono, e va benissimo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c3",
+          "stage": "learn",
+          "front": "il lampione",
+          "back": "street lamp"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c4",
+          "stage": "learn",
+          "front": "detto questo",
+          "back": "that said",
+          "example": "Detto questo, non ho cambiato idea."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c5",
+          "stage": "learn",
+          "front": "il custode",
+          "back": "caretaker",
+          "example": "Certe sere siamo io, il custode e un gatto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l1-c6",
+          "stage": "learn",
+          "front": "la tessera",
+          "back": "card, membership card",
+          "example": "— Il gatto ha la tessera numero uno."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-07-l2",
+      "title": "Il giardino condiviso",
+      "minutes": 10,
+      "goal": "Seguire una registrazione lunga e capire anche quello che resta sottinteso.",
+      "takeaway": "Segui le svolte del discorso: però, anzi, detto questo.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-07-l2-e1",
+          "stage": "learn",
+          "title": "Ascoltare a lungo",
+          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l2-e2",
+          "stage": "practise",
+          "audioText": "Allora, il terreno dietro la scuola: io dico orto. Pomodori, insalata, i bambini che imparano da dove viene quello che mangiano. — I bambini imparano che ad agosto la scuola è chiusa e i pomodori muoiono. — Ci sarebbero i turni dei genitori. — I turni dei genitori. Pietro, tu c'eri quando abbiamo provato a fare i turni per la festa? — Quella era una festa. — Appunto: durava un pomeriggio. — Va bene, sentiamo la tua proposta. — Alberi. Quattro alberi grandi e due panchine. Si piantano una volta, d'estate fanno ombra, e se ce ne dimentichiamo per un mese sono pure contenti. — E per vederli grandi aspettiamo quindici anni. — I miei figli no, i loro compagni più piccoli nemmeno. Però qualcuno ci si siederà sotto. — Sì, bello, ma ai genitori come glielo spieghi? Date cento euro per l'ombra dei nipoti? — In effetti, detta così… — Ecco. Loro vogliono una cosa da vedere a giugno. — E se facessimo gli alberi e, nel frattempo, delle cassette con le erbe? Basilico, menta, rosmarino: a giugno profumano, e se ad agosto muore il basilico, pazienza. — Cassette. — Quattro. Una per classe. — Il rosmarino resiste anche ad agosto. — Vedi che stai già scegliendo le piante? — Non sto scegliendo niente. Dico solo che il basilico, al sole, dietro la palestra, brucia.",
+          "question": "Qual è l'obiezione principale all'orto?",
+          "options": [
+            "I bambini a casa non mangiano volentieri le verdure.",
+            "D'estate nessuno se ne occuperebbe.",
+            "Il terreno è troppo piccolo per i pomodori."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l2-e3",
+          "stage": "practise",
+          "audioText": "Allora, il terreno dietro la scuola: io dico orto. Pomodori, insalata, i bambini che imparano da dove viene quello che mangiano. — I bambini imparano che ad agosto la scuola è chiusa e i pomodori muoiono. — Ci sarebbero i turni dei genitori. — I turni dei genitori. Pietro, tu c'eri quando abbiamo provato a fare i turni per la festa? — Quella era una festa. — Appunto: durava un pomeriggio. — Va bene, sentiamo la tua proposta. — Alberi. Quattro alberi grandi e due panchine. Si piantano una volta, d'estate fanno ombra, e se ce ne dimentichiamo per un mese sono pure contenti. — E per vederli grandi aspettiamo quindici anni. — I miei figli no, i loro compagni più piccoli nemmeno. Però qualcuno ci si siederà sotto. — Sì, bello, ma ai genitori come glielo spieghi? Date cento euro per l'ombra dei nipoti? — In effetti, detta così… — Ecco. Loro vogliono una cosa da vedere a giugno. — E se facessimo gli alberi e, nel frattempo, delle cassette con le erbe? Basilico, menta, rosmarino: a giugno profumano, e se ad agosto muore il basilico, pazienza. — Cassette. — Quattro. Una per classe. — Il rosmarino resiste anche ad agosto. — Vedi che stai già scegliendo le piante? — Non sto scegliendo niente. Dico solo che il basilico, al sole, dietro la palestra, brucia.",
+          "question": "Perché si nomina la festa?",
+          "options": [
+            "Per ricordare che i turni non avevano funzionato.",
+            "Per proporre di raccogliere soldi nello stesso modo dell'anno prima.",
+            "Perché quel giorno pioveva."
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l2-e4",
+          "stage": "practise",
+          "audioText": "Allora, il terreno dietro la scuola: io dico orto. Pomodori, insalata, i bambini che imparano da dove viene quello che mangiano. — I bambini imparano che ad agosto la scuola è chiusa e i pomodori muoiono. — Ci sarebbero i turni dei genitori. — I turni dei genitori. Pietro, tu c'eri quando abbiamo provato a fare i turni per la festa? — Quella era una festa. — Appunto: durava un pomeriggio. — Va bene, sentiamo la tua proposta. — Alberi. Quattro alberi grandi e due panchine. Si piantano una volta, d'estate fanno ombra, e se ce ne dimentichiamo per un mese sono pure contenti. — E per vederli grandi aspettiamo quindici anni. — I miei figli no, i loro compagni più piccoli nemmeno. Però qualcuno ci si siederà sotto. — Sì, bello, ma ai genitori come glielo spieghi? Date cento euro per l'ombra dei nipoti? — In effetti, detta così… — Ecco. Loro vogliono una cosa da vedere a giugno. — E se facessimo gli alberi e, nel frattempo, delle cassette con le erbe? Basilico, menta, rosmarino: a giugno profumano, e se ad agosto muore il basilico, pazienza. — Cassette. — Quattro. Una per classe. — Il rosmarino resiste anche ad agosto. — Vedi che stai già scegliendo le piante? — Non sto scegliendo niente. Dico solo che il basilico, al sole, dietro la palestra, brucia.",
+          "question": "Qual è il punto debole degli alberi, secondo Pietro?",
+          "options": [
+            "Le radici potrebbero rovinare la palestra e le panchine.",
+            "I genitori pagherebbero per un risultato lontano.",
+            "Fanno troppa ombra sulla scuola."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l2-e5",
+          "stage": "practise",
+          "audioText": "Allora, il terreno dietro la scuola: io dico orto. Pomodori, insalata, i bambini che imparano da dove viene quello che mangiano. — I bambini imparano che ad agosto la scuola è chiusa e i pomodori muoiono. — Ci sarebbero i turni dei genitori. — I turni dei genitori. Pietro, tu c'eri quando abbiamo provato a fare i turni per la festa? — Quella era una festa. — Appunto: durava un pomeriggio. — Va bene, sentiamo la tua proposta. — Alberi. Quattro alberi grandi e due panchine. Si piantano una volta, d'estate fanno ombra, e se ce ne dimentichiamo per un mese sono pure contenti. — E per vederli grandi aspettiamo quindici anni. — I miei figli no, i loro compagni più piccoli nemmeno. Però qualcuno ci si siederà sotto. — Sì, bello, ma ai genitori come glielo spieghi? Date cento euro per l'ombra dei nipoti? — In effetti, detta così… — Ecco. Loro vogliono una cosa da vedere a giugno. — E se facessimo gli alberi e, nel frattempo, delle cassette con le erbe? Basilico, menta, rosmarino: a giugno profumano, e se ad agosto muore il basilico, pazienza. — Cassette. — Quattro. Una per classe. — Il rosmarino resiste anche ad agosto. — Vedi che stai già scegliendo le piante? — Non sto scegliendo niente. Dico solo che il basilico, al sole, dietro la palestra, brucia.",
+          "question": "Che cosa si capisce dalla battuta finale di Pietro?",
+          "options": [
+            "È ancora deciso a piantare soltanto pomodori.",
+            "Ha accettato l'idea, ma non vuole ammetterlo.",
+            "Non sa niente di piante e vorrebbe un esperto."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c1",
+          "stage": "learn",
+          "front": "condiviso",
+          "back": "shared"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c2",
+          "stage": "learn",
+          "front": "la panchina",
+          "back": "bench"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c3",
+          "stage": "learn",
+          "front": "detta così",
+          "back": "put like that",
+          "example": "Detta così, sembra una pessima idea."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c4",
+          "stage": "learn",
+          "front": "nel frattempo",
+          "back": "in the meantime",
+          "example": "Nel frattempo prepariamo la cena."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c5",
+          "stage": "learn",
+          "front": "resistere",
+          "back": "to hold out, to survive"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l2-c6",
+          "stage": "learn",
+          "front": "la cassetta",
+          "back": "box, crate"
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-07-l3",
+      "title": "Lezione di cucina, o quasi",
+      "minutes": 10,
+      "goal": "Seguire una registrazione lunga e capire anche quello che resta sottinteso.",
+      "takeaway": "Segui le svolte del discorso: però, anzi, detto questo.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-07-l3-e1",
+          "stage": "learn",
+          "title": "Ascoltare a lungo",
+          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l3-e2",
+          "stage": "practise",
+          "audioText": "Buongiorno a tutti e benvenuti. Oggi avrei dovuto insegnarvi il risotto, e lo farò, ma prima vi racconto perché per vent'anni l'ho sbagliato. Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine. Seguivo la ricetta di mia madre alla lettera. E ogni volta, assaggiandolo, pensavo: non è il suo. Un giorno, esasperata, le ho chiesto di cucinarlo davanti a me. Mi sono messa lì con il quaderno. Lei ha tostato il riso, ha versato il vino, e poi ha fatto una cosa che nella ricetta non c'era: si è seduta. Si è seduta accanto alla pentola e ha cominciato a mescolare piano, senza guardarla, raccontandomi della vicina. Quaranta domande, le ho fatto. Quanto brodo? Finché ne vuole. Quanto tempo? Finché è pronto. Ma mamma, come fai a sapere quando è pronto? E lei: smette di fare rumore. Ecco. Ci avevo messo vent'anni a non sentirlo, perché mentre cucinavo rispondevo al telefono, apparecchiavo, controllavo i compiti. La ricetta era completa. Ero io che mancavo. Quindi oggi, prima regola: i telefoni nel cestino, quello all'ingresso. Seconda regola: ognuno si prenda uno sgabello. La terza ve la dico dopo, se il risotto ce la merita. Qualcuno ha domande? No, il parmigiano si mette alla fine, a fuoco spento, e chi lo mette prima va a lavare i piatti.",
+          "question": "Che cosa mancava al risotto di chi parla?",
+          "options": [
+            "Un ingrediente che la madre non aveva mai voluto rivelare.",
+            "Il brodo giusto.",
+            "L'attenzione di chi lo cucinava."
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l3-e3",
+          "stage": "practise",
+          "audioText": "Buongiorno a tutti e benvenuti. Oggi avrei dovuto insegnarvi il risotto, e lo farò, ma prima vi racconto perché per vent'anni l'ho sbagliato. Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine. Seguivo la ricetta di mia madre alla lettera. E ogni volta, assaggiandolo, pensavo: non è il suo. Un giorno, esasperata, le ho chiesto di cucinarlo davanti a me. Mi sono messa lì con il quaderno. Lei ha tostato il riso, ha versato il vino, e poi ha fatto una cosa che nella ricetta non c'era: si è seduta. Si è seduta accanto alla pentola e ha cominciato a mescolare piano, senza guardarla, raccontandomi della vicina. Quaranta domande, le ho fatto. Quanto brodo? Finché ne vuole. Quanto tempo? Finché è pronto. Ma mamma, come fai a sapere quando è pronto? E lei: smette di fare rumore. Ecco. Ci avevo messo vent'anni a non sentirlo, perché mentre cucinavo rispondevo al telefono, apparecchiavo, controllavo i compiti. La ricetta era completa. Ero io che mancavo. Quindi oggi, prima regola: i telefoni nel cestino, quello all'ingresso. Seconda regola: ognuno si prenda uno sgabello. La terza ve la dico dopo, se il risotto ce la merita. Qualcuno ha domande? No, il parmigiano si mette alla fine, a fuoco spento, e chi lo mette prima va a lavare i piatti.",
+          "question": "Come capisce la madre che il risotto è pronto?",
+          "options": [
+            "Conta i minuti sull'orologio mentre chiacchiera della vicina.",
+            "Lo capisce dal suono della pentola.",
+            "Lo assaggia ogni volta che aggiunge il brodo."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l3-e4",
+          "stage": "practise",
+          "audioText": "Buongiorno a tutti e benvenuti. Oggi avrei dovuto insegnarvi il risotto, e lo farò, ma prima vi racconto perché per vent'anni l'ho sbagliato. Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine. Seguivo la ricetta di mia madre alla lettera. E ogni volta, assaggiandolo, pensavo: non è il suo. Un giorno, esasperata, le ho chiesto di cucinarlo davanti a me. Mi sono messa lì con il quaderno. Lei ha tostato il riso, ha versato il vino, e poi ha fatto una cosa che nella ricetta non c'era: si è seduta. Si è seduta accanto alla pentola e ha cominciato a mescolare piano, senza guardarla, raccontandomi della vicina. Quaranta domande, le ho fatto. Quanto brodo? Finché ne vuole. Quanto tempo? Finché è pronto. Ma mamma, come fai a sapere quando è pronto? E lei: smette di fare rumore. Ecco. Ci avevo messo vent'anni a non sentirlo, perché mentre cucinavo rispondevo al telefono, apparecchiavo, controllavo i compiti. La ricetta era completa. Ero io che mancavo. Quindi oggi, prima regola: i telefoni nel cestino, quello all'ingresso. Seconda regola: ognuno si prenda uno sgabello. La terza ve la dico dopo, se il risotto ce la merita. Qualcuno ha domande? No, il parmigiano si mette alla fine, a fuoco spento, e chi lo mette prima va a lavare i piatti.",
+          "question": "Che cosa vuol dire «Lo sbagliavo benissimo»?",
+          "options": [
+            "Sbagliava apposta, per far ridere gli ospiti a tavola.",
+            "Bruciava sempre il riso.",
+            "Seguiva tutte le regole, ma il risultato non la convinceva."
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l3-e5",
+          "stage": "practise",
+          "audioText": "Buongiorno a tutti e benvenuti. Oggi avrei dovuto insegnarvi il risotto, e lo farò, ma prima vi racconto perché per vent'anni l'ho sbagliato. Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine. Seguivo la ricetta di mia madre alla lettera. E ogni volta, assaggiandolo, pensavo: non è il suo. Un giorno, esasperata, le ho chiesto di cucinarlo davanti a me. Mi sono messa lì con il quaderno. Lei ha tostato il riso, ha versato il vino, e poi ha fatto una cosa che nella ricetta non c'era: si è seduta. Si è seduta accanto alla pentola e ha cominciato a mescolare piano, senza guardarla, raccontandomi della vicina. Quaranta domande, le ho fatto. Quanto brodo? Finché ne vuole. Quanto tempo? Finché è pronto. Ma mamma, come fai a sapere quando è pronto? E lei: smette di fare rumore. Ecco. Ci avevo messo vent'anni a non sentirlo, perché mentre cucinavo rispondevo al telefono, apparecchiavo, controllavo i compiti. La ricetta era completa. Ero io che mancavo. Quindi oggi, prima regola: i telefoni nel cestino, quello all'ingresso. Seconda regola: ognuno si prenda uno sgabello. La terza ve la dico dopo, se il risotto ce la merita. Qualcuno ha domande? No, il parmigiano si mette alla fine, a fuoco spento, e chi lo mette prima va a lavare i piatti.",
+          "question": "Perché chiede di lasciare i telefoni nel cestino?",
+          "options": [
+            "Per far stare gli allievi davanti alla pentola con la testa e con le orecchie.",
+            "Per evitare che qualcuno copi la ricetta.",
+            "Per paura che si sporchino di brodo."
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c1",
+          "stage": "learn",
+          "front": "alla lettera",
+          "back": "to the letter",
+          "example": "Ho seguito le istruzioni alla lettera."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c2",
+          "stage": "learn",
+          "front": "sia chiaro",
+          "back": "let me be clear",
+          "example": "Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c3",
+          "stage": "learn",
+          "front": "esasperato",
+          "back": "exasperated"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c4",
+          "stage": "learn",
+          "front": "tostare",
+          "back": "to toast"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c5",
+          "stage": "learn",
+          "front": "lo sgabello",
+          "back": "stool",
+          "example": "Seconda regola: ognuno si prenda uno sgabello."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l3-c6",
+          "stage": "learn",
+          "front": "a fuoco spento",
+          "back": "with the heat off",
+          "example": "Il burro si aggiunge a fuoco spento."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-07-l4",
+      "title": "Due versioni del ponte",
+      "minutes": 10,
+      "goal": "Seguire una registrazione lunga e capire anche quello che resta sottinteso.",
+      "takeaway": "Segui le svolte del discorso: però, anzi, detto questo.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-07-l4-e1",
+          "stage": "learn",
+          "title": "Ascoltare a lungo",
+          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l4-e2",
+          "stage": "practise",
+          "audioText": "Tu la storia del ponte la sai, no? — Quale, quella del diavolo? — Quella. Il ponte crollava ogni notte, il costruttore disperato fa un patto: il diavolo lo finisce entro l'alba, e in cambio si prende la prima anima che passa. — E fanno passare un cane. — Un maiale, da noi. — Al mio paese è un cane. E la stessa identica storia, guarda, la raccontano in mezza Europa. — Ma davvero? Io ci ero cresciuto, con quel maiale. Pensavo fosse roba nostra. — È anche vostra. Ogni posto ha il suo ponte, e ogni ponte sembrava impossibile. — Sì, però un po' mi dispiace. — E perché? Pensa a chi la raccontava. Hai un fiume che ti porta via tre ponti in dieci anni, poi arriva uno che ne fa uno che resta. Non hai le parole per spiegare come. Che cosa dici? — Che c'è di mezzo il diavolo. — Appunto. È un complimento all'ingegnere. — E il maiale? — Il maiale è la parte più seria. Vuol dire: siamo stati aiutati, ma il prezzo non l'abbiamo pagato noi. — Mamma mia. E io che a mia figlia la racconto per farla addormentare. — E funziona? — No. Vuole sapere che fine ha fatto il maiale. — Eh. Tua figlia ha capito tutto.",
+          "question": "Che cosa scopre chi conosceva la versione con il maiale?",
+          "options": [
+            "Che la storia non appartiene soltanto al suo paese.",
+            "Che il ponte del suo paese è crollato davvero più di una volta.",
+            "Che la versione giusta è quella con il cane."
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l4-e3",
+          "stage": "practise",
+          "audioText": "Tu la storia del ponte la sai, no? — Quale, quella del diavolo? — Quella. Il ponte crollava ogni notte, il costruttore disperato fa un patto: il diavolo lo finisce entro l'alba, e in cambio si prende la prima anima che passa. — E fanno passare un cane. — Un maiale, da noi. — Al mio paese è un cane. E la stessa identica storia, guarda, la raccontano in mezza Europa. — Ma davvero? Io ci ero cresciuto, con quel maiale. Pensavo fosse roba nostra. — È anche vostra. Ogni posto ha il suo ponte, e ogni ponte sembrava impossibile. — Sì, però un po' mi dispiace. — E perché? Pensa a chi la raccontava. Hai un fiume che ti porta via tre ponti in dieci anni, poi arriva uno che ne fa uno che resta. Non hai le parole per spiegare come. Che cosa dici? — Che c'è di mezzo il diavolo. — Appunto. È un complimento all'ingegnere. — E il maiale? — Il maiale è la parte più seria. Vuol dire: siamo stati aiutati, ma il prezzo non l'abbiamo pagato noi. — Mamma mia. E io che a mia figlia la racconto per farla addormentare. — E funziona? — No. Vuole sapere che fine ha fatto il maiale. — Eh. Tua figlia ha capito tutto.",
+          "question": "Come si spiega, secondo l'altra persona, la presenza del diavolo?",
+          "options": [
+            "Serviva a spaventare i bambini che giocavano vicino al fiume.",
+            "Serviva a dire che l'opera sembrava superare le forze umane.",
+            "Serviva a criticare un costruttore poco onesto."
+          ],
+          "answer": 1,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l4-e4",
+          "stage": "practise",
+          "audioText": "Tu la storia del ponte la sai, no? — Quale, quella del diavolo? — Quella. Il ponte crollava ogni notte, il costruttore disperato fa un patto: il diavolo lo finisce entro l'alba, e in cambio si prende la prima anima che passa. — E fanno passare un cane. — Un maiale, da noi. — Al mio paese è un cane. E la stessa identica storia, guarda, la raccontano in mezza Europa. — Ma davvero? Io ci ero cresciuto, con quel maiale. Pensavo fosse roba nostra. — È anche vostra. Ogni posto ha il suo ponte, e ogni ponte sembrava impossibile. — Sì, però un po' mi dispiace. — E perché? Pensa a chi la raccontava. Hai un fiume che ti porta via tre ponti in dieci anni, poi arriva uno che ne fa uno che resta. Non hai le parole per spiegare come. Che cosa dici? — Che c'è di mezzo il diavolo. — Appunto. È un complimento all'ingegnere. — E il maiale? — Il maiale è la parte più seria. Vuol dire: siamo stati aiutati, ma il prezzo non l'abbiamo pagato noi. — Mamma mia. E io che a mia figlia la racconto per farla addormentare. — E funziona? — No. Vuole sapere che fine ha fatto il maiale. — Eh. Tua figlia ha capito tutto.",
+          "question": "Che cosa rappresenta il maiale?",
+          "options": [
+            "La ricchezza del paese prima della costruzione.",
+            "L'intelligenza del diavolo.",
+            "Qualcuno che paga al posto degli altri."
+          ],
+          "answer": 2,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-07-l4-e5",
+          "stage": "practise",
+          "audioText": "Tu la storia del ponte la sai, no? — Quale, quella del diavolo? — Quella. Il ponte crollava ogni notte, il costruttore disperato fa un patto: il diavolo lo finisce entro l'alba, e in cambio si prende la prima anima che passa. — E fanno passare un cane. — Un maiale, da noi. — Al mio paese è un cane. E la stessa identica storia, guarda, la raccontano in mezza Europa. — Ma davvero? Io ci ero cresciuto, con quel maiale. Pensavo fosse roba nostra. — È anche vostra. Ogni posto ha il suo ponte, e ogni ponte sembrava impossibile. — Sì, però un po' mi dispiace. — E perché? Pensa a chi la raccontava. Hai un fiume che ti porta via tre ponti in dieci anni, poi arriva uno che ne fa uno che resta. Non hai le parole per spiegare come. Che cosa dici? — Che c'è di mezzo il diavolo. — Appunto. È un complimento all'ingegnere. — E il maiale? — Il maiale è la parte più seria. Vuol dire: siamo stati aiutati, ma il prezzo non l'abbiamo pagato noi. — Mamma mia. E io che a mia figlia la racconto per farla addormentare. — E funziona? — No. Vuole sapere che fine ha fatto il maiale. — Eh. Tua figlia ha capito tutto.",
+          "question": "Perché «tua figlia ha capito tutto»?",
+          "options": [
+            "Fa la domanda più importante, quella su chi ci ha rimesso.",
+            "Conosce già tutte le versioni che si raccontano in Europa.",
+            "Si addormenta appena sente la storia."
+          ],
+          "answer": 0,
+          "explanation": "Riascolta la battuta che contiene la risposta e quella subito prima: insieme dicono perché."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c1",
+          "stage": "learn",
+          "front": "crollare",
+          "back": "to collapse",
+          "example": "Il ponte è crollato durante la piena."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c2",
+          "stage": "learn",
+          "front": "il patto",
+          "back": "pact, deal"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c3",
+          "stage": "learn",
+          "front": "identico",
+          "back": "identical"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c4",
+          "stage": "learn",
+          "front": "esserci di mezzo",
+          "back": "to be involved",
+          "example": "Qui c'è di mezzo un avvocato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c5",
+          "stage": "learn",
+          "front": "che fine ha fatto",
+          "back": "what became of",
+          "example": "Che fine ha fatto il tuo ombrello?"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-07-l4-c6",
+          "stage": "learn",
+          "front": "rimetterci",
+          "back": "to lose out",
+          "example": "Alla fine ci ho rimesso io."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "in diretta",
+      "en": "live (on air)",
+      "example": "Buonasera, siamo in diretta."
+    },
+    {
+      "it": "fingere",
+      "en": "to pretend",
+      "example": "Altri fingono, e va benissimo."
+    },
+    {
+      "it": "il lampione",
+      "en": "street lamp"
+    },
+    {
+      "it": "detto questo",
+      "en": "that said",
+      "example": "Detto questo, non ho cambiato idea."
+    },
+    {
+      "it": "il custode",
+      "en": "caretaker",
+      "example": "Certe sere siamo io, il custode e un gatto."
+    },
+    {
+      "it": "la tessera",
+      "en": "card, membership card",
+      "example": "— Il gatto ha la tessera numero uno."
+    },
+    {
+      "it": "condiviso",
+      "en": "shared"
+    },
+    {
+      "it": "la panchina",
+      "en": "bench"
+    },
+    {
+      "it": "detta così",
+      "en": "put like that",
+      "example": "Detta così, sembra una pessima idea."
+    },
+    {
+      "it": "nel frattempo",
+      "en": "in the meantime",
+      "example": "Nel frattempo prepariamo la cena."
+    },
+    {
+      "it": "resistere",
+      "en": "to hold out, to survive"
+    },
+    {
+      "it": "la cassetta",
+      "en": "box, crate"
+    },
+    {
+      "it": "alla lettera",
+      "en": "to the letter",
+      "example": "Ho seguito le istruzioni alla lettera."
+    },
+    {
+      "it": "sia chiaro",
+      "en": "let me be clear",
+      "example": "Lo sbagliavo benissimo, sia chiaro: con il brodo giusto, il riso giusto, il burro freddo alla fine."
+    },
+    {
+      "it": "esasperato",
+      "en": "exasperated"
+    },
+    {
+      "it": "tostare",
+      "en": "to toast"
+    },
+    {
+      "it": "lo sgabello",
+      "en": "stool",
+      "example": "Seconda regola: ognuno si prenda uno sgabello."
+    },
+    {
+      "it": "a fuoco spento",
+      "en": "with the heat off",
+      "example": "Il burro si aggiunge a fuoco spento."
+    },
+    {
+      "it": "crollare",
+      "en": "to collapse",
+      "example": "Il ponte è crollato durante la piena."
+    },
+    {
+      "it": "il patto",
+      "en": "pact, deal"
+    },
+    {
+      "it": "identico",
+      "en": "identical"
+    },
+    {
+      "it": "esserci di mezzo",
+      "en": "to be involved",
+      "example": "Qui c'è di mezzo un avvocato."
+    },
+    {
+      "it": "che fine ha fatto",
+      "en": "what became of",
+      "example": "Che fine ha fatto il tuo ombrello?"
+    },
+    {
+      "it": "rimetterci",
+      "en": "to lose out",
+      "example": "Alla fine ci ho rimesso io."
+    }
+  ]
+}
