@@ -779,6 +779,1007 @@
    ],
    "why": "Entrare has two nouns: l'entrata and l'ingresso.",
    "level": "B2"
+  },
+  {
+   "id": "f60",
+   "s": "Mio zio fa il ___ in un ristorante di pesce.",
+   "en": "from “cucinare”",
+   "answer": "cuoco",
+   "wrong": [
+    "cucinista",
+    "cucinatore",
+    "cucina"
+   ],
+   "why": "Cucinare and la cucina, but the person is il cuoco, la cuoca.",
+   "level": "A2"
+  },
+  {
+   "id": "f61",
+   "s": "Compro il pane in una ___ sotto casa.",
+   "en": "from “pane”",
+   "answer": "panetteria",
+   "wrong": [
+    "panificia",
+    "paneria",
+    "panatteria"
+   ],
+   "why": "-eria names many shops: panetteria, pizzeria, gelateria, libreria.",
+   "level": "A2"
+  },
+  {
+   "id": "f62",
+   "s": "In questa ___ si mangia bene e si spende poco.",
+   "en": "from “pizza”",
+   "answer": "pizzeria",
+   "wrong": [
+    "pizzaiolo",
+    "pizzaria",
+    "pizzetteria"
+   ],
+   "why": "Pizza, pizzeria; the man who makes it is il pizzaiolo.",
+   "level": "A2"
+  },
+  {
+   "id": "f63",
+   "s": "Il ___ sforna duecento pizze ogni sera.",
+   "en": "from “pizza”",
+   "answer": "pizzaiolo",
+   "wrong": [
+    "pizzista",
+    "pizzeria",
+    "pizziere"
+   ],
+   "why": "-aiolo names a trade: pizzaiolo, barcaiolo.",
+   "level": "A2"
+  },
+  {
+   "id": "f64",
+   "s": "Andiamo in ___ a comprare un romanzo.",
+   "en": "from “libro”",
+   "answer": "libreria",
+   "wrong": [
+    "biblioteca",
+    "librario",
+    "libraria"
+   ],
+   "why": "Libreria is the shop (and the bookcase); you borrow books in a biblioteca.",
+   "level": "A2"
+  },
+  {
+   "id": "f65",
+   "s": "Ho chiesto al ___ una medicina per la tosse.",
+   "en": "from “farmacia”",
+   "answer": "farmacista",
+   "wrong": [
+    "farmaciere",
+    "farmacaio",
+    "farmaco"
+   ],
+   "why": "-ista names jobs for men and women alike: il farmacista, la farmacista.",
+   "level": "A2"
+  },
+  {
+   "id": "f66",
+   "s": "Il ___ mi ha tagliato i capelli troppo corti.",
+   "en": "from “barba”",
+   "answer": "barbiere",
+   "wrong": [
+    "barbista",
+    "barbaio",
+    "barbatore"
+   ],
+   "why": "-iere: barbiere, cameriere, infermiere.",
+   "level": "A2"
+  },
+  {
+   "id": "f67",
+   "s": "Mia sorella fa l'___ all'ospedale di Pisa.",
+   "en": "from “infermo”",
+   "answer": "infermiera",
+   "wrong": [
+    "infermista",
+    "infermaia",
+    "infermeria"
+   ],
+   "why": "Infermiere, infermiera; infermeria is the sick room.",
+   "level": "A2"
+  },
+  {
+   "id": "f68",
+   "s": "Il ___ ci ha portato il menù.",
+   "en": "from “camera”",
+   "answer": "cameriere",
+   "wrong": [
+    "camerino",
+    "camerista",
+    "cameratore"
+   ],
+   "why": "Cameriere once served in the rooms of a house, now at table.",
+   "level": "A2"
+  },
+  {
+   "id": "f69",
+   "s": "Il ___ passa ogni mattina con le lettere.",
+   "en": "from “posta”",
+   "answer": "postino",
+   "wrong": [
+    "postiere",
+    "postista",
+    "postale"
+   ],
+   "why": "Posta, il postino, la postina.",
+   "level": "A2"
+  },
+  {
+   "id": "f70",
+   "s": "Mia cugina fa la ___ in una squadra di pallavolo.",
+   "en": "from “giocare”",
+   "answer": "giocatrice",
+   "wrong": [
+    "giocatora",
+    "giochista",
+    "giocattolo"
+   ],
+   "why": "-tore for a man, -trice for a woman: giocatore, giocatrice. Giocattolo is a toy.",
+   "level": "A2"
+  },
+  {
+   "id": "f71",
+   "s": "Mio fratello è ancora uno ___: dà il primo esame a giugno.",
+   "en": "from “studiare”",
+   "answer": "studente",
+   "wrong": [
+    "studiante",
+    "studiatore",
+    "studioso"
+   ],
+   "why": "Studente, studentessa. Uno studioso is a scholar.",
+   "level": "A2"
+  },
+  {
+   "id": "f72",
+   "s": "Quel ___ canta benissimo.",
+   "en": "from “cantare”",
+   "answer": "cantante",
+   "wrong": [
+    "cantatore",
+    "cantista",
+    "canzone"
+   ],
+   "why": "Cantante is the same for a man and a woman: il cantante, la cantante.",
+   "level": "A2"
+  },
+  {
+   "id": "f73",
+   "s": "L'___ di italiano ci dà pochi compiti.",
+   "en": "from “insegnare”",
+   "answer": "insegnante",
+   "wrong": [
+    "insegnatore",
+    "insegnista",
+    "insegnamento"
+   ],
+   "why": "-ante: the person who does it. Insegnamento is teaching.",
+   "level": "A2"
+  },
+  {
+   "id": "f74",
+   "s": "Parla più ___, per favore.",
+   "en": "from “lento”",
+   "answer": "lentamente",
+   "wrong": [
+    "lentemente",
+    "lentezza",
+    "lentomente"
+   ],
+   "why": "Add -mente to the feminine: lenta, lentamente.",
+   "level": "A2"
+  },
+  {
+   "id": "f75",
+   "s": "Il treno è arrivato ___ in orario.",
+   "en": "from “perfetto”",
+   "answer": "perfettamente",
+   "wrong": [
+    "perfettomente",
+    "perfezione",
+    "perfettemente"
+   ],
+   "why": "Perfetta, perfettamente.",
+   "level": "A2"
+  },
+  {
+   "id": "f76",
+   "s": "Ho trovato ___ la strada.",
+   "en": "from “facile”",
+   "answer": "facilmente",
+   "wrong": [
+    "facilemente",
+    "facilamente",
+    "facilità"
+   ],
+   "why": "Adjectives in -le and -re drop the -e: facile, facilmente; regolare, regolarmente.",
+   "level": "A2"
+  },
+  {
+   "id": "f77",
+   "s": "Vado ___ al cinema il mercoledì.",
+   "en": "from “normale”",
+   "answer": "normalmente",
+   "wrong": [
+    "normalemente",
+    "normalamente",
+    "normalità"
+   ],
+   "why": "Normale loses its -e: normalmente.",
+   "level": "A2"
+  },
+  {
+   "id": "f78",
+   "s": "Questa sedia è ___: mi fa male la schiena.",
+   "en": "the opposite of “comodo”",
+   "answer": "scomoda",
+   "wrong": [
+    "discomoda",
+    "nocomoda",
+    "comodosa"
+   ],
+   "why": "S- turns some words round: comodo, scomodo; fortunato, sfortunato.",
+   "level": "A2"
+  },
+  {
+   "id": "f79",
+   "s": "Che ___! Ho perso il treno per un minuto.",
+   "en": "the opposite of “fortuna”",
+   "answer": "sfortuna",
+   "wrong": [
+    "infortuna",
+    "disfortuna",
+    "infortunio"
+   ],
+   "why": "S- + fortuna. Un infortunio is an accident at work or in sport.",
+   "level": "A2"
+  },
+  {
+   "id": "f80",
+   "s": "È ___ arrivare in tempo con questo traffico.",
+   "en": "the opposite of “possibile”",
+   "answer": "impossibile",
+   "wrong": [
+    "inpossibile",
+    "dispossibile",
+    "spossibile"
+   ],
+   "why": "In- becomes im- before p, b and m: impossibile, imbattibile.",
+   "level": "A2"
+  },
+  {
+   "id": "f81",
+   "s": "Non mangio la carne ___.",
+   "en": "the opposite of “cotto”",
+   "answer": "cruda",
+   "wrong": [
+    "incotta",
+    "scotta",
+    "discotta"
+   ],
+   "why": "Not every opposite is built with a prefix: cotta, cruda. Pasta scotta is overcooked.",
+   "level": "A2"
+  },
+  {
+   "id": "f82",
+   "s": "Abbiamo mangiato un ___ al cioccolato.",
+   "en": "from “gelare”",
+   "answer": "gelato",
+   "wrong": [
+    "gelido",
+    "gelante",
+    "geloso"
+   ],
+   "why": "Gelare, gelato: frozen. Geloso is jealous.",
+   "level": "A2"
+  },
+  {
+   "id": "f83",
+   "s": "Solo un ___ di limoncello, grazie: domani mi alzo presto.",
+   "en": "a small “bicchiere”",
+   "answer": "bicchierino",
+   "wrong": [
+    "bicchieretto",
+    "bicchierone",
+    "bicchieraio"
+   ],
+   "why": "-ino makes things small: bicchierino, gattino, tavolino. A bicchierone is a big one.",
+   "level": "A2"
+  },
+  {
+   "id": "f84",
+   "s": "Abita in una ___ in mezzo al bosco.",
+   "en": "a small “casa”",
+   "answer": "casetta",
+   "wrong": [
+    "casona",
+    "casaccia",
+    "casella"
+   ],
+   "why": "-etta: a small one, seen with affection. Casella is a box on a form.",
+   "level": "A2"
+  },
+  {
+   "id": "f85",
+   "s": "È stata una ___: ha piovuto dalla mattina alla sera.",
+   "en": "a bad “giornata”",
+   "answer": "giornataccia",
+   "wrong": [
+    "giornatina",
+    "giornatona",
+    "giornale"
+   ],
+   "why": "-accio, -accia: a bad one. Che giornataccia!",
+   "level": "A2"
+  },
+  {
+   "id": "f86",
+   "s": "Domani c'è la ___ del negozio nuovo.",
+   "en": "from “aprire”",
+   "answer": "apertura",
+   "wrong": [
+    "aprimento",
+    "apertezza",
+    "apritura"
+   ],
+   "why": "Aprire, aperto, l'apertura. The opposite: chiusura.",
+   "level": "A2"
+  },
+  {
+   "id": "f87",
+   "s": "La ___ è alle otto: non fare tardi.",
+   "en": "from “cenare”",
+   "answer": "cena",
+   "wrong": [
+    "cenata",
+    "cenamento",
+    "cenone"
+   ],
+   "why": "Pranzare, il pranzo; cenare, la cena. The cenone is the big dinner on New Year's Eve.",
+   "level": "A2"
+  },
+  {
+   "id": "f88",
+   "s": "La ___ del treno è alle sette.",
+   "en": "from “partire”",
+   "answer": "partenza",
+   "wrong": [
+    "partita",
+    "partimento",
+    "partizione"
+   ],
+   "why": "Partire, la partenza. Una partita is a match.",
+   "level": "A2"
+  },
+  {
+   "id": "f89",
+   "s": "All'___ ho visto subito mia madre.",
+   "en": "from “uscire”",
+   "answer": "uscita",
+   "wrong": [
+    "uscenza",
+    "uscimento",
+    "uscitura"
+   ],
+   "why": "Uscire, l'uscita; entrare, l'entrata.",
+   "level": "A2"
+  },
+  {
+   "id": "f90",
+   "s": "La ___ del film non mi è piaciuta.",
+   "en": "from “finire”",
+   "answer": "fine",
+   "wrong": [
+    "finita",
+    "finimento",
+    "finitura"
+   ],
+   "why": "La fine is the end; il fine is the aim.",
+   "level": "A2"
+  },
+  {
+   "id": "f91",
+   "s": "Grazie per l'___!",
+   "en": "from “invitare”",
+   "answer": "invito",
+   "wrong": [
+    "invitata",
+    "invitazione",
+    "invitamento"
+   ],
+   "why": "The noun is short: invitare, invito; aiutare, aiuto.",
+   "level": "A2"
+  },
+  {
+   "id": "f92",
+   "s": "Mi serve un ___: non riesco a spostare l'armadio.",
+   "en": "from “aiutare”",
+   "answer": "aiuto",
+   "wrong": [
+    "aiutamento",
+    "aiutata",
+    "aiutazione"
+   ],
+   "why": "Aiutare, aiuto. Un aiutante is a person who helps.",
+   "level": "A2"
+  },
+  {
+   "id": "f93",
+   "s": "Ho una ___ da farti.",
+   "en": "from “domandare”",
+   "answer": "domanda",
+   "wrong": [
+    "domandata",
+    "domandazione",
+    "domando"
+   ],
+   "why": "Domandare, la domanda.",
+   "level": "A2"
+  },
+  {
+   "id": "f94",
+   "s": "Il ___ al mare è stato lunghissimo.",
+   "en": "from “viaggiare”",
+   "answer": "viaggio",
+   "wrong": [
+    "viaggiata",
+    "viaggiamento",
+    "viaggiatore"
+   ],
+   "why": "Viaggiare, il viaggio; il viaggiatore is the traveller.",
+   "level": "A2"
+  },
+  {
+   "id": "f95",
+   "s": "Il ___ di quel giornale è cambiato.",
+   "en": "from “dirigere”",
+   "answer": "direttore",
+   "wrong": [
+    "dirigitore",
+    "direzione",
+    "diretto"
+   ],
+   "why": "From the participle diretto: il direttore, la direttrice.",
+   "level": "B1"
+  },
+  {
+   "id": "f96",
+   "s": "Questa ___ ha scritto dieci romanzi.",
+   "en": "from “scrivere”",
+   "answer": "scrittrice",
+   "wrong": [
+    "scrivente",
+    "scrittora",
+    "scrittura"
+   ],
+   "why": "Scritto, scrittore, scrittrice; la scrittura is writing.",
+   "level": "B1"
+  },
+  {
+   "id": "f97",
+   "s": "Il ___ ha dimenticato le chiavi in ascensore.",
+   "en": "from “porta”",
+   "answer": "portiere",
+   "wrong": [
+    "portatore",
+    "portale",
+    "portone"
+   ],
+   "why": "Il portiere looks after the building, or keeps goal. Il portone is the big front door.",
+   "level": "B1"
+  },
+  {
+   "id": "f98",
+   "s": "Ho comprato i fiori dal ___ all'angolo.",
+   "en": "from “fiore”",
+   "answer": "fioraio",
+   "wrong": [
+    "fioriere",
+    "fioritore",
+    "fiorato"
+   ],
+   "why": "-aio: fioraio, macellaio, giornalaio. Fiorista is right too.",
+   "level": "B1"
+  },
+  {
+   "id": "f99",
+   "s": "Il ___ all'angolo vende anche i biglietti dell'autobus.",
+   "en": "from “giornale”",
+   "answer": "giornalaio",
+   "wrong": [
+    "giornalista",
+    "giornaliero",
+    "giornaliere"
+   ],
+   "why": "Giornalaio sells newspapers, giornalista writes for them.",
+   "level": "B1"
+  },
+  {
+   "id": "f100",
+   "s": "Mia zia è ___ in un quotidiano.",
+   "en": "from “giornale”",
+   "answer": "giornalista",
+   "wrong": [
+    "giornalaia",
+    "giornaliera",
+    "giornalina"
+   ],
+   "why": "-ista: giornalista, artista, dentista.",
+   "level": "B1"
+  },
+  {
+   "id": "f101",
+   "s": "L'___ ha riparato la presa in cucina.",
+   "en": "from “elettrico”",
+   "answer": "elettricista",
+   "wrong": [
+    "elettricaio",
+    "elettricità",
+    "elettronico"
+   ],
+   "why": "Elettricista mends the wiring; elettricità runs through it.",
+   "level": "B1"
+  },
+  {
+   "id": "f102",
+   "s": "Ho parlato con un ___ della ditta.",
+   "en": "from “impiegare”",
+   "answer": "impiegato",
+   "wrong": [
+    "impiegante",
+    "impiego",
+    "impiegatore"
+   ],
+   "why": "Impiegato, impiegata: the clerk. L'impiego is the job.",
+   "level": "B1"
+  },
+  {
+   "id": "f103",
+   "s": "Da quando ha perso il lavoro è ___.",
+   "en": "from “occupare”",
+   "answer": "disoccupato",
+   "wrong": [
+    "inoccupabile",
+    "scoccupato",
+    "preoccupato"
+   ],
+   "why": "Dis- + occupato: out of work. Preoccupato is worried.",
+   "level": "B1"
+  },
+  {
+   "id": "f104",
+   "s": "La ___ è un problema grave per i giovani.",
+   "en": "from “occupare”",
+   "answer": "disoccupazione",
+   "wrong": [
+    "disoccupanza",
+    "preoccupamento",
+    "inoccupamento"
+   ],
+   "why": "Disoccupazione is unemployment; preoccupazione is a worry.",
+   "level": "B1"
+  },
+  {
+   "id": "f105",
+   "s": "La tua ___ mi fa piacere.",
+   "en": "from “presente”",
+   "answer": "presenza",
+   "wrong": [
+    "presentanza",
+    "presentezza",
+    "presenzia"
+   ],
+   "why": "Adjectives in -ente give -enza: presente, presenza; paziente, pazienza.",
+   "level": "B1"
+  },
+  {
+   "id": "f106",
+   "s": "Non ho ___ in questo lavoro.",
+   "en": "from “esperto”",
+   "answer": "esperienza",
+   "wrong": [
+    "esperimento",
+    "espertezza",
+    "esperanza"
+   ],
+   "why": "Esperienza is what you have lived; un esperimento is done in a laboratory.",
+   "level": "B1"
+  },
+  {
+   "id": "f107",
+   "s": "Tra le due città c'è una bella ___.",
+   "en": "from “differente”",
+   "answer": "differenza",
+   "wrong": [
+    "differimento",
+    "differentezza",
+    "differentità"
+   ],
+   "why": "Differente, differenza. Indifferenza is not caring.",
+   "level": "B1"
+  },
+  {
+   "id": "f108",
+   "s": "Ci vuole tanta ___ con i bambini.",
+   "en": "from “paziente”",
+   "answer": "pazienza",
+   "wrong": [
+    "impazienza",
+    "pazientezza",
+    "pazientità"
+   ],
+   "why": "Paziente, pazienza. Impazienza is the lack of it.",
+   "level": "B1"
+  },
+  {
+   "id": "f109",
+   "s": "L'___ dei prezzi preoccupa tutti.",
+   "en": "from “aumentare”",
+   "answer": "aumento",
+   "wrong": [
+    "aumentata",
+    "aumentazione",
+    "aumentamento"
+   ],
+   "why": "Aumentare, l'aumento; diminuire, la diminuzione.",
+   "level": "B1"
+  },
+  {
+   "id": "f110",
+   "s": "Mi piace la ___ di questo quartiere.",
+   "en": "from “tranquillo”",
+   "answer": "tranquillità",
+   "wrong": [
+    "tranquillezza",
+    "tranquillanza",
+    "tranquillante"
+   ],
+   "why": "-ità: tranquillità, felicità. Un tranquillante is a pill.",
+   "level": "B1"
+  },
+  {
+   "id": "f111",
+   "s": "Ti auguro tanta ___.",
+   "en": "from “felice”",
+   "answer": "felicità",
+   "wrong": [
+    "felicezza",
+    "felicitazione",
+    "infelicità"
+   ],
+   "why": "Felice, felicità. Felicitazioni! is congratulations.",
+   "level": "B1"
+  },
+  {
+   "id": "f112",
+   "s": "La ___ del mare mi manca.",
+   "en": "from “vicino”",
+   "answer": "vicinanza",
+   "wrong": [
+    "vicinità",
+    "vicinezza",
+    "vicinato"
+   ],
+   "why": "Vicinanza is being near; il vicinato is the neighbourhood.",
+   "level": "B1"
+  },
+  {
+   "id": "f113",
+   "s": "Qual è la ___ fra Roma e Milano?",
+   "en": "from “distante”",
+   "answer": "distanza",
+   "wrong": [
+    "distantezza",
+    "distantità",
+    "distanziamento"
+   ],
+   "why": "Distante, distanza.",
+   "level": "B1"
+  },
+  {
+   "id": "f114",
+   "s": "La ___ della torre è di cinquanta metri.",
+   "en": "from “alto”",
+   "answer": "altezza",
+   "wrong": [
+    "altità",
+    "altura",
+    "altanza"
+   ],
+   "why": "Alto, altezza; largo, larghezza; lungo, lunghezza.",
+   "level": "B1"
+  },
+  {
+   "id": "f115",
+   "s": "Misuriamo la ___ del tavolo.",
+   "en": "from “lungo”",
+   "answer": "lunghezza",
+   "wrong": [
+    "lungezza",
+    "lunghità",
+    "lungaggine"
+   ],
+   "why": "An h keeps the sound hard: lungo, lunghezza.",
+   "level": "B1"
+  },
+  {
+   "id": "f116",
+   "s": "Dopo la partenza di Elisa ho sentito una grande ___.",
+   "en": "from “triste”",
+   "answer": "tristezza",
+   "wrong": [
+    "tristità",
+    "tristanza",
+    "tristura"
+   ],
+   "why": "Triste, tristezza; bello, bellezza.",
+   "level": "B1"
+  },
+  {
+   "id": "f117",
+   "s": "In ___ ho viaggiato molto.",
+   "en": "from “giovane”",
+   "answer": "gioventù",
+   "wrong": [
+    "giovanità",
+    "giovanezza",
+    "giovanotto"
+   ],
+   "why": "Gioventù or giovinezza. Un giovanotto is a young man.",
+   "level": "B1"
+  },
+  {
+   "id": "f118",
+   "s": "Ha trovato la ___ di tutti i problemi.",
+   "en": "from “risolvere”",
+   "answer": "soluzione",
+   "wrong": [
+    "risolvimento",
+    "risolvenza",
+    "solvenza"
+   ],
+   "why": "Risolvere, la soluzione (and la risoluzione, for screens and assemblies).",
+   "level": "B1"
+  },
+  {
+   "id": "f119",
+   "s": "Abbiamo fatto una lunga ___ sul calcio.",
+   "en": "from “discutere”",
+   "answer": "discussione",
+   "wrong": [
+    "discutimento",
+    "discuzione",
+    "discussa"
+   ],
+   "why": "Discutere, discusso, discussione.",
+   "level": "B1"
+  },
+  {
+   "id": "f120",
+   "s": "La ___ comincia fra dieci minuti.",
+   "en": "from “riunire”",
+   "answer": "riunione",
+   "wrong": [
+    "riunimento",
+    "riunita",
+    "unione"
+   ],
+   "why": "Riunire, la riunione: a meeting at work.",
+   "level": "B1"
+  },
+  {
+   "id": "f121",
+   "s": "Serve la ___ del medico.",
+   "en": "from “prescrivere”",
+   "answer": "prescrizione",
+   "wrong": [
+    "prescrittura",
+    "prescrivimento",
+    "iscrizione"
+   ],
+   "why": "Prescrivere, prescritto, prescrizione. For medicines people also say la ricetta.",
+   "level": "B1"
+  },
+  {
+   "id": "f122",
+   "s": "La ___ del pacco è gratuita.",
+   "en": "from “spedire”",
+   "answer": "spedizione",
+   "wrong": [
+    "spedimento",
+    "spedita",
+    "spedizia"
+   ],
+   "why": "Verbs in -ire often give -izione: spedizione, punizione.",
+   "level": "B1"
+  },
+  {
+   "id": "f123",
+   "s": "Aspetto una ___ per il mio compleanno.",
+   "en": "from “sorprendere”",
+   "answer": "sorpresa",
+   "wrong": [
+    "sorprendimento",
+    "sorprendenza",
+    "sorpresura"
+   ],
+   "why": "Sorprendere, sorpreso, la sorpresa.",
+   "level": "B1"
+  },
+  {
+   "id": "f124",
+   "s": "La ___ dell'aereo è stata spaventosa.",
+   "en": "from “scendere”",
+   "answer": "discesa",
+   "wrong": [
+    "scendimento",
+    "scensione",
+    "discesione"
+   ],
+   "why": "Scendere, la discesa; salire, la salita.",
+   "level": "B1"
+  },
+  {
+   "id": "f125",
+   "s": "La ___ fino al castello è faticosa.",
+   "en": "from “salire”",
+   "answer": "salita",
+   "wrong": [
+    "salimento",
+    "saltata",
+    "salizione"
+   ],
+   "why": "Salire, la salita: the way up.",
+   "level": "B1"
+  },
+  {
+   "id": "f126",
+   "s": "È un film ___: ho dormito tutto il tempo.",
+   "en": "from “noia”",
+   "answer": "noioso",
+   "wrong": [
+    "annoiato",
+    "noiato",
+    "annoiante"
+   ],
+   "why": "Noioso is what bores you; annoiato is how you feel.",
+   "level": "B1"
+  },
+  {
+   "id": "f127",
+   "s": "Sono ___: non c'è niente da fare qui.",
+   "en": "from “noia”",
+   "answer": "annoiato",
+   "wrong": [
+    "noioso",
+    "noiato",
+    "annoiante"
+   ],
+   "why": "Sono annoiato: I am bored. Sono noioso would say that I am boring.",
+   "level": "B1"
+  },
+  {
+   "id": "f128",
+   "s": "Quel ragazzo è molto ___ con gli anziani.",
+   "en": "from “rispetto”",
+   "answer": "rispettoso",
+   "wrong": [
+    "rispettabile",
+    "rispettato",
+    "rispettante"
+   ],
+   "why": "Rispettoso shows respect; rispettabile deserves it.",
+   "level": "B1"
+  },
+  {
+   "id": "f129",
+   "s": "La strada è ___ quando piove.",
+   "en": "from “pericolo”",
+   "answer": "pericolosa",
+   "wrong": [
+    "pericolata",
+    "pericolabile",
+    "pericolante"
+   ],
+   "why": "Pericolo, pericoloso. Pericolante is said of a building about to fall.",
+   "level": "B1"
+  },
+  {
+   "id": "f130",
+   "s": "L'acqua di questa fontana non è ___.",
+   "en": "from “bere”",
+   "answer": "potabile",
+   "wrong": [
+    "beviabile",
+    "bevente",
+    "bevuta"
+   ],
+   "why": "Bevibile means fit to drink in taste; potabile is safe to drink.",
+   "level": "B1"
+  },
+  {
+   "id": "f131",
+   "s": "È ___ parcheggiare qui: prendi la multa.",
+   "en": "the opposite of “legale”",
+   "answer": "illegale",
+   "wrong": [
+    "inlegale",
+    "slegale",
+    "dislegale"
+   ],
+   "why": "Il- before l, ir- before r, im- before m, b and p.",
+   "level": "B1"
+  },
+  {
+   "id": "f132",
+   "s": "La sua reazione è stata ___.",
+   "en": "the opposite of “razionale”",
+   "answer": "irrazionale",
+   "wrong": [
+    "inrazionale",
+    "srazionale",
+    "irazionale"
+   ],
+   "why": "In- becomes ir- before r: irrazionale, irregolare.",
+   "level": "B1"
+  },
+  {
+   "id": "f133",
+   "s": "È stato ___ a non salutare.",
+   "en": "the opposite of “educato”",
+   "answer": "maleducato",
+   "wrong": [
+    "diseducato",
+    "seducato",
+    "maleducante"
+   ],
+   "why": "Mal- or male-: maleducato is rude. Educato is polite, not educated.",
+   "level": "B1"
+  },
+  {
+   "id": "f134",
+   "s": "Vorrei ___ i miei nonni dopo tanti anni.",
+   "en": "from “vedere”",
+   "answer": "rivedere",
+   "wrong": [
+    "vedersi",
+    "prevedere",
+    "riveduto"
+   ],
+   "why": "Ri- means again: rivedere, rifare, riprovare. Prevedere is to foresee.",
+   "level": "B1"
+  },
+  {
+   "id": "f135",
+   "s": "Il pollo va ___ in forno per dieci minuti.",
+   "en": "from “scaldare”",
+   "answer": "riscaldato",
+   "wrong": [
+    "scaldatore",
+    "riscaldamento",
+    "scaldante"
+   ],
+   "why": "Ri- + scaldare. Il riscaldamento is the heating.",
+   "level": "B1"
+  },
+  {
+   "id": "f136",
+   "s": "Con gli occhiali nuovi il nonno sembra ___.",
+   "en": "from “giovane”",
+   "answer": "ringiovanito",
+   "wrong": [
+    "giovanito",
+    "giovanizzato",
+    "ingiovanito"
+   ],
+   "why": "Ringiovanire: to grow young again.",
+   "level": "B1"
   }
  ]
 }

@@ -75,6 +75,7 @@ object WhatsNew {
         WhatsNewNote(64, "New: the voices now say sàbato, not sabàto. Every recording was measured, and the 2,500 with a word stressed in the wrong place were made again: update the voices in Settings, Voci e audio. Also new: what to answer to auguri, being a guest at somebody's table, going from Lei to tu, paying for a friend, chats, wrong numbers and the public office, and at C1, words that praise or blame."),
         WhatsNewNote(65, "New: the daily word cards go on. 2,500 more words, up to the 6,000 most common of Italian, now have a short, clear meaning and an everyday sentence written for this app, and the dictionary shows them first. Cards you already have are updated by themselves."),
         WhatsNewNote(66, "New: Guarda e racconta. Six new pictures to describe (the beach, a trattoria, moving day, a bus stop in the rain, a shared garden, an office at half past seven), with six lessons from A2 to B2, and two more full papers for the CELI 3 oral. There are seven now."),
+        WhatsNewNote(67, "New: more than twice as many Collocazioni (fare la valigia, avere torto, dare le dimissioni) and twice as many Famiglie di parole, which now start at A2: pizza, pizzeria, pizzaiolo. Both are under Pratica."),
     )
 
     /** The newest note the learner has not dismissed yet. */

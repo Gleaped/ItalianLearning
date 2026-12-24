@@ -130,8 +130,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   imperative (*si sieda*, *mi dica*), *ti* → *La* / *Le*, *tuo* → *Suo*, and formal-letter phrases (Palestra).
 - **Connettivi** — 60 gap sentences on the connectors that B2–C1 writing and the CELI mark: *sebbene*, *purché*,
   *affinché*, *anzi*, *eppure*, *a meno che*, *né… né*; pick the one that fits and see its meaning and mood (Palestra).
-- **Collocazioni** — 67 verb + noun pairs that Italians say one way: *fare una passeggiata*, *dare un'occhiata*,
+- **Collocazioni** — 207 verb + noun pairs that Italians say one way: *fare una passeggiata*, *dare un'occhiata*,
   *prendere una decisione*, *avere fretta*, *tenere conto*, *mettere in dubbio*; pick the verb (Pratica).
+- **Famiglie di parole** — 137 gaps for a member of a word family, from A2 (*pizza, pizzeria, pizzaiolo*) to C1
+  (*decidere, deciso, decisivo*); a word chosen right twice is written the next time, as in the CELI (Pratica).
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
 - **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair
