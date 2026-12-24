@@ -102,9 +102,7 @@ fun NumbersScreen(
         phase = NumPhase.ASKING
     }
 
-    LaunchedEffect(phase) {
-        if (phase == NumPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(ready) {

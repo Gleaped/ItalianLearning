@@ -156,9 +156,7 @@ private fun GapChoiceScreen(
             }.getOrDefault(emptyList())
         }
     }
-    LaunchedEffect(phase) {
-        if (phase == ConPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     fun start() {
         known = DrillMemory.of(config.memory, memory.all.value)
