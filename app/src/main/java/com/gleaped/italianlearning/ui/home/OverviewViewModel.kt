@@ -177,7 +177,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),
-            nextWriting = courseProgress.nextWriting(),
+            nextWriting = courseProgress.nextWriting(forExam = settings.examDateEpochDay > 0L),
             learnerLevel = courseProgress.learnerLevel(),
             examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
             readiness = ExamReadiness.fromPapers(

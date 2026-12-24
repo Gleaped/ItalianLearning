@@ -1,0 +1,66 @@
+# Lines for "Reagisci al volo": id|level|kind|what somebody tells you|in English|two good reactions, with / between them.
+# The kinds are those of ReactionKind. An id is what the app remembers, so keep it when a line is reworded.
+good01|A2|good|Ho trovato casa!|I've found a place to live!|Che bello! Dove?/Che bella notizia!
+good02|A2|good|Tra un mese mi sposo!|I'm getting married in a month!|Congratulazioni!/Che bella notizia!
+good03|A2|good|Stanotte è nata la mia nipotina!|My little granddaughter was born last night!|Auguri!/Che meraviglia!
+good04|A2|good|Ho passato l'esame!|I passed the exam!|Complimenti!/Grande!
+good05|A2|good|Oggi è il mio compleanno.|Today is my birthday.|Tanti auguri!/Buon compleanno!
+good06|B1|good|Mi hanno dato l'aumento.|They gave me the pay rise.|Finalmente! Te lo meriti./Complimenti!
+good07|B1|good|Non fumo più da sei mesi.|I haven't smoked for six months.|Complimenti! Non è facile./Grande!
+good08|B1|good|Mio figlio ha preso dieci in matematica.|My son got top marks in maths.|Che bravo!/Complimenti a tuo figlio!
+good09|B2|good|Alla fine il progetto l'hanno approvato.|They approved the project in the end.|Ottima notizia!/Finalmente!
+good10|C1|good|Mi pubblicano il libro, ancora non mi sembra vero.|They're publishing my book, it still doesn't feel real.|Che meraviglia! Te lo sei meritato./Congratulazioni!
+bad01|A2|bad|Ho perso il telefono.|I've lost my phone.|Oh no, mi dispiace!/Che sfortuna! Dove?
+bad02|A2|bad|Ho la febbre, stasera non vengo.|I have a temperature, I'm not coming tonight.|Mi dispiace! Riposati./Che peccato! Riguardati.
+bad03|A2|bad|Hanno annullato il concerto.|They've cancelled the concert.|Oh no, che peccato!/Peccato, ci tenevo!
+bad04|A2|bad|Ho perso l'ultimo treno.|I missed the last train.|Che sfortuna!/Mi dispiace! E adesso?
+bad05|B1|bad|Mi hanno rubato la bici.|Somebody stole my bike.|Che rabbia!/Mi dispiace! Hai fatto denuncia?
+bad06|B1|bad|Il colloquio è andato male.|The interview went badly.|Mi dispiace. La prossima andrà meglio./Che peccato! Non ti abbattere.
+bad07|B1|bad|Mi hanno fatto la multa per due minuti.|I got a fine over two minutes.|Che rabbia!/Che sfortuna, per due minuti!
+bad08|B1|bad|Si è rotta la caldaia, siamo al freddo.|The boiler has broken, we have no heating.|Che disastro!/Che sfortuna, proprio adesso!
+bad09|B2|bad|Ho cancellato per sbaglio tutte le foto.|I deleted all the photos by mistake.|Oddio, che disastro!/Che peccato! Non hai una copia?
+bad10|B2|bad|Quest'anno niente ferie, siamo in pochi.|No holidays this year, we're short of people.|No, che peccato!/Mi dispiace, ne avevi bisogno.
+bad11|C1|bad|Per la promozione hanno scelto di nuovo un altro.|They picked someone else for the promotion again.|Che rabbia, è un'ingiustizia!/Mi dispiace, te la meritavi tu.
+hard01|B1|hard|È morto il nostro cane, aveva quindici anni.|Our dog has died, he was fifteen.|Mi dispiace tantissimo./Oh no, mi dispiace. Vi mancherà.
+hard02|B2|hard|Io e Marco ci siamo lasciati, dopo dieci anni.|Marco and I have split up, after ten years.|Mi dispiace tanto. Come stai?/Mi dispiace. Se vuoi parlarne, ci sono.
+hard03|B2|hard|Mia madre è in ospedale, è una cosa seria.|My mother is in hospital, it's serious.|Mi dispiace tanto. Se posso fare qualcosa, dimmelo./Mi dispiace. Ti abbraccio.
+grief01|B1|grief|Ieri è morto mio nonno.|My grandfather died yesterday.|Mi dispiace tanto./Condoglianze. Un abbraccio.
+grief02|B2|grief|Stanotte è mancata mia zia.|My aunt passed away last night.|Mi dispiace tanto. Ti abbraccio./Condoglianze.
+relief01|A2|relief|Ho trovato le chiavi: erano in tasca!|I've found the keys: they were in my pocket!|Meno male!/Che sollievo!
+relief02|B1|relief|Le analisi vanno bene, non è niente.|The test results are fine, it's nothing.|Ah, meno male!/Che sollievo!
+relief03|B1|relief|Siamo caduti in moto, ma stiamo bene.|We came off the motorbike, but we're fine.|Meno male!/Oddio! Per fortuna state bene.
+relief04|B1|relief|Anche il treno è in ritardo: ce la facciamo!|The train is late too: we'll make it!|Ah, meno male!/Per fortuna!
+relief05|B2|relief|Avevo lasciato il gas acceso, se n'è accorta la vicina.|I'd left the gas on, the neighbour noticed.|Meno male che c'era lei!/Per fortuna!
+luck01|A2|luck|Domani ho l'esame.|I have the exam tomorrow.|In bocca al lupo!/Andrà tutto bene!
+luck02|A2|luck|Domani comincio il lavoro nuovo.|I start the new job tomorrow.|In bocca al lupo!/Che bello! In bocca al lupo!
+luck03|B1|luck|Fra un'ora ho il colloquio, tremo.|My interview is in an hour, I'm shaking.|In bocca al lupo!/Dai, andrà tutto bene!
+luck04|B1|luck|Sabato corro la mia prima maratona.|I'm running my first marathon on Saturday.|Dai, in bocca al lupo!/Forza, ce la fai!
+luck05|B2|luck|Stasera canto davanti a duecento persone.|Tonight I'm singing in front of two hundred people.|Dai, in bocca al lupo!/Vedrai che andrà benissimo!
+luck06|B2|luck|Domani il dentista mi toglie due denti.|The dentist is taking out two of my teeth tomorrow.|Coraggio!/Forza, poi è finita!
+luck07|C1|luck|Giovedì discuto la tesi.|I defend my thesis on Thursday.|Dai, in bocca al lupo!/Vedrai che andrà benissimo!
+enjoy01|A2|enjoy|Domani parto per il mare.|I'm off to the seaside tomorrow.|Buon viaggio!/Che bello! Divertiti!
+enjoy02|A2|enjoy|Stasera esco con gli amici.|I'm going out with friends tonight.|Divertiti!/Buona serata!
+enjoy03|A2|enjoy|Vado a letto, non ce la faccio più.|I'm going to bed, I can't keep going.|Buonanotte!/Riposati!
+enjoy04|B1|enjoy|Da lunedì sono in ferie.|I'm on holiday from Monday.|Buone vacanze!/Che fortuna! Riposati.
+enjoy05|B1|enjoy|Stasera proviamo quel ristorante nuovo.|We're trying that new restaurant tonight.|Buona serata!/Che bello! Poi mi racconti.
+sorry01|A2|sorry|Scusa il ritardo!|Sorry I'm late!|Non fa niente!/Figurati!
+sorry02|A2|sorry|Scusa, ti ho pestato il piede!|Sorry, I stepped on your foot!|Non è niente!/Figurati, capita.
+sorry03|B1|sorry|Scusa, ieri ho dimenticato di chiamarti.|Sorry, I forgot to call you yesterday.|Non ti preoccupare!/Figurati, capita.
+sorry04|B1|sorry|Scusa, ho rotto un bicchiere!|Sorry, I've broken a glass!|Non fa niente./Non ti preoccupare!
+sorry05|B2|sorry|Scusa se ti disturbo a quest'ora.|Sorry to bother you at this hour.|Nessun disturbo, dimmi!/Figurati!
+sorry06|C1|sorry|Ieri sera ho esagerato, ti chiedo scusa.|I went too far last night, I apologise.|Acqua passata./Non ci pensare più.
+kind01|A2|kind|Ti ho portato un caffè.|I've brought you a coffee.|Grazie, che gentile!/Oh, grazie mille!
+kind02|A2|kind|Questo è un regalo per te.|This is a present for you.|Grazie, che bel pensiero!/Grazie, non dovevi!
+kind03|A2|kind|Che buona questa torta!|This cake is so good! (You made it.)|Grazie! Vuoi la ricetta?/Grazie, sei gentile!
+kind04|B1|kind|In stazione ti accompagno io.|I'll take you to the station.|Grazie, che gentile!/Davvero? Grazie mille!
+kind05|B1|kind|Complimenti, parli benissimo l'italiano!|Well done, you speak Italian really well!|Grazie! Faccio del mio meglio./Troppo gentile!
+kind06|B2|kind|Stasera offro io, non discutere.|Tonight's on me, don't argue.|Grazie, la prossima volta tocca a me!/Troppo gentile!
+thanks01|A2|thanks|Grazie mille per l'aiuto!|Thanks so much for the help!|Figurati!/Di niente!
+thanks02|B1|thanks|Grazie, senza di te non ce l'avrei fatta.|Thanks, I wouldn't have managed without you.|Ma figurati!/È stato un piacere!
+odd01|A2|odd|Mia nonna ha cento anni e va in bicicletta.|My grandmother is a hundred and rides a bike.|Davvero? Incredibile!/Ma dai!
+odd02|B1|odd|A Tokyo ho incontrato il mio vicino di casa!|I met my next-door neighbour in Tokyo!|Ma dai!/Non ci credo!
+odd03|B1|odd|Il mio gatto apre il frigorifero.|My cat opens the fridge.|Ma dai!/Davvero?
+odd04|B2|odd|Per una stanza chiedono mille euro al mese.|They want a thousand euros a month for one room.|Addirittura!/Ma scherzi?
+odd05|B2|odd|Mia sorella ha letto trecento libri in un anno.|My sister read three hundred books in a year.|Caspita!/Addirittura!
+odd06|C1|odd|Quel quadro l'ha pagato dieci euro e ne vale centomila.|They paid ten euros for that painting and it's worth a hundred thousand.|Non ci posso credere!/Ma pensa!
+odd07|C1|odd|Ha lasciato la banca per allevare capre in montagna.|They left the bank to raise goats in the mountains.|Ma dai! Che coraggio!/Addirittura! E come va?

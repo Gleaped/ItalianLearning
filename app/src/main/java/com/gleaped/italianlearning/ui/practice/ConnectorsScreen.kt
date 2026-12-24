@@ -80,7 +80,7 @@ private val COLLOCATIONS = GapChoiceConfig(
         "(prendere una decisione) and has hunger (avere fame). Pick the verb that gives the meaning in English.",
     asset = "practice/collocations.json",
     levels = listOf(
-        Triple("A2", "Fino all'A2", "fare colazione, prendere il treno, avere fretta"),
+        Triple("A2", "Fino all'A2", "fare colazione, apparecchiare la tavola, avere fretta"),
         Triple("B1", "Fino al B1", "fare a meno di, dare ragione, prendere in giro"),
         Triple("B2", "Fino al B2", "dare per scontato, avere luogo, rendere l'idea"),
         Triple("C1", "Tutte", "mettere in discussione, svolgere un ruolo, gettare la spugna"),
@@ -95,6 +95,8 @@ private val FAMILIES = GapChoiceConfig(
         "that fits the sentence. After two right answers you write it yourself, as in the word-formation task of the CELI.",
     asset = "practice/families.json",
     levels = listOf(
+        Triple("A2", "Fino all'A2", "pizzeria, giocatrice, lentamente, partenza"),
+        Triple("B1", "Fino al B1", "altezza, annoiato, disoccupazione, illegale"),
         Triple("B2", "Fino al B2", "decisione, gentilezza, iscrizione, comprensibile"),
         Triple("C1", "Tutte", "vincita, affidabile, dimezzare, memorabile"),
     ),

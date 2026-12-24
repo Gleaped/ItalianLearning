@@ -39,7 +39,7 @@ class ScenePicturesTest {
 
     @Test
     fun `every picture in the lessons is shipped and described`() {
-        assertTrue(inLessons.size >= 6)
+        assertTrue(inLessons.size >= 12)
         inLessons.forEach { (name, text) ->
             assertTrue(name, name in shipped)
             assertTrue(name, text.isNotBlank())
