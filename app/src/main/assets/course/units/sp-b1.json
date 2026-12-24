@@ -1497,6 +1497,252 @@
           "modelAnswer": "Allora, vediamo… Prima si tagliano le mele, sottili, e si mettono in quella cosa rotonda per i dolci… la tortiera, ecco! Poi si fa una specie di crema con le uova, lo zucchero e la farina. Dunque, il forno a centottanta gradi, per quaranta minuti. Anzi, cinquanta: il mio forno è vecchio come me."
         }
       ]
+    },
+    {
+      "id": "sp-b1-l9",
+      "added": true,
+      "title": "Ce l'hai con me?",
+      "minutes": 10,
+      "goal": "You can ask a friend whether something is wrong, say that you're hurt without shouting, and make peace.",
+      "takeaway": "Ce l'hai con me? asks. Ci sono rimasto male, or rimasta, says it hurt. Non volevo and facciamo pace? put it right.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l9-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperfetto.",
+          "sentence": "Scusa per ieri: non ___ (volere, io) offenderti.",
+          "answers": [
+            "volevo"
+          ],
+          "explanation": "Non volevo, in the imperfetto: I didn't mean to. The classic beginning of an apology."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l9-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Offendersi e fare pace",
+          "body": "| momento | si dice |\n|---|---|\n| chiedere | ==Ce l'hai con me?== / ==Te la sei presa?== |\n| dire che fa male | ==Ci sono rimasto male.== / ==Ci sono rimasta male.== |\n| spiegarsi | ==Non volevo.== / ==Non l'ho fatto apposta.== |\n| ammettere | ==Hai ragione, ho sbagliato.== |\n| chiudere | ==Non pensiamoci più.== / ==Facciamo pace?== |\n\n> **Avercela con** qualcuno is to be cross with somebody: ce l'ho, ce l'hai, ce l'ha. **Prendersela** is to take it badly: me la prendo, te la prendi, se la prende.",
+          "examples": [
+            {
+              "it": "Marta non mi risponde. Secondo te ce l'ha con me?",
+              "en": "Marta isn't answering me. Do you think she's cross with me?"
+            },
+            {
+              "it": "Dai, non te la prendere: scherzavo!",
+              "en": "Come on, don't take it badly: I was joking!"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l9-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Pronto, Giulia? Ma ce l'hai con me? — No… Cioè, sì, un po'. Sabato era il mio compleanno. — Oddio! Hai ragione, scusami. Non ho parole. — Va be', non pensiamoci più. Però la torta la paghi tu!",
+          "question": "Perché Giulia se l'è presa?",
+          "options": [
+            "Nessuna telefonata per il suo compleanno.",
+            "Una cena non pagata.",
+            "Una torta finita troppo presto."
+          ],
+          "answer": 0,
+          "explanation": "No… cioè, sì, un po': in Italy, too, no often means ask me again."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l9-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Ce l'hai con me?",
+              "right": "No, ho solo mal di testa."
+            },
+            {
+              "left": "Hai rotto la mia tazza!",
+              "right": "Scusa, non l'ho fatto apposta."
+            },
+            {
+              "left": "Ci sono rimasta male.",
+              "right": "Hai ragione, dovevo avvisarti."
+            },
+            {
+              "left": "Facciamo pace?",
+              "right": "Ma certo, vieni qui!"
+            },
+            {
+              "left": "Dai, scherzavo!",
+              "right": "Sì, ma non era divertente."
+            }
+          ],
+          "explanation": "Asking openly and admitting it quickly: most quarrels end there."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l9-e05",
+          "stage": "practise",
+          "instruction": "Completa con il verbo giusto.",
+          "sentence": "Paolo non mi saluta più: secondo me ce l'___ con me.",
+          "answers": [
+            "ha"
+          ],
+          "explanation": "Avercela con: ce l'ho, ce l'hai, ce l'ha, ce l'abbiamo, ce l'avete, ce l'hanno."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l9-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase per fare pace.",
+          "prompt": "Un'amica ha letto un tuo messaggio scherzoso e si è offesa. Come cominci?",
+          "options": [
+            "Non si può più scherzare, eh?",
+            "Scusami, non volevo offenderti: era solo una battuta.",
+            "Te la prendi sempre!",
+            "Hai capito male, come al solito."
+          ],
+          "answer": 1,
+          "explanation": "First sorry, then the explanation. Te la prendi sempre starts the next quarrel."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l9-e07",
+          "stage": "practise",
+          "instruction": "Calma le acque o le agita?",
+          "buckets": [
+            "calma",
+            "agita"
+          ],
+          "items": [
+            {
+              "text": "Hai ragione, dovevo chiamarti.",
+              "bucket": 0
+            },
+            {
+              "text": "Fai sempre così!",
+              "bucket": 1
+            },
+            {
+              "text": "Forse ho usato le parole sbagliate.",
+              "bucket": 0
+            },
+            {
+              "text": "Ma che cosa vuoi da me?",
+              "bucket": 1
+            },
+            {
+              "text": "Parliamone con calma.",
+              "bucket": 0
+            },
+            {
+              "text": "Non mi ascolti mai!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Sempre and mai aimed at the other person make things worse. Io and mi dispiace make them better."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l9-e08",
+          "stage": "practise",
+          "instruction": "Dillo senza accusare: comincia da te.",
+          "source": "Non mi avvisi mai quando fai tardi!",
+          "cue": "Ci rimango male quando…",
+          "answers": [
+            "Ci rimango male quando non mi avvisi.",
+            "Ci rimango male quando fai tardi e non mi avvisi.",
+            "Ci rimango male quando non mi avvisi che fai tardi.",
+            "Ci rimango male quando fai tardi senza avvisarmi."
+          ],
+          "explanation": "Rimanerci male: the ci stands for what happened. Starting from yourself leaves the other person room to answer."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l9-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Dai, non te la prendere: non l'ho fatto apposta!",
+          "translation": "Come on, don't take it badly: I didn't do it on purpose!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l9-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "La tua amica Marta risponde ai tuoi messaggi solo con «ok». Le telefoni.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Pronto. Sì, dimmi."
+            },
+            {
+              "speaker": "you",
+              "text": "Ciao Marta! Ma ce l'hai con me?",
+              "hint": "Chiedile se è arrabbiata con te.",
+              "keywords": [
+                "ce l'hai|arrabbiata|te la sei presa|offesa|qualcosa che non va|che cosa c'è|che cos'hai|cosa hai|problema|tutto bene|successo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, figurati. È che venerdì ti ho aspettato mezz'ora davanti al cinema, sotto la pioggia. Tutto qui."
+            },
+            {
+              "speaker": "you",
+              "text": "Oddio, hai ragione. Scusami, mi è passato di mente!",
+              "hint": "Dalle ragione e chiedi scusa.",
+              "keywords": [
+                "ragione|scusa|scusami|mi dispiace|sbagliato|dimenticato|dimenticata|colpa|passato di mente"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Passato di mente! E io lì, con due biglietti in mano. Ci sono rimasta male, sai?"
+            },
+            {
+              "speaker": "you",
+              "text": "Lo capisco. Non l'ho fatto apposta, davvero.",
+              "hint": "Di' che la capisci e che non volevi.",
+              "keywords": [
+                "capisco|ragione|immagino|ci credo|mi dispiace|scusa|scusami",
+                "apposta|non volevo|davvero|dispiace|colpa|sbagliato|dimenticato|dimenticata"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E va bene. E adesso come rimediamo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Facciamo pace? Sabato il cinema lo offro io, e anche la pizza.",
+              "hint": "Proponi di fare pace e offri qualcosa.",
+              "keywords": [
+                "pace|offro|invito|pago|porto|preparo|cucino|cena|pizza|cinema|gelato|caffè|regalo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Pace fatta! Però questa volta aspetto io al caldo, e tu fai la fila."
+            }
+          ],
+          "explanation": "You asked, you admitted it, you made up for it. Marta did the rest."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l9-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Hai rotto una cosa a cui un tuo amico teneva molto. Diglielo: chiedi scusa, spiega che cosa è successo e proponi come rimediare.",
+          "keywords": [
+            "scusa|scusami|mi dispiace|perdonami",
+            "apposta|non volevo|caduto|caduta|rotto|rotta|per sbaglio",
+            "compro|ricompro|riparo|aggiusto|porto|pago|regalo|rimediare|pace"
+          ],
+          "modelAnswer": "Senti, ti devo dire una cosa, e non te la prendere troppo. Hai presente la tazza di tuo nonno? Mi è caduta mentre lavavo i piatti. Scusami, davvero, non l'ho fatto apposta. So che ci tenevi tanto. Ho tenuto tutti i pezzi e conosco una persona che ripara la ceramica: domani gliela porto. Facciamo pace?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

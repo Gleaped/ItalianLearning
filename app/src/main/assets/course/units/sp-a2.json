@@ -884,6 +884,251 @@
           "modelAnswer": "Buongiorno! Che pioggia, eh? E io senza ombrello! Tutto bene, Lei? E il cane, sta meglio? Ah, mi fa piacere. Allora La lascio andare. Buona giornata!"
         }
       ]
+    },
+    {
+      "id": "sp-a2-l6",
+      "added": true,
+      "title": "Come, scusi?",
+      "minutes": 10,
+      "goal": "You can keep going when somebody speaks too fast: ask again, ask what a word means, and check that you have understood.",
+      "takeaway": "Don't say only non capisco. Say which part: Come, scusi? Alle sette o alle otto? Quindi, il binario tre?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Scusi, non ___ (capire, io): può ripetere?",
+          "answers": [
+            "ho capito",
+            "capisco"
+          ],
+          "explanation": "Non ho capito is about what was just said. Non capisco is right too, and a little more general."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Non hai capito? Di' che cosa ti manca",
+          "body": "| il problema | puoi dire |\n|---|---|\n| non hai sentito | ==Come, scusi?== / ==Scusi, non ho sentito.== |\n| parla troppo in fretta | ==Più piano, per favore!== |\n| una parola nuova | ==Che cosa vuol dire «sciopero»?== |\n| ti manca un pezzo | ==Alle sette o alle otto?== / ==Il binario… quale?== |\n| vuoi controllare | ==Quindi, il binario tre?== / ==Ho capito bene?== |\n\n> To a friend: **Come, scusa?** and **Puoi ripetere?** A plain **Che?** is fine between friends, but not in an office.",
+          "examples": [
+            {
+              "it": "Come, scusi? Il binario tre o il tredici?",
+              "en": "Sorry? Platform three or thirteen?"
+            },
+            {
+              "it": "Quindi, ci vediamo alle otto. Ho capito bene?",
+              "en": "So we're meeting at eight. Have I got that right?"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l6-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Il treno per Lecco parte dal tre. — Come, scusi? Dal tredici? — No, no, dal tre. In fondo a sinistra. — Ah, dal tre. Grazie mille!",
+          "question": "Da quale binario parte il treno?",
+          "options": [
+            "Dal tre.",
+            "Dal tredici.",
+            "Dal sei."
+          ],
+          "answer": 0,
+          "explanation": "Tre and tredici sound alike on a noisy platform. Repeating the number you heard was enough."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l6-e04",
+          "stage": "practise",
+          "instruction": "Abbina il problema alla frase.",
+          "pairs": [
+            {
+              "left": "Non ho sentito.",
+              "right": "Come, scusi?"
+            },
+            {
+              "left": "Parla troppo in fretta.",
+              "right": "Più piano, per favore!"
+            },
+            {
+              "left": "Non conosco una parola.",
+              "right": "Che cosa vuol dire?"
+            },
+            {
+              "left": "Non so come si scrive.",
+              "right": "Come si scrive?"
+            },
+            {
+              "left": "Voglio controllare.",
+              "right": "Ho capito bene?"
+            }
+          ],
+          "explanation": "Each sentence tells the other person exactly how to help you."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l6-e05",
+          "stage": "practise",
+          "instruction": "Completa: chiedi il significato.",
+          "sentence": "Scusi, che cosa ___ dire «guasto»?",
+          "answers": [
+            "vuol",
+            "vuole"
+          ],
+          "explanation": "Che cosa vuol dire…? asks for the meaning. Guasto means out of order."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l6-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase migliore.",
+          "prompt": "Al telefono ti dicono l'indirizzo, ma senti solo «via…» e poi un rumore. Che cosa dici?",
+          "options": [
+            "Non parlo italiano.",
+            "Scusi, via…? Come si chiama la via?",
+            "Va bene, grazie. Arrivederci."
+          ],
+          "answer": 1,
+          "explanation": "You give back the piece you have and ask for the one you don't. Va bene, grazie leaves you without the address."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l6-e07",
+          "stage": "practise",
+          "instruction": "A chi lo dici?",
+          "buckets": [
+            "a un amico",
+            "in un ufficio"
+          ],
+          "items": [
+            {
+              "text": "Come, scusa?",
+              "bucket": 0
+            },
+            {
+              "text": "Può ripetere, per favore?",
+              "bucket": 1
+            },
+            {
+              "text": "Aspetta, non ho sentito!",
+              "bucket": 0
+            },
+            {
+              "text": "Scusi, che cosa vuol dire?",
+              "bucket": 1
+            },
+            {
+              "text": "Puoi parlare più piano?",
+              "bucket": 0
+            },
+            {
+              "text": "Mi può scrivere il nome della via?",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Scusa, puoi, parli: tu. Scusi, può: Lei."
+        },
+        {
+          "type": "transform",
+          "id": "sp-a2-l6-e08",
+          "stage": "practise",
+          "instruction": "Dillo a un impiegato: usa il Lei.",
+          "source": "Scusa, puoi parlare più piano?",
+          "cue": "→ Lei",
+          "answers": [
+            "Scusi, può parlare più piano?",
+            "Scusi, può parlare più piano, per favore?"
+          ],
+          "explanation": "Scusa becomes scusi, puoi becomes può."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l6-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Scusi, non ho sentito bene. Può ripetere, per favore?",
+          "translation": "Sorry, I didn't hear you properly. Could you repeat that, please?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l6-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Alla stazione. L'impiegato parla in fretta e c'è molto rumore.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Il treno delle nove è cancellato, c'è sciopero. Deve prendere l'autobus sostitutivo!"
+            },
+            {
+              "speaker": "you",
+              "text": "Come, scusi? Che cosa vuol dire «sciopero»?",
+              "hint": "Non conosci la parola «sciopero». Chiedi il significato.",
+              "keywords": [
+                "sciopero|vuol dire|vuole dire|significa|ripetere|come scusi|non ho capito|non capisco|piano"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sciopero: oggi i ferrovieri non lavorano. Però c'è un autobus, alle nove e dieci, da piazza Dante."
+            },
+            {
+              "speaker": "you",
+              "text": "Ho capito. Quindi l'autobus parte alle nove e dieci?",
+              "hint": "Ripeti l'orario per controllare.",
+              "keywords": [
+                "nove|dieci|orario|a che ora"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sì, alle nove e dieci. Il biglietto è lo stesso."
+            },
+            {
+              "speaker": "you",
+              "text": "Scusi, piazza…? Come si chiama la piazza?",
+              "hint": "Il nome della piazza non l'hai sentito bene. Chiedi ancora.",
+              "keywords": [
+                "piazza|dove|da dove|nome|ripetere|scrivere|dante"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Piazza Dante! Esce, gira a destra ed è lì davanti."
+            },
+            {
+              "speaker": "you",
+              "text": "Quindi esco e giro a destra. Grazie mille!",
+              "hint": "Ripeti la strada e ringrazia.",
+              "keywords": [
+                "destra|esco|giro|capito|piazza",
+                "grazie|gentile|perfetto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Perfetto! Lei ha capito bene. Metà della gente va a sinistra."
+            }
+          ],
+          "explanation": "Four things were unclear and you asked about each one. Nobody minded."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Al telefono il dentista ti dice: «La aspetto giovedì alle…», e poi un rumore. Non hai sentito l'ora. Chiedi di ripetere, poi ripeti giorno e ora per controllare.",
+          "keywords": [
+            "scusi|non ho sentito|ripetere|non ho capito|a che ora|più piano|come scusi",
+            "giovedì",
+            "alle|quindi|allora|capito"
+          ],
+          "modelAnswer": "Come, scusi? Non ho sentito bene l'ora. Può ripetere, per favore? Ah, alle quattro e mezza. Quindi, giovedì alle quattro e mezza. Perfetto, grazie mille!"
+        }
+      ]
     }
   ],
   "vocabulary": [],
