@@ -357,7 +357,9 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             "lui", "lei" -> "lui/lei"
             else -> null
         }
-        if (person != null && startsClause(i)) {
+        // "noi si va": everyday Tuscan for "noi andiamo".
+        val tuscan = w == "noi" && follows(i + 1) && lower(i + 1) == "si"
+        if (person != null && startsClause(i) && !tuscan) {
             var v = i + 1
             while (follows(v) && (lower(v) in SMALL || lower(v) in Rules.BETWEEN)) v++
             if (follows(v) && isFinite(v) && !words[v].capital) {

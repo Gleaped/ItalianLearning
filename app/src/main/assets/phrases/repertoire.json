@@ -1308,6 +1308,56 @@
    ]
   },
   {
+   "id": "uffa",
+   "it": "uffa",
+   "en": "oh, what a bore",
+   "function": "react",
+   "level": "A2",
+   "forms": [
+    "uffa"
+   ]
+  },
+  {
+   "id": "accidenti",
+   "it": "accidenti",
+   "en": "damn / wow",
+   "function": "react",
+   "level": "B1",
+   "forms": [
+    "accidenti"
+   ]
+  },
+  {
+   "id": "mannaggia",
+   "it": "mannaggia",
+   "en": "darn it",
+   "function": "react",
+   "level": "B1",
+   "forms": [
+    "mannaggia"
+   ]
+  },
+  {
+   "id": "caspita",
+   "it": "caspita",
+   "en": "wow, goodness",
+   "function": "react",
+   "level": "B1",
+   "forms": [
+    "caspita"
+   ]
+  },
+  {
+   "id": "per-fortuna",
+   "it": "per fortuna",
+   "en": "luckily",
+   "function": "react",
+   "level": "A2",
+   "forms": [
+    "per fortuna"
+   ]
+  },
+  {
    "id": "cio-non-toglie",
    "it": "ciò non toglie che",
    "en": "that does not change the fact that",

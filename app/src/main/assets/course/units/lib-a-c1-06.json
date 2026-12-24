@@ -1,0 +1,511 @@
+{
+  "id": "lib-a-c1-06",
+  "level": "ASC",
+  "title": "Italiani d'Italia",
+  "objective": "Alla fine dell'unità riconosci l'italiano di quattro zone d'Italia dalle parole e dalla grammatica.",
+  "grammarFocus": "Italiano regionale: tenere per avere, noi si va, passato remoto nel parlato, ordine delle parole, nomi diversi per la stessa cosa.",
+  "vocabulary": [
+    {
+      "it": "mo'",
+      "en": "now (Rome and the South)",
+      "example": "Il portiere mi diceva: mo' vengo."
+    },
+    {
+      "it": "il portiere",
+      "en": "doorman, caretaker (also: goalkeeper)",
+      "example": "Adesso il portiere mi saluta così."
+    },
+    {
+      "it": "altroché",
+      "en": "and how! you bet",
+      "example": "Altroché!"
+    },
+    {
+      "it": "senza farci caso",
+      "en": "without noticing",
+      "example": "La diciamo alla fine di ogni frase, senza farci caso."
+    },
+    {
+      "it": "il babbo",
+      "en": "dad (Tuscany)",
+      "example": "Pronto, babbo?"
+    },
+    {
+      "it": "la schiacciata",
+      "en": "Tuscan flatbread",
+      "example": "La mamma ha già fatto la schiacciata."
+    },
+    {
+      "it": "appunto",
+      "en": "exactly, that's just it",
+      "example": "Appunto: dopo le otto c'è tutta Firenze in coda."
+    },
+    {
+      "it": "essere tutto sua nonna",
+      "en": "to take after one's grandmother",
+      "example": "Sei tutta tua nonna."
+    },
+    {
+      "it": "misurare la pressione",
+      "en": "to take someone's blood pressure",
+      "example": "Mi misurò la pressione."
+    },
+    {
+      "it": "la ricetta",
+      "en": "prescription (also: recipe)",
+      "example": "Ho preso la ricetta."
+    },
+    {
+      "it": "vietare",
+      "en": "to forbid",
+      "example": "Però mi vietò i dolci."
+    },
+    {
+      "it": "gioia mia",
+      "en": "my dear (Sicily)",
+      "example": "Tu studiasti a Milano, gioia mia."
+    },
+    {
+      "it": "la gruccia",
+      "en": "coat hanger",
+      "example": "La gruccia."
+    },
+    {
+      "it": "la stampella",
+      "en": "crutch (in Rome also: coat hanger)",
+      "example": "Aveva chiesto due stampelle."
+    },
+    {
+      "it": "la sedia a rotelle",
+      "en": "wheelchair",
+      "example": "Insieme alle stampelle una sedia a rotelle."
+    },
+    {
+      "it": "in linea",
+      "en": "on the line",
+      "example": "In linea c'è Efisio, da Cagliari."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lib-a-c1-06-l1",
+      "title": "Mo' vengo",
+      "minutes": 8,
+      "goal": "Riconoscere un italiano regionale e capire che cosa cambia rispetto a quello dei libri.",
+      "takeaway": "Tieni figli? = hai figli? E mo' vuol dire adesso.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-06-l1-e1",
+          "stage": "learn",
+          "title": "Prima di ascoltare: Napoli",
+          "body": "Un torinese racconta i primi mesi a Napoli. La voce è neutra: la regione è **nelle parole**.\n\n- **Mo'** vuol dire adesso.\n- **Tenere** prende spesso il posto di avere.\n- **Neh?** a Torino chiude la frase, come vero?",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l1-e2",
+          "stage": "practise",
+          "audioText": "Allora, come ti trovi a Napoli? — Adesso bene, ma il primo mese non capivo niente. Il portiere mi diceva: mo' vengo. E io pensavo: chi è Mo? — Ma no! Mo' vuol dire adesso. — L'ho scoperto dopo una settimana. Poi la vicina mi ha chiesto: tieni figli? E io: tengo che cosa? — Voleva sapere se ne hai. — Eh, l'ho capito tardi. Le ho risposto: no, tengo solo due valigie. Ha riso per mezz'ora, e da quel giorno mi porta la parmigiana. — E tu, che cosa hai insegnato a loro? — Una parola sola: neh. A Torino la diciamo alla fine di ogni frase, senza farci caso. — E a Napoli la capiscono? — Altroché! Adesso il portiere mi saluta così: buongiorno, neh!",
+          "question": "Perché il primo mese è stato difficile?",
+          "options": [
+            "I vicini erano scortesi",
+            "Molte parole erano nuove",
+            "Il lavoro era troppo pesante"
+          ],
+          "answer": 1,
+          "explanation": "Mo' e tieni figli non sono nei libri: «non capivo niente»."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l1-e3",
+          "stage": "practise",
+          "audioText": "Allora, come ti trovi a Napoli? — Adesso bene, ma il primo mese non capivo niente. Il portiere mi diceva: mo' vengo. E io pensavo: chi è Mo? — Ma no! Mo' vuol dire adesso. — L'ho scoperto dopo una settimana. Poi la vicina mi ha chiesto: tieni figli? E io: tengo che cosa? — Voleva sapere se ne hai. — Eh, l'ho capito tardi. Le ho risposto: no, tengo solo due valigie. Ha riso per mezz'ora, e da quel giorno mi porta la parmigiana. — E tu, che cosa hai insegnato a loro? — Una parola sola: neh. A Torino la diciamo alla fine di ogni frase, senza farci caso. — E a Napoli la capiscono? — Altroché! Adesso il portiere mi saluta così: buongiorno, neh!",
+          "question": "Che cosa voleva sapere la vicina?",
+          "options": [
+            "Se aveva dei figli",
+            "Se portava delle valigie",
+            "Se teneva la porta chiusa"
+          ],
+          "answer": 0,
+          "explanation": "Al Sud tenere si usa spesso al posto di avere: tieni figli? vuol dire hai figli?"
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l1-e4",
+          "stage": "practise",
+          "audioText": "Allora, come ti trovi a Napoli? — Adesso bene, ma il primo mese non capivo niente. Il portiere mi diceva: mo' vengo. E io pensavo: chi è Mo? — Ma no! Mo' vuol dire adesso. — L'ho scoperto dopo una settimana. Poi la vicina mi ha chiesto: tieni figli? E io: tengo che cosa? — Voleva sapere se ne hai. — Eh, l'ho capito tardi. Le ho risposto: no, tengo solo due valigie. Ha riso per mezz'ora, e da quel giorno mi porta la parmigiana. — E tu, che cosa hai insegnato a loro? — Una parola sola: neh. A Torino la diciamo alla fine di ogni frase, senza farci caso. — E a Napoli la capiscono? — Altroché! Adesso il portiere mi saluta così: buongiorno, neh!",
+          "question": "Come è nata l'amicizia con la vicina?",
+          "options": [
+            "Con una ricetta",
+            "Con un favore",
+            "Con una battuta"
+          ],
+          "answer": 2,
+          "explanation": "«Tengo solo due valigie» l'ha fatta ridere per mezz'ora."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l1-e5",
+          "stage": "practise",
+          "audioText": "Allora, come ti trovi a Napoli? — Adesso bene, ma il primo mese non capivo niente. Il portiere mi diceva: mo' vengo. E io pensavo: chi è Mo? — Ma no! Mo' vuol dire adesso. — L'ho scoperto dopo una settimana. Poi la vicina mi ha chiesto: tieni figli? E io: tengo che cosa? — Voleva sapere se ne hai. — Eh, l'ho capito tardi. Le ho risposto: no, tengo solo due valigie. Ha riso per mezz'ora, e da quel giorno mi porta la parmigiana. — E tu, che cosa hai insegnato a loro? — Una parola sola: neh. A Torino la diciamo alla fine di ogni frase, senza farci caso. — E a Napoli la capiscono? — Altroché! Adesso il portiere mi saluta così: buongiorno, neh!",
+          "question": "Che cosa fa adesso il portiere?",
+          "options": [
+            "Imita con affetto il suo modo di parlare",
+            "Parla solo torinese",
+            "Non lo saluta più"
+          ],
+          "answer": 0,
+          "explanation": "«Buongiorno, neh!»: ha preso in prestito la parola di Torino, per scherzo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l1-c1",
+          "stage": "learn",
+          "front": "mo'",
+          "back": "now (Rome and the South)",
+          "example": "Il portiere mi diceva: mo' vengo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l1-c2",
+          "stage": "learn",
+          "front": "il portiere",
+          "back": "doorman, caretaker (also: goalkeeper)",
+          "example": "Adesso il portiere mi saluta così."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l1-c3",
+          "stage": "learn",
+          "front": "altroché",
+          "back": "and how! you bet",
+          "example": "Altroché!"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l1-c4",
+          "stage": "learn",
+          "front": "senza farci caso",
+          "back": "without noticing",
+          "example": "La diciamo alla fine di ogni frase, senza farci caso."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-06-l2",
+      "title": "Domani noi si va al mare",
+      "minutes": 8,
+      "goal": "Riconoscere un italiano regionale e capire che cosa cambia rispetto a quello dei libri.",
+      "takeaway": "Noi si va = noi andiamo, e il papà è il babbo.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-06-l2-e1",
+          "stage": "learn",
+          "title": "Prima di ascoltare: Firenze",
+          "body": "Una figlia telefona al padre, a Firenze. La voce è neutra: la Toscana è **nella grammatica**.\n\n- **Noi si va** vuol dire noi andiamo.\n- **Te** può stare al posto di tu.\n- Il papà è **il babbo**.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l2-e2",
+          "stage": "practise",
+          "audioText": "Pronto, babbo? Allora, domani che si fa? — Noi si va al mare. Te che fai, vieni? — Vengo, se c'è posto in macchina. — Il posto c'è. Però si parte alle sette, eh, mica alle nove come l'altra volta. — Alle sette? Ma babbo, è domenica! — Appunto: dopo le otto c'è tutta Firenze in coda. La mamma ha già fatto la schiacciata. — Con il prosciutto? — Con il prosciutto e con il pecorino. — Allora arrivo alle sette meno un quarto. — O come mai? Un minuto fa era troppo presto! — Un minuto fa non sapevo della schiacciata. — Sei tutta tua nonna. — È un complimento? — Dipende. Lei la schiacciata la nascondeva.",
+          "question": "Perché il padre vuole partire presto?",
+          "options": [
+            "Per trovare un ristorante",
+            "Per evitare il traffico",
+            "Per arrivare prima della nonna"
+          ],
+          "answer": 1,
+          "explanation": "«Dopo le otto c'è tutta Firenze in coda»: più tardi ci sarebbe troppo traffico."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l2-e3",
+          "stage": "practise",
+          "audioText": "Pronto, babbo? Allora, domani che si fa? — Noi si va al mare. Te che fai, vieni? — Vengo, se c'è posto in macchina. — Il posto c'è. Però si parte alle sette, eh, mica alle nove come l'altra volta. — Alle sette? Ma babbo, è domenica! — Appunto: dopo le otto c'è tutta Firenze in coda. La mamma ha già fatto la schiacciata. — Con il prosciutto? — Con il prosciutto e con il pecorino. — Allora arrivo alle sette meno un quarto. — O come mai? Un minuto fa era troppo presto! — Un minuto fa non sapevo della schiacciata. — Sei tutta tua nonna. — È un complimento? — Dipende. Lei la schiacciata la nascondeva.",
+          "question": "Che cosa le fa cambiare idea?",
+          "options": [
+            "Il cibo",
+            "Il bel tempo",
+            "Un rimprovero del padre"
+          ],
+          "answer": 0,
+          "explanation": "Appena sente della schiacciata promette di arrivare prima del necessario."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l2-e4",
+          "stage": "practise",
+          "audioText": "Pronto, babbo? Allora, domani che si fa? — Noi si va al mare. Te che fai, vieni? — Vengo, se c'è posto in macchina. — Il posto c'è. Però si parte alle sette, eh, mica alle nove come l'altra volta. — Alle sette? Ma babbo, è domenica! — Appunto: dopo le otto c'è tutta Firenze in coda. La mamma ha già fatto la schiacciata. — Con il prosciutto? — Con il prosciutto e con il pecorino. — Allora arrivo alle sette meno un quarto. — O come mai? Un minuto fa era troppo presto! — Un minuto fa non sapevo della schiacciata. — Sei tutta tua nonna. — È un complimento? — Dipende. Lei la schiacciata la nascondeva.",
+          "question": "Che cosa vuol dire «noi si va»?",
+          "options": [
+            "Qualcuno ci va",
+            "Bisogna andare",
+            "Noi andiamo"
+          ],
+          "answer": 2,
+          "explanation": "In Toscana noi si + terza persona è un modo quotidiano per dire noi."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l2-e5",
+          "stage": "practise",
+          "audioText": "Pronto, babbo? Allora, domani che si fa? — Noi si va al mare. Te che fai, vieni? — Vengo, se c'è posto in macchina. — Il posto c'è. Però si parte alle sette, eh, mica alle nove come l'altra volta. — Alle sette? Ma babbo, è domenica! — Appunto: dopo le otto c'è tutta Firenze in coda. La mamma ha già fatto la schiacciata. — Con il prosciutto? — Con il prosciutto e con il pecorino. — Allora arrivo alle sette meno un quarto. — O come mai? Un minuto fa era troppo presto! — Un minuto fa non sapevo della schiacciata. — Sei tutta tua nonna. — È un complimento? — Dipende. Lei la schiacciata la nascondeva.",
+          "question": "Perché «dipende», alla fine?",
+          "options": [
+            "La nonna cucinava male",
+            "La nonna non voleva dividere la schiacciata",
+            "La nonna non amava il mare"
+          ],
+          "answer": 1,
+          "explanation": "La nonna nascondeva la schiacciata: il paragone è affettuoso, ma non del tutto un complimento."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l2-c1",
+          "stage": "learn",
+          "front": "il babbo",
+          "back": "dad (Tuscany)",
+          "example": "Pronto, babbo?"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l2-c2",
+          "stage": "learn",
+          "front": "la schiacciata",
+          "back": "Tuscan flatbread",
+          "example": "La mamma ha già fatto la schiacciata."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l2-c3",
+          "stage": "learn",
+          "front": "appunto",
+          "back": "exactly, that's just it",
+          "example": "Appunto: dopo le otto c'è tutta Firenze in coda."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l2-c4",
+          "stage": "learn",
+          "front": "essere tutto sua nonna",
+          "back": "to take after one's grandmother",
+          "example": "Sei tutta tua nonna."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-06-l3",
+      "title": "Un passato molto recente",
+      "minutes": 8,
+      "goal": "Riconoscere un italiano regionale e capire che cosa cambia rispetto a quello dei libri.",
+      "takeaway": "In Sicilia anche stamattina può stare al passato remoto.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-06-l3-e1",
+          "stage": "learn",
+          "title": "Prima di ascoltare: Sicilia",
+          "body": "Una nonna siciliana parla con il nipote. La voce è neutra: la Sicilia è **nei verbi**.\n\n- Il **passato remoto** vale anche per stamattina.\n- La parola importante viene prima: **bene andò**.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l3-e2",
+          "stage": "practise",
+          "audioText": "Nonna, com'è andata dal medico? — Bene andò! Mi visitò, mi misurò la pressione e mi disse: con questo cuore Lei arriva a cent'anni. — E quando ci sei stata? — Stamattina, alle nove. — Stamattina? E perché parli come un libro di storia? — Perché ho ottantasei anni, e un po' di storia ce l'ho. — Io direi: sono andato, ho parlato, ho preso la ricetta. — Tu studiasti a Milano, gioia mia. Là il passato non passa mai. — E le medicine? — Una pillola la sera. Però mi vietò i dolci. — E tu che cosa gli hai risposto? — Niente. Uscii, entrai in pasticceria e ci pensai davanti a un cannolo. — Nonna! — Piccolo era.",
+          "question": "Quando è andata dal medico la nonna?",
+          "options": [
+            "Molti anni fa",
+            "Il giorno prima",
+            "La mattina stessa"
+          ],
+          "answer": 2,
+          "explanation": "Dice andò e mi visitò, ma parla di stamattina alle nove."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l3-e3",
+          "stage": "practise",
+          "audioText": "Nonna, com'è andata dal medico? — Bene andò! Mi visitò, mi misurò la pressione e mi disse: con questo cuore Lei arriva a cent'anni. — E quando ci sei stata? — Stamattina, alle nove. — Stamattina? E perché parli come un libro di storia? — Perché ho ottantasei anni, e un po' di storia ce l'ho. — Io direi: sono andato, ho parlato, ho preso la ricetta. — Tu studiasti a Milano, gioia mia. Là il passato non passa mai. — E le medicine? — Una pillola la sera. Però mi vietò i dolci. — E tu che cosa gli hai risposto? — Niente. Uscii, entrai in pasticceria e ci pensai davanti a un cannolo. — Nonna! — Piccolo era.",
+          "question": "Perché il nipote parla di un «libro di storia»?",
+          "options": [
+            "La nonna usa il passato remoto",
+            "La nonna racconta la sua infanzia",
+            "La nonna legge molto"
+          ],
+          "answer": 0,
+          "explanation": "In Sicilia il passato remoto si usa anche per i fatti di oggi; altrove si trova soprattutto nei libri."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l3-e4",
+          "stage": "practise",
+          "audioText": "Nonna, com'è andata dal medico? — Bene andò! Mi visitò, mi misurò la pressione e mi disse: con questo cuore Lei arriva a cent'anni. — E quando ci sei stata? — Stamattina, alle nove. — Stamattina? E perché parli come un libro di storia? — Perché ho ottantasei anni, e un po' di storia ce l'ho. — Io direi: sono andato, ho parlato, ho preso la ricetta. — Tu studiasti a Milano, gioia mia. Là il passato non passa mai. — E le medicine? — Una pillola la sera. Però mi vietò i dolci. — E tu che cosa gli hai risposto? — Niente. Uscii, entrai in pasticceria e ci pensai davanti a un cannolo. — Nonna! — Piccolo era.",
+          "question": "Che cosa intende la nonna con «là il passato non passa mai»?",
+          "options": [
+            "A Milano la gente è nostalgica",
+            "Al Nord si usa sempre il passato prossimo",
+            "A Milano il tempo è brutto"
+          ],
+          "answer": 1,
+          "explanation": "È un gioco di parole: al Nord il passato resta sempre prossimo."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l3-e5",
+          "stage": "practise",
+          "audioText": "Nonna, com'è andata dal medico? — Bene andò! Mi visitò, mi misurò la pressione e mi disse: con questo cuore Lei arriva a cent'anni. — E quando ci sei stata? — Stamattina, alle nove. — Stamattina? E perché parli come un libro di storia? — Perché ho ottantasei anni, e un po' di storia ce l'ho. — Io direi: sono andato, ho parlato, ho preso la ricetta. — Tu studiasti a Milano, gioia mia. Là il passato non passa mai. — E le medicine? — Una pillola la sera. Però mi vietò i dolci. — E tu che cosa gli hai risposto? — Niente. Uscii, entrai in pasticceria e ci pensai davanti a un cannolo. — Nonna! — Piccolo era.",
+          "question": "Che cosa fa capire la frase «piccolo era»?",
+          "options": [
+            "Il cannolo l'ha mangiato",
+            "La pasticceria era piccola",
+            "Il cannolo era caro"
+          ],
+          "answer": 0,
+          "explanation": "Non lo dice, ma si giustifica: quindi il cannolo c'è stato. In Sicilia la parola importante viene spesso per prima."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l3-c1",
+          "stage": "learn",
+          "front": "misurare la pressione",
+          "back": "to take someone's blood pressure",
+          "example": "Mi misurò la pressione."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l3-c2",
+          "stage": "learn",
+          "front": "la ricetta",
+          "back": "prescription (also: recipe)",
+          "example": "Ho preso la ricetta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l3-c3",
+          "stage": "learn",
+          "front": "vietare",
+          "back": "to forbid",
+          "example": "Però mi vietò i dolci."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l3-c4",
+          "stage": "learn",
+          "front": "gioia mia",
+          "back": "my dear (Sicily)",
+          "example": "Tu studiasti a Milano, gioia mia."
+        }
+      ]
+    },
+    {
+      "id": "lib-a-c1-06-l4",
+      "title": "Due stampelle, per favore",
+      "minutes": 8,
+      "goal": "Riconoscere un italiano regionale e capire che cosa cambia rispetto a quello dei libri.",
+      "takeaway": "Lo stesso oggetto cambia nome da città a città: se non capisci, chiedi.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "lib-a-c1-06-l4-e1",
+          "stage": "learn",
+          "title": "Prima di ascoltare: tutta Italia",
+          "body": "Un gioco alla radio, con un ascoltatore sardo. Fai attenzione all'ordine delle parole.\n\n- **Contento sono**: prima la parola che conta.\n- **Già** può voler dire certo, proprio così.",
+          "examples": []
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l4-e2",
+          "stage": "practise",
+          "audioText": "Buongiorno a chi ci ascolta! Oggi giochiamo con le parole, e in linea c'è Efisio, da Cagliari. — Buongiorno! Contento sono di parlare con voi. — Si sente che chiama dalla Sardegna! — Eh, già si sente. — Allora, Efisio: come si chiama l'oggetto su cui si appende la giacca? — La gruccia. — A Torino direbbero ometto, e a Roma stampella. — Ma la stampella non è quella di chi si rompe una gamba? — Infatti! Ieri ci ha chiamato un signore di Roma. In un albergo di Trieste aveva chiesto due stampelle. — E gliele hanno portate? — Subito, e insieme alle stampelle una sedia a rotelle. — Poveretto! — Macché, si è divertito moltissimo. Solo la giacca ha passato la notte sul letto.",
+          "question": "Che cosa vuol dire Efisio con «già si sente»?",
+          "options": [
+            "Che la linea è disturbata",
+            "Che è proprio così",
+            "Che è troppo presto per dirlo"
+          ],
+          "answer": 1,
+          "explanation": "In Sardegna già spesso non parla del tempo: rafforza un sì, come certo o eccome."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l4-e3",
+          "stage": "practise",
+          "audioText": "Buongiorno a chi ci ascolta! Oggi giochiamo con le parole, e in linea c'è Efisio, da Cagliari. — Buongiorno! Contento sono di parlare con voi. — Si sente che chiama dalla Sardegna! — Eh, già si sente. — Allora, Efisio: come si chiama l'oggetto su cui si appende la giacca? — La gruccia. — A Torino direbbero ometto, e a Roma stampella. — Ma la stampella non è quella di chi si rompe una gamba? — Infatti! Ieri ci ha chiamato un signore di Roma. In un albergo di Trieste aveva chiesto due stampelle. — E gliele hanno portate? — Subito, e insieme alle stampelle una sedia a rotelle. — Poveretto! — Macché, si è divertito moltissimo. Solo la giacca ha passato la notte sul letto.",
+          "question": "Che cosa voleva il signore di Roma?",
+          "options": [
+            "Un aiuto per camminare",
+            "Una camera più grande",
+            "Appendere i vestiti"
+          ],
+          "answer": 2,
+          "explanation": "A Roma la stampella è anche la gruccia per gli abiti."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l4-e4",
+          "stage": "practise",
+          "audioText": "Buongiorno a chi ci ascolta! Oggi giochiamo con le parole, e in linea c'è Efisio, da Cagliari. — Buongiorno! Contento sono di parlare con voi. — Si sente che chiama dalla Sardegna! — Eh, già si sente. — Allora, Efisio: come si chiama l'oggetto su cui si appende la giacca? — La gruccia. — A Torino direbbero ometto, e a Roma stampella. — Ma la stampella non è quella di chi si rompe una gamba? — Infatti! Ieri ci ha chiamato un signore di Roma. In un albergo di Trieste aveva chiesto due stampelle. — E gliele hanno portate? — Subito, e insieme alle stampelle una sedia a rotelle. — Poveretto! — Macché, si è divertito moltissimo. Solo la giacca ha passato la notte sul letto.",
+          "question": "Perché l'albergo ha portato una sedia a rotelle?",
+          "options": [
+            "Pensava che si fosse fatto male",
+            "Non aveva altre sedie",
+            "Voleva fare uno scherzo"
+          ],
+          "answer": 0,
+          "explanation": "A Trieste la stampella è solo quella che aiuta a camminare: l'albergo ha voluto essere gentile."
+        },
+        {
+          "type": "listen_choose",
+          "id": "lib-a-c1-06-l4-e5",
+          "stage": "practise",
+          "audioText": "Buongiorno a chi ci ascolta! Oggi giochiamo con le parole, e in linea c'è Efisio, da Cagliari. — Buongiorno! Contento sono di parlare con voi. — Si sente che chiama dalla Sardegna! — Eh, già si sente. — Allora, Efisio: come si chiama l'oggetto su cui si appende la giacca? — La gruccia. — A Torino direbbero ometto, e a Roma stampella. — Ma la stampella non è quella di chi si rompe una gamba? — Infatti! Ieri ci ha chiamato un signore di Roma. In un albergo di Trieste aveva chiesto due stampelle. — E gliele hanno portate? — Subito, e insieme alle stampelle una sedia a rotelle. — Poveretto! — Macché, si è divertito moltissimo. Solo la giacca ha passato la notte sul letto.",
+          "question": "Come l'ha presa il signore?",
+          "options": [
+            "Si è offeso",
+            "Ne ha riso",
+            "Ha cambiato albergo"
+          ],
+          "answer": 1,
+          "explanation": "Macché corregge poveretto: altro che offeso, si è divertito."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l4-c1",
+          "stage": "learn",
+          "front": "la gruccia",
+          "back": "coat hanger",
+          "example": "La gruccia."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l4-c2",
+          "stage": "learn",
+          "front": "la stampella",
+          "back": "crutch (in Rome also: coat hanger)",
+          "example": "Aveva chiesto due stampelle."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l4-c3",
+          "stage": "learn",
+          "front": "la sedia a rotelle",
+          "back": "wheelchair",
+          "example": "Insieme alle stampelle una sedia a rotelle."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-a-c1-06-l4-c4",
+          "stage": "learn",
+          "front": "in linea",
+          "back": "on the line",
+          "example": "In linea c'è Efisio, da Cagliari."
+        }
+      ]
+    }
+  ]
+}

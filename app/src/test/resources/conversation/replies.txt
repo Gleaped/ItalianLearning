@@ -121,3 +121,27 @@ b1-libreria/doubt: Dipende | Mi piacciono i finali che lasciano qualcosa da imma
 b1-libreria/digital: La carta | Leggo soprattutto sul telefono, perché i libri pesano troppo | in macchina ascolto gli audiolibri
 b1-libreria/pay: Lo prendo | Ci devo pensare ancora un po', magari torno sabato | sì mi ha convinto
 b1-libreria/card: Contanti | Pago con la carta, e il pacchetto sì, grazie | non serve il pacchetto
+b1-partita/greet: Quasi mai | Di solito guardo solo le partite della nazionale, quando ho tempo | sì mi piace molto il calcio
+b1-partita/pizza: Funghi | Per me una quattro stagioni, ma senza olive | prendo una diavola grazie
+b1-partita/miss: Accidenti | Ma come si fa a sbagliare un gol così facile? | che peccato era una bella occasione
+b1-partita/half: Un pareggio | Secondo me alla fine vinciamo noi, perché giochiamo meglio | boh è difficile dirlo
+b1-partita/goal: Evviva | Che gol meraviglioso, non ci posso credere! | meno male era ora
+b1-partita/next: Volentieri | Sì, vengo, e questa volta porto io da bere | sabato non posso devo lavorare
+b2-treno/greet: Volentieri | Grazie mille, ma che cos'è il melone d'acqua? | no grazie ho appena mangiato
+b2-treno/home: Sì, molto | Da noi chi vive in campagna parla in modo completamente diverso | l'accento cambia da una città all'altra
+b2-treno/strange: Le doppie | Una volta ho detto una parola sbagliata e tutti hanno riso | faccio fatica con magari perché ha due significati
+b2-treno/dialect: Tutti e due | Per me è una ricchezza e bisognerebbe insegnarlo anche ai bambini | credo che l'italiano sia più utile
+b2-treno/hands: Poco | Da noi è considerata una cosa un po' maleducata, quindi tengo le mani ferme | quando sono arrabbiato sì
+b2-treno/arrive: Promesso | Certo, mi dica solo in quale pasticceria devo andare | purtroppo non mangio dolci
+a2-ascensore/stop: Tutto bene | Ho un po' di paura, ma sto bene | mamma mia che paura
+a2-ascensore/alarm: Sì | Certo, premo subito il pulsante giallo | non lo vedo dov'è
+a2-ascensore/where: Al lavoro | Stavo andando in centro a comprare un regalo | tornavo a casa
+a2-ascensore/today: Ho studiato | Stamattina ho lavorato e poi ho pranzato con un'amica | niente di speciale
+a2-ascensore/food: Cioccolato | Grazie, prendo volentieri una banana | no grazie non ho fame
+a2-ascensore/out: Volentieri | Mi piacerebbe, ma sono già in ritardo per il lavoro | sì grazie ma andiamo a piedi
+b1-testimone/saw: Sì | No, ma ho sentito un rumore molto forte | sì ho visto la bicicletta
+b1-testimone/where: Al bar | Stavo passeggiando con il mio cane dall'altra parte della strada | aspettavo il verde al semaforo
+b1-testimone/what: Un gatto ha attraversato | Il ragazzo guardava il telefono e non ha visto la macchina | la bici è passata troppo vicino allo specchietto
+b1-testimone/who: Un ragazzo biondo | Era una signora con un cappello bianco e una borsa grande | portava una giacca blu
+b1-testimone/note: Direi onesta | Per me ci possiamo fidare, perché ha lasciato il numero | meglio chiamare subito
+b1-testimone/sign: Certo | Va bene, Le do il mio numero di cellulare | preferisco di no mi dispiace
