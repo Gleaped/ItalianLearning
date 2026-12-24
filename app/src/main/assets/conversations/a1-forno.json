@@ -1,0 +1,651 @@
+{
+ "id": "a1-forno",
+ "title": "Dal fornaio",
+ "level": "A1",
+ "after": "a1-05",
+ "setting": "Early morning at the bakery. The baker, Gino, has been up since three and the bread is still warm.",
+ "goal": "Say what bread you want and how much, add something sweet, and pay.",
+ "partner": "il fornaio",
+ "partnerVoice": "man",
+ "minutes": 3,
+ "start": "greet",
+ "again": [
+  "Buongiorno, che piacere! Il pane è ancora caldo. Che cosa prende oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Il pane è ancora caldo. Che cosa prende?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "pizza",
+      "un pezzo di pizza",
+      "focaccia",
+      "una focaccia"
+     ],
+     "next": "much",
+     "reply": [
+      "La mia focaccia è buonissima!"
+     ]
+    },
+    {
+     "match": [
+      "panini",
+      "panino",
+      "due panini",
+      "tre panini",
+      "quattro panini",
+      "cinque panini",
+      "sei panini"
+     ],
+     "next": "sweet",
+     "reply": [
+      "I panini, ecco qui. Sono caldi, attenzione!"
+     ]
+    },
+    {
+     "match": [
+      "pane integrale",
+      "integrale"
+     ],
+     "next": "much",
+     "reply": [
+      "Integrale, ottima scelta."
+     ]
+    },
+    {
+     "match": [
+      "un chilo",
+      "mezzo chilo",
+      "due chili",
+      "un chilo di pane",
+      "mezzo chilo di pane"
+     ],
+     "next": "sweet",
+     "reply": [
+      "Subito! Ecco il pane."
+     ]
+    },
+    {
+     "match": [
+      "pane",
+      "del pane",
+      "il pane",
+      "un po' di pane",
+      "vorrei il pane",
+      "pane bianco"
+     ],
+     "next": "much",
+     "reply": [
+      "Certo, il pane!"
+     ]
+    },
+    {
+     "match": [
+      "cornetto",
+      "cornetti",
+      "torta",
+      "biscotti",
+      "crostata",
+      "dolce"
+     ],
+     "next": "coffee",
+     "reply": [
+      "I dolci sono qui. Ecco, sono di stamattina!"
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "che cosa c'è",
+      "che cosa avete",
+      "un momento"
+     ],
+     "next": "greet2",
+     "reply": [
+      "Ho pane, panini e focaccia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Pane, panini o focaccia?"
+   ],
+   "hint": "Ask for something: Vorrei del pane, per favore.",
+   "model": "Buongiorno! Vorrei del pane, per favore.",
+   "otherwise": "much"
+  },
+  {
+   "id": "greet2",
+   "say": [
+    "Allora, pane o focaccia?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "focaccia",
+      "pizza",
+      "una focaccia"
+     ],
+     "next": "much",
+     "reply": [
+      "Buona idea!"
+     ]
+    },
+    {
+     "match": [
+      "panini",
+      "panino",
+      "due panini",
+      "tre panini",
+      "quattro panini"
+     ],
+     "next": "sweet",
+     "reply": [
+      "Ecco i panini."
+     ]
+    },
+    {
+     "match": [
+      "pane",
+      "il pane",
+      "del pane",
+      "integrale"
+     ],
+     "next": "much",
+     "reply": [
+      "Bene, il pane."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il pane è qui, la focaccia è lì. Che cosa prende?"
+   ],
+   "hint": "Choose one: Prendo la focaccia.",
+   "model": "Prendo il pane, grazie.",
+   "otherwise": "much"
+  },
+  {
+   "id": "much",
+   "say": [
+    "Quanto? Mezzo chilo va bene?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "un chilo",
+      "due chili",
+      "tanto",
+      "molto",
+      "di più",
+      "tutto",
+      "un chilo e mezzo"
+     ],
+     "next": "sweet",
+     "reply": [
+      "Un bel pezzo grande! Ecco."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "poco",
+      "un po'",
+      "un pezzo",
+      "piccolo",
+      "di meno",
+      "due etti",
+      "tre etti",
+      "trecento grammi",
+      "duecento grammi",
+      "cento grammi",
+      "due fette",
+      "quattro fette",
+      "una fetta",
+      "un pezzo piccolo",
+      "uno",
+      "una",
+      "due"
+     ],
+     "next": "sweet",
+     "reply": [
+      "Un pezzo piccolo, allora. Ecco."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie",
+      "mezzo chilo",
+      "basta"
+     ],
+     "next": "sweet",
+     "reply": [
+      "Mezzo chilo, perfetto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Mezzo chilo o un chilo?"
+   ],
+   "hint": "Say how much: Mezzo chilo, grazie. / Un pezzo piccolo.",
+   "model": "Sì, mezzo chilo va bene.",
+   "otherwise": "sweet"
+  },
+  {
+   "id": "sweet",
+   "say": [
+    "E qualcosa di dolce? Oggi ho i cornetti e la torta di mele."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "niente",
+      "basta così",
+      "basta",
+      "non mi piace",
+      "sono a dieta",
+      "un'altra volta"
+     ],
+     "next": "pay",
+     "reply": [
+      "Va bene, la torta resta a me!"
+     ]
+    },
+    {
+     "match": [
+      "cornetto",
+      "cornetti",
+      "un cornetto",
+      "due cornetti",
+      "tre cornetti"
+     ],
+     "next": "pay",
+     "reply": [
+      "I cornetti! Con la crema, naturalmente."
+     ]
+    },
+    {
+     "match": [
+      "torta",
+      "la torta",
+      "torta di mele",
+      "una fetta di torta",
+      "mele"
+     ],
+     "next": "pay",
+     "reply": [
+      "La torta di mele di mia moglie. È la più buona!"
+     ]
+    },
+    {
+     "match": [
+      "tutti e due",
+      "un cornetto e la torta",
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie"
+     ],
+     "next": "pay",
+     "reply": [
+      "Allora un cornetto. È ancora caldo!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un cornetto? Una fetta di torta?"
+   ],
+   "hint": "Say yes or no: Sì, due cornetti. / No, grazie, basta così.",
+   "model": "Sì, due cornetti, per favore.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "coffee",
+   "say": [
+    "E un po' di pane? È caldo caldo."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "niente",
+      "basta così",
+      "basta",
+      "a posto"
+     ],
+     "next": "pay",
+     "reply": [
+      "Va bene, niente pane."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie",
+      "pane",
+      "del pane",
+      "il pane",
+      "mezzo chilo",
+      "un chilo",
+      "panini",
+      "un po'"
+     ],
+     "next": "pay",
+     "reply": [
+      "Ecco anche il pane."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il pane, sì o no?"
+   ],
+   "hint": "Say yes or no: Sì, mezzo chilo. / No, grazie.",
+   "model": "No, grazie, basta così.",
+   "otherwise": "pay"
+  },
+  {
+   "id": "pay",
+   "say": [
+    "Sono cinque euro. Paga in contanti o con la carta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "con la carta",
+      "con il telefono",
+      "bancomat",
+      "la carta"
+     ],
+     "next": "bag",
+     "reply": [
+      "La carta va qui, sì, così. Fatto!"
+     ]
+    },
+    {
+     "match": [
+      "non ho contanti",
+      "non ho soldi"
+     ],
+     "next": "bag",
+     "reply": [
+      "Allora con la carta. Fatto!"
+     ]
+    },
+    {
+     "match": [
+      "contanti",
+      "in contanti",
+      "ecco",
+      "cinque euro",
+      "dieci euro",
+      "venti euro",
+      "ecco cinque euro",
+      "monete",
+      "soldi"
+     ],
+     "next": "bag",
+     "reply": [
+      "Grazie! Ecco lo scontrino."
+     ]
+    },
+    {
+     "match": [
+      "quanto",
+      "quant'è",
+      "quanto costa",
+      "come",
+      "non ho capito",
+      "può ripetere"
+     ],
+     "next": "pay2",
+     "reply": [
+      "Cinque euro in tutto."
+     ]
+    },
+    {
+     "match": [
+      "è caro",
+      "troppo",
+      "caro"
+     ],
+     "next": "bag",
+     "reply": [
+      "Eh, ma è il pane più buono della città!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Contanti o carta?"
+   ],
+   "hint": "Say how you pay: Con la carta. / In contanti, ecco.",
+   "model": "Con la carta, grazie.",
+   "otherwise": "bag"
+  },
+  {
+   "id": "pay2",
+   "say": [
+    "Contanti o carta?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "carta",
+      "con la carta",
+      "con il telefono",
+      "bancomat"
+     ],
+     "next": "bag",
+     "reply": [
+      "La carta va qui. Fatto!"
+     ]
+    },
+    {
+     "match": [
+      "contanti",
+      "in contanti",
+      "ecco",
+      "cinque euro",
+      "dieci euro",
+      "venti euro"
+     ],
+     "next": "bag",
+     "reply": [
+      "Grazie! Ecco lo scontrino."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Carta?"
+   ],
+   "hint": "Say how you pay: Con la carta.",
+   "model": "In contanti, ecco cinque euro.",
+   "otherwise": "bag"
+  },
+  {
+   "id": "bag",
+   "say": [
+    "Vuole una borsa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "ho la mia",
+      "ho una borsa",
+      "ho lo zaino",
+      "non serve",
+      "va bene così"
+     ],
+     "next": "bye",
+     "reply": [
+      "Bravi quelli che hanno la borsa!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie",
+      "una borsa",
+      "per favore",
+      "sì per favore"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ecco la borsa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La borsa, sì o no?"
+   ],
+   "hint": "Say yes or no: No, grazie, ho la mia. / Sì, per favore.",
+   "model": "No, grazie, ho la mia borsa.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie e buona giornata! E il pane si mangia subito, eh!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto costa la borsa",
+    "quanto costa una borsa"
+   ],
+   "say": [
+    "La borsa costa dieci centesimi."
+   ]
+  },
+  {
+   "match": [
+    "che dolci ci sono",
+    "che dolci avete",
+    "che cosa c'è di dolce"
+   ],
+   "say": [
+    "Ho cornetti con la crema e torta di mele."
+   ]
+  },
+  {
+   "match": [
+    "che cosa mi consiglia",
+    "cosa mi consiglia"
+   ],
+   "say": [
+    "Il pane integrale! Lo mangio anch'io."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa il pane",
+    "quanto costa"
+   ],
+   "say": [
+    "Il pane costa quattro euro al chilo."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa la focaccia"
+   ],
+   "say": [
+    "La focaccia costa due euro al pezzo."
+   ]
+  },
+  {
+   "match": [
+    "è fresco",
+    "è fresca",
+    "è di oggi"
+   ],
+   "say": [
+    "Certo! È di stamattina, delle quattro."
+   ]
+  },
+  {
+   "match": [
+    "a che ora apre",
+    "quando apre",
+    "quando siete aperti",
+    "a che ora chiude"
+   ],
+   "say": [
+    "Siamo aperti dalle sette all'una."
+   ]
+  },
+  {
+   "match": [
+    "come si chiama",
+    "come ti chiami"
+   ],
+   "say": [
+    "Mi chiamo Gino. Gino il fornaio!"
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei del pane, per favore.",
+   "en": "I'd like some bread, please."
+  },
+  {
+   "it": "Mezzo chilo, grazie.",
+   "en": "Half a kilo, thanks."
+  },
+  {
+   "it": "Basta così.",
+   "en": "That's all."
+  },
+  {
+   "it": "Con la carta.",
+   "en": "By card."
+  }
+ ]
+}
