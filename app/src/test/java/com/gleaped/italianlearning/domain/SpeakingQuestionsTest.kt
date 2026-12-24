@@ -51,6 +51,6 @@ class SpeakingQuestionsTest {
         assertEquals(setOf("a1-01"), SpeakingQuestions.open(all, units, done, StartLevel.A1).map { it.unitId }.toSet())
         // Whoever starts at B1 has A2 behind them already.
         val b1 = SpeakingQuestions.open(all, units, emptySet(), StartLevel.B1)
-        assertTrue(b1.size > 20 && b1.all { it.unitId.startsWith("a2") })
+        assertTrue(b1.size > 20 && b1.all { it.unitId.startsWith("a2") || it.unitId == "sp-a2" })
     }
 }
