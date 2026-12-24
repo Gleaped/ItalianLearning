@@ -176,7 +176,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
   warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
-- **Trappole** — 119 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
+- **Trappole** — 211 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
   sayings (*ho fame*, *fare una foto*), prepositions, gender and auxiliaries. New ones are a choice between two
   sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Pratica).
 - **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and
