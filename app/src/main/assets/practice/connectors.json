@@ -481,6 +481,306 @@
    "level": "B2"
   },
   {
+   "id": "c300",
+   "s": "Le tue osservazioni sono giuste, ___ un po' severe.",
+   "answer": "seppur",
+   "wrong": [
+    "affinché",
+    "purché",
+    "cosicché"
+   ],
+   "why": "Seppur + adjective concedes in one word: fair, though a little harsh.",
+   "level": "C1"
+  },
+  {
+   "id": "c301",
+   "s": "___ fossero in tanti, nessuno si è fatto avanti.",
+   "answer": "Benché",
+   "wrong": [
+    "Pur",
+    "Poiché",
+    "Siccome"
+   ],
+   "why": "Benché + congiuntivo: although. Pur would need a gerundio, pur essendo.",
+   "level": "C1"
+  },
+  {
+   "id": "c302",
+   "s": "___ essendo in tanti, nessuno si è fatto avanti.",
+   "answer": "Pur",
+   "wrong": [
+    "Benché",
+    "Sebbene",
+    "Poiché"
+   ],
+   "why": "Pur + gerundio: although. Benché and sebbene need the congiuntivo.",
+   "level": "C1"
+  },
+  {
+   "id": "c303",
+   "s": "Non ha risposto, ___ sapendo quanto ci tenessi.",
+   "answer": "pur",
+   "wrong": [
+    "sebbene",
+    "benché",
+    "nonostante"
+   ],
+   "why": "Pur sapendo: although they knew. The gerundio calls for pur.",
+   "level": "C1"
+  },
+  {
+   "id": "c304",
+   "s": "Il bilancio è in ordine; ___, restano alcune spese da chiarire.",
+   "answer": "ciò nonostante",
+   "wrong": [
+    "di conseguenza",
+    "vale a dire",
+    "in quanto"
+   ],
+   "why": "Ciò nonostante (nevertheless) holds back what was just said.",
+   "level": "C1"
+  },
+  {
+   "id": "c305",
+   "s": "L'esperimento non è riuscito, o ___ non ha dato i risultati sperati.",
+   "answer": "per meglio dire",
+   "wrong": [
+    "di conseguenza",
+    "ciò nonostante",
+    "a patto che"
+   ],
+   "why": "O per meglio dire corrects and refines what you have just said.",
+   "level": "C1"
+  },
+  {
+   "id": "c306",
+   "s": "Il testo è chiaro e ___ ben scritto.",
+   "answer": "per di più",
+   "wrong": [
+    "al contrario",
+    "ciò nonostante",
+    "nel frattempo"
+   ],
+   "why": "Per di più (what's more) adds a second point in the same direction.",
+   "level": "C1"
+  },
+  {
+   "id": "c307",
+   "s": "Partiamo all'alba, ___ evitare il traffico.",
+   "answer": "così da",
+   "wrong": [
+    "così che",
+    "affinché",
+    "purché"
+   ],
+   "why": "Così da + infinito: so as to. Così che would need a full clause.",
+   "level": "C1"
+  },
+  {
+   "id": "c308",
+   "s": "Ha parlato piano, ___ tutti potessero prendere appunti.",
+   "answer": "in modo che",
+   "wrong": [
+    "in modo da",
+    "così da",
+    "pur di"
+   ],
+   "why": "In modo che + congiuntivo gives a purpose with a new subject.",
+   "level": "C1"
+  },
+  {
+   "id": "c309",
+   "s": "Era ___ stanca da addormentarsi in piedi.",
+   "answer": "talmente",
+   "wrong": [
+    "tanto più",
+    "molto",
+    "parecchio"
+   ],
+   "why": "Talmente… da + infinito: so tired that. Molto cannot introduce the result.",
+   "level": "C1"
+  },
+  {
+   "id": "c310",
+   "s": "___ si avvicinava la partenza, dormiva sempre meno.",
+   "answer": "Man mano che",
+   "wrong": [
+    "A meno che",
+    "Prima che",
+    "Affinché"
+   ],
+   "why": "Man mano che (as, little by little) follows two changes side by side.",
+   "level": "C1"
+  },
+  {
+   "id": "c311",
+   "s": "Accetto l'incarico, ___ non mi si chieda di trasferirmi.",
+   "answer": "a condizione che",
+   "wrong": [
+    "a causa del fatto che",
+    "dal momento che",
+    "man mano che"
+   ],
+   "why": "A condizione che + congiuntivo: on condition that.",
+   "level": "C1"
+  },
+  {
+   "id": "c312",
+   "s": "Non è un esperto; ___, nessuno lo ha mai preteso.",
+   "answer": "del resto",
+   "wrong": [
+    "di conseguenza",
+    "affinché",
+    "a condizione che"
+   ],
+   "why": "Del resto (after all, besides) adds a reason that takes the edge off.",
+   "level": "C1"
+  },
+  {
+   "id": "c313",
+   "s": "La proposta è stata respinta ___ mancavano i fondi.",
+   "answer": "in quanto",
+   "wrong": [
+    "affinché",
+    "nonostante",
+    "cosicché"
+   ],
+   "why": "In quanto + indicativo is a formal because.",
+   "level": "C1"
+  },
+  {
+   "id": "c314",
+   "s": "___ direttrice, sono tenuta a informarvi.",
+   "answer": "In quanto",
+   "wrong": [
+    "Dato che",
+    "Siccome",
+    "Perché"
+   ],
+   "why": "In quanto + noun: as, in my capacity as.",
+   "level": "C1"
+  },
+  {
+   "id": "c315",
+   "s": "Preferisco dirtelo io, ___ tu lo venga a sapere da altri.",
+   "answer": "piuttosto che",
+   "wrong": [
+    "affinché",
+    "poiché",
+    "dopo che"
+   ],
+   "why": "Piuttosto che + congiuntivo: rather than have you hear it from others. It does not mean or.",
+   "level": "C1"
+  },
+  {
+   "id": "c316",
+   "s": "Si può pagare con la carta ___ in contanti.",
+   "answer": "oppure",
+   "wrong": [
+    "piuttosto che",
+    "bensì",
+    "eppure"
+   ],
+   "why": "Oppure: or. In careful Italian piuttosto che means rather than, never or.",
+   "level": "C1"
+  },
+  {
+   "id": "c317",
+   "s": "Il problema non è il prezzo, ___ la qualità.",
+   "answer": "bensì",
+   "wrong": [
+    "eppure",
+    "oppure",
+    "tuttavia"
+   ],
+   "why": "Non… bensì: not this but that. It needs a negative before it.",
+   "level": "C1"
+  },
+  {
+   "id": "c318",
+   "s": "___ dal risultato, ne è valsa la pena.",
+   "answer": "A prescindere",
+   "wrong": [
+    "A forza",
+    "Per via",
+    "In base"
+   ],
+   "why": "A prescindere da: regardless of.",
+   "level": "C1"
+  },
+  {
+   "id": "c319",
+   "s": "___ insistere, ha ottenuto un appuntamento.",
+   "answer": "A forza di",
+   "wrong": [
+    "A meno di",
+    "A prescindere da",
+    "In vista di"
+   ],
+   "why": "A forza di + infinito: by dint of, by doing it again and again.",
+   "level": "C1"
+  },
+  {
+   "id": "c320",
+   "s": "Ho comprato i biglietti ___ dello sciopero, senza saperlo.",
+   "answer": "alla vigilia",
+   "wrong": [
+    "a forza",
+    "al fine",
+    "in base"
+   ],
+   "why": "Alla vigilia di: on the eve of. In vista di would mean with the strike in mind.",
+   "level": "C1"
+  },
+  {
+   "id": "c321",
+   "s": "Stiamo assumendo personale ___ dell'estate.",
+   "answer": "in vista",
+   "wrong": [
+    "a forza",
+    "in base",
+    "al fine"
+   ],
+   "why": "In vista di: ahead of, with something in mind.",
+   "level": "C1"
+  },
+  {
+   "id": "c322",
+   "s": "___ avesse ragione, avrebbe dovuto dirlo con altre parole.",
+   "answer": "Quand'anche",
+   "wrong": [
+    "Poiché",
+    "Dopo che",
+    "Finché"
+   ],
+   "why": "Quand'anche + congiuntivo: even if. A formal anche se.",
+   "level": "C1"
+  },
+  {
+   "id": "c323",
+   "s": "Non lo conosco ___ potergli chiedere un favore.",
+   "answer": "abbastanza da",
+   "wrong": [
+    "così tanto che",
+    "a tal punto che",
+    "in modo che"
+   ],
+   "why": "Abbastanza da + infinito: well enough to.",
+   "level": "C1"
+  },
+  {
+   "id": "c324",
+   "s": "Telefonami appena arrivi, ___ io possa dormire.",
+   "answer": "cosicché",
+   "wrong": [
+    "poiché",
+    "siccome",
+    "benché"
+   ],
+   "why": "Cosicché + congiuntivo here gives the purpose: so that I can sleep.",
+   "level": "C1"
+  },
+  {
    "id": "c41",
    "s": "Ha molti hobby: ___, la pesca e la fotografia.",
    "answer": "per esempio",
@@ -718,306 +1018,6 @@
     "a meno che"
    ],
    "why": "Tant'è che (so much so that) gives a result, colloquial.",
-   "level": "C1"
-  },
-  {
-   "id": "c61",
-   "s": "Le tue osservazioni sono giuste, ___ un po' severe.",
-   "answer": "seppur",
-   "wrong": [
-    "affinché",
-    "purché",
-    "cosicché"
-   ],
-   "why": "Seppur + adjective concedes in one word: fair, though a little harsh.",
-   "level": "C1"
-  },
-  {
-   "id": "c62",
-   "s": "___ fossero in tanti, nessuno si è fatto avanti.",
-   "answer": "Benché",
-   "wrong": [
-    "Pur",
-    "Poiché",
-    "Siccome"
-   ],
-   "why": "Benché + congiuntivo: although. Pur would need a gerundio, pur essendo.",
-   "level": "C1"
-  },
-  {
-   "id": "c63",
-   "s": "___ essendo in tanti, nessuno si è fatto avanti.",
-   "answer": "Pur",
-   "wrong": [
-    "Benché",
-    "Sebbene",
-    "Poiché"
-   ],
-   "why": "Pur + gerundio: although. Benché and sebbene need the congiuntivo.",
-   "level": "C1"
-  },
-  {
-   "id": "c64",
-   "s": "Non ha risposto, ___ sapendo quanto ci tenessi.",
-   "answer": "pur",
-   "wrong": [
-    "sebbene",
-    "benché",
-    "nonostante"
-   ],
-   "why": "Pur sapendo: although they knew. The gerundio calls for pur.",
-   "level": "C1"
-  },
-  {
-   "id": "c65",
-   "s": "Il bilancio è in ordine; ___, restano alcune spese da chiarire.",
-   "answer": "ciò nonostante",
-   "wrong": [
-    "di conseguenza",
-    "vale a dire",
-    "in quanto"
-   ],
-   "why": "Ciò nonostante (nevertheless) holds back what was just said.",
-   "level": "C1"
-  },
-  {
-   "id": "c66",
-   "s": "L'esperimento non è riuscito, o ___ non ha dato i risultati sperati.",
-   "answer": "per meglio dire",
-   "wrong": [
-    "di conseguenza",
-    "ciò nonostante",
-    "a patto che"
-   ],
-   "why": "O per meglio dire corrects and refines what you have just said.",
-   "level": "C1"
-  },
-  {
-   "id": "c67",
-   "s": "Il testo è chiaro e ___ ben scritto.",
-   "answer": "per di più",
-   "wrong": [
-    "al contrario",
-    "ciò nonostante",
-    "nel frattempo"
-   ],
-   "why": "Per di più (what's more) adds a second point in the same direction.",
-   "level": "C1"
-  },
-  {
-   "id": "c68",
-   "s": "Partiamo all'alba, ___ evitare il traffico.",
-   "answer": "così da",
-   "wrong": [
-    "così che",
-    "affinché",
-    "purché"
-   ],
-   "why": "Così da + infinito: so as to. Così che would need a full clause.",
-   "level": "C1"
-  },
-  {
-   "id": "c69",
-   "s": "Ha parlato piano, ___ tutti potessero prendere appunti.",
-   "answer": "in modo che",
-   "wrong": [
-    "in modo da",
-    "così da",
-    "pur di"
-   ],
-   "why": "In modo che + congiuntivo gives a purpose with a new subject.",
-   "level": "C1"
-  },
-  {
-   "id": "c70",
-   "s": "Era ___ stanca da addormentarsi in piedi.",
-   "answer": "talmente",
-   "wrong": [
-    "tanto più",
-    "molto",
-    "parecchio"
-   ],
-   "why": "Talmente… da + infinito: so tired that. Molto cannot introduce the result.",
-   "level": "C1"
-  },
-  {
-   "id": "c71",
-   "s": "___ si avvicinava la partenza, dormiva sempre meno.",
-   "answer": "Man mano che",
-   "wrong": [
-    "A meno che",
-    "Prima che",
-    "Affinché"
-   ],
-   "why": "Man mano che (as, little by little) follows two changes side by side.",
-   "level": "C1"
-  },
-  {
-   "id": "c72",
-   "s": "Accetto l'incarico, ___ non mi si chieda di trasferirmi.",
-   "answer": "a condizione che",
-   "wrong": [
-    "a causa del fatto che",
-    "dal momento che",
-    "man mano che"
-   ],
-   "why": "A condizione che + congiuntivo: on condition that.",
-   "level": "C1"
-  },
-  {
-   "id": "c73",
-   "s": "Non è un esperto; ___, nessuno lo ha mai preteso.",
-   "answer": "del resto",
-   "wrong": [
-    "di conseguenza",
-    "affinché",
-    "a condizione che"
-   ],
-   "why": "Del resto (after all, besides) adds a reason that takes the edge off.",
-   "level": "C1"
-  },
-  {
-   "id": "c74",
-   "s": "La proposta è stata respinta ___ mancavano i fondi.",
-   "answer": "in quanto",
-   "wrong": [
-    "affinché",
-    "nonostante",
-    "cosicché"
-   ],
-   "why": "In quanto + indicativo is a formal because.",
-   "level": "C1"
-  },
-  {
-   "id": "c75",
-   "s": "___ direttrice, sono tenuta a informarvi.",
-   "answer": "In quanto",
-   "wrong": [
-    "Dato che",
-    "Siccome",
-    "Perché"
-   ],
-   "why": "In quanto + noun: as, in my capacity as.",
-   "level": "C1"
-  },
-  {
-   "id": "c76",
-   "s": "Preferisco dirtelo io, ___ tu lo venga a sapere da altri.",
-   "answer": "piuttosto che",
-   "wrong": [
-    "affinché",
-    "poiché",
-    "dopo che"
-   ],
-   "why": "Piuttosto che + congiuntivo: rather than have you hear it from others. It does not mean or.",
-   "level": "C1"
-  },
-  {
-   "id": "c77",
-   "s": "Si può pagare con la carta ___ in contanti.",
-   "answer": "oppure",
-   "wrong": [
-    "piuttosto che",
-    "bensì",
-    "eppure"
-   ],
-   "why": "Oppure: or. In careful Italian piuttosto che means rather than, never or.",
-   "level": "C1"
-  },
-  {
-   "id": "c78",
-   "s": "Il problema non è il prezzo, ___ la qualità.",
-   "answer": "bensì",
-   "wrong": [
-    "eppure",
-    "oppure",
-    "tuttavia"
-   ],
-   "why": "Non… bensì: not this but that. It needs a negative before it.",
-   "level": "C1"
-  },
-  {
-   "id": "c79",
-   "s": "___ dal risultato, ne è valsa la pena.",
-   "answer": "A prescindere",
-   "wrong": [
-    "A forza",
-    "Per via",
-    "In base"
-   ],
-   "why": "A prescindere da: regardless of.",
-   "level": "C1"
-  },
-  {
-   "id": "c80",
-   "s": "___ insistere, ha ottenuto un appuntamento.",
-   "answer": "A forza di",
-   "wrong": [
-    "A meno di",
-    "A prescindere da",
-    "In vista di"
-   ],
-   "why": "A forza di + infinito: by dint of, by doing it again and again.",
-   "level": "C1"
-  },
-  {
-   "id": "c81",
-   "s": "Ho comprato i biglietti ___ dello sciopero, senza saperlo.",
-   "answer": "alla vigilia",
-   "wrong": [
-    "a forza",
-    "al fine",
-    "in base"
-   ],
-   "why": "Alla vigilia di: on the eve of. In vista di would mean with the strike in mind.",
-   "level": "C1"
-  },
-  {
-   "id": "c82",
-   "s": "Stiamo assumendo personale ___ dell'estate.",
-   "answer": "in vista",
-   "wrong": [
-    "a forza",
-    "in base",
-    "al fine"
-   ],
-   "why": "In vista di: ahead of, with something in mind.",
-   "level": "C1"
-  },
-  {
-   "id": "c83",
-   "s": "___ avesse ragione, avrebbe dovuto dirlo con altre parole.",
-   "answer": "Quand'anche",
-   "wrong": [
-    "Poiché",
-    "Dopo che",
-    "Finché"
-   ],
-   "why": "Quand'anche + congiuntivo: even if. A formal anche se.",
-   "level": "C1"
-  },
-  {
-   "id": "c84",
-   "s": "Non lo conosco ___ potergli chiedere un favore.",
-   "answer": "abbastanza da",
-   "wrong": [
-    "così tanto che",
-    "a tal punto che",
-    "in modo che"
-   ],
-   "why": "Abbastanza da + infinito: well enough to.",
-   "level": "C1"
-  },
-  {
-   "id": "c85",
-   "s": "Telefonami appena arrivi, ___ io possa dormire.",
-   "answer": "cosicché",
-   "wrong": [
-    "poiché",
-    "siccome",
-    "benché"
-   ],
-   "why": "Cosicché + congiuntivo here gives the purpose: so that I can sleep.",
    "level": "C1"
   }
  ]

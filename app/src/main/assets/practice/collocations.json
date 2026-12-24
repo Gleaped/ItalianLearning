@@ -521,6 +521,409 @@
    "level": "A2"
   },
   {
+   "id": "k300",
+   "s": "___ rimedio a un errore",
+   "en": "put right a mistake",
+   "answer": "porre",
+   "wrong": [
+    "fare",
+    "dare",
+    "prendere"
+   ],
+   "why": "Porre rimedio a un errore (put right a mistake).",
+   "level": "C1"
+  },
+  {
+   "id": "k301",
+   "s": "___ fine alle discussioni",
+   "en": "put an end to the arguments",
+   "answer": "porre",
+   "wrong": [
+    "prendere",
+    "fare",
+    "tenere"
+   ],
+   "why": "Porre fine alle discussioni (put an end to the arguments).",
+   "level": "C1"
+  },
+  {
+   "id": "k302",
+   "s": "___ in guardia qualcuno",
+   "en": "warn somebody",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "prendere",
+    "fare"
+   ],
+   "why": "Mettere in guardia qualcuno (warn somebody).",
+   "level": "C1"
+  },
+  {
+   "id": "k303",
+   "s": "___ ai margini una persona",
+   "en": "push somebody to the sidelines",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "andare"
+   ],
+   "why": "Mettere ai margini una persona (push somebody to the sidelines).",
+   "level": "C1"
+  },
+  {
+   "id": "k304",
+   "s": "___ alla luce un segreto",
+   "en": "bring a secret to light",
+   "answer": "portare",
+   "wrong": [
+    "fare",
+    "prendere",
+    "venire"
+   ],
+   "why": "Portare alla luce un segreto (bring a secret to light).",
+   "level": "C1"
+  },
+  {
+   "id": "k305",
+   "s": "___ il benestare",
+   "en": "give the go-ahead",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "portare"
+   ],
+   "why": "Dare il benestare (give the go-ahead).",
+   "level": "C1"
+  },
+  {
+   "id": "k307",
+   "s": "___ man forte a un amico",
+   "en": "back a friend up",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Dare man forte a un amico (back a friend up).",
+   "level": "C1"
+  },
+  {
+   "id": "k308",
+   "s": "___ alla sprovvista",
+   "en": "catch off guard",
+   "answer": "cogliere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "dare"
+   ],
+   "why": "Cogliere alla sprovvista (catch off guard).",
+   "level": "C1"
+  },
+  {
+   "id": "k309",
+   "s": "___ l'occasione al volo",
+   "en": "jump at the chance",
+   "answer": "cogliere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "tenere"
+   ],
+   "why": "Cogliere l'occasione al volo (jump at the chance).",
+   "level": "C1"
+  },
+  {
+   "id": "k310",
+   "s": "___ nel segno",
+   "en": "hit the mark",
+   "answer": "cogliere",
+   "wrong": [
+    "mettere",
+    "fare",
+    "prendere"
+   ],
+   "why": "Cogliere nel segno (hit the mark).",
+   "level": "C1"
+  },
+  {
+   "id": "k311",
+   "s": "___ una decisione in sospeso",
+   "en": "leave a decision pending",
+   "answer": "lasciare",
+   "wrong": [
+    "dare",
+    "fare",
+    "prendere"
+   ],
+   "why": "Lasciare una decisione in sospeso (leave a decision pending).",
+   "level": "C1"
+  },
+  {
+   "id": "k312",
+   "s": "___ a desiderare",
+   "en": "leave something to be desired",
+   "answer": "lasciare",
+   "wrong": [
+    "dare",
+    "fare",
+    "mettere"
+   ],
+   "why": "Lasciare a desiderare (leave something to be desired).",
+   "level": "C1"
+  },
+  {
+   "id": "k313",
+   "s": "___ il passo ai più giovani",
+   "en": "make way for younger people",
+   "answer": "cedere",
+   "wrong": [
+    "prendere",
+    "fare",
+    "mettere"
+   ],
+   "why": "Cedere il passo ai più giovani (make way for younger people).",
+   "level": "C1"
+  },
+  {
+   "id": "k314",
+   "s": "___ alla tentazione",
+   "en": "give in to temptation",
+   "answer": "cedere",
+   "wrong": [
+    "dare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Cedere alla tentazione (give in to temptation).",
+   "level": "C1"
+  },
+  {
+   "id": "k315",
+   "s": "___ un'opinione diffusa",
+   "en": "disprove a widespread belief",
+   "answer": "smentire",
+   "wrong": [
+    "rompere",
+    "fare",
+    "togliere"
+   ],
+   "why": "Smentire un'opinione diffusa (disprove a widespread belief).",
+   "level": "C1"
+  },
+  {
+   "id": "k316",
+   "s": "___ una falsa notizia",
+   "en": "spread a false story",
+   "answer": "diffondere",
+   "wrong": [
+    "fare",
+    "spendere",
+    "rendere"
+   ],
+   "why": "Diffondere una falsa notizia (spread a false story).",
+   "level": "C1"
+  },
+  {
+   "id": "k317",
+   "s": "___ un torto",
+   "en": "be wronged, suffer an injustice",
+   "answer": "subire",
+   "wrong": [
+    "sentire",
+    "prendere",
+    "avere"
+   ],
+   "why": "Subire un torto (be wronged, suffer an injustice).",
+   "level": "C1"
+  },
+  {
+   "id": "k319",
+   "s": "___ in errore chi legge",
+   "en": "mislead the reader",
+   "answer": "indurre",
+   "wrong": [
+    "fare",
+    "dare",
+    "prendere"
+   ],
+   "why": "Indurre in errore chi legge (mislead the reader).",
+   "level": "C1"
+  },
+  {
+   "id": "k320",
+   "s": "___ in tentazione",
+   "en": "lead into temptation",
+   "answer": "indurre",
+   "wrong": [
+    "fare",
+    "dare",
+    "prendere"
+   ],
+   "why": "Indurre in tentazione (lead into temptation).",
+   "level": "C1"
+  },
+  {
+   "id": "k321",
+   "s": "___ scalpore",
+   "en": "cause a stir",
+   "answer": "destare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "portare"
+   ],
+   "why": "Destare scalpore (cause a stir).",
+   "level": "C1"
+  },
+  {
+   "id": "k322",
+   "s": "___ sospetti",
+   "en": "arouse suspicion",
+   "answer": "destare",
+   "wrong": [
+    "alzare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Destare sospetti (arouse suspicion).",
+   "level": "C1"
+  },
+  {
+   "id": "k323",
+   "s": "___ le proprie ragioni",
+   "en": "assert one's rights, make one's case",
+   "answer": "far valere",
+   "wrong": [
+    "far caso",
+    "dar retta",
+    "tener conto"
+   ],
+   "why": "Far valere le proprie ragioni (assert one's rights, make one's case).",
+   "level": "C1"
+  },
+  {
+   "id": "k324",
+   "s": "___ una lacuna",
+   "en": "fill a gap in knowledge",
+   "answer": "colmare",
+   "wrong": [
+    "finire",
+    "mettere",
+    "togliere"
+   ],
+   "why": "Colmare una lacuna (fill a gap in knowledge).",
+   "level": "C1"
+  },
+  {
+   "id": "k325",
+   "s": "___ un compromesso",
+   "en": "reach a compromise",
+   "answer": "raggiungere",
+   "wrong": [
+    "arrivare",
+    "prendere",
+    "dare"
+   ],
+   "why": "Raggiungere un compromesso (reach a compromise).",
+   "level": "C1"
+  },
+  {
+   "id": "k326",
+   "s": "___ i ponti con il passato",
+   "en": "cut ties with the past",
+   "answer": "tagliare",
+   "wrong": [
+    "fare",
+    "finire",
+    "separare"
+   ],
+   "why": "Tagliare i ponti con il passato (cut ties with the past).",
+   "level": "C1"
+  },
+  {
+   "id": "k327",
+   "s": "___ la testa sotto la sabbia",
+   "en": "bury one's head in the sand",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "prendere",
+    "fare"
+   ],
+   "why": "Mettere la testa sotto la sabbia (bury one's head in the sand).",
+   "level": "C1"
+  },
+  {
+   "id": "k328",
+   "s": "___ il ferro finché è caldo",
+   "en": "strike while the iron is hot",
+   "answer": "battere",
+   "wrong": [
+    "colpire",
+    "prendere",
+    "scaldare"
+   ],
+   "why": "Battere il ferro finché è caldo (strike while the iron is hot).",
+   "level": "C1"
+  },
+  {
+   "id": "k329",
+   "s": "___ il pelo nell'uovo",
+   "en": "nitpick, look for faults",
+   "answer": "cercare",
+   "wrong": [
+    "guardare",
+    "chiedere",
+    "prendere"
+   ],
+   "why": "Cercare il pelo nell'uovo (nitpick, look for faults).",
+   "level": "C1"
+  },
+  {
+   "id": "k330",
+   "s": "___ due piccioni con una fava",
+   "en": "kill two birds with one stone",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "dare"
+   ],
+   "why": "Prendere due piccioni con una fava (kill two birds with one stone).",
+   "level": "C1"
+  },
+  {
+   "id": "k331",
+   "s": "___ la patata bollente a un altro",
+   "en": "pass the buck",
+   "answer": "passare",
+   "wrong": [
+    "mettere",
+    "fare",
+    "tenere"
+   ],
+   "why": "Passare la patata bollente a un altro (pass the buck).",
+   "level": "C1"
+  },
+  {
+   "id": "k332",
+   "s": "___ da parte l'orgoglio",
+   "en": "swallow one's pride",
+   "answer": "mettere",
+   "wrong": [
+    "fare",
+    "dare",
+    "andare"
+   ],
+   "why": "Mettere da parte l'orgoglio (swallow one's pride).",
+   "level": "C1"
+  },
+  {
    "id": "k40",
    "s": "___ bisogno di qualcosa",
    "en": "need something",
@@ -1129,435 +1532,6 @@
     "fare"
    ],
    "why": "Gettare acqua sul fuoco (calm things down).",
-   "level": "C1"
-  },
-  {
-   "id": "k87",
-   "s": "___ rimedio a un errore",
-   "en": "put right a mistake",
-   "answer": "porre",
-   "wrong": [
-    "fare",
-    "dare",
-    "prendere"
-   ],
-   "why": "Porre rimedio a un errore (put right a mistake).",
-   "level": "C1"
-  },
-  {
-   "id": "k88",
-   "s": "___ fine alle discussioni",
-   "en": "put an end to the arguments",
-   "answer": "porre",
-   "wrong": [
-    "prendere",
-    "fare",
-    "tenere"
-   ],
-   "why": "Porre fine alle discussioni (put an end to the arguments).",
-   "level": "C1"
-  },
-  {
-   "id": "k89",
-   "s": "___ in guardia qualcuno",
-   "en": "warn somebody",
-   "answer": "mettere",
-   "wrong": [
-    "dare",
-    "prendere",
-    "fare"
-   ],
-   "why": "Mettere in guardia qualcuno (warn somebody).",
-   "level": "C1"
-  },
-  {
-   "id": "k90",
-   "s": "___ ai margini una persona",
-   "en": "push somebody to the sidelines",
-   "answer": "mettere",
-   "wrong": [
-    "dare",
-    "fare",
-    "andare"
-   ],
-   "why": "Mettere ai margini una persona (push somebody to the sidelines).",
-   "level": "C1"
-  },
-  {
-   "id": "k91",
-   "s": "___ alla luce un segreto",
-   "en": "bring a secret to light",
-   "answer": "portare",
-   "wrong": [
-    "fare",
-    "prendere",
-    "venire"
-   ],
-   "why": "Portare alla luce un segreto (bring a secret to light).",
-   "level": "C1"
-  },
-  {
-   "id": "k92",
-   "s": "___ il benestare",
-   "en": "give the go-ahead",
-   "answer": "dare",
-   "wrong": [
-    "fare",
-    "mettere",
-    "portare"
-   ],
-   "why": "Dare il benestare (give the go-ahead).",
-   "level": "C1"
-  },
-  {
-   "id": "k93",
-   "s": "___ adito a dubbi",
-   "en": "give rise to doubts",
-   "answer": "dare",
-   "wrong": [
-    "fare",
-    "prendere",
-    "portare"
-   ],
-   "why": "Dare adito a dubbi (give rise to doubts).",
-   "level": "C1"
-  },
-  {
-   "id": "k94",
-   "s": "___ man forte a un amico",
-   "en": "back a friend up",
-   "answer": "dare",
-   "wrong": [
-    "fare",
-    "prendere",
-    "mettere"
-   ],
-   "why": "Dare man forte a un amico (back a friend up).",
-   "level": "C1"
-  },
-  {
-   "id": "k95",
-   "s": "___ alla sprovvista",
-   "en": "catch off guard",
-   "answer": "cogliere",
-   "wrong": [
-    "fare",
-    "mettere",
-    "dare"
-   ],
-   "why": "Cogliere alla sprovvista (catch off guard).",
-   "level": "C1"
-  },
-  {
-   "id": "k96",
-   "s": "___ l'occasione al volo",
-   "en": "jump at the chance",
-   "answer": "cogliere",
-   "wrong": [
-    "fare",
-    "mettere",
-    "tenere"
-   ],
-   "why": "Cogliere l'occasione al volo (jump at the chance).",
-   "level": "C1"
-  },
-  {
-   "id": "k97",
-   "s": "___ nel segno",
-   "en": "hit the mark",
-   "answer": "cogliere",
-   "wrong": [
-    "mettere",
-    "fare",
-    "prendere"
-   ],
-   "why": "Cogliere nel segno (hit the mark).",
-   "level": "C1"
-  },
-  {
-   "id": "k98",
-   "s": "___ una decisione in sospeso",
-   "en": "leave a decision pending",
-   "answer": "lasciare",
-   "wrong": [
-    "dare",
-    "fare",
-    "prendere"
-   ],
-   "why": "Lasciare una decisione in sospeso (leave a decision pending).",
-   "level": "C1"
-  },
-  {
-   "id": "k99",
-   "s": "___ a desiderare",
-   "en": "leave something to be desired",
-   "answer": "lasciare",
-   "wrong": [
-    "dare",
-    "fare",
-    "mettere"
-   ],
-   "why": "Lasciare a desiderare (leave something to be desired).",
-   "level": "C1"
-  },
-  {
-   "id": "k100",
-   "s": "___ il passo ai più giovani",
-   "en": "make way for younger people",
-   "answer": "cedere",
-   "wrong": [
-    "prendere",
-    "fare",
-    "mettere"
-   ],
-   "why": "Cedere il passo ai più giovani (make way for younger people).",
-   "level": "C1"
-  },
-  {
-   "id": "k101",
-   "s": "___ alla tentazione",
-   "en": "give in to temptation",
-   "answer": "cedere",
-   "wrong": [
-    "dare",
-    "prendere",
-    "mettere"
-   ],
-   "why": "Cedere alla tentazione (give in to temptation).",
-   "level": "C1"
-  },
-  {
-   "id": "k102",
-   "s": "___ un'opinione diffusa",
-   "en": "disprove a widespread belief",
-   "answer": "smentire",
-   "wrong": [
-    "rompere",
-    "fare",
-    "togliere"
-   ],
-   "why": "Smentire un'opinione diffusa (disprove a widespread belief).",
-   "level": "C1"
-  },
-  {
-   "id": "k103",
-   "s": "___ una falsa notizia",
-   "en": "spread a false story",
-   "answer": "diffondere",
-   "wrong": [
-    "fare",
-    "spendere",
-    "rendere"
-   ],
-   "why": "Diffondere una falsa notizia (spread a false story).",
-   "level": "C1"
-  },
-  {
-   "id": "k104",
-   "s": "___ un torto",
-   "en": "be wronged, suffer an injustice",
-   "answer": "subire",
-   "wrong": [
-    "sentire",
-    "prendere",
-    "avere"
-   ],
-   "why": "Subire un torto (be wronged, suffer an injustice).",
-   "level": "C1"
-  },
-  {
-   "id": "k105",
-   "s": "___ le conseguenze di una scelta",
-   "en": "suffer the consequences of a choice",
-   "answer": "subire",
-   "wrong": [
-    "fare",
-    "dare",
-    "mettere"
-   ],
-   "why": "Subire le conseguenze di una scelta (suffer the consequences of a choice).",
-   "level": "C1"
-  },
-  {
-   "id": "k106",
-   "s": "___ in errore chi legge",
-   "en": "mislead the reader",
-   "answer": "indurre",
-   "wrong": [
-    "fare",
-    "dare",
-    "prendere"
-   ],
-   "why": "Indurre in errore chi legge (mislead the reader).",
-   "level": "C1"
-  },
-  {
-   "id": "k107",
-   "s": "___ in tentazione",
-   "en": "lead into temptation",
-   "answer": "indurre",
-   "wrong": [
-    "fare",
-    "dare",
-    "prendere"
-   ],
-   "why": "Indurre in tentazione (lead into temptation).",
-   "level": "C1"
-  },
-  {
-   "id": "k108",
-   "s": "___ scalpore",
-   "en": "cause a stir",
-   "answer": "destare",
-   "wrong": [
-    "prendere",
-    "mettere",
-    "portare"
-   ],
-   "why": "Destare scalpore (cause a stir).",
-   "level": "C1"
-  },
-  {
-   "id": "k109",
-   "s": "___ sospetti",
-   "en": "arouse suspicion",
-   "answer": "destare",
-   "wrong": [
-    "alzare",
-    "mettere",
-    "prendere"
-   ],
-   "why": "Destare sospetti (arouse suspicion).",
-   "level": "C1"
-  },
-  {
-   "id": "k110",
-   "s": "___ le proprie ragioni",
-   "en": "assert one's rights, make one's case",
-   "answer": "far valere",
-   "wrong": [
-    "far caso",
-    "dar retta",
-    "tener conto"
-   ],
-   "why": "Far valere le proprie ragioni (assert one's rights, make one's case).",
-   "level": "C1"
-  },
-  {
-   "id": "k111",
-   "s": "___ una lacuna",
-   "en": "fill a gap in knowledge",
-   "answer": "colmare",
-   "wrong": [
-    "finire",
-    "mettere",
-    "togliere"
-   ],
-   "why": "Colmare una lacuna (fill a gap in knowledge).",
-   "level": "C1"
-  },
-  {
-   "id": "k112",
-   "s": "___ un compromesso",
-   "en": "reach a compromise",
-   "answer": "raggiungere",
-   "wrong": [
-    "arrivare",
-    "prendere",
-    "dare"
-   ],
-   "why": "Raggiungere un compromesso (reach a compromise).",
-   "level": "C1"
-  },
-  {
-   "id": "k113",
-   "s": "___ i ponti con il passato",
-   "en": "cut ties with the past",
-   "answer": "tagliare",
-   "wrong": [
-    "fare",
-    "finire",
-    "separare"
-   ],
-   "why": "Tagliare i ponti con il passato (cut ties with the past).",
-   "level": "C1"
-  },
-  {
-   "id": "k114",
-   "s": "___ la testa sotto la sabbia",
-   "en": "bury one's head in the sand",
-   "answer": "mettere",
-   "wrong": [
-    "dare",
-    "prendere",
-    "fare"
-   ],
-   "why": "Mettere la testa sotto la sabbia (bury one's head in the sand).",
-   "level": "C1"
-  },
-  {
-   "id": "k115",
-   "s": "___ il ferro finché è caldo",
-   "en": "strike while the iron is hot",
-   "answer": "battere",
-   "wrong": [
-    "colpire",
-    "prendere",
-    "scaldare"
-   ],
-   "why": "Battere il ferro finché è caldo (strike while the iron is hot).",
-   "level": "C1"
-  },
-  {
-   "id": "k116",
-   "s": "___ il pelo nell'uovo",
-   "en": "nitpick, look for faults",
-   "answer": "cercare",
-   "wrong": [
-    "guardare",
-    "chiedere",
-    "prendere"
-   ],
-   "why": "Cercare il pelo nell'uovo (nitpick, look for faults).",
-   "level": "C1"
-  },
-  {
-   "id": "k117",
-   "s": "___ due piccioni con una fava",
-   "en": "kill two birds with one stone",
-   "answer": "prendere",
-   "wrong": [
-    "fare",
-    "mettere",
-    "dare"
-   ],
-   "why": "Prendere due piccioni con una fava (kill two birds with one stone).",
-   "level": "C1"
-  },
-  {
-   "id": "k118",
-   "s": "___ la patata bollente a un altro",
-   "en": "pass the buck",
-   "answer": "passare",
-   "wrong": [
-    "mettere",
-    "fare",
-    "tenere"
-   ],
-   "why": "Passare la patata bollente a un altro (pass the buck).",
-   "level": "C1"
-  },
-  {
-   "id": "k119",
-   "s": "___ da parte l'orgoglio",
-   "en": "swallow one's pride",
-   "answer": "mettere",
-   "wrong": [
-    "fare",
-    "dare",
-    "andare"
-   ],
-   "why": "Mettere da parte l'orgoglio (swallow one's pride).",
    "level": "C1"
   }
  ]

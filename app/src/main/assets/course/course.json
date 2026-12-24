@@ -935,6 +935,33 @@
       "module": "let-c1"
     },
     {
+      "id": "lib-r-c1-05",
+      "level": "LET",
+      "order": 52,
+      "title": "Letture lunghe: storie e persone",
+      "summary": "4 longer reading texts at C1 (about 310 words each): a story, a portrait, an essay and a translator's desk.",
+      "available": true,
+      "module": "let-c1"
+    },
+    {
+      "id": "lib-r-c1-06",
+      "level": "LET",
+      "order": 53,
+      "title": "Letture lunghe: idee e società",
+      "summary": "4 longer reading texts at C1 (about 310 words each): the fifteen-minute city, lost property, the price of free and a farewell letter.",
+      "available": true,
+      "module": "let-c1"
+    },
+    {
+      "id": "scr-c1-01",
+      "level": "SCR",
+      "order": 1,
+      "title": "Una traccia a settimana: C1",
+      "summary": "Ten writing tasks (150 to 200 words): an open letter, a portrait, ironic instructions, two sides of a quarrel and more, each with a model.",
+      "available": true,
+      "module": "scr-c1"
+    },
+    {
       "id": "lib-a-c1-01",
       "level": "ASC",
       "order": 12,
@@ -967,6 +994,15 @@
       "order": 15,
       "title": "Istituzioni e società",
       "summary": "4 listening texts at C1 (about 99 words each), with questions.",
+      "available": true,
+      "module": "asc-c1"
+    },
+    {
+      "id": "lib-a-c1-07",
+      "level": "ASC",
+      "order": 33,
+      "title": "Ascolti lunghi",
+      "summary": "4 longer recordings at C1 (about 200 words each): a radio interview, a lively discussion, a cookery class and a legend.",
       "available": true,
       "module": "asc-c1"
     },
@@ -1358,38 +1394,11 @@
       "module": "asc-c1"
     },
     {
-      "id": "lib-r-c1-05",
-      "level": "LET",
-      "order": 52,
-      "title": "Letture lunghe: storie e persone",
-      "summary": "4 longer reading texts at C1 (about 310 words each): a story, a portrait, an essay and a translator's desk.",
-      "available": true,
-      "module": "let-c1"
-    },
-    {
-      "id": "lib-r-c1-06",
-      "level": "LET",
-      "order": 53,
-      "title": "Letture lunghe: idee e società",
-      "summary": "4 longer reading texts at C1 (about 310 words each): the fifteen-minute city, lost property, the price of free and a farewell letter.",
-      "available": true,
-      "module": "let-c1"
-    },
-    {
-      "id": "scr-c1-01",
-      "level": "SCR",
-      "order": 1,
-      "title": "Una traccia a settimana: C1",
-      "summary": "Ten writing tasks (150 to 200 words): an open letter, a portrait, ironic instructions, two sides of a quarrel and more, each with a model.",
-      "available": true,
-      "module": "scr-c1"
-    },
-    {
-      "id": "lib-a-c1-07",
+      "id": "lib-a-c1-06",
       "level": "ASC",
       "order": 32,
-      "title": "Ascolti lunghi",
-      "summary": "4 longer recordings at C1 (about 200 words each): a radio interview, a lively discussion, a cookery class and a legend.",
+      "title": "Italiani d'Italia",
+      "summary": "4 listening texts at C1: Italian as it is spoken in Naples, Florence, Sicily and Sardinia, with questions.",
       "available": true,
       "module": "asc-c1"
     }
