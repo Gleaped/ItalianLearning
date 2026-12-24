@@ -2112,7 +2112,7 @@
    "en": "take a break",
    "answer": "fare",
    "wrong": [
-    "prendere",
+    "dare",
     "avere",
     "mettere"
    ],
@@ -2855,7 +2855,7 @@
    "wrong": [
     "mettere",
     "fare",
-    "andare"
+    "prendere"
    ],
    "why": "Mi dai sui nervi!",
    "level": "B2"
@@ -2983,7 +2983,7 @@
    "en": "break off all contact with someone",
    "answer": "tagliare",
    "wrong": [
-    "rompere",
+    "spaccare",
     "saltare",
     "chiudere"
    ],

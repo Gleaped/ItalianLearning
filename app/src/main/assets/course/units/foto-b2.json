@@ -155,7 +155,10 @@
           "answers": [
             "Sembra che si conoscano da anni.",
             "Pare che si conoscano da anni.",
-            "Sembra che si conoscano da molti anni."
+            "Sembra che si conoscano da molti anni.",
+            "Pare che si conoscano da molti anni.",
+            "Sembra si conoscano da anni.",
+            "Sembrano conoscersi da anni."
           ],
           "explanation": "Sembra che + congiuntivo, and da + present for something that still goes on."
         },
@@ -288,7 +291,7 @@
           "id": "foto-b2-l2-e06",
           "stage": "practise",
           "instruction": "Completa la frase.",
-          "sentence": "L'uomo al telefono ___ parlando con la famiglia. (stare)",
+          "sentence": "L'uomo al telefono ___ parlando con la famiglia. (stare, futuro)",
           "answers": [
             "starà"
           ],
@@ -343,7 +346,9 @@
           "answers": [
             "Dev'essere una settimana difficile.",
             "Deve essere una settimana difficile.",
-            "Sarà una settimana difficile."
+            "Sarà una settimana difficile.",
+            "Dev'essere una settimana dura.",
+            "Deve essere una settimana dura."
           ],
           "explanation": "Dev'essere for a conclusion; the futuro sarà says nearly the same."
         },

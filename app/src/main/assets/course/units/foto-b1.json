@@ -158,7 +158,10 @@
             "Le scatole che sono a destra sono piene di libri.",
             "Le scatole a destra sono piene di libri.",
             "Le scatole che si trovano a destra sono piene di libri.",
-            "Le scatole che stanno a destra sono piene di libri."
+            "Le scatole che stanno a destra sono piene di libri.",
+            "Le scatole sulla destra sono piene di libri.",
+            "Gli scatoloni che sono a destra sono pieni di libri.",
+            "Gli scatoloni a destra sono pieni di libri."
           ],
           "explanation": "Pieno di, and pieno agrees: le scatole sono piene."
         },
@@ -292,7 +295,9 @@
           "instruction": "Completa la frase.",
           "sentence": "L'uomo corre, il signore anziano ___ aspetta tranquillo sulla panchina.",
           "answers": [
-            "invece"
+            "invece",
+            "però",
+            "intanto"
           ],
           "explanation": "Invece marks the contrast and often stands after the subject.",
           "hint": "contrast, one word"
