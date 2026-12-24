@@ -238,6 +238,16 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun withoutTheMicrophoneNothingNeedsIt() {
+        val aloud = setOf(DayPlan.ORAL_EXAM_ROUTE, DayPlan.ORAL_PART_ROUTE, DayPlan.ORAL_ROUND_ROUTE, DayPlan.VOICE_ROUTE, "fluency")
+        for (left in listOf(null, 2, 40, 100)) for (next in listOf(lesson, null)) for (length in SessionLength.entries) for (round in 0 until 24) {
+            val d = day(round, level = "B2").copy(lesson = next, examDaysLeft = left, canSpeak = false, oralRehearsalDue = true)
+            val plan = DayPlan.plan(length, d)
+            assertTrue("$plan", plan.isNotEmpty() && plan.none { it.route in aloud } && DayPlan.more(d)?.route !in aloud)
+        }
+    }
+
+    @Test
     fun everyStepSaysWhatItIs() {
         val busy = day(0).copy(weakDue = 9, mixAvailable = true, story = story, examDaysLeft = 100, voiceDue = true)
         val steps = (0 until 24).flatMap { r -> SessionLength.entries.flatMap { DayPlan.plan(it, busy.copy(round = r)) } }

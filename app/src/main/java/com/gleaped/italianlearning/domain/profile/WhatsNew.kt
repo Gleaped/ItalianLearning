@@ -73,7 +73,7 @@ object WhatsNew {
         WhatsNewNote(62, "New: six more people to talk to, among them a plumber with no time and a nurse in the emergency room, and scenes you know can go differently the second time. The microphone waits while you think, and what went wrong in a conversation comes back another day in Parla. On a walk, In cammino can now ask you questions."),
         WhatsNewNote(63, "New: every other day the plan starts with talking and leaves the cards for last, and there are fewer of them. The last days before an exam are calm. Two first conversations for beginners, and a C1 unit on weighing the news, figures and holding the floor."),
         WhatsNewNote(64, "New: the voices now say sàbato, not sabàto. Every recording was measured, and the 2,500 with a word stressed in the wrong place were made again: update the voices in Settings, Voci e audio. Also new: what to answer to auguri, being a guest at somebody's table, going from Lei to tu, paying for a friend, chats, wrong numbers and the public office, and at C1, words that praise or blame."),
-        WhatsNewNote(65, "New: Oggi says in a few words what every step is and how long it takes. Normale stays near a quarter of an hour, also on a day with a long exam paper, and Breve now has exam papers too. Once a month the plan asks for your voice again, so you can hear the difference."),
+        WhatsNewNote(65, "New: Oggi says in a few words what every step is and how long it takes. Normale stays near a quarter of an hour, also on a day with a long exam paper, and Breve now has exam papers too. Once a month the plan asks for your voice again, so you can hear the difference. The widget names what the plan holds."),
     )
 
     /** The newest note the learner has not dismissed yet. */

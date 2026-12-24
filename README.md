@@ -185,7 +185,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   (Pratica).
 - **Gentler streak** — one missed day a week is forgiven as a rest day. Long-press the app icon for shortcuts to
   review, the next lesson and the dictionary.
-- **Home-screen widget** — *Italiano · Oggi*: a calm line on whether anything is waiting (never a scary count), with
+- **Home-screen widget** — *Italiano · Oggi*: what today's plan holds, or tomorrow's once it is done (never a scary count), with
   one tap to start today's practice or open review. It refreshes when you leave the app and every half hour.
 - **Dictionary** — the search icon in the top bar opens an offline Italian–English dictionary of about 133,000
   headwords: every Italian entry in the English and Italian Wiktionaries, including rare, technical, literary and

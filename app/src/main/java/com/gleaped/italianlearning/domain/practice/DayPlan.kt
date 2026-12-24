@@ -64,6 +64,8 @@ data class DayInput(
     val oralRehearsalDue: Boolean = false,
     /** A month since the last recording of "La tua voce nel tempo", and the microphone may be used. */
     val voiceDue: Boolean = false,
+    /** The microphone may be used. Without it, what only works aloud stays out of the plan; the rest is typed. */
+    val canSpeak: Boolean = true,
     /** Days until the exam; null when no date is set. */
     val examDaysLeft: Int? = null,
     /** Days since the last practice; 0 when practised today or never. */
@@ -191,7 +193,7 @@ object DayPlan {
     /** The last days are for a clear head: a few known cards and something to say. On the day itself, only the voice. */
     private fun beforeTheExam(d: DayInput): List<SessionStep> {
         if (d.examDaysLeft == 0) return listOfNotNull(speaking(d, preferScene = false))
-        val talk = if (d.examDaysLeft == 1) speaking(d, preferScene = false) else ORAL_PART
+        val talk = if (d.examDaysLeft == 1 || !d.canSpeak) speaking(d, preferScene = false) else ORAL_PART
         return listOfNotNull(review(d, RETURN_CARDS), talk)
     }
 
@@ -204,7 +206,7 @@ object DayPlan {
         val season = examEvery(d) > 0 && inSeason(d)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> if (season) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            3 -> if (season && d.canSpeak) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
             7 -> d.shortExamWork?.takeIf { season }?.let { listOf(examStep(it)) }
                 ?: listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = Math.floorDiv(d.round, TURNS) % 2 == 1) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
@@ -222,10 +224,10 @@ object DayPlan {
         // The longer session always ends in a conversation, the normal one every other time.
         val scene = length == SessionLength.FULL || slot % 2 == 1
         // Once in eight sessions, from A2, the same story told three times.
-        val speaking = if (!scene && slot == 4 && d.speakAvailable && d.level != StartLevel.A1.id) FLUENCY else speaking(d, preferScene = scene)
+        val speaking = if (!scene && slot == 4 && d.speakAvailable && d.canSpeak && d.level != StartLevel.A1.id) FLUENCY else speaking(d, preferScene = scene)
         if (isExamTurn(d)) {
             val n = d.round / examEvery(d)
-            if (n % EXAM_TURNS == 1) {
+            if (n % EXAM_TURNS == 1 && d.canSpeak) {
                 if (d.oralRehearsalDue) return listOf(SessionStep(StepKind.EXAM, "Esame orale", 20, route = ORAL_EXAM_ROUTE))
                 // Every other time three short tasks, recorded and heard again, instead of one with the examiner.
                 if (n / EXAM_TURNS % 2 == 1) return listOfNotNull(review, ORAL_ROUND)
@@ -272,7 +274,7 @@ object DayPlan {
      */
     private fun ownWords(d: DayInput): SessionStep? {
         if (!d.speakAvailable) return text(d, listenFirst = slot(d) % 2 == 1)
-        val steps = listOfNotNull(d.writing?.let(::examStep)) + OWN_WORDS
+        val steps = listOfNotNull(d.writing?.let(::examStep)) + ownRounds(d)
         // Four of the eight turns are for a lesson: 0, 1, 5 and 7.
         val n = Math.floorDiv(turn(d), TURNS) * 4 + listOf(0, 1, 5, 7).indexOf(slot(d)).coerceAtLeast(0)
         return steps[Math.floorMod(n, steps.size)]
@@ -290,6 +292,8 @@ object DayPlan {
         FLUENCY,
         SessionStep(StepKind.DRILL, "Ricostruisci", 5, route = "dictogloss"),
     )
+
+    private fun ownRounds(d: DayInput): List<SessionStep> = if (d.canSpeak) OWN_WORDS else OWN_WORDS - FLUENCY
 
     /**
      * The course lesson of the day. Whoever has an exam ahead does its papers before C1, which it does not ask for;
@@ -394,7 +398,7 @@ object DayPlan {
         val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
-            *OWN_WORDS.toTypedArray(),
+            *ownRounds(d).toTypedArray(),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]

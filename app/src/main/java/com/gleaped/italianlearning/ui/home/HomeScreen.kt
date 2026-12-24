@@ -59,6 +59,7 @@ import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.profile.StartLevel
+import com.gleaped.italianlearning.domain.reminders.PlanHint
 import com.gleaped.italianlearning.domain.profile.WhatsNewNote
 import com.gleaped.italianlearning.domain.progress.ExamPlan
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
@@ -123,6 +124,9 @@ fun HomeScreen(
         val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val input = dayInput(o, round, today)
         val planned = remember(input, length) { DayPlan.plan(length, input) }
+        // The widget names the same thing. Once a session is done, this is already tomorrow's.
+        val hint = remember(planned) { PlanHint.of(planned) }
+        LaunchedEffect(hint, session == null) { if (hint != null && session == null) container.settings.setPlanHint(hint) }
         SessionCard(
             active = session,
             planned = planned,
@@ -232,6 +236,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
+        canSpeak = canSpeak(),
         shortExamWork = o.shortExam?.let { (u, l) -> item(u, l) },
         voiceDue = monthlyDue(today) == MonthlyLook.Kind.VOICE,
         examDaysLeft = daysLeft,
@@ -277,14 +282,22 @@ private fun Welcome(o: Overview) {
     }
 }
 
+/** Whether speaking is on in Settings and not paused for the hour. */
+@Composable
+private fun canSpeak(): Boolean {
+    val settings = LocalAppContainer.current.settings
+    val on by remember { settings.settings.map { it.speechNow() }.distinctUntilChanged() }.collectAsStateWithLifecycle(true)
+    return on
+}
+
 /** What is worth doing again a month after the last time: the voice recording, which the plan then holds, or the C-test. */
 @Composable
 private fun monthlyDue(today: Long): MonthlyLook.Kind? {
     val context = LocalContext.current
     val settings = LocalAppContainer.current.settings
+    val speech = canSpeak()
     val putOff by settings.monthlyPutOffDay.collectAsStateWithLifecycle(null)
     // Whoever does not want to speak now is not asked for a recording, and gets the C-test in its turn.
-    val speech by remember { settings.settings.map { it.speechNow() }.distinctUntilChanged() }.collectAsStateWithLifecycle(false)
     val due by produceState<MonthlyLook.Kind?>(null, putOff, speech, today) {
         val day = putOff
         value = if (day == null) {
