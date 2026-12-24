@@ -189,6 +189,224 @@
           "modelAnswer": "Ieri mi sono alzato presto, ho lavorato tutto il giorno e la sera sono andato al cinema."
         }
       ]
+    },
+    {
+      "id": "sp-a2-l3",
+      "added": true,
+      "title": "Offro io!",
+      "minutes": 10,
+      "goal": "You can pay for a friend, say thank you, and split a bill without any embarrassment.",
+      "takeaway": "Offro io! La prossima volta tocca a me. Dividiamo? Three short phrases, and nobody feels awkward at the till.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: sei al bar e vuoi pagare. Completa.",
+          "sentence": "Due caffè e un cornetto: quanto ___ (pagare, noi)?",
+          "answers": [
+            "paghiamo"
+          ],
+          "explanation": "Quanto paghiamo? At the till you will also hear Quant'è?, which is even shorter."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Chi paga?",
+          "body": "| vuoi | puoi dire |\n|---|---|\n| pagare per tutti | ==Offro io!== |\n| ringraziare | ==Grazie! La prossima volta tocca a me.== |\n| dividere | ==Dividiamo?== / ==Facciamo a metà?== |\n| pagare la tua parte | ==Quanto ti devo?== |\n| insistere un po' | ==Dai, lascia, faccio io.== |\n\n> At a bar, one person often pays for everybody, and next time it is someone else's turn: ==tocca a me== means **it's my turn**. A short no, dai! before you say yes is polite.",
+          "examples": [
+            {
+              "it": "Metti via il portafoglio: oggi offro io!",
+              "en": "Put your wallet away: today it's on me!"
+            },
+            {
+              "it": "Il caffè l'hai pagato tu ieri. Oggi tocca a me.",
+              "en": "You paid for the coffee yesterday. Today it's my turn."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, due caffè e un cornetto: quattro euro e dieci. — Faccio io! — No, dai, hai pagato tu anche ieri. — Va bene, allora oggi tocca a te. Grazie!",
+          "question": "Chi paga oggi?",
+          "options": [
+            "La persona che ha pagato ieri.",
+            "L'altra persona.",
+            "Pagano a metà."
+          ],
+          "answer": 1,
+          "explanation": "Oggi tocca a te: today it's your turn. The first person paid yesterday."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l3-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Offro io!",
+              "right": "Grazie, sei un tesoro!"
+            },
+            {
+              "left": "Quanto ti devo?",
+              "right": "Niente, lascia stare."
+            },
+            {
+              "left": "Facciamo a metà?",
+              "right": "Sì, venti euro a testa."
+            },
+            {
+              "left": "Chi ha preso la pizza grande?",
+              "right": "Io, avevo fame!"
+            },
+            {
+              "left": "A chi tocca?",
+              "right": "A me: ieri hai pagato tu."
+            }
+          ],
+          "explanation": "A testa means each, per head. Lascia stare: forget about it."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l3-e05",
+          "stage": "practise",
+          "instruction": "Completa: ieri ha pagato il tuo amico.",
+          "sentence": "Oggi pago io: tocca a ___!",
+          "answers": [
+            "me"
+          ],
+          "explanation": "After a you need me, not io: tocca a me, tocca a te."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l3-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più gentile.",
+          "prompt": "Un'amica ti dice: «Lascia, offro io!»",
+          "options": [
+            "No, dai! Va bene, grazie, ma la prossima volta tocca a me.",
+            "Va bene, ciao.",
+            "Quanto costa?",
+            "Non mi piace."
+          ],
+          "answer": 0,
+          "explanation": "A little no, dai!, then thanks and a promise for next time."
+        },
+        {
+          "type": "sentence_build",
+          "id": "sp-a2-l3-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "How much do I owe you for dinner?",
+          "tiles": [
+            "Quanto",
+            "ti",
+            "devo",
+            "per",
+            "la",
+            "cena?"
+          ],
+          "distractors": [
+            "mi"
+          ],
+          "explanation": "Dovere also means to owe: ti devo dieci euro.",
+          "accepted": [
+            "Quanto ti devo per la cena?",
+            "Per la cena quanto ti devo?"
+          ]
+        },
+        {
+          "type": "transform",
+          "id": "sp-a2-l3-e08",
+          "stage": "practise",
+          "instruction": "Cambia la persona: adesso tocca al tuo amico.",
+          "source": "Oggi tocca a me, pago io.",
+          "cue": "Oggi tocca a te…",
+          "answers": [
+            "Oggi tocca a te, paghi tu."
+          ],
+          "explanation": "A me becomes a te, and pago io becomes paghi tu."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l3-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "No, dai, oggi offro io! La prossima volta tocca a te.",
+          "translation": "No, come on, today it's on me! Next time it's your turn."
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l3-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Hai mangiato una pizza con Giulia. Arriva il conto.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, sono ventiquattro euro. Metti via il portafoglio, offro io!"
+            },
+            {
+              "speaker": "you",
+              "text": "No, dai! Facciamo a metà.",
+              "hint": "Di' di no con gentilezza e proponi di dividere.",
+              "keywords": [
+                "metà|dividiamo|dividere|a testa|pago anch|pago io|offro io|la mia parte|tocca a me"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma no, al cinema hai pagato tu. Oggi tocca a me."
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene, grazie! La prossima volta tocca a me.",
+              "hint": "Accetta, ringrazia e parla della prossima volta.",
+              "keywords": [
+                "grazie",
+                "prossima|domani|gelato|caffè|poi|tocca a me|offro io|pago io"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "D'accordo. Ho un'idea: adesso un gelato, e lo offri tu!"
+            },
+            {
+              "speaker": "you",
+              "text": "Volentieri! Che gusto vuoi?",
+              "hint": "Di' di sì e chiedi che gusto vuole.",
+              "keywords": [
+                "sì|volentieri|certo|va bene|d'accordo|perfetto|buona idea|andiamo",
+                "gusto|gusti|quale|come lo vuoi|che cosa vuoi|cosa prendi|cosa vuoi"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Pistacchio e limone. Lo so, è strano, ma provalo!"
+            }
+          ],
+          "explanation": "No, dai, then grazie, then the next time: that is the whole dance."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Siete al bar in tre. Offri tu il caffè ai tuoi amici: di' che paghi tu, chiedi che cosa prendono e ordina per tutti.",
+          "keywords": [
+            "offro|pago|faccio io|tocca a me",
+            "prendete|prendi|volete|vuoi",
+            "un caffè|caffè|cappuccino|tè|cornetto|cornetti"
+          ],
+          "modelAnswer": "Oggi offro io! Che cosa prendete? Un cappuccino e un tè, va bene. Buongiorno! Allora, un cappuccino, un tè e un caffè macchiato, per favore. Quant'è?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

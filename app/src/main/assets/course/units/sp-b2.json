@@ -412,6 +412,255 @@
           "modelAnswer": "Ciao a tutti! Sabato ci sono, che bella idea. Però ditemi a che ora e dove, perché ho letto cinquanta messaggi e non l'ho capito. Io porto il dolce, va bene? A sabato!"
         }
       ]
+    },
+    {
+      "id": "sp-b2-l4",
+      "added": true,
+      "title": "Allo sportello",
+      "minutes": 10,
+      "goal": "You can explain what you need at a public office, find out which paper is missing, and leave knowing what to do next.",
+      "takeaway": "Dovrei…, mi risulta che…, che cosa manca?, e se non riesco a venire? Say what you need, check what is missing, repeat it back.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: attenua la richiesta con il condizionale.",
+          "sentence": "Buongiorno, ___ (dovere, io) rinnovare un documento.",
+          "answers": [
+            "dovrei"
+          ],
+          "explanation": "Dovrei is softer than devo. At a counter it is the most natural way to begin."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Le parole dello sportello",
+          "body": "| parola | che cos'è |\n|---|---|\n| ==il modulo== | il foglio da compilare |\n| ==la marca da bollo== | una specie di francobollo per le tasse: si compra dal tabaccaio |\n| ==la delega== | il permesso scritto per mandare un'altra persona |\n| ==la ricevuta== | la prova che hai pagato o consegnato |\n| ==la scadenza== | l'ultimo giorno utile |\n\n| vuoi | puoi dire |\n|---|---|\n| cominciare | ==Dovrei== fare… / ==Avrei bisogno di==… |\n| dire quello che sai | ==Mi risulta che== si possa fare qui. |\n| capire | ==Che cosa manca, esattamente?== |\n| controllare | ==Quindi, se ho capito bene==… |\n\n> Before you leave, repeat the list aloud. The person at the counter will correct you, and you save a second trip.",
+          "examples": [
+            {
+              "it": "Mi risulta che basti una fotocopia.",
+              "en": "As far as I know, a photocopy is enough."
+            },
+            {
+              "it": "Quindi, se ho capito bene, manca solo la marca da bollo.",
+              "en": "So, if I've understood correctly, only the tax stamp is missing."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b2-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta la conversazione e rispondi.",
+          "audioText": "Il modulo va bene, la fotocopia c'è. Manca la marca da bollo. — Ah. E dove la trovo? — Dal tabaccaio qui all'angolo. Poi torni pure da me, senza riprendere il numero. — Perfetto, grazie. Fino a che ora siete aperti? — Fino all'una, ma si sbrighi: il tabaccaio chiude a mezzogiorno e mezzo.",
+          "question": "Che cosa deve fare subito il cliente?",
+          "options": [
+            "Compilare di nuovo il modulo.",
+            "Andare dal tabaccaio.",
+            "Prendere un altro numero."
+          ],
+          "answer": 1,
+          "explanation": "Only the stamp is missing, and the tobacconist closes before the office does."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina la domanda alla risposta.",
+          "pairs": [
+            {
+              "left": "Che cosa manca, esattamente?",
+              "right": "La fotocopia del documento."
+            },
+            {
+              "left": "Posso mandare un'altra persona?",
+              "right": "Sì, con una delega firmata."
+            },
+            {
+              "left": "Quanto ci vuole?",
+              "right": "Una decina di giorni lavorativi."
+            },
+            {
+              "left": "Come faccio a sapere quando è pronto?",
+              "right": "Le arriva un messaggio."
+            },
+            {
+              "left": "Mi rilascia una ricevuta?",
+              "right": "Certo, la stampo subito."
+            }
+          ],
+          "explanation": "Giorni lavorativi are working days: ten of them are two weeks."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b2-l4-e05",
+          "stage": "practise",
+          "instruction": "Lo dice chi lavora allo sportello o chi chiede?",
+          "buckets": [
+            "chi lavora allo sportello",
+            "chi chiede"
+          ],
+          "items": [
+            {
+              "text": "Dovrei ritirare un certificato.",
+              "bucket": 1
+            },
+            {
+              "text": "Mi favorisce un documento?",
+              "bucket": 0
+            },
+            {
+              "text": "Ha già compilato il modulo?",
+              "bucket": 0
+            },
+            {
+              "text": "Se non riesco a venire, posso delegare qualcuno?",
+              "bucket": 1
+            },
+            {
+              "text": "Firmi qui e qui, per cortesia.",
+              "bucket": 0
+            },
+            {
+              "text": "Mi conferma che non serve altro?",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Mi favorisce…? is office Italian for may I have…? You will hear it, but you need not say it."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l4-e06",
+          "stage": "practise",
+          "instruction": "Completa con il congiuntivo.",
+          "sentence": "Mi risulta che l'ufficio ___ (essere) aperto anche il martedì pomeriggio.",
+          "answers": [
+            "sia"
+          ],
+          "explanation": "Mi risulta che, like credo che, takes the congiuntivo when you are not quite sure."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l4-e07",
+          "stage": "practise",
+          "instruction": "Scegli la frase più efficace.",
+          "prompt": "Ti dicono che la pratica è incompleta, ma non capisci perché.",
+          "options": [
+            "È assurdo, l'ho già consegnato tutto!",
+            "Mi può dire che cosa manca, esattamente, così lo porto domani?",
+            "Va bene, arrivederci.",
+            "Mi favorisce un documento?"
+          ],
+          "answer": 1,
+          "explanation": "It asks for the exact thing and shows that you mean to solve it. The person opposite usually helps."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l4-e08",
+          "stage": "practise",
+          "instruction": "Dillo in modo più gentile, con il condizionale.",
+          "source": "Voglio parlare con il responsabile.",
+          "cue": "Vorrei…",
+          "answers": [
+            "Vorrei parlare con il responsabile.",
+            "Vorrei parlare con il responsabile, per favore.",
+            "Vorrei parlare con il responsabile, per cortesia."
+          ],
+          "explanation": "Voglio sounds like a demand; vorrei asks for the same thing."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Quindi, se ho capito bene, devo tornare con la fotocopia e la marca da bollo.",
+          "translation": "So, if I've understood correctly, I have to come back with the photocopy and the tax stamp."
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l4-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei in Comune per ritirare un certificato. L'impiegato controlla i tuoi fogli.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Numero quarantadue! Buongiorno, mi dica."
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno. Dovrei ritirare un certificato di residenza.",
+              "hint": "Saluta e di' di che cosa hai bisogno.",
+              "keywords": [
+                "certificato|residenza",
+                "dovrei|vorrei|avrei|devo|ho bisogno|sono qui|sono venuto|sono venuta|mi serve"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Vediamo. Il modulo è a posto, ma così non posso accettarlo."
+            },
+            {
+              "speaker": "you",
+              "text": "Mi può dire che cosa manca, esattamente?",
+              "hint": "Chiedi che cosa manca.",
+              "keywords": [
+                "manca|serve|occorre|problema|perché|come mai|sbagliato"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Manca la firma sul retro, e poi la fotocopia del documento. La macchina è in fondo al corridoio, quando funziona."
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene, firmo subito. E se la macchina non funziona?",
+              "hint": "Di' che firmi e chiedi che cosa fare se la macchina è rotta.",
+              "keywords": [
+                "firmo|firmare|firma|firmarlo|firmarla|subito|va bene|d'accordo",
+                "non funziona|rotta|guasta|altra|altrimenti|dove|fotocopi|copia"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora c'è la cartoleria di fronte. Torni direttamente da me, non serve un altro numero."
+            },
+            {
+              "speaker": "you",
+              "text": "Quindi firmo, faccio la fotocopia e torno da Lei. Grazie!",
+              "hint": "Ripeti che cosa devi fare e ringrazia.",
+              "keywords": [
+                "fotocopia|copia|firmo|firma|firmare",
+                "torno|tornare|ritorno|ripasso|da lei",
+                "grazie|ringrazio|gentile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Perfetto. Magari capissero tutti così in fretta!"
+            }
+          ],
+          "explanation": "You asked what was missing, prepared for the broken copier and repeated the list: one visit is enough."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Devi ritirare un documento, ma quel giorno lavori. Allo sportello spiega il problema, chiedi se può andarci un'altra persona e che cosa deve portare, poi ripeti quello che hai capito.",
+          "keywords": [
+            "dovrei|vorrei|avrei|devo",
+            "lavoro|lavorare|lavorando|non posso|non riesco",
+            "delega|delegare|altra persona|al posto mio|al mio posto|mandare",
+            "se ho capito|quindi|allora|ricapitolando"
+          ],
+          "modelAnswer": "Buongiorno, dovrei ritirare un documento la settimana prossima, ma lavoro tutti i giorni fino alle sei e non riesco a passare. Può venire un'altra persona al posto mio? Ah, con una delega. E che cosa deve portare, oltre alla delega? Quindi, se ho capito bene, servono la delega firmata, la fotocopia del mio documento e il suo. Perfetto. C'è un modulo già pronto, o la scrivo io? Grazie, è stato molto chiaro."
+        }
+      ]
     }
   ],
   "vocabulary": [],
