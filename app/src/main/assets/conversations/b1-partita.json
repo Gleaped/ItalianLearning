@@ -1,0 +1,733 @@
+{
+ "id": "b1-partita",
+ "title": "La partita sul divano",
+ "level": "B1",
+ "setting": "Italy are playing tonight. You watch the match on the sofa with your friend Dario, who cannot sit still.",
+ "goal": "React to what happens on the pitch, say who you think will win, and decide about the next match (accidenti, meno male, che peccato, secondo me).",
+ "partner": "Dario",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Eccoti! La squadra ha chiesto di te. Allora, sei in forma per un'altra partita?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Eccoti, finalmente! Vieni, comincia tra cinque minuti. Ma tu, di solito, le guardi le partite?",
+    "Meno male che sei qui, da solo mi agito troppo! Dimmi: tu il calcio lo segui?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "mai",
+      "poco",
+      "quasi mai",
+      "non mi piace",
+      "non lo seguo",
+      "non capisco niente",
+      "mi annoia",
+      "preferisco"
+     ],
+     "next": "pizza",
+     "reply": [
+      "Allora stasera si comincia! Ti spiego tutto io, anche quello che non so."
+     ]
+    },
+    {
+     "match": [
+      "ogni tanto",
+      "a volte",
+      "qualche volta",
+      "solo la nazionale",
+      "la nazionale",
+      "i mondiali",
+      "le partite importanti"
+     ],
+     "next": "pizza",
+     "reply": [
+      "Come metà degli italiani. L'altra metà mente."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "sempre",
+      "spesso",
+      "certo",
+      "tifo",
+      "tifoso",
+      "tifosa",
+      "lo seguo",
+      "ogni domenica",
+      "mi piace",
+      "adoro",
+      "le guardo"
+     ],
+     "next": "pizza",
+     "reply": [
+      "Lo sapevo! Allora siamo in buone mani."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Guardi il calcio, ogni tanto?"
+   ],
+   "hint": "Say how often you watch: Ogni tanto, soprattutto la nazionale. / No, quasi mai.",
+   "model": "Ogni tanto, soprattutto quando gioca la nazionale.",
+   "otherwise": "pizza"
+  },
+  {
+   "id": "pizza",
+   "say": [
+    "Prima le cose serie: ordino le pizze. Tu come la vuoi?",
+    "Un'ultima cosa importante, prima del fischio: la pizza. Quale ti prendo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "margherita",
+      "la solita",
+      "semplice",
+      "normale"
+     ],
+     "next": "miss",
+     "reply": [
+      "Una margherita: con quella non si sbaglia mai."
+     ]
+    },
+    {
+     "match": [
+      "piccante",
+      "diavola",
+      "salame"
+     ],
+     "next": "miss",
+     "reply": [
+      "Piccante, come la partita!"
+     ]
+    },
+    {
+     "match": [
+      "ananas"
+     ],
+     "next": "miss",
+     "reply": [
+      "Con l'ananas? Accidenti. Lo dico piano, così il pizzaiolo non sviene."
+     ]
+    },
+    {
+     "match": [
+      "verdure",
+      "funghi",
+      "quattro stagioni",
+      "capricciosa",
+      "prosciutto",
+      "tonno",
+      "cipolla",
+      "quattro formaggi",
+      "marinara",
+      "melanzane",
+      "zucchine",
+      "patate",
+      "bianca"
+     ],
+     "next": "miss",
+     "reply": [
+      "Ottima scelta. Ne rubo una fetta, ti avverto."
+     ]
+    },
+    {
+     "match": [
+      "non ho fame",
+      "ho già mangiato",
+      "niente",
+      "nessuna"
+     ],
+     "next": "miss",
+     "reply": [
+      "Va bene, però poi non guardare la mia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una margherita? Qualcosa di piccante?"
+   ],
+   "hint": "Choose a pizza: Per me una con i funghi, grazie.",
+   "model": "Per me una margherita, grazie.",
+   "otherwise": "miss",
+   "anything": true
+  },
+  {
+   "id": "miss",
+   "say": [
+    "No! Ma hai visto? Da solo davanti alla porta, e l'ha tirata in tribuna! Ma come si fa?",
+    "Nooo! Un gol già fatto, e l'ha buttato fuori! Hai visto anche tu, no?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "accidenti",
+      "mannaggia",
+      "cavolo",
+      "che peccato",
+      "peccato",
+      "che sfortuna",
+      "oddio",
+      "che rabbia",
+      "uffa",
+      "che guaio"
+     ],
+     "next": "half",
+     "reply": [
+      "Mannaggia, sì! Mia nonna quello lo segnava. In pantofole."
+     ]
+    },
+    {
+     "match": [
+      "non ci credo",
+      "incredibile",
+      "impossibile",
+      "ma dai",
+      "ma come si fa",
+      "era facile",
+      "facilissimo"
+     ],
+     "next": "half",
+     "reply": [
+      "Incredibile, vero? Era più difficile sbagliarlo."
+     ]
+    },
+    {
+     "match": [
+      "calma",
+      "tranquillo",
+      "non fa niente",
+      "non importa",
+      "succede",
+      "c'è tempo",
+      "è presto",
+      "capita",
+      "può succedere"
+     ],
+     "next": "half",
+     "reply": [
+      "Hai ragione, calma. Sono calmissimo. Guarda come sono calmo."
+     ]
+    },
+    {
+     "match": [
+      "non ho visto",
+      "non l'ho visto",
+      "che cosa è successo",
+      "cosa è successo",
+      "non ho capito"
+     ],
+     "next": "half",
+     "reply": [
+      "Te lo racconto: la palla è finita al terzo piano."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "ho visto",
+      "l'ho visto",
+      "mamma mia",
+      "purtroppo"
+     ],
+     "next": "half",
+     "reply": [
+      "Da lì segnavo anch'io, e in ciabatte."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dai, arrabbiati un po' anche tu!"
+   ],
+   "hint": "React to the missed goal: Accidenti! / Che peccato! / Non ci credo!",
+   "model": "Accidenti, che peccato! Era facilissimo.",
+   "otherwise": "half"
+  },
+  {
+   "id": "half",
+   "say": [
+    "Fine del primo tempo: zero a zero. Secondo te come va a finire?",
+    "Intervallo, e ancora zero a zero. Fai un pronostico: chi vince?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "vinciamo noi",
+      "vinciamo",
+      "vince l'italia",
+      "l'italia",
+      "noi",
+      "vincono gli azzurri",
+      "gli azzurri",
+      "due a uno",
+      "uno a zero",
+      "due a zero",
+      "tre a zero",
+      "bene"
+     ],
+     "next": "goal",
+     "reply": [
+      "Mi piace come ragioni! Lo scrivo, così rimane agli atti."
+     ]
+    },
+    {
+     "match": [
+      "perdiamo",
+      "vincono loro",
+      "gli altri",
+      "vincono gli altri",
+      "perdono",
+      "male",
+      "zero a uno",
+      "uno a due"
+     ],
+     "next": "goal",
+     "reply": [
+      "Ma da che parte stai? Scherzo. Un po' lo temo anch'io."
+     ]
+    },
+    {
+     "match": [
+      "pareggio",
+      "pareggiano",
+      "zero a zero",
+      "uno a uno",
+      "pari",
+      "nessuno"
+     ],
+     "next": "goal",
+     "reply": [
+      "Un pareggio? E io stanotte come dormo?"
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "boh",
+      "mah",
+      "difficile",
+      "dipende",
+      "vedremo",
+      "chi lo sa"
+     ],
+     "next": "goal",
+     "reply": [
+      "Boh, appunto: è il bello del calcio."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Secondo te chi vince?"
+   ],
+   "hint": "Make a guess: Secondo me vinciamo noi, due a uno.",
+   "model": "Secondo me vinciamo noi, uno a zero.",
+   "otherwise": "goal"
+  },
+  {
+   "id": "goal",
+   "say": [
+    "Aspetta, aspetta... Tira... Gol! Gol! All'ultimo minuto! Hai visto che gol?",
+    "È il novantesimo, non ce la faccio a guardare... Gol! Ma l'hai visto?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "che bello",
+      "bello",
+      "bellissimo",
+      "evviva",
+      "fantastico",
+      "caspita",
+      "che gol",
+      "che meraviglia",
+      "grande",
+      "stupendo",
+      "incredibile",
+      "accidenti",
+      "non ci credo",
+      "wow",
+      "ma dai",
+      "bravi",
+      "bravissimi",
+      "che emozione",
+      "ho visto",
+      "siamo i migliori",
+      "siamo forti",
+      "abbiamo vinto",
+      "vittoria",
+      "mamma mia"
+     ],
+     "next": "next",
+     "reply": [
+      "Vieni qui, fatti abbracciare! I vicini ormai sanno tutto."
+     ]
+    },
+    {
+     "match": [
+      "meno male",
+      "finalmente",
+      "per fortuna",
+      "che sollievo",
+      "era ora"
+     ],
+     "next": "next",
+     "reply": [
+      "Meno male davvero, il mio cuore non reggeva più!"
+     ]
+    },
+    {
+     "match": [
+      "fuorigioco",
+      "non era gol",
+      "era fuori",
+      "non vale",
+      "fortuna"
+     ],
+     "next": "next",
+     "reply": [
+      "Fuorigioco? Stasera quella parola in casa mia non si dice!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un gol così, e tu non dici niente?"
+   ],
+   "hint": "Celebrate: Che bello! / Meno male! / Caspita, che gol!",
+   "model": "Caspita, che gol! Meno male, finalmente!",
+   "otherwise": "next"
+  },
+  {
+   "id": "next",
+   "say": [
+    "Senti, sabato c'è la prossima partita. Vieni di nuovo? Secondo me porti fortuna.",
+    "Finita! Allora, sabato si gioca ancora. Torni? Senza di te non la guardo."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "non riesco",
+      "mi dispiace",
+      "purtroppo",
+      "ho un impegno",
+      "lavoro",
+      "basta calcio",
+      "sabato no",
+      "non sabato",
+      "troppo stress",
+      "troppa ansia"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Che peccato! Allora mi lasci qualcosa di tuo, come portafortuna."
+     ]
+    },
+    {
+     "match": [
+      "forse",
+      "dipende",
+      "vediamo",
+      "ti faccio sapere",
+      "può darsi",
+      "non lo so ancora"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un forse? Io la pizza la ordino per due, non si sa mai."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "con piacere",
+      "perché no",
+      "ci sto",
+      "ci sono",
+      "contaci",
+      "vengo",
+      "torno",
+      "che ora",
+      "sabato va bene",
+      "porto io",
+      "la prossima volta",
+      "non vedo l'ora"
+     ],
+     "next": "bye",
+     "reply": [
+      "Lo sapevo! Però stesso divano e stesso posto, eh."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Allora, sabato vieni?"
+   ],
+   "hint": "Say yes or no: Volentieri! Le pizze le porto io. / Mi dispiace, sabato non posso.",
+   "model": "Volentieri! La pizza la porto io.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Perfetto, a sabato! E non lavare la maglietta: ormai porta bene."
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Ti scrivo il risultato, promesso. Buonanotte!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "che pizze ci sono",
+    "quali pizze",
+    "che pizza prendi",
+    "tu che pizza prendi",
+    "cosa mi consigli",
+    "che cosa mi consigli"
+   ],
+   "say": [
+    "C'è di tutto. Io prendo sempre la diavola: piccante, come me quando perdiamo."
+   ]
+  },
+  {
+   "match": [
+    "chi gioca",
+    "contro chi giochiamo",
+    "contro chi"
+   ],
+   "say": [
+    "Gli azzurri contro la Svizzera, e non è mai una passeggiata."
+   ]
+  },
+  {
+   "match": [
+    "quanto stanno",
+    "quanto siamo"
+   ],
+   "say": [
+    "Per ora il risultato lo sa solo l'arbitro, e secondo me neanche lui."
+   ]
+  },
+  {
+   "match": [
+    "che cos'è il fuorigioco",
+    "cos'è il fuorigioco",
+    "che cosa vuol dire fuorigioco"
+   ],
+   "say": [
+    "È quando un attaccante è troppo avanti. Spiegarlo bene richiede due ore e tre bicchieri."
+   ]
+  },
+  {
+   "match": [
+    "che squadra tifi",
+    "per chi tifi",
+    "per quale squadra"
+   ],
+   "say": [
+    "Io tifo Torino. Infatti a soffrire ci sono abituato."
+   ]
+  },
+  {
+   "match": [
+    "quanto dura",
+    "quando finisce"
+   ],
+   "say": [
+    "Novanta minuti, più dieci anni della mia vita."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Accidenti, che peccato!",
+   "en": "Damn, what a shame!"
+  },
+  {
+   "it": "Meno male!",
+   "en": "Thank goodness!"
+  },
+  {
+   "it": "Caspita, che gol!",
+   "en": "Wow, what a goal!"
+  },
+  {
+   "it": "Secondo me vinciamo noi.",
+   "en": "I think we'll win."
+  },
+  {
+   "it": "Non ci credo!",
+   "en": "I can't believe it!"
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the last minute does not go as Dario hopes.",
+   "states": [
+    {
+     "id": "goal",
+     "say": [
+      "È il novantesimo, dai che è finita... No! Gol loro! All'ultimo minuto! Dimmi che non è vero."
+     ],
+     "expect": [
+      {
+       "match": [
+        "accidenti",
+        "mannaggia",
+        "cavolo",
+        "che peccato",
+        "peccato",
+        "che sfortuna",
+        "oddio",
+        "che rabbia",
+        "non ci credo",
+        "mi dispiace",
+        "che guaio",
+        "noi",
+        "uffa",
+        "poveri noi"
+       ],
+       "next": "next",
+       "reply": [
+        "Mannaggia, mannaggia e ancora mannaggia. Passami la pizza, va'."
+       ]
+      },
+      {
+       "match": [
+        "è vero",
+        "purtroppo",
+        "è solo una partita",
+        "solo un gioco",
+        "non importa",
+        "non fa niente",
+        "la prossima volta",
+        "coraggio",
+        "dai",
+        "succede",
+        "capita",
+        "consolati"
+       ],
+       "next": "next",
+       "reply": [
+        "Solo una partita, dici. Hai ragione. Dimmelo ancora due o tre volte."
+       ]
+      },
+      {
+       "match": [
+        "meritato",
+        "se lo meritavano",
+        "più bravi",
+        "hanno giocato meglio",
+        "hanno giocato bene"
+       ],
+       "next": "next",
+       "reply": [
+        "Lo so che hanno giocato meglio, ma un amico certe cose non le dice!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Consolami, ti prego!"
+     ],
+     "hint": "Comfort him: Mannaggia, che sfortuna! / Dai, è solo una partita.",
+     "model": "Mannaggia, che sfortuna! Dai, è solo una partita.",
+     "otherwise": "next"
+    },
+    {
+     "id": "next",
+     "say": [
+      "Sabato giocano di nuovo, e io da solo non la reggo. Vieni lo stesso?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "non posso",
+        "non riesco",
+        "mi dispiace",
+        "purtroppo",
+        "ho un impegno",
+        "lavoro",
+        "basta calcio",
+        "sabato no",
+        "non sabato",
+        "troppo stress",
+        "troppa ansia"
+       ],
+       "next": "byeno",
+       "reply": [
+        "Ti capisco. Al posto tuo scapperei anch'io."
+       ]
+      },
+      {
+       "match": [
+        "forse",
+        "dipende",
+        "vediamo",
+        "ti faccio sapere",
+        "può darsi",
+        "non lo so ancora"
+       ],
+       "next": "bye",
+       "reply": [
+        "Un forse? Dopo una serata così, mi basta."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "volentieri",
+        "va bene",
+        "d'accordo",
+        "con piacere",
+        "perché no",
+        "ci sto",
+        "ci sono",
+        "contaci",
+        "vengo",
+        "torno",
+        "che ora",
+        "sabato va bene",
+        "porto io",
+        "la prossima volta",
+        "non vedo l'ora"
+       ],
+       "next": "bye",
+       "reply": [
+        "Un amico vero si vede nella sconfitta!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Allora, sabato vieni?"
+     ],
+     "hint": "Say yes or no: Certo, vengo lo stesso! / Mi dispiace, sabato non posso.",
+     "model": "Certo, vengo lo stesso! La pizza la porto io.",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
+ ]
+}

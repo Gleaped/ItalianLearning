@@ -1030,6 +1030,238 @@
           "modelAnswer": "Senti, dammi pure del tu! Ormai lavoriamo insieme da un mese, e con tutto questo Lei mi sembra di essere dal notaio. Dai, andiamo a prenderci un caffè: offro io."
         }
       ]
+    },
+    {
+      "id": "sp-b1-l7",
+      "added": true,
+      "title": "Accidenti! Meno male!",
+      "minutes": 10,
+      "goal": "You can let off steam, show admiration or relief, and never say more than you meant.",
+      "takeaway": "Accidenti, mannaggia and caspita are safe almost everywhere; cavolo is for friends. And che + noun always works: che peccato, che fortuna, che guaio.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il passato.",
+          "sentence": "Ieri ___ (perdere, io) il treno per due minuti.",
+          "answers": [
+            "ho perso"
+          ],
+          "explanation": "One finished event yesterday: passato prossimo, with the irregular participle perso."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l7-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Sfogarsi senza offendere",
+          "body": "| esclamazione | per dire | con chi |\n|---|---|---|\n| ==Accidenti!== | che rabbia! / che sorpresa! | quasi tutti |\n| ==Mannaggia!== | che sfortuna! | quasi tutti |\n| ==Caspita!== | che bravo, che bello! | tutti |\n| ==Meno male!== | che sollievo! | tutti |\n| ==Cavolo!== | come accidenti | amici |\n| ==Che barba!== | che noia! | amici |\n\n> You will hear stronger words in the street and in films. It helps to understand them, but these six are enough, and nobody will ever be offended.",
+          "examples": [
+            {
+              "it": "Caspita, hai cucinato tutto tu?",
+              "en": "Wow, did you cook all this yourself?"
+            },
+            {
+              "it": "Mannaggia, ho dimenticato l'ombrello.",
+              "en": "Damn, I forgot my umbrella."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l7-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Mannaggia! — Che cosa è successo? — Ho chiuso la porta, e le chiavi sono dentro. — Accidenti! Ma tua sorella non ne ha una copia? — Ah, già, è vero! Meno male.",
+          "question": "Perché alla fine c'è un «meno male»?",
+          "options": [
+            "Le chiavi erano in tasca.",
+            "La sorella ha un'altra copia delle chiavi.",
+            "La porta non era chiusa."
+          ],
+          "answer": 1,
+          "explanation": "Mannaggia is for the small disaster, meno male for the way out."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l7-e04",
+          "stage": "practise",
+          "instruction": "Abbina la notizia alla reazione.",
+          "pairs": [
+            {
+              "left": "Ho corso la maratona in tre ore.",
+              "right": "Caspita, complimenti!"
+            },
+            {
+              "left": "Il treno ha novanta minuti di ritardo.",
+              "right": "Accidenti, perdiamo la coincidenza!"
+            },
+            {
+              "left": "Il medico dice che non è niente di grave.",
+              "right": "Meno male, ero in pensiero!"
+            },
+            {
+              "left": "C'è un'altra riunione sullo stesso argomento.",
+              "right": "Che barba, di nuovo?"
+            },
+            {
+              "left": "Hanno annullato il concerto.",
+              "right": "Che peccato, avevamo già i biglietti!"
+            }
+          ],
+          "explanation": "Each reaction adds a few words of its own. That is what makes it sound sincere."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l7-e05",
+          "stage": "practise",
+          "instruction": "Scegli la reazione adatta.",
+          "prompt": "A un colloquio di lavoro ti dicono che l'azienda ha uffici in venti Paesi.",
+          "options": [
+            "Cavolo!",
+            "Caspita, non lo immaginavo!",
+            "Che barba!",
+            "Mannaggia!"
+          ],
+          "answer": 1,
+          "explanation": "Caspita shows honest admiration and suits a formal talk. Cavolo is too informal here."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l7-e06",
+          "stage": "practise",
+          "instruction": "Completa l'esclamazione di sollievo.",
+          "sentence": "«Non era rotto, era solo spento.» «___ male! Ne avevo già ordinato un altro.»",
+          "answers": [
+            "Meno"
+          ],
+          "explanation": "Meno male is literally less bad: thank goodness."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l7-e07",
+          "stage": "practise",
+          "instruction": "È andata bene o male?",
+          "buckets": [
+            "bene",
+            "male"
+          ],
+          "items": [
+            {
+              "text": "Che fortuna!",
+              "bucket": 0
+            },
+            {
+              "text": "Che guaio!",
+              "bucket": 1
+            },
+            {
+              "text": "Che sollievo!",
+              "bucket": 0
+            },
+            {
+              "text": "Che figuraccia!",
+              "bucket": 1
+            },
+            {
+              "text": "Che meraviglia!",
+              "bucket": 0
+            },
+            {
+              "text": "Che seccatura!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Che needs no article: che guaio, che fortuna. Una figuraccia is what you make when you embarrass yourself."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l7-e08",
+          "stage": "practise",
+          "instruction": "Trasforma la frase in un'esclamazione.",
+          "source": "È una bella sorpresa.",
+          "cue": "Che…",
+          "answers": [
+            "Che bella sorpresa!"
+          ],
+          "explanation": "Che + adjective + noun, without the article."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l7-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Accidenti, ho lasciato il telefono sul treno!",
+          "translation": "Oh no, I left my phone on the train!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l7-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Stasera è il compleanno di Marta. Il tuo amico Dario ti telefona dalla sua cucina.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Mannaggia, mannaggia! La torta è completamente bruciata!"
+            },
+            {
+              "speaker": "you",
+              "text": "Accidenti! E adesso che cosa facciamo?",
+              "hint": "Reagisci e chiedi che cosa fare.",
+              "keywords": [
+                "accidenti|mannaggia|oddio|cavolo|peccato|guaio|caspita|no|sfortuna",
+                "facciamo|fare|fai|compriamo|comprare|rifacciamo|rifare|aiutarti|aiuto|aiuti"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Aspetta, forse la pasticceria sotto casa è ancora aperta. Sì, chiude alle otto!"
+            },
+            {
+              "speaker": "you",
+              "text": "Meno male! Vai subito, sono le sette e mezza.",
+              "hint": "Mostra sollievo e digli di andare subito.",
+              "keywords": [
+                "meno male|per fortuna|che fortuna|sollievo|bene|perfetto|ottimo",
+                "vai|corri|sbrigati|subito|scendi|andare|andiamo|vacci"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Eccomi, sono in negozio. È rimasta una torta sola, però è a tre piani, con le fragole!"
+            },
+            {
+              "speaker": "you",
+              "text": "Caspita! E quanto costa?",
+              "hint": "Mostra sorpresa e chiedi il prezzo.",
+              "keywords": [
+                "caspita|accidenti|cavolo|ma dai|addirittura|però|meraviglia|bella|davvero",
+                "costa|prezzo|viene|quanto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Meglio non dirtelo. Diciamo che per il mio compleanno mi basta un abbraccio."
+            }
+          ],
+          "explanation": "First the trouble, then the relief, then the surprise: one exclamation each."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l7-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta un piccolo guaio che ti è capitato, per esempio un treno perso o un telefono rotto. Usa almeno due esclamazioni.",
+          "keywords": [
+            "accidenti|mannaggia|cavolo|caspita|oddio|che sfortuna|che guaio|che peccato|che figuraccia|che rabbia",
+            "meno male|per fortuna|alla fine|poi|così"
+          ],
+          "modelAnswer": "L'altro giorno ero in treno, cerco il biglietto e... accidenti! Era a casa, sul tavolo della cucina. Che figuraccia! Per fortuna avevo la prenotazione sul telefono. La batteria era al tre per cento, ma è bastata. Meno male!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

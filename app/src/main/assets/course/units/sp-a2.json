@@ -407,6 +407,240 @@
           "modelAnswer": "Oggi offro io! Che cosa prendete? Un cappuccino e un tè, va bene. Buongiorno! Allora, un cappuccino, un tè e un caffè macchiato, per favore. Quant'è?"
         }
       ]
+    },
+    {
+      "id": "sp-a2-l4",
+      "added": true,
+      "title": "Boh! Uffa! Ma dai!",
+      "minutes": 10,
+      "goal": "You can react with one small word, as Italians do, and understand it when you hear it.",
+      "takeaway": "Boh: I don't know. Mah: I have my doubts. Uffa: I'm fed up. Magari: I wish. Ma dai: really?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa la risposta.",
+          "sentence": "«Ti piace questa musica?» «Sì, mi ___ (piacere) molto!»",
+          "answers": [
+            "piace"
+          ],
+          "explanation": "One thing, la musica: mi piace."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parole piccole, grandi emozioni",
+          "body": "| senti | vuol dire |\n|---|---|\n| ==Boh!== | Non lo so. |\n| ==Mah…== | Ho qualche dubbio. |\n| ==Uffa!== | Che noia, basta! |\n| ==Magari!== | Mi piacerebbe tanto! |\n| ==Ma dai!== | Davvero? Non ci credo! |\n| ==Ahi!== | Mi fa male! |\n\n> **Boh** is for friends and family. With a doctor or your boss say **non lo so**. **Magari** alone means I wish; inside a sentence it often means maybe: magari vengo domani.",
+          "examples": [
+            {
+              "it": "Dov'è Marco? — Boh!",
+              "en": "Where's Marco? — No idea!"
+            },
+            {
+              "it": "Vieni al mare con noi? — Magari! Devo lavorare.",
+              "en": "Are you coming to the seaside with us? — I wish! I have to work."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Vieni al cinema stasera? — Magari! Ma domani ho un esame.",
+          "question": "La seconda persona va al cinema?",
+          "options": [
+            "Sì, volentieri.",
+            "No, ma le piacerebbe.",
+            "Non lo sa ancora."
+          ],
+          "answer": 1,
+          "explanation": "Magari! on its own means I would love to, but I can't."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla reazione.",
+          "pairs": [
+            {
+              "left": "Piove da cinque giorni.",
+              "right": "Uffa, ancora?"
+            },
+            {
+              "left": "Dove sono le mie chiavi?",
+              "right": "Boh, non le ho viste."
+            },
+            {
+              "left": "Ho vinto un viaggio a Parigi!",
+              "right": "Ma dai! Davvero?"
+            },
+            {
+              "left": "Attento, la pentola è calda!",
+              "right": "Ahi, la mano!"
+            },
+            {
+              "left": "Vuoi un mese di vacanza?",
+              "right": "Magari! Il mio capo dice di no."
+            }
+          ],
+          "explanation": "Listen for these words: they often come before the real answer."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta adatta.",
+          "prompt": "La tua direttrice ti chiede: «A che ora arriva il cliente?» Tu non lo sai.",
+          "options": [
+            "Boh!",
+            "Non lo so, ma chiedo subito.",
+            "Uffa!",
+            "Ma dai!"
+          ],
+          "answer": 1,
+          "explanation": "Boh to a boss sounds careless. Non lo so, ma chiedo subito is honest and helpful."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Com'era il film? — Mah… Gli attori erano bravi, ma la storia era un po' lenta.",
+          "question": "Il film gli è piaciuto?",
+          "options": [
+            "Moltissimo.",
+            "Non tanto.",
+            "Non l'ha visto."
+          ],
+          "answer": 1,
+          "explanation": "Mah at the start already tells you that a but is coming."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l4-e07",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "«Ti piacerebbe fare il giro del mondo?» «___! Ma non ho i soldi.»",
+          "answers": [
+            "Magari"
+          ],
+          "hint": "I wish! · m…",
+          "explanation": "Magari! is what you say to a dream that is hard to make true."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l4-e08",
+          "stage": "practise",
+          "instruction": "Chi parla è contento o no?",
+          "buckets": [
+            "contento",
+            "non contento"
+          ],
+          "items": [
+            {
+              "text": "Che bello!",
+              "bucket": 0
+            },
+            {
+              "text": "Uffa, che noia!",
+              "bucket": 1
+            },
+            {
+              "text": "Evviva!",
+              "bucket": 0
+            },
+            {
+              "text": "Che peccato!",
+              "bucket": 1
+            },
+            {
+              "text": "Ma dai, che fortuna!",
+              "bucket": 0
+            },
+            {
+              "text": "Ahi, il piede!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Che + adjective or noun is the easiest reaction of all: che bello, che noia, che peccato."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Boh, non lo so. Magari Luca lo sa!",
+          "translation": "No idea, I don't know. Maybe Luca knows!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei in cucina con la tua amica Sara. Fuori piove.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Uffa, piove ancora! Secondo te smette?"
+            },
+            {
+              "speaker": "you",
+              "text": "Boh, non lo so.",
+              "hint": "Di' che non lo sai.",
+              "keywords": [
+                "boh|non lo so|mah|chi lo sa|forse|spero|non credo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Senti questa, invece: ho vinto un corso di cucina gratis!"
+            },
+            {
+              "speaker": "you",
+              "text": "Ma dai! Che bello!",
+              "hint": "Mostra la tua sorpresa.",
+              "keywords": [
+                "ma dai|davvero|che bello|che bella|che fortuna|non ci credo|fantastico|complimenti|brava|evviva"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È per due persone. Comincia stasera alle sette: vieni con me?"
+            },
+            {
+              "speaker": "you",
+              "text": "Magari! Stasera devo lavorare.",
+              "hint": "Ti piacerebbe, ma stasera non puoi. Dillo e spiega perché.",
+              "keywords": [
+                "magari|mi piacerebbe|vorrei|purtroppo|peccato|mi dispiace",
+                "lavorare|lavoro|non posso|impegno|studiare|devo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Che peccato! Allora domani ti porto quello che ho cucinato. Se non brucio tutto!"
+            }
+          ],
+          "explanation": "Three small words, three feelings: boh, ma dai, magari."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un'amica ti dice: «Ho trovato un gattino per strada. Lo vuoi tu?» Ti piacerebbe, ma non puoi. Reagisci e spiega perché.",
+          "keywords": [
+            "magari|mi piacerebbe|vorrei|ma dai|che bello|che carino",
+            "non posso|purtroppo|ma|però|peccato"
+          ],
+          "modelAnswer": "Ma dai, un gattino? Che carino! Magari! Purtroppo non posso: la mia casa è piccola e lavoro tutto il giorno. Chiedi a Paolo: lui ama gli animali."
+        }
+      ]
     }
   ],
   "vocabulary": [],

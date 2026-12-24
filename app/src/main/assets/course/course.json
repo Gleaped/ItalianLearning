@@ -1323,6 +1323,15 @@
       "summary": "4 listening texts at C1 (about 117 words each), with questions.",
       "available": true,
       "module": "asc-c1"
+    },
+    {
+      "id": "lib-a-c1-06",
+      "level": "ASC",
+      "order": 32,
+      "title": "Italiani d'Italia",
+      "summary": "4 listening texts at C1: Italian as it is spoken in Naples, Florence, Sicily and Sardinia, with questions.",
+      "available": true,
+      "module": "asc-c1"
     }
   ],
   "modules": [

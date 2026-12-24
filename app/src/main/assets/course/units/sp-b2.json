@@ -661,6 +661,240 @@
           "modelAnswer": "Buongiorno, dovrei ritirare un documento la settimana prossima, ma lavoro tutti i giorni fino alle sei e non riesco a passare. Può venire un'altra persona al posto mio? Ah, con una delega. E che cosa deve portare, oltre alla delega? Quindi, se ho capito bene, servono la delega firmata, la fotocopia del mio documento e il suo. Perfetto. C'è un modulo già pronto, o la scrivo io? Grazie, è stato molto chiaro."
         }
       ]
+    },
+    {
+      "id": "sp-b2-l5",
+      "added": true,
+      "title": "Parlare con le mani",
+      "minutes": 10,
+      "goal": "You can read the most common Italian gestures, say what they mean, and know which ones to keep for friends.",
+      "takeaway": "Fingers together, pointing up: ma che vuoi? A finger turning on the cheek: buonissimo! Far segno di + infinito tells what somebody meant.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con la preposizione.",
+          "sentence": "Il cameriere ci ha fatto cenno ___ entrare.",
+          "answers": [
+            "di"
+          ],
+          "explanation": "Fare cenno di and fare segno di + infinito: to signal to somebody to do something."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Sei gesti da riconoscere",
+          "body": "| gesto | vuol dire |\n|---|---|\n| le dita unite verso l'alto, la mano che va su e giù | ==Ma che vuoi?== / ==Ma che dici?== |\n| l'indice che gira sulla guancia | ==Buonissimo!== |\n| una mano di taglio sul palmo dell'altra | ==Andiamo via!== |\n| l'indice che tira giù la pelle sotto l'occhio | ==Occhio!== / ==Che furbo!== |\n| i due indici, uno accanto all'altro | ==Quei due stanno insieme.== |\n| le dita che scattano da sotto il mento | ==Non me ne importa niente.== |\n\n> The last one can be rude, so keep it for jokes among friends. In parts of the South it simply means **no**. The first one is playful with friends, but annoyed with strangers.",
+          "examples": [
+            {
+              "it": "Mi ha fatto segno di aspettare.",
+              "en": "He signalled to me to wait."
+            },
+            {
+              "it": "Ma che dici? Non è possibile!",
+              "en": "What are you talking about? That can't be!"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b2-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Com'era il pranzo da tua zia? — Guarda, dopo il primo boccone non riuscivo a parlare. Allora ho fatto così, con il dito sulla guancia. — E lei? — Felicissima. Infatti me ne ha dato un altro piatto. — E tu? — Al terzo piatto ho cambiato gesto.",
+          "question": "Che cosa voleva dire con il dito sulla guancia?",
+          "options": [
+            "Che aveva mal di denti.",
+            "Che era buonissimo.",
+            "Che non voleva più niente."
+          ],
+          "answer": 1,
+          "explanation": "The finger turning on the cheek praises food. After three plates another gesture was needed: enough!"
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l5-e04",
+          "stage": "practise",
+          "instruction": "Abbina il gesto alla frase.",
+          "pairs": [
+            {
+              "left": "L'indice davanti alle labbra",
+              "right": "Zitti, il bambino dorme!"
+            },
+            {
+              "left": "Il pollice che sfrega l'indice",
+              "right": "Costa un sacco di soldi."
+            },
+            {
+              "left": "Le mani giunte che vanno su e giù",
+              "right": "Ti prego, ragiona un attimo!"
+            },
+            {
+              "left": "Le spalle alzate",
+              "right": "E io che ne so?"
+            },
+            {
+              "left": "La mano piatta che oscilla",
+              "right": "Insomma, così così."
+            }
+          ],
+          "explanation": "With these gestures you can follow a conversation from the other side of the square."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l5-e05",
+          "stage": "practise",
+          "instruction": "Scegli il significato.",
+          "prompt": "Siete a una festa noiosa. Dall'altra parte della sala un'amica ti guarda e batte una mano di taglio sul palmo dell'altra. Che cosa vuole?",
+          "options": [
+            "Andare via.",
+            "Ballare con te.",
+            "Dividere il conto.",
+            "Fare un applauso."
+          ],
+          "answer": 0,
+          "explanation": "The hand cutting across the palm says: let's go, let's get out of here."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l5-e06",
+          "stage": "practise",
+          "instruction": "Completa con la forma giusta.",
+          "sentence": "Con quel gesto voleva dire che non gliene ___ (importare) niente.",
+          "answers": [
+            "importava",
+            "importa"
+          ],
+          "explanation": "Importarsene: non me ne importa, non gliene importa. After voleva dire the imperfetto is the natural choice."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b2-l5-e07",
+          "stage": "practise",
+          "instruction": "Quando lo puoi fare?",
+          "buckets": [
+            "con chiunque",
+            "solo tra amici"
+          ],
+          "items": [
+            {
+              "text": "la mano sul cuore, per ringraziare",
+              "bucket": 0
+            },
+            {
+              "text": "le dita che scattano da sotto il mento",
+              "bucket": 1
+            },
+            {
+              "text": "la mano alzata, per salutare",
+              "bucket": 0
+            },
+            {
+              "text": "le dita unite verso l'alto: «Ma che dici?»",
+              "bucket": 1
+            },
+            {
+              "text": "una stretta di mano",
+              "bucket": 0
+            },
+            {
+              "text": "la linguaccia",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Greeting and thanking are safe. A gesture that comments on what the other person says is not."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l5-e08",
+          "stage": "practise",
+          "instruction": "Racconta il gesto con parole tue.",
+          "source": "Con la mano mi ha detto: «Aspetta!»",
+          "cue": "Mi ha fatto segno di…",
+          "answers": [
+            "Mi ha fatto segno di aspettare.",
+            "Con la mano mi ha fatto segno di aspettare."
+          ],
+          "explanation": "Fare segno di + infinito turns a gesture into reported speech."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Muovi anche la mano, con le dita unite verso l'alto.",
+          "text": "Ma che dici? Non ci credo neanche se lo vedo!",
+          "translation": "What are you talking about? I wouldn't believe it even if I saw it!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l5-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "A tavola con Carmela, un'amica di Napoli. Secondo lei parli bene, ma tieni le mani troppo ferme.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, la pasta com'è? E non dirmelo solo a parole: che gesto fai?"
+            },
+            {
+              "speaker": "you",
+              "text": "È buonissima! Giro il dito sulla guancia.",
+              "hint": "Di' che è buona e descrivi il gesto.",
+              "keywords": [
+                "buona|buonissima|squisita|ottima|deliziosa|eccezionale",
+                "dito|indice|guancia|giro"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Perfetto! E se ti dico una cosa assurda, per esempio che la pizza l'hanno inventata a Milano?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ma che dici? E faccio così, con le dita unite.",
+              "hint": "Reagisci alla notizia e descrivi il gesto.",
+              "keywords": [
+                "dici|vuoi|scherzi|scherzando|assurdo|impossibile|non è vero|non ci credo",
+                "dita|mano|mani|unite|unisco|muovo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ecco, già mi sembri di Napoli! Ultima domanda: siamo a una festa, io ti guardo e faccio così, con la mano di taglio sul palmo."
+            },
+            {
+              "speaker": "you",
+              "text": "Vuol dire che vuoi andare via. Prendo le giacche!",
+              "hint": "Di' che cosa vuol dire.",
+              "keywords": [
+                "andare|andiamo|andarcene|andartene|via|uscire|casa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Dieci e lode! Adesso però mangia, che a forza di gesti si raffredda tutto."
+            }
+          ],
+          "explanation": "You used vuol dire to explain a gesture. It works for any sign you don't know, too: che cosa vuol dire?"
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Descrivi un gesto che si usa nel tuo Paese e uno italiano che ti piace. Come si fanno, e che cosa vogliono dire?",
+          "keywords": [
+            "gesto|gesti|mano|mani|dito|dita|testa|pollice",
+            "vuol dire|significa|vogliono dire|per dire|si usa",
+            "si fa|si fanno|si alza|si gira|si tocca|si incrociano|si uniscono|si muove|si mette|così"
+          ],
+          "modelAnswer": "Da noi si incrociano due dita per dire: speriamo bene. Si fa prima di un esame, magari di nascosto, sotto il tavolo. Tra i gesti italiani, il mio preferito è quello della guancia: si gira l'indice come per avvitare qualcosa, e vuol dire che è buonissimo. È perfetto a tavola, perché si può fare anche con la bocca piena."
+        }
+      ]
     }
   ],
   "vocabulary": [],
