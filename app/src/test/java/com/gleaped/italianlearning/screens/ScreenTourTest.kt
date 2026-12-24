@@ -192,6 +192,13 @@ class ScreenTourTest {
             open("Scioltezza", scroll = false)
             shot("drill-fluency")
             back()
+            open("Reagisci al volo", scroll = false)
+            shot("drill-reactions")
+            open("Inizia", scroll = false)
+            shot("drill-reactions-asking")
+            open("Give me three to choose from", scroll = false)
+            shot("drill-reactions-choices")
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

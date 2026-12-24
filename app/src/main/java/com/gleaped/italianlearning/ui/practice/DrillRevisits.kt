@@ -15,8 +15,8 @@ import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import java.time.LocalDate
 
-/** The Palestra drill that keeps each remembered drill's items. */
-val MemoryDrill.daily: DailyDrill
+/** The Palestra drill that keeps each remembered drill's items; null for one that is not among the day's short drills. */
+val MemoryDrill.daily: DailyDrill?
     get() = when (this) {
         MemoryDrill.PREPOSITIONS -> DailyDrill.PREPOSITIONS
         MemoryDrill.CONNECTORS -> DailyDrill.CONNECTORS
@@ -24,6 +24,7 @@ val MemoryDrill.daily: DailyDrill
         MemoryDrill.FAMILIES -> DailyDrill.FAMILIES
         MemoryDrill.FORMAL -> DailyDrill.FORMAL
         MemoryDrill.VERBS -> DailyDrill.VERBS
+        MemoryDrill.REACTIONS -> null
     }
 
 /**
@@ -44,8 +45,9 @@ fun rememberDrillRevisits(): Map<DailyDrill, Int> {
     }
     return buildMap {
         MemoryDrill.entries.forEach { d ->
+            val daily = d.daily ?: return@forEach
             val due = DrillMemory.dueCount(DrillMemory.of(d, all), today)
-            if (due > 0) put(d.daily, due)
+            if (due > 0) put(daily, due)
         }
         if (trapsDue > 0) put(DailyDrill.TRAPS, trapsDue)
     }
