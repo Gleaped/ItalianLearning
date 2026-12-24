@@ -206,6 +206,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         value = container.conversations.scenarios()
     }
     val timesPlayed = played.groupingBy { it.scenarioId }.eachCount()
+    val restedDays = played.groupBy { it.scenarioId }
+        .mapValues { (_, times) -> ((System.currentTimeMillis() - times.maxOf { it.savedAtMillis }) / DAY_MILLIS).toInt() }
     // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     val oral by container.oral.entries.collectAsStateWithLifecycle()
@@ -225,7 +227,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         speakAvailable = o.speakAvailable,
         probeAvailable = o.probeAvailable,
         speakDoneToday = o.speakDoneToday,
-        scene = DayPlan.sceneFor(scenes, timesPlayed, level, o.progress::isUnitComplete).takeIf { ready },
+        scene = DayPlan.sceneFor(scenes, timesPlayed, level, restedDays, o.progress::isUnitComplete).takeIf { ready },
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
@@ -240,6 +242,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         d.copy(drill = drill)
     }
 }
+
+private const val DAY_MILLIS = 86_400_000L
 
 /** Days without practice after which the welcome is for somebody coming back. */
 private const val SOME_DAYS_AWAY = 3

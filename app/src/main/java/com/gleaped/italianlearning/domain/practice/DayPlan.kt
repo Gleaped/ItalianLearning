@@ -353,14 +353,25 @@ object DayPlan {
     /**
      * The scene to play next: the least played at the learner's level or the one below; easier ones only when there
      * are none. At A1 only the scenes whose unit is done ([unitDone]), in the order of the course: nobody has to ask
-     * for a coffee before the lesson that teaches it. Null when those few have been played often enough for now.
+     * for a coffee before the lesson that teaches it. One played twice comes back when it has rested [daysSince] its last
+     * time for a week, and longer after every further one; null while all of them rest.
      */
-    fun sceneFor(scenes: List<Scenario>, timesDone: Map<String, Int>, level: String, unitDone: (String) -> Boolean = { true }): PlanItem? {
+    fun sceneFor(
+        scenes: List<Scenario>,
+        timesDone: Map<String, Int>,
+        level: String,
+        daysSince: Map<String, Int> = emptyMap(),
+        unitDone: (String) -> Boolean = { true },
+    ): PlanItem? {
         if (level == StartLevel.A1.id) {
             val here = scenes.filter { it.level == level }
             val taught = here.filter { it.after.isEmpty() || unitDone(it.after) }
             if (taught.size < here.size) {
-                return taught.filter { (timesDone[it.id] ?: 0) < PLAYS_ENOUGH }
+                fun rested(id: String): Boolean {
+                    val times = timesDone[id] ?: 0
+                    return times < PLAYS_ENOUGH || (daysSince[id] ?: 0) >= REST_DAYS * (times - PLAYS_ENOUGH + 1)
+                }
+                return taught.filter { rested(it.id) }
                     .minWithOrNull(compareBy<Scenario> { timesDone[it.id] ?: 0 }.thenBy { it.after }.thenBy { it.title })
                     ?.let { PlanItem(it.id, it.title, it.minutes) }
             }
@@ -389,6 +400,9 @@ object DayPlan {
             ?.let { PlanItem(it.id, it.title, it.minutes) }
 
     private const val PLAYS_ENOUGH = 2
+
+    /** How long an A1 scene rests after its second time; after the third, twice as long. */
+    private const val REST_DAYS = 7
 }
 
 /**
