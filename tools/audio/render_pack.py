@@ -737,11 +737,13 @@ class Cloner:
             )
         return self.prompts[voice]
 
-    def speak(self, voice, texts, salt=0):
-        """One batch of [texts] in [voice]; returns (list of float arrays or None where implausible, sr)."""
+    def speak(self, voice, texts, salt=0, accents=True):
+        """One batch of [texts] in [voice]; returns (list of float arrays or None where implausible, sr).
+        With [accents] the model reads "sàbato": of 54 lines it used to stress wrongly, it then got 85% right at once
+        instead of 50%, with every word still clear (Dec 24)."""
         seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}".encode()).hexdigest()[:8], 16))
         wavs, sr = self.model.generate_voice_clone(
-            text=list(texts),
+            text=[stress.with_accents(t) if accents else t for t in texts],
             language=[LANGUAGE] * len(texts),
             voice_clone_prompt=self.prompt(voice) * len(texts),
             max_new_tokens=max_tokens(texts),
@@ -891,7 +893,7 @@ def repair(takes, items, cloner, out: Path, sr, deadline):
                         break
                     batch = group[at : at + 3]
                     texts = [chunks(items[k][0])[i] for k, i in batch]
-                    wavs, _ = cloner.speak(voice, [stress.with_accents(t) if attempt % 2 else t for t in texts], salt=100 + attempt)
+                    wavs, _ = cloner.speak(voice, texts, salt=100 + attempt, accents=attempt < REPAIRS)
                     fresh.update({c: np.asarray(w, dtype=np.float32) for c, w in zip(batch, wavs) if w is not None})
             for c, s in heard(fresh).items() if fresh else ():
                 if s > score[c]:

@@ -330,8 +330,8 @@ LEAVE_OUT = set("""presentati ancora idea famiglia capitano continuano continua 
 
 
 def stress_in_wiktionary(dump: Path):
-    """word -> the letters that may carry its stress."""
-    places = collections.defaultdict(set)
+    """word -> the letters that may carry its stress, and word -> è or é, ò or ó where the accent is written or the sound given."""
+    places, vowels = collections.defaultdict(set), {}
 
     def spelled(text):
         for word in re.findall(r"[a-zà-ÿ]+", text.lower()):
@@ -340,6 +340,8 @@ def stress_in_wiktionary(dump: Path):
             # A written final accent ("telefonò") belongs to another word.
             if len(marks) == 1 and len(flat) == len(word) and marks[0] < max(i for i, c in enumerate(flat) if c in VOWELS):
                 places[flat].add(marks[0])
+                if word[marks[0]] in "èéòó":
+                    vowels[flat] = word[marks[0]]
 
     with gzip.open(dump, "rt", encoding="utf-8") as lines:
         for line in lines:
@@ -357,7 +359,10 @@ def stress_in_wiktionary(dump: Path):
                     left = sum(c in SOUNDS for c in ipa.split("ˈ")[1])
                     if 1 <= left <= len(nuclei(word)):
                         places[word].add(nuclei(word)[-left])
-    return places
+                        heard = next(c for c in ipa.split("ˈ")[1] if c in SOUNDS)
+                        if heard in "ɛeɔo":
+                            vowels.setdefault(word, {"ɛ": "è", "e": "é", "ɔ": "ò", "o": "ó"}[heard])
+    return places, vowels
 
 
 def place_of(word, places):
@@ -388,15 +393,7 @@ def place_of(word, places):
 def cmd_words(args):
     from render_pack import collect_all
 
-    places = stress_in_wiktionary(Path(args.dump))
-    sounds = {}
-    with gzip.open(args.dump, "rt", encoding="utf-8") as lines:
-        for line in lines:
-            entry = json.loads(line)
-            for sound in entry.get("sounds", []):
-                m = re.search("ˈ[^aeiouɛɔ]*([ɛɔ])", sound.get("ipa") or "")
-                if m:
-                    sounds[entry["word"].lower()] = m[1]
+    places, vowels = stress_in_wiktionary(Path(args.dump))
     words = {}
     for text in {t for t, _ in collect_all(None).items.values()}:
         for w in WORD.findall(text.lower().replace("’", "'")):
@@ -407,8 +404,13 @@ def cmd_words(args):
             i = place_of(word, places)
             if i is None or i not in syllables or len(syllables) - syllables.index(i) < 3:
                 continue
-            open_vowel = word in sounds or word[:-1] + "o" in sounds
-            words[word] = word[:i] + {"a": "à", "i": "ì", "u": "ù", "e": "è" if open_vowel else "é", "o": "ò" if open_vowel else "ó"}[word[i]] + word[i + 1 :]
+            letter = {"a": "à", "i": "ì", "u": "ù"}.get(word[i])
+            if letter is None:
+                closed = re.search("(ebbero|essimo|evano|evole|ettere|essero)$", word)
+                kin = [word, re.sub("(mi|ti|ci|vi|si|lo|la|li|le|ne|gli)$", "e", word), re.sub("h?.$", "a", word), re.sub("h?.$", "o", word)]
+                known = next((vowels[k] for k in kin if k in vowels and (len(k) >= len(word) - 2)), "é" if closed else "")
+                letter = known if known and plain(known) == word[i] else {"e": "è", "o": "ò"}[word[i]]
+            words[word] = word[:i] + letter + word[i + 1 :]
     old = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     save(DATA, {"weights": old.get("weights", []), "words": dict(sorted(words.items()))})
     print(f"{len(words)} words stressed before the second-last syllable")
