@@ -78,7 +78,7 @@ object WritingChecker {
     private val RULES = listOf(
         // Articles, prepositions and auxiliaries: the commonest trouble spots for English speakers.
         Rule(Regex(w("(?:vado|vivo|abito|sono|sto|lavoro|studio|resto|arrivo|vengo|torno)\\s+in\\s+(?:Roma|Milano|Napoli|Torino|Firenze|Venezia|Bologna|Genova|Palermo|Parigi|Londra|Madrid|Berlino)"), RegexOption.IGNORE_CASE), "Cities take “a”, not “in”: vado a Roma, vivo a Milano."),
-        Rule(Regex(w("ho\\s+(?:andato|venuto|stato|uscito|arrivato|partito|tornato|rimasto|nato|caduto|entrato|salito|sceso)"), RegexOption.IGNORE_CASE), "Verbs of movement and state take “essere” in the passato prossimo: sono andato, sono stato."),
+        Rule(Regex(w("ho\\s+(?:andato|venuto|stato|uscito|arrivato|partito|tornato|rimasto|nato|caduto|entrato|(?:salito|sceso)(?!\\s+(?:e|le|la|l['’]|il|i|gli|un|una|tutt[aeio]|quest[aeio]|due|tre)(?!\\p{L})))"), RegexOption.IGNORE_CASE), "Verbs of movement and state take “essere” in the passato prossimo: sono andato, sono stato."),
         Rule(Regex(w("i\\s+(?:amici|studenti|zaini|psicologi|studi|uffici|esami|alberi|alunni|ospedali|uomini|zii)"), RegexOption.IGNORE_CASE), "These plurals take “gli”, not “i” (gli amici, gli studenti)."),
         Rule(Regex(w("(?:il|un|la|una)\\s+(?:amici|studenti|ragazzi|libri|giorni|anni|amiche|ragazze|case|persone)"), RegexOption.IGNORE_CASE), "A plural noun needs a plural article (i ragazzi, le persone)."),
         Rule(Regex(w("mi\\s+piace\\s+(?:i|le|gli|quei|queste|questi)"), RegexOption.IGNORE_CASE), "A plural thing liked takes “piacciono”: mi piacciono i film."),
@@ -102,7 +102,16 @@ object WritingChecker {
     private val NUMBER_CLASH = Regex("(?:venti|nta)(?:un|otto)")
 
     /** Words everyone uses that are too new or too foreign for the dictionary. */
-    private val EVERYDAY_WORDS = setOf("coworking", "pilates", "spinning", "fi", "wi", "kit", "deadline", "whatsapp", "podcast", "smartphone", "selfie", "streaming", "online", "euro", "trekking", "kimono", "wrestling", "km", "kg", "whiskey", "braille", "halal", "cupcake", "tour")
+    private val EVERYDAY_WORDS = (
+        "coworking pilates spinning fi wi kit deadline whatsapp podcast smartphone selfie streaming online euro trekking kimono wrestling km kg whiskey braille halal cupcake tour " +
+            "couscous cous dog fast food pilaf kefir falafel hummus kebab döner doner tacos tortilla burrito burritos enchiladas noodles pudding waffle bagel brioches smoothie mousse papaya granola chips tofu tempeh kimchi matcha camembert daiquiri tonic energy drink " +
+            "shirt part time full hard disk floppy personal computer cyber cybersicurezza dataset machine learning deep framework pattern reset form call center meeting team feedback brainstorming workshop showroom badge portfolio partnership commerce business marketing news fake block notes " +
+            "beach volley street art fitness bodybuilder jogging running squat ping pong dodgeball judo karate jitsu kung fu shogi surf skateboard touchdown " +
+            "open space top model best seller hit happy hour duty free lag jet baby sitter stalker hooligan hippy fan fanpage cosplay book thriller noir rock roll metal heavy " +
+            "covid jumbo tapis roulant gilet silhouette pièce chaperon tatami futon bonsai corpus curriculum vitae hoc primis outing " +
+            "www http https org com sig dott prof ecc kili kilo youtube tiktok facebook instagram google " +
+            "insegnamo compierò compierà compieranno innaffiando rendicontare agorafobico agorafobica dormigliona dormiglione sbronzato sbronzata appisolato appisolata impanicato impanicata infortunato infortunata calendule calcagna risvoltini spremitore monella scolaretta pasticcera romanticone lunghetto pochetto ditino sorpresina autoscoperta multicolore monolingua gemellata antigas antitrust millennium vien affar man"
+        ).split(" ").toSet()
 
     private val OPENING_QUOTE = Regex("(?:^|[\\s(])['‘](?:\\p{L}|$)")
 

@@ -57,5 +57,6 @@ class IntentMatchTest {
         assertEquals("credo che sia", found.getValue("congiuntivo-opinione").better)
         assertEquals("se avessi", found.getValue("se-condizionale").better)
         assertTrue(LearnerErrors.find("Sono andato a Roma e credo che sia giusto.").isEmpty())
+        for (right in listOf("Ho sceso le scale.", "Ne ho bisogno per domani.", "C'è bisogno per forza di lui?")) assertTrue(right, LearnerErrors.find(right).isEmpty())
     }
 }
