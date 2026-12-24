@@ -561,6 +561,15 @@ def collect_practice(out: Lines):
             if not line.startswith("#") and line.count("|") == 4:
                 out.add(line.split("|")[1].strip())
                 out.add(line.split("|")[4].strip())
+    # Reagisci al volo: what one is told, and the two reactions shown (Reactions.parse).
+    f = practice / "reactions.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.startswith("#") and line.count("|") == 5:
+                fields = line.split("|")
+                out.add(fields[3].strip())
+                for model in fields[5].split("/"):
+                    out.add(model.strip())
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

@@ -12,6 +12,7 @@ enum class MemoryDrill(val key: String) {
     COLLOCATIONS("coll"),
     FAMILIES("fam"),
     FORMAL("lei"),
+    REACTIONS("react"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }
