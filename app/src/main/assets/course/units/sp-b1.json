@@ -797,6 +797,237 @@
           "modelAnswer": "Ragazzi, si è fatto tardi, io andrei. Grazie di tutto, la cena era buonissima. La prossima volta venite voi da me, va bene?"
         }
       ]
+    },
+    {
+      "id": "sp-b1-l6",
+      "added": true,
+      "title": "Possiamo darci del tu?",
+      "minutes": 10,
+      "goal": "You can hear when it is time to drop the Lei, suggest it yourself, and change over without mixing the two.",
+      "takeaway": "Possiamo darci del tu? Usually the older person, or the one in charge, offers it first; after a yes, everything changes: verbs, pronouns, even scusi.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: sei in ufficio e parli con una persona che non conosci.",
+          "sentence": "Signora, ___ (dire, Lei) pure, La ascolto.",
+          "answers": [
+            "dica",
+            "mi dica"
+          ],
+          "explanation": "With Lei the imperative of dire is dica."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dal Lei al tu",
+          "body": "| chi parla | dice |\n|---|---|\n| propone | ==Possiamo darci del tu?== |\n| offre | ==Dammi pure del tu.== |\n| accetta | ==Volentieri! Io sono Sara.== |\n| non se la sente | ==Mi scusi, mi viene ancora il Lei.== |\n\nUsually the older person, or the one in charge, offers first. Among people of the same age, at the gym or at a party, everybody says **tu** from the start.\n\n> Once you have changed, change everything: **scusi** becomes ==scusa==, **Le** becomes ==ti==, **La ringrazio** becomes ==ti ringrazio==.",
+          "examples": [
+            {
+              "it": "Dammi del tu, ti prego: mi fai sentire vecchia!",
+              "en": "Call me tu, please: you're making me feel old!"
+            },
+            {
+              "it": "Da quanto tempo vi date del tu?",
+              "en": "How long have you been on first-name terms?"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l6-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Dottoressa, Le ho lasciato i documenti sulla scrivania. — Grazie, Paolo. Senti, lavoriamo insieme da un mese: possiamo darci del tu? — Volentieri. Allora... ti ho lasciato i documenti sulla scrivania. — Ecco, molto meglio!",
+          "question": "Che cosa cambia durante la conversazione?",
+          "options": [
+            "Paolo smette di usare il Lei.",
+            "La dottoressa chiede a Paolo di usare il Lei.",
+            "I documenti vengono spostati."
+          ],
+          "answer": 0,
+          "explanation": "He says the same sentence twice: Le ho lasciato, then ti ho lasciato."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l6-e04",
+          "stage": "practise",
+          "instruction": "Si danno del tu o del Lei?",
+          "buckets": [
+            "tu",
+            "Lei"
+          ],
+          "items": [
+            {
+              "text": "Scusa, sai che ore sono?",
+              "bucket": 0
+            },
+            {
+              "text": "Le dispiace se apro la finestra?",
+              "bucket": 1
+            },
+            {
+              "text": "Come va la schiena? Ti fa ancora male?",
+              "bucket": 0
+            },
+            {
+              "text": "Ha già ordinato?",
+              "bucket": 1
+            },
+            {
+              "text": "Siediti, il caffè è quasi pronto.",
+              "bucket": 0
+            },
+            {
+              "text": "Si accomodi, arrivo subito.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Look at the verb and the pronoun: scusa, ti, siediti are tu; Le, ha, si accomodi are Lei."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l6-e05",
+          "stage": "practise",
+          "instruction": "Adesso vi date del tu. Ridillo.",
+          "source": "La ringrazio, è stato molto gentile.",
+          "cue": "Ti…",
+          "answers": [
+            "Ti ringrazio, sei stato molto gentile.",
+            "Ti ringrazio, sei stata molto gentile."
+          ],
+          "explanation": "La becomes ti and è becomes sei. Say gentile either way: it does not change."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l6-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più adatta.",
+          "prompt": "La tua vicina, che ha ottant'anni, ti dice: «Ma dammi del tu!» Tu preferisci aspettare un po'.",
+          "options": [
+            "No, grazie.",
+            "Volentieri, ma mi scusi se all'inizio mi scappa il Lei.",
+            "Non do del tu a nessuno.",
+            "Va bene, signora: dimmi Lei."
+          ],
+          "answer": 1,
+          "explanation": "You accept, and explain kindly why the Lei may still slip out. A plain no would sound cold."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l6-e07",
+          "stage": "practise",
+          "instruction": "Completa la proposta con due parole.",
+          "sentence": "Lavoriamo insieme da settimane: possiamo darci ___?",
+          "answers": [
+            "del tu"
+          ],
+          "explanation": "Darsi del tu: to call each other tu. The pronoun ci means each other."
+        },
+        {
+          "type": "sentence_build",
+          "id": "sp-b1-l6-e08",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "At the gym everybody says tu to each other.",
+          "tiles": [
+            "In",
+            "palestra",
+            "ci",
+            "diamo",
+            "tutti",
+            "del",
+            "tu."
+          ],
+          "distractors": [
+            "al"
+          ],
+          "explanation": "Ci diamo del tu: we say tu to each other.",
+          "accepted": [
+            "In palestra tutti ci diamo del tu.",
+            "Ci diamo tutti del tu in palestra.",
+            "Tutti ci diamo del tu in palestra."
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l6-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Senti, possiamo darci del tu?",
+          "translation": "Listen, shall we say tu to each other?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l6-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce. Comincia con il Lei.",
+          "scenario": "Al corso di ceramica ti siedi accanto a una persona che non conosci.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buonasera! È libero questo posto?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buonasera! Sì, prego, si accomodi.",
+              "hint": "Di' di sì e invitala a sedersi, con il Lei.",
+              "keywords": [
+                "sì|certo|prego|libero",
+                "accomodi|sieda|prego"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Grazie. Mi chiamo Teresa. Senta, qui siamo tutti principianti: possiamo darci del tu?"
+            },
+            {
+              "speaker": "you",
+              "text": "Volentieri! È la prima volta che vieni?",
+              "hint": "Accetta e falle una domanda con il tu.",
+              "keywords": [
+                "volentieri|certo|sì|va bene|con piacere",
+                "vieni|sei|hai|fai|conosci|abiti|ti"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, l'anno scorso ho fatto tre tazze. Una sta anche in piedi! E tu, che cosa vorresti fare?"
+            },
+            {
+              "speaker": "you",
+              "text": "Vorrei fare un vaso. Mi aiuti tu, se sbaglio?",
+              "hint": "Di' che cosa vuoi fare e chiedile aiuto, con il tu.",
+              "keywords": [
+                "vorrei|voglio|mi piacerebbe|provo",
+                "aiuti|aiutarmi|aiutami|una mano|insegni|mostri"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Certo! Al massimo facciamo un altro piatto."
+            }
+          ],
+          "explanation": "You began with si accomodi and ended with mi aiuti: the change is complete."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un collega più giovane continua a darti del Lei. Digli che può darti del tu, spiega perché e proponigli un caffè.",
+          "keywords": [
+            "del tu",
+            "insieme|collegh|stesso ufficio|giovane|vecchi|formale|ormai",
+            "caffè"
+          ],
+          "modelAnswer": "Senti, dammi pure del tu! Ormai lavoriamo insieme da un mese, e con tutto questo Lei mi sembra di essere dal notaio. Dai, andiamo a prenderci un caffè: offro io."
+        }
+      ]
     }
   ],
   "vocabulary": [],

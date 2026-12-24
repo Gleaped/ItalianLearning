@@ -173,6 +173,245 @@
           "modelAnswer": "Sono favorevole, perché si risparmia tempo. Per esempio, io evito un'ora di traffico ogni giorno."
         }
       ]
+    },
+    {
+      "id": "sp-b2-l3",
+      "added": true,
+      "title": "In chat e al telefono",
+      "minutes": 10,
+      "goal": "You can read and answer a group chat, leave it alone politely, and get through the awkward moments of a phone call.",
+      "takeaway": "In a chat: short, one point at a time, and an ok so people know. On the phone: chi parla?, La sento male, mi è caduta la linea, ha sbagliato numero.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: il telefono squilla. Completa la domanda di chi risponde.",
+          "sentence": "Pronto, ___ parla?",
+          "answers": [
+            "chi",
+            "con chi"
+          ],
+          "explanation": "Chi parla? is who's calling; con chi parlo? asks who is at the other end."
+        },
+        {
+          "type": "reading",
+          "id": "sp-b2-l3-e02",
+          "stage": "practise",
+          "instruction": "Leggi la chat del condominio.",
+          "title": "Condominio via Dante 8",
+          "passage": "Ida: Buongiorno a tutti! Qualcuno sa perché manca l'acqua?\n\nBruno: Lavori in strada, torna alle 11. L'avviso è nell'atrio da lunedì, eh.\n\nIda: Ah, non l'avevo visto. Grazie!\n\nNadia: Scusate, ma di chi è la bici davanti alla cantina? Non riesco ad aprire la porta.\n\nBruno: Non mia.\n\nLuca: Mia, scusate! Scendo a spostarla. Dammi cinque minuti.\n\nNadia: Tranquillo, grazie!\n\nBruno: Già che ci siamo: chi viene alla riunione di giovedì? Finora siamo in tre.\n\nIda: Io ci sono.\n\nLuca: Giovedì non riesco, mi dispiace. Mi fate sapere com'è andata?",
+          "questions": [
+            {
+              "question": "Che cosa fa capire Bruno a Ida con quell'«eh»?",
+              "options": [
+                "Che i lavori sono finiti.",
+                "Che bastava leggere l'avviso.",
+                "Che l'acqua non tornerà."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Luca scende?",
+              "options": [
+                "Per spostare la bici.",
+                "Per aprire la cantina a Nadia.",
+                "Per leggere l'avviso."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa chiede Luca alla fine?",
+              "options": [
+                "Di cambiare il giorno della riunione.",
+                "Di andare alla riunione al posto suo.",
+                "Di raccontargli che cosa si è deciso."
+              ],
+              "answer": 2
+            }
+          ],
+          "explanation": "Io ci sono means I'll be there; non riesco, in a chat, means I can't make it."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l3-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parole da chat, parole da telefono",
+          "body": "| in chat | vuol dire |\n|---|---|\n| ==Ci sono!== | vengo, partecipo |\n| ==Non riesco.== | non posso venire |\n| ==Ti faccio sapere.== | rispondo più tardi |\n| ==cmq==, ==nn==, ==xké== | comunque, non, perché (tra amici) |\n\n| al telefono | quando |\n|---|---|\n| ==La sento male.== | la voce non arriva bene |\n| ==È caduta la linea.== | la chiamata si è interrotta |\n| ==Ha sbagliato numero.== | cercavano un'altra persona |\n| ==La disturbo?== | prima di cominciare a parlare |\n\n> Write **comunque** and **perché** in full to anyone you don't know well.",
+          "examples": [
+            {
+              "it": "Ci sono! Porto io il dolce.",
+              "en": "I'm in! I'll bring dessert."
+            },
+            {
+              "it": "Scusi, è caduta la linea. Stava dicendo?",
+              "en": "Sorry, we got cut off. You were saying?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l3-e04",
+          "stage": "practise",
+          "instruction": "Abbina la situazione alla frase.",
+          "pairs": [
+            {
+              "left": "Cercano un certo Mario, che non conosci.",
+              "right": "Mi sa che ha sbagliato numero."
+            },
+            {
+              "left": "La chiamata si interrompe e richiami.",
+              "right": "Scusa, è caduta la linea."
+            },
+            {
+              "left": "Chiami qualcuno all'ora di cena.",
+              "right": "Ti disturbo?"
+            },
+            {
+              "left": "Non sai ancora se puoi venire.",
+              "right": "Ti faccio sapere entro domani."
+            },
+            {
+              "left": "Senti una parola sì e una no.",
+              "right": "Ti sento a tratti, puoi richiamarmi?"
+            }
+          ],
+          "explanation": "Mi sa che (I think) makes it softer to tell somebody they have the wrong number."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l3-e05",
+          "stage": "practise",
+          "instruction": "Rispondi all'invito nel gruppo. Completa con una parola.",
+          "sentence": "«Pizza venerdì?» «Io ci ___! A che ora?»",
+          "answers": [
+            "sono"
+          ],
+          "explanation": "Ci sono! is the quickest way to say you're coming."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l3-e06",
+          "stage": "practise",
+          "instruction": "Scegli il messaggio adatto.",
+          "prompt": "Nel gruppo dei genitori arrivano cinquanta messaggi al giorno. Vuoi uscire senza offendere nessuno.",
+          "options": [
+            "Basta, scrivete troppo.",
+            "Esco. Ciao.",
+            "Esco dal gruppo perché non riesco a seguirlo: per le cose urgenti chiamatemi pure!",
+            "cmq esco xké nn ho tempo"
+          ],
+          "answer": 2,
+          "explanation": "It gives a reason that blames nobody and leaves another way to be reached."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b2-l3-e07",
+          "stage": "practise",
+          "instruction": "Ascolta la telefonata e rispondi.",
+          "audioText": "Pronto? — Buonasera, La disturbo? Sono Ferri, dell'officina. — No, mi dica. Però La sento malissimo. — Mi sposto... Ecco, adesso? — Adesso sì. — Allora, la macchina è pronta, ma domani siamo chiusi: può passare lunedì?",
+          "question": "Quando si può ritirare la macchina?",
+          "options": [
+            "Stasera.",
+            "Domani.",
+            "Lunedì."
+          ],
+          "answer": 2,
+          "explanation": "La macchina è pronta sounds like good news for today, but the garage is closed tomorrow."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l3-e08",
+          "stage": "practise",
+          "instruction": "Scrivilo per esteso, a una persona che conosci poco.",
+          "source": "cmq nn riesco a venire, ti faccio sapere x lunedì",
+          "cue": "Comunque…",
+          "answers": [
+            "Comunque non riesco a venire, Le faccio sapere per lunedì.",
+            "Comunque non riesco a venire. Le faccio sapere per lunedì.",
+            "Comunque non riesco a venire, le faccio sapere per lunedì.",
+            "Comunque non riesco a venire. le faccio sapere per lunedì."
+          ],
+          "explanation": "cmq is comunque, nn is non, x is per. With somebody you hardly know, ti becomes Le.",
+          "hint": "ti → Le"
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l3-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Scusi, è caduta la linea. Stava dicendo?",
+          "translation": "Sorry, we got cut off. You were saying?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l3-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce al telefono.",
+          "scenario": "Squilla il telefono. Non conosci il numero.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Pronto, Marisa? Finalmente! Senti, per domenica porto io le lasagne."
+            },
+            {
+              "speaker": "you",
+              "text": "Mi scusi, ma credo che abbia sbagliato numero.",
+              "hint": "Di' con gentilezza che non sei Marisa.",
+              "keywords": [
+                "sbagliato|non sono marisa|nessuna marisa|non c'è",
+                "scus|credo|penso|mi sa|dispiace|guardi"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Come? La sento male. Non è lo zero quattro, settantadue?"
+            },
+            {
+              "speaker": "you",
+              "text": "No, finisce con settantatré. Mi sente adesso?",
+              "hint": "Correggi il numero e controlla che ti senta.",
+              "keywords": [
+                "no|settantatré|settantatre|73|altro numero|diverso",
+                "sente|sentire|meglio|adesso|ora"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Settantatré! Oddio, mi scusi tanto, a quest'ora poi."
+            },
+            {
+              "speaker": "you",
+              "text": "Ma si figuri, può succedere. Buona serata, e buone lasagne!",
+              "hint": "Tranquillizzalo e salutalo.",
+              "keywords": [
+                "figuri|niente|succede|succedere|problema|preoccupi",
+                "buona|arrivederci|salve|buone"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Lei è troppo gentile. Quasi quasi le lasagne le porto a Lei!"
+            }
+          ],
+          "explanation": "A polite wrong number: doubt first (credo che), then a check, then a kind goodbye."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l3-e11",
+          "stage": "use",
+          "instruction": "Lascia un messaggio vocale breve.",
+          "prompt": "Nel gruppo degli amici si organizza una cena per sabato. Lascia un vocale: di' che ci sei, chiedi a che ora e dove, e offriti di portare qualcosa.",
+          "keywords": [
+            "ci sono|vengo|ci sarò|conta",
+            "a che ora|quando|dove",
+            "porto|portare|penso io|compro"
+          ],
+          "modelAnswer": "Ciao a tutti! Sabato ci sono, che bella idea. Però ditemi a che ora e dove, perché ho letto cinquanta messaggi e non l'ho capito. Io porto il dolce, va bene? A sabato!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

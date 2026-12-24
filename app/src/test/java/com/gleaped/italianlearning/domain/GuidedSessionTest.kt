@@ -235,6 +235,12 @@ class GuidedSessionTest {
         assertNull("twice is enough while the others wait for their lessons", next(setOf("a1-01"), mapOf("presentarsi" to 2)))
         assertEquals("bar", next(setOf("a1-01", "a1-05", "a1-06"), mapOf("presentarsi" to 1)))
         assertEquals("shop", next(setOf("a1-01", "a1-05", "a1-06"), mapOf("presentarsi" to 2, "bar" to 2, "albergo" to 2)))
+        fun again(times: Int, days: Int) =
+            DayPlan.sceneFor(scenes, mapOf("presentarsi" to times), "A1", mapOf("presentarsi" to days)) { it == "a1-01" }?.id
+        assertNull(again(times = 2, days = 6))
+        assertEquals("a week later it is good to hear oneself again", "presentarsi", again(times = 2, days = 7))
+        assertNull(again(times = 3, days = 10))
+        assertEquals("presentarsi", again(times = 3, days = 14))
         // Whoever starts higher has the words already.
         assertEquals("shop", DayPlan.sceneFor(scenes, emptyMap(), "A2") { false }?.id)
     }
