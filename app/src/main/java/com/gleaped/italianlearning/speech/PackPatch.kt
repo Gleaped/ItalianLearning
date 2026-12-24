@@ -33,7 +33,11 @@ class PackPatch(private val url: String, private val dir: File) {
         val wanted = entries.filter { AudioKey.isPackFile(it.name) }
         if (wanted.isEmpty()) return false
 
-        val missing = wanted.filterNot(::isHere)
+        // Comparing thousands of recordings takes a while, so a stop is heard here too.
+        val missing = wanted.filter { entry ->
+            if (cancelled()) error("stopped")
+            !isHere(entry)
+        }
         val runs = RemoteZip.runs(missing)
         val bytes = runs.sumOf { it.end - it.start }
         if (bytes > total * MOST_OF_IT) return false

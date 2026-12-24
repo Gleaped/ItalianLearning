@@ -70,6 +70,8 @@ class PhaseATest {
     @Test
     fun paceTowardsTheExam() {
         assertEquals(10, ExamPlan.daysLeft(110, 100))
+        assertTrue(ExamPlan.simulationWeek(30) && ExamPlan.simulationWeek(12))
+        assertTrue(listOf(-1, 0, 3, 9, 20, 60).none(ExamPlan::simulationWeek))
         assertEquals(0, ExamPlan.lessonsPerWeek(0, 30))
         assertNull(ExamPlan.lessonsPerWeek(40, 0))
         assertNull(ExamPlan.lessonsPerWeek(40, -3))

@@ -107,6 +107,12 @@ object ExamPlan {
     /** Days from [todayEpochDay] to the exam; negative once it has passed. */
     fun daysLeft(examEpochDay: Long, todayEpochDay: Long): Int = (examEpochDay - todayEpochDay).toInt()
 
+    /**
+     * The weeks for a whole simulation: about a month before the exam, while there is time to work on what it shows,
+     * and again shortly before it, but never in the last days.
+     */
+    fun simulationWeek(daysLeft: Int): Boolean = daysLeft in 26..32 || daysLeft in 10..14
+
     /** Lessons still to do on the path to B2. */
     fun remainingLessons(levels: List<CourseProgress.LevelProgress>): Int =
         levels.filter { it.levelId in PATH_LEVELS }.sumOf { (it.total - it.completed).coerceAtLeast(0) }
