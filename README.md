@@ -111,6 +111,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
   of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within
   minutes. Only the numbers are kept (`fluency.txt`, in backups); you can listen to your last round before leaving.
+- **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
+  microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
+  belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.
 - **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the
