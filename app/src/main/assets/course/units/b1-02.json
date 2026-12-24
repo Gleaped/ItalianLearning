@@ -538,7 +538,8 @@
           "explanation": "A personal subject (me) means metterci: ci metto.",
           "also": [
             "[Ci metto|A me ci vuole|Mi ci vuole|Ci impiego|Impiego|Io ci impiego] [mezz'ora|mezza ora|una mezz'ora|trenta minuti]",
-            "Mi ci vogliono trenta minuti"
+            "Mi ci vogliono trenta minuti",
+            "Mi [serve|occorre] mezz'ora"
           ]
         },
         {
@@ -686,7 +687,9 @@
           "cue": "→ con ne",
           "answers": [
             "Ne parliamo domani.",
-            "Domani ne parliamo."
+            "Domani ne parliamo.",
+            "Ne parleremo domani.",
+            "Domani ne parleremo."
           ],
           "explanation": "Parlare di takes ne, which goes before the verb.",
           "hint": "del problema → ne"
@@ -1130,7 +1133,9 @@
           "source": "I can't find my keys. (riuscire)",
           "answers": [
             "Non riesco a trovare le chiavi.",
-            "Non riesco a trovare le mie chiavi."
+            "Non riesco a trovare le mie chiavi.",
+            "Non riesco a ritrovare le chiavi.",
+            "Non riesco a ritrovare le mie chiavi."
           ],
           "explanation": "Riuscire a + infinito.",
           "also": [

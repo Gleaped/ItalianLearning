@@ -367,7 +367,8 @@
           "cue": "Da bambino…",
           "answers": [
             "Da bambino prendevo il treno ogni giorno.",
-            "Da bambino prendevo il treno ogni giorno"
+            "Da bambino prendevo il treno ogni giorno",
+            "Da bambino ogni giorno prendevo il treno."
           ],
           "explanation": "A habit in the past takes the imperfetto: prendevo.",
           "hint": "prendere → prendevo"
@@ -504,7 +505,9 @@
           "cue": "→ stavo + gerundio",
           "answers": [
             "Mentre stavo cucinando, è suonato il telefono.",
-            "Mentre stavo cucinando è suonato il telefono."
+            "Mentre stavo cucinando è suonato il telefono.",
+            "Mentre stavo cucinando, ha suonato il telefono.",
+            "Mentre stavo cucinando, ha squillato il telefono."
           ],
           "explanation": "Stavo + gerundio is the vivid form of the imperfetto for an action in progress.",
           "hint": "stavo + cucinando"
@@ -693,7 +696,9 @@
           "sentence": "Ho saputo Marco tre anni fa a una festa.",
           "answers": [
             "Ho conosciuto Marco tre anni fa a una festa.",
-            "Tre anni fa ho conosciuto Marco a una festa."
+            "Tre anni fa ho conosciuto Marco a una festa.",
+            "Ho conosciuto Marco a una festa tre anni fa.",
+            "Ho incontrato Marco tre anni fa a una festa."
           ],
           "explanation": "Meeting a person for the first time is ho conosciuto; ho saputo is for news."
         },
@@ -885,7 +890,9 @@
             "Ieri ho avuto la febbre e sono rimasto a casa.",
             "Ieri ho avuto la febbre e sono rimasta a casa.",
             "Ieri avevo la febbre e sono restato a casa.",
-            "Ieri avevo la febbre e sono restata a casa."
+            "Ieri avevo la febbre e sono restata a casa.",
+            "Ieri avevo la febbre e sono stato a casa.",
+            "Ieri avevo la febbre e sono stata a casa."
           ],
           "explanation": "The state (avevo la febbre) is the background; staying home is the event (sono rimasto/a).",
           "hint": "avere → avevo; restare → sono rimasto/a"

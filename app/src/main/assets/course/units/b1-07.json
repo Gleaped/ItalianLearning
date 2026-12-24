@@ -317,7 +317,9 @@
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "sentence": "Domani andarò in banca.",
           "answers": [
-            "Domani andrò in banca."
+            "Domani andrò in banca.",
+            "Domani vado in banca.",
+            "Andrò in banca domani."
           ],
           "explanation": "Andare has the irregular future stem andr-: andrò.",
           "stage": "practise"
@@ -694,7 +696,9 @@
           "answers": [
             "Quando avrò finito il corso, cercherò lavoro.",
             "Quando avrò finito il corso cercherò lavoro.",
-            "Cercherò lavoro quando avrò finito il corso."
+            "Cercherò lavoro quando avrò finito il corso.",
+            "Quando finirò il corso, cercherò lavoro.",
+            "Dopo che avrò finito il corso, cercherò lavoro."
           ],
           "explanation": "Finire with a direct object (il corso) takes avere: avrò finito.",
           "stage": "practise"
@@ -841,7 +845,9 @@
           "answers": [
             "Marco è in ritardo: avrà perso il treno.",
             "Marco è in ritardo, avrà perso il treno.",
-            "Marco è in ritardo avrà perso il treno."
+            "Marco è in ritardo avrà perso il treno.",
+            "Marco è in ritardo: avrà perduto il treno.",
+            "Marco è in ritardo: deve aver perso il treno."
           ],
           "explanation": "Perdere has an irregular participle: perso.",
           "stage": "practise"

@@ -569,9 +569,18 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-13",
       "level": "C1",
       "order": 12,
+      "title": "Parole che pesano",
+      "summary": "Near-synonyms that praise or blame, images that take something for granted, understatement and the opinion piece.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 13,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -724,7 +733,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 13,
+      "order": 14,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,

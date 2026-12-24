@@ -437,7 +437,9 @@
             "Dopo essere arrivato a casa ho fatto la doccia.",
             "Dopo essere arrivata a casa ho fatto la doccia.",
             "Dopo esser arrivato a casa, ho fatto la doccia.",
-            "Dopo esser arrivata a casa, ho fatto la doccia."
+            "Dopo esser arrivata a casa, ho fatto la doccia.",
+            "Arrivato a casa, ho fatto la doccia.",
+            "Arrivata a casa, ho fatto la doccia."
           ],
           "explanation": "Arrivare takes essere, so it is dopo essere arrivato/a."
         },

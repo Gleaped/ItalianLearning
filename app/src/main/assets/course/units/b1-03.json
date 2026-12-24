@@ -132,7 +132,9 @@
           "sentence": "Mi lo puoi mandare stasera?",
           "answers": [
             "Me lo puoi mandare stasera?",
-            "Puoi mandarmelo stasera?"
+            "Puoi mandarmelo stasera?",
+            "Stasera me lo puoi mandare?",
+            "Stasera puoi mandarmelo?"
           ],
           "explanation": "Mi becomes me before lo: me lo."
         },
@@ -301,7 +303,9 @@
           "explanation": "To Lei + il modulo = glielo, placed before the verb.",
           "also": [
             "Glielo [mando|manderò|invio|invierò|spedisco|spedirò|mando io] domani",
-            "Domani glielo [mando|manderò|invio|invierò|spedisco|spedirò]"
+            "Domani glielo [mando|manderò|invio|invierò|spedisco|spedirò]",
+            "Glielo faccio avere domani",
+            "Domani glielo faccio avere"
           ]
         },
         {
@@ -682,7 +686,8 @@
           "answers": [
             "Il farmacista gliel'ha dato.",
             "Gliel'ha dato il farmacista.",
-            "Il farmacista gliel'ha dato"
+            "Il farmacista gliel'ha dato",
+            "Gliel'ha dato."
           ],
           "explanation": "A mia madre + lo sciroppo = glielo, shortened to gliel' before ha: gliel'ha dato.",
           "hint": "gliel'ha dato"
@@ -695,7 +700,8 @@
           "sentence": "Le chiavi? Me le ha dato il portiere.",
           "answers": [
             "Le chiavi? Me le ha date il portiere.",
-            "Le chiavi me le ha date il portiere."
+            "Le chiavi me le ha date il portiere.",
+            "Me le ha date il portiere."
           ],
           "explanation": "The participle agrees with the direct object le chiavi: date."
         },

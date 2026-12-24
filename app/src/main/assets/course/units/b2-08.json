@@ -120,7 +120,8 @@
           "instruction": "C'è un errore: riscrivi la frase giusta.",
           "sentence": "I lavori sono venuti rinviati più volte.",
           "answers": [
-            "I lavori sono stati rinviati più volte."
+            "I lavori sono stati rinviati più volte.",
+            "I lavori vennero rinviati più volte."
           ],
           "explanation": "Venire cannot be used in compound tenses: use essere."
         },
@@ -549,7 +550,7 @@
           "answers": [
             "Molti pensavano che la biblioteca riaprisse prima.",
             "Molti pensavano che la biblioteca sarebbe riaperta prima.",
-            "Molti pensavano che la biblioteca sarebbe riaperta prima."
+            "Molti pensavano che la biblioteca avrebbe riaperto prima."
           ],
           "explanation": "Pensavano is past, so the congiuntivo imperfetto is needed."
         },

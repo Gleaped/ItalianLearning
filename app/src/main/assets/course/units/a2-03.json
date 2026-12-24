@@ -301,7 +301,8 @@
           "sentence": "Dici la verità, per favore!",
           "answers": [
             "Di' la verità, per favore!",
-            "Di’ la verità, per favore!"
+            "Di’ la verità, per favore!",
+            "Per favore, di' la verità!"
           ],
           "explanation": "The imperative of dire is di', not the present dici."
         },
@@ -405,7 +406,7 @@
           "options": [
             "fai",
             "fate",
-            "facciamo",
+            "fanno",
             "fare"
           ],
           "answer": 0,
@@ -456,7 +457,7 @@
           "options": [
             "chiudete",
             "chiudi",
-            "chiudiamo",
+            "chiudono",
             "chiudere"
           ],
           "answer": 0,

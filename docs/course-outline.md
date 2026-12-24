@@ -74,7 +74,8 @@ Units marked ✅ are written and playable now. The rest show as "coming soon".
 | 9 | `c1-09` | Discutere e mediare | Discourse markers, hedging, mitigation | Lead a discussion, disagree politely, mediate |
 | 10 | `c1-11` | Tra le righe | Irony, non è che + congiuntivo, formulas of closeness | Catch irony, refuse kindly, offer condolences |
 | 11 | `c1-12` | Leggere e riferire | Condizionale di distanza, reporting verbs, pur di, a meno che, il che, emphasis | Weigh sources and figures, summarise, hold the floor |
-| 12 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
+| 12 | `c1-13` | Parole che pesano | Connotation, fixed images, litotes, thesis and concession | Choose the word that carries your judgement, write an opinion piece |
+| 13 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
 
 C1 has 6 content units between its two checkpoints, not 3. Its later units are more about range and register than new grammar, so they recycle each other heavily.
 

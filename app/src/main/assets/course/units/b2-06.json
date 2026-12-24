@@ -445,7 +445,9 @@
           "instruction": "C'è un errore: riscrivi la frase giusta.",
           "sentence": "La farmacista ha detto che il farmaco arriverebbe lunedì.",
           "answers": [
-            "La farmacista ha detto che il farmaco sarebbe arrivato lunedì."
+            "La farmacista ha detto che il farmaco sarebbe arrivato lunedì.",
+            "La farmacista ha detto che il farmaco arrivava lunedì.",
+            "La farmacista ha detto che il farmaco arriverà lunedì."
           ],
           "explanation": "The simple conditional is wrong here: a future in the past needs the condizionale passato."
         },
@@ -818,7 +820,10 @@
           "answers": [
             "Mi ha detto che sarebbe venuto lì il giorno dopo.",
             "Mi ha detto che sarebbe venuto là il giorno dopo.",
-            "Mi ha detto che sarebbe venuto lì l'indomani."
+            "Mi ha detto che sarebbe venuto lì l'indomani.",
+            "Mi ha detto che sarebbe venuto là l'indomani.",
+            "Mi ha detto che sarebbe venuto lì il giorno seguente.",
+            "Mi ha detto che sarebbe venuto lì il giorno successivo."
           ],
           "explanation": "Place and time words shift: qui → lì, domani → il giorno dopo."
         },

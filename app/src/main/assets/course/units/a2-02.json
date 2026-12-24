@@ -114,7 +114,8 @@
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "sentence": "La cena mi ha piaciuto molto.",
           "answers": [
-            "La cena mi è piaciuta molto."
+            "La cena mi è piaciuta molto.",
+            "Mi è piaciuta molto la cena."
           ],
           "explanation": "Piacere takes essere, and the participle agrees with cena: è piaciuta."
         },
@@ -127,7 +128,8 @@
           "cue": "→ passato prossimo",
           "answers": [
             "Mi è piaciuto il film.",
-            "Il film mi è piaciuto."
+            "Il film mi è piaciuto.",
+            "A me è piaciuto il film."
           ],
           "explanation": "Piacere in the passato prossimo: è piaciuto, agreeing with il film."
         },
@@ -643,7 +645,11 @@
           "source": "Voglio un caffè.",
           "cue": "→ più gentile",
           "answers": [
-            "Vorrei un caffè."
+            "Vorrei un caffè.",
+            "Vorrei un caffè, per favore.",
+            "Vorrei un caffè, grazie.",
+            "Mi piacerebbe un caffè.",
+            "Potrei avere un caffè?"
           ],
           "explanation": "Vorrei is the polite form of voglio."
         },
@@ -655,7 +661,8 @@
           "sentence": "Mi piacerebbe due giorni di riposo.",
           "answers": [
             "Mi piacerebbero due giorni di riposo.",
-            "Mi piacerebbe avere due giorni di riposo."
+            "Mi piacerebbe avere due giorni di riposo.",
+            "Vorrei due giorni di riposo."
           ],
           "explanation": "Two days is plural, so piacerebbero."
         },
