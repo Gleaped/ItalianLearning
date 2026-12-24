@@ -620,5 +620,93 @@
    "it": "Acqua in bocca!",
    "en": "Mum's the word!"
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: Giulia has plans of her own.",
+   "states": [
+    {
+     "id": "secret",
+     "say": [
+      "Aspetta, mi ha appena scritto Giulia! Dice: sabato non prendere impegni, esco con te. E adesso che cosa le rispondo?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "verità",
+        "dille tutto",
+        "confessa"
+       ],
+       "next": "gift",
+       "reply": [
+        "La verità mai! Piuttosto cambio numero."
+       ]
+      },
+      {
+       "match": [
+        "scusa",
+        "impegno",
+        "bugia",
+        "lavoro",
+        "lavori",
+        "malato",
+        "occupato",
+        "non puoi",
+        "dille di no",
+        "riunione",
+        "inventa"
+       ],
+       "next": "gift",
+       "reply": [
+        "Una scusa… speriamo che non si offenda."
+       ]
+      },
+      {
+       "match": [
+        "più tardi",
+        "dopo",
+        "alle otto",
+        "la sera",
+        "di sera",
+        "prima",
+        "pomeriggio",
+        "orario"
+       ],
+       "next": "gift",
+       "reply": [
+        "Giusto: le dico di vederci più tardi, così abbiamo tempo di preparare."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "accetta",
+        "dille di sì",
+        "perfetto",
+        "meglio così",
+        "portala",
+        "la porti",
+        "la porti tu",
+        "benissimo",
+        "fantastico"
+       ],
+       "next": "gift",
+       "reply": [
+        "Geniale: le dico di sì, e lei non sospetta niente."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Le dico di sì o invento una scusa?"
+     ],
+     "hint": "Give him an idea: Dille di sì, così non sospetta niente!",
+     "model": "Dille di sì, così non sospetta niente!",
+     "otherwise": "gift",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
  ]
 }

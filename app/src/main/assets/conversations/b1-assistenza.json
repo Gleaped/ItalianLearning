@@ -693,5 +693,132 @@
    "it": "il guasto",
    "en": "the fault"
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the first technician is free in ten days.",
+   "states": [
+    {
+     "id": "tech",
+     "say": [
+      "Bisogna che venga un tecnico, ma il primo posto libero è tra dieci giorni. Può aspettare?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non voglio un tecnico",
+        "annullare",
+        "cambiare operatore",
+        "cambio operatore"
+       ],
+       "next": "cancel"
+      },
+      {
+       "match": [
+        "no",
+        "non posso",
+        "non posso aspettare",
+        "troppo",
+        "troppi",
+        "lavoro da casa",
+        "lavoro",
+        "impossibile",
+        "prima",
+        "urgente",
+        "mi serve",
+        "ho bisogno",
+        "dieci giorni",
+        "assurdo"
+       ],
+       "next": "faster",
+       "reply": [
+        "Capisco, ha ragione."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "posso aspettare",
+        "aspetto",
+        "d'accordo",
+        "nessun problema"
+       ],
+       "next": "phone",
+       "reply": [
+        "La ringrazio. Se si libera un posto prima, La chiamo io."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Dieci giorni vanno bene, o è troppo tardi?"
+     ],
+     "hint": "Say it's too long, and why: Non posso aspettare, lavoro da casa.",
+     "model": "Mi dispiace, non posso aspettare: lavoro da casa.",
+     "otherwise": "faster"
+    },
+    {
+     "id": "faster",
+     "say": [
+      "Allora ho due soluzioni: Le mando una chiavetta per avere internet da domani, oppure chiamo un tecnico esterno per dopodomani. Che cosa preferisce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "chiavetta",
+        "la prima",
+        "domani",
+        "internet da domani"
+       ],
+       "next": "phone",
+       "reply": [
+        "La chiavetta arriva domani con il corriere, e il tecnico passa più avanti."
+       ]
+      },
+      {
+       "match": [
+        "tecnico",
+        "dopodomani",
+        "la seconda",
+        "esterno"
+       ],
+       "next": "phone",
+       "reply": [
+        "Dopodomani, tra le due e le sei. Fatto."
+       ]
+      },
+      {
+       "match": [
+        "tutte e due",
+        "entrambe",
+        "tutti e due"
+       ],
+       "next": "phone",
+       "reply": [
+        "Tutte e due? Va bene, per oggi faccio un'eccezione."
+       ]
+      },
+      {
+       "match": [
+        "quanto costa",
+        "costa",
+        "pagare",
+        "gratis"
+       ],
+       "next": "phone",
+       "reply": [
+        "È tutto gratuito, ci mancherebbe. Allora mando il tecnico dopodomani."
+       ]
+      }
+     ],
+     "reprompt": [
+      "La chiavetta domani, o il tecnico dopodomani?"
+     ],
+     "hint": "Choose: Preferisco la chiavetta. / Preferisco il tecnico dopodomani.",
+     "model": "Preferisco il tecnico dopodomani, grazie.",
+     "otherwise": "phone"
+    }
+   ]
+  }
  ]
 }

@@ -564,5 +564,117 @@
     "Sì, è tranquillo: le camere danno sul cortile."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: somebody else wants the flat too.",
+   "states": [
+    {
+     "id": "visit",
+     "say": [
+      "Le dico la verità: c'è già un'altra persona interessata, che viene domani. Lei potrebbe venire oggi?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non mi interessa",
+        "ci ho ripensato",
+        "lascio perdere"
+       ],
+       "next": "noDeal"
+      },
+      {
+       "match": [
+        "no",
+        "non posso",
+        "oggi no",
+        "lavoro",
+        "impegno",
+        "domani",
+        "oggi non posso",
+        "sono via"
+       ],
+       "next": "call",
+       "reply": [
+        "Capisco, è all'ultimo momento."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri",
+        "d'accordo",
+        "perfetto",
+        "okay",
+        "oggi",
+        "subito",
+        "stasera",
+        "arrivo",
+        "a che ora",
+        "posso",
+        "dopo il lavoro"
+       ],
+       "next": "name",
+       "reply": [
+        "Benissimo, allora oggi alle sei e mezza."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Oggi, verso le sei e mezza?"
+     ],
+     "hint": "Say if you can come today: Sì, posso venire dopo il lavoro. / Oggi purtroppo non posso.",
+     "model": "Sì, posso venire oggi dopo il lavoro.",
+     "otherwise": "name"
+    },
+    {
+     "id": "call",
+     "say": [
+      "Possiamo fare così: Le mando un video dell'appartamento stasera, e se Le piace glielo tengo fino a sabato. Che ne dice?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "preferisco vederlo",
+        "di persona",
+        "non mi fido"
+       ],
+       "next": "noDeal"
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri",
+        "d'accordo",
+        "perfetto",
+        "okay",
+        "video",
+        "ottima idea",
+        "buona idea",
+        "grazie",
+        "perfetto",
+        "sabato",
+        "benissimo"
+       ],
+       "next": "name",
+       "reply": [
+        "Affare fatto."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Le va bene il video?"
+     ],
+     "hint": "Accept or refuse: Sì, ottima idea. / Preferisco vederlo di persona.",
+     "model": "Sì, è un'ottima idea, grazie.",
+     "otherwise": "name"
+    }
+   ]
+  }
  ]
 }

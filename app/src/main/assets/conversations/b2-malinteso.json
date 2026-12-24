@@ -606,5 +606,108 @@
    "it": "Qualunque cosa succeda, ti chiamerò.",
    "en": "Whatever happens, I'll call you."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the exhibition has had an accident of its own.",
+   "states": [
+    {
+     "id": "makeup",
+     "say": [
+      "Senti, c'è anche un'altra cosa. Stanotte si è rotto un tubo e la sala si è allagata: cinque foto rovinate, e la mostra riapre solo domenica."
+     ],
+     "expect": [
+      {
+       "match": [
+        "aiutare",
+        "aiutarti",
+        "aiuto",
+        "aiuterò",
+        "una mano",
+        "pulire",
+        "asciugare",
+        "smontare",
+        "sistemare",
+        "vengo",
+        "portare"
+       ],
+       "next": "when",
+       "reply": [
+        "Un aiuto mi serve davvero, ci conto."
+       ]
+      },
+      {
+       "match": [
+        "ristampare",
+        "stampare",
+        "ristamparle",
+        "assicurazione",
+        "copie",
+        "copia",
+        "file",
+        "salvate"
+       ],
+       "next": "when",
+       "reply": [
+        "Le posso ristampare, sì, ma ci vogliono tempo e soldi."
+       ]
+      },
+      {
+       "match": [
+        "cena",
+        "pizza",
+        "offro",
+        "bere",
+        "aperitivo",
+        "caffè",
+        "cucino"
+       ],
+       "next": "when",
+       "reply": [
+        "Ci sto: almeno a cena non piove dal soffitto."
+       ]
+      },
+      {
+       "match": [
+        "dispiace",
+        "peccato",
+        "che disastro",
+        "disastro",
+        "povera",
+        "che sfortuna",
+        "oddio",
+        "accidenti",
+        "terribile"
+       ],
+       "next": "when",
+       "reply": [
+        "Grazie. Ieri ridevo, oggi un po' meno. Però una tua visita domenica mi farebbe bene."
+       ]
+      },
+      {
+       "match": [
+        "comprare",
+        "compro",
+        "comprerei",
+        "pagare",
+        "pago"
+       ],
+       "next": "when",
+       "reply": [
+        "Vuoi comprare una foto bagnata? Che pazzia! Scherzo, grazie."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Cinque foto rovinate, capisci? Tu che cosa faresti?"
+     ],
+     "hint": "Show you care and offer something concrete: Mi dispiace tantissimo! Se vuoi, vengo ad aiutarti.",
+     "model": "Mi dispiace tantissimo! Se vuoi, vengo ad aiutarti a sistemare la sala.",
+     "otherwise": "when",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
  ]
 }

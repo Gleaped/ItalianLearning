@@ -560,9 +560,18 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-12",
       "level": "C1",
       "order": 11,
+      "title": "Leggere e riferire",
+      "summary": "Who says so? Weighing sources and figures, merging them into a summary, and holding the floor.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 12,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -715,7 +724,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 12,
+      "order": 13,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,

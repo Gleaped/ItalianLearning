@@ -1,0 +1,1474 @@
+{
+  "id": "c1-12",
+  "level": "C1",
+  "title": "Leggere e riferire",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità riconosci chi parla dietro una notizia, riassumi più fonti, commenti dei dati e tieni la parola in una discussione.",
+  "grammarFocus": "Condizionale di distanza, verbi per riferire, pur + gerundio e pur di + infinito, a meno che, tanto più che, il che, ordine delle parole e rilievo.",
+  "remedialUnitIds": [
+    "c1-09",
+    "b2-10",
+    "b2-03"
+  ],
+  "vocabulary": [
+    {
+      "it": "a detta di",
+      "en": "according to",
+      "example": "A detta dei vicini, la casa è vuota da anni."
+    },
+    {
+      "it": "a suo dire",
+      "en": "by his/her own account",
+      "example": "A suo dire, è stato un malinteso."
+    },
+    {
+      "it": "smentire",
+      "en": "to deny, to contradict",
+      "example": "Il Comune ha smentito la notizia."
+    },
+    {
+      "it": "ribadire",
+      "en": "to reaffirm",
+      "example": "La direttrice ha ribadito la sua posizione."
+    },
+    {
+      "it": "guarda caso",
+      "en": "as chance would have it (ironic)",
+      "example": "Guarda caso, il documento è sparito."
+    },
+    {
+      "it": "prendere con le pinze",
+      "en": "to take with a pinch of salt",
+      "example": "Questi dati vanno presi con le pinze."
+    },
+    {
+      "it": "attestarsi a",
+      "en": "to stand at",
+      "example": "La quota si attesta al 12%."
+    },
+    {
+      "it": "sfiorare",
+      "en": "to come close to",
+      "example": "Il pubblico sfiora le mille persone."
+    },
+    {
+      "it": "a fronte di",
+      "en": "against, in the face of",
+      "example": "A fronte di una spesa doppia, i risultati sono gli stessi."
+    },
+    {
+      "it": "in controtendenza",
+      "en": "against the trend",
+      "example": "In controtendenza il settore del turismo."
+    },
+    {
+      "it": "aprire una parentesi",
+      "en": "to digress",
+      "example": "Apro una parentesi e poi torno al punto."
+    },
+    {
+      "it": "tornare al punto",
+      "en": "to come back to the point",
+      "example": "Per tornare al punto: chi paga?"
+    },
+    {
+      "it": "pur di",
+      "en": "just to, at any price to",
+      "example": "Pur di vincere, si allena all'alba."
+    },
+    {
+      "it": "tanto più che",
+      "en": "especially as",
+      "example": "Restiamo a casa, tanto più che piove."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "c1-12-t1",
+      "rule": "A detta di… + condizionale",
+      "tip": "When you report a claim that you don't vouch for, name its owner and use the condizionale: a detta dei vicini, il cantiere sarebbe fermo.",
+      "example": {
+        "it": "Secondo il gestore, il guasto sarebbe piccolo.",
+        "en": "According to the manager, the fault is a small one."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "A detta dei residenti, il parco ___ (essere) chiuso da mesi.",
+        "answers": [
+          "sarebbe"
+        ],
+        "instruction": "Completa: tu non lo garantisci."
+      }
+    },
+    {
+      "id": "c1-12-t2",
+      "rule": "Pur o pur di?",
+      "tip": "Pur + gerundio: although. Pur di + infinito: just to, at any price. Pur partendo presto…; pur di partire…",
+      "example": {
+        "it": "Pur di non cucinare, ordina ogni sera.",
+        "en": "Just to avoid cooking, they order in every evening."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "___ finire in tempo, ha lavorato tutta la notte.",
+        "options": [
+          "Pur di",
+          "Pur",
+          "A meno che"
+        ],
+        "answer": 0,
+        "instruction": "Scegli la forma giusta."
+      }
+    },
+    {
+      "id": "c1-12-t3",
+      "rule": "Per cento o punti percentuali?",
+      "tip": "From 10% to 15% is an increase of five punti percentuali, or of 50%.",
+      "example": {
+        "it": "La quota è salita di due punti percentuali.",
+        "en": "The share rose by two percentage points."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "Dal 20% al 25%: la quota è cresciuta ___.",
+        "options": [
+          "di cinque punti percentuali",
+          "del 5%",
+          "di un punto percentuale"
+        ],
+        "answer": 0,
+        "instruction": "Scegli l'espressione giusta."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c1-12-l1",
+      "title": "Chi lo dice?",
+      "minutes": 10,
+      "goal": "You can tell what a journalist vouches for, what they doubt and what they hint, and report a claim without endorsing it.",
+      "takeaway": "A detta di…, sostiene che…, guarda caso: always ask who is speaking and whether the writer believes it.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: la notizia non è confermata. Completa.",
+          "sentence": "Secondo indiscrezioni, ieri sera la direttrice ___ (dimettersi), ma nessuno conferma.",
+          "answers": [
+            "si sarebbe dimessa"
+          ],
+          "hint": "dimettersi – lei",
+          "explanation": "Unconfirmed past news takes the condizionale passato: si sarebbe dimessa."
+        },
+        {
+          "type": "reading",
+          "id": "c1-12-l1-e02",
+          "stage": "practise",
+          "instruction": "Leggi l'articolo. Attenzione: più che i fatti, conta il modo in cui sono raccontati.",
+          "title": "La fontana della discordia",
+          "passage": "La fontana di piazza Mercato tornerà a funzionare entro l'estate. Ad assicurarlo è l'assessora ai lavori pubblici, Carla Monti, secondo la quale il restauro procederebbe «senza alcun intoppo». Eppure chi passa dalla piazza vede da mesi la stessa scena: transenne, teli di plastica e nemmeno un operaio.\n\nA detta dei commercianti, il cantiere sarebbe fermo da marzo. «Ci avevano parlato di poche settimane», lamenta il titolare del bar all'angolo, che sostiene di aver perso un terzo dei clienti. Il Comune smentisce, pur ammettendo «qualche rallentamento dovuto alla consegna dei materiali».\n\nQuanto ai costi, l'assessora ribadisce che la spesa prevista è rimasta la stessa. Si guarda bene, però, dal ricordare che la cifra iniziale, ottantamila euro, non comprendeva l'impianto elettrico: un dettaglio che risulta dai documenti pubblicati sul sito del Comune.\n\nNel frattempo è nato un comitato di cittadini che si definisce «spontaneo» e che, guarda caso, è presieduto dal cugino dell'imprenditore escluso dalla gara d'appalto. Anche le sue stime, secondo cui la spesa finale sarebbe il triplo di quella annunciata, vanno dunque prese con le pinze.\n\nUna cosa, almeno, è certa: all'estate manca poco, e dalla fontana non esce ancora una goccia d'acqua.",
+          "questions": [
+            {
+              "question": "Quale informazione è data per verificata da chi scrive?",
+              "options": [
+                "Il cantiere è fermo dal mese di marzo.",
+                "Il bar ha perso un terzo dei clienti.",
+                "La cifra iniziale non comprendeva l'impianto elettrico.",
+                "La spesa finale sarà il triplo di quella annunciata."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Come viene messa in dubbio la frase «senza alcun intoppo»?",
+              "options": [
+                "Accostandola a quello che si vede in piazza.",
+                "Citando un documento che la contraddice.",
+                "Dichiarando che l'assessora mente.",
+                "Riportando le scuse del Comune."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa insinua l'espressione «guarda caso»?",
+              "options": [
+                "Che il comitato sia nato per pura coincidenza.",
+                "Che dietro il comitato ci sia un interesse privato.",
+                "Che il comitato lavori in segreto per il Comune.",
+                "Che i cittadini non sappiano dell'appalto."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Qual è l'atteggiamento complessivo di chi scrive?",
+              "options": [
+                "Sta dalla parte dei commercianti.",
+                "Difende il Comune dalle critiche.",
+                "Accetta le stime del comitato.",
+                "Diffida di tutte le parti in causa."
+              ],
+              "answer": 3
+            }
+          ],
+          "explanation": "Only the site documents and what anyone can see in the square are stated in the plain indicativo. Every other claim has an owner: a detta di, sostiene di, secondo cui."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l1-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Riferire senza firmare",
+          "body": "The verb you choose already judges the speaker.\n\n| you signal | with |\n|---|---|\n| nothing: neutral | dice, spiega, afferma |\n| it is only their view | ==sostiene== che…, ==a detta di==…, ==a suo dire== |\n| they concede it unwillingly | ==ammette== che… |\n| they avoid it | ==si guarda bene dal== dire |\n| you suspect something | ==guarda caso==, ==il sedicente== esperto |\n\n> **Il presunto ladro** may be innocent: *alleged*. **Il sedicente medico** calls himself a doctor, and you don't believe it.",
+          "examples": [
+            {
+              "it": "A detta dei residenti, il cantiere sarebbe fermo da mesi.",
+              "en": "According to the residents, work has been at a standstill for months."
+            },
+            {
+              "it": "L'azienda si è guardata bene dal rispondere.",
+              "en": "The company took good care not to reply."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-12-l1-e04",
+          "stage": "practise",
+          "instruction": "Abbina il verbo a quello che fa chi parla.",
+          "pairs": [
+            {
+              "left": "ammettere",
+              "right": "riconoscere una cosa scomoda"
+            },
+            {
+              "left": "smentire",
+              "right": "dichiarare falsa una notizia"
+            },
+            {
+              "left": "ribadire",
+              "right": "ripetere con forza ciò che si è già detto"
+            },
+            {
+              "left": "insinuare",
+              "right": "far pensare male senza dirlo apertamente"
+            },
+            {
+              "left": "minimizzare",
+              "right": "far sembrare il problema più piccolo"
+            }
+          ],
+          "explanation": "None of these is a neutral dire: each one tells the reader how to judge the words that follow."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-12-l1-e05",
+          "stage": "practise",
+          "instruction": "Scegli il verbo che si adatta a tutta la frase.",
+          "prompt": "Dopo averlo negato per giorni, l'azienda ___ che il guasto c'era stato.",
+          "options": [
+            "ha ribadito",
+            "ha insinuato",
+            "ha ammesso",
+            "ha smentito"
+          ],
+          "answer": 2,
+          "explanation": "After days of denial, the truth comes out unwillingly: ha ammesso. Ha ribadito would need the same claim made before."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l1-e06",
+          "stage": "practise",
+          "instruction": "Chi scrive riferisce e basta, o lascia capire che ha dei dubbi?",
+          "buckets": [
+            "riferisce e basta",
+            "lascia capire un dubbio"
+          ],
+          "items": [
+            {
+              "text": "La direttrice spiega che il museo riaprirà a maggio.",
+              "bucket": 0
+            },
+            {
+              "text": "A suo dire, il museo riaprirà «prestissimo».",
+              "bucket": 1
+            },
+            {
+              "text": "Il sedicente esperto ha parlato per un'ora.",
+              "bucket": 1
+            },
+            {
+              "text": "L'esperta ha parlato per un'ora.",
+              "bucket": 0
+            },
+            {
+              "text": "La grande «rivoluzione» consiste in due panchine nuove.",
+              "bucket": 1
+            },
+            {
+              "text": "Il Comune ha annunciato l'arrivo di due panchine nuove.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "A suo dire, sedicente and ironic quotation marks keep the writer at a distance. Spiega and ha annunciato do not."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l1-e07",
+          "stage": "practise",
+          "instruction": "Riferisci la frase senza garantire che sia vera: usa il condizionale.",
+          "source": "«Il cantiere non è mai stato fermo.»",
+          "cue": "Secondo l'assessora…",
+          "answers": [
+            "Secondo l'assessora, il cantiere non sarebbe mai stato fermo.",
+            "Secondo l'assessora il cantiere non sarebbe mai stato fermo.",
+            "Secondo l'assessora, il cantiere non sarebbe stato mai fermo.",
+            "Secondo l'assessora, il cantiere non si sarebbe mai fermato."
+          ],
+          "hint": "è stato → …",
+          "explanation": "Secondo + condizionale: these are her words, not your facts. With è stato, you would sound convinced."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta i due colleghi e rispondi: che cosa si capisce?",
+          "audioText": "Hai letto della nuova linea per l'aeroporto? Il ministero parla di tempi ragionevolmente brevi. — Ah, ecco. Ragionevolmente. — Be', la data di giugno non l'hanno mica smentita. — No, però si sono guardati bene dal confermarla. Io, per luglio, il taxi l'ho già prenotato.",
+          "question": "Che cosa pensa chi ha prenotato il taxi?",
+          "options": [
+            "Che a luglio la linea non sarà ancora pronta.",
+            "Che a giugno il ministero smentirà la notizia.",
+            "Che il treno sarà pronto, ma costerà troppo."
+          ],
+          "answer": 0,
+          "explanation": "No one says it openly. Repeating ragionevolmente is ironic, si sono guardati bene dal confermarla is a hint, and the taxi settles it."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l1-e09",
+          "stage": "practise",
+          "instruction": "Completa con la parola che manca.",
+          "sentence": "Il portavoce ha sorriso, ma si è guardato bene ___ rispondere alla domanda.",
+          "answers": [
+            "dal"
+          ],
+          "explanation": "Guardarsi bene dal + infinito: to take good care not to do something. The sentence is negative in meaning, without non."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto, senza rileggere l'articolo.",
+          "prompt": "Un'amica ha visto le transenne in piazza e ti chiede che cosa succede con la fontana. Riferisci che cosa dicono il Comune, i commercianti e il comitato, distingui ciò che è certo e concludi con la tua impressione.",
+          "keywords": [
+            "secondo|a detta|a suo dire|a loro dire|sostiene|sostengono",
+            "sarebbe|avrebbe|sarebbero|avrebbero",
+            "di certo|è certo|di sicuro|sicuro|l'unica cosa",
+            "secondo me|ho l'impressione|direi|mi sa|a me pare"
+          ],
+          "modelAnswer": "Dipende da chi risponde. Secondo il Comune i lavori andrebbero benissimo, a parte qualche rallentamento. I commercianti, invece, sostengono che il cantiere sia fermo da marzo. Poi c'è un comitato, secondo cui la spesa finale sarebbe addirittura il triplo, ma lo presiede il cugino di un imprenditore escluso dalla gara, quindi anche i loro numeri vanno presi con le pinze. Di certo c'è che nel conto iniziale l'impianto elettrico non c'era. Ho l'impressione che quest'estate la fontana la vedremo ancora asciutta."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-12-l1-e11",
+          "stage": "use",
+          "prompt": "Scrivi una breve notizia (120–150 parole) da questi appunti. Chi legge deve capire che cosa è verificato e che cosa no, senza che tu lo dica in prima persona.\n\n• Piscina comunale chiusa dal 3 febbraio (cartello all'ingresso).\n• Il gestore: «Una settimana e riapriamo. Un piccolo guasto.»\n• Due dipendenti, che non vogliono dare il nome: tetto pericolante, lavori per mesi.\n• Il Comune non ha risposto alle domande.\n• 600 persone hanno già pagato l'abbonamento; per ora nessun rimborso.",
+          "minWords": 120,
+          "checklist": [
+            "Ho usato l'indicativo solo per i fatti verificati.",
+            "Ho usato il condizionale per ciò che non è confermato.",
+            "Ho attribuito ogni affermazione a qualcuno, con almeno tre formule diverse.",
+            "Ho scelto verbi precisi (sostiene, minimizza, smentisce…) e non sempre «dice».",
+            "Non ho scritto «secondo me»."
+          ],
+          "modelAnswer": "La piscina comunale è chiusa dal 3 febbraio e non è chiaro quando riaprirà. Il cartello all'ingresso non indica alcuna data. Il gestore minimizza: a suo dire si tratterebbe di «un piccolo guasto», e l'impianto dovrebbe tornare in funzione nel giro di una settimana.\n\nDi tutt'altro avviso due dipendenti, che hanno chiesto di restare anonimi. A detta loro, il problema riguarderebbe il tetto, che sarebbe pericolante, e i lavori potrebbero durare mesi. Interpellato più volte sulla questione, il Comune non ha né confermato né smentito: semplicemente, non ha risposto.\n\nAd attendere notizie sono soprattutto i seicento abbonati, che hanno già pagato e che, almeno per ora, non hanno ricevuto alcun rimborso. Su questo punto né il gestore né il Comune hanno finora fornito spiegazioni."
+        }
+      ]
+    },
+    {
+      "id": "c1-12-l2",
+      "title": "Due fonti, una sintesi",
+      "minutes": 10,
+      "goal": "You can merge an article and a spoken opinion into one clear, impartial summary in your own words.",
+      "takeaway": "Group by idea, not by source: what they share, where they part, what stays open.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: riferisci l'opinione senza farla tua.",
+          "sentence": "A ___ dei genitori, il nuovo orario sarebbe ingestibile.",
+          "answers": [
+            "detta",
+            "dire",
+            "parere",
+            "giudizio"
+          ],
+          "explanation": "A detta di… plus condizionale: the claim belongs to the parents, not to you."
+        },
+        {
+          "type": "reading",
+          "id": "c1-12-l2-e02",
+          "stage": "practise",
+          "instruction": "Prima fonte: leggi l'articolo e rispondi.",
+          "title": "La campanella delle nove",
+          "passage": "Far cominciare le lezioni alle nove anziché alle otto: da settembre un liceo di provincia ci proverà per un anno. L'idea nasce da una constatazione che qualsiasi insegnante confermerebbe: alla prima ora, metà della classe dorme a occhi aperti. Non è pigrizia. Durante l'adolescenza l'orologio biologico si sposta in avanti, e pretendere che a sedici anni ci si addormenti alle dieci equivale a mandare a letto un adulto alle otto.\n\nNelle scuole straniere che hanno posticipato l'ingresso, gli studenti dormono di più e si assentano meno. Sui voti, invece, i risultati sono contrastanti, e sarebbe disonesto promettere miracoli.\n\nC'è poi l'obiezione più seria: i trasporti. Spostare la campanella senza spostare gli autobus significherebbe lasciare decine di ragazzi davanti a un cancello chiuso. Per questo la scuola aprirà comunque alle sette e mezza, con la biblioteca a disposizione di chi arriva prima.\n\nBasterà? Forse no. Ma anche continuare a fare lezione a chi non è in grado di ascoltarla ha un costo, che finora nessuno si è preso la briga di calcolare.",
+          "questions": [
+            {
+              "question": "Qual è la tesi dell'articolo?",
+              "options": [
+                "Posticipare l'ingresso farà salire i voti.",
+                "Vale la pena di provare, anche se non tutto è risolto.",
+                "Prima di decidere bisogna cambiare gli autobus.",
+                "Gli adolescenti dovrebbero andare a letto prima."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché l'articolo precisa che «sarebbe disonesto promettere miracoli»?",
+              "options": [
+                "Per accusare di disonestà le scuole straniere.",
+                "Per convincere chi legge a rinunciare al progetto.",
+                "Per riconoscere un limite e risultare più credibile.",
+                "Per introdurre il problema degli autobus."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa lascia intendere la frase finale?",
+              "options": [
+                "Che anche non cambiare niente ha un prezzo.",
+                "Che la scuola ha sbagliato i conti.",
+                "Che l'esperimento costerà più del previsto.",
+                "Che gli insegnanti andrebbero pagati di più."
+              ],
+              "answer": 0
+            }
+          ],
+          "explanation": "The article concedes twice (sui voti…, forse no) before its strongest point: ma anche continuare… ha un costo."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l2-e03",
+          "stage": "practise",
+          "instruction": "Seconda fonte: ascolta un genitore intervistato alla radio.",
+          "audioText": "Guardi, che i ragazzi dormano poco lo so benissimo, eh. Però, scusi: se entrano alle nove, escono alle due, se non alle tre, e mio figlio fa un'ora di pullman. Cioè, arriva a casa alle quattro, mangia, e quando studia? Di notte. E allora siamo punto e a capo. Poi, per carità, se mi mettono un pullman subito dopo le lezioni e una mensa decente, ne riparliamo.",
+          "question": "Qual è la posizione del genitore?",
+          "options": [
+            "Non crede che i ragazzi dormano troppo poco.",
+            "È contro qualsiasi cambiamento dell'orario.",
+            "Vede il problema, ma teme che così si sposti soltanto.",
+            "È a favore, purché la scuola apra più tardi."
+          ],
+          "answer": 2,
+          "explanation": "Siamo punto e a capo: back to square one. Ne riparliamo leaves the door open, on two conditions: the bus and the canteen."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l2-e04",
+          "stage": "learn",
+          "topic": "",
+          "title": "Sintetizzare non è accorciare",
+          "body": "Don't retell source A, then source B. Go **idea by idea**.\n\n| move | formula |\n|---|---|\n| they agree | ==Entrambe le fonti riconoscono== che… |\n| they differ | L'articolo punta su…, ==laddove== il genitore teme… |\n| one concedes | ==Pur ammettendo== che…, … |\n| a whole idea has a result | …, ==il che== significa… |\n| it stays open | ==Resta da capire== se… |\n\n> **Laddove** as *whereas* is formal and written; when you speak, use **mentre**. Keep your own view for the end, or leave it out.",
+          "examples": [
+            {
+              "it": "Pur ammettendo che il problema esiste, il genitore resta perplesso.",
+              "en": "While admitting that the problem exists, the parent remains doubtful."
+            },
+            {
+              "it": "Resta da capire se gli orari degli autobus cambieranno.",
+              "en": "It remains to be seen whether the bus times will change."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l2-e05",
+          "stage": "practise",
+          "instruction": "Prepara la sintesi: chi lo dice?",
+          "buckets": [
+            "solo l'articolo",
+            "solo il genitore",
+            "entrambi"
+          ],
+          "items": [
+            {
+              "text": "Gli adolescenti dormono troppo poco.",
+              "bucket": 2
+            },
+            {
+              "text": "I trasporti sono un ostacolo.",
+              "bucket": 2
+            },
+            {
+              "text": "All'estero sono diminuite le assenze.",
+              "bucket": 0
+            },
+            {
+              "text": "Resterebbe meno tempo per studiare di giorno.",
+              "bucket": 1
+            },
+            {
+              "text": "L'effetto sui voti è incerto.",
+              "bucket": 0
+            },
+            {
+              "text": "Servirebbe una mensa.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "What both say goes first in the summary: it is the common ground. Single claims then need an owner."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l2-e06",
+          "stage": "practise",
+          "instruction": "Condensa con due nomi al posto dei due verbi.",
+          "source": "Gli studenti dormono di più e si assentano meno.",
+          "cue": "Si registrano un aumento delle ore di… e…",
+          "answers": [
+            "Si registrano un aumento delle ore di sonno e un calo delle assenze.",
+            "Si registrano un aumento delle ore di sonno e una diminuzione delle assenze.",
+            "Si registrano un aumento delle ore di sonno e una riduzione delle assenze.",
+            "Si registrano un aumento delle ore di sonno e una flessione delle assenze.",
+            "Si registrano un aumento delle ore di sonno e meno assenze."
+          ],
+          "hint": "dormire → il sonno; assentarsi → l'assenza",
+          "explanation": "Two clauses become two noun phrases: un aumento delle ore di sonno, un calo delle assenze. This is how a summary gains space."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l2-e07",
+          "stage": "practise",
+          "instruction": "Unisci le due idee in una frase sola.",
+          "source": "Il genitore riconosce il problema, ma non condivide la soluzione.",
+          "cue": "Pur…",
+          "answers": [
+            "Pur riconoscendo il problema, il genitore non condivide la soluzione.",
+            "Pur riconoscendo il problema il genitore non condivide la soluzione.",
+            "Pur riconoscendo il problema, non condivide la soluzione.",
+            "Il genitore, pur riconoscendo il problema, non condivide la soluzione."
+          ],
+          "hint": "pur + gerundio",
+          "explanation": "Pur + gerundio, with the same subject in both parts. No ma afterwards: pur already carries the contrast."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l2-e08",
+          "stage": "practise",
+          "instruction": "Completa con due parole che riprendono tutta la frase precedente.",
+          "sentence": "Gli autobus non cambierebbero orario, ___ costringerebbe molti studenti ad arrivare con un'ora di anticipo.",
+          "answers": [
+            "il che",
+            "cosa che",
+            "e ciò",
+            "e questo"
+          ],
+          "explanation": "Il che sums up the whole clause before it. Il quale would have to refer to one noun."
+        },
+        {
+          "type": "error_correction",
+          "id": "c1-12-l2-e09",
+          "stage": "practise",
+          "instruction": "C'è un errore. Correggilo.",
+          "sentence": "Entrambi le fonti concordano su un punto: gli adolescenti dormono troppo poco.",
+          "answers": [
+            "Entrambe le fonti concordano su un punto: gli adolescenti dormono troppo poco.",
+            "Tutte e due le fonti concordano su un punto: gli adolescenti dormono troppo poco."
+          ],
+          "explanation": "Entrambi agrees with its noun: le fonti, so entrambe le fonti. The article stays: entrambe le…"
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto e mezzo, senza rileggere.",
+          "prompt": "A una riunione ti chiedono di riassumere il dibattito sulla campanella delle nove per chi non ne sa niente. Di' su che cosa sono d'accordo l'articolo e il genitore, dove si dividono e quale questione resta aperta. Non dare la tua opinione.",
+          "keywords": [
+            "entrambi|entrambe|tutti e due|sono d'accordo|concordano",
+            "mentre|invece|laddove|dall'altro|pur",
+            "il che|quindi|di conseguenza|significa",
+            "resta|rimane|bisogna capire|non è chiaro"
+          ],
+          "modelAnswer": "In sintesi, su un punto sono tutti d'accordo: a quell'età si dorme troppo poco. L'articolo propone di cominciare alle nove e cita le scuole straniere, dove le assenze sono diminuite, pur ammettendo che sui voti non ci sono certezze. Il genitore, invece, teme che il problema si sposti soltanto: chi abita lontano tornerebbe a casa alle quattro, il che significa studiare di sera tardi. Non è un no assoluto, però: con un pullman e una mensa potrebbe cambiare idea. Resta da capire proprio questo, cioè chi organizzerà i trasporti."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-12-l2-e11",
+          "stage": "use",
+          "prompt": "Scrivi una sintesi delle due fonti (130–160 parole) per il giornalino della scuola. Organizzala per idee e non per fonti, usa parole tue e resta imparziale fino alla fine.",
+          "minWords": 130,
+          "checklist": [
+            "La prima frase dice qual è la questione.",
+            "Ho messo insieme ciò che le due fonti condividono.",
+            "Ho attribuito a qualcuno ogni opinione.",
+            "Ho usato almeno tre di queste forme: pur + gerundio, il che, laddove, un nome al posto di un verbo.",
+            "Non ho copiato più di tre parole di seguito e non ho dato la mia opinione."
+          ],
+          "modelAnswer": "È giusto entrare a scuola un'ora più tardi? Un liceo di provincia farà la prova per un anno, e il dibattito è già aperto.\n\nSulla diagnosi non ci sono divergenze: gli adolescenti riposano troppo poco. A dividere è il rimedio. L'articolo si richiama alle esperienze straniere, che mostrano un calo delle assenze, pur riconoscendo che gli effetti sul rendimento sono incerti. Il genitore intervistato, invece, guarda alla giornata intera: a suo dire, chi abita lontano rientrerebbe a pomeriggio inoltrato, il che toglierebbe tempo allo studio e, di conseguenza, al sonno.\n\nIl nodo comune è quello dei trasporti. Laddove la scuola pensa soprattutto a chi arriva presto, e offre la biblioteca come sala d'attesa, il genitore si preoccupa del ritorno, e chiede corse più comode e una mensa. Resta da capire se tali richieste troveranno ascolto. Dalla risposta potrebbe dipendere l'esito dell'esperimento."
+        }
+      ]
+    },
+    {
+      "id": "c1-12-l3",
+      "title": "Commentare i dati",
+      "minutes": 10,
+      "goal": "You can put figures into words, say how big a change is, and notice when a number is made to say too much.",
+      "takeaway": "Si attesta al 12%, sfiora il 40%, a fronte di…: choose the verb by the size of the change, and always ask: per cento di che cosa?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: hai già incontrato questa forma. Completa.",
+          "sentence": "Gli abbonamenti sono raddoppiati, ___ ha sorpreso anche gli organizzatori.",
+          "answers": [
+            "il che",
+            "cosa che",
+            "e questo",
+            "e ciò"
+          ],
+          "explanation": "Il che refers back to the whole idea: the doubling is what surprised them."
+        },
+        {
+          "type": "reading",
+          "id": "c1-12-l3-e02",
+          "stage": "practise",
+          "instruction": "Leggi il commento. Tieni d'occhio i numeri, e quello che non dicono.",
+          "title": "In bicicletta, ma quando?",
+          "passage": "Nel 2024 la quota di chi va al lavoro in bicicletta si è attestata al 6%, contro il 4% di cinque anni prima. «Un'impennata del 50%», ha commentato l'assessore alla mobilità. Tecnicamente è vero: passando da quattro a sei, l'aumento è della metà. Ma si tratta pur sempre di sei persone su cento, e a fronte di trenta chilometri di piste nuove ci si poteva aspettare qualcosa di più.\n\nIl dato più interessante, semmai, è un altro. In inverno la quota si dimezza, mentre tra maggio e settembre sfiora il 9%. In controtendenza solo i quartieri intorno all'università, dove la percentuale resta pressoché invariata tutto l'anno.\n\nIl comunicato del Comune, di questo, non fa parola. Vi si legge invece che «due ciclisti su tre sono soddisfatti delle piste»: un risultato lusinghiero, se non fosse che il questionario è stato distribuito proprio lungo le piste. Chi le evita, evidentemente, non è stato interpellato.",
+          "questions": [
+            {
+              "question": "Perché «un'impennata del 50%» dà un'impressione sbagliata?",
+              "options": [
+                "Perché il calcolo è sbagliato.",
+                "Perché non dice che si parte da un numero molto basso.",
+                "Perché riguarda soltanto i mesi estivi.",
+                "Perché le piste sono diminuite."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa succede vicino all'università?",
+              "options": [
+                "Si pedala più o meno allo stesso modo in ogni stagione.",
+                "In inverno la quota si dimezza.",
+                "Si pedala solo tra maggio e settembre.",
+                "La quota è scesa rispetto a cinque anni prima."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Qual è il difetto del questionario?",
+              "options": [
+                "Le domande erano poco chiare.",
+                "Hanno risposto troppe persone.",
+                "È stato fatto d'inverno.",
+                "Ha raggiunto solo chi le piste le usa già."
+              ],
+              "answer": 3
+            }
+          ],
+          "explanation": "Every figure is true, and two of them still mislead: a percentage of a small number, and a survey that asked only the people already convinced."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l3-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dare un peso ai numeri",
+          "body": "Pick the verb by the size and direction of the change.\n\n| movimento | parole |\n|---|---|\n| fermo | ==si attesta al==, ==resta invariato== |\n| quasi | ==sfiora==, si avvicina a |\n| su, poco | ==un lieve aumento==, cresce leggermente |\n| su, molto | ==un'impennata==, raddoppia |\n| giù | ==un calo==, ==un crollo==, si dimezza |\n| confronto | ==rispetto a==, ==a fronte di==, ==contro== |\n\n> From 4% to 6% is **+2 punti percentuali**, or **+50%**. Both are right. A careful writer says which one it is.",
+          "examples": [
+            {
+              "it": "La quota sfiora il 40%.",
+              "en": "The share is just under 40%."
+            },
+            {
+              "it": "A fronte di una spesa doppia, i risultati sono rimasti gli stessi.",
+              "en": "Although spending doubled, the results stayed the same."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-12-l3-e04",
+          "stage": "practise",
+          "instruction": "Abbina ogni situazione al verbo giusto.",
+          "pairs": [
+            {
+              "left": "dal 39% al 39,2%",
+              "right": "resta pressoché invariato"
+            },
+            {
+              "left": "dal 20% al 10%",
+              "right": "si dimezza"
+            },
+            {
+              "left": "dal 5% al 30%",
+              "right": "ha un'impennata"
+            },
+            {
+              "left": "al 49,8%",
+              "right": "sfiora la metà"
+            },
+            {
+              "left": "dal 60% al 15%",
+              "right": "crolla"
+            }
+          ],
+          "explanation": "Un crollo is sudden and large; si dimezza is exact: half of what it was."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l3-e05",
+          "stage": "practise",
+          "instruction": "Completa: la spesa è cresciuta, i risultati no.",
+          "sentence": "A ___ di un investimento di due milioni, i passeggeri sono aumentati appena del 2%.",
+          "answers": [
+            "fronte"
+          ],
+          "explanation": "A fronte di sets what was put in against what came out. It is common in reports and newspapers."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-12-l3-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase corretta.",
+          "prompt": "La quota è passata dal 10% al 15%.",
+          "options": [
+            "È aumentata del 5%.",
+            "È aumentata di cinque punti percentuali.",
+            "È triplicata.",
+            "Si è attestata al 5%."
+          ],
+          "answer": 1,
+          "explanation": "From 10 to 15 is five punti percentuali, or 50 per cent more. «Del 5%» would bring it to 10.5%."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l3-e07",
+          "stage": "practise",
+          "instruction": "Trasforma il verbo in un nome, come in una relazione.",
+          "source": "I costi sono aumentati leggermente.",
+          "cue": "Si registra…",
+          "answers": [
+            "Si registra un lieve aumento dei costi.",
+            "Si registra un leggero aumento dei costi.",
+            "Si registra un aumento lieve dei costi.",
+            "Si registra un aumento leggero dei costi.",
+            "Si registra un lieve incremento dei costi."
+          ],
+          "explanation": "Adverb and verb become adjective and noun: aumentare leggermente, un lieve aumento.",
+          "hint": "leggermente → lieve"
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l3-e08",
+          "stage": "practise",
+          "instruction": "Il numero informa, o vuole fare colpo?",
+          "buckets": [
+            "informa",
+            "vuole fare colpo"
+          ],
+          "items": [
+            {
+              "text": "Gli iscritti sono passati da 200 a 230.",
+              "bucket": 0
+            },
+            {
+              "text": "Vendite raddoppiate: da due copie a quattro!",
+              "bucket": 1
+            },
+            {
+              "text": "La quota resta ferma al 12%, come nel 2023.",
+              "bucket": 0
+            },
+            {
+              "text": "Nove clienti su dieci lo consigliano (dieci intervistati).",
+              "bucket": 1
+            },
+            {
+              "text": "In calo dal 31% al 28%, su un campione di duemila persone.",
+              "bucket": 0
+            },
+            {
+              "text": "Un successo senza precedenti: +100% in una settimana.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "A figure informs when you can see its starting point and how many people it comes from."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l3-e09",
+          "stage": "practise",
+          "instruction": "Ascolta la riunione e rispondi.",
+          "audioText": "Allora, i reclami sono scesi del trenta per cento. Direi che possiamo festeggiare. — Be', aspetta. Da ottobre il numero verde risponde solo la mattina. — E con questo? — E con questo, se il pomeriggio non risponde nessuno, i reclami scendono per forza.",
+          "question": "Che cosa fa notare la seconda persona?",
+          "options": [
+            "Che i clienti sono più contenti la mattina.",
+            "Che si reclama meno perché reclamare è più difficile.",
+            "Che il trenta per cento è un calcolo sbagliato."
+          ],
+          "answer": 1,
+          "explanation": "Per forza: of course they do. The figure is right, but it measures the opening hours and not how happy people are."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Commenta questi dati per chi non li ha davanti. Biblioteca comunale: visitatori 40.000 nel 2022, 41.000 nel 2023, 60.000 nel 2024; nel 2024 ha aperto anche la sera. Prestiti di libri: stabili, 25.000 l'anno.",
+          "keywords": [
+            "aument|impennata|cresc|salit",
+            "rispetto|contro|a fronte",
+            "stabil|invariat|ferm|stess",
+            "probabilmente|forse|potrebbe|verosimilmente|si direbbe|sembra"
+          ],
+          "modelAnswer": "Nel 2024 i visitatori della biblioteca hanno avuto un'impennata: sessantamila, contro i poco più di quarantamila dell'anno prima, quando la crescita era stata appena percettibile. Il motivo è probabilmente l'apertura serale. A fronte di tanto movimento, però, i prestiti sono rimasti invariati, fermi allo stesso livello da tre anni. Si direbbe quindi che la gente ci vada più per studiare o per stare in compagnia che per prendere libri. Per esserne sicuri, bisognerebbe chiederlo a chi ci va la sera."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-12-l3-e11",
+          "stage": "use",
+          "prompt": "Scrivi un commento di 110–140 parole per il sito del tuo quartiere.\n\n• Raccolta differenziata: 38% nel 2021, 39% nel 2022, 61% nel 2024.\n• Nel 2023 sono arrivati i bidoni porta a porta.\n• Città vicina: 72%.\n• Costo del servizio: +15%.\n\nDi' che cosa è cambiato, quanto e perché, e segnala almeno un limite dei dati.",
+          "minWords": 110,
+          "checklist": [
+            "Ho usato almeno quattro verbi o nomi diversi per i cambiamenti.",
+            "Ho distinto tra punti percentuali e per cento.",
+            "Ho fatto un confronto con rispetto a, contro o a fronte di.",
+            "Ho segnalato almeno un limite o una domanda aperta.",
+            "Non ho copiato i dati uno dopo l'altro."
+          ],
+          "modelAnswer": "Per anni la raccolta differenziata del quartiere è rimasta pressoché ferma: nel 2022 si attestava al 39%, un solo punto in più rispetto all'anno precedente. Poi, nel 2023, sono arrivati i bidoni porta a porta, e il salto è stato notevole: nel 2024 abbiamo raggiunto il 61%, ventidue punti percentuali in più in due anni.\n\nÈ un risultato incoraggiante, anche se la città vicina, con il suo 72%, resta lontana. C'è poi un prezzo da pagare: a fronte di questo miglioramento, il servizio costa il 15% in più.\n\nI dati, infine, non dicono tutto. Sappiamo quanto si separa, ma non quanto viene davvero riciclato, e manca il valore del 2023. Prima di parlare di successo, sarebbe utile conoscere anche questi numeri."
+        }
+      ]
+    },
+    {
+      "id": "c1-12-l4",
+      "title": "Prendere e tenere la parola",
+      "minutes": 10,
+      "goal": "You can break in politely, hold on to your turn, and come back to your point after a detour.",
+      "takeaway": "Mi scusi se La interrompo; mi faccia finire; dicevo…; per tornare al punto: the small phrases that keep a conversation yours.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: attenua, come in una discussione.",
+          "sentence": "Non ___ per contraddirti, ma la riunione era martedì.",
+          "answers": [
+            "è",
+            "dico"
+          ],
+          "explanation": "Non è per contraddirti (or just: non per contraddirti) softens what comes next."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l4-e02",
+          "stage": "practise",
+          "instruction": "Ascolta la discussione alla radio e rispondi.",
+          "audioText": "Il problema, secondo me, è che in centro le case costano troppo, e quindi… — Sì, ma scusi, i prezzi sono alti dappertutto! — Mi faccia finire. E quindi chi lavora in centro è costretto a viverne lontano. — Ah, su questo Le do ragione.",
+          "question": "Perché la prima persona dice «mi faccia finire»?",
+          "options": [
+            "Perché vuole cambiare argomento.",
+            "Perché non è ancora arrivata alla conclusione.",
+            "Perché non è d'accordo sui prezzi."
+          ],
+          "answer": 1,
+          "explanation": "The point came after e quindi. Once it was out, the other person agreed."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l4-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "La parola è mia",
+          "body": "| vuoi… | puoi dire |\n|---|---|\n| entrare | ==Scusi se La interrompo==… / ==Posso aggiungere una cosa?== |\n| tenere la parola | ==Mi faccia finire.== / ==Ancora un attimo e ho finito.== |\n| fare una deviazione | ==Apro una parentesi==… |\n| tornare indietro | ==Dicevo==… / ==Per tornare al punto==… |\n| fermare qualcuno | ==Su questo La fermo.== |\n| cedere la parola | ==Prego, dica pure.== |\n\n> With friends: ==fammi finire==, ==scusa se ti interrompo==, ==aspetta, dicevo==…\n>\n> **Dicevo** is in the imperfetto because the sentence was never finished.",
+          "examples": [
+            {
+              "it": "Dicevo: il problema non è il prezzo, è il tempo.",
+              "en": "As I was saying: the problem isn't the price, it's the time."
+            },
+            {
+              "it": "Apro una parentesi e poi torno al punto.",
+              "en": "Let me digress for a moment, then I'll come back to the point."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-12-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase a quello che ottiene.",
+          "pairs": [
+            {
+              "left": "Su questo La fermo.",
+              "right": "blocca un'affermazione che non accetti"
+            },
+            {
+              "left": "Dicevo…",
+              "right": "riprende il filo interrotto"
+            },
+            {
+              "left": "Apro una parentesi.",
+              "right": "annuncia una deviazione"
+            },
+            {
+              "left": "Prego, dica pure.",
+              "right": "cede la parola"
+            },
+            {
+              "left": "Ancora un attimo e ho finito.",
+              "right": "tiene la parola"
+            }
+          ],
+          "explanation": "Each of these does something to the turn, not to the topic. That is why natives say them quickly and often."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa: ti hanno interrotto e riprendi il filo.",
+          "sentence": "Allora, ___ prima che suonasse il telefono: la data va decisa oggi.",
+          "answers": [
+            "dicevo",
+            "stavo dicendo"
+          ],
+          "explanation": "Dicevo (or stavo dicendo) picks up a sentence that was cut. Ho detto would mean that you had finished."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-12-l4-e06",
+          "stage": "practise",
+          "instruction": "In una riunione formale vuoi intervenire. Quale frase è adatta?",
+          "prompt": "Il direttore sta parlando da dieci minuti e ha dimenticato un punto importante.",
+          "options": [
+            "Aspetta, fammi parlare!",
+            "Scusi se La interrompo: posso aggiungere una cosa?",
+            "Su questo La fermo.",
+            "Prego, dica pure."
+          ],
+          "answer": 1,
+          "explanation": "Su questo La fermo is a clear objection, too strong for something that was only forgotten."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l4-e07",
+          "stage": "practise",
+          "instruction": "Dillo a una persona con cui usi il Lei.",
+          "source": "Scusa se ti interrompo, ma vorrei finire il ragionamento.",
+          "cue": "Scusi…",
+          "answers": [
+            "Scusi se La interrompo, ma vorrei finire il ragionamento.",
+            "Scusi se la interrompo, ma vorrei finire il ragionamento.",
+            "Mi scusi se La interrompo, ma vorrei finire il ragionamento."
+          ],
+          "explanation": "Ti becomes La, also for a man. Scusa becomes scusi."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l4-e08",
+          "stage": "practise",
+          "instruction": "Chi parla vuole entrare, restare o lasciare spazio?",
+          "buckets": [
+            "entrare",
+            "restare",
+            "lasciare spazio"
+          ],
+          "items": [
+            {
+              "text": "Posso aggiungere una cosa?",
+              "bucket": 0
+            },
+            {
+              "text": "Ancora un attimo e ho finito.",
+              "bucket": 1
+            },
+            {
+              "text": "Tu che ne pensi?",
+              "bucket": 2
+            },
+            {
+              "text": "Mi faccia finire, per cortesia.",
+              "bucket": 1
+            },
+            {
+              "text": "Scusate, mi inserisco un secondo.",
+              "bucket": 0
+            },
+            {
+              "text": "Mi fermo qui, a voi la parola.",
+              "bucket": 2
+            }
+          ],
+          "explanation": "Good speakers use all three. Tu che ne pensi? is often what makes the others let you go on later."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-12-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Scusi se La interrompo, ma su questo punto vorrei aggiungere una cosa.",
+          "translation": "Sorry to interrupt, but I'd like to add something on this point."
+        },
+        {
+          "type": "roleplay",
+          "id": "c1-12-l4-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce quando tocca a te.",
+          "scenario": "All'assemblea del quartiere proponi di chiudere al traffico la via della scuola, un'ora al giorno. Il signor Berti, che ha un negozio, ti interrompe spesso.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, sentiamo questa proposta. Ma le dico subito che i negozi non possono perdere clienti!"
+            },
+            {
+              "speaker": "you",
+              "text": "Capisco la preoccupazione. La mia proposta è chiudere la via solo per un'ora, quando i bambini entrano a scuola.",
+              "hint": "Riconosci il problema e presenta la proposta.",
+              "keywords": [
+                "capisco|comprendo|ha ragione|certo",
+                "un'ora|chiudere|chiusura"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Un'ora oggi, due domani, e poi tutto il giorno! Lo sappiamo come vanno a finire queste cose."
+            },
+            {
+              "speaker": "you",
+              "text": "Mi faccia finire, per cortesia. Si tratta di una prova di tre mesi, poi decidiamo tutti insieme.",
+              "hint": "Tieni la parola, poi spiega il limite di tempo.",
+              "keywords": [
+                "finire|finito|un attimo|un momento",
+                "prova|mesi|decid"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E i fornitori? A proposito, ieri un camion ha aspettato venti minuti in mezzo alla strada, una cosa vergognosa."
+            },
+            {
+              "speaker": "you",
+              "text": "Ha ragione, ma per tornare al punto: i fornitori potrebbero arrivare prima delle otto.",
+              "hint": "Torna al punto e proponi una soluzione per i fornitori.",
+              "keywords": [
+                "tornare|torno|torniamo|dicevo",
+                "prima|dopo|altro orario|le otto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Prima delle otto. Mah. Forse si può fare. E chi ci garantisce che dopo tre mesi ci ascoltate?"
+            },
+            {
+              "speaker": "you",
+              "text": "Lo mettiamo per iscritto, e i commercianti partecipano alla valutazione finale.",
+              "hint": "Offri una garanzia.",
+              "keywords": [
+                "scritto|garanti|incontro|riunione|assemblea|valutazione|promett|partecip"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Per iscritto, d'accordo. Allora la prova si può fare. Però il conto dei clienti lo tengo io!"
+            }
+          ],
+          "explanation": "You acknowledged, held your turn, came back to the point and gave a guarantee. The objection turned into a condition."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Parla per un minuto e mezzo di una cosa che cambieresti nella tua città. A metà apri una parentesi (un ricordo, un esempio), poi torna al punto e concludi.",
+          "keywords": [
+            "parentesi|a proposito|tra l'altro|mi viene in mente",
+            "tornare|torno|torniamo|dicevo",
+            "quindi|insomma|per concludere|in conclusione|ecco perché"
+          ],
+          "modelAnswer": "Se potessi cambiare una cosa, metterei molte più panchine. Sembra una sciocchezza, ma senza panchine la città diventa un posto dove si passa e basta. Apro una parentesi: da bambini, davanti a casa nostra ce n'era una sola, e ci si sedevano a turno tre generazioni. Non c'era bisogno di darsi appuntamento. Dicevo, le panchine: costano poco, non fanno rumore e servono a chiunque, dagli anziani ai corrieri. Certo, qualcuno teme la confusione la sera. Ma una piazza vuota non è più sicura, anzi. Insomma, prima di progettare grandi opere, io comincerei da lì."
+        }
+      ]
+    },
+    {
+      "id": "c1-12-l5",
+      "title": "Suonare italiano",
+      "minutes": 10,
+      "goal": "You can hear and use the stress, the doubling and the small words that carry the feeling of a sentence.",
+      "takeaway": "The word you weigh changes the meaning: l'ho detto IO, io l'ho DETTO. And after a, da, è, più the next consonant doubles: a_ccasa.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con la parola che esprime sorpresa.",
+          "sentence": "Ma ___! Davvero hai vinto tu?",
+          "answers": [
+            "dai",
+            "va'",
+            "va"
+          ],
+          "explanation": "Ma dai! shows surprise or disbelief, depending on the melody."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Il peso delle parole",
+          "body": "Italian moves the important word to the end, or gives it more weight.\n\n| frase | che cosa vuol dire |\n|---|---|\n| L'ho detto ==io==. | It was me, not somebody else. |\n| Io l'ho ==detto==. | I did say it: nobody listened. |\n| Le chiavi le ha ==Marta==. | Marta, not me. |\n\nIn the standard pronunciation some short words double the next consonant: **a, da, è, più, tra, che, ho, ha** and words stressed on the last vowel.\n\n| scrivi | senti |\n|---|---|\n| a casa | accàsa |\n| è vero | evvéro |\n| più tardi | piuttàrdi |\n\n> In the north many people do not double here. You will be understood either way, but you need to recognise it.",
+          "examples": [
+            {
+              "it": "Vado a casa.",
+              "en": "I'm going home. (you hear: accasa)"
+            },
+            {
+              "it": "È vero, l'ha detto lei.",
+              "en": "It's true, she was the one who said it."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli: che cosa sottintende?",
+          "audioText": "L'ho pagato io, il conto.",
+          "question": "Che cosa si capisce?",
+          "options": [
+            "Il conto era molto caro.",
+            "Ha pagato chi parla, non qualcun altro.",
+            "Il conto non è ancora stato pagato."
+          ],
+          "answer": 1,
+          "explanation": "Io comes after the verb, in the strong position: it was me."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l5-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli: che cosa sottintende?",
+          "audioText": "Io il conto l'ho pagato.",
+          "question": "Che cosa si capisce?",
+          "options": [
+            "Da parte mia è fatto, non so gli altri.",
+            "Ho pagato per tutti.",
+            "Vorrei pagare io."
+          ],
+          "answer": 0,
+          "explanation": "The weight falls on l'ho pagato, and io at the start sets the speaker apart from the others: my part is done."
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-12-l5-e05",
+          "stage": "practise",
+          "instruction": "Abbina la parolina al suo effetto.",
+          "pairs": [
+            {
+              "left": "Entra pure!",
+              "right": "dà un permesso con gentilezza"
+            },
+            {
+              "left": "Non è mica tardi.",
+              "right": "corregge quello che l'altro pensa"
+            },
+            {
+              "left": "Ma figurati!",
+              "right": "dice che non è un disturbo"
+            },
+            {
+              "left": "Eh, magari!",
+              "right": "esprime un desiderio poco probabile"
+            },
+            {
+              "left": "Vieni, dai.",
+              "right": "incoraggia"
+            }
+          ],
+          "explanation": "None of these words changes the facts. They tell the other person how you feel about them."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l5-e06",
+          "stage": "practise",
+          "instruction": "Completa: chi ascolta crede il contrario.",
+          "sentence": "Non sono ___ in ritardo: l'appuntamento è alle cinque.",
+          "answers": [
+            "mica",
+            "affatto",
+            "per niente",
+            "per nulla"
+          ],
+          "explanation": "Non… mica corrects what the other person seems to believe. Affatto and per niente are possible too, and more neutral."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l5-e07",
+          "stage": "practise",
+          "instruction": "In italiano standard senti la consonante doppia?",
+          "buckets": [
+            "sì, raddoppia",
+            "no"
+          ],
+          "items": [
+            {
+              "text": "a casa",
+              "bucket": 0
+            },
+            {
+              "text": "di casa",
+              "bucket": 1
+            },
+            {
+              "text": "più tardi",
+              "bucket": 0
+            },
+            {
+              "text": "è vero",
+              "bucket": 0
+            },
+            {
+              "text": "la casa",
+              "bucket": 1
+            },
+            {
+              "text": "sono veri",
+              "bucket": 1
+            },
+            {
+              "text": "tra noi",
+              "bucket": 0
+            }
+          ],
+          "explanation": "A, più, è and tra double the next consonant. Di, la and sono do not."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-12-l5-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Fai sentire le doppie: a casa, è tardi, ho da fare.",
+          "text": "Vado a casa, è tardi, e domani ho da fare.",
+          "translation": "I'm going home, it's late, and I've got things to do tomorrow."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-12-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Dai più peso a Marta e a io.",
+          "text": "Le chiavi le ha prese Marta, mica io!",
+          "translation": "It was Marta who took the keys, not me!"
+        },
+        {
+          "type": "shadow",
+          "id": "c1-12-l5-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ma figurati, resta pure quanto vuoi.",
+          "translation": "Don't mention it, stay as long as you like."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa mezzo minuto.",
+          "prompt": "Un amico è convinto che tu abbia dimenticato di prenotare il ristorante. In realtà hai prenotato, e chi doveva invitare gli altri era lui. Rispondi con calma e un po' di ironia: metti in evidenza chi ha fatto che cosa.",
+          "keywords": [
+            "ho prenotato|prenotato io|l'ho fatto|l'ho prenotato",
+            "tu|toccava a te|dovevi",
+            "mica|figurati|magari|pure|guarda|veramente"
+          ],
+          "modelAnswer": "Guarda che io il ristorante l'ho prenotato, e pure da una settimana: un tavolo per sei, alle otto e mezza. Gli inviti, invece, toccavano a te. Ti ricordi? L'hai detto tu: agli altri ci penso io. Non è mica un dramma, siamo ancora in tempo. Magari scrivi subito a tutti, così stasera non ceniamo in due a un tavolo per sei. Poi, figurati, per me va benissimo anche così: più dolce per noi!"
+        }
+      ]
+    },
+    {
+      "id": "c1-12-l6",
+      "title": "Frasi che reggono",
+      "minutes": 10,
+      "goal": "You can build one long sentence that holds together, and take apart one that doesn't.",
+      "takeaway": "Pur di, a meno che non, tanto più che, nella misura in cui: one main idea, the rest hanging from it. If you lose the subject, make two sentences.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Partiremo sabato, a meno che non ___ (nevicare).",
+          "answers": [
+            "nevichi"
+          ],
+          "explanation": "A meno che (non) + congiuntivo: unless. This non does not make the sentence negative."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-12-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Quattro cerniere",
+          "body": "| forma | vuole | significa |\n|---|---|---|\n| ==pur di== | infinito | willing to do anything to |\n| ==a costo di== | infinito | even if it means |\n| ==a meno che (non)==, ==salvo che== | congiuntivo | unless |\n| ==tanto più che== | indicativo | especially as |\n| ==nella misura in cui== | indicativo | to the extent that |\n\n> **Pur di** + infinito is a goal: *Pur di partire, dormirebbe in stazione.* **Pur** + gerundio is a concession: *Pur partendo presto, è arrivato tardi.*",
+          "examples": [
+            {
+              "it": "Pur di non litigare, ha pagato lui.",
+              "en": "He paid, just to avoid an argument."
+            },
+            {
+              "it": "Conviene decidere oggi, tanto più che domani l'ufficio è chiuso.",
+              "en": "We'd better decide today, especially as the office is closed tomorrow."
+            }
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-12-l6-e03",
+          "stage": "practise",
+          "instruction": "Scegli la forma adatta.",
+          "prompt": "___ non ammettere l'errore, ha riscritto tutta la relazione in una notte.",
+          "options": [
+            "Pur",
+            "Pur di",
+            "A meno che",
+            "Tanto più che"
+          ],
+          "answer": 1,
+          "explanation": "Pur di + infinito: that is how far somebody went for that goal."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-12-l6-e04",
+          "stage": "practise",
+          "instruction": "Completa con una sola parola.",
+          "sentence": "Finirò il lavoro stasera, a ___ di restare in ufficio fino a mezzanotte.",
+          "answers": [
+            "costo"
+          ],
+          "explanation": "A costo di + infinito: even at the price of. The subject stays the same."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-12-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli il verbo.",
+          "prompt": "Il progetto andrà avanti, salvo che il Comune non ___ idea.",
+          "options": [
+            "cambia",
+            "cambi",
+            "cambierebbe",
+            "ha cambiato"
+          ],
+          "answer": 1,
+          "explanation": "Salvo che (non) behaves like a meno che: congiuntivo."
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l6-e06",
+          "stage": "practise",
+          "instruction": "Unisci le due frasi: la seconda rafforza la prima.",
+          "source": "Ci conviene prendere il treno. In centro non si parcheggia.",
+          "cue": "Ci conviene prendere il treno, tanto…",
+          "answers": [
+            "Ci conviene prendere il treno, tanto più che in centro non si parcheggia."
+          ],
+          "explanation": "Tanto più che adds a further reason, a fact: indicativo.",
+          "hint": "tanto più…"
+        },
+        {
+          "type": "transform",
+          "id": "c1-12-l6-e07",
+          "stage": "practise",
+          "instruction": "Unisci le due frasi.",
+          "source": "La riunione si farà giovedì. Forse, però, la direttrice sarà assente.",
+          "cue": "La riunione si farà giovedì, a meno che…",
+          "answers": [
+            "La riunione si farà giovedì, a meno che la direttrice non sia assente.",
+            "La riunione si farà giovedì, a meno che la direttrice sia assente.",
+            "La riunione si farà giovedì, a meno che non sia assente la direttrice."
+          ],
+          "explanation": "A meno che takes the congiuntivo: sia assente.",
+          "hint": "sarà → …"
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-12-l6-e08",
+          "stage": "practise",
+          "instruction": "La frase regge, o si è persa per strada?",
+          "buckets": [
+            "regge",
+            "si è persa"
+          ],
+          "items": [
+            {
+              "text": "Pur di arrivare in tempo, hanno preso un taxi in quattro.",
+              "bucket": 0
+            },
+            {
+              "text": "Il motivo per cui, visto che pioveva, e quindi siamo rimasti.",
+              "bucket": 1
+            },
+            {
+              "text": "Il progetto piace, tanto più che costa poco.",
+              "bucket": 0
+            },
+            {
+              "text": "Coloro che hanno firmato, la proposta non gli è chiara.",
+              "bucket": 1
+            },
+            {
+              "text": "Accetto, a meno che non cambino le condizioni.",
+              "bucket": 0
+            },
+            {
+              "text": "Nella misura in cui il bilancio lo permette, assumeremo.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "The lost ones start with a subject or a cause and never give it a verb. In speech this is common and forgiven; in writing it is a mistake."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-12-l6-e09",
+          "stage": "practise",
+          "instruction": "Ascolta il messaggio e rispondi.",
+          "audioText": "Allora, per la festa: pur di non cucinare, mio fratello ha già ordinato tutto, a costo di spendere un patrimonio. Io un'insalata la porto lo stesso, a meno che non me lo vietiate, tanto più che nel suo ordine di verdura non c'è l'ombra.",
+          "question": "Perché chi parla porta un'insalata?",
+          "options": [
+            "Perché il fratello non sa cucinare.",
+            "Perché nell'ordine manca la verdura.",
+            "Perché ordinare costa troppo."
+          ],
+          "answer": 1,
+          "explanation": "Tanto più che gives the reason: non c'è l'ombra di verdura, not a trace of it."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-12-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Racconta fino a che punto tu, o una persona che conosci, andrebbe per non rinunciare a una cosa a cui tiene: il caffè del mattino, una partita, il silenzio. Usa pur di almeno una volta e di' anche dove sta il limite.",
+          "keywords": [
+            "pur di|a costo di",
+            "a meno che|salvo che|purché|a patto che|limite|mai"
+          ],
+          "modelAnswer": "Mia zia, pur di non rinunciare al caffè del mattino fatto con la moka, se la porta in valigia ovunque, anche in albergo. Una volta l'ha usata in campeggio sotto la pioggia, a costo di arrivare tardi alla gita. Nessuno osa protestare, tanto più che il caffè lo offre a tutti. Il limite, però, esiste: se qualcuno le lava la moka con il sapone, non c'è scusa che tenga. A meno che non sia un ospite, naturalmente: allora sorride, e la moka la ricompra di nascosto."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-12-l6-e11",
+          "stage": "use",
+          "prompt": "Questa frase si è persa per strada:\n\n«Siccome il servizio degli autobus, che gli abitanti usano ogni giorno e che è stato ridotto senza avvisare nessuno, per cui molti arrivano tardi, bisognerebbe che il Comune, dato che ci sono anche le scuole, una soluzione.»\n\nRiscrivila in modo chiaro (80–110 parole), dividendola dove serve. Aggiungi una proposta e una condizione.",
+          "minWords": 80,
+          "checklist": [
+            "Ogni frase ha un soggetto e un verbo principale.",
+            "Ho diviso le frasi troppo lunghe.",
+            "Ho usato almeno due tra: pur di, a costo di, a meno che, tanto più che, nella misura in cui.",
+            "Dopo a meno che ho usato il congiuntivo.",
+            "La proposta è chiara già alla prima lettura."
+          ],
+          "modelAnswer": "Il servizio degli autobus, che gli abitanti usano ogni giorno, è stato ridotto senza che nessuno venisse avvisato. Di conseguenza molti arrivano tardi al lavoro, e c'è chi, pur di essere puntuale, esce di casa un'ora prima. È una situazione che il Comune non può ignorare, tanto più che la linea serve anche due scuole.\n\nProponiamo di ripristinare almeno le corse tra le sette e le nove. A meno che non ci siano ostacoli tecnici, che in tal caso andrebbero spiegati, il cambiamento potrebbe partire già dal mese prossimo."
+        }
+      ]
+    }
+  ]
+}

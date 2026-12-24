@@ -612,5 +612,244 @@
    "it": "Ti aspetto, ma scrivimi un messaggio.",
    "en": "I'll wait for you, but text me."
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: it is going to rain, and Matteo wants to cook.",
+   "states": [
+    {
+     "id": "idea",
+     "say": [
+      "Il tempo è brutto, piove tutto il weekend. Vieni a cena da me: cucino io! Che cosa ti piace?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non mi piace",
+        "non mangio",
+        "sono allergico",
+        "sono allergica",
+        "vegetariano",
+        "vegetariana",
+        "senza"
+       ],
+       "next": "dish",
+       "reply": [
+        "Hai fatto bene a dirlo! Allora faccio una pasta con le verdure."
+       ]
+      },
+      {
+       "match": [
+        "pasta",
+        "pizza",
+        "lasagne",
+        "riso",
+        "risotto",
+        "spaghetti"
+       ],
+       "next": "dish",
+       "reply": [
+        "Quella la so fare! Più o meno."
+       ]
+      },
+      {
+       "match": [
+        "carne",
+        "pollo",
+        "pesce",
+        "verdure",
+        "verdura",
+        "insalata",
+        "zuppa"
+       ],
+       "next": "dish",
+       "reply": [
+        "Va bene, chiamo mia madre e chiedo la ricetta."
+       ]
+      },
+      {
+       "match": [
+        "tutto",
+        "quello che vuoi",
+        "uguale",
+        "decidi tu",
+        "non so"
+       ],
+       "next": "dish",
+       "reply": [
+        "Perfetto, allora faccio una sorpresa. Spero buona!"
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "non posso",
+        "preferisco uscire",
+        "ristorante"
+       ],
+       "next": "dish",
+       "reply": [
+        "Dai, piove! Ti prometto che non brucio niente."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Pasta, pesce, verdure?"
+     ],
+     "hint": "Say what you like: Mi piace la pasta. / Non mangio carne.",
+     "model": "Mi piace la pasta, ma non mangio carne.",
+     "otherwise": "dish",
+     "anything": true
+    },
+    {
+     "id": "dish",
+     "say": [
+      "E tu porti qualcosa? Il dolce, o da bere?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "dolce",
+        "torta",
+        "gelato",
+        "tiramisù",
+        "biscotti"
+       ],
+       "next": "day",
+       "reply": [
+        "Il dolce! La parte più importante."
+       ]
+      },
+      {
+       "match": [
+        "bere",
+        "vino",
+        "acqua",
+        "birra",
+        "succo"
+       ],
+       "next": "day",
+       "reply": [
+        "Perfetto, così io penso solo a cucinare."
+       ]
+      },
+      {
+       "match": [
+        "tutti e due",
+        "tutto"
+       ],
+       "next": "day",
+       "reply": [
+        "Tutti e due? Che gentilezza!"
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "non lo so",
+        "pane"
+       ],
+       "next": "day",
+       "reply": [
+        "Va bene, basta che porti la fame."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Il dolce o da bere?"
+     ],
+     "hint": "Say what you'll bring: Porto il dolce. / Porto da bere.",
+     "model": "Porto io il dolce.",
+     "otherwise": "day",
+     "anything": true
+    },
+    {
+     "id": "where",
+     "say": [
+      "Allora ti aspetto a casa mia. Ti ricordi dove abito, o ti mando l'indirizzo?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "mi ricordo",
+        "ricordo",
+        "lo so",
+        "so dov'è",
+        "conosco",
+        "sì"
+       ],
+       "next": "late",
+       "reply": [
+        "Che memoria!"
+       ]
+      },
+      {
+       "match": [
+        "indirizzo",
+        "mandami",
+        "manda",
+        "scrivimi",
+        "no",
+        "non mi ricordo",
+        "non ricordo"
+       ],
+       "next": "late",
+       "reply": [
+        "Te lo scrivo subito dopo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Ti mando l'indirizzo?"
+     ],
+     "hint": "Answer: Sì, mi ricordo. / Mandami l'indirizzo, per favore.",
+     "model": "Mandami l'indirizzo, per favore.",
+     "otherwise": "late"
+    },
+    {
+     "id": "late",
+     "say": [
+      "E se la cena è un disastro, mangi lo stesso, vero?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "pizza",
+        "ordiniamo",
+        "mai"
+       ],
+       "next": "bye",
+       "reply": [
+        "Hai ragione: allora ordiniamo una pizza!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "mangio tutto",
+        "tranquillo",
+        "va bene",
+        "non ti preoccupare",
+        "figurati"
+       ],
+       "next": "bye",
+       "reply": [
+        "Che amicizia!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Mangi lo stesso?"
+     ],
+     "hint": "Reassure him: Certo, non ti preoccupare!",
+     "model": "Certo, non ti preoccupare!",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
  ]
 }

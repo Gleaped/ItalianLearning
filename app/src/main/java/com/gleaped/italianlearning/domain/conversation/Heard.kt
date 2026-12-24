@@ -242,6 +242,9 @@ class Heard private constructor(
             return when (tokens[i]) {
                 in CHOOSERS, "decidi", "decida", "scegli", "scelga" -> before != "non"
                 "anche" -> tokens.getOrNull(i + 1) == "se"
+                // "Non è che non voglia, è che mi vergogno": the real reason comes after the second "è che".
+                "e" -> tokens.getOrNull(i + 1) == "che" && before != "non" && "non" in tokens.subList(0, i)
+                "solo" -> tokens.getOrNull(i + 1) == "che"
                 // "Venerdì lavoro sabato va bene": the second day opens a thought of its own.
                 in WEEKDAYS -> tokens.subList(0, i).let { said -> said.any { it in WEEKDAYS } && (said.indexOfLast { it in WEEKDAYS } + 1..said.lastIndex).any { busyAt(said, it) } }
                 in NEW_SENTENCE -> before !in SUBORDINATE && tokens.subList(0, i).lastIndexOf("non").let { it >= 0 && i - it >= 3 }

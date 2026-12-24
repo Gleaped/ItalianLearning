@@ -527,5 +527,123 @@
     "Sì, oggi c'è il dieci per cento di sconto."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: your size is sold out.",
+   "states": [
+    {
+     "id": "colour",
+     "say": [
+      "Ah, un momento… In questa taglia la giacca blu è finita. Ho quella verde, oppure la ordino per sabato. Che cosa preferisce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "verde",
+        "quella verde",
+        "provo",
+        "provare"
+       ],
+       "next": "try",
+       "reply": [
+        "Il verde è un colore originale."
+       ]
+      },
+      {
+       "match": [
+        "ordinare",
+        "ordina",
+        "ordini",
+        "sabato",
+        "aspetto",
+        "blu",
+        "aspettare"
+       ],
+       "next": "order",
+       "reply": [
+        "Va bene, la ordino subito."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "lascio perdere",
+        "un'altra volta",
+        "nero",
+        "nera",
+        "altro"
+       ],
+       "next": "try",
+       "reply": [
+        "Allora provi quella nera, è l'ultima."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene"
+       ],
+       "next": "try",
+       "reply": [
+        "Allora provi quella verde."
+       ]
+      }
+     ],
+     "reprompt": [
+      "La verde oggi, o la blu sabato?"
+     ],
+     "hint": "Choose: Provo quella verde. / Preferisco ordinare quella blu.",
+     "model": "Provo quella verde, grazie.",
+     "otherwise": "try"
+    },
+    {
+     "id": "order",
+     "say": [
+      "Mi lascia un nome e un numero di telefono? La chiamo quando arriva."
+     ],
+     "expect": [
+      {
+       "match": [
+        "nome",
+        "numero",
+        "sono",
+        "mi chiamo",
+        "tre",
+        "telefono",
+        "tre tre",
+        "zero",
+        "ecco"
+       ],
+       "next": "bye",
+       "reply": [
+        "Perfetto, ho scritto tutto."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "passo io",
+        "torno",
+        "vengo"
+       ],
+       "next": "bye",
+       "reply": [
+        "Va bene, allora La aspetto sabato."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Come si chiama?"
+     ],
+     "hint": "Give a name and a number: Mi chiamo Kim, il numero è…",
+     "model": "Mi chiamo Kim, il numero è tre, quattro, sette, zero, uno, due.",
+     "otherwise": "bye",
+     "anything": true
+    }
+   ]
+  }
  ]
 }

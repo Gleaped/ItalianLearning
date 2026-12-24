@@ -372,7 +372,8 @@ class LessonViewModel(
         val attempts = container.learning.attemptsNow()
         val finished = container.learning.completedLessonIds.first()
         val picked = SpeakingMix.pick(
-            candidates = SpeakingMix.candidates(content.units.values, finished) + SpeakingMix.roleplayTurns(content.units.values, finished),
+            candidates = SpeakingMix.candidates(content.units.values, finished) + SpeakingMix.roleplayTurns(content.units.values, finished) +
+                container.speakingQuestions(content.units.values, finished),
             lastAsked = attempts.groupBy { it.lessonId to it.exerciseIndex }.mapValues { (_, a) -> a.maxOf { it.epochDay } },
             today = today,
             random = Random(System.nanoTime()),

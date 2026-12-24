@@ -442,5 +442,197 @@
     "Con la copia della denuncia può rifare i documenti in Comune."
    ]
   }
+ ],
+ "twists": [
+  {
+   "setting": "This time: somebody has just handed something in.",
+   "states": [
+    {
+     "id": "form",
+     "say": [
+      "Aspetti un momento. Mezz'ora fa qualcuno ci ha portato delle cose trovate in stazione. Per essere sicuri che siano le Sue, mi dica un dettaglio che conosce solo Lei."
+     ],
+     "expect": [
+      {
+       "match": [
+        "nome",
+        "foto",
+        "fotografia",
+        "iniziali",
+        "scritto",
+        "scritta",
+        "adesivo",
+        "disegno",
+        "scontrino",
+        "biglietto",
+        "chiave",
+        "chiavi",
+        "portachiavi"
+       ],
+       "next": "found",
+       "reply": [
+        "Un attimo che guardo… Sì, eccolo qui!"
+       ]
+      },
+      {
+       "match": [
+        "rotto",
+        "rotta",
+        "graffio",
+        "macchia",
+        "graffiato",
+        "vecchio",
+        "vecchia",
+        "nuovo",
+        "nuova",
+        "colore",
+        "nero",
+        "nera",
+        "rosso",
+        "rossa",
+        "blu",
+        "verde",
+        "marrone",
+        "bianco",
+        "bianca",
+        "grigio",
+        "grigia"
+       ],
+       "next": "found",
+       "reply": [
+        "Vediamo… Sì, corrisponde."
+       ]
+      },
+      {
+       "match": [
+        "non so",
+        "non mi ricordo",
+        "non lo so",
+        "non ricordo",
+        "niente"
+       ],
+       "next": "notfound",
+       "reply": [
+        "Non si preoccupi, è normale essere agitati."
+       ]
+      }
+     ],
+     "reprompt": [
+      "C'era una foto, un nome, un graffio?"
+     ],
+     "hint": "Describe one detail: Dentro c'è una foto di mia sorella.",
+     "model": "Dentro c'è una foto di mia sorella con un cane.",
+     "otherwise": "notfound",
+     "open": true,
+     "minContent": 1
+    },
+    {
+     "id": "found",
+     "say": [
+      "È incredibile, l'ha portato una ragazza che non ha voluto lasciare il nome. Manca qualcosa?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "c'è tutto",
+        "tutto",
+        "a posto",
+        "niente",
+        "che fortuna",
+        "meno male",
+        "grazie",
+        "non manca niente"
+       ],
+       "next": "happy",
+       "reply": [
+        "Che bella notizia, ogni tanto ci vuole."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "manca",
+        "mancano",
+        "soldi",
+        "euro",
+        "non c'è",
+        "non ci sono",
+        "carta"
+       ],
+       "next": "sadform",
+       "reply": [
+        "Allora scriviamo nella denuncia solo quello che manca."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Controlli bene: c'è tutto?"
+     ],
+     "hint": "Say if anything is missing: C'è tutto, che fortuna! / Mancano i soldi.",
+     "model": "C'è tutto, che fortuna!",
+     "otherwise": "happy",
+     "goal": true
+    },
+    {
+     "id": "notfound",
+     "say": [
+      "Allora guardiamo insieme: ci sono un paio di guanti, un libro e un mazzo di chiavi. C'è qualcosa di Suo?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "sì",
+        "guanti",
+        "libro",
+        "chiavi",
+        "mazzo",
+        "quello",
+        "quelle"
+       ],
+       "next": "happy",
+       "reply": [
+        "Benissimo, almeno questo è tornato a casa."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "niente",
+        "purtroppo",
+        "non c'è",
+        "non sono miei",
+        "non sono le mie"
+       ],
+       "next": "sadform",
+       "reply": [
+        "Peccato. Allora continuiamo con la denuncia."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Riconosce qualcosa?"
+     ],
+     "hint": "Say yes or no: No, purtroppo non è mio.",
+     "model": "No, purtroppo non c'è niente di mio.",
+     "otherwise": "sadform",
+     "goal": true
+    },
+    {
+     "id": "happy",
+     "say": [
+      "Una firma qui e può andare. Buona giornata, e tenga gli occhi aperti!"
+     ],
+     "end": true
+    },
+    {
+     "id": "sadform",
+     "say": [
+      "Ecco la Sua copia della denuncia. Se troviamo altro, La chiamiamo noi. Buona giornata."
+     ],
+     "end": true
+    }
+   ]
+  }
  ]
 }

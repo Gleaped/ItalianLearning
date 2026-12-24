@@ -22,6 +22,9 @@ import com.gleaped.italianlearning.data.oral.OralRepository
 import com.gleaped.italianlearning.data.oral.OralPaperRepository
 import com.gleaped.italianlearning.data.conversation.ConversationRepository
 import com.gleaped.italianlearning.data.writing.WritingRepository
+import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.domain.practice.MixCandidate
+import com.gleaped.italianlearning.domain.practice.SpeakingQuestions
 import com.gleaped.italianlearning.speech.TtsManager
 import com.gleaped.italianlearning.speech.VoicePack
 import com.gleaped.italianlearning.speech.ParakeetEngine
@@ -32,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Hand-wired dependencies; the app is small enough not to need a DI framework. */
 class AppContainer(context: Context) {
@@ -59,6 +63,11 @@ class AppContainer(context: Context) {
     /** Answers of finished conversations that come back in "Parla". */
     val sayAgain: com.gleaped.italianlearning.data.practice.SayAgainRepository by lazy {
         com.gleaped.italianlearning.data.practice.SayAgainRepository(appContext)
+    }
+    /** The questions of "Parla" beside those of the lessons, open to this learner now. */
+    suspend fun speakingQuestions(units: Collection<CourseUnit>, completedLessonIds: Set<String>): List<MixCandidate> = withContext(Dispatchers.IO) {
+        val text = runCatching { appContext.assets.open("practice/questions.txt").bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrDefault("")
+        SpeakingQuestions.open(SpeakingQuestions.parse(text), units, completedLessonIds, settings.current().startLevel)
     }
     val learning: LearningRepository by lazy { LearningRepository(database) }
     val reminderScheduler: ReminderScheduler by lazy {
