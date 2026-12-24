@@ -131,10 +131,17 @@ fun FluencyScreen(
             phase = FluencyPhase.SPEAKING
         } else {
             problem = "The microphone could not be opened. Another app may be using it."
+            // The round is still to be told: it waits, instead of being passed over.
+            if (round > 0) phase = FluencyPhase.PAUSED
         }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) beginRound() else problem = "The microphone is needed to measure your speech. You can allow it in the phone's app settings."
+        if (granted) {
+            beginRound()
+        } else {
+            problem = "The microphone is needed to measure your speech. You can allow it in the phone's app settings."
+            if (round > 0) phase = FluencyPhase.PAUSED
+        }
     }
     fun start() {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) beginRound()

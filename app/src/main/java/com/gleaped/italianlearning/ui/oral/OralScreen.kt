@@ -232,7 +232,8 @@ fun OralScreen(onBack: () -> Unit) {
                             }
                             container.appScope.launch { container.learning.recordExtraPractice(1) }
                             scores.clear()
-                            recorder.stopPlayback()
+                            // Gone with its task: a next one spoken without recording must not play this one back.
+                            recorder.release()
                             if (last) {
                                 step = Step.DONE
                             } else {
@@ -246,7 +247,7 @@ fun OralScreen(onBack: () -> Unit) {
 
                 Step.DONE -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
-                    val all = roundScores.values.toList()
+                    val all = roundScores.values.filter { it.isNotEmpty() }
                     if (all.isEmpty()) {
                         Text("You did not score yourself this time, so nothing was saved.", style = MaterialTheme.typography.bodyMedium)
                     } else {

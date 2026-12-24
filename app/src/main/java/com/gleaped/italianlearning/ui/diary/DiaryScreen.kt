@@ -111,7 +111,8 @@ fun DiaryScreen(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            if (today < LocalDate.now().toEpochDay()) {
+            val yesterdays = today < LocalDate.now().toEpochDay()
+            if (yesterdays && (todayEntry == null || editing)) {
                 Text(
                     "La pagina di ieri. You began this yesterday; today's question comes when it is saved.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -126,7 +127,7 @@ fun DiaryScreen(
             )
 
             if (todayEntry != null && !editing) {
-                Text("Oggi", style = MaterialTheme.typography.titleLarge)
+                Text(if (yesterdays) "Ieri" else "Oggi", style = MaterialTheme.typography.titleLarge)
                 EntryCard(todayEntry, expanded = true)
                 WritingNotes(todayEntry.latest)
                 OutlinedButton(
@@ -135,7 +136,19 @@ fun DiaryScreen(
                         editing = true
                     },
                     modifier = Modifier.fillMaxWidth(),
-                ) { Text("Edit today's entry") }
+                ) { Text(if (yesterdays) "Edit this entry" else "Edit today's entry") }
+                // Yesterday's text is done: today has a question of its own.
+                if (yesterdays) {
+                    OutlinedButton(
+                        onClick = {
+                            val now = LocalDate.now().toEpochDay()
+                            today = now
+                            shift = 0
+                            draft = drafts.read(Diary.idFor(now))
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("La domanda di oggi") }
+                }
                 onFinished?.let { CheckButton(enabled = true, onClick = it, label = finishLabel) }
             } else {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
