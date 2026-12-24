@@ -52,6 +52,9 @@ TALKER_CODES = "abcdef"
 # How often a line with a wrongly stressed word is recorded again.
 REPAIRS = 4
 
+# Each run tries its luck anew: a line recorded again because it came out wrong must not come out the same.
+RUN = os.environ.get("GITHUB_RUN_NUMBER", "")
+
 CONFIG = json.loads(VOICES_FILE.read_text(encoding="utf-8"))
 VOICE_DEFS = CONFIG["voices"]
 WOMEN, MEN, TALKERS = CONFIG["women"], CONFIG["men"], CONFIG["talkers"]
@@ -741,7 +744,7 @@ class Cloner:
         """One batch of [texts] in [voice]; returns (list of float arrays or None where implausible, sr).
         With [accents] the model reads "sàbato": of 54 lines it used to stress wrongly, it then got 85% right at once
         instead of 50%, with every word still clear (Dec 24)."""
-        seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}".encode()).hexdigest()[:8], 16))
+        seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}|{RUN}".encode()).hexdigest()[:8], 16))
         wavs, sr = self.model.generate_voice_clone(
             text=[stress.with_accents(t) if accents else t for t in texts],
             language=[LANGUAGE] * len(texts),
