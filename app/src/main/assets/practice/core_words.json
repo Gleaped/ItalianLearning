@@ -4988,7 +4988,6 @@
   {"lemma": "atletico", "pos": "adj", "meaning": "athletic", "example": "Ha un fisico atletico."},
   {"lemma": "pagano", "pos": "adj", "meaning": "pagan", "example": "Era un tempio pagano."},
   {"lemma": "agitare", "pos": "verb", "meaning": "to shake", "example": "Agitare bene prima dell'uso."},
-  {"lemma": "laureare", "pos": "verb", "front": "laurearsi", "meaning": "to graduate", "example": "Si è laureata in medicina."},
   {"lemma": "interfaccia", "pos": "noun", "meaning": "interface", "example": "L'interfaccia è semplice da usare."},
   {"lemma": "succhiare", "pos": "verb", "meaning": "to suck", "example": "Il bambino si succhia il pollice."},
   {"lemma": "dispetto", "pos": "adj", "front": "dispetto (m.)", "meaning": "spiteful trick; (a dispetto di) in spite of", "example": "Lo ha fatto per dispetto."},

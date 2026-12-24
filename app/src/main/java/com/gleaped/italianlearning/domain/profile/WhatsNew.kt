@@ -73,6 +73,7 @@ object WhatsNew {
         WhatsNewNote(62, "New: six more people to talk to, among them a plumber with no time and a nurse in the emergency room, and scenes you know can go differently the second time. The microphone waits while you think, and what went wrong in a conversation comes back another day in Parla. On a walk, In cammino can now ask you questions."),
         WhatsNewNote(63, "New: every other day the plan starts with talking and leaves the cards for last, and there are fewer of them. The last days before an exam are calm. Two first conversations for beginners, and a C1 unit on weighing the news, figures and holding the floor."),
         WhatsNewNote(65, "New: the daily word cards go on. 2,500 more words, up to the 6,000 most common of Italian, now have a short, clear meaning and an everyday sentence written for this app, and the dictionary shows them first. Cards you already have are updated by themselves."),
+        WhatsNewNote(66, "New: Guarda e racconta. Six new pictures to describe (the beach, a trattoria, moving day, a bus stop in the rain, a shared garden, an office at half past seven), with six lessons from A2 to B2, and two more full papers for the CELI 3 oral. There are seven now."),
     )
 
     /** The newest note the learner has not dismissed yet. */

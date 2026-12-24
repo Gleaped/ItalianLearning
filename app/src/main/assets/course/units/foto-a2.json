@@ -1,0 +1,423 @@
+{
+  "id": "foto-a2",
+  "level": "A2",
+  "title": "Guarda e racconta",
+  "format": 2,
+  "module": "a2-m3",
+  "objective": "By the end you can describe a picture in five or six simple sentences.",
+  "grammarFocus": "C'è and ci sono, place words, stare + gerundio.",
+  "remedialUnitIds": [],
+  "lessons": [
+    {
+      "id": "foto-a2-l1",
+      "title": "Una giornata al mare",
+      "minutes": 9,
+      "goal": "You can say what there is in a picture and where.",
+      "takeaway": "First where you are, then who is there, then what they are doing.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-a2-l1-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "Start with the place, then go from left to right.\n\n- **C'è** + one thing, **ci sono** + more than one\n- **a sinistra, al centro, a destra, in fondo**\n- **sta leggendo** = is reading, right now",
+          "examples": [
+            {
+              "it": "C'è una ragazza sotto l'ombrellone.",
+              "en": "There is a girl under the beach umbrella."
+            },
+            {
+              "it": "In fondo si vede un faro.",
+              "en": "In the background you can see a lighthouse."
+            }
+          ],
+          "image": "spiaggia",
+          "imageText": "Una spiaggia in una giornata di sole. A sinistra, sotto un ombrellone rosso, una ragazza con il cappello legge un libro. Al centro due bambini fanno un castello di sabbia. A destra un uomo vende gelati. Nel mare ci sono una persona che nuota e una barca a vela; in fondo si vede un faro."
+        },
+        {
+          "type": "speak_repeat",
+          "id": "foto-a2-l1-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti.",
+          "text": "Al centro ci sono due bambini.",
+          "translation": "In the middle there are two children."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-a2-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "l'ombrellone",
+              "right": "beach umbrella"
+            },
+            {
+              "left": "la sabbia",
+              "right": "sand"
+            },
+            {
+              "left": "la barca a vela",
+              "right": "sailing boat"
+            },
+            {
+              "left": "il faro",
+              "right": "lighthouse"
+            },
+            {
+              "left": "il gelato",
+              "right": "ice cream"
+            }
+          ],
+          "explanation": "Ombrello keeps off the rain; ombrellone, the big one, keeps off the sun."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-a2-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "A sinistra una ragazza legge un libro. Al centro due bambini giocano con la sabbia. A destra un uomo vende gelati.",
+          "text": "A ___ una ragazza legge un libro. Al ___ due bambini giocano con la sabbia. A ___ un uomo vende gelati.",
+          "answers": [
+            "sinistra",
+            "centro",
+            "destra"
+          ],
+          "explanation": "A sinistra, a destra, but al centro, with the article."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-a2-l1-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "In acqua ___ una persona che nuota.",
+          "options": [
+            "c'è",
+            "ci sono",
+            "è"
+          ],
+          "answer": 0,
+          "explanation": "One person: c'è."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-a2-l1-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "Sotto l'ombrellone una ragazza sta ___ un libro. (leggere)",
+          "answers": [
+            "leggendo"
+          ],
+          "explanation": "Stare + gerundio: verbs in -ere take -endo."
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-a2-l1-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "The children are making a sandcastle.",
+          "tiles": [
+            "I",
+            "bambini",
+            "stanno",
+            "facendo",
+            "un",
+            "castello",
+            "di",
+            "sabbia"
+          ],
+          "distractors": [
+            "fanno",
+            "facendi"
+          ],
+          "explanation": "Fare has the gerundio facendo."
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-a2-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Buongiorno! Vorrei un cono piccolo con due gusti, pistacchio e pesca. Quant'è?",
+          "question": "What does the customer want?",
+          "options": [
+            "A small cone with two flavours",
+            "A big cup with pistachio only",
+            "Two cones, one of them peach"
+          ],
+          "answer": 0,
+          "explanation": "Un cono is a cone, una coppetta is a cup. I gusti are the flavours."
+        },
+        {
+          "type": "translate",
+          "id": "foto-a2-l1-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "There is a boat on the sea.",
+          "answers": [
+            "C'è una barca sul mare.",
+            "C'è una barca nel mare.",
+            "C'è una barca in mare.",
+            "Sul mare c'è una barca.",
+            "In mare c'è una barca.",
+            "Nel mare c'è una barca."
+          ],
+          "explanation": "One boat: c'è. Su + il becomes sul."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-a2-l1-e10",
+          "stage": "use",
+          "instruction": "Descrivi la foto a voce, in 5 o 6 frasi.",
+          "prompt": "Dove siamo? Chi c'è? Che cosa fanno?",
+          "keywords": [
+            "spiaggia|mare",
+            "c'è|ci sono|vedo|si vede",
+            "sinistra|centro|destra|fondo",
+            "legge|leggendo|gioca|giocano|giocando|vende|vendendo|nuota|nuotando|castello"
+          ],
+          "modelAnswer": "Siamo in spiaggia e c'è il sole. A sinistra c'è una ragazza sotto l'ombrellone: sta leggendo un libro. Al centro ci sono due bambini che fanno un castello di sabbia. A destra un uomo vende gelati. Una persona nuota e in mare c'è una barca a vela. In fondo si vede un faro.",
+          "explanation": "Place, people, actions, background: the same order works for any picture.",
+          "image": "spiaggia",
+          "imageText": "Una spiaggia in una giornata di sole. A sinistra, sotto un ombrellone rosso, una ragazza con il cappello legge un libro. Al centro due bambini fanno un castello di sabbia. A destra un uomo vende gelati. Nel mare ci sono una persona che nuota e una barca a vela; in fondo si vede un faro."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-a2-l1-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, in 2 o 3 frasi.",
+          "prompt": "E tu? Che cosa fai di solito quando vai al mare?",
+          "keywords": [
+            "mare|spiaggia|vado|acqua|sole",
+            "leggo|nuoto|gioco|mangio|dormo|cammino|prendo|faccio|passeggio|sto"
+          ],
+          "modelAnswer": "Di solito vado al mare con gli amici. Nuoto un po' e poi leggo sotto l'ombrellone. Alla fine mangio sempre un gelato.",
+          "explanation": "Di solito + present tense: what you usually do."
+        }
+      ]
+    },
+    {
+      "id": "foto-a2-l2",
+      "title": "Cena in trattoria",
+      "minutes": 9,
+      "goal": "You can describe people at a table and guess who they are.",
+      "takeaway": "Forse and secondo me turn what you see into a little story.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-a2-l2-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "Say what you see, then what you think.\n\n- **Forse** è il loro anniversario. (maybe)\n- **Secondo me** sono fidanzati. (I think)\n- **perché** + your reason",
+          "examples": [
+            {
+              "it": "Secondo me è estate, perché mangiano fuori.",
+              "en": "I think it is summer, because they are eating outside."
+            },
+            {
+              "it": "Sotto il tavolo c'è un gatto nero.",
+              "en": "Under the table there is a black cat."
+            }
+          ],
+          "image": "trattoria",
+          "imageText": "La sera, davanti a una trattoria con le finestre illuminate. A sinistra una famiglia con una bambina mangia a un tavolo, e sotto c'è un gatto nero. Al centro un cameriere porta due pizze. A destra un uomo e una donna bevono vino rosso a lume di candela. Ci sono la luna e una fila di luci."
+        },
+        {
+          "type": "speak_repeat",
+          "id": "foto-a2-l2-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti.",
+          "text": "Il cameriere sta portando due pizze.",
+          "translation": "The waiter is bringing two pizzas."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-a2-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "il cameriere",
+              "right": "waiter"
+            },
+            {
+              "left": "la tovaglia",
+              "right": "tablecloth"
+            },
+            {
+              "left": "la candela",
+              "right": "candle"
+            },
+            {
+              "left": "il bicchiere",
+              "right": "glass"
+            },
+            {
+              "left": "la luna",
+              "right": "moon"
+            }
+          ],
+          "explanation": "La tovaglia covers the table; il tovagliolo is the napkin."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-a2-l2-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "È sera e fuori ci sono molte luci. Sotto il tavolo c'è un gatto. Davanti alla porta il cameriere porta due pizze.",
+          "text": "È sera e fuori ci sono molte ___. ___ il tavolo c'è un gatto. ___ alla porta il cameriere porta due pizze.",
+          "answers": [
+            "luci",
+            "Sotto",
+            "Davanti"
+          ],
+          "explanation": "Sotto il tavolo needs no preposition; davanti takes a: davanti alla porta."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-a2-l2-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Il gatto è ___ il tavolo.",
+          "options": [
+            "sopra di",
+            "sotto",
+            "davanti"
+          ],
+          "answer": 1,
+          "explanation": "Sotto il tavolo. Davanti would need a: davanti al tavolo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-a2-l2-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "L'uomo e la donna a destra stanno ___ vino rosso. (bere)",
+          "answers": [
+            "bevendo"
+          ],
+          "explanation": "Bere is irregular: bevendo, like bevo."
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-a2-l2-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "I think it's their anniversary.",
+          "tiles": [
+            "Secondo",
+            "me",
+            "è",
+            "il",
+            "loro",
+            "anniversario"
+          ],
+          "distractors": [
+            "penso",
+            "suo"
+          ],
+          "explanation": "Loro keeps the article: il loro anniversario.",
+          "accepted": [
+            "È il loro anniversario secondo me"
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-a2-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "— Avete già scelto? — Sì, per me gli spaghetti e per la bambina una pizza margherita. — E da bere? — Una bottiglia d'acqua naturale, grazie.",
+          "question": "What do they order to drink?",
+          "options": [
+            "Red wine",
+            "Still water",
+            "A lemonade for the child"
+          ],
+          "answer": 1,
+          "explanation": "Acqua naturale is still water; acqua frizzante is sparkling."
+        },
+        {
+          "type": "translate",
+          "id": "foto-a2-l2-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "They are eating outside because it's hot.",
+          "answers": [
+            "Mangiano fuori perché fa caldo.",
+            "Stanno mangiando fuori perché fa caldo.",
+            "Mangiano all'aperto perché fa caldo.",
+            "Stanno mangiando all'aperto perché fa caldo."
+          ],
+          "explanation": "Fa caldo for the weather, never è caldo."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-a2-l2-e10",
+          "stage": "use",
+          "instruction": "Descrivi la foto a voce, in 5 o 6 frasi. Aggiungi una tua ipotesi.",
+          "prompt": "Dove siamo? Chi c'è? Secondo te, chi sono le due persone a destra?",
+          "keywords": [
+            "trattoria|ristorante",
+            "sera|luna|luci|notte",
+            "cameriere|pizze|pizza|famiglia|bambina|gatto|vino",
+            "forse|secondo me|penso|credo"
+          ],
+          "modelAnswer": "È sera e siamo davanti a una trattoria. Ci sono la luna e molte luci. A sinistra una famiglia sta mangiando e sotto il tavolo c'è un gatto nero. Al centro il cameriere porta due pizze. A destra un uomo e una donna bevono vino rosso. Secondo me sono fidanzati e forse è il loro anniversario, perché c'è una candela.",
+          "explanation": "What you see first, then your guess with perché.",
+          "image": "trattoria",
+          "imageText": "La sera, davanti a una trattoria con le finestre illuminate. A sinistra una famiglia con una bambina mangia a un tavolo, e sotto c'è un gatto nero. Al centro un cameriere porta due pizze. A destra un uomo e una donna bevono vino rosso a lume di candela. Ci sono la luna e una fila di luci."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-a2-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, in 2 o 3 frasi.",
+          "prompt": "Racconta l'ultima volta che hai mangiato fuori: dove, con chi, che cosa hai preso?",
+          "keywords": [
+            "sono andato|sono andata|siamo andati|siamo andate|ho mangiato|abbiamo mangiato|ho cenato|abbiamo cenato",
+            "con|da solo|da sola",
+            "ho preso|ho mangiato|abbiamo preso|abbiamo mangiato|ho ordinato|abbiamo ordinato"
+          ],
+          "modelAnswer": "Sabato ho cenato in una pizzeria con mio fratello. Ho preso una pizza ai funghi e lui le lasagne. Abbiamo mangiato molto bene.",
+          "explanation": "Passato prossimo for one evening that is over."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "l'ombrellone (m.)",
+      "en": "beach umbrella"
+    },
+    {
+      "it": "il castello di sabbia",
+      "en": "sandcastle"
+    },
+    {
+      "it": "la barca a vela",
+      "en": "sailing boat"
+    },
+    {
+      "it": "il faro",
+      "en": "lighthouse"
+    },
+    {
+      "it": "in fondo",
+      "en": "in the background, at the far end"
+    },
+    {
+      "it": "la tovaglia",
+      "en": "tablecloth"
+    },
+    {
+      "it": "a lume di candela",
+      "en": "by candlelight"
+    },
+    {
+      "it": "illuminato",
+      "en": "lit up"
+    }
+  ],
+  "grammarTips": []
+}
