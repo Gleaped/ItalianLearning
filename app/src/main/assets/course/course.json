@@ -602,9 +602,18 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-16",
       "level": "C1",
       "order": 15,
+      "title": "Sfumature di grammatica",
+      "summary": "Fine points that give Italian its shades: un vecchio amico, finire per, volevo chiederle, quando si è stanchi, and a character's thoughts in a story.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 16,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -757,7 +766,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 16,
+      "order": 17,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,
