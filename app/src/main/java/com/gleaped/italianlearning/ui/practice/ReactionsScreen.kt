@@ -59,7 +59,12 @@ private const val MIC_DELAY_MS = 250L
  * writing, with two reactions that fit. A line missed comes back another day.
  */
 @Composable
-fun ReactionsScreen(onBack: () -> Unit) {
+fun ReactionsScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: it then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val tts = container.tts
@@ -252,8 +257,8 @@ fun ReactionsScreen(onBack: () -> Unit) {
                         onAgain = { start() },
                         changeLabel = "Read how it works",
                         onChange = { phase = ReactPhase.SETUP },
-                        onFinished = null,
-                        finishLabel = "",
+                        onFinished = onFinished,
+                        finishLabel = finishLabel,
                         onBack = onBack,
                     )
                 }

@@ -224,7 +224,13 @@ object DayPlan {
         // The longer session always ends in a conversation, the normal one every other time.
         val scene = length == SessionLength.FULL || slot % 2 == 1
         // Once in eight sessions, from A2, the same story told three times.
-        val speaking = if (!scene && slot == 4 && d.speakAvailable && d.canSpeak && d.level != StartLevel.A1.id) FLUENCY else speaking(d, preferScene = scene)
+        // On another of the eight, instead of lines to say, news to react to at once.
+        val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
+        val speaking = when {
+            slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
+            slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
+            else -> speaking(d, preferScene = scene)
+        }
         if (isExamTurn(d)) {
             val n = d.round / examEvery(d)
             if (n % EXAM_TURNS == 1 && d.canSpeak) {
@@ -285,6 +291,7 @@ object DayPlan {
 
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
+    private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val OWN_WORDS = listOf(
@@ -399,6 +406,7 @@ object DayPlan {
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
+            REACTIONS.takeIf { d.level != StartLevel.A1.id },
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]

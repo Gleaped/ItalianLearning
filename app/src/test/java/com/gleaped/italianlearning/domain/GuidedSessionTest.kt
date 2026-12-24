@@ -60,6 +60,7 @@ class GuidedSessionTest {
             assertEquals(25, p.first { it.kind == StepKind.REVIEW }.cards)
         }
         assertEquals("fluency", plans[4].last().route)
+        assertEquals("reactions", plans[6].last().route)
         assertEquals(listOf(0, 1, 5, 7), turnsWith(StepKind.LESSON))
         // Older questions have a day of their own, however busy it is.
         assertEquals(listOf(4), turnsWith(StepKind.MIX))
@@ -420,7 +421,7 @@ class GuidedSessionTest {
     fun aLittleMoreIsNotAlwaysTheSame() {
         val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test
