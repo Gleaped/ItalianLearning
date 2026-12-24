@@ -360,6 +360,12 @@ private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettin
                 // Square corners: the usual round ones cut into the first letters when the text starts at the edge.
                 else -> TextButton(onClick = onSettings, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Hai una data d'esame? Set it here") }
             }
+            if (o.examDateEpochDay > 0L && ExamPlan.simulationWeek(left)) {
+                Text(
+                    "With a free morning, this is a good week for a whole simulation. You find them in Pratica, under Esame.",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
