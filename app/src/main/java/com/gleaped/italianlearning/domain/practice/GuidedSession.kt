@@ -29,7 +29,7 @@ data class SessionStep(
     /** What the step is, in two or three English words: "Trappole" alone tells a learner nothing. */
     val about: String get() = when (kind) {
         StepKind.REVIEW -> "Word cards"
-        StepKind.LESSON -> "Lesson"
+        StepKind.LESSON -> if (unitId.startsWith("celi-")) "Exam practice" else "Lesson"
         StepKind.TEXT -> when {
             label.startsWith(LISTEN_PREFIX) -> "Listening"
             label.startsWith(READ_PREFIX) -> "Reading"

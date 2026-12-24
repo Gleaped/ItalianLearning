@@ -48,6 +48,7 @@ fun VoiceScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             VoiceTimelineSection(
+                asStep = true,
                 onRecorded = {
                     recorded = true
                     GuidedSessionHolder.touch()
