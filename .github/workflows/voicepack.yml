@@ -69,7 +69,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p build/refs
-          if gh release download voicepack -p voice-refs.zip -D build; then unzip -o -q build/voice-refs.zip -d build/refs; fi
+          # New voices are designed only when there are none yet: no answer from GitHub stops the run instead.
+          assets="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "voicepack") | .assets[].name')"
+          if grep -qx voice-refs.zip <<<"$assets"; then
+            gh release download voicepack -p voice-refs.zip -D build
+            unzip -o -q build/voice-refs.zip -d build/refs
+          fi
       - name: Design voices and render the preview
         run: |
           python3 tools/audio/render_pack.py design --refs build/refs --preview build/preview --candidates "${{ inputs.candidates }}" \

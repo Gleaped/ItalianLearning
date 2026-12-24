@@ -189,8 +189,7 @@
           "instruction": "Riscaldamento: il telefono squilla. Completa la domanda di chi risponde.",
           "sentence": "Pronto, ___ parla?",
           "answers": [
-            "chi",
-            "con chi"
+            "chi"
           ],
           "explanation": "Chi parla? is who's calling; con chi parlo? asks who is at the other end."
         },
@@ -200,7 +199,7 @@
           "stage": "practise",
           "instruction": "Leggi la chat del condominio.",
           "title": "Condominio via Dante 8",
-          "passage": "Ida: Buongiorno a tutti! Qualcuno sa perché manca l'acqua?\n\nBruno: Lavori in strada, torna alle 11. L'avviso è nell'atrio da lunedì, eh.\n\nIda: Ah, non l'avevo visto. Grazie!\n\nNadia: Scusate, ma di chi è la bici davanti alla cantina? Non riesco ad aprire la porta.\n\nBruno: Non mia.\n\nLuca: Mia, scusate! Scendo a spostarla. Dammi cinque minuti.\n\nNadia: Tranquillo, grazie!\n\nBruno: Già che ci siamo: chi viene alla riunione di giovedì? Finora siamo in tre.\n\nIda: Io ci sono.\n\nLuca: Giovedì non riesco, mi dispiace. Mi fate sapere com'è andata?",
+          "passage": "Ida: Buongiorno a tutti! Qualcuno sa perché manca l'acqua?\n\nBruno: Lavori in strada, torna alle 11. L'avviso è nell'atrio da lunedì, eh.\n\nIda: Ah, non l'avevo visto. Grazie!\n\nNadia: Scusate, ma di chi è la bici davanti alla cantina? Non riesco ad aprire la porta.\n\nBruno: Non mia.\n\nLuca: Mia, scusate! Scendo a spostarla. Datemi cinque minuti.\n\nNadia: Tranquillo, grazie!\n\nBruno: Già che ci siamo: chi viene alla riunione di giovedì? Finora siamo in tre.\n\nIda: Io ci sono.\n\nLuca: Giovedì non riesco, mi dispiace. Mi fate sapere com'è andata?",
           "questions": [
             {
               "question": "Che cosa fa capire Bruno a Ida con quell'«eh»?",
@@ -286,7 +285,8 @@
           "instruction": "Rispondi all'invito nel gruppo. Completa con una parola.",
           "sentence": "«Pizza venerdì?» «Io ci ___! A che ora?»",
           "answers": [
-            "sono"
+            "sono",
+            "sto"
           ],
           "explanation": "Ci sono! is the quickest way to say you're coming."
         },
@@ -362,7 +362,7 @@
               "hint": "Di' con gentilezza che non sei Marisa.",
               "keywords": [
                 "sbagliato|non sono marisa|nessuna marisa|non c'è",
-                "scus|credo|penso|mi sa|dispiace|guardi"
+                "scusi|scusa|scusami|credo|penso|mi sa|dispiace|guardi|temo|forse|purtroppo"
               ]
             },
             {
@@ -372,7 +372,7 @@
             {
               "speaker": "you",
               "text": "No, finisce con settantatré. Mi sente adesso?",
-              "hint": "Correggi il numero e controlla che ti senta.",
+              "hint": "Di' che il tuo numero finisce con 73 e chiedi se adesso ti sente.",
               "keywords": [
                 "no|settantatré|settantatre|73|altro numero|diverso",
                 "sente|sentire|meglio|adesso|ora"
@@ -387,7 +387,7 @@
               "text": "Ma si figuri, può succedere. Buona serata, e buone lasagne!",
               "hint": "Tranquillizzalo e salutalo.",
               "keywords": [
-                "figuri|niente|succede|succedere|problema|preoccupi",
+                "figuri|niente|succede|succedere|capita|capitare|problema|preoccupi|tranquillo",
                 "buona|arrivederci|salve|buone"
               ]
             },
@@ -405,7 +405,7 @@
           "instruction": "Lascia un messaggio vocale breve.",
           "prompt": "Nel gruppo degli amici si organizza una cena per sabato. Lascia un vocale: di' che ci sei, chiedi a che ora e dove, e offriti di portare qualcosa.",
           "keywords": [
-            "ci sono|vengo|ci sarò|conta",
+            "ci sono|vengo|ci sarò|contate",
             "a che ora|quando|dove",
             "porto|portare|penso io|compro"
           ],
@@ -549,7 +549,7 @@
           "instruction": "Scegli la frase più efficace.",
           "prompt": "Ti dicono che la pratica è incompleta, ma non capisci perché.",
           "options": [
-            "È assurdo, l'ho già consegnato tutto!",
+            "È assurdo, ho già consegnato tutto!",
             "Mi può dire che cosa manca, esattamente, così lo porto domani?",
             "Va bene, arrivederci.",
             "Mi favorisce un documento?"
@@ -602,7 +602,7 @@
             },
             {
               "speaker": "npc",
-              "text": "Vediamo. Il modulo è a posto, ma così non posso accettarlo."
+              "text": "Vediamo. Il modulo è compilato bene, ma così non posso accettarlo."
             },
             {
               "speaker": "you",

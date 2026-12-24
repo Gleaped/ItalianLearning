@@ -64,6 +64,8 @@ data class DayInput(
     val examDaysLeft: Int? = null,
     /** Days since the last practice; 0 when practised today or never. */
     val daysAway: Int = 0,
+    /** Days between the two sessions before this one: whoever comes every Saturday is not back from a break each time. */
+    val usualGap: Int = 1,
 )
 
 /**
@@ -91,6 +93,9 @@ object DayPlan {
     /** Whole rehearsals of the oral belong to the last weeks, this many days apart. */
     private const val REHEARSAL_SEASON_DAYS = 45
     private const val REHEARSAL_EVERY_DAYS = 14
+
+    /** So long away is a break for anybody. */
+    private const val LONG_BREAK_DAYS = 14
 
     /** The last days before the exam hold nothing new. */
     private const val LAST_DAYS = 3
@@ -123,12 +128,23 @@ object DayPlan {
     fun plan(length: SessionLength, input: DayInput): List<SessionStep> {
         val steps = when {
             examEvery(input) > 0 && input.examDaysLeft in 0..LAST_DAYS -> beforeTheExam(input)
-            input.daysAway >= SessionLength.BREAK_DAYS -> comeback(length, input)
+            isBack(input) -> comeback(length, input)
             length == SessionLength.SHORT -> short(input)
             else -> full(length, input)
         }
         // Whatever there is, when the turn has nothing to offer.
         return steps.ifEmpty { listOfNotNull(input.lesson?.let(::lessonStep) ?: text(input, listenFirst = false) ?: review(input)) }
+    }
+
+    /** Back from a break: away for some days, and clearly longer than usual. */
+    private fun isBack(d: DayInput): Boolean = d.daysAway >= SessionLength.BREAK_DAYS && longerThanUsual(d.daysAway, d.usualGap)
+
+    fun longerThanUsual(daysAway: Int, usualGap: Int): Boolean = daysAway >= 2 * usualGap || daysAway >= LONG_BREAK_DAYS
+
+    /** The days between the last two of [activeDays] before [today]; 1 when there are not two. */
+    fun usualGap(activeDays: Collection<Long>, today: Long): Int {
+        val last = activeDays.filter { it < today }.sortedDescending().distinct().take(2)
+        return if (last.size < 2) 1 else (last[0] - last[1]).toInt()
     }
 
     /** After a break: somebody who remembers the learner, the next lesson when there is time for it, and a handful of cards. */

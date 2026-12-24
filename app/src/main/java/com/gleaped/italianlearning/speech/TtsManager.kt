@@ -88,6 +88,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
                 override fun onReceive(context: Context?, intent: Intent?) {
                     _unplugged.value++
                     stop()
+                    AnswerRecorder.interruptPlayback()
                 }
             },
             IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),

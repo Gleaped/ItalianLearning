@@ -135,7 +135,9 @@
     "answers": [
      "punto",
      "problema",
-     "guaio"
+     "guaio",
+     "discorso",
+     "nodo"
     ],
     "instruction": "Completa la svolta."
    }
@@ -294,7 +296,12 @@
       "Marco è molto parsimonioso.",
       "Marco è economo.",
       "Marco è attento alle spese.",
-      "Marco è molto attento alle spese."
+      "Marco è molto attento alle spese.",
+      "Marco è attento ai soldi.",
+      "Marco è molto attento ai soldi.",
+      "Marco è oculato.",
+      "Marco è un risparmiatore.",
+      "Marco è oculato nelle spese."
      ],
      "hint": "una parola elegante che comincia con p",
      "explanation": "Parsimonioso describes the same habit as a virtue."
@@ -328,7 +335,8 @@
      ],
      "accepted": [
       "Direi che è tenace, più che testardo.",
-      "Direi che, più che testardo, è tenace."
+      "Direi che, più che testardo, è tenace.",
+      "Direi che è più tenace che testardo."
      ],
      "distractors": [
       "come",
@@ -375,7 +383,8 @@
      "sentence": "Prima di firmare il contratto, conviene ___ attenzione alle condizioni.",
      "answers": [
       "prestare",
-      "fare"
+      "fare",
+      "porre"
      ],
      "explanation": "Prestare attenzione, or more simply fare attenzione."
     },
@@ -481,9 +490,9 @@
      "type": "sort_buckets",
      "id": "c1-13-l2-e05",
      "stage": "practise",
-     "instruction": "Il colpo è già arrivato, o il giudizio deve ancora arrivare?",
+     "instruction": "Qualcosa è già successo, o il giudizio deve ancora arrivare?",
      "buckets": [
-      "il colpo è già arrivato",
+      "qualcosa è già successo",
       "il giudizio deve ancora arrivare"
      ],
      "items": [
@@ -605,7 +614,8 @@
      "sentence": "___ se ci dà una mano! Non ha mai alzato un dito.",
      "answers": [
       "Figuriamoci",
-      "Figurati"
+      "Figurati",
+      "Figurarsi"
      ],
      "explanation": "Figuriamoci se…: there is no chance at all."
     },
@@ -629,7 +639,7 @@
      "id": "c1-13-l3-e03",
      "stage": "practise",
      "instruction": "Ascolta e rispondi.",
-     "audioText": "Allora, soddisfazione per il nuovo orario? — Soddisfazione, non proprio. Diciamo che ho visto di meglio.",
+     "audioText": "Allora, ti piace il nuovo orario? — Non proprio. Diciamo che ho visto di meglio.",
      "question": "Che cosa pensa la seconda persona del nuovo orario?",
      "options": [
       "Non le piace, ma lo dice con garbo.",
@@ -755,7 +765,14 @@
       "La stanza non è certo enorme.",
       "La stanza non è spaziosa.",
       "La stanza non è proprio spaziosa.",
-      "La stanza non è molto spaziosa."
+      "La stanza non è molto spaziosa.",
+      "La stanza non è grandissima.",
+      "La stanza non è tanto grande.",
+      "La stanza non è poi così grande.",
+      "La stanza non è esattamente grande.",
+      "La stanza non è certo spaziosa.",
+      "La stanza non è ampia.",
+      "La stanza non è molto ampia."
      ],
      "hint": "il contrario di piccola",
      "explanation": "A litote denies the opposite quality: non è proprio grande."
@@ -785,7 +802,7 @@
        "text": "Guarda, non è niente male. La cucina poi è piena di luce.",
        "hint": "Apprezza con una litote.",
        "keywords": [
-        "non è male|niente male|mica male",
+        "non è male|niente male|mica male|non mi dispiace|non è affatto male",
         "luce|cucina|casa|bella|bello|luminosa"
        ]
       },
@@ -798,8 +815,8 @@
        "text": "L'ho visto. Diciamo che non è proprio enorme.",
        "hint": "Critica con delicatezza.",
        "keywords": [
-        "non è proprio|non proprio|diciamo|non è certo",
-        "enorme|grande|spazioso|piccolo"
+        "non è|non proprio|diciamo|un tantino|un po'",
+        "enorme|grande|grandissimo|spazioso|piccolo|piccolino|stretto"
        ]
       },
       {
@@ -812,7 +829,7 @@
        "hint": "Loda il terrazzo e accetta un invito che ancora non c'è.",
        "keywords": [
         "mica male|niente male|non è male",
-        "non dico di no|volentieri"
+        "non dico di no|non direi di no|volentieri|non mi dispiacerebbe"
        ]
       },
       {

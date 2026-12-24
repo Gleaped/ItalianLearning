@@ -50,8 +50,9 @@ class ResumableDownload(
         if (!target.isFile || part.exists()) return false
         val known = runCatching { tag.readText() }.getOrDefault("")
         if (known.isEmpty()) return false
-        val remote = look(url) ?: return false
-        if (remote.etag != known || remote.bytes != target.length()) return false
+        // Offline there is nobody to ask, and what arrived whole is as good as it was.
+        val remote = look(url)
+        if (remote != null && (remote.etag != known || remote.bytes != target.length())) return false
         etag = known
         return true
     }
@@ -101,6 +102,14 @@ class ResumableDownload(
     }
 
     companion object {
+        /** Part of a download nobody came back for in [ABANDONED_DAYS] days only takes up room. */
+        fun forget(target: File) {
+            val files = listOf("", ".part", ".etag").map { File(target.parentFile, target.name + it) }.filter { it.exists() }
+            val newest = files.maxOfOrNull { it.lastModified() } ?: return
+            if (System.currentTimeMillis() - newest > ABANDONED_DAYS * 86_400_000L) files.forEach { it.delete() }
+        }
+
+        private const val ABANDONED_DAYS = 14
         private const val MAX_TRIES = 4
         private const val RETRY_MILLIS = 2_000L
 
