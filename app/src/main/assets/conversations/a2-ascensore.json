@@ -1,0 +1,593 @@
+{
+ "id": "a2-ascensore",
+ "title": "Chiusi in ascensore",
+ "level": "A2",
+ "setting": "The lift stops between two floors. You are inside with Irene, a neighbour from the fifth floor. Help is on its way.",
+ "goal": "Stay calm, make small talk while you wait, and say what you did today and what you like (che paura, non si preoccupi, e tu).",
+ "partner": "Irene",
+ "partnerVoice": "woman",
+ "minutes": 4,
+ "start": "stop",
+ "again": [
+  "Ancora noi due, in questo ascensore! E si è fermato di nuovo. Tutto bene?"
+ ],
+ "states": [
+  {
+   "id": "stop",
+   "say": [
+    "Oh no, si è fermato! Siamo tra il terzo e il quarto piano. Tu come stai, hai paura?",
+    "Ma... perché non si muove più? Mamma mia! Tutto bene, tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ho paura",
+      "un po' di paura",
+      "un po'",
+      "sì",
+      "che paura",
+      "sto male",
+      "non sto bene",
+      "male",
+      "aiuto",
+      "oddio"
+     ],
+     "next": "alarm",
+     "reply": [
+      "Anch'io, un po'. Allora respiriamo insieme: uno, due, tre."
+     ]
+    },
+    {
+     "match": [
+      "non ho paura",
+      "nessuna paura",
+      "sto bene",
+      "tutto bene",
+      "bene",
+      "calma",
+      "tranquilla",
+      "tranquillo",
+      "non ti preoccupare",
+      "niente paura",
+      "no",
+      "va tutto bene"
+     ],
+     "next": "alarm",
+     "reply": [
+      "Che coraggio! Allora sto vicino a te."
+     ]
+    },
+    {
+     "match": [
+      "uffa",
+      "mannaggia",
+      "accidenti",
+      "ancora",
+      "che noia"
+     ],
+     "next": "alarm",
+     "reply": [
+      "Hai ragione, uffa! È la terza volta questo mese."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Hai paura o stai bene?"
+   ],
+   "hint": "Say how you feel: Sto bene, non ti preoccupare. / Ho un po' di paura.",
+   "model": "Sto bene, non ti preoccupare. E tu?",
+   "otherwise": "alarm"
+  },
+  {
+   "id": "alarm",
+   "say": [
+    "C'è un pulsante giallo, per l'allarme. Lo premi tu? È vicino a te.",
+    "Vedi il pulsante giallo? È l'allarme. Puoi premere tu?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non lo vedo",
+      "dov'è",
+      "dove",
+      "quale"
+     ],
+     "next": "where",
+     "reply": [
+      "È lì, sotto il numero uno. Ecco, l'hai premuto!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "lo premo",
+      "premo",
+      "fatto",
+      "ecco",
+      "va bene",
+      "subito",
+      "ho premuto",
+      "okay",
+      "adesso"
+     ],
+     "next": "where",
+     "reply": [
+      "Bravissimi noi! Hai sentito? Una voce dice: arriviamo tra dieci minuti."
+     ]
+    },
+    {
+     "match": [
+      "non funziona",
+      "non succede niente",
+      "non suona",
+      "non risponde",
+      "è rotto"
+     ],
+     "next": "where",
+     "reply": [
+      "Provo io, più forte. Ecco, adesso suona! Arrivano tra dieci minuti."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non voglio",
+      "fallo tu",
+      "premi tu",
+      "telefono",
+      "chiamo",
+      "meglio di no"
+     ],
+     "next": "where",
+     "reply": [
+      "Va bene, faccio io. Ecco! Dicono che arrivano tra dieci minuti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il pulsante giallo: lo premi tu?"
+   ],
+   "hint": "Say yes: Sì, certo. Lo premo subito!",
+   "model": "Sì, lo premo subito. Ecco, fatto!",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "Allora abbiamo dieci minuti. Parliamo un po', così passa il tempo! Tu dove andavi?",
+    "Dieci minuti! Va bene, facciamo due chiacchiere. Dove stavi andando?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "lavoro",
+      "ufficio",
+      "al lavoro",
+      "a lavorare",
+      "una riunione"
+     ],
+     "next": "today",
+     "reply": [
+      "Allora oggi hai la scusa perfetta: ero in ascensore!"
+     ]
+    },
+    {
+     "match": [
+      "a casa",
+      "casa mia",
+      "a dormire",
+      "a riposare",
+      "torno a casa"
+     ],
+     "next": "today",
+     "reply": [
+      "Quasi a casa! Mancava solo un piano. Che peccato!"
+     ]
+    },
+    {
+     "match": [
+      "spesa",
+      "supermercato",
+      "al mercato",
+      "a comprare",
+      "in farmacia",
+      "al negozio",
+      "pane"
+     ],
+     "next": "today",
+     "reply": [
+      "Io ho appena fatto la spesa. Se vuoi, ho due banane."
+     ]
+    },
+    {
+     "match": [
+      "al parco",
+      "al bar",
+      "al cinema",
+      "a cena",
+      "da un amico",
+      "da un'amica",
+      "a correre",
+      "in palestra",
+      "fuori",
+      "a fare una passeggiata",
+      "ristorante",
+      "in centro",
+      "a scuola",
+      "al corso"
+     ],
+     "next": "today",
+     "reply": [
+      "Che bello! Scrivi un messaggio, così sanno che arrivi più tardi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Andavi al lavoro, a casa, fuori?"
+   ],
+   "hint": "Say where you were going: Andavo al lavoro. / Tornavo a casa.",
+   "model": "Andavo al supermercato a fare la spesa.",
+   "otherwise": "today",
+   "anything": true
+  },
+  {
+   "id": "today",
+   "say": [
+    "Io ho avuto una giornata lunghissima. E adesso questo! Tu che cosa hai fatto oggi?",
+    "E dimmi, com'è andata la tua giornata? Che cosa hai fatto di bello?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ho lavorato",
+      "lavorato",
+      "ufficio",
+      "studiato",
+      "ho studiato",
+      "tanto lavoro"
+     ],
+     "next": "food",
+     "reply": [
+      "Allora meriti una serata tranquilla. In un posto con la porta aperta!"
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "poco",
+      "niente di speciale",
+      "ho dormito",
+      "mi sono riposato",
+      "mi sono riposata",
+      "sono rimasto a casa",
+      "sono rimasta a casa",
+      "sono stato a casa",
+      "sono stata a casa"
+     ],
+     "next": "food",
+     "reply": [
+      "Una giornata tranquilla. Fino a cinque minuti fa!"
+     ]
+    },
+    {
+     "match": [
+      "ho cucinato",
+      "ho mangiato",
+      "ho fatto",
+      "sono andato",
+      "sono andata",
+      "ho visto",
+      "ho incontrato",
+      "ho comprato",
+      "ho letto",
+      "sono uscito",
+      "sono uscita",
+      "una passeggiata",
+      "ho giocato",
+      "ho pulito",
+      "sono stato",
+      "sono stata",
+      "al mare",
+      "dal medico"
+     ],
+     "next": "food",
+     "reply": [
+      "Bello! E adesso hai anche una storia da raccontare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Hai lavorato, hai studiato?"
+   ],
+   "hint": "Say one thing you did: Ho lavorato tutto il giorno. / Sono andato al parco.",
+   "model": "Ho lavorato fino alle cinque e poi ho studiato italiano.",
+   "otherwise": "food",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "E poi?"
+   ]
+  },
+  {
+   "id": "food",
+   "say": [
+    "Senti, a me viene fame quando ho paura. Ho due banane e un po' di cioccolato. Vuoi qualcosa?",
+    "Con la paura mi viene fame! Guarda: cioccolato e banane. Che cosa preferisci?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "allergico",
+      "allergica",
+      "sono allergico",
+      "sono allergica",
+      "allergia",
+      "intollerante"
+     ],
+     "next": "out",
+     "reply": [
+      "Allora meglio di no! Per fortuna me l'hai detto."
+     ]
+    },
+    {
+     "match": [
+      "cioccolato",
+      "il cioccolato"
+     ],
+     "next": "out",
+     "reply": [
+      "Ottima scelta: il cioccolato fa passare la paura."
+     ]
+    },
+    {
+     "match": [
+      "banana",
+      "una banana",
+      "la banana",
+      "frutta"
+     ],
+     "next": "out",
+     "reply": [
+      "Ecco a te. Così il cioccolato resta tutto a me!"
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "non ho fame",
+      "niente",
+      "ho già mangiato",
+      "sono a posto"
+     ],
+     "next": "out",
+     "reply": [
+      "Va bene. Allora mangio io per tutti e due."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "sì grazie",
+      "volentieri",
+      "grazie",
+      "tutti e due",
+      "tutte e due",
+      "qualcosa",
+      "un po'"
+     ],
+     "next": "out",
+     "reply": [
+      "Ecco, metà per uno. Come in un film!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una banana, un po' di cioccolato?"
+   ],
+   "hint": "Accept or refuse: Un po' di cioccolato, grazie! / No, grazie, non ho fame.",
+   "model": "Un po' di cioccolato, grazie!",
+   "otherwise": "out"
+  },
+  {
+   "id": "out",
+   "say": [
+    "Senti? Si muove! Le porte si aprono: siamo liberi! Dai, dopo questa avventura vieni a prendere un caffè da me?",
+    "Ecco i tecnici! Finalmente! Ascolta, abito al quinto piano: ti va un caffè, adesso?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "devo andare",
+      "un'altra volta",
+      "domani",
+      "mi dispiace",
+      "ho un impegno",
+      "è tardi",
+      "sono in ritardo",
+      "stanco",
+      "stanca",
+      "sono stanco",
+      "sono stanca"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Certo, un'altra volta. Sai dove abito!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "con piacere",
+      "perché no",
+      "buona idea",
+      "un caffè",
+      "ma a piedi",
+      "scale",
+      "vengo",
+      "un tè",
+      "preferisco un tè",
+      "un bicchiere d'acqua"
+     ],
+     "next": "bye",
+     "reply": [
+      "Che bello! Però andiamo a piedi, eh."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un caffè da me, ti va?"
+   ],
+   "hint": "Accept or refuse: Volentieri, ma saliamo a piedi! / Mi dispiace, sono in ritardo.",
+   "model": "Volentieri, grazie! Ma saliamo a piedi.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Prego, le scale sono di qua. Uno, due, tre... solo sessanta gradini!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Ciao, e la prossima volta prendiamo le scale!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "come ti chiami",
+    "qual è il tuo nome"
+   ],
+   "say": [
+    "Irene! Abito qui da due anni, al quinto piano."
+   ]
+  },
+  {
+   "match": [
+    "a che piano abiti",
+    "dove abiti",
+    "dove vivi"
+   ],
+   "say": [
+    "Al quinto piano, la porta verde."
+   ]
+  },
+  {
+   "match": [
+    "quando arrivano",
+    "quanto tempo",
+    "quanto dobbiamo aspettare"
+   ],
+   "say": [
+    "Hanno detto dieci minuti. Ma dieci minuti di chi?"
+   ]
+  },
+  {
+   "match": [
+    "hai paura",
+    "anche tu hai paura"
+   ],
+   "say": [
+    "Un po' sì. Ma parlare mi aiuta."
+   ]
+  },
+  {
+   "match": [
+    "che lavoro fai",
+    "cosa fai nella vita",
+    "che cosa fai nella vita"
+   ],
+   "say": [
+    "Faccio la fioraia. Il mio negozio è qui all'angolo."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Non ti preoccupare.",
+   "en": "Don't worry."
+  },
+  {
+   "it": "Ho un po' di paura.",
+   "en": "I'm a little scared."
+  },
+  {
+   "it": "Dove stavi andando?",
+   "en": "Where were you going?"
+  },
+  {
+   "it": "Un po' di cioccolato, grazie!",
+   "en": "A little chocolate, thanks!"
+  },
+  {
+   "it": "Saliamo a piedi!",
+   "en": "Let's take the stairs!"
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the light goes out, too.",
+   "states": [
+    {
+     "id": "food",
+     "say": [
+      "Oh no, anche la luce! Non vedo più niente. Hai il telefono? Fai un po' di luce?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "non ho il telefono",
+        "è scarico",
+        "non ho batteria",
+        "l'ho lasciato a casa",
+        "senza batteria"
+       ],
+       "next": "out",
+       "reply": [
+        "Non importa. Restiamo vicini e cantiamo: Volare, oh oh! Ecco, la luce torna già!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "ecco",
+        "subito",
+        "la luce",
+        "telefono",
+        "un attimo",
+        "un momento",
+        "va bene",
+        "eccolo"
+       ],
+       "next": "out",
+       "reply": [
+        "Ah, meglio! Che brutta faccia che abbiamo. Ecco, la luce torna!"
+       ]
+      }
+     ],
+     "reprompt": [
+      "Il telefono, ce l'hai?"
+     ],
+     "hint": "Say yes or no: Sì, ecco la luce! / No, il mio telefono è scarico.",
+     "model": "Sì, un attimo. Ecco la luce!",
+     "otherwise": "out"
+    }
+   ]
+  }
+ ]
+}

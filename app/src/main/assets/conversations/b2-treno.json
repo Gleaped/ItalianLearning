@@ -1,0 +1,670 @@
+{
+ "id": "b2-treno",
+ "title": "In treno verso Napoli",
+ "level": "B2",
+ "setting": "On the train from Milan to Naples you share a table with signora Concetta. She has lived in both cities and collects words from all over Italy.",
+ "goal": "Chat about words, accents and dialects, ask when you don't know a word, and give your opinion (da noi si dice, che cosa vuol dire, secondo me).",
+ "partner": "la signora Concetta",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Ma guarda chi si rivede! Si ricorda di me? Stesso treno, stessa fame. Posso offrirLe qualcosa anche oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! È lungo, il viaggio. Posso offrirLe una fetta di melone d'acqua? L'ho tagliato stamattina.",
+    "Finalmente un po' di compagnia! Gradisce del melone d'acqua? È dolce come lo zucchero."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "no grazie",
+      "sono a posto",
+      "ho già mangiato",
+      "non ho fame",
+      "non mi piace"
+     ],
+     "next": "home",
+     "reply": [
+      "Come vuole. Io intanto lo lascio qui, casomai cambiasse idea."
+     ]
+    },
+    {
+     "match": [
+      "che cos'è",
+      "cos'è",
+      "non conosco",
+      "non so che cosa sia",
+      "mai sentito",
+      "anguria",
+      "cocomero",
+      "vuol dire"
+     ],
+     "next": "home",
+     "reply": [
+      "A Milano direbbero anguria e a Roma cocomero. Assaggi: il nome cambia, il sapore no."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "grazie",
+      "volentieri",
+      "con piacere",
+      "certo",
+      "molto gentile",
+      "che gentile",
+      "che buono",
+      "una fetta"
+     ],
+     "next": "home",
+     "reply": [
+      "Ecco a Lei. A Milano la chiamano anguria, ma a me sembra meno buona."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una fetta di melone d'acqua, cioè di anguria?"
+   ],
+   "hint": "Accept, refuse, or ask about the word: Volentieri! Ma che cos'è il melone d'acqua?",
+   "model": "Volentieri, grazie! Il melone d'acqua sarebbe l'anguria?",
+   "otherwise": "home"
+  },
+  {
+   "id": "home",
+   "say": [
+    "Io le parole le raccolgo, come altri i francobolli. Mi dica: anche da voi la gente parla in modo diverso da una zona all'altra?",
+    "Sa, sono nata a Napoli e ho lavorato trent'anni a Milano: in pratica sono bilingue. E da Lei? Anche nel Suo Paese gli accenti cambiano?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "nord",
+      "sud",
+      "est",
+      "ovest",
+      "campagna",
+      "montagna",
+      "regione",
+      "regioni",
+      "ogni città",
+      "da una città all'altra",
+      "dialetto",
+      "dialetti",
+      "zona"
+     ],
+     "next": "strange",
+     "reply": [
+      "Lo vede? Basta un'ora di treno e cambia il mondo."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "molto",
+      "moltissimo",
+      "tanti",
+      "tantissimi",
+      "accento",
+      "accenti",
+      "anche da noi",
+      "cambiano",
+      "cambia",
+      "diverso",
+      "diversi"
+     ],
+     "next": "strange",
+     "reply": [
+      "Proprio come in Italia, allora. Mi sento già a casa."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "poco",
+      "non molto",
+      "uguale",
+      "quasi uguale",
+      "pochi",
+      "piccolo",
+      "lo stesso"
+     ],
+     "next": "strange",
+     "reply": [
+      "Beati voi! Da noi, a volte, non ci si capisce tra vicini di casa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da voi si parla dappertutto allo stesso modo?"
+   ],
+   "hint": "Compare: Sì, da noi al nord e al sud si parla in modo molto diverso.",
+   "model": "Sì, da noi l'accento cambia molto tra il nord e il sud.",
+   "otherwise": "strange",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "Per esempio?"
+   ]
+  },
+  {
+   "id": "strange",
+   "say": [
+    "A me, a Milano, nessuno capiva quando dicevo mo' vengo. E a Lei quale parola italiana ha fatto più fatica, o ha fatto ridere?",
+    "Quando arrivai a Milano dissi: tengo freddo. Mi guardarono come un'aliena! A Lei è mai successo un malinteso, con l'italiano?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "doppie",
+      "pronuncia",
+      "pronunciare",
+      "consonante",
+      "consonanti",
+      "accento"
+     ],
+     "next": "dialect",
+     "reply": [
+      "Eh, la pronuncia! Per una consonante, nella vita, ci si può rovinare la reputazione."
+     ]
+    },
+    {
+     "match": [
+      "magari",
+      "boh",
+      "mica",
+      "mah",
+      "ormai",
+      "anzi",
+      "mannaggia",
+      "prego",
+      "allora",
+      "figurati"
+     ],
+     "next": "dialect",
+     "reply": [
+      "Quelle parole piccole sono le più furbe: ci vuole una vita per usarle bene."
+     ]
+    },
+    {
+     "match": [
+      "malinteso",
+      "sbagliato",
+      "confuso",
+      "confusa",
+      "ho detto",
+      "ho capito male",
+      "ridere",
+      "hanno riso",
+      "ridevano"
+     ],
+     "next": "dialect",
+     "reply": [
+      "Gliela rubo, questa: è troppo bella per tenerla in uno scompartimento."
+     ]
+    },
+    {
+     "match": [
+      "mai",
+      "no",
+      "nessuno",
+      "non mi ricordo",
+      "non ricordo",
+      "non mi viene in mente"
+     ],
+     "next": "dialect",
+     "reply": [
+      "Allora Le succederà presto, ed è lì che si impara."
+     ]
+    },
+    {
+     "match": [
+      "difficile",
+      "lunga",
+      "lungo",
+      "impossibile",
+      "strana",
+      "strano"
+     ],
+     "next": "dialect",
+     "reply": [
+      "E pensi che noi la usiamo senza farci caso."
+     ]
+    }
+   ],
+   "reprompt": [
+    "C'è una parola italiana che La confonde?"
+   ],
+   "hint": "Tell her a word or a misunderstanding: La parola magari mi confonde, perché ha due significati.",
+   "model": "La parola magari mi confonde sempre, perché ha due significati.",
+   "otherwise": "dialect",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "E perché proprio quella?"
+   ]
+  },
+  {
+   "id": "dialect",
+   "say": [
+    "Mia nipote a Milano il napoletano lo capisce, ma non lo parla. Secondo Lei è un peccato, o oggi basta l'italiano?",
+    "Le chiedo un parere: ai bambini, i nonni dovrebbero parlare anche in dialetto, o solo in italiano?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "peccato",
+      "anche il dialetto",
+      "in dialetto",
+      "tutti e due",
+      "entrambi",
+      "conservare",
+      "tradizione",
+      "tradizioni",
+      "cultura",
+      "radici",
+      "ricchezza",
+      "importante",
+      "perdere",
+      "perdono"
+     ],
+     "next": "hands",
+     "reply": [
+      "Parole sante! Lo dico sempre anch'io, ma detto da Lei fa un altro effetto."
+     ]
+    },
+    {
+     "match": [
+      "basta l'italiano",
+      "solo in italiano",
+      "solo italiano",
+      "inglese",
+      "inutile",
+      "non serve",
+      "meglio l'italiano",
+      "utile",
+      "scuola",
+      "confondere"
+     ],
+     "next": "hands",
+     "reply": [
+      "Non Le do torto: con il dialetto non si compila un modulo. Però vuole mettere una ninna nanna?"
+     ]
+    },
+    {
+     "match": [
+      "dipende",
+      "non lo so",
+      "difficile dire",
+      "a casa",
+      "in famiglia",
+      "con i nonni"
+     ],
+     "next": "hands",
+     "reply": [
+      "Giusto: l'italiano per il mondo, il dialetto per la cucina."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il dialetto va insegnato ai bambini, sì o no?"
+   ],
+   "hint": "Give your opinion: Secondo me è un peccato perderlo, perché fa parte della cultura.",
+   "model": "Secondo me è un peccato perderlo, perché fa parte della cultura di una famiglia.",
+   "otherwise": "hands",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "E perché, secondo Lei?"
+   ]
+  },
+  {
+   "id": "hands",
+   "say": [
+    "Ha notato che parlo anche con le mani? Mio marito diceva: legatele le mani e starà zitta. Da voi si gesticola?",
+    "Mi scusi se agito le mani, è più forte di me! E Lei, quando parla, le usa le mani?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "poco",
+      "quasi mai",
+      "non molto",
+      "mai",
+      "meno",
+      "ferme",
+      "in tasca",
+      "educazione",
+      "maleducazione"
+     ],
+     "next": "arrive",
+     "reply": [
+      "Peccato! Però La guardavo, sa? La mano destra ha già cominciato a muoversi."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "molto",
+      "anche noi",
+      "anche io",
+      "sempre",
+      "tanto",
+      "tantissimo",
+      "certo",
+      "come gli italiani"
+     ],
+     "next": "arrive",
+     "reply": [
+      "Allora a Napoli La capiranno anche con la bocca piena."
+     ]
+    },
+    {
+     "match": [
+      "un po'",
+      "ogni tanto",
+      "a volte",
+      "qualche volta",
+      "quando",
+      "arrabbiato",
+      "arrabbiata",
+      "dipende",
+      "da quando",
+      "sto imparando",
+      "ho imparato"
+     ],
+     "next": "arrive",
+     "reply": [
+      "È così che si comincia. Tra un mese dirigerà il traffico."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Da voi si parla con le mani?"
+   ],
+   "hint": "Compare: Da noi si gesticola poco, ma io in Italia ho cominciato.",
+   "model": "Da noi si gesticola poco, ma in Italia ho cominciato anch'io.",
+   "otherwise": "arrive",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "Davvero? E quando, per esempio?"
+   ]
+  },
+  {
+   "id": "arrive",
+   "say": [
+    "Guardi, il Vesuvio! Siamo quasi arrivati. Mi prometta una cosa: prima di tutto il resto, va ad assaggiare una sfogliatella. Me lo promette?",
+    "Ecco Napoli! Prima di salutarci mi faccia una promessa: una sfogliatella, calda, entro stasera. D'accordo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non posso",
+      "non mi piace",
+      "non mangio dolci",
+      "a dieta",
+      "allergico",
+      "allergica",
+      "sono allergico",
+      "sono allergica",
+      "non mi piacciono",
+      "non mangio"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Capisco. Allora un caffè, ma guardando il mare."
+     ]
+    },
+    {
+     "match": [
+      "forse",
+      "vediamo",
+      "ci provo",
+      "ci penso",
+      "dipende",
+      "può darsi"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un forse? A Napoli i forse finiscono sempre in pasticceria."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "promesso",
+      "lo prometto",
+      "glielo prometto",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "senz'altro",
+      "sicuramente",
+      "non vedo l'ora",
+      "contaci",
+      "ci conti",
+      "dove",
+      "quale pasticceria"
+     ],
+     "next": "bye",
+     "reply": [
+      "Così mi piace! La riccia, mi raccomando, non la frolla. Su questo non si discute."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una sfogliatella, entro stasera: promesso?"
+   ],
+   "hint": "Promise, or excuse yourself: Glielo prometto! / Purtroppo non mangio dolci.",
+   "model": "Certo, glielo prometto! Non vedo l'ora.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "È stato un piacere. E se qualcuno Le dice mo' vengo, si sieda e abbia fiducia!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Buon soggiorno, e mi saluti il mare. Arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "che cosa vuol dire mo'",
+    "cosa vuol dire mo'",
+    "che significa mo'"
+   ],
+   "say": [
+    "Mo' vuol dire adesso. Un adesso piccolo piccolo, detto in fretta."
+   ]
+  },
+  {
+   "match": [
+    "che cos'è la sfogliatella",
+    "cos'è la sfogliatella",
+    "che cosa è una sfogliatella"
+   ],
+   "say": [
+    "Un dolce di pasta sfoglia ripieno di ricotta. Si mangia calda, e si perdona tutto."
+   ]
+  },
+  {
+   "match": [
+    "che cosa vuol dire tengo",
+    "cosa vuol dire tengo",
+    "che significa tengo"
+   ],
+   "say": [
+    "Da noi tengo vuol dire ho: tengo freddo, tengo fame, tengo pazienza."
+   ]
+  },
+  {
+   "match": [
+    "quando arriviamo",
+    "a che ora arriviamo",
+    "quanto manca"
+   ],
+   "say": [
+    "Tra poco. Quando si vede il mare, mancano dieci minuti."
+   ]
+  },
+  {
+   "match": [
+    "preferisce milano o napoli",
+    "preferisce napoli o milano",
+    "è meglio milano o napoli"
+   ],
+   "say": [
+    "Milano mi ha dato il lavoro, Napoli mi ha dato la voce. Non mi faccia scegliere."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Che cosa vuol dire mo'?",
+   "en": "What does mo' mean?"
+  },
+  {
+   "it": "Da noi si dice in un altro modo.",
+   "en": "Where I come from we say it differently."
+  },
+  {
+   "it": "L'accento cambia tra nord e sud.",
+   "en": "The accent changes between north and south."
+  },
+  {
+   "it": "Secondo me è un peccato perderlo.",
+   "en": "I think it's a pity to lose it."
+  },
+  {
+   "it": "Glielo prometto!",
+   "en": "I promise you!"
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the train has stopped in the middle of the countryside.",
+   "states": [
+    {
+     "id": "arrive",
+     "say": [
+      "Ma perché siamo fermi? Dicono che c'è un guasto: quaranta minuti di ritardo! Mannaggia. L'aspetta qualcuno, a Napoli?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "nessuno",
+        "sono da solo",
+        "sono da sola",
+        "vado in albergo",
+        "albergo",
+        "non mi aspettano"
+       ],
+       "next": "wait",
+       "reply": [
+        "Allora niente fretta. Ho ancora mezzo melone e molte storie."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "un amico",
+        "un'amica",
+        "amici",
+        "la mia famiglia",
+        "mio marito",
+        "mia moglie",
+        "un collega",
+        "una collega",
+        "un appuntamento",
+        "una riunione",
+        "mi aspettano",
+        "mi aspetta"
+       ],
+       "next": "wait",
+       "reply": [
+        "Meglio scrivere subito un messaggio. Con un guasto alla linea non si arrabbia nessuno."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Qualcuno La aspetta alla stazione?"
+     ],
+     "hint": "Say who is waiting: Sì, mi aspetta un amico. / No, vado direttamente in albergo.",
+     "model": "Sì, mi aspetta un amico. Gli mando subito un messaggio.",
+     "otherwise": "wait"
+    },
+    {
+     "id": "wait",
+     "say": [
+      "Intanto facciamo un patto: appena scendiamo, sfogliatella calda per tutti e due. Offro io, Le va?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "non posso",
+        "non mi piace",
+        "non mangio dolci",
+        "a dieta",
+        "ho fretta",
+        "mi dispiace",
+        "purtroppo",
+        "un'altra volta"
+       ],
+       "next": "byeno",
+       "reply": [
+        "Sarà per il prossimo viaggio. Le parole, intanto, non scadono."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "volentieri",
+        "va bene",
+        "d'accordo",
+        "con piacere",
+        "che bella idea",
+        "buona idea",
+        "grazie",
+        "offro io",
+        "affare fatto",
+        "perché no"
+       ],
+       "next": "bye",
+       "reply": [
+        "Affare fatto! La riccia, mi raccomando, non la frolla."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Una sfogliatella insieme, che ne dice?"
+     ],
+     "hint": "Accept or excuse yourself: Volentieri, ma offro io! / Mi dispiace, ho fretta.",
+     "model": "Volentieri, che bella idea! Però offro io.",
+     "otherwise": "bye",
+     "goal": true
+    }
+   ]
+  }
+ ]
+}
