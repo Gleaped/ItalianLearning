@@ -184,7 +184,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),
             shortExam = courseProgress.nextExamLesson(DayPlan.SHORT_EXAM_MINUTES),
-            nextWriting = courseProgress.nextWriting(),
+            nextWriting = courseProgress.nextWriting(forExam = settings.examDateEpochDay > 0L),
             learnerLevel = courseProgress.learnerLevel(),
             examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
             readiness = ExamReadiness.fromPapers(

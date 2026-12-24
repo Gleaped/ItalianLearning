@@ -521,6 +521,318 @@
    "level": "B2"
   },
   {
+   "id": "f300",
+   "s": "La ___ del servizio ha fatto infuriare i pendolari.",
+   "en": "from “sospendere”",
+   "answer": "sospensione",
+   "wrong": [
+    "sospendimento",
+    "sospesa",
+    "sospendenza"
+   ],
+   "why": "-endere often gives -ensione: sospendere, sospensione. La sospesa is not a noun.",
+   "level": "C1"
+  },
+  {
+   "id": "f301",
+   "s": "Serve maggiore ___ nella gestione dei fondi.",
+   "en": "from “trasparente”",
+   "answer": "trasparenza",
+   "wrong": [
+    "trasparità",
+    "trasparizione",
+    "trasparentezza"
+   ],
+   "why": "Adjectives in -ente give nouns in -enza: trasparente, trasparenza.",
+   "level": "C1"
+  },
+  {
+   "id": "f302",
+   "s": "La sua ___ ha messo tutti in imbarazzo.",
+   "en": "from “schietto”",
+   "answer": "schiettezza",
+   "wrong": [
+    "schiettità",
+    "schiettura",
+    "schiettanza"
+   ],
+   "why": "-ezza makes a quality out of an adjective: schietto, schiettezza (bluntness).",
+   "level": "C1"
+  },
+  {
+   "id": "f303",
+   "s": "Ha dato una risposta ___, che non diceva né sì né no.",
+   "en": "from “evadere”",
+   "answer": "evasiva",
+   "wrong": [
+    "evasa",
+    "evadente",
+    "evasibile"
+   ],
+   "why": "-ivo: evasiva avoids the question. Evasa describes a letter answered or a tax not paid.",
+   "level": "C1"
+  },
+  {
+   "id": "f304",
+   "s": "Il finale è del tutto ___: nessuno se lo aspettava.",
+   "en": "from “prevedere”",
+   "answer": "imprevedibile",
+   "wrong": [
+    "imprevidente",
+    "previdente",
+    "previdenziale"
+   ],
+   "why": "In- + -ibile: impossible to foresee. Imprevidente is somebody who doesn't plan ahead.",
+   "level": "C1"
+  },
+  {
+   "id": "f305",
+   "s": "Non aver chiesto il preventivo è stato ___.",
+   "en": "from “prevedere”",
+   "answer": "imprevidente",
+   "wrong": [
+    "imprevedibile",
+    "previdente",
+    "previdenziale"
+   ],
+   "why": "Imprevidente: short-sighted, of a person or a choice.",
+   "level": "C1"
+  },
+  {
+   "id": "f306",
+   "s": "La ___ dei due documenti ha rivelato alcune differenze.",
+   "en": "from “confrontare” or “comparare”",
+   "answer": "comparazione",
+   "wrong": [
+    "comparanza",
+    "comparimento",
+    "comparizione"
+   ],
+   "why": "Comparare gives comparazione. Comparizione belongs to comparire, to appear in court.",
+   "level": "C1"
+  },
+  {
+   "id": "f307",
+   "s": "Il giudice ha accolto la ___ dell'avvocata.",
+   "en": "from “richiedere”",
+   "answer": "richiesta",
+   "wrong": [
+    "richiedenza",
+    "richiedimento",
+    "richiamo"
+   ],
+   "why": "The participle becomes the noun: richiesto, la richiesta.",
+   "level": "C1"
+  },
+  {
+   "id": "f308",
+   "s": "Il suo ___ dalla politica ha sorpreso gli elettori.",
+   "en": "from “ritirare”",
+   "answer": "ritiro",
+   "wrong": [
+    "ritirata",
+    "ritirazione",
+    "ritiramento"
+   ],
+   "why": "Il ritiro is withdrawing from an activity; la ritirata is an army's retreat.",
+   "level": "C1"
+  },
+  {
+   "id": "f309",
+   "s": "Con quel commento ha ___ una situazione già tesa.",
+   "en": "from “grave”",
+   "answer": "aggravato",
+   "wrong": [
+    "gravato",
+    "aggravizzato",
+    "ingravato"
+   ],
+   "why": "A- + adjective + -are: aggravare, to make worse.",
+   "level": "C1"
+  },
+  {
+   "id": "f310",
+   "s": "Un caffè non basta a ___ una giornata simile.",
+   "en": "from “dolce”",
+   "answer": "addolcire",
+   "wrong": [
+    "dolcificare",
+    "indolcire",
+    "dolcizzare"
+   ],
+   "why": "Addolcire softens in the figurative sense; dolcificare is for drinks and food.",
+   "level": "C1"
+  },
+  {
+   "id": "f311",
+   "s": "Il medico ha cercato di ___ i familiari.",
+   "en": "from “sereno”",
+   "answer": "rasserenare",
+   "wrong": [
+    "serenare",
+    "inserenire",
+    "serenizzare"
+   ],
+   "why": "Ras- + sereno: rasserenare, to reassure, to brighten.",
+   "level": "C1"
+  },
+  {
+   "id": "f312",
+   "s": "Le regole vanno ___ prima dell'estate.",
+   "en": "from “rigido”",
+   "answer": "irrigidite",
+   "wrong": [
+    "rigidate",
+    "arrigidite",
+    "rigidizzate"
+   ],
+   "why": "Ir- + rigido + -ire: irrigidire, to make stricter.",
+   "level": "C1"
+  },
+  {
+   "id": "f313",
+   "s": "È un romanzo di grande ___: non c'è una parola casuale.",
+   "en": "from “accurato”",
+   "answer": "accuratezza",
+   "wrong": [
+    "accuranza",
+    "accuratura",
+    "accurazione"
+   ],
+   "why": "-ezza again: accurato, accuratezza (care, precision).",
+   "level": "C1"
+  },
+  {
+   "id": "f314",
+   "s": "La ___ delle risorse è il vero problema.",
+   "en": "from “scarso”",
+   "answer": "scarsità",
+   "wrong": [
+    "scarsezione",
+    "scarsenza",
+    "scarsimento"
+   ],
+   "why": "Scarso gives scarsità; scarsezza exists too, but is rare.",
+   "level": "C1"
+  },
+  {
+   "id": "f315",
+   "s": "Ha parlato con una ___ che non le conoscevamo.",
+   "en": "from “sicuro”",
+   "answer": "sicurezza",
+   "wrong": [
+    "sicuranza",
+    "sicurità",
+    "assicurazione"
+   ],
+   "why": "Sicurezza is also self-confidence; assicurazione is insurance.",
+   "level": "C1"
+  },
+  {
+   "id": "f316",
+   "s": "Non sopporto la sua ___: crede di sapere tutto.",
+   "en": "from “presumere”",
+   "answer": "presunzione",
+   "wrong": [
+    "presumenza",
+    "presunta",
+    "presumizione"
+   ],
+   "why": "Presumere, presunto, presunzione, like assumere, assunto, assunzione.",
+   "level": "C1"
+  },
+  {
+   "id": "f317",
+   "s": "L'___ di nuovo personale è bloccata.",
+   "en": "from “assumere”",
+   "answer": "assunzione",
+   "wrong": [
+    "assumenza",
+    "assunta",
+    "assumimento"
+   ],
+   "why": "-umere gives -unzione: assumere, assunzione (hiring).",
+   "level": "C1"
+  },
+  {
+   "id": "f318",
+   "s": "Il racconto è poco ___: nessuno si comporterebbe così.",
+   "en": "from “credere”",
+   "answer": "credibile",
+   "wrong": [
+    "credente",
+    "credulo",
+    "creduto"
+   ],
+   "why": "Credibile can be believed; credulo believes everything; credente has a faith.",
+   "level": "C1"
+  },
+  {
+   "id": "f319",
+   "s": "È così ___ che ha comprato la Fontana di Trevi.",
+   "en": "from “credere”",
+   "answer": "credulone",
+   "wrong": [
+    "credibile",
+    "credente",
+    "credito"
+   ],
+   "why": "-one turns it into a teasing noun: a gullible person.",
+   "level": "C1"
+  },
+  {
+   "id": "f320",
+   "s": "La lettera ha un tono ___, quasi da ordine.",
+   "en": "from “imperare”",
+   "answer": "imperioso",
+   "wrong": [
+    "imperiale",
+    "imperante",
+    "impero"
+   ],
+   "why": "Imperioso: commanding. Imperiale belongs to an empire, imperante is what prevails.",
+   "level": "C1"
+  },
+  {
+   "id": "f321",
+   "s": "Le due versioni sono ___: una esclude l'altra.",
+   "en": "from “conciliare”",
+   "answer": "inconciliabili",
+   "wrong": [
+    "conciliate",
+    "conciliatorie",
+    "inconciliate"
+   ],
+   "why": "In- + -abile: impossible to reconcile. Conciliatorio is a tone that seeks agreement.",
+   "level": "C1"
+  },
+  {
+   "id": "f322",
+   "s": "Ha un tono ___: cerca sempre un accordo.",
+   "en": "from “conciliare”",
+   "answer": "conciliante",
+   "wrong": [
+    "conciliabile",
+    "conciliato",
+    "inconciliabile"
+   ],
+   "why": "-ante says what someone does: conciliante, one who seeks agreement.",
+   "level": "C1"
+  },
+  {
+   "id": "f323",
+   "s": "Il quadro è di ___ incerta.",
+   "en": "from “attribuire”",
+   "answer": "attribuzione",
+   "wrong": [
+    "attribuimento",
+    "attributo",
+    "attribuenza"
+   ],
+   "why": "Attribuire, attribuzione. Un attributo is a quality or a grammatical term.",
+   "level": "C1"
+  },
+  {
    "id": "f40",
    "s": "Ho incontrato un vecchio ___.",
    "en": "from “conoscere”",

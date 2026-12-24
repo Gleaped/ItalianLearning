@@ -1,0 +1,973 @@
+{
+  "id": "lib-r-c1-06",
+  "level": "LET",
+  "title": "Letture lunghe: idee e società",
+  "objective": "Alla fine dell'unità hai letto 4 testi lunghi di livello C1 (circa 310 parole ciascuno) e sai distinguere tesi, obiezioni e ironia.",
+  "grammarFocus": "Lettura estesa: filo del discorso, tono, sottintesi.",
+  "lessons": [
+    {
+      "id": "lib-r-c1-06-l1",
+      "title": "La città in quindici minuti",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-06-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "La città in quindici minuti",
+          "passage": "L'idea si spiega in una frase: tutto ciò che serve per vivere dovrebbe trovarsi a un quarto d'ora da casa, a piedi o in bicicletta. La scuola, il medico, il lavoro, un parco, il pane. La formula, proposta dall'urbanista Carlos Moreno, è diventata celebre quando Parigi l'ha adottata, e da allora non c'è assessore che non l'abbia citata almeno una volta in un convegno.\n\nChe piaccia, non stupisce. Per decenni si è costruito al contrario: qui si dorme, là si lavora, laggiù si compra, e in mezzo si sta in coda. Avvicinare le cose significa restituire alle persone la risorsa più scarsa, il tempo, e togliere automobili dalla strada senza bisogno di vietarle.\n\nNei nostri centri storici, del resto, qualcuno sorride. La città in quindici minuti l'avevamo già: si chiamava paese, o quartiere, e l'abbiamo svuotata un negozio alla volta, preferendo il parcheggio grande alla porta accanto. Presentare come novità ciò che si è appena buttato via è un'arte in cui siamo maestri.\n\nLe obiezioni serie, però, sono altre. La prima riguarda i prezzi. Un quartiere in cui tutto è vicino diventa presto un quartiere in cui tutti vorrebbero abitare, e chi non può permetterselo si ritrova più lontano di prima. La seconda riguarda il lavoro: un'infermiera può avere il fornaio sotto casa, ma non l'ospedale, e per quanto si pianifichi bene, una metropoli non sarà mai la somma di tanti villaggi. C'è poi un rischio più sottile, cioè che ognuno, avendo tutto intorno a sé, smetta di attraversare la città e di incontrare chi vive diversamente.\n\nNiente di tutto questo rende l'idea sbagliata. La rende, semmai, più impegnativa di uno slogan: servono case a prezzi accessibili nei quartieri che migliorano, e mezzi pubblici decenti per ciò che vicino non sarà mai. La domanda giusta, insomma, non è se si possa vivere in un quarto d'ora. È chi potrà permetterselo.",
+          "questions": [
+            {
+              "question": "Perché, secondo il testo, nei centri storici «qualcuno sorride»?",
+              "options": [
+                "L'idea nuova assomiglia a ciò che esisteva e che si è lasciato morire.",
+                "Nei centri storici le strade sono troppo strette per le piste ciclabili.",
+                "Il progetto di Parigi è fallito.",
+                "Gli assessori raccontano barzellette ai convegni."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Qual è l'obiezione che riguarda i prezzi?",
+              "options": [
+                "Costruire piste ciclabili in tutti i quartieri costa più di quanto si risparmi.",
+                "I piccoli negozi vendono a prezzi alti.",
+                "I quartieri comodi diventano cari e allontanano chi ha meno.",
+                "Moreno chiede molti soldi per il progetto."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché si parla dell'infermiera?",
+              "options": [
+                "Per chiedere stipendi migliori negli ospedali.",
+                "Per dire che chi fa i turni ha bisogno di un fornaio aperto anche di notte.",
+                "Per raccontare un caso avvenuto a Parigi.",
+                "Per mostrare che non tutti i lavori possono stare vicino a casa."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Qual è il rischio «più sottile»?",
+              "options": [
+                "Dover camminare troppo ogni giorno, anche d'inverno.",
+                "Perdere il lavoro in centro.",
+                "Non incontrare più persone diverse da noi.",
+                "Avere troppi negozi uguali."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Qual è la posizione di chi scrive?",
+              "options": [
+                "L'idea va abbandonata.",
+                "L'idea può funzionare soltanto nei villaggi, dove tutto è già vicino da sempre.",
+                "L'idea è perfetta così com'è.",
+                "L'idea è buona, a patto di risolvere la questione di chi ne beneficia."
+              ],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-06-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "L'idea si ___ in una frase: ___ ciò che serve per ___ ___ trovarsi a un ___ d'ora da casa, a piedi o in bicicletta. La scuola, il medico, il lavoro, un parco, il pane.",
+          "gaps": [
+            {
+              "answers": [
+                "spiega"
+              ],
+              "options": [
+                "vivere",
+                "tutto",
+                "quarto",
+                "spiega",
+                "dovrebbe"
+              ]
+            },
+            {
+              "answers": [
+                "tutto"
+              ],
+              "options": [
+                "vivere",
+                "tutto",
+                "quarto",
+                "spiega",
+                "dovrebbe"
+              ]
+            },
+            {
+              "answers": [
+                "vivere"
+              ],
+              "options": [
+                "vivere",
+                "tutto",
+                "quarto",
+                "spiega",
+                "dovrebbe"
+              ]
+            },
+            {
+              "answers": [
+                "dovrebbe"
+              ],
+              "options": [
+                "vivere",
+                "tutto",
+                "quarto",
+                "spiega",
+                "dovrebbe"
+              ]
+            },
+            {
+              "answers": [
+                "quarto"
+              ],
+              "options": [
+                "vivere",
+                "tutto",
+                "quarto",
+                "spiega",
+                "dovrebbe"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-06-l1-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "non c'è assessore che non l'abbia citata",
+              "right": "l'hanno citata tutti gli assessori"
+            },
+            {
+              "left": "un negozio alla volta",
+              "right": "a poco a poco"
+            },
+            {
+              "left": "semmai",
+              "right": "se vogliamo dire qualcosa, piuttosto"
+            },
+            {
+              "left": "prezzi accessibili",
+              "right": "prezzi che molti possono pagare"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c1",
+          "stage": "learn",
+          "front": "l'urbanista",
+          "back": "town planner"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c2",
+          "stage": "learn",
+          "front": "l'assessore",
+          "back": "city councillor in charge of a department"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c3",
+          "stage": "learn",
+          "front": "scarso",
+          "back": "scarce",
+          "example": "L'acqua, d'estate, è una risorsa scarsa."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c4",
+          "stage": "learn",
+          "front": "permettersi",
+          "back": "to afford",
+          "example": "Non possiamo permetterci un'altra auto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c5",
+          "stage": "learn",
+          "front": "impegnativo",
+          "back": "demanding",
+          "example": "È un lavoro impegnativo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l1-c6",
+          "stage": "learn",
+          "front": "semmai",
+          "back": "if anything",
+          "example": "Non è caro: semmai è difficile da trovare."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-06-l2",
+      "title": "Oggetti smarriti",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-06-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "Oggetti smarriti",
+          "passage": "L'ufficio oggetti smarriti si trova al piano interrato, dietro una porta che nessuno trova: il che, a pensarci, è una forma di coerenza. Ci lavora da undici anni il signor Bellini, un uomo dalla voce bassissima che cataloga ombrelli.\n\nDi ombrelli, in un anno, ne arrivano più di mille. Li dispone per colore, e dentro ogni colore per lunghezza. Non è richiesto dal regolamento. «Il regolamento dice di conservarli» precisa. «Come, è una questione di dignità.»\n\nIl resto è quello che ci si aspetta, più qualcosa che non ci si aspetta affatto. Telefoni, che squillano a lungo e poi smettono, come se si rassegnassero. Guanti, sempre uno solo. Libri con il segno a dieci pagine dalla fine. E poi una gamba di legno, un trofeo di ballo, un violoncello, la torta nuziale che per ragioni comprensibili non fu possibile conservare oltre il martedì.\n\nLa cosa curiosa, secondo Bellini, non è quello che la gente perde, ma quello che non viene a riprendere. Il violoncello è lì da quattro anni. Possibile che uno scenda dal treno senza un oggetto alto un metro e venti e non se ne accorga? «Se n'è accorto» dice lui, e abbassa ancora la voce. «Certe cose non si dimenticano. Si lasciano.»\n\nDopo un anno e un giorno gli oggetti vengono messi all'asta. Bellini, in quelle settimane, è di pessimo umore. Una volta, mi confessa una collega, ha comprato lui stesso un cappotto da bambino, blu, con i bottoni a forma di àncora, e lo ha rimesso sullo scaffale con un cartellino nuovo e una data nuova. Lo fa ogni anno.\n\nGli chiedo se abbia mai perso qualcosa. Ci riflette a lungo, da uomo che prende sul serio le domande. «Una volta, il posto a sedere» risponde. Poi si alza, perché è entrata una ragazza bagnata fradicia, e prima ancora che lei apra bocca le domanda: «Di che colore?».",
+          "questions": [
+            {
+              "question": "Perché chi scrive parla di «una forma di coerenza»?",
+              "options": [
+                "L'ufficio delle cose perse è a sua volta difficile da trovare.",
+                "L'ufficio è sempre in ordine.",
+                "Bellini segue da molti anni le stesse regole, senza cambiarle mai.",
+                "La porta è dello stesso colore degli ombrelli."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa rivela di Bellini il modo in cui sistema gli ombrelli?",
+              "options": [
+                "Ha paura dei controlli.",
+                "Ha poco lavoro e si annoia.",
+                "Ha rispetto per gli oggetti, anche se nessuno glielo chiede.",
+                "Vuole che si vendano meglio quando, dopo un anno, vanno all'asta."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa pensa Bellini del proprietario del violoncello?",
+              "options": [
+                "Non si è ancora accorto di averlo perso in treno.",
+                "Lo ha abbandonato di proposito.",
+                "Tornerà sicuramente a prenderlo.",
+                "È troppo povero per pagare il ritiro."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Bellini mette ogni anno una data nuova al cappotto?",
+              "options": [
+                "Per venderlo a un prezzo più alto quando tornerà di moda.",
+                "Per tenerlo ancora, nel caso qualcuno venga a cercarlo.",
+                "Perché il regolamento lo impone per i vestiti dei bambini.",
+                "Perché vuole darlo a suo figlio."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa ha perso, con ogni probabilità, la ragazza che entra alla fine?",
+              "options": [
+                "Un cappotto.",
+                "Un telefono.",
+                "Un ombrello.",
+                "Il treno."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-06-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "L'ufficio ___ smarriti si ___ al piano interrato, dietro una ___ che nessuno trova: il che, a pensarci, è una forma di coerenza. Ci ___ da undici anni il signor Bellini, un uomo ___ voce bassissima che cataloga ombrelli.",
+          "gaps": [
+            {
+              "answers": [
+                "oggetti"
+              ],
+              "options": [
+                "oggetti",
+                "lavora",
+                "porta",
+                "trova",
+                "dalla"
+              ]
+            },
+            {
+              "answers": [
+                "trova"
+              ],
+              "options": [
+                "oggetti",
+                "lavora",
+                "porta",
+                "trova",
+                "dalla"
+              ]
+            },
+            {
+              "answers": [
+                "porta"
+              ],
+              "options": [
+                "oggetti",
+                "lavora",
+                "porta",
+                "trova",
+                "dalla"
+              ]
+            },
+            {
+              "answers": [
+                "lavora"
+              ],
+              "options": [
+                "oggetti",
+                "lavora",
+                "porta",
+                "trova",
+                "dalla"
+              ]
+            },
+            {
+              "answers": [
+                "dalla"
+              ],
+              "options": [
+                "oggetti",
+                "lavora",
+                "porta",
+                "trova",
+                "dalla"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-06-l2-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "come se si rassegnassero",
+              "right": "come se perdessero la speranza"
+            },
+            {
+              "left": "per ragioni comprensibili",
+              "right": "perché sarebbe andata a male"
+            },
+            {
+              "left": "bagnata fradicia",
+              "right": "completamente bagnata"
+            },
+            {
+              "left": "prima ancora che apra bocca",
+              "right": "prima che dica una parola"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c1",
+          "stage": "learn",
+          "front": "smarrito",
+          "back": "lost",
+          "example": "Ho smarrito il passaporto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c2",
+          "stage": "learn",
+          "front": "il piano interrato",
+          "back": "basement",
+          "example": "L'ufficio oggetti smarriti si trova al piano interrato, dietro una porta che nessuno trova: il che, a pensarci, è una forma di coerenza."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c3",
+          "stage": "learn",
+          "front": "rassegnarsi",
+          "back": "to resign oneself",
+          "example": "Alla fine si è rassegnato ad aspettare."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c4",
+          "stage": "learn",
+          "front": "l'asta",
+          "back": "auction",
+          "example": "Il quadro è stato venduto all'asta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c5",
+          "stage": "learn",
+          "front": "lo scaffale",
+          "back": "shelf"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l2-c6",
+          "stage": "learn",
+          "front": "bagnato fradicio",
+          "back": "soaking wet",
+          "example": "Sono tornato a casa bagnato fradicio."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-06-l3",
+      "title": "Il prezzo del gratis",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-06-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "Il prezzo del gratis",
+          "passage": "La mia prima posta elettronica gratuita la aprii con la sensazione di aver fatto un affare. Nessuno mi chiedeva niente: soltanto il nome, la data di nascita, la città, il numero di telefono «per sicurezza» e il permesso di leggere una pagina che, naturalmente, non lessi.\n\nCi sono voluti anni perché diventasse un luogo comune quello che allora sembrava un sospetto: se non paghi il prodotto, il prodotto sei tu. La frase è efficace, e come tutte le frasi efficaci è vera a metà. Un quotidiano finanziato dalla pubblicità esisteva già ai tempi dei nostri nonni, e nessuno di loro si sentiva una merce. La differenza sta nella precisione. Il giornale sapeva che qualcuno leggeva la pagina dello sport; il telefono sa a che ora, per quanti secondi, e che subito dopo avete cercato un dentista.\n\nChi difende il sistema ha un argomento che non andrebbe liquidato con un'alzata di spalle. Mappe, enciclopedie, traduzioni, lezioni di qualunque materia: mai tanto sapere è stato a disposizione di chi non ha un soldo. Far pagare tutto significherebbe tornare a un mondo in cui l'informazione è di chi se la può permettere. Vero. Ma tra il pagamento e lo spionaggio, possibile che non ci sia niente?\n\nIl guaio è che il prezzo del gratis non compare su nessuno scontrino. Se per usare una mappa mi chiedessero due euro, saprei dire se li vale. Se mi chiedono invece di sapere dove ceno, con chi e fino a che ora, non ho la minima idea di quanto sto spendendo. E una spesa che non si può misurare, di solito, è una spesa troppo alta.\n\nNon ho soluzioni eroiche. Ho cominciato a pagare tre servizi che usavo gratis, un giornale fra questi, e a cancellarne una decina che non ricordavo di avere. Il risparmio, in euro, è negativo. In compenso dormo meglio, e la mattina nessuno mi propone un materasso.",
+          "questions": [
+            {
+              "question": "Che tono ha il primo paragrafo?",
+              "options": [
+                "Nostalgico: allora la posta elettronica era più semplice e sicura.",
+                "Ironico: l'elenco delle richieste smentisce il «niente».",
+                "Tecnico: spiega come aprire una casella.",
+                "Indignato: chiede una legge."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché la frase «il prodotto sei tu» sarebbe vera soltanto a metà?",
+              "options": [
+                "La pubblicità pagava i giornali anche prima, senza spiare i lettori.",
+                "Oggi tutti pagano i servizi in rete.",
+                "I nonni non leggevano i giornali.",
+                "I dati personali, in realtà, non interessano davvero a nessuna azienda."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Quale argomento a favore del gratis viene preso sul serio?",
+              "options": [
+                "Rende i telefoni più precisi e le ricerche sempre più veloci.",
+                "Permette anche a chi non ha soldi di accedere al sapere.",
+                "Aiuta a trovare un dentista.",
+                "Riduce la pubblicità."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Qual è, secondo chi scrive, il vero problema del gratis?",
+              "options": [
+                "Non si riesce a capire quanto si sta dando in cambio.",
+                "Lo scontrino arriva quando ormai non si può più cambiare idea.",
+                "Due euro per una mappa sono troppi.",
+                "La qualità è sempre scarsa."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa fa capire il finale con il materasso?",
+              "options": [
+                "Ha comprato un materasso nuovo.",
+                "Lavorava in un negozio di mobili e ha cambiato mestiere.",
+                "Prima la pubblicità sfruttava ciò che sapeva sul suo sonno.",
+                "Il giornale regala materassi."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-06-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "La mia ___ posta ___ gratuita la aprii con la ___ di aver fatto un affare. Nessuno mi chiedeva niente: ___ il nome, la data di nascita, la città, il numero di telefono «per sicurezza» e il ___ di leggere una pagina che, naturalmente, non lessi.",
+          "gaps": [
+            {
+              "answers": [
+                "prima"
+              ],
+              "options": [
+                "sensazione",
+                "permesso",
+                "soltanto",
+                "prima",
+                "elettronica"
+              ]
+            },
+            {
+              "answers": [
+                "elettronica"
+              ],
+              "options": [
+                "sensazione",
+                "permesso",
+                "soltanto",
+                "prima",
+                "elettronica"
+              ]
+            },
+            {
+              "answers": [
+                "sensazione"
+              ],
+              "options": [
+                "sensazione",
+                "permesso",
+                "soltanto",
+                "prima",
+                "elettronica"
+              ]
+            },
+            {
+              "answers": [
+                "soltanto"
+              ],
+              "options": [
+                "sensazione",
+                "permesso",
+                "soltanto",
+                "prima",
+                "elettronica"
+              ]
+            },
+            {
+              "answers": [
+                "permesso"
+              ],
+              "options": [
+                "sensazione",
+                "permesso",
+                "soltanto",
+                "prima",
+                "elettronica"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-06-l3-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "un luogo comune",
+              "right": "una cosa che ormai dicono tutti"
+            },
+            {
+              "left": "liquidato con un'alzata di spalle",
+              "right": "respinto senza pensarci"
+            },
+            {
+              "left": "chi non ha un soldo",
+              "right": "chi è povero"
+            },
+            {
+              "left": "in compenso",
+              "right": "per bilanciare, però"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c1",
+          "stage": "learn",
+          "front": "fare un affare",
+          "back": "to get a bargain"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c2",
+          "stage": "learn",
+          "front": "la merce",
+          "back": "goods, merchandise",
+          "example": "Un quotidiano finanziato dalla pubblicità esisteva già ai tempi dei nostri nonni, e nessuno di loro si sentiva una merce."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c3",
+          "stage": "learn",
+          "front": "un'alzata di spalle",
+          "back": "a shrug",
+          "example": "Ha risposto con un'alzata di spalle."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c4",
+          "stage": "learn",
+          "front": "lo scontrino",
+          "back": "receipt",
+          "example": "Il guaio è che il prezzo del gratis non compare su nessuno scontrino."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c5",
+          "stage": "learn",
+          "front": "smentire",
+          "back": "to contradict, to deny",
+          "example": "I fatti lo hanno smentito."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l3-c6",
+          "stage": "learn",
+          "front": "in compenso",
+          "back": "on the other hand, to make up for it",
+          "example": "La stanza è piccola, in compenso c'è il balcone."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-06-l4",
+      "title": "Lettera a chi verrà dopo",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-06-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "Lettera a chi verrà dopo",
+          "passage": "Cara collega, caro collega,\n\nnon so chi sei. La segreteria mi dice soltanto che da settembre avrai la mia aula, la terza a destra dopo le scale, e siccome nessuno te ne parlerà, te ne parlo io.\n\nLa finestra in fondo non si apre. Ho scritto undici richieste di riparazione; le trovi nel cassetto, in ordine di data e di disperazione. La lavagna nuova è bellissima e si spegne quando piove. Tieni sempre un gesso in tasca.\n\nTi diranno che la seconda B è una classe difficile. Lo dicevano anche dieci anni fa, di un'altra seconda B. Dopo un po' mi è venuto il dubbio che la difficoltà stesse nel cartello sulla porta: si entra aspettandosi la guerra, e la guerra arriva puntuale. Prova a entrare come se non te l'avesse detto nessuno. So che è impossibile, visto che te l'ho appena detto.\n\nHo insegnato per trentotto anni e, se devo essere sincera, non ho idea di che cosa sia rimasto. I verbi, temo, quasi per niente. Ma l'altro giorno, dal fruttivendolo, un uomo con la barba grigia mi ha detto: «Lei una volta mi ha chiesto scusa». Non me lo ricordavo. Pare che l'avessi accusato di aver copiato, che avessi torto e che lo avessi ammesso davanti a tutti. Trentotto anni di programmi, di verifiche, di riunioni, e quello che si è portato a casa è una frase di dieci secondi che nel programma non c'era.\n\nNon te lo racconto per farti la predica. Te lo racconto perché verranno dei giorni, di solito a febbraio, in cui ti sembrerà di parlare al muro. In quei giorni ricordati che non hai modo di sapere che cosa stai insegnando.\n\nHo lasciato la pianta sul davanzale. Dovrebbe essere morta da anni, secondo tutti i manuali. Bagnala il venerdì e non leggere i manuali.\n\nBuon lavoro,\nl'insegnante di prima",
+          "questions": [
+            {
+              "question": "Che cosa fa capire l'espressione «in ordine di data e di disperazione»?",
+              "options": [
+                "Le richieste diventavano via via più disperate, senza risultato.",
+                "Le richieste sono state tutte accolte.",
+                "Chi scrive ammette di aver perso alcune richieste per disordine.",
+                "La finestra è stata riparata undici volte."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa pensa chi scrive della seconda B?",
+              "options": [
+                "È davvero la peggiore della scuola.",
+                "Il pregiudizio degli adulti contribuisce a renderla difficile.",
+                "Andrebbe divisa in due classi più piccole, con due insegnanti.",
+                "È migliorata solo grazie al nuovo cartello."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa ricorda l'uomo con la barba grigia?",
+              "options": [
+                "Una lezione sui verbi che gli è servita per tutta la vita.",
+                "Una punizione meritata.",
+                "Il giorno in cui ha copiato.",
+                "Un'insegnante che ha riconosciuto il proprio errore."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa vuole dire «non hai modo di sapere che cosa stai insegnando»?",
+              "options": [
+                "Il programma cambia troppo spesso.",
+                "Quello che resta agli studenti spesso non è ciò che era previsto.",
+                "I nuovi insegnanti non ricevono una preparazione adatta alle classi difficili.",
+                "Gli studenti non ascoltano mai."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa rappresenta la pianta sul davanzale?",
+              "options": [
+                "Un regalo della seconda B.",
+                "Ciò che resiste contro ogni previsione.",
+                "La noia dei venerdì.",
+                "Un lavoro in più che la segreteria non vuole fare."
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-06-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Cara collega, caro collega,\n\nnon so chi sei. La ___ mi dice ___ che da settembre ___ la mia aula, la terza a ___ dopo le scale, e siccome ___ te ne parlerà, te ne parlo io.",
+          "gaps": [
+            {
+              "answers": [
+                "segreteria"
+              ],
+              "options": [
+                "segreteria",
+                "destra",
+                "soltanto",
+                "nessuno",
+                "avrai"
+              ]
+            },
+            {
+              "answers": [
+                "soltanto"
+              ],
+              "options": [
+                "segreteria",
+                "destra",
+                "soltanto",
+                "nessuno",
+                "avrai"
+              ]
+            },
+            {
+              "answers": [
+                "avrai"
+              ],
+              "options": [
+                "segreteria",
+                "destra",
+                "soltanto",
+                "nessuno",
+                "avrai"
+              ]
+            },
+            {
+              "answers": [
+                "destra"
+              ],
+              "options": [
+                "segreteria",
+                "destra",
+                "soltanto",
+                "nessuno",
+                "avrai"
+              ]
+            },
+            {
+              "answers": [
+                "nessuno"
+              ],
+              "options": [
+                "segreteria",
+                "destra",
+                "soltanto",
+                "nessuno",
+                "avrai"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-06-l4-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "farti la predica",
+              "right": "dirti come ti devi comportare"
+            },
+            {
+              "left": "parlare al muro",
+              "right": "parlare senza che nessuno ascolti"
+            },
+            {
+              "left": "si è portato a casa",
+              "right": "si è ricordato, ha imparato"
+            },
+            {
+              "left": "puntuale",
+              "right": "come previsto, senza mancare"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c1",
+          "stage": "learn",
+          "front": "il gesso",
+          "back": "chalk",
+          "example": "Tieni sempre un gesso in tasca."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c2",
+          "stage": "learn",
+          "front": "la verifica",
+          "back": "class test"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c3",
+          "stage": "learn",
+          "front": "ammettere",
+          "back": "to admit",
+          "example": "Ha ammesso di aver sbagliato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c4",
+          "stage": "learn",
+          "front": "fare la predica",
+          "back": "to lecture someone",
+          "example": "Non farmi la predica, per favore."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c5",
+          "stage": "learn",
+          "front": "parlare al muro",
+          "back": "to talk to a brick wall",
+          "example": "Con lui è come parlare al muro."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-06-l4-c6",
+          "stage": "learn",
+          "front": "il davanzale",
+          "back": "windowsill",
+          "example": "Ho lasciato la pianta sul davanzale."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "l'urbanista",
+      "en": "town planner"
+    },
+    {
+      "it": "l'assessore",
+      "en": "city councillor in charge of a department"
+    },
+    {
+      "it": "scarso",
+      "en": "scarce",
+      "example": "L'acqua, d'estate, è una risorsa scarsa."
+    },
+    {
+      "it": "permettersi",
+      "en": "to afford",
+      "example": "Non possiamo permetterci un'altra auto."
+    },
+    {
+      "it": "impegnativo",
+      "en": "demanding",
+      "example": "È un lavoro impegnativo."
+    },
+    {
+      "it": "semmai",
+      "en": "if anything",
+      "example": "Non è caro: semmai è difficile da trovare."
+    },
+    {
+      "it": "smarrito",
+      "en": "lost",
+      "example": "Ho smarrito il passaporto."
+    },
+    {
+      "it": "il piano interrato",
+      "en": "basement",
+      "example": "L'ufficio oggetti smarriti si trova al piano interrato, dietro una porta che nessuno trova: il che, a pensarci, è una forma di coerenza."
+    },
+    {
+      "it": "rassegnarsi",
+      "en": "to resign oneself",
+      "example": "Alla fine si è rassegnato ad aspettare."
+    },
+    {
+      "it": "l'asta",
+      "en": "auction",
+      "example": "Il quadro è stato venduto all'asta."
+    },
+    {
+      "it": "lo scaffale",
+      "en": "shelf"
+    },
+    {
+      "it": "bagnato fradicio",
+      "en": "soaking wet",
+      "example": "Sono tornato a casa bagnato fradicio."
+    },
+    {
+      "it": "fare un affare",
+      "en": "to get a bargain"
+    },
+    {
+      "it": "la merce",
+      "en": "goods, merchandise",
+      "example": "Un quotidiano finanziato dalla pubblicità esisteva già ai tempi dei nostri nonni, e nessuno di loro si sentiva una merce."
+    },
+    {
+      "it": "un'alzata di spalle",
+      "en": "a shrug",
+      "example": "Ha risposto con un'alzata di spalle."
+    },
+    {
+      "it": "lo scontrino",
+      "en": "receipt",
+      "example": "Il guaio è che il prezzo del gratis non compare su nessuno scontrino."
+    },
+    {
+      "it": "smentire",
+      "en": "to contradict, to deny",
+      "example": "I fatti lo hanno smentito."
+    },
+    {
+      "it": "in compenso",
+      "en": "on the other hand, to make up for it",
+      "example": "La stanza è piccola, in compenso c'è il balcone."
+    },
+    {
+      "it": "il gesso",
+      "en": "chalk",
+      "example": "Tieni sempre un gesso in tasca."
+    },
+    {
+      "it": "la verifica",
+      "en": "class test"
+    },
+    {
+      "it": "ammettere",
+      "en": "to admit",
+      "example": "Ha ammesso di aver sbagliato."
+    },
+    {
+      "it": "fare la predica",
+      "en": "to lecture someone",
+      "example": "Non farmi la predica, per favore."
+    },
+    {
+      "it": "parlare al muro",
+      "en": "to talk to a brick wall",
+      "example": "Con lui è come parlare al muro."
+    },
+    {
+      "it": "il davanzale",
+      "en": "windowsill",
+      "example": "Ho lasciato la pianta sul davanzale."
+    }
+  ]
+}
