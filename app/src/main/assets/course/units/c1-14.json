@@ -1,0 +1,1476 @@
+{
+  "id": "c1-14",
+  "level": "C1",
+  "title": "Scrivere per farsi leggere",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità confronti due editoriali e rispondi a uno, scrivi una recensione, una relazione, un verbale e un breve discorso, e sai tagliare un testo senza perdere informazioni.",
+  "grammarFocus": "Strumenti della persuasione, lessico della recensione, forme impersonali della relazione (è emerso che, si propone di), verbi neutri del verbale, ritmo del discorso, stile leggero e verbi al posto dei nomi.",
+  "remedialUnitIds": [
+    "c1-13",
+    "c1-12",
+    "c1-01"
+  ],
+  "vocabulary": [
+    {
+      "it": "la domanda retorica",
+      "en": "rhetorical question",
+      "example": "Il pezzo comincia con una domanda retorica."
+    },
+    {
+      "it": "leggere d'un fiato",
+      "en": "to read in one go",
+      "example": "È un romanzo che si legge d'un fiato."
+    },
+    {
+      "it": "lasciare a desiderare",
+      "en": "to leave something to be desired",
+      "example": "Il servizio lascia a desiderare."
+    },
+    {
+      "it": "reggersi su",
+      "en": "to rest on, to be held up by",
+      "example": "Il film si regge sulla protagonista."
+    },
+    {
+      "it": "l'esordio",
+      "en": "debut",
+      "example": "È un esordio notevole."
+    },
+    {
+      "it": "la riserva",
+      "en": "reservation, doubt",
+      "example": "Ho qualche riserva sul finale."
+    },
+    {
+      "it": "emergere",
+      "en": "to emerge, to come out",
+      "example": "Dall'indagine è emerso un problema."
+    },
+    {
+      "it": "in via sperimentale",
+      "en": "on a trial basis",
+      "example": "Apriremo il sabato in via sperimentale."
+    },
+    {
+      "it": "alla luce di",
+      "en": "in the light of",
+      "example": "Alla luce dei risultati, cambieremo orario."
+    },
+    {
+      "it": "fare presente",
+      "en": "to point out",
+      "example": "Ha fatto presente che mancano i fondi."
+    },
+    {
+      "it": "deliberare",
+      "en": "to resolve, to decide formally",
+      "example": "L'assemblea ha deliberato di rinviare i lavori."
+    },
+    {
+      "it": "astenersi",
+      "en": "to abstain",
+      "example": "Due consiglieri si sono astenuti."
+    },
+    {
+      "it": "all'unanimità",
+      "en": "unanimously",
+      "example": "La proposta è passata all'unanimità."
+    },
+    {
+      "it": "l'ordine del giorno",
+      "en": "agenda",
+      "example": "Il primo punto all'ordine del giorno è il bilancio."
+    },
+    {
+      "it": "rinviare",
+      "en": "to postpone",
+      "example": "Il punto è stato rinviato a settembre."
+    },
+    {
+      "it": "dare retta a",
+      "en": "to listen to, to heed",
+      "example": "Nessuno le ha mai dato retta."
+    },
+    {
+      "it": "superfluo",
+      "en": "unnecessary, redundant",
+      "example": "Ho tolto le parole superflue."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "c1-14-t1",
+      "rule": "Via il «bello»",
+      "tip": "Don't say a film is good, say what makes it work: si regge su, si legge d'un fiato, lascia a desiderare.",
+      "example": {
+        "it": "Il film si regge sui dialoghi.",
+        "en": "The film rests on its dialogue."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "La trama è originale, ma il finale lascia a ___.",
+        "answers": [
+          "desiderare"
+        ],
+        "instruction": "Completa l'espressione."
+      }
+    },
+    {
+      "id": "c1-14-t2",
+      "rule": "Risultato o ipotesi?",
+      "tip": "È emerso che + indicativo reports a fact; potrebbe dipendere da offers an explanation. Keep them apart.",
+      "example": {
+        "it": "È emerso che la sala è piena. Potrebbe dipendere dagli orari.",
+        "en": "It emerged that the room is full. It may be due to the opening hours."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "Quale frase è un'ipotesi e non un risultato?",
+        "options": [
+          "Risulta che le iscrizioni sono calate.",
+          "Il calo potrebbe dipendere dal prezzo.",
+          "È emerso che tre corsi hanno chiuso."
+        ],
+        "answer": 1,
+        "instruction": "Scegli l'ipotesi."
+      }
+    },
+    {
+      "id": "c1-14-t3",
+      "rule": "Verbi che non si scaldano",
+      "tip": "In minutes write segnala, fa presente, esprime perplessità, in the present tense. The shouting stays in the room.",
+      "example": {
+        "it": "Rossi esprime perplessità sui costi.",
+        "en": "Rossi expresses doubts about the cost."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "«È una follia!», grida Neri. Nel verbale scrivi: Neri ___.",
+        "options": [
+          "esprime perplessità",
+          "dà in escandescenze",
+          "si lamenta come sempre"
+        ],
+        "answer": 0,
+        "instruction": "Scegli la formula neutra."
+      }
+    },
+    {
+      "id": "c1-14-t4",
+      "rule": "Il verbo al posto del nome",
+      "tip": "Effettuare una verifica is just verificare. Let the verb do the work and the sentence gets shorter.",
+      "example": {
+        "it": "Verifichiamo i dati.",
+        "en": "We check the data."
+      },
+      "challenge": {
+        "type": "transform",
+        "source": "Procederemo all'invio dei documenti.",
+        "cue": "Una parola sola per il verbo",
+        "answers": [
+          "Invieremo i documenti.",
+          "Manderemo i documenti.",
+          "Spediremo i documenti."
+        ],
+        "instruction": "Alleggerisci la frase."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "c1-14-l1",
+      "title": "Due editoriali, una domanda",
+      "minutes": 10,
+      "goal": "You can compare two opinion pieces, spot the tools they persuade with, and answer one of them.",
+      "takeaway": "Ask what each writer shows you and what they leave out. Then answer the strongest argument, not the weakest.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo giusto.",
+          "sentence": "Per quanto la proposta ___ (sembrare) ragionevole, non mi convince.",
+          "answers": [
+            "sembri"
+          ],
+          "explanation": "Per quanto + congiuntivo: however reasonable it may seem."
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l1-e02",
+          "stage": "practise",
+          "instruction": "Leggi i due editoriali: stessa domanda, risposte opposte.",
+          "title": "I negozi la domenica: due opinioni",
+          "passage": "Primo editoriale: Lasciateci la domenica.\n\nDomenica scorsa, alle otto di sera, il supermercato sotto casa mia era aperto. Dentro c'erano due clienti, una cassiera e una musica allegra che nessuno ascoltava. A chi serviva?\n\nChi difende l'apertura continua parla di libertà. Libertà di chi, però? Non di chi sta alla cassa, che la domenica ha perso il pranzo con i figli, la partita, la passeggiata.\n\nÈ vero che chi lavora tutta la settimana fatica a trovare il tempo per la spesa. Ma una volta ci si organizzava, e non risulta che qualcuno sia morto di fame tra il sabato e il lunedì. Una società che non sa più fermarsi non è più libera: è soltanto più stanca.\n\nSecondo editoriale: Chi decide quando riposo?\n\nOgni volta che si parla di chiudere i negozi la domenica, spunta la stessa cartolina: la famiglia intorno al tavolo, il nonno che taglia l'arrosto, la piazza piena. Bella, la cartolina. Peccato che non ci siamo dentro tutti.\n\nNon c'è l'infermiera che finisce il turno il sabato notte. Non c'è chi vive da solo e in un negozio aperto scambia le uniche parole della giornata. Non c'è lo studente che con quelle ore si paga l'affitto.\n\nNessuno nega che il riposo sia un diritto, e infatti va garantito: con turni decenti, paghe più alte nei festivi e la possibilità vera di dire di no. Vogliamo difendere chi lavora? Cominciamo dai contratti, non dalle serrande.",
+          "questions": [
+            {
+              "question": "Che cosa hanno in comune i due autori?",
+              "options": [
+                "Vogliono tutti e due i negozi chiusi.",
+                "Dicono di stare dalla parte di chi lavora.",
+                "Raccontano la loro esperienza personale dietro la cassa."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "A che cosa serve la scena del supermercato vuoto?",
+              "options": [
+                "A dimostrare con i dati che di domenica quasi nessuno fa la spesa.",
+                "A criticare la cassiera.",
+                "A far sembrare inutile l'apertura, con un solo esempio."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "«Non risulta che qualcuno sia morto di fame»: che tono è?",
+              "options": [
+                "Ironico: l'obiezione diventa esagerata.",
+                "Preoccupato: il problema è grave.",
+                "Neutro: riporta una statistica."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cos'è la «cartolina» del secondo testo?",
+              "options": [
+                "Una pubblicità dei supermercati.",
+                "Un'immagine ideale che lascia fuori molte persone.",
+                "Il ricordo di una domenica d'infanzia, con il nonno e l'arrosto."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Quale argomento del primo testo resta senza risposta nel secondo?",
+              "options": [
+                "Il riposo è importante.",
+                "Chi lavora va tutelato.",
+                "Una società ha bisogno di fermarsi insieme."
+              ],
+              "answer": 2
+            }
+          ],
+          "explanation": "Both use the same worker as their hero. The second never says whether a day off shared by everyone has a value of its own."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l1-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Gli attrezzi di chi vuole convincere",
+          "body": "An opinion piece persuades with more than reasons. Learn to name the tool.\n\n| attrezzo | esempio |\n|---|---|\n| ==domanda retorica== | A chi serviva? |\n| ==ripetizione== | Non c'è… Non c'è… Non c'è… |\n| ==terzetto== | il pranzo, la partita, la passeggiata |\n| ==scena sola== | un caso che vale per tutti |\n| ==falso bivio== | o così, o il disastro |\n\n> The first three are style. The last two can hide a weak argument: ask what is missing.",
+          "examples": [
+            {
+              "it": "Libertà di chi, però?",
+              "en": "Freedom for whom, though?"
+            },
+            {
+              "it": "Peccato che non ci siamo dentro tutti.",
+              "en": "A pity we aren't all in it."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-14-l1-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase all'attrezzo.",
+          "pairs": [
+            {
+              "left": "Ma davvero crediamo che basti un cartello?",
+              "right": "domanda retorica"
+            },
+            {
+              "left": "Meno rumore, meno fretta, meno auto.",
+              "right": "terzetto"
+            },
+            {
+              "left": "O chiudiamo le strade, o moriremo soffocati.",
+              "right": "falso bivio"
+            },
+            {
+              "left": "Mio cugino ci ha provato, e guardate com'è finita.",
+              "right": "scena sola"
+            }
+          ],
+          "explanation": "A false choice leaves out everything in between; a single case proves only that it can happen."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l1-e05",
+          "stage": "practise",
+          "instruction": "Completa: l'autore prende le distanze con ironia.",
+          "sentence": "Bella idea. ___ che nessuno abbia pensato a chi deve pagarla.",
+          "answers": [
+            "Peccato"
+          ],
+          "explanation": "Peccato che + congiuntivo: a pity that. In an opinion piece it is usually ironic.",
+          "hint": "comincia con p"
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l1-e06",
+          "stage": "practise",
+          "instruction": "Trasforma l'affermazione in una domanda retorica.",
+          "source": "Una multa non basta a cambiare le abitudini.",
+          "cue": "Ma davvero crediamo che…",
+          "answers": [
+            "Ma davvero crediamo che una multa basti a cambiare le abitudini?",
+            "Ma davvero crediamo che basti una multa a cambiare le abitudini?",
+            "Ma davvero crediamo che basti una multa per cambiare le abitudini?",
+            "Ma davvero crediamo che una multa basti per cambiare le abitudini?"
+          ],
+          "explanation": "The question turns the sentence round: the non disappears, and crediamo che takes the congiuntivo, basti.",
+          "hint": "basta → …"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l1-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più forte al primo editoriale.",
+          "prompt": "L'autore scrive che la domenica serve a riposare insieme. Come rispondi?",
+          "options": [
+            "Chi scrive non ha mai lavorato in un negozio.",
+            "Tutti sanno che la domenica è noiosa.",
+            "I negozi chiusi sono brutti da vedere.",
+            "Anche chi cura i malati riposa in altri giorni, e nessuno la trova un'ingiustizia."
+          ],
+          "answer": 3,
+          "explanation": "It takes the argument seriously and tests it. The first attacks the person, the second appeals to tutti, the third changes the subject."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta due lettori che discutono dei due pezzi.",
+          "audioText": "Il primo mi ha commosso, quella cassiera sola con la musica. — Commosso, appunto. Ma quante domeniche ha guardato, una? — Be', non è mica una ricerca. — No, però conclude come se lo fosse.",
+          "question": "Che cosa rimprovera la seconda persona all'editoriale?",
+          "options": [
+            "Di trarre una conclusione generale da un caso solo.",
+            "Di essere scritto in modo freddo, senza pensare alla cassiera.",
+            "Di citare troppe ricerche."
+          ],
+          "answer": 0,
+          "explanation": "Ma quante domeniche ha guardato, una? One scene, one general conclusion."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-14-l1-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Fai salire la voce sulla domanda, poi fermati.",
+          "text": "Vogliamo difendere chi lavora? Cominciamo dai contratti.",
+          "translation": "Do we want to protect workers? Let's start with the contracts."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Quale dei due editoriali ti convince di più? Spiega qual è il suo argomento migliore e dove invece ti sembra debole.",
+          "keywords": [
+            "primo|secondo|convince",
+            "argomento|esempio|domanda|immagine",
+            "però|tuttavia|eppure|anche se|debole"
+          ],
+          "modelAnswer": "Mi convince di più il secondo, soprattutto per l'argomento dei contratti: se il problema è come si lavora, chiudere un giorno non lo risolve. Anche l'immagine della cartolina è efficace, perché fa pensare a chi resta fuori. Tuttavia c'è un punto debole: non dice niente del valore di un giorno uguale per tutti. Se ognuno riposa quando capita, vedersi diventa più difficile, e questo il primo editoriale lo spiega bene."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l1-e11",
+          "stage": "use",
+          "prompt": "Scrivi una lettera al direttore di 120–150 parole per rispondere a uno dei due editoriali. Di' subito a quale pezzo rispondi, riconosci il suo argomento migliore, poi attaccane uno con ragioni ed esempi. Chiudi con una frase breve.",
+          "minWords": 120,
+          "checklist": [
+            "Ho nominato il pezzo a cui rispondo.",
+            "Ho riportato l'argomento dell'altro in modo leale.",
+            "Ho risposto all'argomento, non alla persona.",
+            "Ho usato almeno un attrezzo: domanda retorica, ripetizione o terzetto.",
+            "L'ultima frase è breve."
+          ],
+          "modelAnswer": "Gentile direttore,\n\nho letto «Lasciateci la domenica» e la scena del supermercato vuoto mi è rimasta in mente. È vero: una cassiera sola, alle otto di sera, non fa bene a nessuno.\n\nDa quella scena, però, si ricava una regola che vale per tutti, e qui non seguo più l'autore. Lavoro in un ospedale. La mia domenica cade spesso di martedì, e il martedì i miei amici sono in ufficio. Mi pesa? A volte sì. Eppure nessuno propone di chiudere i reparti.\n\nIl problema, a mio avviso, non è il giorno: è chi lo sceglie. Un turno concordato, pagato bene e conosciuto in anticipo si sopporta. Un turno imposto il venerdì sera rovina anche una domenica di sole.\n\nChiediamo questo, prima delle chiusure: orari certi, paghe giuste, il diritto di rifiutare. Poi, la spesa, la faremo quando capita.\n\nCordiali saluti"
+        }
+      ]
+    },
+    {
+      "id": "c1-14-l2",
+      "title": "La recensione",
+      "minutes": 10,
+      "goal": "You can write a review that judges with reasons, not adjectives, and gives nothing away.",
+      "takeaway": "Say what it is, show one detail, give your verdict and say who will enjoy it. Bello proves nothing.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo al tempo giusto.",
+          "sentence": "È il romanzo più lungo che ___ (io, leggere) quest'anno.",
+          "answers": [
+            "abbia letto"
+          ],
+          "explanation": "Il più… che + congiuntivo: here the passato, abbia letto."
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l2-e02",
+          "stage": "practise",
+          "instruction": "Leggi la recensione: dove sta il giudizio?",
+          "title": "La stanza in affitto",
+          "passage": "Una vedova affitta la camera del figlio a una studentessa che parla poco e cucina malissimo. Tutto qui: per duecento pagine «La stanza in affitto», primo romanzo di Clara Donati, non esce quasi mai dall'appartamento. Eppure si legge d'un fiato.\n\nIl merito è dei dialoghi. Donati sa che in una cucina si parla di sale per non parlare d'altro, e i silenzi tra le due donne dicono più di molte confessioni. Riuscita è anche la casa, che capitolo dopo capitolo diventa un terzo personaggio, con i suoi rubinetti che perdono e un armadio che nessuno vuole aprire.\n\nConvince meno la seconda parte. L'arrivo di un fratello lontano ha l'aria di un espediente, e certe pagine spiegano quello che il lettore aveva già capito da solo. Peccato, perché la fiducia era proprio la qualità migliore del libro.\n\nResta un esordio notevole, a cui si perdonano volentieri un paio di capitoli di troppo. Chi cerca colpi di scena passi oltre. Chi ha vissuto almeno una volta con uno sconosciuto ci troverà qualcosa di suo.",
+          "questions": [
+            {
+              "question": "Che giudizio dà la recensione, nel complesso?",
+              "options": [
+                "Entusiasta: è il romanzo migliore dell'anno.",
+                "Positivo, con qualche riserva.",
+                "Negativo, ma gentile."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa significa «per non parlare d'altro»?",
+              "options": [
+                "Che il sale serve a evitare l'argomento vero.",
+                "Che le due donne hanno in comune soltanto l'interesse per la cucina.",
+                "Che i dialoghi sono noiosi."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché l'arrivo del fratello non convince?",
+              "options": [
+                "Perché il fratello è antipatico.",
+                "Perché arriva troppo presto, quando il lettore non conosce ancora le due donne.",
+                "Perché sembra messo lì solo per far andare avanti la storia."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa evita di fare chi scrive?",
+              "options": [
+                "Di rivelare che cosa c'è nell'armadio.",
+                "Di criticare l'autrice.",
+                "Di raccontare chi sono le due donne e dove abitano."
+              ],
+              "answer": 0
+            }
+          ],
+          "explanation": "Every judgement leans on a detail: the salt, the taps, the brother. And the wardrobe stays closed."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l2-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dal «bello» al perché",
+          "body": "Replace the empty adjective with what the book or film **does**.\n\n| invece di | scrivi |\n|---|---|\n| è bello | ==si legge d'un fiato== |\n| gli attori sono bravi | il film ==si regge su== di loro |\n| non mi è piaciuto | ==lascia a desiderare== |\n| è lungo | ==si perde== in dettagli |\n| la storia è strana | ==fatica a convincere== |\n\n> **Chi cerca… passi oltre** (congiuntivo) tells the wrong reader, politely, to look elsewhere.",
+          "examples": [
+            {
+              "it": "Il film si regge tutto sulla protagonista.",
+              "en": "The whole film rests on its lead actress."
+            },
+            {
+              "it": "La trama è esile, ma i dialoghi sono scritti benissimo.",
+              "en": "The plot is thin, but the dialogue is beautifully written."
+            },
+            {
+              "it": "Il finale lascia a desiderare.",
+              "en": "The ending leaves something to be desired."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-14-l2-e04",
+          "stage": "practise",
+          "instruction": "È un elogio o una riserva?",
+          "buckets": [
+            "elogio",
+            "riserva"
+          ],
+          "items": [
+            {
+              "text": "Si legge d'un fiato.",
+              "bucket": 0
+            },
+            {
+              "text": "Il ritmo cala nella seconda parte.",
+              "bucket": 1
+            },
+            {
+              "text": "Un esordio notevole.",
+              "bucket": 0
+            },
+            {
+              "text": "La regia si compiace un po' troppo.",
+              "bucket": 1
+            },
+            {
+              "text": "Non c'è una parola di troppo.",
+              "bucket": 0
+            },
+            {
+              "text": "Il finale sa di già visto.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Non c'è una parola di troppo praises; sa di già visto means it feels like something we have seen before."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l2-e05",
+          "stage": "practise",
+          "instruction": "Trasforma il giudizio vuoto usando reggersi.",
+          "source": "Lo spettacolo è bello perché ci sono due attori bravissimi.",
+          "cue": "Lo spettacolo si regge…",
+          "answers": [
+            "Lo spettacolo si regge su due attori bravissimi.",
+            "Lo spettacolo si regge tutto su due attori bravissimi.",
+            "Lo spettacolo si regge sui due attori, bravissimi.",
+            "Lo spettacolo si regge su due bravissimi attori."
+          ],
+          "explanation": "Reggersi su: to rest on. It says what makes the thing work.",
+          "hint": "reggersi su"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l2-e06",
+          "stage": "practise",
+          "instruction": "Completa il consiglio al lettore sbagliato.",
+          "sentence": "Chi ama l'azione ___ (passare) pure oltre: qui succede poco, e lentamente.",
+          "answers": [
+            "passi"
+          ],
+          "explanation": "Chi… passi oltre: the congiuntivo as a polite instruction to someone who is not there."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l2-e07",
+          "stage": "practise",
+          "instruction": "Completa l'espressione.",
+          "sentence": "La cucina è ottima, ma il servizio lascia a ___.",
+          "answers": [
+            "desiderare"
+          ],
+          "explanation": "Lasciare a desiderare: to leave something to be desired. It works for restaurants too."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l2-e08",
+          "stage": "practise",
+          "instruction": "Quale frase rovina la lettura?",
+          "prompt": "Una buona recensione non svela troppo. Quale frase toglieresti?",
+          "options": [
+            "La storia comincia con una telefonata nel cuore della notte.",
+            "L'ispettore è un uomo stanco, che parla con le piante.",
+            "Quando si scopre che la colpevole è la vicina, il ritmo cala.",
+            "Il paese, d'inverno, è descritto con pochi tratti sicuri."
+          ],
+          "answer": 2,
+          "explanation": "The beginning, a character and the setting may be told. The culprit may not."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l2-e09",
+          "stage": "practise",
+          "instruction": "Ascolta due amici all'uscita del cinema.",
+          "audioText": "Allora? — Mah, bello da vedere, per carità. — Ahi. — No, davvero, la fotografia è splendida. È che dopo un'ora aspettavo ancora che cominciasse.",
+          "question": "Che cosa pensa del film la seconda persona?",
+          "options": [
+            "È stupendo, ma andrebbe visto una seconda volta.",
+            "È curato, ma non succede niente.",
+            "È brutto anche da vedere."
+          ],
+          "answer": 1,
+          "explanation": "Bello da vedere, per carità is a compliment that announces a but: she was still waiting for it to begin."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Un'amica ti chiede se vale la pena di vedere un film o di leggere un libro che conosci. Di' in breve di che cosa parla, che cosa funziona, che cosa no e a chi lo consigli, senza svelare il finale.",
+          "keywords": [
+            "parla di|racconta|è la storia di|storia",
+            "funziona|si regge|si legge|merito|dialoghi|attori|ritmo",
+            "però|peccato|unico difetto|meno",
+            "consiglio|vale la pena|se ti piace|se ti piacciono|chi ama|chi cerca"
+          ],
+          "modelAnswer": "È la storia di due fratelli che dopo anni si ritrovano a svuotare la casa dei genitori. Detta così sembra triste, invece si ride parecchio. Funzionano soprattutto i dialoghi, che sembrano presi da una cena vera. Peccato per la parte centrale, dove il ritmo cala un po'. Il finale non te lo racconto, ma vale la pena di arrivarci. Lo consiglio a chi ama le storie di famiglia. Se cerchi inseguimenti e sparatorie, lascia perdere."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l2-e11",
+          "stage": "use",
+          "prompt": "Scrivi la recensione di un libro, un film, uno spettacolo o un ristorante (130–160 parole) per il sito della tua biblioteca o del tuo quartiere. Presenta l'oggetto in due frasi, dimostra il tuo giudizio con almeno due particolari, esprimi una riserva e di' a chi lo consigli.",
+          "minWords": 130,
+          "checklist": [
+            "Dopo due frasi si capisce di che cosa parlo.",
+            "Ogni giudizio è sostenuto da un particolare.",
+            "C'è una riserva, espressa con misura.",
+            "Non ho svelato troppo.",
+            "Ho detto a chi lo consiglio e a chi no.",
+            "Non ho usato bello o interessante senza spiegare perché."
+          ],
+          "modelAnswer": "Alla trattoria Il Ponte il menu è scritto a mano su un quaderno a quadretti, e cambia ogni giorno. Se arrivate tardi, metà dei piatti è già cancellata con una riga. Prendetelo come un buon segno.\n\nLa cucina si regge su poche cose fatte bene. La zuppa di ceci arriva bollente, con un filo d'olio che si sente davvero; la crostata è bassa, scura, quasi senza zucchero. Nei piatti non c'è niente da fotografare e molto da finire.\n\nIl servizio, invece, lascia a desiderare. In sala c'è una persona sola per undici tavoli, simpatica e sempre di corsa, e tra il primo e il secondo si fa in tempo a leggere il giornale. Anche l'acustica non aiuta: il venerdì sera ci si parla gridando.\n\nChi ha un treno da prendere scelga un altro posto. Chi ha una sera libera, un amico paziente e una certa fame ci tornerà, e la seconda volta arriverà prima."
+        }
+      ]
+    },
+    {
+      "id": "c1-14-l3",
+      "title": "La relazione",
+      "minutes": 10,
+      "goal": "You can write a short report that keeps findings, explanations and proposals apart.",
+      "takeaway": "First what emerged, then what may explain it, then what you propose. Never slip an opinion in among the facts.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "I dati ___ stati raccolti tra marzo e aprile.",
+          "answers": [
+            "sono"
+          ],
+          "explanation": "The passive in a compound tense: sono stati raccolti."
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l3-e02",
+          "stage": "practise",
+          "instruction": "Leggi la relazione e distingui fatti, spiegazioni e proposte.",
+          "title": "La biblioteca il sabato",
+          "passage": "Oggetto: uso della biblioteca nel fine settimana.\n\nPremessa. La presente relazione riassume i risultati di un'indagine svolta a marzo tra gli utenti della biblioteca comunale. Hanno risposto 212 persone.\n\nRisultati. Dall'indagine è emerso che il sabato mattina la sala studio è piena già alle dieci, mentre il pomeriggio la biblioteca è chiusa. Due utenti su tre dichiarano che verrebbero più spesso se l'orario fosse più lungo. Si è inoltre rilevato che la sezione per bambini, al primo piano, viene usata poco.\n\nOsservazioni. Il dato sui bambini potrebbe dipendere dall'ascensore, fuori servizio da novembre: chi arriva con un passeggino difficilmente sale a piedi. Va tenuto presente che all'indagine hanno risposto soltanto persone che già frequentano la biblioteca; di chi non viene mai non sappiamo nulla.\n\nProposte. Alla luce di quanto emerso, si propone di aprire in via sperimentale il sabato pomeriggio, da settembre a dicembre; di riparare con urgenza l'ascensore; di ripetere l'indagine fuori dalla biblioteca, per esempio al mercato.",
+          "questions": [
+            {
+              "question": "Che cosa è un fatto e non un'ipotesi?",
+              "options": [
+                "La sezione per bambini è poco usata.",
+                "I genitori non salgono al primo piano per colpa dell'ascensore.",
+                "Chi non viene mai non ama leggere."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Perché si propone di ripetere l'indagine al mercato?",
+              "options": [
+                "Perché al mercato la gente ha più tempo e risponde con maggiore sincerità.",
+                "Perché finora ha risposto solo chi la biblioteca la usa già.",
+                "Perché i primi risultati sono andati persi."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa significa «in via sperimentale»?",
+              "options": [
+                "Con strumenti moderni e personale specializzato.",
+                "Senza autorizzazione.",
+                "Per prova, per un periodo limitato."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "A che cosa serve il verbo «potrebbe» nelle osservazioni?",
+              "options": [
+                "A segnalare una spiegazione non dimostrata.",
+                "A chiedere con cortesia un permesso alla direzione.",
+                "A esprimere un desiderio."
+              ],
+              "answer": 0
+            }
+          ],
+          "explanation": "È emerso reports a finding; potrebbe dipendere offers an explanation; si propone asks for a decision."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l3-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Tre scaffali",
+          "body": "Keep each sentence on its own shelf.\n\n| scaffale | formule |\n|---|---|\n| ==risultati== | è emerso che…, si è rilevato che…, risulta che… |\n| ==osservazioni== | il dato potrebbe dipendere da…, va tenuto presente che… |\n| ==proposte== | si propone di…, sarebbe opportuno…, si raccomanda di… |\n\n> The writer disappears: not *ho visto che* but ==si è rilevato che==. **È emerso che** takes the indicativo, because it states a fact.",
+          "examples": [
+            {
+              "it": "Dai questionari è emerso che il servizio è apprezzato.",
+              "en": "The questionnaires showed that the service is appreciated."
+            },
+            {
+              "it": "Alla luce di quanto emerso, si propone di prolungare l'orario.",
+              "en": "In the light of these findings, we propose longer opening hours."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-14-l3-e04",
+          "stage": "practise",
+          "instruction": "Dove va questa frase?",
+          "buckets": [
+            "risultati",
+            "osservazioni",
+            "proposte"
+          ],
+          "items": [
+            {
+              "text": "Risulta che il 40% degli iscritti non rinnova.",
+              "bucket": 0
+            },
+            {
+              "text": "Il calo potrebbe dipendere dal prezzo.",
+              "bucket": 1
+            },
+            {
+              "text": "Sarebbe opportuno introdurre una tariffa ridotta.",
+              "bucket": 2
+            },
+            {
+              "text": "Si è rilevato un aumento delle assenze a febbraio.",
+              "bucket": 0
+            },
+            {
+              "text": "Va tenuto presente che febbraio è il mese dell'influenza.",
+              "bucket": 1
+            },
+            {
+              "text": "Si raccomanda di anticipare l'orario del corso.",
+              "bucket": 2
+            }
+          ],
+          "explanation": "The verb gives it away: risulta and si è rilevato state, potrebbe and va tenuto presente interpret, sarebbe opportuno and si raccomanda propose."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l3-e05",
+          "stage": "practise",
+          "instruction": "Togli la persona: usa la forma impersonale.",
+          "source": "Ho notato che molti clienti rinunciano dopo dieci minuti.",
+          "cue": "Si è…",
+          "answers": [
+            "Si è notato che molti clienti rinunciano dopo dieci minuti.",
+            "Si è rilevato che molti clienti rinunciano dopo dieci minuti.",
+            "Si è osservato che molti clienti rinunciano dopo dieci minuti.",
+            "Si è constatato che molti clienti rinunciano dopo dieci minuti."
+          ],
+          "explanation": "Si è + participio: the finding counts, not the person who made it.",
+          "hint": "si è rilevato, si è notato…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula che introduce le proposte.",
+          "sentence": "Alla ___ di quanto emerso, si propone di cambiare fornitore.",
+          "answers": [
+            "luce"
+          ],
+          "explanation": "Alla luce di: in the light of. It ties the proposal to the findings."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l3-e07",
+          "stage": "practise",
+          "instruction": "Completa: è solo un'ipotesi.",
+          "sentence": "L'aumento dei reclami ___ (potere) dipendere dal nuovo programma.",
+          "answers": [
+            "potrebbe"
+          ],
+          "explanation": "The condizionale keeps the explanation open; può would already be more confident."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l3-e08",
+          "stage": "practise",
+          "instruction": "Quale frase non può stare tra i risultati?",
+          "prompt": "Stai scrivendo la parte «Risultati». Quale frase sposti?",
+          "options": [
+            "Il 58% dei dipendenti pranza alla scrivania.",
+            "È chiaro che ai dipendenti la mensa non interessa.",
+            "La mensa serve in media novanta pasti al giorno.",
+            "Dodici persone hanno chiesto un menu vegetariano."
+          ],
+          "answer": 1,
+          "explanation": "È chiaro che… reports nothing: it is a conclusion dressed as a fact."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l3-e09",
+          "stage": "practise",
+          "instruction": "Ascolta il messaggio di una collega che ha letto la tua bozza.",
+          "audioText": "Ciao, ho letto la relazione, è ordinata e si capisce tutto. Una cosa sola: tra i risultati scrivi che la gente è pigra. Ecco, quello io lo sposterei. Anzi, a dirla tutta, lo toglierei proprio.",
+          "question": "Che cosa ti consiglia la collega?",
+          "options": [
+            "Di aggiungere altri risultati.",
+            "Di riscrivere tutto da capo, con un ordine più chiaro.",
+            "Di eliminare un giudizio che non è un dato."
+          ],
+          "answer": 2,
+          "explanation": "Lo sposterei, anzi lo toglierei: she corrects herself towards the stronger advice."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Il tuo capo ha due minuti in corridoio e ti chiede: «Allora, che cosa è venuto fuori dal questionario sulla mensa?» Inventa due risultati, dai una spiegazione prudente e fai una proposta.",
+          "keywords": [
+            "è emerso|è venuto fuori|risulta|per cento|su dieci",
+            "potrebbe|forse|probabilmente|può darsi",
+            "proporrei|propongo|si potrebbe|proposta|converrebbe"
+          ],
+          "modelAnswer": "In breve, sono emerse due cose. La prima: sei colleghi su dieci pranzano alla scrivania almeno tre volte alla settimana. La seconda: chi va in mensa è contento del cibo, ma si lamenta della fila. Le due cose potrebbero essere legate, perché chi ha mezz'ora di pausa non può passarne venti minuti in coda. Va detto che ha risposto solo metà del personale. Io proporrei di aprire la mensa mezz'ora prima, per un mese, e poi di rifare i conti."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l3-e11",
+          "stage": "use",
+          "prompt": "Scrivi una relazione breve (150–180 parole) per la direzione della tua scuola o del tuo ufficio.\n\n• Questionario di febbraio, 64 risposte su 120.\n• 41 persone vengono in auto; 28 di loro abitano a meno di 4 km.\n• Parcheggio pieno alle 8.30.\n• 19 persone verrebbero in bici se ci fosse un posto coperto.\n\nUsa quattro parti: premessa, risultati, osservazioni, proposte.",
+          "minWords": 150,
+          "checklist": [
+            "Le quattro parti si distinguono a colpo d'occhio.",
+            "Tra i risultati non ci sono opinioni.",
+            "Le spiegazioni sono prudenti (potrebbe, è possibile che).",
+            "Ho detto quanto è affidabile l'indagine.",
+            "Le proposte nascono dai risultati.",
+            "Non ho usato la prima persona singolare."
+          ],
+          "modelAnswer": "Oggetto: spostamenti tra casa e ufficio\n\nPremessa. La presente relazione riassume i risultati del questionario distribuito a febbraio. Hanno risposto 64 persone su 120, poco più della metà del personale.\n\nRisultati. Dal questionario è emerso che 41 persone vengono in auto e che 28 di loro abitano a meno di quattro chilometri. Si è rilevato che il parcheggio è pieno già alle 8.30. Diciannove persone dichiarano che verrebbero in bicicletta se ci fosse un posto coperto dove lasciarla.\n\nOsservazioni. L'uso dell'auto anche per tragitti brevi potrebbe dipendere proprio dalla mancanza di un deposito. Va tenuto presente che non conosciamo le abitudini di chi non ha risposto, e che dire «verrei in bici» a febbraio è più facile che farlo.\n\nProposte. Alla luce di quanto emerso, si propone:\n- di installare una tettoia per venti biciclette al posto di due posti auto;\n- di ripetere il questionario a giugno, per misurare l'effetto;\n- di valutare, solo in seguito, l'affitto di altri parcheggi."
+        }
+      ]
+    },
+    {
+      "id": "c1-14-l4",
+      "title": "Il verbale",
+      "minutes": 10,
+      "goal": "You can turn a lively meeting into neutral minutes that everyone present would sign.",
+      "takeaway": "Who, what was decided, who does what by when. The shouting stays in the room.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo al tempo giusto.",
+          "sentence": "L'assessora ha detto che ___ (rispondere) entro la settimana successiva, ma non l'ha fatto.",
+          "answers": [
+            "avrebbe risposto"
+          ],
+          "explanation": "The future seen from the past: condizionale passato."
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l4-e02",
+          "stage": "practise",
+          "instruction": "Leggi il verbale e immagina la riunione vera.",
+          "title": "Verbale dell'associazione Orti di via Milano",
+          "passage": "Il giorno 14 maggio, alle ore 18.30, si riunisce nella sede di via Milano il direttivo dell'associazione. Sono presenti Bassi, Colombo, Ferri e Marchetti; assente giustificata Riva. Presiede Colombo, verbalizza Ferri.\n\nOrdine del giorno: uso dell'acqua; festa di giugno; varie ed eventuali.\n\nPrimo punto. Marchetti segnala che la bolletta dell'acqua è raddoppiata e chiede che si installino dei contatori. Bassi esprime perplessità sui costi. Dopo ampia discussione, si delibera di chiedere tre preventivi. Se ne occupa Bassi, entro il 31 maggio.\n\nSecondo punto. Colombo propone di anticipare la festa al 7 giugno. La proposta è approvata a maggioranza, con un voto contrario (Marchetti).\n\nTerzo punto. Ferri fa presente che il cancello non chiude bene. Il punto è rinviato alla prossima riunione.\n\nLa seduta è tolta alle ore 20.45.\n\nLetto e approvato.",
+          "questions": [
+            {
+              "question": "«Dopo ampia discussione»: che cosa fa capire?",
+              "options": [
+                "Che tutti erano d'accordo fin dall'inizio.",
+                "Che probabilmente si è litigato un bel po'.",
+                "Che il punto era poco importante e se n'è parlato in fretta."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Chi deve chiedere i preventivi?",
+              "options": [
+                "Bassi, che aveva dubbi sui costi.",
+                "Marchetti, che ha sollevato il problema dell'acqua.",
+                "Colombo, che presiede."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa è stato deciso sul cancello?",
+              "options": [
+                "Di ripararlo subito.",
+                "Di chiedere un preventivo.",
+                "Niente, per il momento."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Quando si dice «approvata a maggioranza»?",
+              "options": [
+                "Quando nessuno vota contro e nessuno si astiene.",
+                "Quando vota a favore più della metà.",
+                "Quando decide chi presiede."
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "All'unanimità would mean everyone. Dopo ampia discussione is the classic polite cover for an argument."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l4-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parole che non si scaldano",
+          "body": "Minutes are written in the **presente**, and the verbs take no side.\n\n| in riunione | nel verbale |\n|---|---|\n| «È una follia!» | ==esprime perplessità== |\n| «Ve l'avevo detto!» | ==ricorda che== |\n| «Il cancello è rotto!» | ==fa presente che==, ==segnala che== |\n| «Facciamo così.» | ==si delibera di== |\n| «Ne parliamo un'altra volta.» | ==il punto è rinviato== |\n\n> **Sostiene che** already hints at doubt. Prefer ==afferma== or ==osserva==.",
+          "examples": [
+            {
+              "it": "Si delibera all'unanimità di rinnovare il contratto.",
+              "en": "It is unanimously resolved to renew the contract."
+            },
+            {
+              "it": "La consigliera Neri fa presente che i fondi sono esauriti.",
+              "en": "Councillor Neri points out that the funds have run out."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-14-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina quello che si è detto a quello che si scrive.",
+          "pairs": [
+            {
+              "left": "«Ma siamo matti? Costa il doppio!»",
+              "right": "Esprime perplessità sui costi."
+            },
+            {
+              "left": "«Il tetto perde, lo volete capire?»",
+              "right": "Segnala un'infiltrazione dal tetto."
+            },
+            {
+              "left": "«Va bene, va bene, tutti d'accordo.»",
+              "right": "La proposta è approvata all'unanimità."
+            },
+            {
+              "left": "«Basta, sono le undici, andiamo a casa.»",
+              "right": "La seduta è tolta alle ore 23."
+            },
+            {
+              "left": "«Io l'avevo detto già a marzo!»",
+              "right": "Ricorda di aver sollevato il problema a marzo."
+            }
+          ],
+          "explanation": "The minutes keep the content and the decision, and drop the temperature."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l4-e05",
+          "stage": "practise",
+          "instruction": "Scrivilo per il verbale, al presente.",
+          "source": "Rossi ha gridato: «Il riscaldamento non funziona!»",
+          "cue": "Rossi segnala…",
+          "answers": [
+            "Rossi segnala che il riscaldamento non funziona.",
+            "Rossi segnala il mancato funzionamento del riscaldamento.",
+            "Rossi segnala un guasto al riscaldamento.",
+            "Rossi segnala che il riscaldamento è guasto.",
+            "Rossi segnala un guasto del riscaldamento."
+          ],
+          "explanation": "Segnalare che + indicativo reports a problem without the volume.",
+          "hint": "segnala che…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l4-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula di chiusura.",
+          "sentence": "Non essendoci altro da discutere, la ___ è tolta alle ore 21.",
+          "answers": [
+            "seduta",
+            "riunione"
+          ],
+          "explanation": "La seduta è tolta: the meeting is closed. Non essendoci altro… is an implicit clause: as there is nothing else."
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l4-e07",
+          "stage": "practise",
+          "instruction": "Completa: decide l'assemblea.",
+          "sentence": "Dopo il voto, si ___ di rinviare i lavori a settembre.",
+          "answers": [
+            "delibera",
+            "decide",
+            "stabilisce"
+          ],
+          "explanation": "Si delibera di + infinito is the formal formula; si decide di is fine too."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l4-e08",
+          "stage": "practise",
+          "instruction": "Quale frase va riscritta?",
+          "prompt": "Un verbale deve poter essere firmato da tutti. Quale frase non lo permette?",
+          "options": [
+            "Bianchi chiede chiarimenti sulle voci principali del preventivo.",
+            "Il punto 4 è rinviato alla prossima seduta.",
+            "La proposta è respinta con cinque voti contrari.",
+            "Bianchi si lamenta come al solito del preventivo."
+          ],
+          "answer": 3,
+          "explanation": "Come al solito is the secretary's opinion, and si lamenta is not neutral: chiede chiarimenti, esprime riserve."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l4-e09",
+          "stage": "practise",
+          "instruction": "Ascolta un pezzo della riunione.",
+          "audioText": "Allora, la caldaia la cambiamo o no? — Quindicimila euro! Ma chi li ha? — Senti, d'inverno siamo rimasti al freddo tre volte. — E va bene, cambiamola. Però a rate. — A rate, d'accordo. Ci penso io a sentire la banca, entro venerdì.",
+          "question": "Quale frase va nel verbale?",
+          "options": [
+            "Si delibera di sostituire la caldaia, con pagamento a rate.",
+            "Si rinvia la sostituzione della caldaia all'inverno.",
+            "La sostituzione è respinta per motivi economici."
+          ],
+          "answer": 0,
+          "explanation": "E va bene, cambiamola. Però a rate: the objection becomes a condition, and then a decision."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Una collega non era alla riunione. Raccontale in modo neutro che cosa si è deciso sulle ferie d'agosto, chi non era d'accordo e chi deve fare che cosa, anche se la discussione è stata piuttosto accesa.",
+          "keywords": [
+            "deciso|decisione|stabilito|approvato",
+            "contrario|perplessità|d'accordo|riserve",
+            "entro|si occupa|deve|tocca a"
+          ],
+          "modelAnswer": "Allora, sulle ferie si è deciso che ad agosto l'ufficio resta aperto, ma con metà del personale per volta. La discussione è stata lunga. Qualcuno ha espresso delle perplessità, soprattutto chi ha i figli a casa, e alla fine la proposta è passata a maggioranza. Ognuno deve scrivere le sue preferenze entro venerdì. Dei turni si occupa Paola, che la settimana prossima manda una prima bozza. Se qualcosa non ti va bene, conviene dirglielo subito."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l4-e11",
+          "stage": "use",
+          "prompt": "Dalle voci di questa riunione di condominio scrivi il verbale (130–160 parole).\n\nPresenti: Alfieri (presiede), Costa, Melis, Sarti. 9 ottobre, ore 20–21.40.\n\n— Costa: «Quelle bici nell'ingresso sono uno schifo, uno di questi giorni qualcuno si ammazza!»\n— Melis: «E dove le mettiamo, sul tetto?»\n— Sarti: «C'è il locale vuoto accanto alla cantina, ve lo dico da un anno.»\n— Alfieri: «Allora svuotiamolo. Chi è d'accordo?» Tre sì, Melis si astiene.\n— Sarti: «Chiamo io la ditta, entro fine mese.»\n— Melis: «E la luce delle scale?» — Alfieri: «La prossima volta, è tardi.»",
+          "minWords": 130,
+          "checklist": [
+            "Ci sono data, ora, presenti, chi presiede e l'ordine del giorno.",
+            "I verbi sono al presente.",
+            "Nessuno grida e nessuno fa brutta figura.",
+            "Il voto è riportato con precisione, astensione compresa.",
+            "Si capisce chi fa che cosa ed entro quando."
+          ],
+          "modelAnswer": "Il giorno 9 ottobre, alle ore 20, si riunisce l'assemblea del condominio. Sono presenti Alfieri, Costa, Melis e Sarti. Presiede Alfieri.\n\nOrdine del giorno: 1. biciclette nell'ingresso; 2. varie ed eventuali.\n\n1. Costa segnala che le biciclette lasciate nell'ingresso costituiscono un pericolo per chi passa. Melis fa presente che al momento non esiste un altro spazio dove tenerle. Sarti ricorda di aver già indicato come soluzione il locale vuoto accanto alla cantina. Dopo breve discussione, Alfieri propone di liberare il locale e di destinarlo alle biciclette. La proposta è approvata con tre voti favorevoli e un'astensione (Melis). Sarti si incarica di contattare una ditta per lo sgombero entro la fine del mese.\n\n2. Melis chiede che si discuta dell'illuminazione delle scale. Data l'ora, il punto è rinviato alla prossima assemblea.\n\nNon essendoci altro da discutere, la seduta è tolta alle ore 21.40.\n\nLetto e approvato."
+        }
+      ]
+    },
+    {
+      "id": "c1-14-l5",
+      "title": "Il discorso",
+      "minutes": 10,
+      "goal": "You can write and give a short speech for a farewell, a toast or a thank-you that people will remember.",
+      "takeaway": "One person, one true story, one wish. Write it for the ear: short sentences, and room to breathe.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo giusto.",
+          "sentence": "Se non fosse stato per lei, oggi non ___ (noi, essere) qui.",
+          "answers": [
+            "saremmo"
+          ],
+          "explanation": "Mixed conditional: a past condition, a present result."
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l5-e02",
+          "stage": "practise",
+          "instruction": "Leggi il discorso a voce bassa: dove prenderesti fiato?",
+          "title": "Per Ornella",
+          "passage": "Ornella mi ha chiesto di essere breve. Lo ha chiesto a tutti, in trentun anni, e nessuno le ha mai dato retta. Oggi ci provo.\n\nIl mio primo giorno in questo ufficio ho cancellato, per sbaglio, l'archivio di un anno intero. Ero seduto alla scrivania e pensavo a come dirlo a mia madre. Ornella è arrivata con due caffè, ha guardato lo schermo e ha detto: «Bene. Così finalmente facciamo ordine». Poi è rimasta fino alle dieci di sera, con me, a rimettere tutto a posto.\n\nIl giorno dopo non ne ha parlato con nessuno. L'ho scoperto anni più tardi, quando mi sono accorto che ognuno di noi, qui dentro, ha una storia come questa. Una sera, due caffè, e il silenzio il giorno dopo.\n\nNon ti diciamo che sei insostituibile, perché ti arrabbieresti. Ti diciamo che ci hai insegnato come si fa. E che la macchina del caffè, da lunedì, avrà il tuo nome.\n\nAlzate i bicchieri. A Ornella, e a tutto quello che non ha mai raccontato.",
+          "questions": [
+            {
+              "question": "Di quale qualità di Ornella parla davvero il discorso?",
+              "options": [
+                "Della sua velocità.",
+                "Della sua memoria.",
+                "Della sua discrezione."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché l'errore dell'archivio funziona bene come inizio?",
+              "options": [
+                "Perché chi parla ride di sé e fa vedere Ornella in azione.",
+                "Perché dimostra che l'ufficio è disorganizzato.",
+                "Perché riassume in poche righe i risultati di una lunga carriera."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa evita la frase «Non ti diciamo che sei insostituibile»?",
+              "options": [
+                "Di dire che lei va via.",
+                "Una frase fatta, che però tutti sentono lo stesso.",
+                "Di dare un giudizio troppo severo sul suo modo di lavorare."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Come si lega il finale al racconto?",
+              "options": [
+                "Ripete la battuta sull'archivio e sull'ordine.",
+                "Riprende il silenzio del giorno dopo.",
+                "Annuncia chi prenderà il suo posto."
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "A quello che non ha mai raccontato closes the circle opened by «non ne ha parlato con nessuno»."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l5-e03",
+          "stage": "learn",
+          "topic": "",
+          "title": "Scrivere per l'orecchio",
+          "body": "A listener can't go back a line. Help them.\n\n| sulla carta | a voce |\n|---|---|\n| una frase di quattro righe | ==tre frasi brevi== |\n| è generosa e disponibile | ==un episodio== che lo mostra |\n| vorrei innanzitutto ringraziare… | ==si comincia dalla storia== |\n| in conclusione… | ==Alzate i bicchieri.== |\n\n> Repeating a word is a fault in an essay and a gift in a speech: *Una sera, due caffè…*",
+          "examples": [
+            {
+              "it": "Sarò breve: ve lo prometto, e questa volta è vero.",
+              "en": "I'll be brief: I promise, and this time it's true."
+            },
+            {
+              "it": "Vi chiedo di alzare il bicchiere.",
+              "en": "I'd ask you to raise your glasses."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "c1-14-l5-e04",
+          "stage": "practise",
+          "instruction": "Funziona meglio a voce o sulla carta?",
+          "buckets": [
+            "a voce",
+            "sulla carta"
+          ],
+          "items": [
+            {
+              "text": "Tre anni. Tre traslochi. Mai una lamentela.",
+              "bucket": 0
+            },
+            {
+              "text": "Il collega, la cui disponibilità è nota a quanti abbiano avuto modo di collaborarvi, lascia oggi l'incarico.",
+              "bucket": 1
+            },
+            {
+              "text": "Vi racconto una cosa sola.",
+              "bucket": 0
+            },
+            {
+              "text": "Si coglie l'occasione per porgere i più sentiti ringraziamenti.",
+              "bucket": 1
+            },
+            {
+              "text": "E lui che cosa fa? Ride.",
+              "bucket": 0
+            },
+            {
+              "text": "Come precedentemente illustrato, l'esperienza è stata positiva.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "The ear likes short sentences, a question and a present tense. The page can carry the others."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l5-e05",
+          "stage": "practise",
+          "instruction": "Rendila adatta alla voce: dividi in due frasi.",
+          "source": "Marta, che conosco da vent'anni, non è mai arrivata puntuale.",
+          "cue": "Conosco Marta…",
+          "answers": [
+            "Conosco Marta da vent'anni. Non è mai arrivata puntuale.",
+            "Conosco Marta da vent'anni. E non è mai arrivata puntuale.",
+            "Conosco Marta da vent'anni. Puntuale non è mai arrivata.",
+            "Conosco Marta da vent'anni. In vent'anni non è mai arrivata puntuale.",
+            "Conosco Marta da vent'anni e non è mai arrivata puntuale."
+          ],
+          "explanation": "Two main clauses and a pause: the joke lands in the silence.",
+          "hint": "da vent'anni. Non…"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l5-e06",
+          "stage": "practise",
+          "instruction": "Completa la formula del brindisi.",
+          "sentence": "Vi chiedo di ___ i bicchieri: agli sposi!",
+          "answers": [
+            "alzare",
+            "levare"
+          ],
+          "explanation": "Alzare i bicchieri: to raise your glasses. Levare is more solemn."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l5-e07",
+          "stage": "practise",
+          "instruction": "Scegli l'inizio che si fa ascoltare.",
+          "prompt": "Tua cugina si sposa e tocca a te parlare. Come cominci?",
+          "options": [
+            "Buonasera a tutti, per chi non mi conoscesse vorrei innanzitutto presentarmi.",
+            "A sette anni Giulia mi ha venduto la mia bicicletta. La mia.",
+            "L'amore è un sentimento importante, come dicono i poeti.",
+            "Non so parlare in pubblico, quindi vi chiedo scusa."
+          ],
+          "answer": 1,
+          "explanation": "A small true scene, and everybody looks up. The others could open any speech."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l5-e08",
+          "stage": "practise",
+          "instruction": "Ascolta l'inizio di un discorso di ringraziamento.",
+          "audioText": "Quando mi hanno detto del premio, ho pensato a uno scherzo. Quando mi hanno detto che dovevo parlare, ho sperato che lo fosse.",
+          "question": "Che cosa sperava chi parla?",
+          "options": [
+            "Che il premio fosse uno scherzo, per non dover parlare.",
+            "Che il discorso facesse ridere.",
+            "Che qualcuno facesse uno scherzo durante la festa, al suo posto."
+          ],
+          "answer": 0,
+          "explanation": "Lo stands for uno scherzo: better no prize than a speech. The repeated quando sets up the turn."
+        },
+        {
+          "type": "shadow",
+          "id": "c1-14-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo. Fermati un secondo a ogni punto.",
+          "text": "Vi racconto una cosa sola. Poi si mangia.",
+          "translation": "I'll tell you just one thing. Then we eat."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l5-e10",
+          "stage": "use",
+          "instruction": "Alzati in piedi e parla per circa un minuto.",
+          "prompt": "Una persona a cui vuoi bene cambia città, va in pensione o si sposa. Fai un brindisi: un episodio piccolo e vero, che cosa ti ha insegnato, un augurio.",
+          "keywords": [
+            "ricordo|ricordate|volta|giorno|sera|anni fa",
+            "insegnato|imparato|capito|grazie a",
+            "auguro|augurio|brindo|brindiamo|bicchiere|bicchieri|a te"
+          ],
+          "modelAnswer": "Vi racconto una cosa sola. Una sera di dicembre, anni fa, Sandro ha bussato alla mia porta con una pentola in mano. Fuori nevicava, il riscaldamento era rotto e lui aveva fatto il minestrone per tutto il palazzo. Era salato da morire. L'abbiamo finito. Da lui ho imparato che non bisogna essere bravi per essere utili: basta bussare. Sandro, ti auguro una casa piena di vicini. E ti auguro, soprattutto, che qualcuno ti nasconda il sale. Alziamo i bicchieri. A te!"
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l5-e11",
+          "stage": "use",
+          "prompt": "Scrivi il discorso che faresti per una persona a cui tieni: un addio al lavoro, un matrimonio, un compleanno importante (120–150 parole, circa un minuto a voce). Poi leggilo ad alta voce e taglia dove ti manca il fiato.",
+          "minWords": 120,
+          "checklist": [
+            "Comincio da una scena, non dai ringraziamenti.",
+            "C'è un episodio che nessun altro potrebbe raccontare.",
+            "Le frasi sono brevi: arrivo in fondo senza riprendere fiato.",
+            "Ho ripetuto apposta almeno una parola.",
+            "Il finale si lega all'inizio e si può brindare."
+          ],
+          "modelAnswer": "A sette anni Giulia mi ha venduto la mia bicicletta. La mia. L'aveva lavata, ci aveva messo un fiocco, e io l'ho comprata con tutti i risparmi dell'estate.\n\nLa sera me l'ha confessato. Non per i soldi: quelli li aveva già spesi in gelati, metà dei quali li avevo mangiati io. Me l'ha confessato perché, diceva, avevo una faccia troppo felice e le veniva da ridere.\n\nEcco, Giulia è questa. Ti prende in giro, ti offre un gelato e alla fine ti dice la verità. Lo fa da trent'anni. Lo fa con tutti. Lo ha fatto anche con Davide: al primo appuntamento gli ha detto che la camicia era orrenda. Lui l'ha tenuta. La camicia, e anche lei.\n\nDavide, un consiglio solo: conta le biciclette.\n\nAlzate i bicchieri. A Giulia e a Davide, e a chi ci fa ridere mentre ci dice la verità."
+        }
+      ]
+    },
+    {
+      "id": "c1-14-l6",
+      "title": "Tagliare",
+      "minutes": 10,
+      "goal": "You can cut your own text by a third and make it clearer, without losing a fact.",
+      "takeaway": "If a word can go and nothing changes, let it go. Verbs do the work; nouns ending in -zione just stand there.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con rileggere e il pronome.",
+          "sentence": "Prima di spedire il testo, conviene ___ un'ultima volta ad alta voce.",
+          "answers": [
+            "rileggerlo"
+          ],
+          "explanation": "The pronoun joins the infinito: rileggere + lo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "c1-14-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Che cosa si butta",
+          "body": "| pesante | leggero |\n|---|---|\n| ==al fine di== | per |\n| ==in maniera rapida== | rapidamente, in fretta |\n| ==procedere alla verifica di== | verificare |\n| ==nel caso in cui== | se |\n| ==a causa del fatto che== | perché |\n| ==è presente un problema== | c'è un problema |\n\nThree more to hunt down: the **double** (*prima anteprima*), the **obvious** (*come tutti sanno*) and the **padding** (*si può dire che*).\n\n> Don't cut what changes the meaning: *quasi*, *finora*, *secondo il gestore* are short and precious.",
+          "examples": [
+            {
+              "it": "Verifichiamo i dati per evitare errori.",
+              "en": "We check the data to avoid mistakes."
+            },
+            {
+              "it": "Il treno è in ritardo perché nevica.",
+              "en": "The train is late because it's snowing."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "c1-14-l6-e03",
+          "stage": "practise",
+          "instruction": "Leggi le due versioni dello stesso avviso.",
+          "title": "Prima e dopo",
+          "passage": "Prima, con 68 parole.\n\nSi informa la gentile clientela che, a causa del fatto che si rende necessario procedere all'effettuazione di lavori di manutenzione dell'impianto, il servizio di piscina non sarà purtroppo disponibile nel corso della giornata di lunedì 12. Nel caso in cui i lavori dovessero protrarsi oltre il termine previsto, sarà nostra cura provvedere a fornire tempestiva comunicazione al riguardo mediante l'affissione di un apposito avviso presso l'ingresso della struttura.\n\nDopo, con 24 parole.\n\nLunedì 12 la piscina è chiusa per manutenzione. Se i lavori dureranno più del previsto, lo scriveremo qui all'ingresso. Ci scusiamo per il disagio.",
+          "questions": [
+            {
+              "question": "Quale informazione si è persa nella seconda versione?",
+              "options": [
+                "Il motivo della chiusura.",
+                "Dove si troveranno le notizie.",
+                "Nessuna che serva a chi vuole nuotare."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa è diventato «procedere all'effettuazione di lavori di manutenzione»?",
+              "options": [
+                "«Per manutenzione»",
+                "«Lo scriveremo qui»",
+                "«È chiusa»"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa si è aggiunto?",
+              "options": [
+                "Un orario preciso.",
+                "Una frase di scuse.",
+                "Il nome della ditta."
+              ],
+              "answer": 1
+            }
+          ],
+          "explanation": "Forty-four words disappear and no fact does. The apology is new, and it costs five words."
+        },
+        {
+          "type": "match_pairs",
+          "id": "c1-14-l6-e04",
+          "stage": "practise",
+          "instruction": "Abbina la formula pesante a quella leggera.",
+          "pairs": [
+            {
+              "left": "al fine di",
+              "right": "per"
+            },
+            {
+              "left": "effettuare una telefonata",
+              "right": "telefonare"
+            },
+            {
+              "left": "in data odierna",
+              "right": "oggi"
+            },
+            {
+              "left": "un numero elevato di",
+              "right": "molti"
+            },
+            {
+              "left": "nel momento in cui",
+              "right": "quando"
+            },
+            {
+              "left": "non essere in possesso di",
+              "right": "non avere"
+            }
+          ],
+          "explanation": "Effettuare una telefonata hides the verb in a noun. Let the verb do the work."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l6-e05",
+          "stage": "practise",
+          "instruction": "Alleggerisci: una parola al posto di quattro.",
+          "source": "Ti scrivo al fine di chiederti un consiglio.",
+          "cue": "Ti scrivo…",
+          "answers": [
+            "Ti scrivo per chiederti un consiglio.",
+            "Ti scrivo per un consiglio.",
+            "Ti scrivo per chiedere un consiglio."
+          ],
+          "explanation": "Al fine di + infinito = per + infinito."
+        },
+        {
+          "type": "transform",
+          "id": "c1-14-l6-e06",
+          "stage": "practise",
+          "instruction": "Rimetti il verbo al suo posto.",
+          "source": "L'ufficio procederà alla verifica dei documenti.",
+          "cue": "L'ufficio…",
+          "answers": [
+            "L'ufficio verificherà i documenti.",
+            "L'ufficio controllerà i documenti."
+          ],
+          "explanation": "Procedere alla verifica di = verificare. Keep the tense: futuro.",
+          "hint": "verificare, al futuro"
+        },
+        {
+          "type": "gap_fill",
+          "id": "c1-14-l6-e07",
+          "stage": "practise",
+          "instruction": "Completa la versione breve di «a causa del fatto che».",
+          "sentence": "Abbiamo chiuso prima ___ mancava la corrente.",
+          "answers": [
+            "perché"
+          ],
+          "explanation": "A causa del fatto che + frase = perché. Siccome would need to come first."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "c1-14-l6-e08",
+          "stage": "practise",
+          "instruction": "Che cosa non puoi tagliare?",
+          "prompt": "«Come è noto, secondo il gestore i lavori sono praticamente quasi finiti, si può dire.» Quale parte cambia il senso, se la togli?",
+          "options": [
+            "come è noto",
+            "si può dire",
+            "secondo il gestore",
+            "praticamente"
+          ],
+          "answer": 2,
+          "explanation": "Without secondo il gestore you are vouching for it yourself. Come è noto and si può dire are padding, and praticamente repeats quasi."
+        },
+        {
+          "type": "listen_choose",
+          "id": "c1-14-l6-e09",
+          "stage": "practise",
+          "instruction": "Ascolta il consiglio di una redattrice.",
+          "audioText": "Io faccio così: finito il testo, conto le parole e ne tolgo un terzo. La prima volta fa male. Poi rileggi e ti chiedi che cosa ci facevano, lì.",
+          "question": "Che cosa vuole dire con l'ultima frase?",
+          "options": [
+            "Che le parole tagliate andrebbero rimesse.",
+            "Che le parole tagliate non servivano.",
+            "Che dopo un po' non ricorda più che cosa ha scritto."
+          ],
+          "answer": 1,
+          "explanation": "Che cosa ci facevano, lì? What were they doing there? Nothing, and that is the point."
+        },
+        {
+          "type": "speak_respond",
+          "id": "c1-14-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce, in mezzo minuto e non di più.",
+          "prompt": "Il vicino ti ha letto questo avviso: «Si pregano i signori condomini di voler cortesemente provvedere alla chiusura del portone nelle ore serali al fine di evitare l'ingresso di estranei.» Ridillo come lo diresti tu, poi spiega che cosa hai tolto.",
+          "keywords": [
+            "chiudete|chiudere|chiudiamo|chiudi",
+            "portone|porta",
+            "tolto|tagliato|eliminato|via"
+          ],
+          "modelAnswer": "Io direi: la sera chiudete il portone, per favore, così non entrano estranei. Ho tolto «voler cortesemente provvedere alla chiusura», che vuol dire soltanto chiudere, e «al fine di», che vuol dire per. La cortesia non si perde: basta un per favore. Anzi, secondo me così l'avviso è più gentile, perché chi legge ha già capito tutto alla prima riga."
+        },
+        {
+          "type": "free_write",
+          "id": "c1-14-l6-e11",
+          "stage": "use",
+          "prompt": "Riscrivi questa email in 60–80 parole senza perdere nessuna informazione utile.\n\n«Gentile dottoressa Serra, con la presente sono a scriverLe in merito alla questione relativa all'appuntamento che era stato fissato per la giornata di giovedì 8 alle ore 15. A causa del fatto che si è verificato un imprevisto di natura familiare, mi trovo purtroppo nella condizione di non poter essere presente. Sarei pertanto a chiederLe se fosse possibile procedere a uno spostamento del suddetto appuntamento alla settimana successiva, preferibilmente nelle ore del mattino. Nel caso in cui ciò non fosse possibile, La pregherei di volermi fornire comunicazione in tal senso, anche mediante una semplice telefonata al numero che è già in Suo possesso. RingraziandoLa anticipatamente per la cortese attenzione che vorrà dedicare alla presente, porgo cordiali saluti.»",
+          "minWords": 60,
+          "checklist": [
+            "Data, ora, motivo, richiesta e recapito ci sono ancora.",
+            "La richiesta si trova nelle prime righe.",
+            "Ho tolto al fine di, nel caso in cui, procedere a.",
+            "Il tono resta cortese e uso il Lei.",
+            "Letta a voce alta, l'email non inciampa."
+          ],
+          "modelAnswer": "Gentile dottoressa Serra,\n\npurtroppo un imprevisto familiare mi impedisce di venire all'appuntamento di giovedì 8 alle 15. Potremmo spostarlo alla settimana successiva, se possibile di mattina?\n\nPer me va bene qualsiasi giorno fino a mezzogiorno e mi adatto volentieri ai Suoi impegni. Se invece non ci fosse posto, mi basta una telefonata: il numero lo ha già. Mi scuso per il poco preavviso e La ringrazio per la pazienza.\n\nCordiali saluti"
+        }
+      ]
+    }
+  ]
+}

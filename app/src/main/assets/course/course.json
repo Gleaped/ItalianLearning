@@ -44,6 +44,12 @@
       "title": "Biblioteca di ascolto",
       "foundation": true,
       "description": "Graded listening texts from A1 to C1, four per unit, each with questions. Always open."
+    },
+    {
+      "id": "SCR",
+      "title": "Laboratorio di scrittura",
+      "foundation": true,
+      "description": "Writing tasks for C1, one a week: a different kind of text each time, with useful phrases and a model. Always open."
     }
   ],
   "units": [
@@ -578,9 +584,36 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-14",
       "level": "C1",
       "order": 13,
+      "title": "Scrivere per farsi leggere",
+      "summary": "Five kinds of writing for real readers: answering an editorial, a review, a report, minutes and a speech, plus how to cut a text.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-15",
+      "level": "C1",
+      "order": 14,
+      "title": "Suonare italiano",
+      "summary": "The melody of questions, lists and asides, the short forms that link words in fast speech, and reading aloud with the right pauses.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-16",
+      "level": "C1",
+      "order": 15,
+      "title": "Sfumature di grammatica",
+      "summary": "Fine points that give Italian its shades: un vecchio amico, finire per, volevo chiederle, quando si è stanchi, and a character's thoughts in a story.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 16,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -733,7 +766,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 14,
+      "order": 17,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,
@@ -902,6 +935,33 @@
       "module": "let-c1"
     },
     {
+      "id": "lib-r-c1-05",
+      "level": "LET",
+      "order": 52,
+      "title": "Letture lunghe: storie e persone",
+      "summary": "4 longer reading texts at C1 (about 310 words each): a story, a portrait, an essay and a translator's desk.",
+      "available": true,
+      "module": "let-c1"
+    },
+    {
+      "id": "lib-r-c1-06",
+      "level": "LET",
+      "order": 53,
+      "title": "Letture lunghe: idee e società",
+      "summary": "4 longer reading texts at C1 (about 310 words each): the fifteen-minute city, lost property, the price of free and a farewell letter.",
+      "available": true,
+      "module": "let-c1"
+    },
+    {
+      "id": "scr-c1-01",
+      "level": "SCR",
+      "order": 1,
+      "title": "Una traccia a settimana: C1",
+      "summary": "Ten writing tasks (150 to 200 words): an open letter, a portrait, ironic instructions, two sides of a quarrel and more, each with a model.",
+      "available": true,
+      "module": "scr-c1"
+    },
+    {
       "id": "lib-a-c1-01",
       "level": "ASC",
       "order": 12,
@@ -934,6 +994,15 @@
       "order": 15,
       "title": "Istituzioni e società",
       "summary": "4 listening texts at C1 (about 99 words each), with questions.",
+      "available": true,
+      "module": "asc-c1"
+    },
+    {
+      "id": "lib-a-c1-07",
+      "level": "ASC",
+      "order": 33,
+      "title": "Ascolti lunghi",
+      "summary": "4 longer recordings at C1 (about 200 words each): a radio interview, a lively discussion, a cookery class and a legend.",
       "available": true,
       "module": "asc-c1"
     },
@@ -1514,6 +1583,12 @@
       "level": "LET",
       "title": "Lettura B2",
       "description": "Livello B2."
+    },
+    {
+      "id": "scr-c1",
+      "level": "SCR",
+      "title": "Scrittura C1",
+      "description": "Livello C1."
     }
   ]
 }
