@@ -86,6 +86,674 @@
           "modelAnswer": "Purtroppo la consegna subirà un ritardo di alcuni giorni. Potremmo offrirle uno sconto sul prossimo ordine come segno di scuse."
         }
       ]
+    },
+    {
+      "id": "sp-c1-l2",
+      "added": true,
+      "title": "Italiani d'Italia: le parole",
+      "minutes": 10,
+      "goal": "You can recognise everyday things under their regional names, and ask about a word without embarrassment.",
+      "takeaway": "Anguria, cocomero, melone d'acqua: one fruit, three regions. Da voi come si dice? is the question that opens every conversation.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Non sapevo che a Firenze il papà si ___ (chiamare) babbo.",
+          "answers": [
+            "chiamasse"
+          ],
+          "explanation": "Non sapevo che takes the congiuntivo, here the imperfetto because the main verb is in the past."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-c1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Una cosa, tanti nomi",
+          "body": "| in italiano comune | parole di casa |\n|---|---|\n| l'anguria / il cocomero | anguria al Nord, cocomero al Centro, ==melone d'acqua== al Sud |\n| marinare la scuola | ==bigiare== a Milano, ==fare sega== a Roma, ==fare filone== a Napoli |\n| il papà | ==il babbo== in Toscana |\n| la gruccia | ==l'ometto== al Nord, ==la stampella== a Roma |\n| il cornetto | ==la brioche== a Milano |\n| adesso | ==mo'== da Roma in giù |\n\n> None of these is a mistake. They are words of a place, at home among friends. In writing or in an exam, choose the left column.",
+          "examples": [
+            {
+              "it": "Da voi come si dice?",
+              "en": "What do you call it where you're from?"
+            },
+            {
+              "it": "Da noi si dice babbo, non papà.",
+              "en": "Where I come from we say babbo, not papà."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-c1-l2-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Un cornetto alla crema, per favore. — Una brioche, vuole dire? — Ecco, sì, una brioche. A Roma si chiama cornetto. — Qui a Milano, se mi chiede un cornetto, rischia che Le dia un gelato!",
+          "question": "Perché all'inizio non si capiscono subito?",
+          "options": [
+            "Il bar ha finito i dolci.",
+            "Usano due parole diverse per la stessa cosa.",
+            "Il cliente vuole un gelato."
+          ],
+          "answer": 1,
+          "explanation": "Cornetto in Rome is brioche in Milan, where many people think of the ice cream first."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-c1-l2-e04",
+          "stage": "practise",
+          "instruction": "Abbina la parola alla spiegazione.",
+          "pairs": [
+            {
+              "left": "bigiare",
+              "right": "saltare la scuola, a Milano"
+            },
+            {
+              "left": "fare filone",
+              "right": "saltare la scuola, a Napoli"
+            },
+            {
+              "left": "il babbo",
+              "right": "il papà, a Firenze"
+            },
+            {
+              "left": "la brioche",
+              "right": "il cornetto, a Milano"
+            },
+            {
+              "left": "mo'",
+              "right": "adesso, a Roma e al Sud"
+            }
+          ],
+          "explanation": "You don't have to use them, only to recognise them."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l2-e05",
+          "stage": "practise",
+          "instruction": "Completa: parla della sua città.",
+          "sentence": "«Da ___ si chiama anguria», dice la mia amica di Torino.",
+          "answers": [
+            "noi"
+          ],
+          "explanation": "Da noi, da voi, da loro: where we, you, they come from."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-c1-l2-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta.",
+          "prompt": "A Napoli una signora ti chiede: «Vuole un po' di melone d'acqua?» Che cosa ti offre?",
+          "options": [
+            "Un succo di frutta.",
+            "Una fetta di anguria.",
+            "Un bicchiere d'acqua."
+          ],
+          "answer": 1,
+          "explanation": "Il melone d'acqua is the watermelon: the English word is built the same way."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-c1-l2-e07",
+          "stage": "practise",
+          "instruction": "La capiscono e la usano tutti, o è una parola di casa?",
+          "buckets": [
+            "italiano comune",
+            "parola di casa"
+          ],
+          "items": [
+            {
+              "text": "marinare la scuola",
+              "bucket": 0
+            },
+            {
+              "text": "bigiare",
+              "bucket": 1
+            },
+            {
+              "text": "il papà",
+              "bucket": 0
+            },
+            {
+              "text": "fare filone",
+              "bucket": 1
+            },
+            {
+              "text": "adesso",
+              "bucket": 0
+            },
+            {
+              "text": "mo'",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Marinare la scuola is in every dictionary; bigiare and fare filone belong to their cities."
+        },
+        {
+          "type": "transform",
+          "id": "sp-c1-l2-e08",
+          "stage": "practise",
+          "instruction": "Dillo in italiano comune.",
+          "source": "Mo' vengo.",
+          "cue": "→ italiano comune",
+          "answers": [
+            "Adesso vengo.",
+            "Ora vengo.",
+            "Vengo adesso.",
+            "Vengo ora.",
+            "Vengo subito.",
+            "Arrivo subito.",
+            "Adesso arrivo."
+          ],
+          "explanation": "Mo' is adesso. You will hear it all the time from Rome southwards."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-c1-l2-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Da voi come si dice? Da noi ha tutto un altro nome!",
+          "translation": "What do you call it? Where I'm from it has a completely different name!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-c1-l2-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Al mercato di Bologna con Gennaro, un collega di Napoli.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Guarda che bel melone d'acqua! Ne prendiamo uno per stasera?"
+            },
+            {
+              "speaker": "you",
+              "text": "Il melone d'acqua? Vuoi dire l'anguria?",
+              "hint": "Verifica di aver capito la parola.",
+              "keywords": [
+                "melone|anguria|cocomero",
+                "vuoi dire|intendi|sarebbe|cioè|che cos'è|vuol dire|significa|come si chiama|si chiama"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Anguria, cocomero, melone d'acqua: tre nomi, e lo stesso mal di pancia. Succede anche nella tua lingua?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, anche da noi certe parole cambiano da una città all'altra.",
+              "hint": "Di' se anche da voi le parole cambiano da un posto all'altro.",
+              "keywords": [
+                "da noi|nella mia lingua|nel mio paese|anche|sì|no|in inglese",
+                "cambia|cambiano|diverso|diversi|diverse|altro modo|si dice|si chiama|dicono|uguale|stessa|parole|parola"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Tutto il mondo è paese! E gli accenti italiani? Ti piacciono o ti fanno impazzire?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi piacciono, però a volte faccio fatica a capire.",
+              "hint": "Di' che cosa ne pensi.",
+              "keywords": [
+                "piacciono|piace|adoro|impazzire|fatica|difficile|difficili|preferisco|simpatici|belli|capisco|capire|confondono"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora stasera ti alleni: mia nonna ti spiega la sua ricetta al telefono. Prendi un foglio bello grande!"
+            }
+          ],
+          "explanation": "Vuoi dire…? checks a word politely, and the other person usually enjoys explaining."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-c1-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Scegli una cosa che nel tuo Paese cambia nome da una zona all'altra. Spiega chi dice che cosa, e racconta un malinteso, vero o inventato.",
+          "keywords": [
+            "si dice|si chiama|dicono|chiamano|diciamo|chiamiamo",
+            "nord|sud|da noi|zona|regione|città|altrove|invece",
+            "una volta|un giorno|malinteso|capito|ho chiesto|pensavo|credevo"
+          ],
+          "modelAnswer": "Da noi il panino cambia nome quasi a ogni fermata del treno: al nord lo chiamano in un modo, al sud in un altro, e tutti giurano che il nome vero è il loro. Una volta, lontano da casa, ho chiesto un panino con la parola di mia nonna. Il panettiere ha pensato un attimo, poi mi ha portato una torta. Era talmente buona che non ho detto niente."
+        }
+      ]
+    },
+    {
+      "id": "sp-c1-l3",
+      "added": true,
+      "title": "Italiani d'Italia: la grammatica di casa",
+      "minutes": 10,
+      "goal": "You can follow Italians from different regions when their grammar is not the one in your book.",
+      "takeaway": "Noi si va, tengo fame, ieri andai: a different grammar, not bad grammar. Understand it, enjoy it, and answer in your own Italian.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il passato remoto.",
+          "sentence": "Nel 1861 l'Italia ___ (diventare, passato remoto) uno Stato, ma in casa quasi tutti parlavano dialetto.",
+          "answers": [
+            "diventò",
+            "divenne"
+          ],
+          "explanation": "Diventare is regular: diventò. Divenne, from divenire, is just as good."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-c1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Che cosa senti, e dove",
+          "body": "| senti | dove | in italiano comune |\n|---|---|---|\n| ho visto ==il Carlo== | Nord | ho visto Carlo |\n| ==noi si va== | Toscana | noi andiamo |\n| la macchina ==mia== | Roma e Sud | la mia macchina |\n| ==tengo== fame | Napoli e Sud | ho fame |\n| stamattina ==andai== | Sicilia | stamattina sono andato |\n| ==stanco sei?== | Sardegna, Sicilia | sei stanco? |\n\n> People don't speak like this all the time, and not everybody does. The older the speaker and the closer the family, the more you will hear.",
+          "examples": [
+            {
+              "it": "Noi si va al mare, vieni?",
+              "en": "We're going to the seaside, are you coming?"
+            },
+            {
+              "it": "Contento sono!",
+              "en": "I'm so happy! (Sardinia, Sicily: the important word comes first)"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-c1-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Stamattina andai al mercato e comprai il pesce. — Stamattina? Sembra l'inizio di un romanzo! — Dalle mie parti si dice così. Tu come dici? — Io direi: ho comprato il pesce.",
+          "question": "Che cosa stupisce la seconda persona?",
+          "options": [
+            "Il passato remoto per una cosa di stamattina.",
+            "Il prezzo del pesce.",
+            "L'orario del mercato."
+          ],
+          "answer": 0,
+          "explanation": "In Sicily and parts of the South the passato remoto is alive in speech, even for this morning."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-c1-l3-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase regionale a quella comune.",
+          "pairs": [
+            {
+              "left": "Noi si va al mare.",
+              "right": "Andiamo al mare."
+            },
+            {
+              "left": "Tengo fame.",
+              "right": "Ho fame."
+            },
+            {
+              "left": "Stanca sei?",
+              "right": "Sei stanca?"
+            },
+            {
+              "left": "È la macchina mia.",
+              "right": "È la mia macchina."
+            },
+            {
+              "left": "Hai sentito il Carlo?",
+              "right": "Hai sentito Carlo?"
+            }
+          ],
+          "explanation": "Only the grammar changes, never the message."
+        },
+        {
+          "type": "transform",
+          "id": "sp-c1-l3-e05",
+          "stage": "practise",
+          "instruction": "Dillo in italiano comune.",
+          "source": "Noi si mangia alle otto.",
+          "cue": "→ italiano comune",
+          "answers": [
+            "Noi mangiamo alle otto.",
+            "Mangiamo alle otto."
+          ],
+          "explanation": "In Tuscany noi si + third person is an everyday way to say we."
+        },
+        {
+          "type": "transform",
+          "id": "sp-c1-l3-e06",
+          "stage": "practise",
+          "instruction": "Dillo in italiano comune.",
+          "source": "Tengo sonno e tengo freddo.",
+          "cue": "→ italiano comune",
+          "answers": [
+            "Ho sonno e ho freddo.",
+            "Ho sonno e freddo."
+          ],
+          "explanation": "In the South tenere often takes the place of avere. In standard Italian tenere means to hold or to keep."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-c1-l3-e07",
+          "stage": "practise",
+          "instruction": "Dove senti più facilmente queste frasi?",
+          "buckets": [
+            "Nord",
+            "Toscana",
+            "Sud e isole"
+          ],
+          "items": [
+            {
+              "text": "Ha telefonato il Luigi.",
+              "bucket": 0
+            },
+            {
+              "text": "Noi si parte domani.",
+              "bucket": 1
+            },
+            {
+              "text": "Tengo due figli.",
+              "bucket": 2
+            },
+            {
+              "text": "Il Marco arriva tardi.",
+              "bucket": 0
+            },
+            {
+              "text": "Noi si sta bene qui.",
+              "bucket": 1
+            },
+            {
+              "text": "Un'ora fa lo vidi al bar.",
+              "bucket": 2
+            }
+          ],
+          "explanation": "The article before a man's name points north, noi si points to Tuscany, tenere for avere and the passato remoto point south."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-c1-l3-e08",
+          "stage": "practise",
+          "instruction": "Scegli la frase adatta.",
+          "prompt": "Racconti un incontro di ieri in un'email di lavoro. Quale frase scegli?",
+          "options": [
+            "Ieri vidi la direttrice, ma tenevo fretta.",
+            "Ieri ho visto la direttrice, ma avevo fretta.",
+            "Ieri la direttrice vista ho, ma di fretta ero."
+          ],
+          "answer": 1,
+          "explanation": "In writing at work the common form is the safe one, wherever you live."
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-c1-l3-e09",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Domani noi si parte presto, e il babbo viene con noi.",
+          "text": "Domani noi ___ parte presto, e il ___ viene con noi.",
+          "answers": [
+            "si",
+            "babbo"
+          ],
+          "explanation": "Noi si parte and babbo: two signs of Tuscany in one sentence."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-c1-l3-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ogni regione ha la sua musica, e io le ascolto volentieri tutte.",
+          "translation": "Every region has its own music, and I enjoy listening to them all."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-c1-l3-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "C'è chi nasconde il proprio accento e chi ne va fiero. Che cosa ne pensi? È così anche nel tuo Paese?",
+          "keywords": [
+            "secondo me|penso|credo|per me|a mio parere|trovo",
+            "accento|accenti|dialetto|dialetti",
+            "da noi|nel mio paese|anche|invece|però"
+          ],
+          "modelAnswer": "Secondo me un accento è come una fotografia di famiglia: racconta da dove vieni, e non c'è motivo di nasconderla. Capisco però chi, a un colloquio, cerca di parlare in modo più neutro, perché i pregiudizi esistono ancora. Anche da noi certi accenti sembrano più eleganti di altri, e trovo che sia un'ingiustizia. L'importante è farsi capire. Per il resto, viva la varietà: una lingua senza accenti sarebbe una minestra senza sale."
+        }
+      ]
+    },
+    {
+      "id": "sp-c1-l4",
+      "added": true,
+      "title": "Due parole in pubblico",
+      "minutes": 10,
+      "goal": "You can stand up at a dinner, a farewell or a wedding and say something short, warm and personal.",
+      "takeaway": "Rubo solo un minuto; one small memory; un grazie; alzate i bicchieri. Three minutes of virtues are forgotten, one detail is remembered.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Se non ___ (essere) per Lucia, oggi non saremmo qui.",
+          "answers": [
+            "fosse stato",
+            "fosse"
+          ],
+          "explanation": "Se non fosse stato per, or se non fosse per: if it weren't for, had it not been for."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-c1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Un piccolo discorso in quattro mosse",
+          "body": "| mossa | si dice |\n|---|---|\n| chiedere la parola | ==Un attimo di attenzione!== / ==Vi rubo solo un minuto.== |\n| dire perché | ==Siamo qui per== salutare… / festeggiare… |\n| raccontare un ricordo | ==Chi la conosce sa che…== / ==Mi ricordo ancora di quando…== |\n| ringraziare e brindare | ==A nome di tutti, grazie.== / ==Alziamo i bicchieri: a Lucia!== |\n\n> Avoid **non sono bravo a parlare in pubblico**: everybody says it. Start with the memory instead.",
+          "examples": [
+            {
+              "it": "Vi rubo solo un minuto, poi si mangia.",
+              "en": "I'll only take a minute of your time, then we eat."
+            },
+            {
+              "it": "A nome di tutti, grazie di cuore.",
+              "en": "On behalf of everyone, heartfelt thanks."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-c1-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Un attimo di attenzione, vi rubo solo un minuto! Chi conosce Piero sa che in trent'anni non è mai arrivato in ritardo. Tranne una volta: il giorno in cui gli abbiamo organizzato una festa a sorpresa. Piero, a nome di tutti, grazie. E da lunedì, ti prego, dormi fino a tardi!",
+          "question": "Che cosa si festeggia?",
+          "options": [
+            "Il compleanno di Piero.",
+            "Il matrimonio di Piero.",
+            "L'ultimo giorno di lavoro di Piero."
+          ],
+          "answer": 2,
+          "explanation": "In trent'anni and da lunedì dormi fino a tardi: Piero is retiring."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-c1-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina l'occasione alla frase.",
+          "pairs": [
+            {
+              "left": "un matrimonio",
+              "right": "Vi auguro di ridere insieme ogni giorno."
+            },
+            {
+              "left": "una pensione",
+              "right": "Da domani la sveglia non è più un tuo problema."
+            },
+            {
+              "left": "una laurea",
+              "right": "Da oggi ti dobbiamo chiamare dottoressa!"
+            },
+            {
+              "left": "una casa nuova",
+              "right": "Che qui dentro non manchi mai il profumo di caffè."
+            },
+            {
+              "left": "un collega che cambia città",
+              "right": "L'ufficio perde una scrivania piena e guadagna un divano lontano."
+            }
+          ],
+          "explanation": "One sentence that fits only this person is worth more than ten that fit everybody."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa l'augurio.",
+          "sentence": "Vi auguro che la vita insieme ___ (essere) lunga e leggera.",
+          "answers": [
+            "sia"
+          ],
+          "explanation": "Augurare che takes the congiuntivo: vi auguro che sia, che abbiate."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-c1-l4-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase.",
+          "prompt": "Il discorso di addio a una collega. Quale frase funziona meglio?",
+          "options": [
+            "Lucia è una persona molto professionale e competente.",
+            "Chi la conosce sa che nel suo cassetto ci sono biscotti per tutto il piano.",
+            "Non sono bravo a parlare, quindi non so che cosa dire.",
+            "Lucia ci lascia per sempre."
+          ],
+          "answer": 1,
+          "explanation": "The biscuits show her generosity without naming it. Ci lascia per sempre sounds like a funeral."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-c1-l4-e07",
+          "stage": "practise",
+          "instruction": "In quale momento del discorso?",
+          "buckets": [
+            "all'inizio",
+            "alla fine"
+          ],
+          "items": [
+            {
+              "text": "Vi rubo solo un minuto.",
+              "bucket": 0
+            },
+            {
+              "text": "Alziamo i bicchieri!",
+              "bucket": 1
+            },
+            {
+              "text": "Un attimo di attenzione, per favore!",
+              "bucket": 0
+            },
+            {
+              "text": "E adesso, a tavola!",
+              "bucket": 1
+            },
+            {
+              "text": "Per chi non mi conosce, sono la sorella della sposa.",
+              "bucket": 0
+            },
+            {
+              "text": "A nome di tutti, grazie di cuore.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "An opening asks for attention, a closing gives the room something to do: clap or drink."
+        },
+        {
+          "type": "transform",
+          "id": "sp-c1-l4-e08",
+          "stage": "practise",
+          "instruction": "Trasforma l'augurio: usa il congiuntivo.",
+          "source": "Spero di vedervi sempre così felici.",
+          "cue": "Vi auguro che la vita… (sorridere, a voi)",
+          "answers": [
+            "Vi auguro che la vita vi sorrida.",
+            "Vi auguro che la vita vi sorrida sempre."
+          ],
+          "explanation": "Augurare che + congiuntivo: sorridere gives sorrida."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-c1-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Alziamo i bicchieri: a chi c'è, e a chi avrebbe voluto esserci!",
+          "translation": "Let's raise our glasses: to those who are here, and to those who would have loved to be!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-c1-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Alla cena per la pensione di Piero la collega Ornella ti passa il microfono, a sorpresa.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Silenzio, per favore! Adesso qualcuno di noi dirà due parole per Piero. Tocca a te!"
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene, vi rubo solo un minuto.",
+              "hint": "Accetta e chiedi un momento di attenzione.",
+              "keywords": [
+                "minuto|attimo|momento|attenzione|due parole|breve|brevissimo|poche parole"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Bene, ti ascoltiamo tutti. Racconta: qual è il tuo ricordo più bello di Piero?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi ricordo ancora di quando ha riparato la macchina del caffè con una forchetta.",
+              "hint": "Racconta un piccolo ricordo preciso.",
+              "keywords": [
+                "ricordo|ricorderò|quando|quella volta|una volta|un giorno|il primo giorno|chi lo conosce|sa che",
+                "ha|era|aveva|è|abbiamo|mi|ci"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È vero! E il caffè è ancora buonissimo. Guardate, Piero sta diventando rosso. E adesso, che cosa gli auguriamo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ti auguro che ogni lunedì sia una domenica. Alziamo i bicchieri: a Piero!",
+              "hint": "Fagli un augurio e proponi un brindisi.",
+              "keywords": [
+                "auguro|auguriamo|auguri|spero|speriamo|buona pensione|che tu",
+                "bicchieri|brindiamo|brindisi|a piero|alla salute|salute|cin cin"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "A Piero! E adesso il dolce, prima che si commuova anche la cuoca."
+            }
+          ],
+          "explanation": "Attention, one memory, one wish, a toast: under a minute, and he will remember the fork."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-c1-l4-e11",
+          "stage": "use",
+          "instruction": "Parla per circa un minuto.",
+          "prompt": "Prepara un piccolo discorso per una persona a cui vuoi bene: chiedi un minuto, racconta un ricordo preciso, fai un augurio e chiudi con un brindisi.",
+          "keywords": [
+            "minuto|attimo|momento|attenzione|due parole",
+            "ricordo|quando|una volta|chi la conosce|chi lo conosce|sa che",
+            "auguro|auguriamo|auguri|spero|grazie",
+            "bicchieri|brindiamo|brindisi|salute|cin cin"
+          ],
+          "modelAnswer": "Un attimo di attenzione, vi rubo solo un minuto! Chi conosce mia zia Pina sa che a casa sua non si suona il campanello: la porta è già aperta. Mi ricordo ancora di quando, durante un temporale, ci trovò in cucina tre turisti bagnati, che avevano sbagliato indirizzo. Li fece sedere e buttò altra pasta. Uno di loro stasera è qui, ed è suo marito. Zia, ti auguro che quella porta resti aperta ancora per tanti anni. Alziamo i bicchieri: a Pina, e a chi sbaglia indirizzo!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

@@ -407,6 +407,483 @@
           "modelAnswer": "Oggi offro io! Che cosa prendete? Un cappuccino e un tè, va bene. Buongiorno! Allora, un cappuccino, un tè e un caffè macchiato, per favore. Quant'è?"
         }
       ]
+    },
+    {
+      "id": "sp-a2-l4",
+      "added": true,
+      "title": "Boh! Uffa! Ma dai!",
+      "minutes": 10,
+      "goal": "You can react with one small word, as Italians do, and understand it when you hear it.",
+      "takeaway": "Boh: I don't know. Mah: I have my doubts. Uffa: I'm fed up. Magari: I wish. Ma dai: really?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa la risposta.",
+          "sentence": "«Ti piace questa musica?» «Sì, mi ___ (piacere) molto!»",
+          "answers": [
+            "piace"
+          ],
+          "explanation": "One thing, la musica: mi piace."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parole piccole, grandi emozioni",
+          "body": "| senti | vuol dire |\n|---|---|\n| ==Boh!== | Non lo so. |\n| ==Mah…== | Ho qualche dubbio. |\n| ==Uffa!== | Che noia, basta! |\n| ==Magari!== | Mi piacerebbe tanto! |\n| ==Ma dai!== | Davvero? Non ci credo! |\n| ==Ahi!== | Mi fa male! |\n\n> **Boh** is for friends and family. With a doctor or your boss say **non lo so**. **Magari** alone means I wish; inside a sentence it often means maybe: magari vengo domani.",
+          "examples": [
+            {
+              "it": "Dov'è Marco? — Boh!",
+              "en": "Where's Marco? — No idea!"
+            },
+            {
+              "it": "Vieni al mare con noi? — Magari! Devo lavorare.",
+              "en": "Are you coming to the seaside with us? — I wish! I have to work."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Vieni al cinema stasera? — Magari! Ma domani ho un esame.",
+          "question": "La seconda persona va al cinema?",
+          "options": [
+            "Sì, volentieri.",
+            "No, ma le piacerebbe.",
+            "Non lo sa ancora."
+          ],
+          "answer": 1,
+          "explanation": "Magari! on its own means I would love to, but I can't."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla reazione.",
+          "pairs": [
+            {
+              "left": "Piove da cinque giorni.",
+              "right": "Uffa, ancora?"
+            },
+            {
+              "left": "Dove sono le mie chiavi?",
+              "right": "Boh, non le ho viste."
+            },
+            {
+              "left": "Ho vinto un viaggio a Parigi!",
+              "right": "Ma dai! Davvero?"
+            },
+            {
+              "left": "Attento, la pentola è calda!",
+              "right": "Ahi, la mano!"
+            },
+            {
+              "left": "Vuoi un mese di vacanza?",
+              "right": "Magari! Il mio capo dice di no."
+            }
+          ],
+          "explanation": "Listen for these words: they often come before the real answer."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta adatta.",
+          "prompt": "La tua direttrice ti chiede: «A che ora arriva il cliente?» Tu non lo sai.",
+          "options": [
+            "Boh!",
+            "Non lo so, ma chiedo subito.",
+            "Uffa!",
+            "Ma dai!"
+          ],
+          "answer": 1,
+          "explanation": "Boh to a boss sounds careless. Non lo so, ma chiedo subito is honest and helpful."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Com'era il film? — Mah… Gli attori erano bravi, ma la storia era un po' lenta.",
+          "question": "Il film gli è piaciuto?",
+          "options": [
+            "Moltissimo.",
+            "Non tanto.",
+            "Non l'ha visto."
+          ],
+          "answer": 1,
+          "explanation": "Mah at the start already tells you that a but is coming."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l4-e07",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "«Ti piacerebbe fare il giro del mondo?» «___! Ma non ho i soldi.»",
+          "answers": [
+            "Magari"
+          ],
+          "hint": "I wish! · m…",
+          "explanation": "Magari! is what you say to a dream that is hard to make true."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l4-e08",
+          "stage": "practise",
+          "instruction": "Chi parla è contento o no?",
+          "buckets": [
+            "contento",
+            "non contento"
+          ],
+          "items": [
+            {
+              "text": "Che bello!",
+              "bucket": 0
+            },
+            {
+              "text": "Uffa, che noia!",
+              "bucket": 1
+            },
+            {
+              "text": "Evviva!",
+              "bucket": 0
+            },
+            {
+              "text": "Che peccato!",
+              "bucket": 1
+            },
+            {
+              "text": "Ma dai, che fortuna!",
+              "bucket": 0
+            },
+            {
+              "text": "Ahi, il piede!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Che + adjective or noun is the easiest reaction of all: che bello, che noia, che peccato."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Boh, non lo so. Magari Luca lo sa!",
+          "translation": "No idea, I don't know. Maybe Luca knows!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei in cucina con la tua amica Sara. Fuori piove.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Uffa, piove ancora! Secondo te smette?"
+            },
+            {
+              "speaker": "you",
+              "text": "Boh, non lo so.",
+              "hint": "Di' che non lo sai.",
+              "keywords": [
+                "boh|non lo so|mah|chi lo sa|forse|spero|non credo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Senti questa, invece: ho vinto un corso di cucina gratis!"
+            },
+            {
+              "speaker": "you",
+              "text": "Ma dai! Che bello!",
+              "hint": "Mostra la tua sorpresa.",
+              "keywords": [
+                "ma dai|davvero|che bello|che bella|che fortuna|non ci credo|fantastico|complimenti|brava|evviva"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È per due persone. Comincia stasera alle sette: vieni con me?"
+            },
+            {
+              "speaker": "you",
+              "text": "Magari! Stasera devo lavorare.",
+              "hint": "Ti piacerebbe, ma stasera non puoi. Dillo e spiega perché.",
+              "keywords": [
+                "magari|mi piacerebbe|vorrei|purtroppo|peccato|mi dispiace",
+                "lavorare|lavoro|non posso|impegno|studiare|devo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Che peccato! Allora domani ti porto quello che ho cucinato. Se non brucio tutto!"
+            }
+          ],
+          "explanation": "Three small words, three feelings: boh, ma dai, magari."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un'amica ti dice: «Ho trovato un gattino per strada. Lo vuoi tu?» Ti piacerebbe, ma non puoi. Reagisci e spiega perché.",
+          "keywords": [
+            "magari|mi piacerebbe|vorrei|ma dai|che bello|che carino",
+            "non posso|purtroppo|ma|però|peccato"
+          ],
+          "modelAnswer": "Ma dai, un gattino? Che carino! Magari! Purtroppo non posso: la mia casa è piccola e lavoro tutto il giorno. Chiedi a Paolo: lui ama gli animali."
+        }
+      ]
+    },
+    {
+      "id": "sp-a2-l5",
+      "added": true,
+      "title": "Due chiacchiere in ascensore",
+      "minutes": 10,
+      "goal": "You can make small talk with a neighbour or a colleague for one minute, and end it nicely.",
+      "takeaway": "The weather, the weekend, how tired we all are: Che freddo, eh? And to finish: Va bene, La lascio andare. Buona giornata!",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Oggi ___ (fare) un freddo terribile!",
+          "answers": [
+            "fa"
+          ],
+          "explanation": "The weather takes fare: fa freddo, fa caldo, fa bel tempo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parlare di niente, con gentilezza",
+          "body": "| momento | puoi dire |\n|---|---|\n| cominciare | ==Che freddo, eh?== / ==Finalmente un po' di sole!== |\n| continuare | ==E Lei, tutto bene?== / ==Lavora anche oggi?== |\n| rispondere | ==Eh, sì!== / ==Non me ne parli!== / ==Si tira avanti.== |\n| finire | ==Va bene, La lascio andare.== / ==Buona giornata!== |\n\n> The little ==eh?== at the end asks the other person to agree. **Non me ne parli!** means I know, it's awful. To a friend you say **non me ne parlare!**",
+          "examples": [
+            {
+              "it": "Che caldo, eh? — Non me ne parli!",
+              "en": "Hot, isn't it? — Tell me about it!"
+            },
+            {
+              "it": "Allora La lascio andare. Buona giornata!",
+              "en": "I'll let you go, then. Have a nice day!"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Buongiorno! Che pioggia, eh? — Non me ne parli, ho le scarpe piene d'acqua. — E al terzo piano, tutto bene? — Sì, sì, si tira avanti. Ecco, io scendo qui. Buona giornata!",
+          "question": "Dove sono le due persone?",
+          "options": [
+            "In ascensore.",
+            "In un negozio di scarpe.",
+            "Al mare."
+          ],
+          "answer": 0,
+          "explanation": "Al terzo piano and io scendo qui: they live in the same building and share the lift."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l5-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Che caldo, eh?",
+              "right": "Non me ne parli!"
+            },
+            {
+              "left": "Passato un buon fine settimana?",
+              "right": "Sì, sono stata al lago."
+            },
+            {
+              "left": "Finalmente venerdì!",
+              "right": "Eh, era ora!"
+            },
+            {
+              "left": "Come sta la mamma?",
+              "right": "Meglio, grazie."
+            },
+            {
+              "left": "Allora La lascio andare.",
+              "right": "Arrivederci, buona giornata!"
+            }
+          ],
+          "explanation": "The answer is short, and it always gives something back."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l5-e05",
+          "stage": "practise",
+          "instruction": "Completa: chiedi all'altra persona se è d'accordo.",
+          "sentence": "Che bella giornata, ___?",
+          "answers": [
+            "eh",
+            "vero",
+            "no"
+          ],
+          "explanation": "Eh?, vero? and no? all ask the other person to agree. Eh? is the most relaxed."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l5-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più naturale.",
+          "prompt": "In ascensore un vicino ti dice: «Lunedì, eh?» Che cosa rispondi?",
+          "options": [
+            "No, oggi è lunedì.",
+            "Eh, già. Ci vuole un caffè!",
+            "Perché me lo chiede?",
+            "Lunedì è un giorno."
+          ],
+          "answer": 1,
+          "explanation": "He isn't asking for the date. He is saying: we are both tired, and that calls for a little sympathy."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l5-e07",
+          "stage": "practise",
+          "instruction": "La frase serve per cominciare o per finire?",
+          "buckets": [
+            "cominciare",
+            "finire"
+          ],
+          "items": [
+            {
+              "text": "Che vento, oggi!",
+              "bucket": 0
+            },
+            {
+              "text": "La lascio andare.",
+              "bucket": 1
+            },
+            {
+              "text": "Anche Lei al quarto piano?",
+              "bucket": 0
+            },
+            {
+              "text": "Mi saluti Sua moglie!",
+              "bucket": 1
+            },
+            {
+              "text": "Allora, tutto bene?",
+              "bucket": 0
+            },
+            {
+              "text": "Ci vediamo, buona serata!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "With both sets ready, one minute in a lift is never too long."
+        },
+        {
+          "type": "transform",
+          "id": "sp-a2-l5-e08",
+          "stage": "practise",
+          "instruction": "Dillo a un amico: usa il tu.",
+          "source": "Allora La lascio andare. Mi saluti la mamma!",
+          "cue": "Allora ti…",
+          "answers": [
+            "Allora ti lascio andare. Salutami la mamma!",
+            "Allora ti lascio andare, salutami la mamma!",
+            "Allora ti lascio andare. Mi saluti la mamma?"
+          ],
+          "explanation": "La becomes ti, and mi saluti becomes salutami."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Che freddo, eh? Meno male che domani è sabato!",
+          "translation": "Cold, isn't it? Thank goodness tomorrow is Saturday!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l5-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È lunedì mattina. In ascensore incontri il signor Galli, del quinto piano. Vi date del Lei.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno! Che freddo stamattina, eh?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno! Eh sì, fa freddissimo.",
+              "hint": "Saluta e di' che è vero.",
+              "keywords": [
+                "freddo|freddissimo|gelo|sì|vero|già|non me ne parli|davvero|terribile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E pensare che ieri c'era il sole! È uscito un po', nel fine settimana?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, ho fatto una passeggiata al parco. E Lei?",
+              "hint": "Racconta che cosa hai fatto e fai la stessa domanda.",
+              "keywords": [
+                "ho|sono|siamo|abbiamo|casa",
+                "lei"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Io ho provato ad aggiustare la lavatrice. Adesso ho una lavatrice rotta e un tappeto bagnato!"
+            },
+            {
+              "speaker": "you",
+              "text": "Mannaggia! Mi dispiace.",
+              "hint": "Reagisci a questo piccolo guaio.",
+              "keywords": [
+                "mannaggia|accidenti|mi dispiace|oddio|peccato|ma dai|oh no|che sfortuna|coraggio|poverino"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Eh, si tira avanti. Ecco, siamo arrivati."
+            },
+            {
+              "speaker": "you",
+              "text": "Allora buona giornata, signor Galli!",
+              "hint": "Salutalo in modo gentile.",
+              "keywords": [
+                "buona giornata|arrivederci|buon lavoro|a presto|ci vediamo|buongiorno|la lascio|salve"
+              ]
+            }
+          ],
+          "explanation": "One remark, one question back, one bit of sympathy, one goodbye. That is all small talk needs."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Incontri una vicina davanti al portone, e piove. Comincia tu: parla del tempo, falle una domanda e poi salutala.",
+          "keywords": [
+            "piove|pioggia|tempo|freddo|sole|caldo|vento",
+            "come|tutto bene|lei|va|sta|lavora",
+            "buona giornata|arrivederci|buona serata|ci vediamo|a presto|la lascio"
+          ],
+          "modelAnswer": "Buongiorno! Che pioggia, eh? E io senza ombrello! Tutto bene, Lei? E il cane, sta meglio? Ah, mi fa piacere. Allora La lascio andare. Buona giornata!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

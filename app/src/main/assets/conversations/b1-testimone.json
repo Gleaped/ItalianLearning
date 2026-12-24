@@ -1,0 +1,686 @@
+{
+ "id": "b1-testimone",
+ "title": "Che cosa ha visto?",
+ "level": "B1",
+ "setting": "At a crossing a bicycle and a parked car have met. Nobody is hurt. A policeman is looking for someone who saw it: you.",
+ "goal": "Say where you were and what you were doing, tell what happened in order, and describe the person (ero, stavo, a un certo punto, portava).",
+ "partner": "il vigile",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "start": "saw",
+ "again": [
+  "Buongiorno! Ma ci conosciamo: Lei è il mio testimone migliore. Ha visto qualcosa anche oggi?"
+ ],
+ "states": [
+  {
+   "id": "saw",
+   "say": [
+    "Buongiorno, polizia locale. Una bicicletta ha rotto lo specchietto di quell'auto. Per caso Lei ha visto qualcosa?",
+    "Mi scusi, un attimo solo. Qui c'è stato un piccolo incidente, con una bici. Lei ha visto che cosa è successo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non sono sicuro",
+      "non sono sicura",
+      "non ho visto bene",
+      "forse",
+      "credo di sì",
+      "solo la fine"
+     ],
+     "next": "where",
+     "reply": [
+      "Quello che ricorda va benissimo. Al resto pensiamo noi."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non ho visto",
+      "non ho visto niente",
+      "niente",
+      "ho solo sentito",
+      "ho sentito",
+      "un rumore"
+     ],
+     "next": "where",
+     "reply": [
+      "Anche un rumore può essere utile, mi creda. Le faccio solo due domande."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "ho visto",
+      "ho visto tutto",
+      "ero qui",
+      "c'ero",
+      "purtroppo sì",
+      "sono testimone"
+     ],
+     "next": "where",
+     "reply": [
+      "Perfetto, finalmente qualcuno che guarda la strada e non il telefono!"
+     ]
+    },
+    {
+     "match": [
+      "ho fretta",
+      "devo andare",
+      "non ho tempo",
+      "sono in ritardo"
+     ],
+     "next": "where",
+     "reply": [
+      "Capisco. Due minuti, promesso: il tempo di scrivere tre righe."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha visto l'incidente, o ha sentito qualcosa?"
+   ],
+   "hint": "Say yes or no: Sì, ho visto tutto. / No, ho solo sentito un rumore.",
+   "model": "Sì, ho visto quasi tutto.",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "Allora, cominciamo dall'inizio. Lei dov'era, e che cosa stava facendo?",
+    "Bene, scrivo. In quel momento dove si trovava Lei, e che cosa faceva?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bar",
+      "caffè",
+      "tavolino",
+      "bevevo",
+      "colazione"
+     ],
+     "next": "what",
+     "reply": [
+      "Al bar, ottimo: da lì si vede tutto l'incrocio."
+     ]
+    },
+    {
+     "match": [
+      "aspettavo",
+      "autobus",
+      "fermata",
+      "semaforo",
+      "attraversavo",
+      "attraversando",
+      "strisce"
+     ],
+     "next": "what",
+     "reply": [
+      "Quindi era proprio davanti. Lo scrivo."
+     ]
+    },
+    {
+     "match": [
+      "camminavo",
+      "passeggiavo",
+      "passeggiando",
+      "camminando",
+      "cane",
+      "a piedi",
+      "tornavo",
+      "andavo",
+      "stavo andando",
+      "stavo tornando",
+      "marciapiede"
+     ],
+     "next": "what",
+     "reply": [
+      "Passava di qui, bene. A piedi si notano più cose."
+     ]
+    },
+    {
+     "match": [
+      "seduto",
+      "seduta",
+      "panchina",
+      "parlavo",
+      "telefono",
+      "leggevo",
+      "leggendo",
+      "mangiavo",
+      "mangiando",
+      "parlando"
+     ],
+     "next": "what",
+     "reply": [
+      "Quindi era qui da un po'. Bene, mi interessa."
+     ]
+    },
+    {
+     "match": [
+      "finestra",
+      "balcone",
+      "a casa",
+      "casa mia",
+      "negozio",
+      "lavoravo",
+      "lavorando",
+      "in macchina",
+      "guidavo"
+     ],
+     "next": "what",
+     "reply": [
+      "Un buon punto di osservazione. Vada avanti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Era a piedi, al bar, alla fermata?"
+   ],
+   "hint": "Use the imperfetto: Ero al bar e bevevo un caffè. / Stavo aspettando l'autobus.",
+   "model": "Ero alla fermata e stavo aspettando l'autobus.",
+   "otherwise": "what",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "E che cosa faceva, esattamente?"
+   ]
+  },
+  {
+   "id": "what",
+   "say": [
+    "E poi che cosa è successo? Mi racconti tutto con calma, in ordine.",
+    "Chiaro. E a un certo punto? Mi dica che cosa ha visto."
+   ],
+   "expect": [
+    {
+     "match": [
+      "gatto",
+      "cane",
+      "piccione",
+      "bambino",
+      "palla",
+      "pallone",
+      "animale"
+     ],
+     "next": "who",
+     "reply": [
+      "Ah, ecco la causa! In questa città c'è sempre di mezzo qualcuno a quattro zampe o con un pallone."
+     ]
+    },
+    {
+     "match": [
+      "telefono",
+      "guardava il telefono",
+      "messaggio",
+      "distratto",
+      "distratta",
+      "cuffie",
+      "musica"
+     ],
+     "next": "who",
+     "reply": [
+      "Il telefono! Lo scrivo in maiuscolo."
+     ]
+    },
+    {
+     "match": [
+      "veloce",
+      "correva",
+      "andava forte",
+      "velocissimo",
+      "velocissima",
+      "troppo veloce",
+      "discesa",
+      "freni",
+      "non ha frenato"
+     ],
+     "next": "who",
+     "reply": [
+      "Veloce, quindi. In discesa e senza freni, immagino."
+     ]
+    },
+    {
+     "match": [
+      "specchietto",
+      "è caduto",
+      "è caduta",
+      "caduto",
+      "caduta",
+      "ha colpito",
+      "ha toccato",
+      "ha rotto",
+      "ha urtato",
+      "è arrivata",
+      "è arrivato",
+      "è passata",
+      "è passato",
+      "bicicletta",
+      "bici",
+      "ciclista"
+     ],
+     "next": "who",
+     "reply": [
+      "Prima la bici, poi lo specchietto. Tutto chiaro."
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "non mi ricordo",
+      "non ricordo",
+      "un rumore",
+      "un grido",
+      "ho sentito"
+     ],
+     "next": "who",
+     "reply": [
+      "Scrivo: rumore. Il rapporto comincia a sembrare un giallo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La bicicletta andava veloce? È caduto qualcuno?"
+   ],
+   "hint": "Tell it in order: La bicicletta andava veloce e a un certo punto ha toccato lo specchietto.",
+   "model": "La bicicletta andava veloce, e a un certo punto ha colpito lo specchietto.",
+   "otherwise": "who",
+   "open": true,
+   "minContent": 2,
+   "followUp": [
+    "E poi?"
+   ]
+  },
+  {
+   "id": "who",
+   "say": [
+    "La persona in bicicletta è andata via. Me la può descrivere? Com'era, che cosa portava?",
+    "Però il ciclista non c'è più. Si ricorda com'era? Alto, basso, i vestiti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non mi ricordo",
+      "non ricordo",
+      "non l'ho visto",
+      "non l'ho vista",
+      "non lo so",
+      "non ho visto bene",
+      "era troppo veloce",
+      "lontano",
+      "lontana",
+      "troppo lontano",
+      "di spalle",
+      "solo di spalle"
+     ],
+     "next": "note",
+     "reply": [
+      "Peccato. Allora cerchiamo una bicicletta invisibile."
+     ]
+    },
+    {
+     "match": [
+      "giacca",
+      "maglietta",
+      "cappello",
+      "casco",
+      "occhiali",
+      "zaino",
+      "pantaloni",
+      "maglione",
+      "cappotto",
+      "rossa",
+      "rosso",
+      "verde",
+      "blu",
+      "gialla",
+      "giallo",
+      "nera",
+      "nero",
+      "bianca",
+      "bianco",
+      "portava",
+      "aveva"
+     ],
+     "next": "note",
+     "reply": [
+      "Lei ha un'ottima memoria! Con un particolare così risolviamo tutto prima di pranzo."
+     ]
+    },
+    {
+     "match": [
+      "alto",
+      "alta",
+      "basso",
+      "bassa",
+      "giovane",
+      "anziano",
+      "anziana",
+      "ragazzo",
+      "ragazza",
+      "uomo",
+      "donna",
+      "signore",
+      "signora",
+      "capelli",
+      "barba",
+      "baffi",
+      "bionda",
+      "biondo",
+      "magro",
+      "magra"
+     ],
+     "next": "note",
+     "reply": [
+      "Bene, scrivo. Mi sembra quasi di vedere la scena."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Era un uomo, una donna? Che vestiti aveva?"
+   ],
+   "hint": "Describe: Era un ragazzo alto, portava una giacca rossa e uno zaino.",
+   "model": "Era un ragazzo alto, portava una giacca rossa e aveva uno zaino verde.",
+   "otherwise": "note",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "Si ricorda qualcos'altro, un colore?"
+   ]
+  },
+  {
+   "id": "note",
+   "say": [
+    "Un momento, guardi qui: sotto il tergicristallo c'è un biglietto! Dice: scusi, pago io, e c'è un numero. Lei che cosa ne pensa, è una persona onesta?",
+    "Aspetti, c'è un biglietto sull'auto: mi dispiace, lo ripago, con un numero di telefono. Secondo Lei ci possiamo fidare?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "onesto",
+      "onesta",
+      "sì",
+      "certo",
+      "mi fido",
+      "ci possiamo fidare",
+      "gentile",
+      "brava persona",
+      "per bene",
+      "che bello",
+      "meno male"
+     ],
+     "next": "sign",
+     "reply": [
+      "Lo penso anch'io. Oggi torno a casa di buon umore."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non mi fido",
+      "non credo",
+      "falso",
+      "strano",
+      "forse no",
+      "dubito"
+     ],
+     "next": "sign",
+     "reply": [
+      "Lei dovrebbe fare il mio lavoro! Provo subito a chiamare."
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "forse",
+      "dipende",
+      "vediamo",
+      "chiami",
+      "può chiamare",
+      "telefoni",
+      "provi",
+      "il numero"
+     ],
+     "next": "sign",
+     "reply": [
+      "Giusto, prima si telefona e poi si giudica."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Secondo Lei ha fatto una cosa onesta?"
+   ],
+   "hint": "Give your opinion: Secondo me sì, è una persona onesta.",
+   "model": "Secondo me sì: chi lascia un biglietto è una persona onesta.",
+   "otherwise": "sign",
+   "open": true,
+   "minContent": 1,
+   "followUp": [
+    "E perché?"
+   ]
+  },
+  {
+   "id": "sign",
+   "say": [
+    "Abbiamo finito. Mi lascia un numero e una firma qui, nel caso ci serva ancora la Sua testimonianza?",
+    "Perfetto, ho scritto tutto. Può firmare qui sotto? E magari mi lascia un numero di telefono."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non voglio",
+      "preferisco di no",
+      "non posso",
+      "non mi va",
+      "non firmo"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Non è obbligatorio. Grazie lo stesso, è stato prezioso parlare con Lei."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "d'accordo",
+      "ecco",
+      "dove firmo",
+      "firmo",
+      "il mio numero",
+      "nessun problema",
+      "senz'altro",
+      "con piacere",
+      "una penna",
+      "ha una penna"
+     ],
+     "next": "bye",
+     "reply": [
+      "Grazie. Con la Sua firma il rapporto fa tutta un'altra figura."
+     ]
+    },
+    {
+     "match": [
+      "non ho il telefono",
+      "non ho un telefono",
+      "non ho un numero",
+      "solo la firma"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora basta la firma, non si preoccupi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Una firma qui, per favore?"
+   ],
+   "hint": "Agree or say no politely: Certo, dove firmo? / Preferisco di no, mi dispiace.",
+   "model": "Certo, volentieri. Dove devo firmare?",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Grazie della collaborazione. E attenzione alle biciclette!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Buona giornata, e attenzione alle biciclette!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "si è fatto male qualcuno",
+    "ci sono feriti",
+    "qualcuno è ferito",
+    "come sta il ciclista"
+   ],
+   "say": [
+    "No, per fortuna nessuno. Solo lo specchietto non ce l'ha fatta."
+   ]
+  },
+  {
+   "match": [
+    "di chi è la macchina",
+    "di chi è l'auto",
+    "chi è il proprietario"
+   ],
+   "say": [
+    "Del farmacista. Non lo sa ancora: glielo diciamo dopo il caffè."
+   ]
+  },
+  {
+   "match": [
+    "quanto tempo ci vuole",
+    "quanto ci vuole",
+    "è una cosa lunga"
+   ],
+   "say": [
+    "Due minuti. Tre, se la penna funziona male."
+   ]
+  },
+  {
+   "match": [
+    "devo venire in ufficio",
+    "devo venire in questura",
+    "devo testimoniare"
+   ],
+   "say": [
+    "No, basta quello che mi dice adesso."
+   ]
+  },
+  {
+   "match": [
+    "che cosa succede adesso",
+    "cosa succede adesso",
+    "che cosa rischia"
+   ],
+   "say": [
+    "Se paga lo specchietto, niente. Se scappa, è un'altra storia."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Stavo aspettando l'autobus.",
+   "en": "I was waiting for the bus."
+  },
+  {
+   "it": "A un certo punto ha colpito l'auto.",
+   "en": "At a certain point he hit the car."
+  },
+  {
+   "it": "Portava una giacca rossa.",
+   "en": "He was wearing a red jacket."
+  },
+  {
+   "it": "Non mi ricordo bene.",
+   "en": "I don't remember well."
+  },
+  {
+   "it": "Dove devo firmare?",
+   "en": "Where do I have to sign?"
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the cyclist comes back while you are talking.",
+   "states": [
+    {
+     "id": "note",
+     "say": [
+      "Ma guardi chi arriva: un signore con la bici a mano. Dice che era andato a cercare un fabbro e che paga tutto lui. È lui, secondo Lei?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "non è lui",
+        "no",
+        "non credo",
+        "non mi sembra",
+        "un altro",
+        "era diverso",
+        "era diversa"
+       ],
+       "next": "sign",
+       "reply": [
+        "No? Allora questa città ha più persone oneste che biciclette!"
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "è lui",
+        "certo",
+        "lo riconosco",
+        "mi sembra di sì",
+        "credo di sì",
+        "penso di sì",
+        "sicuro",
+        "sicura",
+        "la giacca",
+        "la bici",
+        "uguale"
+       ],
+       "next": "sign",
+       "reply": [
+        "Mistero risolto, e senza inseguimenti. Quasi mi dispiace."
+       ]
+      },
+      {
+       "match": [
+        "non lo so",
+        "non mi ricordo",
+        "forse",
+        "può darsi",
+        "non ne sono sicuro",
+        "non ne sono sicura"
+       ],
+       "next": "sign",
+       "reply": [
+        "Capisco. Se vuole pagare lui, però, non facciamo gli schizzinosi."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Lo riconosce? È la stessa persona?"
+     ],
+     "hint": "Say whether it is him: Sì, è lui: riconosco la giacca. / Non mi sembra.",
+     "model": "Sì, è lui, riconosco la bicicletta.",
+     "otherwise": "sign"
+    }
+   ]
+  }
+ ]
+}

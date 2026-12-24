@@ -84,6 +84,10 @@ class RepliesThatFitTest {
         b2-cellulare/rules | non di notte | mirror
         c1-turisti/greet | non sono favorevole | con1
         c1-turisti/decide | niente biglietto ma più autobus | traveller
+        b1-partita/next | no sabato non ci sono | byeno
+        b1-partita/next | perché no, ci sto | bye
+        b2-treno/arrive | non mangio dolci | byeno
+        b2-treno/arrive | certo, dove la trovo | bye
     """.trimIndent().lines().map { line -> line.split(" | ").map { it.trim() } }
 
     @Test

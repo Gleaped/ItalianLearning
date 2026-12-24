@@ -377,7 +377,9 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         }
         // "sia Tom che io eravamo": both are the subject.
         val both = (i - 1 downTo maxOf(0, i - 6)).takeWhile { follows(it + 1) }.any { lower(it) == "sia" }
-        if (person != null && !both && startsClause(i)) {
+        // "noi si va": everyday Tuscan for "noi andiamo".
+        val tuscan = w == "noi" && follows(i + 1) && lower(i + 1) == "si"
+        if (person != null && !both && !tuscan && startsClause(i)) {
             var v = i + 1
             while (follows(v) && (lower(v) in SMALL || lower(v) in Rules.BETWEEN)) v++
             if (follows(v) && isFinite(v) && !words[v].capital) {
