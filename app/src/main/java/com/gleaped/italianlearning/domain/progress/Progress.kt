@@ -162,8 +162,15 @@ class CourseProgress(
         return timed.firstOrNull { it.second.id !in completedLessons } ?: timed.firstOrNull()
     }
 
-    /** The next weekly writing task: a composition and a letter in turn. */
-    fun nextWriting(): kotlin.Pair<CourseUnit, Lesson>? = WRITING_UNITS.mapNotNull { units[it] }
+    /**
+     * The next weekly writing task. For the exam it is a composition and a letter in turn, then the C1 workshop.
+     * A learner at C1 with no exam ahead ([forExam] false) starts with the workshop.
+     */
+    fun nextWriting(forExam: Boolean = true): kotlin.Pair<CourseUnit, Lesson>? =
+        if (!forExam && learnerLevel() == "C1") nextWriting(WORKSHOP) ?: nextWriting(WRITING_UNITS)
+        else nextWriting(WRITING_UNITS) ?: nextWriting(WORKSHOP)
+
+    private fun nextWriting(ids: List<String>): kotlin.Pair<CourseUnit, Lesson>? = ids.mapNotNull { units[it] }
         .mapNotNull { unit -> unit.lessons.withIndex().firstOrNull { it.value.id !in completedLessons }?.let { Triple(it.index, unit, it.value) } }
         .minByOrNull { it.first }
         ?.let { it.second to it.third }
@@ -206,5 +213,8 @@ class CourseProgress(
 
         /** One writing task a week (tools/authoring/scrivere.py); the day's plan gives them turns of their own. */
         private val WRITING_UNITS = listOf("celi-16", "celi-17")
+
+        /** The C1 writing workshop (tools/authoring/scrivere_c1.py). */
+        private val WORKSHOP = listOf("scr-c1-01")
     }
 }

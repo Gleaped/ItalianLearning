@@ -37,6 +37,20 @@ class ExamPathTest {
         assertTrue(CourseProgress(course, units, emptySet()).nextTimedPaper()!!.second.timed)
     }
 
+    /** A C1 learner with no exam ahead writes the workshop's texts first; everybody else the exam's. */
+    @Test
+    fun theWritingWorkshopTakesItsTurn() {
+        val course = ContentParser.parseCourse(File(assets, "course/course.json").readText())
+        val units = course.units.filter { it.available }.associate { it.id to ContentParser.parseUnit(File(assets, "course/units/${it.id}.json").readText()) }
+        fun lessons(vararg ids: String) = ids.flatMap { units[it]!!.lessons }.map { it.id }.toSet()
+        val core = course.units.filter { it.available && it.level in listOf("A1", "A2", "B1", "B2", "C1") }.flatMap { units[it.id]!!.lessons }.map { it.id }.toSet()
+        assertEquals("celi-16", CourseProgress(course, units, emptySet()).nextWriting(forExam = false)!!.first.id)
+        assertEquals("scr-c1-01", CourseProgress(course, units, core).nextWriting(forExam = false)!!.first.id)
+        assertEquals("celi-16", CourseProgress(course, units, core).nextWriting()!!.first.id)
+        assertEquals("celi-16", CourseProgress(course, units, core + lessons("scr-c1-01")).nextWriting(forExam = false)!!.first.id)
+        assertEquals("scr-c1-01", CourseProgress(course, units, core + lessons("celi-16", "celi-17")).nextWriting()!!.first.id)
+    }
+
     @Test
     fun everyPartOfTheOralComesRoundBeforeOneIsRepeated() {
         val papers = File(assets, "oral").listFiles()!!.filter { it.extension == "json" }.sortedBy { it.name }

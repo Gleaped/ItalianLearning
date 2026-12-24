@@ -75,7 +75,10 @@ Units marked ✅ are written and playable now. The rest show as "coming soon".
 | 10 | `c1-11` | Tra le righe | Irony, non è che + congiuntivo, formulas of closeness | Catch irony, refuse kindly, offer condolences |
 | 11 | `c1-12` | Leggere e riferire | Condizionale di distanza, reporting verbs, pur di, a meno che, il che, emphasis | Weigh sources and figures, summarise, hold the floor |
 | 12 | `c1-13` | Parole che pesano | Connotation, fixed images, litotes, thesis and concession | Choose the word that carries your judgement, write an opinion piece |
-| 13 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
+| 13 | `c1-14` | Scrivere per farsi leggere | Persuasion, review, report, minutes, speech, plain style | Answer an editorial, write for real readers and cut your own text |
+| 14 | `c1-15` | Suonare italiano | Intonation, troncamento and elision, pauses | Ask, list and add asides with the voice, read a text aloud |
+| 15 | `c1-16` | Sfumature di grammatica | Adjective position, finire per, modal imperfetto, si + adjectives, free indirect speech | Shade what you say, generalise, tell a character's thoughts |
+| 16 | `c1-10` | **Ripasso finale** (course checkpoint) | Whole course | Extended argument, mediation and formal writing |
 
 C1 has 6 content units between its two checkpoints, not 3. Its later units are more about range and register than new grammar, so they recycle each other heavily.
 
