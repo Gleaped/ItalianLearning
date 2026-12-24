@@ -82,6 +82,7 @@ fun HomeScreen(
     onResumeSession: () -> Unit = {},
     onEndSession: () -> Unit = {},
     onDoor: (PracticeDoor) -> Unit = {},
+    onOpenUnit: (unitId: String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -133,7 +134,7 @@ fun HomeScreen(
             doneToday = lastSessionDay == today,
             // The plan is already tomorrow's: the round moved on when the session ended.
             tomorrow = remember(input, length) {
-                DayPlan.highlight(DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)))?.label
+                DayPlan.highlight(DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)))
             },
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
@@ -155,7 +156,7 @@ fun HomeScreen(
 
         // Where you are on the way: the current level and, with a date, the exam.
         val ownGoal by remember { container.settings.settings.map { it.ownGoal }.distinctUntilChanged() }.collectAsStateWithLifecycle("")
-        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings)
+        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings, onSimulation = onOpenUnit)
 
         // At most one short notice, last, and never on the first day.
         val recap by vm.recap.collectAsStateWithLifecycle()
@@ -166,7 +167,7 @@ fun HomeScreen(
             // Whoever comes back after some days gets a welcome, not a list of changes.
             news.isNotEmpty() && o.daysAway < SOME_DAYS_AWAY -> NewsNotice(news) { scope.launch { container.settings.markWhatsNewSeen(news.first().id) } }
             week != null -> Notice("La tua settimana", week.text, "OK", action = week.focus?.let(::doorFor)?.title, onAction = { week.focus?.let { onDoor(doorFor(it)) } }) { scope.launch { container.settings.markRecapSeen(week.weekStartEpochDay) } }
-            else -> MonthlyNotice(today, onProgress)
+            else -> CTestNotice(today, onProgress)
         }
         Spacer(Modifier.height(8.dp))
     }
@@ -231,6 +232,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         knownScene = DayPlan.knownScene(scenes, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
+        shortExamWork = o.shortExam?.let { (u, l) -> item(u, l) },
+        voiceDue = monthlyDue(today) == MonthlyLook.Kind.VOICE,
         examDaysLeft = daysLeft,
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
@@ -274,29 +277,35 @@ private fun Welcome(o: Overview) {
     }
 }
 
-/** A month after a voice recording or a C-test: the moment to do it again and compare. */
+/** What is worth doing again a month after the last time: the voice recording, which the plan then holds, or the C-test. */
 @Composable
-private fun MonthlyNotice(today: Long, onProgress: () -> Unit) {
+private fun monthlyDue(today: Long): MonthlyLook.Kind? {
     val context = LocalContext.current
     val settings = LocalAppContainer.current.settings
-    val scope = rememberCoroutineScope()
     val putOff by settings.monthlyPutOffDay.collectAsStateWithLifecycle(null)
-    val due by produceState<MonthlyLook.Kind?>(null, putOff, today) {
+    // Whoever does not want to speak now is not asked for a recording, and gets the C-test in its turn.
+    val speech by remember { settings.settings.map { it.speechNow() }.distinctUntilChanged() }.collectAsStateWithLifecycle(false)
+    val due by produceState<MonthlyLook.Kind?>(null, putOff, speech, today) {
         val day = putOff
         value = if (day == null) {
             null
         } else {
-            val takes = withContext(Dispatchers.IO) {
+            val takes = if (!speech) emptyList() else withContext(Dispatchers.IO) {
                 VoiceTimeline.takes(File(context.filesDir, VoiceTimeline.FOLDER).list()?.toList().orEmpty())
             }
             MonthlyLook.due(takes, CTestRepository.get(context).load(), today, day)
         }
     }
-    val text = when (due) {
-        MonthlyLook.Kind.VOICE -> "Time to answer the same question again, and hear your voice then and now."
-        MonthlyLook.Kind.C_TEST -> "Time for the C-test again, about ten minutes. There are two sets of texts: take the one you didn't take last time."
-        null -> return
-    }
+    return due
+}
+
+/** A month after a C-test: the moment to take the other one and compare. */
+@Composable
+private fun CTestNotice(today: Long, onProgress: () -> Unit) {
+    val settings = LocalAppContainer.current.settings
+    val scope = rememberCoroutineScope()
+    if (monthlyDue(today) != MonthlyLook.Kind.C_TEST) return
+    val text = "Time for the C-test again, about ten minutes. There are two sets of texts: take the one you didn't take last time."
     Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {
         scope.launch { settings.putOffMonthly(today) }
     }
@@ -339,7 +348,7 @@ private fun Notice(
 
 /** The current level with its bar, and the exam: days left once there is a date, a question from B1 until then. */
 @Composable
-private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit) {
+private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit, onSimulation: (unitId: String) -> Unit) {
     val left = ExamPlan.daysLeft(o.examDateEpochDay, LocalDate.now().toEpochDay())
     val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
@@ -361,11 +370,14 @@ private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettin
                 // Square corners: the usual round ones cut into the first letters when the text starts at the edge.
                 else -> TextButton(onClick = onSettings, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Hai una data d'esame? Set it here") }
             }
-            if (o.examDateEpochDay > 0L && ExamPlan.simulationWeek(left)) {
+            // Once a paper has been done, the week has had its simulation and the line goes away.
+            val paper = o.progress.nextTimedPaper()?.first
+            if (paper != null && o.examDateEpochDay > 0L && ExamPlan.simulationDue(left, o.daysSinceMock)) {
                 Text(
-                    "With a free morning, this is a good week for a whole simulation. You find them in Pratica, under Esame.",
+                    "With a free morning, this is a good week for a whole simulation.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(onClick = { onSimulation(paper.id) }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Apri la simulazione") }
             }
         }
     }

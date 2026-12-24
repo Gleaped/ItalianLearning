@@ -52,7 +52,7 @@ import kotlinx.coroutines.withContext
  * latest side by side. Nothing is recorded until the learner taps, and each take can be deleted.
  */
 @Composable
-fun VoiceTimelineSection() {
+fun VoiceTimelineSection(onRecorded: () -> Unit = {}) {
     val context = LocalContext.current
     val tts = LocalAppContainer.current.tts
     val scope = rememberCoroutineScope()
@@ -88,6 +88,7 @@ fun VoiceTimelineSection() {
             val kept = withContext(Dispatchers.IO) { recorder.keepAs(File(folder, VoiceTimeline.fileName(today))) }
             if (!kept) problem = "The recording could not be saved."
             reload()
+            if (kept) onRecorded()
         }
     }
 

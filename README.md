@@ -10,6 +10,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 ## Features
 
 - **La sessione di oggi** — one button at the top of Today runs the day in order: review (warm-up retrieval), the next lesson, Punti deboli, then Parla. A slim bar shows the step, with Skip and End; a finished step counts even if you close it.
+  Each step in the plan shows its name, what it is in English and its minutes (`SessionStep.title`, `about`). A long task gets fewer
+  cards around it rather than a longer day (`DayPlan.fit`); once a month *La tua voce* takes the place of Parla.
 - **Navigation** — five tabs, one per kind of thing to do: *Oggi*, *Corso*, *Pratica*, *Ripasso* and *Progressi*.
   Settings is the gear and word lookup the magnifier in the top bar; *Grammatica* opens from the top of *Corso*.
   The Ripasso tab shows a quiet dot, not a count, when cards are waiting.
@@ -217,8 +219,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   - *Partners who remember you*: a scene you have finished before opens with a different greeting (`again` in the scene file).
   - *La tua voce nel tempo* (Progressi): the same question answered aloud every few weeks, first and latest side by side. Kept
     in the app's private files, never in a backup, deletable one by one.
-  - *È passato un mese* (Oggi): four weeks after a recording or a C-test, one quiet card offers to do it again; *Non ora* hides
-    it for two weeks (`MonthlyLook`).
+  - *È passato un mese* (Oggi): four weeks after a C-test, one quiet card offers to do it again; *Non ora* hides
+    it for two weeks. A recording comes back in the day's plan instead, and skipping it there does the same (`MonthlyLook`).
   - *Any word, anywhere*: long-press an Italian word on any screen to look it up; *Tutte le forme* opens the tables at the form
     you met, and a verb's page has *Allena questo verbo* (a round on its forms) and your own slips with it.
   - *Who is talking*: a line whose words show the speaker ("Mi chiamo Elisa", "sono arrivato", "Grazie, dottore") gets the

@@ -45,6 +45,7 @@ import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
+import com.gleaped.italianlearning.ui.progress.VoiceScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
@@ -288,6 +289,10 @@ class ScreenTourTest {
         }
         show(app) { HomeScreen(onCourse = {}) }
         shot("today-week")
+        // The monthly recording as a step of the plan, a month after the first.
+        java.io.File(app.filesDir, "voice").apply { mkdirs() }.resolve("take-${LocalDate.now().toEpochDay() - 30}.m4a").writeBytes(ByteArray(8))
+        show(app) { VoiceScreen(onBack = {}, onFinished = {}, finishLabel = "Finish") }
+        shot("voice-step")
         // The list only: a scene itself never comes to rest, because it listens.
         show(app) { ConversationScreen(onBack = {}) }
         shot("conversations")

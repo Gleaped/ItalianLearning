@@ -95,6 +95,7 @@ import com.gleaped.italianlearning.domain.practice.SessionStep
 import com.gleaped.italianlearning.domain.practice.StepKind
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionStrip
+import com.gleaped.italianlearning.ui.progress.VoiceScreen
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -111,7 +112,8 @@ object Routes {
     const val GRAMMAR = "grammar"
     const val GRAMMAR_TOPIC = "grammar/topic/{topicId}"
     const val LOOKUP = "lookup"
-    const val ORAL = "oral"
+    const val ORAL = DayPlan.ORAL_ROUND_ROUTE
+    const val VOICE = DayPlan.VOICE_ROUTE
     const val CONVERSATION = "conversation"
     const val ORAL_EXAM = DayPlan.ORAL_EXAM_ROUTE
     const val ORAL_PART = DayPlan.ORAL_PART_ROUTE
@@ -267,6 +269,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     fun advanceSession(skipped: Boolean = false) {
         // A finished drill leaves the back stack, so Back from the next step returns to Today.
         if (session?.isCurrentDrill(nav.currentBackStackEntry?.destination?.route) == true) nav.popBackStack()
+        // A recording passed over is not asked for again the day after next.
+        if (skipped && session?.isCurrentDrill(Routes.VOICE) == true) {
+            container.appScope.launch { container.settings.putOffMonthly(LocalDate.now().toEpochDay()) }
+        }
         val next = GuidedSessionHolder.advance(skipped)
         if (next != null) openStep(next) else closeSession(GuidedSessionHolder.ended)
     }
@@ -281,7 +287,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
     fun nextLabel(): String {
         val s = session ?: return ""
         val next = s.steps.getOrNull(s.index + 1)
-        return if (next == null) "Finish" else "Avanti: ${next.label}"
+        return if (next == null) "Finish" else "Avanti: ${next.title}"
     }
 
     Scaffold(
@@ -393,6 +399,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onResumeSession = { session?.current?.let { openStep(it) } },
                         onEndSession = { endSession() },
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
+                        onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.SESSION_END) {
@@ -590,7 +597,18 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     PapersScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.ORAL) {
-                    OralScreen(onBack = { nav.popBackStack() })
+                    OralScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.ORAL) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.VOICE) {
+                    VoiceScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.VOICE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.CONVERSATION) {
                     val step = session?.current?.takeIf { session?.isCurrentDrill(Routes.CONVERSATION) == true }

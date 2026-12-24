@@ -72,6 +72,9 @@ class PhaseATest {
         assertEquals(10, ExamPlan.daysLeft(110, 100))
         assertTrue(ExamPlan.simulationWeek(30) && ExamPlan.simulationWeek(12))
         assertTrue(listOf(-1, 0, 3, 9, 20, 60).none(ExamPlan::simulationWeek))
+        // Once a part of one is done, that week has had it; the next week for one comes later.
+        assertTrue(ExamPlan.simulationDue(30, null) && ExamPlan.simulationDue(12, 18))
+        assertTrue(!ExamPlan.simulationDue(28, 2) && !ExamPlan.simulationDue(20, null))
         assertEquals(0, ExamPlan.lessonsPerWeek(0, 30))
         assertNull(ExamPlan.lessonsPerWeek(40, 0))
         assertNull(ExamPlan.lessonsPerWeek(40, -3))
