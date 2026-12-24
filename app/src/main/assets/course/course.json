@@ -578,9 +578,27 @@
       "module": "c1-m3"
     },
     {
-      "id": "c1-10",
+      "id": "c1-14",
       "level": "C1",
       "order": 13,
+      "title": "Scrivere per farsi leggere",
+      "summary": "Five kinds of writing for real readers: answering an editorial, a review, a report, minutes and a speech, plus how to cut a text.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-15",
+      "level": "C1",
+      "order": 14,
+      "title": "Suonare italiano",
+      "summary": "The melody of questions, lists and asides, the short forms that link words in fast speech, and reading aloud with the right pauses.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "c1-10",
+      "level": "C1",
+      "order": 15,
       "title": "Ripasso finale",
       "summary": "Final C1 checkpoint: extended argument, mediation and formal writing across the whole course.",
       "available": true,
@@ -733,7 +751,7 @@
     {
       "id": "sp-c1",
       "level": "C1",
-      "order": 14,
+      "order": 16,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
       "available": true,
@@ -1323,6 +1341,24 @@
       "summary": "4 listening texts at C1 (about 117 words each), with questions.",
       "available": true,
       "module": "asc-c1"
+    },
+    {
+      "id": "lib-r-c1-05",
+      "level": "LET",
+      "order": 52,
+      "title": "Letture lunghe: storie e persone",
+      "summary": "4 longer reading texts at C1 (about 310 words each): a story, a portrait, an essay and a translator's desk.",
+      "available": true,
+      "module": "let-c1"
+    },
+    {
+      "id": "lib-r-c1-06",
+      "level": "LET",
+      "order": 53,
+      "title": "Letture lunghe: idee e società",
+      "summary": "4 longer reading texts at C1 (about 310 words each): the fifteen-minute city, lost property, the price of free and a farewell letter.",
+      "available": true,
+      "module": "let-c1"
     }
   ],
   "modules": [

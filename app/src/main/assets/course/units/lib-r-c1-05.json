@@ -1,0 +1,957 @@
+{
+  "id": "lib-r-c1-05",
+  "level": "LET",
+  "title": "Letture lunghe: storie e persone",
+  "objective": "Alla fine dell'unità hai letto 4 testi lunghi di livello C1 (circa 310 parole ciascuno) e ne hai colto il tono e i sottintesi.",
+  "grammarFocus": "Lettura estesa: filo del discorso, tono, sottintesi.",
+  "lessons": [
+    {
+      "id": "lib-r-c1-05-l1",
+      "title": "L'ultima corsa",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-05-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "L'ultima corsa",
+          "passage": "Per ventisei anni Aldo aveva guidato la corriera che da Pietralta scende a valle, e in ventisei anni non era mai partito in ritardo. Quella sera, invece, alle sette e dieci era ancora fermo in piazza con il motore acceso.\n\nEra l'ultima corsa. Non l'ultima della giornata: l'ultima e basta. Dal lunedì dopo la linea non sarebbe più esistita, perché, diceva la lettera dell'azienda, il numero dei viaggiatori non giustificava il servizio. Aldo l'aveva letta due volte e poi l'aveva piegata in quattro, come si fa con le cose che non si vogliono né tenere né buttare.\n\nA bordo c'era soltanto la signora Irma, che il venerdì andava dalla sorella. Alle sette e un quarto salì il farmacista, che possedeva due automobili. Poi arrivarono i gemelli del forno, la maestra con una pila di quaderni, il parroco senza cappello. Nessuno disse dove andava, e Aldo non lo chiese. Staccò i biglietti uno per uno, con la solita cura, e quando i posti a sedere finirono la gente restò in piedi.\n\nPartirono alle sette e mezza. Lungo i tornanti nessuno parlò molto. Qualcuno indicava una casa, un ponte, la curva dove nell'inverno dell'ottantacinque erano rimasti bloccati nella neve e Irma aveva diviso con tutti una torta destinata a un battesimo.\n\nA valle, alla stazione, Aldo aprì le porte. Non scese nessuno.\n\nAspettò un minuto intero, guardando nello specchietto quelle facce che conosceva una per una e che adesso studiavano con grande interesse il soffitto. Poi richiuse, girò intorno alla fontana e riprese la strada della montagna.\n\n«Il ritorno si paga a parte» disse, senza voltarsi.\n\nE uno dopo l'altro, in silenzio, si alzarono tutti a fare il biglietto.",
+          "questions": [
+            {
+              "question": "Perché tante persone salgono sulla corriera?",
+              "options": [
+                "Per protestare davanti all'azienda.",
+                "Perché le loro automobili sono rotte.",
+                "Per andare a un battesimo a valle.",
+                "Per accompagnare Aldo nella sua ultima corsa."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa suggerisce il particolare del farmacista «che possedeva due automobili»?",
+              "options": [
+                "Che non aveva nessun bisogno della corriera.",
+                "Che era un uomo avaro.",
+                "Che sperava di comprare la corriera a un buon prezzo.",
+                "Che di solito viaggiava con Aldo."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa dice di Aldo la lettera «piegata in quattro»?",
+              "options": [
+                "Che la lettera per lui non conta niente.",
+                "Che vuole rispondere all'azienda.",
+                "Che non ha capito che cosa c'è scritto.",
+                "Che non sa come trattare una notizia che gli fa male."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Perché i passeggeri «studiavano con grande interesse il soffitto»?",
+              "options": [
+                "Per l'imbarazzo di essere stati scoperti.",
+                "Perché il tetto perdeva acqua.",
+                "Perché si annoiavano.",
+                "Per non guardare i tornanti, che di sera facevano paura."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che tono ha la battuta «Il ritorno si paga a parte»?",
+              "options": [
+                "Arrabbiato con chi non è sceso.",
+                "Commosso, ma nascosto dietro uno scherzo.",
+                "Indifferente: è solo una regola.",
+                "Preoccupato: l'azienda controlla i conti di ogni corsa."
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-05-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Per ___ anni Aldo aveva ___ la corriera che da Pietralta scende a valle, e in ___ anni non era mai partito in ritardo. Quella sera, invece, alle ___ e dieci era ancora ___ in piazza con il motore acceso.",
+          "gaps": [
+            {
+              "answers": [
+                "ventisei"
+              ],
+              "options": [
+                "fermo",
+                "sette",
+                "ventisei",
+                "ventisei",
+                "guidato"
+              ]
+            },
+            {
+              "answers": [
+                "guidato"
+              ],
+              "options": [
+                "fermo",
+                "sette",
+                "ventisei",
+                "ventisei",
+                "guidato"
+              ]
+            },
+            {
+              "answers": [
+                "ventisei"
+              ],
+              "options": [
+                "fermo",
+                "sette",
+                "ventisei",
+                "ventisei",
+                "guidato"
+              ]
+            },
+            {
+              "answers": [
+                "sette"
+              ],
+              "options": [
+                "fermo",
+                "sette",
+                "ventisei",
+                "ventisei",
+                "guidato"
+              ]
+            },
+            {
+              "answers": [
+                "fermo"
+              ],
+              "options": [
+                "fermo",
+                "sette",
+                "ventisei",
+                "ventisei",
+                "guidato"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-05-l1-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "l'ultima e basta",
+              "right": "l'ultima in assoluto"
+            },
+            {
+              "left": "non giustificava il servizio",
+              "right": "era troppo basso per tenerlo aperto"
+            },
+            {
+              "left": "con la solita cura",
+              "right": "con attenzione, come sempre"
+            },
+            {
+              "left": "a valle",
+              "right": "in basso, ai piedi della montagna"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l1-c1",
+          "stage": "learn",
+          "front": "la corriera",
+          "back": "country bus, coach",
+          "example": "Per ventisei anni Aldo aveva guidato la corriera che da Pietralta scende a valle, e in ventisei anni non era mai partito in ritardo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l1-c2",
+          "stage": "learn",
+          "front": "il tornante",
+          "back": "hairpin bend",
+          "example": "Lungo i tornanti nessuno parlò molto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l1-c3",
+          "stage": "learn",
+          "front": "staccare un biglietto",
+          "back": "to tear off a ticket",
+          "example": "Staccò i biglietti uno per uno."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l1-c4",
+          "stage": "learn",
+          "front": "lo specchietto",
+          "back": "rear-view mirror"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l1-c5",
+          "stage": "learn",
+          "front": "a parte",
+          "back": "separately",
+          "example": "«Il ritorno si paga a parte» disse, senza voltarsi."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-05-l2",
+      "title": "La donna che aggiusta gli orologi",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-05-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "La donna che aggiusta gli orologi",
+          "passage": "Nella bottega di Nives Tardelli il tempo non è d'accordo con se stesso. Alle pareti ci sono una quarantina di orologi e ognuno segna un'ora diversa. «Se andassero tutti insieme,» spiega lei senza alzare gli occhi dal banco «a mezzogiorno dovrei uscire in strada.»\n\nHa sessantotto anni e aggiusta orologi da quando ne aveva quindici. Il mestiere lo ha imparato dal padre, che avrebbe preferito insegnarlo al figlio maschio; il figlio maschio, però, voleva fare il cuoco. «Papà mi ha messo in mano una pinzetta per farmi stare buona» racconta. «È andata male a tutti e due: io non sono mai stata buona e lui non ha più riavuto la pinzetta.»\n\nI clienti di oggi sono di due tipi. Ci sono i collezionisti, che sanno tutto e vogliono spendere poco. E poi ci sono gli altri, quelli che posano sul banco un fazzoletto, lo aprono piano e dentro c'è l'orologio di qualcuno che non c'è più. «Di solito non vale niente. Glielo dico subito, per onestà. Loro rispondono sempre la stessa cosa: non importa, basta che cammini.»\n\nLe chiedo se non sia triste lavorare in un mondo che non ripara più niente. Ci pensa, soffia via un granello di polvere, poi fa una smorfia. Triste no, dice. Scomodo. I pezzi di ricambio non si trovano, e certi se li deve fabbricare da sola con un tornio più vecchio di lei. Quanto ai giovani, ogni tanto qualcuno si affaccia: resta una settimana, fa molte fotografie e non torna.\n\nUna, invece, è tornata. Si chiama Sanaa, ha ventidue anni e siede in fondo alla bottega con una lente sull'occhio destro. Quando le domando che cosa le piace di questo lavoro, risponde Nives al posto suo: «Che sta zitta».\n\nPrima che me ne vada, guarda il telefono che ho in mano. «Quello che ora fa?» Glielo dico. Scuote la testa, come davanti a un caso senza speranza. «Sarà.»",
+          "questions": [
+            {
+              "question": "Perché gli orologi della bottega segnano ore diverse?",
+              "options": [
+                "Sono tutti rotti in modo irreparabile.",
+                "Appartengono a clienti che vivono in paesi con orari diversi.",
+                "Nives ha perso interesse per la precisione.",
+                "Altrimenti suonerebbero tutti nello stesso momento."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa si capisce del padre di Nives?",
+              "options": [
+                "Ha scelto Nives fin dall'inizio perché era la più paziente.",
+                "Non sapeva riparare gli orologi.",
+                "Avrebbe voluto passare il mestiere a un figlio maschio.",
+                "Faceva il cuoco."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa cercano i clienti del secondo tipo?",
+              "options": [
+                "Di sapere quanto potrebbe valere l'orologio di famiglia.",
+                "Di tenere vivo il ricordo di una persona.",
+                "Di imparare il mestiere.",
+                "Di spendere il meno possibile."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Nives corregge «triste» con «scomodo»?",
+              "options": [
+                "Non ha capito la domanda.",
+                "Vuole lasciare il lavoro appena trova qualcuno a cui vendere la bottega.",
+                "La sua sedia le fa male alla schiena.",
+                "Rifiuta il sentimentalismo e parla di problemi concreti."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa esprime l'ultima parola, «Sarà»?",
+              "options": [
+                "La certezza che il telefono è più preciso dei suoi orologi.",
+                "Un dubbio ironico sull'ora del telefono.",
+                "Il desiderio di comprare un telefono.",
+                "Un appuntamento per il futuro."
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-05-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Nella ___ di Nives Tardelli il tempo non è d'accordo con se stesso. Alle pareti ci sono una quarantina di ___ e ognuno segna un'ora diversa. «Se andassero ___ insieme,» spiega lei senza alzare gli occhi dal ___ «a mezzogiorno dovrei uscire in strada.»\n\nHa ___ anni e aggiusta orologi da quando ne aveva quindici.",
+          "gaps": [
+            {
+              "answers": [
+                "bottega"
+              ],
+              "options": [
+                "orologi",
+                "banco",
+                "tutti",
+                "sessantotto",
+                "bottega"
+              ]
+            },
+            {
+              "answers": [
+                "orologi"
+              ],
+              "options": [
+                "orologi",
+                "banco",
+                "tutti",
+                "sessantotto",
+                "bottega"
+              ]
+            },
+            {
+              "answers": [
+                "tutti"
+              ],
+              "options": [
+                "orologi",
+                "banco",
+                "tutti",
+                "sessantotto",
+                "bottega"
+              ]
+            },
+            {
+              "answers": [
+                "banco"
+              ],
+              "options": [
+                "orologi",
+                "banco",
+                "tutti",
+                "sessantotto",
+                "bottega"
+              ]
+            },
+            {
+              "answers": [
+                "sessantotto"
+              ],
+              "options": [
+                "orologi",
+                "banco",
+                "tutti",
+                "sessantotto",
+                "bottega"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-05-l2-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "non è d'accordo con se stesso",
+              "right": "ogni orologio dice un'ora sua"
+            },
+            {
+              "left": "per farmi stare buona",
+              "right": "perché non disturbassi"
+            },
+            {
+              "left": "basta che cammini",
+              "right": "l'importante è che funzioni"
+            },
+            {
+              "left": "si affaccia",
+              "right": "viene a dare un'occhiata"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l2-c1",
+          "stage": "learn",
+          "front": "la bottega",
+          "back": "workshop, small shop",
+          "example": "Nella bottega di Nives Tardelli il tempo non è d'accordo con se stesso."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l2-c2",
+          "stage": "learn",
+          "front": "la pinzetta",
+          "back": "tweezers",
+          "example": "«Papà mi ha messo in mano una pinzetta per farmi stare buona» racconta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l2-c3",
+          "stage": "learn",
+          "front": "il pezzo di ricambio",
+          "back": "spare part",
+          "example": "I pezzi di ricambio non si trovano."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l2-c4",
+          "stage": "learn",
+          "front": "fare una smorfia",
+          "back": "to pull a face",
+          "example": "Ci pensa, poi fa una smorfia."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l2-c5",
+          "stage": "learn",
+          "front": "sarà",
+          "back": "maybe so, if you say so",
+          "example": "«È puntualissimo.» «Sarà.»"
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-05-l3",
+      "title": "Lo faccio domani",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-05-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "Lo faccio domani",
+          "passage": "C'è un cassetto, in quasi tutte le case, che da anni aspettiamo di mettere in ordine. Dentro ci sono pile scariche, chiavi di porte che non esistono più, le istruzioni di un frullatore defunto. Basterebbe mezz'ora. Eppure quella mezz'ora, chissà come, non arriva mai.\n\nLa spiegazione più comune è la pigrizia, ed è quasi sempre sbagliata. Il pigro, quello vero, non rimanda: semplicemente non fa, e dorme benissimo. Chi rimanda, invece, lavora moltissimo. Risponde alle email, annaffia le piante, pulisce il forno con uno zelo mai visto, pur di non sedersi davanti alla cosa che dovrebbe fare. È un'attività faticosa, e per di più non dà nessuna soddisfazione.\n\nChi ha studiato il fenomeno tende a pensare che il problema non sia il tempo, ma l'umore. Non evitiamo il compito: evitiamo quello che il compito ci fa sentire. La noia, il timore di sbagliare, il sospetto di non essere all'altezza. Rimandando ci regaliamo un sollievo immediato, e il conto lo spediamo a una persona che ci sta poco simpatica: noi stessi, la settimana prossima.\n\nDa qui un'idea che può sembrare strana: per smettere di rimandare, i rimproveri non servono. Anzi, chi si dà dello stupido per aver perso tempo ha un cattivo ricordo in più da evitare, e domani ci ricascherà. Funziona meglio una certa indulgenza, purché accompagnata da un trucco modesto. Non «scrivo la tesi», ma «apro il file e scrivo una frase brutta». Una frase brutta non fa paura a nessuno. E una volta aperto il file, si sa, spesso ne arriva una seconda.\n\nResta da dire una parola in difesa di chi rimanda. Certe lettere scritte di rabbia e lasciate dormire una notte non sono mai partite, e il mondo ringrazia. Certe decisioni, a forza di aspettare, si sono prese da sole. Il punto è saper distinguere tra ciò che deve maturare e ciò che sta solo marcendo.\n\nQuanto al cassetto, l'ho aperto proprio stamattina. Poi mi è venuta l'idea di scrivere questo articolo.",
+          "questions": [
+            {
+              "question": "Secondo il testo, che differenza c'è tra il pigro e chi rimanda?",
+              "options": [
+                "Il pigro lavora di più di chi rimanda, ma ottiene risultati molto peggiori.",
+                "Non c'è nessuna vera differenza.",
+                "Chi rimanda dorme meglio del pigro.",
+                "Il pigro non fa e sta tranquillo, chi rimanda si dà da fare con altro."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa evitiamo, quando rimandiamo?",
+              "options": [
+                "Le persone che ci hanno affidato il compito e aspettano.",
+                "Tutte le attività faticose.",
+                "Le sensazioni sgradevoli legate al compito.",
+                "Il confronto con chi è più veloce."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Chi è la persona «che ci sta poco simpatica»?",
+              "options": [
+                "Il capo.",
+                "Chi rimanda, qualche giorno dopo.",
+                "Un collega che finisce sempre il lavoro prima degli altri.",
+                "Lo studioso del fenomeno."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché conviene porsi un obiettivo come «una frase brutta»?",
+              "options": [
+                "Le frasi brutte sono più divertenti.",
+                "Nessuno leggerà mai la tesi.",
+                "Una frase al giorno basta per finire la tesi nei tempi previsti.",
+                "Un obiettivo minimo toglie la paura di cominciare."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa fa capire l'ultima frase?",
+              "options": [
+                "Anche chi scrive ha trovato un modo per rimandare.",
+                "Il cassetto adesso è in ordine.",
+                "L'articolo è stato scritto molto tempo fa.",
+                "Nel cassetto c'era un vecchio articolo."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-05-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "C'è un cassetto, in ___ ___ le case, che da anni aspettiamo di ___ in ordine. Dentro ci sono pile scariche, chiavi di ___ che non esistono più, le ___ di un frullatore defunto. Basterebbe mezz'ora.",
+          "gaps": [
+            {
+              "answers": [
+                "quasi"
+              ],
+              "options": [
+                "mettere",
+                "porte",
+                "quasi",
+                "tutte",
+                "istruzioni"
+              ]
+            },
+            {
+              "answers": [
+                "tutte"
+              ],
+              "options": [
+                "mettere",
+                "porte",
+                "quasi",
+                "tutte",
+                "istruzioni"
+              ]
+            },
+            {
+              "answers": [
+                "mettere"
+              ],
+              "options": [
+                "mettere",
+                "porte",
+                "quasi",
+                "tutte",
+                "istruzioni"
+              ]
+            },
+            {
+              "answers": [
+                "porte"
+              ],
+              "options": [
+                "mettere",
+                "porte",
+                "quasi",
+                "tutte",
+                "istruzioni"
+              ]
+            },
+            {
+              "answers": [
+                "istruzioni"
+              ],
+              "options": [
+                "mettere",
+                "porte",
+                "quasi",
+                "tutte",
+                "istruzioni"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-05-l3-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "pur di non sedersi",
+              "right": "farebbe qualsiasi cosa per non sedersi"
+            },
+            {
+              "left": "non essere all'altezza",
+              "right": "non essere abbastanza bravi"
+            },
+            {
+              "left": "il conto lo spediamo",
+              "right": "le conseguenze le lasciamo"
+            },
+            {
+              "left": "ci ricascherà",
+              "right": "rifarà lo stesso errore"
+            },
+            {
+              "left": "si sono prese da sole",
+              "right": "non è più stato necessario decidere"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c1",
+          "stage": "learn",
+          "front": "rimandare",
+          "back": "to put off",
+          "example": "Da qui un'idea che può sembrare strana: per smettere di rimandare, i rimproveri non servono."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c2",
+          "stage": "learn",
+          "front": "lo zelo",
+          "back": "zeal",
+          "example": "Risponde alle email, annaffia le piante, pulisce il forno con uno zelo mai visto, pur di non sedersi davanti alla cosa che dovrebbe fare."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c3",
+          "stage": "learn",
+          "front": "il sollievo",
+          "back": "relief"
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c4",
+          "stage": "learn",
+          "front": "darsi dello stupido",
+          "back": "to call oneself stupid",
+          "example": "Non darti dello stupido per un errore."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c5",
+          "stage": "learn",
+          "front": "ricascarci",
+          "back": "to fall for it again, to relapse",
+          "example": "Avevo promesso di smettere e ci sono ricascato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c6",
+          "stage": "learn",
+          "front": "maturare",
+          "back": "to ripen, to mature",
+          "example": "Il punto è saper distinguere tra ciò che deve maturare e ciò che sta solo marcendo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l3-c7",
+          "stage": "learn",
+          "front": "marcire",
+          "back": "to rot",
+          "example": "La frutta sta marcendo."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-c1-05-l4",
+      "title": "Che cosa si perde",
+      "minutes": 10,
+      "goal": "Leggere un testo più lungo e capire anche quello che non è scritto.",
+      "takeaway": "Alla prima lettura segui il filo, alla seconda chiediti perché chi scrive lo dice così.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-c1-05-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo una prima volta senza fermarti, poi rispondi. Alcune risposte non sono scritte: si capiscono.",
+          "title": "Che cosa si perde",
+          "passage": "Ogni traduzione comincia con una rinuncia. Lo imparai a venticinque anni, davanti a una parola di quattro lettere.\n\nTraducevo in italiano il romanzo di uno scrittore inglese, e in una scena un padre e una figlia, dopo anni di silenzio, prendono il tè. Alla fine lei dice: «You were never there». Mai stato lì, mai stato presente, non c'eri mai: ogni soluzione era giusta e nessuna andava bene. «There» in quella cucina era un luogo, un tempo e un'accusa. In italiano dovevo scegliere, e scegliere significava lasciare fuori qualcosa.\n\nCi pensai per tre giorni. Al quarto scrissi: «Tu non c'eri». Avevo tolto il «mai», che in inglese faceva quasi tutto il rumore, e avevo aggiunto un «tu» di cui la grammatica non aveva bisogno. L'autore, che un po' di italiano lo sapeva, mi telefonò. «Non è quello che ho scritto» disse. Poi, dopo una pausa che mi parve lunghissima: «Però è quello che lei gli dice».\n\nDa allora ho tradotto una sessantina di libri e ho smesso di credere alla fedeltà, almeno a quella che si misura parola per parola. Chi traduce così assomiglia a quegli ospiti che per educazione finiscono tutto quello che hanno nel piatto, anche i noccioli. La fedeltà che mi interessa è un'altra: che il lettore italiano rida dove rideva quello inglese, e che chiuda il libro con lo stesso peso sullo stomaco.\n\nNaturalmente si sbaglia. In un mio vecchio lavoro un personaggio beve per trecento pagine una bevanda che non esiste, perché avevo frainteso un'etichetta. In trent'anni nessuno se n'è accorto, tranne una lettrice di Cuneo, che mi scrisse una cartolina gentilissima per chiedermi dove si potesse comprare.\n\nOggi mi domandano spesso se le macchine ci sostituiranno. Rispondo che traducono in un secondo e che non hanno mai un dubbio. Ecco: io, per quel «tu», di dubbi ne ho avuti per tre giorni. Non so se sia un vantaggio. So che quei tre giorni, nella pagina, ci sono ancora.",
+          "questions": [
+            {
+              "question": "Perché «You were never there» era così difficile da tradurre?",
+              "options": [
+                "Lo scrittore aveva fatto un errore.",
+                "In italiano non esiste un modo per dire «mai» in una frase così.",
+                "La scena era troppo lunga.",
+                "Una sola parola conteneva più significati insieme."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa ammette l'autore del romanzo con «Però è quello che lei gli dice»?",
+              "options": [
+                "Il lavoro è tutto da rifare.",
+                "La traduzione, pur diversa, coglie il senso della scena.",
+                "La figlia, in italiano, dovrebbe parlare in modo molto più gentile.",
+                "Il testo inglese era sbagliato."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "A che cosa serve il paragone con gli ospiti e i noccioli?",
+              "options": [
+                "A dire che i traduttori sono maleducati.",
+                "A spiegare quanto contino le buone maniere nella scena del tè.",
+                "A lodare chi non lascia niente.",
+                "A mostrare che la fedeltà a ogni parola può essere assurda."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa rende divertente l'episodio della lettrice di Cuneo?",
+              "options": [
+                "Aveva inventato lei la bevanda.",
+                "Ha chiesto indietro i soldi del libro.",
+                "Conosceva lo scrittore inglese.",
+                "Credeva davvero che la bevanda esistesse."
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa pensa chi scrive delle macchine che traducono?",
+              "options": [
+                "Al loro lavoro manca il dubbio, che lascia un segno nella pagina.",
+                "Sono lente ma precise.",
+                "Prenderanno presto il suo posto, ed è giusto, perché non sbagliano mai.",
+                "Fanno troppe domande agli autori."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-c1-05-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Ogni ___ comincia con una rinuncia. Lo ___ a venticinque anni, davanti a una ___ di quattro lettere. Traducevo in ___ il romanzo di uno scrittore inglese, e in una ___ un padre e una figlia, dopo anni di silenzio, prendono il tè.",
+          "gaps": [
+            {
+              "answers": [
+                "traduzione"
+              ],
+              "options": [
+                "scena",
+                "italiano",
+                "traduzione",
+                "parola",
+                "imparai"
+              ]
+            },
+            {
+              "answers": [
+                "imparai"
+              ],
+              "options": [
+                "scena",
+                "italiano",
+                "traduzione",
+                "parola",
+                "imparai"
+              ]
+            },
+            {
+              "answers": [
+                "parola"
+              ],
+              "options": [
+                "scena",
+                "italiano",
+                "traduzione",
+                "parola",
+                "imparai"
+              ]
+            },
+            {
+              "answers": [
+                "italiano"
+              ],
+              "options": [
+                "scena",
+                "italiano",
+                "traduzione",
+                "parola",
+                "imparai"
+              ]
+            },
+            {
+              "answers": [
+                "scena"
+              ],
+              "options": [
+                "scena",
+                "italiano",
+                "traduzione",
+                "parola",
+                "imparai"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "match_pairs",
+          "id": "lib-r-c1-05-l4-e3",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione del testo al suo significato.",
+          "pairs": [
+            {
+              "left": "faceva quasi tutto il rumore",
+              "right": "era la parola che colpiva di più"
+            },
+            {
+              "left": "con lo stesso peso sullo stomaco",
+              "right": "con la stessa emozione difficile"
+            },
+            {
+              "left": "avevo frainteso",
+              "right": "avevo capito male"
+            },
+            {
+              "left": "mi parve",
+              "right": "mi sembrò"
+            }
+          ],
+          "explanation": "Torna nel testo e rileggi la frase intera: il significato dipende dal contesto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l4-c1",
+          "stage": "learn",
+          "front": "la rinuncia",
+          "back": "giving something up, sacrifice",
+          "example": "Ogni traduzione comincia con una rinuncia."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l4-c2",
+          "stage": "learn",
+          "front": "fraintendere",
+          "back": "to misunderstand",
+          "example": "Mi hai frainteso: non volevo offenderti."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l4-c3",
+          "stage": "learn",
+          "front": "il nocciolo",
+          "back": "stone, pit",
+          "example": "Attento al nocciolo della ciliegia."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l4-c4",
+          "stage": "learn",
+          "front": "l'etichetta",
+          "back": "label",
+          "example": "In un mio vecchio lavoro un personaggio beve per trecento pagine una bevanda che non esiste, perché avevo frainteso un'etichetta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-c1-05-l4-c5",
+          "stage": "learn",
+          "front": "una sessantina",
+          "back": "about sixty",
+          "example": "Da allora ho tradotto una sessantina di libri e ho smesso di credere alla fedeltà, almeno a quella che si misura parola per parola."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "la corriera",
+      "en": "country bus, coach",
+      "example": "Per ventisei anni Aldo aveva guidato la corriera che da Pietralta scende a valle, e in ventisei anni non era mai partito in ritardo."
+    },
+    {
+      "it": "il tornante",
+      "en": "hairpin bend",
+      "example": "Lungo i tornanti nessuno parlò molto."
+    },
+    {
+      "it": "staccare un biglietto",
+      "en": "to tear off a ticket",
+      "example": "Staccò i biglietti uno per uno."
+    },
+    {
+      "it": "lo specchietto",
+      "en": "rear-view mirror"
+    },
+    {
+      "it": "a parte",
+      "en": "separately",
+      "example": "«Il ritorno si paga a parte» disse, senza voltarsi."
+    },
+    {
+      "it": "la bottega",
+      "en": "workshop, small shop",
+      "example": "Nella bottega di Nives Tardelli il tempo non è d'accordo con se stesso."
+    },
+    {
+      "it": "la pinzetta",
+      "en": "tweezers",
+      "example": "«Papà mi ha messo in mano una pinzetta per farmi stare buona» racconta."
+    },
+    {
+      "it": "il pezzo di ricambio",
+      "en": "spare part",
+      "example": "I pezzi di ricambio non si trovano."
+    },
+    {
+      "it": "fare una smorfia",
+      "en": "to pull a face",
+      "example": "Ci pensa, poi fa una smorfia."
+    },
+    {
+      "it": "sarà",
+      "en": "maybe so, if you say so",
+      "example": "«È puntualissimo.» «Sarà.»"
+    },
+    {
+      "it": "rimandare",
+      "en": "to put off",
+      "example": "Da qui un'idea che può sembrare strana: per smettere di rimandare, i rimproveri non servono."
+    },
+    {
+      "it": "lo zelo",
+      "en": "zeal",
+      "example": "Risponde alle email, annaffia le piante, pulisce il forno con uno zelo mai visto, pur di non sedersi davanti alla cosa che dovrebbe fare."
+    },
+    {
+      "it": "il sollievo",
+      "en": "relief"
+    },
+    {
+      "it": "darsi dello stupido",
+      "en": "to call oneself stupid",
+      "example": "Non darti dello stupido per un errore."
+    },
+    {
+      "it": "ricascarci",
+      "en": "to fall for it again, to relapse",
+      "example": "Avevo promesso di smettere e ci sono ricascato."
+    },
+    {
+      "it": "maturare",
+      "en": "to ripen, to mature",
+      "example": "Il punto è saper distinguere tra ciò che deve maturare e ciò che sta solo marcendo."
+    },
+    {
+      "it": "marcire",
+      "en": "to rot",
+      "example": "La frutta sta marcendo."
+    },
+    {
+      "it": "la rinuncia",
+      "en": "giving something up, sacrifice",
+      "example": "Ogni traduzione comincia con una rinuncia."
+    },
+    {
+      "it": "fraintendere",
+      "en": "to misunderstand",
+      "example": "Mi hai frainteso: non volevo offenderti."
+    },
+    {
+      "it": "il nocciolo",
+      "en": "stone, pit",
+      "example": "Attento al nocciolo della ciliegia."
+    },
+    {
+      "it": "l'etichetta",
+      "en": "label",
+      "example": "In un mio vecchio lavoro un personaggio beve per trecento pagine una bevanda che non esiste, perché avevo frainteso un'etichetta."
+    },
+    {
+      "it": "una sessantina",
+      "en": "about sixty",
+      "example": "Da allora ho tradotto una sessantina di libri e ho smesso di credere alla fedeltà, almeno a quella che si misura parola per parola."
+    }
+  ]
+}

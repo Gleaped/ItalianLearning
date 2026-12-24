@@ -72,6 +72,7 @@ object WhatsNew {
         WhatsNewNote(61, "New: ten short lessons for everyday Italy and for your ear: days and dates, asking for help, your morning, first words about yesterday, colours, station announcements, telling a story in order, which part of a word is strong, and how words run together. In the first levels, questions now have their English underneath."),
         WhatsNewNote(62, "New: six more people to talk to, among them a plumber with no time and a nurse in the emergency room, and scenes you know can go differently the second time. The microphone waits while you think, and what went wrong in a conversation comes back another day in Parla. On a walk, In cammino can now ask you questions."),
         WhatsNewNote(63, "New: every other day the plan starts with talking and leaves the cards for last, and there are fewer of them. The last days before an exam are calm. Two first conversations for beginners, and a C1 unit on weighing the news, figures and holding the floor."),
+        WhatsNewNote(64, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, and eight longer texts to read, with answers you have to find between the lines."),
     )
 
     /** The newest note the learner has not dismissed yet. */
