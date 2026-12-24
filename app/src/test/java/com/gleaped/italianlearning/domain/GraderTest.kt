@@ -148,4 +148,12 @@ class GraderTest {
     fun aWholeSentenceWithoutTheSuggestedWordsIsNotWrong() {
         assertEquals(Verdict.ALMOST, Grader.gradeKeywords(listOf("la mia casa era grande e luminosa"), listOf("abitavo")).first)
     }
+
+    /** Recognisers write numbers as digits; the words asked for are spelled out. */
+    @Test
+    fun aKeywordIsFoundInAnAnswerWithDigits() {
+        assertEquals(Verdict.CORRECT, Grader.gradeKeywords(listOf("Un caffè e 2 cornetti, per favore"), listOf("caffè", "due cornetti")).first)
+        assertEquals(Verdict.CORRECT, Grader.gradeKeywords(listOf("Uno, 2, 3, 4, 5"), listOf("uno", "due", "tre", "quattro", "cinque")).first)
+        assertEquals(Verdict.ALMOST, Grader.gradeKeywords(listOf("Un caffè e 3 cornetti"), listOf("caffè", "due cornetti")).first)
+    }
 }
