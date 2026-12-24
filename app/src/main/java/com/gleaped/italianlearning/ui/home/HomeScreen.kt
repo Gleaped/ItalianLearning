@@ -124,8 +124,10 @@ fun HomeScreen(
         val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val input = dayInput(o, round, today)
         val planned = remember(input, length) { DayPlan.plan(length, input) }
-        // The widget names the same thing. Once a session is done, this is already tomorrow's.
-        val hint = remember(planned) { PlanHint.of(planned) }
+        // The round moves on when a session ends, so this is what the next day holds.
+        val upcoming = remember(input, length) { DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)) }
+        // The widget names the same thing as Oggi.
+        val hint = PlanHint.of(if (lastSessionDay == today) upcoming else planned)
         LaunchedEffect(hint, session == null) { if (hint != null && session == null) container.settings.setPlanHint(hint) }
         SessionCard(
             active = session,
@@ -136,10 +138,7 @@ fun HomeScreen(
                 scope.launch { container.settings.setSessionLength(it) }
             },
             doneToday = lastSessionDay == today,
-            // The plan is already tomorrow's: the round moved on when the session ended.
-            tomorrow = remember(input, length) {
-                DayPlan.highlight(DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)))
-            },
+            tomorrow = DayPlan.highlight(upcoming),
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
