@@ -129,7 +129,10 @@
             "Mentre uscivo dalla farmacia, ha cominciato a piovere.",
             "Mentre uscivo dalla farmacia ha cominciato a piovere.",
             "Mentre uscivamo dalla farmacia, ha cominciato a piovere.",
-            "Mentre stavo uscendo dalla farmacia, ha cominciato a piovere."
+            "Mentre stavo uscendo dalla farmacia, ha cominciato a piovere.",
+            "Quando sono uscito dalla farmacia, ha cominciato a piovere.",
+            "Quando sono uscita dalla farmacia, ha cominciato a piovere.",
+            "Mentre uscivo dalla farmacia, è cominciato a piovere."
           ],
           "explanation": "The gerundio needs the same subject as the main verb; the rain does not leave the pharmacy."
         },
@@ -262,7 +265,9 @@
           "answers": [
             "Avendo finito",
             "Finito",
-            "Una volta finito"
+            "Una volta finito",
+            "Dopo aver finito",
+            "Appena finito"
           ],
           "explanation": "Gerundio passato: avendo + participio."
         },
@@ -286,7 +291,8 @@
           "cue": "Non…",
           "answers": [
             "Non avendo l'ombrello, mi sono bagnato.",
-            "Non avendo l'ombrello mi sono bagnato."
+            "Non avendo l'ombrello mi sono bagnato.",
+            "Non avendo l'ombrello, mi sono bagnata."
           ],
           "explanation": "The subject is the same (io), so siccome non avevo becomes non avendo."
         },
@@ -421,7 +427,10 @@
           "answers": [
             "Finita la riunione, siamo usciti.",
             "Finita la riunione siamo usciti.",
-            "Una volta finita la riunione, siamo usciti."
+            "Una volta finita la riunione, siamo usciti.",
+            "Terminata la riunione, siamo usciti.",
+            "Appena finita la riunione, siamo usciti.",
+            "Finita la riunione, siamo uscite."
           ],
           "explanation": "A clause with dopo che can become the participle alone, agreeing with the noun."
         },
@@ -433,7 +442,8 @@
           "sentence": "Finito la riunione, siamo andati a pranzo.",
           "answers": [
             "Finita la riunione, siamo andati a pranzo.",
-            "Finita la riunione siamo andati a pranzo."
+            "Finita la riunione siamo andati a pranzo.",
+            "Finita la riunione, siamo andate a pranzo."
           ],
           "explanation": "The participle must agree with the feminine noun: finita."
         },
@@ -612,7 +622,8 @@
             "Dopo essere arrivata in stazione, ho comprato il biglietto.",
             "Dopo esser arrivato in stazione, ho comprato il biglietto.",
             "Arrivato in stazione, ho comprato il biglietto.",
-            "Arrivata in stazione, ho comprato il biglietto."
+            "Arrivata in stazione, ho comprato il biglietto.",
+            "Dopo esser arrivata in stazione, ho comprato il biglietto."
           ],
           "explanation": "Arrivare takes essere, so dopo essere arrivato."
         },
@@ -978,7 +989,8 @@
           "instruction": "Trova l'errore e scrivi la frase giusta.",
           "sentence": "È un attore che i suoi film mi piacciono molto.",
           "answers": [
-            "È un attore i cui film mi piacciono molto."
+            "È un attore i cui film mi piacciono molto.",
+            "È un attore di cui mi piacciono molto i film."
           ],
           "explanation": "Che + suo is not possible: i suoi film → i cui film."
         },
@@ -990,7 +1002,8 @@
           "source": "Abbiamo visitato un paese. I suoi abitanti sono meno di cento.",
           "cue": "Unisci le frasi con cui.",
           "answers": [
-            "Abbiamo visitato un paese i cui abitanti sono meno di cento."
+            "Abbiamo visitato un paese i cui abitanti sono meno di cento.",
+            "Abbiamo visitato un paese i cui abitanti sono meno di 100."
           ],
           "explanation": "I suoi abitanti → i cui abitanti."
         },

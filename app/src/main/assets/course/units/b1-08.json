@@ -83,7 +83,10 @@
           "answers": [
             "Vorrei spostare l'appuntamento.",
             "Vorrei spostare l'appuntamento",
-            "Mi piacerebbe spostare l'appuntamento."
+            "Mi piacerebbe spostare l'appuntamento.",
+            "Potrei spostare l'appuntamento?",
+            "Desidererei spostare l'appuntamento.",
+            "Vorrei spostare l'appuntamento, per favore."
           ],
           "explanation": "Vorrei is the polite form of voglio.",
           "hint": "volere → vorrei",
@@ -357,7 +360,9 @@
             "Signora, mi può dare il suo codice fiscale, per favore?",
             "Signora mi può dare il suo codice fiscale per favore?",
             "Signora, mi potrebbe dare il suo codice fiscale, per favore?",
-            "Signora mi potrebbe dare il suo codice fiscale per favore?"
+            "Signora mi potrebbe dare il suo codice fiscale per favore?",
+            "Signora, mi dica il suo codice fiscale, per favore.",
+            "Signora, mi dica il codice fiscale, per favore."
           ],
           "explanation": "With Lei the imperative of dare is dia, and the pronoun goes before: mi dia.",
           "stage": "practise"
@@ -509,7 +514,9 @@
           "answers": [
             "Dopo che avrò mangiato, ti chiamerò.",
             "Dopo che avrò mangiato ti chiamerò.",
-            "Ti chiamerò dopo che avrò mangiato."
+            "Ti chiamerò dopo che avrò mangiato.",
+            "Dopo che avrò mangiato, ti chiamo.",
+            "Dopo aver mangiato, ti chiamerò."
           ],
           "explanation": "A promise in the future needs the futuro semplice: ti chiamerò. Chiamerei would mean 'I would call'.",
           "stage": "practise"

@@ -231,7 +231,9 @@
           "sentence": "Ho saputo Marco tre anni fa a una festa.",
           "answers": [
             "Ho conosciuto Marco tre anni fa a una festa.",
-            "Tre anni fa ho conosciuto Marco a una festa."
+            "Tre anni fa ho conosciuto Marco a una festa.",
+            "Ho conosciuto Marco a una festa tre anni fa.",
+            "Ho incontrato Marco tre anni fa a una festa."
           ],
           "explanation": "Meeting a person for the first time is ho conosciuto; ho saputo is for news."
         },
@@ -242,7 +244,8 @@
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "sentence": "Le scarpe? Le ho comprato ieri in centro.",
           "answers": [
-            "Le scarpe? Le ho comprate ieri in centro."
+            "Le scarpe? Le ho comprate ieri in centro.",
+            "Le ho comprate ieri in centro."
           ],
           "explanation": "The participle agrees with the direct object le scarpe: comprate."
         },
@@ -472,7 +475,8 @@
           "instruction": "Testo a buchi (1/3). Completa con la forma giusta.",
           "sentence": "Mentre ___ (tornare) a casa, ho visto che il forno era ancora aperto.",
           "answers": [
-            "tornavo"
+            "tornavo",
+            "stavo tornando"
           ],
           "explanation": "Mentre introduces the action in progress: imperfetto."
         },
@@ -481,11 +485,11 @@
           "id": "b1-04-l3-e04",
           "stage": "practise",
           "instruction": "Testo a buchi (2/3). Completa con un pronome combinato.",
-          "sentence": "Il pane era finito, ma la fornaia ___ ha dato due pezzi di focaccia.",
+          "sentence": "Il pane era finito, ma c'era la focaccia: la fornaia ___ ha dati due pezzi.",
           "answers": [
             "me ne"
           ],
-          "explanation": "Mi + ne (due pezzi) = me ne."
+          "explanation": "Mi + ne (di focaccia) = me ne. The participle agrees with due pezzi: dati."
         },
         {
           "type": "gap_fill",
@@ -506,7 +510,8 @@
           "sentence": "La lettera? Gliel'ho mandato ieri.",
           "answers": [
             "La lettera? Gliel'ho mandata ieri.",
-            "La lettera gliel'ho mandata ieri."
+            "La lettera gliel'ho mandata ieri.",
+            "Gliel'ho mandata ieri."
           ],
           "explanation": "The participle agrees with la lettera: mandata."
         },

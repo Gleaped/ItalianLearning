@@ -330,7 +330,12 @@
             "Che cosa stai facendo?",
             "Che cosa stai facendo adesso?",
             "Adesso che cosa stai facendo?",
-            "Cosa stai facendo adesso?"
+            "Cosa stai facendo adesso?",
+            "Cosa stai facendo?",
+            "Che stai facendo?",
+            "Adesso cosa stai facendo?",
+            "Che cosa stai facendo ora?",
+            "Cosa stai facendo ora?"
           ],
           "explanation": "Right now: stai + gerundio of fare.",
           "hint": "fare → facendo"
@@ -468,8 +473,8 @@
           "options": [
             "mi sto",
             "sto",
-            "ti sto",
-            "si sta"
+            "me sto",
+            "mi sta"
           ],
           "answer": 0,
           "explanation": "I am getting dressed: the reflexive pronoun mi goes before sto."
@@ -685,7 +690,8 @@
           "source": "Il film finisce tra un minuto.",
           "cue": "Usa stare per…",
           "answers": [
-            "Il film sta per finire."
+            "Il film sta per finire.",
+            "Il film sta per finire tra un minuto."
           ],
           "explanation": "Stare per + infinito says it is about to happen.",
           "hint": "finire"
@@ -909,7 +915,8 @@
           "instruction": "C'è un errore. Riscrivi la frase giusta.",
           "sentence": "Ogni mattina sto prendendo il caffè al bar.",
           "answers": [
-            "Ogni mattina prendo il caffè al bar."
+            "Ogni mattina prendo il caffè al bar.",
+            "Prendo il caffè al bar ogni mattina."
           ],
           "explanation": "Ogni mattina signals a habit, so use the simple present."
         },

@@ -309,6 +309,494 @@
           "modelAnswer": "No, non ce l'ho io. Forse l'hai lasciato in macchina."
         }
       ]
+    },
+    {
+      "id": "sp-b1-l4",
+      "added": true,
+      "title": "Auguri! E tu che cosa rispondi?",
+      "minutes": 10,
+      "goal": "You can wish people well on the right occasion and answer when they wish you something.",
+      "takeaway": "Auguri for feasts and birthdays, congratulazioni for achievements; if the wish fits the other person too, answer anche a te or altrettanto.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il futuro.",
+          "sentence": "Domani Sara fa l'esame: di sicuro ___ (andare) benissimo.",
+          "answers": [
+            "andrà"
+          ],
+          "explanation": "Andare has a short future stem: andrò, andrai, andrà."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "La frase giusta al momento giusto",
+          "body": "| quando | si dice | risposta |\n|---|---|---|\n| compleanno | ==Tanti auguri!== | Grazie mille! |\n| laurea, lavoro nuovo | ==Congratulazioni!== / ==Complimenti!== | Grazie! |\n| Natale, Capodanno | ==Buone feste!== / ==Buon anno!== | Grazie, anche a te! |\n| estate, Ferragosto (15 agosto) | ==Buone vacanze!== / ==Buon Ferragosto!== | Altrettanto! |\n| dopo le vacanze | ==Buon rientro!== | Grazie, anche a voi! |\n| un brindisi | ==Cin cin!== / ==Alla salute!== | Salute! |\n\n> Say **anche a te** (Lei: **anche a Lei**) or **altrettanto** only if the wish fits the other person too. On your birthday, just say **grazie**.",
+          "examples": [
+            {
+              "it": "Buone feste a te e famiglia!",
+              "en": "Happy holidays to you and your family!"
+            },
+            {
+              "it": "Ho saputo del bambino: tantissimi auguri!",
+              "en": "I heard about the baby: many congratulations!"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l4-e03",
+          "stage": "practise",
+          "instruction": "Abbina la notizia alla frase adatta.",
+          "pairs": [
+            {
+              "left": "Oggi compio gli anni.",
+              "right": "Tanti auguri!"
+            },
+            {
+              "left": "Mi hanno assunto a tempo indeterminato.",
+              "right": "Complimenti, te lo meriti!"
+            },
+            {
+              "left": "Domani ho l'esame.",
+              "right": "In bocca al lupo!"
+            },
+            {
+              "left": "Ci sposiamo a giugno!",
+              "right": "Che bella notizia, congratulazioni!"
+            },
+            {
+              "left": "Domani partiamo per il mare.",
+              "right": "Buone vacanze!"
+            }
+          ],
+          "explanation": "Auguri and congratulazioni greet good news; in bocca al lupo is for something still to be done."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l4-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora ci vediamo a gennaio. Buone feste! — Grazie, altrettanto! E salutami i tuoi. — Senz'altro. E tu a Santo Stefano riposati! — Magari! Mi tocca il turno.",
+          "question": "Che cosa farà la seconda persona il 26 dicembre?",
+          "options": [
+            "Partirà per le vacanze.",
+            "Lavorerà.",
+            "Andrà a trovare i genitori dell'altra persona."
+          ],
+          "answer": 1,
+          "explanation": "Santo Stefano is 26 December, a public holiday. Mi tocca il turno means I have to work my shift."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta adatta.",
+          "prompt": "Il panettiere ti dice: «Buona domenica!» Che cosa rispondi?",
+          "options": [
+            "Tanti auguri!",
+            "Congratulazioni!",
+            "Grazie, anche a Lei!",
+            "Crepi!"
+          ],
+          "answer": 2,
+          "explanation": "The wish fits both people, so you return it: anche a Lei."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l4-e06",
+          "stage": "practise",
+          "instruction": "Completa la risposta con una sola parola.",
+          "sentence": "«Buon fine settimana!» «Grazie, ___!»",
+          "answers": [
+            "altrettanto"
+          ],
+          "hint": "the same to you · a…",
+          "explanation": "Altrettanto returns any wish, with tu, Lei or voi."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l4-e07",
+          "stage": "practise",
+          "instruction": "Che cosa rispondi a chi te lo dice?",
+          "buckets": [
+            "solo «grazie»",
+            "«grazie, anche a te»"
+          ],
+          "items": [
+            {
+              "text": "Tanti auguri di buon compleanno!",
+              "bucket": 0
+            },
+            {
+              "text": "Buon Natale!",
+              "bucket": 1
+            },
+            {
+              "text": "Complimenti per la casa nuova!",
+              "bucket": 0
+            },
+            {
+              "text": "Buona serata!",
+              "bucket": 1
+            },
+            {
+              "text": "Congratulazioni per il diploma!",
+              "bucket": 0
+            },
+            {
+              "text": "Buon anno!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Return a wish only when the other person has the same occasion."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l4-e08",
+          "stage": "practise",
+          "instruction": "Dillo a una persona a cui dai del Lei.",
+          "source": "Ti faccio tanti auguri.",
+          "cue": "→ Lei",
+          "answers": [
+            "Le faccio tanti auguri."
+          ],
+          "explanation": "The indirect pronoun ti becomes Le."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Tanti auguri a te e famiglia, e buon anno!",
+          "translation": "All the best to you and your family, and happy New Year!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce quando tocca a te.",
+          "scenario": "È il 23 dicembre. Sulle scale incontri la signora Ferri, la vicina, a cui dai del Lei.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno! Allora, passa le feste qui o va via?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno! Resto qui, con qualche amico. E Lei?",
+              "hint": "Di' dove passi le feste e fai la stessa domanda.",
+              "keywords": [
+                "resto|rimango|vado|parto|passo|torno",
+                "lei"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Io vado da mia figlia a Torino. Finalmente vedo il nipotino: è nato a ottobre!"
+            },
+            {
+              "speaker": "you",
+              "text": "Ma che bella notizia, tanti auguri! Come si chiama?",
+              "hint": "Fai gli auguri e chiedi il nome.",
+              "keywords": [
+                "auguri|congratulazioni|complimenti",
+                "chiama|nome"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Si chiama Pietro. Senta, se arriva un pacco per me, me lo può ritirare?"
+            },
+            {
+              "speaker": "you",
+              "text": "Certo, ci penso io. Non si preoccupi.",
+              "hint": "Accetta e rassicura la vicina.",
+              "keywords": [
+                "certo|volentieri|sicuro|senz'altro|va bene|nessun problema|ci penso"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Grazie, è un tesoro. Allora buone feste!"
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie, altrettanto! E buon viaggio.",
+              "hint": "Ricambia e augura buon viaggio.",
+              "keywords": [
+                "altrettanto|anche a lei",
+                "viaggio"
+              ]
+            }
+          ],
+          "explanation": "A short chat on the stairs: one question back, good wishes, and a last wish for the journey."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l4-e11",
+          "stage": "use",
+          "instruction": "Lascia un messaggio vocale, con allegria.",
+          "prompt": "Un amico ti ha scritto che ha trovato lavoro. Lasciagli un vocale breve: fagli le congratulazioni, di' che se lo merita e proponi di festeggiare.",
+          "keywords": [
+            "congratulazioni|complimenti|auguri|bravo|grande",
+            "merit",
+            "festeggi|brindi|offr|cena|aperitivo|bere"
+          ],
+          "modelAnswer": "Ciao! Ho letto adesso: complimenti, che bella notizia! Te lo meriti proprio. Dobbiamo festeggiare: sabato ti va un aperitivo? Offro io."
+        }
+      ]
+    },
+    {
+      "id": "sp-b1-l5",
+      "added": true,
+      "title": "Ospiti: complimenti e saluti",
+      "minutes": 10,
+      "goal": "You can arrive at someone's home, pay and receive compliments, and leave without seeming in a hurry.",
+      "takeaway": "Answer a compliment with thanks and a small detail; before you go, announce it: si è fatto tardi, dai, io vado.",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scegli il pronome giusto.",
+          "prompt": "Che bella questa lampada! Dove ___ hai trovata?",
+          "options": [
+            "lo",
+            "gli",
+            "l'",
+            "ne"
+          ],
+          "answer": 2,
+          "explanation": "La lampada becomes l' before hai, and trovata agrees with it."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dalla porta ai saluti",
+          "body": "| momento | chi arriva | chi ospita |\n|---|---|---|\n| alla porta | ==Permesso?== | Avanti, accomodati! |\n| il regalo | ==È solo un pensierino.== | Ma non dovevi! |\n| la casa | ==Che bella casa!== | Ti piace? Grazie! |\n| la cena | ==Era tutto buonissimo.== | Mi fa piacere. |\n| andare via | ==Si è fatto tardi.== | Di già? |\n\n> A plain **grazie** to a compliment is fine. Italians often add a detail: *Grazie, l'ho preso al mercatino.*\n\n> Take a cake, a bottle or flowers, but not chrysanthemums: they are for graves.",
+          "examples": [
+            {
+              "it": "Dai, io vado, che domani mi alzo presto.",
+              "en": "Right, I'm off, I've got an early start tomorrow."
+            },
+            {
+              "it": "La prossima volta venite voi da me.",
+              "en": "Next time you come to my place."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l5-e03",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Permesso?",
+              "right": "Avanti, avanti!"
+            },
+            {
+              "left": "Ho portato un dolce.",
+              "right": "Ma dai, non dovevi!"
+            },
+            {
+              "left": "Che buon profumo!",
+              "right": "È il sugo, è lì da stamattina."
+            },
+            {
+              "left": "Ti sta benissimo questa giacca.",
+              "right": "Davvero? Ce l'ho da anni!"
+            },
+            {
+              "left": "Grazie di tutto.",
+              "right": "Figurati, è stato un piacere."
+            }
+          ],
+          "explanation": "Each answer accepts what was said without boasting about it."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l5-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ragazzi, si è fatto tardi, io andrei. — Di già? C'è ancora il caffè! — Eh, domani lavoro presto. — Dai, un caffè al volo e poi ti lasciamo andare. — Va bene, ma proprio al volo.",
+          "question": "Che cosa succede alla fine?",
+          "options": [
+            "La prima persona resta ancora un momento.",
+            "La prima persona se ne va subito.",
+            "Tutti decidono di andare a lavorare."
+          ],
+          "answer": 0,
+          "explanation": "Va bene, ma proprio al volo accepts a very quick coffee. Io andrei is a soft way to say I'm going."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l5-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più naturale.",
+          "prompt": "Una collega ti dice: «Complimenti, parli proprio bene l'italiano!»",
+          "options": [
+            "Sì, lo so.",
+            "Grazie! Ci provo, ma quando parlate in fretta mi perdo.",
+            "No, non è vero, parlo malissimo.",
+            "Prego."
+          ],
+          "answer": 1,
+          "explanation": "Thank, then add something modest and true. A flat denial sounds as if you doubt the other person."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l5-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase di chi arriva con un piccolo regalo.",
+          "sentence": "Tieni, è solo un ___.",
+          "answers": [
+            "pensierino",
+            "pensiero"
+          ],
+          "hint": "a little something · p…",
+          "explanation": "Un pensierino is a small present, given to show you thought of someone."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l5-e07",
+          "stage": "practise",
+          "instruction": "Chi lo dice, l'ospite o chi ospita?",
+          "buckets": [
+            "l'ospite",
+            "chi ospita"
+          ],
+          "items": [
+            {
+              "text": "Accomodati, dammi pure la giacca.",
+              "bucket": 1
+            },
+            {
+              "text": "Non voglio disturbare troppo.",
+              "bucket": 0
+            },
+            {
+              "text": "Resta ancora un po'!",
+              "bucket": 1
+            },
+            {
+              "text": "Grazie per l'invito.",
+              "bucket": 0
+            },
+            {
+              "text": "Fai come se fossi a casa tua.",
+              "bucket": 1
+            },
+            {
+              "text": "La prossima volta venite voi da me.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "The host invites you to settle in and stay; the guest thanks and returns the invitation."
+        },
+        {
+          "type": "sentence_build",
+          "id": "sp-b1-l5-e08",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "Make yourself at home.",
+          "tiles": [
+            "Fai",
+            "come",
+            "se",
+            "fossi",
+            "a",
+            "casa",
+            "tua."
+          ],
+          "distractors": [
+            "sei"
+          ],
+          "explanation": "Come se takes the imperfect subjunctive: come se fossi."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Dai, io vado. Grazie di tutto, è stata una bellissima serata.",
+          "translation": "Right, I'm off. Thanks for everything, it's been a lovely evening."
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l5-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce quando tocca a te.",
+          "scenario": "Sei a cena per la prima volta da Paolo, un collega. Porti una bottiglia di vino.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Eccoti! Vieni, vieni, accomodati."
+            },
+            {
+              "speaker": "you",
+              "text": "Permesso? Tieni, ho portato una bottiglia: è solo un pensierino.",
+              "hint": "Chiedi permesso e dai il regalo.",
+              "keywords": [
+                "permesso|ciao|grazie",
+                "pensier|portato|per te|per voi|bottiglia|vino"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma non dovevi! Grazie. Scusa il disordine, eh."
+            },
+            {
+              "speaker": "you",
+              "text": "Ma quale disordine! Che bella casa, e quanta luce!",
+              "hint": "Rassicura Paolo e fai un complimento.",
+              "keywords": [
+                "bella|bello|carin|accogliente|luminos|luce|complimenti"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ti piace? Ci siamo trasferiti a marzo. Il tavolo l'ho fatto io."
+            },
+            {
+              "speaker": "you",
+              "text": "Davvero l'hai fatto tu? Complimenti, è stupendo.",
+              "hint": "Mostra sorpresa e apprezza.",
+              "keywords": [
+                "davvero|sul serio|no!|ma dai",
+                "complimenti|bello|stupendo|bravo|bravissimo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Troppo gentile. Allora, a tavola, che si fredda!"
+            }
+          ],
+          "explanation": "Permesso, a small present, praise for the home and a question about what the host is proud of."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l5-e11",
+          "stage": "use",
+          "instruction": "Saluta e vai via con garbo.",
+          "prompt": "È mezzanotte e vuoi tornare a casa, ma chi ti ha invitato insiste. Di' che si è fatto tardi, ringrazia per la cena e invita a casa tua.",
+          "keywords": [
+            "tardi|vado|andrei|devo andare",
+            "grazie",
+            "prossima|da me|a casa mia|venite|vieni"
+          ],
+          "modelAnswer": "Ragazzi, si è fatto tardi, io andrei. Grazie di tutto, la cena era buonissima. La prossima volta venite voi da me, va bene?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

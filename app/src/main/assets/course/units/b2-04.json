@@ -83,7 +83,8 @@
           "instruction": "Completa la frase.",
           "sentence": "Quando abbiamo prenotato, speravamo che la casa ___ (essere) tranquilla.",
           "answers": [
-            "fosse"
+            "fosse",
+            "sarebbe stata"
           ],
           "hint": "essere – lei",
           "explanation": "Speravamo (past) → congiuntivo imperfetto: fosse."

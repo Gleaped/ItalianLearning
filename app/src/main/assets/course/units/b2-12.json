@@ -108,7 +108,9 @@
           "answers": [
             "purché",
             "a condizione che",
-            "a patto che"
+            "a patto che",
+            "sempre che",
+            "basta che"
           ],
           "explanation": "Purché takes the congiuntivo and means provided that."
         },
@@ -122,7 +124,8 @@
             "affinché",
             "perché",
             "in modo che",
-            "così che"
+            "così che",
+            "cosicché"
           ],
           "explanation": "Affinché + congiuntivo expresses purpose."
         },
@@ -150,7 +153,8 @@
           "cue": "Pur…",
           "answers": [
             "Pur essendo stanco, è venuto alla festa.",
-            "Pur essendo stanco è venuto alla festa."
+            "Pur essendo stanco è venuto alla festa.",
+            "È venuto alla festa pur essendo stanco."
           ],
           "explanation": "Pur + gerundio means although and needs the same subject."
         },
@@ -279,7 +283,9 @@
           "instruction": "C'è un errore: riscrivi la frase giusta.",
           "sentence": "L'impiegata mi ha detto che porti due fototessere.",
           "answers": [
-            "L'impiegata mi ha detto di portare due fototessere."
+            "L'impiegata mi ha detto di portare due fototessere.",
+            "L'impiegata mi ha detto che devo portare due fototessere.",
+            "L'impiegata mi ha detto che dovevo portare due fototessere."
           ],
           "explanation": "A reported order uses di + infinito."
         },
@@ -482,7 +488,8 @@
           "cue": "Se…",
           "answers": [
             "Se avessi studiato, avrei passato l'esame.",
-            "Se avessi studiato avrei passato l'esame."
+            "Se avessi studiato avrei passato l'esame.",
+            "Se avessi studiato, avrei superato l'esame."
           ],
           "explanation": "Impossible past condition: se + trapassato congiuntivo, condizionale passato."
         },
@@ -642,7 +649,8 @@
           "instruction": "Completa la frase.",
           "sentence": "Le sarei grato ___ potesse rispondermi presto.",
           "answers": [
-            "se"
+            "se",
+            "qualora"
           ],
           "explanation": "A polite request: se + congiuntivo imperfetto, then the condizionale."
         },

@@ -124,7 +124,8 @@
           "cue": "→ ieri",
           "answers": [
             "Ieri ho fatto la spesa.",
-            "Ieri la spesa l'ho fatta."
+            "Ieri la spesa l'ho fatta.",
+            "Ho fatto la spesa ieri."
           ],
           "explanation": "Fare has the irregular participle fatto, with avere."
         },
@@ -395,7 +396,8 @@
           "instruction": "C'è un errore. Riscrivi la frase corretta.",
           "sentence": "Oggi mi sento più bene di ieri.",
           "answers": [
-            "Oggi mi sento meglio di ieri."
+            "Oggi mi sento meglio di ieri.",
+            "Oggi mi sento meglio rispetto a ieri."
           ],
           "explanation": "After a verb the comparative of bene is meglio."
         },
@@ -524,7 +526,8 @@
             "Marco, mangia la verdura!",
             "Mangia la verdura, Marco!",
             "Marco, mangia la verdura.",
-            "Mangia la verdura, Marco."
+            "Mangia la verdura, Marco.",
+            "Mangia la verdura!"
           ],
           "explanation": "Tu imperative of an -are verb ends in -a: mangia."
         },

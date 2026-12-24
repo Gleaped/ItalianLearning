@@ -149,7 +149,8 @@
           "cue": "→ condizionale (io)",
           "answers": [
             "Parlerei con il direttore.",
-            "Parlerei con il direttore"
+            "Parlerei con il direttore",
+            "Parlerei col direttore."
           ],
           "explanation": "Io form of the conditional: parlerei.",
           "hint": "parlare → parlerei",
@@ -346,7 +347,8 @@
           "answers": [
             "Vorrei prenotare un tavolo per due, per stasera.",
             "Vorrei prenotare un tavolo per due per stasera.",
-            "Per stasera vorrei prenotare un tavolo per due."
+            "Per stasera vorrei prenotare un tavolo per due.",
+            "Vorrei prenotare per stasera un tavolo per due."
           ],
           "explanation": "Volere has an irregular stem: vorr- → vorrei.",
           "stage": "practise"
@@ -604,7 +606,7 @@
           "prompt": "Hai la febbre da tre giorni: ___ andare dal medico.",
           "options": [
             "dovresti",
-            "dovrai",
+            "dovreste",
             "devi a",
             "dovevi"
           ],

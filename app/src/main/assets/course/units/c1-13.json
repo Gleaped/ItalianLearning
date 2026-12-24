@@ -1,0 +1,1064 @@
+{
+ "id": "c1-13",
+ "level": "C1",
+ "title": "Parole che pesano",
+ "format": 2,
+ "module": "c1-m3",
+ "objective": "Alla fine dell'unità scegli tra parole simili secondo il giudizio che portano, usi immagini e attenuazioni con precisione e scrivi un breve editoriale.",
+ "grammarFocus": "Quasi sinonimi e connotazione, collocazioni figurate e presupposti, litote e attenuazione, struttura dell'editoriale (tesi, concessione, svolta, chiusa).",
+ "remedialUnitIds": [
+  "c1-05",
+  "c1-11",
+  "c1-09"
+ ],
+ "vocabulary": [
+  {
+   "it": "parsimonioso",
+   "en": "thrifty (praise)",
+   "example": "È parsimoniosa: non spreca un centesimo."
+  },
+  {
+   "it": "tirchio",
+   "en": "stingy (criticism)",
+   "example": "Non essere tirchio, offri tu."
+  },
+  {
+   "it": "tenace",
+   "en": "tenacious (praise)",
+   "example": "Con un carattere così tenace, ce la farà."
+  },
+  {
+   "it": "cocciuto",
+   "en": "pig-headed",
+   "example": "È così cocciuto che non chiede mai indicazioni."
+  },
+  {
+   "it": "fare il furbo",
+   "en": "to try it on, to cheat a little",
+   "example": "Non fare il furbo: c'è la fila."
+  },
+  {
+   "it": "pelle e ossa",
+   "en": "skin and bone",
+   "example": "Dopo la malattia era pelle e ossa."
+  },
+  {
+   "it": "la goccia che fa traboccare il vaso",
+   "en": "the last straw",
+   "example": "L'ultimo ritardo è stato la goccia che ha fatto traboccare il vaso."
+  },
+  {
+   "it": "correre ai ripari",
+   "en": "to take remedial action, late",
+   "example": "Il Comune è corso ai ripari."
+  },
+  {
+   "it": "mettere le mani avanti",
+   "en": "to excuse yourself in advance",
+   "example": "Mette sempre le mani avanti prima di un esame."
+  },
+  {
+   "it": "un banco di prova",
+   "en": "a test case",
+   "example": "L'inverno sarà un banco di prova."
+  },
+  {
+   "it": "la coperta è corta",
+   "en": "there isn't enough to go round",
+   "example": "Si vorrebbe fare tutto, ma la coperta è corta."
+  },
+  {
+   "it": "mica male",
+   "en": "not bad at all",
+   "example": "Mica male, questa idea!"
+  },
+  {
+   "it": "si fa per dire",
+   "en": "so to speak",
+   "example": "Il mio ufficio, si fa per dire, è il tavolo della cucina."
+  },
+  {
+   "it": "dare retta a",
+   "en": "to listen to, to heed",
+   "example": "Dammi retta, parti presto."
+  }
+ ],
+ "grammarTips": [
+  {
+   "id": "c1-13-t1",
+   "rule": "La parola dà il voto",
+   "tip": "Snello praises, magro describes, scheletrico worries. Choose the word that says what you think of the fact.",
+   "example": {
+    "it": "È parsimonioso, non tirchio.",
+    "en": "He's thrifty, not stingy."
+   },
+   "challenge": {
+    "type": "multiple_choice",
+    "prompt": "Non cambia idea, e la cosa ti dà fastidio: è ___.",
+    "options": [
+     "tenace",
+     "cocciuto",
+     "determinato"
+    ],
+    "answer": 1,
+    "instruction": "Scegli la parola di critica."
+   }
+  },
+  {
+   "id": "c1-13-t2",
+   "rule": "Nega il contrario",
+   "tip": "A litote denies the opposite: non è male means it's good, non proprio means no. The voice says how much.",
+   "example": {
+    "it": "Non ha tutti i torti.",
+    "en": "They have a point."
+   },
+   "challenge": {
+    "type": "gap_fill",
+    "sentence": "Il mio giardino, si fa per ___, è un vaso sul balcone.",
+    "answers": [
+     "dire"
+    ],
+    "instruction": "Completa l'espressione."
+   }
+  },
+  {
+   "id": "c1-13-t3",
+   "rule": "Concedi, poi svolta",
+   "tip": "Certo… / È vero che… then Il punto, però, è un altro. A concession makes the reader trust the turn.",
+   "example": {
+    "it": "Certo, costa poco. Il punto, però, è un altro.",
+    "en": "Sure, it's cheap. But that's not the point."
+   },
+   "challenge": {
+    "type": "gap_fill",
+    "sentence": "Il ___, però, è un altro.",
+    "answers": [
+     "punto",
+     "problema",
+     "guaio"
+    ],
+    "instruction": "Completa la svolta."
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "c1-13-l1",
+   "title": "Non è la stessa cosa",
+   "minutes": 10,
+   "goal": "You can choose between near-synonyms that praise, describe or criticise, and soften a harsh word.",
+   "takeaway": "Snello, magro, scheletrico: the fact may be the same, but the word carries your judgement.",
+   "exercises": [
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l1-e01",
+     "stage": "warmup",
+     "instruction": "Riscaldamento: completa con la parola che manca.",
+     "sentence": "Il portavoce ha parlato a lungo, ma si è guardato bene ___ dare cifre.",
+     "answers": [
+      "dal"
+     ],
+     "explanation": "Guardarsi bene dal + infinito: to take good care not to do something."
+    },
+    {
+     "type": "grammar_note",
+     "id": "c1-13-l1-e02",
+     "stage": "learn",
+     "topic": "",
+     "title": "Stesso fatto, giudizio diverso",
+     "body": "Before you choose a word, decide whether you are **praising**, describing or **criticising**.\n\n| si parla di | in bene | neutro | in male |\n|---|---|---|---|\n| il corpo | ==snello== | magro | ==scheletrico== |\n| non mollare | ==tenace== | deciso | ==testardo==, ==cocciuto== |\n| i soldi | ==parsimonioso== | che spende poco | ==tirchio==, ==taccagno== |\n| le domande | ==curioso== | che chiede | ==ficcanaso==, ==impiccione== |\n| la testa | ==sveglio== | intelligente | ==furbo== |\n\n> **Furbo** depends on the tone, but ==fare il furbo== (to try it on) is never praise. **Astuto** is about a clever plan, not about knowing things.",
+     "examples": [
+      {
+       "it": "È tenace: ha riprovato finché non ci è riuscita.",
+       "en": "She's tenacious: she kept trying until she managed it."
+      },
+      {
+       "it": "Non fare il furbo: c'è la fila.",
+       "en": "Don't try it on: there's a queue."
+      },
+      {
+       "it": "Un piano astuto, bisogna ammetterlo.",
+       "en": "A cunning plan, you have to admit."
+      }
+     ]
+    },
+    {
+     "type": "sort_buckets",
+     "id": "c1-13-l1-e03",
+     "stage": "practise",
+     "instruction": "La parola fa un complimento o una critica?",
+     "buckets": [
+      "complimento",
+      "critica"
+     ],
+     "items": [
+      {
+       "text": "Che persona tenace!",
+       "bucket": 0
+      },
+      {
+       "text": "Che tipo cocciuto!",
+       "bucket": 1
+      },
+      {
+       "text": "La sua gestione parsimoniosa ha salvato i conti.",
+       "bucket": 0
+      },
+      {
+       "text": "Il solito vicino taccagno.",
+       "bucket": 1
+      },
+      {
+       "text": "Ha una figura snella ed elegante.",
+       "bucket": 0
+      },
+      {
+       "text": "Quel ficcanaso è di nuovo alla finestra.",
+       "bucket": 1
+      },
+      {
+       "text": "Smettila di fare il furbo.",
+       "bucket": 1
+      }
+     ],
+     "explanation": "Tenace, parsimonioso and snello approve; cocciuto, taccagno, ficcanaso and fare il furbo blame."
+    },
+    {
+     "type": "listen_choose",
+     "id": "c1-13-l1-e04",
+     "stage": "practise",
+     "instruction": "Ascolta e rispondi: che cosa vuole dire la seconda persona?",
+     "audioText": "Allora, come sta la zia dopo l'influenza? L'ho sentita dire che è tornata snella come a vent'anni. — Snella? Guarda, è pelle e ossa. — Allora domenica le porto le lasagne.",
+     "question": "Secondo chi risponde, com'è la zia?",
+     "options": [
+      "In forma come da giovane.",
+      "Troppo magra, c'è da preoccuparsi.",
+      "Un po' più magra, e le sta bene."
+     ],
+     "answer": 1,
+     "explanation": "Pelle e ossa means skin and bone: the answer rejects the kind word snella."
+    },
+    {
+     "type": "match_pairs",
+     "id": "c1-13-l1-e05",
+     "stage": "practise",
+     "instruction": "Abbina il comportamento all'aggettivo.",
+     "pairs": [
+      {
+       "left": "Non molla finché non ci riesce, e fa bene.",
+       "right": "tenace"
+      },
+      {
+       "left": "Non cambia idea neanche davanti alle prove.",
+       "right": "testardo"
+      },
+      {
+       "left": "Spende con giudizio, senza sprechi.",
+       "right": "parsimonioso"
+      },
+      {
+       "left": "Non offre mai nemmeno un caffè.",
+       "right": "tirchio"
+      },
+      {
+       "left": "Vuole sapere gli affari di tutti.",
+       "right": "impiccione"
+      }
+     ],
+     "explanation": "Tenace and parsimonioso are virtues; testardo and tirchio are the same habits taken too far."
+    },
+    {
+     "type": "multiple_choice",
+     "id": "c1-13-l1-e06",
+     "stage": "practise",
+     "instruction": "Scegli il complimento senza ombre.",
+     "prompt": "La nonna ha imparato a nuotare a settant'anni, dopo mesi di tentativi. Le dici: «Ammiro la tua ___.»",
+     "options": [
+      "testardaggine",
+      "magrezza",
+      "tenacia",
+      "furbizia"
+     ],
+     "answer": 2,
+     "explanation": "Tenacia is the noun of tenace: pure praise. Testardaggine would add a teasing note."
+    },
+    {
+     "type": "transform",
+     "id": "c1-13-l1-e07",
+     "stage": "practise",
+     "instruction": "Dillo con stima, senza offendere.",
+     "source": "Marco è tirchio.",
+     "cue": "Marco è…",
+     "answers": [
+      "Marco è parsimonioso.",
+      "Marco è molto parsimonioso.",
+      "Marco è economo.",
+      "Marco è attento alle spese.",
+      "Marco è molto attento alle spese."
+     ],
+     "hint": "una parola elegante che comincia con p",
+     "explanation": "Parsimonioso describes the same habit as a virtue."
+    },
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l1-e08",
+     "stage": "practise",
+     "instruction": "Completa: qualcuno non rispetta la fila.",
+     "sentence": "In farmacia c'era la coda, ma un signore ha fatto il ___ ed è passato davanti a tutti.",
+     "answers": [
+      "furbo"
+     ],
+     "hint": "comincia con f",
+     "explanation": "Fare il furbo means to take advantage of others: here it is clearly a reproach."
+    },
+    {
+     "type": "sentence_build",
+     "id": "c1-13-l1-e09",
+     "stage": "practise",
+     "instruction": "Metti in ordine: correggi il giudizio di un altro.",
+     "translation": "Rather than stubborn, I'd say he's tenacious.",
+     "tiles": [
+      "Più",
+      "che",
+      "testardo,",
+      "direi",
+      "che",
+      "è",
+      "tenace."
+     ],
+     "accepted": [
+      "Direi che è tenace, più che testardo.",
+      "Direi che, più che testardo, è tenace."
+     ],
+     "distractors": [
+      "come",
+      "sia"
+     ],
+     "explanation": "Più che… , direi che… replaces one word with a fairer one."
+    },
+    {
+     "type": "shadow",
+     "id": "c1-13-l1-e10",
+     "stage": "use",
+     "instruction": "Ascolta e ripeti subito dopo. Dai peso a parsimonioso.",
+     "text": "Tirchio no: diciamo che è molto parsimonioso.",
+     "translation": "Not stingy: let's say very thrifty."
+    },
+    {
+     "type": "speak_respond",
+     "id": "c1-13-l1-e11",
+     "stage": "use",
+     "instruction": "Rispondi a voce, per circa un minuto.",
+     "prompt": "Un amico si lamenta di suo cugino: «È testardo, tirchio e pure ficcanaso!» Difendilo: per ogni difetto proponi una parola più generosa, ma su un punto puoi dargli ragione.",
+     "keywords": [
+      "tenace|deciso|determinato",
+      "parsimonioso|attento alle spese|economo",
+      "curioso|curiosità",
+      "più che|direi|diciamo|piuttosto"
+     ],
+     "modelAnswer": "Dai, più che testardo, direi che è tenace: se comincia una cosa, la finisce. Tirchio non mi sembra: è parsimonioso, e infatti non ha mai un debito. Ficcanaso, be', su questo un po' hai ragione. Diciamo che è molto curioso, e che certe domande potrebbe anche risparmiarsele."
+    }
+   ]
+  },
+  {
+   "id": "c1-13-l2",
+   "title": "Immagini che dicono di più",
+   "minutes": 10,
+   "goal": "You can use fixed images accurately and hear what each one takes for granted.",
+   "takeaway": "Correre ai ripari, fare marcia indietro, un banco di prova: every image brings a premise with it.",
+   "exercises": [
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l2-e01",
+     "stage": "warmup",
+     "instruction": "Riscaldamento: completa con il verbo giusto, all'infinito.",
+     "sentence": "Prima di firmare il contratto, conviene ___ attenzione alle condizioni.",
+     "answers": [
+      "prestare",
+      "fare"
+     ],
+     "explanation": "Prestare attenzione, or more simply fare attenzione."
+    },
+    {
+     "type": "reading",
+     "id": "c1-13-l2-e02",
+     "stage": "practise",
+     "instruction": "Leggi e fai attenzione alle immagini: che cosa danno per scontato?",
+     "title": "Cinque piani a piedi",
+     "passage": "Per due anni l'ascensore del numero 12 ha funzionato a singhiozzo, e gli inquilini hanno pazientato. La goccia che ha fatto traboccare il vaso è arrivata sabato, quando la signora Greco, ottantadue anni, è salita a piedi fino al quinto piano con la spesa.\n\nLunedì sera l'amministratore ha convocato una riunione e ha messo subito le mani avanti: «Premetto che il contratto di manutenzione non l'ho firmato io». Poi ha promesso di correre ai ripari, con un tecnico nuovo e controlli ogni mese.\n\nResta il problema dei soldi. Nel bilancio del condominio la coperta è corta: se si paga l'ascensore, il tetto dovrà aspettare un altro inverno.\n\nLa prossima assemblea, a marzo, sarà il banco di prova: si vedrà se le promesse di lunedì erano qualcosa di più di buone intenzioni.",
+     "questions": [
+      {
+       "question": "Che cosa fa capire «la goccia che ha fatto traboccare il vaso»?",
+       "options": [
+        "Che sabato c'è stata una perdita d'acqua.",
+        "Che il malcontento si accumulava da tempo.",
+        "Che l'ascensore si è rotto per la prima volta."
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Perché l'amministratore «mette le mani avanti»?",
+       "options": [
+        "Perché si aspetta di essere accusato.",
+        "Perché vuole dare le dimissioni.",
+        "Perché chiede subito un pagamento."
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa significa qui che «la coperta è corta»?",
+       "options": [
+        "Che il tetto non copre tutto il palazzo.",
+        "Che nessuno ha ancora versato la sua quota.",
+        "Che i soldi non bastano per tutto."
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa pensa chi scrive delle promesse di lunedì?",
+       "options": [
+        "È sicuro che saranno mantenute.",
+        "Aspetta i fatti prima di giudicare.",
+        "È sicuro che erano false."
+       ],
+       "answer": 1
+      }
+     ],
+     "explanation": "The images carry the background: old grievances, an expected accusation, limited money and a test still to come."
+    },
+    {
+     "type": "grammar_note",
+     "id": "c1-13-l2-e03",
+     "stage": "learn",
+     "topic": "",
+     "title": "Immagini con un sottinteso",
+     "body": "Use these whole, and check that their premise is true.\n\n| immagine | dice | dà per scontato |\n|---|---|---|\n| ==correre ai ripari== | rimediare in fretta | il guaio c'è già |\n| ==fare marcia indietro== | ritirare una decisione | si era andati avanti |\n| ==mettere le mani avanti== | giustificarsi prima | arriverà una critica |\n| ==un banco di prova== | un esame nei fatti | niente è ancora dimostrato |\n| ==un'arma a doppio taglio== | un vantaggio rischioso | può ferire chi la usa |\n| ==una foglia di fico== | una copertura | c'è qualcosa da nascondere |\n\n> **Il Comune corre ai ripari** already says that there was damage. If you don't think so, write **il Comune interviene**.",
+     "examples": [
+      {
+       "it": "Dopo le proteste, il Comune ha fatto marcia indietro.",
+       "en": "After the protests, the council backed down."
+      },
+      {
+       "it": "Lo sconto continuo è un'arma a doppio taglio.",
+       "en": "Constant discounting cuts both ways."
+      },
+      {
+       "it": "Non mettere le mani avanti: assaggiamo e basta.",
+       "en": "Don't start apologising: let's just taste it."
+      }
+     ]
+    },
+    {
+     "type": "match_pairs",
+     "id": "c1-13-l2-e04",
+     "stage": "practise",
+     "instruction": "Abbina la situazione all'immagine.",
+     "pairs": [
+      {
+       "left": "Un negozio regala una borsa di tela e intanto imballa tutto nella plastica.",
+       "right": "una foglia di fico"
+      },
+      {
+       "left": "Lavorare da casa è comodo, ma non si stacca mai.",
+       "right": "un'arma a doppio taglio"
+      },
+      {
+       "left": "«Non me ne intendo, eh, però ci provo.»",
+       "right": "mettere le mani avanti"
+      },
+      {
+       "left": "Il sindaco annuncia un divieto e una settimana dopo lo ritira.",
+       "right": "fare marcia indietro"
+      },
+      {
+       "left": "Dopo l'allagamento, finalmente puliscono i tombini.",
+       "right": "correre ai ripari"
+      }
+     ],
+     "explanation": "Each image judges as well as describes: a cover, a double edge, an early excuse, a retreat, a late remedy."
+    },
+    {
+     "type": "sort_buckets",
+     "id": "c1-13-l2-e05",
+     "stage": "practise",
+     "instruction": "Il colpo è già arrivato, o il giudizio deve ancora arrivare?",
+     "buckets": [
+      "il colpo è già arrivato",
+      "il giudizio deve ancora arrivare"
+     ],
+     "items": [
+      {
+       "text": "La scuola corre ai ripari.",
+       "bucket": 0
+      },
+      {
+       "text": "Prima di servire il dolce, il cuoco mette le mani avanti.",
+       "bucket": 1
+      },
+      {
+       "text": "Quest'estate sarà il banco di prova dei nuovi orari.",
+       "bucket": 1
+      },
+      {
+       "text": "Il gestore ha fatto marcia indietro sui prezzi.",
+       "bucket": 0
+      },
+      {
+       "text": "Quella telefonata è stata la goccia che ha fatto traboccare il vaso.",
+       "bucket": 0
+      },
+      {
+       "text": "«Premetto che è la prima volta che ci provo.»",
+       "bucket": 1
+      }
+     ],
+     "explanation": "Ripari, marcia indietro and the last drop look back; mani avanti and banco di prova look ahead to a verdict."
+    },
+    {
+     "type": "multiple_choice",
+     "id": "c1-13-l2-e06",
+     "stage": "practise",
+     "instruction": "Scegli il titolo giusto.",
+     "prompt": "Una palestra aveva annunciato che la domenica sarebbe rimasta chiusa. Dopo molte proteste, resterà aperta.",
+     "options": [
+      "La palestra mette le mani avanti",
+      "La palestra supera il banco di prova",
+      "La palestra fa marcia indietro",
+      "La palestra volta pagina"
+     ],
+     "answer": 2,
+     "explanation": "Fare marcia indietro: to reverse a decision already announced."
+    },
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l2-e07",
+     "stage": "practise",
+     "instruction": "Completa l'immagine.",
+     "sentence": "Gli sconti attirano clienti, ma sono un'arma a doppio ___: poi nessuno vuole più pagare il prezzo pieno.",
+     "answers": [
+      "taglio"
+     ],
+     "explanation": "Un'arma a doppio taglio cuts both ways: it helps and it harms."
+    },
+    {
+     "type": "error_correction",
+     "id": "c1-13-l2-e08",
+     "stage": "practise",
+     "instruction": "L'immagine ha una forma fissa. Correggi l'errore.",
+     "sentence": "Il bilancio è quello che è: la coperta è breve e non si può fare tutto.",
+     "answers": [
+      "Il bilancio è quello che è: la coperta è corta e non si può fare tutto."
+     ],
+     "explanation": "The fixed image is la coperta è corta: breve is used for time and texts."
+    },
+    {
+     "type": "listen_choose",
+     "id": "c1-13-l2-e09",
+     "stage": "practise",
+     "instruction": "Ascolta i due colleghi e rispondi.",
+     "audioText": "Hai sentito? Dal mese prossimo la mensa apre anche il venerdì. — Dopo un anno che lo chiediamo. Questo si chiama correre ai ripari. — Dai, meglio tardi che mai. — Vediamo. Se è la solita foglia di fico, a giugno richiude.",
+     "question": "Che cosa teme chi parla di foglia di fico?",
+     "options": [
+      "Che il venerdì il pranzo costi di più.",
+      "Che il venerdì non ci vada nessuno.",
+      "Che sia un'apertura di facciata e duri poco."
+     ],
+     "answer": 2,
+     "explanation": "A foglia di fico covers something up: an opening made to look good, which may soon end."
+    },
+    {
+     "type": "shadow",
+     "id": "c1-13-l2-e10",
+     "stage": "use",
+     "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+     "text": "La coperta è corta, e qualcuno dovrà aspettare.",
+     "translation": "There isn't enough to go round, and someone will have to wait."
+    },
+    {
+     "type": "speak_respond",
+     "id": "c1-13-l2-e11",
+     "stage": "use",
+     "instruction": "Rispondi a voce, per circa un minuto.",
+     "prompt": "Racconta un problema affrontato troppo tardi, a casa, al lavoro o nel quartiere. Usa la goccia che ha fatto traboccare il vaso, correre ai ripari e un'altra immagine della lezione.",
+     "keywords": [
+      "goccia|traboccare",
+      "ripari",
+      "coperta|marcia indietro|doppio taglio|mani avanti|foglia di fico|banco di prova",
+      "solo allora|alla fine|troppo tardi|da anni|da mesi"
+     ],
+     "modelAnswer": "Da anni la cantina del mio palazzo si allagava ogni autunno. La goccia che ha fatto traboccare il vaso è stata l'acqua in garage, con le auto dentro. Solo allora l'amministratore è corso ai ripari e ha chiamato un'impresa. Ovviamente la coperta è corta, e i soldi per la facciata sono finiti lì. Il prossimo temporale sarà il banco di prova."
+    }
+   ]
+  },
+  {
+   "id": "c1-13-l3",
+   "title": "Dire meno per dire di più",
+   "minutes": 10,
+   "goal": "You can understand and use understatement, and hear from the voice how much is really meant.",
+   "takeaway": "Non è male can be high praise; non proprio is a no. Listen to the melody, not only to the words.",
+   "exercises": [
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l3-e01",
+     "stage": "warmup",
+     "instruction": "Riscaldamento: completa con la parola ironica.",
+     "sentence": "___ se ci dà una mano! Non ha mai alzato un dito.",
+     "answers": [
+      "Figuriamoci",
+      "Figurati"
+     ],
+     "explanation": "Figuriamoci se…: there is no chance at all."
+    },
+    {
+     "type": "listen_choose",
+     "id": "c1-13-l3-e02",
+     "stage": "practise",
+     "instruction": "Ascolta: quanto è piaciuta la torta?",
+     "audioText": "Allora, questa torta? — Mah, non è male. — Non è male? L'hai finita in tre secondi! — Appunto.",
+     "question": "Quanto è piaciuta la torta a chi l'ha mangiata?",
+     "options": [
+      "Poco: la trova mediocre.",
+      "Molto, anche se non si sbilancia.",
+      "Per niente: la finisce per educazione."
+     ],
+     "answer": 1,
+     "explanation": "Appunto confirms it: finishing it at once shows what non è male meant."
+    },
+    {
+     "type": "listen_choose",
+     "id": "c1-13-l3-e03",
+     "stage": "practise",
+     "instruction": "Ascolta e rispondi.",
+     "audioText": "Allora, soddisfazione per il nuovo orario? — Soddisfazione, non proprio. Diciamo che ho visto di meglio.",
+     "question": "Che cosa pensa la seconda persona del nuovo orario?",
+     "options": [
+      "Non le piace, ma lo dice con garbo.",
+      "Le piace abbastanza.",
+      "Non l'ha ancora visto."
+     ],
+     "answer": 0,
+     "explanation": "Non proprio is a polite no, and ho visto di meglio confirms it."
+    },
+    {
+     "type": "grammar_note",
+     "id": "c1-13-l3-e04",
+     "stage": "learn",
+     "topic": "",
+     "title": "Litote e attenuazione",
+     "body": "A **litote** denies the opposite: *non è male* means it is good.\n\n| si dice | vuol dire |\n|---|---|\n| ==non è male== | è buono |\n| ==mica male!== | davvero buono |\n| ==non proprio== | no |\n| ==non è un genio== | è poco brillante |\n| ==non dico di no== | sì, volentieri |\n| ==un tantino== caro | decisamente caro |\n| ==si fa per dire== | la parola era troppo grossa |\n\n> A lively rise and fall on **male** is praise; a slow, flat **non è male…** means *so-so*. **Complimenti!** said slowly and flat is a reproach.",
+     "examples": [
+      {
+       "it": "Mica male, la vista da quassù!",
+       "en": "Not bad at all, the view from up here!"
+      },
+      {
+       "it": "Ho riposato, si fa per dire: ho traslocato tutto il giorno.",
+       "en": "I had a rest, so to speak: I spent all day moving house."
+      },
+      {
+       "it": "Il parcheggio è un tantino lontano: mezz'ora a piedi.",
+       "en": "The car park is a touch far: half an hour on foot."
+      }
+     ]
+    },
+    {
+     "type": "match_pairs",
+     "id": "c1-13-l3-e05",
+     "stage": "practise",
+     "instruction": "Abbina quello che si dice a quello che si intende.",
+     "pairs": [
+      {
+       "left": "«Non è un fulmine.»",
+       "right": "È piuttosto lento."
+      },
+      {
+       "left": "«Non dico di no a un caffè.»",
+       "right": "Lo prendo volentieri."
+      },
+      {
+       "left": "«Non nuota nell'oro.»",
+       "right": "Ha pochi soldi."
+      },
+      {
+       "left": "«Non brilla per puntualità.»",
+       "right": "Arriva spesso tardi."
+      },
+      {
+       "left": "«Non ha tutti i torti.»",
+       "right": "In buona parte ha ragione."
+      }
+     ],
+     "explanation": "Each one denies a strong word so as not to say the blunt one."
+    },
+    {
+     "type": "sort_buckets",
+     "id": "c1-13-l3-e06",
+     "stage": "practise",
+     "instruction": "Approva o critica?",
+     "buckets": [
+      "approva",
+      "critica"
+     ],
+     "items": [
+      {
+       "text": "Mica male, questo risotto!",
+       "bucket": 0
+      },
+      {
+       "text": "Non è proprio un capolavoro.",
+       "bucket": 1
+      },
+      {
+       "text": "Non mi dispiacerebbe rifarlo.",
+       "bucket": 0
+      },
+      {
+       "text": "Non brilla per simpatia.",
+       "bucket": 1
+      },
+      {
+       "text": "Non hai tutti i torti.",
+       "bucket": 0
+      },
+      {
+       "text": "Diciamo che ho mangiato di meglio.",
+       "bucket": 1
+      }
+     ],
+     "explanation": "The non does not decide: look at what is being denied."
+    },
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l3-e07",
+     "stage": "practise",
+     "instruction": "Completa: chi parla ridimensiona la parola «casa».",
+     "sentence": "Abbiamo una casa al mare, si fa per ___: una stanza con un fornello, a tre chilometri dalla spiaggia.",
+     "answers": [
+      "dire"
+     ],
+     "explanation": "Si fa per dire: the word just used is too generous."
+    },
+    {
+     "type": "transform",
+     "id": "c1-13-l3-e08",
+     "stage": "practise",
+     "instruction": "Dillo con più garbo: nega il contrario.",
+     "source": "La stanza è piccola.",
+     "cue": "La stanza non è…",
+     "answers": [
+      "La stanza non è grande.",
+      "La stanza non è proprio grande.",
+      "La stanza non è certo grande.",
+      "La stanza non è molto grande.",
+      "La stanza non è enorme.",
+      "La stanza non è proprio enorme.",
+      "La stanza non è certo enorme.",
+      "La stanza non è spaziosa.",
+      "La stanza non è proprio spaziosa.",
+      "La stanza non è molto spaziosa."
+     ],
+     "hint": "il contrario di piccola",
+     "explanation": "A litote denies the opposite quality: non è proprio grande."
+    },
+    {
+     "type": "shadow",
+     "id": "c1-13-l3-e09",
+     "stage": "use",
+     "instruction": "Ascolta e ripeti subito dopo. Fai salire e scendere la voce su male.",
+     "text": "Mica male, questo risotto! Chi l'ha fatto?",
+     "translation": "Not bad at all, this risotto! Who made it?"
+    },
+    {
+     "type": "roleplay",
+     "id": "c1-13-l3-e10",
+     "stage": "use",
+     "partnerVoice": "man",
+     "instruction": "Rispondi ad alta voce quando tocca a te.",
+     "scenario": "Un amico ti fa vedere la sua casa nuova. Vuoi dire quello che pensi con garbo, senza superlativi.",
+     "turns": [
+      {
+       "speaker": "npc",
+       "text": "Allora, che te ne pare della casa nuova? Voglio la verità."
+      },
+      {
+       "speaker": "you",
+       "text": "Guarda, non è niente male. La cucina poi è piena di luce.",
+       "hint": "Apprezza con una litote.",
+       "keywords": [
+        "non è male|niente male|mica male",
+        "luce|cucina|casa|bella|bello|luminosa"
+       ]
+      },
+      {
+       "speaker": "npc",
+       "text": "E il bagno? L'hai visto, il bagno?"
+      },
+      {
+       "speaker": "you",
+       "text": "L'ho visto. Diciamo che non è proprio enorme.",
+       "hint": "Critica con delicatezza.",
+       "keywords": [
+        "non è proprio|non proprio|diciamo|non è certo",
+        "enorme|grande|spazioso|piccolo"
+       ]
+      },
+      {
+       "speaker": "npc",
+       "text": "Eh, lo so. Però il terrazzo compensa, no?"
+      },
+      {
+       "speaker": "you",
+       "text": "Il terrazzo, mica male! Se mi inviti a cena là fuori, non dico di no.",
+       "hint": "Loda il terrazzo e accetta un invito che ancora non c'è.",
+       "keywords": [
+        "mica male|niente male|non è male",
+        "non dico di no|volentieri"
+       ]
+      },
+      {
+       "speaker": "npc",
+       "text": "Allora venerdì. Cucino io, si fa per dire: ordino le pizze."
+      }
+     ],
+     "explanation": "You praised, criticised and accepted without one strong word."
+    },
+    {
+     "type": "speak_respond",
+     "id": "c1-13-l3-e11",
+     "stage": "use",
+     "instruction": "Rispondi a voce, per circa un minuto.",
+     "prompt": "Ti chiedono com'era il film di ieri sera. Ti è piaciuto a metà. Di' che cosa funziona e che cosa no, con almeno tre attenuazioni e senza dire mai «bello» o «brutto».",
+     "keywords": [
+      "non è male|niente male|mica male",
+      "non proprio|non è proprio|non è certo",
+      "un tantino|diciamo|si fa per dire|non dico",
+      "film|attori|storia|finale"
+     ],
+     "modelAnswer": "Il film? Non è niente male, soprattutto gli attori. La storia, invece, non è proprio originale: dopo dieci minuti si capisce già tutto. E poi dura un tantino troppo, quasi tre ore. Il finale non è certo un capolavoro, però non dico di avere buttato la serata."
+    }
+   ]
+  },
+  {
+   "id": "c1-13-l4",
+   "title": "L'editoriale",
+   "minutes": 10,
+   "goal": "You can follow an opinion piece through thesis, concession, turn and close, and write one of your own.",
+   "takeaway": "Say where you stand, grant what is true, turn with però, and close on something short and concrete.",
+   "exercises": [
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l4-e01",
+     "stage": "warmup",
+     "instruction": "Riscaldamento: completa con una parola.",
+     "sentence": "___ essendo comode, le casse automatiche non piacciono a tutti.",
+     "answers": [
+      "Pur"
+     ],
+     "explanation": "Pur + gerundio: although."
+    },
+    {
+     "type": "reading",
+     "id": "c1-13-l4-e02",
+     "stage": "practise",
+     "instruction": "Leggi l'editoriale e segui le quattro mosse.",
+     "title": "Rispondo domani",
+     "passage": "Un messaggio di lavoro alle dieci di sera, una richiesta nella chat dei genitori la domenica mattina: ormai rispondere subito sembra un dovere. Non lo è, e dovremmo smettere di comportarci come se lo fosse.\n\nCerto, la velocità ha i suoi meriti. Chi ha un bambino con la febbre, o un treno cancellato, non può aspettare fino a lunedì, e poter raggiungere qualcuno in pochi secondi è una comodità a cui nessuno vuole rinunciare.\n\nIl punto, però, è un altro. La maggior parte di quei messaggi non ha nulla di urgente: riguarda una torta da portare, un documento che servirà fra un mese, una fotografia. Eppure li trattiamo tutti come emergenze, finché non distinguiamo più quelle vere.\n\nNessuna legge potrà insegnarcelo. Basterebbe un'abitudine piccola, quasi banale: scrivere quando ci fa comodo e lasciare che gli altri rispondano quando fa comodo a loro. Il silenzio di una sera non è maleducazione. Si chiama cena.",
+     "questions": [
+      {
+       "question": "Qual è la tesi?",
+       "options": [
+        "Rispondere subito è ormai una regola di buona educazione.",
+        "Di solito nessuno è tenuto a rispondere all'istante.",
+        "I messaggi di lavoro serali andrebbero vietati per legge."
+       ],
+       "answer": 1
+      },
+      {
+       "question": "A che cosa serve il paragrafo che comincia con «Certo»?",
+       "options": [
+        "A riconoscere l'obiezione prima di superarla.",
+        "A cambiare argomento.",
+        "A ritirare la tesi."
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Quale frase segna la svolta?",
+       "options": [
+        "«Si chiama cena.»",
+        "«La velocità ha i suoi meriti.»",
+        "«Il punto, però, è un altro.»"
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che effetto ha l'ultima frase?",
+       "options": [
+        "Informa che chi scrive va a tavola.",
+        "Consiglia di rispondere solo dopo cena.",
+        "Ammette che il problema non ha soluzione.",
+        "Riporta il silenzio alla normalità, con un sorriso."
+       ],
+       "answer": 3
+      }
+     ],
+     "explanation": "Thesis: Non lo è. Concession: Certo… Turn: Il punto, però, è un altro. Close: two very short sentences."
+    },
+    {
+     "type": "grammar_note",
+     "id": "c1-13-l4-e03",
+     "stage": "learn",
+     "topic": "",
+     "title": "Quattro mosse",
+     "body": "An **editoriale** takes a side, and shows that it has heard the other one.\n\n| mossa | serve a | formule |\n|---|---|---|\n| ==tesi== | prendere posizione | Non è così. / È ora di… |\n| ==concessione== | dare ragione in parte | Certo… / È vero che… / Si dirà che… |\n| ==svolta== | tornare alla tua idea | Il punto, però, è un altro. / Eppure… |\n| ==chiusa== | lasciare il segno | una frase breve e concreta |\n\n> Don't end with *ognuno la pensa come vuole*: it cancels everything you have argued.",
+     "examples": [
+      {
+       "it": "Si dirà che i tempi sono cambiati. È vero.",
+       "en": "People will say times have changed. That's true."
+      },
+      {
+       "it": "Eppure c'è un conto che nessuno fa.",
+       "en": "And yet there is a cost that nobody counts."
+      },
+      {
+       "it": "È ora di restituire la piazza a chi la attraversa a piedi.",
+       "en": "It is time to give the square back to people on foot."
+      }
+     ]
+    },
+    {
+     "type": "sort_buckets",
+     "id": "c1-13-l4-e04",
+     "stage": "practise",
+     "instruction": "Che mossa è?",
+     "buckets": [
+      "concede",
+      "fa la svolta",
+      "chiude"
+     ],
+     "items": [
+      {
+       "text": "È vero, la spesa a domicilio è una gran comodità.",
+       "bucket": 0
+      },
+      {
+       "text": "Si dirà che ognuno è libero di scegliere.",
+       "bucket": 0
+      },
+      {
+       "text": "Ma il problema sta altrove.",
+       "bucket": 1
+      },
+      {
+       "text": "Eppure c'è un conto che nessuno fa.",
+       "bucket": 1
+      },
+      {
+       "text": "Il mercato, intanto, domattina riapre. Andiamoci.",
+       "bucket": 2
+      },
+      {
+       "text": "Poi non diciamo che nessuno ci aveva avvisati.",
+       "bucket": 2
+      }
+     ],
+     "explanation": "A concession grants, a turn redirects with ma or eppure, a close looks outward and stops."
+    },
+    {
+     "type": "gap_fill",
+     "id": "c1-13-l4-e05",
+     "stage": "practise",
+     "instruction": "Completa: anticipa l'obiezione di chi legge.",
+     "sentence": "Si ___ che i ragazzi leggono poco. Ma quanto leggono gli adulti?",
+     "answers": [
+      "dirà"
+     ],
+     "hint": "dire, al futuro",
+     "explanation": "Si dirà che… brings in the objection before the reader does."
+    },
+    {
+     "type": "transform",
+     "id": "c1-13-l4-e06",
+     "stage": "practise",
+     "instruction": "Trasforma la frase in una concessione.",
+     "source": "Le casse automatiche sono veloci, ma non sanno dire buongiorno.",
+     "cue": "Per quanto…",
+     "answers": [
+      "Per quanto le casse automatiche siano veloci, non sanno dire buongiorno.",
+      "Per quanto siano veloci, le casse automatiche non sanno dire buongiorno.",
+      "Per quanto veloci, le casse automatiche non sanno dire buongiorno."
+     ],
+     "hint": "essere, al congiuntivo",
+     "explanation": "Per quanto + congiuntivo concedes and turns in one sentence, with no ma."
+    },
+    {
+     "type": "multiple_choice",
+     "id": "c1-13-l4-e07",
+     "stage": "practise",
+     "instruction": "Scegli la chiusa migliore.",
+     "prompt": "Un editoriale difende la biblioteca del quartiere, che rischia di chiudere. Come finisce?",
+     "options": [
+      "In conclusione, ognuno ha la sua opinione.",
+      "Come ho già detto, le biblioteche sono molto importanti.",
+      "Una città si riconosce anche da dove ci si può sedere senza comprare niente.",
+      "Spero che questo articolo vi sia piaciuto."
+     ],
+     "answer": 2,
+     "explanation": "A good close is concrete and adds a last angle: it does not repeat or apologise."
+    },
+    {
+     "type": "listen_choose",
+     "id": "c1-13-l4-e08",
+     "stage": "practise",
+     "instruction": "Ascolta due persone che commentano l'editoriale.",
+     "audioText": "Hai letto il pezzo sui messaggi? Secondo me concede fin troppo: il bambino con la febbre, il treno cancellato. — Ma è proprio per questo che poi gli dai retta. — Sarà. A me è rimasta in testa solo la cena.",
+     "question": "Secondo la seconda persona, a che cosa servono le concessioni?",
+     "options": [
+      "Ad allungare il testo.",
+      "A rendere più credibile chi scrive.",
+      "A dare ragione a chi non è d'accordo."
+     ],
+     "answer": 1,
+     "explanation": "Gli dai retta: you listen to someone who has first granted your point."
+    },
+    {
+     "type": "shadow",
+     "id": "c1-13-l4-e09",
+     "stage": "use",
+     "instruction": "Ascolta e ripeti subito dopo. Fai una pausa prima della svolta.",
+     "text": "Certo, la comodità conta. Il punto, però, è un altro.",
+     "translation": "Of course convenience matters. The point, though, is a different one."
+    },
+    {
+     "type": "speak_respond",
+     "id": "c1-13-l4-e10",
+     "stage": "use",
+     "instruction": "Rispondi a voce, per circa un minuto.",
+     "prompt": "«Per i regali è meglio mandare una lista dei desideri.» Prendi posizione a voce con le quattro mosse: tesi, concessione, svolta e chiusa.",
+     "keywords": [
+      "secondo me|credo|penso|non sono d'accordo",
+      "certo|è vero|si dirà",
+      "però|eppure|il punto",
+      "insomma|alla fine|meglio"
+     ],
+     "modelAnswer": "Secondo me un regalo non si ordina. Certo, le sorprese a volte finiscono in fondo a un armadio, e davanti al terzo ombrello non è facile sorridere. Il punto, però, è un altro: chi sceglie un regalo deve pensare a te, e quel pensiero vale più dell'oggetto. Insomma, meglio un ombrello di troppo."
+    },
+    {
+     "type": "free_write",
+     "id": "c1-13-l4-e11",
+     "stage": "use",
+     "prompt": "Scrivi un editoriale di 150–180 parole per il giornale del quartiere: nel supermercato le casse con una persona stanno per diventare una sola, e tutte le altre saranno automatiche. Scegli da che parte stare. Segui le quattro mosse: tesi, concessione, svolta, chiusa.",
+     "minWords": 150,
+     "checklist": [
+      "La mia tesi si capisce già nel primo paragrafo.",
+      "Ho concesso almeno un argomento vero a chi la pensa diversamente.",
+      "La svolta è segnata da una frase chiara (però, eppure, il punto è un altro).",
+      "Ho usato almeno un'immagine o un'attenuazione dell'unità.",
+      "La chiusa è breve, concreta e non ripete la tesi."
+     ],
+     "modelAnswer": "Al supermercato di via Verdi resterà una sola cassa con una persona. Le altre faranno tutto da sole, o meglio, faremo tutto noi. È una scelta sbagliata, e conviene dirlo prima che diventi un'abitudine.\n\nCerto, le casse automatiche sono comode. Chi compra un litro di latte e ha fretta non ha voglia di aspettare dietro un carrello pieno, ed è giusto che possa cavarsela in un minuto.\n\nIl punto, però, è un altro. Una cosa è poter scegliere, un'altra è non avere alternative. Per una signora di ottant'anni, o per chi ci vede poco, uno schermo che ripete «oggetto non previsto» non è proprio un aiuto. E la cassiera che chiedeva notizie del ginocchio non si sostituisce con un segnale acustico.\n\nIl supermercato parla di un servizio più moderno. Moderno, si fa per dire: il lavoro lo fa il cliente, e senza sconto. Lasciate almeno due casse con una persona. La fila, ogni tanto, è l'unico posto dove si fanno due chiacchiere."
+    }
+   ]
+  }
+ ]
+}

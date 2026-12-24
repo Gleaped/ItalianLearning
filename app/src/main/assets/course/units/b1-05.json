@@ -273,7 +273,7 @@
           "prompt": "Al mare ___ sempre molto.",
           "options": [
             "ci si diverte",
-            "si diverte",
+            "ci si divertono",
             "si si diverte",
             "ci diverte"
           ],
@@ -379,7 +379,8 @@
           "sentence": "___ la strada sulle strisce!",
           "answers": [
             "Attraversa",
-            "Attraversi"
+            "Attraversi",
+            "Attraversate"
           ],
           "hint": "to cross · a…",
           "explanation": "attraversare = to cross"

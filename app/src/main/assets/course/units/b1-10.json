@@ -302,7 +302,9 @@
           "instruction": "C'è un errore. Riscrivi la frase giusta.",
           "sentence": "Il modulo di che ho bisogno non c'è.",
           "answers": [
-            "Il modulo di cui ho bisogno non c'è."
+            "Il modulo di cui ho bisogno non c'è.",
+            "Il modulo del quale ho bisogno non c'è.",
+            "Il modulo che mi serve non c'è."
           ],
           "explanation": "After a preposition (di) the pronoun must be cui, not che."
         },
@@ -412,7 +414,8 @@
           "answers": [
             "quello che",
             "ciò che",
-            "quel che"
+            "quel che",
+            "quanto"
           ],
           "explanation": "Tutto quello che / tutto ciò che means 'everything that'."
         },
@@ -423,7 +426,9 @@
           "instruction": "C'è un errore. Riscrivi la frase giusta.",
           "sentence": "Chi vogliono iscriversi devono compilare il modulo.",
           "answers": [
-            "Chi vuole iscriversi deve compilare il modulo."
+            "Chi vuole iscriversi deve compilare il modulo.",
+            "Chi si vuole iscrivere deve compilare il modulo.",
+            "Quelli che vogliono iscriversi devono compilare il modulo."
           ],
           "explanation": "Chi always takes a singular verb: vuole, deve."
         },

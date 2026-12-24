@@ -156,7 +156,9 @@
             "Se mi chiami, ti rispondo subito.",
             "Se mi chiami ti rispondo subito.",
             "Se mi chiamerai, ti risponderò subito.",
-            "Se mi chiamerai ti risponderò subito."
+            "Se mi chiamerai ti risponderò subito.",
+            "Se mi chiami, ti risponderò subito.",
+            "Se mi chiamassi, ti risponderei subito."
           ],
           "explanation": "Never the condizionale after se: se mi chiami, ti rispondo."
         },
@@ -320,7 +322,8 @@
             "Se avessi tempo, verrei.",
             "Se avessi tempo verrei.",
             "Se avessi più tempo, verrei.",
-            "Se avessi più tempo verrei."
+            "Se avessi più tempo verrei.",
+            "Se avessi il tempo, verrei."
           ],
           "hint": "avere → avessi; venire → verrei",
           "explanation": "Realtà → ipotesi: se + congiuntivo imperfetto, then condizionale."
@@ -685,7 +688,8 @@
           "sentence": "Prenota adesso, ___ non trovi posto.",
           "answers": [
             "altrimenti",
-            "se no"
+            "se no",
+            "sennò"
           ],
           "hint": "otherwise",
           "explanation": "Altrimenti = otherwise."
@@ -831,7 +835,8 @@
           "cue": "Se…",
           "answers": [
             "Se avessi abbastanza soldi, comprerei la casa.",
-            "Se avessi abbastanza soldi comprerei la casa."
+            "Se avessi abbastanza soldi comprerei la casa.",
+            "Se avessi abbastanza soldi, comprerei casa."
           ],
           "hint": "avere → avessi; comprare → comprerei",
           "explanation": "Realtà → ipotesi: se + congiuntivo imperfetto, then condizionale."
