@@ -326,7 +326,8 @@ def worst(scores) -> float:
 HAND = "subito:1 leggere:1 correre:1 compiti:1 fermano:1 capita:1 indica:0 pagano:1 cambiano:1 reddito:1 piovere:2 internet:0 comodo:1 vincere:1 figurati:3 desidero:3 desidera:3".split()
 # Two words in one spelling, or stressed later than Wiktionary's other entry of the same spelling.
 LEAVE_OUT = set("""presentati ancora idea famiglia capitano continuano continua continuo condomini divertiti tornati limitati pero farmacia trattoria
-    capito tenere fatica seguito panino mattino aprile auguri barista usati usato usata scontrino vestiti partiti indicati comprati avevate""".split())
+    capito tenere fatica seguito panino mattino aprile auguri barista usati usato usata scontrino vestiti partiti indicati comprati avevate
+    periodo periodi qualsiasi olimpiade olimpiadi piantine macchinine amina""".split())
 
 
 def stress_in_wiktionary(dump: Path):
@@ -357,7 +358,8 @@ def stress_in_wiktionary(dump: Path):
                 ipa = re.sub(".\u032f", "", (sound.get("ipa") or "").replace("ˌ", ""))
                 if ipa.startswith("/") and ipa.count("ˈ") == 1 and " " not in ipa and plain(word) == word:
                     left = sum(c in SOUNDS for c in ipa.split("ˈ")[1])
-                    if 1 <= left <= len(nuclei(word)):
+                    # "Perìodo" has a vowel more than its spelling shows here, so counting from the end would miss.
+                    if 1 <= left <= len(nuclei(word)) and sum(c in SOUNDS for c in ipa) <= len(nuclei(word)):
                         places[word].add(nuclei(word)[-left])
                         heard = next(c for c in ipa.split("ˈ")[1] if c in SOUNDS)
                         if heard in "ɛeɔo":

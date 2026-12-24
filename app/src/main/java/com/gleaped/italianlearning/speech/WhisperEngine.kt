@@ -76,6 +76,7 @@ class WhisperEngine(context: Context) {
     fun isReady(model: WhisperModel): Boolean = WhisperNative.available && model in _state.value.installed
 
     fun refresh() {
+        WhisperModel.entries.forEach { ResumableDownload.forget(File(dir, it.fileName + ".download")) }
         _state.value = _state.value.copy(installed = WhisperModel.entries.filter { validModel(file(it)) }.toSet())
     }
 

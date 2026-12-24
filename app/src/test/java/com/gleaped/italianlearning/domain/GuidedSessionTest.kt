@@ -137,6 +137,18 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun whoeverComesEverySaturdayIsNotBackFromABreak() {
+        assertEquals(7, DayPlan.usualGap(listOf(100, 93, 86), 107))
+        assertEquals(1, DayPlan.usualGap(listOf(100), 107))
+        val weekly = day(4).copy(daysAway = 7, usualGap = 7, reviewReady = 40, knownScene = PlanItem("a2-treno", "In treno", 5))
+        for (round in 0 until 8) for (length in SessionLength.entries) {
+            val d = weekly.copy(round = round)
+            assertEquals(kinds(length, d.copy(daysAway = 0)), kinds(length, d))
+        }
+        assertEquals(StepKind.TALK, kinds(SessionLength.NORMAL, weekly.copy(daysAway = 14)).first())
+    }
+
+    @Test
     fun theLastDaysBeforeTheExamAreCalm() {
         fun before(days: Int, length: SessionLength = SessionLength.FULL) =
             DayPlan.plan(length, day(1, level = "B2").copy(examDaysLeft = days, reviewReady = 60, weakDue = 9, oralRehearsalDue = true))

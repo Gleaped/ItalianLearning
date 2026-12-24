@@ -54,6 +54,7 @@ class ParakeetEngine(context: Context) {
     private var recognizer: OfflineRecognizer? = null
 
     private fun initialState(): ParakeetState {
+        ResumableDownload.forget(File(app.filesDir, "parakeet.tar.bz2"))
         val reason = when {
             "arm64-v8a" !in Build.SUPPORTED_ABIS -> "Parakeet needs a 64-bit ARM phone."
             totalMemoryBytes() in 1 until MIN_MEMORY_BYTES ->
@@ -87,6 +88,7 @@ class ParakeetEngine(context: Context) {
         val staging = File(app.filesDir, "parakeet.part")
         val archive = File(app.filesDir, "parakeet.tar.bz2")
         val archivePart = File(app.filesDir, "parakeet.tar.bz2.part")
+        var unpacking = false
         try {
             staging.deleteRecursively()
             staging.mkdirs()
@@ -97,7 +99,10 @@ class ParakeetEngine(context: Context) {
             }
             if (free >= FREE_BYTES_FOR_ARCHIVE || archive.exists() || archivePart.exists()) {
                 ResumableDownload(URL_ARCHIVE, archive).run(onPercent = { showPercent(it * 9 / 10) }, cancelled = { false })
+                val room = StatFs(app.filesDir.absolutePath).availableBytes
+                if (room < UNPACKED_BYTES) error("it needs ${UNPACKED_BYTES / 1_000_000} MB free to unpack and the phone has ${room / 1_000_000} MB")
                 val total = archive.length()
+                unpacking = true
                 unpack(Counting(BufferedInputStream(archive.inputStream(), 1 shl 16)) { done -> showPercent((90 + done * 10 / total).toInt()) }, staging)
             } else {
                 unpackAsItArrives(staging)
@@ -115,8 +120,8 @@ class ParakeetEngine(context: Context) {
             true
         } catch (e: Exception) {
             staging.deleteRecursively()
-            // A whole archive that cannot be unpacked is of no use; a part of one is where the next attempt starts.
-            archive.delete()
+            // An archive that cannot be unpacked is of no use; one that only lacked a connection or room is kept for the next attempt.
+            if (unpacking) archive.delete()
             _state.value = _state.value.copy(
                 downloading = false,
                 error = "Could not download Parakeet (${e.message ?: "no connection"}). Try again on Wi-Fi.",
@@ -237,6 +242,9 @@ class ParakeetEngine(context: Context) {
         private const val SAMPLE_RATE = 16_000
         private const val MIN_MEMORY_BYTES = 3_500_000_000L
         private const val NEEDED_FREE_BYTES = 900_000_000L
+
+        /** The four files, and a little over. */
+        private const val UNPACKED_BYTES = 680_000_000L
         private const val FREE_BYTES_FOR_ARCHIVE = 1_400_000_000L
 
         /** Below this the phone does not hold Parakeet and Whisper at the same time. */

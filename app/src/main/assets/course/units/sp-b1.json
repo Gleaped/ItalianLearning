@@ -367,14 +367,14 @@
             },
             {
               "left": "Ci sposiamo a giugno!",
-              "right": "Che bella notizia, congratulazioni!"
+              "right": "Che bella notizia, viva gli sposi!"
             },
             {
               "left": "Domani partiamo per il mare.",
               "right": "Buone vacanze!"
             }
           ],
-          "explanation": "Auguri and congratulazioni greet good news; in bocca al lupo is for something still to be done."
+          "explanation": "Auguri and complimenti greet good news; in bocca al lupo is for something still to be done."
         },
         {
           "type": "listen_choose",
@@ -492,7 +492,7 @@
               "text": "Buongiorno! Resto qui, con qualche amico. E Lei?",
               "hint": "Di' dove passi le feste e fai la stessa domanda.",
               "keywords": [
-                "resto|rimango|vado|parto|passo|torno",
+                "resto|restiamo|rimango|sto|stiamo|sono|siamo|vado|andiamo|parto|partiamo|passo|torno|qui|casa",
                 "lei"
               ]
             },
@@ -518,7 +518,7 @@
               "text": "Certo, ci penso io. Non si preoccupi.",
               "hint": "Accetta e rassicura la vicina.",
               "keywords": [
-                "certo|volentieri|sicuro|senz'altro|va bene|nessun problema|ci penso"
+                "sì|certo|certamente|volentieri|sicuro|senz'altro|va bene|d'accordo|nessun problema|ci penso|non si preoccupi|lo ritiro|lo prendo"
               ]
             },
             {
@@ -545,8 +545,8 @@
           "prompt": "Un amico ti ha scritto che ha trovato lavoro. Lasciagli un vocale breve: fagli le congratulazioni, di' che se lo merita e proponi di festeggiare.",
           "keywords": [
             "congratulazioni|complimenti|auguri|bravo|grande",
-            "merit",
-            "festeggi|brindi|offr|cena|aperitivo|bere"
+            "meriti|merita|meritato|meritavi",
+            "festeggiare|festeggiamo|brindare|brindiamo|offro|cena|aperitivo|bere"
           ],
           "modelAnswer": "Ciao! Ho letto adesso: complimenti, che bella notizia! Te lo meriti proprio. Dobbiamo festeggiare: sabato ti va un aperitivo? Offro io."
         }
@@ -627,7 +627,7 @@
           "id": "sp-b1-l5-e04",
           "stage": "practise",
           "instruction": "Ascolta e rispondi.",
-          "audioText": "Ragazzi, si è fatto tardi, io andrei. — Di già? C'è ancora il caffè! — Eh, domani lavoro presto. — Dai, un caffè al volo e poi ti lasciamo andare. — Va bene, ma proprio al volo.",
+          "audioText": "Ragazzi, si è fatto tardi, io andrei. — Di già? C'è ancora il caffè! — Eh, domani mi alzo presto. — Dai, un caffè al volo e poi ti lasciamo andare. — Va bene, ma proprio al volo.",
           "question": "Che cosa succede alla fine?",
           "options": [
             "La prima persona resta ancora un momento.",
@@ -669,9 +669,9 @@
           "type": "sort_buckets",
           "id": "sp-b1-l5-e07",
           "stage": "practise",
-          "instruction": "Chi lo dice, l'ospite o chi ospita?",
+          "instruction": "Chi lo dice, chi è invitato o chi ospita?",
           "buckets": [
-            "l'ospite",
+            "chi è invitato",
             "chi ospita"
           ],
           "items": [
@@ -747,8 +747,8 @@
               "text": "Permesso? Tieni, ho portato una bottiglia: è solo un pensierino.",
               "hint": "Chiedi permesso e dai il regalo.",
               "keywords": [
-                "permesso|ciao|grazie",
-                "pensier|portato|per te|per voi|bottiglia|vino"
+                "permesso|ciao|grazie|buonasera",
+                "pensierino|pensiero|portato|per te|per voi|bottiglia|vino|regalo|regalino"
               ]
             },
             {
@@ -760,7 +760,7 @@
               "text": "Ma quale disordine! Che bella casa, e quanta luce!",
               "hint": "Rassicura Paolo e fai un complimento.",
               "keywords": [
-                "bella|bello|carin|accogliente|luminos|luce|complimenti"
+                "bella|bello|bellissima|bellissimo|carina|carino|accogliente|luminosa|luminoso|luce|complimenti|splendida|stupenda|piace"
               ]
             },
             {
@@ -772,8 +772,8 @@
               "text": "Davvero l'hai fatto tu? Complimenti, è stupendo.",
               "hint": "Mostra sorpresa e apprezza.",
               "keywords": [
-                "davvero|sul serio|no!|ma dai",
-                "complimenti|bello|stupendo|bravo|bravissimo"
+                "davvero|sul serio|no|ma dai|wow|l'hai fatto|incredibile|non ci credo|caspita",
+                "complimenti|bello|bellissimo|stupendo|bravo|bravissimo|splendido|fantastico|meraviglioso"
               ]
             },
             {
@@ -932,7 +932,7 @@
           "id": "sp-b1-l6-e08",
           "stage": "practise",
           "instruction": "Metti le parole in ordine.",
-          "translation": "At the gym everybody says tu to each other.",
+          "translation": "At the gym we all say tu to each other.",
           "tiles": [
             "In",
             "palestra",
@@ -949,7 +949,9 @@
           "accepted": [
             "In palestra tutti ci diamo del tu.",
             "Ci diamo tutti del tu in palestra.",
-            "Tutti ci diamo del tu in palestra."
+            "Tutti ci diamo del tu in palestra.",
+            "Tutti in palestra ci diamo del tu.",
+            "In palestra ci diamo del tu tutti."
           ]
         },
         {
@@ -991,7 +993,7 @@
               "hint": "Accetta e falle una domanda con il tu.",
               "keywords": [
                 "volentieri|certo|sì|va bene|con piacere",
-                "vieni|sei|hai|fai|conosci|abiti|ti"
+                "vieni|sei|hai|fai|conosci|abiti|ti|tu|stai|vivi|lavori|vuoi|frequenti|segui"
               ]
             },
             {
@@ -1009,7 +1011,7 @@
             },
             {
               "speaker": "npc",
-              "text": "Certo! Al massimo facciamo un altro piatto."
+              "text": "Certo! Al massimo, invece di un vaso, viene un piatto."
             }
           ],
           "explanation": "You began with si accomodi and ended with mi aiuti: the change is complete."

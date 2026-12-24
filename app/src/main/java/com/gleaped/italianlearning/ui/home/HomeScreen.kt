@@ -119,7 +119,7 @@ fun HomeScreen(
         val round by container.settings.sessionCount.collectAsStateWithLifecycle(0)
         val lastLength by container.settings.sessionLength.collectAsStateWithLifecycle(SessionLength.NORMAL)
         var chosen by rememberSaveable { mutableStateOf<SessionLength?>(null) }
-        val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway)
+        val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val input = dayInput(o, round, today)
         val planned = remember(input, length) { DayPlan.plan(length, input) }
         SessionCard(
@@ -234,6 +234,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         examDaysLeft = daysLeft,
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
+        usualGap = DayPlan.usualGap(o.activeDays, today),
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
         val drill = if (!ready) DailyDrill.EARS else {

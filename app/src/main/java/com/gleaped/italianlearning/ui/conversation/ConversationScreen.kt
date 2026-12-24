@@ -222,6 +222,8 @@ private fun ScenePlayer(
     // the same answers and the same chance give the same scene.
     val chance = rememberSaveable(round) { Random.nextInt() }
     var heardSoFar by rememberSaveable(round) { mutableStateOf<List<String>>(emptyList()) }
+    // Played to its end: after Android closed the app the scene does not begin again by itself.
+    var over by rememberSaveable(round) { mutableStateOf(false) }
     val engine = remember(scenario, round) {
         ConversationEngine(
             scenario,
@@ -232,7 +234,7 @@ private fun ScenePlayer(
         )
     }
     val messages = remember(scenario, round) { mutableStateListOf<Message>() }
-    var ended by remember(scenario, round) { mutableStateOf(false) }
+    var ended by remember(scenario, round) { mutableStateOf(over) }
     var debrief by remember(scenario, round) { mutableStateOf<Debrief?>(null) }
     // Grammar slips across the whole scene, from the dictionary; they arrive a moment after the end.
     var grammar by remember(scenario, round) { mutableStateOf<List<WritingNote>>(emptyList()) }
@@ -336,6 +338,7 @@ private fun ScenePlayer(
 
     fun finish() {
         ended = true
+        over = true
         heardSoFar = emptyList()
         onUnderWay(false)
         val d = engine.debrief()
@@ -423,6 +426,7 @@ private fun ScenePlayer(
     }
 
     LaunchedEffect(scenario, round) {
+        if (over) return@LaunchedEffect
         val before = heardSoFar
         partnerSays(engine.open().lines, slow = false, aloud = before.isEmpty())
         before.forEach { t -> learnerSaid(if (t == SKIPPED) emptyList() else t.split("\n"), skipped = t == SKIPPED, again = true) }
@@ -479,6 +483,7 @@ private fun ScenePlayer(
                     onReveal = { revealed.add(index) },
                 )
             }
+            if (over && debrief == null) PlayedCard(onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel)
             debrief?.let { DebriefCard(scenario, it, grammar, used.toList(), onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel) }
         }
         if (!ended) {
@@ -575,6 +580,30 @@ private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidde
     }
 }
 
+/** What to do once a scene is over. */
+@Composable
+private fun AfterScene(onAgain: () -> Unit, onExit: () -> Unit, onFinished: (() -> Unit)?, finishLabel: String) {
+    if (onFinished != null) {
+        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+        TextButton(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
+    } else {
+        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
+        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }
+    }
+}
+
+/** A finished scene come back to after Android closed the app: it is counted, only its details are gone. */
+@Composable
+private fun PlayedCard(onAgain: () -> Unit, onExit: () -> Unit, onFinished: (() -> Unit)?, finishLabel: String) {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Scena finita", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+            Text("You played this one to the end, and it is saved.", style = MaterialTheme.typography.bodyMedium)
+            AfterScene(onAgain, onExit, onFinished, finishLabel)
+        }
+    }
+}
+
 @Composable
 private fun DebriefCard(
     scenario: Scenario,
@@ -664,13 +693,7 @@ private fun DebriefCard(
                     }
                 }
             }
-            if (onFinished != null) {
-                Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
-                TextButton(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
-                return@Column
-            }
-            Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) { Text("Play it again") }
-            OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) { Text("Choose another scene") }
+            AfterScene(onAgain, onExit, onFinished, finishLabel)
         }
     }
 }
