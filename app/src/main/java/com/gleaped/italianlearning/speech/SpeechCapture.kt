@@ -385,6 +385,8 @@ fun SpeechCapture(
                             status = "Riascolto in italiano… (checking in Italian)"
                             val again = LongRecording.pieces(recording.samples).map { whisper.transcribe(recheck, it).orEmpty().trim() }
                             text = again.joinToString(" ").trim().ifBlank { text }
+                            // On a phone with little memory the two together could get the app closed.
+                            if (container.parakeet.shortOfMemory) whisper.release()
                         }
                     }
                 }

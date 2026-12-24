@@ -15,11 +15,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.domain.oral.SpokenAnswer
 import com.gleaped.italianlearning.domain.writing.WritingNote
 import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
@@ -37,6 +40,13 @@ fun WrittenDown(recorder: AnswerRecorder, take: Any, seconds: Int?) {
     var failed by remember(take) { mutableStateOf(false) }
     var answer by remember(take) { mutableStateOf<SpokenAnswer?>(null) }
 
+    // Leaving the app unloads the recogniser; carrying on would load it again in the background.
+    var job by remember(take) { mutableStateOf<Job?>(null) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        job?.cancel()
+        working = false
+    }
+
     // Grammar slips the dictionary can see, on top of the sure ones.
     val grammar by produceState(emptyList<WritingNote>(), answer) {
         value = answer?.let { container.dictionary.checkSpoken(listOf(it.text), it.slips.map { slip -> slip.said }).take(SpokenAnswer.MAX_SLIPS - it.slips.size) }.orEmpty()
@@ -49,7 +59,7 @@ fun WrittenDown(recorder: AnswerRecorder, take: Any, seconds: Int?) {
             onClick = {
                 working = true
                 failed = false
-                scope.launch {
+                job = scope.launch {
                     val text = container.transcriber.transcribe(file, container.settings.current())
                     if (text.isNullOrBlank()) failed = true else answer = SpokenAnswer.of(text, seconds)
                     working = false

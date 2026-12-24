@@ -12,7 +12,12 @@ data class RemoteFile(val bytes: Long, val etag: String, val modifiedMillis: Lon
  * Fetches a large file in a way that survives a lost connection: what has arrived is kept next to
  * [target] and the next attempt asks for the rest, unless the file on the server has changed since.
  */
-class ResumableDownload(private val url: String, private val target: File) {
+class ResumableDownload(
+    private val url: String,
+    private val target: File,
+    /** Room asked for besides the file itself, as a part of its size: 1 for an unpacked copy, 0 for none. */
+    private val spare: Int = 1,
+) {
     private val part = File(target.parentFile, target.name + ".part")
     private val tag = File(target.parentFile, target.name + ".etag")
 
@@ -22,6 +27,7 @@ class ResumableDownload(private val url: String, private val target: File) {
 
     /** Downloads into the target file; [onPercent] follows along and [cancelled] is asked between blocks. */
     fun run(onPercent: (Int) -> Unit, cancelled: () -> Boolean) {
+        if (finishedEarlier()) return
         var tries = 0
         while (true) {
             val before = part.length()
@@ -29,7 +35,6 @@ class ResumableDownload(private val url: String, private val target: File) {
                 fetch(onPercent, cancelled)
                 target.delete()
                 if (!part.renameTo(target)) throw IOException("no room to save the file")
-                tag.delete()
                 return
             } catch (e: IOException) {
                 // Progress was made: the line dropped, so carry on from there. Otherwise give up after a few tries.
@@ -38,6 +43,17 @@ class ResumableDownload(private val url: String, private val target: File) {
                 Thread.sleep(RETRY_MILLIS * (tries + 1))
             }
         }
+    }
+
+    /** The file arrived whole before, but the app was closed before it could be used, and the server still has the same one. */
+    private fun finishedEarlier(): Boolean {
+        if (!target.isFile || part.exists()) return false
+        val known = runCatching { tag.readText() }.getOrDefault("")
+        if (known.isEmpty()) return false
+        val remote = look(url) ?: return false
+        if (remote.etag != known || remote.bytes != target.length()) return false
+        etag = known
+        return true
     }
 
     private fun fetch(onPercent: (Int) -> Unit, cancelled: () -> Boolean) {
@@ -63,7 +79,7 @@ class ResumableDownload(private val url: String, private val target: File) {
             tag.writeText(etag)
             val total = have + connection.contentLengthLong
             // Room for the rest of the file and for its unpacked copy.
-            if (connection.contentLengthLong > 0 && target.parentFile!!.usableSpace < 2 * total - have) error("not enough free space on the phone")
+            if (connection.contentLengthLong > 0 && target.parentFile!!.usableSpace < (1 + spare) * total - have) error("not enough free space on the phone")
             connection.inputStream.use { input ->
                 java.io.FileOutputStream(part, have > 0).use { out ->
                     val buffer = ByteArray(64 * 1024)

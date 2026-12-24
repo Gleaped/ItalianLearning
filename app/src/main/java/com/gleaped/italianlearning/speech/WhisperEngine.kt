@@ -18,8 +18,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 import kotlin.coroutines.coroutineContext
 import kotlin.math.max
 import kotlin.math.min
@@ -95,31 +93,14 @@ class WhisperEngine(context: Context) {
     suspend fun download(model: WhisperModel): Boolean = withContext(Dispatchers.IO) {
         _state.value = _state.value.copy(downloading = model, percent = 0, error = null)
         dir.mkdirs()
-        val partial = File(dir, model.fileName + ".part")
+        // Kept when the line drops, so the next attempt carries on from there.
+        val partial = File(dir, model.fileName + ".download")
+        File(dir, model.fileName + ".part").delete()
         try {
-            val connection = URL(model.url).openConnection() as HttpURLConnection
-            connection.connectTimeout = 20_000
-            connection.readTimeout = 30_000
-            connection.instanceFollowRedirects = true
-            try {
-                if (connection.responseCode != 200) error("server answered ${connection.responseCode}")
-                val total = connection.contentLengthLong
-                var done = 0L
-                connection.inputStream.use { input ->
-                    partial.outputStream().use { out ->
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            val n = input.read(buffer)
-                            if (n < 0) break
-                            out.write(buffer, 0, n)
-                            done += n
-                            if (total > 0) _state.value = _state.value.copy(percent = (done * 100 / total).toInt())
-                        }
-                    }
-                }
-            } finally {
-                connection.disconnect()
-            }
+            ResumableDownload(model.url, partial, spare = 0).run(
+                onPercent = { p -> if (p != _state.value.percent) _state.value = _state.value.copy(percent = p) },
+                cancelled = { false },
+            )
             if (!validModel(partial)) error("the file was not a Whisper model")
             lock.withLock { releaseLocked() }
             file(model).delete()
@@ -131,7 +112,7 @@ class WhisperEngine(context: Context) {
             partial.delete()
             _state.value = _state.value.copy(
                 downloading = null,
-                error = "Could not download the model (${e.message ?: "no connection"}). Try again on Wi-Fi.",
+                error = "Could not download the model (${e.message ?: "no connection"}). Try again on Wi-Fi: it carries on from where it stopped.",
             )
             false
         }

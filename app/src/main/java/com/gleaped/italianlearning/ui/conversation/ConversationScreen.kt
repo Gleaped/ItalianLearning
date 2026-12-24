@@ -97,16 +97,16 @@ fun ConversationScreen(
     val container = LocalAppContainer.current
     var scenarios by remember { mutableStateOf<List<Scenario>?>(null) }
     var lines by remember { mutableStateOf(PartnerLines()) }
-    var chosen by remember { mutableStateOf<Scenario?>(null) }
     val first = remember { startScene }
+    // Kept when Android closes the app behind another one: the learner comes back to the scene, not to the list.
+    var chosenId by rememberSaveable { mutableStateOf(first) }
+    val chosen = scenarios?.firstOrNull { it.id == chosenId }
     // The level the learner picked in the list, kept while a scene is played.
     var level by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
         container.conversations.loadLog()
         lines = container.conversations.partnerLines()
-        val all = container.conversations.scenarios()
-        chosen = all.firstOrNull { it.id == first }
-        scenarios = all
+        scenarios = container.conversations.scenarios()
     }
     DisposableEffect(Unit) { onDispose { container.tts.stop() } }
 
@@ -121,7 +121,7 @@ fun ConversationScreen(
         onLeave = {
             container.tts.stop()
             underWay = false
-            if (chosen != null && first == null) chosen = null else onBack()
+            if (chosen != null && first == null) chosenId = null else onBack()
         },
     )
     // In a scene opened from the list, Back goes to the list.
@@ -142,10 +142,10 @@ fun ConversationScreen(
             when {
                 list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                 chosen != null -> ScenePlayer(
-                    plain = chosen!!, lines = lines, onUnderWay = { underWay = it }, onExit = { chosen = null }, onFinished = onFinished,
+                    plain = chosen, lines = lines, onUnderWay = { underWay = it }, onExit = { chosenId = null }, onFinished = onFinished,
                     finishLabel = finishLabel,
                 )
-                else -> ScenarioList(list, level, onLevel = { level = it }, onChoose = { chosen = it })
+                else -> ScenarioList(list, level, onLevel = { level = it }, onChoose = { chosenId = it.id })
             }
         }
     }
@@ -307,7 +307,9 @@ private fun ScenePlayer(
 
     val context = LocalContext.current
     // Listening takes the sound too, so only a loss while the partner speaks means a call or another app.
-    val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) pause() } }
+    // "Ancora" starts a new round with a new pause, so these two must always reach the present one.
+    val currentPause by rememberUpdatedState(newValue = { pause() })
+    val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) currentPause() } }
     KeepScreenOn(handsFree && !ended && !paused)
     DisposableEffect(handsFree, ended, paused) {
         if (handsFree && !ended && !paused) {
@@ -321,7 +323,7 @@ private fun ScenePlayer(
     }
     // Earbuds pulled out: the talk waits for a tap instead of going on aloud.
     LaunchedEffect(tts) {
-        tts.unplugged.drop(1).collect { if (handsFreeNow) pause() }
+        tts.unplugged.drop(1).collect { if (handsFreeNow) currentPause() }
     }
     // Leaving the app stops the partner; hands-free waits for a tap instead of listening on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { pause() }

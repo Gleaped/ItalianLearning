@@ -23,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.gleaped.italianlearning.data.settings.Settings
 import com.gleaped.italianlearning.domain.profile.LearnerName
 import com.gleaped.italianlearning.reminders.DeepLinks
+import com.gleaped.italianlearning.speech.AnswerRecorder
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.navigation.AppNavigation
 import com.gleaped.italianlearning.ui.navigation.PendingDeepLink
@@ -135,6 +136,7 @@ class MainActivity : ComponentActivity() {
         val container = (application as ItalianoApp).container
         // A lesson does not read on from a pocket; Radio and In cammino, which are meant to, have players of their own.
         container.tts.stop()
+        AnswerRecorder.interruptPlayback()
         container.appScope.launch {
             runCatching { container.whisper.release() }
             runCatching { container.parakeet.release() }
