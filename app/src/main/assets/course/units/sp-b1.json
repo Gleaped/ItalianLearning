@@ -1262,6 +1262,241 @@
           "modelAnswer": "L'altro giorno ero in treno, cerco il biglietto e... accidenti! Era a casa, sul tavolo della cucina. Che figuraccia! Per fortuna avevo la prenotazione sul telefono. La batteria era al tre per cento, ma è bastata. Meno male!"
         }
       ]
+    },
+    {
+      "id": "sp-b1-l8",
+      "added": true,
+      "title": "Fammi pensare…",
+      "minutes": 10,
+      "goal": "You can take a moment to think in Italian, without falling silent and without switching to English.",
+      "takeaway": "Allora…, dunque…, vediamo…, com'è che si dice…: Italians think aloud. Three words buy you three seconds.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l8-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il presente.",
+          "sentence": "Un attimo, ci devo pensare: non ___ (ricordarsi, io) il nome.",
+          "answers": [
+            "mi ricordo"
+          ],
+          "explanation": "Ricordarsi is reflexive here: mi ricordo, non mi ricordo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l8-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Prendere tempo",
+          "body": "| per | puoi dire |\n|---|---|\n| cominciare a pensare | ==Allora…== / ==Dunque…== / ==Vediamo…== |\n| chiedere un attimo | ==Fammi pensare.== (Lei: ==Mi faccia pensare.==) |\n| cercare una parola | ==Com'è che si dice?== / ==Ce l'ho sulla punta della lingua!== |\n| girare intorno a una parola | ==quella cosa che serve per…== / ==una specie di…== |\n| correggersi | ==cioè…== / ==anzi…== / ==volevo dire…== |\n\n> Silence sounds like: I have finished, or I'm lost. **Allora…** with a long a sounds like: wait, I'm coming.",
+          "examples": [
+            {
+              "it": "Mi serve quella cosa per aprire le bottiglie… il cavatappi!",
+              "en": "I need that thing for opening bottles… the corkscrew!"
+            },
+            {
+              "it": "Ci vediamo martedì, anzi, mercoledì.",
+              "en": "See you on Tuesday, or rather, Wednesday."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l8-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, com'è che si chiama… quella cosa per la pioggia? — L'impermeabile? — No, no, quella che si apre. — L'ombrello! — Ecco, l'ombrello. L'ho lasciato in treno.",
+          "question": "Che cosa ha perso?",
+          "options": [
+            "Un impermeabile.",
+            "Un ombrello.",
+            "Un biglietto."
+          ],
+          "answer": 1,
+          "explanation": "He forgot the word, not the conversation: quella cosa per la pioggia did the job."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l8-e04",
+          "stage": "practise",
+          "instruction": "Abbina la descrizione alla parola.",
+          "pairs": [
+            {
+              "left": "quella cosa per aprire le bottiglie",
+              "right": "il cavatappi"
+            },
+            {
+              "left": "quella cosa per tagliare la carta",
+              "right": "le forbici"
+            },
+            {
+              "left": "il posto dove si comprano le medicine",
+              "right": "la farmacia"
+            },
+            {
+              "left": "la persona che ripara i tubi",
+              "right": "l'idraulico"
+            },
+            {
+              "left": "quella cosa che si mette sotto la testa",
+              "right": "il cuscino"
+            }
+          ],
+          "explanation": "Quella cosa che serve per… gets you anywhere, even when the word is missing."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l8-e05",
+          "stage": "practise",
+          "instruction": "Correggiti: completa con una parola.",
+          "sentence": "Ci vediamo alle sette, ___, alle otto: prima devo fare la spesa.",
+          "answers": [
+            "anzi",
+            "no",
+            "cioè"
+          ],
+          "hint": "or rather · a…",
+          "explanation": "Anzi corrects what you have just said: or rather. No and cioè are heard here, too."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l8-e06",
+          "stage": "practise",
+          "instruction": "Scegli la reazione migliore.",
+          "prompt": "La tua insegnante ti fa una domanda. Conosci la risposta, ma ti serve un momento.",
+          "options": [
+            "…",
+            "Dunque, mi faccia pensare un attimo.",
+            "Sorry, one second.",
+            "Non lo so."
+          ],
+          "answer": 1,
+          "explanation": "It keeps your turn and stays in Italian. Mi faccia is the Lei form."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l8-e07",
+          "stage": "practise",
+          "instruction": "A che cosa serve?",
+          "buckets": [
+            "prendere tempo",
+            "correggersi"
+          ],
+          "items": [
+            {
+              "text": "Allora, vediamo…",
+              "bucket": 0
+            },
+            {
+              "text": "Anzi, no…",
+              "bucket": 1
+            },
+            {
+              "text": "Fammi pensare…",
+              "bucket": 0
+            },
+            {
+              "text": "Volevo dire…",
+              "bucket": 1
+            },
+            {
+              "text": "Dunque…",
+              "bucket": 0
+            },
+            {
+              "text": "No, scusa, mi sono confusa…",
+              "bucket": 1
+            }
+          ],
+          "explanation": "In real speech both come all the time, also from Italians."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l8-e08",
+          "stage": "practise",
+          "instruction": "Dillo a una persona a cui dai del Lei.",
+          "source": "Fammi pensare un attimo.",
+          "cue": "→ Lei",
+          "answers": [
+            "Mi faccia pensare un attimo."
+          ],
+          "explanation": "Fammi becomes mi faccia: with Lei the pronoun goes in front."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l8-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Aspetta, ce l'ho sulla punta della lingua!",
+          "translation": "Wait, it's on the tip of my tongue!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l8-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei da un ferramenta. Ti serve un cacciavite, ma hai dimenticato la parola.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno, mi dica! Che cosa Le serve?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno. Allora, com'è che si dice… quella cosa per le viti?",
+              "hint": "Prendi tempo e descrivi l'oggetto: serve per le viti.",
+              "keywords": [
+                "allora|dunque|vediamo|come si dice|com'è che si dice|come si chiama|non ricordo|non mi ricordo|pensare|punta della lingua|cosa",
+                "vite|viti|girare|serve per|mobile|avvitare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ah, un cacciavite! Piccolo o grande?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ecco, un cacciavite! Mi faccia pensare… piccolo, anzi, medio.",
+              "hint": "Prendi un attimo, scegli una misura e poi correggiti.",
+              "keywords": [
+                "piccolo|grande|medio",
+                "pensare|vediamo|dunque|anzi|cioè|allora|no|forse|attimo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Medio, benissimo. Sono sei euro. È per montare un mobile?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, una specie di… non è un armadio, è per i libri.",
+              "hint": "È una libreria, ma non trovi la parola. Descrivila.",
+              "keywords": [
+                "libri",
+                "specie|per|dove|quella|quel|mobile|mettere|cosa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Una libreria! Allora Le do anche una scatola di viti: nella confezione ne manca sempre una."
+            }
+          ],
+          "explanation": "Two words were missing and you still got what you needed."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l8-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Spiega come si prepara un piatto che conosci. Se ti manca una parola, prendi tempo e descrivila: non usare l'inglese.",
+          "keywords": [
+            "allora|dunque|vediamo|fammi pensare|cioè|come si dice|anzi|quella cosa|una specie",
+            "prima|poi|dopo|alla fine|si mette|si mettono|si taglia|si tagliano|si cuoce|metto|taglio|cuocio"
+          ],
+          "modelAnswer": "Allora, vediamo… Prima si tagliano le mele, sottili, e si mettono in quella cosa rotonda per i dolci… la tortiera, ecco! Poi si fa una specie di crema con le uova, lo zucchero e la farina. Dunque, il forno a centottanta gradi, per quaranta minuti. Anzi, cinquanta: il mio forno è vecchio come me."
+        }
+      ]
     }
   ],
   "vocabulary": [],

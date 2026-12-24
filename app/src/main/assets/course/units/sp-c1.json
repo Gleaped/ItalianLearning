@@ -519,6 +519,241 @@
           "modelAnswer": "Secondo me un accento è come una fotografia di famiglia: racconta da dove vieni, e non c'è motivo di nasconderla. Capisco però chi, a un colloquio, cerca di parlare in modo più neutro, perché i pregiudizi esistono ancora. Anche da noi certi accenti sembrano più eleganti di altri, e trovo che sia un'ingiustizia. L'importante è farsi capire. Per il resto, viva la varietà: una lingua senza accenti sarebbe una minestra senza sale."
         }
       ]
+    },
+    {
+      "id": "sp-c1-l4",
+      "added": true,
+      "title": "Due parole in pubblico",
+      "minutes": 10,
+      "goal": "You can stand up at a dinner, a farewell or a wedding and say something short, warm and personal.",
+      "takeaway": "Rubo solo un minuto; one small memory; un grazie; alzate i bicchieri. Three minutes of virtues are forgotten, one detail is remembered.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Se non ___ (essere) per Lucia, oggi non saremmo qui.",
+          "answers": [
+            "fosse stato",
+            "fosse"
+          ],
+          "explanation": "Se non fosse stato per, or se non fosse per: if it weren't for, had it not been for."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-c1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Un piccolo discorso in quattro mosse",
+          "body": "| mossa | si dice |\n|---|---|\n| chiedere la parola | ==Un attimo di attenzione!== / ==Vi rubo solo un minuto.== |\n| dire perché | ==Siamo qui per== salutare… / festeggiare… |\n| raccontare un ricordo | ==Chi la conosce sa che…== / ==Mi ricordo ancora di quando…== |\n| ringraziare e brindare | ==A nome di tutti, grazie.== / ==Alziamo i bicchieri: a Lucia!== |\n\n> Avoid **non sono bravo a parlare in pubblico**: everybody says it. Start with the memory instead.",
+          "examples": [
+            {
+              "it": "Vi rubo solo un minuto, poi si mangia.",
+              "en": "I'll only take a minute of your time, then we eat."
+            },
+            {
+              "it": "A nome di tutti, grazie di cuore.",
+              "en": "On behalf of everyone, heartfelt thanks."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-c1-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Un attimo di attenzione, vi rubo solo un minuto! Chi conosce Piero sa che in trent'anni non è mai arrivato in ritardo. Tranne una volta: il giorno in cui gli abbiamo organizzato una festa a sorpresa. Piero, a nome di tutti, grazie. E da lunedì, ti prego, dormi fino a tardi!",
+          "question": "Che cosa si festeggia?",
+          "options": [
+            "Il compleanno di Piero.",
+            "Il matrimonio di Piero.",
+            "L'ultimo giorno di lavoro di Piero."
+          ],
+          "answer": 2,
+          "explanation": "In trent'anni and da lunedì dormi fino a tardi: Piero is retiring."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-c1-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina l'occasione alla frase.",
+          "pairs": [
+            {
+              "left": "un matrimonio",
+              "right": "Vi auguro di ridere insieme ogni giorno."
+            },
+            {
+              "left": "una pensione",
+              "right": "Da domani la sveglia non è più un tuo problema."
+            },
+            {
+              "left": "una laurea",
+              "right": "Da oggi ti dobbiamo chiamare dottoressa!"
+            },
+            {
+              "left": "una casa nuova",
+              "right": "Che qui dentro non manchi mai il profumo di caffè."
+            },
+            {
+              "left": "un collega che cambia città",
+              "right": "L'ufficio perde una scrivania piena e guadagna un divano lontano."
+            }
+          ],
+          "explanation": "One sentence that fits only this person is worth more than ten that fit everybody."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-c1-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa l'augurio.",
+          "sentence": "Vi auguro che la vita insieme ___ (essere) lunga e leggera.",
+          "answers": [
+            "sia"
+          ],
+          "explanation": "Augurare che takes the congiuntivo: vi auguro che sia, che abbiate."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-c1-l4-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase.",
+          "prompt": "Il discorso di addio a una collega. Quale frase funziona meglio?",
+          "options": [
+            "Lucia è una persona molto professionale e competente.",
+            "Chi la conosce sa che nel suo cassetto ci sono biscotti per tutto il piano.",
+            "Non sono bravo a parlare, quindi non so che cosa dire.",
+            "Lucia ci lascia per sempre."
+          ],
+          "answer": 1,
+          "explanation": "The biscuits show her generosity without naming it. Ci lascia per sempre sounds like a funeral."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-c1-l4-e07",
+          "stage": "practise",
+          "instruction": "In quale momento del discorso?",
+          "buckets": [
+            "all'inizio",
+            "alla fine"
+          ],
+          "items": [
+            {
+              "text": "Vi rubo solo un minuto.",
+              "bucket": 0
+            },
+            {
+              "text": "Alziamo i bicchieri!",
+              "bucket": 1
+            },
+            {
+              "text": "Un attimo di attenzione, per favore!",
+              "bucket": 0
+            },
+            {
+              "text": "E adesso, a tavola!",
+              "bucket": 1
+            },
+            {
+              "text": "Per chi non mi conosce, sono la sorella della sposa.",
+              "bucket": 0
+            },
+            {
+              "text": "A nome di tutti, grazie di cuore.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "An opening asks for attention, a closing gives the room something to do: clap or drink."
+        },
+        {
+          "type": "transform",
+          "id": "sp-c1-l4-e08",
+          "stage": "practise",
+          "instruction": "Trasforma l'augurio: usa il congiuntivo.",
+          "source": "Spero di vedervi sempre così felici.",
+          "cue": "Vi auguro che la vita… (sorridere, a voi)",
+          "answers": [
+            "Vi auguro che la vita vi sorrida.",
+            "Vi auguro che la vita vi sorrida sempre."
+          ],
+          "explanation": "Augurare che + congiuntivo: sorridere gives sorrida."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-c1-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Alziamo i bicchieri: a chi c'è, e a chi avrebbe voluto esserci!",
+          "translation": "Let's raise our glasses: to those who are here, and to those who would have loved to be!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-c1-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Alla cena per la pensione di Piero la collega Ornella ti passa il microfono, a sorpresa.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Silenzio, per favore! Adesso qualcuno di noi dirà due parole per Piero. Tocca a te!"
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene, vi rubo solo un minuto.",
+              "hint": "Accetta e chiedi un momento di attenzione.",
+              "keywords": [
+                "minuto|attimo|momento|attenzione|due parole|breve|brevissimo|poche parole"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Bene, ti ascoltiamo tutti. Racconta: qual è il tuo ricordo più bello di Piero?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi ricordo ancora di quando ha riparato la macchina del caffè con una forchetta.",
+              "hint": "Racconta un piccolo ricordo preciso.",
+              "keywords": [
+                "ricordo|ricorderò|quando|quella volta|una volta|un giorno|il primo giorno|chi lo conosce|sa che",
+                "ha|era|aveva|è|abbiamo|mi|ci"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È vero! E il caffè è ancora buonissimo. Guardate, Piero sta diventando rosso. E adesso, che cosa gli auguriamo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ti auguro che ogni lunedì sia una domenica. Alziamo i bicchieri: a Piero!",
+              "hint": "Fagli un augurio e proponi un brindisi.",
+              "keywords": [
+                "auguro|auguriamo|auguri|spero|speriamo|buona pensione|che tu",
+                "bicchieri|brindiamo|brindisi|a piero|alla salute|salute|cin cin"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "A Piero! E adesso il dolce, prima che si commuova anche la cuoca."
+            }
+          ],
+          "explanation": "Attention, one memory, one wish, a toast: under a minute, and he will remember the fork."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-c1-l4-e11",
+          "stage": "use",
+          "instruction": "Parla per circa un minuto.",
+          "prompt": "Prepara un piccolo discorso per una persona a cui vuoi bene: chiedi un minuto, racconta un ricordo preciso, fai un augurio e chiudi con un brindisi.",
+          "keywords": [
+            "minuto|attimo|momento|attenzione|due parole",
+            "ricordo|quando|una volta|chi la conosce|chi lo conosce|sa che",
+            "auguro|auguriamo|auguri|spero|grazie",
+            "bicchieri|brindiamo|brindisi|salute|cin cin"
+          ],
+          "modelAnswer": "Un attimo di attenzione, vi rubo solo un minuto! Chi conosce mia zia Pina sa che a casa sua non si suona il campanello: la porta è già aperta. Mi ricordo ancora di quando, durante un temporale, ci trovò in cucina tre turisti bagnati, che avevano sbagliato indirizzo. Li fece sedere e buttò altra pasta. Uno di loro stasera è qui, ed è suo marito. Zia, ti auguro che quella porta resti aperta ancora per tanti anni. Alziamo i bicchieri: a Pina, e a chi sbaglia indirizzo!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

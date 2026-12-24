@@ -641,6 +641,249 @@
           "modelAnswer": "Ma dai, un gattino? Che carino! Magari! Purtroppo non posso: la mia casa è piccola e lavoro tutto il giorno. Chiedi a Paolo: lui ama gli animali."
         }
       ]
+    },
+    {
+      "id": "sp-a2-l5",
+      "added": true,
+      "title": "Due chiacchiere in ascensore",
+      "minutes": 10,
+      "goal": "You can make small talk with a neighbour or a colleague for one minute, and end it nicely.",
+      "takeaway": "The weather, the weekend, how tired we all are: Che freddo, eh? And to finish: Va bene, La lascio andare. Buona giornata!",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Oggi ___ (fare) un freddo terribile!",
+          "answers": [
+            "fa"
+          ],
+          "explanation": "The weather takes fare: fa freddo, fa caldo, fa bel tempo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parlare di niente, con gentilezza",
+          "body": "| momento | puoi dire |\n|---|---|\n| cominciare | ==Che freddo, eh?== / ==Finalmente un po' di sole!== |\n| continuare | ==E Lei, tutto bene?== / ==Lavora anche oggi?== |\n| rispondere | ==Eh, sì!== / ==Non me ne parli!== / ==Si tira avanti.== |\n| finire | ==Va bene, La lascio andare.== / ==Buona giornata!== |\n\n> The little ==eh?== at the end asks the other person to agree. **Non me ne parli!** means I know, it's awful. To a friend you say **non me ne parlare!**",
+          "examples": [
+            {
+              "it": "Che caldo, eh? — Non me ne parli!",
+              "en": "Hot, isn't it? — Tell me about it!"
+            },
+            {
+              "it": "Allora La lascio andare. Buona giornata!",
+              "en": "I'll let you go, then. Have a nice day!"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Buongiorno! Che pioggia, eh? — Non me ne parli, ho le scarpe piene d'acqua. — E al terzo piano, tutto bene? — Sì, sì, si tira avanti. Ecco, io scendo qui. Buona giornata!",
+          "question": "Dove sono le due persone?",
+          "options": [
+            "In ascensore.",
+            "In un negozio di scarpe.",
+            "Al mare."
+          ],
+          "answer": 0,
+          "explanation": "Al terzo piano and io scendo qui: they live in the same building and share the lift."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l5-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Che caldo, eh?",
+              "right": "Non me ne parli!"
+            },
+            {
+              "left": "Passato un buon fine settimana?",
+              "right": "Sì, sono stata al lago."
+            },
+            {
+              "left": "Finalmente venerdì!",
+              "right": "Eh, era ora!"
+            },
+            {
+              "left": "Come sta la mamma?",
+              "right": "Meglio, grazie."
+            },
+            {
+              "left": "Allora La lascio andare.",
+              "right": "Arrivederci, buona giornata!"
+            }
+          ],
+          "explanation": "The answer is short, and it always gives something back."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l5-e05",
+          "stage": "practise",
+          "instruction": "Completa: chiedi all'altra persona se è d'accordo.",
+          "sentence": "Che bella giornata, ___?",
+          "answers": [
+            "eh",
+            "vero",
+            "no"
+          ],
+          "explanation": "Eh?, vero? and no? all ask the other person to agree. Eh? is the most relaxed."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l5-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta più naturale.",
+          "prompt": "In ascensore un vicino ti dice: «Lunedì, eh?» Che cosa rispondi?",
+          "options": [
+            "No, oggi è lunedì.",
+            "Eh, già. Ci vuole un caffè!",
+            "Perché me lo chiede?",
+            "Lunedì è un giorno."
+          ],
+          "answer": 1,
+          "explanation": "He isn't asking for the date. He is saying: we are both tired, and that calls for a little sympathy."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l5-e07",
+          "stage": "practise",
+          "instruction": "La frase serve per cominciare o per finire?",
+          "buckets": [
+            "cominciare",
+            "finire"
+          ],
+          "items": [
+            {
+              "text": "Che vento, oggi!",
+              "bucket": 0
+            },
+            {
+              "text": "La lascio andare.",
+              "bucket": 1
+            },
+            {
+              "text": "Anche Lei al quarto piano?",
+              "bucket": 0
+            },
+            {
+              "text": "Mi saluti Sua moglie!",
+              "bucket": 1
+            },
+            {
+              "text": "Allora, tutto bene?",
+              "bucket": 0
+            },
+            {
+              "text": "Ci vediamo, buona serata!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "With both sets ready, one minute in a lift is never too long."
+        },
+        {
+          "type": "transform",
+          "id": "sp-a2-l5-e08",
+          "stage": "practise",
+          "instruction": "Dillo a un amico: usa il tu.",
+          "source": "Allora La lascio andare. Mi saluti la mamma!",
+          "cue": "Allora ti…",
+          "answers": [
+            "Allora ti lascio andare. Salutami la mamma!",
+            "Allora ti lascio andare, salutami la mamma!",
+            "Allora ti lascio andare. Mi saluti la mamma?"
+          ],
+          "explanation": "La becomes ti, and mi saluti becomes salutami."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Che freddo, eh? Meno male che domani è sabato!",
+          "translation": "Cold, isn't it? Thank goodness tomorrow is Saturday!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l5-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È lunedì mattina. In ascensore incontri il signor Galli, del quinto piano. Vi date del Lei.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno! Che freddo stamattina, eh?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno! Eh sì, fa freddissimo.",
+              "hint": "Saluta e di' che è vero.",
+              "keywords": [
+                "freddo|freddissimo|gelo|sì|vero|già|non me ne parli|davvero|terribile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E pensare che ieri c'era il sole! È uscito un po', nel fine settimana?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, ho fatto una passeggiata al parco. E Lei?",
+              "hint": "Racconta che cosa hai fatto e fai la stessa domanda.",
+              "keywords": [
+                "ho|sono|siamo|abbiamo|casa",
+                "lei"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Io ho provato ad aggiustare la lavatrice. Adesso ho una lavatrice rotta e un tappeto bagnato!"
+            },
+            {
+              "speaker": "you",
+              "text": "Mannaggia! Mi dispiace.",
+              "hint": "Reagisci a questo piccolo guaio.",
+              "keywords": [
+                "mannaggia|accidenti|mi dispiace|oddio|peccato|ma dai|oh no|che sfortuna|coraggio|poverino"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Eh, si tira avanti. Ecco, siamo arrivati."
+            },
+            {
+              "speaker": "you",
+              "text": "Allora buona giornata, signor Galli!",
+              "hint": "Salutalo in modo gentile.",
+              "keywords": [
+                "buona giornata|arrivederci|buon lavoro|a presto|ci vediamo|buongiorno|la lascio|salve"
+              ]
+            }
+          ],
+          "explanation": "One remark, one question back, one bit of sympathy, one goodbye. That is all small talk needs."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Incontri una vicina davanti al portone, e piove. Comincia tu: parla del tempo, falle una domanda e poi salutala.",
+          "keywords": [
+            "piove|pioggia|tempo|freddo|sole|caldo|vento",
+            "come|tutto bene|lei|va|sta|lavora",
+            "buona giornata|arrivederci|buona serata|ci vediamo|a presto|la lascio"
+          ],
+          "modelAnswer": "Buongiorno! Che pioggia, eh? E io senza ombrello! Tutto bene, Lei? E il cane, sta meglio? Ah, mi fa piacere. Allora La lascio andare. Buona giornata!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

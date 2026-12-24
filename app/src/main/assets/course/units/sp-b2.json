@@ -895,6 +895,216 @@
           "modelAnswer": "Da noi si incrociano due dita per dire: speriamo bene. Si fa prima di un esame, magari di nascosto, sotto il tavolo. Tra i gesti italiani, il mio preferito è quello della guancia: si gira l'indice come per avvitare qualcosa, e vuol dire che è buonissimo. È perfetto a tavola, perché si può fare anche con la bocca piena."
         }
       ]
+    },
+    {
+      "id": "sp-b2-l6",
+      "added": true,
+      "title": "E niente, a un certo punto…",
+      "minutes": 10,
+      "goal": "You can tell a small everyday story so that people want to hear how it ends.",
+      "takeaway": "Non sai che cosa mi è successo! opens, a un certo punto turns, e sai qual è il bello? builds up, e niente closes. The listener says: e tu?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il passato prossimo.",
+          "sentence": "Stavo per uscire quando ___ (suonare) il telefono.",
+          "answers": [
+            "è suonato",
+            "ha suonato"
+          ],
+          "explanation": "Background in the imperfetto, the event in the passato prossimo. Suonare takes essere or avere here."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "I ganci di una storia",
+          "body": "| momento | si dice |\n|---|---|\n| catturare l'attenzione | ==Non sai che cosa mi è successo!== |\n| preparare la scena | ==Praticamente, ero in fila…== |\n| la svolta | ==A un certo punto…== / ==Tutto a un tratto…== |\n| tenere sulle spine | ==E sai qual è il bello?== / ==Indovina chi era!== |\n| tagliare corto | ==Insomma, per farla breve…== |\n| chiudere | ==E niente, è finita così.== |\n\n> At the turning point many Italians jump to the present: ero lì, e a un certo punto **entra** mio zio. **E niente** doesn't mean nothing: it means that's how it is.",
+          "examples": [
+            {
+              "it": "E sai qual è il bello? Che aveva ragione lui!",
+              "en": "And do you know the best part? He was right!"
+            },
+            {
+              "it": "Insomma, per farla breve, siamo tornati a piedi.",
+              "en": "Anyway, long story short, we walked home."
+            }
+          ]
+        },
+        {
+          "type": "listen_order",
+          "id": "sp-b2-l6-e03",
+          "stage": "practise",
+          "instruction": "Ascolto: rimetti in ordine la storia.",
+          "sentences": [
+            "Non sai che cosa mi è successo ieri al supermercato!",
+            "Praticamente, ero alla cassa con il carrello pieno.",
+            "A un certo punto un bambino mi guarda e mi chiama nonna.",
+            "E sai qual è il bello? Sua madre mi ha chiesto scusa, e poi mi ha chiamato signora anche lei.",
+            "E niente, sono tornata a casa e ho comprato una crema."
+          ],
+          "question": "Ascolta le frasi e toccale nell'ordine giusto.",
+          "explanation": "Hook, scene, turning point, best part, ending: the five steps of a story told at table."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l6-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase di chi racconta alla reazione di chi ascolta.",
+          "pairs": [
+            {
+              "left": "Non sai che cosa mi è successo!",
+              "right": "Che cosa? Racconta!"
+            },
+            {
+              "left": "Indovina chi c'era!",
+              "right": "Non dirmi che era Paolo!"
+            },
+            {
+              "left": "Il cane si era mangiato la torta.",
+              "right": "No! Tutta?"
+            },
+            {
+              "left": "E io ero in pigiama, sul pianerottolo.",
+              "right": "E tu che cosa hai fatto?"
+            },
+            {
+              "left": "Insomma, è finita bene.",
+              "right": "Meno male, mi hai fatto prendere paura!"
+            }
+          ],
+          "explanation": "A good listener helps the story along. Without reactions an Italian storyteller stops and asks: mi segui?"
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l6-e05",
+          "stage": "practise",
+          "instruction": "Completa l'espressione della svolta.",
+          "sentence": "Ero in fila da mezz'ora e, a un ___ punto, si è spenta la luce.",
+          "answers": [
+            "certo"
+          ],
+          "explanation": "A un certo punto marks the moment when something changes."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l6-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase.",
+          "prompt": "Il tuo racconto è troppo lungo e gli amici guardano l'orologio. Che cosa dici?",
+          "options": [
+            "Praticamente, ricomincio.",
+            "Insomma, per farla breve: il gatto era sul tetto.",
+            "Non sai che cosa mi è successo!",
+            "Mi segui?"
+          ],
+          "answer": 1,
+          "explanation": "Per farla breve takes you straight to the end."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l6-e07",
+          "stage": "practise",
+          "instruction": "Rendi la scena più viva: usa il presente.",
+          "source": "A un certo punto è entrato mio zio e ha spento la musica.",
+          "cue": "A un certo punto entra…",
+          "answers": [
+            "A un certo punto entra mio zio e spegne la musica."
+          ],
+          "explanation": "The present brings the listener into the room. Go back to the past once the big moment is over."
+        },
+        {
+          "type": "gap_listen",
+          "id": "sp-b2-l6-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi le parole che mancano.",
+          "audioText": "Insomma, per farla breve, abbiamo dormito in macchina. E sai qual è il bello? L'albergo era lì dietro.",
+          "text": "Insomma, per farla ___, abbiamo dormito in macchina. E sai qual è il ___? L'albergo era lì dietro.",
+          "answers": [
+            "breve",
+            "bello"
+          ],
+          "explanation": "Farla breve and il bello are fixed: the la stands for the whole story."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l6-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "E sai qual è il bello? Che non se n'è accorto nessuno!",
+          "translation": "And do you know the best part? Nobody noticed!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l6-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Al bar con Luca. Ieri la porta di casa si è chiusa con te fuori, in ciabatte: raccontaglielo.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, come va? Hai una faccia… Che cosa è successo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Non sai che cosa mi è successo! Ieri sera ero sul pianerottolo, in ciabatte.",
+              "hint": "Cattura la sua attenzione e prepara la scena.",
+              "keywords": [
+                "non sai|non immagini|indovina|senti|ascolta|racconto|successo|incredibile",
+                "ero|stavo|ieri|avevo|sera|pianerottolo|ciabatte|casa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "In ciabatte? Oddio. E poi?"
+            },
+            {
+              "speaker": "you",
+              "text": "A un certo punto la porta si chiude, con le chiavi dentro!",
+              "hint": "Racconta la svolta.",
+              "keywords": [
+                "a un certo punto|tutto a un tratto|all'improvviso|improvvisamente|quando|e poi",
+                "porta|chiavi|chiude|chiusa|chiuso|dentro|fuori"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No! E tu che cosa hai fatto?"
+            },
+            {
+              "speaker": "you",
+              "text": "Insomma, per farla breve, ho suonato alla vicina. E sai qual è il bello? Aveva una copia delle chiavi!",
+              "hint": "Racconta come è finita.",
+              "keywords": [
+                "insomma|breve|alla fine|e niente|il bello|per fortuna|meno male|così|poi",
+                "ho|vicina|vicino|fabbro|pompieri|finestra|chiavi|amico|amica|abbiamo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma dai! E io che ho pagato il fabbro centoventi euro, il mese scorso. La prossima volta suono alla tua vicina!"
+            }
+          ],
+          "explanation": "You hooked him, turned the story and closed it: he had no choice but to listen."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l6-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, per circa un minuto.",
+          "prompt": "Racconta un episodio buffo, vero o inventato, in cinque passi: cattura l'attenzione, prepara la scena, racconta la svolta, di' qual è il bello e chiudi.",
+          "keywords": [
+            "non sai|non immagini|indovina|senti questa|successo|l'altro giorno|una volta|ieri",
+            "a un certo punto|tutto a un tratto|all'improvviso|quando",
+            "insomma|e niente|per farla breve|alla fine|il bello"
+          ],
+          "modelAnswer": "Senti questa. L'altro giorno ero a un matrimonio: gente elegante, fiori dappertutto. Mi siedo, saluto tutti, mi commuovo perfino un po'. A un certo punto entra la sposa, e io penso: come è cambiata Francesca! E sai qual è il bello? Non era Francesca. Avevo sbagliato chiesa. Insomma, per farla breve, al matrimonio giusto ho fatto in tempo solo per il dolce. E niente, il regalo l'ho dato a due sconosciuti, molto gentili."
+        }
+      ]
     }
   ],
   "vocabulary": [],
