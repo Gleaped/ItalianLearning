@@ -44,6 +44,12 @@
       "title": "Biblioteca di ascolto",
       "foundation": true,
       "description": "Graded listening texts from A1 to C1, four per unit, each with questions. Always open."
+    },
+    {
+      "id": "SCR",
+      "title": "Laboratorio di scrittura",
+      "foundation": true,
+      "description": "Writing tasks for C1, one a week: a different kind of text each time, with useful phrases and a model. Always open."
     }
   ],
   "units": [
@@ -1359,6 +1365,15 @@
       "summary": "4 longer reading texts at C1 (about 310 words each): the fifteen-minute city, lost property, the price of free and a farewell letter.",
       "available": true,
       "module": "let-c1"
+    },
+    {
+      "id": "scr-c1-01",
+      "level": "SCR",
+      "order": 1,
+      "title": "Una traccia a settimana: C1",
+      "summary": "Ten writing tasks (150 to 200 words): an open letter, a portrait, ironic instructions, two sides of a quarrel and more, each with a model.",
+      "available": true,
+      "module": "scr-c1"
     }
   ],
   "modules": [
@@ -1541,6 +1556,12 @@
       "level": "LET",
       "title": "Lettura B2",
       "description": "Livello B2."
+    },
+    {
+      "id": "scr-c1",
+      "level": "SCR",
+      "title": "Scrittura C1",
+      "description": "Livello C1."
     }
   ]
 }

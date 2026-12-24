@@ -14,7 +14,7 @@ data class CanDoItem(val unitId: String, val level: String, val text: String, va
  */
 object CanDo {
     /** Library tracks count texts, not abilities, so they are left out. */
-    private val SKIP_LEVELS = setOf("ASC", "LET")
+    private val SKIP_LEVELS = setOf("ASC", "LET", "SCR")
 
     private val PREFIX = Regex(
         "^(By the end( of (this|the) (unit|review))?,? |Alla fine (dell'unità|del percorso|del modulo),? )",
