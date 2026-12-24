@@ -55,10 +55,10 @@ enum class DailyDrill(val label: String, val route: String) {
         private const val A1_VERBS = "a1-04"
         private const val A1_PREPOSITIONS = "a1-06"
 
-        /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); the others need B1 grammar. */
+        /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); pronouns, connectors and the formal Lei need B1 grammar. */
         fun suited(level: String, unitDone: (String) -> Boolean = { false }): Set<DailyDrill> = when (level) {
             "A1" -> setOfNotNull(NUMBERS, EARS, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
-            "A2" -> setOf(NUMBERS, VERBS, PREPOSITIONS, EARS)
+            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS)
             else -> entries.toSet()
         }
 
