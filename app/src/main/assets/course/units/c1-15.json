@@ -259,7 +259,10 @@
             "vero",
             "no",
             "giusto",
-            "sì"
+            "sì",
+            "eh",
+            "o no",
+            "o sbaglio"
           ],
           "explanation": "Vero? or no? after a statement: the sentence falls and only the little word rises."
         },

@@ -17,14 +17,14 @@
           "id": "lib-a-c1-07-l1-e1",
           "stage": "learn",
           "title": "Ascoltare a lungo",
-          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "body": "Queste registrazioni durano più di un minuto: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
           "examples": []
         },
         {
           "type": "listen_choose",
           "id": "lib-a-c1-07-l1-e2",
           "stage": "practise",
-          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto una rotonda all'anno, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
           "question": "Chi non si aspettava di vedere, la direttrice?",
           "options": [
             "Studenti che preparano gli esami fino a tardi e chiedono silenzio.",
@@ -38,7 +38,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-07-l1-e3",
           "stage": "practise",
-          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto una rotonda all'anno, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
           "question": "Che cosa risponde alla domanda sui costi?",
           "options": [
             "Si offende, perché la trova una domanda antipatica.",
@@ -52,7 +52,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-07-l1-e4",
           "stage": "practise",
-          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto una rotonda all'anno, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
           "question": "Perché dice che chi finge di leggere «va benissimo»?",
           "options": [
             "Perché molti cercano soprattutto compagnia e un posto accogliente.",
@@ -66,7 +66,7 @@
           "type": "listen_choose",
           "id": "lib-a-c1-07-l1-e5",
           "stage": "practise",
-          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto tre lampioni, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
+          "audioText": "Buonasera, siamo in diretta. Con noi c'è Costanza Rinaldi, che dirige una biblioteca aperta fino alle due di notte. Dottoressa, ma chi viene in biblioteca alle due? — Se lo chiedeva anche il sindaco, e con meno gentilezza. Pensavamo agli studenti, e infatti sono arrivati. Quello che non avevamo previsto sono gli altri: l'autista che finisce il turno, il panettiere che non l'ha ancora cominciato, la signora che da quando è rimasta sola non riesce a dormire. — E leggono? — Alcuni. Altri fingono, e va benissimo. Una sedia comoda e qualcuno che ti saluta per nome non li dà più nessuno, gratis. — Le faccio la domanda antipatica. Il riscaldamento, le luci, il personale. Con quei soldi si potevano comprare parecchi libri. — Guardi, è una domanda giusta, non antipatica. Costiamo quanto una rotonda all'anno, l'abbiamo calcolato. Detto questo, non le dirò che ogni notte cambiamo la vita a qualcuno. Certe sere siamo io, il custode e un gatto. — E il gatto è iscritto? — Il gatto ha la tessera numero uno. — Mi dica la verità: ha mai pensato di chiudere prima? — A febbraio, sì. Poi un ragazzo mi ha chiesto se poteva restare ancora dieci minuti, perché a casa sua si litigava. Non ho più guardato l'orologio.",
           "question": "Che cosa l'ha convinta a non ridurre l'orario?",
           "options": [
             "La paura delle critiche del sindaco sui giornali.",
@@ -96,8 +96,8 @@
           "type": "flashcard",
           "id": "lib-a-c1-07-l1-c3",
           "stage": "learn",
-          "front": "il lampione",
-          "back": "street lamp"
+          "front": "la rotonda",
+          "back": "roundabout"
         },
         {
           "type": "flashcard",
@@ -121,7 +121,7 @@
           "stage": "learn",
           "front": "la tessera",
           "back": "card, membership card",
-          "example": "— Il gatto ha la tessera numero uno."
+          "example": "Il gatto ha la tessera numero uno."
         }
       ]
     },
@@ -137,7 +137,7 @@
           "id": "lib-a-c1-07-l2-e1",
           "stage": "learn",
           "title": "Ascoltare a lungo",
-          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "body": "Queste registrazioni durano più di un minuto: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
           "examples": []
         },
         {
@@ -254,7 +254,7 @@
           "id": "lib-a-c1-07-l3-e1",
           "stage": "learn",
           "title": "Ascoltare a lungo",
-          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "body": "Queste registrazioni durano più di un minuto: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
           "examples": []
         },
         {
@@ -373,7 +373,7 @@
           "id": "lib-a-c1-07-l4-e1",
           "stage": "learn",
           "title": "Ascoltare a lungo",
-          "body": "Queste registrazioni durano circa due minuti: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
+          "body": "Queste registrazioni durano più di un minuto: nessuno ricorda tutto, nemmeno in italiano.\n\n- Al primo ascolto chiediti chi parla, a chi e **che cosa vuole ottenere**.\n- Al secondo segui le svolte: *però*, *anzi*, *detto questo*.\n- Le domande chiedono anche quello che si capisce senza che nessuno lo dica.",
           "examples": []
         },
         {
@@ -493,8 +493,8 @@
       "example": "Altri fingono, e va benissimo."
     },
     {
-      "it": "il lampione",
-      "en": "street lamp"
+      "it": "la rotonda",
+      "en": "roundabout"
     },
     {
       "it": "detto questo",
@@ -509,7 +509,7 @@
     {
       "it": "la tessera",
       "en": "card, membership card",
-      "example": "— Il gatto ha la tessera numero uno."
+      "example": "Il gatto ha la tessera numero uno."
     },
     {
       "it": "condiviso",
