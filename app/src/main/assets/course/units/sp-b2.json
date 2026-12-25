@@ -1105,6 +1105,240 @@
           "modelAnswer": "Senti questa. L'altro giorno ero a un matrimonio: gente elegante, fiori dappertutto. Mi siedo, saluto tutti, mi commuovo perfino un po'. A un certo punto entra la sposa, e io penso: come è cambiata Francesca! E sai qual è il bello? Non era Francesca. Avevo sbagliato chiesa. Insomma, per farla breve, al matrimonio giusto ho fatto in tempo solo per il dolce. E niente, il regalo l'ho dato a due sconosciuti, molto gentili."
         }
       ]
+    },
+    {
+      "id": "sp-b2-l7",
+      "added": true,
+      "title": "Dai, fidati!",
+      "minutes": 10,
+      "goal": "You can talk a friend into something, answer their doubts, and give in gracefully when it is you who is convinced.",
+      "takeaway": "Dai, fidati! Ti assicuro che ne vale la pena. And when they win: Va be', mi hai convinto, or convinta.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Se non ti ___ (piacere) il film, ti offro la cena.",
+          "answers": [
+            "piacerà",
+            "piace"
+          ],
+          "explanation": "A promise about the future: se non ti piacerà, or simply se non ti piace."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l7-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Convincere senza insistere troppo",
+          "body": "| mossa | si dice |\n|---|---|\n| invitare a fidarsi | ==Dai, fidati!== / ==Dammi retta!== |\n| promettere | ==Ti assicuro che== ne vale la pena. / ==Vedrai che== ti piace. |\n| togliere un dubbio | ==Che cosa ci perdi?== / ==Male che vada…== |\n| lasciare spazio | ==Pensaci.== / ==Senza impegno.== |\n| cedere | ==Mi hai convinto.== / ==Mi hai convinta.== / ==E va bene, hai vinto!== |\n\n> **Farsi pregare** is to wait until people beg you: dai, non farti pregare! After two **no** in a row, a friend stops: **come vuoi, non insisto**.",
+          "examples": [
+            {
+              "it": "Dammi retta: prendi il treno prima.",
+              "en": "Take my advice: get the earlier train."
+            },
+            {
+              "it": "Male che vada, torniamo a casa presto.",
+              "en": "If the worst comes to the worst, we'll go home early."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b2-l7-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Vieni in montagna con noi, sabato? — Mah, non so, in montagna mi annoio. — Dai, fidati! Male che vada, mangi una polenta favolosa. — C'è la polenta? E dirlo prima no? — Allora vieni? — Mi hai convinto.",
+          "question": "Che cosa fa cambiare idea all'amico?",
+          "options": [
+            "Il panorama.",
+            "La polenta.",
+            "Il prezzo."
+          ],
+          "answer": 1,
+          "explanation": "C'è la polenta? is the turning point. E dirlo prima no? means: why didn't you say so before?"
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l7-e04",
+          "stage": "practise",
+          "instruction": "Abbina il dubbio alla risposta.",
+          "pairs": [
+            {
+              "left": "Non conosco nessuno.",
+              "right": "Ti presento tutti io!"
+            },
+            {
+              "left": "È troppo lontano.",
+              "right": "Passo a prenderti alle otto."
+            },
+            {
+              "left": "Non so ballare.",
+              "right": "Neanche noi, è quello il bello."
+            },
+            {
+              "left": "Costa troppo.",
+              "right": "Dopo le nove si entra gratis."
+            },
+            {
+              "left": "Sono a pezzi.",
+              "right": "Un'ora sola, poi ti riporto a casa."
+            }
+          ],
+          "explanation": "A good answer takes the doubt seriously and makes it smaller."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l7-e05",
+          "stage": "practise",
+          "instruction": "Completa l'espressione.",
+          "sentence": "È un'ora di strada, ma ti assicuro che ne ___ la pena.",
+          "answers": [
+            "vale"
+          ],
+          "explanation": "Ne vale la pena: it's worth it. The ne never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l7-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta migliore.",
+          "prompt": "La tua amica ha detto di no due volte, gentilmente. Che cosa dici?",
+          "options": [
+            "Allora vengo a prenderti lo stesso!",
+            "Va bene, non insisto. Se cambi idea, siamo lì.",
+            "Fai sempre così, sei noiosa.",
+            "Ma perché? Perché? Perché?"
+          ],
+          "answer": 1,
+          "explanation": "The door stays open and nobody has to explain."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b2-l7-e07",
+          "stage": "practise",
+          "instruction": "Chi parla vuole convincere o cede?",
+          "buckets": [
+            "convince",
+            "cede"
+          ],
+          "items": [
+            {
+              "text": "Dammi retta!",
+              "bucket": 0
+            },
+            {
+              "text": "E va bene, hai vinto!",
+              "bucket": 1
+            },
+            {
+              "text": "Che cosa ci perdi?",
+              "bucket": 0
+            },
+            {
+              "text": "Come faccio a dirti di no?",
+              "bucket": 1
+            },
+            {
+              "text": "Vedrai che ti piace!",
+              "bucket": 0
+            },
+            {
+              "text": "Mi hai preso per la gola!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "E va bene… with a sigh is how many Italians say yes."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l7-e08",
+          "stage": "practise",
+          "instruction": "Rendi la frase più convincente: comincia con «Ti assicuro che».",
+          "source": "Non te ne pentirai.",
+          "cue": "Ti assicuro che…",
+          "answers": [
+            "Ti assicuro che non te ne pentirai.",
+            "Ti assicuro che non te ne penti."
+          ],
+          "explanation": "Pentirsi di qualcosa: te ne pentirai. After assicurare che, a certainty, the verb stays in the indicativo."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l7-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Dai, non farti pregare: ti assicuro che ne vale la pena!",
+          "translation": "Come on, don't make me beg: I promise you it's worth it!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l7-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Vuoi portare la tua amica Sara a un corso di ballo. Lei ha mille dubbi.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Un corso di ballo? Io? Ma se inciampo anche da ferma!"
+            },
+            {
+              "speaker": "you",
+              "text": "Dai, fidati! È per principianti, vedrai che ti diverti.",
+              "hint": "Invitala a fidarsi e togli il primo dubbio.",
+              "keywords": [
+                "fidati|dai|dammi retta|ti assicuro|vedrai|ti prometto|tranquilla|non ti preoccupare",
+                "principianti|divertente|diverti|divertirai|imparare|impari|nessuno|tutti|facile|insegnante|piace|piacerà|ridere|neanche"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mah. E poi il giovedì sera sono sempre stanca morta."
+            },
+            {
+              "speaker": "you",
+              "text": "Ti capisco, ma è solo un'ora. Male che vada, andiamo a bere qualcosa.",
+              "hint": "Capisci il suo problema e fai una proposta piccola.",
+              "keywords": [
+                "un'ora|poco|breve|solo|prova|proviamo|una volta|male che vada|che cosa ci perdi|dopo|bere|mangiare|passo a prenderti|riposi|energia"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E quanto costa, questa tortura?"
+            },
+            {
+              "speaker": "you",
+              "text": "La prima lezione è gratis. Che cosa ci perdi?",
+              "hint": "Dille che la prima lezione è gratis e chiudi con una domanda.",
+              "keywords": [
+                "gratis|gratuita|niente|non costa|non si paga|offro",
+                "perdi|allora|vieni|proviamo|che ne dici|pensaci|dici|ti va|convinta"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Gratis? E va bene, mi hai convinta. Però se cado, cadi anche tu!"
+            }
+          ],
+          "explanation": "Trust, understanding, a small step, a question: she convinced herself."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l7-e11",
+          "stage": "use",
+          "instruction": "Parla per circa un minuto.",
+          "prompt": "Convinci un amico pigro a fare con te una cosa che ami: invitalo a fidarsi, rispondi a un dubbio e lasciagli una via d'uscita.",
+          "keywords": [
+            "fidati|dammi retta|ti assicuro|vedrai|dai|ti prometto",
+            "se|male che vada|lo so|capisco|ma|però",
+            "pensaci|come vuoi|senza impegno|che cosa ci perdi|non insisto|fammi sapere|che ne dici"
+          ],
+          "modelAnswer": "Senti, domenica all'alba vado a vedere i fenicotteri. Lo so, l'alba è un'ora che tu conosci solo dal lato della sera. Ma dammi retta: quando si alzano in volo tutti insieme, il cielo diventa rosa, e ti assicuro che ne vale la pena. Al caffè penso io, tu porta solo una giacca. Male che vada, dormi in macchina. Pensaci, senza impegno. Però pensaci entro sabato!"
+        }
+      ]
     }
   ],
   "vocabulary": [],

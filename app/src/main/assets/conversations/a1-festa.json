@@ -1,0 +1,534 @@
+{
+ "id": "a1-festa",
+ "title": "La festa di Giulia",
+ "level": "A1",
+ "after": "a1-08",
+ "setting": "It is Giulia's birthday and she has invited half the building. You ring the bell with a present in your hand.",
+ "goal": "Wish her a happy birthday, give her the present, take something to drink and say what music you like.",
+ "partner": "Giulia",
+ "partnerVoice": "woman",
+ "minutes": 3,
+ "start": "door",
+ "again": [
+  "Ciao, che bello, un'altra festa! Oggi è il compleanno del gatto. Vieni, vieni!"
+ ],
+ "states": [
+  {
+   "id": "door",
+   "say": [
+    "Ciao! Vieni, vieni! Che bello, sei qui!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "auguri",
+      "tanti auguri",
+      "buon compleanno",
+      "buon compleanno giulia",
+      "tanti auguri giulia"
+     ],
+     "next": "gift",
+     "reply": [
+      "Grazie, che gentile!"
+     ]
+    },
+    {
+     "match": [
+      "ciao",
+      "ciao giulia",
+      "buonasera",
+      "grazie",
+      "come stai",
+      "eccomi"
+     ],
+     "next": "wish",
+     "reply": [
+      "Ciao! La festa è in salotto."
+     ]
+    },
+    {
+     "match": [
+      "scusa",
+      "sono in ritardo",
+      "è tardi",
+      "scusa il ritardo"
+     ],
+     "next": "wish",
+     "reply": [
+      "Non fa niente! La torta è ancora intera."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Oggi è il mio compleanno!"
+   ],
+   "hint": "Wish her a happy birthday: Tanti auguri, Giulia!",
+   "model": "Ciao Giulia! Tanti auguri!",
+   "otherwise": "wish"
+  },
+  {
+   "id": "wish",
+   "say": [
+    "Sai che oggi è il mio compleanno, vero? Trent'anni!"
+   ],
+   "expect": [
+    {
+     "match": [
+      "trenta",
+      "trent'anni",
+      "giovane",
+      "anche io",
+      "ho trent'anni",
+      "ne ho",
+      "brava",
+      "complimenti",
+      "bello"
+     ],
+     "next": "gift",
+     "reply": [
+      "Eh sì, trenta! Ma il gatto dice venti."
+     ]
+    },
+    {
+     "match": [
+      "auguri",
+      "tanti auguri",
+      "buon compleanno",
+      "sì",
+      "certo",
+      "sì lo so",
+      "lo so",
+      "che bello"
+     ],
+     "next": "gift",
+     "reply": [
+      "Grazie, grazie mille!"
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "davvero",
+      "non lo so",
+      "oddio"
+     ],
+     "next": "gift",
+     "reply": [
+      "Allora adesso lo sai!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Trent'anni oggi!"
+   ],
+   "hint": "Wish her a happy birthday: Buon compleanno!",
+   "model": "Certo! Buon compleanno, Giulia!",
+   "otherwise": "gift"
+  },
+  {
+   "id": "gift",
+   "say": [
+    "E quello che cos'è? È per me?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "è per il gatto",
+      "non è per te",
+      "è per me"
+     ],
+     "next": "drink",
+     "reply": [
+      "Ah ah! Lo metto qui, con gli altri regali."
+     ]
+    },
+    {
+     "match": [
+      "libro",
+      "un libro"
+     ],
+     "next": "drink",
+     "reply": [
+      "Un libro! Mi piace molto leggere, grazie!"
+     ]
+    },
+    {
+     "match": [
+      "vino",
+      "bottiglia",
+      "una bottiglia",
+      "una bottiglia di vino"
+     ],
+     "next": "drink",
+     "reply": [
+      "Il vino! Lo apriamo subito, grazie!"
+     ]
+    },
+    {
+     "match": [
+      "fiori",
+      "dei fiori",
+      "i fiori",
+      "una pianta",
+      "pianta"
+     ],
+     "next": "drink",
+     "reply": [
+      "Che belli! Grazie, li metto nell'acqua."
+     ]
+    },
+    {
+     "match": [
+      "torta",
+      "dolci",
+      "cioccolatini",
+      "cioccolato",
+      "biscotti",
+      "gelato"
+     ],
+     "next": "drink",
+     "reply": [
+      "Che buono! Lo mangiamo dopo, tutti insieme."
+     ]
+    },
+    {
+     "match": [
+      "sciarpa",
+      "maglietta",
+      "borsa",
+      "tazza",
+      "profumo",
+      "penna",
+      "quaderno",
+      "gioco",
+      "foto",
+      "cd"
+     ],
+     "next": "drink",
+     "reply": [
+      "Che bello! Grazie mille!"
+     ]
+    },
+    {
+     "match": [
+      "non te lo dico",
+      "è un segreto",
+      "segreto",
+      "indovina"
+     ],
+     "next": "drink",
+     "reply": [
+      "Un segreto! Allora lo apro dopo, con la torta."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "è per te",
+      "un regalo",
+      "regalo",
+      "per te",
+      "ecco",
+      "sorpresa",
+      "una sorpresa",
+      "piccolo",
+      "apri",
+      "niente di speciale",
+      "un pensiero",
+      "il tuo regalo"
+     ],
+     "next": "drink",
+     "reply": [
+      "Per me? Grazie! Lo apro dopo, con la torta."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È un regalo per me?"
+   ],
+   "hint": "Give her the present: Sì, è un regalo per te! / È un libro.",
+   "model": "Sì, è per te! È un libro.",
+   "otherwise": "drink"
+  },
+  {
+   "id": "drink",
+   "say": [
+    "Che cosa bevi? Ho acqua, vino e aranciata."
+   ],
+   "expect": [
+    {
+     "match": [
+      "acqua",
+      "un bicchiere d'acqua",
+      "acqua frizzante",
+      "acqua naturale"
+     ],
+     "next": "music",
+     "reply": [
+      "Un bicchiere d'acqua, ecco."
+     ]
+    },
+    {
+     "match": [
+      "vino",
+      "un bicchiere di vino",
+      "vino rosso",
+      "vino bianco",
+      "rosso",
+      "bianco"
+     ],
+     "next": "music",
+     "reply": [
+      "Ecco il vino. È di mio zio: attenzione!"
+     ]
+    },
+    {
+     "match": [
+      "aranciata",
+      "un'aranciata",
+      "succo"
+     ],
+     "next": "music",
+     "reply": [
+      "L'aranciata, con il ghiaccio. Ecco!"
+     ]
+    },
+    {
+     "match": [
+      "niente",
+      "no",
+      "no grazie",
+      "non ho sete",
+      "dopo",
+      "più tardi"
+     ],
+     "next": "music",
+     "reply": [
+      "Va bene, più tardi."
+     ]
+    },
+    {
+     "match": [
+      "birra",
+      "caffè",
+      "tè",
+      "una birra",
+      "un caffè",
+      "un tè",
+      "coca cola"
+     ],
+     "next": "music",
+     "reply": [
+      "Mi dispiace, non c'è! Ecco un'aranciata."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie",
+      "è uguale",
+      "non lo so",
+      "tutto"
+     ],
+     "next": "music",
+     "reply": [
+      "Allora un'aranciata. Ecco!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Acqua, vino o aranciata?"
+   ],
+   "hint": "Choose a drink: Un'aranciata, grazie.",
+   "model": "Un'aranciata, grazie.",
+   "otherwise": "music"
+  },
+  {
+   "id": "music",
+   "say": [
+    "Senti la musica? Ti piace, o preferisci un'altra cosa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "non mi piace",
+      "no",
+      "brutta",
+      "non molto",
+      "preferisco",
+      "è troppo alta",
+      "troppo forte",
+      "alta",
+      "un'altra"
+     ],
+     "next": "friend",
+     "reply": [
+      "Hai ragione! La sceglie sempre mio fratello."
+     ]
+    },
+    {
+     "match": [
+      "mi piace",
+      "sì",
+      "molto",
+      "certo",
+      "bella",
+      "bellissima",
+      "tanto",
+      "rock",
+      "jazz",
+      "mi piace molto",
+      "moltissimo",
+      "balliamo",
+      "così così",
+      "abbastanza"
+     ],
+     "next": "friend",
+     "reply": [
+      "Bene! Allora dopo balliamo tutti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ti piace questa musica?"
+   ],
+   "hint": "Say what you like: Sì, mi piace molto! / No, preferisco il jazz.",
+   "model": "Sì, mi piace molto! E mi piace ballare.",
+   "otherwise": "friend",
+   "anything": true
+  },
+  {
+   "id": "friend",
+   "say": [
+    "Tu conosci qualcuno qui? Quella è Anna, una mia collega. Vuoi parlare con Anna?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "non conosco nessuno",
+      "conosco solo te",
+      "solo te",
+      "non parlo bene",
+      "dopo",
+      "più tardi",
+      "ho fame",
+      "no grazie"
+     ],
+     "next": "bye",
+     "reply": [
+      "Va bene, allora prima mangi qualcosa. La torta è lì!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "va bene",
+      "perfetto",
+      "okay",
+      "con piacere",
+      "buona idea",
+      "perché no",
+      "grazie",
+      "sì grazie",
+      "ciao anna",
+      "anna",
+      "che bello",
+      "piacere",
+      "come si chiama",
+      "ciao"
+     ],
+     "next": "bye",
+     "reply": [
+      "Anna! Vieni, c'è una persona simpatica!"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vuoi parlare con Anna?"
+   ],
+   "hint": "Say yes or no: Sì, volentieri! / Dopo, adesso ho fame.",
+   "model": "Sì, volentieri! Ciao Anna, piacere!",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Che bella festa! E fra poco c'è la torta: trenta candeline!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanti anni hai",
+    "quanti anni"
+   ],
+   "say": [
+    "Trenta! Oggi, trent'anni."
+   ]
+  },
+  {
+   "match": [
+    "dov'è il bagno",
+    "il bagno"
+   ],
+   "say": [
+    "In fondo, la porta a sinistra."
+   ]
+  },
+  {
+   "match": [
+    "chi è",
+    "chi sono",
+    "chi è quella"
+   ],
+   "say": [
+    "È Anna, una mia collega. È molto simpatica."
+   ]
+  },
+  {
+   "match": [
+    "dov'è il gatto",
+    "come si chiama il gatto",
+    "hai un gatto"
+   ],
+   "say": [
+    "Si chiama Pepe. È sotto il letto: non ama le feste."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Tanti auguri!",
+   "en": "Happy birthday!"
+  },
+  {
+   "it": "È per te!",
+   "en": "It's for you!"
+  },
+  {
+   "it": "Un'aranciata, grazie.",
+   "en": "An orange soda, thanks."
+  },
+  {
+   "it": "Mi piace molto!",
+   "en": "I like it a lot!"
+  }
+ ]
+}
