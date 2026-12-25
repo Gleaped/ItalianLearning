@@ -39,7 +39,11 @@
             "quindi",
             "per questo",
             "di conseguenza",
-            "pertanto"
+            "pertanto",
+            "per questo motivo",
+            "così",
+            "dunque",
+            "per cui"
           ],
           "explanation": "Perciò / quindi / pertanto introducono una conseguenza. Pertanto è più formale, tipico dei testi giornalistici e burocratici."
         },
@@ -587,7 +591,7 @@
             "Benché",
             "Nonostante",
             "Malgrado",
-            "Anche se"
+            "Per quanto"
           ],
           "explanation": "Sebbene / benché / nonostante + congiuntivo (sia). Anche se vuole l'indicativo: Anche se il paese è piccolo…"
         },

@@ -1282,6 +1282,11 @@
           "Ci conosciamo da dieci anni.",
           "Noi ci conosciamo da dieci anni."
         ],
+        "also": [
+          "[Ci conosciamo|Noi ci conosciamo] da [dieci|10] anni",
+          "Sono [dieci|10] anni che ci conosciamo",
+          "Da [dieci|10] anni ci conosciamo"
+        ],
         "explanation": "Da + present tense for something still going on."
       }
     },

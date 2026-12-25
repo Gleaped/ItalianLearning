@@ -213,7 +213,13 @@
           "instruction": "Riscaldamento: completa con un connettivo.",
           "sentence": "Ha detto che sarebbe venuto, ___ non si è visto nessuno.",
           "answers": [
-            "eppure"
+            "eppure",
+            "ma",
+            "però",
+            "tuttavia",
+            "invece",
+            "ma poi",
+            "e invece"
           ],
           "explanation": "Eppure marks a result that surprises you."
         },
@@ -302,7 +308,8 @@
           "instruction": "Completa la frase.",
           "sentence": "___ che lamentarci, cerchiamo una soluzione.",
           "answers": [
-            "Piuttosto"
+            "Piuttosto",
+            "Invece"
           ],
           "explanation": "Piuttosto che + infinitive means \"rather than\"."
         },

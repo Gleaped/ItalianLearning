@@ -134,7 +134,19 @@ class DictionaryLookup(private val store: DictionaryStore) {
         val forms = forms(norm, 12).map { it.first.form.let { f -> WordNormalizer.lowerKeepAccents(f) } }
         if (forms.isEmpty()) return SpellingResult(Spelling.UNKNOWN)
         val typed = WordNormalizer.lowerKeepAccents(word)
-        return if (typed in forms) SpellingResult(Spelling.KNOWN) else SpellingResult(Spelling.ACCENT, forms.first())
+        return if (typed in forms || typed == "dò" || isPast(typed)) SpellingResult(Spelling.KNOWN) else SpellingResult(Spelling.ACCENT, forms.first())
+    }
+
+    /** "si pentì", "inciampò", "sbattè": the past of a verb whose past the dictionary does not list. */
+    private fun isPast(typed: String): Boolean {
+        val stem = typed.dropLast(1)
+        val infinitive = when (typed.last()) {
+            'ò' -> "${stem}are"
+            'ì' -> "${stem}ire"
+            'è', 'é' -> "${stem}ere"
+            else -> return false
+        }
+        return stem.length > 2 && listOf(infinitive, infinitive.dropLast(1) + "si").any { v -> store.formsByNorm(v, 4).any { (_, row) -> row.pos == "verb" && row.lemma == v } }
     }
 
     fun search(query: String, maxGroups: Int = MAX_GROUPS): List<LookupGroup> {

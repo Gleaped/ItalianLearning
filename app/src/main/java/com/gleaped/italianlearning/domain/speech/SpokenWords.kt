@@ -31,7 +31,7 @@ object SpokenWords {
     private fun keys(text: String): List<String> = AnswerNormalizer.tokens(readOut(text)).map { spoken(it) }
 
     /** "9º piano, 7 €" as it is said: "nono piano, 7 euro". */
-    private fun readOut(text: String): String =
+    internal fun readOut(text: String): String =
         ORDINAL.replace(text.replace("€", " euro ")) { m ->
             val word = ORDINALS.getOrNull(m.groupValues[1].toInt() - 1) ?: return@replace m.value
             if (m.groupValues[2] == "ª") word.dropLast(1) + "a" else word

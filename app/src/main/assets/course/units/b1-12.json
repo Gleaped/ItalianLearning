@@ -250,7 +250,9 @@
           "instruction": "Scrivi il verbo.",
           "sentence": "Appena ___ il lavoro (finire, io), uscirò.",
           "answers": [
-            "avrò finito"
+            "avrò finito",
+            "finirò",
+            "finisco"
           ],
           "explanation": "Futuro anteriore for an action finished before another future action."
         },

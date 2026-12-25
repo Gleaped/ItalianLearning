@@ -859,7 +859,8 @@
           "sentence": "Non ___ per contraddirti, ma la riunione era martedì.",
           "answers": [
             "è",
-            "dico"
+            "dico",
+            "lo dico"
           ],
           "explanation": "Non è per contraddirti (or just: non per contraddirti) softens what comes next."
         },

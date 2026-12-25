@@ -1452,6 +1452,10 @@
           "Vado dal dentista domani.",
           "Domani vado dalla dentista.",
           "Io domani vado dal dentista."
+        ],
+        "also": [
+          "Domani [vado|andrò|devo andare] [dal|dalla] dentista",
+          "[Vado|Andrò] [dal|dalla] dentista domani"
         ]
       }
     },

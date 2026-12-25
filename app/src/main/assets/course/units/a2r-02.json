@@ -634,7 +634,9 @@
           "instruction": "C'è un errore. Riscrivi la frase giusta.",
           "sentence": "Alla festa c'erano molta gente.",
           "answers": [
-            "Alla festa c'era molta gente."
+            "Alla festa c'era molta gente.",
+            "Alla festa c'erano molte persone.",
+            "Alla festa c'era tanta gente."
           ],
           "explanation": "Gente is singular, so it takes c'era."
         },
@@ -1085,6 +1087,11 @@
           "Bevevo tanto caffè.",
           "Io bevevo molto caffè.",
           "Io bevevo tanto caffè."
+        ],
+        "also": [
+          "[Bevevo|Prendevo|Una volta bevevo|Prima bevevo] [molto|tanto|un sacco di|parecchio] caffè",
+          "[Bevevo|Prendevo] [molti|tanti|un sacco di] caffè",
+          "[Ero solito|Ero solita] bere [molto|tanto] caffè"
         ]
       }
     },
@@ -1101,7 +1108,9 @@
         "sentence": "Quando sono arrivato, c'erano molta gente.",
         "answers": [
           "Quando sono arrivato, c'era molta gente.",
-          "Quando sono arrivato c'era molta gente."
+          "Quando sono arrivato c'era molta gente.",
+          "Quando sono arrivato, c'erano molte persone.",
+          "Quando sono arrivato, c'era tanta gente."
         ],
         "explanation": "Molta gente is singular → c'era."
       }

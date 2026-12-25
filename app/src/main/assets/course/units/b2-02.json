@@ -1125,6 +1125,11 @@
           "Al posto tuo telefonerei al padrone di casa.",
           "Fossi in te, chiamerei il padrone di casa.",
           "Fossi in te chiamerei il padrone di casa."
+        ],
+        "also": [
+          "[Se fossi in te|Se fossi te|Se io fossi in te|Fossi in te|Al posto tuo|Al tuo posto|Io al posto tuo|Io al tuo posto], [chiamerei|telefonerei|io chiamerei] [il padrone di casa|il proprietario|la padrona di casa|il proprietario di casa]",
+          "[Se fossi in te|Fossi in te|Al posto tuo|Al tuo posto], telefonerei [al padrone di casa|al proprietario|alla padrona di casa]",
+          "Chiamerei il padrone di casa se fossi in te"
         ]
       }
     },

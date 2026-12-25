@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.speech
 import com.gleaped.italianlearning.domain.speech.SpeakerGender
 import android.speech.tts.UtteranceProgressListener
 import android.os.Looper
+import android.os.SystemClock
 import android.os.Handler
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -118,20 +119,47 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     val voices: StateFlow<List<VoiceOption>> = _voices.asStateFlow()
 
     private var baseRate = 0.9f
-    private var pending: Pair<String, Boolean>? = null
+
+    /** What was asked for while the phone's voice was still starting. */
+    private var pending: (() -> Unit)? = null
+    private var restartedAt = -RESTART_EVERY_MS
     private val italian: Locale = Locale.forLanguageTag("it-IT")
     private var installed: List<Voice> = emptyList()
     private var preferredName: String = ""
     private var mainVoice: Voice? = null
     private var secondVoice: Voice? = null
 
-    private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { result ->
-        onInit(result)
+    private val appContext = context.applicationContext
+    private var tts: TextToSpeech = newEngine()
+
+    private fun newEngine() = TextToSpeech(appContext) { result -> onInit(result) }
+
+    /** Runs what was asked for while the voice was starting; without a voice this only lets a talk go on. */
+    private fun sayPending() {
+        val waiting = pending
+        pending = null
+        waiting?.invoke()
+    }
+
+    /**
+     * Android sometimes closes the phone's voice behind the app's back, and from then on it refuses every
+     * line. It is started afresh and asked again through [retry]; false when that was tried just now.
+     */
+    private fun restart(retry: () -> Unit): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        if (now - restartedAt < RESTART_EVERY_MS) return false
+        restartedAt = now
+        runCatching { tts.shutdown() }
+        _status.value = TtsStatus.INITIALISING
+        pending = retry
+        tts = newEngine()
+        return true
     }
 
     private fun onInit(result: Int) {
         if (result != TextToSpeech.SUCCESS) {
             _status.value = TtsStatus.UNAVAILABLE
+            sayPending()
             return
         }
         val lang = tts.setLanguage(italian)
@@ -148,8 +176,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             override fun onError(utteranceId: String?) = sequenceEnded(utteranceId)
         })
         refreshVoices()
-        pending?.let { (text, slow) -> speak(text, slow) }
-        pending = null
+        sayPending()
     }
 
     /** Called on the engine's own thread; a sequence cut short by [stop] never gets here. */
@@ -303,9 +330,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
      */
     fun speak(text: String, slow: Boolean = false, second: Boolean? = null, dialogue: Boolean = false, fast: Boolean = false) {
         // The recordings are a bonus: any failure there falls through to the phone's voice.
+        pending = null
         if (runCatching { speakFromPack(text, slow, second, dialogue, fast) }.getOrDefault(false)) return
         when (_status.value) {
-            TtsStatus.INITIALISING -> pending = text to slow
+            TtsStatus.INITIALISING -> pending = { speak(text, slow, second, dialogue, fast) }
             TtsStatus.READY -> {
                 packPlayer.stop()
                 aboutToSpeak()
@@ -315,7 +343,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
                     useVoice(second = (turnVoice(index, turns, second) ?: AudioKey.autoVoice(turn)) == AudioKey.VOICE_SECOND)
                     val mode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
                     val r = tts.speak(turn, mode, null, "it-${text.hashCode()}-$index")
-                    if (r == TextToSpeech.ERROR) Log.w("TtsManager", "speak failed")
+                    if (r == TextToSpeech.ERROR) {
+                        Log.w("TtsManager", "speak failed")
+                        restart { speak(text, slow, second, dialogue, fast) }
+                        return
+                    }
                 }
             }
             TtsStatus.NO_ITALIAN_VOICE, TtsStatus.UNAVAILABLE -> Unit
@@ -370,6 +402,7 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
     fun speakSequence(lines: List<String>, slow: Boolean = false, second: Boolean? = true, partOf: String? = null, onDone: () -> Unit = {}) {
         val spoken = lines.filter { it.isNotBlank() }
         afterSequence = null
+        pending = null
         if (spoken.isEmpty()) {
             onDone()
             return
@@ -391,6 +424,10 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             }
         }.getOrDefault(false)
         if (played) return
+        if (_status.value == TtsStatus.INITIALISING) {
+            pending = { speakSequence(lines, slow, second, partOf, onDone) }
+            return
+        }
         if (_status.value != TtsStatus.READY) {
             onDone()
             return
@@ -404,7 +441,11 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
             val id = "seq-${line.hashCode()}-$index"
             if (index == spoken.lastIndex) afterSequence = id to onDone
             val r = tts.speak(line, mode, null, id)
-            if (r == TextToSpeech.ERROR && index == spoken.lastIndex) sequenceEnded(id)
+            if (r == TextToSpeech.ERROR) {
+                afterSequence = null
+                if (!restart { speakSequence(lines, slow, second, partOf, onDone) }) onDone()
+                return
+            }
         }
     }
 
@@ -421,12 +462,16 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
     fun stop() {
         afterSequence = null
+        pending = null
         packPlayer.stop()
         if (_status.value == TtsStatus.READY) tts.stop()
     }
 
     private companion object {
         const val SECOND_SPEAKER_PITCH = 0.8f
+
+        /** The phone's voice is started afresh at most this often. */
+        const val RESTART_EVERY_MS = 20_000L
 
         /** How soon after the last word other apps get their sound back. */
         const val FOCUS_CHECK_MS = 800L

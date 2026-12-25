@@ -35,9 +35,10 @@ def norm(word):
 
 
 def main():
-    words = {"ricevette", "popolari", "salutarti", "accorga", "accorgerci", "trasferirmi"}
+    words = {"ricevette", "popolari", "salutarti", "accorga", "accorgerci", "trasferirmi", "penti", "pentirsi", "inginocchio", "inginocchiarsi", "sbatte", "sbattere"}
     sources = [t for f in glob.glob(os.path.join(ROOT, "main", "assets", "**", "*.json"), recursive=True) for t in texts(json.load(open(f, encoding="utf-8")))]
     sources += open(os.path.join(OUT, "slips.txt"), encoding="utf-8").read().split("\n")[1:]
+    sources += open(os.path.join(OUT, "right.txt"), encoding="utf-8").read().split("\n")[1:]
     for text in sources:
         words.update(norm(w) for w in re.findall(r"[^\W\d_]+", text))
     # What the look-up tries for a word it does not have (Enclitics.kt, DictionaryLookup.forms).
