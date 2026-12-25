@@ -113,6 +113,11 @@ object ExamPlan {
      */
     fun simulationWeek(daysLeft: Int): Boolean = daysLeft in 26..32 || daysLeft in 10..14
 
+    /** Whether to suggest a simulation today, [daysSince] days after a part of one was last done: once in each of those weeks. */
+    fun simulationDue(daysLeft: Int, daysSince: Int?): Boolean = simulationWeek(daysLeft) && (daysSince == null || daysSince > SIMULATION_REST_DAYS)
+
+    private const val SIMULATION_REST_DAYS = 7
+
     /** Lessons still to do on the path to B2. */
     fun remainingLessons(levels: List<CourseProgress.LevelProgress>): Int =
         levels.filter { it.levelId in PATH_LEVELS }.sumOf { (it.total - it.completed).coerceAtLeast(0) }

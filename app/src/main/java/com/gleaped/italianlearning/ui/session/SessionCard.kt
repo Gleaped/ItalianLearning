@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -47,7 +48,7 @@ fun SessionCard(
     onLength: (SessionLength) -> Unit,
     doneToday: Boolean,
     /** What to look forward to in the next session, for "Domani". */
-    tomorrow: String?,
+    tomorrow: SessionStep?,
     onStart: () -> Unit,
     onResume: () -> Unit,
     onEnd: () -> Unit,
@@ -71,7 +72,12 @@ fun SessionCard(
                 doneToday && !more -> {
                     Title("Per oggi è fatta")
                     Text("You're done for today.", style = MaterialTheme.typography.bodyMedium)
-                    if (tomorrow != null) Text("Domani: $tomorrow", style = MaterialTheme.typography.bodyLarge)
+                    if (tomorrow != null) {
+                        Column {
+                            Text("Domani: ${tomorrow.title}", style = MaterialTheme.typography.bodyLarge)
+                            About(tomorrow, minutes = false)
+                        }
+                    }
                     if (planned.isNotEmpty()) TextButton(onClick = { more = true }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) { Text("Ancora un po'? A little more") }
                 }
                 else -> {
@@ -110,19 +116,40 @@ private fun BigButton(text: String, onClick: () -> Unit) {
     Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(text) }
 }
 
+/** What a step is, in English and small: its Italian name alone does not say. */
+@Composable
+private fun About(step: SessionStep, minutes: Boolean = true) {
+    Text(
+        if (minutes) "${step.about} · ${step.minutes} min" else step.about,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
 @Composable
 private fun StepList(steps: List<SessionStep>, doneCount: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(Modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         steps.forEachIndexed { i, step ->
             val done = i < doneCount
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (done) "✓" else "${i + 1}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            // One item for a screen reader: number, name, what it is.
+            Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    step.label,
+                    if (done) "✓" else "${i + 1}",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onPrimaryContainer,
-                    fontWeight = if (i == doneCount) FontWeight.SemiBold else FontWeight.Normal,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.widthIn(min = 18.dp),
                 )
+                Column {
+                    Text(
+                        step.title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onPrimaryContainer,
+                        fontWeight = if (i == doneCount) FontWeight.SemiBold else FontWeight.Normal,
+                    )
+                    // What is done needs no more explaining.
+                    if (!done) About(step)
+                }
             }
         }
     }
