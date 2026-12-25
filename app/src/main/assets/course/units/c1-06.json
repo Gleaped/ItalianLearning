@@ -1078,6 +1078,9 @@
           "Non andartene!",
           "Non andare via!"
         ],
+        "also": [
+          "[Non te ne andare|Non andartene|Non andare via|Non andar via|Non te ne andare via|Non andartene via]"
+        ],
         "instruction": "Traduci in italiano (tu)."
       }
     }

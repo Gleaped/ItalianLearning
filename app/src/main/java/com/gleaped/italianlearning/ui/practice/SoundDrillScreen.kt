@@ -27,6 +27,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -100,15 +101,21 @@ fun SoundDrillScreen(
         if (onFinished != null && contrasts.isNotEmpty() && trials.isEmpty()) start(null)
     }
 
+    CountAnswers(if (picked >= 0) index + 1 else index)
+
+    /** The time listened, up to the last answer given. */
+    fun countTime() {
+        val done = if (picked >= 0) index + 1 else index
+        val spent = ((SystemClock.elapsedRealtime() - started) / 1000).coerceIn(0, 30L * done)
+        if (done > 0) container.appScope.launch { container.settings.addSoundSeconds(spent) }
+    }
+
     fun endRound() {
         finished = true
-        val spent = ((SystemClock.elapsedRealtime() - started) / 1000).coerceIn(0, 30L * trials.size)
-        val answers = trials.size
-        container.appScope.launch {
-            container.settings.addSoundSeconds(spent)
-            container.learning.recordExtraPractice(answers)
-        }
+        countTime()
     }
+    // A round left halfway trained the ear too.
+    DisposableEffect(Unit) { onDispose { if (trials.isNotEmpty() && !finished) countTime() } }
 
     Scaffold(
         topBar = {

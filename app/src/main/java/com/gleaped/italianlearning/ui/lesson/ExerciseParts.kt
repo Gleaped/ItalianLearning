@@ -192,6 +192,7 @@ fun AnswerField(
                         onDone()
                     }
                 },
+                onSend = { if (value.isNotBlank()) onDone() },
                 onNext = { focusManager.moveFocus(FocusDirection.Next) },
             ),
             modifier = Modifier.fillMaxWidth().then(

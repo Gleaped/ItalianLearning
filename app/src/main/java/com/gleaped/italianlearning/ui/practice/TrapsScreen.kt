@@ -93,9 +93,7 @@ fun TrapsScreen(
         states = repo.states()
         phase = TrapPhase.SETUP
     }
-    LaunchedEffect(phase) {
-        if (phase == TrapPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     fun start() {
         hint = null

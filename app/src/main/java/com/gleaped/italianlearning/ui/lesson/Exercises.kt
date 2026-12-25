@@ -55,6 +55,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -537,7 +538,7 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         } else {
             Text(e.source, style = MaterialTheme.typography.titleLarge)
         }
-        AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian)
+        AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian, imeAction = ImeAction.Done)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         if (!e.fromItalian) {
             SayInstead(answered, e.answers + also, allowSlip = true, freedom = Freedom.MEANING) { heard ->
@@ -617,7 +618,7 @@ private fun ErrorCorrectionView(e: ErrorCorrection, answered: Boolean, actions: 
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         LookupText(e.sentence, style = MaterialTheme.typography.titleLarge)
-        AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "Corrected sentence", singleLine = false, minLines = 2)
+        AnswerField(input, { input = it }, enabled = !answered, onDone = { if (input != e.sentence) check() }, label = "Corrected sentence", singleLine = false, minLines = 2, imeAction = ImeAction.Done)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         SayInstead(answered, e.answers, freedom = Freedom.FORM) { heard ->
             input = heard
@@ -637,7 +638,7 @@ private fun ListenTranscribeView(e: ListenTranscribe, answered: Boolean, autoPla
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ListenControls(e.audioText, autoPlay = autoPlay, revealAfterAnswer = false, slowByDefault = e.slow)
-        AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "What did you hear?", singleLine = false, minLines = 2)
+        AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "What did you hear?", singleLine = false, minLines = 2, imeAction = ImeAction.Done)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
     }
 }
@@ -728,12 +729,14 @@ internal fun SpeakOrType(
     patience: Patience = Patience.REPEATING,
     /** See [SpeechFallbackRow]. */
     between: (@Composable () -> Unit)? = null,
+    /** Whether the learner types instead of speaking; passed in where the choice must outlast this one answer. */
+    typingChosen: MutableState<Boolean> = remember { mutableStateOf(!speechEnabled) },
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     // "Can't talk now" applies at once, also to the step on screen.
     val quiet = QuietSpeech.active(settings?.quietSpeechUntilMillis ?: 0L, System.currentTimeMillis())
-    var chosenTyping by remember { mutableStateOf(!speechEnabled) }
+    var chosenTyping by typingChosen
     val typing = chosenTyping || quiet
     var unavailableReason by remember { mutableStateOf<String?>(null) }
     var input by remember { mutableStateOf("") }
@@ -786,6 +789,8 @@ internal fun SpeakOrType(
                     label = "Type your answer in Italian",
                     singleLine = false,
                     minLines = if (clearAfterAnswer) 1 else 2,
+                    // In a conversation the keyboard stays open for the next answer.
+                    imeAction = if (clearAfterAnswer) ImeAction.Send else ImeAction.Done,
                 )
             }
             if (clearAfterAnswer) {
@@ -1044,8 +1049,10 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
                 value = inputs[i],
                 onValueChange = { inputs[i] = it },
                 enabled = !answered,
-                onDone = { if (i == e.answers.lastIndex) check() },
+                // The keyboard's key marks only a text with every gap filled, as the button does.
+                onDone = { if (inputs.all { it.isNotBlank() }) check() },
                 label = "Word ${i + 1}",
+                imeAction = if (i == e.answers.lastIndex) ImeAction.Done else ImeAction.Next,
             )
         }
         CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
@@ -1171,8 +1178,10 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
                     value = inputs[i],
                     onValueChange = { inputs[i] = it },
                     enabled = !answered,
-                    onDone = { if (i == e.gaps.lastIndex) check() },
+                    // The keyboard's key marks only a text with every gap filled, as the button does.
+                    onDone = { if (inputs.all { it.isNotBlank() }) check() },
                     label = "Gap ${i + 1}",
+                    imeAction = if (i == e.gaps.lastIndex) ImeAction.Done else ImeAction.Next,
                 )
             }
         }
@@ -1208,6 +1217,8 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
     val transcript = remember(e) { mutableStateListOf<RoleplayLine>() }
     val verdicts = remember(e) { mutableStateListOf<Verdict>() }
     var awaitingNext by remember(e) { mutableStateOf(false) }
+    // "Type instead" once is enough for the whole talk.
+    val typingChosen = remember(e) { mutableStateOf(!speechEnabled) }
 
     val current = e.turns.getOrNull(turn)
     LaunchedEffect(turn) {
@@ -1231,8 +1242,12 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
         if (turn + 1 >= e.turns.size) {
             revealAll()
             turn = e.turns.size
-            val overall = Grader.combine(verdicts.toList())
-            actions.answer(Feedback(overall, note = "Conversation finished."))
+            if (verdicts.isEmpty()) {
+                // Every turn was passed over: there is nothing to mark, so it is not called right.
+                actions.continueWith(null)
+            } else {
+                actions.answer(Feedback(Grader.combine(verdicts.toList()), note = "Conversation finished."))
+            }
         } else {
             turn += 1
         }
@@ -1258,6 +1273,7 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
                     speechEnabled = speechEnabled,
                     expected = current.text.takeIf { current.keywords.isEmpty() },
                     patience = if (current.keywords.isEmpty()) Patience.REPEATING else Patience.TALKING,
+                    typingChosen = typingChosen,
                     onResponses = { alternatives ->
                         val exact = current.keywords.isEmpty()
                         val verdict = if (exact) {

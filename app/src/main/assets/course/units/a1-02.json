@@ -325,6 +325,9 @@
           "answers": [
             "un caffè e una pizza"
           ],
+          "also": [
+            "un caffè ed una pizza"
+          ],
           "explanation": "Caffè is masculine (un), pizza is feminine (una)."
         },
         {

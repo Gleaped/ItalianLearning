@@ -79,7 +79,10 @@ import androidx.compose.material3.Surface
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
 import com.gleaped.italianlearning.domain.srs.SpokenRecall
@@ -123,6 +126,9 @@ data class ReviewUiState(
 private val SrsCardEntity.isNew: Boolean get() = lastReviewedEpochDay == null && firstReviewedEpochDay == null
 
 class ReviewViewModel(private val container: AppContainer) : ViewModel() {
+    /** A rating is kept even when the learner leaves the screen at that very moment. */
+    private val saving: CoroutineScope = container.appScope + Dispatchers.Main.immediate
+
     private val _state = MutableStateFlow(ReviewUiState())
     val state: StateFlow<ReviewUiState> = _state.asStateFlow()
 
@@ -229,7 +235,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     fun undo() {
         val (previous, original) = beforeLastRating ?: return
         beforeLastRating = null
-        viewModelScope.launch {
+        saving.launch {
             container.learning.undoReview(original)
             _state.value = previous.copy(setBreak = false, canUndo = false)
         }
@@ -245,7 +251,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         val s = _state.value
         if (s.current?.id != card.id) return
         _state.value = s.copy(queue = listOf(card.copy(example = text)) + s.queue.drop(1))
-        viewModelScope.launch { container.learning.setOwnExample(card.id, text) }
+        saving.launch { container.learning.setOwnExample(card.id, text) }
     }
 
     fun rate(rating: Rating) {
@@ -260,7 +266,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         // Hide the rating buttons immediately so a double tap cannot rate twice.
         _state.value = s.copy(revealed = false, grammarDone = false, grammarFeedback = null)
         GuidedSessionHolder.touch()
-        viewModelScope.launch {
+        saving.launch {
             val updated = container.learning.review(card, rating)
             // A word that used to slip and was still there on a later day is worth showing at the end of the session.
             val slipped = card.lapses > 0 || (card.repetitions == 0 && card.lastReviewedEpochDay != null)

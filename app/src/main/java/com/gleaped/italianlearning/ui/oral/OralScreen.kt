@@ -72,7 +72,12 @@ private enum class Step { INTRO, PREPARE, SPEAK, REVIEW, DONE }
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OralScreen(onBack: () -> Unit) {
+fun OralScreen(
+    onBack: () -> Unit,
+    /** Set when this is a step of the day's session: what comes after it, under [finishLabel]. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -232,7 +237,8 @@ fun OralScreen(onBack: () -> Unit) {
                             }
                             container.appScope.launch { container.learning.recordExtraPractice(1) }
                             scores.clear()
-                            recorder.stopPlayback()
+                            // Gone with its task: a next one spoken without recording must not play this one back.
+                            recorder.release()
                             if (last) {
                                 step = Step.DONE
                             } else {
@@ -246,7 +252,7 @@ fun OralScreen(onBack: () -> Unit) {
 
                 Step.DONE -> {
                     Text("Round finished", style = MaterialTheme.typography.titleLarge)
-                    val all = roundScores.values.toList()
+                    val all = roundScores.values.filter { it.isNotEmpty() }
                     if (all.isEmpty()) {
                         Text("You did not score yourself this time, so nothing was saved.", style = MaterialTheme.typography.bodyMedium)
                     } else {
@@ -261,6 +267,11 @@ fun OralScreen(onBack: () -> Unit) {
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                    // In the day's session what comes next is the next step, not another round.
+                    if (onFinished != null) {
+                        Button(onClick = onFinished, modifier = Modifier.fillMaxWidth()) { Text(finishLabel) }
+                        return@Column
                     }
                     Button(
                         onClick = {

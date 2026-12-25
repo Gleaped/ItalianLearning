@@ -674,7 +674,9 @@
           "answers": [
             "Vorrei che mi restituisse i soldi.",
             "Vorrei che Lei mi restituisse i soldi.",
-            "Vorrei che lei mi restituisse i soldi."
+            "Vorrei che lei mi restituisse i soldi.",
+            "Vorrei che mi restituissi i soldi.",
+            "Vorrei che tu mi restituissi i soldi."
           ],
           "explanation": "Vorrei che + congiuntivo imperfetto: restituisse."
         },
@@ -898,6 +900,11 @@
           "Mi potrebbe dare il numero dell'idraulico?",
           "Potrebbe darmi il numero del suo idraulico?",
           "Mi potrebbe dare il numero del suo idraulico?"
+        ],
+        "also": [
+          "[Potrebbe|Può|Potresti|Puoi] darmi il [numero|numero di telefono] [dell'idraulico|del suo idraulico|del tuo idraulico]",
+          "Mi [potrebbe|può|potresti|puoi] dare il [numero|numero di telefono] [dell'idraulico|del suo idraulico|del tuo idraulico]",
+          "Mi [dà|dai|darebbe|daresti] il numero dell'idraulico"
         ]
       }
     },

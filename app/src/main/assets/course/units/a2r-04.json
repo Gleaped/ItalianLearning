@@ -841,7 +841,8 @@
           "answers": [
             "Mia sorella? Le ho telefonato ieri sera.",
             "Mia sorella? Le ho telefonato ieri.",
-            "Le ho telefonato ieri sera."
+            "Le ho telefonato ieri sera.",
+            "Mia sorella? L'ho chiamata ieri sera."
           ],
           "explanation": "Telefonare takes the indirect pronoun le, and the participle does not agree."
         },
@@ -1058,7 +1059,8 @@
         "type": "error_correction",
         "sentence": "Mio fratello? Lo telefono stasera.",
         "answers": [
-          "Mio fratello? Gli telefono stasera."
+          "Mio fratello? Gli telefono stasera.",
+          "Mio fratello? Lo chiamo stasera."
         ],
         "explanation": "Telefonare a → gli."
       }
@@ -1078,6 +1080,10 @@
         "answers": [
           "La giacca? Posso provarla?",
           "La giacca? La posso provare?"
+        ],
+        "also": [
+          "La giacca? [Posso provarla|La posso provare|Potrei provarla|La potrei provare|Me la posso provare|Posso provarmela|Posso misurarla|La posso misurare]",
+          "[Posso provarla|La posso provare]"
         ]
       }
     }

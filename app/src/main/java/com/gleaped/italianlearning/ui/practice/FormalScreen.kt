@@ -115,9 +115,7 @@ fun FormalScreen(
         }
     }
 
-    LaunchedEffect(phase) {
-        if (phase == LeiPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     DrillScaffold("Dare del Lei", onBack = onBack) { padding ->
         Column(

@@ -1262,6 +1262,9 @@
         "answers": [
           "Sua madre"
         ],
+        "also": [
+          "[Sua madre|Sua mamma|La sua mamma|La madre di lui]"
+        ],
         "explanation": "Singular family word: sua, no article."
       }
     },

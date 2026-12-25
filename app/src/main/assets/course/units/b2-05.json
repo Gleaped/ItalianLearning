@@ -1232,6 +1232,10 @@
           "Il biglietto deve essere convalidato.",
           "Il biglietto va timbrato.",
           "Il biglietto deve essere timbrato."
+        ],
+        "also": [
+          "Il biglietto [va|deve essere|dev'essere] [convalidato|timbrato|obliterato|vidimato]",
+          "[Bisogna|Si deve|Occorre|È necessario|È obbligatorio] [convalidare|timbrare|obliterare] il biglietto"
         ]
       }
     },

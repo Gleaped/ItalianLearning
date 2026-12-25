@@ -22,20 +22,54 @@ data class SessionStep(
     val scene: String = "",
     /** The most cards this [StepKind.REVIEW] shows; 0 for the day's usual number. */
     val cards: Int = 0,
-)
+) {
+    /** The name without what [about] says already: "Al bar", not "Conversazione: Al bar". */
+    val title: String get() = PREFIXES.firstOrNull { label.startsWith(it) }?.let { label.removePrefix(it) } ?: label
+
+    /** What the step is, in two or three English words: "Trappole" alone tells a learner nothing. */
+    val about: String get() = when (kind) {
+        StepKind.REVIEW -> "Word cards"
+        StepKind.LESSON -> if (unitId.startsWith("celi-")) "Exam practice" else "Lesson"
+        StepKind.TEXT -> when {
+            label.startsWith(LISTEN_PREFIX) -> "Listening"
+            label.startsWith(READ_PREFIX) -> "Reading"
+            else -> "The story goes on"
+        }
+        StepKind.WEAK -> "Questions you missed"
+        StepKind.MIX -> "Questions from older lessons"
+        StepKind.EXAM -> "Exam practice"
+        StepKind.SPEAK -> if (route == DayPlan.VOICE_ROUTE) "Record yourself again and compare" else "Say it aloud"
+        StepKind.TALK -> "Conversation"
+        StepKind.LISTEN -> "Hands-free"
+        StepKind.DRILL -> DailyDrill.entries.firstOrNull { it.route == route }?.english ?: OWN_WORDS[route] ?: "A quick drill"
+    }
+
+    companion object {
+        const val READ_PREFIX = "Leggi: "
+        const val LISTEN_PREFIX = "Ascolta: "
+        const val TALK_PREFIX = "Conversazione: "
+        private val PREFIXES = listOf(READ_PREFIX, LISTEN_PREFIX, TALK_PREFIX)
+        private val OWN_WORDS = mapOf(
+            "fluency" to "One story, told three times",
+            "diary" to "A few lines about your day",
+            "reactions" to "React to what people tell you",
+            "dictogloss" to "Hear a text, write it back",
+        )
+    }
+}
 
 /** The Palestra drills that take turns as the session's short drill, one a day. Routes match the app's navigation. */
-enum class DailyDrill(val label: String, val route: String) {
-    TRAPS("Trappole", "traps"),
-    PRONOUNS("Pronomi", "pronouns"),
-    NUMBERS("Numeri al volo", "numbers"),
-    PREPOSITIONS("Preposizioni", "prepositions"),
-    VERBS("Coniuga", "verbs"),
-    FORMAL("Dare del Lei", "formal"),
-    CONNECTORS("Connettivi", "connectors"),
-    COLLOCATIONS("Collocazioni", "collocations"),
-    FAMILIES("Famiglie di parole", "families"),
-    EARS("Orecchio", "ears"),
+enum class DailyDrill(val label: String, val route: String, val english: String) {
+    TRAPS("Trappole", "traps", "False friends"),
+    PRONOUNS("Pronomi", "pronouns", "Pronouns"),
+    NUMBERS("Numeri al volo", "numbers", "Numbers by ear"),
+    PREPOSITIONS("Preposizioni", "prepositions", "Prepositions"),
+    VERBS("Coniuga", "verbs", "Verb forms"),
+    FORMAL("Dare del Lei", "formal", "Polite forms"),
+    CONNECTORS("Connettivi", "connectors", "Linking words"),
+    COLLOCATIONS("Collocazioni", "collocations", "Words that go together"),
+    FAMILIES("Famiglie di parole", "families", "Word families"),
+    EARS("Orecchio", "ears", "Telling sounds apart"),
     ;
 
     companion object {
@@ -55,11 +89,10 @@ enum class DailyDrill(val label: String, val route: String) {
         private const val A1_VERBS = "a1-04"
         private const val A1_PREPOSITIONS = "a1-06"
 
-        /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); the others need B1 grammar, and word families a B2 vocabulary. */
+        /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); pronouns, connectors and the formal Lei need B1 grammar. */
         fun suited(level: String, unitDone: (String) -> Boolean = { false }): Set<DailyDrill> = when (level) {
             "A1" -> setOfNotNull(NUMBERS, EARS, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
-            "A2" -> setOf(NUMBERS, VERBS, PREPOSITIONS, EARS)
-            "B1" -> entries.toSet() - FAMILIES
+            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS)
             else -> entries.toSet()
         }
 

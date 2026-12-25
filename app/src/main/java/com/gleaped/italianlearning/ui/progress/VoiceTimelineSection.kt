@@ -52,7 +52,11 @@ import kotlinx.coroutines.withContext
  * latest side by side. Nothing is recorded until the learner taps, and each take can be deleted.
  */
 @Composable
-fun VoiceTimelineSection() {
+fun VoiceTimelineSection(
+    /** On a screen of its own, which has the title already and nothing else to do. */
+    asStep: Boolean = false,
+    onRecorded: () -> Unit = {},
+) {
     val context = LocalContext.current
     val tts = LocalAppContainer.current.tts
     val scope = rememberCoroutineScope()
@@ -88,6 +92,7 @@ fun VoiceTimelineSection() {
             val kept = withContext(Dispatchers.IO) { recorder.keepAs(File(folder, VoiceTimeline.fileName(today))) }
             if (!kept) problem = "The recording could not be saved."
             reload()
+            if (kept) onRecorded()
         }
     }
 
@@ -109,7 +114,7 @@ fun VoiceTimelineSection() {
     }
 
     val all = takes ?: return
-    Text("La tua voce nel tempo", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+    if (!asStep) Text("La tua voce nel tempo", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
     Text(
         if (all.isEmpty()) {
             "Answer one question now and again in a few weeks, and hear how far you have come. The recordings stay on this phone."
@@ -155,13 +160,17 @@ fun VoiceTimelineSection() {
         recording -> Button(onClick = { finish() }, modifier = Modifier.fillMaxWidth()) {
             Text("Stop  ·  $seconds of ${VoiceTimeline.MAX_SECONDS} seconds")
         }
-        next == null -> OutlinedButton(
-            onClick = {
+        next == null -> {
+            val record = {
                 val allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
                 if (allowed) start() else permission.launch(Manifest.permission.RECORD_AUDIO)
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text("Record your answer, up to a minute") }
+            }
+            if (asStep) {
+                Button(onClick = record, modifier = Modifier.fillMaxWidth()) { Text("Record your answer, up to a minute") }
+            } else {
+                OutlinedButton(onClick = record, modifier = Modifier.fillMaxWidth()) { Text("Record your answer, up to a minute") }
+            }
+        }
         else -> Text(
             "The next one is worth making from ${LocalDate.ofEpochDay(next).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))}.",
             style = MaterialTheme.typography.bodySmall,

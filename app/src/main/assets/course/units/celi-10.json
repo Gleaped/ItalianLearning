@@ -79,7 +79,8 @@
           "type": "gap_fill",
           "sentence": "Abbiamo parlato di un possibile ___ della scuola. (CAMBIARE)",
           "answers": [
-            "cambiamento"
+            "cambiamento",
+            "cambio"
           ],
           "explanation": "cambiare → cambiamento.",
           "id": "celi-10-l1-e07"

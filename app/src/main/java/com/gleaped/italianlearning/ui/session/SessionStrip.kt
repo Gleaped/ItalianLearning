@@ -58,7 +58,7 @@ fun SessionStrip(session: ActiveSession, onSkip: () -> Unit, onEnd: () -> Unit, 
         Column(Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    "${session.index + 1} of ${session.steps.size} · ${session.current?.label.orEmpty()}",
+                    "${session.index + 1} of ${session.steps.size} · ${session.current?.title.orEmpty()}",
                     style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

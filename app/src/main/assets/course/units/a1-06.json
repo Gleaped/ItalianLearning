@@ -1273,6 +1273,10 @@
         "answers": [
           "Gira a destra.",
           "Gira a destra"
+        ],
+        "also": [
+          "[Gira|Giri|Girate|Volta|Volti|Voltate|Svolta|Svolti|Svoltate] [a destra|alla destra]",
+          "[Vai|Vada] a destra"
         ]
       }
     }

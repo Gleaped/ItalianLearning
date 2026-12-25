@@ -1,0 +1,425 @@
+{
+  "id": "foto-b2",
+  "level": "B2",
+  "title": "Guarda e commenta",
+  "format": 2,
+  "module": "b2-m2",
+  "objective": "By the end you can describe a picture, interpret it and give your view on the topic behind it, as in the CELI oral.",
+  "grammarFocus": "Sembra che, si direbbe che, può darsi che + congiuntivo; dovere and futuro for deductions.",
+  "remedialUnitIds": [],
+  "lessons": [
+    {
+      "id": "foto-b2-l1",
+      "title": "Un orto tra i palazzi",
+      "minutes": 10,
+      "goal": "You can interpret a picture and move on to the topic behind it.",
+      "takeaway": "Description, interpretation, opinion: three steps, one minute each.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-b2-l1-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "An impression that is not certain takes the **congiuntivo**.\n\n- **Sembra che** si conoscano da tempo.\n- **Può darsi che** abitino lì vicino.\n- **Si direbbe che** il progetto funzioni.\n\nThen move on: **Questa immagine mi fa pensare a…**",
+          "examples": [
+            {
+              "it": "Sembra che l'uomo le stia spiegando come si pianta.",
+              "en": "The man seems to be explaining to her how to plant."
+            },
+            {
+              "it": "Questa immagine mi fa pensare al mio quartiere.",
+              "en": "This picture makes me think of my neighbourhood."
+            }
+          ],
+          "image": "orto",
+          "imageText": "Un orto condiviso tra i palazzi, con il cartello «Orto di tutti». Un uomo anziano con il cappello di paglia mostra a una ragazza come piantare; una donna annaffia i pomodori. A destra due vicini parlano davanti a un tavolo con due cassette di frutta e verdura. A sinistra ci sono l'insalata e una carriola piena di terra."
+        },
+        {
+          "type": "shadow",
+          "id": "foto-b2-l1-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Può darsi che siano vicini di casa e che si vedano qui ogni sabato.",
+          "translation": "They may be neighbours who see each other here every Saturday."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-b2-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "la carriola",
+              "right": "wheelbarrow"
+            },
+            {
+              "left": "annaffiare",
+              "right": "to water"
+            },
+            {
+              "left": "il raccolto",
+              "right": "harvest"
+            },
+            {
+              "left": "il palazzo",
+              "right": "block of flats"
+            },
+            {
+              "left": "il quartiere",
+              "right": "neighbourhood"
+            }
+          ],
+          "explanation": "Il palazzo is a false friend: usually a block of flats, not a palace."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-b2-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "Si direbbe che l'orto sia nato da un'idea dei residenti. Sembra che tutti collaborino, dai più giovani ai più anziani.",
+          "text": "Si direbbe che l'orto ___ nato da un'idea dei residenti. Sembra che tutti ___, dai più giovani ai più anziani.",
+          "answers": [
+            "sia",
+            "collaborino"
+          ],
+          "explanation": "Both impressions take the congiuntivo: sia nato, collaborino."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-b2-l1-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Può darsi che i due vicini ___ di come dividere il raccolto.",
+          "options": [
+            "parlano",
+            "parleranno",
+            "parlino"
+          ],
+          "answer": 2,
+          "explanation": "Può darsi che + congiuntivo: parlino."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-b2-l1-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "Sembra che l'uomo anziano ___ molta esperienza. (avere)",
+          "answers": [
+            "abbia"
+          ],
+          "explanation": "Sembra che + congiuntivo presente: abbia."
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-b2-l1-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "It looks as if the project works well.",
+          "tiles": [
+            "Si",
+            "direbbe",
+            "che",
+            "il",
+            "progetto",
+            "funzioni",
+            "bene"
+          ],
+          "distractors": [
+            "funziona",
+            "dice"
+          ],
+          "explanation": "Si direbbe che + congiuntivo: funzioni."
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-b2-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Quando siamo arrivati qui c'erano solo erbacce e rifiuti. Il comune ci ha dato il terreno, ma gli attrezzi li abbiamo comprati noi. All'inizio qualcuno rideva. Adesso c'è la lista d'attesa.",
+          "question": "Che cosa dice la donna dell'orto?",
+          "options": [
+            "Oggi molti vorrebbero partecipare.",
+            "Il comune ha pagato anche gli attrezzi.",
+            "All'inizio tutti credevano nel progetto."
+          ],
+          "answer": 0,
+          "explanation": "La lista d'attesa: there are more people than plots."
+        },
+        {
+          "type": "translate",
+          "id": "foto-b2-l1-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "It seems that they have known each other for years.",
+          "answers": [
+            "Sembra che si conoscano da anni.",
+            "Pare che si conoscano da anni.",
+            "Sembra che si conoscano da molti anni.",
+            "Pare che si conoscano da molti anni.",
+            "Sembra si conoscano da anni.",
+            "Sembrano conoscersi da anni."
+          ],
+          "explanation": "Sembra che + congiuntivo, and da + present for something that still goes on."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b2-l1-e10",
+          "stage": "use",
+          "instruction": "Come all'esame: descrivi la foto e commentala, per circa due minuti.",
+          "prompt": "Descrivi la scena, spiega che cosa ti sembra e di' se un progetto così sarebbe utile nel tuo quartiere.",
+          "keywords": [
+            "orto|giardino",
+            "sembra|si direbbe|può darsi|penso che|credo che|probabilmente",
+            "palazzi|quartiere|città|vicini",
+            "secondo me|mi piacerebbe|sarebbe|utile|a mio parere"
+          ],
+          "modelAnswer": "L'immagine mostra un orto condiviso in mezzo ai palazzi, in una bella giornata di sole. In primo piano un uomo anziano con il cappello di paglia insegna a una ragazza come si pianta: sembra che abbia molta esperienza. Dietro di loro una donna annaffia i pomodori, mentre a destra due vicini parlano davanti a delle cassette già piene. Può darsi che stiano decidendo come dividere il raccolto. Questa scena mi fa pensare al mio quartiere, dove quasi nessuno si conosce. Secondo me un orto così sarebbe utile, perché unisce persone di età diverse e migliora l'ambiente. L'unica difficoltà è trovare qualcuno che se ne occupi anche in agosto.",
+          "explanation": "Scene, interpretation with the congiuntivo, link to your life, opinion, one objection.",
+          "image": "orto",
+          "imageText": "Un orto condiviso tra i palazzi, con il cartello «Orto di tutti». Un uomo anziano con il cappello di paglia mostra a una ragazza come piantare; una donna annaffia i pomodori. A destra due vicini parlano davanti a un tavolo con due cassette di frutta e verdura. A sinistra ci sono l'insalata e una carriola piena di terra."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b2-l1-e11",
+          "stage": "use",
+          "instruction": "L'esaminatrice continua. Rispondi in 3 o 4 frasi.",
+          "prompt": "«Secondo lei, perché tante persone in città hanno voglia di coltivare qualcosa?»",
+          "keywords": [
+            "perché|dato che|visto che|siccome",
+            "città|natura|verde|terra|stress|aria|coltivare|orto",
+            "secondo me|credo|penso|a mio parere|mi sembra"
+          ],
+          "modelAnswer": "Secondo me succede perché in città passiamo quasi tutta la giornata al chiuso, davanti a uno schermo. Coltivare qualcosa ci costringe a rallentare e dà un risultato che si può toccare, anzi mangiare. Inoltre credo che molti sentano il bisogno di conoscere i vicini.",
+          "explanation": "The follow-up leaves the picture behind and asks for your opinion."
+        }
+      ]
+    },
+    {
+      "id": "foto-b2-l2",
+      "title": "Le sette e mezza di sera",
+      "minutes": 10,
+      "goal": "You can draw conclusions from details and discuss both sides.",
+      "takeaway": "Dev'essere tardi, perché fuori è buio: a conclusion always needs its clue.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-b2-l2-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "From clue to conclusion:\n\n- **Dev'essere** tardi, **visto che** fuori è buio.\n- **Staranno aspettando** una risposta.\n- **Può darsi che** debba finire un lavoro.\n\nBoth sides: **da una parte… dall'altra…**",
+          "examples": [
+            {
+              "it": "Dev'essere una riunione importante, visto che sono ancora tutti lì.",
+              "en": "It must be an important meeting, since they are all still there."
+            },
+            {
+              "it": "Da una parte si guadagna di più, dall'altra si perde tempo per sé.",
+              "en": "On the one hand you earn more, on the other you lose time for yourself."
+            }
+          ],
+          "image": "ufficio",
+          "imageText": "Un ufficio di sera: fuori è buio e l'orologio segna le sette e mezza. A destra tre colleghi sono in riunione, collegati con altre quattro persone su un grande schermo. Al centro una donna con le cuffie lavora da sola al portatile. A sinistra un uomo parla al telefono vicino alla macchina del caffè."
+        },
+        {
+          "type": "shadow",
+          "id": "foto-b2-l2-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Dev'essere tardi, visto che fuori è buio e l'orologio segna le sette e mezza.",
+          "translation": "It must be late, since it is dark outside and the clock says half past seven."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-b2-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "fare gli straordinari",
+              "right": "to work overtime"
+            },
+            {
+              "left": "staccare",
+              "right": "to switch off"
+            },
+            {
+              "left": "la scadenza",
+              "right": "deadline"
+            },
+            {
+              "left": "la riunione",
+              "right": "meeting"
+            },
+            {
+              "left": "il capo",
+              "right": "boss"
+            }
+          ],
+          "explanation": "Staccare literally means to detach; staccare alle sei is to finish work at six."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-b2-l2-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "Da una parte i colleghi sembrano concentrati, dall'altra si vede che sono stanchi. Staranno preparando una consegna urgente.",
+          "text": "Da una ___ i colleghi sembrano concentrati, ___ si vede che sono stanchi. ___ preparando una consegna urgente.",
+          "answers": [
+            "parte",
+            "dall'altra",
+            "Staranno"
+          ],
+          "explanation": "Staranno preparando: futuro of stare + gerundio, a guess about this moment."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-b2-l2-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Le luci sono ancora accese: ___ qualcuno in ufficio.",
+          "options": [
+            "dev'esserci",
+            "debba esserci",
+            "doveva essere"
+          ],
+          "answer": 0,
+          "explanation": "Dovere + infinitive for a firm conclusion: dev'esserci qualcuno."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-b2-l2-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "L'uomo al telefono ___ parlando con la famiglia. (stare, futuro)",
+          "answers": [
+            "starà"
+          ],
+          "explanation": "A guess about now: futuro, starà parlando.",
+          "hint": "a guess: use the futuro"
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-b2-l2-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "Maybe she has to finish a job by tomorrow.",
+          "tiles": [
+            "Può",
+            "darsi",
+            "che",
+            "debba",
+            "finire",
+            "un",
+            "lavoro",
+            "entro",
+            "domani"
+          ],
+          "distractors": [
+            "deve",
+            "fino"
+          ],
+          "explanation": "Può darsi che + congiuntivo: debba. Entro is the deadline."
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-b2-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Senti, qui andiamo per le lunghe. No, non aspettatemi per cena. Lo so, l'avevo promesso. Mettimi un piatto da parte, che lo scaldo quando torno.",
+          "question": "Che cosa chiede l'uomo?",
+          "options": [
+            "Di rimandare la cena a domani.",
+            "Di tenergli qualcosa da mangiare.",
+            "Di passare a prenderlo in ufficio."
+          ],
+          "answer": 1,
+          "explanation": "Mettere da parte: to put aside, to keep for someone. Andare per le lunghe: to drag on."
+        },
+        {
+          "type": "translate",
+          "id": "foto-b2-l2-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "It must be a difficult week.",
+          "answers": [
+            "Dev'essere una settimana difficile.",
+            "Deve essere una settimana difficile.",
+            "Sarà una settimana difficile.",
+            "Dev'essere una settimana dura.",
+            "Deve essere una settimana dura."
+          ],
+          "explanation": "Dev'essere for a conclusion; the futuro sarà says nearly the same."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b2-l2-e10",
+          "stage": "use",
+          "instruction": "Come all'esame: descrivi la foto e commentala, per circa due minuti.",
+          "prompt": "Descrivi la scena, spiega da quali particolari capisci che ora è e che cosa succede, poi commenta: è normale lavorare fino a quest'ora?",
+          "keywords": [
+            "ufficio",
+            "buio|orologio|sera|tardi|sette",
+            "riunione|schermo|colleghi|telefono|portatile|computer|caffè",
+            "dev'essere|deve essere|sarà|staranno|starà|può darsi|sembra|probabilmente",
+            "secondo me|penso|credo|a mio parere|da una parte"
+          ],
+          "modelAnswer": "La foto mostra un ufficio di sera: fuori è buio e l'orologio segna le sette e mezza. A destra tre colleghi sono in riunione con altre persone collegate su un grande schermo. Al centro una donna con le cuffie lavora da sola al portatile, mentre a sinistra un uomo parla al telefono vicino alla macchina del caffè. Starà avvisando la famiglia che farà tardi. Dev'essere una settimana difficile, visto che nessuno è andato via. Secondo me può succedere, ma non dovrebbe diventare un'abitudine. Da una parte certe scadenze non si possono spostare, dall'altra chi non stacca mai lavora peggio.",
+          "explanation": "Every conclusion stands beside its clue: visto che, perché, fuori è buio.",
+          "image": "ufficio",
+          "imageText": "Un ufficio di sera: fuori è buio e l'orologio segna le sette e mezza. A destra tre colleghi sono in riunione, collegati con altre quattro persone su un grande schermo. Al centro una donna con le cuffie lavora da sola al portatile. A sinistra un uomo parla al telefono vicino alla macchina del caffè."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b2-l2-e11",
+          "stage": "use",
+          "instruction": "L'esaminatrice continua. Rispondi in 3 o 4 frasi.",
+          "prompt": "«Le riunioni a distanza ci fanno risparmiare tempo o ce ne fanno perdere?»",
+          "keywords": [
+            "riunioni|riunione|distanza|schermo|online",
+            "da una parte|dipende|invece|però|ma|dall'altra",
+            "secondo me|penso|credo|a mio parere|per me"
+          ],
+          "modelAnswer": "Dipende. Da una parte non bisogna viaggiare, e questo è un vantaggio enorme. Dall'altra, proprio perché è facile organizzarle, se ne fanno troppe. Secondo me una riunione a distanza funziona se dura al massimo mezz'ora e se tutti sanno perché ci sono.",
+          "explanation": "Dipende opens a balanced answer; close with your own position."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "l'orto condiviso",
+      "en": "community garden"
+    },
+    {
+      "it": "la carriola",
+      "en": "wheelbarrow"
+    },
+    {
+      "it": "annaffiare",
+      "en": "to water (plants)"
+    },
+    {
+      "it": "il raccolto",
+      "en": "harvest"
+    },
+    {
+      "it": "può darsi che",
+      "en": "it may be that"
+    },
+    {
+      "it": "si direbbe che",
+      "en": "you would say that"
+    },
+    {
+      "it": "fare gli straordinari",
+      "en": "to work overtime"
+    },
+    {
+      "it": "staccare",
+      "en": "to switch off, to stop working"
+    }
+  ],
+  "grammarTips": []
+}

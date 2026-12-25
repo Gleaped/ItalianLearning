@@ -50,7 +50,7 @@ class TodayWidget : AppWidgetProvider() {
             val container = (context.applicationContext as ItalianoApp).container
             val settings = container.settings.current()
             val ready = container.learning.reviewReadyCount(settings.dailyNewCards)
-            val (headline, detail) = WidgetText.of(ready, container.learning.practicedToday())
+            val (headline, detail) = WidgetText.of(ready, container.learning.practicedToday(), container.settings.planHint())
             val start = PendingIntent.getActivity(
                 context, REQUEST_START, DeepLinks.intentFor(context, ReminderTarget.Today),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

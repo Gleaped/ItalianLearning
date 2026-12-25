@@ -1163,7 +1163,8 @@
         "cue": "Avendo…",
         "answers": [
           "Avendo perso il treno, sono arrivato tardi.",
-          "Avendo perso il treno sono arrivato tardi."
+          "Avendo perso il treno sono arrivato tardi.",
+          "Avendo perso il treno, sono arrivata tardi."
         ],
         "explanation": "Siccome + passato becomes gerundio passato."
       }

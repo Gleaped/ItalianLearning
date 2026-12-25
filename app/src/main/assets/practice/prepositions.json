@@ -211,10 +211,11 @@
    "blanks": [
     [
      "tra",
-     "fra"
+     "fra",
+     "entro"
     ]
    ],
-   "why": "In ten minutes' time: tra (or fra) dieci minuti.",
+   "why": "In ten minutes' time: tra (or fra) dieci minuti. “Entro dieci minuti” is within ten minutes.",
    "level": "A2"
   },
   {

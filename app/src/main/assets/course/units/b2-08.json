@@ -389,7 +389,9 @@
           "instruction": "Completa con il congiuntivo.",
           "sentence": "Molti utenti speravano che la biblioteca ___ prima dell'estate.",
           "answers": [
-            "riaprisse"
+            "riaprisse",
+            "fosse riaperta",
+            "venisse riaperta"
           ],
           "explanation": "Speravano is past, so the congiuntivo imperfetto: riaprisse.",
           "hint": "riaprire"
@@ -497,7 +499,10 @@
           "instruction": "Completa con il passivo.",
           "sentence": "La riapertura della biblioteca, prevista per lunedì, ___ di un mese.",
           "answers": [
-            "è stata rinviata"
+            "è stata rinviata",
+            "sarà rinviata",
+            "verrà rinviata",
+            "viene rinviata"
           ],
           "explanation": "Passive passato prossimo of rinviare: è stata rinviata.",
           "hint": "rinviare"
@@ -523,7 +528,8 @@
           "sentence": "Ha aggiunto che la biblioteca ___ entro la fine del mese successivo.",
           "answers": [
             "avrebbe riaperto",
-            "sarebbe riaperta"
+            "sarebbe riaperta",
+            "sarebbe stata riaperta"
           ],
           "explanation": "A reported future becomes the condizionale passato.",
           "hint": "riaprire"
@@ -739,7 +745,10 @@
         "answers": [
           "Ha detto che sarebbe venuto il giorno dopo.",
           "Ha detto che sarebbe venuta il giorno dopo.",
-          "Ha detto che sarebbe venuto l'indomani."
+          "Ha detto che sarebbe venuto l'indomani.",
+          "Ha detto che sarebbe venuta l'indomani.",
+          "Ha detto che sarebbe venuto il giorno seguente.",
+          "Ha detto che sarebbe venuto il giorno successivo."
         ],
         "explanation": "Future becomes condizionale passato."
       }
@@ -776,7 +785,8 @@
         "instruction": "Correggi.",
         "sentence": "Mi ha chiesto che avevo la ricevuta.",
         "answers": [
-          "Mi ha chiesto se avevo la ricevuta."
+          "Mi ha chiesto se avevo la ricevuta.",
+          "Mi ha chiesto se avessi la ricevuta."
         ],
         "explanation": "Yes/no questions need se."
       }

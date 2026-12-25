@@ -755,11 +755,29 @@
       "module": "b1-m4"
     },
     {
+      "id": "foto-b1",
+      "level": "B1",
+      "order": 17,
+      "title": "Guarda e racconta: ipotesi",
+      "summary": "Describe a busy scene and say what probably happened before and what is about to happen.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,
       "title": "Ascolto veloce e opinioni",
       "summary": "Follow natural-speed speech, rebuild an argument and say your opinion fluently.",
+      "available": true,
+      "module": "b2-m2"
+    },
+    {
+      "id": "foto-b2",
+      "level": "B2",
+      "order": 5,
+      "title": "Guarda e commenta",
+      "summary": "Go from describing a picture to discussing it, as in the oral exam.",
       "available": true,
       "module": "b2-m2"
     },
@@ -1309,6 +1327,15 @@
       "order": 12,
       "title": "Allenare l'orecchio",
       "summary": "Hear and say single and double consonants and the sounds gn and gli, with many different words and sentences.",
+      "available": true,
+      "module": "a2-m3"
+    },
+    {
+      "id": "foto-a2",
+      "level": "A2",
+      "order": 13,
+      "title": "Guarda e racconta",
+      "summary": "Look at a picture and say who is there, where, and what they are doing.",
       "available": true,
       "module": "a2-m3"
     },

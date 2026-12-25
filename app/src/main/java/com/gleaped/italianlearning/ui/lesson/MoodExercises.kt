@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -146,7 +147,7 @@ fun TransformView(e: Transform, answered: Boolean, actions: ExerciseActions) {
         }
         Text("Change it: ${e.cue}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         e.hint?.let { Hint(it) }
-        AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "New sentence", singleLine = false, minLines = 2)
+        AnswerField(input, { input = it }, enabled = !answered, onDone = check, label = "New sentence", singleLine = false, minLines = 2, imeAction = ImeAction.Done)
         CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
         SayInstead(answered, e.answers, allowSlip = true, freedom = Freedom.FORM) { heard ->
             input = heard

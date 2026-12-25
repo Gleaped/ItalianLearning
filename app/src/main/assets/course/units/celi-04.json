@@ -473,7 +473,10 @@
           "instruction": "Riscaldamento: completa.",
           "sentence": "In ___, credo che il lavoro da casa sia una buona soluzione.",
           "answers": [
-            "conclusione"
+            "conclusione",
+            "sintesi",
+            "definitiva",
+            "breve"
           ],
           "explanation": "In conclusione / per concludere: formula per chiudere la composizione."
         },

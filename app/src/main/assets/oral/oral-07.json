@@ -1,0 +1,109 @@
+{
+ "id": "oral-07",
+ "title": "Prova orale 7",
+ "prepareMinutes": 15,
+ "greeting": [
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+ ],
+ "closing": [
+  "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
+  "Molto bene, abbiamo finito. Grazie e arrivederci!"
+ ],
+ "tasks": [
+  {
+   "kind": "presentation",
+   "title": "Presentazione personale",
+   "examiner": [
+    "Per cominciare, si presenti. Mi parli di lei: della sua famiglia, del suo lavoro o dei suoi studi, dei suoi interessi."
+   ],
+   "material": "Parli di sé per circa un minuto: chi è, che cosa fa, che cosa le piace e perché studia l'italiano.",
+   "cues": [
+    "nome e provenienza",
+    "lavoro o studi",
+    "interessi e tempo libero",
+    "perché studia l'italiano"
+   ],
+   "followUps": [
+    "C'è un oggetto a cui tiene molto? Perché?",
+    "Come immagina la sua vita tra dieci anni?"
+   ],
+   "modelAnswer": "Buongiorno, mi chiamo Tomás, ho ventinove anni e vengo da Valparaíso, in Cile. Vivo a Torino da due anni, dove lavoro come cuoco in un ristorante di pesce. I miei bisnonni erano liguri, ma in famiglia nessuno parlava più italiano, perciò ho dovuto cominciare da zero. Quando non lavoro, vado in bicicletta lungo il Po o gioco a scacchi con il mio vicino, che vince sempre. Vorrei superare questo esame perché il mio sogno è aprire un locale tutto mio, e per farlo devo cavarmela anche con i documenti.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  },
+  {
+   "kind": "photo",
+   "title": "Descrivi la foto",
+   "examiner": [
+    "Osservi questa foto e me la descriva. Che ora sarà, secondo lei, e che cosa sta succedendo? Poi mi dica che cosa pensa di chi lavora fino a tardi."
+   ],
+   "material": "Un ufficio di sera: fuori è buio e l'orologio segna le sette e mezza. A destra tre colleghi sono in riunione, collegati con altre quattro persone su un grande schermo. Al centro una donna con le cuffie lavora da sola al portatile. A sinistra un uomo parla al telefono vicino alla macchina del caffè.",
+   "cues": [
+    "luogo e ora",
+    "chi c'è e che cosa fa",
+    "perché sono ancora lì",
+    "lavoro e tempo libero",
+    "la sua esperienza"
+   ],
+   "followUps": [
+    "Lei riesce a non pensare al lavoro o allo studio quando è a casa?",
+    "Preferirebbe guadagnare di più o avere più tempo libero?"
+   ],
+   "modelAnswer": "Nella foto vedo un ufficio. Deve essere sera, perché fuori è buio e l'orologio segna le sette e mezza. A destra tre colleghi sono seduti a un tavolo e parlano con altre quattro persone collegate su uno schermo. Al centro una donna con le cuffie lavora da sola al portatile. A sinistra un uomo parla al telefono vicino alla macchina del caffè: forse sta avvisando a casa che farà tardi. Credo che debbano finire un progetto importante. A me è successo spesso, ma penso che non sia un buon metodo: dopo una certa ora si fanno solo errori. Preferisco alzarmi presto e staccare alle sei.",
+   "minSeconds": 60,
+   "maxSeconds": 120,
+   "image": "ufficio"
+  },
+  {
+   "kind": "text",
+   "title": "Riassumi il testo",
+   "examiner": [
+    "Legga il testo e me lo riassuma. Poi mi dica se lei lo farebbe."
+   ],
+   "material": "TESTO: «Sempre più viaggiatori scelgono il treno notturno al posto dell'aereo. Il viaggio è più lungo, ma si parte dal centro, si dorme e la mattina si è già arrivati, senza spendere per l'albergo. Anche l'ambiente ci guadagna. Le compagnie, però, hanno pochi vagoni letto e i posti si esauriscono mesi prima. Inoltre su molte linee il biglietto costa ancora più di un volo a basso costo.»",
+   "cues": [
+    "di che cosa parla",
+    "i vantaggi del treno notturno",
+    "i problemi",
+    "il prezzo",
+    "lei lo farebbe?"
+   ],
+   "followUps": [
+    "Qual è il viaggio più lungo che ha fatto?",
+    "Secondo lei i voli dovrebbero costare di più?"
+   ],
+   "modelAnswer": "Il testo parla dei treni notturni, che stanno tornando di moda. Molte persone li preferiscono all'aereo perché partono dal centro della città, permettono di risparmiare una notte in albergo e inquinano meno. Ci sono però due problemi: i posti sono pochi, quindi bisogna prenotare con mesi di anticipo, e spesso il biglietto costa più di un volo economico. Io lo farei volentieri, anche se dormo male in treno. Mi piace l'idea di addormentarmi in un posto e svegliarmi in un altro. Se i prezzi scendessero, credo che lo sceglierebbero in tanti.",
+   "minSeconds": 90,
+   "maxSeconds": 150
+  },
+  {
+   "kind": "roleplay",
+   "title": "Compito comunicativo",
+   "examiner": [
+    "Facciamo un gioco di ruolo. Io organizzo l'orto condiviso del quartiere e lei vorrebbe partecipare. Cominci lei."
+   ],
+   "material": "SITUAZIONE: Nel suo quartiere c'è un orto condiviso. Parli con la responsabile: spieghi perché vorrebbe partecipare, si informi su costi, orari e regole, dica quanto tempo ha e trovi una soluzione per il periodo delle vacanze.",
+   "cues": [
+    "saluto e motivo",
+    "la sua esperienza",
+    "costi e regole",
+    "quanto tempo ha",
+    "le vacanze"
+   ],
+   "followUps": [
+    "Che cosa le piacerebbe coltivare?",
+    "Che cosa farebbe se un vicino non rispettasse i turni?"
+   ],
+   "turns": [
+    "Buongiorno! Che piacere, cerchiamo sempre persone nuove. Ha già coltivato qualcosa?",
+    "Non si preoccupi, si impara. Le chiediamo venti euro all'anno e un turno alla settimana. Quando sarebbe libero o libera?",
+    "Perfetto. Il momento difficile è agosto, quando partono tutti. Lei ci sarebbe?",
+    "D'accordo, mi sembra una buona soluzione. Ha qualche domanda sulle regole?"
+   ],
+   "modelAnswer": "Buongiorno, abito qui di fronte e vedo l'orto ogni giorno dalla finestra. Mi piacerebbe partecipare. Veramente ho poca esperienza: finora ho coltivato solo il basilico sul balcone, ma imparo in fretta. Vorrei sapere quanto costa e quanto tempo bisogna dedicarci. Un turno alla settimana va benissimo: sono libero il mercoledì pomeriggio e il sabato mattina. In agosto purtroppo parto per due settimane, però potrei annaffiare tutti i giorni nella prima metà del mese e poi fare cambio con qualcuno. Un'ultima domanda: il raccolto si divide in parti uguali o ognuno prende quello che ha piantato?",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  }
+ ]
+}
