@@ -43,7 +43,7 @@ class CoreWords(words: List<CoreWord>) {
          * Up to this frequency rank every word worth a card has an entry. One without an entry was
          * left out on purpose: a swear word, a name, or a slip of the word list.
          */
-        const val COMPLETE_TO_RANK = 3000
+        const val COMPLETE_TO_RANK = CoreDeck.END_RANK
 
         val NONE = CoreWords(emptyList())
 

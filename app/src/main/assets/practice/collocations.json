@@ -1533,6 +1533,1566 @@
    ],
    "why": "Gettare acqua sul fuoco (calm things down).",
    "level": "C1"
+  },
+  {
+   "id": "k87",
+   "s": "___ i compiti",
+   "en": "do your homework",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Fare i compiti (do your homework).",
+   "level": "A1"
+  },
+  {
+   "id": "k88",
+   "s": "___ sport",
+   "en": "do sport",
+   "answer": "fare",
+   "wrong": [
+    "giocare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Fare sport (do sport).",
+   "level": "A1"
+  },
+  {
+   "id": "k89",
+   "s": "___ sete",
+   "en": "be thirsty",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "Avere sete (be thirsty).",
+   "level": "A1"
+  },
+  {
+   "id": "k90",
+   "s": "___ caldo",
+   "en": "feel hot",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "Avere caldo is said of a person; fa caldo is the weather.",
+   "level": "A1"
+  },
+  {
+   "id": "k91",
+   "s": "___ trent'anni",
+   "en": "be thirty years old",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "In Italian you have your age: ho trent'anni.",
+   "level": "A1"
+  },
+  {
+   "id": "k92",
+   "s": "___ a letto",
+   "en": "go to bed",
+   "answer": "andare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "dare"
+   ],
+   "why": "Andare a letto (go to bed).",
+   "level": "A1"
+  },
+  {
+   "id": "k93",
+   "s": "___ la musica",
+   "en": "listen to music",
+   "answer": "ascoltare",
+   "wrong": [
+    "suonare",
+    "guardare",
+    "fare"
+   ],
+   "why": "Ascoltare takes no preposition: ascolto la musica.",
+   "level": "A1"
+  },
+  {
+   "id": "k94",
+   "s": "___ al telefono",
+   "en": "answer the phone",
+   "answer": "rispondere",
+   "wrong": [
+    "chiamare",
+    "prendere",
+    "suonare"
+   ],
+   "why": "You answer to the phone in Italian: rispondere al telefono.",
+   "level": "A1"
+  },
+  {
+   "id": "k95",
+   "s": "___ la chitarra",
+   "en": "play the guitar",
+   "answer": "suonare",
+   "wrong": [
+    "giocare",
+    "fare",
+    "toccare"
+   ],
+   "why": "Suonare is for instruments, giocare for games and sports.",
+   "level": "A1"
+  },
+  {
+   "id": "k96",
+   "s": "___ a carte",
+   "en": "play cards",
+   "answer": "giocare",
+   "wrong": [
+    "suonare",
+    "fare",
+    "prendere"
+   ],
+   "why": "Giocare a carte (play cards).",
+   "level": "A1"
+  },
+  {
+   "id": "k97",
+   "s": "___ i denti",
+   "en": "brush your teeth",
+   "answer": "lavarsi",
+   "wrong": [
+    "farsi",
+    "mettersi",
+    "tagliarsi"
+   ],
+   "why": "Lavarsi i denti (brush your teeth).",
+   "level": "A1"
+  },
+  {
+   "id": "k98",
+   "s": "___ le scarpe",
+   "en": "put your shoes on",
+   "answer": "mettersi",
+   "wrong": [
+    "farsi",
+    "prendersi",
+    "darsi"
+   ],
+   "why": "Mettersi le scarpe (put your shoes on).",
+   "level": "A1"
+  },
+  {
+   "id": "k99",
+   "s": "___ una telefonata",
+   "en": "make a phone call",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare una telefonata (make a phone call).",
+   "level": "A1"
+  },
+  {
+   "id": "k100",
+   "s": "___ gli auguri",
+   "en": "give someone your best wishes",
+   "answer": "fare",
+   "wrong": [
+    "dire",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare gli auguri: on birthdays, at Christmas and before an exam.",
+   "level": "A1"
+  },
+  {
+   "id": "k101",
+   "s": "___ la valigia",
+   "en": "pack your suitcase",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "dare"
+   ],
+   "why": "Fare la valigia (pack your suitcase).",
+   "level": "A2"
+  },
+  {
+   "id": "k102",
+   "s": "___ il letto",
+   "en": "make the bed",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "rendere",
+    "dare"
+   ],
+   "why": "Fare il letto (make the bed).",
+   "level": "A2"
+  },
+  {
+   "id": "k103",
+   "s": "___ i piatti",
+   "en": "wash the dishes",
+   "answer": "lavare",
+   "wrong": [
+    "mettere",
+    "dare",
+    "prendere"
+   ],
+   "why": "Lavare i piatti (wash the dishes).",
+   "level": "A2"
+  },
+  {
+   "id": "k104",
+   "s": "___ la tavola",
+   "en": "set the table",
+   "answer": "apparecchiare",
+   "wrong": [
+    "fare",
+    "ordinare",
+    "coprire"
+   ],
+   "why": "Afterwards you clear it: sparecchiare.",
+   "level": "A2"
+  },
+  {
+   "id": "k105",
+   "s": "___ fuori la spazzatura",
+   "en": "take out the rubbish",
+   "answer": "portare",
+   "wrong": [
+    "andare",
+    "uscire",
+    "dare"
+   ],
+   "why": "Portare fuori la spazzatura (take out the rubbish).",
+   "level": "A2"
+  },
+  {
+   "id": "k106",
+   "s": "___ una prenotazione",
+   "en": "make a booking",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare una prenotazione (make a booking).",
+   "level": "A2"
+  },
+  {
+   "id": "k107",
+   "s": "___ un appuntamento",
+   "en": "make an appointment",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "tenere"
+   ],
+   "why": "You take an appointment with a doctor: prendere un appuntamento. Fissare un appuntamento is right too.",
+   "level": "A2"
+  },
+  {
+   "id": "k108",
+   "s": "___ la patente",
+   "en": "get your driving licence",
+   "answer": "prendere",
+   "wrong": [
+    "mettere",
+    "avere",
+    "dare"
+   ],
+   "why": "Prendere la patente (get your driving licence).",
+   "level": "A2"
+  },
+  {
+   "id": "k109",
+   "s": "___ il raffreddore",
+   "en": "catch a cold",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "dare"
+   ],
+   "why": "Prendere il raffreddore (catch a cold).",
+   "level": "A2"
+  },
+  {
+   "id": "k110",
+   "s": "___ mal di testa",
+   "en": "have a headache",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "Avere mal di testa (have a headache).",
+   "level": "A2"
+  },
+  {
+   "id": "k111",
+   "s": "___ la febbre",
+   "en": "have a temperature",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "Avere la febbre (have a temperature).",
+   "level": "A2"
+  },
+  {
+   "id": "k112",
+   "s": "___ bene a qualcuno",
+   "en": "suit someone (clothes, colours)",
+   "answer": "stare",
+   "wrong": [
+    "fare",
+    "essere",
+    "vestire"
+   ],
+   "why": "Ti sta bene: it suits you. Ti fa bene: it is good for you.",
+   "level": "A2"
+  },
+  {
+   "id": "k113",
+   "s": "___ bene alla salute",
+   "en": "be good for your health",
+   "answer": "fare",
+   "wrong": [
+    "stare",
+    "essere",
+    "avere"
+   ],
+   "why": "Fa bene: it does you good. Fa male: it is bad for you, or it hurts.",
+   "level": "A2"
+  },
+  {
+   "id": "k114",
+   "s": "___ torto",
+   "en": "be wrong",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "stare"
+   ],
+   "why": "Ho torto, not sono torto.",
+   "level": "A2"
+  },
+  {
+   "id": "k115",
+   "s": "___ paura a qualcuno",
+   "en": "frighten someone",
+   "answer": "fare",
+   "wrong": [
+    "avere",
+    "dire",
+    "stare"
+   ],
+   "why": "Ho paura: I am afraid. Mi fa paura: it frightens me.",
+   "level": "A2"
+  },
+  {
+   "id": "k116",
+   "s": "___ una bugia",
+   "en": "tell a lie",
+   "answer": "dire",
+   "wrong": [
+    "fare",
+    "parlare",
+    "mettere"
+   ],
+   "why": "Dire una bugia (tell a lie).",
+   "level": "A2"
+  },
+  {
+   "id": "k117",
+   "s": "___ la verità",
+   "en": "tell the truth",
+   "answer": "dire",
+   "wrong": [
+    "fare",
+    "parlare",
+    "mettere"
+   ],
+   "why": "Dire la verità (tell the truth).",
+   "level": "A2"
+  },
+  {
+   "id": "k118",
+   "s": "___ un viaggio",
+   "en": "go on a trip",
+   "answer": "fare",
+   "wrong": [
+    "andare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Fare un viaggio (go on a trip).",
+   "level": "A2"
+  },
+  {
+   "id": "k119",
+   "s": "___ il biglietto",
+   "en": "buy your ticket",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "dare",
+    "avere"
+   ],
+   "why": "Fare il biglietto is what Italians say at the station.",
+   "level": "A2"
+  },
+  {
+   "id": "k120",
+   "s": "___ l'autobus",
+   "en": "change buses",
+   "answer": "cambiare",
+   "wrong": [
+    "scambiare",
+    "voltare",
+    "girare"
+   ],
+   "why": "Cambiare l'autobus (change buses).",
+   "level": "A2"
+  },
+  {
+   "id": "k121",
+   "s": "___ una lingua",
+   "en": "speak a language",
+   "answer": "parlare",
+   "wrong": [
+    "dire",
+    "discutere",
+    "raccontare"
+   ],
+   "why": "Parlare una lingua (speak a language).",
+   "level": "A2"
+  },
+  {
+   "id": "k122",
+   "s": "___ una storia",
+   "en": "tell a story",
+   "answer": "raccontare",
+   "wrong": [
+    "parlare",
+    "discutere",
+    "rispondere"
+   ],
+   "why": "Dire is for words and truths; a story is raccontata.",
+   "level": "A2"
+  },
+  {
+   "id": "k123",
+   "s": "___ gli amici",
+   "en": "see your friends, go out with them",
+   "answer": "vedere",
+   "wrong": [
+    "visitare",
+    "trovare",
+    "guardare"
+   ],
+   "why": "Visitare is for museums and cities. People you see: vedo gli amici, vado a trovare mia zia.",
+   "level": "A2"
+  },
+  {
+   "id": "k124",
+   "s": "___ un museo",
+   "en": "visit a museum",
+   "answer": "visitare",
+   "wrong": [
+    "trovare",
+    "frequentare",
+    "passare"
+   ],
+   "why": "Visitare un museo (visit a museum).",
+   "level": "A2"
+  },
+  {
+   "id": "k125",
+   "s": "___ i soldi",
+   "en": "spend money",
+   "answer": "spendere",
+   "wrong": [
+    "passare",
+    "trascorrere",
+    "usare"
+   ],
+   "why": "Money is spent (spendere), time is passed (passare).",
+   "level": "A2"
+  },
+  {
+   "id": "k126",
+   "s": "___ una bella giornata",
+   "en": "spend a lovely day",
+   "answer": "passare",
+   "wrong": [
+    "spendere",
+    "fare",
+    "usare"
+   ],
+   "why": "Time is passed, not spent: ho passato una bella giornata.",
+   "level": "A2"
+  },
+  {
+   "id": "k127",
+   "s": "___ la luce",
+   "en": "turn on the light",
+   "answer": "accendere",
+   "wrong": [
+    "aprire",
+    "girare",
+    "mettere"
+   ],
+   "why": "Accendere la luce (turn on the light).",
+   "level": "A2"
+  },
+  {
+   "id": "k128",
+   "s": "___ la televisione",
+   "en": "turn off the television",
+   "answer": "spegnere",
+   "wrong": [
+    "chiudere",
+    "fermare",
+    "togliere"
+   ],
+   "why": "Spegnere la televisione (turn off the television).",
+   "level": "A2"
+  },
+  {
+   "id": "k129",
+   "s": "___ il volume",
+   "en": "turn up the volume",
+   "answer": "alzare",
+   "wrong": [
+    "salire",
+    "crescere",
+    "mettere"
+   ],
+   "why": "Alzare il volume (turn up the volume).",
+   "level": "A2"
+  },
+  {
+   "id": "k130",
+   "s": "___ la porta a chiave",
+   "en": "lock the door",
+   "answer": "chiudere",
+   "wrong": [
+    "fermare",
+    "mettere",
+    "girare"
+   ],
+   "why": "Chiudere la porta a chiave (lock the door).",
+   "level": "A2"
+  },
+  {
+   "id": "k131",
+   "s": "___ una pausa",
+   "en": "take a break",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "avere",
+    "mettere"
+   ],
+   "why": "English takes a break, Italian makes one: facciamo una pausa.",
+   "level": "A2"
+  },
+  {
+   "id": "k132",
+   "s": "___ un bagno in mare",
+   "en": "go for a swim in the sea",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "andare",
+    "mettere"
+   ],
+   "why": "Fare un bagno in mare (go for a swim in the sea).",
+   "level": "A2"
+  },
+  {
+   "id": "k133",
+   "s": "___ da mangiare",
+   "en": "make something to eat",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "stare"
+   ],
+   "why": "Fare da mangiare (make something to eat).",
+   "level": "A2"
+  },
+  {
+   "id": "k134",
+   "s": "___ in piedi",
+   "en": "stand",
+   "answer": "stare",
+   "wrong": [
+    "fare",
+    "avere",
+    "mettere"
+   ],
+   "why": "Stare in piedi (stand).",
+   "level": "A2"
+  },
+  {
+   "id": "k135",
+   "s": "___ tardi",
+   "en": "get late (it is getting late)",
+   "answer": "farsi",
+   "wrong": [
+    "andare",
+    "avere",
+    "mettersi"
+   ],
+   "why": "Si fa tardi: it is getting late. Siamo in ritardo: we are late.",
+   "level": "A2"
+  },
+  {
+   "id": "k136",
+   "s": "___ amicizia con qualcuno",
+   "en": "make friends with someone",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "avere",
+    "dare"
+   ],
+   "why": "Fare amicizia con qualcuno (make friends with someone).",
+   "level": "B1"
+  },
+  {
+   "id": "k137",
+   "s": "___ la conoscenza di qualcuno",
+   "en": "make someone's acquaintance",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "avere",
+    "dare"
+   ],
+   "why": "Fare la conoscenza di qualcuno (make someone's acquaintance).",
+   "level": "B1"
+  },
+  {
+   "id": "k138",
+   "s": "___ in ritardo",
+   "en": "arrive late",
+   "answer": "arrivare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "avere"
+   ],
+   "why": "Arrivare in ritardo (arrive late).",
+   "level": "B1"
+  },
+  {
+   "id": "k139",
+   "s": "___ in tempo a fare qualcosa",
+   "en": "manage to do something in time",
+   "answer": "fare",
+   "wrong": [
+    "avere",
+    "prendere",
+    "dare"
+   ],
+   "why": "Non ho fatto in tempo a chiamarti: I ran out of time.",
+   "level": "B1"
+  },
+  {
+   "id": "k140",
+   "s": "___ una bella figura",
+   "en": "make a good impression",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "avere",
+    "mettere"
+   ],
+   "why": "Fare una bella figura (make a good impression).",
+   "level": "B1"
+  },
+  {
+   "id": "k141",
+   "s": "___ colpo su qualcuno",
+   "en": "impress someone",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare colpo su qualcuno (impress someone).",
+   "level": "B1"
+  },
+  {
+   "id": "k142",
+   "s": "___ la pena",
+   "en": "be worth it",
+   "answer": "valere",
+   "wrong": [
+    "costare",
+    "avere",
+    "fare"
+   ],
+   "why": "Ne vale la pena: it is worth it.",
+   "level": "B1"
+  },
+  {
+   "id": "k143",
+   "s": "___ un tentativo",
+   "en": "make an attempt",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "dire"
+   ],
+   "why": "Fare un tentativo (make an attempt).",
+   "level": "B1"
+  },
+  {
+   "id": "k144",
+   "s": "___ l'abitudine a qualcosa",
+   "en": "get used to something",
+   "answer": "fare",
+   "wrong": [
+    "avere",
+    "mettere",
+    "dare"
+   ],
+   "why": "Avere l'abitudine di is to be in the habit of; fare l'abitudine a is to get used to.",
+   "level": "B1"
+  },
+  {
+   "id": "k145",
+   "s": "___ la strada a qualcuno",
+   "en": "show someone the way",
+   "answer": "indicare",
+   "wrong": [
+    "guardare",
+    "mettere",
+    "parlare"
+   ],
+   "why": "Indicare la strada a qualcuno (show someone the way).",
+   "level": "B1"
+  },
+  {
+   "id": "k146",
+   "s": "___ il giro della città",
+   "en": "go round the city",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "andare",
+    "dare"
+   ],
+   "why": "Fare il giro della città (go round the city).",
+   "level": "B1"
+  },
+  {
+   "id": "k147",
+   "s": "___ due passi",
+   "en": "go for a stroll",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "andare",
+    "dare"
+   ],
+   "why": "Fare due passi (go for a stroll).",
+   "level": "B1"
+  },
+  {
+   "id": "k148",
+   "s": "___ le ore piccole",
+   "en": "stay up very late",
+   "answer": "fare",
+   "wrong": [
+    "stare",
+    "avere",
+    "passare"
+   ],
+   "why": "Fare le ore piccole (stay up very late).",
+   "level": "B1"
+  },
+  {
+   "id": "k149",
+   "s": "___ peso",
+   "en": "put on weight",
+   "answer": "prendere",
+   "wrong": [
+    "mettere",
+    "dare",
+    "avere"
+   ],
+   "why": "Prendere peso, or ingrassare. The opposite is perdere peso, dimagrire.",
+   "level": "B1"
+  },
+  {
+   "id": "k150",
+   "s": "___ un colloquio di lavoro",
+   "en": "have a job interview",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Fare un colloquio di lavoro (have a job interview).",
+   "level": "B1"
+  },
+  {
+   "id": "k151",
+   "s": "___ le dimissioni",
+   "en": "resign",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "avere"
+   ],
+   "why": "Also: dimettersi, mi sono dimesso.",
+   "level": "B1"
+  },
+  {
+   "id": "k152",
+   "s": "___ i conti",
+   "en": "do the accounts, work out the money",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Fare i conti (do the accounts, work out the money).",
+   "level": "B1"
+  },
+  {
+   "id": "k153",
+   "s": "___ da parte i soldi",
+   "en": "save money",
+   "answer": "mettere",
+   "wrong": [
+    "fare",
+    "salvare",
+    "dare"
+   ],
+   "why": "Salvare is to rescue, or to save a file. Money you put aside: mettere da parte, risparmiare.",
+   "level": "B1"
+  },
+  {
+   "id": "k154",
+   "s": "___ un prestito a qualcuno",
+   "en": "lend someone money",
+   "answer": "fare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "dire"
+   ],
+   "why": "Chiedere un prestito is to ask for one.",
+   "level": "B1"
+  },
+  {
+   "id": "k155",
+   "s": "___ la bolletta",
+   "en": "pay the bill (for power, water)",
+   "answer": "pagare",
+   "wrong": [
+    "costare",
+    "spendere",
+    "comprare"
+   ],
+   "why": "Pagare takes the thing directly: pago la bolletta.",
+   "level": "B1"
+  },
+  {
+   "id": "k156",
+   "s": "___ un reclamo",
+   "en": "make a complaint",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "mettere",
+    "dire"
+   ],
+   "why": "Fare un reclamo (make a complaint).",
+   "level": "B1"
+  },
+  {
+   "id": "k157",
+   "s": "___ un'idea a qualcuno",
+   "en": "give someone an idea",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "portare"
+   ],
+   "why": "Dare un'idea a qualcuno (give someone an idea).",
+   "level": "B1"
+  },
+  {
+   "id": "k158",
+   "s": "___ in mente",
+   "en": "come to mind",
+   "answer": "venire",
+   "wrong": [
+    "andare",
+    "avere",
+    "essere"
+   ],
+   "why": "Non mi viene in mente: I can't think of it.",
+   "level": "B1"
+  },
+  {
+   "id": "k159",
+   "s": "___ in mente qualcosa",
+   "en": "have something in mind",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "venire"
+   ],
+   "why": "Avere in mente qualcosa (have something in mind).",
+   "level": "B1"
+  },
+  {
+   "id": "k160",
+   "s": "___ notizie di qualcuno",
+   "en": "have news of someone",
+   "answer": "avere",
+   "wrong": [
+    "fare",
+    "essere",
+    "stare"
+   ],
+   "why": "Avere notizie di qualcuno (have news of someone).",
+   "level": "B1"
+  },
+  {
+   "id": "k161",
+   "s": "___ d'accordo",
+   "en": "get on well (with each other)",
+   "answer": "andare",
+   "wrong": [
+    "essere",
+    "fare",
+    "avere"
+   ],
+   "why": "Andare d'accordo is to get on; essere d'accordo is to agree.",
+   "level": "B1"
+  },
+  {
+   "id": "k162",
+   "s": "___ pace",
+   "en": "make up after a quarrel",
+   "answer": "fare",
+   "wrong": [
+    "prendere",
+    "mettere",
+    "avere"
+   ],
+   "why": "Fare pace (make up after a quarrel).",
+   "level": "B1"
+  },
+  {
+   "id": "k163",
+   "s": "___ un segreto",
+   "en": "keep a secret",
+   "answer": "mantenere",
+   "wrong": [
+    "stare",
+    "prendere",
+    "avere"
+   ],
+   "why": "Mantenere un segreto (keep a secret).",
+   "level": "B1"
+  },
+  {
+   "id": "k164",
+   "s": "___ in contatto",
+   "en": "stay in touch",
+   "answer": "rimanere",
+   "wrong": [
+    "mettere",
+    "andare",
+    "dare"
+   ],
+   "why": "Rimanere in contatto (stay in touch).",
+   "level": "B1"
+  },
+  {
+   "id": "k165",
+   "s": "___ via qualcosa",
+   "en": "throw something away",
+   "answer": "buttare",
+   "wrong": [
+    "mettere",
+    "portare",
+    "dare"
+   ],
+   "why": "Portare via is to take away; mettere via is to put away.",
+   "level": "B1"
+  },
+  {
+   "id": "k166",
+   "s": "___ di mal di testa",
+   "en": "suffer from headaches",
+   "answer": "soffrire",
+   "wrong": [
+    "avere",
+    "sentire",
+    "stare"
+   ],
+   "why": "Soffrire takes di: soffro di mal di testa, di allergia.",
+   "level": "B1"
+  },
+  {
+   "id": "k167",
+   "s": "___ i capelli",
+   "en": "have your hair cut",
+   "answer": "tagliarsi",
+   "wrong": [
+    "lavarsi",
+    "mettersi",
+    "prendersi"
+   ],
+   "why": "Tagliarsi i capelli (have your hair cut).",
+   "level": "B1"
+  },
+  {
+   "id": "k168",
+   "s": "___ un incidente",
+   "en": "have an accident",
+   "answer": "avere",
+   "wrong": [
+    "prendere",
+    "essere",
+    "mettere"
+   ],
+   "why": "Avere un incidente (have an accident).",
+   "level": "B1"
+  },
+  {
+   "id": "k169",
+   "s": "___ una multa",
+   "en": "get a fine",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "mettere"
+   ],
+   "why": "Prendere una multa: you get it. Fare una multa: the police officer writes it.",
+   "level": "B1"
+  },
+  {
+   "id": "k170",
+   "s": "___ la fila",
+   "en": "jump the queue",
+   "answer": "saltare",
+   "wrong": [
+    "passare",
+    "fare",
+    "correre"
+   ],
+   "why": "Saltare la fila (jump the queue).",
+   "level": "B1"
+  },
+  {
+   "id": "k171",
+   "s": "___ una brutta piega",
+   "en": "take a turn for the worse",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "avere"
+   ],
+   "why": "Prendere una brutta piega (take a turn for the worse).",
+   "level": "B2"
+  },
+  {
+   "id": "k172",
+   "s": "___ il beneficio del dubbio",
+   "en": "give the benefit of the doubt",
+   "answer": "concedere",
+   "wrong": [
+    "fare",
+    "mettere",
+    "portare"
+   ],
+   "why": "Concedere il beneficio del dubbio (give the benefit of the doubt).",
+   "level": "B2"
+  },
+  {
+   "id": "k173",
+   "s": "___ le conseguenze",
+   "en": "suffer the consequences",
+   "answer": "subire",
+   "wrong": [
+    "passare",
+    "fare",
+    "avere"
+   ],
+   "why": "Subire is for what is done to you: subire un danno, un furto, un'operazione.",
+   "level": "B2"
+  },
+  {
+   "id": "k174",
+   "s": "___ il buon esempio",
+   "en": "set a good example",
+   "answer": "dare",
+   "wrong": [
+    "mettere",
+    "prendere",
+    "avere"
+   ],
+   "why": "Dare il buon esempio is to set one; fare un esempio is to give one in an explanation.",
+   "level": "B2"
+  },
+  {
+   "id": "k175",
+   "s": "___ una legge",
+   "en": "pass a law (parliament)",
+   "answer": "approvare",
+   "wrong": [
+    "passare",
+    "provare",
+    "promettere"
+   ],
+   "why": "Passare a law is English; in Italian Parliament approves it: approvare.",
+   "level": "B2"
+  },
+  {
+   "id": "k176",
+   "s": "___ un reato",
+   "en": "commit a crime",
+   "answer": "commettere",
+   "wrong": [
+    "avere",
+    "mettere",
+    "rendere"
+   ],
+   "why": "Commettere un reato (commit a crime).",
+   "level": "B2"
+  },
+  {
+   "id": "k177",
+   "s": "___ un errore",
+   "en": "make a mistake (formal)",
+   "answer": "commettere",
+   "wrong": [
+    "prendere",
+    "rendere",
+    "creare"
+   ],
+   "why": "In conversation: fare un errore.",
+   "level": "B2"
+  },
+  {
+   "id": "k178",
+   "s": "___ un obiettivo",
+   "en": "achieve a goal",
+   "answer": "raggiungere",
+   "wrong": [
+    "arrivare",
+    "prendere",
+    "ricevere"
+   ],
+   "why": "Raggiungere un obiettivo (achieve a goal).",
+   "level": "B2"
+  },
+  {
+   "id": "k179",
+   "s": "___ una sfida",
+   "en": "take up a challenge",
+   "answer": "accettare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "avere"
+   ],
+   "why": "Accettare una sfida (take up a challenge).",
+   "level": "B2"
+  },
+  {
+   "id": "k180",
+   "s": "___ i risultati sperati",
+   "en": "give the results hoped for",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "prendere"
+   ],
+   "why": "Dare i risultati sperati (give the results hoped for).",
+   "level": "B2"
+  },
+  {
+   "id": "k181",
+   "s": "___ un rischio",
+   "en": "run a risk",
+   "answer": "correre",
+   "wrong": [
+    "andare",
+    "fare",
+    "mettere"
+   ],
+   "why": "Also prendersi un rischio.",
+   "level": "B2"
+  },
+  {
+   "id": "k182",
+   "s": "___ da una malattia",
+   "en": "recover from an illness",
+   "answer": "guarire",
+   "wrong": [
+    "curare",
+    "salvare",
+    "passare"
+   ],
+   "why": "Guarire da una malattia (recover from an illness).",
+   "level": "B2"
+  },
+  {
+   "id": "k183",
+   "s": "___ in considerazione",
+   "en": "take into consideration",
+   "answer": "prendere",
+   "wrong": [
+    "fare",
+    "dare",
+    "portare"
+   ],
+   "why": "Prendere in considerazione (take into consideration).",
+   "level": "B2"
+  },
+  {
+   "id": "k184",
+   "s": "___ in giro delle voci",
+   "en": "spread rumours",
+   "answer": "mettere",
+   "wrong": [
+    "dire",
+    "parlare",
+    "fare"
+   ],
+   "why": "Mettere in giro delle voci (spread rumours).",
+   "level": "B2"
+  },
+  {
+   "id": "k185",
+   "s": "___ l'occasione",
+   "en": "seize the opportunity",
+   "answer": "cogliere",
+   "wrong": [
+    "raccogliere",
+    "fare",
+    "mettere"
+   ],
+   "why": "Cogliere l'occasione (seize the opportunity).",
+   "level": "B2"
+  },
+  {
+   "id": "k186",
+   "s": "___ le mani avanti",
+   "en": "cover yourself in advance",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "portare"
+   ],
+   "why": "You hold out your hands before you fall: you make your excuses early.",
+   "level": "B2"
+  },
+  {
+   "id": "k187",
+   "s": "___ il ghiaccio",
+   "en": "break the ice",
+   "answer": "rompere",
+   "wrong": [
+    "spaccare",
+    "tagliare",
+    "aprire"
+   ],
+   "why": "Rompere il ghiaccio (break the ice).",
+   "level": "B2"
+  },
+  {
+   "id": "k188",
+   "s": "___ sui nervi a qualcuno",
+   "en": "get on someone's nerves",
+   "answer": "dare",
+   "wrong": [
+    "mettere",
+    "fare",
+    "andare"
+   ],
+   "why": "Mi dai sui nervi!",
+   "level": "B2"
+  },
+  {
+   "id": "k189",
+   "s": "___ la faccia",
+   "en": "lose face",
+   "answer": "perdere",
+   "wrong": [
+    "mancare",
+    "lasciare",
+    "cadere"
+   ],
+   "why": "Perdere la faccia (lose face).",
+   "level": "B2"
+  },
+  {
+   "id": "k190",
+   "s": "___ in ballo",
+   "en": "be at stake",
+   "answer": "essere",
+   "wrong": [
+    "avere",
+    "fare",
+    "mettersi"
+   ],
+   "why": "Essere in ballo (be at stake).",
+   "level": "B2"
+  },
+  {
+   "id": "k191",
+   "s": "___ la parola data",
+   "en": "keep your word",
+   "answer": "mantenere",
+   "wrong": [
+    "fare",
+    "avere",
+    "prendere"
+   ],
+   "why": "Dare la parola is to give it; mantenerla is to keep it.",
+   "level": "B2"
+  },
+  {
+   "id": "k192",
+   "s": "___ l'acqua alla gola",
+   "en": "be in serious difficulty, with no time or money left",
+   "answer": "avere",
+   "wrong": [
+    "essere",
+    "fare",
+    "prendere"
+   ],
+   "why": "Water up to your throat.",
+   "level": "B2"
+  },
+  {
+   "id": "k193",
+   "s": "___ il sacco",
+   "en": "spill the beans",
+   "answer": "vuotare",
+   "wrong": [
+    "rompere",
+    "aprire",
+    "lasciare"
+   ],
+   "why": "Vuotare il sacco (spill the beans).",
+   "level": "B2"
+  },
+  {
+   "id": "k194",
+   "s": "___ in fumo",
+   "en": "go up in smoke, come to nothing",
+   "answer": "andare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "dare"
+   ],
+   "why": "Andare in fumo (go up in smoke, come to nothing).",
+   "level": "B2"
+  },
+  {
+   "id": "k195",
+   "s": "___ da sé",
+   "en": "go without saying",
+   "answer": "andare",
+   "wrong": [
+    "fare",
+    "dire",
+    "stare"
+   ],
+   "why": "Va da sé che… : it goes without saying that…",
+   "level": "B2"
+  },
+  {
+   "id": "k196",
+   "s": "___ una lancia in favore di qualcuno",
+   "en": "speak up for someone",
+   "answer": "spezzare",
+   "wrong": [
+    "rompere",
+    "gettare",
+    "portare"
+   ],
+   "why": "Spezzare una lancia in favore di qualcuno (speak up for someone).",
+   "level": "C1"
+  },
+  {
+   "id": "k197",
+   "s": "___ il dito nella piaga",
+   "en": "touch a sore point",
+   "answer": "mettere",
+   "wrong": [
+    "dare",
+    "fare",
+    "gettare"
+   ],
+   "why": "Mettere il dito nella piaga (touch a sore point).",
+   "level": "C1"
+  },
+  {
+   "id": "k198",
+   "s": "___ i ponti con qualcuno",
+   "en": "break off all contact with someone",
+   "answer": "tagliare",
+   "wrong": [
+    "rompere",
+    "saltare",
+    "chiudere"
+   ],
+   "why": "Tagliare i ponti con qualcuno (break off all contact with someone).",
+   "level": "C1"
+  },
+  {
+   "id": "k199",
+   "s": "___ carta bianca a qualcuno",
+   "en": "give someone a free hand",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "rendere"
+   ],
+   "why": "Dare carta bianca a qualcuno (give someone a free hand).",
+   "level": "C1"
+  },
+  {
+   "id": "k200",
+   "s": "___ la pillola",
+   "en": "sweeten the pill",
+   "answer": "indorare",
+   "wrong": [
+    "colorare",
+    "mettere",
+    "rendere"
+   ],
+   "why": "Indorare la pillola (sweeten the pill).",
+   "level": "C1"
+  },
+  {
+   "id": "k201",
+   "s": "___ man bassa di qualcosa",
+   "en": "grab everything, make a clean sweep",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "mettere"
+   ],
+   "why": "Fare man bassa di qualcosa (grab everything, make a clean sweep).",
+   "level": "C1"
+  },
+  {
+   "id": "k202",
+   "s": "___ leva su qualcosa",
+   "en": "play on something, use it as a lever",
+   "answer": "fare",
+   "wrong": [
+    "dare",
+    "prendere",
+    "avere"
+   ],
+   "why": "Fare leva su qualcosa (play on something, use it as a lever).",
+   "level": "C1"
+  },
+  {
+   "id": "k203",
+   "s": "___ in porto",
+   "en": "bring to a successful end",
+   "answer": "portare",
+   "wrong": [
+    "mettere",
+    "fare",
+    "dare"
+   ],
+   "why": "Portare in porto (bring to a successful end).",
+   "level": "C1"
+  },
+  {
+   "id": "k204",
+   "s": "___ i remi in barca",
+   "en": "give up, stop trying",
+   "answer": "tirare",
+   "wrong": [
+    "mettere",
+    "gettare",
+    "portare"
+   ],
+   "why": "Tirare i remi in barca (give up, stop trying).",
+   "level": "C1"
+  },
+  {
+   "id": "k205",
+   "s": "___ adito a dubbi",
+   "en": "give rise to doubts",
+   "answer": "dare",
+   "wrong": [
+    "fare",
+    "mettere",
+    "portare"
+   ],
+   "why": "Dare adito a dubbi (give rise to doubts).",
+   "level": "C1"
+  },
+  {
+   "id": "k206",
+   "s": "___ all'altezza della situazione",
+   "en": "be equal to the situation",
+   "answer": "essere",
+   "wrong": [
+    "avere",
+    "fare",
+    "mettersi"
+   ],
+   "why": "Essere all'altezza della situazione (be equal to the situation).",
+   "level": "C1"
   }
  ]
 }

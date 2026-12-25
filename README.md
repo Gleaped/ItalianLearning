@@ -91,6 +91,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   are deleted when you leave; your scores and their averages are kept under Progress.
 - **Core words** — a few nouns, verbs, adjectives and adverbs a day (Settings, 5 by default, 0 = off) from the dictionary's
   frequency list join the review deck, starting from words you probably know and skipping what the course teaches.
+  Every word on a card, up to rank 6,000, has a short meaning and an everyday sentence written by hand
+  (`practice/core_words.json`, about 5,300 words); a word without an entry was left out on purpose.
 - **Pratica** — for after today's session, "Quando ne hai voglia": a few doors, *Parlare*, *Leggere e ascoltare*,
   *I tuoi errori*, *Allenamento* (the mixed round and every single-skill drill), *Scrivere*, and *Esame* from B1 or
   once an exam date is set. Each opens with one recommended round, then its list. Diario, Ricostruisci, Scioltezza,
@@ -131,8 +133,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   imperative (*si sieda*, *mi dica*), *ti* → *La* / *Le*, *tuo* → *Suo*, and formal-letter phrases (Palestra).
 - **Connettivi** — 60 gap sentences on the connectors that B2–C1 writing and the CELI mark: *sebbene*, *purché*,
   *affinché*, *anzi*, *eppure*, *a meno che*, *né… né*; pick the one that fits and see its meaning and mood (Palestra).
-- **Collocazioni** — 67 verb + noun pairs that Italians say one way: *fare una passeggiata*, *dare un'occhiata*,
+- **Collocazioni** — 238 verb + noun pairs that Italians say one way: *fare una passeggiata*, *dare un'occhiata*,
   *prendere una decisione*, *avere fretta*, *tenere conto*, *mettere in dubbio*; pick the verb (Pratica).
+- **Famiglie di parole** — 161 gaps for a member of a word family, from A2 (*pizza, pizzeria, pizzaiolo*) to C1
+  (*decidere, deciso, decisivo*); a word chosen right twice is written the next time, as in the CELI (Pratica).
 - **Coniuga** — an endless verb drill built from the dictionary's conjugation tables: ten forms a round from the commonest
   verbs, in the tenses you choose; the ones missed come round again.
 - **Il tuo repertorio** — 106 fluency phrases (opinions, agreeing and disagreeing, hedges, connectors, repair
@@ -154,6 +158,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   in the natural voices, with no questions (Pratica). Text hidden unless you ask; *Slower*, *Again*, *Skip*. It goes on with the screen off.
 - **Pictures for the photo tasks** — the oral papers and simulations show a scene to describe (`assets/scenes`), drawn by
   `tools/art/scenes.py` and rendered with `tools/art/render.js`. The written description stays folded, and TalkBack reads it.
+  *Guarda e racconta* (A2, B1, B2) teaches how to describe, guess and comment on them, step by step.
 - **Adesso dillo a voce** — after a writing task, say the same thing aloud without reading it out, listen back and
   compare with your text. After a listening lesson, *Racconta quello che hai sentito* does the same. Optional, never scored, and not offered on a timed paper.
 - **Leggi quello che hai detto** — after the oral exam, a speaking task or retelling a text, the phone writes your
@@ -174,7 +179,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Exam-style role-plays** — four more conversation scenes: *All'esame orale: parlare di sé* (the CELI 3 oral
   warm-up with the examiner), *Un amico sotto stress* (advice with *se fossi in te*), *Organizzare una cena tra amici*
   and *Un'intervista alla radio sul turismo* (C1: position, example, concession, conclusion).
-- **Trappole** — 119 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
+- **Trappole** — 211 traps English speakers fall into: false friends (*attualmente*, *libreria*), English-shaped
   sayings (*ho fame*, *fare una foto*), prepositions, gender and auxiliaries. New ones are a choice between two
   sentences; once avoided twice you write the sentence yourself, and misses come back the next day (Pratica).
 - **Numeri al volo** — numbers, prices, times (*le tre meno un quarto*, *alle diciassette e trenta*), dates, years and

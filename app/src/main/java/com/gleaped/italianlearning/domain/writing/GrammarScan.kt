@@ -392,7 +392,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (!startsSentence(i) || !follows(i + 1)) return
         var n = i + 1
         while (follows(n + 1) && lower(n) in Rules.POSSESSIVES) n++
-        if (!isNounOnly(n) || words[n].capital || lower(n) in EITHER_GENDER || lower(n) in DAYS || !follows(n + 1)) return
+        if (!isNounOnly(n) || words[n].capital || lower(n) in EITHER_GENDER || lower(n) in DAYS || lower(n) in WHEN || !follows(n + 1)) return
         val noun = agreements(n).filter { it.fits(article) }
         if (noun.isEmpty()) return
         var v = n + 1

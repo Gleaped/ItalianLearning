@@ -1,0 +1,420 @@
+{
+  "id": "foto-b1",
+  "level": "B1",
+  "title": "Guarda e racconta: ipotesi",
+  "format": 2,
+  "module": "b1-m4",
+  "objective": "By the end you can describe a scene, guess the story behind it and say what is about to happen.",
+  "grammarFocus": "Futuro for guesses, relative che, stare per + infinitive.",
+  "remedialUnitIds": [],
+  "lessons": [
+    {
+      "id": "foto-b1-l1",
+      "title": "Il giorno del trasloco",
+      "minutes": 10,
+      "goal": "You can describe a scene and guess the story behind it.",
+      "takeaway": "Saranno amici: the future tense also says what you suppose.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-b1-l1-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "Join what you see with **che**, and guess with the **futuro**.\n\n- una signora **che** guarda dalla finestra\n- **Saranno** amici. (they are probably friends)\n- **Avranno trovato** casa. (they have probably found a home)",
+          "examples": [
+            {
+              "it": "Il cane che è seduto sulla scatola sembra tranquillo.",
+              "en": "The dog sitting on the box seems calm."
+            },
+            {
+              "it": "Saranno stanchi: è un lavoro pesante.",
+              "en": "They must be tired: it is heavy work."
+            }
+          ],
+          "image": "trasloco",
+          "imageText": "Una strada con case colorate e un furgone dei traslochi aperto. Un ragazzo e una ragazza portano un divano blu, una persona con i capelli ricci tiene una grande pianta. A destra ci sono scatole con scritto «libri» e «cucina», una lampada e un cane seduto su una scatola. Una signora anziana guarda dalla finestra."
+        },
+        {
+          "type": "shadow",
+          "id": "foto-b1-l1-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Due ragazzi stanno portando un divano che sembra pesantissimo.",
+          "translation": "Two young people are carrying a sofa that looks very heavy."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-b1-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "il furgone",
+              "right": "van"
+            },
+            {
+              "left": "la scatola",
+              "right": "box"
+            },
+            {
+              "left": "il vicino di casa",
+              "right": "neighbour"
+            },
+            {
+              "left": "pesante",
+              "right": "heavy"
+            },
+            {
+              "left": "affacciarsi",
+              "right": "to look out"
+            }
+          ],
+          "explanation": "Affacciarsi alla finestra: to go to the window and look out."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-b1-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "In primo piano due ragazzi portano un divano. Sullo sfondo una signora si è affacciata alla finestra e guarda che cosa succede.",
+          "text": "In primo ___ due ragazzi portano un divano. Sullo ___ una signora si è ___ alla finestra e guarda che cosa succede.",
+          "answers": [
+            "piano",
+            "sfondo",
+            "affacciata"
+          ],
+          "explanation": "In primo piano and sullo sfondo are the two halves of any description."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-b1-l1-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Chi sono i due ragazzi con il divano? Non lo so, ___ amici.",
+          "options": [
+            "erano",
+            "saranno",
+            "siano"
+          ],
+          "answer": 1,
+          "explanation": "A guess about now: futuro. Saranno amici = they are probably friends."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-b1-l1-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "La signora ___ guarda dalla finestra è la nuova vicina.",
+          "answers": [
+            "che"
+          ],
+          "explanation": "Che is the subject of guarda and never changes."
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-b1-l1-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "They have probably worked all morning.",
+          "tiles": [
+            "Avranno",
+            "lavorato",
+            "tutta",
+            "la",
+            "mattina"
+          ],
+          "distractors": [
+            "hanno",
+            "lavorati"
+          ],
+          "explanation": "Futuro anteriore for a guess about the past: avranno lavorato.",
+          "accepted": [
+            "Tutta la mattina avranno lavorato"
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-b1-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "— Piano, piano! Attento allo scalino! — Aspetta un attimo, mi scivola. Appoggiamolo qui. — Secondo te passa dalla porta? — Mah, se togliamo i piedi, forse sì.",
+          "question": "Qual è il problema?",
+          "options": [
+            "Il divano è già rotto.",
+            "La porta è forse troppo stretta.",
+            "Manca lo spazio nel furgone."
+          ],
+          "answer": 1,
+          "explanation": "Secondo te passa dalla porta? They wonder whether it fits through."
+        },
+        {
+          "type": "translate",
+          "id": "foto-b1-l1-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "The boxes that are on the right are full of books.",
+          "answers": [
+            "Le scatole che sono a destra sono piene di libri.",
+            "Le scatole a destra sono piene di libri.",
+            "Le scatole che si trovano a destra sono piene di libri.",
+            "Le scatole che stanno a destra sono piene di libri."
+          ],
+          "explanation": "Pieno di, and pieno agrees: le scatole sono piene."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b1-l1-e10",
+          "stage": "use",
+          "instruction": "Descrivi la foto a voce, per circa un minuto.",
+          "prompt": "Descrivi la scena, poi immagina: chi sono queste persone e perché cambiano casa?",
+          "keywords": [
+            "trasloco|traslocando|cambiano casa|cambiando casa|furgone",
+            "divano|scatole|pianta|lampada",
+            "cane|signora|vicina|finestra",
+            "forse|probabilmente|saranno|avranno|sembra|secondo me|penso|credo"
+          ],
+          "modelAnswer": "Nella foto si vede una strada con case colorate, e qualcuno sta facendo un trasloco. In primo piano due ragazzi portano un divano blu, mentre un'altra persona tiene una grande pianta. A destra ci sono delle scatole e un cane che aspetta tranquillo. Sullo sfondo una signora si è affacciata alla finestra: sarà curiosa di conoscere i nuovi vicini. Secondo me sono amici che vanno a vivere insieme. Avranno trovato un appartamento più grande.",
+          "explanation": "Description in the present, then guesses: saranno, avranno trovato, secondo me.",
+          "image": "trasloco",
+          "imageText": "Una strada con case colorate e un furgone dei traslochi aperto. Un ragazzo e una ragazza portano un divano blu, una persona con i capelli ricci tiene una grande pianta. A destra ci sono scatole con scritto «libri» e «cucina», una lampada e un cane seduto su una scatola. Una signora anziana guarda dalla finestra."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b1-l1-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, in 3 o 4 frasi.",
+          "prompt": "Hai mai cambiato casa? Racconta com'è andata, oppure di' che cosa porteresti per prima cosa.",
+          "keywords": [
+            "casa|trasloco|appartamento|trasferito|trasferita",
+            "ho|abbiamo|sono|porterei|prenderei"
+          ],
+          "modelAnswer": "Sì, ho cambiato casa tre anni fa. Mi hanno aiutato due amici, ma il divano non passava dalla porta! Alla fine l'abbiamo regalato al vicino. La prima cosa che ho portato è stata la macchina del caffè.",
+          "explanation": "Tell it in the passato prossimo, with the imperfetto for what the situation was like."
+        }
+      ]
+    },
+    {
+      "id": "foto-b1-l2",
+      "title": "Aspettando il 12",
+      "minutes": 10,
+      "goal": "You can say what is about to happen and what people have in common or not.",
+      "takeaway": "Sta per arrivare: about to happen. Sta arrivando: happening now.",
+      "exercises": [
+        {
+          "type": "grammar_note",
+          "id": "foto-b1-l2-e01",
+          "stage": "learn",
+          "title": "Guarda la foto",
+          "body": "Three moments of an action:\n\n- **sta per salire** = is about to get on\n- **sta salendo** = is getting on\n- **è appena salito** = has just got on\n\n**Mentre** and **invece** put two people side by side.",
+          "examples": [
+            {
+              "it": "L'autobus sta per fermarsi.",
+              "en": "The bus is about to stop."
+            },
+            {
+              "it": "La bambina si diverte, l'uomo invece ha fretta.",
+              "en": "The little girl is having fun, whereas the man is in a hurry."
+            }
+          ],
+          "image": "fermata",
+          "imageText": "Una strada sotto la pioggia. Alla fermata del 12 un signore anziano è seduto con il bastone e una ragazza con le cuffie guarda il telefono. Un uomo elegante corre con un giornale sulla testa. L'autobus sta arrivando. A destra una bambina vestita di giallo salta in una pozzanghera, accanto a una donna con l'ombrello rosso. In fondo c'è una libreria."
+        },
+        {
+          "type": "shadow",
+          "id": "foto-b1-l2-e02",
+          "stage": "warmup",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Mentre tutti si riparano dalla pioggia, la bambina salta nella pozzanghera.",
+          "translation": "While everyone shelters from the rain, the little girl jumps in the puddle."
+        },
+        {
+          "type": "match_pairs",
+          "id": "foto-b1-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina le parole.",
+          "pairs": [
+            {
+              "left": "la pozzanghera",
+              "right": "puddle"
+            },
+            {
+              "left": "la pensilina",
+              "right": "bus shelter"
+            },
+            {
+              "left": "gli stivali",
+              "right": "boots"
+            },
+            {
+              "left": "bagnarsi",
+              "right": "to get wet"
+            },
+            {
+              "left": "avere fretta",
+              "right": "to be in a hurry"
+            }
+          ],
+          "explanation": "La pensilina is the little roof at the stop; la fermata is the stop."
+        },
+        {
+          "type": "gap_listen",
+          "id": "foto-b1-l2-e04",
+          "stage": "practise",
+          "instruction": "Ascolta la descrizione e scrivi le parole che mancano.",
+          "audioText": "Piove forte. L'autobus sta per arrivare e un uomo corre con un giornale sulla testa perché ha dimenticato l'ombrello.",
+          "text": "Piove ___. L'autobus sta ___ arrivare e un uomo corre con un giornale sulla testa perché ha ___ l'ombrello.",
+          "answers": [
+            "forte",
+            "per",
+            "dimenticato"
+          ],
+          "explanation": "Stare per + infinitive: about to do something."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "foto-b1-l2-e05",
+          "stage": "practise",
+          "instruction": "Scegli la forma giusta.",
+          "prompt": "Corri! L'autobus ___ partire.",
+          "options": [
+            "è appena",
+            "sta per",
+            "sta"
+          ],
+          "answer": 1,
+          "explanation": "Sta per partire: it leaves in a moment."
+        },
+        {
+          "type": "gap_fill",
+          "id": "foto-b1-l2-e06",
+          "stage": "practise",
+          "instruction": "Completa la frase.",
+          "sentence": "L'uomo corre, il signore anziano ___ aspetta tranquillo sulla panchina.",
+          "answers": [
+            "invece"
+          ],
+          "explanation": "Invece marks the contrast and often stands after the subject.",
+          "hint": "contrast, one word"
+        },
+        {
+          "type": "sentence_build",
+          "id": "foto-b1-l2-e07",
+          "stage": "practise",
+          "instruction": "Metti le parole in ordine.",
+          "translation": "The little girl is not afraid of getting wet.",
+          "tiles": [
+            "La",
+            "bambina",
+            "non",
+            "ha",
+            "paura",
+            "di",
+            "bagnarsi"
+          ],
+          "distractors": [
+            "è",
+            "bagna"
+          ],
+          "explanation": "Avere paura di + infinitive."
+        },
+        {
+          "type": "listen_choose",
+          "id": "foto-b1-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "— Scusi, è già passato il 12? — No, è in ritardo di dieci minuti. Con questa pioggia, si sa. — Meno male, ho corso come un matto! — Venga qui sotto, che si bagna tutto.",
+          "question": "Perché l'uomo è contento?",
+          "options": [
+            "Perché non ha perso l'autobus.",
+            "Perché ha smesso di piovere.",
+            "Perché il signore gli presta un ombrello."
+          ],
+          "answer": 0,
+          "explanation": "Meno male, thank goodness: the bus has not come yet."
+        },
+        {
+          "type": "translate",
+          "id": "foto-b1-l2-e09",
+          "stage": "practise",
+          "instruction": "Traduci in italiano.",
+          "direction": "en_it",
+          "source": "The bus is about to arrive.",
+          "answers": [
+            "L'autobus sta per arrivare.",
+            "Sta per arrivare l'autobus.",
+            "Il bus sta per arrivare.",
+            "Sta per arrivare il bus."
+          ],
+          "explanation": "Stare per + infinitive. Sta arrivando means it is already on its way in."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b1-l2-e10",
+          "stage": "use",
+          "instruction": "Descrivi la foto a voce, per circa un minuto.",
+          "prompt": "Descrivi la scena: il tempo, le persone, che cosa sta per succedere. Chi si diverte e chi no?",
+          "keywords": [
+            "piove|pioggia|piovendo",
+            "autobus|bus|fermata",
+            "sta per|sta arrivando|stanno per|sta correndo|corre",
+            "invece|mentre|ma|però"
+          ],
+          "modelAnswer": "Siamo in città e piove forte. A sinistra, alla fermata, un signore anziano è seduto e una ragazza con le cuffie guarda il telefono. L'autobus sta per fermarsi. Un uomo elegante corre con un giornale sulla testa: avrà dimenticato l'ombrello. A destra invece una bambina con gli stivali rossi salta in una pozzanghera, mentre la mamma la guarda con l'ombrello in mano. Lei è l'unica che si diverte davvero.",
+          "explanation": "Weather, people, what is about to happen, then the contrast with invece.",
+          "image": "fermata",
+          "imageText": "Una strada sotto la pioggia. Alla fermata del 12 un signore anziano è seduto con il bastone e una ragazza con le cuffie guarda il telefono. Un uomo elegante corre con un giornale sulla testa. L'autobus sta arrivando. A destra una bambina vestita di giallo salta in una pozzanghera, accanto a una donna con l'ombrello rosso. In fondo c'è una libreria."
+        },
+        {
+          "type": "speak_respond",
+          "id": "foto-b1-l2-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce, in 3 o 4 frasi.",
+          "prompt": "Che cosa fai quando piove e devi uscire? Preferisci l'autobus, la macchina, la bici o andare a piedi?",
+          "keywords": [
+            "quando piove|se piove|piove|pioggia",
+            "preferisco|prendo|vado|uso|resto|esco",
+            "perché|così|però|ma"
+          ],
+          "modelAnswer": "Quando piove prendo l'autobus, perché in bici mi bagno tutto. Però è sempre pieno e spesso arriva in ritardo. Se ho tempo, preferisco andare a piedi con un ombrello grande.",
+          "explanation": "A choice and a reason are enough: preferisco… perché…"
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "il trasloco",
+      "en": "(house) move"
+    },
+    {
+      "it": "il furgone",
+      "en": "van"
+    },
+    {
+      "it": "la scatola",
+      "en": "box"
+    },
+    {
+      "it": "affacciarsi",
+      "en": "to look out, to lean out"
+    },
+    {
+      "it": "la pozzanghera",
+      "en": "puddle"
+    },
+    {
+      "it": "ripararsi",
+      "en": "to shelter"
+    },
+    {
+      "it": "la pensilina",
+      "en": "bus shelter"
+    },
+    {
+      "it": "stare per",
+      "en": "to be about to"
+    }
+  ],
+  "grammarTips": []
+}
