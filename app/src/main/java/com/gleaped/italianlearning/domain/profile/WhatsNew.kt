@@ -79,6 +79,8 @@ object WhatsNew {
         WhatsNewNote(68, "New: Guarda e racconta. Six new pictures to describe (the beach, a trattoria, moving day, a bus stop in the rain, a shared garden, an office at half past seven), with six lessons from A2 to B2, and two more full papers for the CELI 3 oral. There are seven now."),
         WhatsNewNote(69, "New: more than twice as many Collocazioni (fare la valigia, avere torto, dare le dimissioni) and twice as many Famiglie di parole, which now start at A2: pizza, pizzeria, pizzaiolo. Trappole has 70 more traps for B1 and B2 (permettersi, farcela, se l’avessi saputo). All are under Pratica."),
         WhatsNewNote(70, "New for the first weeks: buy bread from Gino the baker, go to Giulia's birthday party, and learn what to say when you ring somebody up: Pronto? C'è Luca? And at B2, how to talk a friend into something: dai, fidati!"),
+        WhatsNewNote(71, "New: Oggi says in a few words what every step of the plan is and how long it takes, and Normale stays at about 20 minutes at most. La tua voce, a short oral exam (Prova orale) and Reagisci al volo now take turns in the plan."),
+        WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
     )
 
     /** The newest note the learner has not dismissed yet. */
