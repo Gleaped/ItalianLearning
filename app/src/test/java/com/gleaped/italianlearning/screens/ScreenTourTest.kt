@@ -196,7 +196,7 @@ class ScreenTourTest {
             shot("drill-reactions")
             open("Inizia", scroll = false)
             shot("drill-reactions-asking")
-            open("Give me three to choose from", scroll = false)
+            open("Choose from three", scroll = false)
             shot("drill-reactions-choices")
             back()
             toTopLevel()

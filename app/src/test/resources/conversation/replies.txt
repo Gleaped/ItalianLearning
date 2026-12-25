@@ -145,3 +145,17 @@ b1-testimone/what: Un gatto ha attraversato | Il ragazzo guardava il telefono e 
 b1-testimone/who: Un ragazzo biondo | Era una signora con un cappello bianco e una borsa grande | portava una giacca blu
 b1-testimone/note: Direi onesta | Per me ci possiamo fidare, perché ha lasciato il numero | meglio chiamare subito
 b1-testimone/sign: Certo | Va bene, Le do il mio numero di cellulare | preferisco di no mi dispiace
+a1-forno/greet: Pane | Buongiorno, vorrei tre panini | prendo una focaccia grazie
+a1-forno/greet2: La focaccia | Allora prendo il pane | vorrei due panini
+a1-forno/much: Mezzo chilo | No, un chilo per favore | un pezzo piccolo grazie
+a1-forno/sweet: No, basta così | Vorrei una fetta di torta di mele | sì un cornetto
+a1-forno/coffee: Sì, grazie | No, grazie, non mangio pane | un po'
+a1-forno/pay: Con la carta | Ecco dieci euro | in contanti
+a1-forno/pay2: Carta | Pago in contanti | con il telefono
+a1-forno/bag: No, grazie | Sì, una borsa per favore | ho lo zaino
+a1-festa/door: Tanti auguri | Ciao Giulia, buon compleanno | ciao come stai
+a1-festa/wish: Auguri | Certo, tanti auguri Giulia | sei giovane
+a1-festa/gift: Sì, è per te | È una bottiglia di vino | sì un piccolo regalo
+a1-festa/drink: Acqua | Vorrei un bicchiere di vino rosso | un caffè grazie
+a1-festa/music: Mi piace | Non mi piace molto, preferisco il jazz | sì è bellissima
+a1-festa/friend: Sì | No, non conosco nessuno | volentieri ciao anna

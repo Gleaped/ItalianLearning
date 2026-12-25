@@ -344,6 +344,224 @@
           "modelAnswer": "I miei amici abitano a Firenze. Lavorano in un ristorante."
         }
       ]
+    },
+    {
+      "id": "sp-a1-l4",
+      "added": true,
+      "title": "Pronto? Chi parla?",
+      "minutes": 10,
+      "goal": "You can answer the phone, say who you are and ask for somebody.",
+      "takeaway": "Pronto? is only for the phone. Then: Ciao, sono… and C'è…, per favore?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Ciao, ___ (essere, io) Marta!",
+          "answers": [
+            "sono"
+          ],
+          "explanation": "On the phone you say who you are with sono: Ciao, sono Marta."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Al telefono",
+          "body": "| | |\n|---|---|\n| rispondere | ==Pronto?== |\n| dire chi sei | ==Ciao, sono Marta.== |\n| chiedere una persona | ==C'è Luca, per favore?== |\n| aspettare | ==Un momento!== |\n| finire | ==Va bene, a dopo. Ciao ciao!== |\n\n> **Pronto?** is how Italians answer the phone. It means ready. Face to face you say ciao or buongiorno, never pronto.",
+          "examples": [
+            {
+              "it": "Pronto? Ciao, sono Marta. C'è Luca?",
+              "en": "Hello? Hi, it's Marta. Is Luca there?"
+            },
+            {
+              "it": "Un momento, per favore.",
+              "en": "One moment, please."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a1-l4-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e scegli.",
+          "audioText": "Pronto? — Buongiorno, sono Anna. C'è Paolo, per favore? — No, mi dispiace, Paolo è al lavoro. — Va bene, grazie. Arrivederci!",
+          "question": "Where is Paolo?",
+          "options": [
+            "At work",
+            "At home",
+            "At the station"
+          ],
+          "answer": 0,
+          "explanation": "È al lavoro: he's at work. No, mi dispiace tells you he isn't there."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a1-l4-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla risposta.",
+          "pairs": [
+            {
+              "left": "Pronto?",
+              "right": "Ciao, sono Marta."
+            },
+            {
+              "left": "C'è Luca?",
+              "right": "Sì, un momento!"
+            },
+            {
+              "left": "Chi parla?",
+              "right": "Sono Anna, una collega."
+            },
+            {
+              "left": "Come stai?",
+              "right": "Bene, grazie. E tu?"
+            },
+            {
+              "left": "Allora a dopo!",
+              "right": "A dopo, ciao ciao!"
+            }
+          ],
+          "explanation": "Phone calls in Italy open and close with the same few sentences."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a1-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa: chiedi di Luca.",
+          "sentence": "Buonasera, ___ Luca, per favore?",
+          "answers": [
+            "c'è"
+          ],
+          "explanation": "C'è Luca? means Is Luca there?"
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a1-l4-e06",
+          "stage": "practise",
+          "instruction": "Scegli.",
+          "prompt": "Il telefono suona. Che cosa dici?",
+          "options": [
+            "Pronto?",
+            "Buonanotte!",
+            "Prego?"
+          ],
+          "answer": 0,
+          "explanation": "Pronto? is the word for answering. Buonanotte is for bedtime."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a1-l4-e07",
+          "stage": "practise",
+          "instruction": "Quando lo dici?",
+          "buckets": [
+            "all'inizio",
+            "alla fine"
+          ],
+          "items": [
+            {
+              "text": "Pronto?",
+              "bucket": 0
+            },
+            {
+              "text": "A dopo!",
+              "bucket": 1
+            },
+            {
+              "text": "Ciao, sono Marta!",
+              "bucket": 0
+            },
+            {
+              "text": "Va bene, ciao ciao!",
+              "bucket": 1
+            },
+            {
+              "text": "Chi parla?",
+              "bucket": 0
+            },
+            {
+              "text": "Grazie, arrivederci!",
+              "bucket": 1
+            }
+          ],
+          "explanation": "A call starts with your name and ends with ciao, often more than once."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a1-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con lo stesso ritmo.",
+          "text": "Pronto? Ciao, sono io! C'è Luca, per favore?",
+          "translation": "Hello? Hi, it's me! Is Luca there, please?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a1-l4-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Telefoni a casa di Luca. Risponde suo padre.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Pronto?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno, sono Alex. C'è Luca, per favore?",
+              "hint": "Di' chi sei e chiedi di Luca.",
+              "keywords": [
+                "sono|mi chiamo|buongiorno|buonasera|ciao|pronto",
+                "luca"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ciao! No, Luca non è a casa. È al mercato."
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene. A che ora torna?",
+              "hint": "Chiedi a che ora torna.",
+              "keywords": [
+                "a che ora|quando|torna|dopo|più tardi"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Torna alle sei."
+            },
+            {
+              "speaker": "you",
+              "text": "Perfetto, grazie. Arrivederci!",
+              "hint": "Ringrazia e saluta.",
+              "keywords": [
+                "grazie|arrivederci|ciao|a dopo|buona giornata|buonasera"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Prego! Ciao, a dopo!"
+            }
+          ],
+          "explanation": "You said who you are, asked for Luca and asked when he's back. That is a whole phone call."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a1-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Telefoni a un'amica. Risponde una persona che non conosci. Di' chi sei e chiedi della tua amica.",
+          "promptHelp": "You call a friend and a stranger answers. Say who you are and ask for your friend.",
+          "keywords": [
+            "sono|mi chiamo",
+            "c'è|posso parlare|vorrei parlare|è a casa"
+          ],
+          "modelAnswer": "Buongiorno, sono Alex. C'è Giulia, per favore?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

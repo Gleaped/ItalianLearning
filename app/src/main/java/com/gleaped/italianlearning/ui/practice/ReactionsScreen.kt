@@ -202,7 +202,7 @@ fun ReactionsScreen(
                             patience = Patience.REPEATING,
                             between = {
                                 if (!shown) TextButton(onClick = { shown = true }) { Text("Show the words") }
-                                TextButton(onClick = { tts.stop(); choices = Reactions.choices(news, all) }) { Text("Give me three to choose from") }
+                                TextButton(onClick = { tts.stop(); choices = Reactions.choices(news, all) }) { Text("Choose from three") }
                             },
                         )
                     }
