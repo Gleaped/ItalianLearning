@@ -327,7 +327,8 @@ HAND = "subito:1 leggere:1 correre:1 compiti:1 fermano:1 capita:1 indica:0 pagan
 # Two words in one spelling, or stressed later than Wiktionary's other entry of the same spelling.
 LEAVE_OUT = set("""presentati ancora idea famiglia capitano continuano continua continuo condomini divertiti tornati limitati pero farmacia trattoria
     capito tenere fatica seguito panino mattino aprile auguri barista usati usato usata scontrino vestiti partiti indicati comprati avevate
-    periodo periodi qualsiasi olimpiade olimpiadi piantine macchinine amina""".split())
+    periodo periodi qualsiasi olimpiade olimpiadi piantine macchinine amina
+    management intelligence""".split())
 
 
 def stress_in_wiktionary(dump: Path):
