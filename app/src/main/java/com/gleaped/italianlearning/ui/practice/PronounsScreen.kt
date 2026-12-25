@@ -77,9 +77,7 @@ fun PronounsScreen(
         phase = ProPhase.ASKING
     }
 
-    LaunchedEffect(phase) {
-        if (phase == ProPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(true) {

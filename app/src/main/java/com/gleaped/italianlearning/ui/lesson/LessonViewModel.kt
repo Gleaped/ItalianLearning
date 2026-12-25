@@ -61,7 +61,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 
 /** Feedback shown after an answer. */
 data class Feedback(
@@ -166,6 +169,9 @@ class LessonViewModel(
     private val unitId: String,
     private val lessonId: String,
 ) : ViewModel() {
+
+    /** For what must reach the phone's storage even when the learner leaves the screen at that very moment. */
+    private val saving: CoroutineScope = container.appScope + Dispatchers.Main.immediate
 
     private val _state = MutableStateFlow<LessonUiState>(LessonUiState.Loading)
     val state: StateFlow<LessonUiState> = _state.asStateFlow()
@@ -694,7 +700,7 @@ class LessonViewModel(
             ),
         )
         noted = emptyList()
-        settling = viewModelScope.launch {
+        settling = saving.launch {
             val reasons = feedback.corrections.ifEmpty { explain(diff, feedback.dictation) }
             val slipReasons = if (slip === first && first != null) first.corrections.ifEmpty { explain(first.compared, first.dictation) } else reasons
             val named = if (home == null || slip == null || slip.dictation) null else slipReasons.firstOrNull()?.kind ?: kind
@@ -751,7 +757,7 @@ class LessonViewModel(
         record(running, Verdict.CORRECT)
         // It was not a mistake after all: take it out of "I tuoi errori" again.
         if (feedback.errorKind != null) {
-            viewModelScope.launch {
+            saving.launch {
                 // Logged a moment after the answer: let that finish, then undo it.
                 settling?.join()
                 container.settings.dropLastError()
@@ -774,7 +780,7 @@ class LessonViewModel(
 
     fun onFlashcardSeen(card: Flashcard) {
         if (isPractice) return
-        viewModelScope.launch { container.learning.addFlashcard(unitId, lessonId, card, runCatching { container.content.unit(unitId) }.getOrNull()) }
+        saving.launch { container.learning.addFlashcard(unitId, lessonId, card, runCatching { container.content.unit(unitId) }.getOrNull()) }
     }
 
     fun next() {
@@ -854,7 +860,7 @@ class LessonViewModel(
 
     private fun finish(running: LessonUiState.Running) {
         val examSeconds = clock?.elapsedSeconds(SystemClock.elapsedRealtime())
-        viewModelScope.launch {
+        saving.launch {
             val scored = outcomes.filter { o -> running.lesson.exercises.getOrNull(o.index)?.scored == true }
             var next: kotlin.Pair<CourseUnit, Lesson>? = null
             var checkPassed: Boolean? = null

@@ -89,9 +89,7 @@ fun PrepositionsScreen(
             }.getOrDefault(emptyList())
         }
     }
-    LaunchedEffect(phase) {
-        if (phase == PrepPhase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     fun start() {
         hint = null

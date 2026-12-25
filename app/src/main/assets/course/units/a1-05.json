@@ -1383,6 +1383,11 @@
         "answers": [
           "Vorrei un caffè, per favore.",
           "Vorrei un caffè per favore."
+        ],
+        "also": [
+          "[Vorrei|Prendo|Io vorrei] un caffè, [per favore|per piacere|per cortesia|grazie]",
+          "Un caffè, [per favore|per piacere|per cortesia|grazie]",
+          "[Per favore|Per piacere], vorrei un caffè"
         ]
       }
     },

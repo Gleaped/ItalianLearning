@@ -1039,7 +1039,9 @@
           "cue": "→ Lei",
           "answers": [
             "Scusi, può parlare più piano?",
-            "Scusi, può parlare più piano, per favore?"
+            "Scusi, può parlare più piano, per favore?",
+            "Mi scusi, può parlare più piano?",
+            "Scusi, potrebbe parlare più piano?"
           ],
           "explanation": "Scusa becomes scusi, puoi becomes può."
         },

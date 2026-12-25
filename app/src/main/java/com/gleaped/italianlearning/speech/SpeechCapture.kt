@@ -122,6 +122,9 @@ fun SpeechCapture(
     var heardOut by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var partial by remember { mutableStateOf("") }
+    // Not 0 while Android's recogniser owes a sign of life; each wait has its own number.
+    var waiting by remember { mutableStateOf(0) }
+    var waits by remember { mutableStateOf(0) }
     var level by remember { mutableStateOf(0f) }
     var offerOfflinePack by remember { mutableStateOf(false) }
     var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
@@ -154,6 +157,12 @@ fun SpeechCapture(
         partial = ""
         soFar = ""
         status = null
+        waiting = 0
+    }
+
+    fun awaitPhone() {
+        waits++
+        waiting = waits
     }
 
     /** Everything said is in: the answer goes to whoever asked. */
@@ -163,6 +172,7 @@ fun SpeechCapture(
         partial = ""
         soFar = ""
         status = null
+        waiting = 0
         currentOnResult(alternatives)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (listening || transcribing) giveUpTurn() }
@@ -184,6 +194,7 @@ fun SpeechCapture(
         val r = recognizer ?: OnDeviceRecognition.create(context, onDevice).also { created ->
             created.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
+                    if (!finished.get()) waiting = 0
                     status = if (patience.joins) TAKE_YOUR_TIME else "Parla pure… (speak now)"
                 }
 
@@ -196,9 +207,11 @@ fun SpeechCapture(
                 override fun onEndOfSpeech() {
                     heardOut = true
                     status = "Un attimo…"
+                    awaitPhone()
                 }
 
                 override fun onError(error: Int) {
+                    waiting = 0
                     // Nothing more came after a pause: what was said before it is the answer.
                     if (soFar.isNotBlank()) {
                         deliver(listOf(soFar))
@@ -239,6 +252,7 @@ fun SpeechCapture(
                 }
 
                 override fun onResults(results: Bundle?) {
+                    waiting = 0
                     val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
                         .map { "$soFar $it".trim() }.filter { it.isNotBlank() }
                     // A pause is not the end of a longer answer: listen on until the learner says so or stays silent.
@@ -251,7 +265,10 @@ fun SpeechCapture(
                             when {
                                 !listening || soFar.isBlank() -> Unit
                                 finished.get() -> deliver(listOf(soFar))
-                                else -> recognizer?.startListening(recognitionIntent(context, patience))
+                                else -> {
+                                    awaitPhone()
+                                    recognizer?.startListening(recognitionIntent(context, patience))
+                                }
                             }
                         }
                         return
@@ -278,6 +295,7 @@ fun SpeechCapture(
                     if (target != null && partial.isNotBlank() && !earlyStop.get() && SpokenWords.coversAll(partial, target)) {
                         earlyStop.set(true)
                         recognizer?.stopListening()
+                        awaitPhone()
                     }
                 }
 
@@ -296,6 +314,7 @@ fun SpeechCapture(
         finished.set(false)
         soFar = ""
         answerSince.set(System.currentTimeMillis())
+        awaitPhone()
         r.startListening(recognitionIntent(context, patience))
     }
 
@@ -410,6 +429,24 @@ fun SpeechCapture(
         }
     }
 
+    // A recogniser that dies or loses its server may never call back, and the microphone would stay on "Un attimo…".
+    LaunchedEffect(waiting) {
+        if (waiting == 0) return@LaunchedEffect
+        delay(ANSWER_LIMIT_MS)
+        if (!listening || transcribing) return@LaunchedEffect
+        val heard = partial.ifBlank { soFar }
+        recognizer?.destroy()
+        recognizer = null
+        if (heard.isNotBlank()) {
+            deliver(listOf(heard))
+        } else {
+            if (OnDeviceRecognition.usable(context)) OnDeviceRecognition.failed = true
+            giveUpTurn()
+            status = "The phone's speech recognition didn't answer. Tap the mic and try again."
+            currentOnFailure()
+        }
+    }
+
     fun begin() = if (useWhisper) startWhisper() else start()
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -426,7 +463,12 @@ fun SpeechCapture(
 
     fun finish() {
         finished.set(true)
-        if (useWhisper) whisperStop.set(true) else recognizer?.stopListening()
+        if (useWhisper) {
+            whisperStop.set(true)
+        } else {
+            recognizer?.stopListening()
+            if (waiting == 0) awaitPhone()
+        }
     }
 
     LaunchedEffect(listenNow) {
@@ -492,6 +534,9 @@ private const val EARLY_STOP_QUIET_MS = 400
 
 /** A breath between two stretches of one answer, so that the recogniser is ready again. */
 private const val RESTART_MS = 120L
+
+/** How long Android's recogniser may take to open the microphone or to answer once it has closed it. */
+private const val ANSWER_LIMIT_MS = 10_000L
 
 private const val TAKE_YOUR_TIME = "Parla con calma… (take your time)"
 

@@ -28,7 +28,7 @@ class CoreWordsTest {
 
     @Test
     fun aRareWordKeepsWhatTheDictionarySays() {
-        val rare = row("diegetico", "adj", "(narratology) diegetic", 5000, example = "Un suono diegetico.")
+        val rare = row("diegetico", "adj", "(narratology) diegetic", 9000, example = "Un suono diegetico.")
         assertNull(rare.core)
         assertEquals("diegetic", CoreDeck.back(rare))
         assertEquals("Un suono diegetico.", CoreDeck.example(rare))
@@ -74,8 +74,17 @@ class CoreWordsTest {
     }
 
     @Test
+    fun everyWordOfferedIsHandWritten() {
+        assertEquals(CoreDeck.END_RANK, CoreWords.COMPLETE_TO_RANK)
+        val divano = row("divano", "noun", "(furniture) sofa, divan, settee", 3138, "m")
+        assertEquals("sofa", CoreDeck.back(divano))
+        assertTrue(CoreDeck.usable(divano, emptySet(), completeTo = CoreWords.COMPLETE_TO_RANK))
+        assertFalse(CoreDeck.usable(row("puglia", "noun", "counter, token", 3005, "f"), emptySet(), completeTo = CoreWords.COMPLETE_TO_RANK))
+    }
+
+    @Test
     fun theListIsWhole() {
-        assertTrue("${words.size} words", words.size > 2300)
+        assertTrue("${words.size} words", words.size > 5200)
     }
 
     @Test

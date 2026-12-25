@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data
 
+import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.combine
@@ -113,7 +114,7 @@ class LearningRepository(private val db: AppDatabase) {
     }
     fun totalCardCount(): Flow<Int> = srs.observeTotal()
 
-    suspend fun completeLesson(unit: CourseUnit, lessonId: String, outcomes: List<ExerciseOutcome>) {
+    suspend fun completeLesson(unit: CourseUnit, lessonId: String, outcomes: List<ExerciseOutcome>) = db.withTransaction {
         val now = System.currentTimeMillis()
         val scored = outcomes.mapNotNull { it.verdict }
         val previous = progress.lesson(lessonId)
@@ -351,7 +352,7 @@ class LearningRepository(private val db: AppDatabase) {
         return due + Cards.spread(words, grammar + moreGrammar)
     }
 
-    suspend fun review(card: SrsCardEntity, rating: Rating): SrsCardEntity {
+    suspend fun review(card: SrsCardEntity, rating: Rating): SrsCardEntity = db.withTransaction {
         val day = today()
         val next = Fsrs.review(card.toState(), rating, day)
         val updated = card.copy(
@@ -377,7 +378,7 @@ class LearningRepository(private val db: AppDatabase) {
             if (!room) srs.update(updated.copy(dueEpochDay = ReviewLoad.afterTwin(updated.dueEpochDay, updated.intervalDays)))
         }
         recordActivity(lessons = 0, cards = 1)
-        return updated
+        updated
     }
 
     /** Makes the learner's own sentence the example of a word card and of its produce twin. */
@@ -391,7 +392,7 @@ class LearningRepository(private val db: AppDatabase) {
      * Takes back a rating: puts [original] (the card as it was before [review]) back and
      * removes the review from today's activity count, with the twin that the rating may have made.
      */
-    suspend fun undoReview(original: SrsCardEntity) {
+    suspend fun undoReview(original: SrsCardEntity) = db.withTransaction {
         srs.update(original)
         if (Cards.kindOf(original.id) == CardKind.RECOGNISE) srs.deleteUnanswered(Cards.produceId(original.id), today())
         recordActivity(lessons = 0, cards = -1)
@@ -402,7 +403,8 @@ class LearningRepository(private val db: AppDatabase) {
         if (answers > 0) recordActivity(lessons = 0, cards = answers)
     }
 
-    private suspend fun recordActivity(lessons: Int, cards: Int) {
+    /** In a transaction, or two answers counted at the same moment would count as one. */
+    private suspend fun recordActivity(lessons: Int, cards: Int) = db.withTransaction {
         val day = today()
         val existing = progress.activity(day)
         progress.upsertActivity(

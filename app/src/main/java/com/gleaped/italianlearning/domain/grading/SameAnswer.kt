@@ -5,7 +5,7 @@ enum class Freedom {
     /** Word for word: dictation. */
     NONE,
 
-    /** The form is what is practised (gaps, transformations): only spellings and pronouns that are equally right. */
+    /** The form is what is practised (gaps, transformations): only spellings, pronouns and the place of a time word that are equally right. */
     FORM,
 
     /** Any wording with the same meaning (translation into Italian): common synonyms and a moved time word too. */
@@ -95,7 +95,7 @@ object SameAnswer {
                 else -> w
             }
         }
-        if (freedom == Freedom.MEANING) {
+        if (freedom == Freedom.MEANING || freedom == Freedom.FORM) {
             // The longest phrase first, so "domani mattina" moves as one.
             MOVABLE.sortedByDescending { it.size }.firstOrNull { p -> out.size > p.size + 1 && (out.takeLast(p.size) == p || out.take(p.size) == p) }
                 ?.let { p -> out = if (out.take(p.size) == p) out else p + out.dropLast(p.size) }

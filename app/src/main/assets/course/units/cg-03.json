@@ -644,7 +644,8 @@
           "sentence": "Non so se Anna ___ (venire) stasera.",
           "answers": [
             "viene",
-            "venga"
+            "venga",
+            "verrà"
           ],
           "hint": "Nel parlato di tutti i giorni: indicativo.",
           "explanation": "After non so se both moods are possible; the indicativo (viene) is the everyday choice, venga is more careful."

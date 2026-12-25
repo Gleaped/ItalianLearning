@@ -1117,6 +1117,13 @@
           "Saranno circa le dieci.",
           "Saranno più o meno le dieci.",
           "Probabilmente sono le dieci."
+        ],
+        "also": [
+          "Saranno [le|circa le|più o meno le|quasi le|all'incirca le|le|verso le] [dieci|10]",
+          "[Probabilmente sono|Saranno probabilmente|Forse sono] [le|circa le|più o meno le] [dieci|10]",
+          "Sono probabilmente [le|circa le] [dieci|10]",
+          "Saranno le dieci [circa|più o meno]",
+          "Dovrebbero essere [le|circa le] dieci"
         ]
       }
     },

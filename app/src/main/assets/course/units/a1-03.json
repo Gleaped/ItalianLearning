@@ -860,6 +860,12 @@
         "answers": [
           "Dove abiti?"
         ],
+        "also": [
+          "[Tu dove|Dove] [abiti|vivi|stai]",
+          "[Dove|Lei dove|Voi dove] [abita|vive|abitate|vivete]",
+          "Dove [abiti|vivi] tu",
+          "In che [città|zona] [abiti|vivi]"
+        ],
         "explanation": "Dove + the tu form: abiti."
       }
     },

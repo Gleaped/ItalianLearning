@@ -1,0 +1,109 @@
+{
+ "id": "oral-06",
+ "title": "Prova orale 6",
+ "prepareMinutes": 15,
+ "greeting": [
+  "Buongiorno! Mi chiamo Elena e sarò la sua esaminatrice. Cominciamo, se per lei va bene.",
+  "Buongiorno, si accomodi. Siamo qui per una breve conversazione. Cominciamo quando vuole."
+ ],
+ "closing": [
+  "Grazie, l'esame orale è finito. Arrivederci e buona giornata!",
+  "Molto bene, abbiamo finito. Grazie e arrivederci!"
+ ],
+ "tasks": [
+  {
+   "kind": "presentation",
+   "title": "Presentazione personale",
+   "examiner": [
+    "Per cominciare, si presenti. Mi parli di lei: della sua famiglia, del suo lavoro o dei suoi studi, dei suoi interessi."
+   ],
+   "material": "Parli di sé per circa un minuto: chi è, che cosa fa, che cosa le piace e perché studia l'italiano.",
+   "cues": [
+    "nome e provenienza",
+    "lavoro o studi",
+    "interessi e tempo libero",
+    "perché studia l'italiano"
+   ],
+   "followUps": [
+    "Com'è cambiata la sua vita negli ultimi cinque anni?",
+    "Che cosa consiglierebbe a chi comincia oggi a studiare l'italiano?"
+   ],
+   "modelAnswer": "Mi chiamo Ingrid, ho trentasei anni e sono nata a Bergen, in Norvegia, una città dove piove quasi sempre. Lavoro come infermiera in un ospedale pediatrico e faccio spesso i turni di notte. Nel tempo libero canto in un coro e coltivo erbe aromatiche sul balcone, con risultati modesti. Ho cominciato a studiare l'italiano per capire le parole delle opere che cantiamo. Poi, durante una vacanza a Lecce, mi sono accorta che riuscivo a parlare con la gente, e da allora non ho più smesso.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  },
+  {
+   "kind": "photo",
+   "title": "Descrivi la foto",
+   "examiner": [
+    "Guardi con attenzione questa immagine. Mi descriva la scena e le persone, e mi dica come si sentono secondo lei. Poi parliamo dei mezzi pubblici."
+   ],
+   "material": "Una strada sotto la pioggia. Alla fermata del 12 un signore anziano è seduto con il bastone e una ragazza con le cuffie guarda il telefono. Un uomo elegante corre con un giornale sulla testa. L'autobus sta arrivando. A destra una bambina vestita di giallo salta in una pozzanghera, accanto a una donna con l'ombrello rosso. In fondo c'è una libreria.",
+   "cues": [
+    "luogo e tempo",
+    "le persone",
+    "che cosa sta per succedere",
+    "come si sentono",
+    "i mezzi pubblici nella sua città"
+   ],
+   "followUps": [
+    "Lei usa i mezzi pubblici? Perché?",
+    "Che cosa si potrebbe fare per convincere più persone a lasciare la macchina a casa?"
+   ],
+   "modelAnswer": "L'immagine mostra una strada di città in un giorno di pioggia. A sinistra, alla fermata, c'è un signore anziano seduto con il suo bastone, e accanto a lui una ragazza con le cuffie guarda il telefono. L'autobus sta per arrivare e un uomo elegante corre, riparandosi con un giornale: sembra che abbia paura di perderlo. A destra una bambina vestita di giallo salta in una pozzanghera, vicino a una donna con l'ombrello rosso. Credo che sia l'unica persona contenta della pioggia. Nella mia città gli autobus sono comodi, ma la sera passano troppo di rado.",
+   "minSeconds": 60,
+   "maxSeconds": 120,
+   "image": "fermata"
+  },
+  {
+   "kind": "text",
+   "title": "Riassumi il testo",
+   "examiner": [
+    "Legga il testo e me lo riassuma con parole sue. Poi mi dica che cosa ne pensa."
+   ],
+   "material": "TESTO: «In diversi comuni italiani sono nate le “biblioteche delle cose”: invece dei libri si prendono in prestito un trapano, una tenda da campeggio o una macchina per cucire. Con una piccola quota annuale si evita di comprare oggetti che si usano una volta all'anno. I promotori parlano di risparmio e di meno rifiuti. C'è però chi non restituisce gli oggetti in tempo o li riporta rotti, e i volontari non bastano per ripararli.»",
+   "cues": [
+    "di che cosa parla",
+    "come funziona",
+    "i vantaggi",
+    "i problemi",
+    "la sua opinione"
+   ],
+   "followUps": [
+    "Quali oggetti presterebbe volentieri, e quali mai?",
+    "Secondo lei compriamo troppe cose? Perché?"
+   ],
+   "modelAnswer": "Il testo presenta le biblioteche delle cose, un servizio nato in alcuni comuni italiani. Pagando una piccola quota all'anno si possono prendere in prestito oggetti che si usano raramente, per esempio un trapano o una tenda. In questo modo si risparmia e si producono meno rifiuti. Il problema è che alcune persone restituiscono gli oggetti in ritardo o rotti, e mancano volontari per aggiustarli. A me sembra un'ottima idea. Io ho un trapano che ho usato due volte in dieci anni! Forse basterebbe chiedere una piccola cauzione, così tutti starebbero più attenti.",
+   "minSeconds": 90,
+   "maxSeconds": 150
+  },
+  {
+   "kind": "roleplay",
+   "title": "Compito comunicativo",
+   "examiner": [
+    "Facciamo un gioco di ruolo. Io sono la responsabile di una palestra e lei vuole disdire l'abbonamento. Cominci lei."
+   ],
+   "material": "SITUAZIONE: Tre mesi fa ha fatto un abbonamento annuale in palestra, ma ha cambiato lavoro e non può più andarci. Spieghi la situazione, chieda di disdire o di sospendere l'abbonamento, risponda alle proposte e cerchi un accordo.",
+   "cues": [
+    "saluto e motivo",
+    "perché non può più venire",
+    "che cosa chiede",
+    "rispondere alla proposta",
+    "accordo finale"
+   ],
+   "followUps": [
+    "Potrebbe cedere l'abbonamento a qualcuno?",
+    "Se le offriamo il sabato gratis, resta con noi?"
+   ],
+   "turns": [
+    "Buongiorno, mi dica. C'è qualche problema con l'abbonamento?",
+    "Capisco. Purtroppo il contratto è annuale e di solito non rimborsiamo i mesi che restano. Quando ha firmato?",
+    "Le potrei proporre una sospensione di due mesi. Per lei andrebbe bene?",
+    "Va bene, vediamo di trovare una soluzione. Mi può portare qualcosa che dimostri il cambio di lavoro?"
+   ],
+   "modelAnswer": "Buongiorno, avrei bisogno di parlare del mio abbonamento. L'ho fatto tre mesi fa, ma nel frattempo ho cambiato lavoro: adesso lavoro a quaranta chilometri da qui e torno a casa dopo le nove. Vorrei sapere se è possibile disdirlo. Capisco che il contratto sia annuale, però non potevo prevederlo. La sospensione di due mesi, purtroppo, non risolverebbe il problema, perché l'orario resterà lo stesso. Potrei invece cedere l'abbonamento a mia cugina, che abita qui vicino? Così voi non perdete una cliente e io non perdo i soldi. Se serve, le porto domani il nuovo contratto di lavoro.",
+   "minSeconds": 60,
+   "maxSeconds": 120
+  }
+ ]
+}

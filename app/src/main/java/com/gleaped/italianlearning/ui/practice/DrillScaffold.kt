@@ -1,5 +1,8 @@
 package com.gleaped.italianlearning.ui.practice
 
+import kotlinx.coroutines.launch
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -38,6 +41,16 @@ fun DrillScaffold(title: String, onBack: () -> Unit, content: @Composable (Paddi
             bottomBar = { PrimaryActionBar(main) },
             content = content,
         )
+    }
+}
+
+/** Counts each answer of a round as it is given, so a round left halfway still belongs to the day's practice. [answered] starts at 0 again with a new round. */
+@Composable
+fun CountAnswers(answered: Int) {
+    val container = LocalAppContainer.current
+    LaunchedEffect(answered) {
+        // Outlives the screen: the last answer counts too when the learner goes on at once.
+        if (answered > 0) container.appScope.launch { container.learning.recordExtraPractice(1) }
     }
 }
 

@@ -471,7 +471,8 @@
             "Mi ha promesso che mi avrebbe aiutata con il trasloco.",
             "Mi ha promesso che mi avrebbe aiutato nel trasloco.",
             "Mi ha promesso di aiutarmi con il trasloco.",
-            "Mi ha promesso che mi avrebbe aiutata nel trasloco."
+            "Mi ha promesso che mi avrebbe aiutata nel trasloco.",
+            "Mi ha promesso che mi aiuterà con il trasloco."
           ],
           "explanation": "A promise made in the past → condizionale passato: avrebbe aiutato."
         },
@@ -997,6 +998,9 @@
           "Avrei dovuto domandare.",
           "Dovevo chiedere.",
           "Io avrei dovuto chiedere."
+        ],
+        "also": [
+          "[Avrei dovuto|Io avrei dovuto|Dovevo] [chiedere|domandare|chiederlo|informarmi]"
         ]
       }
     },
@@ -1043,7 +1047,8 @@
         "sentence": "Ha detto che arriverebbe alle otto.",
         "answers": [
           "Ha detto che sarebbe arrivato alle otto.",
-          "Ha detto che sarebbe arrivata alle otto."
+          "Ha detto che sarebbe arrivata alle otto.",
+          "Ha detto che arriverà alle otto."
         ],
         "explanation": "Futuro visto dal passato → condizionale passato."
       }

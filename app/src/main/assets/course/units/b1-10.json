@@ -868,6 +868,11 @@
           "Ciò che mi serve è un modulo.",
           "Quello di cui ho bisogno è un modulo.",
           "Ciò di cui ho bisogno è un modulo."
+        ],
+        "also": [
+          "[Quello che|Ciò che|Quel che] mi [serve|occorre] è un modulo",
+          "[Quello|Ciò] di cui ho bisogno è un modulo",
+          "[La cosa che mi serve|La cosa di cui ho bisogno] è un modulo"
         ]
       }
     }

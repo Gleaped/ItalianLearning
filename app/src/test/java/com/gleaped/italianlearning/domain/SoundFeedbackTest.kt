@@ -38,6 +38,12 @@ class SoundFeedbackTest {
     }
 
     @Test
+    fun `a twin written with a digit is still heard`() {
+        assertEquals(PairSaid.Said.TARGET, PairSaid.judge(listOf("7"), "sette", "sete"))
+        assertEquals(PairSaid.Said.OTHER, PairSaid.judge(listOf("9º"), "nonno", "nono"))
+    }
+
+    @Test
     fun `the best guess says which twin it was`() {
         assertEquals(PairSaid.Said.TARGET, PairSaid.judge(listOf("palla", "pala"), "palla", "pala"))
         assertEquals(PairSaid.Said.CLOSER_TO_OTHER, PairSaid.judge(listOf("pala", "palla"), "palla", "pala"))

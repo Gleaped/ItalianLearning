@@ -108,8 +108,8 @@ object OralLog {
         scores.filter { (key, value) -> value in 1..OralCriterion.MAX_SCORE && OralCriterion.entries.any { it.key == key } }
 
     /**
-     * The speaking tasks of the exam track: the oral lesson of "Parlare per l'esame" and the
-     * oral paper of the mock exam. Only tasks with a model answer are used.
+     * The speaking tasks of the exam track: the oral lesson of "Parlare per l'esame", the
+     * oral paper of the mock exam and the picture lessons. Only tasks with a model answer are used.
      */
     fun candidates(units: Map<String, CourseUnit>): List<OralPrompt> {
         val out = ArrayList<OralPrompt>()
@@ -124,6 +124,8 @@ object OralLog {
         addFrom("celi-06") { it.title.startsWith("Prova orale") }
         addFrom("celi-09") { it.title.startsWith("Prova orale") }
         addFrom("celi-15") { it.title.startsWith("Prova orale") }
+        addFrom("foto-b1") { true }
+        addFrom("foto-b2") { true }
         return out
     }
 
