@@ -1110,7 +1110,9 @@
         "type": "error_correction",
         "sentence": "Vengo purché non è tardi.",
         "answers": [
-          "Vengo purché non sia tardi."
+          "Vengo purché non sia tardi.",
+          "Vengo a patto che non sia tardi.",
+          "Vengo se non è tardi."
         ]
       }
     }

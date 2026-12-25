@@ -78,7 +78,8 @@
           "instruction": "Testo 1 (2/8). Completa.",
           "sentence": "Per fortuna la mia vicina, ___ abita al piano di sopra, mi ha aiutato moltissimo.",
           "answers": [
-            "che"
+            "che",
+            "la quale"
           ],
           "hint": "pronome relativo",
           "explanation": "Che: pronome relativo soggetto."
@@ -1010,7 +1011,10 @@
         "sentence": "Benché è stanco, lavora ancora.",
         "answers": [
           "Benché sia stanco, lavora ancora.",
-          "Benché sia stanco lavora ancora."
+          "Benché sia stanco lavora ancora.",
+          "Anche se è stanco, lavora ancora.",
+          "Sebbene sia stanco, lavora ancora.",
+          "Nonostante sia stanco, lavora ancora."
         ]
       }
     },

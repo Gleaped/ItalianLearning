@@ -66,8 +66,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
@@ -363,6 +365,10 @@ private enum class Stage { LISTEN, SPEAK, FOLLOW_LISTEN, FOLLOW_SPEAK }
 /** The examiner is Elena, a woman (the papers' greeting says so), so she speaks in the woman's voice. Mirrored in tools/audio/render_pack.py. */
 private const val EXAMINER_IS_MAN = false
 
+/** The greeting takes about six seconds; without any sound the exam goes on after this long. */
+private const val GREETING_MAX_MS = 12_000L
+private const val BREATH_MS = 600L
+
 /** The examination itself, task by task. Calls [onTake] after each recorded answer and [onFinished] at the end. */
 @Composable
 private fun ExamRun(
@@ -395,8 +401,11 @@ private fun ExamRun(
     LaunchedEffect(Unit) {
         greeting = paper.greeting.randomOrNull(random).orEmpty()
         if (greeting.isNotBlank()) {
-            tts.speakSequence(listOf(greeting), second = EXAMINER_IS_MAN)
-            delay(2500)
+            // Heard to its end before the first task is given out.
+            val said = CompletableDeferred<Unit>()
+            tts.speakSequence(listOf(greeting), second = EXAMINER_IS_MAN) { said.complete(Unit) }
+            withTimeoutOrNull(GREETING_MAX_MS) { said.await() }
+            delay(BREATH_MS)
         }
         index = 0
     }

@@ -644,6 +644,17 @@ def chunks(text: str):
     return out
 
 
+def sentences(chunk: str):
+    """The sentences of a chunk; one of a word or two stays with the one before it."""
+    out = []
+    for s in SENTENCE_END.split(chunk):
+        if out and (len(s) < 25 or len(out[-1]) < 25):
+            out[-1] = f"{out[-1]} {s}"
+        else:
+            out.append(s)
+    return out
+
+
 def plausible(samples, sr, text) -> bool:
     """Catches the rare runaway or truncated generation: the length must fit the text."""
     seconds = len(samples) / sr
@@ -876,41 +887,60 @@ def cmd_design(args):
 
 
 def repair(takes, items, cloner, out: Path, sr, deadline):
-    """Listens to what was just recorded and records again, up to REPAIRS times, every chunk with a word stressed
-    wrongly. The best take is kept."""
+    """Listens to what was just recorded and records again, up to REPAIRS times, every sentence with a word stressed
+    wrongly. The best takes are kept."""
     import numpy as np
     import soundfile as sf
 
-    def heard(samples):
+    def heard(samples, said=None):
+        """How sure each of [samples] sounds; [said] gives their texts when they are not whole chunks."""
+        name = lambda u: "-".join(str(x) for x in u)
         recordings = {}
-        for (k, i), w in samples.items():
+        for u, w in samples.items():
             wav = io.BytesIO()
             sf.write(wav, w, sr, format="WAV")
-            recordings[f"{k}-{i}"] = wav.getvalue()
-        scores = stress.listen(recordings, {f"{k}-{i}": chunks(items[k][0])[i] for k, i in samples})
-        return {(k, i): stress.worst(scores.get(f"{k}-{i}")) for k, i in samples}
+            recordings[name(u)] = wav.getvalue()
+        scores = stress.listen(recordings, {name(u): said[u] if said else chunks(items[u[0]][0])[u[1]] for u in samples})
+        return {u: stress.worst(scores.get(name(u))) for u in samples}
+
+    def in_a_row(parts):
+        """The sentences of one chunk after one another, with the breath the voice takes between them."""
+        breath = np.zeros(int(0.28 * sr), dtype=np.float32)
+        return np.concatenate([x for i, p in enumerate(parts) for x in ((breath, trim(p, sr)) if i else (trim(p, sr),))])
 
     try:
         score = heard(takes)
         first = sum(s < stress.SURE for s in score.values())
-        changed = set()
+        # A chunk of several sentences is repaired sentence by sentence: read again as a whole, it would stress some
+        # other word wrongly just as easily. (key, chunk, sentence) -> its text, best take and score.
+        texts, best, points = {}, {}, {}
+        for c in (c for c in takes if score[c] < stress.SURE):
+            parts = sentences(chunks(items[c[0]][0])[c[1]])
+            for n, t in enumerate(parts):
+                texts[(*c, n)] = t
+                if len(parts) == 1:
+                    best[(*c, n)], points[(*c, n)] = takes[c], score[c]
         for attempt in range(1, REPAIRS + 1):
-            wrong = sorted((c for c in takes if score[c] < stress.SURE), key=lambda c: (items[c[0]][1], len(chunks(items[c[0]][0])[c[1]])))
-            print(f"stress, take {attempt}: {len(wrong)} of {len(takes)} chunks to record again", file=sys.stderr)
+            wrong = sorted((u for u in texts if points.get(u, -99.0) < stress.SURE), key=lambda u: (items[u[0]][1], len(texts[u])))
+            print(f"stress, take {attempt}: {len(wrong)} of {len(texts)} sentences to record again", file=sys.stderr)
             fresh = {}
-            for voice, group in itertools.groupby(wrong, key=lambda c: items[c[0]][1]):
+            for voice, group in itertools.groupby(wrong, key=lambda u: items[u[0]][1]):
                 group = list(group)
                 for at in range(0, len(group), 3):
                     if time.time() > deadline:
                         break
                     batch = group[at : at + 3]
-                    texts = [chunks(items[k][0])[i] for k, i in batch]
-                    wavs, _ = cloner.speak(voice, texts, salt=100 + attempt, accents=attempt < REPAIRS)
-                    fresh.update({c: np.asarray(w, dtype=np.float32) for c, w in zip(batch, wavs) if w is not None})
-            for c, s in heard(fresh).items() if fresh else ():
-                if s > score[c]:
-                    score[c], takes[c] = s, fresh[c]
-                    changed.add(c[0])
+                    wavs, _ = cloner.speak(voice, [texts[u] for u in batch], salt=100 + attempt, accents=attempt < REPAIRS)
+                    fresh.update({u: np.asarray(w, dtype=np.float32) for u, w in zip(batch, wavs) if w is not None})
+            for u, s in (heard(fresh, texts) if fresh else {}).items():
+                if u not in best or s > points[u]:
+                    best[u], points[u] = fresh[u], s
+        changed = set()
+        for c in {u[:2] for u in texts}:
+            units = sorted(u for u in texts if u[:2] == c)
+            if all(u in best for u in units) and min(points[u] for u in units) > score[c]:
+                score[c], takes[c] = min(points[u] for u in units), in_a_row([best[u] for u in units])
+                changed.add(c[0])
         for k in changed:
             parts = [takes[(k, i)] for i in range(len(chunks(items[k][0]))) if (k, i) in takes]
             if len(parts) == len(chunks(items[k][0])):
@@ -944,7 +974,7 @@ def cmd_render(args):
     if not todo:
         return
     # The last part of the time is for hearing the lines and repairing them.
-    deadline = time.time() + args.deadline_minutes * 60 * 0.8
+    deadline = time.time() + args.deadline_minutes * 60 * 0.7
     cloner = Cloner(args.base_model, refs)
     started, done_chars, skipped = time.time(), 0, 0
     takes = {}  # (key, chunk) -> samples, for the lines with words that are easily stressed wrongly
@@ -995,7 +1025,7 @@ def cmd_render(args):
             continue
         break
     if takes:
-        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.2)
+        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.3)
     print(f"shard done: {len(list(out.glob('*.m4a')))} files, {skipped} skipped", file=sys.stderr)
 
 

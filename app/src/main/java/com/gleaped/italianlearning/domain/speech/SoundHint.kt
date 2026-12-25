@@ -90,5 +90,7 @@ object PairSaid {
         }
     }
 
-    private fun words(text: String) = AnswerNormalizer.withoutPunctuation(text).split(' ').filter { it.isNotEmpty() }
+    /** A recogniser writes "7" for "sette" and "9º" for "nono". */
+    private fun words(text: String) = AnswerNormalizer.withoutPunctuation(SpokenWords.readOut(text)).split(' ')
+        .filter { it.isNotEmpty() }.map { ItalianNumbers.spell(it) ?: it }
 }

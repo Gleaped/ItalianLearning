@@ -1057,6 +1057,10 @@
           "Prima di uscire, ho spento la luce.",
           "Prima di uscire ho spento la luce.",
           "Ho spento le luci prima di uscire."
+        ],
+        "also": [
+          "Prima di [uscire|andare via], [ho spento|io ho spento] [le luci|la luce|tutte le luci]",
+          "[Ho spento|Io ho spento] [le luci|la luce] prima di uscire"
         ]
       }
     },

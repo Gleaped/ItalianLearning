@@ -71,7 +71,7 @@ class WritingCorpusTest {
         val right = listOf(
             "Se dovesse piovere, resteremo a casa.", "Mi sono incontrato con Anna al bar.", "Ho provato di nuovo a chiamarti.", "Alcune volte vado in palestra.",
             "Non c'è molto da fare.", "Mi manca molto la mia famiglia.", "Mio fratello e mia sorella lavorano insieme.", "Nessuno è venuto.",
-        )
+        ) + WritingCorpusTest::class.java.getResourceAsStream("/writing/right.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         assertEquals(emptyList<String>(), right.filter { notes(it).isNotEmpty() })
     }
 
@@ -145,6 +145,10 @@ class WritingCorpusTest {
         for (word in listOf("trasferirmi", "accorgerci", "salutarti", "accorga", "ricevette", "popolari", "milleduecento")) {
             assertEquals(word, emptyList<String>(), notes("Dice $word oggi.", NoteKind.SPELLING).mapNotNull { it.quote })
         }
+        assertEquals(Spelling.KNOWN, lookup.spelling("pentì").kind)
+        assertEquals(Spelling.KNOWN, lookup.spelling("inginocchiò").kind)
+        assertEquals(Spelling.KNOWN, lookup.spelling("sbattè").kind)
+        assertEquals(Spelling.ACCENT, lookup.spelling("casà").kind)
         assertEquals(Spelling.UNKNOWN, lookup.spelling("mercatto").kind)
         assertEquals("trasferire", lookup.entryFor("trasferirmi")?.lemma)
         assertEquals("infinito + mi", lookup.search("trasferirmi").first().matches.first().tags)

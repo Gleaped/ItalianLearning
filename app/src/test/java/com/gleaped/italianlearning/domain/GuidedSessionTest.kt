@@ -60,6 +60,7 @@ class GuidedSessionTest {
             assertEquals(25, p.first { it.kind == StepKind.REVIEW }.cards)
         }
         assertEquals("fluency", plans[4].last().route)
+        assertEquals("reactions", plans[6].last().route)
         assertEquals(listOf(0, 1, 5, 7), turnsWith(StepKind.LESSON))
         // Older questions have a day of their own, however busy it is.
         assertEquals(listOf(4), turnsWith(StepKind.MIX))
@@ -162,8 +163,8 @@ class GuidedSessionTest {
     fun theShortSessionKnowsAboutTheExamToo() {
         val d = day(3, level = "B2").copy(examDaysLeft = 50)
         assertEquals(listOf(DayPlan.ORAL_PART_ROUTE), DayPlan.plan(SessionLength.SHORT, d).map { it.route })
-        assertEquals(listOf("celi-1"), DayPlan.plan(SessionLength.SHORT, d.copy(round = 7)).map { it.lessonId })
-        assertEquals(StepKind.REVIEW, DayPlan.plan(SessionLength.SHORT, d.copy(round = 7, examWork = exam.copy(minutes = 15))).first().kind)
+        assertEquals(listOf("celi-1"), DayPlan.plan(SessionLength.SHORT, d.copy(round = 7, shortExamWork = exam)).map { it.lessonId })
+        assertEquals(StepKind.REVIEW, DayPlan.plan(SessionLength.SHORT, d.copy(round = 7)).first().kind)
     }
 
     @Test
@@ -192,7 +193,9 @@ class GuidedSessionTest {
         val writing = PlanItem("w", "Una lettera", 15, "celi-17")
         fun d(r: Int, rehearsal: Boolean = false) = day(r, level = "B2").copy(examDaysLeft = 60, writing = writing, oralRehearsalDue = rehearsal)
         val plans = (0 until 16).map { DayPlan.plan(SessionLength.FULL, d(it)) }
-        assertEquals(2, plans.count { p -> p.any { it.route == DayPlan.ORAL_PART_ROUTE } })
+        // One part with the examiner and the round of three recorded tasks take turns.
+        assertEquals(1, plans.count { p -> p.any { it.route == DayPlan.ORAL_PART_ROUTE } })
+        assertEquals(1, plans.count { p -> p.any { it.route == DayPlan.ORAL_ROUND_ROUTE } })
         assertEquals(2, plans.count { p -> p.any { it.lessonId == "w" } })
         // On a writing day of the long session something is said as well.
         assertTrue(plans.filter { p -> p.any { it.lessonId == "w" } }.all { it.size == 2 })
@@ -202,6 +205,60 @@ class GuidedSessionTest {
         assertFalse(DayPlan.rehearsalDue(30, 5))
         assertFalse(DayPlan.rehearsalDue(90, null))
         assertFalse(DayPlan.rehearsalDue(null, null))
+    }
+
+    @Test
+    fun aLongTaskDoesNotMakeALongDay() {
+        val busy = day(0, level = "B2").copy(reviewReady = 100, examDaysLeft = 60)
+        for (minutes in listOf(10, 14, 15, 16)) for (round in 0 until 16) {
+            val plan = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = round, examWork = exam.copy(minutes = minutes)))
+            assertTrue("$plan", GuidedSession.minutes(plan) <= 20)
+        }
+        // Fewer cards first, and the speaking stays as long as there is room for it.
+        val paper = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 1, examWork = exam.copy(minutes = 14)))
+        assertEquals(listOf(StepKind.REVIEW, StepKind.EXAM, StepKind.SPEAK), paper.map { it.kind })
+        assertEquals(10, paper.first().cards)
+        // Once the course is done, a composition is the whole day.
+        val after = day(0, level = "C1").copy(lesson = null, reviewReady = 100, writing = PlanItem("w1", "Scrivi", 20, unitId = "scrivi"))
+        assertEquals(listOf("w1"), DayPlan.plan(SessionLength.NORMAL, after).map { it.lessonId })
+        // A paper as the day's lesson does not share it with a conversation.
+        val long = DayPlan.plan(SessionLength.NORMAL, day(1, level = "C1").copy(reviewReady = 100, lesson = lesson.copy(minutes = 16)))
+        assertEquals(listOf(StepKind.LESSON, StepKind.REVIEW), long.map { it.kind })
+    }
+
+    @Test
+    fun onceAMonthTheVoiceTakesThePlaceOfSpeaking() {
+        fun routes(d: DayInput, length: SessionLength = SessionLength.NORMAL) = DayPlan.plan(length, d).map { it.route }
+        val due = day(2).copy(voiceDue = true)
+        assertTrue(DayPlan.VOICE_ROUTE in routes(due))
+        assertFalse(DayPlan.VOICE_ROUTE in routes(day(2)))
+        assertTrue(DayPlan.VOICE_ROUTE in routes(day(3).copy(voiceDue = true), SessionLength.SHORT))
+        // A conversation goes on being a conversation, and the last days before the exam look ahead.
+        assertFalse(DayPlan.VOICE_ROUTE in routes(day(1).copy(voiceDue = true)))
+        for (left in 0..3) assertFalse(DayPlan.VOICE_ROUTE in routes(due.copy(examDaysLeft = left)))
+    }
+
+    @Test
+    fun withoutTheMicrophoneNothingNeedsIt() {
+        val aloud = setOf(DayPlan.ORAL_EXAM_ROUTE, DayPlan.ORAL_PART_ROUTE, DayPlan.ORAL_ROUND_ROUTE, DayPlan.VOICE_ROUTE, "fluency")
+        for (left in listOf(null, 2, 40, 100)) for (next in listOf(lesson, null)) for (length in SessionLength.entries) for (round in 0 until 24) {
+            val d = day(round, level = "B2").copy(lesson = next, examDaysLeft = left, canSpeak = false, oralRehearsalDue = true)
+            val plan = DayPlan.plan(length, d)
+            assertTrue("$plan", plan.isNotEmpty() && plan.none { it.route in aloud } && DayPlan.more(d)?.route !in aloud)
+        }
+    }
+
+    @Test
+    fun everyStepSaysWhatItIs() {
+        val busy = day(0).copy(weakDue = 9, mixAvailable = true, story = story, examDaysLeft = 100, voiceDue = true)
+        val steps = (0 until 24).flatMap { r -> SessionLength.entries.flatMap { DayPlan.plan(it, busy.copy(round = r)) } }
+        assertTrue(steps.all { it.about.isNotBlank() && it.title.isNotBlank() })
+        // Every drill has words of its own; the general ones are only for a route nobody has named.
+        assertTrue(steps.none { it.about == "A quick drill" })
+        val talk = steps.first { it.kind == StepKind.TALK }
+        assertEquals("Al bar" to "Conversation", talk.title to talk.about)
+        assertEquals("Listening", steps.first { it.lessonId == "s1" }.about)
+        assertEquals("La chiave di ottone: 1. Il cappotto", steps.first { it.lessonId == "s1e1" }.title)
     }
 
     @Test
@@ -364,7 +421,7 @@ class GuidedSessionTest {
     fun aLittleMoreIsNotAlwaysTheSame() {
         val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

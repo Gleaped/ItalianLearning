@@ -900,6 +900,10 @@
           "Finisco alle cinque.",
           "Finisco alle cinque"
         ],
+        "also": [
+          "[Finisco|Io finisco|Termino|Smetto] [alle cinque|alle 5]",
+          "Finisco di lavorare alle cinque"
+        ],
         "explanation": "Alle + number gives the time."
       }
     }

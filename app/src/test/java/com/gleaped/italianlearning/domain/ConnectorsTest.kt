@@ -62,7 +62,7 @@ class ConnectorsTest {
     @Test
     fun wordFamiliesAreWellFormed() {
         val families = ConnectorDrill.parse(File("src/main/assets/practice/families.json").readText())
-        assertTrue(families.size >= 60)
+        assertTrue(families.size >= 130)
         assertEquals(families.size, families.map { it.id }.toSet().size)
         families.forEach { g ->
             assertEquals(g.s, 1, g.s.split("___").size - 1)
@@ -73,7 +73,7 @@ class ConnectorsTest {
     @Test
     fun collocationBankIsWellFormedAndUnambiguous() {
         val coll = ConnectorDrill.parse(File("src/main/assets/practice/collocations.json").readText())
-        assertTrue(coll.size >= 60)
+        assertTrue(coll.size >= 200)
         assertEquals(coll.size, coll.map { it.s to it.en }.toSet().size)
         // "___ ragione" can be avere or dare: only the English says which.
         coll.forEach { assertTrue(it.s, it.en.isNotBlank()) }

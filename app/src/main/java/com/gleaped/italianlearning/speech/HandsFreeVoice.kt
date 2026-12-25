@@ -196,6 +196,8 @@ class HandsFreeVoice(
         tts.setSpeechRate(rate)
         // A phrase the engine refuses must not end the round.
         if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.ERROR) spoken(id)
+        // Nor may an engine that was closed halfway and never says that it has finished.
+        handler.postDelayed({ spoken(id) }, STALL_MS + (text.length * STALL_MS_PER_LETTER / rate.coerceAtLeast(0.3f)).toLong())
     }
 
     /** Called on the engine's own thread; the round goes on on the main thread. */
@@ -240,5 +242,11 @@ class HandsFreeVoice(
     fun shutdown() {
         stop()
         runCatching { tts.shutdown() }
+    }
+
+    private companion object {
+        /** Far longer than any voice needs for a phrase: only a silent engine takes this long. */
+        const val STALL_MS = 8_000L
+        const val STALL_MS_PER_LETTER = 200L
     }
 }

@@ -899,6 +899,9 @@
           "Potrei pagare con la carta?",
           "Potrei pagare con carta?",
           "Potrei pagare con il bancomat?"
+        ],
+        "also": [
+          "[Sarebbe possibile|È possibile|Si potrebbe|Si può|Potrei|Posso] pagare [con la carta|con carta|con una carta|con il bancomat|col bancomat|con la carta di credito|con carta di credito|in modo elettronico|tramite carta]"
         ]
       }
     },
@@ -914,7 +917,9 @@
         "type": "gap_fill",
         "sentence": "Appena ___ (ricevere) la conferma, ti scriverò.",
         "answers": [
-          "avrò ricevuto"
+          "avrò ricevuto",
+          "riceverò",
+          "ricevo"
         ],
         "hint": "ricevere – io"
       }

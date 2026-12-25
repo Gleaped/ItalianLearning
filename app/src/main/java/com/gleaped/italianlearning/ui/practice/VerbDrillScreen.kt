@@ -116,9 +116,7 @@ fun VerbDrillScreen(
         }
     }
 
-    LaunchedEffect(phase) {
-        if (phase == Phase.SUMMARY && answered > 0) container.learning.recordExtraPractice(answered)
-    }
+    CountAnswers(answered)
 
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(level) {

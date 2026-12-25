@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.data.settings
 
+import com.gleaped.italianlearning.domain.reminders.PlanHint
 import com.gleaped.italianlearning.domain.backup.PreferenceCodec
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -182,6 +183,7 @@ class SettingsRepository(context: Context) {
         val lastSpeakDay = longPreferencesKey("last_speak_day")
         val lastSessionDay = longPreferencesKey("last_session_day")
         val monthlyPutOffDay = longPreferencesKey("monthly_put_off_day")
+        val planHint = stringPreferencesKey("plan_hint")
         val sessionCount = intPreferencesKey("session_count")
         val sessionLength = stringPreferencesKey("session_length")
         val reminderAsked = booleanPreferencesKey("reminder_asked")
@@ -243,7 +245,7 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
-            Keys.monthlyPutOffDay, Keys.radioWords, Keys.walked,
+            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked,
         ).forEach { p.remove(it) }
     }
 
@@ -340,6 +342,11 @@ class SettingsRepository(context: Context) {
 
     /** The day (epoch day) the monthly look back was last put off; 0 = never. */
     val monthlyPutOffDay: Flow<Long> = store.data.map { it[Keys.monthlyPutOffDay] ?: 0L }.distinctUntilChanged()
+
+    /** What the next session holds, as Oggi last showed it, for the widget; null before the first plan. */
+    suspend fun planHint(): PlanHint? = PlanHint.decode(store.data.first()[Keys.planHint])
+
+    suspend fun setPlanHint(hint: PlanHint) = edit { it[Keys.planHint] = hint.encode() }
 
     suspend fun putOffMonthly(epochDay: Long) = edit { it[Keys.monthlyPutOffDay] = epochDay }
 
@@ -513,7 +520,7 @@ class SettingsRepository(context: Context) {
         /** Tied to this phone or this moment, so neither saved in a backup nor taken from one. */
         val PHONE_ONLY = setOf(
             "last_opened_millis", "last_reminder_fired_millis", "quiet_speech_until", "lesson_checkpoint",
-            "voice_name", "whisper_enabled", "whisper_model", "voice_offered",
+            "voice_name", "whisper_enabled", "whisper_model", "voice_offered", "plan_hint",
         )
 
         fun decodeHistory(raw: String?): List<String> =

@@ -788,7 +788,8 @@
         "type": "error_correction",
         "sentence": "Non parla così forte!",
         "answers": [
-          "Non parlare così forte!"
+          "Non parlare così forte!",
+          "Non parli così forte!"
         ],
         "explanation": "Negative tu: non + infinitive."
       }

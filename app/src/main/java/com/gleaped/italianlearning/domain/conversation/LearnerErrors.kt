@@ -8,7 +8,14 @@ import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
  */
 object LearnerErrors {
 
-    private class Rule(val id: String, val pattern: Regex, val note: String, val better: (MatchResult) -> String)
+    private class Rule(
+        val id: String,
+        val pattern: Regex,
+        val note: String,
+        /** What makes the same words right after all. */
+        val unless: Regex? = null,
+        val better: (MatchResult) -> String,
+    )
 
     private val SUBJUNCTIVE = mapOf(
         "è" to "sia", "ha" to "abbia", "sono" to "siano", "hanno" to "abbiano", "va" to "vada", "fa" to "faccia",
@@ -28,7 +35,7 @@ object LearnerErrors {
             "Age uses avere in Italian, not essere.",
         ) { "ho " + it.groupValues[1] + " anni" },
         Rule(
-            "essere-verbs", Regex("(?<!\\p{L})ho (andato|stato|venuto|uscito|partito|arrivato|tornato|entrato|rimasto|nato|salito|sceso)(?!\\p{L})"),
+            "essere-verbs", Regex("(?<!\\p{L})ho (andato|stato|venuto|uscito|partito|arrivato|tornato|entrato|rimasto|nato|(?:salito|sceso)(?! (?:e|le|la|l'|il|i|gli|un|una|tutt[aeio]|due|tre)(?!\\p{L})))(?!\\p{L})"),
             "Verbs of movement and state take essere in the passato prossimo.",
         ) { "sono " + it.groupValues[1] },
         Rule(
@@ -70,6 +77,8 @@ object LearnerErrors {
         Rule(
             "bisogno-a", Regex("(?<!\\p{L})bisogno (a|per|da) "),
             "Avere bisogno is followed by di.",
+            // "ne ho bisogno per domani", "di cosa hai bisogno per la torta": the di is already there.
+            unless = Regex("(?<!\\p{L})(?:ne|di|del|della|dei|delle|c'è|c'era)(?!\\p{L}).*bisogno"),
         ) { "bisogno di " },
     )
 
@@ -78,7 +87,7 @@ object LearnerErrors {
         val said = AnswerNormalizer.normalize(text)
         if (said.isEmpty()) return emptyList()
         return RULES.mapNotNull { rule ->
-            rule.pattern.find(said)?.let { m -> Correction(rule.id, m.value.trim(), rule.better(m).trim(), rule.note) }
+            rule.pattern.find(said)?.takeUnless { rule.unless?.containsMatchIn(said) == true }?.let { m -> Correction(rule.id, m.value.trim(), rule.better(m).trim(), rule.note) }
         }
     }
 }

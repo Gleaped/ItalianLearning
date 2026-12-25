@@ -1174,6 +1174,12 @@
           "Si sieda, prego.",
           "Si sieda prego.",
           "Si accomodi."
+        ],
+        "also": [
+          "[La prego|Prego], si [accomodi|sieda]",
+          "Si [accomodi|sieda] [pure|prego|per cortesia|per piacere]",
+          "[Per favore|Per cortesia|Per piacere], si [accomodi|sieda]",
+          "Prenda posto, [per favore|prego]"
         ]
       }
     }

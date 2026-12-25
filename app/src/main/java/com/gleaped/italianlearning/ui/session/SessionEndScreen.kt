@@ -182,10 +182,8 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Domani: ${next.label}", style = MaterialTheme.typography.bodyLarge)
-                    if (taste != null) {
-                        Text("Hear how it starts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    Text("Domani: ${next.title}", style = MaterialTheme.typography.bodyLarge)
+                    Text(next.about, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (taste != null) SpeakerButton(taste.text, second = taste.man)
             }
@@ -199,7 +197,7 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) { Text("A domani") }
         TextButton(onClick = { onMore(more) }, modifier = Modifier.fillMaxWidth()) {
-            Text("Ancora un po'? " + (more?.label ?: "A little more"), textAlign = TextAlign.Center)
+            Text("Ancora un po'? " + (more?.title ?: "A little more"), textAlign = TextAlign.Center)
         }
     }
 }

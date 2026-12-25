@@ -7,6 +7,7 @@ import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.gleaped.italianlearning.domain.practice.DailyMix
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.SpeakingMix
 import com.gleaped.italianlearning.domain.progress.Retention
 import com.gleaped.italianlearning.domain.srs.ReviewCounts
@@ -83,6 +84,8 @@ data class Overview(
     val examDateEpochDay: Long = 0L,
     /** The next short exam-preparation lesson. */
     val nextExam: Pair<CourseUnit, Lesson>? = null,
+    /** The next one that fits in the short session. */
+    val shortExam: Pair<CourseUnit, Lesson>? = null,
     /** The next weekly writing task of the exam. */
     val nextWriting: Pair<CourseUnit, Lesson>? = null,
     /** The level the learner is working at, and whether the exam is on their path at all. */
@@ -90,6 +93,8 @@ data class Overview(
     val examMatters: Boolean = false,
     /** Rough exam score estimate from the simulated exams done so far. */
     val readiness: Readiness = Readiness(emptyList(), null, null),
+    /** Days since the last part of a simulated exam was done; null before the first. */
+    val daysSinceMock: Int? = null,
     /** Lessons still to do on the way to B2. */
     val remainingLessons: Int = 0,
     /** What changed since the learner last dismissed the note about it, newest first. */
@@ -152,6 +157,7 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             rankLimit = TextCoverage.rankLimit(content.units, completed, settings.startLevel),
         )
         val courseProgress = CourseProgress(content.course, content.units, completed, settings.unlockAllUnits, settings.startLevel)
+        val mocks = container.mocks.load()
         Overview(
             content = content,
             progress = courseProgress,
@@ -177,16 +183,18 @@ class OverviewViewModel(container: AppContainer) : ViewModel() {
             probeAvailable = Retention.eligibleKeys(extra.attempts, today).size >= Retention.MIN_ITEMS,
             examDateEpochDay = settings.examDateEpochDay,
             nextExam = courseProgress.nextExamLesson(),
+            shortExam = courseProgress.nextExamLesson(DayPlan.SHORT_EXAM_MINUTES),
             nextWriting = courseProgress.nextWriting(forExam = settings.examDateEpochDay > 0L),
             learnerLevel = courseProgress.learnerLevel(),
             examMatters = StartLevel.examMatters(courseProgress.learnerLevel(), settings.examDateEpochDay),
             readiness = ExamReadiness.fromPapers(
-                results = container.mocks.load(),
+                results = mocks,
                 oralPoints = container.oral.run { load(); OralLog.rehearsalPoints(entries.value) },
                 attempts = extra.attempts,
                 mockLessonIds = ExamReadiness.mockLessonIds(content.units.values),
                 todayEpochDay = today,
             ),
+            daysSinceMock = mocks.maxOfOrNull { it.epochDay }?.let { (today - it).toInt() },
             remainingLessons = ExamPlan.remainingLessons(courseProgress.studyProgress()),
             whatsNew = WhatsNew.unseen(settings.whatsNewSeen),
         )

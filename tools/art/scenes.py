@@ -411,7 +411,177 @@ def market_autumn():
     return svg(o)
 
 
-SCENES = {"picnic": picnic, "metropolitana": metro, "biblioteca": library, "mercato": market_square, "treno": train, "cucina": kitchen, "mercato-autunno": market_autumn}
+def beach():
+    o = [rect(0, 0, W, H, "#BFE0F4"), circle(180, 110, 56, LEMON), cloud(520, 90, 1.1), cloud(900, 130, .9),
+         path("M880 300 C960 230 1080 220 1200 240 V330 H880 Z", "#8FB07A"), rect(1078, 130, 34, 120, WHITE, 4), rect(1078, 160, 34, 18, RED), rect(1078, 200, 34, 18, RED), rect(1072, 116, 46, 16, NAVY, 4), circle(1095, 108, 12, LEMON),
+         rect(0, 300, W, 200, "#4F9CC9"), rect(0, 300, W, 40, "#3F87B5")]
+    for i, (x, y) in enumerate([(80, 350), (330, 380), (560, 345), (820, 372), (1020, 352), (200, 420), (690, 430), (960, 430)]):
+        o.append(path(f"M{x} {y} q14 -9 28 0 q14 9 28 0", "none", 'stroke="#DCEFF9" stroke-width="4" stroke-linecap="round"'))
+    # The sailing boat and the woman swimming.
+    o += [path("M560 322 h110 l-20 26 h-70 Z", TERRA), rect(611, 210, 5, 112, DARKWOOD), poly([(620, 216), (620, 312), (678, 312)], WHITE), poly([(606, 230), (606, 312), (566, 312)], "#F4E3C2"),
+          circle(395, 408, 15, SKINS[1]), path("M380 404 C382 386 408 386 410 404 Z", RED), line([(410, 420), (436, 398), (456, 414)], SKINS[1], 9), ellipse(405, 426, 44, 6, "#DCEFF9")]
+    o += [path("M0 486 C200 462 420 512 640 488 C860 466 1040 506 1200 480 V800 H0 Z", "#F1DDAE"), path("M0 486 C200 462 420 512 640 488 C860 466 1040 506 1200 480 V494 C1040 520 860 480 640 502 C420 526 200 476 0 500 Z", WHITE, 'opacity=".8"')]
+    # Umbrellas further back.
+    for x, c in ((700, LEAF), (860, LEMON), (1020, BLUE)):
+        o += [umbrella(x, 590, .72, c), rect(x + 22, 572, 62, 10, WHITE, 4), rect(x + 26, 582, 5, 16, DARKWOOD), rect(x + 74, 582, 5, 16, DARKWOOD), line([(x + 82, 574), (x + 104, 548)], WHITE, 9)]
+    # The girl reading under the red umbrella.
+    o += [umbrella(210, 700, 1.55, RED), poly([(90, 690), (420, 690), (460, 740), (60, 740)], "#7FA8CC"), line([(82, 706), (432, 706)], WHITE, 6), line([(72, 724), (446, 724)], WHITE, 6),
+          person(270, 716, 1.05, 0, "red", "tail", LEAF, NAVY, skirt=True, hip=-34, lf=(66, 0), rf=(88, 2), lk=-1, rk=-1, lh=(24, -84), rh=(66, -84), lb=-1, rb=1, look=1, over=[book(47, -72, WHITE, 60, True)], hat=LEMON),
+          rect(110, 664, 46, 44, TERRA, 8), path("M118 666 C120 640 146 640 148 666", "none", f'stroke="{DARKWOOD}" stroke-width="5"')]
+    # Two children and their sandcastle.
+    o += [rect(600, 676, 130, 54, "#D9BC7E", 4), rect(592, 640, 34, 90, "#CFAF6E", 3), rect(704, 640, 34, 90, "#CFAF6E", 3), rect(646, 622, 38, 70, "#CFAF6E", 3), "".join(rect(x, y, 8, 10, "#CFAF6E") for x, y in ((592, 632), (605, 632), (618, 632), (704, 632), (717, 632), (730, 632), (646, 614), (661, 614), (676, 614))),
+          path("M654 730 v-22 a11 11 0 0 1 22 0 v22 Z", "#A98A4E"), line([(665, 614), (665, 580)], DARKWOOD, 4), poly([(667, 580), (694, 589), (667, 598)], RED),
+          person(545, 748, .74, 1, "black", "curly", LEMON, BLUE, hip=-52, lf=(-26, 0), rf=(30, 0), lk=1, rk=-1, lh=(20, -44), rh=(62, -70), rb=1, look=1),
+          person(800, 748, .72, 0, "blond", "bun", "#8E7BB0", TERRA, hip=-52, lf=(-30, 0), rf=(26, 0), lk=1, rk=-1, lh=(-66, -78), rh=(-10, -40), look=-1), path("M700 742 h34 l-5 34 h-24 Z", BLUE), line([(752, 756), (780, 772)], RED, 7)]
+    # The man selling ice cream from his cart.
+    o += [person(1100, 742, 1.12, 2, "black", "short", WHITE, NAVY, apron=TERRA, lh=(-60, -176), rh=(40, -128), lb=1, look=-1, hat=WHITE, over=[poly([(-68, -182), (-52, -182), (-60, -150)], WOOD), circle(-60, -192, 12, PEACH), circle(-60, -207, 10, LEAF)]),
+          rect(930, 652, 230, 96, WHITE, 10), rect(930, 676, 230, 16, TERRA), text(1045, 728, "GELATI", 28, NAVY), circle(975, 760, 24, "#3B4A57"), circle(975, 760, 9, GREY), circle(1118, 760, 24, "#3B4A57"), circle(1118, 760, 9, GREY)]
+    return svg(o)
+
+
+def trattoria():
+    o = [rect(0, 0, W, H, "#24395C"), circle(1050, 90, 34, "#F6EFD2"), "".join(circle(x, y, 2.4, "#F6EFD2") for x, y in ((90, 60), (210, 120), (420, 50), (640, 90), (800, 40), (930, 130), (1140, 170)))]
+    # The house with the lit door and windows.
+    o += [rect(120, 130, 820, 370, "#D9925F"), poly([(90, 134), (970, 134), (940, 92), (120, 92)], "#A84F2D"), rect(200, 270, 130, 130, "#FBE3A2", 4), line([(265, 270), (265, 400)], DARKWOOD, 7), line([(200, 335), (330, 335)], DARKWOOD, 7), rect(180, 268, 18, 134, DARKLEAF), rect(332, 268, 18, 134, DARKLEAF),
+          rect(700, 270, 130, 130, "#FBE3A2", 4), line([(765, 270), (765, 400)], DARKWOOD, 7), line([(700, 335), (830, 335)], DARKWOOD, 7), rect(680, 268, 18, 134, DARKLEAF), rect(832, 268, 18, 134, DARKLEAF),
+          rect(450, 262, 130, 238, "#FBE3A2", 6), rect(450, 262, 130, 238, "none", 6, f'stroke="{DARKWOOD}" stroke-width="10"'), rect(360, 176, 310, 58, CREAM, 8), text(515, 216, "TRATTORIA", 36, RED)]
+    for x in (200, 700):
+        o += [rect(x - 8, 402, 146, 22, TERRA, 4), "".join(circle(x + 8 + i * 19, 398, 11, [RED, "#E77F9B", LEAF][i % 3]) for i in range(7))]
+    o += [rect(0, 500, W, 300, "#8E7E6B"), "".join(line([(0, y), (W, y)], "#7E6F5E", 3) for y in (540, 600, 680)), tree(1090, 520, 1.3, DARKLEAF)]
+    # The string of lights.
+    pts = [(i * 60, 40 + 46 * math.sin(math.pi * ((i * 60) % 400) / 400)) for i in range(21)]
+    o += [line(pts, "#101C30", 4), "".join(circle(x, y + 10, 9, "#FFE08A") + circle(x, y + 10, 18, "#FFE08A", 'opacity=".25"') for x, y in pts)]
+
+    def table(x, y, w, h=26, drop=74):
+        return rect(x - w / 2 + 14, y, 14, 118, DARKWOOD) + rect(x + w / 2 - 28, y, 14, 118, DARKWOOD) + rect(x - w / 2, y - h, w, h, WHITE, 6) + rect(x - w / 2, y - 6, w, drop, "#F1E4D0") + "".join(rect(x - w / 2 + i * 34, y - 6, 17, drop, "#D9594A", 0, 'opacity=".75"') for i in range(int(w // 34)))
+
+    # The family of three at the back table on the left.
+    o += [person(150, 700, .96, 1, "brown", "short", BLUE, NAVY, hip=-88, lh=(-10, -138), rh=(36, -140), look=1, beard=True), person(262, 706, .74, 0, "blond", "short", LEMON, NAVY, hip=-96, lh=(-14, -150), rh=(34, -152), look=1), person(372, 700, .94, 0, "brown", "long", LEAF, NAVY, hip=-88, lh=(-36, -140), rh=(14, -138), look=-1),
+          table(262, 600, 330), ellipse(180, 578, 34, 7, "#E9E2D0"), path("M154 576 q26 -24 52 0 Z", LEMON), ellipse(342, 578, 34, 7, "#E9E2D0"), path("M316 576 q26 -24 52 0 Z", LEAF), cup(262, 576, "#A9CBE4")]
+    # The couple in front, with candle and wine.
+    o += [person(745, 790, 1.2, 0, "black", "bun", RED, NAVY, hip=-88, lh=(-14, -140), rh=(56, -186), rb=1, look=1), person(1035, 790, 1.22, 2, "black", "short", "#E8E1D2", NAVY, hip=-88, lh=(-56, -186), rh=(14, -140), lb=-1, look=-1, glasses=True),
+          table(892, 690, 420, 28, 92), rect(884, 624, 14, 40, CREAM, 3), path("M891 600 q10 14 0 24 q-10 -10 0 -24 Z", "#FFB43A"), circle(891, 612, 26, "#FFE08A", 'opacity=".3"')]
+    for gx, gy in ((813, 566), (966, 562)):
+        o += [path(f"M{gx - 13} {gy - 34} h26 q2 26 -13 28 q-15 -2 -13 -28 Z", "#F3E9E9"), path(f"M{gx - 13} {gy - 24} h26 q0 17 -13 18 q-13 -1 -13 -18 Z", "#8C2338"), line([(gx, gy - 6), (gx, gy + 14)], "#F3E9E9", 4)]
+    o += [rect(940, 604, 26, 62, "#2F5238", 6), rect(948, 580, 10, 28, "#2F5238"), rect(940, 624, 26, 22, CREAM)]
+    # The waiter bringing two pizzas.
+    def pizza(x, y):
+        return ellipse(x, y + 5, 52, 9, WHITE) + ellipse(x, y, 46, 9, "#D99A4A") + ellipse(x, y - 2, 39, 6, "#D9463C") + "".join(ellipse(x + a, y - 2, 6, 2.4, WHITE) for a in (-24, -6, 14, 27)) + ellipse(x + 4, y - 3, 5, 2, LEAF)
+    o += [person(560, 740, 1.16, 1, "brown", "short", WHITE, "#26323D", apron="#26323D", lh=(-80, -192), rh=(80, -192), lb=1, rb=-1, look=1, over=[pizza(-86, -204), pizza(86, -204)])]
+    # The cat under the table.
+    o += [ellipse(300, 742, 40, 22, "#3B3430"), circle(262, 722, 18, "#3B3430"), poly([(248, 712), (250, 692), (262, 706)], "#3B3430"), poly([(264, 706), (276, 692), (278, 712)], "#3B3430"), circle(256, 721, 3, LEMON), circle(268, 721, 3, LEMON), path("M338 744 C376 744 372 704 356 700", "none", 'stroke="#3B3430" stroke-width="10" stroke-linecap="round"')]
+    return svg(o)
+
+
+def moving_day():
+    o = [rect(0, 0, W, H, "#CFE3F1"), cloud(980, 70, 1.0), house(-10, 520, 330, 440, "#EBC58F", DARKLEAF, cols=2, rows=3), house(330, 520, 370, 400, "#E2A07C", BLUE, cols=2, rows=2), house(710, 520, 300, 430, "#F0DDB4", TERRA, cols=2, rows=3), house(1020, 520, 220, 380, "#DDB08B", DARKLEAF, cols=2, rows=2),
+         rect(0, 520, W, 60, "#D7CDBB"), rect(0, 574, W, 10, "#B7AD9B"), rect(0, 584, W, 216, "#8D949B")]
+    # The open front door, and the neighbour looking out of the window.
+    o += [rect(474, 372, 92, 148, "#6B4A33", 4), rect(482, 380, 76, 140, "#F6E3B5"), rect(465, 180, 100, 84, "#4C6A84", 4)]
+    o.append(f'<svg x="465" y="180" width="100" height="84" viewBox="465 180 100 84">' + person(515, 372, .62, 0, "grey", "bun", "#8E7BB0", NAVY, look=1, glasses=True, lh=(-30, -160), rh=(34, -160)) + "</svg>")
+    o += [rect(459, 262, 112, 10, WHITE, 3), "".join(circle(469 + i * 23, 258, 9, [RED, "#E77F9B"][i % 2]) for i in range(5))]
+    # The van with its back open.
+    o += [rect(20, 330, 330, 300, WHITE, 14), rect(20, 560, 330, 30, TERRA), text(150, 440, "TRASLOCHI", 34, NAVY), path("M112 480 h70 v-16 l34 28 -34 28 v-16 h-70 Z", TERRA), rect(262, 350, 92, 264, "#4B5661", 4), rect(270, 520, 40, 88, WOOD, 2), rect(312, 552, 38, 56, "#C99A66", 2), rect(276, 470, 50, 48, "#C99A66", 2), circle(100, 636, 40, "#2B3238"), circle(100, 636, 17, GREY), circle(290, 636, 40, "#2B3238"), circle(290, 636, 17, GREY), poly([(352, 612), (352, 626), (470, 690), (480, 678)], "#6B7681")]
+    # Two people carrying the sofa.
+    o += [person(520, 742, 1.14, 1, "black", "short", LEMON, BLUE, lh=(20, -110), rh=(56, -104), lf=(-26, 0), rf=(18, 0), look=1, mouth="flat"), person(842, 742, 1.12, 0, "red", "tail", LEAF, NAVY, lh=(-56, -104), rh=(-20, -110), lf=(-16, 0), rf=(28, 0), look=-1),
+          rect(560, 560, 244, 74, "#4F7FA8", 20), rect(550, 600, 40, 66, "#416D92", 14), rect(774, 600, 40, 66, "#416D92", 14), rect(580, 620, 204, 40, "#5E92BD", 10), line([(682, 624), (682, 656)], "#416D92", 4), rect(566, 664, 12, 18, DARKWOOD), rect(786, 664, 12, 18, DARKWOOD), circle(582, 626, 11, SKINS[1]), circle(782, 626, 11, SKINS[0])]
+    # Boxes, a lamp, and the dog sitting on the biggest box.
+    def box(x, y, w, h, s=""):
+        return rect(x, y - h, w, h, "#C99A66", 3) + rect(x, y - h, w, 8, "#B78955") + rect(x + w / 2 - 8, y - h, 16, h, "#E3C393") + (rect(x + 8, y - h / 2 - 12, w - 16, 26, "#F2E2C4", 3) + text(x + w / 2, y - h / 2 + 8, s, 17, NAVY) if s else "")
+    o += [box(930, 760, 130, 96, "LIBRI"), box(1070, 760, 110, 78, "CUCINA"), box(1082, 682, 84, 60), rect(1024, 560, 7, 104, GREY), poly([(1000, 566), (1054, 566), (1042, 520), (1012, 520)], LEMON)]
+    o += [ellipse(972, 634, 28, 32, "#B9793F"), circle(968, 590, 22, "#B9793F"), ellipse(950, 594, 9, 17, "#8C5A2C"), ellipse(988, 594, 9, 17, "#8C5A2C"), circle(961, 587, 3, "#2B2320"), circle(976, 587, 3, "#2B2320"), ellipse(968, 598, 6, 4, "#2B2320"), rect(956, 650, 10, 16, "#A66B34", 4), rect(976, 650, 10, 16, "#A66B34", 4), rect(952, 608, 34, 6, RED, 3)]
+    # The woman holding a big plant.
+    leaves = [(-46, -196, DARKLEAF), (46, -196, DARKLEAF), (-34, -222, LEAF), (34, -222, LEAF), (-13, -232, DARKLEAF), (13, -232, DARKLEAF)]
+    o += [person(415, 768, 1.18, 2, "black", "curly", "#8E7BB0", "#4A4F58", lh=(-24, -122), rh=(24, -122), look=-1,
+                 held=["".join(path(f"M0 -140 Q{x * .2} {y} {x} {y} Q{x * 1.1} {y + 40} 0 -140 Z", c) for x, y, c in leaves), rect(-26, -146, 52, 44, "#B5562F", 6), rect(-31, -150, 62, 11, "#C8643A", 4)])]
+    return svg(o)
+
+
+def bus_stop():
+    o = [rect(0, 0, W, H, "#A9B7C2"), cloud(200, 60, 1.8, .55), cloud(620, 50, 2.0, .5), cloud(1040, 70, 1.8, .55), house(-20, 470, 260, 390, "#C9B08A", DARKLEAF, cols=2, rows=3), house(250, 470, 300, 360, "#C48E6E", BLUE, cols=3, rows=2), house(570, 470, 300, 400, "#CDBB95", TERRA, cols=2, rows=3), house(890, 470, 330, 370, "#BD977A", DARKLEAF, cols=3, rows=2),
+         rect(376, 370, 166, 100, "#FBE3A2"), awning(368, 352, 182, [TERRA, WHITE], 8, 18), text(459, 340, "LIBRERIA", 24, WHITE), "".join(rect(386 + i * 25, 420 - (i % 3) * 5, 18, 50 + (i % 3) * 5, [NAVY, RED, OLIVE, BLUE, TERRA, LEAF][i]) for i in range(6)), 
+         rect(0, 470, W, 110, "#6F7B85"), "".join(rect(x, 520, 80, 7, "#DDE2E5") for x in range(30, W, 170)), rect(0, 580, W, 14, "#BFC5C9"), rect(0, 594, W, 206, "#98A2AA")]
+    # The bus arriving with its lights on.
+    o += [rect(660, 262, 560, 270, "#E08A2E", 24), rect(660, 440, 560, 26, WHITE), rect(690, 300, 150, 118, "#CFE3F1", 12), "".join(rect(862 + i * 118, 300, 100, 104, "#CFE3F1", 10) for i in range(3)), rect(694, 270, 142, 28, "#1D2A35", 5), text(765, 292, "12 CENTRO", 20, LEMON), circle(684, 484, 13, "#FFF3B8"), poly([(674, 478), (674, 492), (560, 530), (560, 456)], "#FFF3B8", 'opacity=".35"'), circle(800, 536, 38, "#2B3238"), circle(800, 536, 16, GREY), circle(1080, 536, 38, "#2B3238"), circle(1080, 536, 16, GREY)]
+    for x, sk, hr, st, tp in ((765, 1, "grey", "short", NAVY), (910, 0, "brown", "long", TERRA), (1030, 2, "black", "short", LEAF)):
+        o.append(f'<svg x="0" y="300" width="{W}" height="{118 if x == 765 else 104}" viewBox="0 300 {W} {118 if x == 765 else 104}">' + person(x, 590, .8, sk, hr, st, tp, NAVY, mouth="flat", look=-1) + "</svg>")
+    # The stop, with its shelter.
+    o += [rect(60, 300, 10, 380, "#4B5661"), rect(350, 300, 10, 380, "#4B5661"), rect(40, 286, 340, 20, "#4B5661", 6), rect(70, 320, 280, 230, "#D5E5EF", 0, 'opacity=".45"'), rect(90, 640, 240, 12, WOOD, 3), rect(110, 652, 8, 34, "#4B5661"), rect(300, 652, 8, 34, "#4B5661"), rect(178, 222, 64, 64, "#E08A2E", 8), text(210, 264, "12", 30, WHITE)]
+    # Waiting: an old man on the bench, and a girl with headphones under the shelter.
+    o += [person(150, 696, 1.0, 0, "grey", "bald", OLIVE, NAVY, hip=-62, lf=(20, 0), rf=(40, 0), lk=-1, rk=-1, lh=(10, -84), rh=(40, -90), look=1, glasses=True, mouth="flat"), line([(192, 602), (198, 692)], DARKWOOD, 6),
+          person(285, 712, 1.06, 3, "black", "curly", LEMON, "#5E5387", phones=True, lh=(-12, -168), rh=(18, -164), lb=1, rb=-1, look=0, over=[phone(4, -180)])]
+    # The man in a suit with a newspaper over his head, running.
+    o += [person(560, 740, 1.16, 1, "brown", "short", "#3F4B57", "#2F3B47", lf=(-46, -26), rf=(34, 0), lk=-1, rk=1, lh=(-26, -306), rh=(30, -304), lb=-1, rb=1, look=1, lean=7, mouth="flat", over=[poly([(-62, -300), (66, -308), (70, -322), (-58, -314)], "#F3EFE4"), line([(-46, -308), (56, -315)], GREY, 3)])]
+    # The little girl in red boots, jumping in a puddle, and her mother with an umbrella.
+    o += [ellipse(960, 752, 130, 18, "#7F93A3"), ellipse(950, 750, 90, 10, "#B4C6D3"), person(950, 738, .74, 0, "blond", "tail", LEMON, LEMON, shoes=RED, lf=(-24, -14), rf=(24, -20), lk=-1, rk=1, lh=(-60, -200), rh=(62, -196), lb=1, rb=-1, look=0, hat=LEMON), rect(922, 700, 20, 28, RED, 5), rect(958, 696, 20, 28, RED, 5),
+          "".join(path(f"M{x} {y} q{d} -26 {d * 2} -8", "none", 'stroke="#DCE8F0" stroke-width="5" stroke-linecap="round"') for x, y, d in ((900, 736, -14), (1004, 736, 14), (916, 728, -8), (990, 728, 8))),
+          person(1095, 764, 1.16, 0, "red", "long", "#3E6E9E", "#4A4F58", lh=(-34, -128), rh=(28, -190), rb=-1, look=-1), line([(1128, 520), (1128, 392)], DARKWOOD, 7), path("M1000 428 C1010 330 1246 330 1256 428 C1230 412 1206 412 1192 426 C1172 410 1146 410 1128 424 C1110 410 1084 410 1064 426 C1050 412 1026 412 1000 428 Z", RED)]
+    import random
+    rnd = random.Random(7)
+    o.append('<g opacity=".55">' + "".join(line([(x, y), (x - 7, y + 24)], "#E6EEF3", 3) for x, y in ((rnd.randint(0, W), rnd.randint(0, 760)) for _ in range(150))) + "</g>")
+    return svg(o)
+
+
+def shared_garden():
+    o = [rect(0, 0, W, H, "#C4E0F0"), circle(770, 82, 46, LEMON), cloud(300, 80, 1.1)]
+    # The blocks of flats around it, with washing on a balcony.
+    for x, w, h, c in ((-20, 330, 400, "#D8C9AE"), (320, 280, 330, "#C9B08F"), (850, 370, 380, "#D3BFA4")):
+        o.append(rect(x, 440 - h, w, h, c))
+        for r in range(int(h // 92)):
+            for k in range(int(w // 92)):
+                cx, cy = x + 26 + k * 92, 440 - h + 22 + r * 92
+                o += [rect(cx, cy, 42, 50, "#7F9CB4", 2), rect(cx - 8, cy + 46, 58, 8, "#A89272", 2)]
+    o += [line([(860, 206), (1010, 206)], WHITE, 3), "".join(rect(868 + i * 36, 206, 26, 34, c, 3) for i, c in enumerate([RED, WHITE, BLUE, LEMON]))]
+    o += [tree(690, 440, 1.2), path("M0 430 C300 410 800 420 1200 426 V800 H0 Z", "#8DBB6B")]
+    # A wooden fence and a hand-painted sign.
+    o += ["".join(rect(x, 396, 16, 62, WOOD, 3) for x in range(0, W, 34)), rect(0, 410, W, 8, DARKWOOD), rect(0, 438, W, 8, DARKWOOD), rect(420, 356, 250, 62, CREAM, 6, f'stroke="{DARKWOOD}" stroke-width="6"'), text(545, 397, "ORTO DI TUTTI", 27, DARKLEAF)]
+    # The beds: salad, tomatoes, and the one being planted.
+    def bed(x, y, w, h):
+        return poly([(x + 24, y), (x + w - 24, y), (x + w, y + h), (x, y + h)], "#7A5136") + rect(x, y + h, w, 16, WOOD, 3)
+    o += [bed(60, 500, 330, 60), "".join(circle(100 + i * 50 + d * 18, 516 + d * 26, 15, c) + circle(100 + i * 50 + d * 18, 512 + d * 26, 8, "#B8D98A") for d in (0, 1) for i, c in ((0, LEAF), (1, "#8DB84E"), (2, LEAF), (3, "#8DB84E"), (4, LEAF))),
+          bed(820, 500, 350, 60)]
+    for x in (860, 930, 1000, 1070, 1135):
+        o += [line([(x, 548), (x, 430)], DARKWOOD, 5), "".join(ellipse(x + a, b, 16, 10, LEAF) for a, b in ((-10, 520), (10, 496), (-9, 470), (8, 448))), "".join(circle(x + a, b, 8, RED) for a, b in ((8, 526), (-10, 500), (10, 474)))]
+    # A woman watering the tomatoes.
+    o += [person(740, 640, 1.0, 3, "black", "bun", LEMON, NAVY, lh=(-32, -128), rh=(52, -150), rb=1, look=1, held=[rect(40, -152, 46, 38, "#5C8FB5", 6), line([(84, -136), (116, -156)], "#5C8FB5", 8), "".join(line([(118 + i * 7, -150 + i * 3), (128 + i * 9, -118 + i * 4)], "#DDF0FA", 3) for i in range(4))])]
+    # The old man showing the girl how to plant.
+    o += [bed(270, 660, 400, 70), person(330, 724, 1.12, 0, "grey", "short", BLUE, "#6B5A48", hip=-58, lf=(-34, 0), rf=(30, 0), lk=1, rk=-1, lh=(20, -50), rh=(76, -72), rb=1, look=1, beard=True, hat="#D8B36A"),
+          person(590, 730, 1.02, 2, "black", "tail", TERRA, NAVY, hip=-54, lf=(-34, 0), rf=(32, 0), lk=1, rk=-1, lh=(-84, -62), rh=(-26, -48), look=-1),
+          "".join(line([(x, 712), (x, 690)], DARKLEAF, 5) + ellipse(x - 9, 690, 10, 5, LEAF) + ellipse(x + 9, 688, 10, 5, LEAF) for x in (440, 480)), line([(414, 652), (432, 700)], GREY, 9), line([(408, 636), (415, 654)], RED, 12)]
+    # The table with the harvest, and two neighbours talking.
+    o += [person(905, 786, .98, 1, "brown", "long", "#8E7BB0", NAVY, lh=(-34, -128), rh=(44, -196), rb=-1, look=1), person(1130, 786, 1.0, 1, "black", "short", WHITE, "#4A4F58", lh=(-46, -186), rh=(34, -128), lb=1, look=-1, beard=True),
+          rect(880, 710, 290, 16, WOOD, 4), rect(900, 726, 14, 74, DARKWOOD), rect(1136, 726, 14, 74, DARKWOOD), crate(910, 676, 110, RED, 5, 2, 11), crate(1034, 676, 110, "#8DB84E", 5, 2, 11)]
+    # The wheelbarrow.
+    o += [path("M70 640 h140 l-30 60 h-86 Z", "#4F8A6B"), line([(196, 652), (262, 628)], DARKWOOD, 8), circle(98, 726, 24, "#3B4A57"), circle(98, 726, 9, GREY), line([(176, 700), (190, 748)], "#3B4A57", 7), ellipse(140, 638, 58, 16, "#6B4730")]
+    return svg(o)
+
+
+def office():
+    o = [rect(0, 0, W, H, "#E6E2D8"), rect(0, 560, W, 240, "#B7A88F"), rect(0, 556, W, 8, "#9A8C74")]
+    # Dark windows: it is evening.
+    for x in (40, 300):
+        o += [rect(x, 70, 230, 260, "#1F3150", 6), "".join(rect(x + a, b, 30, 330 - b, "#2C4266") + "".join(rect(x + a + 6 + (i % 2) * 11, b + 10 + i * 14, 6, 7, "#F5D88A") for i in range(int((320 - b) // 14)) if (i + a) % 3) for a, b in ((14, 210), (52, 170), (92, 230), (130, 190), (172, 215))), circle(x + 180, 110, 15, "#F6EFD2") if x == 40 else "", rect(x, 70, 230, 260, "none", 6, f'stroke="{WHITE}" stroke-width="12"'), line([(x + 115, 70), (x + 115, 330)], WHITE, 8)]
+    o += [circle(595, 130, 46, WHITE, f'stroke="{NAVY}" stroke-width="7"'), line([(595, 130), (576, 149)], NAVY, 6), line([(595, 130), (595, 164)], NAVY, 4), circle(595, 130, 4, NAVY), "".join(circle(595 + 36 * math.cos(i * math.pi / 6), 130 + 36 * math.sin(i * math.pi / 6), 2.4, NAVY) for i in range(12))]
+    # The big screen with four people on a video call.
+    o += [rect(690, 60, 390, 236, "#1D2A35", 10)]
+    for i, (sk, hr, st, tp, bg) in enumerate([(0, "blond", "long", TERRA, "#C6D9E6"), (2, "black", "short", WHITE, "#D9CBB2"), (1, "grey", "short", NAVY, "#CBD8BE"), (3, "black", "bun", LEMON, "#DCC7C0")]):
+        x, y = 702 + (i % 2) * 186, 72 + (i // 2) * 108
+        o.append(f'<svg x="{x}" y="{y}" width="180" height="102" viewBox="{x} {y} 180 102">' + rect(x, y, 180, 102, bg) + person(x + 90, y + 320, .95, sk, hr, st, tp, NAVY, mouth="flat") + "</svg>")
+    # The meeting table.
+    o += [person(745, 660, 1.0, 1, "brown", "short", BLUE, NAVY, hip=-90, lh=(-14, -146), rh=(34, -148), look=1, mouth="flat"), person(890, 656, 1.0, 0, "red", "bun", LEAF, NAVY, hip=-90, lh=(-34, -148), rh=(66, -186), rb=1, look=0), person(1040, 660, 1.02, 3, "black", "short", "#E8E1D2", NAVY, hip=-90, lh=(-34, -148), rh=(14, -146), look=-1, glasses=True, mouth="flat"),
+          poly([(690, 540), (1100, 540), (1160, 610), (640, 610)], WOOD), rect(640, 610, 520, 18, DARKWOOD, 4), rect(670, 628, 18, 110, DARKWOOD), rect(1112, 628, 18, 110, DARKWOOD), laptop(745, 584, .85), cup(960, 582), cup(1100, 590, TERRA), poly([(860, 560), (930, 560), (936, 590), (854, 590)], WHITE), "".join(line([(866, 568 + i * 7), (922, 568 + i * 7)], GREY, 2.5) for i in range(3)), rect(1004, 566, 40, 24, "#D9463C", 2), line([(1010, 566), (1010, 590)], WHITE, 2)]
+    # The coffee machine, and the man on the phone beside it.
+    o += [rect(40, 420, 170, 160, STONE, 4), rect(40, 412, 170, 14, DARKWOOD, 3), rect(66, 330, 84, 84, "#3B4A57", 8), rect(78, 344, 60, 24, "#8FC1EA", 3), rect(94, 384, 28, 6, GREY), cup(108, 412), cup(176, 412, LEMON), cup(192, 412, TERRA),
+          person(270, 700, 1.18, 2, "black", "short", "#7C6BA0", "#3F4B57", lh=(-46, -150), rh=(38, -254), lb=1, rb=1, look=1, over=[phone(36, -266), cup(-52, -146)])]
+    # In front: the girl alone at her desk with headphones, still working.
+    o += [rect(300, 660, 330, 18, WOOD, 5), person(470, 792, 1.2, 0, "brown", "long", TERRA, NAVY, hip=-92, lh=(-22, -136), rh=(26, -136), phones=True, look=0, mouth="flat"), rect(300, 678, 330, 122, "#C99A66"), rect(300, 660, 330, 20, WOOD, 5), laptop(468, 662, 1.2), book(350, 660, NAVY, 60), book(354, 650, LEMON, 54), book(346, 640, RED, 58), rect(566, 628, 34, 32, "#B5562F", 4), "".join(line([(583, 630), (583 + a, 596)], LEAF, 7) for a in (-16, 0, 16))]
+    # Empty chairs and a coat rack: the others have gone home.
+    o += [rect(1130, 300, 8, 300, DARKWOOD), line([(1108, 320), (1134, 336), (1160, 320)], DARKWOOD, 7), path("M1108 322 q-26 60 -14 120 h34 q8 -60 -20 -120 Z", NAVY), rect(930, 676, 90, 14, BLUE, 5), rect(936, 630, 78, 50, BLUE, 8), rect(970, 690, 8, 60, "#3B4A57"), rect(944, 748, 60, 8, "#3B4A57", 3)]
+    return svg(o)
+
+
+SCENES = {"picnic": picnic, "metropolitana": metro, "biblioteca": library, "mercato": market_square, "treno": train, "cucina": kitchen, "mercato-autunno": market_autumn,
+          "spiaggia": beach, "trattoria": trattoria, "trasloco": moving_day, "fermata": bus_stop, "orto": shared_garden, "ufficio": office}
 
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "build/scenes")
