@@ -974,7 +974,7 @@ def cmd_render(args):
     if not todo:
         return
     # The last part of the time is for hearing the lines and repairing them.
-    deadline = time.time() + args.deadline_minutes * 60 * 0.7
+    deadline = time.time() + args.deadline_minutes * 60 * 0.8
     cloner = Cloner(args.base_model, refs)
     started, done_chars, skipped = time.time(), 0, 0
     takes = {}  # (key, chunk) -> samples, for the lines with words that are easily stressed wrongly
@@ -1025,7 +1025,7 @@ def cmd_render(args):
             continue
         break
     if takes:
-        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.3)
+        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.2)
     print(f"shard done: {len(list(out.glob('*.m4a')))} files, {skipped} skipped", file=sys.stderr)
 
 
