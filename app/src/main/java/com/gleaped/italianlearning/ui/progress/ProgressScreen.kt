@@ -8,6 +8,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.ScrollableTabRow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
+import com.gleaped.italianlearning.domain.practice.RealItalian
+import com.gleaped.italianlearning.domain.practice.RealLog
 import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -89,6 +91,7 @@ data class ProgressUiState(
     val volume: Volume,
     val delayed: Accuracy,
     val examMatters: Boolean,
+    val real: RealLog = RealLog(),
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -118,6 +121,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             volume = volume,
             delayed = Retention.delayed(attempts),
             examMatters = StartLevel.examMatters(level, settings.examDateEpochDay),
+            real = container.settings.realLog.first(),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -223,10 +227,16 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         )
                     }
 
-                    if (!s.volume.isEmpty) {
+                    if (!s.volume.isEmpty || s.real.minutes > 0) {
                         Text("Quanto italiano", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
                         Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        if (s.real.minutes > 0) {
+                            Text(
+                                "Podcasts, radio and series: ${RealItalian.hours(s.real.minutes)} in all, ${RealItalian.hours(s.real.week(LocalDate.now().toEpochDay()))} this week",
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
                     }
 
                     s.delayed.percent?.let {

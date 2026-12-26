@@ -211,6 +211,9 @@ class ScreenTourTest {
             open("Dal mondo", scroll = false)
             shot("outside")
             back()
+            open("Italiano vero", scroll = false)
+            shot("real")
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

@@ -128,6 +128,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   word). A shared address is fetched by the phone itself and its paragraphs taken out (`domain/reading/OutsideText.kt`); nothing
   is sent anywhere else. It shows the share of known words, the new words worth knowing first, and short pages to read or hear.
   Texts are kept in `outside.json` and in backups; pages read count in Progressi.
+- **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
+  ear will meet in each and how to use it (`assets/practice/vero.txt`). It opens the site or app; back in the app, the learner says
+  how long and how much was followed. `domain/practice/RealItalian.kt` counts the hours (shown in Progressi) and chooses the next
+  ones: the same voice while it still teaches, a level up when it was easy, one down when it was lost.
 - **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the

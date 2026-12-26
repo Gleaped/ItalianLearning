@@ -83,6 +83,7 @@ object WhatsNew {
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
         WhatsNewNote(100, "New: Dal vivo, in Pratica, Leggere e ascoltare. 64 short talks as you would overhear them: at the bar, on the phone, in a station, at a noisy table. Each time you follow one at the first go, people get faster and the room gets louder. It takes its turn in the daily plan."),
         WhatsNewNote(101, "New: Dal mondo, in Pratica, Leggere e ascoltare. Bring any Italian here and understand it: share a page from your browser with Leggi in Italiano, paste a message or lyrics, or open the subtitles of a film. You see how much of it you know, which words to learn first, and can have it read aloud. And in other apps, select a word and tap Cerca in Italiano to look it up."),
+        WhatsNewNote(102, "New: Italiano vero, in Pratica, Leggere e ascoltare. Podcasts, radio, series and read-aloud novels for your level, what your ear will meet in each and how to use it. Come back and say how much you followed: the app counts your hours and tells you when to try something harder."),
     )
 
     /** The newest note the learner has not dismissed yet. */

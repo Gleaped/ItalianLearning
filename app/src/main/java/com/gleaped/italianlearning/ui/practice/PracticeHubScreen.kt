@@ -87,6 +87,7 @@ fun PracticeHubScreen(
     onRadio: () -> Unit,
     onLive: () -> Unit = {},
     onOutside: () -> Unit = {},
+    onReal: () -> Unit = {},
     onWalk: () -> Unit,
     onVerbs: () -> Unit,
     onPronouns: () -> Unit,
@@ -150,6 +151,7 @@ fun PracticeHubScreen(
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
+        add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }
