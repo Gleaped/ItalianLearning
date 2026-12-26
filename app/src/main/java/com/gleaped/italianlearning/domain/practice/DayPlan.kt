@@ -208,7 +208,7 @@ object DayPlan {
         val season = examEvery(d) > 0 && inSeason(d)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> if (season && d.canSpeak) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            3 -> if (season && d.canSpeak) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), OWN_SENTENCE.takeIf { d.wordsToUse && oddCycle(d) } ?: speaking(d, preferScene = false))
             7 -> d.shortExamWork?.takeIf { season }?.let { listOf(examStep(it)) }
                 ?: listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = Math.floorDiv(d.round, TURNS) % 2 == 1) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
@@ -228,7 +228,9 @@ object DayPlan {
         // Once in eight sessions, from A2, the same story told three times.
         // On another of the eight, instead of lines to say, news to react to at once.
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
+        // And once a sentence of the learner's own with words known but never used.
         val speaking = when {
+            slot == 2 && !scene && d.wordsToUse && !d.voiceDue -> OWN_SENTENCE
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
             slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
             else -> speaking(d, preferScene = scene)

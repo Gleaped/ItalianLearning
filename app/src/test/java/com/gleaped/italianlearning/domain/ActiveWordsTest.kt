@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.dictionary.LemmaRow
 import com.gleaped.italianlearning.domain.phrases.PhraseUse
 import com.gleaped.italianlearning.domain.practice.DayInput
 import com.gleaped.italianlearning.domain.practice.DayPlan
+import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.tutor.Reading
 import com.gleaped.italianlearning.domain.words.ActiveWords
@@ -74,10 +75,16 @@ class ActiveWordsTest {
 
     @Test
     fun theRoundTakesItsTurnInThePlan() {
-        fun routes(ready: Boolean) = (0 until DayPlan.TURNS).map { round ->
-            DayPlan.plan(SessionLength.FULL, DayInput(round = round, level = "B1", reviewReady = 10, wordsToUse = ready)).map { it.route }
+        fun turns(length: SessionLength, ready: Boolean) = (0 until 2 * DayPlan.TURNS).count { round ->
+            val lesson = PlanItem("l", "Lezione", 8, unitId = "b1-01")
+            val scene = PlanItem("s", "Scena", 4)
+            val day = DayInput(round = round, level = "B1", reviewReady = 30, lesson = lesson, scene = scene, speakAvailable = true, wordsToUse = ready)
+            DayPlan.plan(length, day).any { it.route == "own-sentence" }
         }
-        assertEquals(2, routes(true).count { "own-sentence" in it })
-        assertTrue(routes(false).none { "own-sentence" in it })
+        // Every length of session has it: nobody has to choose the long one to start using words.
+        for (length in SessionLength.entries) {
+            assertTrue("$length", turns(length, ready = true) in 1..5)
+            assertEquals(0, turns(length, ready = false))
+        }
     }
 }
