@@ -16,4 +16,5 @@
     <include domain="file" path="mistakes.txt" />
     <include domain="file" path="mocks.txt" />
     <include domain="file" path="say_again.txt" />
+    <include domain="file" path="words.txt" />
 </full-backup-content>

@@ -51,7 +51,7 @@ object WordInSentence {
         Cards.acceptedRecall(front).minByOrNull { it.length }?.takeIf { WORD.matches(it) }?.lowercase()
 
     /** "svegliarsi" is found under "svegliare" too. */
-    private fun names(headword: String): Set<String> =
+    fun names(headword: String): Set<String> =
         if (headword.endsWith("rsi")) setOf(headword, headword.removeSuffix("si") + "e") else setOf(headword)
 
     /**

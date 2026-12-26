@@ -17,6 +17,7 @@
         <include domain="file" path="mistakes.txt" />
         <include domain="file" path="mocks.txt" />
         <include domain="file" path="say_again.txt" />
+        <include domain="file" path="words.txt" />
     </cloud-backup>
     <device-transfer>
         <include domain="database" path="." />
@@ -34,5 +35,6 @@
         <include domain="file" path="mistakes.txt" />
         <include domain="file" path="mocks.txt" />
         <include domain="file" path="say_again.txt" />
+        <include domain="file" path="words.txt" />
     </device-transfer>
 </data-extraction-rules>

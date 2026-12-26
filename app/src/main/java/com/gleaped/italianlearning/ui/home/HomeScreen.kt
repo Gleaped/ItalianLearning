@@ -209,6 +209,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         container.conversations.loadLog()
         value = container.conversations.scenarios()
     }
+    val wordsToUse by produceState(false, level) { value = container.words.toUse(level).isNotEmpty() }
     val timesPlayed = played.groupingBy { it.scenarioId }.eachCount()
     val restedDays = played.groupBy { it.scenarioId }
         .mapValues { (_, times) -> ((System.currentTimeMillis() - times.maxOf { it.savedAtMillis }) / DAY_MILLIS).toInt() }
@@ -230,6 +231,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         probeAvailable = o.probeAvailable,
+        wordsToUse = wordsToUse,
         speakDoneToday = o.speakDoneToday,
         scene = DayPlan.sceneFor(scenes, timesPlayed, level, restedDays, o.progress::isUnitComplete).takeIf { ready },
         knownScene = DayPlan.knownScene(scenes, timesPlayed),

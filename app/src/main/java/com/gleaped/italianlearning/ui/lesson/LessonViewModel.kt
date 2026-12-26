@@ -563,6 +563,7 @@ class LessonViewModel(
         val running = _state.value as? LessonUiState.Running ?: return
         if (running.feedback != null) return
         if (feedback.guesses.isNotEmpty() && !running.lesson.timed && !isCheck) {
+            container.appScope.launch { container.words.record(feedback.guesses.first()) }
             viewModelScope.launch {
                 val checked = withGrammar(running, feedback)
                 val now = _state.value as? LessonUiState.Running ?: return@launch

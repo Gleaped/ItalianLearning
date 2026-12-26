@@ -97,6 +97,7 @@ fun PracticeHubScreen(
     onFormal: () -> Unit = {},
     onFluency: () -> Unit = {},
     onReactions: () -> Unit = {},
+    onOwnSentence: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
@@ -139,6 +140,7 @@ fun PracticeHubScreen(
             )
         }
         add(Drill("Reagisci al volo", "Somebody tells you something: react at once", "3 min", onReactions))
+        add(Drill("Una frase tua", "Words you know but don't use yet, in a sentence about you", "4 min", onOwnSentence))
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))
     }

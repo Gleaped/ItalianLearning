@@ -92,6 +92,10 @@ class AppContainer(context: Context) {
     val phrases: com.gleaped.italianlearning.data.phrases.PhraseRepository by lazy {
         com.gleaped.italianlearning.data.phrases.PhraseRepository(appContext)
     }
+    /** The words that come out in the learner's own speech and writing. */
+    val words: com.gleaped.italianlearning.data.words.WordUseRepository by lazy {
+        com.gleaped.italianlearning.data.words.WordUseRepository(appContext, dictionary, writing, learning)
+    }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir, com.gleaped.italianlearning.data.writing.Drafts(appContext)) }
     val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {

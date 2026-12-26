@@ -82,6 +82,7 @@ object WhatsNew {
         WhatsNewNote(71, "New: Oggi says in a few words what every step of the plan is and how long it takes, and Normale stays at about 20 minutes at most. La tua voce, a short oral exam (Prova orale) and Reagisci al volo now take turns in the plan."),
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
         WhatsNewNote(90, "New: the cards in Ripasso change as a word grows. First you read it, then you only hear it, then a common word is missing from a sentence and you put it in, in the right form. With the answer you see it in sentences from lessons you have already done."),
+        WhatsNewNote(91, "New: Una frase tua. The app now notices which words come out in your own speech and writing, and brings you words you know but have never used: one true sentence about you with each. It takes turns in the plan on Oggi and is under Pratica. Progressi shows how many words you use, beside how many you know."),
     )
 
     /** The newest note the learner has not dismissed yet. */

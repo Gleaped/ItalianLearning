@@ -308,6 +308,27 @@ class ScreenTourTest {
         Thread.sleep(1500)
         open("Show answer", scroll = false)
         shot("card-met-again")
+        val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
+        ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
+    }
+
+    /** Words known but never used, each in a sentence of one's own. */
+    private fun ownSentence(app: ItalianoApp, cards: List<SrsCardEntity>) {
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(cards)
+        }
+        show(app) { com.gleaped.italianlearning.ui.practice.OwnSentenceScreen(onBack = {}) }
+        Thread.sleep(1500)
+        shot("own-sentence")
+        open("Inizia", scroll = false)
+        shot("own-sentence-word")
+        open("Type instead")
+        type("Ieri sera volevo spiegare e ricordare e scegliere una notizia")
+        open("Check", scroll = false)
+        Thread.sleep(1000)
+        settle()
+        shot("own-sentence-answer")
     }
 
     /** The photo task of the oral, with its picture. */

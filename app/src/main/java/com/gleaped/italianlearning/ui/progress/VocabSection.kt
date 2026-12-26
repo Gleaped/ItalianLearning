@@ -28,6 +28,11 @@ import com.gleaped.italianlearning.domain.progress.VocabSize
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.domain.words.ActiveWords
+import java.time.LocalDate
 
 private sealed interface VocabLoad {
     data object Loading : VocabLoad
@@ -101,6 +106,7 @@ fun VocabSection() {
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
+                WordsInUse()
                 var open by rememberSaveable { mutableStateOf(false) }
                 TextButton(onClick = { open = !open }, contentPadding = PaddingValues(0.dp)) { Text(if (open) "Meno" else "Nel dettaglio") }
                 if (open) p.bands.forEach { b ->
@@ -124,3 +130,27 @@ fun VocabSection() {
         }
     }
 }
+
+/** How many words come out in the learner's own Italian, and which ones came out for the first time this week. */
+@Composable
+private fun WordsInUse() {
+    val container = LocalAppContainer.current
+    val uses by container.words.uses.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.words.load() }
+    if (uses.isEmpty()) return
+    val fresh = remember(uses) { ActiveWords.fresh(uses, LocalDate.now().toEpochDay()) }
+    val own = remember(uses) { uses.values.count { it.days >= ActiveWords.OWNED_DAYS } }
+    Text(
+        (if (uses.size == 1) "1 word has" else "${"%,d".format(uses.size)} words have") + " come out in your own speech and writing" +
+            (if (own > 0) ", ${"%,d".format(own)} of them on three days or more" else "") + ".",
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    if (fresh.isNotEmpty()) {
+        Text(
+            "New in the last seven days: ${fresh.take(FRESH_SHOWN).joinToString(", ")}" + (if (fresh.size > FRESH_SHOWN) " and ${fresh.size - FRESH_SHOWN} more" else "") + ".",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+private const val FRESH_SHOWN = 8

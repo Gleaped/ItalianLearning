@@ -63,6 +63,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
   words without a card for the other direction, missing from a sentence in the form it needs. The sentence with the answer
   changes too: the card's own and those of finished lessons take turns (`domain/srs/MetSentences.kt`).
+- **Words in use** — the dictionary forms of what the learner says and writes are counted once a day (`domain/words/ActiveWords.kt`,
+  words.txt, in backups). *Una frase tua* takes known words that have never come out and asks for one true sentence with each;
+  Progressi shows how many words are used beside how many are known.
 - **Reminders** — as many as you like, each with its own time and days of the week, individually switchable,
   plus a global pause. Friendly, varied copy (a short Italian phrase plus English, never guilt-tripping).
   If you haven't opened the app for 2+ days, reminders drop to at most one a day until you come back.

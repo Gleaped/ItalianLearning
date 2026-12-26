@@ -437,6 +437,12 @@ class LearningRepository(private val db: AppDatabase) {
             }
     }
 
+    /** The word cards already met, for [com.gleaped.italianlearning.domain.words.ActiveWords]. */
+    suspend fun deckWords(): List<com.gleaped.italianlearning.domain.words.DeckWord> =
+        srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map {
+            com.gleaped.italianlearning.domain.words.DeckWord(it.id, it.sourceUnitId, it.front, it.back, it.example, it.intervalDays, it.repetitions)
+        }
+
     /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
     suspend fun secureWordFronts(days: Int): List<String> =
         srs.all().filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.intervalDays >= days }.map { it.front }
