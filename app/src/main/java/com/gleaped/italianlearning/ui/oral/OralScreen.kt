@@ -140,9 +140,7 @@ fun OralScreen(
                 Step.INTRO -> {
                     Text("A round of ${list.size} speaking tasks", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "For each task you get time to prepare and make notes on paper, then you speak for a minute or two while the phone records you. " +
-                            "You listen back, read a model answer and score yourself on the four criteria the examiners use. " +
-                            "The recording stays on the phone and is deleted when you leave.",
+                        "For each task you prepare, then speak for a minute or two. You listen back, read a model answer and score yourself. The recording stays on the phone and is deleted when you leave.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("Preparation time per task", style = MaterialTheme.typography.titleSmall)

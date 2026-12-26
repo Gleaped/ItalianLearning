@@ -179,8 +179,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Text(
-                        "About ${Radio.minutes(episode)} minutes from lessons you've finished, at natural speed. " +
-                            "No questions: just listen, with the screen off if you like. Hearing what you already understand is how listening gets fast.",
+                        "About ${Radio.minutes(episode)} minutes from lessons you’ve finished, at natural speed. No questions: just listen, with the screen off if you like.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

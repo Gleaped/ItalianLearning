@@ -4,6 +4,18 @@ package com.gleaped.italianlearning.domain.profile
 data class WhatsNewNote(val id: Int, val text: String) {
     /** The note in a list, where every line is new: "New: four more people" becomes "Four more people". */
     val plain: String get() = text.removePrefix("New: ").replaceFirstChar { it.uppercase() }
+
+    /** Its first sentences, as many as can be taken in at a glance. The rest is a tap away. */
+    val short: String get() {
+        val sentences = text.split(Regex("(?<=[.!?])\\s+(?=\\p{Lu})"))
+        var n = 1
+        while (n < sentences.size && sentences.take(n + 1).sumOf { it.length + 1 } <= GLANCE) n++
+        return sentences.take(n).joinToString(" ")
+    }
+
+    private companion object {
+        const val GLANCE = 150
+    }
 }
 
 object WhatsNew {
@@ -81,6 +93,8 @@ object WhatsNew {
         WhatsNewNote(70, "New for the first weeks: buy bread from Gino the baker, go to Giulia's birthday party, and learn what to say when you ring somebody up: Pronto? C'è Luca? And at B2, how to talk a friend into something: dai, fidati!"),
         WhatsNewNote(71, "New: Oggi says in a few words what every step of the plan is and how long it takes, and Normale stays at about 20 minutes at most. La tua voce, a short oral exam (Prova orale) and Reagisci al volo now take turns in the plan."),
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
+        WhatsNewNote(82, "New: the app opens faster, and Oggi shows its plan at once, complete. The dictionary finds the everyday word first when you type English: receipt gives scontrino, to miss gives mancare."),
+        WhatsNewNote(83, "New: the check of your own texts sees much more: a lost accent (perche, non e vero, c'e), a missing article (ho perso mio libro), quello libro, una rossa macchina, sono visto un film. It was tried on half a million correct sentences, so that it leaves good Italian alone."),
     )
 
     /** The newest note the learner has not dismissed yet. */

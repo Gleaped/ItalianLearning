@@ -94,8 +94,7 @@ fun DictoglossScreen(
             }
             if (result == null && plays == 0) {
                 Text(
-                    "Listen to a short text twice, without the words in front of you. Then write it back as fully as you can: " +
-                        "rebuilding it shows exactly which small words and endings slipped past your ear.",
+                    "Listen to a short text twice, without the words. Then write it back as fully as you can, and see which small words slipped past your ear.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

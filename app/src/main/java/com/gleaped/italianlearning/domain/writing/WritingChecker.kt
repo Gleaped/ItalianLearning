@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain.writing
 
 import com.gleaped.italianlearning.domain.dictionary.Spelling
 import com.gleaped.italianlearning.domain.dictionary.SpellingResult
+import com.gleaped.italianlearning.domain.dictionary.WordNormalizer
 import com.gleaped.italianlearning.domain.tutor.Reading
 
 /** What kind of thing a note is about. */
@@ -113,6 +114,26 @@ object WritingChecker {
             "insegnamo compierò compierà compieranno innaffiando rendicontare agorafobico agorafobica dormigliona dormiglione sbronzato sbronzata appisolato appisolata impanicato impanicata infortunato infortunata calendule calcagna risvoltini spremitore monella scolaretta pasticcera romanticone lunghetto pochetto ditino sorpresina autoscoperta multicolore monolingua gemellata antigas antitrust millennium vien affar man"
         ).split(" ").toSet()
 
+    /**
+     * Words that are rare or odd Italian without their accent ("perche" are fish, "cosi" are thingies),
+     * so that the dictionary knows them and would let them pass. Nobody writing an ordinary text means them.
+     */
+    private val LOST_ACCENT = listOf(
+        "perché", "così", "già", "sarà", "città", "caffè", "però", "andrò", "sarò", "età", "dirò", "dirà", "libertà", "difficoltà", "finché", "felicità", "capacità", "verrò", "starò", "starà",
+        "uscì", "abilità", "porterà", "pagherà", "pietà", "passerà", "troverò", "parlerà", "canterà", "gravità", "vanità", "infelicità", "umidità", "utilità", "anziché", "benché", "pulì", "farò",
+    ).associateBy { WordNormalizer.normalize(it) }
+
+    private val BEFORE_A_NOUN = Regex("(?:il|un|di|del|al|dal|nel|sul|grande|vecchio|quel|questo|la|una|le)\\s+$", RegexOption.IGNORE_CASE)
+
+    /** The word with its accent when it stands there without, though it is a word that way too. */
+    private fun lostAccent(word: String, text: String, at: Int): String? {
+        val right = LOST_ACCENT[word.lowercase()] ?: return null
+        // "Sara": a name. "il faro", "una passera": the noun.
+        if (right == "sarà" && word[0].isUpperCase()) return null
+        if (right in setOf("farò", "passerà", "però") && BEFORE_A_NOUN.containsMatchIn(text.substring(maxOf(0, at - 12), at))) return null
+        return right
+    }
+
     private val OPENING_QUOTE = Regex("(?:^|[\\s(])['‘](?:\\p{L}|$)")
 
     /**
@@ -176,7 +197,7 @@ object WritingChecker {
                     continue
                 }
                 if (NUMBER_WORD.matches(word.lowercase()) || word.lowercase() in EVERYDAY_WORDS) continue
-                val result = spelling(word)
+                val result = lostAccent(word, trimmed, match.range.first)?.let { SpellingResult(Spelling.ACCENT, it) } ?: spelling(word)
                 when (result.kind) {
                     Spelling.KNOWN -> Unit
                     Spelling.ACCENT -> {

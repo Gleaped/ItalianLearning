@@ -341,8 +341,8 @@ private fun CTestNotice(today: Long, onProgress: () -> Unit) {
 private fun NewsNotice(news: List<WhatsNewNote>, onDismiss: () -> Unit) {
     var all by rememberSaveable { mutableStateOf(false) }
     Notice(
-        "Novità", news.first().text, "Got it",
-        action = if (news.size > 1) "Tutte le novità (${news.size})" else null,
+        "Novità", news.first().short, "Got it",
+        action = if (news.size > 1) "Tutte le novità (${news.size})" else if (news.first().short != news.first().text) "Di più" else null,
         onAction = { all = true },
         onDismiss = onDismiss,
     )

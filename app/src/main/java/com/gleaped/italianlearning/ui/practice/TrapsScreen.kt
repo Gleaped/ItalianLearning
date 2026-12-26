@@ -165,9 +165,7 @@ fun TrapsScreen(
                 TrapPhase.SETUP -> {
                     Text("The traps English sets", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Attualmente isn't “actually”, you don't “take” a photo, and you've lived here da tre anni. " +
-                            "These are the mistakes English speakers make in Italian, met on purpose. New ones are a choice " +
-                            "between two sentences; once you've avoided one twice you write it yourself.",
+                        "The mistakes English speakers make, met on purpose. Choose between two sentences; once you’ve avoided a trap twice, you write it yourself.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     val disarmed = Traps.disarmed(states)

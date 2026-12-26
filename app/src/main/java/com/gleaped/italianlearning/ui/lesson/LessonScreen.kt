@@ -161,7 +161,8 @@ fun LessonScreen(
             topBar = {
                 TopAppBar(
                     navigationIcon = {
-                        IconButton(onClick = {
+                        // In the day's session the strip above already has Skip and Stop: one way out is enough.
+                        if (!running || sessionNextLabel == null) IconButton(onClick = {
                             when {
                                 running -> confirmExit = true
                                 // A finished step of a guided session counts as done, even when closed.

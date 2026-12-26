@@ -139,8 +139,7 @@ fun VerbDrillScreen(
                 Phase.SETUP -> {
                     Text(if (lemmaId != null) "Ten forms of this verb" else "Ten forms, any verb", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        if (lemmaId != null) "You get a tense and a person, and type the form. A missing accent counts as almost." else "You get an infinitive, a tense and a person, and type the form. The verbs are the commonest in Italian, " +
-                            "so the drill never runs out. A missing accent counts as almost.",
+                        if (lemmaId != null) "You get a tense and a person, and type the form. A missing accent counts as almost." else "You get a common verb, a tense and a person, and type the form. A missing accent counts as almost.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     if (noDictionary) {
