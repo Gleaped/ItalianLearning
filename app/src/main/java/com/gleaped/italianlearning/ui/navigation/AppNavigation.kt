@@ -516,7 +516,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.TABLE) {
-                    com.gleaped.italianlearning.ui.practice.TableScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.TableScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.TABLE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.SMALL) {
                     com.gleaped.italianlearning.ui.practice.SmallWordsScreen(

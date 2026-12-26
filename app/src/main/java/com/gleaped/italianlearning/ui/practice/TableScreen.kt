@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.ui.practice
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +41,7 @@ import com.gleaped.italianlearning.domain.practice.LiveLadder
 import com.gleaped.italianlearning.domain.practice.LiveListening
 import com.gleaped.italianlearning.domain.practice.LiveStage
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
+import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.TableTalk
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.speech.LiveStudio
@@ -53,6 +55,7 @@ import com.gleaped.italianlearning.ui.lesson.CheckButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.random.Random
 
@@ -61,7 +64,12 @@ import kotlin.random.Random
  * words with their speakers, and a question for the learner.
  */
 @Composable
-fun TableScreen(onBack: () -> Unit) {
+fun TableScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: the meal then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val tts = container.tts
@@ -86,11 +94,7 @@ fun TableScreen(onBack: () -> Unit) {
     }
     LaunchedEffect(Unit) {
         memory.load()
-        all = withContext(Dispatchers.IO) {
-            runCatching {
-                TableTalks.parse(context.assets.open("practice/tavolata.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
-            }.getOrDefault(emptyList())
-        }
+        all = withContext(Dispatchers.IO) { readMeals(context) }
     }
     BackHandler(enabled = open != null) {
         tts.stop()
@@ -123,8 +127,9 @@ fun TableScreen(onBack: () -> Unit) {
                     },
                     onDone = {
                         tts.stop()
-                        open = null
+                        if (onFinished != null) onFinished() else open = null
                     },
+                    doneLabel = if (onFinished != null) finishLabel else "Fatto",
                 )
                 return@Column
             }
@@ -168,7 +173,7 @@ fun TableScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswered: (Boolean) -> Unit, onDone: () -> Unit) {
+private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswered: (Boolean) -> Unit, onDone: () -> Unit, doneLabel: String) {
     val tts = LocalAppContainer.current.tts
     var take by remember { mutableStateOf<LiveTake?>(null) }
     var voiceless by remember { mutableStateOf(false) }
@@ -302,7 +307,31 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     } else {
         TextButton(onClick = { answers = true }) { Text("Two answers that would do") }
     }
-    CheckButton(enabled = true, onClick = onDone, label = "Fatto")
+    CheckButton(enabled = true, onClick = onDone, label = doneLabel)
 }
 
+/** The meal for the day's plan on a Sunday; null on other days. */
+@Composable
+fun rememberSundayTable(today: Long): PlanItem? {
+    val level = rememberLearnerLevel()
+    val context = LocalContext.current
+    val memory = remember { DrillMemoryRepository.get(context) }
+    val states by memory.all.collectAsStateWithLifecycle()
+    var all by remember { mutableStateOf<List<TableTalk>>(emptyList()) }
+    val sunday = LocalDate.ofEpochDay(today).dayOfWeek == DayOfWeek.SUNDAY
+    LaunchedEffect(sunday) {
+        if (!sunday) return@LaunchedEffect
+        memory.load()
+        all = withContext(Dispatchers.IO) { readMeals(context) }
+    }
+    if (!sunday || level == null) return null
+    val mine = DrillMemory.of(MemoryDrill.TABLE, states)
+    return TableTalks.next(all, level, mine, today)?.let { PlanItem(it.id, it.title, MEAL_MINUTES) }
+}
+
+private fun readMeals(context: Context): List<TableTalk> = runCatching {
+    TableTalks.parse(context.assets.open("practice/tavolata.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
+}.getOrDefault(emptyList())
+
+private const val MEAL_MINUTES = 6
 private const val LINE_SPEED = 0.95f

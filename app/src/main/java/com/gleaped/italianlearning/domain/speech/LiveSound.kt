@@ -54,18 +54,30 @@ object LiveSound {
             Place.BAR, Place.TABLE, Place.TV -> echo(voices, seconds = 0.45f, wet = 0.12f)
             Place.STREET -> voices.copyOf()
         }
-        val around = when (place) {
-            Place.PHONE -> hiss(voices.size, random)
-            Place.BAR -> plus(babble(voices.size, crowd, voicesAtOnce = 6, random), clinks(voices.size, random), 0.5f)
-            Place.STATION -> plus(echo(babble(voices.size, crowd, voicesAtOnce = 5, random), 1.5f, 0.6f), rumble(voices.size, random), 0.5f)
-            Place.STREET -> traffic(voices.size, random)
-            Place.TABLE -> babble(voices.size, crowd, voicesAtOnce = 2, random)
-            Place.TV -> band(babble(voices.size, crowd, voicesAtOnce = 1, random), 250f, 5_000f)
-        }
+        val around = around(place, voices.size, crowd, random)
         val gain = level(heard).let { v -> level(around).let { n -> if (n > 0f) v / n * 10f.pow(-snr / 20f) else 0f } }
         val out = FloatArray(heard.size) { heard[it] + around[it] * gain }
         fade(out)
         return limited(out)
+    }
+
+    /** What goes on in [place] while people talk, [size] samples of it, at no particular loudness. */
+    private fun around(place: Place, size: Int, crowd: List<FloatArray>, random: Random): FloatArray = when (place) {
+        Place.PHONE -> hiss(size, random)
+        Place.BAR -> plus(babble(size, crowd, voicesAtOnce = 6, random), clinks(size, random), 0.5f)
+        Place.STATION -> plus(echo(babble(size, crowd, voicesAtOnce = 5, random), 1.5f, 0.6f), rumble(size, random), 0.5f)
+        Place.STREET -> traffic(size, random)
+        Place.TABLE -> babble(size, crowd, voicesAtOnce = 2, random)
+        Place.TV -> band(babble(size, crowd, voicesAtOnce = 1, random), 250f, 5_000f)
+    }
+
+    /** [seconds] of [place] without anybody in front, [snr] decibels under a voice: to be played beside recordings. */
+    fun backdrop(place: Place, seconds: Int, snr: Float, crowd: List<FloatArray>, random: Random): FloatArray {
+        val x = around(place, RATE * seconds, crowd, random)
+        val l = level(x)
+        if (l == 0f) return x
+        val g = VOICE_LEVEL / l * 10f.pow(-snr / 20f)
+        return limited(FloatArray(x.size) { x[it] * g }.also(::fade))
     }
 
     /** [mono] at the level every voice has in a mix, without the silence at its ends. */

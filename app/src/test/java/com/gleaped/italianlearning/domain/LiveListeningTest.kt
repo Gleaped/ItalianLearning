@@ -122,4 +122,14 @@ class LiveListeningTest {
         assertEquals(44 + 6, bytes.size)
         assertEquals(32_767, (bytes[46].toInt() and 255) or (bytes[47].toInt() shl 8))
     }
+
+    @Test
+    fun theBackdropStaysBehindTheVoices() {
+        val crowd = List(4) { k -> FloatArray(LiveSound.RATE) { sin(it * (0.05 + k * 0.01)).toFloat() * 0.3f } }
+        val near = LiveSound.backdrop(Place.BAR, 3, 4f, crowd, Random(1))
+        val far = LiveSound.backdrop(Place.BAR, 3, 14f, crowd, Random(1))
+        assertEquals(3 * LiveSound.RATE, near.size)
+        assertTrue(LiveSound.level(near) > 2 * LiveSound.level(far) && LiveSound.level(far) > 0f)
+        assertTrue(near.all { abs(it) <= 1f } && near.first() == 0f)
+    }
 }

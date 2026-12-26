@@ -3,6 +3,7 @@ package com.gleaped.italianlearning.domain
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.ItemMemory
 import com.gleaped.italianlearning.domain.practice.LiveListening
+import com.gleaped.italianlearning.domain.practice.Radio
 import com.gleaped.italianlearning.domain.practice.RealItalian
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import org.junit.Assert.assertEquals
@@ -53,6 +54,14 @@ class TableTalkTest {
         val longest = all.flatMap { it.questions }.count { q -> q.wrong.all { it.length < q.right.length } }
         val total = all.sumOf { it.questions.size }
         assertTrue("$longest of $total", longest <= total * 0.45)
+    }
+
+    @Test
+    fun radioBringsBackOnlyWhatWasMet() {
+        val lines = Radio.talk(all.map { it.piece }, setOf("tav-b1-1", "nobody"))
+        assertEquals(listOf("tav-b1-1"), lines.map { it.lessonId })
+        assertEquals(all.first { it.id == "tav-b1-1" }.turns, lines.single().turns)
+        assertEquals(lines, Radio.episode(lines))
     }
 
     @Test

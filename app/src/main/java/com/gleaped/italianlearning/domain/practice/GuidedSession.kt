@@ -53,6 +53,7 @@ data class SessionStep(
             "fluency" to "One story, told three times",
             "diary" to "A few lines about your day",
             "reactions" to "React to what people tell you",
+            DayPlan.TABLE_ROUTE to "The family at Sunday lunch",
             "dictogloss" to "Hear a text, write it back",
         )
     }

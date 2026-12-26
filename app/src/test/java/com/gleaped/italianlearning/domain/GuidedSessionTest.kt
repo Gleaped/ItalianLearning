@@ -49,6 +49,21 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun onSundaysTheFamilyEatsTogether() {
+        val meal = PlanItem("tav-b1-1", "Chi porta il nonno?", 6)
+        fun plan(d: DayInput) = DayPlan.plan(SessionLength.NORMAL, d.copy(sundayTable = meal))
+        for (round in 0 until DayPlan.TURNS) {
+            val p = plan(day(round))
+            assertEquals(DayPlan.TABLE_ROUTE, p.last().route)
+            assertTrue(p.toString(), p.size <= DayPlan.MAX_STEPS && GuidedSession.minutes(p) <= 19 && p.any { it.kind == StepKind.LESSON })
+        }
+        // Whoever comes on Sundays only would never see a lesson on another day.
+        assertTrue(plan(day(0).copy(usualGap = 7)).none { it.route == DayPlan.TABLE_ROUTE })
+        // The last weeks before the exam are for the exam.
+        assertTrue((0 until DayPlan.TURNS).none { r -> plan(day(r).copy(examDaysLeft = 30)).any { it.route == DayPlan.TABLE_ROUTE } })
+    }
+
+    @Test
     fun everyStepHasItsOwnTurn() {
         val busy = day(0).copy(reviewReady = 100, weakDue = 12, mixAvailable = true, story = story)
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }
