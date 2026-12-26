@@ -4,7 +4,7 @@ A personal, offline Android app for learning Italian from **CEFR B1 to C1**, wit
 **A2 refresher** units you can drop into at any time. Built for one learner (it asks your name on first run), sideloaded
 and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
-- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet); lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
+- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
 - Kotlin · Jetpack Compose · Material 3 · Room · DataStore · minSdk 26 / target SDK 37.
 
 ## Features
@@ -123,6 +123,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   recordings into their place itself (`domain/speech/LiveSound.kt`): a phone line, a bar full of the app's other voices, a
   station hall, traffic, a noisy table. Five steps (`domain/practice/LiveListening.kt`) make it faster and louder, with people
   talking over one another, as pieces are understood at the first hearing. Texts in `assets/practice/dalvivo.txt`.
+- **Dal mondo** — in Pratica → Leggere e ascoltare: any Italian from outside, pasted, opened from a file (.txt, .srt, .vtt) or
+  shared from another app (*Leggi in Italiano* in the share sheet; *Cerca in Italiano* in the menu of a selection looks up a
+  word). A shared address is fetched by the phone itself and its paragraphs taken out (`domain/reading/OutsideText.kt`); nothing
+  is sent anywhere else. It shows the share of known words, the new words worth knowing first, and short pages to read or hear.
+  Texts are kept in `outside.json` and in backups; pages read count in Progressi.
 - **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the

@@ -100,7 +100,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         }
         val today = LocalDate.now().toEpochDay()
         val skills = SkillStats.bySkill(attempts, today)
-        val volume = volumeOf(attempts, today).plus(container.settings.radioWords.first(), today)
+        val volume = volumeOf(attempts, today).plus(container.settings.radioWords.first(), today).plusRead(container.settings.outsideWords.first(), today)
         val settings = container.settings.current()
         val content = container.content.load()
         val level = CourseProgress(content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel).learnerLevel()

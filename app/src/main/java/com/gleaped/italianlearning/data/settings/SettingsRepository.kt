@@ -192,6 +192,7 @@ class SettingsRepository(context: Context) {
         val soundScores = stringPreferencesKey("sound_scores")
         val soundSeconds = longPreferencesKey("sound_seconds")
         val radioWords = stringPreferencesKey("radio_words")
+        val outsideWords = stringPreferencesKey("outside_words")
         val liveLadder = stringPreferencesKey("live_ladder")
         val walked = stringPreferencesKey("walked_words")
         val examDate = longPreferencesKey("exam_date_epoch_day")
@@ -247,7 +248,7 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
-            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder,
+            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder, Keys.outsideWords,
         ).forEach { p.remove(it) }
     }
 
@@ -420,6 +421,13 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun addSoundSeconds(seconds: Long) = edit { it[Keys.soundSeconds] = (it[Keys.soundSeconds] ?: 0L) + seconds }
+
+    /** Words read in texts the learner brought along, for "Quanto italiano". */
+    val outsideWords: Flow<HeardWords> = store.data.map { HeardWords.decode(it[Keys.outsideWords].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun addOutsideWords(words: Int, today: Long) = edit {
+        it[Keys.outsideWords] = HeardWords.decode(it[Keys.outsideWords].orEmpty()).plus(words, today).encode()
+    }
 
     /** Dal vivo: how fast and how noisy it is for this learner by now. */
     val liveLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.liveLadder].orEmpty()) }.distinctUntilChanged()

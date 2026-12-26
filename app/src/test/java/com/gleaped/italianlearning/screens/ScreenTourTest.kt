@@ -208,6 +208,9 @@ class ScreenTourTest {
             open("Inizia", scroll = false)
             shot("drill-live-asking")
             back()
+            open("Dal mondo", scroll = false)
+            shot("outside")
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

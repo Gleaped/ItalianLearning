@@ -87,6 +87,8 @@ import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
 import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lookup.WordLookupHost
+import com.gleaped.italianlearning.ui.reading.SharedIn
+import com.gleaped.italianlearning.ui.reading.SharedWordLookup
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
@@ -127,6 +129,7 @@ object Routes {
     const val REACTIONS = "reactions"
     const val DICTOGLOSS = "dictogloss"
     const val LIVE = "live"
+    const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -391,6 +394,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             // Long-press an Italian word on any screen to look it up.
             CompositionLocalProvider(LocalOnSessionStep provides onStep) {
             WordLookupHost {
+            SharedWordLookup()
             NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
@@ -490,8 +494,12 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                             onLive = { go(Routes.LIVE) },
+                            onOutside = { go(Routes.OUTSIDE) },
                         )
                     }
+                }
+                composable(Routes.OUTSIDE) {
+                    com.gleaped.italianlearning.ui.reading.OutsideScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.LIVE) {
                     com.gleaped.italianlearning.ui.practice.LiveScreen(
@@ -776,6 +784,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             }
             }
           }
+            val shared by SharedIn.waiting.collectAsStateWithLifecycle()
+            LaunchedEffect(shared) {
+                // The screen itself takes the text; a single word is looked up where one is.
+                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } }
+            }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {
                 val link = deepLink ?: return@LaunchedEffect
