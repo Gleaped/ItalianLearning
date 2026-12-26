@@ -13,6 +13,13 @@ enum class MemoryDrill(val key: String) {
     FAMILIES("fam"),
     FORMAL("lei"),
     REACTIONS("react"),
+    /** Fai tu le domande: the people met, right when most was found out without help. */
+    PEOPLE("chi"),
+    /** Dillo con altre parole: the words described, right when the other person guessed without the learner reading a model. */
+    DESCRIBE("dillo"),
+    MOVES("mossa"),
+    /** A raffica: whole patterns, right when most of the eight sentences were. */
+    RAPID("raffica"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }

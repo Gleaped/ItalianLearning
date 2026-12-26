@@ -71,17 +71,21 @@ class GuidedSessionTest {
         // With fewer cards there is room for what was missed beside a lesson too.
         val calm = (0 until DayPlan.TURNS).filter { r -> StepKind.WEAK in kinds(SessionLength.NORMAL, day(r).copy(weakDue = 6)) }
         assertEquals(listOf(0, 3, 5), calm)
-        assertEquals(listOf(1, 3, 5, 7), turnsWith(StepKind.TALK))
+        // Somebody to talk to every other day: three scenes, and once the learner asks the questions.
+        assertEquals(listOf(1, 3, 7), turnsWith(StepKind.TALK))
+        assertEquals(listOf(5), plans.indices.filter { i -> plans[i].any { it.route == "asking" } })
         assertTrue(plans.toString(), plans.all { GuidedSession.minutes(it) <= 20 })
         // The next time through, a text at the learner's own level, and the story where the recording was.
         val later = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it + DayPlan.TURNS)) }
         assertEquals("r1", later[2][1].lessonId)
         assertEquals("s1e1", later[6][1].lessonId)
+        assertEquals("describe", later[6].last().route)
+        assertEquals("moves", DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 6 + 2 * DayPlan.TURNS)).last().route)
         // A lesson added behind the learner is something new for the day of older questions.
         val added = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 4, reviewReady = 6, addedLesson = lesson.copy(id = "new")))
         assertTrue(added.toString(), added.any { it.lessonId == "new" })
         val full = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.FULL, busy.copy(round = it)) }
-        assertTrue(full.all { p -> p.any { it.kind == StepKind.TALK } } && full.all { GuidedSession.minutes(it) <= 30 })
+        assertTrue(full.all { p -> p.any { it.kind == StepKind.TALK || it.route == "asking" } } && full.all { GuidedSession.minutes(it) <= 30 })
     }
 
     @Test
@@ -103,7 +107,8 @@ class GuidedSessionTest {
         val d = day(0).copy(reviewReady = 100, examDaysLeft = 100, story = story)
         val plans = (0 until 24).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it)) }
         assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.EXAM } })
-        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.TALK } })
+        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.TALK || it.route == "asking" } })
+        assertEquals(2, plans.count { p -> p.any { it.route == "asking" } })
         assertEquals(2, plans.count { p -> p.any { it.lessonId == "s1e1" } })
         // In the last weeks a text at the learner's own level is better practice than an easy episode.
         val season = (0 until 16).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it, examDaysLeft = 40)) }
@@ -419,9 +424,10 @@ class GuidedSessionTest {
 
     @Test
     fun aLittleMoreIsNotAlwaysTheSame() {
-        val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
-        assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        // Every other time, once through all nine.
+        val offers = (0 until 18).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
+        assertEquals(9, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "A raffica", "Fai tu le domande", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

@@ -228,7 +228,10 @@ object DayPlan {
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
         val speaking = when {
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
-            slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
+            // On another, in place of a scene, the learner asks the questions.
+            slot == 5 && aboveA1 && !d.voiceDue -> ASKING
+            // News to react to, a word to describe, a move to make, sentences to change: one each time round.
+            slot == 6 && !scene && aboveA1 && !d.voiceDue -> QUICK[Math.floorMod(Math.floorDiv(turn(d), TURNS), QUICK.size)]
             else -> speaking(d, preferScene = scene)
         }
         if (isExamTurn(d)) {
@@ -292,6 +295,11 @@ object DayPlan {
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
+    private val ASKING = SessionStep(StepKind.DRILL, "Fai tu le domande", 4, route = "asking")
+    private val DESCRIBE = SessionStep(StepKind.DRILL, "Dillo con altre parole", 4, route = "describe")
+    private val MOVES = SessionStep(StepKind.DRILL, "La tua mossa", 4, route = "moves")
+    private val RAPID = SessionStep(StepKind.DRILL, "A raffica", 3, route = "rapid")
+    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID)
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val OWN_WORDS = listOf(
@@ -407,6 +415,10 @@ object DayPlan {
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
+            DESCRIBE.takeIf { d.level != StartLevel.A1.id },
+            MOVES.takeIf { d.level != StartLevel.A1.id },
+            RAPID.takeIf { d.level != StartLevel.A1.id },
+            ASKING.takeIf { d.level != StartLevel.A1.id },
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]

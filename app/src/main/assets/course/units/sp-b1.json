@@ -1745,6 +1745,256 @@
           "modelAnswer": "Senti, ti devo dire una cosa, e non te la prendere troppo. Hai presente la tazza di tuo nonno? Mi è caduta mentre lavavo i piatti. Scusami, davvero, non l'ho fatto apposta. So che ci tenevi tanto. Ho tenuto tutti i pezzi e conosco una persona che ripara la ceramica: domani gliela porto. Facciamo pace?"
         }
       ]
+    },
+    {
+      "id": "sp-b1-l10",
+      "added": true,
+      "title": "Quella cosa che serve per…",
+      "minutes": 10,
+      "goal": "You can go on speaking when you don't know a word, by describing the thing.",
+      "takeaway": "È quella cosa che serve per…, è una persona che…, è il posto dove…, è il contrario di…: four ways round any missing word.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l10-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa la definizione.",
+          "sentence": "La biblioteca è il posto ___ si prendono in prestito i libri.",
+          "answers": [
+            "dove",
+            "in cui"
+          ],
+          "explanation": "Il posto dove, or a little more formal: il posto in cui."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b1-l10-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Quando manca una parola",
+          "body": "Italians lose words too. They don't stop, they go round:\n\n| che cos'è | si dice |\n|---|---|\n| un oggetto | ==È una cosa che serve per== + infinito |\n| un oggetto | ==È quella cosa con cui== + verbo |\n| una persona | ==È una persona che==… |\n| un posto | ==È il posto dove==… |\n| una situazione | ==È quando==… |\n| qualsiasi cosa | ==È il contrario di==… / ==È come… ma più==… |\n\n> Ask at the end: ==Come si chiama?== ==Come si dice?== In very casual speech, ==il coso== and ==la cosa== stand for anything.",
+          "examples": [
+            {
+              "it": "Mi serve quella cosa per aprire le bottiglie… come si chiama?",
+              "en": "I need that thing for opening bottles… what's it called?"
+            },
+            {
+              "it": "È come una sedia, ma senza schienale.",
+              "en": "It's like a chair, but without a back."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b1-l10-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Buongiorno, cerco una cosa… non mi viene la parola. È quella cosa che si mette nel muro quando si appende un quadro. — Un chiodo? — No, prima del chiodo, di plastica. — Ah, un tassello! — Ecco, un tassello! Me ne dia dieci.",
+          "question": "Come fa la cliente a farsi capire?",
+          "options": [
+            "Descrive la cosa e dove si mette.",
+            "Fa vedere una foto sul telefono.",
+            "Dice la parola nella sua lingua."
+          ],
+          "answer": 0,
+          "explanation": "The first guess was wrong. She added one detail, di plastica, and got there."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b1-l10-e04",
+          "stage": "practise",
+          "instruction": "Abbina la descrizione alla parola.",
+          "pairs": [
+            {
+              "left": "È la persona che ripara i tubi.",
+              "right": "l'idraulico"
+            },
+            {
+              "left": "È il posto dove si compra il giornale.",
+              "right": "l'edicola"
+            },
+            {
+              "left": "È quando dormi e fai rumore.",
+              "right": "russare"
+            },
+            {
+              "left": "È quella cosa con cui si apre la porta.",
+              "right": "la chiave"
+            },
+            {
+              "left": "È il contrario di «largo».",
+              "right": "stretto"
+            }
+          ],
+          "explanation": "One simple sentence each, and nobody needed the word."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b1-l10-e05",
+          "stage": "practise",
+          "instruction": "Completa.",
+          "sentence": "È quella cosa con ___ si taglia il pane.",
+          "answers": [
+            "cui"
+          ],
+          "explanation": "Con cui, per cui, in cui: after a preposition che becomes cui."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b1-l10-e06",
+          "stage": "practise",
+          "instruction": "Non sai la parola «ombrello». Che cosa dici?",
+          "prompt": "Piove e vuoi chiederne uno in albergo.",
+          "options": [
+            "Scusi, avete una cosa per la pioggia, da tenere in mano?",
+            "Scusi, come si dice umbrella?",
+            "Lasci stare, non importa.",
+            "Scusi, avete un pioggia?"
+          ],
+          "answer": 0,
+          "explanation": "Come si dice…? works only with people who know English. A description works with everybody."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b1-l10-e07",
+          "stage": "practise",
+          "instruction": "Unisci le due frasi con «che serve per».",
+          "source": "È una cosa. Con questa cosa si puliscono i denti.",
+          "cue": "È una cosa che serve…",
+          "answers": [
+            "È una cosa che serve per pulire i denti.",
+            "È una cosa che serve a pulire i denti.",
+            "È una cosa che serve per pulirsi i denti.",
+            "È una cosa che serve a pulirsi i denti.",
+            "È una cosa che serve per lavarsi i denti.",
+            "È una cosa che serve per lavare i denti."
+          ],
+          "explanation": "Servire per and servire a: both are right before an infinitive."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b1-l10-e08",
+          "stage": "practise",
+          "instruction": "Persona o oggetto?",
+          "buckets": [
+            "persona",
+            "oggetto"
+          ],
+          "items": [
+            {
+              "text": "È uno che lavora di notte e fa il pane.",
+              "bucket": 0
+            },
+            {
+              "text": "È quella cosa che suona la mattina.",
+              "bucket": 1
+            },
+            {
+              "text": "È chi ti aiuta con le tasse.",
+              "bucket": 0
+            },
+            {
+              "text": "È una cosa con cui ti asciughi.",
+              "bucket": 1
+            },
+            {
+              "text": "È una che taglia i capelli.",
+              "bucket": 0
+            },
+            {
+              "text": "È come un coltello, ma con due lame.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Uno che, una che and chi point to people; una cosa che and quella cosa con cui to things."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b1-l10-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Come si chiama quella cosa che serve per aprire le bottiglie?",
+          "translation": "What do you call that thing for opening bottles?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b1-l10-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei in un negozio di ferramenta. Ti serve un cacciavite, ma non ti viene la parola.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno, mi dica."
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno, cerco una cosa, ma non mi viene la parola.",
+              "hint": "Di' che cerchi una cosa e che non sai la parola.",
+              "keywords": [
+                "cerco|mi serve|ho bisogno|vorrei|avete",
+                "parola|cosa|non so|come si dice|come si chiama|non ricordo|non mi viene"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Nessun problema. A che cosa le serve?"
+            },
+            {
+              "speaker": "you",
+              "text": "Serve per le viti, per montare un mobile.",
+              "hint": "Spiega a che cosa serve: le viti, un mobile.",
+              "keywords": [
+                "viti|vite|mobile|montare|avvitare|girare|armadio|tavolo|scaffale|letto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Un martello?"
+            },
+            {
+              "speaker": "you",
+              "text": "No, il martello è per i chiodi. Questo si gira con la mano.",
+              "hint": "Di' di no, e aggiungi un dettaglio.",
+              "keywords": [
+                "no|non",
+                "gira|girare|viti|vite|mano|lungo|piccolo|manico|chiodi|avvitare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ah, un cacciavite! Ne ho di tutti i tipi. Come lo vuole?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ecco, un cacciavite! Piccolo, per favore.",
+              "hint": "Ripeti la parola nuova e di' come lo vuoi.",
+              "keywords": [
+                "cacciavite"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Eccolo qui. E per il resto, stia tranquillo: qui dentro la parola «coso» la usano tutti."
+            }
+          ],
+          "explanation": "You bought a tool without its name, and learned the name on the way. Repeating it at once is what makes it stay."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b1-l10-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Ti serve un ombrello, ma non ti viene la parola. Spiega che cos'è: a che cosa serve, com'è fatto, quando si usa.",
+          "keywords": [
+            "serve|cosa|quella cosa|oggetto",
+            "piove|pioggia|bagnarsi|bagnato|bagni|acqua",
+            "apre|aprire|mano|chiude|chiudere|testa|porta|usa"
+          ],
+          "modelAnswer": "È quella cosa che si usa quando piove, per non bagnarsi. È lunga, si tiene in mano e si apre sopra la testa. Quando non piove si chiude, e di solito la dimentico in treno. Come si chiama?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

@@ -1,0 +1,2841 @@
+[
+ {
+  "id": "chi-elisa",
+  "name": "Elisa",
+  "level": "A1",
+  "voice": "woman",
+  "after": "a1-03",
+  "lei": false,
+  "setting": "First day of an Italian course in Florence. In the break you sit next to Elisa, who works at the school.",
+  "hello": "Ciao! È il tuo primo giorno, vero? Io sono Elisa.",
+  "again": "Ciao, eccoti qua! Oggi ho tempo per un caffè.",
+  "invite": "E di me che cosa vuoi sapere?",
+  "bye": "Devo andare, comincia la lezione. È stato bello parlare con te. Ciao!",
+  "facts": [
+   {
+    "find": "where she is from",
+    "ask": "Di dove sei?",
+    "match": [
+     "di dove",
+     "da dove",
+     "sei di",
+     "sei italian*",
+     "vieni da",
+     "dove vieni",
+     "qual è la tua città"
+    ],
+    "say": [
+     "Sono di Lucca, una piccola città vicino a Firenze."
+    ],
+    "back": "E tu, di dove sei?"
+   },
+   {
+    "find": "where she lives now",
+    "ask": "Dove abiti?",
+    "match": [
+     "dove abit*",
+     "dove viv*",
+     "abiti",
+     "vivi",
+     "dov'è casa tua",
+     "dove è casa tua",
+     "dove stai di casa"
+    ],
+    "say": [
+     "Abito qui a Firenze, in centro, vicino alla stazione."
+    ]
+   },
+   {
+    "find": "what she does at the school",
+    "ask": "Che lavoro fai?",
+    "match": [
+     "che lavoro",
+     "lavoro fai",
+     "cosa fai",
+     "che fai",
+     "lavori",
+     "di cosa ti occupi",
+     "sei insegnante",
+     "sei una insegnante"
+    ],
+    "say": [
+     "Lavoro qui a scuola, in segreteria. Rispondo al telefono e aiuto gli studenti."
+    ],
+    "back": "E tu, che lavoro fai?"
+   },
+   {
+    "find": "how old she is",
+    "ask": "Quanti anni hai?",
+    "match": [
+     "quanti anni",
+     "che età",
+     "la tua età"
+    ],
+    "say": [
+     "Ho ventinove anni. A marzo ne faccio trenta!"
+    ]
+   },
+   {
+    "find": "whether she has brothers or sisters",
+    "ask": "Hai fratelli o sorelle?",
+    "match": [
+     "fratelli",
+     "sorelle",
+     "fratello",
+     "sorella",
+     "figlia unica"
+    ],
+    "say": [
+     "Sì, ho un fratello. Si chiama Tommaso e ha venti anni."
+    ]
+   },
+   {
+    "find": "what she likes doing",
+    "ask": "Che cosa ti piace fare?",
+    "match": [
+     "ti piace",
+     "ti piacciono",
+     "tempo libero",
+     "hobby",
+     "cosa fai la sera",
+     "cosa fai il weekend",
+     "cosa fai nel weekend"
+    ],
+    "say": [
+     "Mi piace ballare! Il venerdì sera vado sempre a ballare."
+    ],
+    "back": "E a te, che cosa piace fare?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "che lingue",
+     "parli inglese",
+     "parli",
+     "lingue"
+    ],
+    "say": [
+     "Parlo italiano, inglese e un po' di spagnolo."
+    ]
+   },
+   {
+    "match": [
+     "sei sposata",
+     "hai un ragazzo",
+     "fidanzat*",
+     "marito",
+     "figli",
+     "bambini"
+    ],
+    "say": [
+     "No, vivo da sola. Con due pesci rossi!"
+    ]
+   },
+   {
+    "match": [
+     "animali",
+     "cane",
+     "gatto"
+    ],
+    "say": [
+     "Ho due pesci rossi. Si chiamano Pane e Olio."
+    ]
+   },
+   {
+    "match": [
+     "telefono",
+     "numero",
+     "mail"
+    ],
+    "say": [
+     "Il numero della scuola è sulla porta. Il mio, forse domani!"
+    ]
+   },
+   {
+    "match": [
+     "come ti chiami",
+     "tuo nome",
+     "chi sei"
+    ],
+    "say": [
+     "Elisa, piacere!"
+    ]
+   },
+   {
+    "match": [
+     "che ore",
+     "che ora",
+     "quando comincia",
+     "a che ora"
+    ],
+    "say": [
+     "La lezione comincia tra dieci minuti."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-paolo",
+  "name": "Paolo",
+  "level": "A1",
+  "voice": "man",
+  "after": "a1-04",
+  "lei": false,
+  "setting": "You often see the same man at the bar under your house. Today he sits at your table.",
+  "hello": "Ciao! Posso? Io sono Paolo, abito nel palazzo qui di fronte.",
+  "again": "Ciao, ci vediamo sempre qui!",
+  "invite": "Dai, chiedimi qualcosa anche tu!",
+  "bye": "Oh, è tardi! Il caffè lo offro io. A domani!",
+  "facts": [
+   {
+    "find": "what his job is",
+    "ask": "Che lavoro fai?",
+    "match": [
+     "che lavoro",
+     "lavoro fai",
+     "cosa fai",
+     "che fai",
+     "lavori",
+     "di cosa ti occupi"
+    ],
+    "say": [
+     "Sono autista. Guido l'autobus numero sette."
+    ],
+    "back": "E tu, lavori o studi?"
+   },
+   {
+    "find": "what time he gets up",
+    "ask": "A che ora ti alzi?",
+    "match": [
+     "a che ora",
+     "ti alzi",
+     "ti svegli",
+     "che ora ti",
+     "presto la mattina",
+     "quando ti alzi"
+    ],
+    "say": [
+     "Mi alzo alle quattro e mezza. È troppo presto, lo so!"
+    ],
+    "back": "E tu, a che ora ti alzi?"
+   },
+   {
+    "find": "whether he has children",
+    "ask": "Hai figli?",
+    "match": [
+     "figli",
+     "bambini",
+     "figlio",
+     "figlia"
+    ],
+    "say": [
+     "Sì, ho due figlie, Marta e Sofia. Hanno sei e nove anni."
+    ]
+   },
+   {
+    "find": "what he has for breakfast",
+    "ask": "Che cosa mangi a colazione?",
+    "match": [
+     "colazione",
+     "mangi la mattina",
+     "cosa mangi",
+     "cosa prendi",
+     "cosa bevi",
+     "che cosa mangi"
+    ],
+    "say": [
+     "Un cappuccino e due cornetti. Dopo il lavoro ho sempre fame!"
+    ]
+   },
+   {
+    "find": "what he does on Sundays",
+    "ask": "Che cosa fai la domenica?",
+    "match": [
+     "domenica",
+     "weekend",
+     "fine settimana",
+     "tempo libero",
+     "ti piace",
+     "ti piacciono",
+     "hobby"
+    ],
+    "say": [
+     "La domenica cucino per tutta la famiglia. Faccio le lasagne."
+    ]
+   },
+   {
+    "find": "whether he likes the area",
+    "ask": "Ti piace questo quartiere?",
+    "match": [
+     "quartiere",
+     "ti piace qui",
+     "piace abitare",
+     "piace vivere",
+     "bello qui",
+     "tranquillo"
+    ],
+    "say": [
+     "Sì, mi piace molto. È tranquillo e c'è un parco grande."
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "dove abit*",
+     "dove viv*",
+     "abiti",
+     "vivi",
+     "che piano"
+    ],
+    "say": [
+     "Qui di fronte, al terzo piano."
+    ]
+   },
+   {
+    "match": [
+     "di dove",
+     "da dove",
+     "sei di",
+     "sei italian*"
+    ],
+    "say": [
+     "Sono di Bari, ma vivo qui da dieci anni."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "che età"
+    ],
+    "say": [
+     "Ho quarantadue anni."
+    ]
+   },
+   {
+    "match": [
+     "moglie",
+     "sposat*",
+     "famiglia"
+    ],
+    "say": [
+     "Sì, mia moglie si chiama Lucia. È infermiera."
+    ]
+   },
+   {
+    "match": [
+     "macchina",
+     "auto"
+    ],
+    "say": [
+     "No, non ho la macchina. Guido già tutto il giorno!"
+    ]
+   },
+   {
+    "match": [
+     "calcio",
+     "squadra",
+     "sport"
+    ],
+    "say": [
+     "Guardo il calcio, ma non gioco più. Sono vecchio!"
+    ]
+   },
+   {
+    "match": [
+     "come ti chiami",
+     "tuo nome"
+    ],
+    "say": [
+     "Paolo. E tu ti chiami…?"
+    ]
+   },
+   {
+    "match": [
+     "dove va*",
+     "autobus",
+     "che autobus"
+    ],
+    "say": [
+     "Il sette va dalla stazione all'ospedale."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-rosa",
+  "name": "La signora Rosa",
+  "level": "A1",
+  "voice": "woman",
+  "after": "a1-07",
+  "lei": true,
+  "setting": "On a bench in the park an elderly lady smiles at you. She does not know you: use Lei.",
+  "hello": "Buongiorno! Che bella giornata, vero? Si sieda, si sieda.",
+  "again": "Buongiorno! Che piacere rivederLa, si sieda.",
+  "invite": "E Lei, non vuole sapere niente di me?",
+  "bye": "Adesso devo andare, mia figlia mi aspetta. Arrivederci, e grazie della compagnia!",
+  "facts": [
+   {
+    "find": "what her name is",
+    "ask": "Come si chiama?",
+    "match": [
+     "come si chiama",
+     "suo nome",
+     "nome",
+     "chi è",
+     "come ti chiami"
+    ],
+    "say": [
+     "Mi chiamo Rosa. Rosa come il fiore."
+    ],
+    "back": "E Lei, come si chiama?"
+   },
+   {
+    "find": "whether she lives nearby",
+    "ask": "Abita qui vicino?",
+    "match": [
+     "abita",
+     "vive",
+     "dove abit*",
+     "dove viv*",
+     "qui vicino",
+     "casa sua",
+     "abiti"
+    ],
+    "say": [
+     "Sì, abito in quella casa gialla. La vede? Al primo piano."
+    ]
+   },
+   {
+    "find": "whether she has grandchildren",
+    "ask": "Ha nipoti?",
+    "match": [
+     "nipoti",
+     "nipote",
+     "figli",
+     "figlia",
+     "bambini",
+     "famiglia"
+    ],
+    "say": [
+     "Ho quattro nipoti. La più piccola ha due anni e parla sempre!"
+    ]
+   },
+   {
+    "find": "what the dog is called",
+    "ask": "Come si chiama il cane?",
+    "match": [
+     "cane",
+     "si chiama il cane",
+     "suo cane",
+     "è suo il cane",
+     "animali"
+    ],
+    "say": [
+     "Si chiama Biscotto. È piccolo, ma mangia come un cavallo."
+    ],
+    "back": "A Lei piacciono i cani?"
+   },
+   {
+    "find": "whether she comes here every day",
+    "ask": "Viene qui ogni giorno?",
+    "match": [
+     "ogni giorno",
+     "tutti i giorni",
+     "spesso",
+     "sempre",
+     "viene qui",
+     "viene al parco",
+     "vieni qui",
+     "quando viene"
+    ],
+    "say": [
+     "Sì, vengo tutti i giorni alle dieci, anche quando piove."
+    ]
+   },
+   {
+    "find": "where she is from",
+    "ask": "Di dov'è?",
+    "match": [
+     "di dove",
+     "di dov'è",
+     "da dove",
+     "è di",
+     "è italian*",
+     "quale città",
+     "dove viene",
+     "sei di"
+    ],
+    "say": [
+     "Sono di Napoli. Il mare mi manca tanto."
+    ],
+    "back": "E Lei, di dov'è?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "quanti anni",
+     "che età"
+    ],
+    "say": [
+     "A una signora non si chiede! Va bene, ne ho settantotto."
+    ]
+   },
+   {
+    "match": [
+     "marito",
+     "sposat*"
+    ],
+    "say": [
+     "Mio marito si chiama Gino. È a casa, guarda la televisione."
+    ]
+   },
+   {
+    "match": [
+     "come sta",
+     "come va"
+    ],
+    "say": [
+     "Bene, grazie. Con il sole sto sempre bene."
+    ]
+   },
+   {
+    "match": [
+     "lavora",
+     "lavoro",
+     "pensione",
+     "lavorava"
+    ],
+    "say": [
+     "Sono in pensione. Prima lavoravo in un negozio di scarpe."
+    ]
+   },
+   {
+    "match": [
+     "cucina",
+     "cucinare",
+     "mangia",
+     "ricetta",
+     "piace"
+    ],
+    "say": [
+     "Mi piace cucinare. La domenica faccio il ragù, come mia madre."
+    ]
+   },
+   {
+    "match": [
+     "che ore",
+     "che ora"
+    ],
+    "say": [
+     "Sono quasi le undici."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-karim",
+  "name": "Karim",
+  "level": "A1",
+  "voice": "man",
+  "after": "a1-08",
+  "lei": false,
+  "setting": "Karim starts work in your office today. At lunch you want to get to know him.",
+  "hello": "Ciao! È il mio primo giorno e non conosco nessuno. Io sono Karim.",
+  "again": "Ciao! Oggi va molto meglio, conosco già tre persone.",
+  "invite": "E tu, non hai domande per me?",
+  "bye": "Bene, torniamo al lavoro. Grazie della compagnia, davvero!",
+  "facts": [
+   {
+    "find": "where he was born",
+    "ask": "Dove sei nato?",
+    "match": [
+     "dove sei nato",
+     "nato",
+     "di dove",
+     "da dove",
+     "sei di",
+     "dove vieni",
+     "sei italian*",
+     "che paese",
+     "quale paese"
+    ],
+    "say": [
+     "Sono nato a Tunisi, ma vivo in Italia da quando ero piccolo."
+    ]
+   },
+   {
+    "find": "how he comes to work",
+    "ask": "Come vieni al lavoro?",
+    "match": [
+     "come vieni",
+     "come arrivi",
+     "in macchina",
+     "in treno",
+     "in autobus",
+     "in bici*",
+     "mezzo",
+     "vieni al lavoro",
+     "vieni in ufficio"
+    ],
+    "say": [
+     "Vengo in bicicletta. Sono venti minuti."
+    ],
+    "back": "E tu, come vieni al lavoro?"
+   },
+   {
+    "find": "what languages he speaks",
+    "ask": "Che lingue parli?",
+    "match": [
+     "lingue",
+     "lingua",
+     "parli",
+     "inglese",
+     "francese",
+     "arabo"
+    ],
+    "say": [
+     "Parlo italiano, arabo e francese. L'inglese, così così."
+    ]
+   },
+   {
+    "find": "what he likes to eat",
+    "ask": "Che cosa ti piace mangiare?",
+    "match": [
+     "mangiare",
+     "mangi",
+     "cibo",
+     "piatto",
+     "cucina",
+     "cucinare",
+     "cucini",
+     "pranzo",
+     "ti piace il",
+     "ti piace la"
+    ],
+    "say": [
+     "Mi piace il pesce. E il cuscus di mia madre, naturalmente!"
+    ],
+    "back": "E a te, che cosa piace mangiare?"
+   },
+   {
+    "find": "whether he does any sport",
+    "ask": "Fai sport?",
+    "match": [
+     "sport",
+     "palestra",
+     "calcio",
+     "nuoti",
+     "corri",
+     "giochi"
+    ],
+    "say": [
+     "Sì, gioco a pallavolo il martedì e il giovedì."
+    ]
+   },
+   {
+    "find": "who he lives with",
+    "ask": "Con chi abiti?",
+    "match": [
+     "con chi",
+     "da solo",
+     "abiti con",
+     "vivi con",
+     "famiglia",
+     "coinquilin*",
+     "sposat*",
+     "moglie",
+     "ragazza"
+    ],
+    "say": [
+     "Abito con mia sorella. Lei studia medicina."
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "dove abit*",
+     "dove viv*",
+     "abiti",
+     "vivi",
+     "casa"
+    ],
+    "say": [
+     "Abito vicino al fiume, in un appartamento piccolo."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "che età"
+    ],
+    "say": [
+     "Ho trentuno anni."
+    ]
+   },
+   {
+    "match": [
+     "che lavoro",
+     "cosa fai",
+     "cosa fai qui",
+     "che fai",
+     "ufficio"
+    ],
+    "say": [
+     "Faccio il grafico: disegno i nostri siti."
+    ]
+   },
+   {
+    "match": [
+     "musica",
+     "canzon*"
+    ],
+    "say": [
+     "Ascolto un po' di tutto, soprattutto il jazz."
+    ]
+   },
+   {
+    "match": [
+     "come ti chiami",
+     "tuo nome"
+    ],
+    "say": [
+     "Karim, con la kappa."
+    ]
+   },
+   {
+    "match": [
+     "film",
+     "cinema",
+     "serie",
+     "libri",
+     "tempo libero",
+     "hobby",
+     "fai la sera",
+     "weekend"
+    ],
+    "say": [
+     "La sera guardo le serie, come tutti!"
+    ]
+   },
+   {
+    "match": [
+     "ti piace qui",
+     "ti piace il lavoro",
+     "come va",
+     "come stai",
+     "primo giorno"
+    ],
+    "say": [
+     "Bene, grazie! Siete tutti gentili."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-chiara",
+  "name": "Chiara",
+  "level": "A2",
+  "voice": "woman",
+  "after": "a2-01",
+  "lei": false,
+  "setting": "Your colleague Chiara is back from her holiday, brown as a chestnut. You want to hear everything.",
+  "hello": "Eccomi, sono tornata! Che peccato, le vacanze sono già finite.",
+  "again": "Ciao! Ho ancora la testa in vacanza, sai?",
+  "invite": "Dai, chiedimi tutto delle vacanze!",
+  "bye": "Va bene, basta, torno alle mie centoquaranta mail. Grazie della pausa!",
+  "facts": [
+   {
+    "find": "where she went",
+    "ask": "Dove sei andata?",
+    "match": [
+     "dove sei andat*",
+     "dove sei stat*",
+     "dove siete",
+     "dove hai",
+     "che posto",
+     "in che posto",
+     "dove eri",
+     "dove"
+    ],
+    "say": [
+     "Sono andata in Sardegna, in un paesino sul mare vicino a Cagliari."
+    ]
+   },
+   {
+    "find": "who she went with",
+    "ask": "Con chi sei andata?",
+    "match": [
+     "con chi",
+     "da sola",
+     "con la famiglia",
+     "con il tuo",
+     "con amic*",
+     "sola"
+    ],
+    "say": [
+     "Con due amiche del liceo. Non viaggiavamo insieme da dieci anni!"
+    ]
+   },
+   {
+    "find": "how long she stayed",
+    "ask": "Quanto tempo sei rimasta?",
+    "match": [
+     "quanto tempo",
+     "quanti giorni",
+     "quante settimane",
+     "quanto sei",
+     "per quanto",
+     "quanto siete"
+    ],
+    "say": [
+     "Dodici giorni. Sono passati in un attimo."
+    ]
+   },
+   {
+    "find": "how she got there",
+    "ask": "Come sei arrivata?",
+    "match": [
+     "come sei andat*",
+     "come sei arriv*",
+     "come siete",
+     "in aereo",
+     "in nave",
+     "in traghetto",
+     "in macchina",
+     "hai preso",
+     "avete preso",
+     "viaggio"
+    ],
+    "say": [
+     "In traghetto, di notte, con la macchina. Non ho dormito per niente!"
+    ],
+    "back": "E tu, preferisci l'aereo o il treno?"
+   },
+   {
+    "find": "what the weather was like",
+    "ask": "Che tempo ha fatto?",
+    "match": [
+     "tempo ha fatto",
+     "tempo faceva",
+     "che tempo",
+     "caldo",
+     "pioveva",
+     "piov*",
+     "sole",
+     "faceva"
+    ],
+    "say": [
+     "Bellissimo! Ha piovuto solo l'ultimo giorno, quando facevamo le valigie."
+    ]
+   },
+   {
+    "find": "what she liked most",
+    "ask": "Che cosa ti è piaciuto di più?",
+    "match": [
+     "ti è piaciut*",
+     "piaciuto di più",
+     "cosa più bella",
+     "la cosa più",
+     "preferit*",
+     "il momento più",
+     "più bello"
+    ],
+    "say": [
+     "Una spiaggia senza nessuno, alle sette di mattina. C'eravamo solo noi e un cane."
+    ],
+    "back": "E tu, qual è la vacanza più bella che hai fatto?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "mangiato",
+     "mangiavate",
+     "cucina",
+     "cibo",
+     "ristorante"
+    ],
+    "say": [
+     "Tantissimo! Il maialino, il pane carasau e i dolci con il miele."
+    ]
+   },
+   {
+    "match": [
+     "dormito",
+     "dormivi",
+     "hotel",
+     "albergo",
+     "appartamento",
+     "dove avete dormito"
+    ],
+    "say": [
+     "Abbiamo affittato una casetta con il giardino, a due passi dal mare."
+    ]
+   },
+   {
+    "match": [
+     "costa*",
+     "speso",
+     "caro",
+     "quanto hai"
+    ],
+    "say": [
+     "Meno di quello che pensavo: a giugno non è caro."
+    ]
+   },
+   {
+    "match": [
+     "problem*",
+     "andato male",
+     "successo",
+     "male",
+     "brutt*"
+    ],
+    "say": [
+     "Sì, ho perso il telefono il secondo giorno. In realtà, è stata una fortuna!"
+    ]
+   },
+   {
+    "match": [
+     "foto"
+    ],
+    "say": [
+     "Certo che ho le foto. Trecento! Te le mando stasera."
+    ]
+   },
+   {
+    "match": [
+     "tornar*",
+     "tornerai",
+     "di nuovo",
+     "prossima"
+    ],
+    "say": [
+     "Ci voglio tornare a settembre, sicuro."
+    ]
+   },
+   {
+    "match": [
+     "cosa hai fatto",
+     "cosa avete fatto",
+     "cosa facevi",
+     "cosa facevate",
+     "giornate"
+    ],
+    "say": [
+     "Niente! Mare, libro, gelato. E la sera due passi in paese."
+    ]
+   },
+   {
+    "match": [
+     "quando sei",
+     "quando siete",
+     "quando"
+    ],
+    "say": [
+     "Siamo partite il primo giugno e siamo tornate domenica."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-davide",
+  "name": "Davide",
+  "level": "A2",
+  "voice": "man",
+  "after": "a2-02",
+  "lei": false,
+  "setting": "Your friend Davide has just moved house. He calls you between the boxes.",
+  "hello": "Pronto? Ciao! Scusa la voce, sono sotto venti scatoloni. Ho cambiato casa!",
+  "again": "Ciao! Gli scatoloni sono diventati undici, sai?",
+  "invite": "Ma non mi chiedi niente della casa nuova?",
+  "bye": "Ti lascio, è arrivato il divano. Sabato vieni a vederla, eh? Ciao!",
+  "facts": [
+   {
+    "find": "where the new flat is",
+    "ask": "Dov'è la casa nuova?",
+    "match": [
+     "dov'è",
+     "dove è",
+     "dove si trova",
+     "dove hai",
+     "dove abit*",
+     "in che zona",
+     "che quartiere",
+     "zona",
+     "quale via",
+     "dove"
+    ],
+    "say": [
+     "È in via Garibaldi, sopra una pasticceria. Un pericolo!"
+    ]
+   },
+   {
+    "find": "how many rooms it has",
+    "ask": "Quante stanze ci sono?",
+    "match": [
+     "quante stanze",
+     "quante camere",
+     "stanze",
+     "camere",
+     "grande",
+     "metri",
+     "com'è",
+     "come è"
+    ],
+    "say": [
+     "Due camere, la cucina e un bagno piccolissimo. Ma c'è il balcone!"
+    ],
+    "back": "E casa tua com'è?"
+   },
+   {
+    "find": "when he moved",
+    "ask": "Quando hai traslocato?",
+    "match": [
+     "quando ti sei",
+     "quando hai",
+     "quando sei",
+     "trasferito",
+     "traslocato",
+     "da quanto",
+     "da quando"
+    ],
+    "say": [
+     "Tre giorni fa. Dormo ancora su un materasso per terra."
+    ]
+   },
+   {
+    "find": "why he moved",
+    "ask": "Perché hai cambiato casa?",
+    "match": [
+     "perché",
+     "come mai",
+     "motivo"
+    ],
+    "say": [
+     "Quella vecchia era lontana dal lavoro. Passavo due ore al giorno in metropolitana."
+    ]
+   },
+   {
+    "find": "how much rent he pays",
+    "ask": "Quanto paghi di affitto?",
+    "match": [
+     "quanto paghi",
+     "affitto",
+     "quanto costa",
+     "costa",
+     "comprat*",
+     "caro",
+     "cara",
+     "prezzo"
+    ],
+    "say": [
+     "Settecento euro al mese. Non è poco, ma le spese sono comprese."
+    ]
+   },
+   {
+    "find": "who helped him",
+    "ask": "Chi ti ha aiutato?",
+    "match": [
+     "chi ti ha",
+     "aiutat*",
+     "aiuto",
+     "da solo",
+     "ha aiut*"
+    ],
+    "say": [
+     "Mio padre e mio cugino. Mio cugino ha rotto due piatti e una lampada."
+    ],
+    "back": "E tu, quante volte hai cambiato casa?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "vicin*",
+     "palazzo"
+    ],
+    "say": [
+     "Ho conosciuto solo la signora del secondo piano. Mi ha già portato una torta!"
+    ]
+   },
+   {
+    "match": [
+     "rumore",
+     "rumoros*",
+     "tranquill*"
+    ],
+    "say": [
+     "Di notte è tranquilla. Alle cinque, però, il pasticciere accende la radio."
+    ]
+   },
+   {
+    "match": [
+     "bisogno",
+     "posso aiutar*",
+     "ti serve",
+     "una mano",
+     "ti posso"
+    ],
+    "say": [
+     "Che gentile! Mi serve qualcuno che sappia montare un armadio."
+    ]
+   },
+   {
+    "match": [
+     "festa",
+     "inaugur*",
+     "invit*",
+     "quando posso",
+     "vedere"
+    ],
+    "say": [
+     "Faccio una festa appena trovo i bicchieri!"
+    ]
+   },
+   {
+    "match": [
+     "mobili",
+     "divano",
+     "letto",
+     "armadio",
+     "cucina"
+    ],
+    "say": [
+     "Ho il tavolo e quattro sedie. Il divano arriva oggi."
+    ]
+   },
+   {
+    "match": [
+     "piano",
+     "ascensore"
+    ],
+    "say": [
+     "Terzo piano senza ascensore. Le mie gambe ti odiano già."
+    ]
+   },
+   {
+    "match": [
+     "come stai",
+     "come va",
+     "stanco"
+    ],
+    "say": [
+     "Stanco morto, ma contento."
+    ]
+   },
+   {
+    "match": [
+     "solo",
+     "con chi",
+     "vivi con",
+     "coinquilin*"
+    ],
+    "say": [
+     "Per ora da solo. Ma cerco un gatto."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-franco",
+  "name": "Il signor Franco",
+  "level": "A2",
+  "voice": "man",
+  "after": "a2-03",
+  "lei": true,
+  "setting": "Your elderly neighbour was a baker for a lifetime. Ask him what it was like. Use Lei.",
+  "hello": "Buonasera! Sente che profumo? Ho fatto il pane, come una volta.",
+  "again": "Buonasera! Oggi solo biscotti, prego, ne prenda uno.",
+  "invite": "Mi chieda pure, ho tante storie!",
+  "bye": "Ora vado a letto: mi sveglio ancora alle tre, dopo tutti questi anni! Prenda il pane, prenda.",
+  "facts": [
+   {
+    "find": "what job he did",
+    "ask": "Che lavoro faceva?",
+    "match": [
+     "che lavoro",
+     "lavoro face*",
+     "cosa faceva",
+     "mestiere",
+     "lavorava",
+     "era panettiere"
+    ],
+    "say": [
+     "Facevo il panettiere. Avevo un forno piccolo, in piazza."
+    ]
+   },
+   {
+    "find": "how old he was when he started",
+    "ask": "Quanti anni aveva quando ha cominciato?",
+    "match": [
+     "quanti anni aveva",
+     "quando ha cominciat*",
+     "quando ha iniziat*",
+     "cominciato",
+     "iniziato",
+     "a che età",
+     "quanti anni"
+    ],
+    "say": [
+     "Avevo quattordici anni. Mio padre mi ha detto: domani vieni con me."
+    ]
+   },
+   {
+    "find": "what time he got up",
+    "ask": "A che ora si alzava?",
+    "match": [
+     "a che ora",
+     "si alzava",
+     "si svegliava",
+     "orari",
+     "si alza"
+    ],
+    "say": [
+     "Alle due di notte, tutti i giorni tranne il lunedì."
+    ],
+    "back": "E Lei, si alza presto?"
+   },
+   {
+    "find": "whether he liked his job",
+    "ask": "Le piaceva il Suo lavoro?",
+    "match": [
+     "le piaceva",
+     "piaceva",
+     "era contento",
+     "era felice",
+     "bello il lavoro",
+     "duro",
+     "difficile",
+     "faticos*"
+    ],
+    "say": [
+     "Molto. Era dura, ma il primo pane caldo della notte lo mangiavo io."
+    ]
+   },
+   {
+    "find": "what the town was like then",
+    "ask": "Com'era il paese?",
+    "match": [
+     "com'era",
+     "come era",
+     "il paese",
+     "la città",
+     "una volta",
+     "cambiat*",
+     "era diverso",
+     "in quegli anni"
+    ],
+    "say": [
+     "Più piccolo e più rumoroso! I bambini giocavano in strada fino a sera."
+    ],
+    "back": "E il posto dove è cresciuto Lei, com'era?"
+   },
+   {
+    "find": "what happened to the bakery",
+    "ask": "Che cosa è successo al forno?",
+    "match": [
+     "successo al forno",
+     "il forno",
+     "adesso il forno",
+     "oggi il forno",
+     "c'è ancora",
+     "chiuso",
+     "vendut*",
+     "negozio"
+    ],
+    "say": [
+     "Lo tiene mia nipote. Lei fa anche il pane senza glutine. Mah! Però è buono."
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "moglie",
+     "sposat*",
+     "conosciut*",
+     "famiglia",
+     "figli"
+    ],
+    "say": [
+     "Mia moglie veniva a comprare il pane ogni mattina. Un giorno le ho regalato una rosa di pane."
+    ]
+   },
+   {
+    "match": [
+     "ricetta",
+     "segreto",
+     "come si fa",
+     "fa il pane",
+     "ingredienti"
+    ],
+    "say": [
+     "Farina, acqua, sale, lievito e pazienza. La pazienza è la più cara."
+    ]
+   },
+   {
+    "match": [
+     "pensione",
+     "quando ha smesso",
+     "smesso"
+    ],
+    "say": [
+     "Ho smesso a settant'anni, quando le ginocchia hanno detto basta."
+    ]
+   },
+   {
+    "match": [
+     "come sta",
+     "come va"
+    ],
+    "say": [
+     "Non mi lamento. Le ginocchia si lamentano da sole!"
+    ]
+   },
+   {
+    "match": [
+     "le manca",
+     "manca",
+     "nostalgia"
+    ],
+    "say": [
+     "Mi mancano le chiacchiere dei clienti, non la sveglia."
+    ]
+   },
+   {
+    "match": [
+     "come si chiama",
+     "suo nome"
+    ],
+    "say": [
+     "Franco. Per tutti ero Franco del forno."
+    ]
+   },
+   {
+    "match": [
+     "dove è nato",
+     "di dov'è",
+     "di dove"
+    ],
+    "say": [
+     "Sono nato qui, in questa strada."
+    ]
+   },
+   {
+    "match": [
+     "vacanz*",
+     "viaggi*",
+     "mare"
+    ],
+    "say": [
+     "Una settimana ad agosto, a Rimini. Sempre lo stesso ombrellone."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-noemi",
+  "name": "Noemi",
+  "level": "A2",
+  "voice": "woman",
+  "after": "a2-04",
+  "lei": false,
+  "setting": "At a friend's party you talk to Noemi, who arrived with a big instrument case.",
+  "hello": "Scusa, ti ho dato un colpo con questa custodia? Io sono Noemi, piacere!",
+  "again": "Ciao! Stasera senza custodia, i tuoi piedi sono salvi.",
+  "invite": "E tu, vuoi sapere qualcosa di me?",
+  "bye": "Mi chiamano, dobbiamo suonare! Vieni sotto il palco, eh? A dopo!",
+  "facts": [
+   {
+    "find": "what instrument she plays",
+    "ask": "Che strumento suoni?",
+    "match": [
+     "che strumento",
+     "strumento",
+     "cosa suoni",
+     "suoni",
+     "custodia",
+     "cosa c'è",
+     "chitarra",
+     "violoncello"
+    ],
+    "say": [
+     "Suono il contrabbasso. Sì, è più alto di me!"
+    ],
+    "back": "E tu, suoni qualcosa?"
+   },
+   {
+    "find": "when she started",
+    "ask": "Quando hai cominciato?",
+    "match": [
+     "quando hai cominciat*",
+     "quando hai iniziat*",
+     "da quando",
+     "da quanto",
+     "da quanto tempo",
+     "da quanto suoni",
+     "quanti anni avevi",
+     "cominciato",
+     "iniziato"
+    ],
+    "say": [
+     "Ho cominciato a undici anni. Volevo il violino, ma a scuola era finito."
+    ]
+   },
+   {
+    "find": "whether she plays in a band",
+    "ask": "Suoni in un gruppo?",
+    "match": [
+     "gruppo",
+     "band",
+     "orchestra",
+     "con chi suoni",
+     "con altri",
+     "da sola"
+    ],
+    "say": [
+     "Sì, in un gruppo di cinque persone. Ci chiamiamo I Tardi, perché arriviamo sempre tardi."
+    ]
+   },
+   {
+    "find": "what kind of music they play",
+    "ask": "Che genere di musica fate?",
+    "match": [
+     "genere",
+     "che musica",
+     "tipo di musica",
+     "musica",
+     "jazz",
+     "rock",
+     "canzoni"
+    ],
+    "say": [
+     "Facciamo swing, la musica che ballavano i nostri nonni."
+    ],
+    "back": "E tu che musica ascolti?"
+   },
+   {
+    "find": "whether she lives from music",
+    "ask": "Vivi di musica?",
+    "match": [
+     "vivi di",
+     "lavoro",
+     "lavori",
+     "che lavoro",
+     "professionista",
+     "guadagn*",
+     "mestiere",
+     "cosa fai"
+    ],
+    "say": [
+     "Magari! Di giorno lavoro in una farmacia. La sera suono."
+    ]
+   },
+   {
+    "find": "when the next concert is",
+    "ask": "Quand'è il prossimo concerto?",
+    "match": [
+     "concerto",
+     "concerti",
+     "prossim*",
+     "suonate",
+     "quando suon*",
+     "vedervi",
+     "dal vivo",
+     "sentirvi"
+    ],
+    "say": [
+     "Venerdì prossimo, al circolo vicino al fiume. L'entrata è gratis!"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "trasport*",
+     "pesa",
+     "pesante",
+     "portare",
+     "porti",
+     "macchina"
+    ],
+    "say": [
+     "In macchina, con il finestrino aperto e il manico fuori."
+    ]
+   },
+   {
+    "match": [
+     "chi conosci",
+     "festa",
+     "amica di",
+     "amico di",
+     "come conosci"
+    ],
+    "say": [
+     "Conosco Giulio, il padrone di casa. Era in classe con me."
+    ]
+   },
+   {
+    "match": [
+     "di dove",
+     "da dove",
+     "abiti",
+     "vivi",
+     "dove"
+    ],
+    "say": [
+     "Sono di Verona, ma vivo qui da sei anni."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "che età"
+    ],
+    "say": [
+     "Trentaquattro. Il contrabbasso ne ha novanta."
+    ]
+   },
+   {
+    "match": [
+     "paura",
+     "emozionat*",
+     "nervos*",
+     "palco"
+    ],
+    "say": [
+     "Sempre! Poi parte la musica e non ci penso più."
+    ]
+   },
+   {
+    "match": [
+     "prove",
+     "provate",
+     "quante volte",
+     "spesso"
+    ],
+    "say": [
+     "Proviamo il lunedì in un garage. I vicini ormai ballano."
+    ]
+   },
+   {
+    "match": [
+     "come stai",
+     "come va"
+    ],
+    "say": [
+     "Bene, grazie. Ho solo un po' di fame!"
+    ]
+   },
+   {
+    "match": [
+     "disco",
+     "cd",
+     "ascoltar*",
+     "internet"
+    ],
+    "say": [
+     "Abbiamo registrato quattro canzoni. Le trovi in rete."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-teresa",
+  "name": "Teresa",
+  "level": "B1",
+  "voice": "woman",
+  "after": "b1-02",
+  "lei": false,
+  "setting": "You are staying on a farm in Umbria. The owner used to work in a bank in Milan, and you are curious.",
+  "hello": "Buongiorno! Dormito bene? Il gallo, quello, purtroppo non si può spegnere.",
+  "again": "Che bello rivederti in campagna! Il gallo ti ha salutato, spero.",
+  "invite": "Se hai qualche curiosità, chiedi pure: le galline possono aspettare.",
+  "bye": "Scusami, sento le capre: hanno aperto di nuovo il cancello. Ci vediamo a cena!",
+  "facts": [
+   {
+    "find": "why she left the bank",
+    "ask": "Perché hai lasciato la banca?",
+    "match": [
+     "perché hai lasciat*",
+     "lasciato",
+     "smesso",
+     "perché",
+     "come mai",
+     "licenziat*",
+     "motivo",
+     "cambiat*"
+    ],
+    "say": [
+     "Una mattina mi sono accorta che non vedevo il sole da una settimana. Mi sono licenziata un mese dopo."
+    ]
+   },
+   {
+    "find": "how long she has been there",
+    "ask": "Da quanto tempo vivi qui?",
+    "match": [
+     "da quanto",
+     "da quanti",
+     "da quando",
+     "quanto tempo",
+     "quanti anni fa",
+     "quando sei arriv*",
+     "quando sei venut*",
+     "quando hai"
+    ],
+    "say": [
+     "Da otto anni. Il primo inverno pensavo di non farcela."
+    ],
+    "back": "E tu, ce la faresti a vivere in campagna?"
+   },
+   {
+    "find": "what her family thought",
+    "ask": "Che cosa ha detto la tua famiglia?",
+    "match": [
+     "famiglia",
+     "genitori",
+     "madre",
+     "padre",
+     "hanno detto",
+     "ha detto",
+     "marito",
+     "pensav*",
+     "reagit*",
+     "amici"
+    ],
+    "say": [
+     "Mia madre non mi ha parlato per due mesi. Adesso viene ogni estate e comanda lei."
+    ]
+   },
+   {
+    "find": "what the hardest thing is",
+    "ask": "Qual è la cosa più difficile?",
+    "match": [
+     "più difficile",
+     "difficil*",
+     "più dur*",
+     "dur*",
+     "faticos*",
+     "problem*",
+     "svantagg*",
+     "peggio*"
+    ],
+    "say": [
+     "I soldi non sono mai sicuri. Basta una grandinata e hai perso il raccolto di un anno."
+    ]
+   },
+   {
+    "find": "whether she misses the city",
+    "ask": "Ti manca la città?",
+    "match": [
+     "ti manca",
+     "ti mancano",
+     "manca",
+     "nostalgia",
+     "rimpian*",
+     "torneresti",
+     "tornare",
+     "pentit*"
+    ],
+    "say": [
+     "Mi manca il cinema sotto casa. Il traffico, neanche un po'."
+    ],
+    "back": "E a te che cosa mancherebbe di più?"
+   },
+   {
+    "find": "what she produces",
+    "ask": "Che cosa producete?",
+    "match": [
+     "produc*",
+     "coltiv*",
+     "che prodotti",
+     "olio",
+     "vino",
+     "formaggio",
+     "vend*",
+     "animali",
+     "terra"
+    ],
+    "say": [
+     "Olio, un po' di vino e il formaggio delle nostre capre. A cena lo assaggi."
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "che lavoro",
+     "cosa facevi",
+     "banca",
+     "milano"
+    ],
+    "say": [
+     "In banca mi occupavo di mutui. Dicevo no tutto il giorno."
+    ]
+   },
+   {
+    "match": [
+     "a che ora",
+     "ti alzi",
+     "giornata"
+    ],
+    "say": [
+     "Mi alzo alle cinque e mezza. Prima gli animali, poi gli ospiti, poi il caffè."
+    ]
+   },
+   {
+    "match": [
+     "aiut*",
+     "da sola",
+     "chi lavora",
+     "con chi",
+     "dipendent*"
+    ],
+    "say": [
+     "Siamo in tre: io, Bruno, che sa tutto, e un ragazzo che impara."
+    ]
+   },
+   {
+    "match": [
+     "ospiti",
+     "turisti",
+     "client*",
+     "da dove vengono"
+    ],
+    "say": [
+     "Molti stranieri, soprattutto in primavera. Chiedono tutti il nome delle capre."
+    ]
+   },
+   {
+    "match": [
+     "nome",
+     "chiamano",
+     "capre",
+     "quante capre"
+    ],
+    "say": [
+     "Sono undici. La capa si chiama Direttrice."
+    ]
+   },
+   {
+    "match": [
+     "consigli",
+     "consiglio",
+     "visitare",
+     "vedere",
+     "cosa si può fare",
+     "dintorni"
+    ],
+    "say": [
+     "Vai al borgo a piedi, dal sentiero degli ulivi. È un'ora, ma ne vale la pena."
+    ]
+   },
+   {
+    "match": [
+     "soldi",
+     "costat*",
+     "investi*",
+     "comprat*"
+    ],
+    "say": [
+     "Ho speso tutti i risparmi e ho chiesto un mutuo. Alla mia vecchia banca!"
+    ]
+   },
+   {
+    "match": [
+     "felice",
+     "content*",
+     "soddisfatt*",
+     "sei più"
+    ],
+    "say": [
+     "Sono più stanca e più contenta. Va bene così."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-matteo",
+  "name": "Matteo",
+  "level": "B1",
+  "voice": "man",
+  "after": "b1-03",
+  "lei": false,
+  "setting": "You have a room to let in your flat. Matteo has come to see it. Find out whether you could live with him.",
+  "hello": "Ciao, piacere, sono Matteo! Bella luminosa, la stanza. Allora, che cosa vuoi sapere di me?",
+  "again": "Eccomi di nuovo! Ci hai pensato, alla stanza?",
+  "invite": "Chiedimi quello che vuoi, tanto conviene saperlo prima.",
+  "bye": "Allora aspetto una tua telefonata. Comunque vada, grazie del caffè!",
+  "facts": [
+   {
+    "find": "whether he smokes",
+    "ask": "Fumi?",
+    "match": [
+     "fum*",
+     "sigarett*"
+    ],
+    "say": [
+     "Ho smesso l'anno scorso. Se mi vedi nervoso, è per quello."
+    ]
+   },
+   {
+    "find": "what job or studies he has",
+    "ask": "Che cosa fai nella vita?",
+    "match": [
+     "che lavoro",
+     "lavori",
+     "cosa fai",
+     "studi",
+     "nella vita",
+     "ti occupi",
+     "mestiere",
+     "stipendio"
+    ],
+    "say": [
+     "Lavoro in un pronto soccorso, sono infermiere. Un mese su due faccio le notti."
+    ]
+   },
+   {
+    "find": "whether he has pets",
+    "ask": "Hai animali?",
+    "match": [
+     "animali",
+     "animale",
+     "cane",
+     "gatto"
+    ],
+    "say": [
+     "Ho una tartaruga. È silenziosa e mangia insalata: la coinquilina perfetta."
+    ],
+    "back": "È un problema per te?"
+   },
+   {
+    "find": "whether he is tidy",
+    "ask": "Sei ordinato?",
+    "match": [
+     "ordinat*",
+     "ordine",
+     "disordinat*",
+     "piatti",
+     "lavi",
+     "faccende",
+     "puli*"
+    ],
+    "say": [
+     "In cucina sì, lavo sempre i piatti subito. In camera mia… diciamo che chiudo la porta."
+    ]
+   },
+   {
+    "find": "how long he wants to stay",
+    "ask": "Per quanto tempo ti serve la stanza?",
+    "match": [
+     "quanto tempo",
+     "per quanto",
+     "fino a quando",
+     "quanto vuoi",
+     "quanto pensi",
+     "quanti mesi",
+     "rimanere",
+     "restare"
+    ],
+    "say": [
+     "Almeno un anno. Ho un contratto fino all'estate dopo la prossima."
+    ]
+   },
+   {
+    "find": "why he left his last flat",
+    "ask": "Perché hai lasciato l'altra casa?",
+    "match": [
+     "perché",
+     "come mai",
+     "altra casa",
+     "casa di prima",
+     "prima dove",
+     "ultima casa",
+     "vecchi coinquilin*"
+    ],
+    "say": [
+     "Il mio coinquilino suonava la batteria. Alle sette di mattina, dopo le mie notti."
+    ],
+    "back": "Tu non suoni la batteria, vero?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "feste",
+     "amici a casa",
+     "invit*",
+     "ospit*",
+     "ragazza",
+     "fidanzat*"
+    ],
+    "say": [
+     "Ogni tanto invito qualcuno a cena, ma ti avviso sempre prima."
+    ]
+   },
+   {
+    "match": [
+     "cucin*",
+     "mangi",
+     "vegetarian*",
+     "spesa"
+    ],
+    "say": [
+     "Cucino spesso e faccio sempre troppo. Ti toccherà mangiare."
+    ]
+   },
+   {
+    "match": [
+     "quando puoi",
+     "quando vuoi",
+     "da quando",
+     "entrare",
+     "trasferir*",
+     "quando"
+    ],
+    "say": [
+     "Potrei entrare il primo del mese."
+    ]
+   },
+   {
+    "match": [
+     "affitto",
+     "pag*",
+     "caparra",
+     "anticipo",
+     "soldi"
+    ],
+    "say": [
+     "L'affitto va bene. La caparra la posso versare anche domani."
+    ]
+   },
+   {
+    "match": [
+     "russ*",
+     "dorm*",
+     "rumore",
+     "rumoros*"
+    ],
+    "say": [
+     "Dormo di giorno quando faccio le notti, quindi mi servirebbe un po' di silenzio."
+    ]
+   },
+   {
+    "match": [
+     "di dove",
+     "da dove",
+     "quanti anni",
+     "età"
+    ],
+    "say": [
+     "Ho ventotto anni e vengo da Perugia."
+    ]
+   },
+   {
+    "match": [
+     "tempo libero",
+     "hobby",
+     "sport",
+     "ti piace"
+    ],
+    "say": [
+     "Arrampico. Se vedi delle corde in giro, non preoccuparti."
+    ]
+   },
+   {
+    "match": [
+     "macchina",
+     "bici*",
+     "parcheggio",
+     "moto"
+    ],
+    "say": [
+     "Ho solo una bicicletta. C'è posto in cortile?"
+    ]
+   },
+   {
+    "match": [
+     "referenz*",
+     "telefono",
+     "numero"
+    ],
+    "say": [
+     "Certo, ti lascio il numero della mia vecchia padrona di casa."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-ferri",
+  "name": "La dottoressa Ferri",
+  "level": "B1",
+  "voice": "woman",
+  "after": "b1-04",
+  "lei": true,
+  "setting": "A mountain doctor is on the same slow train as you. The journey is long and she likes to talk. Use Lei.",
+  "hello": "Mi scusi, è libero questo posto? Grazie. Con tutta questa neve, chissà quando arriviamo.",
+  "again": "Ma guarda, di nuovo sullo stesso treno! Si ricorda di me?",
+  "invite": "Abbiamo un'ora di viaggio: mi chieda pure quello che vuole.",
+  "bye": "Oh, è la mia fermata. È stato un vero piacere, buon viaggio!",
+  "facts": [
+   {
+    "find": "what she does for a living",
+    "ask": "Di che cosa si occupa?",
+    "match": [
+     "che lavoro",
+     "lavora",
+     "si occupa",
+     "cosa fa",
+     "nella vita",
+     "mestiere",
+     "è medico",
+     "dottoressa"
+    ],
+    "say": [
+     "Sono medico di base in una valle di montagna. Ho milleduecento pazienti e quattro strade."
+    ]
+   },
+   {
+    "find": "how she reaches patients in the snow",
+    "ask": "Come raggiunge i pazienti quando nevica?",
+    "match": [
+     "come raggiung*",
+     "quando nevica",
+     "neve",
+     "come fa",
+     "come arriva",
+     "si sposta",
+     "come va dai",
+     "sci",
+     "come si muove"
+    ],
+    "say": [
+     "Con la jeep, e se la jeep non passa, con gli sci. Una volta mi hanno portata con il trattore!"
+    ]
+   },
+   {
+    "find": "why she chose the mountains",
+    "ask": "Perché ha scelto la montagna?",
+    "match": [
+     "perché ha scelt*",
+     "perché",
+     "come mai",
+     "scelto",
+     "montagna",
+     "ha deciso"
+    ],
+    "say": [
+     "Dovevo sostituire un collega per tre mesi. Sono passati quindici anni."
+    ],
+    "back": "A Lei è mai capitato di restare in un posto per caso?"
+   },
+   {
+    "find": "the strangest thing that has happened to her",
+    "ask": "Qual è la cosa più strana che Le è successa?",
+    "match": [
+     "più stran*",
+     "cosa strana",
+     "successo",
+     "è capitat*",
+     "le è success*",
+     "episodio",
+     "divertent*",
+     "storia",
+     "ricordo"
+    ],
+    "say": [
+     "Ho visitato un signore che voleva una ricetta per la sua mucca. L'ho mandato dal veterinario, ma la mucca stava benissimo."
+    ]
+   },
+   {
+    "find": "whether she ever thinks of leaving",
+    "ask": "Ha mai pensato di andare via?",
+    "match": [
+     "andare via",
+     "pensato di",
+     "mai pensato",
+     "lasciare",
+     "trasferir*",
+     "tornare in città",
+     "cambiare",
+     "pentit*"
+    ],
+    "say": [
+     "Ogni febbraio. Poi arriva marzo, si scioglie la neve e cambio idea."
+    ]
+   },
+   {
+    "find": "what she does when she isn't working",
+    "ask": "Che cosa fa quando non lavora?",
+    "match": [
+     "quando non lavora",
+     "tempo libero",
+     "hobby",
+     "si riposa",
+     "le piace",
+     "passioni",
+     "rilass*",
+     "weekend"
+    ],
+    "say": [
+     "Restauro vecchie radio. In paese ormai me le lasciano davanti alla porta."
+    ],
+    "back": "E Lei, ha una passione così?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "dove va",
+     "dove scende",
+     "viaggio",
+     "perché viaggia",
+     "va a"
+    ],
+    "say": [
+     "Vado a trovare mia sorella a Bolzano. Porto il formaggio, lei prepara i canederli."
+    ]
+   },
+   {
+    "match": [
+     "difficil*",
+     "dur*",
+     "faticos*",
+     "pesante"
+    ],
+    "say": [
+     "La parte difficile è essere sola a decidere, di notte, a un'ora dall'ospedale."
+    ]
+   },
+   {
+    "match": [
+     "famiglia",
+     "marito",
+     "figli",
+     "sposat*"
+    ],
+    "say": [
+     "Ho un marito che fa la guida alpina. Ci vediamo soprattutto quando si fa male."
+    ]
+   },
+   {
+    "match": [
+     "paese",
+     "abitanti",
+     "quante persone",
+     "dove lavora",
+     "dove abit*",
+     "dove viv*"
+    ],
+    "say": [
+     "Il paese ha trecento abitanti, due bar e nessun semaforo."
+    ]
+   },
+   {
+    "match": [
+     "anziani",
+     "pazienti",
+     "gente",
+     "persone"
+    ],
+    "say": [
+     "Quasi tutti anziani, e più in forma di me."
+    ]
+   },
+   {
+    "match": [
+     "come si chiama",
+     "nome"
+    ],
+    "say": [
+     "Ferri, Anna Ferri."
+    ]
+   },
+   {
+    "match": [
+     "studiat*",
+     "università",
+     "laureat*"
+    ],
+    "say": [
+     "Ho studiato a Padova, dove c'era più nebbia che neve."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "da quanto"
+    ],
+    "say": [
+     "Da quindici anni. Quando lo dico, non ci credo nemmeno io."
+    ]
+   },
+   {
+    "match": [
+     "come sta",
+     "come va"
+    ],
+    "say": [
+     "Bene, grazie, adesso che sono seduta!"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-sergio",
+  "name": "Il signor Sergio",
+  "level": "B1",
+  "voice": "man",
+  "after": "b1-05",
+  "lei": true,
+  "setting": "You want to buy a used car from a private seller. It looks lovely. Ask the right questions before you pay! Use Lei.",
+  "hello": "Buongiorno! Ecco la macchina: un gioiello, vero? Se vuole, la prende oggi stesso.",
+  "again": "Ah, eccoLa di nuovo! La macchina è ancora qui, che fortuna, eh?",
+  "invite": "Non ha domande? Meglio così! Cioè, chieda pure.",
+  "bye": "Ci pensi con calma. Però stasera viene a vederla un altro signore, eh! Arrivederci.",
+  "facts": [
+   {
+    "find": "how old the car is",
+    "ask": "Di che anno è?",
+    "match": [
+     "di che anno",
+     "che anno",
+     "quanti anni",
+     "anno",
+     "vecchia",
+     "quando l'ha comprat*",
+     "nuova"
+    ],
+    "say": [
+     "È di dodici anni fa. Ma ne dimostra sei!"
+    ]
+   },
+   {
+    "find": "how many kilometres it has done",
+    "ask": "Quanti chilometri ha?",
+    "match": [
+     "chilometri",
+     "km",
+     "quanta strada",
+     "chilometraggio"
+    ],
+    "say": [
+     "Centottantamila. Tutti in autostrada, quasi tutti in discesa."
+    ]
+   },
+   {
+    "find": "whether it has had an accident",
+    "ask": "Ha mai avuto incidenti?",
+    "match": [
+     "incident*",
+     "bott*",
+     "danni",
+     "ammaccat*",
+     "riparat*",
+     "urt*",
+     "graff*"
+    ],
+    "say": [
+     "Incidenti no. Un piccolo bacio a un cancello. Il cancello l'hanno dovuto cambiare, però."
+    ]
+   },
+   {
+    "find": "why he is selling it",
+    "ask": "Perché la vende?",
+    "match": [
+     "perché la vende",
+     "perché vende",
+     "perché",
+     "come mai",
+     "vende"
+    ],
+    "say": [
+     "Mia moglie dice che fa un rumore strano. Io non lo sento, ma tengo la radio alta."
+    ]
+   },
+   {
+    "find": "whether the inspection is up to date",
+    "ask": "La revisione è in regola?",
+    "match": [
+     "revisione",
+     "documenti",
+     "libretto",
+     "tagliando",
+     "bollo",
+     "assicurazione",
+     "in regola",
+     "scadenza"
+    ],
+    "say": [
+     "La revisione scade… ieri. Ma è una formalità!"
+    ]
+   },
+   {
+    "find": "whether the price can come down",
+    "ask": "Può farmi uno sconto?",
+    "match": [
+     "sconto",
+     "prezzo",
+     "quanto costa",
+     "quanto chiede",
+     "abbass*",
+     "trattabile",
+     "meno",
+     "ultimo prezzo",
+     "scendere"
+    ],
+    "say": [
+     "Chiedo quattromila euro. Se la prende oggi, tremilacinque e Le lascio l'ombrello nel bagagliaio."
+    ],
+    "back": "Lei quanto pensava di spendere?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "prov*",
+     "giro",
+     "guidar*",
+     "test"
+    ],
+    "say": [
+     "Certo, facciamo un giro! Solo che la seconda marcia va accompagnata, con dolcezza."
+    ]
+   },
+   {
+    "match": [
+     "consum*",
+     "benzina",
+     "diesel",
+     "gasolio"
+    ],
+    "say": [
+     "Va a benzina e beve poco. Per la sua età."
+    ]
+   },
+   {
+    "match": [
+     "meccanico",
+     "controllar*",
+     "vedere da un"
+    ],
+    "say": [
+     "Il mio meccanico? Viene ogni settimana. Cioè, veniva!"
+    ]
+   },
+   {
+    "match": [
+     "proprietar*",
+     "quanti padron*",
+     "prima di Lei"
+    ],
+    "say": [
+     "Prima di me l'aveva mio cognato. È una brava persona, quando paga."
+    ]
+   },
+   {
+    "match": [
+     "gomme",
+     "freni",
+     "motore",
+     "frizione",
+     "batteria"
+    ],
+    "say": [
+     "I freni sono nuovi. Il motore, diciamo, ha carattere."
+    ]
+   },
+   {
+    "match": [
+     "rumore",
+     "che rumore"
+    ],
+    "say": [
+     "Un piccolo toc toc. Solo quando si gira a sinistra."
+    ]
+   },
+   {
+    "match": [
+     "garanzia",
+     "se si rompe",
+     "restitu*"
+    ],
+    "say": [
+     "La garanzia sono io! Mi trova sempre qui, tranne ad agosto."
+    ]
+   },
+   {
+    "match": [
+     "aria condizionata",
+     "radio",
+     "finestrin*",
+     "accessori"
+    ],
+    "say": [
+     "L'aria condizionata c'è: si abbassa il finestrino."
+    ]
+   },
+   {
+    "match": [
+     "colore",
+     "bella",
+     "lav*"
+    ],
+    "say": [
+     "Rosso originale. Dal lato sinistro, soprattutto."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-lidia",
+  "name": "La signora Lidia",
+  "level": "B2",
+  "voice": "woman",
+  "after": "b2-02",
+  "lei": true,
+  "setting": "After a reading at the library you are left alone with the author, a crime writer. Use Lei.",
+  "hello": "Lei non va al rinfresco? Di solito, dopo, scappano tutti lì. Mi dica, ha qualche domanda?",
+  "again": "Di nuovo qui? Allora il libro non era poi così noioso.",
+  "invite": "Non abbia paura: gli assassini li tengo nei libri.",
+  "bye": "Mi stanno facendo segno che chiudono. Grazie, le domande migliori arrivano sempre alla fine!",
+  "facts": [
+   {
+    "find": "where she gets her ideas",
+    "ask": "Da dove prende le Sue idee?",
+    "match": [
+     "da dove prend*",
+     "idee",
+     "idea",
+     "ispira*",
+     "ispirazione",
+     "da dove vengono",
+     "le storie nascono",
+     "nascono"
+    ],
+    "say": [
+     "Dalle conversazioni in treno. Se qualcuno litiga al telefono, io perdo la fermata."
+    ],
+    "back": "Lei ascolta mai le conversazioni degli altri?"
+   },
+   {
+    "find": "what she did before she became a writer",
+    "ask": "Che cosa faceva prima di scrivere?",
+    "match": [
+     "cosa faceva prima",
+     "prima di",
+     "faceva prima",
+     "che lavoro",
+     "altro lavoro",
+     "ha sempre scritt*",
+     "mestiere"
+    ],
+    "say": [
+     "Ero contabile in una fabbrica di bottoni. I conti tornavano sempre: per questo ho cercato qualcos'altro."
+    ]
+   },
+   {
+    "find": "whether she knows the ending when she starts",
+    "ask": "Quando comincia un libro, sa già come finisce?",
+    "match": [
+     "come finisce",
+     "finale",
+     "sa già",
+     "già il colpevole",
+     "chi è il colpevole",
+     "pianific*",
+     "conosce il finale",
+     "fine del libro",
+     "finirà"
+    ],
+    "say": [
+     "Mai. Se lo sapessi, mi annoierei. L'ultima volta il colpevole l'ho scoperto a pagina duecento."
+    ]
+   },
+   {
+    "find": "how the critics' bad reviews affect her",
+    "ask": "Come reagisce alle critiche negative?",
+    "match": [
+     "critic*",
+     "recension*",
+     "reagisc*",
+     "negativ*",
+     "male i commenti",
+     "giudizi"
+    ],
+    "say": [
+     "La prima l'ho imparata a memoria. Adesso le leggo solo se le ha scritte qualcuno che ammiro."
+    ]
+   },
+   {
+    "find": "which of her characters she is most like",
+    "ask": "In quale personaggio si riconosce di più?",
+    "match": [
+     "personagg*",
+     "protagonista",
+     "si riconosce",
+     "somigli*",
+     "assomigli*",
+     "autobiografic*"
+    ],
+    "say": [
+     "Nella portinaia. Vede tutto, dice la metà, e di quella metà nessuno si fida."
+    ]
+   },
+   {
+    "find": "what advice she would give a beginner",
+    "ask": "Che consiglio darebbe a chi comincia a scrivere?",
+    "match": [
+     "consigli*",
+     "a chi comincia",
+     "a chi vuole",
+     "giovani",
+     "iniziare a scrivere",
+     "principiant*",
+     "aspirant*",
+     "suggeri*"
+    ],
+    "say": [
+     "Di finire. Un libro brutto si corregge, un libro perfetto che esiste solo in testa no."
+    ],
+    "back": "E Lei, ha mai cominciato qualcosa che non ha finito?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "prossimo libro",
+     "nuovo libro",
+     "sta scrivendo",
+     "lavorando a",
+     "progett*"
+    ],
+    "say": [
+     "Sto scrivendo una storia senza morti. Il mio editore è molto preoccupato."
+    ]
+   },
+   {
+    "match": [
+     "quanto tempo",
+     "quanto ci mette",
+     "quanti mesi"
+    ],
+    "say": [
+     "Un anno per scriverlo e un altro per togliere quello che non serve."
+    ]
+   },
+   {
+    "match": [
+     "quando scriv*",
+     "a che ora",
+     "orari",
+     "abitudin*",
+     "metodo",
+     "come scrive",
+     "dove scrive"
+    ],
+    "say": [
+     "Dalle cinque alle nove di mattina, in cucina, con il telefono nel forno. Spento, naturalmente."
+    ]
+   },
+   {
+    "match": [
+     "autor*",
+     "scrittor*",
+     "legge",
+     "libro preferito",
+     "leggere",
+     "letture"
+    ],
+    "say": [
+     "Rileggo spesso Sciascia. In poche pagine dice quello che a me ne richiede trecento."
+    ]
+   },
+   {
+    "match": [
+     "film",
+     "cinema",
+     "serie",
+     "adattament*"
+    ],
+    "say": [
+     "Ne hanno tratto una serie. L'assassino era bellissimo: nel libro ha la forfora."
+    ]
+   },
+   {
+    "match": [
+     "perché i gialli",
+     "genere",
+     "gialli",
+     "perché scrive"
+    ],
+    "say": [
+     "Perché nei gialli, alla fine, qualcuno paga. Nella vita non ci conterei."
+    ]
+   },
+   {
+    "match": [
+     "paura",
+     "blocco",
+     "pagina bianca",
+     "crisi"
+    ],
+    "say": [
+     "Il blocco viene a tutti. Io esco a comprare il pane: qualcosa succede sempre, dal fornaio."
+    ]
+   },
+   {
+    "match": [
+     "firma",
+     "autograf*",
+     "dedica"
+    ],
+    "say": [
+     "Con piacere! A chi lo dedico?"
+    ]
+   },
+   {
+    "match": [
+     "famiglia",
+     "marito",
+     "figli"
+    ],
+    "say": [
+     "Mio marito legge tutto per primo. Dorme con un occhio aperto da vent'anni."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-omar",
+  "name": "Omar",
+  "level": "B2",
+  "voice": "man",
+  "after": "b2-03",
+  "lei": false,
+  "setting": "You interview Omar for the magazine of your sports club: he ran the marathon two years after an accident.",
+  "hello": "Eccomi, scusa il ritardo: ironia della sorte, ho perso l'autobus correndo. Da dove cominciamo?",
+  "again": "Seconda puntata! La volta scorsa ho parlato troppo, vero?",
+  "invite": "Avanti con le domande, non mi offendo facilmente.",
+  "bye": "Devo scappare in piscina. Mandami l'articolo prima di pubblicarlo, mi raccomando!",
+  "facts": [
+   {
+    "find": "what happened to him",
+    "ask": "Che cosa ti è successo?",
+    "match": [
+     "cosa ti è success*",
+     "successo",
+     "incidente",
+     "com'è andata",
+     "come è successo",
+     "che incidente"
+    ],
+    "say": [
+     "Un'auto non si è fermata allo stop. Io ero in bici. Mi sono risvegliato con una gamba rotta in tre punti."
+    ]
+   },
+   {
+    "find": "what the doctors told him",
+    "ask": "Che cosa ti avevano detto i medici?",
+    "match": [
+     "medic*",
+     "dottor*",
+     "ospedale",
+     "ti avevano dett*",
+     "ti hanno dett*",
+     "diagnosi"
+    ],
+    "say": [
+     "Che sarei tornato a camminare bene, ma che di correre era meglio non parlarne."
+    ],
+    "back": "Tu al mio posto che cosa avresti fatto?"
+   },
+   {
+    "find": "what the toughest moment was",
+    "ask": "Qual è stato il momento più duro?",
+    "match": [
+     "momento più",
+     "più dur*",
+     "più difficil*",
+     "crisi",
+     "mollare",
+     "arrend*",
+     "sconfort*",
+     "momenti difficili"
+    ],
+    "say": [
+     "Il primo giorno di riabilitazione: dieci passi, e sono tornato a letto piangendo."
+    ]
+   },
+   {
+    "find": "who stood by him",
+    "ask": "Chi ti è stato vicino?",
+    "match": [
+     "chi ti è stat*",
+     "vicino",
+     "sostenut*",
+     "aiutat*",
+     "famiglia",
+     "amici",
+     "moglie",
+     "chi ti ha"
+    ],
+    "say": [
+     "Mia sorella. Mi mandava ogni mattina la foto delle mie scarpe da corsa. Senza una parola."
+    ]
+   },
+   {
+    "find": "how he trained",
+    "ask": "Come ti sei allenato?",
+    "match": [
+     "allen*",
+     "preparat*",
+     "preparazione",
+     "quanto correvi",
+     "quanti chilometri",
+     "programma",
+     "training"
+    ],
+    "say": [
+     "Prima in acqua, poi sul tapis roulant, poi tre volte alla settimana all'alba. Sempre con un allenatore."
+    ]
+   },
+   {
+    "find": "what he felt at the finish line",
+    "ask": "Che cosa hai provato al traguardo?",
+    "match": [
+     "traguardo",
+     "provat*",
+     "arrivo",
+     "fine della gara",
+     "alla fine",
+     "emozion*",
+     "sentit*",
+     "hai pensato"
+    ],
+    "say": [
+     "Niente di eroico: avevo un male ai piedi terribile. Ho pianto dopo, davanti a un piatto di pasta."
+    ],
+    "back": "E a te è mai capitato di farcela quando nessuno ci credeva?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "tempo",
+     "quanto ci hai",
+     "in quante ore",
+     "risultato",
+     "classific*"
+    ],
+    "say": [
+     "Quattro ore e cinquantadue. Mi ha superato un signore vestito da pomodoro."
+    ]
+   },
+   {
+    "match": [
+     "prossim*",
+     "progett*",
+     "obiettiv*",
+     "futuro",
+     "ancora"
+    ],
+    "say": [
+     "Una staffetta con altre persone che hanno avuto un incidente. Siamo già in nove."
+    ]
+   },
+   {
+    "match": [
+     "consigli*",
+     "diresti a",
+     "messaggio",
+     "chi vive"
+    ],
+    "say": [
+     "Di non confrontarsi con quello di prima. Io mi confrontavo con il giorno prima, e bastava."
+    ]
+   },
+   {
+    "match": [
+     "arrabbiat*",
+     "autist*",
+     "perdonat*",
+     "automobilist*",
+     "rabbia"
+    ],
+    "say": [
+     "All'inizio ero furioso. Poi mi ha scritto una lettera, e ci siamo presi un caffè. Non siamo amici, ma dormiamo tutti e due."
+    ]
+   },
+   {
+    "match": [
+     "lavoro",
+     "che lavoro",
+     "cosa fai",
+     "nella vita"
+    ],
+    "say": [
+     "Insegno matematica alle medie. I miei alunni mi cronometrano quando arrivo in classe."
+    ]
+   },
+   {
+    "match": [
+     "paura",
+     "bici*",
+     "ancora in bici"
+    ],
+    "say": [
+     "In bici ci vado ancora, ma con un giubbotto che si vede dalla luna."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "età",
+     "quando"
+    ],
+    "say": [
+     "È successo tre anni fa, ne avevo trentasei."
+    ]
+   },
+   {
+    "match": [
+     "perché",
+     "motivo",
+     "come mai",
+     "deciso di"
+    ],
+    "say": [
+     "Perché mi avevano detto di no. Sono fatto male, lo so."
+    ]
+   },
+   {
+    "match": [
+     "dieta",
+     "mangi*",
+     "aliment*"
+    ],
+    "say": [
+     "Pasta, banane e poca filosofia."
+    ]
+   },
+   {
+    "match": [
+     "come stai",
+     "adesso",
+     "oggi",
+     "dolore"
+    ],
+    "say": [
+     "Quando cambia il tempo lo so prima io delle previsioni."
+    ]
+   }
+  ]
+ }
+]

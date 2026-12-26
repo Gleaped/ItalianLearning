@@ -77,14 +77,14 @@ class ConversationEngine(
         if (skipped || guesses.isEmpty()) return notUnderstood(guesses, skipped, corrections)
 
         // Asking about the language itself comes before anything the words could match.
-        askedAbout(alternatives.first())?.let { (kind, word) ->
+        Asides.askedAbout(alternatives.first())?.let { (kind, word) ->
             return Response(listOfNotNull(optional(lines.howToSay, "how")), kind, corrections, asked = word)
         }
         // A polite request to say it again beats any answer that merely contains "per favore".
         if (asksToRepeat(guesses)) return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, slow = true)
 
         // "In che senso?": the same question again in other words.
-        if (says(guesses.first(), CLARIFY_REQUESTS)) {
+        if (Asides.says(guesses.first(), CLARIFY_REQUESTS)) {
             pick(current.reprompt, "p:${current.id}")?.let { line ->
                 lastSaid = fill(line)
                 return Response(listOf(lastSaid), Response.Kind.REPEAT, corrections, hint = current.hint, slow = true)
@@ -93,7 +93,7 @@ class ConversationEngine(
 
         val hit = bestBranch(guesses)
         // "Ciao, come stai?" is a question anyone can answer.
-        if (HOW_ARE_YOU.containsMatchIn(guesses.first().text)) {
+        if (Asides.asksHowYouAre(guesses.first())) {
             optional(lines.wellThanks, "well")?.let { answer ->
                 if (hit != null && !hit.denied) return goOn(hit, corrections, first = answer)
                 if (asidesHere++ < MAX_ASIDES) return Response(listOf(answer) + shortQuestion(), Response.Kind.ANSWERED, corrections)
@@ -215,8 +215,8 @@ class ConversationEngine(
 
     /** "Non lo so" is not a "no", even where the scene listens for "non", unless the scene lists it as an answer. */
     private fun onlyStalls(hit: Hit): Boolean {
-        val stalls = DONT_KNOW + WAIT_REQUESTS
-        return hit.heard.tokens.size <= SHORT_STALL && says(hit.heard, stalls) && hit.branch.match.none { it in stalls }
+        val stalls = Asides.DONT_KNOW + Asides.WAIT_REQUESTS
+        return hit.heard.tokens.size <= SHORT_STALL && Asides.says(hit.heard, stalls) && hit.branch.match.none { it in stalls }
     }
 
     private fun tooShort(heard: Heard): Boolean = heard.contentWords < current.minContent && (heard.contentWords < 2 || heard.tokens.size < current.minContent + 2)
@@ -253,7 +253,7 @@ class ConversationEngine(
 
     /** "Non saprei, forse girerei il mondo" is an answer to an open question, whatever it starts with. */
     private fun triesAnyway(heard: Heard): Boolean {
-        val stall = DONT_KNOW.flatMap(IntentMatch::tokens).toSet()
+        val stall = Asides.DONT_KNOW.flatMap(IntentMatch::tokens).toSet()
         return current.open && heard.tokens.count { it.length >= 4 && it !in stall } >= 2
     }
 
@@ -262,9 +262,9 @@ class ConversationEngine(
         if (asidesHere >= MAX_ASIDES) return null
         val heard = guesses.first()
         val response = when {
-            heard.tokens.size <= SHORT_ASIDE && says(heard, WAIT_REQUESTS) ->
+            heard.tokens.size <= Asides.SHORT && Asides.says(heard, Asides.WAIT_REQUESTS) ->
                 Response(listOfNotNull(optional(lines.wait, "wait")), Response.Kind.WAIT, corrections)
-            heard.tokens.size <= SHORT_ASIDE && says(heard, DONT_KNOW) && !triesAnyway(heard) -> Response(
+            heard.tokens.size <= Asides.SHORT && Asides.says(heard, Asides.DONT_KNOW) && !triesAnyway(heard) -> Response(
                 listOfNotNull(optional(lines.noProblem, "noProblem")) + shortQuestion(), Response.Kind.WAIT, corrections,
                 hint = current.hint, model = current.model?.let { fill(it) }, slow = true,
             )
@@ -377,29 +377,12 @@ class ConversationEngine(
 
     private fun matchesAny(heard: Heard, patterns: List<String>): Boolean = IntentMatch.best(heard.tokens, patterns) > 0
 
-    /** Word for word, unlike [matchesAny]: "aspetto" is not "aspetta", and says something else. */
-    private fun says(heard: Heard, phrases: List<String>): Boolean = phrases.any { heard.tokens.containsAll(IntentMatch.tokens(it)) }
-
-    /**
-     * Word for word too: "la connessione è molto lenta" does not ask the partner to slow down, and
-     * "non ho capito il finale" is an opinion, so the vaguer requests count only when little else is said.
-     * "Un'altra volta" turns down a coffee where the scene listens for it, and "al primo piano" is a floor.
-     */
-    private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { heard ->
-        says(heard, REPEAT_REQUESTS) || (heard.tokens.size <= SHORT_ASIDE && !isAnswerHere(heard) &&
-            (says(heard, SHORT_REPEAT_REQUESTS) || ("piano" in heard.tokens && heard.tokens.all { it in SLOWLY_PLEASE })))
-    }
+    /** "Un'altra volta" turns down a coffee where the scene listens for it. */
+    private fun asksToRepeat(guesses: List<Heard>): Boolean = guesses.any { Asides.asksToRepeat(it, answersHere = isAnswerHere(it)) }
 
     /** Whether this moment lists one of the vaguer repeat requests among its own answers, and it was said. */
     private fun isAnswerHere(heard: Heard): Boolean = current.expect.any { b ->
-        b.match.any { it in SHORT_REPEAT_REQUESTS && says(heard, listOf(it)) }
-    }
-
-    /** "Come si dice receipt?" and "che cosa significa scontrino?": what is asked, and the word. */
-    private fun askedAbout(text: String): Pair<Response.Kind, String>? {
-        HOW_TO_SAY.find(text)?.let { return Response.Kind.HOW_TO_SAY to it.groupValues[1].trim() }
-        MEANING.find(text)?.takeIf { it.groupValues[1].isNotEmpty() || text.trimEnd().endsWith('?') }?.let { return Response.Kind.MEANING to it.groupValues[2].trim() }
-        return null
+        b.match.any { it in Asides.SHORT_REPEAT_REQUESTS && Asides.says(heard, listOf(it)) }
     }
 
     // ------------------------------------------------------------------ lines
@@ -452,7 +435,6 @@ class ConversationEngine(
         /** "Sì, grazie" may come twice; a whole sentence said twice answers only once. */
         private const val REPEAT_WORDS = 3
         private const val MAX_ASIDES = 3
-        private const val SHORT_ASIDE = 6
         private const val SHORT_STALL = 4
         private const val NAMED = 5.0
         private const val CHOSEN = 0.5
@@ -462,20 +444,6 @@ class ConversationEngine(
         private val PRAISE = Regex("piacere|ottim|perfett|benissimo|molto bene|meno male|interessante|hai fatto bene|che fortuna|un sogno|invidia|bello|bella|grande|brav", RegexOption.IGNORE_CASE)
         private val APOLOGY = Regex("scus|capito|^come|sentito", RegexOption.IGNORE_CASE)
         private val REACTS = Regex("^(?:interessante|capisco|bene|benissimo|va bene|molto bene|piacere|grazie|perfetto|certo|sì|ah|però|ottimo)(?!\\p{L})", RegexOption.IGNORE_CASE)
-        private val HOW_TO_SAY = Regex("come\\s+si\\s+dice\\s+[\"“«]?(.+?)[\"”»]?(?:\\s+in\\s+italiano)?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
-        private val MEANING = Regex("((?:che\\s+)?cosa\\s+|che\\s+)?(?:significa|vuol\\s+dire|vuole\\s+dire)\\s+[\"“«]?(.+?)[\"”»]?\\s*[?.!]*$", RegexOption.IGNORE_CASE)
-        private val HOW_ARE_YOU = Regex("(?<!\\p{L})come (?:stai|sta|va)(?:\\s+(?:tu|lei|oggi|signora|signore))?\\s*(?:[,?.!]|$)", RegexOption.IGNORE_CASE)
-        private val REPEAT_REQUESTS = listOf(
-            "può ripetere", "puoi ripetere", "ripeti", "ripeta", "ripetere", "ripetermi", "ripeterlo", "ripeterla", "più piano", "più lentamente",
-        )
-        private val SHORT_REPEAT_REQUESTS = listOf("non ho capito", "lentamente", "un'altra volta", "ancora una volta", "come scusi", "come scusa")
-        private val SLOWLY_PLEASE = IntentMatch.tokens(
-            "piano più un po' per favore grazie scusi scusa può puoi potrebbe parlare parli parla piacere"
-        ).toSet()
-        private val WAIT_REQUESTS = listOf(
-            "un momento", "un attimo", "aspetti", "aspetta", "mi faccia pensare", "fammi pensare", "ci devo pensare", "ci penso un attimo",
-        )
         private val CLARIFY_REQUESTS = listOf("in che senso", "cosa vuole sapere", "cosa vuoi sapere", "cosa intende", "cosa intendi", "cosa vuole dire", "cosa vuoi dire")
-        private val DONT_KNOW = listOf("non lo so", "non so", "non saprei", "boh", "non so cosa dire", "non so come dire", "non ne ho idea", "non mi ricordo", "non ricordo")
     }
 }

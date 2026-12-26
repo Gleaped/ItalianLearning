@@ -528,6 +528,15 @@ def capitalise(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
+# What whoever guesses may say about any word: DescribingEngine.common.
+DESCRIBE_LINES = [
+    "Dimmi, che cosa cerchi?", "E adesso, che cosa cerchi?", "Ma allora lo sai già!", "Prova a dirmelo con altre parole.",
+    "Mi arrendo! Che cos'è?", "Come, scusa?", "E a che cosa serve?", "Dove si trova, di solito?", "Com'è fatto?", "Di che cosa è fatto?",
+    "Che sapore ha?", "E come si usa?", "E che cosa fa questa persona?", "Fammi un esempio.", "In che situazione la incontri?",
+    "E che cosa ci si fa?", "E com'è?", "Dove vive?", "Che cosa fa di speciale?", "Quando succede, per esempio?", "E che cosa si fa?",
+]
+
+
 def collect_practice(out: Lines):
     """The Pratica drills' model sentences, each with its own speaker button."""
     practice = ASSETS / "practice"
@@ -562,14 +571,50 @@ def collect_practice(out: Lines):
                 out.add(line.split("|")[1].strip())
                 out.add(line.split("|")[4].strip())
     # Reagisci al volo: what one is told, and the two reactions shown (Reactions.parse).
-    f = practice / "reactions.txt"
-    if f.exists():
+    # and La tua mossa, whose lines are written the same way (Moves.parse).
+    for f in [practice / "reactions.txt", practice / "moves.txt"]:
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#") and line.count("|") == 5:
                 fields = line.split("|")
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # A raffica: the sentence to change and the first answer, which is the one read aloud (Rapid.parse).
+    f = practice / "rapid.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and line[0] not in "#=" and line.count("|") == 1:
+                cue, answers = line.split("|")
+                out.add(cue.strip())
+                out.add(answers.split("/")[0].strip())
+    # Fai tu le domande: what each person says, in their own voice, and the question that finds each thing out (Asking.kt).
+    f = practice / "people.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")):
+            voice = "a" if p["voice"] == "woman" else "b"
+            for line in [p["hello"], p["again"], p["invite"], p["bye"], "Come, scusi?" if p.get("lei") else "Come, scusa?"]:
+                out.add(line, voice)
+            for fact in p["facts"]:
+                for line in fact["say"] + ([fact["back"]] if fact.get("back") else []):
+                    out.add(line, voice)
+                out.add(fact["ask"])
+            for e in p.get("extra", []):
+                for line in e["say"]:
+                    out.add(line, voice)
+    # Dillo con altre parole: the words take turns between the woman and the man who guess (Describing.kt).
+    f = practice / "describe.txt"
+    if f.exists():
+        rows = [line.split("|") for line in f.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
+        for i, fields in enumerate(rows):
+            word, near, model = fields[2].strip(), fields[5].strip(), fields[6].strip()
+            voice = "b" if i % 2 else "a"
+            out.add(("Ah, " if len(word) % 2 == 0 else "Ho capito: ") + word + "!", voice)
+            out.add(near, voice)
+            out.add(word)
+            out.add(model)
+        for line in DESCRIBE_LINES:
+            out.add(line, "a")
+            out.add(line, "b")
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():
