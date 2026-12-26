@@ -51,6 +51,8 @@ SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
 # How often a line with a wrongly stressed word is recorded again.
 REPAIRS = 4
+# With only a few sentences left, as when a run is there to mend them, there is time to go on trying.
+FEW, REPAIRS_OF_FEW = 60, 14
 
 # Each run tries its luck anew: a line recorded again because it came out wrong must not come out the same.
 RUN = os.environ.get("GITHUB_RUN_NUMBER", "")
@@ -887,8 +889,8 @@ def cmd_design(args):
 
 
 def repair(takes, items, cloner, out: Path, sr, deadline):
-    """Listens to what was just recorded and records again, up to REPAIRS times, every sentence with a word stressed
-    wrongly. The best takes are kept."""
+    """Listens to what was just recorded and records again, up to REPAIRS times (a FEW sentences: REPAIRS_OF_FEW), every
+    sentence with a word stressed wrongly. The best takes are kept."""
     import numpy as np
     import soundfile as sf
 
@@ -920,8 +922,10 @@ def repair(takes, items, cloner, out: Path, sr, deadline):
                 texts[(*c, n)] = t
                 if len(parts) == 1:
                     best[(*c, n)], points[(*c, n)] = takes[c], score[c]
-        for attempt in range(1, REPAIRS + 1):
+        for attempt in range(1, REPAIRS_OF_FEW + 1):
             wrong = sorted((u for u in texts if points.get(u, -99.0) < stress.SURE), key=lambda u: (items[u[0]][1], len(texts[u])))
+            if not wrong or (attempt > REPAIRS and len(wrong) > FEW) or time.time() > deadline:
+                break
             print(f"stress, take {attempt}: {len(wrong)} of {len(texts)} sentences to record again", file=sys.stderr)
             fresh = {}
             for voice, group in itertools.groupby(wrong, key=lambda u: items[u[0]][1]):
@@ -930,7 +934,7 @@ def repair(takes, items, cloner, out: Path, sr, deadline):
                     if time.time() > deadline:
                         break
                     batch = group[at : at + 3]
-                    wavs, _ = cloner.speak(voice, [texts[u] for u in batch], salt=100 + attempt, accents=attempt < REPAIRS)
+                    wavs, _ = cloner.speak(voice, [texts[u] for u in batch], salt=100 + attempt, accents=attempt % REPAIRS != 0)
                     fresh.update({u: np.asarray(w, dtype=np.float32) for u, w in zip(batch, wavs) if w is not None})
             for u, s in (heard(fresh, texts) if fresh else {}).items():
                 if u not in best or s > points[u]:
