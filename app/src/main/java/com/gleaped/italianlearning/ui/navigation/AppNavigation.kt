@@ -130,6 +130,7 @@ object Routes {
     const val DICTOGLOSS = "dictogloss"
     const val LIVE = "live"
     const val REAL = "real"
+    const val SMALL = "small"
     const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
@@ -497,6 +498,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onLive = { go(Routes.LIVE) },
                             onOutside = { go(Routes.OUTSIDE) },
                             onReal = { go(Routes.REAL) },
+                            onSmall = { go(Routes.SMALL) },
                         )
                     }
                 }
@@ -505,6 +507,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.SMALL) {
+                    com.gleaped.italianlearning.ui.practice.SmallWordsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.SMALL) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.LIVE) {
                     com.gleaped.italianlearning.ui.practice.LiveScreen(

@@ -587,6 +587,12 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if re.match(r"[a-f]:", line):
                 out.add(line[2:].replace("*", "").strip(), line[0], twins=line[0] in "ab")
+    # Parole piccole: its own sentences (SmallWords.parse); the brackets mark what is left open. The others are core words' sentences.
+    f = practice / "piccole.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if "|" in line and not line.startswith("#"):
+                out.add(re.sub(r"[\[\]]", "", line.partition("|")[2]).strip())
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

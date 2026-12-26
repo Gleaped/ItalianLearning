@@ -128,6 +128,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   word). A shared address is fetched by the phone itself and its paragraphs taken out (`domain/reading/OutsideText.kt`); nothing
   is sent anywhere else. It shows the share of known words, the new words worth knowing first, and short pages to read or hear.
   Texts are kept in `outside.json` and in backups; pages read count in Progressi.
+- **Parole piccole** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: a sentence is heard, its run of
+  articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
+  spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in
+  `assets/practice/piccole.txt`; the others are made from the core words' sentences (`domain/practice/SmallWords.kt`).
 - **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
   ear will meet in each and how to use it (`assets/practice/vero.txt`). It opens the site or app; back in the app, the learner says
   how long and how much was followed. `domain/practice/RealItalian.kt` counts the hours (shown in Progressi) and chooses the next

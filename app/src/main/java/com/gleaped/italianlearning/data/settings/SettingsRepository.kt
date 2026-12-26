@@ -196,6 +196,7 @@ class SettingsRepository(context: Context) {
         val soundSeconds = longPreferencesKey("sound_seconds")
         val radioWords = stringPreferencesKey("radio_words")
         val outsideWords = stringPreferencesKey("outside_words")
+        val smallLadder = stringPreferencesKey("small_words_ladder")
         val realLog = stringPreferencesKey("real_italian_log")
         val realOpen = stringPreferencesKey("real_italian_open")
         val liveLadder = stringPreferencesKey("live_ladder")
@@ -254,7 +255,7 @@ class SettingsRepository(context: Context) {
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
             Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder, Keys.outsideWords,
-            Keys.realLog, Keys.realOpen,
+            Keys.realLog, Keys.realOpen, Keys.smallLadder,
         ).forEach { p.remove(it) }
     }
 
@@ -434,6 +435,11 @@ class SettingsRepository(context: Context) {
     suspend fun addOutsideWords(words: Int, today: Long) = edit {
         it[Keys.outsideWords] = HeardWords.decode(it[Keys.outsideWords].orEmpty()).plus(words, today).encode()
     }
+
+    /** Parole piccole: how quick the sentences are by now. */
+    val smallLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.smallLadder].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun setSmallLadder(ladder: LiveLadder) = edit { it[Keys.smallLadder] = ladder.encode() }
 
     /** Italiano vero: what the learner listened to and watched outside the app. */
     val realLog: Flow<RealLog> = store.data.map { RealLog.decode(it[Keys.realLog].orEmpty()) }.distinctUntilChanged()
