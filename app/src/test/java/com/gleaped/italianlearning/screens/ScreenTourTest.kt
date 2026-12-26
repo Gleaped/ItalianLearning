@@ -205,6 +205,11 @@ class ScreenTourTest {
             shot("asking-talk")
             back()
             back()
+            open("Dillo con altre parole", scroll = false)
+            shot("describe")
+            open("Inizia", scroll = false)
+            shot("describe-talk")
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

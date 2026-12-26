@@ -118,6 +118,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Fai tu le domande** — in Pratica → Parlare, and once in eight sessions: fourteen people to get to know, and nobody asks
   for you. Six things to find out about each, in your own questions; the person answers, asks back, and says so when they did
   not follow. A tap on an open line shows a question for it. `domain/conversation/Asking.kt`, `assets/practice/people.json`.
+- **Dillo con altre parole** — in Pratica → Parlare, and in the plan by turns with *Reagisci al volo*: a word in English, to be
+  described in Italian until Chiara or Marco guesses it. What is said adds up over the turns; half a description gets a wrong
+  guess, no clue gets a question. `domain/conversation/Describing.kt`, 125 words in `assets/practice/describe.txt`.
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.

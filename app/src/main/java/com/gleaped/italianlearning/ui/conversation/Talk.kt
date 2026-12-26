@@ -68,7 +68,6 @@ class Talk internal constructor(
     private var silences = 0
     private var lastLine = ""
 
-
     fun partnerSays(lines: List<String>, slow: Boolean = false, aloud: Boolean = true) {
         val said = lines.filter { it.isNotBlank() }
         said.forEach { messages.add(Message(Who.PARTNER, it)) }
@@ -159,7 +158,7 @@ fun rememberTalk(key: Any?, partnerIsMan: Boolean, over: Boolean): Talk {
     return talk
 }
 
-/** The talk on screen: [header], what was said, [footer], and at the bottom the microphone while [asking]. */
+/** The talk on screen: [pinned], which stays in view, then [header], what was said, [footer], and at the bottom the microphone while [asking]. */
 @Composable
 fun TalkView(
     talk: Talk,
@@ -167,7 +166,8 @@ fun TalkView(
     asking: Boolean,
     onSaid: (List<String>) -> Unit,
     onSkip: () -> Unit,
-    header: @Composable ColumnScope.() -> Unit,
+    pinned: @Composable ColumnScope.() -> Unit = {},
+    header: @Composable ColumnScope.() -> Unit = {},
     footer: @Composable ColumnScope.() -> Unit = {},
     showText: Boolean = true,
     between: (@Composable () -> Unit)? = null,
@@ -181,6 +181,7 @@ fun TalkView(
         if (talk.messages.size > 1) scroll.animateScrollTo(scroll.maxValue)
     }
     Column(Modifier.fillMaxSize()) {
+        pinned()
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),

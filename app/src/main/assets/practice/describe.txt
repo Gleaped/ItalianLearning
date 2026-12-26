@@ -1,0 +1,129 @@
+# Words for "Dillo con altre parole": level|kind|word|in English|clues|a wrong guess|a good description.
+# Clues: groups with ; between them, in each the beginnings of words that say the same thing. Two groups are enough for the
+# other person to guess. A word after = counts only whole. The word itself is what the app remembers, so keep it.
+# Lines take turns: the first is told to a woman, the next to a man, and so on.
+A2|thing|il cavatappi|corkscrew|apri apre apro toglie togli tira;bottigli vino tappo|L'apribottiglie?|È una cosa che serve per aprire le bottiglie di vino.
+A2|thing|l'ombrello|umbrella|piov piogg bagn;apri apre mano testa ripar porti porta =usa prote|L'impermeabile?|È una cosa che si apre quando piove, per non bagnarsi.
+A2|thing|le forbici|scissors|tagli;cart capelli stoff mano dita parrucc sart unghie|Il coltello?|È una cosa che si usa per tagliare la carta o i capelli.
+A2|thing|la sveglia|alarm clock|mattin letto dormi comodino presto =ora;svegli suon alzar alzi rumore|Il telefono?|È una cosa che suona la mattina per farti alzare.
+A2|thing|il cuscino|pillow|letto dormi dormo dorme notte divano;testa morbid sotto|La coperta?|È una cosa morbida che si mette sotto la testa per dormire.
+A2|thing|la coperta|blanket|letto dormi dormo dorme divano notte;cald freddo copri sopra lana|Il cuscino?|È una cosa calda che si mette sopra il letto quando fa freddo.
+A2|thing|lo specchio|mirror|vedi vedere guard riflet;faccia viso bagno stess =mi =te trucc barba|La finestra?|È una cosa dove guardi la tua faccia, di solito sta in bagno.
+A2|thing|l'asciugamano|towel|doccia bagno mani mare lav;asciug bagnat|Il sapone?|È una cosa che si usa dopo la doccia, quando sei bagnato.
+A2|thing|il sapone|soap|lav pulit;mani doccia bagno acqua corpo|L'asciugamano?|È una cosa per lavarsi le mani, insieme all'acqua.
+A2|thing|lo spazzolino|toothbrush|denti bocca;lav puli spazzol mattin mangia|Il dentifricio?|È una cosa per lavarsi i denti dopo mangiato.
+A2|thing|la cintura|belt|pantaloni vita jeans;tien cad strin cuoio pelle larg|La cravatta?|È una cosa di pelle che tiene su i pantaloni.
+A2|thing|i guanti|gloves|mani dita;freddo inverno mett neve cald lana prote|La sciarpa?|Sono quelle cose che si mettono alle mani quando fa freddo.
+A2|thing|la sciarpa|scarf|collo gola;freddo inverno lana mett cald lung|I guanti?|È una cosa di lana che si mette al collo in inverno.
+A2|thing|il portafoglio|wallet|sold document cart banc denaro;tasca borsa mett dentro pelle|La borsa?|È una cosa dove metti i soldi e i documenti, e la tieni in tasca.
+A2|thing|la valigia|suitcase|viagg vacanz aereo part;vestit dentro mett porti grande ruote|Lo zaino?|È una cosa grande dove metti i vestiti quando parti per un viaggio.
+A2|thing|lo zaino|backpack|schiena spall;scuola montagna libri dentro porti porta borsa mett|La valigia?|È una borsa che si porta sulla schiena, per andare a scuola o in montagna.
+A2|food|il ghiaccio|ice|fredd congel;acqua bevand bicchier bibit cocktail coca|La neve?|È acqua molto fredda e dura, che si mette nel bicchiere d'estate.
+A2|food|il miele|honey|=api =ape;dolc giall =tè latte pane mangia|Lo zucchero?|È una cosa dolce e gialla che fanno le api.
+A2|food|la marmellata|jam|frutta fragol albicocc;pane colazione dolce spalm zucchero barattolo|Il miele?|È una cosa dolce, fatta con la frutta, che si mangia sul pane a colazione.
+A2|food|l'aglio|garlic|bianc cipoll verdur spicchi;odor forte puzza vampir alito sapore pasta|La cipolla?|È bianco, piccolo, simile alla cipolla, e ha un odore molto forte.
+A2|person|il postino|postman|letter pacc posta;porta port consegn casa|Il corriere?|È la persona che porta le lettere a casa.
+A2|person|il parrucchiere|hairdresser|capelli;tagli lav =fa vai pettin|Il barbiere?|È la persona che ti taglia i capelli.
+A2|person|il fornaio|baker|pane pizz focacc;=fa vend prepar notte forno presto|Il pasticcere?|È la persona che fa il pane e lavora di notte.
+A2|person|il vicino di casa|neighbour|abit viv =sta;accanto stess palazz porta piano fianco|Il coinquilino?|È una persona che abita accanto a me, nello stesso palazzo.
+A2|person|il nipote|grandson or nephew|figlio;fratell sorell nonn =mio =mia|Il cugino?|È il figlio di mia sorella o di mio fratello.
+A2|person|la suocera|mother-in-law|madre mamma;marit mogli spos|La cognata?|È la madre di mio marito o di mia moglie.
+A2|place|il semaforo|traffic light|ross verd giall luc color;strad macchin auto ferm passar incroc|La stazione?|È quella cosa in strada con tre luci: con il rosso ti fermi, con il verde passi.
+A2|place|la fermata|bus stop|autobus tram metro;aspett sal scend prend|La stazione?|È il posto in strada dove aspetti l'autobus.
+A2|place|il marciapiede|pavement|strad;cammin piedi pedon pass accanto lato|La piazza?|È la parte della strada dove camminano le persone, non le macchine.
+A2|place|la lavanderia|laundrette or dry cleaner's|vestit panni camici abit;lav puli stir|Il bagno?|È un negozio dove porti i vestiti a lavare.
+A2|place|l'edicola|newsstand|giornal rivist;compr vend negozi piazza strada|La libreria?|È un piccolo negozio in strada dove si comprano i giornali.
+A2|place|la questura|police headquarters|polizi;permesso document passaport uffici soggiorno|Il comune?|È l'ufficio della polizia dove si fa il passaporto o il permesso di soggiorno.
+A2|animal|la zanzara|mosquito|estate notte sera insett vola picc;pung sangue morde fastid orecchi rumore|La mosca?|È un insetto che di notte, in estate, ti punge.
+A2|animal|la farfalla|butterfly|vola =ali insett;color bell fior|L'ape?|È un insetto con le ali grandi e colorate, molto bello.
+A2|animal|la lumaca|snail|lent pian;casa guscio schiena piogg giardin|La tartaruga?|È un animale piccolo e molto lento, che porta la casa sulla schiena.
+A2|animal|la pecora|sheep|lana gregge beee;bianc latte formagg campagna animal agnell|La mucca?|È un animale bianco che ci dà la lana e il latte per il formaggio.
+A2|animal|la scimmia|monkey|banan;alber uom zoo giungla simil salt animal|Il gorilla?|È un animale che sale sugli alberi, mangia le banane e somiglia un po' all'uomo.
+A2|when|avere fretta|to be in a hurry|tardi tempo minut;corr veloc subito perd arriv =ho devi devo|Essere in ritardo?|È quando è tardi, non hai tempo e devi correre.
+A2|when|il compleanno|birthday|nat nasc ann giorno;festa torta regal candel compi auguri|Il Natale?|È il giorno in cui sei nato: ogni anno fai una festa con la torta.
+A2|when|il mal di testa|headache|testa;male dolore aspirina medicin|Il raffreddore?|È quando la testa ti fa male e prendi una medicina.
+A2|when|sbadigliare|to yawn|sonn stanc =noi annoi;bocca apr|Russare?|È quello che fai con la bocca quando hai sonno.
+A2|when|il resto|change (money you get back)|sold monet paghi pag euro;indietro negozi cass dann ricev torna|Lo sconto?|Sono i soldi che ti danno indietro quando paghi.
+B1|thing|la presa|socket|corrent elettric telefono spin;muro caric attacc mett parete|Il caricabatterie?|È quella cosa nel muro dove attacchi il telefono per caricarlo.
+B1|thing|il telecomando|remote control|tele =tv canal;cambi accend lontan mano spegn divano pulsant tast|Il telefono?|È l'oggetto con cui cambi canale alla televisione senza alzarti.
+B1|thing|il ferro da stiro|iron|camici vestit panni piegh;cald stir lisc vapore|La lavatrice?|È un oggetto che diventa molto caldo e toglie le pieghe dalle camicie.
+B1|thing|la scopa|broom|pavimento terra casa polver;puli spazz lung streg|L'aspirapolvere?|È una cosa lunga che si usa per pulire il pavimento, e su cui volano le streghe.
+B1|thing|la pattumiera|rubbish bin|spazzatur rifiut immondizi sporc;butt cucina mett gett sacch|Il frigorifero?|È il contenitore in cucina dove si butta la spazzatura.
+B1|thing|il cerotto|plaster|tagli ferit sangue ginocchi;mett copr dito pelle attacc piccol appiccic|La benda?|È una cosa piccola che si mette sulla pelle quando ti sei tagliato.
+B1|thing|la scala|ladder|sali salir salgo;alt gradin lampadin tetto alber appoggi legno pioli|La sedia?|È una cosa con i gradini su cui sali per arrivare in alto, per esempio per cambiare una lampadina.
+B1|thing|il martello|hammer|chiod;batt colp muro attrezz quadr pianta mett|Il cacciavite?|È un attrezzo che serve per piantare un chiodo nel muro.
+B1|thing|il cacciavite|screwdriver|=viti =vite;gir attrezz mont svit avvit mobil|Il martello?|È un attrezzo che si gira per avvitare le viti, quando monti un mobile.
+B1|thing|la colla|glue|attacc incoll appiccic unir unisc;cart rott pezz scuola insieme|Lo scotch?|È una cosa che serve per attaccare due pezzi quando un oggetto si è rotto.
+B1|thing|la graffetta|paper clip|fogli cart;insieme tien metall piccol unir unisc|La colla?|È un piccolo oggetto di metallo che tiene insieme i fogli.
+B1|thing|il rubinetto|tap|acqua;apr chiud gira cucina bagno esce lavandin|La doccia?|È la cosa che apri in cucina o in bagno per far uscire l'acqua.
+B1|thing|il lavandino|sink|lav acqua;piatt mani cucina bagno sotto rubinett|La lavastoviglie?|È il posto in cucina o in bagno dove ti lavi le mani o lavi i piatti.
+B1|thing|la padella|frying pan|cucin cuoc frigg;uov fuoco roton bass pan manic tond olio fornell|La pentola?|È un oggetto da cucina, rotondo e basso, in cui si friggono le uova.
+B1|thing|la bilancia|scales|pes;chil bagno cucina grass diet quanto farina|Il termometro?|È una cosa che ti dice quanti chili pesi.
+B1|thing|il casco|helmet|testa;moto bici motorin prote sicur scooter mett|Il cappello?|È una cosa dura che si mette in testa per andare in moto.
+B1|thing|la bussola|compass|nord direzion =sud strada;=ago mostra indic pers trov montagna mare dice|La mappa?|È uno strumento che mostra dov'è il nord, così non ti perdi.
+B1|thing|la candela|candle|cera fiamma fuoco accend;luce torta buio compleann chies|La lampada?|È una cosa di cera che si accende quando non c'è la luce, o sulla torta.
+B1|thing|l'accendino|lighter|sigarett fum fuoco candel fiamma;accend tasca|I fiammiferi?|È una cosa piccola che si usa per accendere le sigarette o le candele.
+B1|food|il lievito|yeast|pan pizz tort dolc impast;cresc gonfi aument alz|La farina?|È quella cosa che si mette nel pane o nella pizza per farli crescere.
+B1|food|il prezzemolo|parsley|verd erb;pesce cucina foglie piatt sopra insalat sugo spaghetti|Il basilico?|È un'erba verde con le foglie piccole, che si mette spesso sul pesce.
+B1|food|le briciole|crumbs|pan biscott tort;piccol tavol restano cad pezz tovagli|Le fette?|Sono i pezzi piccolissimi di pane che restano sulla tavola.
+B1|person|l'idraulico|plumber|acqua tub bagno rubinett lavandin;ripar chiam aggiust perd rott perde lavor|L'elettricista?|È la persona che chiami quando si rompe un tubo e c'è acqua dappertutto.
+B1|person|il commercialista|accountant|tass sold cont fattur =iva dichiaraz;aiut calcol azien pag lavor occup|L'avvocato?|È la persona che ti aiuta con le tasse e con i conti.
+B1|person|il coinquilino|flatmate|abit viv casa appartament affitt;insieme divid stess amic student =me|Il vicino?|È una persona che vive con te nello stesso appartamento e divide l'affitto.
+B1|person|il testimone|witness|vist incident reato process spos matrimon;raccont firm giudice tribunal polizi presen amic|L'avvocato?|È una persona che ha visto un incidente e racconta alla polizia che cosa è successo.
+B1|person|lo straniero|foreigner|paes stato;altr divers nat nasc fuori vien|Il turista?|È una persona che viene da un altro paese.
+B1|person|il pendolare|commuter|tren macchin autobus viagg;lavor ogni giorn città|Il viaggiatore?|È una persona che ogni giorno prende il treno per andare al lavoro in un'altra città.
+B1|place|il distributore|petrol station|benzin macchin auto gasoli;=fai mett ferm pieno rifornim|L'officina?|È il posto dove ti fermi con la macchina per fare benzina.
+B1|place|il cortile|courtyard|palazz cas edific mur;dentro bambin gioc apert aperto mezzo interno bici|Il giardino?|È lo spazio aperto dentro un palazzo, dove giocano i bambini.
+B1|place|la cantina|cellar|sotto casa palazz;vino bottigli vecch cose bui scendi|Il garage?|È una stanza sotto la casa dove si tengono il vino e le cose vecchie.
+B1|place|la soffitta|attic|tetto sopra alto casa ultimo;vecch cose polver scatol ricord|La cantina?|È la stanza sotto il tetto, dove metti le cose vecchie.
+B1|place|la discarica|dump|spazzatur rifiut immondizi;port butt grand fuori camion mont|Il mercato?|È il posto grande, fuori città, dove portano tutti i rifiuti.
+B1|animal|il riccio|hedgehog|spin aghi;piccol pall giardin punge bosco notte|Il topo?|È un animale piccolo con tante spine, che diventa una palla quando ha paura.
+B1|animal|il gufo|owl|uccell;notte nottur occhi grand saggi|L'aquila?|È un uccello con gli occhi grandi, che si sveglia di notte.
+B1|animal|la balena|whale|mare acqua ocean;grand enorm mammifer latte|Lo squalo?|È l'animale più grande del mare, ma non è un pesce.
+B1|when|russare|to snore|dorm notte sonno;rumor nas bocca svegli|Sognare?|È quando uno dorme e fa rumore con il naso.
+B1|when|il raffreddore|a cold|nas starnut fazzolett;malat freddo mal gola inverno tosse chius febbre|L'influenza?|È quando sei un po' malato, hai il naso chiuso e usi tanti fazzoletti.
+B1|when|traslocare|to move house|cas appartament;cambi scatol nuov mobil camion altra|Partire?|È quando cambi casa e porti tutti i mobili in quella nuova.
+B1|when|lo sciopero|strike|lavor treni autobus operai;ferm protest smett giorno sindacat|La vacanza?|È quando le persone smettono di lavorare per un giorno, per protestare.
+B1|when|il tramonto|sunset|sole;sera scend ross ciel fin orizzont giornata =va|L'alba?|È il momento della sera in cui il sole scende e il cielo diventa rosso.
+B1|when|la nostalgia|homesickness, longing|manc lontan passat ricord;trist casa paes person sent pens|La tristezza?|È quello che senti quando sei lontano e ti manca la tua casa.
+B1|when|la coda|queue|person gent fila macchin;aspett turno post supermercat attes ferm|La folla?|È quando ci sono tante persone, una dietro l'altra, che aspettano il loro turno.
+B1|when|il pettegolezzo|gossip|parl dic dire raccont;altr privat vita person assen segret|Il segreto?|È quando si parla della vita privata degli altri mentre loro non ci sono.
+B1|when|la mancia|tip|sold monet euro lasc;camerier ristorant =bar serviz tavol|Il conto?|Sono i soldi in più che lasci al cameriere se il servizio ti è piaciuto.
+B1|when|la caparra|deposit|sold pag prim anticip;affitt casa prenot appartament restitu garanz ridann|Lo stipendio?|Sono i soldi che dai prima, quando affitti una casa, e che poi ti restituiscono.
+B2|thing|la serratura|lock|porta;chiav apr chiud gir ladr|La maniglia?|È la parte della porta in cui si infila la chiave.
+B2|thing|la maniglia|handle|port finestr;apr mano gir tir afferr|La serratura?|È la parte della porta che afferri con la mano per aprirla.
+B2|thing|la cerniera|zip|giacc pantalon borsa giubbott vestit;chiud apr tir =su dent bottoni|Il bottone?|È quello che tiri su per chiudere la giacca, al posto dei bottoni.
+B2|thing|il guinzaglio|lead|cane cani;pass tien port fuori corda scapp|Il collare?|È la corda con cui si tiene il cane quando lo si porta a spasso.
+B2|thing|il setaccio|sieve|farina sabbia polver;pass buch grum separ ret filtr|L'imbuto?|È un attrezzo da cucina con tanti buchi piccoli, in cui si passa la farina per togliere i grumi.
+B2|thing|l'imbuto|funnel|bottigli liquid olio acqua;vers pass larg strett cono travas|Il setaccio?|È un oggetto largo sopra e stretto sotto, che serve per versare un liquido in una bottiglia.
+B2|thing|la prolunga|extension lead|corrent elettric cavo filo presa;lung lontan arriv cort|La spina?|È un cavo che si usa quando la presa è troppo lontana.
+B2|thing|le stampelle|crutches|gamb pied cammin;rott appoggi ingess ferit aiut bracci zopp|La sedia a rotelle?|Sono quelle a cui ti appoggi per camminare quando hai una gamba rotta.
+B2|thing|l'impalcatura|scaffolding|palazz edific cas facciat muratori;costru ristruttur lavor operai fuori intorno sal ripar|La gru?|È la struttura che si monta intorno a un palazzo perché gli operai possano ripararlo.
+B2|thing|il salvagente|lifebelt|mare acqua piscin barca;nuot gallegg galla annega affog salva bracc gomma|La barca?|È una cosa che ti tiene a galla nell'acqua se non sai nuotare.
+B2|thing|la ricevuta|receipt|pag sold acquist comprat;cart prova fogli dimostr negozi scritt|Il biglietto?|È il foglio che dimostra che hai pagato.
+B2|thing|lo scontrino|till receipt|cass negozi supermercat =bar;cart pag prezz comprat cambi fogli|La carta di credito?|È il pezzo di carta che ti danno alla cassa quando paghi, e che ti serve per cambiare un acquisto.
+B2|food|l'impasto|dough|farin acqua uov pan pizz;mescol lavor mani cuoc cruda molle insieme|La torta?|È la massa morbida che ottieni quando mescoli farina e acqua, prima di cuocere il pane.
+B2|food|gli avanzi|leftovers|cibo mang pranz cena;rest finit giorno dopo rimast frig|Gli antipasti?|È il cibo che resta dopo la cena e che si mangia il giorno dopo.
+B2|person|il tirocinante|trainee|lavor azien uffici;impar giovan esperienz poc studi temporane universit|L'impiegato?|È un giovane che lavora in un'azienda per un periodo, più per imparare che per guadagnare.
+B2|person|il ficcanaso|nosy person|curios sapere domand sap;altr affar fatti tutti sempre vicin|Il pettegolo?|È una persona troppo curiosa, che vuole sempre sapere i fatti degli altri.
+B2|person|il pantofolaio|homebody|casa divan;resta =sta sempre =mai esc piac uscir televis|Il pigro?|È uno che preferisce restare a casa sul divano invece di uscire.
+B2|person|l'imbianchino|house painter|paret mur cas stanz;dipin color bianc pittur vernic|Il pittore?|È la persona che dipinge le pareti di casa, non i quadri.
+B2|person|il geometra|surveyor|cas terren edific costruz;misur pian progett calcol disegn|L'architetto?|È il professionista che misura i terreni e segue i lavori delle case, ma non è un architetto.
+B2|person|il truffatore|con man|sold rub;ingann imbrogli fid fals fing bugi internet anzian|Il ladro?|È una persona che si fa dare i soldi raccontando bugie.
+B2|place|il cantiere|building site|costru palazz =casa =case edific;operai lavor casc gru muratori|La fabbrica?|È il posto in cui gli operai stanno costruendo un palazzo.
+B2|place|il pronto soccorso|accident and emergency|ospedal medic dottor;urgen emergen incident subit ambulanz grave|L'ambulatorio?|È la parte dell'ospedale dove vai subito se hai un incidente.
+B2|place|la bancarella|market stall|mercat fier piazz strad;vend compr tavol frutt vestit|Il negozio?|È il banco su cui si vendono le cose al mercato, in piazza.
+B2|place|il vicolo|alley|strad =via;strett piccol centro vecch stort antic|Il viale?|È una strada molto stretta, tipica dei centri storici.
+B2|animal|lo scoiattolo|squirrel|alber bosco parc;coda noc ghiand salt ross|Il castoro?|È un animale piccolo con una grande coda, che vive sugli alberi e mangia le noci.
+B2|animal|la lucciola|firefly|luc notte bui lamp;insett vola estate camp piccol|La lampada?|È un insetto che di notte, in estate, fa luce.
+B2|when|il fidanzamento|engagement|spos matrimon anell;prim promess promett insieme coppi decid|Il matrimonio?|È il periodo prima del matrimonio, quando due persone hanno promesso di sposarsi.
+B2|when|l'imbarazzo|embarrassment|ross divent facci nascond;vergogn figur sbagli sent timid person|La paura?|È quello che provi quando fai una brutta figura e diventi rosso.
+B2|when|procrastinare|to procrastinate|rimand domani dopo rinvi;=far dev lavor sempre|Dimenticare?|È quando devi fare una cosa e la rimandi sempre a domani.
+B2|when|il malinteso|misunderstanding|cap intes intend;mal sbagliat male divers altr pens|Il litigio?|È quando una persona dice una cosa e l'altra ne capisce una diversa.
+B2|when|il congedo|leave from work|lavor stipend;figli mal nat periodo cas maternit bambin assen|La pensione?|È il periodo in cui non vai al lavoro, per esempio perché è nato un figlio, ma il posto resta tuo.
+B2|when|il preventivo|quote, estimate|prezz cost sold quant spend;prim lavor idraulic decid inizi scritt|Il conto?|È il foglio in cui ti dicono quanto costerà un lavoro, prima di farlo.
+B2|when|scroccare|to scrounge|pag sold sigarett gratis;altr =mai amic chied sempre fart|Rubare?|È quando uno si fa sempre offrire tutto dagli altri e non paga mai.
+B2|when|il ripensamento|second thoughts|ide opinion decision decis;cambi pent dopo prima divers|Il dubbio?|È quando hai già deciso una cosa e poi cambi idea.
+B2|when|la gavetta|working your way up|lavor carrier mestier;bass inizi impar anni sal esperienz comin fatic|Il tirocinio?|È quando cominci dal lavoro più umile e sali piano piano, imparando il mestiere.
+B2|when|abbuffarsi|to stuff yourself|mang cibo;tropp tant scoppi natal pien|Digerire?|È quando mangi troppo, come a Natale, fino a scoppiare.
+B2|when|arrangiarsi|to make do, to manage by yourself|=solo =sola =soli;senza aiut risolv poc trov mod soluzion|Aiutare?|È quando risolvi i problemi da solo, con quello che hai.

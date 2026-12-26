@@ -53,6 +53,7 @@ data class SessionStep(
             "fluency" to "One story, told three times",
             "diary" to "A few lines about your day",
             "asking" to "You ask, they answer",
+            "describe" to "Describe a word you don't have",
             "reactions" to "React to what people tell you",
             "dictogloss" to "Hear a text, write it back",
         )
