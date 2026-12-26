@@ -36,6 +36,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
 import com.gleaped.italianlearning.data.db.LessonProgressEntity
+import com.gleaped.italianlearning.data.db.SrsCardEntity
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -246,6 +247,7 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         mistakes(app)
+        cardFaces(app)
         pictureTask(app)
         largeText(app)
         // Last, because a scene listens and speaks: if it ever stalls, the rest of the tour is safe.
@@ -273,6 +275,39 @@ class ScreenTourTest {
         open("Errori", scroll = false)
         shot("mistake-notebook")
         scrollShot("mistake-notebook-lower")
+    }
+
+    /** A common word asked by ear, then in a sentence, then met again in a lesson done before. */
+    private fun cardFaces(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        val word = runBlocking { app.container.dictionary.entryFor("disegnare") } ?: return
+        fun card(id: String, front: String, back: String, example: String, times: Int) = SrsCardEntity(
+            id, front, back, example, if (id.startsWith("c:")) "~core" else "a2-01", -5.0, times, 5, today, 0, today - 20, today - 5,
+        )
+        runBlocking {
+            app.container.database.progressDao().insertLessons(
+                app.container.content.load().units.values.filter { it.level == "A1" }.flatMap { u -> u.lessons.map { LessonProgressEntity(it.id, u.id, 1L, 5, 0, 0, 1) } },
+            )
+        }
+        for ((name, times) in listOf("listen" to 2, "gap" to 3)) {
+            runBlocking {
+                app.container.database.srsDao().clear()
+                app.container.database.srsDao().insertAll(listOf(card("c:${word.id}", "disegnare", "to draw", "Mia figlia disegna benissimo.", times)))
+            }
+            show(app) { ReviewScreen(onDone = {}) }
+            shot("card-$name")
+            if (name == "gap") type("disegnare")
+            open(if (name == "gap") "Check" else "Show answer", scroll = false)
+            shot("card-$name-answer")
+        }
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(listOf(card("v:a1-05:finire", "finire", "to finish", "Finisco alle sei.", 1)))
+        }
+        show(app) { ReviewScreen(onDone = {}) }
+        Thread.sleep(1500)
+        open("Show answer", scroll = false)
+        shot("card-met-again")
     }
 
     /** The photo task of the oral, with its picture. */
