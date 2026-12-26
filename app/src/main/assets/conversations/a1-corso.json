@@ -401,7 +401,8 @@
       "grazie",
       "buona idea",
       "mi va",
-      "con piacere"
+      "con piacere",
+      "perché no"
      ],
      "next": "when",
      "reply": [
@@ -479,7 +480,16 @@
       "domani",
       "posso",
       "benissimo",
-      "buona idea"
+      "buona idea",
+      "perché no",
+      "libero",
+      "libera",
+      "sono libero",
+      "niente di speciale",
+      "niente di particolare",
+      "non ho niente",
+      "non ho impegni",
+      "dopo le"
      ],
      "next": "when",
      "reply": [
@@ -579,7 +589,16 @@
       "ci vediamo",
       "a presto",
       "buona lezione",
-      "andiamo"
+      "andiamo",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -753,7 +772,8 @@
         "andiamo",
         "sì andiamo",
         "al bar",
-        "buona idea"
+        "buona idea",
+        "perché no"
        ],
        "next": "when",
        "reply": [

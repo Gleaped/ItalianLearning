@@ -27,7 +27,9 @@ import com.gleaped.italianlearning.domain.progress.VocabProfile
 import com.gleaped.italianlearning.domain.progress.VocabSize
 import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 private sealed interface VocabLoad {
     data object Loading : VocabLoad
@@ -57,17 +59,21 @@ fun VocabSection() {
             value = VocabLoad.Ready(it)
             return@produceState
         }
-        val content = container.content.load()
-        val forms = TextCoverage.knownWords(content.course, content.units, completed, start)
-        val ranks = container.dictionary.ranks(forms)
-        if (ranks.isEmpty()) {
+        // Every sentence of the finished lessons is read for this: not on the main thread.
+        val profile = withContext(Dispatchers.Default) {
+            val content = container.content.load()
+            val forms = TextCoverage.knownWords(content.course, content.units, completed, start)
+            val ranks = container.dictionary.ranks(forms)
+            if (ranks.isEmpty()) return@withContext null
+            // A deck word counts by its main word: the longest one, so "il cane" is ranked as "cane".
+            val secureNorms = secureFronts.mapNotNull { front -> TextCoverage.tokens(SpeakableText.forCard(front)).maxByOrNull { it.length } }
+            val secureRanks = container.dictionary.ranks(secureNorms).values
+            VocabSize.profile(ranks.values, secureRanks)
+        }
+        if (profile == null) {
             value = VocabLoad.NoDictionary
             return@produceState
         }
-        // A deck word counts by its main word: the longest one, so "il cane" is ranked as "cane".
-        val secureNorms = secureFronts.mapNotNull { front -> TextCoverage.tokens(SpeakableText.forCard(front)).maxByOrNull { it.length } }
-        val secureRanks = container.dictionary.ranks(secureNorms).values
-        val profile = VocabSize.profile(ranks.values, secureRanks)
         VocabCache.key = key
         VocabCache.profile = profile
         value = VocabLoad.Ready(profile)

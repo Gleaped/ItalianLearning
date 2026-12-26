@@ -144,7 +144,9 @@
       "blu",
       "verde",
       "verdi",
-      "rosa"
+      "rosa",
+      "rosso scuro",
+      "rosso chiaro"
      ],
      "next": "length",
      "reply": [
@@ -451,7 +453,8 @@
       "sabato",
       "mattina",
       "pomeriggio",
-      "d'accordo"
+      "d'accordo",
+      "perché no"
      ],
      "next": "bye",
      "reply": [
@@ -489,6 +492,29 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "quanto le devo",
+    "quanto pago",
+    "quanto devo pagare",
+    "quant'è"
+   ],
+   "say": [
+    "In tutto sono trentotto euro."
+   ]
+  },
+  {
+   "match": [
+    "che cosa dice",
+    "cosa dice lei",
+    "lei che dice",
+    "quale colore",
+    "che colore"
+   ],
+   "say": [
+    "Un castano caldo Le starebbe benissimo."
+   ]
+  },
   {
    "match": [
     "quanto costa",

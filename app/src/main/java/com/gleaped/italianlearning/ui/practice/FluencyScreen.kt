@@ -192,12 +192,11 @@ fun FluencyScreen(
             when (phase) {
                 FluencyPhase.SETUP -> {
                     Text(
-                        "Tell the same story three times: in ${seconds[0]} seconds, then ${seconds[1]}, then ${seconds[2]}. Keep the content and say it faster each time. " +
-                            "Repeating under time pressure moves the effort from finding words to saying them, and that is fluency.",
+                        "Tell the same story three times: in ${seconds[0]} seconds, then ${seconds[1]}, then ${seconds[2]}. Same content, a little faster each time.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        "The app listens only for when you speak and when you pause. Nothing is sent anywhere, and the recording is deleted when you leave.",
+                        "The recording stays on this phone and is deleted when you leave.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

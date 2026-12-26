@@ -335,7 +335,8 @@ class ConversationEngine(
             // "Sono figlio unico" names a figlio, but the branch that accounts for "unico" too understood more.
             hits.maxByOrNull { h ->
                 val outdone = hits.any { it !== h && it.words.size > h.words.size && it.words.containsAll(h.words) }
-                h.score + (if (h.named && !outdone) NAMED else 0.0) + if (h.words.any { it in h.heard.chosen }) CHOSEN else 0.0
+                h.score + (if (h.named && !outdone) NAMED else 0.0) + (if (h.words.any { it in h.heard.chosen }) CHOSEN else 0.0) +
+                    if (saidYesTo(h)) YES_TO else 0.0
             }?.let { return it }
         }
         for (heard in guesses) {
@@ -343,6 +344,12 @@ class ConversationEngine(
                 ?.let { return Hit(it, heard, emptySet(), named = false, denied = true) }
         }
         return null
+    }
+
+    /** "Domani non posso, sabato sì": Saturday is the answer. */
+    private fun saidYesTo(hit: Hit): Boolean {
+        val said = hit.heard.tokens
+        return said.size > 2 && said.last() == "si" && said[said.size - 2] in hit.words
     }
 
     /** The different words of the answer the [patterns] account for, denied words left out. */
@@ -456,6 +463,7 @@ class ConversationEngine(
         private const val SHORT_STALL = 4
         private const val NAMED = 5.0
         private const val CHOSEN = 0.5
+        private const val YES_TO = 2.0
         private val POLITE = setOf("vorrei", "prendo", "per", "favore", "grazie", "si", "bene", "va", "ma", "io")
         const val DEFAULT_REPROMPT = "Come, scusi?"
         private val SLOT = Regex("\\{(\\w+)(?:\\|([^}]*))?\\}")

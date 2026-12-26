@@ -138,6 +138,19 @@
      "reply": [
       "Una coppetta, va bene."
      ]
+    },
+    {
+     "match": [
+      "uguale",
+      "è lo stesso",
+      "scegli tu",
+      "fai tu",
+      "come vuoi"
+     ],
+     "next": "size",
+     "reply": [
+      "Una coppetta, va bene."
+     ]
     }
    ],
    "reprompt": [
@@ -302,7 +315,8 @@
       "panna",
       "un po'",
       "poca",
-      "tanta"
+      "tanta",
+      "perché no"
      ],
      "next": "pay",
      "reply": [
@@ -398,7 +412,12 @@
       "squisito",
       "fantastico",
       "perfetto",
-      "sì"
+      "sì",
+      "non male",
+      "non è male",
+      "niente male",
+      "buonissima",
+      "incredibile"
      ],
      "next": "bye",
      "reply": [
@@ -450,7 +469,15 @@
       "buona giornata",
       "grazie",
       "a presto",
-      "a domani"
+      "a domani",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona serata"
      ],
      "next": "end"
     }

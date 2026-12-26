@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.content
 
+import com.gleaped.italianlearning.domain.coverage.TextCoverage
 import kotlinx.serialization.Serializable
 
 /**
@@ -125,4 +126,7 @@ data class Lesson(
     val timed: Boolean = false,
     /** Written after the unit came out: a learner who is already past the unit is not sent back for it. */
     val added: Boolean = false,
-)
+) {
+    /** The words of the text read or heard here, worked out once: every text of the libraries is weighed for the day's plan. */
+    val passageWords: List<String> by lazy(LazyThreadSafetyMode.PUBLICATION) { TextCoverage.tokens(TextCoverage.passageOf(this)) }
+}

@@ -51,6 +51,8 @@ SAMPLE_RATE_OUT = 24000
 TALKER_CODES = "abcdef"
 # How often a line with a wrongly stressed word is recorded again.
 REPAIRS = 4
+# With only a few sentences left, as when a run is there to mend them, there is time to go on trying.
+FEW, REPAIRS_OF_FEW = 60, 14
 
 # Each run tries its luck anew: a line recorded again because it came out wrong must not come out the same.
 RUN = os.environ.get("GITHUB_RUN_NUMBER", "")
@@ -887,8 +889,8 @@ def cmd_design(args):
 
 
 def repair(takes, items, cloner, out: Path, sr, deadline):
-    """Listens to what was just recorded and records again, up to REPAIRS times, every sentence with a word stressed
-    wrongly. The best takes are kept."""
+    """Listens to what was just recorded and records again, up to REPAIRS times (a FEW sentences: REPAIRS_OF_FEW), every
+    sentence with a word stressed wrongly. The best takes are kept."""
     import numpy as np
     import soundfile as sf
 
@@ -920,8 +922,10 @@ def repair(takes, items, cloner, out: Path, sr, deadline):
                 texts[(*c, n)] = t
                 if len(parts) == 1:
                     best[(*c, n)], points[(*c, n)] = takes[c], score[c]
-        for attempt in range(1, REPAIRS + 1):
+        for attempt in range(1, REPAIRS_OF_FEW + 1):
             wrong = sorted((u for u in texts if points.get(u, -99.0) < stress.SURE), key=lambda u: (items[u[0]][1], len(texts[u])))
+            if not wrong or (attempt > REPAIRS and len(wrong) > FEW) or time.time() > deadline:
+                break
             print(f"stress, take {attempt}: {len(wrong)} of {len(texts)} sentences to record again", file=sys.stderr)
             fresh = {}
             for voice, group in itertools.groupby(wrong, key=lambda u: items[u[0]][1]):
@@ -930,7 +934,7 @@ def repair(takes, items, cloner, out: Path, sr, deadline):
                     if time.time() > deadline:
                         break
                     batch = group[at : at + 3]
-                    wavs, _ = cloner.speak(voice, [texts[u] for u in batch], salt=100 + attempt, accents=attempt < REPAIRS)
+                    wavs, _ = cloner.speak(voice, [texts[u] for u in batch], salt=100 + attempt, accents=attempt % REPAIRS != 0)
                     fresh.update({u: np.asarray(w, dtype=np.float32) for u, w in zip(batch, wavs) if w is not None})
             for u, s in (heard(fresh, texts) if fresh else {}).items():
                 if u not in best or s > points[u]:
@@ -1051,24 +1055,36 @@ def cmd_publish(args):
     packs = {}
     for k, f in files.items():
         packs.setdefault(pack_of(items[k][1]), []).append((k, f))
-    # Lines no longer in the course stay in their pack unless --prune: an app that is not yet
-    # updated may still ask for them (a line that moved to another voice, for example).
-    orphans = 0
-    if args.previous and not args.prune:
+    # Lines no longer in the course stay in their pack for one more run, because an app that is not yet updated
+    # may still ask for them; the manifest names them as "old". The run after that moves them out into
+    # retired-<date>.zip, which no app downloads, so the packs do not grow with every change. --prune does so at once.
+    old, retired = {}, []
+    if args.previous:
         for d in Path(args.previous).iterdir():
-            if d.is_dir() and d.name.startswith("voicepack"):
-                for f in d.glob("*.m4a"):
-                    if f.stem not in items:
-                        packs.setdefault(d.name + ".zip", []).append((f.stem, f))
-                        orphans += 1
-    print(f"{orphans} lines kept for older app versions", file=sys.stderr)
+            if not (d.is_dir() and d.name.startswith("voicepack")):
+                continue
+            manifest = d / "manifest.json"
+            was_old = set(json.loads(manifest.read_text()).get("old", [])) if manifest.exists() else set()
+            for f in d.glob("*.m4a"):
+                if f.stem in items:
+                    continue
+                if args.prune or f.stem in was_old:
+                    retired.append((d.name, f))
+                else:
+                    packs.setdefault(d.name + ".zip", []).append((f.stem, f))
+                    old.setdefault(d.name + ".zip", []).append(f.stem)
+    print(f"{sum(map(len, old.values()))} lines kept for older app versions, {len(retired)} retired", file=sys.stderr)
+    if retired:
+        with zipfile.ZipFile(out / f"retired-{time.strftime('%Y%m%d-%H%M')}.zip", "w", zipfile.ZIP_STORED) as z:
+            for pack, f in retired:
+                z.write(f, f"{pack}/{f.name}")
     for pack in sorted({pack_of(v) for v in lines.voices()}):
         members = sorted(packs.get(pack, []))
         voices = {v: sigs[v] for v in lines.voices() if pack_of(v) == pack}
         wanted = sum(1 for _, v in items.values() if pack_of(v) == pack)
         manifest = {"voices": voices, "count": len(members), "wanted": wanted,
                     "names": {v: VOICE_DEFS[v]["name"] for v in voices},
-                    "stale": sorted(k for k, _ in members if k in stale)}
+                    "stale": sorted(k for k, _ in members if k in stale), "old": sorted(old.get(pack, []))}
         # Stored, not compressed: the app updates a voice by cutting only the new lines out of the zip (RemoteZip.kt).
         with zipfile.ZipFile(out / pack, "w", zipfile.ZIP_STORED) as z:
             for k, f in members:
@@ -1110,7 +1126,7 @@ def main():
     p.add_argument("--previous")
     p.add_argument("--shards", required=True)
     p.add_argument("--out", required=True)
-    p.add_argument("--prune", action="store_true", help="drop lines that are no longer in the course")
+    p.add_argument("--prune", action="store_true", help="move lines that are no longer in the course out of the packs at once")
     args = ap.parse_args()
     if args.voices:
         unknown = [v for v in args.voices if v not in VOICE_DEFS]

@@ -20,7 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -157,7 +157,7 @@ fun OralExamScreen(
         val list = papers
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (list == null) {
-                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                Loading(Modifier.align(Alignment.Center))
                 return@Box
             }
             Column(
@@ -187,10 +187,7 @@ fun OralExamScreen(
                     } else {
                         Text("A full rehearsal of the CELI 3 oral", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            "You get your materials and time to prepare, then an examiner talks with you: a short presentation, " +
-                                "a photo and a text, each with a follow-up question, and a role-play in which she answers you. It takes about 15 minutes. " +
-                                "You are recorded on this phone only; you listen back, see how long you spoke and where you paused, " +
-                                "and score yourself like an examiner. Nothing is sent anywhere.",
+                            "Prepare, then an examiner talks with you: a short presentation, a photo, a text and a role-play. About 15 minutes, recorded on this phone only. You listen back and score yourself.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (list.isEmpty()) Text("No rehearsal papers were found.", style = MaterialTheme.typography.bodyLarge)

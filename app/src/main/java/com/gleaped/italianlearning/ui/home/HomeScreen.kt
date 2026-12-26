@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.ui.home
 
 import com.gleaped.italianlearning.domain.oral.OralLog
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontStyle
@@ -27,7 +28,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -49,7 +50,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gleaped.italianlearning.content.CourseUnit
 import com.gleaped.italianlearning.content.Lesson
-import com.gleaped.italianlearning.domain.conversation.Scenario
 import com.gleaped.italianlearning.domain.coverage.TextSuggestion
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.DailyDrill
@@ -68,7 +68,7 @@ import com.gleaped.italianlearning.ui.components.WeekTiles
 import com.gleaped.italianlearning.ui.components.WhatsNewDialog
 import com.gleaped.italianlearning.domain.progress.Skill
 import com.gleaped.italianlearning.ui.practice.PracticeDoor
-import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
+import com.gleaped.italianlearning.ui.practice.rememberDrillRevisitsWhenRead
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
 import kotlinx.coroutines.launch
@@ -89,12 +89,18 @@ fun HomeScreen(
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
     val overview by vm.overview.collectAsStateWithLifecycle()
     val o = overview
-    if (o == null) {
-        Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+    val today = LocalDate.now().toEpochDay()
+    val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(null)
+    val round by container.settings.sessionCount.collectAsStateWithLifecycle(null)
+    val lastLength by container.settings.sessionLength.collectAsStateWithLifecycle(null)
+    // The page waits for everything the plan is made of: a plan that changes while it is being read, or tapped, is worse than a short wait.
+    val input = o?.let { over -> round?.let { dayInput(over, it, today) } }
+    if (o == null || input == null || lastSessionDay == null) {
+        Box(Modifier.fillMaxSize()) { Loading(Modifier.align(Alignment.Center)) }
         return
     }
+    SideEffect { container.firstScreenReady = true }
     val scope = rememberCoroutineScope()
-    val today = LocalDate.now().toEpochDay()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -117,12 +123,8 @@ fun HomeScreen(
         }
 
         val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
-        val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
-        val round by container.settings.sessionCount.collectAsStateWithLifecycle(0)
-        val lastLength by container.settings.sessionLength.collectAsStateWithLifecycle(SessionLength.NORMAL)
         var chosen by rememberSaveable { mutableStateOf<SessionLength?>(null) }
-        val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
-        val input = dayInput(o, round, today)
+        val length = chosen ?: SessionLength.suggested(lastLength ?: SessionLength.NORMAL, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val planned = remember(input, length) { DayPlan.plan(length, input) }
         // The round moves on when a session ends, so this is what the next day holds.
         val upcoming = remember(input, length) { DayPlan.plan(length, input.copy(speakDoneToday = false, daysAway = 0)) }
@@ -184,9 +186,9 @@ private fun doorFor(skill: Skill): PracticeDoor = when (skill) {
     Skill.SPEAKING -> PracticeDoor.SPEAK
 }
 
-/** Everything the day's plan can draw on. */
+/** Everything the day's plan can draw on; null until all of it is known, a moment after the first start. */
 @Composable
-internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
+internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val container = LocalAppContainer.current
     val saved = o.checkpoint
     val savedUnit = saved?.let { o.content.units[it.unitId] }
@@ -202,12 +204,16 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         val minutes = o.content.units[sug.unitId]?.lessons?.firstOrNull { it.id == sug.lessonId }?.minutes ?: TEXT_MINUTES
         PlanItem(sug.lessonId, sug.title, minutes, sug.unitId)
     }
-    val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
-    val revisit = rememberDrillRevisits()
+    val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(null)
+    val revisit = rememberDrillRevisitsWhenRead()
     val played by container.conversations.entries.collectAsStateWithLifecycle()
-    val scenes by produceState<List<Scenario>>(emptyList()) {
-        container.conversations.loadLog()
+    val scenes by produceState(container.conversations.scenariosNow) {
         value = container.conversations.scenarios()
+    }
+    val logsRead by produceState(false) {
+        container.conversations.loadLog()
+        container.oral.load()
+        value = true
     }
     val timesPlayed = played.groupingBy { it.scenarioId }.eachCount()
     val restedDays = played.groupBy { it.scenarioId }
@@ -215,8 +221,12 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     val oral by container.oral.entries.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { container.oral.load() }
     val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
+    val canSpeak = canSpeak()
+    val monthly = monthlyDue(today)
+    val errors = errorLog
+    val known = scenes
+    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null) return null
     return DayInput(
         round = round,
         level = level,
@@ -231,13 +241,13 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         speakAvailable = o.speakAvailable,
         probeAvailable = o.probeAvailable,
         speakDoneToday = o.speakDoneToday,
-        scene = DayPlan.sceneFor(scenes, timesPlayed, level, restedDays, o.progress::isUnitComplete).takeIf { ready },
-        knownScene = DayPlan.knownScene(scenes, timesPlayed),
+        scene = DayPlan.sceneFor(known, timesPlayed, level, restedDays, o.progress::isUnitComplete).takeIf { ready },
+        knownScene = DayPlan.knownScene(known, timesPlayed),
         examWork = o.nextExam?.let { (u, l) -> item(u, l) },
         writing = o.nextWriting?.let { (u, l) -> item(u, l) },
-        canSpeak = canSpeak(),
+        canSpeak = canSpeak,
         shortExamWork = o.shortExam?.let { (u, l) -> item(u, l) },
-        voiceDue = monthlyDue(today) == MonthlyLook.Kind.VOICE,
+        voiceDue = monthly.kind == MonthlyLook.Kind.VOICE,
         examDaysLeft = daysLeft,
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
@@ -245,7 +255,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
         val drill = if (!ready) DailyDrill.EARS else {
-            DailyDrill.choose(DayPlan.turn(d).toLong(), ErrorLog.profile(errorLog, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level, o.progress::isUnitComplete))
+            DailyDrill.choose(DayPlan.turn(d).toLong(), ErrorLog.profile(errors, today).firstOrNull()?.kind, revisit, DailyDrill.suited(level, o.progress::isUnitComplete))
         }
         d.copy(drill = drill)
     }
@@ -281,31 +291,34 @@ private fun Welcome(o: Overview) {
     }
 }
 
-/** Whether speaking is on in Settings and not paused for the hour. */
+/** Whether speaking is on in Settings and not paused for the hour; null until the settings are read. */
 @Composable
-private fun canSpeak(): Boolean {
+private fun canSpeak(): Boolean? {
     val settings = LocalAppContainer.current.settings
-    val on by remember { settings.settings.map { it.speechNow() }.distinctUntilChanged() }.collectAsStateWithLifecycle(true)
+    val on by remember { settings.settings.map { it.speechNow() }.distinctUntilChanged() }.collectAsStateWithLifecycle<Boolean?>(null)
     return on
 }
 
+/** What the month asks for, once that is known; [kind] is null when it asks for nothing. */
+private class Monthly(val kind: MonthlyLook.Kind?)
+
 /** What is worth doing again a month after the last time: the voice recording, which the plan then holds, or the C-test. */
 @Composable
-private fun monthlyDue(today: Long): MonthlyLook.Kind? {
+private fun monthlyDue(today: Long): Monthly? {
     val context = LocalContext.current
     val settings = LocalAppContainer.current.settings
     val speech = canSpeak()
     val putOff by settings.monthlyPutOffDay.collectAsStateWithLifecycle(null)
     // Whoever does not want to speak now is not asked for a recording, and gets the C-test in its turn.
-    val due by produceState<MonthlyLook.Kind?>(null, putOff, speech, today) {
+    val due by produceState<Monthly?>(null, putOff, speech, today) {
         val day = putOff
-        value = if (day == null) {
+        value = if (day == null || speech == null) {
             null
         } else {
             val takes = if (!speech) emptyList() else withContext(Dispatchers.IO) {
                 VoiceTimeline.takes(File(context.filesDir, VoiceTimeline.FOLDER).list()?.toList().orEmpty())
             }
-            MonthlyLook.due(takes, CTestRepository.get(context).load(), today, day)
+            Monthly(MonthlyLook.due(takes, CTestRepository.get(context).load(), today, day))
         }
     }
     return due
@@ -316,7 +329,7 @@ private fun monthlyDue(today: Long): MonthlyLook.Kind? {
 private fun CTestNotice(today: Long, onProgress: () -> Unit) {
     val settings = LocalAppContainer.current.settings
     val scope = rememberCoroutineScope()
-    if (monthlyDue(today) != MonthlyLook.Kind.C_TEST) return
+    if (monthlyDue(today)?.kind != MonthlyLook.Kind.C_TEST) return
     val text = "Time for the C-test again, about ten minutes. There are two sets of texts: take the one you didn't take last time."
     Notice("È passato un mese", text, "Non ora", action = "Andiamo", onAction = onProgress) {
         scope.launch { settings.putOffMonthly(today) }
@@ -328,8 +341,8 @@ private fun CTestNotice(today: Long, onProgress: () -> Unit) {
 private fun NewsNotice(news: List<WhatsNewNote>, onDismiss: () -> Unit) {
     var all by rememberSaveable { mutableStateOf(false) }
     Notice(
-        "Novità", news.first().text, "Got it",
-        action = if (news.size > 1) "Tutte le novità (${news.size})" else null,
+        "Novità", news.first().short, "Got it",
+        action = if (news.size > 1) "Tutte le novità (${news.size})" else if (news.first().short != news.first().text) "Di più" else null,
         onAction = { all = true },
         onDismiss = onDismiss,
     )

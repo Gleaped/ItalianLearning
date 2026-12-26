@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -89,13 +89,12 @@ fun DictoglossScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             if (texts == null) {
-                CircularProgressIndicator()
+                Loading()
                 return@Column
             }
             if (result == null && plays == 0) {
                 Text(
-                    "Listen to a short text twice, without the words in front of you. Then write it back as fully as you can: " +
-                        "rebuilding it shows exactly which small words and endings slipped past your ear.",
+                    "Listen to a short text twice, without the words. Then write it back as fully as you can, and see which small words slipped past your ear.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

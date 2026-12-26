@@ -687,7 +687,12 @@
       "difficile",
       "più tempo",
       "troppo presto",
-      "poco tempo"
+      "poco tempo",
+      "giorno in più",
+      "giorni in più",
+      "più giorni",
+      "un po' di tempo",
+      "venerdì"
      ],
      "next": "bye",
      "reply": [
@@ -710,7 +715,8 @@
       "già pronto",
       "già pronte",
       "farò",
-      "faccio"
+      "faccio",
+      "perché no"
      ],
      "next": "bye",
      "reply": [

@@ -32,23 +32,28 @@ val MemoryDrill.daily: DailyDrill?
  * which keeps its own memory. Recomputed whenever an answer is recorded.
  */
 @Composable
-fun rememberDrillRevisits(): Map<DailyDrill, Int> {
+fun rememberDrillRevisits(): Map<DailyDrill, Int> = rememberDrillRevisitsWhenRead().orEmpty()
+
+/** The same, but null until what the drills remember has been read. */
+@Composable
+fun rememberDrillRevisitsWhenRead(): Map<DailyDrill, Int>? {
     val context = LocalContext.current
     val memory = remember { DrillMemoryRepository.get(context) }
-    val traps = remember { TrapRepository.get(context) }
+    val trapMemory = remember { TrapRepository.get(context) }
     val all by memory.all.collectAsStateWithLifecycle()
-    var trapsDue by remember { mutableStateOf(0) }
+    var trapsDue by remember { mutableStateOf<Int?>(null) }
     val today = remember { LocalDate.now().toEpochDay() }
     LaunchedEffect(Unit) {
         memory.load()
-        trapsDue = traps.states().values.count { it.due <= today }
+        trapsDue = trapMemory.states().values.count { it.due <= today }
     }
+    val traps = trapsDue ?: return null
     return buildMap {
         MemoryDrill.entries.forEach { d ->
             val daily = d.daily ?: return@forEach
             val due = DrillMemory.dueCount(DrillMemory.of(d, all), today)
             if (due > 0) put(daily, due)
         }
-        if (trapsDue > 0) put(DailyDrill.TRAPS, trapsDue)
+        if (traps > 0) put(DailyDrill.TRAPS, traps)
     }
 }

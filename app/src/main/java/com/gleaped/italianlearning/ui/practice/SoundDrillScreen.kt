@@ -142,8 +142,7 @@ fun SoundDrillScreen(
                     }
                     val minutes = (seconds / 60).toInt()
                     Text(
-                        "Hear a word and pick which of two it was. Six different voices and many words teach the ear faster than one voice. " +
-                            "Studies saw gains build over a few hundred minutes, so little and often works best.",
+                        "Hear a word and pick which of two it was. Six voices take turns. A little and often works best.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("$minutes of ${SoundDrill.GOAL_MINUTES} minutes trained", style = MaterialTheme.typography.labelLarge)

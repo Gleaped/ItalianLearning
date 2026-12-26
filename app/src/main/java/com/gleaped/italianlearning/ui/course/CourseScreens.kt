@@ -25,7 +25,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -76,7 +76,7 @@ private fun rememberOverview(): Overview? {
 fun CourseMapScreen(onOpenLevel: (String) -> Unit, onOpenUnit: (String) -> Unit, onOpenGrammar: () -> Unit = {}) {
     val o = rememberOverview()
     if (o == null) {
-        Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+        Box(Modifier.fillMaxSize()) { Loading(Modifier.align(Alignment.Center)) }
         return
     }
     val course = o.content.course
@@ -191,7 +191,7 @@ fun LevelScreen(levelId: String, onBack: () -> Unit, onOpenUnit: (String) -> Uni
         },
     ) { padding ->
         if (o == null || level == null) {
-            Box(Modifier.fillMaxSize().padding(padding)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            Box(Modifier.fillMaxSize().padding(padding)) { Loading(Modifier.align(Alignment.Center)) }
             return@Scaffold
         }
         val course = o.content.course
@@ -311,7 +311,7 @@ fun UnitScreen(
         },
     ) { padding ->
         if (o == null) {
-            Box(Modifier.fillMaxSize().padding(padding)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            Box(Modifier.fillMaxSize().padding(padding)) { Loading(Modifier.align(Alignment.Center)) }
             return@Scaffold
         }
         if (unit == null) {
@@ -386,7 +386,7 @@ fun UnitScreen(
                                 Text("${lesson.exercises.size} exercises · about ${lesson.minutes} min")
                                 val words = known
                                 if (isLibrary && !done && words != null) {
-                                    val c = TextCoverage.coverage(TextCoverage.passageOf(lesson), words)
+                                    val c = TextCoverage.coverage(lesson.passageWords, words)
                                     if (c.total > 0) {
                                         Text(
                                             "You know about ${c.percent}% of the words · ${c.band.label}",

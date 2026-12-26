@@ -173,6 +173,17 @@
      "reply": [
       "Perfetto, così non fa altri danni."
      ]
+    },
+    {
+     "match": [
+      "ci provo",
+      "provo subito",
+      "vado subito",
+      "un secondo",
+      "adesso vado",
+      "la chiudo"
+     ],
+     "next": "close"
     }
    ],
    "reprompt": [
@@ -252,7 +263,10 @@
       "emergenza",
       "allagato",
       "allagata",
-      "adesso"
+      "adesso",
+      "non prima",
+      "non può venire prima",
+      "non può prima"
      ],
      "next": "urgent"
     },
@@ -389,7 +403,10 @@
       "cara",
       "troppo",
       "sconto",
-      "tanto"
+      "tanto",
+      "parecchio",
+      "costoso",
+      "salato"
      ],
      "next": "address",
      "reply": [

@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -139,8 +139,7 @@ fun VerbDrillScreen(
                 Phase.SETUP -> {
                     Text(if (lemmaId != null) "Ten forms of this verb" else "Ten forms, any verb", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        if (lemmaId != null) "You get a tense and a person, and type the form. A missing accent counts as almost." else "You get an infinitive, a tense and a person, and type the form. The verbs are the commonest in Italian, " +
-                            "so the drill never runs out. A missing accent counts as almost.",
+                        if (lemmaId != null) "You get a tense and a person, and type the form. A missing accent counts as almost." else "You get a common verb, a tense and a person, and type the form. A missing accent counts as almost.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     if (noDictionary) {
@@ -176,7 +175,7 @@ fun VerbDrillScreen(
                     CheckButton(enabled = true, onClick = { startRound() }, label = "Inizia")
                 }
 
-                Phase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                Phase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Loading() }
 
                 Phase.ASKING -> {
                     val q = questions[index.coerceIn(0, questions.size - 1)]

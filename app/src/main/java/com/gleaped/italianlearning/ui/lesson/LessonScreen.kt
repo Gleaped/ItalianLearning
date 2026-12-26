@@ -51,7 +51,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -161,7 +161,8 @@ fun LessonScreen(
             topBar = {
                 TopAppBar(
                     navigationIcon = {
-                        IconButton(onClick = {
+                        // In the day's session the strip above already has Skip and Stop: one way out is enough.
+                        if (!running || sessionNextLabel == null) IconButton(onClick = {
                             when {
                                 running -> confirmExit = true
                                 // A finished step of a guided session counts as done, even when closed.
@@ -213,7 +214,7 @@ fun LessonScreen(
         ) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
                 when (val s = state) {
-                    LessonUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    LessonUiState.Loading -> Loading(Modifier.align(Alignment.Center))
                     is LessonUiState.Error -> Column(
                         Modifier.align(Alignment.Center).padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,

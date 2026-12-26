@@ -173,7 +173,12 @@
       "fattura",
       "ricevuta",
       "ancora",
-      "ce l'ho"
+      "ce l'ho",
+      "devo cercarlo",
+      "lo cerco",
+      "devo cercare",
+      "credo di sì",
+      "a casa"
      ],
      "next": "want",
      "reply": [
@@ -301,7 +306,9 @@
       "d'accordo",
       "accetto",
       "perfetto",
-      "benissimo"
+      "benissimo",
+      "va bene aspetto",
+      "aspetto"
      ],
      "next": "end_ok",
      "reply": [
@@ -318,7 +325,11 @@
       "fretta",
       "troppi",
       "più presto",
-      "prima possibile"
+      "prima possibile",
+      "non prima",
+      "fare prima",
+      "non si può prima",
+      "non posso aspettare"
      ],
      "next": "urgent",
      "reply": [
@@ -359,7 +370,12 @@
       "meglio",
       "perfetto",
       "grazie",
-      "benissimo"
+      "benissimo",
+      "tre giorni",
+      "pazienza",
+      "bene",
+      "aspetto",
+      "ok"
      ],
      "next": "end_ok"
     }
@@ -438,7 +454,10 @@
       "grazie",
       "basta",
       "tutto",
-      "a posto"
+      "a posto",
+      "ringrazio",
+      "aiuto",
+      "gentile"
      ],
      "next": "end2"
     },
@@ -473,7 +492,8 @@
       "grazie",
       "basta",
       "tutto",
-      "a posto"
+      "a posto",
+      "ringrazio"
      ],
      "next": "end2"
     }
@@ -514,6 +534,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "suo nome",
+    "come si chiama",
+    "con chi parlo"
+   ],
+   "say": [
+    "Il mio numero di operatore è il quarantadue."
+   ]
+  },
   {
    "match": [
     "garanzia"

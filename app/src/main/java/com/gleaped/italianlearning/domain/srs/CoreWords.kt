@@ -34,6 +34,12 @@ class CoreWords(words: List<CoreWord>) {
 
     fun find(lemma: String, pos: String): CoreWord? = byKey[key(lemma, pos)]
 
+    /** The words whose hand-written meaning contains the word [english]. */
+    fun meaning(english: String): List<CoreWord> {
+        val whole = Regex("(?<![a-z])" + Regex.escape(english) + "(?![a-z])", RegexOption.IGNORE_CASE)
+        return byKey.values.filter { it.isHeadword && english in it.meaning.lowercase() && whole.containsMatchIn(it.meaning) }
+    }
+
     private fun key(lemma: String, pos: String) = "$lemma|$pos"
 
     companion object {

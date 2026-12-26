@@ -26,20 +26,29 @@ object SameAnswer {
     data class Match(val note: String? = null, val accentsOff: Boolean = false)
 
     /** Null when [input] is not simply another way to write [answer]. */
-    fun match(input: String, answer: String, freedom: Freedom): Match? {
-        if (freedom == Freedom.NONE) return null
-        if (freedom == Freedom.ENGLISH) return if (sameEnglish(input, answer)) Match() else null
-        return same(input, answer, freedom) ?: turned(answer)?.let { same(input, it, freedom) }
+    fun match(input: String, answer: String, freedom: Freedom): Match? = matcher(input, freedom)(answer)
+
+    /** [match] for one [input] against many answers: a translation can have a thousand, and the learner is waiting. */
+    fun matcher(input: String, freedom: Freedom): (String) -> Match? = when (freedom) {
+        Freedom.NONE -> { _ -> null }
+        Freedom.ENGLISH -> {
+            val said = english(input)
+            val match = { answer: String -> if (sameEnglish(said, english(answer))) Match() else null }
+            match
+        }
+        else -> {
+            val said = italian(input, freedom)
+            val plain = said.map(AnswerNormalizer::stripAccents)
+            val same = { answer: String -> same(said, plain, italian(answer, freedom)) }
+            val match = { answer: String -> same(answer) ?: turned(answer)?.let(same) }
+            match
+        }
     }
 
-    private fun same(input: String, answer: String, freedom: Freedom): Match? {
-        val a = italian(input, freedom)
-        val b = italian(answer, freedom)
+    private fun same(a: List<String>, plainA: List<String>, b: List<String>): Match? {
         if (a.isEmpty() || b.isEmpty()) return null
         compare(a, b)?.let { return it }
-        val plainA = a.map { AnswerNormalizer.stripAccents(it) }
-        val plainB = b.map { AnswerNormalizer.stripAccents(it) }
-        return compare(plainA, plainB)?.copy(accentsOff = true)
+        return compare(plainA, b.map(AnswerNormalizer::stripAccents))?.copy(accentsOff = true)
     }
 
     // ---- Italian ----
@@ -69,7 +78,107 @@ object SameAnswer {
     )
     private val ELIDED_BEFORE_E = mapOf("come" to "com'", "dove" to "dov'")
 
-    private val SYNONYMS = mapOf("adesso" to "ora", "soltanto" to "solo", "solamente" to "solo")
+    /** Words that translators swap freely in the same sentence, form by form; every one is read as the first of its group. */
+    private val SYNONYMS: Map<String, String> = """
+        ora adesso
+        solo soltanto solamente
+        qui qua
+        lì là
+        niente nulla
+        davvero veramente
+        ma però
+        insieme assieme
+        oppure o
+        subito immediatamente
+        abbastanza piuttosto
+        perfino persino
+        foto fotografia
+        bici bicicletta
+        televisione tv tele
+        aereo aeroplano
+        pianoforte piano
+        medico dottore
+        malato ammalato
+        malata ammalata
+        stanza camera
+        stanze camere
+        posto luogo
+        momento attimo
+        felice contento contenta
+        felici contenti contente
+        caro costoso
+        cara costosa
+        cari costosi
+        care costose
+        dimenticato scordato
+        cominciato iniziato
+        comincio inizio
+        cominci inizi
+        comincia inizia
+        cominciamo iniziamo
+        cominciate iniziate
+        cominciano iniziano
+        cominciare iniziare
+        comincerò inizierò
+        comincerà inizierà
+        mandato inviato spedito
+        mandare inviare spedire
+        mando invio spedisco
+        comprato acquistato
+        comprare acquistare
+        capito compreso
+        capire comprendere
+        capisco comprendo
+        usare utilizzare
+        usato utilizzato
+        rimasto restato
+        rimasta restata
+        rimasti restati
+        rimaste restate
+        rimanere restare
+        rimango resto
+        rimani resti
+        rimane resta
+        rimaniamo restiamo
+        rimangono restano
+        rimarrò resterò
+        rimarrà resterà
+        rimarremo resteremo
+        tornato ritornato
+        tornata ritornata
+        tornati ritornati
+        tornare ritornare
+        sembra pare
+        dispiace spiace
+        chiedere domandare
+        chiesto domandato
+    """.trim().lines().map { it.trim().split(" ") }.flatMap { group -> group.drop(1).map { it to group.first() } }.toMap()
+
+    /** "abito a Roma", "vivo con mia sorella": the same only where somebody has a home, not in "vivo una bella vita". */
+    private val LIVING = mapOf(
+        "vivo" to "abito", "vivi" to "abiti", "vive" to "abita", "viviamo" to "abitiamo", "vivete" to "abitate", "vivono" to "abitano", "vivere" to "abitare",
+        "vivevo" to "abitavo", "vivevi" to "abitavi", "viveva" to "abitava", "vivevamo" to "abitavamo", "vivevano" to "abitavano", "vissuto" to "abitato",
+    )
+    private val AT_HOME = setOf("a", "in", "qui", "qua", "lì", "là", "con", "da", "vicino", "al", "alla", "nel", "nella", "ancora", "insieme", "fuori")
+
+    /** Several words for one: "questa sera", "tutti i giorni", "la prossima settimana". */
+    private val PHRASES: List<Pair<List<String>, List<String>>> = listOf(
+        "questa sera" to "stasera", "questa mattina" to "stamattina", "questa notte" to "stanotte", "tutti i giorni" to "ogni giorno", "tutte le sere" to "ogni sera", "tutte le mattine" to "ogni mattina",
+        "la prossima settimana" to "la settimana prossima", "il prossimo mese" to "il mese prossimo", "il prossimo anno" to "l' anno prossimo", "la scorsa settimana" to "la settimana scorsa",
+        "lo scorso anno" to "l' anno scorso", "lo scorso mese" to "il mese scorso", "alla prossima settimana" to "alla settimana prossima", "che cosa" to "cosa", "via mail" to "per email", "via email" to "per email", "per mail" to "per email",
+        "l' auto" to "la macchina", "un' auto" to "una macchina", "dell' auto" to "della macchina", "nell' auto" to "nella macchina", "mia auto" to "mia macchina", "tua auto" to "tua macchina", "in auto" to "in macchina",
+        "l' hotel" to "l' albergo", "un hotel" to "un albergo", "in hotel" to "in albergo", "all' hotel" to "all' albergo",
+    ).map { (from, to) -> from.split(" ") to to.split(" ") }
+
+    private fun phrases(words: List<String>): List<String> {
+        var out = words
+        for ((from, to) in PHRASES) {
+            if (from[0] !in out) continue
+            val at = (0..out.size - from.size).firstOrNull { out.subList(it, it + from.size) == from } ?: continue
+            out = out.take(at) + to + out.drop(at + from.size)
+        }
+        return out
+    }
     private val PLEASE = setOf("piacere", "cortesia")
 
     /** Time words and politeness that may open or close a sentence without changing it. */
@@ -77,10 +186,10 @@ object SameAnswer {
         listOf("per", "favore"), listOf("ogni", "giorno"), listOf("di", "solito"),
         listOf("oggi"), listOf("domani"), listOf("ieri"), listOf("stasera"), listOf("stamattina"), listOf("ora"),
         listOf("domani", "mattina"), listOf("domani", "sera"), listOf("ieri", "sera"), listOf("ieri", "mattina"),
-    )
+    ).sortedByDescending { it.size }
 
     private fun italian(text: String, freedom: Freedom): List<String> {
-        val raw = AnswerDiff.words(text).map { it.key }
+        val raw = AnswerDiff.words(text).map { it.key }.let { if (freedom == Freedom.MEANING) phrases(it) else it }
         var out = raw.mapIndexed { i, w ->
             val next = raw.getOrNull(i + 1)
             val vowel = next != null && next.first() in VOWELS
@@ -90,6 +199,7 @@ object SameAnswer {
                 vowel && w in ELIDED -> ELIDED.getValue(w)
                 w in ELIDED_BEFORE_E && next != null && next in setOf("è", "e", "era", "erano", "eri") -> ELIDED_BEFORE_E.getValue(w)
                 freedom == Freedom.MEANING && w == "ora" && raw.getOrNull(i - 1)?.trimEnd('\'') in setOf("un", "l", "all", "che", "mezz", "dell") -> w
+                freedom == Freedom.MEANING && w in LIVING && (next == null || next in AT_HOME) -> LIVING.getValue(w)
                 freedom == Freedom.MEANING && w in SYNONYMS -> SYNONYMS.getValue(w)
                 freedom == Freedom.MEANING && w in PLEASE && raw.getOrNull(i - 1) == "per" -> "favore"
                 else -> w
@@ -97,7 +207,7 @@ object SameAnswer {
         }
         if (freedom == Freedom.MEANING || freedom == Freedom.FORM) {
             // The longest phrase first, so "domani mattina" moves as one.
-            MOVABLE.sortedByDescending { it.size }.firstOrNull { p -> out.size > p.size + 1 && (out.takeLast(p.size) == p || out.take(p.size) == p) }
+            MOVABLE.firstOrNull { p -> out.size > p.size + 1 && (out.takeLast(p.size) == p || out.take(p.size) == p) }
                 ?.let { p -> out = if (out.take(p.size) == p) out else p + out.dropLast(p.size) }
         }
         return out
@@ -163,24 +273,23 @@ object SameAnswer {
         "hope", "hopes", "hoped", "suppose", "guess", "sure", "glad", "afraid", "me", "him", "her", "us", "them", "seems",
     )
 
+    private val SHORT_FORMS = listOf(
+        "\\bcan't\\b|\\bcannot\\b" to "can not", "\\bwon't\\b|\\bshan't\\b" to "will not", "n't\\b" to " not", "\\blet's\\b" to "let us",
+        "'m\\b" to " am", "'re\\b" to " are", "'ve\\b" to " have", "'ll\\b" to " will", "'s\\b" to " @s", "'d\\b" to " @d",
+    ).map { (short, full) -> Regex(short) to full }
+    private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}@]+")
+
     private fun english(text: String): List<String> {
-        val s = AnswerNormalizer.normalize(text)
-            .replace(Regex("\\bcan't\\b|\\bcannot\\b"), "can not")
-            .replace(Regex("\\bwon't\\b|\\bshan't\\b"), "will not")
-            .replace(Regex("n't\\b"), " not")
-            .replace(Regex("\\blet's\\b"), "let us")
-            .replace(Regex("'m\\b"), " am").replace(Regex("'re\\b"), " are").replace(Regex("'ve\\b"), " have").replace(Regex("'ll\\b"), " will")
-            .replace(Regex("'s\\b"), " @s").replace(Regex("'d\\b"), " @d")
-        return s.split(Regex("[^\\p{L}\\p{N}@]+")).filter { it.isNotEmpty() }.map { SPELLING[it] ?: it }
+        var s = AnswerNormalizer.normalize(text)
+        if ('\'' in s || "cannot" in s) for ((short, full) in SHORT_FORMS) s = short.replace(s, full)
+        return s.split(NOT_A_WORD).filter { it.isNotEmpty() }.map { SPELLING[it] ?: it }
     }
 
     private fun sameWord(x: String, y: String): Boolean = x == y ||
         (x == "@s" && (y == "is" || y == "has")) || (y == "@s" && (x == "is" || x == "has")) ||
         (x == "@d" && (y == "would" || y == "had")) || (y == "@d" && (x == "would" || x == "had"))
 
-    private fun sameEnglish(input: String, answer: String): Boolean {
-        val a = english(input)
-        val b = english(answer)
+    private fun sameEnglish(a: List<String>, b: List<String>): Boolean {
         var i = 0
         var j = 0
         while (i < a.size || j < b.size) {

@@ -208,7 +208,11 @@
       "alle",
       "ora",
       "mezzogiorno",
-      "mese"
+      "mese",
+      "prima possibile",
+      "il primo treno",
+      "primo treno",
+      "appena possibile"
      ],
      "next": "train"
     }
