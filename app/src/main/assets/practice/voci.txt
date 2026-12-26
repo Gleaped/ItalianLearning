@@ -1,0 +1,159 @@
+# Parole piccole, said by real people reading aloud: `level | clip | sentence with [gap]`; w is a woman, m a man.
+# Recordings and sentences: FLEURS (Google), CC BY 4.0, https://huggingface.co/datasets/google/fleurs
+# tools/audio/real_voices.py makes the clips in assets/voices/real.
+B1 | w3711644901335312149 | Ai turisti [che hanno] poco tempo a disposizione consigliamo di visitare altri luoghi.
+B1 | w13980414921286295061 | Alcuni festival dispongono di aree di campeggio speciali [per le] famiglie con bimbi piccoli.
+B1 | m9852492849945828445 | Anche [se il] suo stato fisico può cambiare, lo stato chimico rimane invariato.
+B1 | m3975053415418921526 | C'è chi potrebbe dissentire, [ma non mi] interessa.
+B1 | w12391854578562532664 | Colpivano le finestre [con le] sedie, ma i vetri erano infrangibili.
+B1 | w8001075627533741868 | Di giorno [sono più] fredde della superficie circostante e di notte più calde.
+B1 | w2690732700853694367 | Di solito l'iscrizione a questi programmi educativi richiede il pagamento [di una] tassa.
+B1 | m16520319826584921811 | Gli avvisi costituiscono semplicemente un breve riepilogo della situazione politica [di un] Paese.
+B1 | m6214716823665462926 | Gli individui [che hanno] diverse varianti di uno specifico tratto sono definiti polimorfici.
+B1 | w13695870050879359265 | I leoni [sono i] felini più sociali e vivono in gruppi numerosi chiamati branchi.
+B1 | m4909219760083371381 | Il gas diventa meno denso quanto [più ci si] allontana dal centro del Sole.
+B1 | w14457824811518781714 | Il governo irlandese insiste sull'urgenza [di una] normativa parlamentare per correggere la situazione.
+B1 | m14038756361270998852 | Il persiano possiede una grammatica relativamente semplice [e il più delle] volte regolare.
+B1 | w17542961509317301873 | Il sanscrito [è una] lingua classica ed è paragonabile al latino parlato in Europa.
+B1 | m9650552145422128887 | Il velivolo era diretto a Irkutsk [ed era] sotto il controllo di truppe interne.
+B1 | m5054021399200519100 | L'area ospita [anche una] grandissima varietà di specie animali e di volatili.
+B1 | w11132639518536570919 | L'unico vero pericolo [per un] viaggiatore impreparato forse è il freddo.
+B1 | w15934680814849516486 | La Sfinge diventa lo sfondo e la narratrice [di un] lungo racconto.
+B1 | w13144424915584184957 | La comunicazione asincrona promuove il tempo [per la] riflessione e la reazione agli altri.
+B1 | w8622476451510287603 | La sommità della torre [era un] santuario dedicato al dio.
+B1 | w16809500231325559025 | Le nuvole creavano confusione sulla possibilità [che si] fosse realmente verificata un'eruzione.
+B1 | m1413090650078505040 | Le regole della fotografia tradizionale si applicano [anche alla] registrazione video, e non solo.
+B1 | m16922877724897446057 | Liggins ha ripercorso le orme del padre [e ha] intrapreso la carriera di medico.
+B1 | w866559974932884367 | Nel tradizionale pasto hangi, il cibo viene cucinato [in una] buca preriscaldata nel terreno.
+B1 | w14319439621931898885 | Pensa alla pista da sci [come a un] percorso simile a quello escursionistico.
+B1 | w12811174205573852305 | Possiamo considerare l'atomo [come uno dei] mattoni essenziali che costituiscono la materia.
+B1 | w5736630489725067295 | Possiamo solo chiederci che destino avrà la tastiera quando arriverà qualcosa [di più] nuovo.
+B1 | w15444545988445322318 | Queste coppie [hanno la] possibilità di scegliere un piano di adozione per loro figlio.
+B1 | m8641337873110863321 | Questo atteggiamento genera spesso dissensi [tra i] leader e il resto del team.
+B1 | m8120147371424584187 | Si definiscono graffiti i murales [o i] disegni non desiderati.
+B1 | m8844538456591566485 | Sono felice [che ci] sia gente che desidera sostenermi.
+B1 | w10371678700751485119 | Tali requisiti sono stati introdotti per regolare il flusso migratorio [tra i] due Paesi.
+B1 | w17692187863045781155 | Tutto ciò [non mi] sembrava avesse senso; sicuramente non era giusto.
+B2 | m13153934354427798694 | Alcuni ritengono che fare parecchi sogni lucidi indotti [con una] certa frequenza possa risultare particolarmente estenuante.
+B2 | w8614484986459935984 | Alloggiava nell'hotel scelto [per la] squadra, in attesa della partita programmata per domenica contro il Bologna.
+B2 | w6992867404396414924 | Anche [se è una] pratica molto diffusa, è proibita dalla Disney: i biglietti non sono trasferibili.
+B2 | w13069289326968075818 | Ciò consentirà di far quadrare i propri interessi e/o vincoli particolari [con la] nave più adatta.
+B2 | w108136940590132568 | Date un'occhiata ai viaggi che promuove l'agente, sia sul sito web [che in] vetrina.
+B2 | w14017788893040274470 | Doveva essere abbattuto martedì, ma è stato salvato [da una] decisione d'urgenza del tribunale.
+B2 | m18340001967492291969 | Elementi e composti [hanno la] capacità di passare da uno stato all'altro senza subire modifiche.
+B2 | m8128271677691543408 | Gli esseri umani [sono la] specie di gran lunga più dotata nel leggere la mente altrui.
+B2 | m15926298078836164908 | Gli scienziati [sono al] lavoro per creare un reattore che produca energia nello stesso modo.
+B2 | m2058574327137423284 | Ha la stessa struttura molecolare, sia allo stato gassoso [che a] quello liquido o solido.
+B2 | m6310150622745406135 | Hamilton ha confermato [che il] paziente è stato ricoverato all'ospedale universitario Howard in condizioni stabili.
+B2 | m16596669299874400433 | Hsieh ha anche affermato che la fotogenia [di Ma era più] una questione di stile che di sostanza.
+B2 | w14515191239040391059 | I babilonesi edificarono per ogni divinità un tempio principale, [che era] considerato la dimora del dio.
+B2 | m14343901545267315646 | I tentativi di salvataggio sono stati ostacolati sia dal forte terribile ghiaccio [che dalle] condizioni meteorologiche estreme.
+B2 | m6532708975334152812 | I viaggiatori possono venire a contatto con parassiti animali [che non sono] diffusi nelle loro regioni d'origine.
+B2 | w16864697716385995589 | Il che pare sensato, perché non abbiamo la sensazione [che la] Terra si muova, no?
+B2 | w3970294095029037989 | Il legame [tra la] patologia cerebrale e il comportamento è alla base delle ricerche degli scienziati.
+B2 | w10596753474595087766 | Il picco della stagione turistica [per le] destinazioni collinari si verifica normalmente durante l'estate indiana.
+B2 | m12064042171714061377 | Il tempo è qualcosa [che ci] circonda e influenza ogni nostra azione, ma è difficile da comprendere.
+B2 | w3537425899669230456 | In certe zone è sufficiente far bollire l'acqua [per un] minuto, in altre occorrono molti minuti.
+B2 | m964920136994549565 | In pratica, il Rinascimento ha modificato significativamente l'approccio all'apprendimento [e alla] divulgazione della conoscenza.
+B2 | m12577099870307386093 | In realtà sembra essere [più un] modo per ingannare le persone, convincendole che devono pagare di più.
+B2 | w11351228580073959783 | In un primo momento l'agenzia di stampa cinese Xinhua aveva segnalato il dirottamento [di un] aereo.
+B2 | m9931539465892075210 | L'alga produce una neurotossina in grado di paralizzare i nervi nell'uomo [e nei] pesci.
+B2 | m6744985092739902835 | L'ambientazione può essere un edificio storico con arredi antichi, giardini curatissimi [e una] piscina.
+B2 | w14853259615992931039 | L'aspetto della capsula sarà molto simile a quello [di una] stella cadente che passa nel cielo.
+B2 | m15127372494263749309 | L'energia oscura [è una] forza del tutto invisibile che esercita un'azione continua sull'universo.
+B2 | w6947575288442549119 | La Moldavia [è una] repubblica multietnica che in passato è stata teatro di un conflitto etnico.
+B2 | m4954295381328449728 | La colazione può includere prelibatezze stagionali tipiche della zona [o una] specialità del padrone di casa.
+B2 | m18084283375338040184 | La folla costrinse il re [e la] regina a tenere spalancati i finestrini della loro carrozza.
+B2 | w6369123644308183720 | La mano dell'uomo [è più] corta rispetto al piede, e le falangi sono più diritte.
+B2 | m11814386718112198956 | La nautica [è il] passatempo nazionale della Finlandia, dove si conta una barca ogni sette o otto persone.
+B2 | w11558552153168842399 | La popolazione originaria [non è per] nulla cambiata; continua ad aver bisogno degli stessi adattamenti di prima.
+B2 | w7695705743386229126 | Le autorità [non hanno] dichiarato molto, a parte la conferma ufficiale dell'arresto di oggi.
+B2 | m7042900130782357831 | Le pareti [e il] soffitto delle caverne di ghiaccio sono soggetti a crolli e le crepe possono richiudersi.
+B2 | m13003110493728086711 | Le relazioni tra l'India [e il] Pakistan sono state messe a dura prova dall'attacco.
+B2 | m15570959595313466666 | Le spiagge, i parchi tematici e i campeggi [sono i] luoghi frequentati più spesso dai turisti ricreativi.
+B2 | w16585461939772414904 | Lo spagnolo, tuttavia, è largamente usato [anche per i] trasporti pubblici e per altri servizi.
+B2 | w4902581531577307503 | Mescolare insieme le due polveri essiccate e poi, [con le] mani pulite e bagnate, infilarle in una palla.
+B2 | w6941946753653253955 | Molti tendono [a non] considerarli dinosauri a causa delle piume e della loro capacità di volare.
+B2 | m1508418519290053380 | Nelle aree remote, prive di copertura [per il] cellulare, un telefono satellitare può essere l'unica alternativa possibile.
+B2 | w13111346277328026149 | Non aveva nemmeno l'autorità di bypassare le leggi fiscali e i dazi [tra gli] stati.
+B2 | w8069383987880626331 | Oggigiorno è raro prenotare i voli direttamente [con la] compagnia aerea senza prima cercare e confrontare i prezzi.
+B2 | m9331273904907050090 | Ogni tempio disponeva [di un] cortile aperto e poi di un santuario interno accessibile solo ai sacerdoti.
+B2 | w9033079459891668304 | Ogni volta che abbiamo fatto le prove, [mi sono] sentito commuovere dal profondo del cuore.
+B2 | m6147011563957696779 | Oltre quattro milioni di persone [si sono] recate a Roma per prendere parte ai funerali.
+B2 | m5079347952853642803 | Ora svolge la funzione di piazza centrale, dove succedono spesso molte cose, sia di giorno [che di] notte.
+B2 | m10533752872409573139 | Percepiamo il tempo come una serie di eventi [che dal] futuro passano al passato attraverso il presente.
+B2 | m16037657643134992593 | Permette agli studenti di adattare le attività al proprio ritmo [e di] gestire la velocità delle informazioni didattiche.
+B2 | m9314976380670531225 | Pittman ha indicato [che il] miglioramento delle condizioni non sarebbe stato possibile fino alla prossima settimana.
+B2 | m12228477038811332691 | Possono essere pericolosi: [se il] viaggiatore rincorre il miraggio, consumerà energia preziosa e l'acqua residua.
+B2 | w16492800361266079242 | Prima dell'inizio dello spettacolo, sarà possibile ammirare le piramidi immerse nell'oscurità [e nel] silenzio.
+B2 | w6258662670653925293 | Produrre delle copie della propria polizza [e dei] recapiti dell'assicuratore e portarle con sé.
+B2 | w18123270637015852137 | Questa antica città che sorge sulle colline della Giudea [ha una] storia millenaria e affascinante.
+B2 | m795813408049254361 | Queste piante assomigliano a una piccola palma [e hanno una] sorta di corona di foglie appuntite e acuminate.
+B2 | w327130166347043587 | Qui si può assistere a tornei minori e partite [anche in] altri momenti dell'anno.
+B2 | w292099713893930652 | Quindici di queste rocce [sono il] prodotto della pioggia di meteoriti avvenuta lo scorso luglio.
+B2 | w939911641896969125 | Su alcune rotte, le spedizioni per via aerea avrebbero richiesto giorni [per lo] scarico e la dogana.
+B2 | m7388206762734200719 | Sulla fisarmonica, per aumentare il volume, è sufficiente esercitare una pressione [e una] velocità maggiori sul mantice.
+B2 | w10055650398672901952 | Tutti sanno che l'Argentina vanta [una delle] migliori squadre e i migliori giocatori di polo al mondo.
+B2 | w17677361290349433340 | Va da sé [che se] già si conosce una lingua romanza, imparare il portoghese risulterà più facile.
+B2 | w16836411052241668773 | Vari residenti di Biškek hanno criticato i manifestanti del sud [per le] azioni illegali compiute.
+B2 | m13387977853285293778 | È bene scegliere con attenzione la compagnia all'interno di un'alleanza aerea [per il] frequent flyer.
+B2 | m14933411636303518040 | È disponibile un limitato numero di permessi [per le] richieste prive di prenotazione, assegnati in ordine di arrivo.
+C1 | m12862984726980074004 | Attaccava anche qualsiasi cosa entrasse in acqua; perfino un dinosauro gigantesco [come il] T-Rex non avrebbe potuto competere con lui.
+C1 | m8678896313545100362 | Con una carrozza fecero ritorno a Parigi, attorniati [da una] folla di persone che gridavano e urlavano minacce contro i sovrani.
+C1 | m9427317754683062356 | Di solito le femmine sono strettamente imparentate [l'una con] l'altra, essendo una famiglia numerosa di figlie e sorelle.
+C1 | m6035117812973007520 | Dopo aver funzionato per centinaia di ore, alla fine il filamento del bulbo si brucia [e la] lampadina smette di funzionare.
+C1 | m9343252905130412431 | Due terzi dei lavoratori venezuelani sono impiegati nel settore dei servizi, circa un quarto nell'industria [e un] quinto nell'agricoltura.
+C1 | w14248317648161323773 | Duvall, sposato con due figli adulti, [non ha] destato un grande interesse in Miller, a cui ha raccontato la storia.
+C1 | m17564926960002878162 | Fare opere di volontariato durante un viaggio [è un] modo eccellente per fare la differenza, ma non consiste solo nel dare.
+C1 | m1866753411147440568 | Fondamentale tra queste abilità è quella di comprendere le intenzioni altrui, [che ci] permette di risolvere possibili ambiguità del comportamento fisico.
+C1 | w16187481787760341459 | Gli arredi vecchio stile, l'assenza delle dotazioni più recenti [e una] certa grazia senza tempo contribuiscono al loro carattere.
+C1 | w18051425019813102580 | Grazie [a una] molteplicità di microclimi, suoli e livelli di altitudine diversi presenta una grande varietà di comunità vegetali.
+C1 | m15443627128493287483 | Grazie agli standard sempre più elevati raggiunti dai produttori nella produzione di lenti, il problema tende [a non] verificarsi più.
+C1 | m5055032287120608579 | I Sikh considerano la propria fede [come una] religione separata dall'induismo, nonostante riconoscano le proprie radici e le tradizioni indù.
+C1 | w14539011392961690099 | I bambini vengono dati in affido per vari motivi che vanno dall'abbandono agli abusi, [se non] addirittura all'estorsione.
+C1 | m17910786272626025051 | I commenti, in diretta televisiva, hanno rappresentato la prima occasione per autorevoli fonti iraniane per ammettere [che le] sanzioni sono efficaci.
+C1 | m15277312469719986125 | I fiordi e le valli scoscese, tipici della Norvegia, lasciano improvvisamente il posto [a un] altopiano più o meno uniforme.
+C1 | m15942302734245342063 | I funzionari hanno dichiarato [che un] evento di celebrazione formale dell'anniversario è stato programmato per un'altra data.
+C1 | w13089025811047461998 | I leoni, i ghepardi e i leopardi talvolta sono timorosi e per questo è possibile osservarli meglio [con il] binocolo.
+C1 | m12635744193785038618 | I manifestanti sperano di raccogliere un milione e duecentomila firme [con una] petizione da presentare al congresso nazionale a novembre.
+C1 | w3654278462859206001 | I membri della squadra virtuale hanno spesso la funzione di punto di contatto [per il] loro prossimo gruppo fisico.
+C1 | m16947298900112975918 | I prodotti possono essere acquistati all'occorrenza, [ma la] maggior parte di questi avrà un impatto esiguo o nullo sulle prestazioni.
+C1 | w3740230456503553487 | I settori occupazionali più importanti sono rappresentati dai servizi professionali, dal governo, dalla finanza, dal commercio [e dal] turismo.
+C1 | w18171788368273639931 | Il nome non è ancora noto alle autorità, ma sanno [che si] tratta di un membro del gruppo etnico degli Uiguri.
+C1 | w7402659776493293959 | In definitiva, la manipolazione di informazioni codificate sotto forma di numeri binari [è alla] base di tutti i computer utilizzati attualmente.
+C1 | w12858400610232454114 | In generale, Singapore [è una] città molto sicura e facile da girare; si può comprare praticamente qualsiasi cosa una volta arrivati.
+C1 | w18042581705638626603 | In genere, a Charlotte, i taxi non sono utilizzati dalle famiglie, [anche se] possono rivelarsi utili in alcune circostanze.
+C1 | m17539068505500465138 | In questa risonanza, per effetto del campo magnetico [e delle] onde radio gli atomi emettono dei deboli segnali radio.
+C1 | w8452077561518205362 | Iniziarono ad essere allevate dalle culture [e dalle] tribù dell'antichità per avere facilmente a disposizione latte, vello, carne e pelle.
+C1 | m12182336983675931246 | La cellula è l'unità fondamentale di ogni essere vivente; tutti gli organismi sono infatti costituiti [da una o più] cellule.
+C1 | w15719363397577572007 | La grotta, [che è] sopravvissuta al passare del tempo, offre di per sé un'immagine molto chiara della spiritualità di Maometto.
+C1 | w2527148384330033724 | La pronuncia italiana è relativamente semplice dal momento che la maggior parte delle parole si pronuncia così [come si] scrive.
+C1 | m14974156837532694296 | La sua ricerca ha mostrato [che la] somministrazione di un ormone avrebbe accelerato la maturazione dei polmoni nel feto.
+C1 | m12477260765577749453 | Le immagini a infrarossi mostrano oscillazioni termiche [tra il] giorno e la notte, a dimostrazione che probabilmente si tratta di grotte.
+C1 | w6807322804811904863 | Le persone portavano sacrifici [agli dei e i] sacerdoti cercavano di provvedere ai bisogni delle divinità attraverso cerimonie e feste.
+C1 | m8508853929082286689 | Le staffe sono dei supporti per i piedi del cavaliere [e si] trovano appese sui due lati della sella.
+C1 | w8978627103418847195 | Lo spettacolo di suoni e luci della piramide è quanto di più interessante ci sia nella zona [per i] bambini.
+C1 | w16172347790867238503 | Lo standard di eccellenza dei team virtuali è analogo a quello dei team convenzionali, [ma con] alcune piccole differenze.
+C1 | m10709336620504298280 | Molti animali esotici sono difficili da trovare [e le] foto scattate a scopo commerciale sono regolamentate dalle normative di alcuni parchi.
+C1 | w14589771839020060010 | Murray ha perso il primo set al tie-break, dopo [che i] giocatori avevano mantenuto ciascuno il servizio nel set.
+C1 | w15644585469032271658 | Musica, film e cultura popolare hanno spesso rappresentato la città, contribuendo alla fama mondiale della città stessa [e dei] suoi monumenti.
+C1 | w10433638576493711576 | Non dormire a terra su un materasso o una stuoia nei luoghi di cui [non si] conosce la fauna locale.
+C1 | w15919247237135353468 | Oggi tutti scrivono i messaggi sugli schermi dei computer [e non hanno] mai la necessità di avvicinarsi a un temperamatite.
+C1 | m3841106641242503682 | Pechino ospiterà la cerimonia di apertura e la cerimonia di chiusura, nonché gli eventi sul ghiaccio [che si] svolgono al coperto.
+C1 | m14318946319499271814 | Per maggiori dettagli sui prerequisiti, rivolgersi all'istituto [e al] dipartimento d'immigrazione del Paese in cui si desidera studiare.
+C1 | w859766255553088253 | Prenotando in anticipo, il viaggiatore [ha la] serenità di trovare un posto dove dormire una volta giunto a destinazione.
+C1 | w6394396503267026674 | Prestare attenzione [a non] sottoporre i tessuti a temperature troppo elevate, per evitare restringimenti o, nel peggiore dei casi, bruciature.
+C1 | m11980525460052858104 | Quando si visitano i monasteri, alle donne è richiesto di indossare gonne che coprano le ginocchia [e di] coprire le spalle.
+C1 | m11899161547977593341 | Questo consentirà ai giocatori di controllare le azioni [e i] movimenti all'interno del videogioco muovendo in aria il dispositivo.
+C1 | m17873583490722009521 | Questo vuol dire [che è] possibile visitare la storica cittadina per due intere giornate, rientrando sulla nave alla sera per dormire.
+C1 | m13122483605932739233 | Rispetto ai mezzi più grandi, avrete sicuramente già una certa dimestichezza con la vostra auto, [e ne] conoscete i limiti.
+C1 | m10388798840566491959 | Se nella vostra città convivono diverse culture del bere, visitate i bar [o i] pub dei quartieri che non frequentate.
+C1 | m7936253509188372158 | Se si osservano gli esseri viventi al microscopio, è possibile notare [che sono] formati da piccoli quadratini o piccole sfere.
+C1 | m9709505388630509821 | Si intrattengono a vicenda con storie delle loro città natie, narrate [con i] loro distintivi accenti e in gergo locale.
+C1 | w12688316599890841984 | Si tratta di requisiti che spesso dipendono da quali [sono i] paesi che un viaggiatore ha visitato o intende visitare.
+C1 | w5644355895836640499 | Sofocle e Aristofane sono drammaturghi ancora apprezzati e i loro drammi sono considerati [tra le] opere maggiori della letteratura mondiale.
+C1 | w4375480031777483462 | Un arco ascendente solitamente genera un suono più morbido, mentre [con un] arco discendente risulta un suono più forte e deciso.
+C1 | m16190079435878048134 | Una persona gode [di una] pace interiore proporzionalmente opposta alla tensione esistente nel suo corpo e nel suo spirito.
+C1 | w18296767748079885529 | Una popolazione è costituita dall'insieme degli organismi [di una] data specie all'interno di un'area geografica specifica.
+C1 | m10656940786509566356 | Una tradizione prevede di trascorrere la notte di Pasqua restando svegli [in un] luogo all'aperto per poter ammirare l'alba.
+C1 | m10637225715470516672 | Una volta acquisita dimestichezza [con la] formattazione e l'editing sul web, allora sarà possibile creare il proprio sito web.

@@ -5,8 +5,11 @@ import com.gleaped.italianlearning.domain.srs.CoreWord
 import java.text.Normalizer
 import kotlin.random.Random
 
-/** A sentence with a stretch of small words to fill in by ear: [gap] is their place in [text]. */
-data class SmallGap(val id: String, val level: String, val text: String, val gap: IntRange) {
+/**
+ * A sentence with a stretch of small words to fill in by ear: [gap] is their place in [text]. [clip] is the
+ * recording of a real person saying it, in assets/voices/real; without it one of the app's voices speaks.
+ */
+data class SmallGap(val id: String, val level: String, val text: String, val gap: IntRange, val clip: String? = null) {
     val answer: String get() = text.substring(gap)
     val before: String get() = text.substring(0, gap.first)
     val after: String get() = text.substring(gap.last + 1)
@@ -23,11 +26,14 @@ enum class SmallVerdict {
 /**
  * "Parole piccole": articles, prepositions, pronouns and short forms of essere and avere carry the grammar of a
  * sentence and are the first thing to vanish when Italians speak fast. The sentence is heard quicker and quicker, and
- * the learner writes only them. The sentences are its own and those of the
- * core words. Pure Kotlin.
+ * the learner writes only them. The sentences are its own, those of the core words, and from B1 on some
+ * that real people recorded. Pure Kotlin.
  */
 object SmallWords {
     const val ROUND = 10
+
+    /** How many of a round are said by real people, where there are any for the level. */
+    const val REAL = 3
     val SPEEDS = listOf(0.95f, 1.05f, 1.15f, 1.25f, 1.35f)
 
     /** Sentences caught at the first hearing before it gets quicker. */
@@ -67,16 +73,20 @@ object SmallWords {
         SmallGap("${w.lemma}/${w.pos}", level, text, gap)
     }.distinctBy { it.text }
 
-    /** The sentences written for this drill (assets/practice/piccole.txt), where several small words come together. */
+    /**
+     * The sentences written for this drill (assets/practice/piccole.txt), where several small words come together,
+     * or those real people say (voci.txt), which name their clip between level and sentence.
+     */
     fun parse(text: String): List<SmallGap> = text.lineSequence().mapNotNull { raw ->
         val line = raw.trim()
         if (line.isEmpty() || line.startsWith("#")) return@mapNotNull null
-        val marked = line.substringAfter('|').trim()
+        val marked = line.substringAfterLast('|').trim()
+        val clip = line.split('|').takeIf { it.size > 2 }?.get(1)?.trim()
         val from = marked.indexOf('[')
         val to = marked.indexOf(']')
         if (from < 0 || to < from) return@mapNotNull null
         val said = marked.replace("[", "").replace("]", "")
-        SmallGap(said, line.substringBefore('|').trim(), said, from until to - 1)
+        SmallGap(said, line.substringBefore('|').trim(), said, from until to - 1, clip)
     }.toList()
 
     /** The place in [text] of the run of small words that is hardest to hear, at most [longest] words long. */
@@ -152,22 +162,33 @@ object SmallWords {
     }
 
     /**
-     * Sentences due again first, then new ones: half of them [written] for the drill while there are any the learner has
-     * not heard, the rest from the core words, at the learner's [level] and the one below.
+     * Sentences due again first, then new ones at the learner's [level] and the one below: [REAL] said by real people, a
+     * woman and a man in turn, then half and half from those [written] for the drill, while there are any the learner
+     * has not heard, and from the core words.
      */
-    fun round(written: List<SmallGap>, core: List<SmallGap>, level: String, states: Map<String, ItemMemory>, today: Long, random: Random = Random.Default): List<SmallGap> {
+    fun round(
+        written: List<SmallGap>,
+        core: List<SmallGap>,
+        level: String,
+        states: Map<String, ItemMemory>,
+        today: Long,
+        random: Random = Random.Default,
+        real: List<SmallGap> = emptyList(),
+    ): List<SmallGap> {
         val levels = REACH.map { it.first }
         val own = levels.indexOf(level).coerceAtLeast(0)
         val near = levels.subList((own - 1).coerceAtLeast(0), own + 1)
         val crowded = written.filter { it.level in near && it.id !in states }.shuffled(random)
         val easy = core.filter { it.level in near }.shuffled(random)
         val mixed = ArrayList<SmallGap>()
+        val people = real.filter { it.level in near && it.id !in states }.shuffled(random).groupBy { it.clip?.first() }.values.shuffled(random)
+        for (i in 0 until REAL) people.getOrNull(i % people.size.coerceAtLeast(1))?.getOrNull(i / people.size)?.let { mixed += it }
         for (i in 0 until maxOf(crowded.size, easy.size)) {
             crowded.getOrNull(i)?.let { mixed += it }
             easy.getOrNull(i)?.let { mixed += it }
         }
         // What was missed once comes back even after the learner has moved on.
-        val met = (written + core).filter { it.id in states }
+        val met = (written + core + real).filter { it.id in states }
         return DrillMemory.pick((mixed + met).distinctBy { it.id }, { it.id }, states, today, ROUND, random)
     }
 

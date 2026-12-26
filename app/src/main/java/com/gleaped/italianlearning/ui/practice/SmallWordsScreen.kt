@@ -81,6 +81,7 @@ fun SmallWordsScreen(
     val today = remember { LocalDate.now().toEpochDay() }
     var written by remember { mutableStateOf<List<SmallGap>>(emptyList()) }
     var core by remember { mutableStateOf<List<SmallGap>>(emptyList()) }
+    var real by remember { mutableStateOf<List<SmallGap>>(emptyList()) }
     var phase by remember { mutableStateOf(SmallPhase.SETUP) }
     var gaps by remember { mutableStateOf<List<SmallGap>>(emptyList()) }
     var index by remember { mutableIntStateOf(0) }
@@ -100,10 +101,11 @@ fun SmallWordsScreen(
             fun read(path: String) = runCatching { context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
             val own = read("practice/piccole.txt")?.let(SmallWords::parse).orEmpty()
             val others = read(CoreWords.ASSET)?.let { SmallWords.gaps(CoreWords.parse(it).words) }.orEmpty()
-            own to others
-        }.let { (own, others) ->
+            Triple(own, others, read("practice/voci.txt")?.let(SmallWords::parse).orEmpty())
+        }.let { (own, others, people) ->
             written = own
             core = others
+            real = people
         }
     }
 
@@ -124,7 +126,7 @@ fun SmallWordsScreen(
     }
 
     fun start() {
-        gaps = SmallWords.round(written, core, level ?: "B1", DrillMemory.of(MemoryDrill.SMALL, memory.all.value), today)
+        gaps = SmallWords.round(written, core, level ?: "B1", DrillMemory.of(MemoryDrill.SMALL, memory.all.value), today, real = real)
         missed = 0
         phase = SmallPhase.ASKING
         show(0)
@@ -147,7 +149,7 @@ fun SmallWordsScreen(
     LaunchedEffect(phase, index, gaps) {
         val gap = gaps.getOrNull(index)
         if (phase != SmallPhase.ASKING || gap == null) return@LaunchedEffect
-        val file = soundOf(gap.text, tts, context)
+        val file = soundOf(gap, tts, context)
         sound = file
         voiceless = file == null
         if (file != null) hear(file, speed)
@@ -163,11 +165,16 @@ fun SmallWordsScreen(
                     Text("Quello che sparisce", style = MaterialTheme.typography.titleLarge)
                     Text(
                         "When Italians speak fast, the little words melt together: gliel'ho, ce n'è, me lo, con i. " +
-                            "Hear a sentence and write only the ones left open. As you catch them, the next ones come quicker.",
+                            "Hear a sentence and write only the ones left open. As you catch them, the next ones come quicker. From B1 on, some are said by real people.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     SpeedLine(ladder.stage)
-                    DrillMemoryNote(MemoryDrill.SMALL, written.size + core.size)
+                    DrillMemoryNote(MemoryDrill.SMALL, written.size + core.size + real.size)
+                    Text(
+                        "The real people read aloud for FLEURS (Google, licence CC BY 4.0, huggingface.co/datasets/google/fleurs). Pauses are cut and the loudness is evened out.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     CheckButton(enabled = written.isNotEmpty() && level != null, onClick = { start() }, label = "Inizia")
                 }
 
@@ -181,6 +188,13 @@ fun SmallWordsScreen(
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (gap.clip != null) {
+                        Text(
+                            "Una persona vera, not one of the app's voices",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                     if (voiceless) {
                         Text(
                             "This needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, or install Italian for the phone's own voice in Android settings.",
@@ -285,12 +299,23 @@ private fun Sentence(gap: SmallGap) {
     LookupText(text, style = MaterialTheme.typography.titleLarge)
 }
 
-/** The recording of [text], or the phone's own voice saying it; null when there is neither. */
-private suspend fun soundOf(text: String, tts: TtsManager, context: Context): File? {
+/** The real person or the recorded voice saying the sentence, or the phone's own voice; null when there is none. */
+private suspend fun soundOf(gap: SmallGap, tts: TtsManager, context: Context): File? {
+    gap.clip?.let { clip -> realVoice(clip, context)?.let { return it } }
+    val text = gap.text
     val second = AudioKey.autoVoice(text) == AudioKey.VOICE_SECOND
     tts.talkerFile(text, if (second) 'b' else 'a')?.let { return it }
     val file = File(context.cacheDir, "small.wav")
     return file.takeIf { tts.write(text, second, it) }
+}
+
+/** The player reads files only, so the recording is copied out of the app first. */
+private suspend fun realVoice(clip: String, context: Context): File? = withContext(Dispatchers.IO) {
+    runCatching {
+        val file = File(context.cacheDir, "real.ogg")
+        context.assets.open("voices/real/$clip.ogg").use { from -> file.outputStream().use { from.copyTo(it) } }
+        file
+    }.getOrNull()
 }
 
 private const val OPEN = "_____"

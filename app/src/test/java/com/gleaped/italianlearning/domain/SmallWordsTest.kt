@@ -106,6 +106,23 @@ class SmallWordsTest {
     }
 
     @Test
+    fun realPeopleSpeakInARoundFromB1() {
+        val real = SmallWords.parse(File("src/main/assets/practice/voci.txt").readText())
+        for (g in real) assertTrue("${g.clip}", File("src/main/assets/voices/real/${g.clip}.ogg").length() > 1000)
+        assertEquals(real.size, real.map { it.clip }.distinct().size)
+        // As many women as men.
+        assertEquals(real.count { it.clip!!.startsWith("w") }, real.count { it.clip!!.startsWith("m") })
+        for (level in listOf("B1", "B2", "C1")) {
+            val clips = SmallWords.round(written, core, level, emptyMap(), 100, Random(3), real).mapNotNull { it.clip }
+            assertEquals(level, SmallWords.REAL, clips.size)
+            assertEquals(level, 2, clips.map { it.first() }.distinct().size)
+        }
+        assertTrue(SmallWords.round(written, core, "A2", emptyMap(), 100, Random(3), real).none { it.clip != null })
+        // The drill's own sentences and the core words' name no clip.
+        assertTrue((written + core).none { it.clip != null })
+    }
+
+    @Test
     fun explainsWhatHides() {
         assertNotNull(SmallWords.note(gap("[Gliel'ho] detto.")))
         assertTrue(SmallWords.note(gap("[Non ce n'è] più."))!!.contains("become me, te, ce"))

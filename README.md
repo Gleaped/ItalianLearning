@@ -135,6 +135,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
   spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in
   `assets/practice/piccole.txt`; the others are made from the core words' sentences (`domain/practice/SmallWords.kt`).
+  From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
+  `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
+  loudness evened out).
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
   A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.
