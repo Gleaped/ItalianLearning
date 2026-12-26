@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -161,7 +161,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                all == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                all == null -> Loading(Modifier.align(Alignment.Center))
                 voiceless && !container.tts.hasRecordings -> Text(
                     "Radio needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, or install Italian for the phone's own voice in Android settings.",
                     style = MaterialTheme.typography.bodyLarge,

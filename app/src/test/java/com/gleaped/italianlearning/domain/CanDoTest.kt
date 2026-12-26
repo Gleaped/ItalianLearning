@@ -1,5 +1,9 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.content.Course
+import com.gleaped.italianlearning.content.CourseUnit
+import com.gleaped.italianlearning.content.Lesson
+import com.gleaped.italianlearning.content.UnitRef
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.progress.CanDo
 import com.gleaped.italianlearning.domain.progress.CanDoItem
@@ -28,5 +32,14 @@ class CanDoTest {
         assertEquals("Sai argomentare a lungo.", CanDo.statement("Alla fine del percorso sai argomentare a lungo."))
         assertEquals("Usi formule pronte", CanDo.statement("Alla fine dell'unità usi formule pronte").orEmpty().dropLast(1))
         assertEquals(null, CanDo.statement("  "))
+    }
+
+    @Test
+    fun aUnitWrittenLaterIsNotDoneBeforeItIsBegun() {
+        fun lesson(id: String) = Lesson(id = id, title = id, minutes = 5, exercises = emptyList(), added = true)
+        val unit = CourseUnit(id = "u", level = "B2", title = "U", objective = "By the end you can argue.", grammarFocus = "", remedialUnitIds = emptyList(), vocabulary = emptyList(), lessons = listOf(lesson("u-l1"), lesson("u-l2")))
+        val course = Course(units = listOf(UnitRef(id = "u", level = "B2", title = "U", available = true)))
+        assertEquals(listOf(false), CanDo.items(course, mapOf("u" to unit), emptySet()).map { it.done })
+        assertEquals(listOf(true), CanDo.items(course, mapOf("u" to unit), setOf("u-l1")).map { it.done })
     }
 }

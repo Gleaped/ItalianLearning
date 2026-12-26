@@ -5,6 +5,8 @@ import com.gleaped.italianlearning.widget.TodayWidget
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.View
+import android.view.ViewTreeObserver
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -13,6 +15,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -46,8 +49,10 @@ class MainActivity : ComponentActivity() {
         val container = (application as ItalianoApp).container
         // Only a fresh launch: after recreation the launch intent was already handled.
         if (savedInstanceState == null) handleIntent(intent)
-        // Warm the content cache in the background so the course map opens instantly.
+        // Warm the content cache in the background so the course map opens instantly, and the scenes for the day's plan.
         lifecycleScope.launch { container.content.load() }
+        lifecycleScope.launch { container.conversations.scenarios() }
+        if (savedInstanceState == null && pendingDeepLink == null && !container.firstScreenReady) keepStartPicture(container)
         // Once a week, a while after opening so it is in nobody's way, the app keeps a copy of everything.
         if (savedInstanceState == null) {
             container.appScope.launch {
@@ -76,6 +81,7 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(LocalAppContainer provides container) {
                 ItalianoTheme(themeMode = settings.themeMode, textSize = settings.textSize, uiStyle = settings.uiStyle) {
                     if (loaded != null && !settings.onboarded) {
+                        SideEffect { container.firstScreenReady = true }
                         WelcomeScreen(
                             onFinish = { chosen ->
                                 container.appScope.launch {
@@ -98,6 +104,19 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    /** Keeps the phone's start picture up until Oggi has something to show, for a second and a half at the most: no empty page, no turning circle. */
+    private fun keepStartPicture(container: AppContainer) {
+        val page = findViewById<View>(android.R.id.content)
+        val started = System.nanoTime()
+        page.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                if (!container.firstScreenReady && System.nanoTime() - started < START_PICTURE_NANOS) return false
+                page.viewTreeObserver.removeOnPreDrawListener(this)
+                return true
+            }
+        })
     }
 
     /** The app redraws itself when the phone is turned or goes dark, so nothing being written or said is lost. */
@@ -143,5 +162,9 @@ class MainActivity : ComponentActivity() {
         }
         // Keep the home-screen widget in step with what was just practised.
         TodayWidget.refresh(this)
+    }
+
+    private companion object {
+        const val START_PICTURE_NANOS = 1_500_000_000L
     }
 }

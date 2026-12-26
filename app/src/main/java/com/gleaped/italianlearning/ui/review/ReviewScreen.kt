@@ -27,7 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -312,7 +312,7 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.refreshIfIdle(entering = false) }
 
     if (state.loading) {
-        Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+        Box(Modifier.fillMaxSize()) { Loading(Modifier.align(Alignment.Center)) }
         return
     }
     val card = state.current

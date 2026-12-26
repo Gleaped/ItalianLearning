@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -89,7 +89,7 @@ fun DictoglossScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             if (texts == null) {
-                CircularProgressIndicator()
+                Loading()
                 return@Column
             }
             if (result == null && plays == 0) {

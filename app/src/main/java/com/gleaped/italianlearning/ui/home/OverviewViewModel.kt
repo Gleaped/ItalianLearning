@@ -104,6 +104,7 @@ data class Overview(
 class OverviewViewModel(container: AppContainer) : ViewModel() {
 
     private val contentFlow = flow {
+        container.libraryRanks.loadKept()
         emit(container.content.load())
         container.libraryRanks.ensureLoaded()
     }

@@ -75,8 +75,9 @@ object TextCoverage {
 
     fun coverage(text: String, known: Set<String>): Coverage = coverage(text, KnownWords(known))
 
-    fun coverage(text: String, known: KnownWords): Coverage {
-        val words = tokens(text)
+    fun coverage(text: String, known: KnownWords): Coverage = coverage(tokens(text), known)
+
+    fun coverage(words: List<String>, known: KnownWords): Coverage {
         return Coverage(words.count { known.knows(it) }, words.size)
     }
 

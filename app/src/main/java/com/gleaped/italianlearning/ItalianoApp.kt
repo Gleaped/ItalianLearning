@@ -42,6 +42,9 @@ class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    /** True once the app has shown a page: until then the start picture stays (see [MainActivity]). */
+    @Volatile var firstScreenReady = false
+
     /** Starts the app afresh in a moment, so that every store reads its file again. */
     suspend fun restartSoon() {
         delay(1_500)
@@ -54,7 +57,11 @@ class AppContainer(context: Context) {
     val reference: ReferenceRepository by lazy { ReferenceRepository(appContext) }
     val dictionary: DictionaryRepository by lazy { DictionaryRepository(appContext) }
     val libraryRanks: com.gleaped.italianlearning.data.dictionary.LibraryRanks by lazy {
-        com.gleaped.italianlearning.data.dictionary.LibraryRanks(appScope, content, dictionary)
+        com.gleaped.italianlearning.data.dictionary.LibraryRanks(
+            appScope, content, dictionary,
+            kept = java.io.File(appContext.noBackupFilesDir, "library-ranks.txt"),
+            stamp = dictionary::apkStamp,
+        )
     }
     /** The error notebook: every typed mistake with its reason. */
     val mistakes: com.gleaped.italianlearning.data.practice.MistakeRepository by lazy {

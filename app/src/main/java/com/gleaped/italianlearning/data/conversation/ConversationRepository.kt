@@ -28,7 +28,7 @@ class ConversationRepository(context: Context) {
     private val mutex = Mutex()
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    private var scenarios: List<Scenario>? = null
+    @Volatile private var scenarios: List<Scenario>? = null
     private var loaded = false
     private val _entries = MutableStateFlow<List<SavedConversation>>(emptyList())
     val entries: StateFlow<List<SavedConversation>> = _entries.asStateFlow()
@@ -44,6 +44,9 @@ class ConversationRepository(context: Context) {
             }.sortedWith(compareBy({ LEVELS.indexOf(it.level).let { i -> if (i < 0) LEVELS.size else i } }, { it.title }))
         }.also { scenarios = it }
     }
+
+    /** The scenarios when they have been read already, so that a screen opened again has them at once. */
+    val scenariosNow: List<Scenario>? get() = scenarios
 
     /** The short lines every partner shares (assets/partner/lines.json). */
     suspend fun partnerLines(): PartnerLines = withContext(Dispatchers.IO) {

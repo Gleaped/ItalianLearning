@@ -20,7 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -157,7 +157,7 @@ fun OralExamScreen(
         val list = papers
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (list == null) {
-                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                Loading(Modifier.align(Alignment.Center))
                 return@Box
             }
             Column(

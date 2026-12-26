@@ -1,0 +1,11 @@
+# What Android compiles ahead of time when the app is installed, instead of interpreting it at every start.
+# Libraries bring their own lists (Compose, Room, navigation); this one covers the app and what it reads its lessons with.
+HSPLcom/gleaped/italianlearning/**;->**(**)**
+Lcom/gleaped/italianlearning/**;
+HSPLkotlinx/serialization/**;->**(**)**
+Lkotlinx/serialization/**;
+HSPLkotlinx/coroutines/**;->**(**)**
+Lkotlinx/coroutines/**;
+HSPLkotlin/text/**;->**(**)**
+HSPLkotlin/collections/**;->**(**)**
+HSPLkotlin/sequences/**;->**(**)**

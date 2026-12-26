@@ -41,7 +41,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -234,7 +234,7 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> U
                 }
             }
             when (ui) {
-                DictionaryUi.Loading -> Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+                DictionaryUi.Loading -> Box(Modifier.fillMaxSize()) { Loading(Modifier.align(Alignment.Center)) }
                 is DictionaryUi.Ready -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 16.dp),
@@ -452,7 +452,7 @@ fun WordEntryScreen(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (val l = load) {
-                EntryLoad.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                EntryLoad.Loading -> Loading(Modifier.align(Alignment.Center))
                 EntryLoad.Missing -> Text(
                     "This word isn't in the dictionary.",
                     textAlign = TextAlign.Center,
@@ -767,7 +767,7 @@ private fun WordLookupSheet(word: String, sentence: String?, onDismiss: () -> Un
         ) {
             when (val l = load) {
                 SheetLoad.Loading -> Box(Modifier.fillMaxWidth().height(96.dp)) {
-                    CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    Loading(Modifier.align(Alignment.Center))
                 }
                 SheetLoad.NotInstalled -> NotInstalledMessage()
                 is SheetLoad.Ready -> {
