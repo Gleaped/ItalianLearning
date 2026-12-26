@@ -815,7 +815,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             val shared by SharedIn.waiting.collectAsStateWithLifecycle()
             LaunchedEffect(shared) {
                 // The screen itself takes the text; a single word is looked up where one is.
-                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } }
+                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(if (shared?.audio != null) Routes.OVERHEARD else Routes.OUTSIDE) { launchSingleTop = true } }
             }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {

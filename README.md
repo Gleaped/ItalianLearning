@@ -137,6 +137,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   `assets/practice/piccole.txt`; the others are made from the core words' sentences (`domain/practice/SmallWords.kt`).
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
+  A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.
   Only the words are kept, never the sound (`ui/reading/OverheardScreen.kt`).
 - **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
   ear will meet in each and how to use it (`assets/practice/vero.txt`). It opens the site or app; back in the app, the learner says

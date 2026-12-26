@@ -86,7 +86,7 @@ object WhatsNew {
         WhatsNewNote(102, "New: Italiano vero, in Pratica, Leggere e ascoltare. Podcasts, radio, series and read-aloud novels for your level, what your ear will meet in each and how to use it. Come back and say how much you followed: the app counts your hours and tells you when to try something harder."),
         WhatsNewNote(103, "New: Parole piccole, in Pratica, Leggere e ascoltare. When Italians speak fast it is the little words that vanish: gliel'ho, ce n'è, me lo. Hear a sentence, write only those, and the next ones come a little quicker."),
         WhatsNewNote(104, "New: A tavola, in Pratica, Leggere e ascoltare. Twelve meals with the same family, from a birthday cake at A1 to a polite war over the broth at C1. Six voices, one table: follow who says what and what they mean, then somebody turns to you."),
-        WhatsNewNote(105, "New: Che hanno detto? The TV, the radio, the people at the next table: tap the microphone and what they say appears as text, with the words you don't know in colour. Hold a finger on the app's icon to open it at once. It is in Pratica, Leggere e ascoltare."),
+        WhatsNewNote(105, "New: Che hanno detto? The TV, the radio, the people at the next table: tap the microphone and what they say appears as text, with the words you don't know in colour. Hold a finger on the app's icon to open it at once. And a voice message too fast for you: share it from the chat with this app, hear it slowly and read it. It is in Pratica, Leggere e ascoltare."),
         WhatsNewNote(106, "New: on Sundays the day's plan sits down to lunch with the family of A tavola. And Radio can now play in a bar, with cups and voices around it, and brings back the talks you have met in Dal vivo and A tavola."),
     )
 

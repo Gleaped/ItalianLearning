@@ -109,7 +109,7 @@ fun OutsideScreen(onBack: () -> Unit) {
     }
 
     LaunchedEffect(shared) {
-        val item = shared?.takeIf { !it.isWord } ?: return@LaunchedEffect
+        val item = shared?.takeIf { !it.isWord && it.audio == null } ?: return@LaunchedEffect
         open = null
         SharedIn.done(item)
         // On the screen's own scope: taking the item ends this effect.

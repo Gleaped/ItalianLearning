@@ -1,9 +1,11 @@
 package com.gleaped.italianlearning.ui.reading
 
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.ui.components.LocalWordLookup
 import com.gleaped.italianlearning.ui.components.WordLookupRequest
@@ -11,11 +13,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Text that came from another app, through Share or the menu of a selection, until a screen takes it. */
+/** Text or a voice message that came from another app, through Share or the menu of a selection, until a screen takes it. */
 object SharedIn {
-    data class Item(val text: String, val subject: String?) {
+    data class Item(val text: String, val subject: String?, val audio: Uri? = null) {
         /** A word or two to look up, not something to read. */
-        val isWord: Boolean get() = subject == null && "://" !in text && text.trim().split(Regex("\\s+")).size <= 3
+        val isWord: Boolean get() = audio == null && subject == null && "://" !in text && text.trim().split(Regex("\\s+")).size <= 3
     }
 
     private val _waiting = MutableStateFlow<Item?>(null)
@@ -23,6 +25,13 @@ object SharedIn {
 
     /** Keeps what [intent] shares; false when it is an intent of another kind. */
     fun take(intent: Intent?): Boolean {
+        if (intent?.action == Intent.ACTION_SEND && intent.type?.startsWith("text/") != true) {
+            val audio = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+            if (audio != null) {
+                _waiting.value = Item("", null, audio)
+                return true
+            }
+        }
         val text = when (intent?.action) {
             Intent.ACTION_SEND -> intent.getCharSequenceExtra(Intent.EXTRA_TEXT)
             Intent.ACTION_PROCESS_TEXT -> intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
