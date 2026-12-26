@@ -84,7 +84,7 @@ object WritingChecker {
         Rule(Regex(w("(?:il|un|la|una)\\s+(?:amici|studenti|ragazzi|libri|giorni|anni|amiche|ragazze|case|persone)"), RegexOption.IGNORE_CASE), "A plural noun needs a plural article (i ragazzi, le persone)."),
         Rule(Regex(w("mi\\s+piace\\s+(?:i|le|gli|quei|queste|questi)"), RegexOption.IGNORE_CASE), "A plural thing liked takes “piacciono”: mi piacciono i film."),
         Rule(Regex(w("qual['’]è"), RegexOption.IGNORE_CASE), "“qual è” is written without an apostrophe."),
-        Rule(Regex(w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
+        Rule(Regex("(?<!davanti )(?<!dietro )(?<!intorno )(?<!vicino )(?<!accanto )(?<!sopra )(?<!oltre )" + w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
         Rule(Regex(w("un['’](?:amico|altro|anno|aereo|albergo|appuntamento|ufficio|uomo|albero|esempio|errore|orario|incontro|impiegato|ospedale)"), RegexOption.IGNORE_CASE), "A masculine noun takes “un”, without an apostrophe (un amico, un altro)."),
         Rule(Regex(w("(?:più meglio|più peggio|più migliore|più peggiore)"), RegexOption.IGNORE_CASE), "“meglio”, “peggio”, “migliore” and “peggiore” are already comparatives: no “più”."),
         Rule(Regex(w("pò"), RegexOption.IGNORE_CASE), "“un po’” is written with an apostrophe, not an accent."),

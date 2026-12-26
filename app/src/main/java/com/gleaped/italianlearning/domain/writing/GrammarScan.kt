@@ -261,6 +261,8 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         val noun = agreements(i + 1).filter { it.fits(article) }.map { Agreement(it.feminine ?: article.feminine, it.plural ?: article.plural) }
         if (noun.any { it.feminine == null }) return
 
+        // "fu un tempo alleata", "sono un sacco arrabbiata": an adverb of two words.
+        if (lower(i) == "un" && lower(i + 1) in setOf("tempo", "sacco")) return
         // "la casa rosso"
         if (follows(i + 2) && isAdjectiveOnly(i + 2) && !words[i + 2].capital && lower(i + 1) !in EITHER_GENDER && lower(i + 2) !in COLOURS_FIXED && lower(i + 2) !in ALSO_ADVERBS && lower(i + 2) !in NEW_PHRASE && !(spoken && lower(i + 2) == "vero") && !(lower(i + 1) in TIMES && follows(i) && lower(i - 1) in setOf("tutti", "tutte")) && !(follows(i + 3) && lower(i + 3) in SHADES) && text.getOrNull(words[i + 2].end) != '-') {
             val adjective = agreements(i + 2)
@@ -385,7 +387,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         // "noi si va": everyday Tuscan for "noi andiamo".
         val tuscan = w == "noi" && follows(i + 1) && lower(i + 1) == "si"
         // "io è meglio che vada": the sentence begins again after io.
-        val anew = lower(i + 1) == "è" && lower(i + 2) in setOf("meglio", "peggio")
+        val anew = lower(i + 1) == "è" && lower(i + 2) in setOf("meglio", "peggio", "già") || lower(i + 1) == "se"
         if (person != null && !both && !tuscan && !anew && startsClause(i)) {
             var v = i + 1
             while (follows(v) && (lower(v) in SMALL || lower(v) in Rules.BETWEEN)) v++
@@ -428,7 +430,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         if (noun.isEmpty()) return
         var v = n + 1
         if (lower(v) == "non") v++
-        if (!follows(v) || !isFinite(v)) return
+        if (!follows(v) || !isFinite(v) || words[v].capital) return
         val all = forms(v)
         val essere = hasLemma(v, setOf("essere"))
         val plural = noun.all { (it.plural ?: article.plural) == true }
@@ -1021,7 +1023,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             "numero", "pro", "via", "fronte", "fine", "capitale", "radio", "metro", "chat", "manager", "leader", "ex", "forte", "forti", "eco", "macro", "micro", "post", "vite", "assi", "asse", "emoticon", "cheesecake", "caricabatterie",
             "boss", "partner", "designer", "influencer", "blogger", "tutor", "coach", "chef", "guida", "specie", "guardia", "spia", "medico", "ministro", "sindaco", "presidente", "soprano", "vigile", "email", "mail", "rosa", "viola", "pirla",
             "media", "meme", "mango", "passatempo", "battistrada", "lavastoviglie", "lavapiatti", "zip", "console", "testimonial", "granata", "fucsia", "martini", "vodka",
-            "testimone", "preside", "rock", "serial", "carcere", "carceri", "fronti", "noce", "moto", "tempura", "portafogli", "file", "viscere", "copilota",
+            "testimone", "preside", "rock", "serial", "carcere", "carceri", "fronti", "noce", "moto", "tempura", "portafogli", "file", "viscere", "copilota", "arpione", "capoccia", "mitra", "istrice", "digitale", "neuro", "moti", "pulci",
         )
         /** "la babysitter", "il partner": people named in English. */
         val AGENT = Regex("(?:er|star)$")
@@ -1052,7 +1054,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** "dipende in gran parte dal tempo" */
         val IN_PART = setOf("gran", "grande", "parte", "buona", "larga", "ultima", "tutto", "primo", "modo", "misura", "qualche", "questo", "questi", "molti")
         val OPENERS = setOf("che", "ma", "perché", "quando", "mentre", "invece", "infatti", "però", "poi", "anche", "ieri", "oggi", "domani", "così", "quindi", "allora", "dove", "qui", "qua")
-        val COLOURS_FIXED = setOf("rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla")
+        val COLOURS_FIXED = setOf("rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla", "bilingue", "trilingue", "chiave")
         val SHADES = setOf("scuro", "chiaro", "acceso", "vivo", "pallido", "platino", "cenere", "pastello", "bottiglia", "mattone", "fuoco", "elettrico")
         val IS = setOf("è", "era", "sono", "erano")
         val DEGREE = setOf("molto", "troppo", "così", "più", "meno", "tanto", "poco", "sempre", "davvero", "veramente", "abbastanza", "proprio")
@@ -1066,7 +1068,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             "andare", "venire", "stare", "essere", "uscire", "arrivare", "partire", "tornare", "ritornare", "rimanere", "restare", "nascere", "morire", "cadere",
             "entrare", "diventare", "riuscire", "piacere", "sembrare", "succedere", "accadere", "scappare", "fuggire", "giungere", "sparire", "scomparire", "apparire", "costare", "bastare", "esistere",
         )
-        val ALWAYS_AVERE = setOf("dormire", "camminare", "viaggiare", "nuotare", "ballare", "lavorare", "telefonare", "ridere", "piangere", "cenare", "pranzare", "passeggiare", "litigare", "parlare", "mangiare", "studiare", "giocare", "guidare")
+        val ALWAYS_AVERE = setOf("dormire", "camminare", "viaggiare", "nuotare", "ballare", "lavorare", "telefonare", "ridere", "piangere", "cenare", "pranzare", "passeggiare", "litigare", "parlare", "mangiare", "studiare", "giocare")
         val ESSERE_FOR = mapOf(
             "ho" to "sono", "hai" to "sei", "ha" to "è", "abbiamo" to "siamo", "avete" to "siete", "hanno" to "sono",
             "avevo" to "ero", "avevi" to "eri", "aveva" to "era", "avevamo" to "eravamo", "avevano" to "erano",
