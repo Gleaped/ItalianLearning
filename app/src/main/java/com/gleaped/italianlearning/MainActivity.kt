@@ -140,6 +140,7 @@ class MainActivity : ComponentActivity() {
         container.appScope.launch {
             runCatching { container.whisper.release() }
             runCatching { container.parakeet.release() }
+            runCatching { container.partner.release() }
         }
         // Keep the home-screen widget in step with what was just practised.
         TodayWidget.refresh(this)

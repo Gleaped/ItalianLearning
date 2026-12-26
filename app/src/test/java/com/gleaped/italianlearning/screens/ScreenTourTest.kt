@@ -220,6 +220,9 @@ class ScreenTourTest {
             open("Inizia", scroll = false)
             shot("describe-talk")
             back()
+            open("Quattro chiacchiere", scroll = false)
+            shot("free-talk")
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

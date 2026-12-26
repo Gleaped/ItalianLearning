@@ -129,6 +129,7 @@ object Routes {
     const val DESCRIBE = "describe"
     const val MOVES = "moves"
     const val RAPID = "rapid"
+    const val FREE_TALK = "free-talk"
     const val DICTOGLOSS = "dictogloss"
     const val EARS = "ears"
     const val WALK = "walk"
@@ -495,6 +496,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onDescribe = { go(Routes.DESCRIBE) },
                             onMoves = { go(Routes.MOVES) },
                             onRapid = { go(Routes.RAPID) },
+                            onFreeTalk = { go(Routes.FREE_TALK) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                         )
                     }
@@ -519,6 +521,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onFinished = if (session?.isCurrentDrill(Routes.ASKING) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
+                }
+                composable(Routes.FREE_TALK) {
+                    com.gleaped.italianlearning.ui.conversation.FreeTalkScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.DESCRIBE) {
                     com.gleaped.italianlearning.ui.conversation.DescribeScreen(

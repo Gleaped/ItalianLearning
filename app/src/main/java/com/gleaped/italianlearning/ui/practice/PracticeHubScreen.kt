@@ -101,6 +101,7 @@ fun PracticeHubScreen(
     onDescribe: () -> Unit = {},
     onMoves: () -> Unit = {},
     onRapid: () -> Unit = {},
+    onFreeTalk: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
@@ -146,6 +147,7 @@ fun PracticeHubScreen(
         add(Drill("Dillo con altre parole", "A word you don't have: describe it until they guess it", "4 min", onDescribe))
         add(Drill("La tua mossa", "Agree, break in, change the subject, take your leave", "4 min", onMoves))
         add(Drill("A raffica", "Hear a sentence, change it at speed: ieri, penso che, te lo do", "3 min", onRapid))
+        add(Drill("Quattro chiacchiere", "Talk about anything with a partner who lives on your phone", "5 min", onFreeTalk))
         add(Drill("Reagisci al volo", "Somebody tells you something: react at once", "3 min", onReactions))
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))

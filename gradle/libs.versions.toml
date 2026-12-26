@@ -1,4 +1,5 @@
 [versions]
+litertlm = "0.21.0"
 # Toolchain set mirrors android/compose-samples (main, autumn 2026), which builds
 # AGP 9.3.1 + Gradle 9.5.0 + Kotlin 2.4.20 + KSP 2.3.12 + Room 2.8.5 together.
 agp = "9.3.1"
@@ -23,6 +24,7 @@ robolectric = "4.18.1"
 commonsCompress = "1.28.0"
 
 [libraries]
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
