@@ -59,8 +59,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 private enum class Step { INTRO, PREPARE, SPEAK, REVIEW, DONE }
@@ -92,7 +94,7 @@ fun OralScreen(
     var prompts by remember { mutableStateOf<List<OralPrompt>?>(null) }
     LaunchedEffect(Unit) {
         container.oral.load()
-        prompts = OralLog.pick(OralLog.candidates(container.content.load().units))
+        prompts = withContext(Dispatchers.Default) { OralLog.pick(OralLog.candidates(container.content.load().units)) }
     }
 
     var step by remember { mutableStateOf(Step.INTRO) }
@@ -274,7 +276,7 @@ fun OralScreen(
                     Button(
                         onClick = {
                             scope.launch {
-                                prompts = OralLog.pick(OralLog.candidates(container.content.load().units))
+                                prompts = withContext(Dispatchers.Default) { OralLog.pick(OralLog.candidates(container.content.load().units)) }
                                 index = 0
                                 roundScores.clear()
                                 step = Step.INTRO

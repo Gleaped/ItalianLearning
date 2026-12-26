@@ -65,6 +65,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
+import kotlinx.coroutines.withContext
 
 /** Feedback shown after an answer. */
 data class Feedback(
@@ -233,15 +234,18 @@ class LessonViewModel(
             speechEnabled = settings.speechNow()
             // Opened ahead, so the first mistake is explained without a wait.
             launch { container.dictionary.availability() }
-            when {
-                isMix -> loadMix()
-                isSpeak -> loadSpeak()
-                isProbe -> loadProbe()
-                isErrors -> loadErrors()
-                ruleTopicId != null -> loadRule(ruleTopicId)
-                isCheck -> loadCheck()
-                isPractice -> loadPractice()
-                else -> loadLesson()
+            // Picking a round goes through every exercise of the course and every answer ever given: not on the main thread.
+            withContext(Dispatchers.Default) {
+                when {
+                    isMix -> loadMix()
+                    isSpeak -> loadSpeak()
+                    isProbe -> loadProbe()
+                    isErrors -> loadErrors()
+                    ruleTopicId != null -> loadRule(ruleTopicId)
+                    isCheck -> loadCheck()
+                    isPractice -> loadPractice()
+                    else -> loadLesson()
+                }
             }
         }
     }
@@ -895,7 +899,9 @@ class LessonViewModel(
                 next = if (inUnit != null) {
                     running.unit to inUnit
                 } else {
-                    CourseProgress(content.course, content.units, completed, settings.unlockAllUnits, settings.startLevel).nextLesson()
+                    withContext(Dispatchers.Default) {
+                        CourseProgress(content.course, content.units, completed, settings.unlockAllUnits, settings.startLevel).nextLesson()
+                    }
                 }
             }
             _state.value = LessonUiState.Finished(

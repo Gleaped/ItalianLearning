@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +25,9 @@ import com.gleaped.italianlearning.domain.grading.SpokenAnswer
 import com.gleaped.italianlearning.speech.SpeechCapture
 import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The learner's choice to answer typed exercises aloud. It lasts while the app is open, so once
@@ -43,6 +48,8 @@ fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = f
     if (answered || settings?.speechNow() != true) return
     var unavailable by remember { mutableStateOf(false) }
     if (unavailable) return
+    val scope = rememberCoroutineScope()
+    val onAnswer by rememberUpdatedState(onHeard)
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -51,7 +58,9 @@ fun SayInstead(answered: Boolean, accepted: List<String>, allowSlip: Boolean = f
         if (SpeakAnswers.preferred) {
             SpeechCapture(
                 enabled = true,
-                onResult = { heard -> SpokenAnswer.pick(heard, accepted, allowSlip, freedom)?.let(onHeard) },
+                onResult = { heard ->
+                    scope.launch { withContext(Dispatchers.Default) { SpokenAnswer.pick(heard, accepted, allowSlip, freedom) }?.let { onAnswer(it) } }
+                },
                 onUnavailable = { unavailable = true },
             )
             TextButton(onClick = { SpeakAnswers.preferred = false }) { Text("Type instead") }

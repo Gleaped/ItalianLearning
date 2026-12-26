@@ -83,6 +83,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
 import com.gleaped.italianlearning.domain.srs.SpokenRecall
@@ -147,32 +148,37 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     fun reload() {
         loadedFor = today() to sessionCards()
         viewModelScope.launch {
-            val settings = container.settings.current()
-            // Grammar cards for lessons finished before the deck held grammar.
-            runCatching { container.learning.syncGrammarCards { container.content.unit(it) } }
-            val queue = container.learning.reviewQueue(settings.dailyNewCards, limit = sessionCards())
-            val tips = HashMap<String, GrammarTip>()
-            for (card in queue) {
-                if (Cards.kindOf(card.id) != CardKind.GRAMMAR) continue
-                val tipId = Cards.tipIdOf(card.id, card.sourceUnitId) ?: continue
-                val unit = runCatching { container.content.unit(card.sourceUnitId) }.getOrNull() ?: continue
-                val tip = unit.grammarTips.firstOrNull { it.id == tipId } ?: continue
-                // Another sentence on the same rule each time, so the card tests the rule and not the sentence.
-                tips[card.id] = tip.copy(challenge = FreshChallenge.pick(tip, FreshChallenge.pool(unit, tip), card.repetitions))
-            }
-            val waiting = (container.learning.waitingNewCardCount() - queue.count { it.firstReviewedEpochDay == null })
-                .coerceAtLeast(0)
+            val loaded = withContext(Dispatchers.Default) { queueForToday() }
             beforeLastRating = null
-            _state.value = ReviewUiState(
-                loading = false,
-                queue = queue,
-                initialSize = queue.size,
-                newWaiting = waiting,
-                tips = tips,
-                autoPlay = settings.autoPlayAudio,
-                speechEnabled = settings.speechNow(),
-            )
+            _state.value = loaded
         }
+    }
+
+    private suspend fun queueForToday(): ReviewUiState {
+        val settings = container.settings.current()
+        // Grammar cards for lessons finished before the deck held grammar.
+        runCatching { container.learning.syncGrammarCards { container.content.unit(it) } }
+        val queue = container.learning.reviewQueue(settings.dailyNewCards, limit = sessionCards())
+        val tips = HashMap<String, GrammarTip>()
+        for (card in queue) {
+            if (Cards.kindOf(card.id) != CardKind.GRAMMAR) continue
+            val tipId = Cards.tipIdOf(card.id, card.sourceUnitId) ?: continue
+            val unit = runCatching { container.content.unit(card.sourceUnitId) }.getOrNull() ?: continue
+            val tip = unit.grammarTips.firstOrNull { it.id == tipId } ?: continue
+            // Another sentence on the same rule each time, so the card tests the rule and not the sentence.
+            tips[card.id] = tip.copy(challenge = FreshChallenge.pick(tip, FreshChallenge.pool(unit, tip), card.repetitions))
+        }
+        val waiting = (container.learning.waitingNewCardCount() - queue.count { it.firstReviewedEpochDay == null })
+            .coerceAtLeast(0)
+        return ReviewUiState(
+            loading = false,
+            queue = queue,
+            initialSize = queue.size,
+            newWaiting = waiting,
+            tips = tips,
+            autoPlay = settings.autoPlayAudio,
+            speechEnabled = settings.speechNow(),
+        )
     }
 
     /** A short session asks for fewer cards than the day allows; 0 for no limit. */
@@ -263,31 +269,33 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun submit(s: ReviewUiState, rating: Rating) {
         val card = s.current ?: return
-        // Hide the rating buttons immediately so a double tap cannot rate twice.
-        _state.value = s.copy(revealed = false, grammarDone = false, grammarFeedback = null)
+        val rest = s.queue.drop(1)
+        val again = rating == Rating.AGAIN
+        val reviewed = s.reviewed + 1
+        val moved = s.copy(
+            queue = rest,
+            revealed = false,
+            grammarDone = false,
+            grammarFeedback = null,
+            reviewed = reviewed,
+            // A pause after every full set, so a long queue comes in manageable pieces.
+            setBreak = (rest.isNotEmpty() || again) && reviewed % SET_SIZE == 0,
+            canUndo = false,
+        )
+        // The next card at once, without waiting for the storage. Only the very last card, when it is to come back, has to wait for its new dates.
+        _state.value = if (rest.isEmpty() && again) s.copy(revealed = false, grammarDone = false, grammarFeedback = null) else moved
         GuidedSessionHolder.touch()
         saving.launch {
             val updated = container.learning.review(card, rating)
             // A word that used to slip and was still there on a later day is worth showing at the end of the session.
             val slipped = card.lapses > 0 || (card.repetitions == 0 && card.lastReviewedEpochDay != null)
-            if (slipped && card.lastReviewedEpochDay != today() && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
+            if (slipped && card.lastReviewedEpochDay != today() && !again && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
                 GuidedSessionHolder.note { it.withLearned("${card.front}: ${card.back}") }
             }
-            val rest = s.queue.drop(1)
-            // Cards marked "Again" come back at the end of this session.
-            val queue = if (rating == Rating.AGAIN) rest + updated else rest
-            val reviewed = s.reviewed + 1
             beforeLastRating = s to card
-            _state.value = s.copy(
-                queue = queue,
-                revealed = false,
-                grammarDone = false,
-                grammarFeedback = null,
-                reviewed = reviewed,
-                // A pause after every full set, so a long queue comes in manageable pieces.
-                setBreak = queue.isNotEmpty() && reviewed % SET_SIZE == 0,
-                canUndo = true,
-            )
+            val now = if (rest.isEmpty() && again) moved else _state.value
+            // Cards marked "Again" come back at the end of this session.
+            _state.value = now.copy(queue = if (again) now.queue + updated else now.queue, canUndo = true)
         }
     }
 

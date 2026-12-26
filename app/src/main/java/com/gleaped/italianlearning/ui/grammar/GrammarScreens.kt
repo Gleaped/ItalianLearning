@@ -252,7 +252,9 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
         value = container.content.course().units.associate { it.id to it.title }
     }
     val questions by produceState(0, container, topicId) {
-        value = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(container.content.load().units.values, topicId).size
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(container.content.load().units.values, topicId).size
+        }
     }
 
     Scaffold(

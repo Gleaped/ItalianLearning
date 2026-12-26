@@ -26,20 +26,29 @@ object SameAnswer {
     data class Match(val note: String? = null, val accentsOff: Boolean = false)
 
     /** Null when [input] is not simply another way to write [answer]. */
-    fun match(input: String, answer: String, freedom: Freedom): Match? {
-        if (freedom == Freedom.NONE) return null
-        if (freedom == Freedom.ENGLISH) return if (sameEnglish(input, answer)) Match() else null
-        return same(input, answer, freedom) ?: turned(answer)?.let { same(input, it, freedom) }
+    fun match(input: String, answer: String, freedom: Freedom): Match? = matcher(input, freedom)(answer)
+
+    /** [match] for one [input] against many answers: a translation can have a thousand, and the learner is waiting. */
+    fun matcher(input: String, freedom: Freedom): (String) -> Match? = when (freedom) {
+        Freedom.NONE -> { _ -> null }
+        Freedom.ENGLISH -> {
+            val said = english(input)
+            val match = { answer: String -> if (sameEnglish(said, english(answer))) Match() else null }
+            match
+        }
+        else -> {
+            val said = italian(input, freedom)
+            val plain = said.map(AnswerNormalizer::stripAccents)
+            val same = { answer: String -> same(said, plain, italian(answer, freedom)) }
+            val match = { answer: String -> same(answer) ?: turned(answer)?.let(same) }
+            match
+        }
     }
 
-    private fun same(input: String, answer: String, freedom: Freedom): Match? {
-        val a = italian(input, freedom)
-        val b = italian(answer, freedom)
+    private fun same(a: List<String>, plainA: List<String>, b: List<String>): Match? {
         if (a.isEmpty() || b.isEmpty()) return null
         compare(a, b)?.let { return it }
-        val plainA = a.map { AnswerNormalizer.stripAccents(it) }
-        val plainB = b.map { AnswerNormalizer.stripAccents(it) }
-        return compare(plainA, plainB)?.copy(accentsOff = true)
+        return compare(plainA, b.map(AnswerNormalizer::stripAccents))?.copy(accentsOff = true)
     }
 
     // ---- Italian ----
@@ -164,6 +173,7 @@ object SameAnswer {
     private fun phrases(words: List<String>): List<String> {
         var out = words
         for ((from, to) in PHRASES) {
+            if (from[0] !in out) continue
             val at = (0..out.size - from.size).firstOrNull { out.subList(it, it + from.size) == from } ?: continue
             out = out.take(at) + to + out.drop(at + from.size)
         }
@@ -176,7 +186,7 @@ object SameAnswer {
         listOf("per", "favore"), listOf("ogni", "giorno"), listOf("di", "solito"),
         listOf("oggi"), listOf("domani"), listOf("ieri"), listOf("stasera"), listOf("stamattina"), listOf("ora"),
         listOf("domani", "mattina"), listOf("domani", "sera"), listOf("ieri", "sera"), listOf("ieri", "mattina"),
-    )
+    ).sortedByDescending { it.size }
 
     private fun italian(text: String, freedom: Freedom): List<String> {
         val raw = AnswerDiff.words(text).map { it.key }.let { if (freedom == Freedom.MEANING) phrases(it) else it }
@@ -197,7 +207,7 @@ object SameAnswer {
         }
         if (freedom == Freedom.MEANING || freedom == Freedom.FORM) {
             // The longest phrase first, so "domani mattina" moves as one.
-            MOVABLE.sortedByDescending { it.size }.firstOrNull { p -> out.size > p.size + 1 && (out.takeLast(p.size) == p || out.take(p.size) == p) }
+            MOVABLE.firstOrNull { p -> out.size > p.size + 1 && (out.takeLast(p.size) == p || out.take(p.size) == p) }
                 ?.let { p -> out = if (out.take(p.size) == p) out else p + out.dropLast(p.size) }
         }
         return out
@@ -263,24 +273,23 @@ object SameAnswer {
         "hope", "hopes", "hoped", "suppose", "guess", "sure", "glad", "afraid", "me", "him", "her", "us", "them", "seems",
     )
 
+    private val SHORT_FORMS = listOf(
+        "\\bcan't\\b|\\bcannot\\b" to "can not", "\\bwon't\\b|\\bshan't\\b" to "will not", "n't\\b" to " not", "\\blet's\\b" to "let us",
+        "'m\\b" to " am", "'re\\b" to " are", "'ve\\b" to " have", "'ll\\b" to " will", "'s\\b" to " @s", "'d\\b" to " @d",
+    ).map { (short, full) -> Regex(short) to full }
+    private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}@]+")
+
     private fun english(text: String): List<String> {
-        val s = AnswerNormalizer.normalize(text)
-            .replace(Regex("\\bcan't\\b|\\bcannot\\b"), "can not")
-            .replace(Regex("\\bwon't\\b|\\bshan't\\b"), "will not")
-            .replace(Regex("n't\\b"), " not")
-            .replace(Regex("\\blet's\\b"), "let us")
-            .replace(Regex("'m\\b"), " am").replace(Regex("'re\\b"), " are").replace(Regex("'ve\\b"), " have").replace(Regex("'ll\\b"), " will")
-            .replace(Regex("'s\\b"), " @s").replace(Regex("'d\\b"), " @d")
-        return s.split(Regex("[^\\p{L}\\p{N}@]+")).filter { it.isNotEmpty() }.map { SPELLING[it] ?: it }
+        var s = AnswerNormalizer.normalize(text)
+        if ('\'' in s || "cannot" in s) for ((short, full) in SHORT_FORMS) s = short.replace(s, full)
+        return s.split(NOT_A_WORD).filter { it.isNotEmpty() }.map { SPELLING[it] ?: it }
     }
 
     private fun sameWord(x: String, y: String): Boolean = x == y ||
         (x == "@s" && (y == "is" || y == "has")) || (y == "@s" && (x == "is" || x == "has")) ||
         (x == "@d" && (y == "would" || y == "had")) || (y == "@d" && (x == "would" || x == "had"))
 
-    private fun sameEnglish(input: String, answer: String): Boolean {
-        val a = english(input)
-        val b = english(answer)
+    private fun sameEnglish(a: List<String>, b: List<String>): Boolean {
         var i = 0
         var j = 0
         while (i < a.size || j < b.size) {
