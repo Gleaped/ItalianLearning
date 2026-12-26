@@ -219,7 +219,7 @@ private fun Meeting(
         // Tu to somebody who is Lei is told once, where it happens.
         val address = if (r.wrongAddress && !addressed) (if (person.lei) "With ${person.name} it's Lei, not tu." else "With ${person.name} it's tu, not Lei.") else null
         if (address != null) addressed = true
-        talk.learnerSays(words, r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" } ?: address)
+        talk.learnerSays(words, address, r.corrections)
         if (r.kind == AskReply.Kind.ANSWER && r.corrections.isEmpty()) GuidedSessionHolder.note { it.withSaid(words, aloud = true) }
         r.found?.let { answers[it] = r.lines.first() }
         r.asked?.let { asked ->

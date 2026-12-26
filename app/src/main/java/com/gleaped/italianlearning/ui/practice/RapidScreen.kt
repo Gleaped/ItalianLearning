@@ -97,7 +97,9 @@ fun RapidScreen(
     var listenNow by remember { mutableIntStateOf(0) }
     // Each sentence and each answer read aloud has its number, so that what was cut short starts nothing.
     var beat by remember { mutableIntStateOf(0) }
-    val aloud = settings?.speechNow() == true
+    // Whoever types goes on typing from one sentence to the next.
+    val typing = remember(settings?.speechNow()) { mutableStateOf(settings?.speechNow() == false) }
+    val aloud = settings?.speechNow() == true && !typing.value
 
     DisposableEffect(Unit) { onDispose { tts.stop() } }
     KeepScreenOn(phase == RapidPhase.RUNNING && !paused)
@@ -257,6 +259,7 @@ fun RapidScreen(
                             onSilence = { answer(line, emptyList()) },
                             onFailure = { pause() },
                             patience = Patience.REPEATING,
+                            typingChosen = typing,
                             between = {
                                 if (!shown) TextButton(onClick = { shown = true }) { Text("Show the words") }
                                 TextButton(onClick = { pause() }) { Text("Pausa") }

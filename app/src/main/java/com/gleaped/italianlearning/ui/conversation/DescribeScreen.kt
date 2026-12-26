@@ -39,6 +39,7 @@ import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
 import com.gleaped.italianlearning.domain.conversation.DescribeReply
 import com.gleaped.italianlearning.domain.conversation.DescribeWord
 import com.gleaped.italianlearning.domain.conversation.DescribingEngine
+import com.gleaped.italianlearning.domain.conversation.LearnerErrors
 import com.gleaped.italianlearning.domain.conversation.PartnerLines
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
@@ -180,7 +181,7 @@ private fun Guessing(
         GuidedSessionHolder.touch()
         said += heard
         val r = engine.respond(alternatives)
-        talk.learnerSays(heard)
+        talk.learnerSays(heard, slips = LearnerErrors.find(heard))
         talk.partnerSays(r.lines, slow = r.slow)
         when (r.kind) {
             DescribeReply.Kind.GUESSED -> {

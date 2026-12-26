@@ -29,12 +29,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.domain.conversation.Correction
+import com.gleaped.italianlearning.domain.conversation.SayAgain
+import com.gleaped.italianlearning.domain.conversation.SecondGo
+import com.gleaped.italianlearning.domain.phrases.Phrase
 import com.gleaped.italianlearning.domain.speech.Patience
 import com.gleaped.italianlearning.speech.SpeechFocus
 import com.gleaped.italianlearning.speech.TtsManager
 import com.gleaped.italianlearning.ui.components.KeepScreenOn
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.lesson.SpeakOrType
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -47,6 +52,9 @@ private const val MIC_DELAY_MS = 250L
 private const val QUIET_MS = 4_000L
 private const val QUIET_STEP_MS = 400L
 
+/** So many slips of one talk come back in "Parla". */
+private const val MAX_KEPT = 2
+
 /**
  * A talk with one partner: what was said, the partner's voice, and with hands-free the microphone that opens after
  * each of their turns. The words come from elsewhere: "Fai tu le domande" and the free conversation both use it.
@@ -55,6 +63,10 @@ class Talk internal constructor(
     private val tts: TtsManager,
     private val scope: CoroutineScope,
     val partnerIsMan: Boolean,
+    /** Whatever the learner says goes to their repertoire; the phrases new to it come back. */
+    private val counted: suspend (String) -> List<Phrase>,
+    /** A slip, to be said right on another day. */
+    private val keep: (SecondGo) -> Unit,
 ) {
     internal val messages = mutableStateListOf<Message>()
     internal var handsFree by mutableStateOf(false)
@@ -67,6 +79,7 @@ class Talk internal constructor(
     internal var awaiting by mutableIntStateOf(0)
     private var silences = 0
     private var lastLine = ""
+    private var kept = 0
 
     fun partnerSays(lines: List<String>, slow: Boolean = false, aloud: Boolean = true) {
         val said = lines.filter { it.isNotBlank() }
@@ -80,17 +93,21 @@ class Talk internal constructor(
     }
 
     /** The learner has spoken; the microphone waits until the partner has answered. */
-    fun learnerSays(text: String, note: String? = null) {
+    fun learnerSays(text: String, note: String? = null, slips: List<Correction> = emptyList()) {
         tts.stop()
         awaiting = 0
         silences = 0
         paused = false
-        messages.add(Message(Who.YOU, text, note))
+        messages.add(Message(Who.YOU, text, slips.firstOrNull()?.let { "Si dice: “${it.better}”" } ?: note))
+        if (slips.isNotEmpty() && lastLine.isNotBlank() && kept++ < MAX_KEPT) keep(SecondGo(lastLine, slips.first().said, SayAgain.repaired(text, slips), slips.first().better, partnerIsMan))
+        scope.launch { counted(text).forEach { messages.add(Message(Who.PHRASE, "Nuova nel tuo repertorio: “${it.it}”", it.en)) } }
     }
 
     private fun speak(lines: List<String>, slow: Boolean) {
         val mine = ++turn
         awaiting = mine
+        // Back to nothing: a microphone new on the screen would take the last number for a new one, and hear the partner.
+        listenNow = 0
         tts.speakSequence(lines, slow = slow, second = partnerIsMan) {
             scope.launch {
                 delay(MIC_DELAY_MS)
@@ -124,7 +141,13 @@ fun rememberTalk(key: Any?, partnerIsMan: Boolean, over: Boolean): Talk {
     val tts = container.tts
     val scope = rememberCoroutineScope()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    val talk = remember(key) { Talk(tts, scope, partnerIsMan) }
+    val talk = remember(key) {
+        Talk(
+            tts, scope, partnerIsMan,
+            counted = { container.phrases.record(it).firsts },
+            keep = { go -> container.appScope.launch { container.sayAgain.add(listOf(go), LocalDate.now().toEpochDay()) } },
+        )
+    }
     val live = settings?.handsFree == true && settings?.speechNow() == true && !over
     LaunchedEffect(talk, live) { talk.handsFree = live }
     val current by rememberUpdatedState(talk)
@@ -178,6 +201,8 @@ fun TalkView(
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val scroll = rememberScrollState()
     val revealed = remember(talk) { mutableStateListOf<Int>() }
+    // Whoever types goes on typing, also after a turn in which there was nothing to answer.
+    val typing = remember(settings?.speechNow()) { mutableStateOf(settings?.speechNow() == false) }
     LaunchedEffect(talk.messages.size, talk.messages.lastOrNull(), asking) {
         delay(80)
         if (talk.messages.size > 1) scroll.animateScrollTo(scroll.maxValue)
@@ -222,6 +247,7 @@ fun TalkView(
                     onFailure = { if (talk.handsFree) talk.pause() },
                     between = between,
                     skipLabel = skipLabel,
+                    typingChosen = typing,
                 )
             }
         }
