@@ -61,4 +61,11 @@ class PrepositionsTest {
         assertEquals(10, PrepositionDrill.round(gaps, PrepMode.JOIN, Random(1)).count { it.sentence.contains(" + ") })
         assertEquals(0, PrepositionDrill.round(gaps, PrepMode.USE, Random(1)).count { it.sentence.contains(" + ") })
     }
+
+    @Test
+    fun theJoinedFormAloneIsEnough() {
+        val q = PrepositionDrill.joinQuestion(Random(2))
+        assertEquals(2, q.blanks[0].size)
+        q.blanks[0].forEach { assertTrue(it, PrepositionDrill.check(listOf(it), q)[0]) }
+    }
 }

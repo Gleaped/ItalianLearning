@@ -1,7 +1,9 @@
 package com.gleaped.italianlearning.domain.practice
 
 import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
+import com.gleaped.italianlearning.domain.grading.SameAnswer
 import com.gleaped.italianlearning.domain.grading.Verdict
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -112,7 +114,9 @@ object Traps {
         if (result.verdict != Verdict.WRONG) return result.verdict
         val typed = AnswerNormalizer.stripAccents(AnswerNormalizer.withoutPunctuation(input))
         if (trap.wrong.any { AnswerNormalizer.stripAccents(AnswerNormalizer.withoutPunctuation(it)) == typed }) return Verdict.WRONG
-        return null
+        // The same sentence with "io", or with another everyday word: "ho freddo ora" for "adesso ho freddo".
+        if (trap.wrong.any { SameAnswer.match(input, it, Freedom.MEANING) != null }) return null
+        return Verdict.CORRECT.takeIf { SameAnswer.match(input, trap.right, Freedom.MEANING)?.accentsOff == false }
     }
 
     fun disarmed(states: Map<String, TrapState>): Int = states.values.count { it.box >= DISARMED }

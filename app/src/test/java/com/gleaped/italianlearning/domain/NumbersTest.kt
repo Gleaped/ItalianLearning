@@ -97,4 +97,12 @@ class NumbersTest {
         items.filter { it.shown == "1:30" }.forEach { assertEquals("l'una e mezza", it.spoken) }
         items.filter { it.shown == "12:50" }.forEach { assertEquals("l'una meno dieci", it.spoken) }
     }
+
+    @Test
+    fun aBigPriceMayBeWrittenWithThePointOfTheThousands() {
+        val price = NumberDrill.priceItem(1200, 50)
+        listOf("1.200,50", "1200,50", "1200.50", "1200,5 €").forEach { assertTrue(it, NumberDrill.check(it, price)) }
+        assertTrue(NumberDrill.check("1.200", NumberDrill.priceItem(1200, 0)))
+        assertTrue(NumberDrill.check("3.50", NumberDrill.priceItem(3, 50)))
+    }
 }

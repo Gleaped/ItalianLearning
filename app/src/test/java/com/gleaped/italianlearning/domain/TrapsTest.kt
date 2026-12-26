@@ -78,4 +78,15 @@ class TrapsTest {
         assertEquals(setOf("C1", "B2"), levels.toSet())
         assertEquals(setOf("A1", "A2"), Traps.round(bank, emptyMap(), today = 100, size = 8, random = Random(3), level = "A2").map { it.trap.level }.toSet())
     }
+
+    @Test
+    fun anotherEverydayWordIsRightButNeverTheTrap() {
+        bank.forEach { t ->
+            assertEquals(t.id, Verdict.CORRECT, Traps.gradeWritten(t.right, t))
+            t.wrong.forEach { w -> assertTrue("${t.id}: $w", Traps.gradeWritten(w, t) != Verdict.CORRECT) }
+        }
+        val trap = Trap(id = "x", kind = "SAYING", level = "A1", en = "I'm cold now.", right = "Adesso ho freddo.", wrong = listOf("Adesso sono freddo."), why = "y")
+        assertEquals(Verdict.CORRECT, Traps.gradeWritten("Io ora ho freddo", trap) ?: Traps.gradeWritten("Ora ho freddo", trap))
+        assertEquals(Verdict.WRONG, Traps.gradeWritten("Adesso sono freddo", trap))
+    }
 }

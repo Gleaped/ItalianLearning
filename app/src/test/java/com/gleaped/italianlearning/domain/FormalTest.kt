@@ -41,4 +41,15 @@ class FormalTest {
         assertEquals(FormalDrill.ROUND, mixed.size)
         pairs.forEach { p -> p.lei.forEach { assertEquals(it, Verdict.CORRECT, FormalDrill.check(it, FormalDrill.question(p, true)).first) } }
     }
+
+    @Test
+    fun sayingThePronounIsRightTooButTheOtherFormIsNot() {
+        val come = pairs.first { it.tu == "Come stai?" }
+        val lei = FormalDrill.question(come, toLei = true)
+        listOf("Lei come sta?", "Come sta Lei?", "come sta, lei?").forEach { assertEquals(it, Verdict.CORRECT, FormalDrill.check(it, lei).first) }
+        listOf("Lei come stai?", "Come stai?").forEach { assertEquals(it, Verdict.WRONG, FormalDrill.check(it, lei).first) }
+        assertEquals(Verdict.CORRECT, FormalDrill.check("Tu come stai?", FormalDrill.question(come, toLei = false)).first)
+        // The sentence handed back as it was is never right.
+        pairs.forEach { p -> assertEquals(p.tu, Verdict.WRONG, FormalDrill.check(p.tu, FormalDrill.question(p, true)).first) }
+    }
 }
