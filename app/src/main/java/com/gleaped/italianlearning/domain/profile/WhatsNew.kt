@@ -85,6 +85,7 @@ object WhatsNew {
         WhatsNewNote(112, "New: Dillo con altre parole, also in Parlare. You see a word in English and describe it in Italian until Chiara or Marco guesses it, which is what keeps a real conversation going when a word is missing. Both take turns in the plan of the day."),
         WhatsNewNote(113, "New: La tua mossa, in Parlare too: the small phrases that steer a conversation. Agree, disagree politely, buy time, break in, change the subject, take your leave, each at the moment it is needed."),
         WhatsNewNote(114, "New: A raffica, eight sentences and one change, with no tapping: Oggi mangio a casa, ieri ho mangiato a casa. For the forms you know but do not yet have ready when you speak, from the passato prossimo to se l'avessi saputo."),
+        WhatsNewNote(115, "New: three short lessons on keeping a conversation alive: a question from their own words (A2), getting round a missing word (B1), and Scusa se ti interrompo (B2). Find them in the course among the speaking units."),
     )
 
     /** The newest note the learner has not dismissed yet. */
