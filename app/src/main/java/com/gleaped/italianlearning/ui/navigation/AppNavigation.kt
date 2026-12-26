@@ -510,7 +510,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.reading.OutsideScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.OVERHEARD) {
-                    com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { go(Routes.OUTSIDE) })
+                    com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
                 }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })

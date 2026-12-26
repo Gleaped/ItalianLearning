@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -17,6 +18,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -30,11 +33,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.LiveLadder
@@ -48,6 +54,7 @@ import com.gleaped.italianlearning.speech.LiveStudio
 import com.gleaped.italianlearning.speech.LiveTake
 import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.components.LookupHint
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
@@ -262,23 +269,20 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
 
     val right = talk.questions.withIndex().count { (i, x) -> picked[i] == x.right }
     VerdictLine(if (right == talk.questions.size) "Non ti è sfuggito niente!" else "$right su ${talk.questions.size}", good = right * 2 > talk.questions.size)
-    Text("Tap a line to hear it alone.", style = MaterialTheme.typography.bodyMedium)
+    LookupHint()
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 8.dp)) {
             talk.turns.forEachIndexed { i, turn ->
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable(onClickLabel = "Hear this line") { tts.playFiles(listOf(ready.clean[i]), LINE_SPEED) }
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        TableTalks.PEOPLE.getValue(turn.voice).name,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(turn.text, style = MaterialTheme.typography.bodyLarge)
+                val name = TableTalks.PEOPLE.getValue(turn.voice).name
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+                        Text(name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                        // A long press looks a word up, so hearing the line has a button of its own.
+                        LookupText(turn.text)
+                    }
+                    IconButton(onClick = { tts.playFiles(listOf(ready.clean[i]), LINE_SPEED) }) {
+                        Icon(painterResource(R.drawable.ic_volume), contentDescription = "Hear $name")
+                    }
                 }
             }
         }

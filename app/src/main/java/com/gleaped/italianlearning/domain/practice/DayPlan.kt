@@ -418,6 +418,8 @@ object DayPlan {
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
+            // Whoever has time left may as well spend it among Italians.
+            SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]
@@ -433,6 +435,7 @@ object DayPlan {
     const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
     const val TABLE_ROUTE = "table"
+    const val REAL_ROUTE = "real"
 
     /** So many days between sessions is once a week. */
     private const val WEEKLY_GAP = 5

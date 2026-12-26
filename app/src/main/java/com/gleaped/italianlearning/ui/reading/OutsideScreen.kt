@@ -161,7 +161,7 @@ fun OutsideScreen(onBack: () -> Unit) {
             Text("Il tuo italiano, fuori da qui", style = MaterialTheme.typography.titleLarge)
             Text(
                 "Paste any Italian you want to understand: an article, a message, a recipe, song lyrics, the subtitles of a film. Or the address of a page. " +
-                    "In your browser, tap Share and choose Leggi in Italiano.",
+                    "In your browser, tap Share and choose Leggi in Italiano. For a sign, a letter or a menu, copy the words with your phone's camera and paste them.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             OutlinedTextField(
