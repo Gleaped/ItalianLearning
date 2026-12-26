@@ -20,6 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         model: [E2B, E4B]
+        temperature: [0.2, 0.6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,4 +32,4 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/m.litertlm" "https://huggingface.co/litert-community/gemma-4-${{ matrix.model }}-it-litert-lm/resolve/main/gemma-4-${{ matrix.model }}-it.litertlm"
           ls -l "$RUNNER_TEMP/m.litertlm" && sha256sum "$RUNNER_TEMP/m.litertlm"
       - name: Talk
-        run: python3 -u tools/partner/lab.py "$RUNNER_TEMP/m.litertlm"
+        run: python3 -u tools/partner/lab.py "$RUNNER_TEMP/m.litertlm" ${{ matrix.temperature }}

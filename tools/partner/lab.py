@@ -1,7 +1,7 @@
 """Talks to a phone-sized language model as a learner of Italian would, and prints what it answers.
 
 Run by .github/workflows/partner-lab.yml, since the model lives on Hugging Face.
-usage: lab.py model.litertlm
+usage: lab.py model.litertlm [temperature] [correct]
 """
 import json
 import re
@@ -10,16 +10,11 @@ import time
 
 import litert_lm
 
-RULES = """Sei {name}, {who}. Stai chiacchierando a voce con una persona che impara l'italiano (livello {level}).
-Regole:
-- Parla solo italiano, come si parla davvero tra amici: frasi brevi, naturali, dando del tu.
-- Rispondi con una o due frasi, al massimo 30 parole. Prima reagisci a quello che ha detto, poi aggiungi qualcosa di tuo o fai una domanda. Una domanda sola, e non sempre.
-- {style}
-- Non correggere gli errori e non parlare di grammatica. Se una frase è sbagliata ma si capisce, usa tu la forma giusta nella tua risposta.
-- Se non capisci, chiedi che cosa voleva dire.
-- Se chiede una parola in italiano, dagliela subito e continua a chiacchierare.
-- Niente elenchi, niente emoji, niente asterischi: le tue parole vengono lette ad alta voce.
-- Hai una vita tua: ricordi, gusti, opinioni. Non dire mai di essere un assistente o un'intelligenza artificiale, a meno che non te lo chieda sul serio."""
+RULES = """Sei {name}, {who}. Fai due chiacchiere al telefono con {learner}, che sta imparando l'italiano.
+Parla come un madrelingua a un amico: italiano corretto, frasi brevi, dando del tu. {style}
+Rispondi sempre con una o due frasi. Prima reagisci a quello che ha detto, poi racconta qualcosa di tuo oppure fai una domanda che nasce dalle sue parole.
+Non ripetere le sue parole, non cambiare argomento di colpo, non correggere gli errori e non parlare di grammatica.
+Scrivi solo le parole che dici, senza elenchi, asterischi o emoji."""
 
 STYLE = {
     "A2": "Usa parole comuni e frasi molto semplici, al presente o al passato prossimo.",
@@ -58,7 +53,20 @@ TALKS = [
         "mah forse hai ragione però il traffico mi fa impazzire",
         "raccontami qualcosa di te quando eri bambina dove vivevi",
         "che bello e poi perché ti sei trasferita",
-        "scusa ma tu sei una persona vera",
+    ]),
+    ("B1", GIULIA, "Allora, domenica che fai di bello?", [
+        "non lo so forse vado al mare con i miei amici se fa bel tempo",
+        "andiamo in macchina ci vuole un'ora più o meno",
+        "sì so nuotare ma l'acqua adesso è troppo fredda preferisco mangiare il pesce",
+        "la settimana scorsa ho cucinato le vongole ma non erano buone ho messo troppo sale",
+        "hai un consiglio per me",
+        "va bene ci provo e il tuo gatto come sta",
+        "io ho avuto un cane quando ero piccolo si chiamava rex",
+        "è morto due anni fa",
+        "sì mi manca molto adesso vorrei prendere un altro cane ma il mio appartamento è piccolo",
+        "la padrona di casa dice di no",
+        "che cosa mi racconti del tuo lavoro",
+        "quale libro mi consigli per imparare l'italiano",
     ]),
 ]
 
@@ -89,6 +97,11 @@ Se un italiano la direbbe così, rispondi solo: OK
 Altrimenti scrivi solo la frase corretta, cambiando il meno possibile. Nessuna spiegazione."""
 
 
+TEMPERATURE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.6
+SAMPLER = litert_lm.SamplerConfig(temperature=TEMPERATURE, top_p=0.9, top_k=40, seed=7)
+CORRECT = len(sys.argv) > 3
+
+
 def text(m):
     return "".join(c.get("text", "") for c in m.get("content", [])) if isinstance(m, dict) else str(m)
 
@@ -98,20 +111,20 @@ def main():
     engine = litert_lm.Engine(sys.argv[1], backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
     with engine:
         for level, who, opening, turns in TALKS:
-            system = RULES.format(level=level, style=STYLE[level], **who)
+            system = RULES.format(style=STYLE[level], learner="un amico straniero", **who)
             print(f"\n=== {who['name']} {level}\n< {opening}")
             first = [
                 {"role": "system", "content": [{"type": "text", "text": system}]},
                 {"role": "user", "content": [{"type": "text", "text": "Ciao!"}]},
                 {"role": "assistant", "content": [{"type": "text", "text": opening}]},
             ]
-            with engine.create_conversation(messages=first) as c:
+            with engine.create_conversation(messages=first, sampler_config=SAMPLER) as c:
                 for t in turns:
                     at = time.time()
                     reply = text(c.send_message(t))
                     print(f"> {t}\n< {reply.strip()}   [{time.time() - at:.1f}s, {len(reply.split())} parole]")
         print("\n=== correzioni")
-        for s in SLIPS:
+        for s in SLIPS if CORRECT else []:
             with engine.create_conversation(messages=[{"role": "system", "content": [{"type": "text", "text": FIX}]}]) as c:
                 print(f"> {s}\n< {text(c.send_message(s)).strip()}")
 
