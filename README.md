@@ -71,6 +71,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   half the way to what they show (0.5 to 1.8 of the usual growth), then watches again. In a simulated year this keeps recall
   at the chosen 90% for people who forget twice as fast or remember twice as long, where the fixed pace gave 84% and 95%.
   *Follow my memory* in Settings, Studio, turns it off.
+- **The word that was missing** — an English word in the diary or a writing task ("Devo [to lend] la macchina") is answered with the
+  Italian one, and one tap adds it to Ripasso (`domain/writing/MissingWords.kt`).
 - **Words in use** — the dictionary forms of what the learner says and writes are counted once a day (`domain/words/ActiveWords.kt`,
   words.txt, in backups). *Una frase tua* takes known words that have never come out and asks for one true sentence with each;
   Progressi shows how many words are used beside how many are known.

@@ -16,6 +16,9 @@ object EnglishSearch {
     /** The word to look for: lowercase, without "to" or an article. */
     fun term(query: String): String = LEAD.replace(query.trim().lowercase(), "").trim()
 
+    /** Whether one of the first meanings of [row] is [english] itself, not only a longer one that mentions it. */
+    fun means(english: String, row: LemmaRow): Boolean = distance(term(english), row) < MENTION - 1
+
     fun rank(term: String, rows: List<LemmaRow>): List<LemmaRow> = rows
         .map { it to distance(term, it) }
         .filter { it.second < NO_MATCH }
