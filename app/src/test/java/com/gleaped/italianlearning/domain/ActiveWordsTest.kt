@@ -54,6 +54,9 @@ class ActiveWordsTest {
     fun newWordsOfTheWeek() {
         val uses = mapOf("a" to PhraseUse(1, 100), "b" to PhraseUse(1, 93), "c" to PhraseUse(2, 100), "d" to PhraseUse(1, 97))
         assertEquals(listOf("a", "d"), ActiveWords.fresh(uses, today = 100))
+        assertTrue(ActiveWords.firstsToday(uses, 100).isEmpty())
+        val many = (0..ActiveWords.ENOUGH_FOR_FIRSTS).associate { "w$it" to PhraseUse(4, 90) }
+        assertEquals(listOf("a"), ActiveWords.firstsToday(many + uses, 100))
     }
 
     @Test

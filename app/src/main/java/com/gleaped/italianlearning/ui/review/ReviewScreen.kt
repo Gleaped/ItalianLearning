@@ -54,6 +54,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -101,6 +102,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
+import com.gleaped.italianlearning.domain.srs.OtherWord
 import com.gleaped.italianlearning.domain.srs.SpokenRecall
 import com.gleaped.italianlearning.speech.SpeechCapture
 
@@ -615,6 +617,9 @@ private fun ProduceCard(
                 )
             }
         }
+        val wrong = spoken?.let { it.heard.takeIf { _ -> it.verdict == Verdict.WRONG } }
+            ?: typed.takeIf { spoken == null && it.isNotBlank() && gradeTyped(it) == Verdict.WRONG }
+        if (wrong != null) OtherWordLine(wrong, right = card.front, back = card.back)
         RatingChoices(onRate = vm::rate, whenBack = whenBack, newWord = card.isNew)
     } else {
         if (state.speechEnabled && !micOff) {
@@ -639,6 +644,16 @@ private fun ProduceCard(
         CheckButton(enabled = true, onClick = vm::reveal, label = if (typed.isBlank()) "Show answer" else "Check")
         if (state.canUndo) UndoButton(vm::undo)
     }
+}
+
+/** What the wrong answer means, when it is a word of its own: it keeps the two apart the next time. */
+@Composable
+private fun OtherWordLine(answer: String, right: String, back: String) {
+    val dictionary = LocalAppContainer.current.dictionary
+    val note by produceState<String?>(null, answer, right) {
+        value = OtherWord.asked(answer)?.let { dictionary.entryFor(it) }?.let { OtherWord.note(it, right, back) }
+    }
+    note?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
 }
 
 /** A grammar tip's quick challenge; the result rates the card, so there is nothing to self-assess. */

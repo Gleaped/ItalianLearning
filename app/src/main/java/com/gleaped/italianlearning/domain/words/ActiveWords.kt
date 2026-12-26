@@ -52,6 +52,13 @@ object ActiveWords {
     fun fresh(uses: Map<String, PhraseUse>, today: Long, last: Int = 7): List<String> =
         uses.entries.filter { it.value.days == 1 && today - it.value.lastDay < last }.sortedWith(compareBy({ -it.value.lastDay }, { it.key })).map { it.key }
 
+    /** Before this many words are on record, nearly every word is a first and says nothing. */
+    const val ENOUGH_FOR_FIRSTS = 150
+
+    /** Today's firsts, for the end of the session; none while the record is young. */
+    fun firstsToday(uses: Map<String, PhraseUse>, today: Long): List<String> =
+        if (uses.size < ENOUGH_FOR_FIRSTS) emptyList() else fresh(uses, today, last = 1)
+
     /** Which part of the frequency list suits the learner: commoner words are surely used already, rarer ones can wait. */
     fun ranks(level: String): IntRange = when (level) {
         "A1" -> 60..1500
