@@ -37,6 +37,8 @@ import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
 import com.gleaped.italianlearning.data.db.LessonProgressEntity
 import com.gleaped.italianlearning.data.db.SrsCardEntity
+import com.gleaped.italianlearning.domain.srs.Rating
+import com.gleaped.italianlearning.domain.srs.SrsState
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -309,7 +311,26 @@ class ScreenTourTest {
         open("Show answer", scroll = false)
         shot("card-met-again")
         val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
+        memory(app)
         ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
+    }
+
+    /** What the learner remembers now and would without practice, in Progressi. */
+    private fun memory(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        runBlocking {
+            app.container.database.srsDao().insertAll(
+                (1..120).map { SrsCardEntity("v:a1-05:w$it", "parola$it", "word $it", null, "a1-05", -5.0, 4, 5 + it % 40, today + it % 5, 0, today - 60, today - it % 40) },
+            )
+            repeat(90) { app.container.memory.record(SrsState(-5.0, 3, 10 + it % 30, today, 0), if (it % 9 == 0) Rating.AGAIN else Rating.GOOD, today) }
+        }
+        show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
+        Thread.sleep(1500)
+        settle()
+        runCatching { rule.onAllNodes(hasText("La tua memoria"))[0].performScrollTo() }
+        shot("progress-memory")
+        runCatching { rule.onAllNodes(hasText("Tra tre mesi"))[0].performScrollTo() }
+        shot("progress-memory-lower")
     }
 
     /** Words known but never used, each in a sentence of one's own. */

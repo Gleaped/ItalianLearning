@@ -295,6 +295,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         beforeLastRating = null
         saving.launch {
             container.learning.undoReview(original)
+            container.memory.undo()
             _state.value = previous.copy(help = _state.value.help, setBreak = false, canUndo = false)
         }
     }
@@ -326,6 +327,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         GuidedSessionHolder.touch()
         saving.launch {
             val updated = container.learning.review(card, rating)
+            container.memory.record(card.toState(), rating, today())
             // A word that used to slip and was still there on a later day is worth showing at the end of the session.
             val slipped = card.lapses > 0 || (card.repetitions == 0 && card.lastReviewedEpochDay != null)
             if (slipped && card.lastReviewedEpochDay != today() && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {

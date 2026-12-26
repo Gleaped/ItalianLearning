@@ -437,6 +437,10 @@ class LearningRepository(private val db: AppDatabase) {
             }
     }
 
+    /** The memory of every word already met, for [com.gleaped.italianlearning.domain.srs.MemoryCurve]. */
+    suspend fun wordStates(): List<SrsState> =
+        srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map { it.toState() }
+
     /** The word cards already met, for [com.gleaped.italianlearning.domain.words.ActiveWords]. */
     suspend fun deckWords(): List<com.gleaped.italianlearning.domain.words.DeckWord> =
         srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map {

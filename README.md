@@ -63,6 +63,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
   words without a card for the other direction, missing from a sentence in the form it needs. The sentence with the answer
   changes too: the card's own and those of finished lessons take turns (`domain/srs/MetSentences.kt`).
+- **La tua memoria** — every time a card comes back, the app notes how long it had been and whether it was still known
+  (`domain/srs/MemoryCurve.kt`, memory.txt, in backups). After 120 such answers over two weeks the scheduler's pace moves
+  half the way to what they show (0.5 to 1.8 of the usual growth), then watches again. In a simulated year this keeps recall
+  at the chosen 90% for people who forget twice as fast or remember twice as long, where the fixed pace gave 84% and 95%.
+  *Follow my memory* in Settings, Studio, turns it off.
 - **Words in use** — the dictionary forms of what the learner says and writes are counted once a day (`domain/words/ActiveWords.kt`,
   words.txt, in backups). *Una frase tua* takes known words that have never come out and asks for one true sentence with each;
   Progressi shows how many words are used beside how many are known.
