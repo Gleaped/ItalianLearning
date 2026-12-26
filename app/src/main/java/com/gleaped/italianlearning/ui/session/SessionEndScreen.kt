@@ -118,6 +118,9 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
             s.steps.filterIndexed { i, step -> i in s.completed && step.kind == StepKind.LESSON }.lastOrNull { o.progress.isUnitComplete(it.unitId) }
         }?.let { o.content.units[it.unitId] }?.let { unit -> CanDo.statement(unit.objective)?.let { it to HearIt.example(unit) } }
     }
+    val uses by container.words.uses.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.words.load() }
+    val firsts = remember(uses) { com.gleaped.italianlearning.domain.words.ActiveWords.firstsToday(uses, LocalDate.now().toEpochDay()) }
     val more = plan?.let { DayPlan.more(it, lessonToday = lessonDone) }
 
     Column(
@@ -162,6 +165,11 @@ fun SessionEndScreen(onClose: () -> Unit, onMore: (SessionStep?) -> Unit) {
         log?.learned?.lastOrNull()?.let { item ->
             Section("Ora la sai", "Now you've got it") {
                 LookupText(item, style = MaterialTheme.typography.titleMedium)
+            }
+        }
+        if (firsts.isNotEmpty()) {
+            Section("Usate per la prima volta", "Words you used for the first time") {
+                LookupText(firsts.take(6).joinToString(", "), style = MaterialTheme.typography.titleMedium)
             }
         }
         again?.let { line ->

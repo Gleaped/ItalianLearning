@@ -36,6 +36,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.gleaped.italianlearning.ItalianoApp
 import com.gleaped.italianlearning.MainActivity
 import com.gleaped.italianlearning.data.db.LessonProgressEntity
+import com.gleaped.italianlearning.data.db.SrsCardEntity
+import com.gleaped.italianlearning.domain.srs.Rating
+import com.gleaped.italianlearning.domain.srs.SrsState
 import com.gleaped.italianlearning.data.db.ActivityDayEntity
 import com.gleaped.italianlearning.data.settings.ThemeMode
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -246,6 +249,7 @@ class ScreenTourTest {
         shot("grammar-lesson-step1")
 
         mistakes(app)
+        cardFaces(app)
         pictureTask(app)
         largeText(app)
         // Last, because a scene listens and speaks: if it ever stalls, the rest of the tour is safe.
@@ -273,6 +277,104 @@ class ScreenTourTest {
         open("Errori", scroll = false)
         shot("mistake-notebook")
         scrollShot("mistake-notebook-lower")
+    }
+
+    /** A common word asked by ear, then in a sentence, then met again in a lesson done before. */
+    private fun cardFaces(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        val word = runBlocking { app.container.dictionary.entryFor("disegnare") } ?: return
+        fun card(id: String, front: String, back: String, example: String, times: Int) = SrsCardEntity(
+            id, front, back, example, if (id.startsWith("c:")) "~core" else "a2-01", -5.0, times, 5, today, 0, today - 20, today - 5,
+        )
+        runBlocking {
+            app.container.database.progressDao().insertLessons(
+                app.container.content.load().units.values.filter { it.id in setOf("a1-05", "a1-06", "a1-07") }.flatMap { u -> u.lessons.map { LessonProgressEntity(it.id, u.id, 1L, 5, 0, 0, 1) } },
+            )
+        }
+        for ((name, times) in listOf("listen" to 2, "gap" to 3)) {
+            runBlocking {
+                app.container.database.srsDao().clear()
+                app.container.database.srsDao().insertAll(listOf(card("c:${word.id}", "disegnare", "to draw", "Mia figlia disegna benissimo.", times)))
+            }
+            show(app) { ReviewScreen(onDone = {}) }
+            waitFor("Show answer")
+            shot("card-$name")
+            if (name == "gap") type("disegnare")
+            open(if (name == "gap") "Check" else "Show answer")
+            shot("card-$name-answer")
+        }
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(listOf(card("v:a1-05:finire", "finire", "to finish", "Finisco alle sei.", 1)))
+        }
+        show(app) { ReviewScreen(onDone = {}) }
+        waitFor("Show answer")
+        Thread.sleep(1500)
+        open("Show answer")
+        shot("card-met-again")
+        val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
+        println("Screen tour: the memory section")
+        memory(app)
+        println("Screen tour: the words of the evening")
+        evening(app)
+        ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
+    }
+
+    /** The day's new words, once more in the evening. */
+    private fun evening(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        val words = listOf(Triple("scegliere", "to choose", "Non so quale scegliere."), Triple("la notizia", "news", "Ho una bella notizia."), Triple("spiegare", "to explain", "Me lo spieghi?"))
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(words.mapIndexed { i, (it, en, example) -> SrsCardEntity("v:a1-05:e$i", it, en, example, "a1-05", -5.0, 1, 4, today + 4, 0, today, today) })
+        }
+        show(app) { com.gleaped.italianlearning.ui.practice.EveningWordsScreen(onBack = {}) }
+        waitFor("Show answer")
+        shot("evening-words")
+        open("Show answer", scroll = false)
+        shot("evening-words-answer")
+        repeat(3) {
+            open("La sapevo", scroll = false)
+            open("Show answer", scroll = false)
+        }
+        shot("evening-words-end")
+    }
+
+    /** What the learner remembers now and would without practice, in Progressi. */
+    private fun memory(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        runBlocking {
+            app.container.database.srsDao().insertAll(
+                (1..120).map { SrsCardEntity("v:a1-05:w$it", "parola$it", "word $it", null, "a1-05", -5.0, 4, 5 + it % 40, today + it % 5, 0, today - 60, today - it % 40) },
+            )
+            repeat(90) { app.container.memory.record(SrsState(-5.0, 3, 10 + it % 30, today, 0), if (it % 9 == 0) Rating.AGAIN else Rating.GOOD, today) }
+        }
+        show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
+        waitFor("La tua memoria")
+        runCatching { rule.onAllNodes(hasText("La tua memoria"))[0].performScrollTo() }
+        shot("progress-memory")
+        runCatching { rule.onAllNodes(hasText("Tra tre mesi"))[0].performScrollTo() }
+        shot("progress-memory-lower")
+    }
+
+    /** Words known but never used, each in a sentence of one's own. */
+    private fun ownSentence(app: ItalianoApp, cards: List<SrsCardEntity>) {
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(cards)
+        }
+        show(app) { com.gleaped.italianlearning.ui.practice.OwnSentenceScreen(onBack = {}) }
+        waitFor("Inizia")
+        Thread.sleep(1000)
+        shot("own-sentence")
+        open("Inizia", scroll = false)
+        shot("own-sentence-word")
+        open("Type instead")
+        type("Ieri sera volevo spiegare e ricordare e scegliere una notizia")
+        open("Check", scroll = false)
+        Thread.sleep(1000)
+        settle()
+        shot("own-sentence-answer")
     }
 
     /** The photo task of the oral, with its picture. */
@@ -393,6 +495,11 @@ class ScreenTourTest {
             rule.mainClock.advanceTimeBy(300)
             rule.waitForIdle()
         }
+    }
+
+    /** Gives a screen that loads in many small steps the time to show [text]. */
+    private fun waitFor(text: String) {
+        repeat(25) { if (rule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isEmpty()) settle() }
     }
 
     private fun shot(name: String) {

@@ -1,6 +1,22 @@
 package com.gleaped.italianlearning.ui.review
 
 import com.gleaped.italianlearning.ui.components.inItalian
+import com.gleaped.italianlearning.R
+import com.gleaped.italianlearning.data.dictionary.DictionaryAvailability
+import com.gleaped.italianlearning.domain.srs.CardFace
+import com.gleaped.italianlearning.domain.srs.CardFaces
+import com.gleaped.italianlearning.domain.srs.CardSentence
+import com.gleaped.italianlearning.domain.srs.CoreDeck
+import com.gleaped.italianlearning.domain.srs.GapSentence
+import com.gleaped.italianlearning.domain.srs.MetSentences
+import com.gleaped.italianlearning.domain.srs.WordInSentence
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -38,6 +54,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -85,6 +102,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import java.time.LocalDate
 import com.gleaped.italianlearning.domain.srs.Leeches
+import com.gleaped.italianlearning.domain.srs.OtherWord
 import com.gleaped.italianlearning.domain.srs.SpokenRecall
 import com.gleaped.italianlearning.speech.SpeechCapture
 
@@ -105,6 +123,8 @@ data class ReviewUiState(
     /** A grammar card's challenge has been answered (or skipped); [grammarFeedback] is null when skipped. */
     val grammarDone: Boolean = false,
     val grammarFeedback: Feedback? = null,
+    /** Sentences and gaps for the cards in [queue], by card id; they arrive a moment after the cards. */
+    val help: Map<String, CardHelp> = emptyMap(),
     val autoPlay: Boolean = true,
     val speechEnabled: Boolean = true,
 ) {
@@ -121,6 +141,16 @@ data class ReviewUiState(
             else -> Rating.AGAIN
         }
 }
+
+/** What the dictionary and the lessons done so far add to a card. */
+data class CardHelp(
+    /** The sentence shown with the answer this time. */
+    val sentence: CardSentence?,
+    /** That sentence with the word left out. */
+    val gap: GapSentence?,
+    /** A common word worth using, whose card has no twin for the other direction. */
+    val toUse: Boolean,
+)
 
 /** Never answered before. */
 private val SrsCardEntity.isNew: Boolean get() = lastReviewedEpochDay == null && firstReviewedEpochDay == null
@@ -172,7 +202,34 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
                 autoPlay = settings.autoPlayAudio,
                 speechEnabled = settings.speechNow(),
             )
+            prepare(queue)
         }
+    }
+
+    /** Looks up sentences for the cards, in the order they will be shown. A card that comes too soon does without. */
+    private suspend fun prepare(queue: List<SrsCardEntity>) = withContext(Dispatchers.Default) {
+        val lookup = (container.dictionary.availability() as? DictionaryAvailability.Ready)?.lookup ?: return@withContext
+        val units = runCatching { container.content.load().units.values }.getOrNull() ?: return@withContext
+        val met = MetSentences.collect(units, container.learning.completedLessonIds.first())
+        val ready = HashMap<String, CardHelp>()
+        for (card in queue) {
+            if (Cards.kindOf(card.id) == CardKind.GRAMMAR) continue
+            val help = runCatching {
+                val own = card.example?.takeIf { it.isNotBlank() }
+                val others = if (card.repetitions == 0) emptyList() else met.of(card.front, card.sourceUnitId, own) { lookup.readings(it) }
+                val sentence = MetSentences.turn(own, others, card.repetitions)
+                val rank = CoreDeck.lemmaId(card.id)?.let { lookup.entry(it) }?.freqRank
+                CardHelp(
+                    sentence = sentence,
+                    gap = sentence?.let { WordInSentence.gap(it.text, card.front, sure = it.from != null) { w -> lookup.readings(w) } },
+                    toUse = rank != null && rank <= CardFaces.USE_TO_RANK,
+                )
+            }.getOrNull() ?: continue
+            ready[card.id] = help
+            // The first few at once, the rest together: each change redraws the card on screen.
+            if (ready.size <= FIRST_HELP) _state.update { it.copy(help = HashMap(ready)) }
+        }
+        _state.update { it.copy(help = ready) }
     }
 
     /** A short session asks for fewer cards than the day allows; 0 for no limit. */
@@ -187,6 +244,9 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         _state.value.current?.takeIf { Cards.kindOf(it.id) != CardKind.GRAMMAR }
             ?.let { container.tts.speak(SpeakableText.forCard(it.front)) }
     }
+
+    /** Says the word of [card], for a card that asks by ear. */
+    fun say(card: SrsCardEntity) = container.tts.speak(SpeakableText.forCard(card.front))
 
     /** The challenge of the current grammar card was answered. */
     fun answerGrammar(feedback: Feedback) {
@@ -237,7 +297,8 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         beforeLastRating = null
         saving.launch {
             container.learning.undoReview(original)
-            _state.value = previous.copy(setBreak = false, canUndo = false)
+            container.memory.undo()
+            _state.value = previous.copy(help = _state.value.help, setBreak = false, canUndo = false)
         }
     }
 
@@ -268,6 +329,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
         GuidedSessionHolder.touch()
         saving.launch {
             val updated = container.learning.review(card, rating)
+            container.memory.record(card.toState(), rating, today())
             // A word that used to slip and was still there on a later day is worth showing at the end of the session.
             val slipped = card.lapses > 0 || (card.repetitions == 0 && card.lastReviewedEpochDay != null)
             if (slipped && card.lastReviewedEpochDay != today() && rating != Rating.AGAIN && rating != Rating.HARD && Cards.kindOf(card.id) != CardKind.GRAMMAR) {
@@ -279,6 +341,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
             val reviewed = s.reviewed + 1
             beforeLastRating = s to card
             _state.value = s.copy(
+                help = _state.value.help,
                 queue = queue,
                 revealed = false,
                 grammarDone = false,
@@ -294,6 +357,7 @@ class ReviewViewModel(private val container: AppContainer) : ViewModel() {
     companion object {
         /** Cards per set; after each set the learner chooses to continue or stop. */
         const val SET_SIZE = 20
+        private const val FIRST_HELP = 3
         private const val DOUBLE_TAP_MILLIS = 350L
 
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
@@ -360,11 +424,20 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
         val kind = Cards.kindOf(card.id)
         val tip = state.currentTip
         val beginner = level in BEGINNER_LEVELS
+        // Chosen when the card appears, so that it does not change its question under the learner's eyes.
+        val help = remember(card.id, state.reviewed) { state.help[card.id] }
+        var face by remember(card.id, state.reviewed) {
+            // Without automatic sound the learner may be somewhere quiet, and a card to listen to would be no card.
+            val face = CardFaces.of(card.repetitions, canHear = state.autoPlay, hasGap = help?.toUse == true && help.gap != null)
+            mutableStateOf(if (kind == CardKind.RECOGNISE) face else CardFace.READ)
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 when {
                     kind == CardKind.PRODUCE -> if (beginner) "Say it in Italian" else "Dillo in italiano"
                     kind == CardKind.GRAMMAR -> "Grammatica"
+                    face == CardFace.GAP -> if (beginner) "Which word is missing?" else "Quale parola manca?"
+                    face == CardFace.HEAR -> if (beginner) "Listen: what does it mean?" else "Ascolta: che cosa significa?"
                     else -> if (beginner) "What does it mean?" else "Che cosa significa?"
                 },
                 style = MaterialTheme.typography.labelLarge,
@@ -380,8 +453,9 @@ fun ReviewScreen(onDone: () -> Unit, sessionNextLabel: String? = null) {
         key(card.id, state.reviewed) {
             when {
                 tip != null -> GrammarCard(state, tip, vm, whenBack)
-                kind == CardKind.PRODUCE -> ProduceCard(state, card, vm, whenBack)
-                else -> RecogniseCard(state, card, vm, whenBack, speak = kind != CardKind.GRAMMAR)
+                kind == CardKind.PRODUCE -> ProduceCard(state, card, vm, whenBack, help)
+                face == CardFace.GAP -> ProduceCard(state, card, vm, whenBack, help, asForm = true)
+                else -> RecogniseCard(state, card, vm, whenBack, speak = kind != CardKind.GRAMMAR, help, face, onShowWord = { face = CardFace.READ })
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -402,7 +476,12 @@ private fun RecogniseCard(
     vm: ReviewViewModel,
     whenBack: (Rating) -> String,
     speak: Boolean,
+    help: CardHelp?,
+    face: CardFace,
+    onShowWord: () -> Unit,
 ) {
+    val listening = face == CardFace.HEAR && !state.revealed
+    if (face == CardFace.HEAR) LaunchedEffect(Unit) { vm.say(card) }
     Card(
         modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
@@ -413,7 +492,11 @@ private fun RecogniseCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            if (listening) {
+                FilledTonalIconButton(onClick = { vm.say(card) }, modifier = Modifier.size(88.dp)) {
+                    Icon(painterResource(R.drawable.ic_volume), contentDescription = "Listen again", modifier = Modifier.size(40.dp))
+                }
+            } else Row(verticalAlignment = Alignment.CenterVertically) {
                 // Once the answer is out, any word of it can be looked up with a long press.
                 if (state.revealed) {
                     LookupText(card.front, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
@@ -430,7 +513,7 @@ private fun RecogniseCard(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
-                ExampleLine(card.example)
+                ExampleLine(card, help)
                 if (Leeches.isLeech(card.lapses)) {
                     Text(
                         "This one keeps slipping. " + Leeches.tip(card.id),
@@ -450,6 +533,7 @@ private fun RecogniseCard(
         RatingChoices(onRate = vm::rate, whenBack = whenBack, newWord = card.isNew)
     } else {
         Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth()) { Text("Show answer") }
+        if (listening) TextButton(onClick = onShowWord, modifier = Modifier.fillMaxWidth()) { Text("Show the word") }
         if (state.canUndo) UndoButton(vm::undo)
     }
 }
@@ -465,11 +549,22 @@ private fun ProduceCard(
     card: SrsCardEntity,
     vm: ReviewViewModel,
     whenBack: (Rating) -> String,
+    help: CardHelp?,
+    /** The form the sentence needs is asked for ("vanno"), not the word as the card has it ("andare"). */
+    asForm: Boolean = false,
 ) {
+    val gap = help?.gap
     var typed by remember { mutableStateOf("") }
     var spoken by remember { mutableStateOf<SpokenRecall?>(null) }
     var micOff by remember { mutableStateOf(false) }
-    val context = remember(card.id) { Cards.cloze(card.example, card.front) }
+    // Another form of the word in the sentence would send the learner looking for that form, so only the word itself is left out.
+    val context = when {
+        asForm -> gap?.gapped
+        gap != null && Cards.gradeRecall(gap.answer, card.front) == Verdict.CORRECT -> gap.gapped
+        else -> remember(card.id) { Cards.cloze(card.example, card.front) }
+    }
+    fun gradeTyped(text: String): Verdict =
+        if (asForm && gap != null) WordInSentence.grade(text, gap, card.front) else Cards.gradeRecall(text, card.front)
     Card(
         modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
@@ -489,7 +584,7 @@ private fun ProduceCard(
                     LookupText(card.front, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                     SpeakerButton(SpeakableText.forCard(card.front))
                 }
-                ExampleLine(card.example)
+                ExampleLine(card, help)
             }
         }
     }
@@ -497,19 +592,24 @@ private fun ProduceCard(
         spoken?.let { s ->
             Surface(color = verdictColor(s.verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    if (s.verdict == Verdict.CORRECT) "✓ You said: ${s.heard}" else "✗ I heard: ${s.heard}",
+                    when (s.verdict) {
+                        Verdict.CORRECT -> "✓ You said: ${s.heard}"
+                        Verdict.ALMOST -> "≈ The right word: ${s.heard}. Here it is “${gap?.answer}”."
+                        Verdict.WRONG -> "✗ I heard: ${s.heard}"
+                    },
                     modifier = Modifier.padding(12.dp),
                     style = MaterialTheme.typography.bodyLarge,
                 )
             }
         }
         if (spoken == null && typed.isNotBlank()) {
-            val verdict = remember(typed) { Cards.gradeRecall(typed, card.front) }
+            val verdict = remember(typed) { gradeTyped(typed) }
+            val rightWord = asForm && gap != null && verdict == Verdict.ALMOST && Cards.gradeRecall(typed, gap.answer) == Verdict.WRONG
             Surface(color = verdictColor(verdict), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     when (verdict) {
                         Verdict.CORRECT -> "✓ You wrote: $typed"
-                        Verdict.ALMOST -> "≈ You wrote: $typed (check the accents)"
+                        Verdict.ALMOST -> if (rightWord) "≈ The right word: $typed. Here it is “${gap?.answer}”." else "≈ You wrote: $typed (check the accents)"
                         Verdict.WRONG -> "✗ You wrote: $typed"
                     },
                     modifier = Modifier.padding(12.dp),
@@ -517,6 +617,9 @@ private fun ProduceCard(
                 )
             }
         }
+        val wrong = spoken?.let { it.heard.takeIf { _ -> it.verdict == Verdict.WRONG } }
+            ?: typed.takeIf { spoken == null && it.isNotBlank() && gradeTyped(it) == Verdict.WRONG }
+        if (wrong != null) OtherWordLine(wrong, right = card.front, back = card.back)
         RatingChoices(onRate = vm::rate, whenBack = whenBack, newWord = card.isNew)
     } else {
         if (state.speechEnabled && !micOff) {
@@ -524,7 +627,7 @@ private fun ProduceCard(
             SpeechCapture(
                 enabled = true,
                 onResult = { heard ->
-                    spoken = Cards.gradeSpoken(heard, card.front)
+                    spoken = if (asForm && gap != null) WordInSentence.gradeSpoken(heard, gap, card.front) else Cards.gradeSpoken(heard, card.front)
                     vm.reveal()
                 },
                 onUnavailable = { micOff = true },
@@ -541,6 +644,16 @@ private fun ProduceCard(
         CheckButton(enabled = true, onClick = vm::reveal, label = if (typed.isBlank()) "Show answer" else "Check")
         if (state.canUndo) UndoButton(vm::undo)
     }
+}
+
+/** What the wrong answer means, when it is a word of its own: it keeps the two apart the next time. */
+@Composable
+private fun OtherWordLine(answer: String, right: String, back: String) {
+    val dictionary = LocalAppContainer.current.dictionary
+    val note by produceState<String?>(null, answer, right) {
+        value = OtherWord.asked(answer)?.let { dictionary.entryFor(it) }?.let { OtherWord.note(it, right, back) }
+    }
+    note?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
 }
 
 /** A grammar tip's quick challenge; the result rates the card, so there is nothing to self-assess. */
@@ -583,12 +696,18 @@ private fun GrammarCard(
     }
 }
 
+/** The sentence of this turn, and the lesson it was met in when it is not the card's own. */
 @Composable
-private fun ExampleLine(example: String?) {
-    if (example.isNullOrBlank()) return
+private fun ExampleLine(card: SrsCardEntity, help: CardHelp?) {
+    val met = help?.sentence?.takeIf { it.from != null }
+    val text = met?.text ?: card.example
+    if (text.isNullOrBlank()) return
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LookupText(example, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
-        SpeakerButton(example)
+        LookupText(text, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
+        SpeakerButton(text, second = met?.man)
+    }
+    met?.from?.let {
+        Text("Già incontrata in “$it”", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
     }
 }
 

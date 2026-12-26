@@ -73,6 +73,8 @@ data class Settings(
     val dailyNewCards: Int = 10,
     /** Target chance of recalling a review card when it falls due, in percent (80 to 95). */
     val desiredRetentionPercent: Int = 90,
+    /** The review scheduler follows how well this learner really remembers. */
+    val adaptPace: Boolean = true,
     val unlockAllUnits: Boolean = false,
     /** Where the learner joined the course; it can be changed at any time. */
     val startLevel: StartLevel = StartLevel.DEFAULT,
@@ -151,6 +153,7 @@ class SettingsRepository(context: Context) {
         val autoPlay = booleanPreferencesKey("auto_play_audio")
         val speechPractice = booleanPreferencesKey("speech_practice")
         val dailyNewCards = intPreferencesKey("daily_new_cards")
+        val adaptPace = booleanPreferencesKey("adapt_pace")
         val desiredRetention = intPreferencesKey("desired_retention")
         val unlockAll = booleanPreferencesKey("unlock_all_units")
         val startLevel = stringPreferencesKey("start_level")
@@ -182,6 +185,7 @@ class SettingsRepository(context: Context) {
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
         val lastSessionDay = longPreferencesKey("last_session_day")
+        val eveningWordsDay = longPreferencesKey("evening_words_day")
         val monthlyPutOffDay = longPreferencesKey("monthly_put_off_day")
         val planHint = stringPreferencesKey("plan_hint")
         val sessionCount = intPreferencesKey("session_count")
@@ -244,7 +248,7 @@ class SettingsRepository(context: Context) {
     suspend fun clearLearnerData() = edit { p ->
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
-            Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
+            Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.eveningWordsDay, Keys.sessionCount, Keys.recapSeenWeek,
             Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked,
         ).forEach { p.remove(it) }
     }
@@ -269,6 +273,7 @@ class SettingsRepository(context: Context) {
             listenFirst = p[Keys.listenFirst] ?: defaults.listenFirst,
             handsFree = p[Keys.handsFree] ?: defaults.handsFree,
             dailyNewCards = p[Keys.dailyNewCards] ?: defaults.dailyNewCards,
+            adaptPace = p[Keys.adaptPace] ?: defaults.adaptPace,
             desiredRetentionPercent = (p[Keys.desiredRetention] ?: defaults.desiredRetentionPercent).coerceIn(80, 95),
             unlockAllUnits = p[Keys.unlockAll] ?: defaults.unlockAllUnits,
             startLevel = StartLevel.of(p[Keys.startLevel]),
@@ -338,6 +343,10 @@ class SettingsRepository(context: Context) {
     suspend fun markSpeakDone(epochDay: Long) = edit { it[Keys.lastSpeakDay] = epochDay }
 
     /** The day (epoch day) a guided session was last finished; 0 = never. */
+    /** The last day "Le parole di oggi" was done. */
+    val eveningWordsDay: Flow<Long> = store.data.map { it[Keys.eveningWordsDay] ?: 0L }.distinctUntilChanged()
+    suspend fun setEveningWordsDay(epochDay: Long) = edit { it[Keys.eveningWordsDay] = epochDay }
+
     val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
 
     /** The day (epoch day) the monthly look back was last put off; 0 = never. */
@@ -453,6 +462,7 @@ class SettingsRepository(context: Context) {
     suspend fun setHandsFree(value: Boolean) = edit { it[Keys.handsFree] = value }
     suspend fun setDailyNewCards(value: Int) = edit { it[Keys.dailyNewCards] = value }
 
+    suspend fun setAdaptPace(on: Boolean) = edit { it[Keys.adaptPace] = on }
     suspend fun setDesiredRetention(percent: Int) = edit { it[Keys.desiredRetention] = percent.coerceIn(80, 95) }
     suspend fun setStartLevel(value: StartLevel) = edit { it[Keys.startLevel] = value.id }
     suspend fun setUnlockAll(value: Boolean) = edit { it[Keys.unlockAll] = value }

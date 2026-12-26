@@ -92,6 +92,14 @@ class AppContainer(context: Context) {
     val phrases: com.gleaped.italianlearning.data.phrases.PhraseRepository by lazy {
         com.gleaped.italianlearning.data.phrases.PhraseRepository(appContext)
     }
+    /** How well the learner remembers, card by card; it sets the pace of the reviews. */
+    val memory: com.gleaped.italianlearning.data.practice.MemoryRepository by lazy {
+        com.gleaped.italianlearning.data.practice.MemoryRepository(appContext)
+    }
+    /** The words that come out in the learner's own speech and writing. */
+    val words: com.gleaped.italianlearning.data.words.WordUseRepository by lazy {
+        com.gleaped.italianlearning.data.words.WordUseRepository(appContext, dictionary, writing, learning)
+    }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir, com.gleaped.italianlearning.data.writing.Drafts(appContext)) }
     val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {
@@ -101,7 +109,10 @@ class AppContainer(context: Context) {
     init {
         // The review scheduler reads the learner's target recall chance from here.
         appScope.launch {
-            settings.settings.collect { com.gleaped.italianlearning.domain.srs.Fsrs.desiredRetention = it.desiredRetentionPercent / 100.0 }
+            settings.settings.collect {
+                com.gleaped.italianlearning.domain.srs.Fsrs.desiredRetention = it.desiredRetentionPercent / 100.0
+                memory.follow(it.adaptPace)
+            }
         }
     }
 }

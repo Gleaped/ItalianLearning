@@ -37,6 +37,7 @@ fun WritingNotes(
     }
     val phrases by produceState(emptyList<Phrase>(), text, countPhrases) {
         value = if (countPhrases) {
+            container.words.record(text)
             container.phrases.record(text).found
         } else {
             val bank = container.phrases.bank()

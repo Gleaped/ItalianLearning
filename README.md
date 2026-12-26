@@ -60,6 +60,20 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   flashcards, with a daily limit for new cards.
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.
+  A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
+  words without a card for the other direction, missing from a sentence in the form it needs. The sentence with the answer
+  changes too: the card's own and those of finished lessons take turns (`domain/srs/MetSentences.kt`).
+- **Le parole di oggi** — from 17:00, when the day's session is done, Oggi offers up to eight words met or missed today, asked once
+  more from the English (`domain/practice/EveningWords.kt`). No review date changes. With *Quiet once I've practised* off, an
+  evening reminder asks three of them.
+- **La tua memoria** — every time a card comes back, the app notes how long it had been and whether it was still known
+  (`domain/srs/MemoryCurve.kt`, memory.txt, in backups). After 120 such answers over two weeks the scheduler's pace moves
+  half the way to what they show (0.5 to 1.8 of the usual growth), then watches again. In a simulated year this keeps recall
+  at the chosen 90% for people who forget twice as fast or remember twice as long, where the fixed pace gave 84% and 95%.
+  *Follow my memory* in Settings, Studio, turns it off.
+- **Words in use** — the dictionary forms of what the learner says and writes are counted once a day (`domain/words/ActiveWords.kt`,
+  words.txt, in backups). *Una frase tua* takes known words that have never come out and asks for one true sentence with each;
+  Progressi shows how many words are used beside how many are known.
 - **Reminders** — as many as you like, each with its own time and days of the week, individually switchable,
   plus a global pause. Friendly, varied copy (a short Italian phrase plus English, never guilt-tripping).
   If you haven't opened the app for 2+ days, reminders drop to at most one a day until you come back.
