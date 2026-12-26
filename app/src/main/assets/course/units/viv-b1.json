@@ -1,0 +1,1379 @@
+{
+  "id": "viv-b1",
+  "level": "B1",
+  "title": "Casa, salute, lavoro",
+  "format": 2,
+  "module": "b1-m4",
+  "objective": "By the end you can discuss a rental contract, question a bill, get a specialist's appointment, follow talk about school, and hold your own in an interview and at the office.",
+  "grammarFocus": "Entro, a carico di, tenerci a, occuparsi di, polite questions in the condizionale.",
+  "remedialUnitIds": [
+    "b1-05",
+    "b1-06"
+  ],
+  "vocabulary": [
+    {
+      "it": "la caparra",
+      "en": "deposit",
+      "example": "Mi hanno restituito tutta la caparra."
+    },
+    {
+      "it": "la disdetta",
+      "en": "notice to end a contract",
+      "example": "Ho dato la disdetta tre mesi prima."
+    },
+    {
+      "it": "le spese condominiali",
+      "en": "service charges of a building",
+      "example": "Le spese condominiali sono comprese?"
+    },
+    {
+      "it": "la bolletta",
+      "en": "utility bill",
+      "example": "È arrivata la bolletta della luce."
+    },
+    {
+      "it": "il contatore",
+      "en": "meter",
+      "example": "Il contatore è in cantina."
+    },
+    {
+      "it": "la ricetta",
+      "en": "prescription; recipe",
+      "example": "Mi serve la ricetta per queste pastiglie."
+    },
+    {
+      "it": "l'impegnativa",
+      "en": "doctor's referral",
+      "example": "Per prenotare serve l'impegnativa."
+    },
+    {
+      "it": "il medico di base",
+      "en": "family doctor, GP",
+      "example": "Il mio medico di base riceve il martedì."
+    },
+    {
+      "it": "il voto",
+      "en": "mark, grade; vote",
+      "example": "Ha preso un bel voto in storia."
+    },
+    {
+      "it": "essere bocciato",
+      "en": "to have to repeat the year",
+      "example": "È stato bocciato in terza."
+    },
+    {
+      "it": "il colloquio",
+      "en": "interview; formal talk",
+      "example": "Domani ho un colloquio di lavoro."
+    },
+    {
+      "it": "girare una mail",
+      "en": "to forward an e-mail",
+      "example": "Mi giri la mail di Paola?"
+    },
+    {
+      "it": "la scadenza",
+      "en": "deadline, due date",
+      "example": "La scadenza è venerdì."
+    },
+    {
+      "it": "essere in ferie",
+      "en": "to be on holiday, on leave",
+      "example": "Sono in ferie fino al venti."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "viv-b1-t1",
+      "rule": "Entro venerdì",
+      "tip": "Entro is by, no later than. Fino a is until: fino a venerdì the thing goes on.",
+      "example": {
+        "it": "Mi serve entro venerdì.",
+        "en": "I need it by Friday."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Pagate ___ il 30 aprile, per favore: dopo costa di più.",
+        "answers": [
+          "entro"
+        ],
+        "instruction": "Completa: non più tardi di."
+      }
+    },
+    {
+      "id": "viv-b1-t2",
+      "rule": "Mi occupo di",
+      "tip": "Occuparsi di is how Italians say what they do at work: mi occupo di clienti, me ne occupo io.",
+      "example": {
+        "it": "Me ne occupo io.",
+        "en": "I'll take care of it."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Nel mio ufficio mi occupo ___ fatture.",
+        "answers": [
+          "di",
+          "delle"
+        ],
+        "instruction": "Completa con la preposizione."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "viv-b1-l1",
+      "title": "Il contratto di casa",
+      "minutes": 10,
+      "goal": "You can ask the right questions about a rental contract and get a line changed before you sign.",
+      "takeaway": "Prima di firmare: che cosa è compreso, chi paga le riparazioni, quanto prima devo dare la disdetta.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il relativo.",
+          "sentence": "L'appartamento ___ mi hanno mostrato era luminoso.",
+          "answers": [
+            "che"
+          ],
+          "explanation": "Che for things and people, as subject or object."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Le parole del contratto",
+          "body": "| parola | in pratica |\n|---|---|\n| ==il canone== | l'affitto, ogni mese |\n| ==la caparra== | i soldi che tornano alla fine |\n| ==la disdetta== | la lettera per andare via |\n| ==a carico di== | paga lui, o paghi tu |\n\n> The commonest contract is **quattro più quattro**: four years, then another four. Ask **quanto prima** you must give notice. And ask for the contract to be registered: you both need it.",
+          "examples": [
+            {
+              "it": "Le riparazioni sono a carico del proprietario.",
+              "en": "Repairs are paid by the landlord."
+            },
+            {
+              "it": "Quanto prima devo dare la disdetta?",
+              "en": "How long in advance do I have to give notice?"
+            },
+            {
+              "it": "Si potrebbe cambiare questa riga?",
+              "en": "Could this line be changed?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b1-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina.",
+          "pairs": [
+            {
+              "left": "il canone",
+              "right": "si paga ogni mese"
+            },
+            {
+              "left": "la caparra",
+              "right": "si riprende alla fine"
+            },
+            {
+              "left": "la disdetta",
+              "right": "si manda prima di andare via"
+            },
+            {
+              "left": "le spese condominiali",
+              "right": "sono per le scale e l'ascensore"
+            },
+            {
+              "left": "l'inquilino",
+              "right": "è chi abita in affitto"
+            }
+          ],
+          "explanation": "L'inquilino is the tenant, il proprietario or padrone di casa the landlord."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l1-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, il canone è di settecento euro, più ottanta di spese. — E il riscaldamento? — Quello è autonomo, lo paga lei con la bolletta del gas. — E se si rompe la caldaia? — La manutenzione è a carico suo, la sostituzione a carico mio.",
+          "question": "Chi compra una caldaia nuova, se serve?",
+          "options": [
+            "Il proprietario.",
+            "L'inquilino.",
+            "Tutti e due, metà e metà."
+          ],
+          "answer": 0,
+          "explanation": "La sostituzione a carico mio: the landlord speaks, so replacing it is on him. The yearly check is on the tenant."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l1-e05",
+          "stage": "practise",
+          "instruction": "Completa l'espressione.",
+          "sentence": "La luce e il gas sono a ___ dell'inquilino.",
+          "answers": [
+            "carico"
+          ],
+          "explanation": "A carico di: to be paid by."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b1-l1-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Vuoi togliere dal contratto la frase «vietati gli animali». Quale domanda funziona meglio?",
+          "options": [
+            "Avrei un gatto tranquillissimo: si potrebbe rivedere questo punto?",
+            "Ma che cosa avete contro gli animali? Non ho mai sentito una cosa simile!",
+            "Togliete questa frase o non firmo."
+          ],
+          "answer": 0,
+          "explanation": "A reason, then si potrebbe: the condizionale leaves the landlord free to say yes."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b1-l1-e07",
+          "stage": "practise",
+          "instruction": "Fanne una domanda aperta.",
+          "source": "Devo dare la disdetta sei mesi prima?",
+          "cue": "Quanto…",
+          "answers": [
+            "Quanto prima devo dare la disdetta?",
+            "Quanto tempo prima devo dare la disdetta?"
+          ],
+          "explanation": "Quanto prima? How long in advance? An open question brings a full answer."
+        },
+        {
+          "type": "translate",
+          "id": "viv-b1-l1-e08",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "Are the service charges included in the rent?",
+          "answers": [
+            "Le spese condominiali sono comprese nell'affitto?",
+            "Le spese condominiali sono incluse nell'affitto?"
+          ],
+          "explanation": "Compreso and incluso both agree: le spese sono comprese.",
+          "also": [
+            "[Le spese condominiali|Le spese di condominio|Le spese] sono [comprese|incluse] [nell'affitto|nel canone]",
+            "[Sono comprese|Sono incluse] [nell'affitto|nel canone] [le spese condominiali|le spese di condominio|le spese]",
+            "[Nell'affitto|Nel canone] sono [comprese|incluse] [le spese condominiali|le spese di condominio|le spese]"
+          ]
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l1-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei dal proprietario di un appartamento. Il contratto è sul tavolo.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ecco qua, quattro più quattro, come le dicevo. Una firma qui e abbiamo finito."
+            },
+            {
+              "speaker": "you",
+              "text": "Un momento, prima vorrei capire una cosa. Le spese sono comprese?",
+              "hint": "Prendi tempo e fai una domanda sui soldi.",
+              "keywords": [
+                "spese|compreso|comprese|incluso|incluse|riscaldamento|caparra|quanto|canone"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, le spese sono a parte: ottanta euro al mese, per le scale e l'ascensore."
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene. E se si rompe qualcosa, chi paga?",
+              "hint": "Chiedi delle riparazioni.",
+              "keywords": [
+                "rompe|riparazioni|riparazione|paga|caldaia|guasto|carico|manutenzione"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Le cose piccole lei, quelle grosse io. Mi sembra giusto, no?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, ma si potrebbe scrivere nel contratto?",
+              "hint": "Sei d'accordo, ma lo vuoi per iscritto.",
+              "keywords": [
+                "scrivere|scriverlo|scritto|contratto|aggiungere|mettere|metterlo|iscritto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Lei è una persona precisa, eh? E va bene, lo aggiungo a penna e firmiamo tutti e due."
+            }
+          ],
+          "explanation": "You stopped the pen, asked who pays, and got it in writing. That's the whole art of signing."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b1-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Chiami il proprietario di una casa che ti piace. Chiedi che cosa è compreso nell'affitto, quanto è la caparra e quando ti puoi trasferire.",
+          "keywords": [
+            "compreso|comprese|incluso|incluse|spese",
+            "caparra|mesi|quanto",
+            "trasferire|trasferirmi|libero|libera|quando|entrare"
+          ],
+          "modelAnswer": "Buongiorno, chiamo per l'appartamento di via Verdi. L'ho visto ieri e mi piace molto. Vorrei chiederle un paio di cose. Le spese condominiali sono comprese? E il riscaldamento è autonomo? Poi, quanti mesi di caparra chiede? Io mi potrei trasferire dal primo marzo: l'appartamento è già libero?"
+        }
+      ]
+    },
+    {
+      "id": "viv-b1-l2",
+      "title": "Una bolletta da capire",
+      "minutes": 10,
+      "goal": "You can read a bill, spot what's wrong and get an explanation on the phone.",
+      "takeaway": "Mi risulta che… is how you disagree with a computer. And always ask: mi dà il numero della pratica?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con ci o ne.",
+          "sentence": "Il condominio ha un amministratore. Gli telefono io: ___ ho il numero.",
+          "answers": [
+            "ne"
+          ],
+          "explanation": "Ne ho il numero: I have his number, the number of him."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Leggere una bolletta",
+          "body": "| parola | vuol dire |\n|---|---|\n| ==consumo stimato== | hanno indovinato |\n| ==consumo effettivo== | hanno letto il contatore |\n| ==scadenza== | l'ultimo giorno per pagare |\n| ==conguaglio== | si fanno i conti: paghi o ti rendono |\n\n> **Autolettura**: you read the meter yourself and send the number. It stops surprises.",
+          "examples": [
+            {
+              "it": "Mi risulta un consumo più basso.",
+              "en": "According to me, I've used less."
+            },
+            {
+              "it": "La bolletta scade il venti.",
+              "en": "The bill is due on the twentieth."
+            },
+            {
+              "it": "Vorrei comunicare la lettura del contatore.",
+              "en": "I'd like to give you the meter reading."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "viv-b1-l2-e03",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "La bolletta di marzo",
+          "passage": "Gentile cliente, la sua bolletta di marzo è di 214 euro. Il consumo è stimato, perché negli ultimi quattro mesi non abbiamo ricevuto la lettura del contatore. Se il numero reale è più basso, la differenza le sarà restituita con la prossima bolletta.\n\nPuò comunicare la lettura entro il 10 di ogni mese, con l'app o al numero verde. Il pagamento scade il 20 aprile. Dopo questa data si aggiungono gli interessi per il ritardo.",
+          "questions": [
+            {
+              "question": "Perché la bolletta potrebbe essere sbagliata?",
+              "options": [
+                "Il cliente ha pagato in ritardo.",
+                "Nessuno ha letto il contatore.",
+                "Il prezzo è aumentato a marzo."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa succede se il consumo vero è più basso?",
+              "options": [
+                "Si paga lo stesso prezzo per tutto l'anno.",
+                "I soldi in più tornano indietro.",
+                "Il cliente deve chiamare un tecnico."
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "La bolletta va pagata ___ il 20: dopo si pagano gli interessi.",
+          "answers": [
+            "entro"
+          ],
+          "explanation": "Entro il 20: by the 20th."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-b1-l2-e05",
+          "stage": "practise",
+          "instruction": "Stimato o effettivo?",
+          "buckets": [
+            "consumo stimato",
+            "consumo effettivo"
+          ],
+          "items": [
+            {
+              "text": "Hanno letto il contatore martedì.",
+              "bucket": 1
+            },
+            {
+              "text": "Hanno fatto una media dell'anno scorso.",
+              "bucket": 0
+            },
+            {
+              "text": "Ho mandato io il numero con l'app.",
+              "bucket": 1
+            },
+            {
+              "text": "Nessuno è venuto da mesi.",
+              "bucket": 0
+            },
+            {
+              "text": "Il tecnico ha scritto le cifre esatte.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Stimato: somebody guessed. Effettivo: somebody looked."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l2-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Servizio clienti, buongiorno. — Buongiorno, ho una bolletta di trecento euro, ma siamo stati via due mesi. — Vedo… il consumo è stimato. Ha il numero del contatore? — Sì, eccolo: quattromila duecentododici. — Allora la rifacciamo. Non paghi questa, gliene mandiamo un'altra.",
+          "question": "Che cosa deve fare il cliente?",
+          "options": [
+            "Cambiare il contatore.",
+            "Pagare trecento euro e chiedere i soldi indietro.",
+            "Aspettare una bolletta nuova."
+          ],
+          "answer": 2,
+          "explanation": "Non paghi questa: Lei imperative with non. Gliene mandiamo un'altra: we'll send you another one."
+        },
+        {
+          "type": "error_correction",
+          "id": "viv-b1-l2-e07",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Mi risulta che la bolletta è già stato pagata.",
+          "answers": [
+            "Mi risulta che la bolletta è già stata pagata.",
+            "Mi risulta che la bolletta sia già stata pagata."
+          ],
+          "explanation": "La bolletta è stata pagata: both participles are feminine. After mi risulta che you may hear è or sia."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b1-l2-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Guardi, dev'esserci un errore: siamo stati via due mesi.",
+          "translation": "Look, there must be a mistake: we were away for two months."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l2-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Hai ricevuto una bolletta del gas altissima. Telefoni al servizio clienti.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Servizio clienti, sono Paola. Come posso aiutarla?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno. Ho ricevuto una bolletta troppo alta: dev'esserci un errore.",
+              "hint": "Saluta e di' qual è il problema.",
+              "keywords": [
+                "bolletta|alta|errore|sbagliata|troppo|cara"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Vediamo subito. Mi dà il codice cliente? … Grazie. Sì, trecentoventi euro. Il consumo è stimato."
+            },
+            {
+              "speaker": "you",
+              "text": "Capisco. Io però a gennaio ero via. Le posso dare la lettura del contatore?",
+              "hint": "Spiega perché non può essere giusta e offri il numero.",
+              "keywords": [
+                "via|vacanza|fuori|contatore|lettura|numero|consumo|meno|poco"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Certo, mi dica. … Ah, ecco, la differenza è grande. Rifacciamo la bolletta."
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie. Quindi questa non la devo pagare? E mi dà il numero della pratica?",
+              "hint": "Chiedi che cosa devi fare adesso.",
+              "keywords": [
+                "pagare|pago|pratica|numero|quando|nuova|devo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, questa la annulliamo. Il numero è il quarantadue diciotto. Le arriva la nuova entro dieci giorni."
+            }
+          ],
+          "explanation": "A fact, a number and a reference: three things that make a call centre listen."
+        },
+        {
+          "type": "free_write",
+          "id": "viv-b1-l2-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Scrivi una mail al fornitore del gas (50–80 parole). La bolletta è troppo alta: spiega perché, comunica la lettura del contatore e chiedi una nuova bolletta.",
+          "minWords": 50,
+          "checklist": [
+            "Ho detto di quale bolletta parlo.",
+            "Ho spiegato perché non è giusta.",
+            "Ho dato la lettura del contatore.",
+            "Ho chiesto una cosa precisa."
+          ],
+          "modelAnswer": "Buongiorno,\n\nho ricevuto la bolletta di marzo, di 320 euro. Mi risulta che il consumo sia stimato, ma a gennaio e a febbraio l'appartamento era vuoto. Ieri ho letto il contatore: il numero è 4212.\n\nVi chiedo quindi di annullare la bolletta e di mandarmene una nuova con il consumo effettivo. In allegato trovate una foto del contatore.\n\nGrazie e cordiali saluti,\n{name}"
+        }
+      ]
+    },
+    {
+      "id": "viv-b1-l3",
+      "title": "Il medico di base",
+      "minutes": 10,
+      "goal": "You can get an appointment, a prescription and a referral, and book a specialist.",
+      "takeaway": "Medico di base, impegnativa, prenotazione al CUP: three steps, always in this order.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con la preposizione.",
+          "sentence": "Dottore, ho mal di testa ___ tre giorni.",
+          "answers": [
+            "da"
+          ],
+          "explanation": "Da + present for something that is still going on."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Come funziona",
+          "body": "| passo | che cosa |\n|---|---|\n| 1. ==medico di base== | il tuo dottore, gratis |\n| 2. ==impegnativa== | il foglio per lo specialista |\n| 3. ==CUP== | il centro dove si prenota |\n| 4. ==ticket== | la parte che paghi tu |\n\n> **Ricetta** is a prescription, and also a recipe. Often it is just a number on your phone: show it at the pharmacy with your **tessera sanitaria**.",
+          "examples": [
+            {
+              "it": "Mi può fare la ricetta?",
+              "en": "Could you write me the prescription?"
+            },
+            {
+              "it": "Qual è il primo posto libero?",
+              "en": "What's the first free slot?"
+            },
+            {
+              "it": "È urgente o può aspettare?",
+              "en": "Is it urgent or can it wait?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b1-l3-e03",
+          "stage": "practise",
+          "instruction": "Abbina.",
+          "pairs": [
+            {
+              "left": "la ricetta",
+              "right": "per comprare le medicine"
+            },
+            {
+              "left": "l'impegnativa",
+              "right": "per vedere uno specialista"
+            },
+            {
+              "left": "il ticket",
+              "right": "si paga per la visita"
+            },
+            {
+              "left": "la guardia medica",
+              "right": "di notte e nei giorni festivi"
+            },
+            {
+              "left": "il pronto soccorso",
+              "right": "per le emergenze"
+            }
+          ],
+          "explanation": "La guardia medica is the doctor on duty when yours is closed. In some regions it has a new name, but everybody still says it like this."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l3-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Centro prenotazioni, buongiorno. — Buongiorno, ho un'impegnativa per una visita dermatologica. — Il primo posto è il quattordici maggio, all'ospedale civile. — Tra due mesi? E in un'altra sede? — A Castelnuovo c'è posto giovedì prossimo, alle otto e un quarto. — Perfetto, lo prendo.",
+          "question": "Perché la persona va a Castelnuovo?",
+          "options": [
+            "Lì c'è posto prima.",
+            "È più vicino a casa.",
+            "Lì costa meno."
+          ],
+          "answer": 0,
+          "explanation": "Giovedì prossimo rather than two months. In un'altra sede? is worth asking every time."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l3-e05",
+          "stage": "practise",
+          "instruction": "Completa con la preposizione.",
+          "sentence": "La visita è ___ due settimane, il 3 marzo.",
+          "answers": [
+            "tra",
+            "fra"
+          ],
+          "explanation": "Tra or fra for a time ahead: in two weeks."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b1-l3-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Il dottore dice: «Prenda una compressa ogni otto ore, a stomaco pieno.» Quando la prendi?",
+          "options": [
+            "Otto volte al giorno.",
+            "Prima di colazione, di pranzo e di cena.",
+            "Dopo aver mangiato, tre volte al giorno."
+          ],
+          "answer": 2,
+          "explanation": "A stomaco pieno: on a full stomach. Every eight hours makes three a day."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b1-l3-e07",
+          "stage": "practise",
+          "instruction": "Chiedilo con gentilezza.",
+          "source": "Ho bisogno di una ricetta.",
+          "cue": "Mi potrebbe…",
+          "answers": [
+            "Mi potrebbe fare una ricetta?",
+            "Mi potrebbe scrivere una ricetta?",
+            "Mi potrebbe dare una ricetta?",
+            "Mi potrebbe fare la ricetta?",
+            "Mi potrebbe preparare una ricetta?"
+          ],
+          "explanation": "Mi potrebbe fare la ricetta? The condizionale asks kindly."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b1-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "È da una settimana che mi fa male la schiena.",
+          "translation": "My back has been hurting for a week."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l3-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Telefoni allo studio del tuo medico. Risponde la segretaria.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Studio medico Ferri, buongiorno."
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno, vorrei un appuntamento con il dottore.",
+              "hint": "Di' che cosa vuoi.",
+              "keywords": [
+                "appuntamento|visita|prenotare|dottore|dottoressa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Il dottore riceve domani dalle quattro. È urgente?"
+            },
+            {
+              "speaker": "you",
+              "text": "Non proprio, ma ho mal di schiena da una settimana.",
+              "hint": "Di' che cosa hai e da quanto tempo.",
+              "keywords": [
+                "mal|male|dolore|febbre|tosse|schiena|testa|gola|stomaco|giorni|settimana"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora le metto alle quattro e mezza. Le serve anche qualche ricetta?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, grazie. E mi servirebbe un'impegnativa per lo specialista.",
+              "hint": "Chiedi una ricetta o un'impegnativa.",
+              "keywords": [
+                "ricetta|impegnativa|specialista|sì|pastiglie|medicina|medicine|no"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ne parli con il dottore domani. Porti la tessera sanitaria, mi raccomando!"
+            }
+          ],
+          "explanation": "Appointment, problem, paper: you got all three into one call."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b1-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Sei dal medico. Di' che cosa hai, da quanto tempo, che cosa hai già preso, e chiedi se devi vedere uno specialista.",
+          "keywords": [
+            "male|mal|dolore|febbre|tosse|dormo|stanco|stanca",
+            "da|giorni|settimana|settimane|mese|ieri",
+            "preso|pastiglia|pastiglie|medicina|compressa|compresse",
+            "specialista|impegnativa|visita|esame|esami"
+          ],
+          "modelAnswer": "Buongiorno, dottore. È da due settimane che mi fa male il ginocchio, soprattutto quando scendo le scale. All'inizio pensavo a una cosa da niente. Ho preso qualche compressa e ho messo il ghiaccio, ma non è cambiato molto. Secondo Lei devo vedere uno specialista? Se sì, mi può fare l'impegnativa?"
+        }
+      ]
+    },
+    {
+      "id": "viv-b1-l4",
+      "title": "A scuola da piccoli",
+      "minutes": 10,
+      "goal": "You can follow Italians when they talk about school, and tell your own school story.",
+      "takeaway": "Elementari, medie, superiori: five years, three, and five. At the end comes la maturità.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperfetto.",
+          "sentence": "Da bambino ___ (io, odiare) la matematica.",
+          "answers": [
+            "odiavo"
+          ],
+          "explanation": "Imperfetto for how things used to be."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "La scuola italiana",
+          "body": "| scuola | anni | età |\n|---|---|---|\n| le ==elementari== | 5 | 6–11 |\n| le ==medie== | 3 | 11–14 |\n| le ==superiori== | 5 | 14–19 |\n\nAt 14 you choose: **liceo** (classico, scientifico, linguistico…), **istituto tecnico** or **professionale**.\n\n> Marks go from 1 to 10: **sei** is a pass. Below that you may be **bocciato** and repeat the year.",
+          "examples": [
+            {
+              "it": "Che scuola hai fatto?",
+              "en": "What kind of school did you go to?"
+            },
+            {
+              "it": "Andavamo a scuola anche il sabato.",
+              "en": "We had school on Saturdays too."
+            },
+            {
+              "it": "Mi hanno rimandato in greco.",
+              "en": "I had to resit Greek in September."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b1-l4-e03",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione all'esempio.",
+          "pairs": [
+            {
+              "left": "prendere un bel voto",
+              "right": "un otto in storia"
+            },
+            {
+              "left": "essere bocciato",
+              "right": "ripetere l'anno"
+            },
+            {
+              "left": "marinare la scuola",
+              "right": "andare al parco invece che in classe"
+            },
+            {
+              "left": "copiare",
+              "right": "guardare il foglio del compagno"
+            },
+            {
+              "left": "suggerire",
+              "right": "dire piano la risposta a un amico"
+            }
+          ],
+          "explanation": "Marinare la scuola has a different name in every city: fare sega in Rome, bigiare in Milan, fare filone in Naples."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l4-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Io ho fatto il classico: cinque anni di greco. — E ti è servito? — Per il lavoro no. Però so da dove vengono le parole. E tu? — L'alberghiero. A quindici anni sapevo già fare il soufflé. — Ecco, quello mi sarebbe servito di più!",
+          "question": "Che cosa pensa, alla fine, chi ha studiato greco?",
+          "options": [
+            "Che la scuola era troppo facile.",
+            "Che la cucina è più utile.",
+            "Che tutti dovrebbero studiarlo."
+          ],
+          "answer": 1,
+          "explanation": "Mi sarebbe servito di più: it would have been more use to me. The hotel school is l'alberghiero."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa con il participio.",
+          "sentence": "Mio fratello è stato ___ (bocciare) in seconda.",
+          "answers": [
+            "bocciato"
+          ],
+          "explanation": "Essere bocciato: the passive, and it agrees with him."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b1-l4-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un italiano ti dice: «Alle medie prendevo sempre sei.» Com'era a scuola?",
+          "options": [
+            "Uno che faceva il minimo.",
+            "Il migliore della classe.",
+            "Uno che ripeteva spesso l'anno."
+          ],
+          "answer": 0,
+          "explanation": "Sei is the pass mark, la sufficienza: enough, and no more."
+        },
+        {
+          "type": "cloze_text",
+          "id": "viv-b1-l4-e07",
+          "stage": "practise",
+          "instruction": "Completa il testo: una parola per spazio.",
+          "text": "Quando ___ quattordici anni ho scelto il liceo linguistico. ___ prof di francese era severissima, ma bravissima. Il primo anno ho ___ solo brutti voti, poi ho cominciato ___ studiare davvero. Oggi le ___ ancora un messaggio a Natale.",
+          "gaps": [
+            {
+              "answers": [
+                "avevo"
+              ]
+            },
+            {
+              "answers": [
+                "La"
+              ]
+            },
+            {
+              "answers": [
+                "preso",
+                "avuto"
+              ]
+            },
+            {
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "answers": [
+                "scrivo",
+                "mando",
+                "invio"
+              ]
+            }
+          ],
+          "explanation": "La prof for a woman, il prof for a man. Le scrivo: I write to her."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b1-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Alle superiori ero un disastro, però mi divertivo un sacco.",
+          "translation": "At secondary school I was a disaster, but I had great fun."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l4-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "A cena una nuova amica parla dei tempi della scuola.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Io ho fatto lo scientifico, a Bari. Tu che scuola hai fatto?"
+            },
+            {
+              "speaker": "you",
+              "text": "In Inghilterra è diverso. A diciotto anni studiavo solo tre materie.",
+              "hint": "Racconta che scuola hai fatto.",
+              "keywords": [
+                "scuola|liceo|studiavo|materie|studiato|inghilterra|anni|fatto|facevo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Davvero? Noi ne avevamo dodici! E com'eri, un genio in tutto?"
+            },
+            {
+              "speaker": "you",
+              "text": "Macché! In matematica prendevo sempre brutti voti.",
+              "hint": "Di' com'eri, onestamente.",
+              "keywords": [
+                "genio|bravo|brava|voti|voto|disastro|studiavo|matematica|insegnante|prof|mai|sempre|male|bene"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Come me! C'era un professore che ricordi ancora?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, il prof di storia: raccontava le battaglie come un film.",
+              "hint": "Racconta di un insegnante.",
+              "keywords": [
+                "prof|professore|professoressa|insegnante|maestra|maestro|raccontava|era|ricordo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Che bello. Uno così ti cambia la vita, altro che i voti."
+            }
+          ],
+          "explanation": "School is where Italians start when they get to know each other. Now you have your version ready."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b1-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta la tua scuola a un amico italiano: quanti anni è durata, quali materie ti piacevano, un insegnante o un compagno che ricordi.",
+          "keywords": [
+            "anni|scuola|elementari|superiori|medie",
+            "piaceva|piacevano|odiavo|preferivo|materia|materie",
+            "insegnante|prof|professore|professoressa|maestra|maestro|compagno|compagna|amico|amica"
+          ],
+          "modelAnswer": "Da noi si comincia a cinque anni e si porta la divisa, che io odiavo. Alle superiori mi piacevano le lingue e la geografia, la matematica molto meno. Ricordo una professoressa di francese, piccolissima, che entrava in classe cantando. All'inizio ridevamo, poi abbiamo cominciato a cantare anche noi. Se oggi studio una lingua, è un po' merito suo."
+        }
+      ]
+    },
+    {
+      "id": "viv-b1-l5",
+      "title": "Mi parli di Lei",
+      "minutes": 10,
+      "goal": "You can get through a job interview in Italian: tell your story, name a weakness and ask a good question.",
+      "takeaway": "Mi occupo di, ho lavorato per, ci terrei a: past, present, future in three breaths.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il condizionale.",
+          "sentence": "Se Le va bene, ___ (io, potere) cominciare a settembre.",
+          "answers": [
+            "potrei"
+          ],
+          "explanation": "Condizionale: potrei is softer than posso."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Presentarsi",
+          "body": "| momento | si dice |\n|---|---|\n| oggi | ==Mi occupo di== clienti. |\n| prima | ==Ho lavorato per== tre anni in un albergo. |\n| punti forti | ==Me la cavo bene con== i numeri. |\n| punti deboli | ==Tendo a== fare tutto da me. |\n| perché qui | ==Ci terrei a== lavorare con voi. |\n\n> **Curriculum**, never resume. And it is **Lei** from beginning to end, even if everybody says tu the day after.",
+          "examples": [
+            {
+              "it": "Mi parli di Lei.",
+              "en": "Tell me about yourself."
+            },
+            {
+              "it": "Sto cercando qualcosa di più stabile.",
+              "en": "I'm looking for something steadier."
+            },
+            {
+              "it": "Quando avrei una risposta?",
+              "en": "When would I hear from you?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b1-l5-e03",
+          "stage": "practise",
+          "instruction": "Abbina la domanda alla risposta.",
+          "pairs": [
+            {
+              "left": "Mi parli di Lei.",
+              "right": "Vivo qui da un anno e mi occupo di vendite."
+            },
+            {
+              "left": "Perché vuole cambiare?",
+              "right": "Vorrei imparare cose nuove."
+            },
+            {
+              "left": "Un Suo difetto?",
+              "right": "A volte sono troppo precisa."
+            },
+            {
+              "left": "Quando potrebbe cominciare?",
+              "right": "Dal primo del mese."
+            },
+            {
+              "left": "Ha domande?",
+              "right": "Sì: com'è una giornata tipo?"
+            }
+          ],
+          "explanation": "Una giornata tipo, a typical day: the best question to ask at the end."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l5-e04",
+          "stage": "practise",
+          "instruction": "Completa con il participio.",
+          "sentence": "Negli ultimi due anni mi sono ___ (occupare) di formazione.",
+          "answers": [
+            "occupato",
+            "occupata"
+          ],
+          "explanation": "Occuparsi di, with essere: mi sono occupato, or occupata."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l5-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Vedo che ha cambiato tre lavori in due anni. — Sì, è vero. Il primo era stagionale, il secondo ha chiuso. Nel terzo ci sono ancora, e ci sto bene. — E allora perché è qui? — Perché lì ho imparato quello che potevo. Qui vorrei crescere.",
+          "question": "Perché vuole andare via dal lavoro di adesso?",
+          "options": [
+            "Si trova male con i colleghi.",
+            "Non può più imparare molto.",
+            "Il posto sta per chiudere."
+          ],
+          "answer": 1,
+          "explanation": "Ho imparato quello che potevo: I've learnt what I could. Nothing bad about the old job, and that is wise."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b1-l5-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Ti chiedono: «Un Suo difetto?» Quale risposta convince di più?",
+          "options": [
+            "Arrivo spesso in ritardo.",
+            "Non mi viene in mente niente, forse sono troppo bravo.",
+            "Faccio fatica a delegare, ma ci sto lavorando."
+          ],
+          "answer": 2,
+          "explanation": "A real one, not a dangerous one, and what you're doing about it. Ci sto lavorando: I'm working on it."
+        },
+        {
+          "type": "error_correction",
+          "id": "viv-b1-l5-e07",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Ho lavorato da tre anni in una libreria, poi ha chiuso.",
+          "answers": [
+            "Ho lavorato per tre anni in una libreria, poi ha chiuso.",
+            "Ho lavorato tre anni in una libreria, poi ha chiuso."
+          ],
+          "explanation": "It's over, so per tre anni, or no preposition. Da is for what still goes on: lavoro qui da tre anni."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b1-l5-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ci terrei molto a lavorare con voi.",
+          "translation": "I'd really like to work with you."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l5-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un colloquio in una piccola azienda di Verona.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Prego, si accomodi. Allora, mi parli di Lei."
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie. Vivo in Italia da un anno e mi occupo di clienti stranieri.",
+              "hint": "Presentati: da quanto sei qui, che cosa fai.",
+              "keywords": [
+                "mi occupo|lavoro|lavorato|vivo|anni|anno|esperienza|studiato|mi chiamo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Interessante. E perché vorrebbe lavorare da noi?"
+            },
+            {
+              "speaker": "you",
+              "text": "Perché siete piccoli e fate le cose bene. Qui vorrei crescere.",
+              "hint": "Di' perché proprio loro.",
+              "keywords": [
+                "perché|vorrei|mi piace|crescere|imparare|interessa|ci terrei|azienda|lavoro"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mi dica la verità: un difetto."
+            },
+            {
+              "speaker": "you",
+              "text": "Sono un po' impaziente, ma sto imparando ad aspettare.",
+              "hint": "Confessa un difetto non troppo grave.",
+              "keywords": [
+                "troppo|un po'|a volte|difetto|impaziente|precisa|preciso|tendo|fatica|sono"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mi piace, una risposta sincera. Ha qualche domanda per me?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì. Com'è una giornata tipo? E quando avrei una risposta?",
+              "hint": "Fai almeno una domanda.",
+              "keywords": [
+                "com'è|quando|quante|quanti|orario|giornata|risposta|chi|colleghi|squadra|smart|casa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "La giornata comincia con il caffè, tutti insieme. E la risposta gliela do venerdì."
+            }
+          ],
+          "explanation": "A clear story, an honest fault, a question of your own. That's an interview that people remember."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b1-l5-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "«Mi parli di Lei.» Rispondi come a un colloquio: chi sei, che cosa hai fatto, che cosa sai fare bene, che cosa cerchi adesso.",
+          "keywords": [
+            "mi occupo|lavoro|lavorato|faccio|studiato",
+            "anni|anno|mesi|prima|poi",
+            "bene|cavo|capace|bravo|brava|esperienza|so",
+            "cerco|cercando|vorrei|mi piacerebbe|terrei"
+          ],
+          "modelAnswer": "Vengo da Londra e vivo in Italia da due anni. Ho studiato lingue, poi ho lavorato per tre anni in un albergo, alla reception. Lì ho imparato a restare calmo quando tutti gli altri si agitano. Oggi mi occupo di prenotazioni per un'agenzia. Me la cavo bene con le persone e con i computer. Adesso sto cercando un lavoro più stabile, in una squadra piccola, dove possa crescere."
+        }
+      ]
+    },
+    {
+      "id": "viv-b1-l6",
+      "title": "Ti giro la mail",
+      "minutes": 10,
+      "goal": "You can survive a normal day at an Italian office: messages, small requests, a deadline and a coffee.",
+      "takeaway": "Ti giro, ti aggiorno, me ne occupo io: three short verbs that run the office.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il pronome (a te).",
+          "sentence": "La relazione? ___ la mando subito.",
+          "answers": [
+            "Te"
+          ],
+          "explanation": "Te la mando: indirect before direct, and ti becomes te."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b1-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "L'italiano dell'ufficio",
+          "body": "| si dice | vuol dire |\n|---|---|\n| ==Ti giro== la mail. | la mando anche a te |\n| ==Ti aggiorno== domani. | ti dico le novità |\n| ==Me ne occupo== io. | lo faccio io |\n| Mi serve ==entro== le tre. | non più tardi |\n| Facciamo ==il punto==. | vediamo a che punto siamo |\n\n> Offices love English: **la call, il meeting, la deadline**. But people warm to you faster by the machine: **Ti va un caffè?**",
+          "examples": [
+            {
+              "it": "Scusa, hai cinque minuti?",
+              "en": "Sorry, do you have five minutes?"
+            },
+            {
+              "it": "Ci sentiamo dopo la riunione.",
+              "en": "Let's talk after the meeting."
+            },
+            {
+              "it": "Oggi sono in smart.",
+              "en": "I'm working from home today."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b1-l6-e03",
+          "stage": "practise",
+          "instruction": "Abbina la domanda alla risposta.",
+          "pairs": [
+            {
+              "left": "Mi giri la mail?",
+              "right": "Fatto, guarda se ti è arrivata."
+            },
+            {
+              "left": "Chi chiama il cliente?",
+              "right": "Me ne occupo io."
+            },
+            {
+              "left": "A che punto siamo?",
+              "right": "Manca solo il preventivo."
+            },
+            {
+              "left": "Hai cinque minuti?",
+              "right": "Adesso no, facciamo dopo pranzo?"
+            },
+            {
+              "left": "Ti va un caffè?",
+              "right": "Volentieri, stacco un attimo."
+            }
+          ],
+          "explanation": "Stacco un attimo: I'll take a break. Il preventivo is the quote, the estimate."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b1-l6-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Mi serve ___ venerdì, non più tardi.",
+          "answers": [
+            "entro"
+          ],
+          "explanation": "Entro venerdì: by Friday."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b1-l6-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, facciamo il punto. Sara, il preventivo? — Quasi pronto, lo chiudo stasera. — E le foto? — Le aspettavo da Luca, ma è in ferie fino a lunedì. — Va bene, allora il cliente lo sento io e gli chiedo due giorni in più.",
+          "question": "Che cosa manca, per colpa delle ferie?",
+          "options": [
+            "Il preventivo.",
+            "Le foto.",
+            "La risposta del cliente."
+          ],
+          "answer": 1,
+          "explanation": "Luca has them and he's away until Monday. Lo chiudo stasera: I'll finish it tonight."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b1-l6-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un collega ti chiede un lavoro per oggi, ma non hai tempo. Che cosa dici?",
+          "options": [
+            "Non è un problema mio.",
+            "Sì, sì, certo.",
+            "Oggi non riesco, va bene se te lo mando domani mattina?",
+            "Perché lo chiedi sempre a me? Non sono l'unico, qui dentro."
+          ],
+          "answer": 2,
+          "explanation": "Oggi non riesco, then an offer. A sì, sì that means no costs more tomorrow."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b1-l6-e07",
+          "stage": "practise",
+          "instruction": "Chiedilo da collega gentile.",
+          "source": "Mandami il file prima delle tre.",
+          "cue": "Riusciresti a…",
+          "answers": [
+            "Riusciresti a mandarmi il file entro le tre?",
+            "Riusciresti a mandarmi il file prima delle tre?",
+            "Riusciresti a mandarmelo entro le tre?",
+            "Riusciresti a mandarmelo prima delle tre?"
+          ],
+          "explanation": "Riusciresti a…? asks whether the other can manage it: the friendliest way to press somebody."
+        },
+        {
+          "type": "translate",
+          "id": "viv-b1-l6-e08",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "I'll take care of it.",
+          "answers": [
+            "Me ne occupo io.",
+            "Ci penso io."
+          ],
+          "explanation": "Both are fine. The io at the end is what makes it a promise.",
+          "also": [
+            "[Me ne occupo|Ci penso|Lo faccio|Me ne occuperò|Ci penserò] io",
+            "Ci penso"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b1-l6-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Scusa se ti disturbo, hai cinque minuti per me?",
+          "translation": "Sorry to bother you, do you have five minutes for me?"
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b1-l6-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È il tuo secondo giorno in ufficio. Un collega si ferma vicino alla tua scrivania.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ciao! Come va il secondo giorno? Senti, mi servirebbe la tua parte entro le tre."
+            },
+            {
+              "speaker": "you",
+              "text": "Ciao! Entro le tre non riesco. Va bene domani mattina?",
+              "hint": "Non hai tempo per le tre: proponi un'altra ora.",
+              "keywords": [
+                "riesco|domani|dopo|più tardi|stasera|entro|alle|tempo|difficile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Domani mattina va benissimo, alle dieci però ho la riunione."
+            },
+            {
+              "speaker": "you",
+              "text": "Allora te la mando prima delle dieci. Mi giri la mail del cliente?",
+              "hint": "Prometti un'ora e chiedi la mail del cliente.",
+              "keywords": [
+                "mando|dieci|nove|prima|giri|mail|invio|cliente"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Te la giro subito. Ah, e con il programma nuovo come te la cavi?"
+            },
+            {
+              "speaker": "you",
+              "text": "Più o meno. Una cosa non l'ho capita: hai cinque minuti?",
+              "hint": "Ammetti che ti serve aiuto.",
+              "keywords": [
+                "capito|capita|aiuto|minuti|spiegare|spieghi|difficile|non|più o meno|insomma"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Certo. Anzi, facciamo così: prima un caffè, poi te lo spiego."
+            }
+          ],
+          "explanation": "You didn't promise the impossible, and you asked for help on day two. Colleagues trust that."
+        }
+      ]
+    }
+  ]
+}

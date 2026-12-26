@@ -764,6 +764,15 @@
       "module": "b1-m4"
     },
     {
+      "id": "viv-b1",
+      "level": "B1",
+      "order": 18,
+      "title": "Casa, salute, lavoro",
+      "summary": "What you need to run a life in Italy: the rental contract, the bills, the family doctor, the school system, a job interview and a day at the office.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,
@@ -782,11 +791,29 @@
       "module": "b2-m2"
     },
     {
+      "id": "viv-b2",
+      "level": "B2",
+      "order": 13,
+      "title": "Quello che sanno tutti",
+      "summary": "What every Italian knows and nobody explains: football in everyday speech, Sanremo, the maturità, the dates that count, jokes, superstitions and lines from films.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
       "id": "sp-c1",
       "level": "C1",
       "order": 17,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "viv-c1",
+      "level": "C1",
+      "order": 18,
+      "title": "Citare senza saperlo",
+      "summary": "The quotations, headlines and wordplay that educated Italian runs on: Dante at the bar, Manzoni in politics, the palaces of Rome, puns, and how twenty-year-olds talk.",
       "available": true,
       "module": "c1-m3"
     },
@@ -1336,6 +1363,15 @@
       "order": 13,
       "title": "Guarda e racconta",
       "summary": "Look at a picture and say who is there, where, and what they are doing.",
+      "available": true,
+      "module": "a2-m3"
+    },
+    {
+      "id": "viv-a2",
+      "level": "A2",
+      "order": 14,
+      "title": "Vivere qui",
+      "summary": "The first weeks in Italy: documents at the town hall, sorting the rubbish, the unwritten rules at the table, and the holidays when everything is shut.",
       "available": true,
       "module": "a2-m3"
     },

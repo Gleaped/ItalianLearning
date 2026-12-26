@@ -128,6 +128,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
   help, check it, then tell it aloud with keywords, with a thread and at last with nothing, at growing intervals
   (`assets/life/stories.json`, `tools/authoring/storie.py`).
+- **Vivere in Italia** — four units (`viv-a2`, `viv-b1`, `viv-b2`, `viv-c1`, 22 lessons) on daily life and shared
+  culture: documents, rubbish, contracts, bills, doctors, interviews, then football images, Sanremo, the maturità,
+  jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).
 - **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
   its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
   Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,
