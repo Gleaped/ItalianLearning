@@ -13,6 +13,8 @@ import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import com.gleaped.italianlearning.domain.srs.CoreDeck
 import com.gleaped.italianlearning.domain.feedback.ErrorEntry
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
+import com.gleaped.italianlearning.domain.practice.EarResult
+import com.gleaped.italianlearning.domain.practice.EarTest
 import com.gleaped.italianlearning.domain.practice.LiveLadder
 import com.gleaped.italianlearning.domain.practice.RealLog
 import com.gleaped.italianlearning.domain.practice.RealOpen
@@ -197,6 +199,7 @@ class SettingsRepository(context: Context) {
         val radioWords = stringPreferencesKey("radio_words")
         val outsideWords = stringPreferencesKey("outside_words")
         val smallLadder = stringPreferencesKey("small_words_ladder")
+        val earTests = stringPreferencesKey("ear_tests")
         val realLog = stringPreferencesKey("real_italian_log")
         val realOpen = stringPreferencesKey("real_italian_open")
         val liveLadder = stringPreferencesKey("live_ladder")
@@ -255,7 +258,7 @@ class SettingsRepository(context: Context) {
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
             Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder, Keys.outsideWords,
-            Keys.realLog, Keys.realOpen, Keys.smallLadder,
+            Keys.realLog, Keys.realOpen, Keys.smallLadder, Keys.earTests,
         ).forEach { p.remove(it) }
     }
 
@@ -440,6 +443,11 @@ class SettingsRepository(context: Context) {
     val smallLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.smallLadder].orEmpty()) }.distinctUntilChanged()
 
     suspend fun setSmallLadder(ladder: LiveLadder) = edit { it[Keys.smallLadder] = ladder.encode() }
+
+    /** Every Prova d'orecchio so far, oldest first. */
+    val earTests: Flow<List<EarResult>> = store.data.map { EarTest.decode(it[Keys.earTests]) }.distinctUntilChanged()
+
+    suspend fun addEarTest(result: EarResult) = edit { it[Keys.earTests] = EarTest.encode(EarTest.decode(it[Keys.earTests]) + result) }
 
     /** Italiano vero: what the learner listened to and watched outside the app. */
     val realLog: Flow<RealLog> = store.data.map { RealLog.decode(it[Keys.realLog].orEmpty()) }.distinctUntilChanged()

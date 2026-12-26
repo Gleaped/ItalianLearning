@@ -64,6 +64,16 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun onceAMonthTheEarIsMeasured() {
+        fun turns(d: DayInput) = (0 until DayPlan.TURNS).count { r -> DayPlan.plan(SessionLength.NORMAL, d.copy(round = r, earTestDue = true)).any { it.route == DayPlan.EAR_TEST_ROUTE } }
+        val b1 = day(0).copy(level = "B1", drill = DailyDrill.NUMBERS)
+        assertTrue(turns(b1) >= 1)
+        assertEquals(0, turns(b1.copy(level = "A2")))
+        assertEquals(0, turns(b1.copy(examDaysLeft = 30)))
+        assertEquals("How much of real speech you catch", DayPlan.plan(SessionLength.NORMAL, b1.copy(round = 3, earTestDue = true)).first { it.route == DayPlan.EAR_TEST_ROUTE }.about)
+    }
+
+    @Test
     fun everyStepHasItsOwnTurn() {
         val busy = day(0).copy(reviewReady = 100, weakDue = 12, mixAvailable = true, story = story)
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }

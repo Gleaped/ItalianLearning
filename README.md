@@ -138,6 +138,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
   `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
   loudness evened out).
+- **Prova d'orecchio** — in Pratica → Leggere e ascoltare, and from B1 once a month in the day's plan: six sentences by real
+  people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
+  share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used
+  nowhere else (`domain/practice/EarTest.kt`).
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
   A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.

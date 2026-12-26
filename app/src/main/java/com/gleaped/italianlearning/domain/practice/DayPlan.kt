@@ -74,6 +74,8 @@ data class DayInput(
     val usualGap: Int = 1,
     /** Sunday lunch: a meal of "A tavola", on Sundays only. */
     val sundayTable: PlanItem? = null,
+    /** A month since the last Prova d'orecchio, or none yet. */
+    val earTestDue: Boolean = false,
 )
 
 /**
@@ -248,7 +250,8 @@ object DayPlan {
             }
             if (d.examWork != null) return listOfNotNull(review, examStep(d.examWork), speaking(d, preferScene = false))
         }
-        val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
+        // Once a month, from B1, the ear is measured in place of the drill.
+        val drill = EAR_TEST.takeIf { d.earTestDue && earTestSuits(d.level) && !inSeason(d) } ?: d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
         val main: List<SessionStep> = when (slot) {
             2 -> listOfNotNull(text(d, listenFirst = false) ?: lesson)
             // The story every other time, so that recordings and episodes both keep coming.
@@ -302,6 +305,11 @@ object DayPlan {
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
+
+    private val EAR_TEST = SessionStep(StepKind.DRILL, "Prova d'orecchio", 5, route = EAR_TEST_ROUTE)
+
+    /** Real people at their own pace are too much before B1. */
+    fun earTestSuits(level: String): Boolean = StartLevel.LEVEL_ORDER.indexOf(level) >= StartLevel.LEVEL_ORDER.indexOf("B1")
 
     private val OWN_WORDS = listOf(
         SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
@@ -436,6 +444,7 @@ object DayPlan {
     const val TALK_ROUTE = "conversation"
     const val TABLE_ROUTE = "table"
     const val REAL_ROUTE = "real"
+    const val EAR_TEST_ROUTE = "ear-test"
 
     /** So many days between sessions is once a week. */
     private const val WEEKLY_GAP = 5

@@ -60,6 +60,9 @@ object SmallWords {
 
     fun words(text: String): List<String> = WORD.findAll(text).map { it.value }.toList()
 
+    /** Whether [word], as written in a text, is one of them: "dell'acqua" is not. */
+    fun isSmall(word: String): Boolean = words(word).let { it.isNotEmpty() && it.all { w -> plain(w) in SMALL } }
+
     private fun plain(word: String) = word.lowercase().replace('’', '\'')
 
     /** The sentences that have a stretch worth asking for, each at the lowest level it suits. */

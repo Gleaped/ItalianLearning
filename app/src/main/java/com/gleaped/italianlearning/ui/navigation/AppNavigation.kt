@@ -133,6 +133,7 @@ object Routes {
     const val OVERHEARD = "overheard"
     const val SMALL = "small"
     const val TABLE = "table"
+    const val EAR_TEST = DayPlan.EAR_TEST_ROUTE
     const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
@@ -440,6 +441,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                         onOpenGrowth = { nav.navigate(Routes.GROWTH) { launchSingleTop = true } },
+                        onOpenEarTest = { nav.navigate(Routes.EAR_TEST) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.GROWTH) {
@@ -503,6 +505,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onOverheard = { go(Routes.OVERHEARD) },
                             onSmall = { go(Routes.SMALL) },
                             onTable = { go(Routes.TABLE) },
+                            onEarTest = { go(Routes.EAR_TEST) },
                         )
                     }
                 }
@@ -519,6 +522,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.TableScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.TABLE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.EAR_TEST) {
+                    com.gleaped.italianlearning.ui.practice.EarTestScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.EAR_TEST) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }

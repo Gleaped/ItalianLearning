@@ -159,7 +159,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenRule: (topicId: String) -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
+fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenRule: (topicId: String) -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}, onOpenEarTest: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -238,6 +238,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                             )
                         }
                     }
+
+                    EarSection(onOpen = onOpenEarTest)
 
                     s.delayed.percent?.let {
                         Text("Quello che resta", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })

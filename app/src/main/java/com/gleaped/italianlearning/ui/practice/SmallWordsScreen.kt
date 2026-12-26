@@ -170,11 +170,7 @@ fun SmallWordsScreen(
                     )
                     SpeedLine(ladder.stage)
                     DrillMemoryNote(MemoryDrill.SMALL, written.size + core.size + real.size)
-                    Text(
-                        "The real people read aloud for FLEURS (Google, licence CC BY 4.0, huggingface.co/datasets/google/fleurs). Pauses are cut and the loudness is evened out.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    RealVoicesCredit()
                     CheckButton(enabled = written.isNotEmpty() && level != null, onClick = { start() }, label = "Inizia")
                 }
 
@@ -310,7 +306,7 @@ private suspend fun soundOf(gap: SmallGap, tts: TtsManager, context: Context): F
 }
 
 /** The player reads files only, so the recording is copied out of the app first. */
-private suspend fun realVoice(clip: String, context: Context): File? = withContext(Dispatchers.IO) {
+internal suspend fun realVoice(clip: String, context: Context): File? = withContext(Dispatchers.IO) {
     runCatching {
         val file = File(context.cacheDir, "real.ogg")
         context.assets.open("voices/real/$clip.ogg").use { from -> file.outputStream().use { from.copyTo(it) } }

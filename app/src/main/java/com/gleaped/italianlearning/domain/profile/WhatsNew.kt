@@ -89,6 +89,7 @@ object WhatsNew {
         WhatsNewNote(105, "New: Che hanno detto? The TV, the radio, the people at the next table: tap the microphone and what they say appears as text, with the words you don't know in colour. Hold a finger on the app's icon to open it at once. And a voice message too fast for you: share it from the chat with this app, hear it slowly and read it. It is in Pratica, Leggere e ascoltare."),
         WhatsNewNote(106, "New: on Sundays the day's plan sits down to lunch with the family of A tavola. And Radio can now play in a bar, with cups and voices around it, and brings back the talks you have met in Dal vivo and A tavola."),
         WhatsNewNote(107, "New: real people in Parole piccole. From B1 on, three sentences of every round are said by Italians who sat down and read them aloud, each with a voice, a pace and a room of their own. No two sound the same, and that is the point."),
+        WhatsNewNote(108, "New: Prova d'orecchio, in Pratica, Leggere e ascoltare. Once a month six sentences by real Italians, each a little quicker, and one honest number: how many of their words you catch. From B1 it takes its place in the day's plan by itself, and Progressi, Il tuo orecchio shows it growing."),
     )
 
     /** The newest note the learner has not dismissed yet. */
