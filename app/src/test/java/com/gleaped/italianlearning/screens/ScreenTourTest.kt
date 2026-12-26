@@ -46,6 +46,7 @@ import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
 import com.gleaped.italianlearning.domain.life.Gap
@@ -324,6 +325,17 @@ class ScreenTourTest {
         shot("story-telling")
         show(app) { StoriesScreen(onBack = {}, startStory = "che-figura") }
         shot("story-writing")
+        show(app) { PostaScreen(onBack = {}) }
+        shot("posta")
+        runBlocking {
+            val day = java.time.LocalDate.now().toEpochDay()
+            app.container.posta.collect("A2", day - 2)
+            app.container.posta.received.value.orEmpty().filter { it.open }.forEach {
+                app.container.posta.answer(it.id, app.container.posta.book().letter(it.id)!!.model, day)
+            }
+        }
+        show(app) { PostaScreen(onBack = {}, startPerson = "giulia") }
+        shot("posta-giulia")
         show(app) { SayScreen(onBack = {}, startQuery = "I'm running late") }
         Thread.sleep(6000)
         shot("say")

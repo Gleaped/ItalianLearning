@@ -128,6 +128,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
   help, check it, then tell it aloud with keywords, with a thread and at last with nothing, at growing intervals
   (`assets/life/stories.json`, `tools/authoring/storie.py`).
+- **La posta** — six people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
+  C1. You answer, the app wonders about questions you may have missed, checks the Italian, and they write back
+  (`assets/life/posta.json`, `tools/authoring/posta.py`).
 - **Vivere in Italia** — four units (`viv-a2`, `viv-b1`, `viv-b2`, `viv-c1`, 22 lessons) on daily life and shared
   culture: documents, rubbish, contracts, bills, doctors, interviews, then football images, Sanremo, the maturità,
   jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).

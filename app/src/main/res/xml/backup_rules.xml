@@ -19,4 +19,5 @@
     <include domain="file" path="life.json" />
     <include domain="file" path="stories.json" />
     <include domain="file" path="gaps.json" />
+    <include domain="file" path="posta.json" />
 </full-backup-content>

@@ -1,0 +1,769 @@
+{
+ "people": [
+  {
+   "id": "giulia",
+   "name": "Giulia",
+   "who": "An old friend in Bologna",
+   "voice": "woman",
+   "letters": [
+    {
+     "id": "giulia-1",
+     "level": "A1",
+     "text": "Ciao! Come stai? Io sono al mare con mia sorella. Il tempo è bellissimo! E tu, dove sei? Che cosa fai oggi?",
+     "english": "Hi! How are you? I'm at the seaside with my sister. The weather's gorgeous! And you, where are you? What are you doing today?",
+     "asks": [
+      {
+       "it": "Come stai?",
+       "en": "How are you?",
+       "words": "bene|male|così così|benissimo|stanco|stanca|sto"
+      },
+      {
+       "it": "Dove sei?",
+       "en": "Where are you?",
+       "words": "sono|casa|ufficio|scuola|lavoro|città|a|in"
+      },
+      {
+       "it": "Che cosa fai oggi?",
+       "en": "What are you doing today?",
+       "words": "oggi|lavoro|studio|vado|faccio|guardo|leggo|cucino|dormo|resto|esco|mangio"
+      }
+     ],
+     "model": "Ciao Giulia! Sto bene, grazie. Sono a casa, qui piove! Oggi studio l'italiano e poi cucino la pasta. Buona giornata al mare!",
+     "after": "Che bello leggerti in italiano! Ti mando un po' di sole. Un bacio!"
+    },
+    {
+     "id": "giulia-2",
+     "level": "A1",
+     "text": "Ciao! Sabato è il mio compleanno. Faccio una cena a casa mia, alle otto. Vieni? Mangi tutto o c'è qualcosa che non ti piace?",
+     "english": "Hi! Saturday's my birthday. I'm having a dinner at my place, at eight. Are you coming? Do you eat everything, or is there something you don't like?",
+     "asks": [
+      {
+       "it": "Vieni?",
+       "en": "Are you coming?",
+       "words": "vengo|sì|certo|volentieri|posso|purtroppo|no|non posso"
+      },
+      {
+       "it": "Mangi tutto?",
+       "en": "Do you eat everything?",
+       "words": "mangio|piace|piacciono|tutto|carne|pesce|vegetariano|vegetariana|formaggio|allergico|allergica"
+      }
+     ],
+     "model": "Ciao Giulia! Sì, vengo volentieri! Mangio quasi tutto, ma non mi piacciono i funghi. Che cosa porto? Il vino o un dolce?",
+     "after": "Perfetto, allora a sabato! Non portare niente, solo tanta fame.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Che peccato! Ti tengo una fetta di torta, allora."
+     }
+    },
+    {
+     "id": "giulia-3",
+     "level": "A2",
+     "text": "Indovina? Ho trovato casa! È piccola ma ha un balcone pieno di sole. Ho già comprato due piante e le ho quasi uccise. E la tua casa com'è? Qual è la stanza che ti piace di più?",
+     "english": "Guess what? I've found a place! It's small but it has a balcony full of sun. I've already bought two plants and nearly killed them. What's your home like? Which room do you like best?",
+     "asks": [
+      {
+       "it": "Com'è la tua casa?",
+       "en": "What's your home like?",
+       "words": "casa|appartamento|piccola|piccolo|grande|piano|stanze|camera|giardino|balcone"
+      },
+      {
+       "it": "Quale stanza ti piace di più?",
+       "en": "Which room do you like best?",
+       "words": "cucina|soggiorno|salotto|camera|bagno|balcone|giardino|studio|stanza|preferisco|preferita"
+      }
+     ],
+     "model": "Che bella notizia, complimenti! Io abito in un appartamento al terzo piano, senza ascensore. Non è grande, però è tranquillo. La stanza che mi piace di più è la cucina, perché c'è un tavolo vecchio dove stiamo tutti insieme. Le piante? Dai loro poca acqua!",
+     "after": "Che bello, grazie! E la mia, quando vieni a vederla? Porta una pianta finta, per sicurezza."
+    },
+    {
+     "id": "giulia-4",
+     "level": "A2",
+     "text": "Domenica scorsa sono andata a Ravenna con mio fratello. Abbiamo visto i mosaici, poi abbiamo perso il treno e siamo tornati a mezzanotte! E tu, che cosa hai fatto nel fine settimana?",
+     "english": "Last Sunday I went to Ravenna with my brother. We saw the mosaics, then we missed the train and got back at midnight! And you, what did you do at the weekend?",
+     "asks": [
+      {
+       "it": "Che cosa hai fatto?",
+       "en": "What did you do?",
+       "words": "sono|ho|siamo|abbiamo|andato|andata|fatto|visto|mangiato|dormito|lavorato|cucinato|rimasto|rimasta"
+      },
+      {
+       "it": "Commenta la sua avventura.",
+       "en": "Say something about her adventure.",
+       "words": "treno|mezzanotte|ravenna|mosaici|povera|poverina|che|davvero|fratello|bello|bella"
+      }
+     ],
+     "model": "A mezzanotte! Poverina! I mosaici però valgono un treno perso, no? Io sabato ho lavorato in giardino e domenica sono andato a pranzo dai miei. Abbiamo mangiato troppo e poi abbiamo dormito tutti sul divano. Niente avventure, per fortuna.",
+     "after": "Bene! La prossima volta il treno lo perdiamo insieme."
+    },
+    {
+     "id": "giulia-5",
+     "level": "B1",
+     "text": "Ho bisogno di un consiglio. Mi hanno offerto un lavoro a Torino: pagano meglio, ma dovrei lasciare Bologna, gli amici, tutto. Tu che cosa faresti al mio posto? Ti è mai capitato di dover scegliere così?",
+     "english": "I need some advice. I've been offered a job in Turin: the pay's better, but I'd have to leave Bologna, my friends, everything. What would you do in my place? Have you ever had to choose like that?",
+     "asks": [
+      {
+       "it": "Che cosa faresti?",
+       "en": "What would you do?",
+       "words": "farei|andrei|accetterei|resterei|proverei|al tuo posto|secondo me|penserei|chiederei|dovresti|potresti"
+      },
+      {
+       "it": "Ti è mai capitato?",
+       "en": "Has it ever happened to you?",
+       "words": "mi è capitato|successo|una volta|anni fa|anch'io|mai|quando|ho dovuto|ho scelto|ho cambiato"
+      }
+     ],
+     "model": "Che scelta difficile! Al tuo posto andrei a Torino per un fine settimana, da sola, prima di decidere. Se ti ci vedi, accetta. A me è capitato qualche anno fa: ho cambiato città per un lavoro e i primi mesi sono stati duri. Poi però ho conosciuto le persone a cui oggi voglio più bene. E Bologna è a due ore di treno!",
+     "after": "Mi aiuta sempre parlare con te. Sabato vado a Torino a fare un giro e poi decido. Ti racconto!"
+    },
+    {
+     "id": "giulia-6",
+     "level": "B1",
+     "text": "Sono tornata da Torino. Mi è piaciuta da morire! Lunedì firmo. Però adesso ho paura di dirlo a mia madre: spera che io resti qui per sempre. Come glielo dico, secondo te?",
+     "english": "I'm back from Turin. I absolutely loved it! I'm signing on Monday. But now I'm scared of telling my mum: she hopes I'll stay here for ever. How do I tell her, do you think?",
+     "asks": [
+      {
+       "it": "Falle i complimenti.",
+       "en": "Congratulate her.",
+       "words": "brava|complimenti|contento|contenta|felice|evviva|che bello|bellissima notizia|sono"
+      },
+      {
+       "it": "Come dirlo alla madre?",
+       "en": "How should she tell her mother?",
+       "words": "dille|diglielo|digli|parlale|portala|telefonale|invitala|mamma|madre|secondo me|spiegale|potresti"
+      }
+     ],
+     "model": "Evviva! Sono felicissima per te. Con tua madre non aspettare: diglielo di persona, magari mentre cucinate insieme. Dille prima che hai paura di farla soffrire, e poi che sei contenta. E portala con te a scegliere la casa: così non perde una figlia, guadagna una città.",
+     "after": "Grazie. Stasera glielo dico, e se piange le passo il telefono."
+    },
+    {
+     "id": "giulia-7",
+     "level": "B2",
+     "text": "Sono a Torino da un mese e devo confessarti una cosa: se avessi saputo quanto mi sarebbe mancata la mia gente, forse non avrei firmato. Poi stamattina il barista mi ha detto «il solito?» e mi sono quasi messa a piangere. Ti è mai successo di sentirti a casa all'improvviso, in un posto nuovo?",
+     "english": "I've been in Turin a month and I have a confession: if I'd known how much I'd miss my people, maybe I wouldn't have signed. Then this morning the barista said \"the usual?\" and I almost burst into tears. Have you ever suddenly felt at home in a new place?",
+     "asks": [
+      {
+       "it": "Consolala.",
+       "en": "Comfort her.",
+       "words": "normale|capisco|passerà|coraggio|vedrai|un mese|tempo|forza|ti capisco|mi manchi"
+      },
+      {
+       "it": "Racconta di te.",
+       "en": "Tell her about you.",
+       "words": "a me|mi è successo|quando|una volta|ricordo|anch'io|casa|mi sono sentito|mi sono sentita|mai"
+      }
+     ],
+     "model": "Ti capisco benissimo. Un mese è il momento peggiore: non sei più in viaggio e non sei ancora a casa. Vedrai che passa. A me è successo in un mercato: la signora della frutta mi ha sgridato perché toccavo le pesche, come sgridava tutti gli altri. Se mi avesse trattato bene, sarei rimasto un turista. E comunque, quel barista tienitelo stretto.",
+     "after": "Ti ho letto in tram, due volte. Domani il barista mi chiederà di nuovo «il solito?», e stavolta non piango."
+    }
+   ]
+  },
+  {
+   "id": "marco",
+   "name": "Marco",
+   "who": "You play five-a-side together",
+   "voice": "man",
+   "letters": [
+    {
+     "id": "marco-1",
+     "level": "A1",
+     "text": "Ciao! Giovedì giochiamo a calcetto, alle sette. Siamo solo in nove! Vieni anche tu? Hai le scarpe?",
+     "english": "Hi! We're playing five-a-side on Thursday, at seven. There are only nine of us! Are you coming too? Have you got shoes?",
+     "asks": [
+      {
+       "it": "Vieni?",
+       "en": "Are you coming?",
+       "words": "vengo|sì|certo|ok|va bene|non posso|purtroppo|no|gioco"
+      },
+      {
+       "it": "Hai le scarpe?",
+       "en": "Have you got shoes?",
+       "words": "scarpe|ho|non ho|compro|nuove|vecchie|numero"
+      }
+     ],
+     "model": "Ciao Marco! Sì, vengo! Ho le scarpe, ma sono vecchie. Dove giocate? E dopo mangiamo una pizza?",
+     "after": "Grande! E dopo si mangia una pizza. Il campo è dietro la stazione.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Uffa! Va bene, chiamo mio cugino. Ha sessant'anni ma corre."
+     }
+    },
+    {
+     "id": "marco-2",
+     "level": "A2",
+     "text": "Oh, ma lo sai che ieri ho dimenticato lo zaino al campo? C'erano le chiavi di casa! Per fortuna mi ha aperto la vicina. A te è mai successo di perdere qualcosa di importante?",
+     "english": "Hey, you know I left my backpack at the pitch yesterday? My house keys were in it! Luckily my neighbour let me in. Have you ever lost something important?",
+     "asks": [
+      {
+       "it": "Che cosa hai perso?",
+       "en": "What did you lose?",
+       "words": "ho perso|ho dimenticato|ho lasciato|perso|dimenticato|mai|chiavi|telefono|portafoglio|passaporto|borsa|valigia"
+      },
+      {
+       "it": "Com'è finita?",
+       "en": "How did it end?",
+       "words": "poi|trovato|ritrovato|alla fine|per fortuna|qualcuno|mai più|purtroppo|ho comprato"
+      }
+     ],
+     "model": "Povero Marco! Sì, l'anno scorso ho perso il telefono in autobus. L'ho chiamato con il telefono di un amico e ha risposto l'autista! Per fortuna era una persona gentile e me l'ha portato a casa. E lo zaino, l'hai ritrovato?",
+     "after": "Che storie! Lo zaino comunque l'ho ritrovato. Dentro c'erano anche i calzini di tre settimane fa. Nessuno li ha voluti."
+    },
+    {
+     "id": "marco-3",
+     "level": "A2",
+     "text": "Domani cucino io per tutta la squadra e ho una paura terribile. Mi dai una ricetta facile, ma buona? Che cosa mi serve e come si fa?",
+     "english": "Tomorrow I'm cooking for the whole team and I'm terrified. Can you give me an easy recipe that's good? What do I need, and how do you make it?",
+     "asks": [
+      {
+       "it": "Che cosa serve?",
+       "en": "What does he need?",
+       "words": "serve|servono|ci vuole|ci vogliono|compra|prendi|uova|pasta|pomodoro|pomodori|riso|formaggio|olio|farina|patate|cipolla"
+      },
+      {
+       "it": "Come si fa?",
+       "en": "How do you make it?",
+       "words": "prima|poi|metti|taglia|cuoci|aggiungi|mescola|forno|minuti|si mette|si taglia|si cuoce|bolli|alla fine"
+      }
+     ],
+     "model": "Tranquillo, fai la frittata al forno! Ti servono dodici uova, tre patate, una cipolla e un po' di formaggio. Prima taglia le patate e la cipolla e cuocile in padella. Poi sbatti le uova, aggiungi tutto e metti in forno per venti minuti. È buona anche fredda, quindi puoi farla la mattina.",
+     "after": "La faccio! Se domani non rispondo, vuol dire che ho bruciato la cucina."
+    },
+    {
+     "id": "marco-4",
+     "level": "B1",
+     "text": "Allora, la squadra ha votato: d'estate si parte insieme. Metà vuole il mare, metà la montagna. Decidi tu! Dove andresti e perché? E quanto si può spendere, secondo te?",
+     "english": "So, the team has voted: we're going away together this summer. Half want the sea, half the mountains. You decide! Where would you go, and why? And how much can we spend, do you think?",
+     "asks": [
+      {
+       "it": "Dove andresti?",
+       "en": "Where would you go?",
+       "words": "mare|montagna|andrei|sceglierei|preferirei|lago|voterei|voto|collina"
+      },
+      {
+       "it": "Perché?",
+       "en": "Why?",
+       "words": "perché|così|almeno|si può|più|meno|siccome|dato che"
+      },
+      {
+       "it": "Quanto si può spendere?",
+       "en": "How much can we spend?",
+       "words": "euro|spendere|costa|economico|a testa|notte|prezzo|cento|soldi|poco|troppo"
+      }
+     ],
+     "model": "Io voto lago, così litigano tutti e due i gruppi e poi fanno pace! Scherzi a parte, sceglierei il lago perché si può fare il bagno la mattina e camminare in montagna il pomeriggio. Prenderei una casa grande: se siamo in dieci, con duecento euro a testa ci stiamo per quattro giorni. Però in camera con te, che russi, non ci dormo.",
+     "after": "Perfetto, lo scrivo agli altri. Così litigano con te e non con me!"
+    },
+    {
+     "id": "marco-5",
+     "level": "B1",
+     "text": "Ti devo chiedere un favore un po' noioso. Sabato traslodo e mi mancano due braccia. Potresti darmi una mano, anche solo la mattina? Sul divano al quarto piano senza ascensore preferisco dirti la verità subito.",
+     "english": "I have a slightly tedious favour to ask. I'm moving on Saturday and I'm two arms short. Could you give me a hand, even just in the morning? About the sofa on the fourth floor with no lift, I'd rather tell you the truth straight away.",
+     "asks": [
+      {
+       "it": "Puoi aiutarlo?",
+       "en": "Can you help him?",
+       "words": "vengo|aiuto|posso|volentieri|certo|purtroppo|non posso|mano|ci sono|riesco"
+      },
+      {
+       "it": "A che ora, o che cosa proponi?",
+       "en": "What time, or what do you suggest?",
+       "words": "ore|alle|dalle|fino a|mattina|pomeriggio|domenica|sabato|presto|invece|altrimenti|potrei"
+      }
+     ],
+     "model": "Il quarto piano! Apprezzo la sincerità. Ci sono dalle nove fino a mezzogiorno, poi devo scappare perché ho un pranzo. Porto i guanti e una corda, ma il divano lo porta chi l'ha comprato. In cambio voglio la colazione, e non un caffè solo: cornetti per tutti.",
+     "after": "Grazie infinite! La colazione la offro io: cornetti alla crema. Ti voglio bene, e anche il divano.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Non ti preoccupare, hai già fatto tanto. Ti mando la foto del divano, così soffri lo stesso."
+     }
+    },
+    {
+     "id": "marco-6",
+     "level": "B2",
+     "text": "Senti, è successa una cosa brutta: Fabio e Sergio non si parlano più per colpa di quel rigore. Pare che Sergio abbia detto cose pesanti davanti a tutti. Se continua così, la squadra si scioglie. Tu li conosci bene tutti e due: che cosa faresti? E secondo te chi ha torto?",
+     "english": "Listen, something nasty has happened: Fabio and Sergio aren't speaking because of that penalty. Apparently Sergio said some harsh things in front of everybody. If it goes on like this the team will break up. You know them both well: what would you do? And who's in the wrong, do you think?",
+     "asks": [
+      {
+       "it": "Che cosa faresti?",
+       "en": "What would you do?",
+       "words": "farei|parlerei|inviterei|bisogna|bisognerebbe|dovremmo|potremmo|proporrei|lascerei|farli|al posto tuo"
+      },
+      {
+       "it": "Chi ha torto?",
+       "en": "Who is in the wrong?",
+       "words": "torto|ragione|tutti e due|entrambi|sergio|fabio|colpa|nessuno|esagerato|sbagliato"
+      }
+     ],
+     "model": "Che tristezza, per un rigore! Secondo me hanno torto tutti e due: Sergio perché certe cose non si dicono davanti agli altri, Fabio perché avrebbe potuto riderci sopra. Io non farei da giudice. Li inviterei a cena senza dire a nessuno dei due che viene anche l'altro, e li metterei a grigliare insieme. È difficile restare nemici se bisogna girare le stesse salsicce.",
+     "after": "Hai ragione, qualcosa bisogna fare. Venerdì li invito tutti e due da me, senza dirlo a nessuno dei due. Tu porta il pane e un'espressione innocente."
+    }
+   ]
+  },
+  {
+   "id": "ferri",
+   "name": "Signora Ferri",
+   "who": "Your landlady. You say Lei to each other",
+   "voice": "woman",
+   "letters": [
+    {
+     "id": "ferri-1",
+     "level": "A2",
+     "text": "Buongiorno, sono Anna Ferri, la proprietaria. Domani viene il tecnico per la caldaia. È in casa la mattina? A che ora preferisce?",
+     "english": "Good morning, this is Anna Ferri, the landlady. The boiler engineer is coming tomorrow. Will you be in in the morning? What time would you prefer?",
+     "asks": [
+      {
+       "it": "È in casa?",
+       "en": "Will you be in?",
+       "words": "sono|casa|sì|ci sono|lavoro|purtroppo|non ci sono|fuori|mattina"
+      },
+      {
+       "it": "A che ora?",
+       "en": "What time?",
+       "words": "alle|dalle|dopo le|prima delle|ore|nove|dieci|otto|undici|mezzogiorno|pomeriggio"
+      }
+     ],
+     "model": "Buongiorno, signora Ferri. Sì, domani mattina sono in casa. Preferisco dopo le nove, se è possibile. Il tecnico ha il mio numero? Grazie e buona giornata.",
+     "after": "Benissimo, lo dico al tecnico. La ringrazio, buona giornata!",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Nessun problema, il tecnico lo accompagno io con le mie chiavi. Buona giornata!"
+     }
+    },
+    {
+     "id": "ferri-2",
+     "level": "A2",
+     "text": "Buonasera. La signora del secondo piano dice che ieri sera c'era musica fino a tardi. Era da Lei? Può parlare con la signora? È una persona gentile, ma si alza alle cinque.",
+     "english": "Good evening. The lady on the second floor says there was music until late last night. Was it at yours? Could you speak to her? She's a kind person, but she gets up at five.",
+     "asks": [
+      {
+       "it": "Era da te?",
+       "en": "Was it at yours?",
+       "words": "sì|no|era|ero|scusi|mi dispiace|compleanno|amici|festa|non ero|casa|musica|io"
+      },
+      {
+       "it": "Che cosa farai?",
+       "en": "What will you do?",
+       "words": "parlo|parlerò|vado|andrò|porto|chiedo|telefono|scusa|domani|stasera|prometto|abbasso|la signora"
+      }
+     ],
+     "model": "Buonasera, signora Ferri. Mi dispiace, era da me: avevo a cena degli amici e non abbiamo guardato l'ora. Domani vado dalla signora del secondo piano, le chiedo scusa e le porto un dolce. La prossima volta la musica finisce alle dieci. Grazie per avermelo detto con gentilezza!",
+     "after": "La ringrazio della risposta. E un consiglio: con la signora Pina la crostata funziona sempre."
+    },
+    {
+     "id": "ferri-3",
+     "level": "B1",
+     "text": "Buongiorno. A giugno scade il contratto. Io Le rinnoverei volentieri, ma dovrei aumentare un po' l'affitto: trenta euro al mese. Che ne pensa? C'è qualcosa da sistemare in casa, prima di firmare di nuovo?",
+     "english": "Good morning. The contract expires in June. I'd gladly renew it, but I'd have to raise the rent a little: thirty euros a month. What do you think? Is there anything to be fixed in the flat before we sign again?",
+     "asks": [
+      {
+       "it": "Che cosa pensi dell'aumento?",
+       "en": "What do you think of the increase?",
+       "words": "aumento|trenta|euro|affitto|accetto|d'accordo|troppo|venti|quindici|capisco|va bene|preferirei|possibile"
+      },
+      {
+       "it": "Che cosa c'è da sistemare?",
+       "en": "What needs fixing?",
+       "words": "finestra|porta|bagno|cucina|muro|caldaia|rubinetto|doccia|sistemare|riparare|cambiare|tutto bene|niente|funziona"
+      }
+     ],
+     "model": "Buongiorno, signora Ferri. Anch'io vorrei restare: mi trovo bene qui. Capisco l'aumento, però trenta euro per me sono tanti. Potremmo fare venti? Prima di firmare ci sarebbero due cose da sistemare: la finestra del bagno non si chiude bene e in cucina c'è una macchia di umidità. Se vuole, può passare a vederle quando preferisce.",
+     "after": "Mi sembra una risposta onesta. Passo giovedì a vedere, e del prezzo ne parliamo davanti a un caffè."
+    },
+    {
+     "id": "ferri-4",
+     "level": "B1",
+     "text": "Buonasera, scusi se La disturbo in vacanza. Il vicino di sotto dice che gli cade dell'acqua dal soffitto. Ha chiuso il rubinetto prima di partire? Posso entrare con le mie chiavi? Mi risponda appena può!",
+     "english": "Good evening, sorry to bother you on holiday. The neighbour below says water's dripping from his ceiling. Did you turn off the tap before leaving? May I go in with my keys? Please answer as soon as you can!",
+     "asks": [
+      {
+       "it": "Hai chiuso il rubinetto?",
+       "en": "Did you turn off the tap?",
+       "words": "chiuso|rubinetto|credo|penso|sicuro|sicura|ricordo|forse|acqua|lavatrice"
+      },
+      {
+       "it": "Può entrare?",
+       "en": "May she go in?",
+       "words": "entri|entrare|chiavi|certo|può|prego|subito|sì|vada"
+      },
+      {
+       "it": "Dove si chiude l'acqua, o chi può chiamare?",
+       "en": "Where is the water turned off, or whom can she call?",
+       "words": "idraulico|sotto|cucina|bagno|lavandino|contatore|cantina|chiuda|chiami|numero|valvola"
+      }
+     ],
+     "model": "Oddio, che disastro! Certo, entri subito con le Sue chiavi. Il rubinetto della cucina credo di averlo chiuso, ma forse è la lavatrice. L'acqua si chiude sotto il lavandino, a destra. Se non basta, chiami l'idraulico: il numero è sul frigorifero. Mi faccia sapere, tengo il telefono acceso. E chieda scusa al vicino da parte mia!",
+     "after": "Era il tubo della lavatrice. Adesso è tutto asciutto, non si preoccupi. Buone vacanze!"
+    },
+    {
+     "id": "ferri-5",
+     "level": "B2",
+     "text": "Buongiorno. Mio figlio torna a vivere in città e avrei bisogno dell'appartamento entro la fine dell'anno. So che il contratto prevede tempi più lunghi, e non vorrei metterLa in difficoltà. Potremmo parlarne? Quali condizioni Le sembrerebbero giuste?",
+     "english": "Good morning. My son is coming back to live in the city and I'd need the flat by the end of the year. I know the contract provides for longer, and I wouldn't want to put you in a difficult position. Could we talk about it? What terms would seem fair to you?",
+     "asks": [
+      {
+       "it": "Ne vuoi parlare?",
+       "en": "Are you willing to discuss it?",
+       "words": "disposto|disposta|parlarne|parliamone|incontrarci|capisco|volentieri|contratto|purtroppo|discutere|disponibile"
+      },
+      {
+       "it": "Quali condizioni?",
+       "en": "On what terms?",
+       "words": "mesi|spese|trasloco|caparra|aiuto|condizioni|condizione|purché|a patto|restituire|restituzione|tempo|trovare|almeno|affitto"
+      }
+     ],
+     "model": "Gentile signora Ferri, La ringrazio per la franchezza. Capisco la situazione di Suo figlio e sono disposto a parlarne, anche se il contratto mi permetterebbe di restare altri due anni. Potrei lasciare l'appartamento entro dicembre, purché mi venisse restituita subito la caparra e Lei contribuisse alle spese del trasloco. Avrei inoltre bisogno di almeno quattro mesi per trovare un'altra casa. Se conoscesse qualcuno che affitta in zona, sarebbe un grande aiuto. Cordiali saluti.",
+     "after": "La ringrazio della risposta, ci penso su. Intanto Le dico una cosa: mia cognata affitta un appartamento con un terrazzo, qui vicino. Se Le interessa, domani La chiamo."
+    }
+   ]
+  },
+  {
+   "id": "davide",
+   "name": "Davide",
+   "who": "Your colleague at the next desk",
+   "voice": "man",
+   "letters": [
+    {
+     "id": "davide-1",
+     "level": "A2",
+     "text": "Ciao! Domani non sono in ufficio, sono dal dentista. Puoi rispondere tu al cliente di Verona? E poi mi scrivi com'è andata? Grazie, ti devo un caffè!",
+     "english": "Hi! I'm not in the office tomorrow, I'm at the dentist's. Could you answer the customer in Verona? And then write and tell me how it went? Thanks, I owe you a coffee!",
+     "asks": [
+      {
+       "it": "Puoi rispondere al cliente?",
+       "en": "Can you answer the customer?",
+       "words": "rispondo|sì|certo|va bene|posso|ci penso|telefono|scrivo|cliente|tranquillo|non posso"
+      },
+      {
+       "it": "Chiedi o augura qualcosa.",
+       "en": "Ask or wish him something.",
+       "words": "dentista|in bocca al lupo|coraggio|auguri|numero|mail|quando|come|che cosa|caffè|buona fortuna"
+      }
+     ],
+     "model": "Ciao Davide! Certo, ci penso io. Mi mandi il numero del cliente? Domani sera ti scrivo com'è andata. In bocca al lupo con il dentista! E il caffè lo voglio con il cornetto.",
+     "after": "Grazie! Dopodomani il caffè lo offro io, e anche il cornetto, se riesco ancora a masticare.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Non ti preoccupare, lo chiedo a Carla. Il caffè te lo offro lo stesso!"
+     }
+    },
+    {
+     "id": "davide-2",
+     "level": "B1",
+     "text": "Ciao, com'è andata con Verona? Il capo mi ha chiesto due volte se il cliente è contento e io non so che cosa dirgli. Mi racconti in due righe che cosa ha detto e che cosa gli hai risposto?",
+     "english": "Hi, how did it go with Verona? The boss has asked me twice whether the customer's happy and I don't know what to tell him. Can you tell me in a couple of lines what he said and what you replied?",
+     "asks": [
+      {
+       "it": "Che cosa ha detto il cliente?",
+       "en": "What did the customer say?",
+       "words": "ha detto|ha chiesto|voleva|vuole|contento|arrabbiato|si è lamentato|cliente|preoccupato|soddisfatto|chiede"
+      },
+      {
+       "it": "Che cosa hai risposto?",
+       "en": "What did you reply?",
+       "words": "gli ho|ho risposto|ho detto|ho spiegato|ho promesso|ho proposto|ho mandato|ho chiesto"
+      }
+     ],
+     "model": "È andata meglio del previsto. Il cliente ha detto che la merce è arrivata in ritardo, ma che la qualità è buona. Voleva uno sconto. Gli ho spiegato che non posso decidere io, però gli ho promesso una risposta entro venerdì. Alla fine era quasi simpatico: mi ha perfino chiesto da dove vengo. Al capo puoi dire che è contento, con riserva.",
+     "after": "Perfetto, al capo lo dico con le tue parole. Sei un fenomeno."
+    },
+    {
+     "id": "davide-3",
+     "level": "B1",
+     "text": "Oggi in riunione non ho detto niente, ma questa cosa di tornare in ufficio cinque giorni su cinque non mi va giù. Tu che cosa ne pensi? Preferisci lavorare a casa o in ufficio? Se siamo in tanti, possiamo parlarne con il capo.",
+     "english": "I didn't say anything in the meeting today, but this business of coming back to the office five days out of five doesn't go down well with me. What do you think? Do you prefer working at home or in the office? If there are enough of us, we could talk to the boss about it.",
+     "asks": [
+      {
+       "it": "Che cosa preferisci?",
+       "en": "Which do you prefer?",
+       "words": "casa|ufficio|preferisco|meglio|giorni|smart|metà"
+      },
+      {
+       "it": "Perché?",
+       "en": "Why?",
+       "words": "perché|così|siccome|almeno|treno|traffico|tranquillo|colleghi|concentrarmi|concentro|tempo"
+      },
+      {
+       "it": "Parliamo con il capo?",
+       "en": "Shall we talk to the boss?",
+       "words": "capo|parlarne|parliamo|insieme|proporre|proponiamo|d'accordo|ci sto|conta|vengo|sì"
+      }
+     ],
+     "model": "Neanche a me piace molto l'idea. In ufficio vengo volentieri, perché con voi si ride e si risolve tutto più in fretta, ma cinque giorni sono troppi: perdo due ore al giorno in treno. Secondo me l'ideale sarebbe tre giorni qui e due a casa. Parliamone con il capo, ci sto. Prima però prepariamo una proposta scritta, così non sembra una protesta.",
+     "after": "Utile sapere come la pensi. Stasera butto giù una proposta e te la giro: dimmi se è troppo educata."
+    },
+    {
+     "id": "davide-4",
+     "level": "B2",
+     "text": "Ti scrivo da casa perché in ufficio non mi andava di parlarne. Hanno dato la promozione a Carla, e io ci contavo. Lei se la merita, per carità, però mi sento uno stupido. Dovrei chiedere spiegazioni al capo o far finta di niente? Dimmi la verità, come sempre.",
+     "english": "I'm writing from home because I didn't feel like talking about it in the office. They've given Carla the promotion, and I was counting on it. She deserves it, don't get me wrong, but I feel like an idiot. Should I ask the boss for an explanation, or pretend nothing's happened? Be honest, as always.",
+     "asks": [
+      {
+       "it": "Fagli sentire che lo capisci.",
+       "en": "Let him feel you understand.",
+       "words": "capisco|dispiace|immagino|normale|non sei|stupido|brutto|anch'io|al posto tuo|accidenti"
+      },
+      {
+       "it": "Che cosa dovrebbe fare?",
+       "en": "What should he do?",
+       "words": "chiederei|parla|parlerei|chiedi|aspetta|aspetterei|dovresti|potresti|capo|carla|finta|spiegazioni|io"
+      }
+     ],
+     "model": "Mi dispiace davvero, so quanto ci tenevi. Non sei affatto uno stupido: contare su una cosa per cui si è lavorato è normale. Al posto tuo non farei finta di niente, ma non andrei dal capo oggi. Aspetterei qualche giorno, poi gli chiederei non perché ha scelto Carla, ma che cosa dovresti fare tu per essere il prossimo. È la stessa domanda, solo che guarda avanti. E a Carla fai i complimenti per primo: ti farà bene.",
+     "after": "Avevo già scritto una mail furiosa. L'ho cancellata. Grazie: domani compro i pasticcini per Carla."
+    },
+    {
+     "id": "davide-5",
+     "level": "B2",
+     "text": "Allora, è fatta: me ne vado. Ho trovato un posto a Trieste, vicino al mare. Venerdì faccio un brindisi in ufficio, e mi hanno detto che qualcuno vuole dire due parole. Spero che sia tu! Verrai? E che cosa ti ricorderai di questi anni, a parte i miei calzini?",
+     "english": "Well, it's done: I'm leaving. I've found a job in Trieste, near the sea. I'm having a drink at the office on Friday, and they tell me somebody wants to say a few words. I hope it's you! Will you come? And what will you remember of these years, apart from my socks?",
+     "asks": [
+      {
+       "it": "Verrai?",
+       "en": "Will you come?",
+       "words": "verrò|vengo|ci sarò|certo|non mancherei|purtroppo|non posso|venerdì"
+      },
+      {
+       "it": "Che cosa ricorderai?",
+       "en": "What will you remember?",
+       "words": "ricorderò|ricordo|quando|quella volta|mancherà|mancherai|mancheranno|dimenticherò|non dimenticherò"
+      }
+     ],
+     "model": "Non ci credo! Sono felice per te e triste per la scrivania accanto alla mia. Certo che ci sarò, e le due parole le dirò io, quindi preparati. Mi ricorderò di quando hai spedito al direttore la lista della spesa al posto del bilancio, e di come mi hai aiutato il primo mese, quando non capivo nemmeno le barzellette. Mi mancherà avere qualcuno a cui chiedere «ma tu hai capito?». Trieste non sa che cosa l'aspetta.",
+     "after": "Ecco, adesso piango sulla tastiera. A venerdì.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Peccato, ma il brindisi lo rifacciamo a Trieste: sul molo, con il vento. È una promessa."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rosa",
+   "name": "Zia Rosa",
+   "who": "Giulia's aunt. She has adopted you",
+   "voice": "woman",
+   "letters": [
+    {
+     "id": "rosa-1",
+     "level": "A2",
+     "text": "Tesoro, sono la zia Rosa! Giulia mi ha dato il tuo numero. Mangi abbastanza? Che cosa hai mangiato ieri sera? Domenica ti aspetto a pranzo, faccio le lasagne!",
+     "english": "Sweetheart, it's Aunt Rosa! Giulia gave me your number. Are you eating enough? What did you have last night? I'm expecting you for lunch on Sunday, I'm making lasagne!",
+     "asks": [
+      {
+       "it": "Che cosa hai mangiato?",
+       "en": "What did you eat?",
+       "words": "ho mangiato|mangiato|pasta|pizza|insalata|riso|zuppa|minestra|panino|carne|pesce|verdure|niente"
+      },
+      {
+       "it": "Vieni domenica?",
+       "en": "Are you coming on Sunday?",
+       "words": "vengo|domenica|sì|certo|volentieri|non posso|purtroppo|grazie|lasagne"
+      }
+     ],
+     "model": "Ciao zia Rosa! Sì, mangio abbastanza, non ti preoccupare! Ieri sera ho mangiato una minestra e un po' di formaggio. Domenica vengo volentieri, adoro le lasagne. Posso portare il dolce? A che ora devo arrivare?",
+     "after": "Secondo me mangi poco, tesoro! Domenica all'una, e porta un contenitore per gli avanzi.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Non importa, tesoro: le lasagne te le mando con Giulia. Dove abiti di preciso?"
+     }
+    },
+    {
+     "id": "rosa-2",
+     "level": "B1",
+     "text": "Tesoro, ho comprato il telefono nuovo e non ci capisco niente. Come si manda una foto? Spiegamelo piano, un passo alla volta, che ho settantotto anni. E mandami una foto tua, così vedo se funziona. Che cosa c'è nella foto?",
+     "english": "Sweetheart, I've bought the new phone and I can't make head or tail of it. How do you send a photo? Explain it slowly, one step at a time, I'm seventy-eight. And send me a photo of yourself, so I can see if it works. What's in the photo?",
+     "asks": [
+      {
+       "it": "Come si manda una foto?",
+       "en": "How do you send a photo?",
+       "words": "prima|poi|apri|tocca|scegli|premi|clicca|manda|invia|in basso|freccia|cerca|deve|devi"
+      },
+      {
+       "it": "Che cosa c'è nella tua foto?",
+       "en": "What's in your photo?",
+       "words": "foto|sono|ci sono|c'è|si vede|dietro|accanto|mentre|io"
+      }
+     ],
+     "model": "Cara zia, è più facile di quanto sembra! Prima apri la nostra chat. Poi tocca il segno «più» in basso a sinistra e scegli «foto». Vedrai tutte le tue fotografie: tocca quella che ti piace e poi la freccia. Fatto! Nella foto che ti mando sono in cucina, con la farina sui capelli: ho provato a fare la tua torta. Si vede anche il gatto, che ride di me.",
+     "after": "Ci sono riuscita! Ti ho mandato il pollice di tuo zio, però. Adesso riprovo."
+    },
+    {
+     "id": "rosa-3",
+     "level": "B1",
+     "text": "Sai che oggi sarebbero cinquant'anni di matrimonio con il mio Aldo? L'ho conosciuto a un ballo, pestava i piedi a tutte. Mi manca tanto. Tu hai una persona che ti manca? Raccontami qualcosa di bello di lei, o di lui.",
+     "english": "You know, today it would have been fifty years of marriage with my Aldo? I met him at a dance, he trod on all the girls' feet. I miss him so much. Is there someone you miss? Tell me something lovely about them.",
+     "asks": [
+      {
+       "it": "Dille una parola gentile.",
+       "en": "Say something kind to her.",
+       "words": "dispiace|abbraccio|ti penso|ti sono vicino|ti sono vicina|vicino|aldo|bella|bello|dolce|cinquant'anni"
+      },
+      {
+       "it": "Racconta di una persona.",
+       "en": "Tell her about someone.",
+       "words": "mi manca|mancano|nonno|nonna|amico|amica|padre|madre|ricordo|era|aveva|faceva|diceva|sempre"
+      }
+     ],
+     "model": "Cara zia Rosa, ti mando un abbraccio forte. Mi piace pensare ad Aldo che pestava i piedi a tutte finché non ha trovato te. A me manca mia nonna. Aveva sempre le tasche piene di caramelle e diceva che erano per la tosse, ma non tossiva mai. Quando mangio una caramella alla menta, per un momento è di nuovo seduta accanto a me. Domenica portiamo un fiore ad Aldo, se vuoi.",
+     "after": "Grazie, tesoro. Le persone così non se ne vanno mai del tutto. Domenica mangi da me, non si discute."
+    },
+    {
+     "id": "rosa-4",
+     "level": "B2",
+     "text": "Tesoro, ho litigato con mia sorella dopo sessant'anni, e per un servizio di piatti! Dice che la mamma l'aveva promesso a lei. Se devo dirti la verità, i piatti non mi piacciono neanche. Però è una questione di principio. Tu che diresti? E nella tua famiglia, per che cosa si litiga?",
+     "english": "Sweetheart, I've quarrelled with my sister after sixty years, and over a set of plates! She says Mum had promised it to her. To tell you the truth, I don't even like the plates. But it's a matter of principle. What would you say? And in your family, what do people quarrel about?",
+     "asks": [
+      {
+       "it": "Che cosa le consigli?",
+       "en": "What do you advise her?",
+       "words": "piatti|sorella|principio|telefona|telefonale|regala|regalaglieli|dividete|dividere|invitala|secondo me|al posto tuo|lascia|chiamala|darei"
+      },
+      {
+       "it": "Per che cosa si litiga da voi?",
+       "en": "What do people quarrel about in your family?",
+       "words": "da noi|famiglia|si litiga|litighiamo|litigano|mio|mia|miei|natale|mai|sempre|politica|soldi"
+      }
+     ],
+     "model": "Zia, se i piatti non ti piacciono, tua sorella ti sta facendo un favore! Al posto tuo la inviterei a pranzo, servirei la pasta proprio in quei piatti e alla fine glieli farei lavare: chi li lava se li porta a casa. Il principio è salvo, e la credenza è vuota. Da noi si litiga per il posto a tavola a Natale. Mio zio e mia madre non si sono parlati per un anno perché lui si era seduto vicino alla finestra. Oggi nessuno dei due si ricorda chi avesse cominciato.",
+     "after": "Sai che ti do retta? L'ho chiamata: viene domenica. Metto in tavola proprio quei piatti, e poi vediamo chi li lava."
+    },
+    {
+     "id": "rosa-5",
+     "level": "C1",
+     "text": "Tesoro mio, ieri mettendo in ordine ho trovato le lettere che mi scriveva Aldo quando era militare. Non te le trascrivo perché arrossisco ancora. Mi è venuto da pensare che oggi vi scrivete tutto il giorno e non vi resta niente in mano. Sbaglio? Se tu dovessi scrivere una lettera, di quelle vere, a chi la scriveresti, e che cosa ci sarebbe dentro?",
+     "english": "My dear, yesterday while tidying up I found the letters Aldo used to write me when he was doing his military service. I won't copy them out for you because they still make me blush. It got me thinking that nowadays you write to each other all day long and are left with nothing in your hands. Am I wrong? If you had to write a letter, a real one, who would you write it to, and what would be in it?",
+     "asks": [
+      {
+       "it": "Sbaglia o ha ragione?",
+       "en": "Is she wrong or right?",
+       "words": "ragione|sbagli|torto|in parte|è vero|d'accordo|eppure|tuttavia|però|non credo"
+      },
+      {
+       "it": "A chi scriveresti?",
+       "en": "Who would you write to?",
+       "words": "scriverei|a mio|a mia|a un|a una|al|alla|amico|amica|fratello|sorella|padre|madre|figlio|figlia|te|me"
+      },
+      {
+       "it": "Che cosa ci sarebbe dentro?",
+       "en": "What would be in it?",
+       "words": "direi|racconterei|ci sarebbe|metterei|chiederei|ringrazierei|confesserei|gli|le|scusa|grazie|dentro"
+      }
+     ],
+     "model": "Cara zia, hai ragione a metà. È vero che di mille messaggi non ne resta uno, ma è anche vero che certe persone, se dovessi aspettare il francobollo, le avrei perse da un pezzo. La lettera vera la scriverei a mio fratello. Non litighiamo: semplicemente, da anni ci diciamo soltanto cose utili. Gli racconterei di quella notte in tenda in cui finse di non aver paura perché ne avevo troppa io, e che l'ho capito vent'anni dopo. Poi lo ringrazierei, e la chiuderei in fretta, prima di pentirmene. Le lettere di Aldo tienile al sicuro. E se un giorno smetti di arrossire, voglio leggerne almeno una.",
+     "after": "Allora scrivila davvero, tesoro. Il francobollo te lo presto io. Quanto ad Aldo, una riga te la concedo: «Qui piove, ma io ti penso all'asciutto.»"
+    }
+   ]
+  },
+  {
+   "id": "riva",
+   "name": "Dottor Riva",
+   "who": "Runs the building's meetings and a local paper",
+   "voice": "man",
+   "letters": [
+    {
+     "id": "riva-1",
+     "level": "B1",
+     "text": "Buongiorno, sono Paolo Riva, l'amministratore del condominio. Vorremmo mettere delle biciclette comuni nel cortile. Lei sarebbe d'accordo? Le userebbe, e quante volte alla settimana? Mi servirebbe una risposta entro venerdì.",
+     "english": "Good morning, I'm Paolo Riva, the building manager. We'd like to put shared bicycles in the courtyard. Would you be in favour? Would you use them, and how many times a week? I'd need an answer by Friday.",
+     "asks": [
+      {
+       "it": "Sei d'accordo?",
+       "en": "Are you in favour?",
+       "words": "d'accordo|favorevole|contrario|contraria|buona idea|ottima idea|sì|penso|secondo me|purtroppo"
+      },
+      {
+       "it": "Quanto le useresti?",
+       "en": "How much would you use them?",
+       "words": "userei|volte|settimana|ogni|giorno|giorni|mai|fine settimana|spesso|lavoro|bicicletta"
+      }
+     ],
+     "model": "Buongiorno, dottor Riva. Mi sembra un'ottima idea e sono d'accordo. Le userei due o tre volte alla settimana, soprattutto per fare la spesa. Avrei solo una domanda: chi si occupa delle riparazioni? Se serve, posso dare una mano: me la cavo con le gomme bucate. Cordiali saluti.",
+     "after": "La ringrazio della risposta, e del tono: di solito mi arrivano soltanto lamentele."
+    },
+    {
+     "id": "riva-2",
+     "level": "B2",
+     "text": "Buongiorno. Mi segnalano che nel cortile vengono lasciati rifiuti fuori dagli orari previsti. Pur non avendo prove, qualcuno ha fatto il Suo nome. Prima di scrivere a tutti, preferirei sentire la Sua versione. Che cosa può dirmi? Ha qualche idea per risolvere il problema?",
+     "english": "Good morning. I've been told that rubbish is being left in the courtyard outside the permitted hours. Although there's no proof, someone has mentioned your name. Before writing to everybody I'd rather hear your side. What can you tell me? Do you have any idea how to solve the problem?",
+     "asks": [
+      {
+       "it": "Qual è la tua versione?",
+       "en": "What is your side of it?",
+       "words": "non sono|io|sera|ero|sempre|rispetto|orari|sacchetto|sacchetti|mai|dispiace|equivoco|assicuro|ammetto|colpa|una volta"
+      },
+      {
+       "it": "Che cosa proponi?",
+       "en": "What do you suggest?",
+       "words": "proporrei|si potrebbe|potremmo|cartello|orari|bidoni|bidone|avviso|riunione|suggerirei|basterebbe|propongo|telecamera"
+      }
+     ],
+     "model": "Gentile dottor Riva, La ringrazio per avermi interpellato prima di scrivere a tutti. Posso assicurarLe che rispetto sempre gli orari; ammetto di aver lasciato un sacchetto una sola volta, ad agosto, prima di partire, e me ne scuso. Credo però che il problema sia un altro: gli orari appesi in cortile sono ancora quelli dell'anno scorso. Basterebbe sostituire il cartello e, magari, aggiungere un bidone per il vetro, che è sempre pieno. Resto a disposizione. Cordiali saluti.",
+     "after": "La ringrazio della franchezza. Sono sceso a controllare: il cartello con gli orari è di sei anni fa. Lo cambio oggi stesso, con le mie scuse."
+    },
+    {
+     "id": "riva-3",
+     "level": "B2",
+     "text": "Buongiorno, sono sempre io, Riva: oltre a contare le scale, dirigo il giornalino del quartiere. Cerco qualcuno che racconti la nostra zona vista da fuori. Che cosa L'ha colpita la prima volta che ha visto queste strade? C'è qualcosa che cambierebbe? Ottanta parole bastano.",
+     "english": "Good morning, it's me again, Riva: besides counting the stairs, I edit the neighbourhood paper. I'm looking for someone to describe our area as seen from outside. What struck you the first time you saw these streets? Is there anything you'd change? Eighty words are enough.",
+     "asks": [
+      {
+       "it": "Che cosa ti ha colpito?",
+       "en": "What struck you?",
+       "words": "colpito|colpita|sorpreso|sorpresa|all'inizio|appena|arrivato|arrivata|quando|mi ha|primo|prima"
+      },
+      {
+       "it": "Che cosa cambieresti?",
+       "en": "What would you change?",
+       "words": "cambierei|vorrei|manca|mancano|servirebbe|servirebbero|metterei|niente|nulla|toglierei|sarebbe"
+      }
+     ],
+     "model": "La prima cosa che mi ha colpito è stata la voce. Da dove vengo io le strade sono silenziose; qui, alle otto del mattino, tre balconi stavano già discutendo di pesce. All'inizio credevo che litigassero. Poi ho capito che era un modo di volersi bene a distanza. Mi ha sorpreso anche che il farmacista conoscesse il mio nome prima di me. Che cosa cambierei? Metterei una panchina davanti alla fermata del 12: le persone che aspettano in piedi non hanno tempo di raccontarsi niente.",
+     "after": "Lo pubblico così com'è. Il titolo lo metto io: «Il quartiere visto da fuori»."
+    },
+    {
+     "id": "riva-4",
+     "level": "C1",
+     "text": "Buonasera. Il Suo pezzo sul quartiere ha fatto discutere: due lettori si sono commossi, uno si è offeso. Quest'ultimo sostiene che chi viene da fuori ci trasforma in una cartolina. Mi piacerebbe che gli rispondesse Lei, con garbo e senza cedere troppo. Che cosa gli direbbe? In che cosa, magari, ha ragione?",
+     "english": "Good evening. Your piece about the area has caused a stir: two readers were moved, one was offended. The latter maintains that people from outside turn us into a postcard. I'd like you to reply to him, graciously and without giving too much ground. What would you say to him? In what, perhaps, is he right?",
+     "asks": [
+      {
+       "it": "In che cosa ha ragione?",
+       "en": "In what is he right?",
+       "words": "ragione|vero|ammetto|riconosco|concedo|cartolina|rischio|in parte|capisco|comprendo"
+      },
+      {
+       "it": "Che cosa gli rispondi?",
+       "en": "What do you reply?",
+       "words": "tuttavia|eppure|però|ma|invece|detto questo|ciò non toglie|proprio|credo|ritengo|fuori|sguardo"
+      }
+     ],
+     "model": "Gentile lettore, comincio da dove Lei ha ragione: chi arriva da fuori vede prima i balconi e solo molto dopo gli affitti, e una cartolina, per quanto affettuosa, non paga le bollette di nessuno. Ammetto di aver scritto da innamorato, condizione in cui si è notoriamente miopi. Ciò non toglie che lo sguardo di chi arriva possa essere utile proprio perché non è abituato: Lei queste strade le sente da quarant'anni, e temo che non le ascolti più. Le propongo uno scambio. Lei mi porti a vedere quello che nella cartolina non c'è, e io lo racconterò con la stessa cura. Offro il caffè; scelga Lei il bar.",
+     "after": "Gli ho fatto leggere la Sua risposta. Dice che Lei è «meno peggio del previsto», che da queste parti è un titolo nobiliare."
+    },
+    {
+     "id": "riva-5",
+     "level": "C1",
+     "text": "Buonasera. Dopo undici anni lascio il giornalino: la vista cala e la pazienza pure. In redazione si è fatto il Suo nome. Non mi risponda subito, anzi sì. Accetterebbe di prenderne il posto? E quale sarebbe la prima cosa che farebbe, o che smetterebbe di fare?",
+     "english": "Good evening. After eleven years I'm leaving the paper: my eyesight's going and so is my patience. Your name has come up in the office. Don't answer straight away; on second thoughts, do. Would you agree to take my place? And what would be the first thing you'd do, or stop doing?",
+     "asks": [
+      {
+       "it": "Accetti?",
+       "en": "Do you accept?",
+       "words": "accetto|accetterei|onore|onorato|onorata|purtroppo|declinare|rinuncio|condizione|purché|a patto|temo|volentieri"
+      },
+      {
+       "it": "Che cosa faresti per prima cosa?",
+       "en": "What would you do first?",
+       "words": "farei|prima cosa|comincerei|smetterei|innanzitutto|toglierei|aggiungerei|chiederei|aprirei|vorrei|rubrica|lettori"
+      }
+     ],
+     "model": "Caro dottor Riva, mi ha chiesto di rispondere subito, quindi non ho avuto il tempo di diventare modesto: accetto, e ne sono onorato. A una condizione, però: che Lei resti con una rubrica Sua, anche di dieci righe, anche soltanto per dissentire da me. La prima cosa che farei è smettere di scrivere per il quartiere e cominciare a farlo scrivere: una pagina intera ai lettori, errori compresi. La seconda, più egoistica, è affidare le bozze a qualcuno che conosca il congiuntivo meglio di me. Quando sono arrivato qui non sapevo ordinare un caffè senza prepararmi la frase. Se oggi mi affida un giornale, il merito è anche di queste strade.",
+     "after": "Benissimo. Io mi tengo una rubrica di dieci righe, «Dissento». La redazione è Sua: le chiavi sono sotto il vaso, il vaso è rotto, il resto lo scoprirà da sé.",
+     "no": {
+      "words": "non posso|non riesco|purtroppo|non vengo|non ce la faccio|mi dispiace ma|impossibile|un'altra volta|non ci sono",
+      "after": "Me l'aspettavo, e non insisto. Però una rubrica al mese non me la può negare: conosco il Suo indirizzo, l'amministratore sono io."
+     }
+    }
+   ]
+  }
+ ]
+}

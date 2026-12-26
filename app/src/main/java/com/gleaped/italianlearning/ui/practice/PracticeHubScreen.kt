@@ -98,6 +98,7 @@ fun PracticeHubScreen(
     onFluency: () -> Unit = {},
     onStories: () -> Unit = {},
     onSay: () -> Unit = {},
+    onPosta: () -> Unit = {},
     onReactions: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -200,6 +201,7 @@ fun PracticeHubScreen(
         addAll(suited.map { it.second })
     }
     val writing = listOf(
+        Drill("La posta", "Messages from people who wait for your answer", "3 min", onPosta),
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
         Drill("I miei testi", "Everything you have written, with its model answer", "", onTexts),
     )

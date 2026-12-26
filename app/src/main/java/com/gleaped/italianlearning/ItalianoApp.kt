@@ -96,6 +96,8 @@ class AppContainer(context: Context) {
     val life: com.gleaped.italianlearning.data.life.LifeRepository by lazy { com.gleaped.italianlearning.data.life.LifeRepository(appContext) }
     /** The learner's own stories. */
     val stories: com.gleaped.italianlearning.data.life.StoryRepository by lazy { com.gleaped.italianlearning.data.life.StoryRepository(appContext) }
+    /** Who writes to the learner, and the answers. */
+    val posta: com.gleaped.italianlearning.data.life.PostaRepository by lazy { com.gleaped.italianlearning.data.life.PostaRepository(appContext) }
     /** What the learner could not say, and the sentences to find it in. */
     val gaps: com.gleaped.italianlearning.data.life.GapRepository by lazy { com.gleaped.italianlearning.data.life.GapRepository(appContext) }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }

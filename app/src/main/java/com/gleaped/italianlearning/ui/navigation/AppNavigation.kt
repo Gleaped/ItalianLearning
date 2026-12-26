@@ -86,6 +86,7 @@ import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
@@ -151,6 +152,7 @@ object Routes {
     /** One conversation, opened from outside its list. */
     const val SCENE = "scene/{sceneId}"
     const val STORIES = "stories"
+    const val POSTA = "posta?p={p}"
     const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
@@ -163,6 +165,7 @@ object Routes {
     /** The entry with its forms first, the tables that hold [form] open. */
     fun wordForms(lemmaId: Long, form: String) = "word/$lemmaId?form=${Uri.encode(form)}"
     fun lifeMoment(id: String) = "life/${Uri.encode(id)}"
+    fun posta(person: String = "") = "posta?p=$person"
     fun say(query: String = "") = "say?q=${Uri.encode(query)}"
     fun scene(id: String) = "scene/${Uri.encode(id)}"
     fun verbs(lemmaId: Long) = "verb/$lemmaId"
@@ -414,6 +417,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEndSession = { endSession() },
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
+                        onPosta = { nav.navigate(Routes.posta(it)) { launchSingleTop = true } },
                         onLife = { id -> nav.navigate(if (id == null) Routes.LIFE else Routes.lifeMoment(id)) { launchSingleTop = true } },
                     )
                 }
@@ -431,6 +435,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } },
                         onRehearse = { nav.navigate(Routes.scene(it)) { launchSingleTop = true } },
                     )
+                }
+                composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
+                    PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null })
                 }
                 composable(Routes.SAY, arguments = listOf(navArgument("q") { defaultValue = "" })) { entry ->
                     SayScreen(onBack = { nav.popBackStack() }, startQuery = entry.arguments?.getString("q").orEmpty())
@@ -525,6 +532,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onFluency = { go(Routes.FLUENCY) },
                             onStories = { go(Routes.STORIES) },
                             onSay = { go(Routes.say()) },
+                            onPosta = { go(Routes.posta()) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                         )
