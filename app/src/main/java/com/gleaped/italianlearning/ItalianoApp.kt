@@ -92,6 +92,8 @@ class AppContainer(context: Context) {
     val phrases: com.gleaped.italianlearning.data.phrases.PhraseRepository by lazy {
         com.gleaped.italianlearning.data.phrases.PhraseRepository(appContext)
     }
+    /** The moments of "La tua vita in italiano" and the ones that have happened. */
+    val life: com.gleaped.italianlearning.data.life.LifeRepository by lazy { com.gleaped.italianlearning.data.life.LifeRepository(appContext) }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir, com.gleaped.italianlearning.data.writing.Drafts(appContext)) }
     val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {

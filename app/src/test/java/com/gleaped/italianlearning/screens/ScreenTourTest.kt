@@ -44,6 +44,8 @@ import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
+import com.gleaped.italianlearning.ui.life.LifeMomentScreen
+import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
 import com.gleaped.italianlearning.ui.progress.VoiceScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
@@ -305,6 +307,12 @@ class ScreenTourTest {
         shot("conversations")
         show(app, fontScale = LARGE) { HomeScreen(onCourse = {}) }
         shot("large-today")
+        show(app) { LifeScreen(onBack = {}, onOpen = {}) }
+        shot("life")
+        scrollShot("life-lower")
+        show(app) { LifeMomentScreen(id = "casa", onBack = {}, onOpenNeed = {}, onRehearse = {}) }
+        shot("life-moment")
+        scrollShot("life-moment-lower")
         show(app, fontScale = LARGE) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         shot("large-progress")
         show(app, fontScale = LARGE) { SettingsScreen(section = "audio") }

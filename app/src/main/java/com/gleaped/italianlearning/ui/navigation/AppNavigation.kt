@@ -84,6 +84,8 @@ import com.gleaped.italianlearning.ui.course.UnitScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
+import com.gleaped.italianlearning.ui.life.LifeMomentScreen
+import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
 import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lookup.WordLookupHost
@@ -142,6 +144,10 @@ object Routes {
     const val DIARY = "diary"
     const val GROWTH = "growth"
     const val SESSION_END = "session-end"
+    const val LIFE = "life"
+    const val LIFE_MOMENT = "life/{momentId}"
+    /** One conversation, opened from outside its list. */
+    const val SCENE = "scene/{sceneId}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -152,6 +158,8 @@ object Routes {
     fun word(lemmaId: Long) = "word/$lemmaId"
     /** The entry with its forms first, the tables that hold [form] open. */
     fun wordForms(lemmaId: Long, form: String) = "word/$lemmaId?form=${Uri.encode(form)}"
+    fun lifeMoment(id: String) = "life/${Uri.encode(id)}"
+    fun scene(id: String) = "scene/${Uri.encode(id)}"
     fun verbs(lemmaId: Long) = "verb/$lemmaId"
     fun settingsSection(id: String) = "settings/${Uri.encode(id)}"
 }
@@ -401,7 +409,25 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEndSession = { endSession() },
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
+                        onLife = { id -> nav.navigate(if (id == null) Routes.LIFE else Routes.lifeMoment(id)) { launchSingleTop = true } },
                     )
+                }
+                composable(Routes.LIFE) {
+                    LifeScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.lifeMoment(it)) { launchSingleTop = true } })
+                }
+                composable(Routes.LIFE_MOMENT) { entry ->
+                    LifeMomentScreen(
+                        id = entry.arguments?.getString("momentId").orEmpty(),
+                        onBack = { nav.popBackStack() },
+                        onOpenNeed = { need ->
+                            val lesson = need.lessonId
+                            nav.navigate(if (lesson == null) Routes.unit(need.unitId) else Routes.lesson(need.unitId, lesson)) { launchSingleTop = true }
+                        },
+                        onRehearse = { nav.navigate(Routes.scene(it)) { launchSingleTop = true } },
+                    )
+                }
+                composable(Routes.SCENE) { entry ->
+                    ConversationScreen(onBack = { nav.popBackStack() }, startScene = entry.arguments?.getString("sceneId"))
                 }
                 composable(Routes.SESSION_END) {
                     SessionEndScreen(
@@ -431,6 +457,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                         onOpenGrowth = { nav.navigate(Routes.GROWTH) { launchSingleTop = true } },
+                        onOpenLife = { nav.navigate(Routes.LIFE) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.GROWTH) {

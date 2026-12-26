@@ -61,7 +61,7 @@ data class Backup(
     val writing: List<SavedWriting> = emptyList(),
     /**
      * The smaller stores kept as files: exam papers, oral answers, flags, role-play history,
-     * phrase repertoire, traps, Palestra memory, C-test scores, Scioltezza results, the error notebook, answers to say again. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
+     * phrase repertoire, traps, Palestra memory, C-test scores, Scioltezza results, the error notebook, answers to say again, moments lived. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
      */
     val files: Map<String, String> = emptyMap(),
     /** Settings and the learner's counters, by name (see [PreferenceCodec]). What belongs to one phone is left out. */
@@ -76,7 +76,7 @@ object BackupCodec {
     const val VERSION = 1
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
-    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt")
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "life.json")
 
     /** The side files a reset clears: scores and drill memory. What the learner wrote or said, and reports, stay. */
     val PROGRESS_FILES = listOf("phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt")

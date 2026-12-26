@@ -570,6 +570,14 @@ def collect_practice(out: Lines):
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # La tua vita in italiano: each moment's story and its three lines.
+    f = ASSETS / "life" / "moments.json"
+    if f.exists():
+        for chapter in json.loads(f.read_text(encoding="utf-8")).get("chapters", []):
+            for m in chapter.get("moments", []):
+                out.add(m.get("story"))
+                for p in m.get("phrases", []):
+                    out.add(p.get("it"))
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

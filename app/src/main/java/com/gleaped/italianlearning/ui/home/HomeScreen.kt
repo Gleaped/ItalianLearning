@@ -67,6 +67,7 @@ import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.ui.components.WeekTiles
 import com.gleaped.italianlearning.ui.components.WhatsNewDialog
 import com.gleaped.italianlearning.domain.progress.Skill
+import com.gleaped.italianlearning.ui.life.rememberLife
 import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
@@ -84,6 +85,8 @@ fun HomeScreen(
     onEndSession: () -> Unit = {},
     onDoor: (PracticeDoor) -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
+    /** The road of "La tua vita in italiano", or one moment of it. */
+    onLife: (momentId: String?) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -159,7 +162,7 @@ fun HomeScreen(
 
         // Where you are on the way: the current level and, with a date, the exam.
         val ownGoal by remember { container.settings.settings.map { it.ownGoal }.distinctUntilChanged() }.collectAsStateWithLifecycle("")
-        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings, onSimulation = onOpenUnit)
+        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings, onSimulation = onOpenUnit, onLife = onLife)
 
         // At most one short notice, last, and never on the first day.
         val recap by vm.recap.collectAsStateWithLifecycle()
@@ -360,7 +363,7 @@ private fun Notice(
 
 /** The current level with its bar, and the exam: days left once there is a date, a question from B1 until then. */
 @Composable
-private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit, onSimulation: (unitId: String) -> Unit) {
+private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit, onSimulation: (unitId: String) -> Unit, onLife: (momentId: String?) -> Unit) {
     val left = ExamPlan.daysLeft(o.examDateEpochDay, LocalDate.now().toEpochDay())
     val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
@@ -373,6 +376,12 @@ private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettin
             }
             if (goal.isNotBlank()) {
                 Text(goal, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            // What it is all for: the next moment of a life in Italian.
+            rememberLife()?.next?.let { step ->
+                TextButton(onClick = { onLife(step.moment.id) }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) {
+                    Text("Verso: ${step.moment.title}")
+                }
             }
             when {
                 o.examDateEpochDay > 0L && left > 1 -> Text("CELI 3 tra $left giorni", style = MaterialTheme.typography.bodyLarge)
