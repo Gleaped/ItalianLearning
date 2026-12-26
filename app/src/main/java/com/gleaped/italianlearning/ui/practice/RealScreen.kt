@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -161,7 +162,8 @@ private fun SourceCard(source: RealSource, startOpen: Boolean, onGo: () -> Unit)
                 Text(source.ear, style = MaterialTheme.typography.bodyMedium)
                 Text("How to use it", style = MaterialTheme.typography.titleSmall)
                 Text(source.how, style = MaterialTheme.typography.bodyMedium)
-                CheckButton(enabled = true, onClick = onGo, label = if (source.link.isBlank()) "Cerca dove vederla" else "Apri")
+                // In the card, not at the foot of the screen: several cards can be open at once.
+                Button(onClick = onGo, modifier = Modifier.fillMaxWidth()) { Text(if (source.link.isBlank()) "Cerca dove vederla" else "Apri") }
             }
         }
     }
