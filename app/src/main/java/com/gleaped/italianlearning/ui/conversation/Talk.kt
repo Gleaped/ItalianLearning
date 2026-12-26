@@ -171,6 +171,8 @@ fun TalkView(
     footer: @Composable ColumnScope.() -> Unit = {},
     showText: Boolean = true,
     between: (@Composable () -> Unit)? = null,
+    /** What the way past a turn is called here. */
+    skipLabel: String = "Skip",
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -219,6 +221,7 @@ fun TalkView(
                     onSilence = { talk.silence() },
                     onFailure = { if (talk.handsFree) talk.pause() },
                     between = between,
+                    skipLabel = skipLabel,
                 )
             }
         }

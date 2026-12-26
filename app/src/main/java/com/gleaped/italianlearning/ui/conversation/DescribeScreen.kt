@@ -240,7 +240,7 @@ private fun Guessing(
         partnerName = partner,
         asking = solved == null,
         onSaid = { answer(it) },
-        onSkip = { help() },
+        onSkip = { settle(DescribeReply.Kind.GAVE_UP) },
         pinned = {
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),

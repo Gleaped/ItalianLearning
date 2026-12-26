@@ -272,7 +272,7 @@ private fun Meeting(
             }
             if (over) Learned(person, engine, answers, grammar, onAgain = { round++ }, onExit = onExit, onFinished = onFinished, finishLabel = finishLabel)
         },
-        between = { TextButton(onClick = { help() }) { Text("Help me ask") } },
+        skipLabel = "Help me ask",
     )
 }
 
