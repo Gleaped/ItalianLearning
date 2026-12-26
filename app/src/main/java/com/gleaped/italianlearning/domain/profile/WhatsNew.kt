@@ -86,6 +86,7 @@ object WhatsNew {
         WhatsNewNote(102, "New: Come si dice…? Write in English what you wanted to say, a whole sentence, and the app finds how Italians say it, among 100,000 sentences and without internet. What you keep comes back in Ripasso. It is in Pratica, Parlare, and behind the app icon when you hold it."),
         WhatsNewNote(103, "New: living in Italy. Twenty-two lessons on what nobody explains: the town hall and the rubbish, the rental contract, the bills, the family doctor, the job interview, and then what every Italian knows, from Sanremo and the maturità to football, superstitions, bad jokes, Fantozzi and Dante at the bar. They are at the end of A2, B1, B2 and C1."),
         WhatsNewNote(104, "New: La posta. Giulia, Marco, your landlady, a colleague, Zia Rosa and Dottor Riva write to you, one message a day at most, and wait for your answer. The app says what you may have left out, checks your Italian, and they write back. Oggi says when somebody has written, and all of it is in Pratica, Scrivere."),
+        WhatsNewNote(105, "New: A due, for the evenings with an Italian beside you. Five games for two people and one phone: questions in turn, a word to explain without saying it, dilemmas, a story in three words, two truths and a lie. At the end your friend leaves you a sentence, and it comes back in Ripasso. In Pratica, Parlare."),
     )
 
     /** The newest note the learner has not dismissed yet. */

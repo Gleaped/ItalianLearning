@@ -46,6 +46,7 @@ import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.ADueScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
@@ -325,6 +326,10 @@ class ScreenTourTest {
         shot("story-telling")
         show(app) { StoriesScreen(onBack = {}, startStory = "che-figura") }
         shot("story-writing")
+        show(app) { ADueScreen(onBack = {}) }
+        shot("a-due")
+        show(app) { ADueScreen(onBack = {}, startGame = "dilemmi") }
+        shot("a-due-game")
         show(app) { PostaScreen(onBack = {}) }
         shot("posta")
         runBlocking {

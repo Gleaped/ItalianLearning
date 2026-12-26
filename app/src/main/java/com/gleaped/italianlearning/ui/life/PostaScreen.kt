@@ -86,7 +86,7 @@ fun rememberPosta(): PostaState? {
 /** "La posta": the people who write, and the conversation with each. [startPerson] opens one at once. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PostaScreen(onBack: () -> Unit, startPerson: String? = null) {
+fun PostaScreen(onBack: () -> Unit, startPerson: String? = null, onSay: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val state = rememberPosta()
     var openId by rememberSaveable { mutableStateOf(startPerson) }
@@ -106,7 +106,7 @@ fun PostaScreen(onBack: () -> Unit, startPerson: String? = null) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 state == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                person != null -> Exchange(person, state.of(person))
+                person != null -> Exchange(person, state.of(person), onSay)
                 else -> Letterbox(state) { openId = it }
             }
         }
@@ -143,7 +143,7 @@ private fun Letterbox(state: PostaState, onOpen: (String) -> Unit) {
 
 /** Everything written with one person, the oldest first, and the field for the answer that is due. */
 @Composable
-private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>>) {
+private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>>, onSay: () -> Unit) {
     val scroll = rememberScrollState()
     // A conversation opens at its end, like any chat.
     LaunchedEffect(person.id, scroll.maxValue > 0) { scroll.scrollTo(scroll.maxValue) }
@@ -156,7 +156,7 @@ private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>
         letters.forEach { (letter, r) ->
             Theirs(letter.text, person, english = letter.english)
             if (r.open) {
-                Answer(letter) { justSent = letter.id }
+                Answer(letter, onSay) { justSent = letter.id }
             } else {
                 Mine(r.reply)
                 Theirs(Posta.after(letter, r.reply), person)
@@ -206,7 +206,7 @@ private fun Asks(title: String, asks: List<LetterAsk>) {
 }
 
 @Composable
-private fun Answer(letter: Letter, onSent: () -> Unit) {
+private fun Answer(letter: Letter, onSay: () -> Unit, onSent: () -> Unit) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val drafts = remember { Drafts(context) }
@@ -225,6 +225,8 @@ private fun Answer(letter: Letter, onSent: () -> Unit) {
         },
         enabled = true, onDone = {}, label = "La tua risposta", singleLine = false, minLines = 3,
     )
+    // What is typed is kept as a draft, so looking something up loses nothing.
+    TextButton(onClick = onSay) { Text("Come si dice…?") }
     val left = if (missing) Posta.unanswered(letter, draft) else emptyList()
     if (left.isNotEmpty()) Asks("Did you answer this too?", left)
     Button(

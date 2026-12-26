@@ -67,7 +67,7 @@ import java.time.LocalDate
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StoriesScreen(onBack: () -> Unit, startStory: String? = null) {
+fun StoriesScreen(onBack: () -> Unit, startStory: String? = null, onSay: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val saved by container.stories.stories.collectAsStateWithLifecycle()
     val book by produceState<StoryBook?>(null) {
@@ -92,7 +92,7 @@ fun StoriesScreen(onBack: () -> Unit, startStory: String? = null) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 b == null || mine == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                prompt != null -> StoryPage(prompt, mine.firstOrNull { it.id == prompt.id })
+                prompt != null -> StoryPage(prompt, mine.firstOrNull { it.id == prompt.id }, onSay)
                 else -> StoryList(b, mine) { openId = it }
             }
         }
@@ -165,7 +165,7 @@ private fun standing(story: MyStory): String = when {
 
 /** One story: first written and checked, then told. */
 @Composable
-private fun StoryPage(prompt: StoryPrompt, story: MyStory?) {
+private fun StoryPage(prompt: StoryPrompt, story: MyStory?, onSay: () -> Unit) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val drafts = remember { Drafts(context) }
@@ -204,6 +204,7 @@ private fun StoryPage(prompt: StoryPrompt, story: MyStory?) {
                 },
                 enabled = true, onDone = {}, label = "La tua storia", singleLine = false, minLines = 6,
             )
+            TextButton(onClick = onSay) { Text("Come si dice…?") }
             val words = AnswerNormalizer.wordCount(draft)
             Text(
                 if (words < Stories.MIN_WORDS) "$words of at least ${Stories.MIN_WORDS} words" else "$words words. A minute aloud is about 110.",

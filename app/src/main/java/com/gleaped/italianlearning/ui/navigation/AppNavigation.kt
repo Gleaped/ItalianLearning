@@ -86,6 +86,7 @@ import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.ADueScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
@@ -153,6 +154,7 @@ object Routes {
     const val SCENE = "scene/{sceneId}"
     const val STORIES = "stories"
     const val POSTA = "posta?p={p}"
+    const val A_DUE = "a-due"
     const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
@@ -436,13 +438,14 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onRehearse = { nav.navigate(Routes.scene(it)) { launchSingleTop = true } },
                     )
                 }
+                composable(Routes.A_DUE) { ADueScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
-                    PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null })
+                    PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } })
                 }
                 composable(Routes.SAY, arguments = listOf(navArgument("q") { defaultValue = "" })) { entry ->
                     SayScreen(onBack = { nav.popBackStack() }, startQuery = entry.arguments?.getString("q").orEmpty())
                 }
-                composable(Routes.STORIES) { StoriesScreen(onBack = { nav.popBackStack() }) }
+                composable(Routes.STORIES) { StoriesScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
                 composable(Routes.SCENE) { entry ->
                     ConversationScreen(onBack = { nav.popBackStack() }, startScene = entry.arguments?.getString("sceneId"))
                 }
@@ -533,6 +536,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onStories = { go(Routes.STORIES) },
                             onSay = { go(Routes.say()) },
                             onPosta = { go(Routes.posta()) },
+                            onADue = { go(Routes.A_DUE) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                         )

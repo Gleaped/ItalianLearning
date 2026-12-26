@@ -131,6 +131,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **La posta** — six people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
   C1. You answer, the app wonders about questions you may have missed, checks the Italian, and they write back
   (`assets/life/posta.json`, `tools/authoring/posta.py`).
+- **A due** — in Pratica → Parlare: five games for the learner and an Italian beside them, one phone between the two,
+  with a page in Italian for the guest and a sentence to keep at the end (`assets/life/adue.json`, `tools/authoring/adue.py`).
 - **Vivere in Italia** — four units (`viv-a2`, `viv-b1`, `viv-b2`, `viv-c1`, 22 lessons) on daily life and shared
   culture: documents, rubbish, contracts, bills, doctors, interviews, then football images, Sanremo, the maturità,
   jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).

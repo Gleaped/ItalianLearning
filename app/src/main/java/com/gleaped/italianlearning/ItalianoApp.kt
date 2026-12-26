@@ -96,6 +96,9 @@ class AppContainer(context: Context) {
     val life: com.gleaped.italianlearning.data.life.LifeRepository by lazy { com.gleaped.italianlearning.data.life.LifeRepository(appContext) }
     /** The learner's own stories. */
     val stories: com.gleaped.italianlearning.data.life.StoryRepository by lazy { com.gleaped.italianlearning.data.life.StoryRepository(appContext) }
+    /** A text file among the assets. Reads from disk: not on the main thread. */
+    fun asset(path: String): String = appContext.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
     /** Who writes to the learner, and the answers. */
     val posta: com.gleaped.italianlearning.data.life.PostaRepository by lazy { com.gleaped.italianlearning.data.life.PostaRepository(appContext) }
     /** What the learner could not say, and the sentences to find it in. */
