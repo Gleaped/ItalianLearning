@@ -121,6 +121,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Dillo con altre parole** — in Pratica → Parlare, and in the plan by turns with *Reagisci al volo*: a word in English, to be
   described in Italian until Chiara or Marco guesses it. What is said adds up over the turns; half a description gets a wrong
   guess, no clue gets a question. `domain/conversation/Describing.kt`, 125 words in `assets/practice/describe.txt`.
+- **A raffica** — in Pratica → Parlare and in the plan: eight sentences, one change (ieri, penso che, te lo do, se avessi), hands-free.
+  The sentence, the learner's version, the right one, and on; a slip is said again and comes back at the end. A pattern returns
+  when due. `domain/practice/Rapid.kt`, `assets/practice/rapid.txt`.
 - **La tua mossa** — in Pratica → Parlare and in the plan: the phrases that steer a talk. The screen names a move (agree, disagree,
   buy time, ask what was meant, check, say no, break in, change the subject, take your leave, keep them talking), somebody
   speaks, and the learner makes it. `domain/practice/Moves.kt`, 80 lines in `assets/practice/moves.txt`.

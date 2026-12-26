@@ -579,6 +579,14 @@ def collect_practice(out: Lines):
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # A raffica: the sentence to change and the first answer, which is the one read aloud (Rapid.parse).
+    f = practice / "rapid.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and line[0] not in "#=" and line.count("|") == 1:
+                cue, answers = line.split("|")
+                out.add(cue.strip())
+                out.add(answers.split("/")[0].strip())
     # Fai tu le domande: what each person says, in their own voice, and the question that finds each thing out (Asking.kt).
     f = practice / "people.json"
     if f.exists():

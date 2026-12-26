@@ -84,6 +84,7 @@ object WhatsNew {
         WhatsNewNote(111, "New: Fai tu le domande, in Pratica, Parlare. In the scenes people ask and you answer; here you lead. Fourteen people to get to know, six things to find out about each, and only your own questions to do it with."),
         WhatsNewNote(112, "New: Dillo con altre parole, also in Parlare. You see a word in English and describe it in Italian until Chiara or Marco guesses it, which is what keeps a real conversation going when a word is missing. Both take turns in the plan of the day."),
         WhatsNewNote(113, "New: La tua mossa, in Parlare too: the small phrases that steer a conversation. Agree, disagree politely, buy time, break in, change the subject, take your leave, each at the moment it is needed."),
+        WhatsNewNote(114, "New: A raffica, eight sentences and one change, with no tapping: Oggi mangio a casa, ieri ho mangiato a casa. For the forms you know but do not yet have ready when you speak, from the passato prossimo to se l'avessi saputo."),
     )
 
     /** The newest note the learner has not dismissed yet. */
