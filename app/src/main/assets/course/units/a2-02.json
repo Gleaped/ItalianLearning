@@ -151,7 +151,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa ti è piaciuto di più nell'ultima vacanza o nell'ultima serata fuori? Di' due cose.",
           "keywords": [
-            "mi è piaciuto|mi è piaciuta|mi sono piaciuti|mi sono piaciute"
+            "mi è piaciuto|mi è piaciuta|mi sono piaciuti|mi sono piaciute|mi è piaciuto molto|mi piaceva|ho amato"
           ],
           "modelAnswer": "Della mia ultima vacanza mi è piaciuto molto il mare. Mi sono piaciute anche le città piccole."
         }

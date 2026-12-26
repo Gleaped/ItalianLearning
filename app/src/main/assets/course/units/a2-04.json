@@ -457,7 +457,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Mare o montagna? Di' dove andrai in vacanza e perché.",
           "keywords": [
-            "andrò|andremo",
+            "andrò|andremo|vado|andiamo|preferisco|farò|passerò",
             "più|perché"
           ],
           "modelAnswer": "Quest'estate andrò al mare. La montagna è più tranquilla, ma il mare è più divertente per i bambini. Resteremo lì due settimane."

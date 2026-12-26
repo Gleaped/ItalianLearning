@@ -349,7 +349,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Sei in un negozio e vuoi provare un cappotto che ti piace. Che cosa dici alla commessa?",
           "keywords": [
-            "provarlo|lo posso provare|provare questo"
+            "provarlo|lo posso provare|provare questo|posso provare|vorrei provare|provarmi|vorrei provarlo|la mia taglia"
           ],
           "modelAnswer": "Scusi, questo cappotto mi piace. Posso provarlo?"
         }

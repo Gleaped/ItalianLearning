@@ -333,8 +333,8 @@
           "id": "c1-06-l2-e08",
           "prompt": "Racconta una situazione in cui pensavi di non farcela e invece ce l'hai fatta. Com'è andata?",
           "keywords": [
-            "pensavo|credevo",
-            "ce l'ho fatta|me la sono cavata"
+            "pensavo|credevo|temevo|ero sicuro|ero sicura|ero convinto|ero convinta|avevo paura",
+            "ce l'ho fatta|me la sono cavata|ce l'abbiamo fatta|sono riuscito|sono riuscita|farcela"
           ],
           "modelAnswer": "L'anno scorso dovevo rinnovare il permesso di soggiorno e mancavano solo tre giorni alla scadenza. Pensavo di non farcela, perché non trovavo un documento. Invece ho chiesto aiuto a un'amica, che mi ha accompagnato in questura, e alla fine me la sono cavata: ce l'ho fatta proprio all'ultimo momento.",
           "instruction": "Rispondi ad alta voce in 3–4 frasi.",

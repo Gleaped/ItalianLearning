@@ -392,7 +392,7 @@
           "instruction": "Rispondi ad alta voce in 2 o 3 frasi.",
           "prompt": "Come si vive nel tuo Paese in vacanza? A che ora ci si alza, che cosa si mangia, come ci si diverte?",
           "keywords": [
-            "ci si",
+            "ci si|ci si alza",
             "si mangia|si va|si esce|si beve|si fa|si sta|si cena"
           ],
           "modelAnswer": "In vacanza ci si alza tardi e si fa colazione con calma. A pranzo si mangia qualcosa di leggero. La sera ci si diverte con gli amici e si va a letto dopo mezzanotte."
