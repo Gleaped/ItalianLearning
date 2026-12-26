@@ -1,0 +1,1503 @@
+{
+  "id": "viv-b2",
+  "level": "B2",
+  "title": "Quello che sanno tutti",
+  "format": 2,
+  "module": "b2-m4",
+  "objective": "By the end you catch the references that Italians drop into every conversation, and you can drop a few yourself: a football image, a joke, a line from a film.",
+  "grammarFocus": "Fixed images, narrative present in jokes, hearsay with dicono che, come se.",
+  "remedialUnitIds": [
+    "b2-06",
+    "cg-07"
+  ],
+  "vocabulary": [
+    {
+      "it": "salvarsi in corner",
+      "en": "to escape at the last moment",
+      "example": "Alla domanda più difficile si è salvata in corner."
+    },
+    {
+      "it": "fare autogol",
+      "en": "to score an own goal, to harm oneself",
+      "example": "Con quella mail ha fatto autogol."
+    },
+    {
+      "it": "prendere in contropiede",
+      "en": "to catch off guard",
+      "example": "La tua domanda mi ha preso in contropiede."
+    },
+    {
+      "it": "il testo",
+      "en": "lyrics; text",
+      "example": "Il testo di questa canzone è una poesia."
+    },
+    {
+      "it": "il ritornello",
+      "en": "chorus",
+      "example": "Ricordo solo il ritornello."
+    },
+    {
+      "it": "la maturità",
+      "en": "final school exam",
+      "example": "Ho fatto la maturità nel 2004."
+    },
+    {
+      "it": "la giuria",
+      "en": "jury, panel of judges",
+      "example": "La giuria ha premiato una sconosciuta."
+    },
+    {
+      "it": "il dopoguerra",
+      "en": "the post-war years",
+      "example": "È un film del dopoguerra."
+    },
+    {
+      "it": "la barzelletta",
+      "en": "joke (a told one)",
+      "example": "Non so raccontare le barzellette."
+    },
+    {
+      "it": "la battuta",
+      "en": "witty remark, one-liner",
+      "example": "Era solo una battuta!"
+    },
+    {
+      "it": "portare sfortuna",
+      "en": "to bring bad luck",
+      "example": "Dicono che porti sfortuna."
+    },
+    {
+      "it": "toccare ferro",
+      "en": "to touch wood (iron, in Italy)",
+      "example": "Finora tutto bene, tocco ferro."
+    },
+    {
+      "it": "scaramantico",
+      "en": "superstitious, just in case",
+      "example": "Non te lo dico: sono scaramantica."
+    },
+    {
+      "it": "fantozziano",
+      "en": "comically humiliating",
+      "example": "È stata una giornata fantozziana."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "viv-b2-t1",
+      "rule": "Dicono che porti sfortuna",
+      "tip": "Hearsay often takes the congiuntivo: dicono che porti sfortuna. It keeps you out of it.",
+      "example": {
+        "it": "Dicono che il viola porti sfortuna.",
+        "en": "They say purple brings bad luck."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Dicono che il numero 17 ___ (portare) male.",
+        "answers": [
+          "porti"
+        ],
+        "instruction": "Completa con il congiuntivo."
+      }
+    },
+    {
+      "id": "viv-b2-t2",
+      "rule": "Le barzellette al presente",
+      "tip": "Jokes are told in the present: un signore entra in un bar e chiede…, never è entrato.",
+      "example": {
+        "it": "Un signore entra in un caffè. Splash!",
+        "en": "A man walks into a coffee. Splash!"
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "C'è un tizio che ___ (andare) dal medico e dice…",
+        "answers": [
+          "va"
+        ],
+        "instruction": "Completa come in una barzelletta."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "viv-b2-l1",
+      "title": "Il pallone nella lingua",
+      "minutes": 10,
+      "goal": "You can follow the football that hides in offices, newspapers and family quarrels, and use some yourself.",
+      "takeaway": "Salvarsi in corner, fare autogol, prendere in contropiede: nobody is talking about football.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Se ___ (tu, parlare) meno, sentiresti la domanda.",
+          "answers": [
+            "parlassi"
+          ],
+          "explanation": "Se + congiuntivo imperfetto, then the condizionale."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Parole dal campo",
+          "body": "| si dice | fuori dal campo |\n|---|---|\n| ==salvarsi in corner== | cavarsela all'ultimo |\n| ==fare autogol== | danneggiarsi da soli |\n| ==prendere in contropiede== | sorprendere |\n| ==entrare a gamba tesa== | intervenire con violenza |\n| ==fare melina== | perdere tempo apposta |\n| ==in zona Cesarini== | all'ultimo minuto |\n\n> Renato **Cesarini** scored in the last minutes, around 1930. His name still arrives just in time.",
+          "examples": [
+            {
+              "it": "Ho consegnato in zona Cesarini.",
+              "en": "I handed it in at the very last minute."
+            },
+            {
+              "it": "Con quella frase ti sei fatto un autogol.",
+              "en": "You shot yourself in the foot with that sentence."
+            },
+            {
+              "it": "Uno a zero e palla al centro!",
+              "en": "One nil to me!"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b2-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la scena all'espressione.",
+          "pairs": [
+            {
+              "left": "Consegna il progetto a mezzanotte meno un minuto.",
+              "right": "zona Cesarini"
+            },
+            {
+              "left": "Interrompe tutti e attacca il collega.",
+              "right": "gamba tesa"
+            },
+            {
+              "left": "Rimanda la risposta per settimane.",
+              "right": "melina"
+            },
+            {
+              "left": "Si vanta e così scoprono il suo errore.",
+              "right": "autogol"
+            },
+            {
+              "left": "Fa una domanda che nessuno aspettava.",
+              "right": "contropiede"
+            }
+          ],
+          "explanation": "Melina is what a team does when it's winning: pass the ball around and let the clock run."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola del calcio.",
+          "sentence": "La giornalista lo ha preso in ___: a quella domanda non era pronto.",
+          "answers": [
+            "contropiede"
+          ],
+          "explanation": "Prendere in contropiede: to catch on the counter-attack, off guard."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l1-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Com'è andata la riunione? — Mah. Il direttore ha chiesto i numeri e io non li avevo. — Oddio. E allora? — E allora in quel momento è arrivato il cliente. — Salvata in corner! — Sì, ma lunedì si rigioca.",
+          "question": "Che cosa è successo?",
+          "options": [
+            "Ha trovato i numeri all'ultimo minuto.",
+            "Ha evitato la domanda per fortuna.",
+            "Ha perso il cliente."
+          ],
+          "answer": 1,
+          "explanation": "Lunedì si rigioca: the match is only postponed. She'll need those numbers."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l1-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un collega scrive: «Scusate se entro a gamba tesa, ma…» Che cosa annuncia?",
+          "options": [
+            "Che ha male a una gamba.",
+            "Che sta per dire una cosa dura.",
+            "Che arriverà in ritardo alla riunione."
+          ],
+          "answer": 1,
+          "explanation": "He knows it's a foul and commits it anyway."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b2-l1-e07",
+          "stage": "practise",
+          "instruction": "Dillo con un'immagine del calcio.",
+          "source": "Ho finito il lavoro all'ultimo minuto.",
+          "cue": "Ho finito il lavoro in…",
+          "answers": [
+            "Ho finito il lavoro in zona Cesarini."
+          ],
+          "explanation": "In zona Cesarini, with no article."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Con quella battuta si è fatta un autogol clamoroso.",
+          "translation": "With that quip she scored a spectacular own goal."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b2-l1-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Al bar, lunedì mattina. Il barista vuole parlare di tutto, a modo suo.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, com'è andato l'esame? Hai vinto o hai perso?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ho vinto, ma in zona Cesarini: all'ultima domanda!",
+              "hint": "Racconta com'è andata, con un'immagine del calcio.",
+              "keywords": [
+                "cesarini|corner|autogol|contropiede|vinto|perso|pareggio|pareggiato|gol|rigore|ultimo|ultima"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Grande! E il professore? Cattivo come un difensore?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi ha preso in contropiede con una domanda sui verbi.",
+              "hint": "Di' che ti ha sorpreso.",
+              "keywords": [
+                "contropiede|gamba tesa|domanda|sorpreso|sorpresa|cattivo|gentile|arbitro|difficile"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "E tu, melina?"
+            },
+            {
+              "speaker": "you",
+              "text": "Eh sì: ho parlato di altro finché non mi è venuta la risposta.",
+              "hint": "Confessa che hai perso tempo.",
+              "keywords": [
+                "sì|melina|tempo|parlato|altro|finché|pensare|risposta|no"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Da vero professionista. Il caffè lo offre la casa!"
+            }
+          ],
+          "explanation": "You never talked about football. Or you only talked about football. In a bar it's the same thing."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta una situazione difficile di lavoro o di studio, usando almeno due immagini del calcio.",
+          "keywords": [
+            "corner|autogol|contropiede|gamba tesa|melina|cesarini|palla|gol|rigore|partita|fuorigioco|cartellino",
+            "quando|allora|poi|alla fine",
+            "perché|così|ma|però"
+          ],
+          "modelAnswer": "La settimana scorsa ho presentato un progetto davanti a dieci persone. All'inizio andava tutto bene. Poi una signora in fondo mi ha preso in contropiede: «E quanto costa?» Io il prezzo non lo sapevo. Ho fatto un po' di melina, ho riguardato i fogli, ho bevuto un bicchiere d'acqua. Alla fine il mio capo ha trovato il numero e mi sono salvato in corner. La prossima volta il prezzo lo scrivo sulla mano."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l2",
+      "title": "Perché Sanremo è Sanremo",
+      "minutes": 10,
+      "goal": "You can hold your own in the conversation of the week in February: songs, clothes, judges and scandals.",
+      "takeaway": "Il testo, il ritornello, la classifica: and never say you haven't watched it. Say you've only seen the clips.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Penso che la canzone più bella ___ (essere) la sua.",
+          "answers": [
+            "sia"
+          ],
+          "explanation": "Penso che + congiuntivo: sia."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Il Festival",
+          "body": "Every February since 1951 Italy stops for five evenings and sings, or complains.\n\n| parola | |\n|---|---|\n| ==il testo== | the lyrics |\n| ==il ritornello== | the chorus |\n| ==la scaletta== | the running order |\n| ==la classifica== | the ranking |\n| ==stonare== | to sing out of tune |\n\n> **Volare**, the song the whole world knows, won in 1958. Its real title is *Nel blu, dipinto di blu*.",
+          "examples": [
+            {
+              "it": "Mi è rimasta in testa.",
+              "en": "It's stuck in my head."
+            },
+            {
+              "it": "Il testo è bello, ma la musica non mi prende.",
+              "en": "The lyrics are good, but the music doesn't grab me."
+            },
+            {
+              "it": "Avrebbe dovuto vincere lei.",
+              "en": "She should have won."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "viv-b2-l2-e03",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Cinque sere di Festival",
+          "passage": "Nessuno lo guarda, tutti lo commentano. Ogni anno, a febbraio, milioni di italiani giurano che stavolta spegneranno la televisione. Poi, alle nove di sera, sono tutti lì, con il telefono in mano.\n\nDel Festival non contano solo le canzoni. Si discute dei vestiti, delle battute del conduttore, di chi ha stonato e di chi ha pianto. Ci si diverte a scommettere su chi vincerà, e quasi sempre si sbaglia. A volte arriva ultima la canzone che, sei mesi dopo, cantano tutti in spiaggia.\n\nForse è questo il segreto: per cinque sere un Paese che litiga su tutto litiga sulla stessa cosa.",
+          "questions": [
+            {
+              "question": "Che cosa significa «Nessuno lo guarda, tutti lo commentano»?",
+              "options": [
+                "Il Festival ha perso gran parte del suo pubblico.",
+                "I commenti sono scritti prima.",
+                "Molti lo guardano, ma non lo ammettono."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa succede a volte alla canzone ultima in classifica?",
+              "options": [
+                "Viene cancellata dalla gara successiva.",
+                "Torna l'anno dopo.",
+                "Diventa il successo dell'estate."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Qual è il segreto del Festival, secondo il testo?",
+              "options": [
+                "Costa poco.",
+                "Unisce un Paese diviso.",
+                "Fa litigare le famiglie."
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "La melodia non mi piace, ma il ___ è una poesia.",
+          "answers": [
+            "testo"
+          ],
+          "explanation": "Il testo: the words of a song."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l2-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Hai sentito quella di ieri? — Quale, quella con il vestito verde? — No, l'altra, quella che ha dimenticato le parole. — Ah, poverina! Però che voce. — Appunto. Secondo me vince lei, e se non vince, meglio: quelli che arrivano ultimi poi riempiono gli stadi.",
+          "question": "Che cosa pensano della cantante?",
+          "options": [
+            "Che era vestita male.",
+            "Che dovrebbe cambiare mestiere.",
+            "Che ha una bella voce."
+          ],
+          "answer": 2,
+          "explanation": "Però che voce! Appunto: exactly. They agree about the voice."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l2-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un amico dice di una canzone: «Mi è entrata in testa e non esce più.» Che cosa intende?",
+          "options": [
+            "Che non la capisce.",
+            "Che gli fa venire il mal di testa.",
+            "Che continua a cantarla."
+          ],
+          "answer": 2,
+          "explanation": "Un tormentone is a song you hear everywhere: from tormentare."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b2-l2-e07",
+          "stage": "practise",
+          "instruction": "Di' che la giuria ha sbagliato.",
+          "source": "Lei non ha vinto. È un peccato.",
+          "cue": "Avrebbe dovuto…",
+          "answers": [
+            "Avrebbe dovuto vincere lei.",
+            "Avrebbe dovuto vincere."
+          ],
+          "explanation": "Avrebbe dovuto vincere: she should have won. The whole country says it on Sunday morning."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l2-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Il ritornello mi è rimasto in testa tutto il giorno.",
+          "translation": "The chorus has been stuck in my head all day."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b2-l2-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Domenica mattina dopo la finale. Una vicina ti ferma sulle scale.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Hai visto chi ha vinto? Uno scandalo!"
+            },
+            {
+              "speaker": "you",
+              "text": "Eh sì, secondo me avrebbe dovuto vincere un'altra.",
+              "hint": "Rispondi: sei d'accordo o no?",
+              "keywords": [
+                "avrebbe|secondo me|d'accordo|scandalo|meritava|vincere|vinto|perché|invece|no"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma infatti! La più bella era quella del ragazzo con la chitarra."
+            },
+            {
+              "speaker": "you",
+              "text": "Il testo era bello, ma la musica non mi ha preso.",
+              "hint": "Di' che cosa pensi di quella canzone.",
+              "keywords": [
+                "testo|musica|ritornello|voce|bella|noiosa|piaciuta|parole|preso|prende"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Uh, che palato difficile! E dei vestiti che cosa mi dici?"
+            },
+            {
+              "speaker": "you",
+              "text": "Che alcuni erano opere d'arte, altri tende di mia nonna.",
+              "hint": "Commenta i vestiti.",
+              "keywords": [
+                "vestiti|vestito|elegante|eleganti|brutti|belli|orribili|colori|giacca|scarpe|tende|erano"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Tende! Questa la racconto a mia sorella. Buona domenica!"
+            }
+          ],
+          "explanation": "Nobody needs you to be right. They need you to have an opinion."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Parla di una canzone che ti piace: chi la canta, di che cosa parla il testo, quando la ascolti e perché ti è rimasta in testa.",
+          "keywords": [
+            "canzone|canta|cantante|gruppo",
+            "testo|parole|parla di|racconta|ritornello",
+            "ascolto|ascoltavo|sento|quando",
+            "perché|testa|ricorda|piace"
+          ],
+          "modelAnswer": "La canzone che ascolto di più è vecchia, la cantava sempre mio padre in macchina. Il testo racconta di una persona che torna al paese dopo tanti anni e non riconosce più nessuno. Il ritornello è semplicissimo, tre parole, però ti resta in testa per giorni. La ascolto soprattutto quando viaggio. Credo che mi piaccia perché mi ricorda quei viaggi, con i finestrini aperti e tutti che stonavano."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l3",
+      "title": "La notte prima degli esami",
+      "minutes": 10,
+      "goal": "You can share the memory all Italians have in common: the maturità.",
+      "takeaway": "Che cosa ti è uscito? Che cosa hai portato? Two questions that open twenty years of memories.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con un tempo del passato.",
+          "sentence": "Mi ha chiesto che cosa ___ (io, portare) all'orale.",
+          "answers": [
+            "avevo portato",
+            "portavo"
+          ],
+          "explanation": "Reported question in the past: avevo portato, or portavo for what was planned."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "L'esame di tutti",
+          "body": "At the end of school, in June, half a million young Italians sit the same exam on the same morning.\n\n| parola | |\n|---|---|\n| ==il tema== | the essay, day one |\n| ==la seconda prova== | the subject of your school |\n| ==l'orale== | in front of the board |\n| ==la commissione== | the board of teachers |\n| ==è uscito Dante== | Dante came up |\n\n> People of fifty still dream that they have to take it again.",
+          "examples": [
+            {
+              "it": "Che cosa ti è uscito alla maturità?",
+              "en": "What came up in your final exam?"
+            },
+            {
+              "it": "Sono uscita con ottanta.",
+              "en": "I left school with eighty (out of a hundred)."
+            },
+            {
+              "it": "Ho fatto scena muta.",
+              "en": "I couldn't get a word out."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b2-l3-e03",
+          "stage": "practise",
+          "instruction": "Abbina l'espressione al significato.",
+          "pairs": [
+            {
+              "left": "fare scena muta",
+              "right": "non dire una parola"
+            },
+            {
+              "left": "andare in bianco",
+              "right": "non ricordare niente"
+            },
+            {
+              "left": "cavarsela",
+              "right": "passare senza brillare"
+            },
+            {
+              "left": "fare la notte in bianco",
+              "right": "non dormire"
+            },
+            {
+              "left": "prendere cento e lode",
+              "right": "avere il massimo dei voti"
+            }
+          ],
+          "explanation": "Two whites: la notte in bianco is a sleepless night, andare in bianco is to draw a blank, or to have no luck."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l3-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Io la sogno ancora, la maturità. — Anche tu? Ma se hai cinquant'anni! — Eh. Entro in classe e c'è il compito di greco. E io ho fatto lo scientifico! — Io invece arrivo in pigiama. — Senza il dizionario? — Senza le scarpe.",
+          "question": "Che cosa hanno in comune i due amici?",
+          "options": [
+            "Sono arrivati tardi all'esame.",
+            "Hanno studiato nella stessa classe.",
+            "Fanno ancora incubi sull'esame."
+          ],
+          "answer": 2,
+          "explanation": "Ma se hai cinquant'anni! is a protest: but you're fifty! The nightmare is national property."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l3-e05",
+          "stage": "practise",
+          "instruction": "Completa l'espressione.",
+          "sentence": "All'orale ho fatto scena ___: non mi usciva una parola.",
+          "answers": [
+            "muta"
+          ],
+          "explanation": "Fare scena muta: to stand there silent, like an actor in a silent scene."
+        },
+        {
+          "type": "cloze_text",
+          "id": "viv-b2-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa il testo: una parola per spazio.",
+          "text": "La notte prima della maturità nessuno dormì. Ci ritrovammo in piazza, con le chitarre e una paura che nessuno voleva ammettere. Qualcuno giurava di sapere già il titolo ___ tema. Verso le tre Anna disse: «Comunque vada, tra dieci anni ne ___.» La mattina dopo era uscito un argomento che non ___ aveva previsto. Io scrissi sei pagine. Anna aveva ragione: ne ridiamo ___.",
+          "gaps": [
+            {
+              "answers": [
+                "del"
+              ]
+            },
+            {
+              "answers": [
+                "rideremo",
+                "parleremo"
+              ]
+            },
+            {
+              "answers": [
+                "nessuno"
+              ]
+            },
+            {
+              "answers": [
+                "ancora",
+                "sempre",
+                "oggi",
+                "tuttora"
+              ]
+            }
+          ],
+          "explanation": "Comunque vada: however it goes, with the congiuntivo. Tra dieci anni ne rideremo."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l3-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Qual è la domanda giusta per far parlare un italiano della sua maturità?",
+          "options": [
+            "Che cosa ti è uscito?",
+            "Quanto è costata?",
+            "Quante persone eravate in classe?"
+          ],
+          "answer": 0,
+          "explanation": "Che cosa ti è uscito? What came up for you? Everybody remembers."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Comunque vada, tra dieci anni ne rideremo.",
+          "translation": "However it goes, in ten years we'll laugh about it."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l3-e09",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta l'esame più importante della tua vita: la notte prima, che cosa ti hanno chiesto, com'è andata e che cosa ne pensi oggi.",
+          "keywords": [
+            "notte|sera|prima|dormito|dormire",
+            "chiesto|domanda|uscito|tema|prova|orale|commissione",
+            "andata|passato|voto|cavato|cavata|scena muta",
+            "oggi|adesso|ripenso|ricordo|ancora"
+          ],
+          "modelAnswer": "L'esame che ricordo di più è quello di guida, altro che la scuola. La notte prima non ho chiuso occhio. L'istruttore mi aveva detto: tranquilla, chiedono sempre il parcheggio. Naturalmente mi hanno chiesto tutto tranne quello. A un certo punto ho confuso la destra con la sinistra, e l'esaminatore ha chiuso gli occhi. Eppure sono passata. Oggi ci rido, ma ogni volta che passo da quella strada stringo il volante."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l4",
+      "title": "Le date che contano",
+      "minutes": 10,
+      "goal": "You can follow the dates Italians mention without explaining: 25 aprile, 2 giugno, il boom, gli anni di piombo.",
+      "takeaway": "Il 25 aprile, il 2 giugno, il boom: say the date, and everybody knows the story.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il participio.",
+          "sentence": "La Repubblica è ___ (nascere) nel 1946.",
+          "answers": [
+            "nata"
+          ],
+          "explanation": "La Repubblica è nata: essere, so the participle agrees."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Quattro parole, un secolo",
+          "body": "| si dice | che cosa fu |\n|---|---|\n| ==il 25 aprile== | 1945, la Liberazione dal nazifascismo |\n| ==il 2 giugno== | 1946, monarchia o repubblica? |\n| ==il boom== | gli anni intorno al 1960: lavoro, frigoriferi, la Cinquecento |\n| ==gli anni di piombo== | gli anni Settanta, il terrorismo |\n\n> On 2 June 1946 women voted in a national election for the first time. Many grandmothers told that story: the queue, the good dress.",
+          "examples": [
+            {
+              "it": "Mio nonno ha fatto la Resistenza.",
+              "en": "My grandfather fought in the Resistance."
+            },
+            {
+              "it": "Erano gli anni del boom.",
+              "en": "It was the time of the economic miracle."
+            },
+            {
+              "it": "Quando c'era ancora la lira…",
+              "en": "When we still had the lira…"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b2-l4-e03",
+          "stage": "practise",
+          "instruction": "Abbina l'anno al fatto.",
+          "pairs": [
+            {
+              "left": "1945",
+              "right": "fine della guerra"
+            },
+            {
+              "left": "1946",
+              "right": "nasce la Repubblica"
+            },
+            {
+              "left": "1958",
+              "right": "Modugno canta «Volare»"
+            },
+            {
+              "left": "1982",
+              "right": "l'Italia vince i Mondiali in Spagna"
+            },
+            {
+              "left": "2002",
+              "right": "arrivano le monete in euro"
+            }
+          ],
+          "explanation": "Every Italian over fifty can tell you where they were on the evening of 11 July 1982."
+        },
+        {
+          "type": "reading",
+          "id": "viv-b2-l4-e04",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Il primo voto di Teresa",
+          "passage": "Mia nonna Teresa raccontava sempre il 2 giugno del 1946. Aveva ventitré anni e un vestito buono solo, quello blu. Se lo mise. Fuori dal seggio, che era la scuola del paese, c'era una fila lunghissima, e per metà erano donne.\n\nQualcuna aveva portato una sedia, qualcuna un bambino in braccio. Un vecchio passò e disse che era la fine del mondo. «Magari è l'inizio», gli rispose mia nonna.\n\nDentro ebbe paura di sbagliare: le avevano detto di non lasciare tracce di rossetto sulla scheda. Così si pulì la bocca con il fazzoletto. Quel fazzoletto l'ha conservato per tutta la vita, e adesso ce l'ho io.",
+          "questions": [
+            {
+              "question": "Perché Teresa si pulì la bocca?",
+              "options": [
+                "Perché aveva appena mangiato.",
+                "Per rispetto verso il vecchio.",
+                "Per non macchiare la scheda."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa pensa Teresa di quel giorno?",
+              "options": [
+                "Che votare, per una donna, è inutile.",
+                "Che è la fine di un'epoca felice.",
+                "Che può cominciare qualcosa di nuovo."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Chi ha oggi il fazzoletto?",
+              "options": [
+                "La scuola dove si votava.",
+                "Teresa.",
+                "Chi racconta la storia."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l4-e05",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Negli anni del ___ tutti compravano un frigorifero e una Cinquecento.",
+          "answers": [
+            "boom"
+          ],
+          "explanation": "Il boom, or il miracolo economico."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Questa foto? È del sessantuno. Mio padre con la Seicento nuova. — Che orgoglio, in quella faccia! — Aveva firmato trenta cambiali. La domenica ci portava tutti al mare, in sei. — In sei, in quella scatoletta? — E con l'anguria.",
+          "question": "Che cosa sappiamo della macchina?",
+          "options": [
+            "Era troppo grande per loro.",
+            "Era in regalo.",
+            "Il padre la pagava a rate."
+          ],
+          "answer": 2,
+          "explanation": "Le cambiali were signed promises to pay, month by month: how the boom was bought."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l4-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un amico anziano dice: «Costava mille lire.» Che cosa intende di solito?",
+          "options": [
+            "Che era carissimo.",
+            "Che una volta tutto costava poco.",
+            "Che ha perso mille lire per strada."
+          ],
+          "answer": 1,
+          "explanation": "Mille lire was about fifty cents. Since 2002 the lira has been the currency of nostalgia."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Se ne parlava sempre a tavola, quando c'era ancora la nonna.",
+          "translation": "We always used to talk about it at the table, when Grandma was still with us."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l4-e09",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta un giorno di storia visto dalla tua famiglia: che cosa è successo, dov'erano i tuoi, che cosa ti hanno raccontato.",
+          "keywords": [
+            "anno|anni|giorno|guerra|quando",
+            "nonno|nonna|padre|madre|famiglia|genitori|zio|zia",
+            "raccontava|raccontato|diceva|ricordo|ricordava|mi ha detto",
+            "era|c'era|erano|aveva"
+          ],
+          "modelAnswer": "Mio nonno raccontava spesso il giorno in cui finì la guerra. Aveva nove anni e abitava in una strada piccola, vicino al porto. Diceva che all'improvviso tutti aprirono le finestre, e che la vicina, sempre serissima, uscì a ballare in ciabatte. Qualcuno portò dei tavoli in strada e ognuno mise quello che aveva. Lui mangiò per la prima volta una banana. Ogni volta che la raccontava, la banana era più grande."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l5",
+      "title": "La sai l'ultima?",
+      "minutes": 10,
+      "goal": "You can tell a joke in Italian, understand one, and survive one that isn't funny.",
+      "takeaway": "Presente, pochi dettagli, pausa. And if nobody laughs: era meglio in inglese.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Rideva come se non ___ (avere) mai sentito una barzelletta.",
+          "answers": [
+            "avesse"
+          ],
+          "explanation": "Come se always takes the congiuntivo: come se non avesse mai sentito."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Come si racconta",
+          "body": "| passo | |\n|---|---|\n| apri | ==La sai quella del…?== |\n| racconta | sempre al ==presente== |\n| rallenta | prima della battuta, ==una pausa== |\n| se non ride nessuno | ==Va be', in inglese faceva ridere.== |\n\n> **Una barzelletta** is a joke you tell, **una battuta** a quick remark, **uno scherzo** a trick you play. **Pierino** is the naughty schoolboy of a thousand jokes.",
+          "examples": [
+            {
+              "it": "Non l'ho capita.",
+              "en": "I don't get it."
+            },
+            {
+              "it": "Questa è vecchia!",
+              "en": "That's an old one!"
+            },
+            {
+              "it": "Come le racconti tu, nessuno.",
+              "en": "Nobody tells them like you do."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta la barzelletta e rispondi.",
+          "audioText": "Pierino torna da scuola. Mamma, mamma, a scuola dicono che sono distratto! — Pierino, tu abiti nella casa di fronte.",
+          "question": "Dov'è la battuta?",
+          "options": [
+            "La mamma è più distratta del bambino.",
+            "Pierino è entrato nella casa sbagliata.",
+            "A scuola lo hanno scambiato per un altro."
+          ],
+          "answer": 1,
+          "explanation": "She isn't his mother. Distratto indeed."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-b2-l5-e04",
+          "stage": "practise",
+          "instruction": "Che cos'è?",
+          "buckets": [
+            "barzelletta",
+            "battuta",
+            "scherzo"
+          ],
+          "items": [
+            {
+              "text": "La sai quella del medico e dell'idraulico?",
+              "bucket": 0
+            },
+            {
+              "text": "Gli hanno messo il sale nel caffè.",
+              "bucket": 2
+            },
+            {
+              "text": "«Che puntualità!» ha detto, dopo un'ora.",
+              "bucket": 1
+            },
+            {
+              "text": "Ci sono un inglese, un francese e un italiano…",
+              "bucket": 0
+            },
+            {
+              "text": "Gli hanno nascosto le scarpe.",
+              "bucket": 2
+            }
+          ],
+          "explanation": "Told, tossed off, played: raccontare una barzelletta, fare una battuta, fare uno scherzo."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l5-e05",
+          "stage": "practise",
+          "instruction": "Completa come in una barzelletta.",
+          "sentence": "Un signore ___ (entrare) in una libreria e chiede: «Avete un libro sulla pazienza?»",
+          "answers": [
+            "entra"
+          ],
+          "explanation": "Jokes live in the present tense."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b2-l5-e06",
+          "stage": "practise",
+          "instruction": "Raccontala al presente.",
+          "source": "Una signora è andata dal medico e gli ha detto: «Dottore, nessuno mi ascolta.»",
+          "cue": "Una signora va…",
+          "answers": [
+            "Una signora va dal medico e gli dice: «Dottore, nessuno mi ascolta.»"
+          ],
+          "explanation": "Va, dice. And the doctor answers: «Avanti il prossimo!»"
+        },
+        {
+          "type": "listen_order",
+          "id": "viv-b2-l5-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e rimetti in ordine la barzelletta.",
+          "question": "Ascolta le frasi e toccale nell'ordine giusto.",
+          "sentences": [
+            "La maestra chiede: Pierino, dimmi due pronomi.",
+            "Pierino si guarda intorno, spaventato.",
+            "Poi risponde: chi, io?",
+            "Bravissimo, dice la maestra. Siediti."
+          ],
+          "explanation": "Chi and io are two pronouns. He has no idea why he got it right."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l5-e08",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un collega racconta una barzelletta lunghissima. Non l'hai capita, ma tutti ridono. Qual è la reazione più simpatica?",
+          "options": [
+            "Bella! Adesso però me la spieghi.",
+            "Non fa ridere.",
+            "Scusa, ho smesso di ascoltare a metà."
+          ],
+          "answer": 0,
+          "explanation": "Laughing at yourself for not getting it is the second joke, and it's free."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l5-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "La sai quella del signore che entra in un caffè? Splash!",
+          "translation": "Do you know the one about the man who walks into a coffee? Splash!"
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b2-l5-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "A cena tutti raccontano barzellette. Tocca a te.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Dai, adesso tocca a te! Una barzelletta inglese!"
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene. La sai quella del signore che entra in un caffè?",
+              "hint": "Accetta e comincia la tua barzelletta.",
+              "keywords": [
+                "la sai|sapete|quella|un signore|c'è un|allora|pierino|entra|va"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, questa non la so. E allora?"
+            },
+            {
+              "speaker": "you",
+              "text": "Splash!",
+              "hint": "Di' la battuta finale.",
+              "keywords": [
+                "splash|dice|risponde|chiede|entra|fa|e allora|allora|perché"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "…Splash. Splash! Ah, ho capito, è entrato nel caffè! Ma è terribile!"
+            },
+            {
+              "speaker": "you",
+              "text": "Lo so. In inglese faceva più ridere!",
+              "hint": "Difendi la tua barzelletta.",
+              "keywords": [
+                "inglese|ridere|lo so|terribile|scusa|vecchia|un'altra|tu|divertente|bella"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, no, è bellissima. Domani la racconto in ufficio."
+            }
+          ],
+          "explanation": "A terrible joke told well makes more friends than a perfect opinion."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta una barzelletta o una cosa buffa che ti è successa. Al presente, con pochi dettagli e una fine a sorpresa.",
+          "keywords": [
+            "entra|va|arriva|c'è|torna|sono",
+            "dice|chiede|risponde|fa|guarda",
+            "allora|poi|a un certo punto|alla fine|e lì"
+          ],
+          "modelAnswer": "Allora, sono al supermercato, il mio primo mese in Italia. Cerco il burro e non lo trovo. Vado da un signore con la giacca blu e gli chiedo: scusi, dov'è il burro? Lui mi guarda, ci pensa e mi accompagna fino al frigorifero. Poi mi aiuta con le uova, con il latte, con tutto. Alla cassa lo ringrazio: lei lavora benissimo! E lui: veramente io sono un cliente. Però mi sono divertito."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l6",
+      "title": "Non è vero, ma ci credo",
+      "minutes": 10,
+      "goal": "You can talk about luck, touch iron at the right moment and tease a superstitious friend.",
+      "takeaway": "Dicono che porti sfortuna: say it with a smile, and touch iron all the same.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l6-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Non credo che un gatto nero ___ (portare) sfortuna.",
+          "answers": [
+            "porti"
+          ],
+          "explanation": "Non credo che + congiuntivo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l6-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Porta bene, porta male",
+          "body": "| porta male | porta bene |\n|---|---|\n| il ==17==, soprattutto di venerdì | il ==13== al totocalcio |\n| versare ==l'olio== | ==toccare ferro== |\n| il ==cappello sul letto== | il ==corno== rosso |\n| il ==viola== a teatro | le ==lenticchie== a Capodanno |\n\n> **In bocca al lupo!** wishes good luck. Answer **Crepi!** or, if you like wolves, **Viva il lupo!** Never thank for it: grazie brings bad luck. They say.",
+          "examples": [
+            {
+              "it": "Finora tutto bene, tocco ferro.",
+              "en": "So far so good, touch wood."
+            },
+            {
+              "it": "Non dirlo, che porta male!",
+              "en": "Don't say it, it's bad luck!"
+            },
+            {
+              "it": "Sono scaramantica, non te lo racconto.",
+              "en": "I'm superstitious, I won't tell you."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-b2-l6-e03",
+          "stage": "practise",
+          "instruction": "Porta bene o porta male?",
+          "buckets": [
+            "porta bene",
+            "porta male"
+          ],
+          "items": [
+            {
+              "text": "un corno rosso in tasca",
+              "bucket": 0
+            },
+            {
+              "text": "aprire l'ombrello in casa",
+              "bucket": 1
+            },
+            {
+              "text": "mangiare lenticchie a Capodanno",
+              "bucket": 0
+            },
+            {
+              "text": "un cappello sul letto",
+              "bucket": 1
+            },
+            {
+              "text": "rompere uno specchio",
+              "bucket": 1
+            },
+            {
+              "text": "toccare ferro",
+              "bucket": 0
+            }
+          ],
+          "explanation": "The hat on the bed recalls the doctor or the priest who came to the sick. Nobody remembers that, everybody moves the hat."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l6-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, firmiamo venerdì? — Venerdì che giorno è? — Il diciassette. — Ah. E… giovedì no? — Ma dai, un ingegnere come te! — Io non ci credo. Però giovedì ho più tempo.",
+          "question": "Perché l'ingegnere preferisce giovedì?",
+          "options": [
+            "Ha paura che il 17 porti male.",
+            "Venerdì ha un altro impegno.",
+            "Vuole finire il progetto prima."
+          ],
+          "answer": 0,
+          "explanation": "Io non ci credo, però: the most Italian sentence there is."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l6-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Domani hai un esame. Un'amica ti dice: «In bocca al lupo!» Che cosa rispondi?",
+          "options": [
+            "Crepi!",
+            "Anche a te!",
+            "Grazie mille!"
+          ],
+          "answer": 0,
+          "explanation": "Crepi (il lupo): may the wolf die. More and more people say Viva il lupo!"
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l6-e06",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Non vedo l'ora di partire, e finora, ___ ferro, tutto bene.",
+          "answers": [
+            "tocco",
+            "tocchiamo",
+            "toccando"
+          ],
+          "explanation": "Tocco ferro: Italians touch iron, not wood."
+        },
+        {
+          "type": "transform",
+          "id": "viv-b2-l6-e07",
+          "stage": "practise",
+          "instruction": "Riferiscilo senza crederci troppo.",
+          "source": "Il viola a teatro porta sfortuna.",
+          "cue": "Dicono che…",
+          "answers": [
+            "Dicono che il viola a teatro porti sfortuna.",
+            "Dicono che il viola a teatro porta sfortuna."
+          ],
+          "explanation": "Dicono che porti: hearsay, with a step back. In speech you'll hear porta too."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l6-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Non è vero, ma ci credo: tocchiamo ferro!",
+          "translation": "It isn't true, but I believe it: let's touch wood!"
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b2-l6-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Prima di un viaggio, una collega guarda il tuo biglietto e diventa seria.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Aspetta. Parti venerdì diciassette? Posto diciassette?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, perché? Non sarai mica superstiziosa?",
+              "hint": "Prendila un po' in giro.",
+              "keywords": [
+                "perché|superstiziosa|scaramantica|ci credi|problema|numero|costava|sì|diciassette"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Io? Per niente. Però mio zio, una volta, il diciassette ha perso le valigie."
+            },
+            {
+              "speaker": "you",
+              "text": "Le perdo anche il sedici! E poi viaggio leggero.",
+              "hint": "Rispondi con una battuta.",
+              "keywords": [
+                "valigie|valigia|sempre|anche|sedici|diciotto|io|zaino|leggero|fortuna|sfortuna"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ridi, ridi. Tieni, questo è il mio corno. Me lo riporti lunedì."
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie… anzi, no, non si ringrazia. Tocco ferro!",
+              "hint": "Accetta, e mostra che conosci le regole.",
+              "keywords": [
+                "corno|tocco|ferro|grazie|ringrazia|porto|riporto|tasca|bene|fortuna"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ecco, così sì. In bocca al lupo!"
+            }
+          ],
+          "explanation": "Not believing is allowed. Refusing the horn is not."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l6-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Sei una persona superstiziosa? Parla di una superstizione del tuo Paese e di una italiana, e racconta una volta in cui hai avuto fortuna o sfortuna.",
+          "keywords": [
+            "porta|portano|porti|fortuna|sfortuna|superstizioso|superstiziosa|scaramantico|scaramantica",
+            "gatto|specchio|numero|diciassette|tredici|ferro|legno|scala|cappello|ombrello|corno|lupo|olio|sale",
+            "credo|dicono|secondo|penso",
+            "volta|quando|giorno"
+          ],
+          "modelAnswer": "Io non sono superstizioso, però sotto le scale non ci passo. Da noi si tocca legno, qui invece si tocca ferro, e io, per sicurezza, tocco tutti e due. In Inghilterra il numero che porta male è il tredici, in Italia il diciassette: vuol dire che ho due giorni al mese per restare a letto. Una volta ho aperto l'ombrello in casa di un'amica napoletana. Dieci minuti dopo si è rotta la lavatrice. Secondo lei, naturalmente, era colpa mia."
+        }
+      ]
+    },
+    {
+      "id": "viv-b2-l7",
+      "title": "Una giornata fantozziana",
+      "minutes": 10,
+      "goal": "You can recognise the films inside everyday Italian, and call a day by its right name.",
+      "takeaway": "Fantozziano, la dolce vita, ricomincio da tre: films that everybody quotes, also those who never saw them.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con due parole.",
+          "sentence": "Il film ___ protagonista è un impiegato sfortunato è un classico.",
+          "answers": [
+            "il cui"
+          ],
+          "explanation": "Il cui: whose. The article goes with the thing owned, il protagonista."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-b2-l7-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dal cinema alla strada",
+          "body": "| si dice | da dove viene | oggi |\n|---|---|---|\n| ==fantozziano== | il ragionier Fantozzi | umiliante e ridicolo |\n| ==Com'è umano, Lei!== | sempre Fantozzi | a un capo che si crede buono |\n| ==la dolce vita== | Fellini, 1960 | lusso e notti lunghe |\n| ==un paparazzo== | lo stesso film | fotografo di vip |\n| ==E io pago!== | Totò | quando pagano sempre gli stessi |\n\n> Ricomincio **da tre**, said Troisi: why from zero? Three things went well.",
+          "examples": [
+            {
+              "it": "Mi è successa una cosa fantozziana.",
+              "en": "Something ridiculously humiliating happened to me."
+            },
+            {
+              "it": "Com'è umano, Lei!",
+              "en": "How very human of you! (ironic)"
+            },
+            {
+              "it": "Ricominciamo da tre.",
+              "en": "Let's not throw everything away: we start again from three."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-b2-l7-e03",
+          "stage": "practise",
+          "instruction": "Abbina la situazione alla frase.",
+          "pairs": [
+            {
+              "left": "Il capo ti lascia uscire cinque minuti prima.",
+              "right": "Com'è umano, Lei!"
+            },
+            {
+              "left": "Si rompe la sedia durante il colloquio.",
+              "right": "Una scena fantozziana."
+            },
+            {
+              "left": "Gli altri ordinano, e il conto arriva a te.",
+              "right": "E io pago!"
+            },
+            {
+              "left": "Il progetto è fallito, ma qualcosa funziona.",
+              "right": "Ricominciamo da tre."
+            },
+            {
+              "left": "Yacht, feste, occhiali scuri.",
+              "right": "La dolce vita."
+            }
+          ],
+          "explanation": "Said with the right face, each of these is worth a paragraph."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-b2-l7-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Com'è andata la gita aziendale? — Fantozziana. Pioggia, il pullman fermo due ore e il direttore che voleva cantare. — E avete cantato? — Tutti. Anche la seconda voce.",
+          "question": "Com'è stata la gita?",
+          "options": [
+            "Tranquilla e un po' noiosa.",
+            "Annullata per la pioggia.",
+            "Un disastro da ridere."
+          ],
+          "answer": 2,
+          "explanation": "Fantozziana: everything went wrong, and the boss was singing."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-b2-l7-e05",
+          "stage": "practise",
+          "instruction": "Completa con una parola nata al cinema.",
+          "sentence": "Il fotografo aspettava l'attrice sotto casa, come un vero ___.",
+          "answers": [
+            "paparazzo"
+          ],
+          "explanation": "Paparazzo is the name of a photographer in La dolce vita. The world took it from there."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-b2-l7-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Il capo dice: «Per premiarvi, sabato potete lavorare da casa.» Un collega mormora: «Com'è umano, Lei!» Che cosa intende?",
+          "options": [
+            "Vuole un aumento.",
+            "Prende in giro la falsa generosità.",
+            "È sinceramente grato per il regalo."
+          ],
+          "answer": 1,
+          "explanation": "Fantozzi says it to his bosses in earnest. Everybody else says it with irony."
+        },
+        {
+          "type": "reading",
+          "id": "viv-b2-l7-e07",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Perché ridiamo di Fantozzi",
+          "passage": "Il ragionier Ugo Fantozzi lavora in un ufficio enorme dove nessuno sa il suo nome. Ha un'automobile minuscola, una nuvola personale che lo segue in vacanza e un capo a cui dà sempre ragione. Quando gioca a tennis c'è la nebbia, quando va in campeggio si dà una martellata sul dito.\n\nPaolo Villaggio lo inventò prima sulla pagina e poi al cinema, negli anni Settanta. Gli italiani risero moltissimo, e con un certo sollievo: accanto a lui, tutti si sentivano fortunati. Poi, tornando a casa, qualcuno si accorgeva di aver riso di sé stesso.\n\nPer questo l'aggettivo è rimasto. Una giornata fantozziana non è una tragedia: è una sfortuna così esagerata che, quando la racconti, fa bene a tutti.",
+          "questions": [
+            {
+              "question": "Perché gli spettatori ridevano «con un certo sollievo»?",
+              "options": [
+                "Il biglietto costava poco.",
+                "La loro vita sembrava migliore della sua.",
+                "Sapevano che il film finiva sempre bene."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa scopriva qualcuno, tornando a casa?",
+              "options": [
+                "Di conoscere l'attore.",
+                "Di somigliare al personaggio.",
+                "Di aver capito male la storia."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Quando si dice «fantozziano»?",
+              "options": [
+                "Per una tragedia vera.",
+                "Per una giornata di noia senza fine.",
+                "Per una sfortuna che diventa comica."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-b2-l7-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Lasciamo stare: è stata una giornata fantozziana.",
+          "translation": "Don't even ask: it was one disaster after another."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-b2-l7-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Arrivi in ritardo a cena, sotto la pioggia, con una scarpa sola asciutta.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ma che cosa ti è successo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Una giornata fantozziana. Non so da dove cominciare.",
+              "hint": "Dai un nome alla giornata.",
+              "keywords": [
+                "fantozziana|fantozzi|disastro|incubo|giornata|lasciamo stare|cominciare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Siediti, bevi qualcosa. Racconta, dai."
+            },
+            {
+              "speaker": "you",
+              "text": "Prima ho perso il treno, poi la nuvola mi ha seguito fino a qui.",
+              "hint": "Racconta almeno due disgrazie.",
+              "keywords": [
+                "treno|pioggia|autobus|perso|rotto|rotta|chiavi|telefono|ombrello|nuvola|capo|scarpa|prima|poi"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "La nuvola personale! Come Fantozzi in vacanza! E adesso?"
+            },
+            {
+              "speaker": "you",
+              "text": "Adesso ricomincio da tre: sono qui, c'è il vino e ho una scarpa asciutta.",
+              "hint": "Trova tre cose che sono andate bene.",
+              "keywords": [
+                "tre|ricomincio|vino|qui|asciutta|cena|amici|voi|almeno|però"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Tre su tre. Alla salute, ragioniere!"
+            }
+          ],
+          "explanation": "A bad day told well is the best thing you can bring to a dinner."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-b2-l7-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta una tua giornata fantozziana: che cosa è andato storto, chi ti ha visto, com'è finita.",
+          "keywords": [
+            "fantozziana|fantozzi|disastro|storto|sfortuna|incubo",
+            "prima|poi|quando|mentre|a quel punto",
+            "rotto|rotta|perso|caduto|caduta|sbagliato|dimenticato|pioveva|versato|chiuso",
+            "fine|finita|alla fine|oggi|rido|ridere"
+          ],
+          "modelAnswer": "È stato il giorno del mio primo appuntamento in Italia. Pioveva, ovviamente. Prima ho sbagliato fermata, poi ho corso per un chilometro con le scarpe nuove. Al mio arrivo il ristorante era chiuso per ferie. Lui mi aspettava sotto un ombrello minuscolo, con dei fiori completamente bagnati. Abbiamo mangiato due panini in stazione, seduti accanto a un distributore rotto. Una serata fantozziana dall'inizio alla fine. Oggi, quando la raccontiamo, litighiamo su chi avesse scelto il ristorante."
+        }
+      ]
+    }
+  ]
+}

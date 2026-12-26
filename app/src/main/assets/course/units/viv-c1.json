@@ -1,0 +1,1169 @@
+{
+  "id": "viv-c1",
+  "level": "C1",
+  "title": "Citare senza saperlo",
+  "format": 2,
+  "module": "c1-m3",
+  "objective": "Alla fine dell'unità riconosci le citazioni nascoste nel parlato e nei giornali, capisci un titolo di politica, sai fare un gioco di parole e sai distinguere il gergo dei ragazzi.",
+  "grammarFocus": "Citazioni e antonomasie, metonimie della politica, sintassi dei titoli, polisemia, gergo giovanile.",
+  "remedialUnitIds": [
+    "c1-05",
+    "c1-11"
+  ],
+  "vocabulary": [
+    {
+      "it": "senza infamia e senza lode",
+      "en": "neither good nor bad, so-so",
+      "example": "Un film senza infamia e senza lode."
+    },
+    {
+      "it": "far tremare le vene e i polsi",
+      "en": "to make one quake",
+      "example": "È una responsabilità che fa tremare le vene e i polsi."
+    },
+    {
+      "it": "galeotto fu",
+      "en": "it all began with (playful, of love)",
+      "example": "Galeotto fu il corso di ballo."
+    },
+    {
+      "it": "un azzeccagarbugli",
+      "en": "a shifty lawyer",
+      "example": "Più che un avvocato è un azzeccagarbugli."
+    },
+    {
+      "it": "un carneade",
+      "en": "an unknown, a nobody",
+      "example": "Ha vinto un carneade di vent'anni."
+    },
+    {
+      "it": "gattopardesco",
+      "en": "changing everything so that nothing changes",
+      "example": "Una riforma gattopardesca."
+    },
+    {
+      "it": "il dado è tratto",
+      "en": "the die is cast",
+      "example": "Ho firmato: il dado è tratto."
+    },
+    {
+      "it": "il Quirinale",
+      "en": "the Presidency of the Republic",
+      "example": "Il Quirinale non commenta."
+    },
+    {
+      "it": "il braccio di ferro",
+      "en": "arm wrestling; trial of strength",
+      "example": "È un braccio di ferro tra i due ministri."
+    },
+    {
+      "it": "la fumata nera",
+      "en": "no agreement (from the conclave)",
+      "example": "Fumata nera nella trattativa."
+    },
+    {
+      "it": "il doppio senso",
+      "en": "double meaning",
+      "example": "Nel titolo c'è un doppio senso."
+    },
+    {
+      "it": "il gergo",
+      "en": "slang, jargon",
+      "example": "Il gergo dei ragazzi cambia ogni anno."
+    },
+    {
+      "it": "tirarsela",
+      "en": "to be full of oneself",
+      "example": "È brava, ma se la tira un po'."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "viv-c1-t1",
+      "rule": "Chi parla, il Quirinale?",
+      "tip": "A palace stands for its tenant: il Quirinale is the President, Palazzo Chigi the government, la Farnesina foreign affairs.",
+      "example": {
+        "it": "Palazzo Chigi smentisce.",
+        "en": "The Prime Minister's office denies it."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "«La Farnesina segue il caso»: chi se ne occupa?",
+        "options": [
+          "Il ministero degli Esteri",
+          "Il Parlamento",
+          "La polizia"
+        ],
+        "answer": 0,
+        "instruction": "Scegli."
+      }
+    },
+    {
+      "id": "viv-c1-t2",
+      "rule": "Non s'ha da fare",
+      "tip": "Aver da + infinitive is an old must: non s'ha da fare. Today it is quoted with a smile.",
+      "example": {
+        "it": "Questo matrimonio non s'ha da fare.",
+        "en": "This marriage is not to take place."
+      },
+      "challenge": {
+        "type": "multiple_choice",
+        "prompt": "«Questa riunione non s'ha da fare» vuol dire che la riunione ___.",
+        "options": [
+          "non deve esserci",
+          "è già finita",
+          "è molto lunga"
+        ],
+        "answer": 0,
+        "instruction": "Scegli il significato."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "viv-c1-l1",
+      "title": "Dante al bar",
+      "minutes": 10,
+      "goal": "You can catch Dante in everyday speech and quote him without sounding like a schoolbook.",
+      "takeaway": "Senza infamia e senza lode, stai fresco, galeotto fu: seven hundred years old, and on everybody's lips.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con una parola.",
+          "sentence": "È un romanzo che si legge volentieri, ma nulla ___ più.",
+          "answers": [
+            "di"
+          ],
+          "explanation": "Nulla di più: nothing more than that."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-c1-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Versi diventati modi di dire",
+          "body": "| Dante | al bar |\n|---|---|\n| sanza 'nfamia e sanza lodo | ==senza infamia e senza lode==: così così |\n| galeotto fu 'l libro | ==galeotto fu…==: da lì nacque l'amore |\n| non ragioniam di lor | ==non ti curar di loro==: lasciali perdere |\n| le vene e i polsi | ==fa tremare le vene e i polsi== |\n| i peccatori stanno freschi | ==stai fresco!==: scordatelo |\n\n> The popular version of the third line, *non ti curar di lor, ma guarda e passa*, isn't quite what Dante wrote. Nobody minds.",
+          "examples": [
+            {
+              "it": "Com'era il film? Senza infamia e senza lode.",
+              "en": "How was the film? Nothing special."
+            },
+            {
+              "it": "Se aspetti che ti chiami lui, stai fresco!",
+              "en": "If you're waiting for him to call, you'll wait a long time!"
+            },
+            {
+              "it": "Galeotto fu un ombrello.",
+              "en": "It all began with an umbrella."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-c1-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la battuta alla risposta dantesca.",
+          "pairs": [
+            {
+              "left": "Vi siete conosciuti in ascensore?",
+              "right": "Eh sì, galeotto fu il guasto."
+            },
+            {
+              "left": "Dicono che non ce la farai.",
+              "right": "Non ti curar di loro."
+            },
+            {
+              "left": "Che cosa pensi del nuovo ristorante?",
+              "right": "Senza infamia e senza lode."
+            },
+            {
+              "left": "Mi restituirà i soldi?",
+              "right": "Stai fresco!"
+            },
+            {
+              "left": "Da domani dirigi tutto tu.",
+              "right": "Mi tremano le vene e i polsi."
+            }
+          ],
+          "explanation": "Each answer is a line of the Inferno, more or less."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa la citazione.",
+          "sentence": "Quarant'anni di matrimonio, e galeotto ___ un gelato al limone.",
+          "answers": [
+            "fu"
+          ],
+          "explanation": "Galeotto fu 'l libro e chi lo scrisse: Paolo and Francesca, Inferno V. The verb stays in the remoto because it is a quotation."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-c1-l1-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "E la cena dai suoi? — Guarda, senza infamia e senza lode. Il padre non ha detto una parola. — E la madre? — La madre ha parlato per due. Ah, e mi ha chiesto quando ci sposiamo. — E tu? — Lasciate ogni speranza, voi ch'entrate.",
+          "question": "Che cosa voleva dire con l'ultima frase?",
+          "options": [
+            "Che si è sentito in trappola.",
+            "Che non vede l'ora di sposarsi.",
+            "Che la casa era fredda."
+          ],
+          "answer": 0,
+          "explanation": "The words over the gate of Hell. Italians put them on exam rooms, tax offices and in-laws."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-c1-l1-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un collega commenta la tua presentazione: «Senza infamia e senza lode.» È un complimento?",
+          "options": [
+            "Sì, il più alto.",
+            "No, vuol dire che non ha lasciato il segno.",
+            "No, è un insulto grave, da non perdonare."
+          ],
+          "answer": 1,
+          "explanation": "Dante uses it of those who never took a side. At work it means: forgettable."
+        },
+        {
+          "type": "transform",
+          "id": "viv-c1-l1-e07",
+          "stage": "practise",
+          "instruction": "Dillo con il verso che citano tutti.",
+          "source": "Non dare peso a quello che dicono.",
+          "cue": "Non ti curar…",
+          "answers": [
+            "Non ti curar di loro.",
+            "Non ti curar di lor.",
+            "Non ti curar di lor, ma guarda e passa.",
+            "Non ti curar di loro, ma guarda e passa."
+          ],
+          "explanation": "Non ti curar is an old negative command, the infinitive without its -e."
+        },
+        {
+          "type": "reading",
+          "id": "viv-c1-l1-e08",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Galeotto fu",
+          "passage": "A scuola lo si studia per tre anni e lo si dimentica in tre settimane. Eppure Dante torna, di nascosto, quando meno te lo aspetti. Il meccanico scuote la testa davanti al motore e dice: «Lasciate ogni speranza.» La zia, che non ha mai letto un verso, giudica il cenone «senza infamia e senza lode». Un titolo di giornale promette una salita «da far tremare le vene e i polsi», e parla di una tappa del Giro d'Italia.\n\nChi cita spesso non sa di citare, e quando lo sa di solito sbaglia una parola. Un professore si indignerebbe. Io invece ci vedo una vittoria: un poeta ha vinto davvero quando i suoi versi non hanno più bisogno di lui.",
+          "questions": [
+            {
+              "question": "Perché l'autore parla del meccanico e della zia?",
+              "options": [
+                "Per mostrare che a scuola Dante si insegna male.",
+                "Per mostrare che Dante vive anche fuori dai libri.",
+                "Per ridere di chi non ha studiato."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa pensa delle citazioni sbagliate?",
+              "options": [
+                "Che andrebbero corrette, con pazienza.",
+                "Che nascono dai giornali.",
+                "Che sono un segno di successo del poeta."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-c1-l1-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Se pensi che ti chieda scusa, stai fresco.",
+          "translation": "If you think he's going to apologise, you can forget it."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-c1-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta come è nata una storia d'amore o un'amicizia (tua, di amici o di famiglia). Comincia con «Galeotto fu…» e metti almeno un'altra espressione dantesca.",
+          "keywords": [
+            "galeotto fu|galeotta fu|galeotto",
+            "infamia|lode|fresco|speranza|curar|vene|polsi|stelle|bel paese|cammin",
+            "conosciuti|incontrati|incontrato|incontrata|visto|vista|innamorati|amici|amiche|nacque|nata|nato"
+          ],
+          "modelAnswer": "Galeotto fu un ombrello. I miei genitori non si conoscevano: aspettavano lo stesso autobus, sotto lo stesso diluvio, e solo uno dei due era previdente. Mio padre le offrì metà dell'ombrello, che era piccolissimo, sicché si bagnarono tutti e due. La prima cena fu senza infamia e senza lode, a sentire lei. Le amiche le dicevano: se aspetti che si dichiari, stai fresca. E invece si dichiarò, dopo due anni, alla stessa fermata."
+        }
+      ]
+    },
+    {
+      "id": "viv-c1-l2",
+      "title": "Chi era costui?",
+      "minutes": 10,
+      "goal": "You can recognise Manzoni, il Gattopardo and Caesar when they turn up in politics and gossip.",
+      "takeaway": "Un azzeccagarbugli, un carneade, una riforma gattopardesca: characters who became words.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Se il testimone ___ (parlare) prima, avremmo evitato il processo.",
+          "answers": [
+            "avesse parlato"
+          ],
+          "explanation": "Trapassato congiuntivo: the time for speaking is over."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-c1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Personaggi diventati parole",
+          "body": "| si dice | viene da | vuol dire |\n|---|---|---|\n| ==un azzeccagarbugli== | I promessi sposi | avvocato che imbroglia con le leggi |\n| ==una perpetua== | I promessi sposi | la domestica del prete |\n| ==Carneade, chi era costui?== | don Abbondio | uno sconosciuto |\n| ==non s'ha da fare== | i bravi, a don Abbondio | qualcuno non vuole |\n| ==gattopardesco== | Tomasi di Lampedusa | si cambia tutto perché nulla cambi |\n| ==il dado è tratto== | Giulio Cesare | non si torna indietro |",
+          "examples": [
+            {
+              "it": "Don Abbondio, come tutti i vili, dà ragione al più forte.",
+              "en": "Don Abbondio, like all cowards, sides with the strongest."
+            },
+            {
+              "it": "È una riforma gattopardesca.",
+              "en": "It's a reform that changes everything so that nothing changes."
+            },
+            {
+              "it": "Ho spedito le dimissioni: il dado è tratto.",
+              "en": "I've sent my resignation: the die is cast."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-c1-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina la persona o il fatto alla parola.",
+          "pairs": [
+            {
+              "left": "Ha cambiato i nomi degli uffici e lasciato gli stessi capi.",
+              "right": "gattopardesco"
+            },
+            {
+              "left": "Ha vinto le elezioni e nessuno lo conosceva.",
+              "right": "un carneade"
+            },
+            {
+              "left": "Trova sempre un cavillo per non pagare.",
+              "right": "un azzeccagarbugli"
+            },
+            {
+              "left": "Per paura non prende mai posizione.",
+              "right": "un don Abbondio"
+            },
+            {
+              "left": "Ha comprato il biglietto di sola andata.",
+              "right": "il dado è tratto"
+            }
+          ],
+          "explanation": "Il cavillo is a quibble, the tool of the azzeccagarbugli's trade."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa la citazione.",
+          "sentence": "«Se vogliamo che tutto rimanga com'è, bisogna che tutto ___» (cambiare).",
+          "answers": [
+            "cambi"
+          ],
+          "explanation": "Tancredi to his uncle, in Il Gattopardo. Bisogna che + congiuntivo."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-c1-l2-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Hai letto della riforma? Nuovo nome, nuovo logo, nuovo sito. — E gli uffici? — Gli stessi. — E i dirigenti? — Indovina. — Ah, il solito Gattopardo.",
+          "question": "Che cosa pensano della riforma?",
+          "options": [
+            "Che è stata troppo radicale.",
+            "Che costa troppo.",
+            "Che è solo di facciata."
+          ],
+          "answer": 2,
+          "explanation": "Di facciata: only the front of the building has been painted."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-c1-l2-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "In un articolo leggi: «Il matrimonio tra le due banche non s'ha da fare.» Che cosa capisci?",
+          "options": [
+            "Qualcuno di potente si oppone alla fusione.",
+            "I due direttori, a sorpresa, si sposano.",
+            "La fusione è già avvenuta."
+          ],
+          "answer": 0,
+          "explanation": "Two thugs say it to a frightened priest, on behalf of a powerful man. That shadow stays in the quotation."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-c1-l2-e07",
+          "stage": "practise",
+          "instruction": "Con ammirazione o con disprezzo?",
+          "buckets": [
+            "ammirazione",
+            "disprezzo"
+          ],
+          "items": [
+            {
+              "text": "È stato il Cesare della situazione.",
+              "bucket": 0
+            },
+            {
+              "text": "Il solito azzeccagarbugli.",
+              "bucket": 1
+            },
+            {
+              "text": "Non fare il don Abbondio.",
+              "bucket": 1
+            },
+            {
+              "text": "Ha avuto un coraggio garibaldino.",
+              "bucket": 0
+            },
+            {
+              "text": "Un carneade qualunque.",
+              "bucket": 1
+            },
+            {
+              "text": "Una pazienza da certosino.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Garibaldino: bold, in the manner of Garibaldi's volunteers. Il certosino is the Carthusian monk, patient over his manuscripts."
+        },
+        {
+          "type": "cloze_text",
+          "id": "viv-c1-l2-e08",
+          "stage": "practise",
+          "instruction": "Completa il testo: una parola per spazio.",
+          "text": "L'assessore giura che la piazza cambierà volto. Nuove panchine, nuovi lampioni, persino una fontana. Il parcheggio abusivo, però, resta dov'è, perché appartiene al cugino di ___ conta. Quando un consigliere lo ha fatto notare, l'avvocato del Comune ha tirato ___ un regolamento del 1931. Un azzeccagarbugli, ha mormorato qualcuno in fondo alla sala. Io ho pensato a Tancredi: bisogna ___ tutto cambi, purché nulla cambi ___.",
+          "gaps": [
+            {
+              "answers": [
+                "chi"
+              ]
+            },
+            {
+              "answers": [
+                "fuori"
+              ]
+            },
+            {
+              "answers": [
+                "che"
+              ]
+            },
+            {
+              "answers": [
+                "davvero",
+                "veramente"
+              ]
+            }
+          ],
+          "explanation": "Tirare fuori: to pull out, to produce. Purché here is only on condition that."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-c1-l2-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Carneade! Chi era costui?",
+          "translation": "Carneades! Now who was he?"
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-c1-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta un cambiamento che non ha cambiato niente: al lavoro, a scuola, nella tua città. Usa almeno una citazione o un personaggio di questa lezione.",
+          "keywords": [
+            "gattopardesco|gattopardesca|gattopardo|azzeccagarbugli|carneade|don abbondio|dado|s'ha da fare|cesare",
+            "cambiato|cambiare|cambia|riforma|nuovo|nuova|nuovi",
+            "stesso|stessa|stessi|prima|come sempre|niente|nulla"
+          ],
+          "modelAnswer": "Due anni fa, nella mia azienda, arrivò un nuovo direttore, un perfetto carneade. In un mese abolì gli uffici: niente più pareti, niente più nomi sulle porte. Diceva che così sarebbero circolate le idee. Circolava, in realtà, solo il raffreddore. Le decisioni si prendevano come prima, nella stessa stanza, tra le stesse tre persone. Una riforma gattopardesca, insomma. Il direttore poi se n'è andato. Le pareti sono tornate, più sottili, e adesso si sente tutto."
+        }
+      ]
+    },
+    {
+      "id": "viv-c1-l3",
+      "title": "Dal Colle a Palazzo Chigi",
+      "minutes": 10,
+      "goal": "You can read the headline of an Italian paper and know who is speaking, who is fighting and what isn't being said.",
+      "takeaway": "Il palazzo parla al posto dell'inquilino, e il titolo fa a meno del verbo.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con un passato.",
+          "sentence": "Il ministro ___ (smentire) ieri di aver firmato l'accordo.",
+          "answers": [
+            "ha smentito",
+            "smentì",
+            "smentiva"
+          ],
+          "explanation": "Smentire: to deny publicly. Smentire di aver firmato, one subject."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-c1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Il vocabolario dei palazzi",
+          "body": "| si scrive | si intende |\n|---|---|\n| ==il Quirinale==, ==il Colle== | il presidente della Repubblica |\n| ==Palazzo Chigi== | il presidente del Consiglio, il governo |\n| ==Montecitorio== | la Camera dei deputati |\n| ==Palazzo Madama== | il Senato |\n| ==il Viminale== | il ministero dell'Interno |\n| ==la Farnesina== | il ministero degli Esteri |\n| ==la Consulta== | la Corte costituzionale |\n| ==Piazza Affari== | la Borsa |\n\n> Headlines drop articles and verbs: *Manovra, fumata nera nella notte*. The noun does the work.",
+          "examples": [
+            {
+              "it": "Il Colle invita alla prudenza.",
+              "en": "The President urges caution."
+            },
+            {
+              "it": "Pensioni, è braccio di ferro.",
+              "en": "Pensions: a trial of strength."
+            },
+            {
+              "it": "Franchi tiratori in azione a Montecitorio.",
+              "en": "Secret dissenters strike in the Chamber of Deputies."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-c1-l3-e03",
+          "stage": "practise",
+          "instruction": "Abbina il palazzo a quello di cui si occupa.",
+          "pairs": [
+            {
+              "left": "il Viminale",
+              "right": "polizia, sbarchi, elezioni"
+            },
+            {
+              "left": "la Farnesina",
+              "right": "ambasciate, viaggi, trattati"
+            },
+            {
+              "left": "la Consulta",
+              "right": "leggi bocciate o salvate"
+            },
+            {
+              "left": "Piazza Affari",
+              "right": "titoli che salgono e scendono"
+            },
+            {
+              "left": "il Quirinale",
+              "right": "firma le leggi, nomina il governo"
+            }
+          ],
+          "explanation": "Titoli are headlines, but also shares: in Piazza Affari i titoli salgono."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-c1-l3-e04",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "«Manovra, fumata nera nella notte». Che cosa è successo?",
+          "options": [
+            "Non si sono messi d'accordo.",
+            "La legge è stata approvata.",
+            "C'è stato un incendio al ministero."
+          ],
+          "answer": 0,
+          "explanation": "Black smoke from the Sistine Chapel: no pope yet. La manovra is the yearly budget."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-c1-l3-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ecco i titoli. Pensioni, braccio di ferro tra Palazzo Chigi e i sindacati. Il Colle: servono parole di pace. Piazza Affari chiude in calo. E in coda, il caldo: da domani si respira.",
+          "question": "Chi ha chiesto toni più tranquilli?",
+          "options": [
+            "I sindacati.",
+            "Il presidente della Repubblica.",
+            "Il governo."
+          ],
+          "answer": 1,
+          "explanation": "Il Colle is the Quirinal hill. In coda: at the end of the bulletin."
+        },
+        {
+          "type": "transform",
+          "id": "viv-c1-l3-e06",
+          "stage": "practise",
+          "instruction": "Fanne un titolo di giornale.",
+          "source": "Non c'è ancora nessun accordo sulle tasse.",
+          "cue": "Tasse, …",
+          "answers": [
+            "Tasse, fumata nera.",
+            "Tasse, ancora nessun accordo.",
+            "Tasse, nessun accordo.",
+            "Tasse, è ancora fumata nera.",
+            "Tasse, ancora fumata nera.",
+            "Tasse, accordo lontano.",
+            "Tasse, manca l'accordo.",
+            "Tasse, è fumata nera."
+          ],
+          "explanation": "Topic, comma, news. The verb is the first thing a headline throws away."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l3-e07",
+          "stage": "practise",
+          "instruction": "Completa l'espressione.",
+          "sentence": "Al voto segreto la legge è caduta per colpa dei ___ tiratori.",
+          "answers": [
+            "franchi"
+          ],
+          "explanation": "I franchi tiratori: snipers, and members who vote against their own party in secret."
+        },
+        {
+          "type": "reading",
+          "id": "viv-c1-l3-e08",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Leggere tra le colonne",
+          "passage": "Un comunicato politico va letto due volte: la prima per quello che dice, la seconda per quello che evita di dire. «Incontro franco e cordiale» significa che hanno gridato. «Franco», da solo, che qualcuno se n'è andato sbattendo la porta. Se dal Quirinale «trapela sorpresa», il presidente è furioso, ma preferisce che lo si sappia da altri.\n\nPoi c'è il condizionale, il modo verbale della prudenza. «Il ministro sarebbe pronto a lasciare» vuol dire che qualcuno lo racconta, che il giornale ci crede quasi, e che gli avvocati hanno riletto la frase. Chi impara a riconoscere queste cortesie non diventa più cinico: diventa un lettore.",
+          "questions": [
+            {
+              "question": "Che cosa significa, secondo l'autore, «trapela sorpresa»?",
+              "options": [
+                "Il presidente non ne sa nulla.",
+                "Il presidente è molto irritato.",
+                "Il presidente è contento della novità."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "A che cosa serve il condizionale nei giornali?",
+              "options": [
+                "A essere gentili con il ministro.",
+                "A esprimere un desiderio del ministro.",
+                "A dare una notizia non confermata."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-c1-l3-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Il telegiornale è appena finito. Tuo suocero spegne l'audio e ti guarda.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ma tu, di tutta questa storia tra Palazzo Chigi e il Quirinale, che cosa hai capito?"
+            },
+            {
+              "speaker": "you",
+              "text": "Che il governo ha fretta e il Colle frena.",
+              "hint": "Riassumi: chi vuole che cosa?",
+              "keywords": [
+                "governo|colle|presidente|quirinale|palazzo|fretta|frena|firma|firmare|accordo|litigano|legge"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ecco, bravi tutti e due. E secondo te come va a finire?"
+            },
+            {
+              "speaker": "you",
+              "text": "Fumata nera per una settimana, poi un compromesso.",
+              "hint": "Fai una previsione.",
+              "keywords": [
+                "fumata|compromesso|accordo|settimana|finirà|finire|vincerà|firmerà|firma|cambierà|niente|alla fine"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Un compromesso gattopardesco, vuoi dire. Io ne ho visti trenta."
+            },
+            {
+              "speaker": "you",
+              "text": "Allora stavolta potresti scriverlo tu, il comunicato!",
+              "hint": "Rispondi con ironia, senza offendere.",
+              "keywords": [
+                "tu|comunicato|ministro|trentuno|esperto|allora|potresti|dovresti|governo|voterei|voto|esperienza"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "«Incontro franco e cordiale con il suocero.» Passami il vino, va'."
+            }
+          ],
+          "explanation": "You summed up, you predicted, you teased. Politics at the table is a sport, not a debate."
+        },
+        {
+          "type": "free_write",
+          "id": "viv-c1-l3-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Scrivi un breve articolo (100–130 parole) su una lite nel tuo condominio o nella tua famiglia, come se fosse una crisi di governo: un titolo senza verbo, i palazzi, il condizionale delle fonti.",
+          "minWords": 100,
+          "checklist": [
+            "Il titolo ha la forma tema, virgola, notizia.",
+            "Ho usato almeno due luoghi al posto delle persone.",
+            "Ho usato il condizionale per una voce non confermata.",
+            "Ho usato almeno un'immagine: braccio di ferro, fumata nera, franchi tiratori.",
+            "Il tono resta serissimo."
+          ],
+          "modelAnswer": "Riscaldamento, fumata nera in cucina\n\nÈ braccio di ferro in via Mazzini. La trattativa sui ventuno gradi, cominciata a colazione, si è interrotta poco dopo le otto per l'uscita di un figlio, che avrebbe sbattuto la porta. Dal divano trapela irritazione. «Incontro franco», si limita a dire la cucina.\n\nSecondo fonti vicine al frigorifero, la nonna sarebbe pronta a un compromesso: venti gradi e una coperta a testa. Ma non mancano i franchi tiratori. Ieri notte qualcuno avrebbe alzato il termostato di nascosto, e nessuno ha rivendicato il gesto.\n\nIl balcone, tradizionalmente al di sopra delle parti, invita alla calma. Un nuovo vertice è previsto per cena. Sul tavolo, oltre alla temperatura, ci sarebbe la questione dei calzini."
+        }
+      ]
+    },
+    {
+      "id": "viv-c1-l4",
+      "title": "Non capire un tubo",
+      "minutes": 10,
+      "goal": "You can enjoy an Italian pun, explain why it works, and make one of your own.",
+      "takeaway": "Un gioco di parole vive finché nessuno lo spiega. Tu, però, qui lo devi spiegare.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Non è che non mi piaccia: è che non la ___ (io, capire).",
+          "answers": [
+            "capisco"
+          ],
+          "explanation": "Non è che + congiuntivo for the reason denied, è che + indicativo for the true one."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-c1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Il colmo e gli altri giochi",
+          "body": "**Qual è il colmo per…?** is the national format: a trade, and an idiom taken literally.\n\n| mestiere | il colmo |\n|---|---|\n| un idraulico | ==non capire un tubo== |\n| un sarto | ==perdere il filo== |\n| un giardiniere | ==piantare la fidanzata== |\n\n> *Non capire un tubo*: not to understand a thing. *Piantare qualcuno*: to dump somebody. **Una freddura** is a dry pun, delivered without a smile.",
+          "examples": [
+            {
+              "it": "Il libro di matematica è triste: ha troppi problemi.",
+              "en": "The maths book is sad: it has too many problems."
+            },
+            {
+              "it": "C'è un doppio senso.",
+              "en": "There's a double meaning."
+            },
+            {
+              "it": "Pessima. Raccontane un'altra.",
+              "en": "Awful. Tell me another."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-c1-l4-e03",
+          "stage": "practise",
+          "instruction": "Qual è il colmo? Abbina il mestiere.",
+          "pairs": [
+            {
+              "left": "un elettricista",
+              "right": "restare senza corrente"
+            },
+            {
+              "left": "un pescatore",
+              "right": "non sapere che pesci pigliare"
+            },
+            {
+              "left": "un panettiere",
+              "right": "avere le mani in pasta dappertutto"
+            },
+            {
+              "left": "un fotografo",
+              "right": "non mettere a fuoco il problema"
+            },
+            {
+              "left": "un cuoco",
+              "right": "fare una frittata al lavoro"
+            }
+          ],
+          "explanation": "Non sapere che pesci pigliare: not to know which way to turn. Fare una frittata: to make a mess. Avere le mani in pasta: to have a finger in every pie."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l4-e04",
+          "stage": "practise",
+          "instruction": "Completa il doppio senso.",
+          "sentence": "Il sarto si è interrotto a metà: aveva perso il ___ del discorso.",
+          "answers": [
+            "filo"
+          ],
+          "explanation": "Il filo: the thread, of a coat and of a speech."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-c1-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Sulla vetrina di un barbiere leggi: «Ci diamo un taglio». Dove sta il gioco?",
+          "options": [
+            "Il barbiere ha appena cambiato mestiere.",
+            "Darci un taglio significa smetterla.",
+            "Il taglio costa poco."
+          ],
+          "answer": 1,
+          "explanation": "Dacci un taglio! means cut it out. Here they do, literally."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-c1-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Perché hai chiamato il cane Domani? — Così, quando litigo con mia moglie, dico: basta, porto fuori Domani. — E lei? — Lei dice: sì, sì, tu rimandi sempre.",
+          "question": "Su che cosa gioca la battuta?",
+          "options": [
+            "Sul carattere un po' difficile della moglie.",
+            "Sul nome del cane, che è anche un giorno.",
+            "Sull'ora della passeggiata."
+          ],
+          "answer": 1,
+          "explanation": "Porto fuori Domani: I'm taking Tomorrow out, or I'm going out tomorrow. She has heard the second."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-c1-l4-e07",
+          "stage": "practise",
+          "instruction": "Letterale o figurato?",
+          "buckets": [
+            "senso letterale",
+            "senso figurato"
+          ],
+          "items": [
+            {
+              "text": "Ho perso il filo e adesso il bottone balla.",
+              "bucket": 0
+            },
+            {
+              "text": "Scusate, ho perso il filo: dov'ero?",
+              "bucket": 1
+            },
+            {
+              "text": "Ha piantato tre rose sul balcone.",
+              "bucket": 0
+            },
+            {
+              "text": "L'ha piantata il giorno del compleanno.",
+              "bucket": 1
+            },
+            {
+              "text": "Mi si è spento il fuoco sotto la pentola.",
+              "bucket": 0
+            },
+            {
+              "text": "Il relatore ha messo a fuoco il punto.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "A pun needs both columns at once."
+        },
+        {
+          "type": "transform",
+          "id": "viv-c1-l4-e08",
+          "stage": "practise",
+          "instruction": "Rendila adatta al mestiere.",
+          "source": "L'idraulico non capisce niente.",
+          "cue": "Non capisce un…",
+          "answers": [
+            "Non capisce un tubo.",
+            "L'idraulico non capisce un tubo."
+          ],
+          "explanation": "Un tubo stands for niente: non capire un tubo, non sapere un tubo, non me ne importa un tubo."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-c1-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "È talmente brutta che fa ridere.",
+          "translation": "It's so bad that it's funny."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-c1-l4-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un'amica colleziona freddure e ne racconta una dietro l'altra.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Senti questa: qual è il colmo per un orologiaio?"
+            },
+            {
+              "speaker": "you",
+              "text": "Non lo so. Non avere mai tempo?",
+              "hint": "Prova a indovinare.",
+              "keywords": [
+                "tempo|ora|ore|minuto|secondo|orologio|non lo so|boh|ritardo|mancare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Accidenti, la sapevi! E allora il colmo per un pescatore?"
+            },
+            {
+              "speaker": "you",
+              "text": "Non sapere che pesci pigliare!",
+              "hint": "Usa il modo di dire con i pesci.",
+              "keywords": [
+                "pesci|pesce|pigliare|prendere|rete|amo|acqua"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma allora ti piacciono! Basta, adesso ne voglio una tua."
+            },
+            {
+              "speaker": "you",
+              "text": "Qual è il colmo per chi studia l'italiano? Restare senza parole!",
+              "hint": "Raccontane una tua, anche brutta.",
+              "keywords": [
+                "colmo|perché|qual è|restare|senza|parole|perdere|non|avere|sai"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Pessima. La più brutta della serata. Me la scrivo subito."
+            }
+          ],
+          "explanation": "Pessima is the highest praise a freddura can get."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-c1-l4-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Spiega a un italiano un gioco di parole inglese: di' la frase, traducila, e spiega dov'è il doppio senso e perché in italiano non funziona.",
+          "keywords": [
+            "inglese|in inglese",
+            "significa|vuol dire|senso|parola",
+            "italiano|tradurre|traduzione|funziona|si perde",
+            "perché|quindi|però|invece"
+          ],
+          "modelAnswer": "Da noi i bambini chiedono: perché il sei ha paura del sette? Risposta: perché sette, otto, nove. Il trucco è che in inglese «otto» e «ha mangiato» si pronunciano allo stesso modo: quindi chi ascolta sente sette, otto, nove, e insieme una scena di cannibalismo. In italiano si perde tutto, perché otto è soltanto otto. Per salvarla dovrei inventarne un'altra. Tipo: perché il dieci è solo? Perché il nove si è fatto in tre. Lo so, è pessima."
+        }
+      ]
+    },
+    {
+      "id": "viv-c1-l5",
+      "title": "Come parlano i ventenni",
+      "minutes": 10,
+      "goal": "You can follow young Italians, know which words you may borrow and which would make them laugh at you.",
+      "takeaway": "Ci sta e raga li capiscono tutti. Il resto si capisce, si sorride, e di solito si lascia a loro.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Mio nipote parla come se tutti ___ (avere) quindici anni.",
+          "answers": [
+            "avessero"
+          ],
+          "explanation": "Come se + congiuntivo imperfetto."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-c1-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Piccolo gergo",
+          "body": "| si dice | vuol dire |\n|---|---|\n| ==raga== | ragazzi, a un gruppo |\n| ==ci sta== | è una buona idea, è giusto |\n| ==che sbatti!== | che fatica, che noia |\n| ==tirarsela== | darsi delle arie |\n| ==sclerare== | perdere la testa |\n| ==scialla== | calma, tranquillo |\n| ==boomer== | chi non capisce più il mondo |\n\n> Slang ages in a couple of summers. **Ci sta** has already moved in with the grown-ups. **Scialla** is starting to sound like a dad.",
+          "examples": [
+            {
+              "it": "Una pizza dopo? Ci sta.",
+              "en": "A pizza afterwards? Sounds good."
+            },
+            {
+              "it": "Raga, che sbatti alzarsi alle sei.",
+              "en": "Guys, what a drag, getting up at six."
+            },
+            {
+              "it": "È bravo, ma se la tira.",
+              "en": "He's good, but he's full of himself."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-c1-l5-e03",
+          "stage": "practise",
+          "instruction": "Abbina il gergo all'italiano di tutti.",
+          "pairs": [
+            {
+              "left": "Raga, si va?",
+              "right": "Andiamo, ragazzi?"
+            },
+            {
+              "left": "Ci sta.",
+              "right": "Mi sembra una buona idea."
+            },
+            {
+              "left": "Che sbatti.",
+              "right": "Che fatica."
+            },
+            {
+              "left": "Se la tira un sacco.",
+              "right": "Si dà molte arie."
+            },
+            {
+              "left": "Mia madre ha sclerato.",
+              "right": "Mia madre si è arrabbiata moltissimo."
+            }
+          ],
+          "explanation": "Un sacco, a lot, is the grandfather of all these: born as slang, and now in every mouth."
+        },
+        {
+          "type": "transform",
+          "id": "viv-c1-l5-e04",
+          "stage": "practise",
+          "instruction": "Dillo come un ventenne.",
+          "source": "Si dà delle arie.",
+          "cue": "Se…",
+          "answers": [
+            "Se la tira."
+          ],
+          "explanation": "Tirarsela: me la tiro, te la tiri, se la tira. A verb in the family of cavarsela and prendersela."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-c1-l5-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Raga, domani mare? — Ci sta. Chi guida? — Eh, guido io, ma si parte alle sette. — Alle sette? Che sbatti! — Scialla, puoi dormire in macchina.",
+          "question": "Che cosa pensa della partenza chi non guida?",
+          "options": [
+            "Che è troppo presto.",
+            "Che è un po' pericolosa.",
+            "Che costa troppo."
+          ],
+          "answer": 0,
+          "explanation": "Che sbatti is the whole complaint. Scialla: relax."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-c1-l5-e06",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Non te la ___ (tirare): hai vinto una gara sola!",
+          "answers": [
+            "tirare"
+          ],
+          "explanation": "Negative command to tu: non + infinitive. Non te la tirare, or non tirartela."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-c1-l5-e07",
+          "stage": "practise",
+          "instruction": "Chi lo può dire?",
+          "buckets": [
+            "va bene per tutti",
+            "meglio lasciarlo a loro"
+          ],
+          "items": [
+            {
+              "text": "Ci sta.",
+              "bucket": 0
+            },
+            {
+              "text": "Bella, zio!",
+              "bucket": 1
+            },
+            {
+              "text": "Un sacco di gente.",
+              "bucket": 0
+            },
+            {
+              "text": "Mi sono divertita da morire.",
+              "bucket": 0
+            },
+            {
+              "text": "Raga, scialla!",
+              "bucket": 1
+            },
+            {
+              "text": "Fra, sto sclerando.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Zio and fra, uncle and bro, are how boys call one another. From a guest of a certain age they get a laugh, and not the good kind."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-c1-l5-e08",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Al lavoro un collega di ventiquattro anni ti dice: «La tua idea ci sta.» Che cosa intende?",
+          "options": [
+            "Che la trova giusta.",
+            "Che resterà dov'è.",
+            "Che è troppo grande."
+          ],
+          "answer": 0,
+          "explanation": "Ci sta: it fits. Praise, in sneakers."
+        },
+        {
+          "type": "reading",
+          "id": "viv-c1-l5-e09",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Il traduttore di famiglia",
+          "passage": "A tavola, da noi, c'è bisogno dell'interprete. Mia figlia racconta che una sua amica «ha sclerato perché lui se la tira», e mio padre, ottantadue anni, posa la forchetta: «Che cosa tira?» Allora traduco. Poi mio padre dice che ai suoi tempi uno così era «un gagà», e tocca a lei guardarmi.\n\nHo provato, una volta, a usare le sue parole. «Raga, ci sta», ho detto ai suoi amici. È sceso un silenzio educato, di quelli che si riservano ai malati. Il giorno dopo mia figlia mi ha spiegato, con dolcezza, che non era sbagliato: era triste.\n\nHo capito che il gergo non serve a dire le cose, ma a dire chi siamo. Per capirla mi basta ascoltare. Per parlarle ho già le parole mie.",
+          "questions": [
+            {
+              "question": "Perché cala il silenzio quando chi scrive dice «Raga, ci sta»?",
+              "options": [
+                "Quelle parole, in bocca a un genitore, stonano.",
+                "Ha usato quelle parole con la grammatica sbagliata.",
+                "Gli amici non hanno sentito."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "A che cosa serve il gergo, secondo il testo?",
+              "options": [
+                "A offendere gli adulti senza dirlo.",
+                "A parlare più in fretta.",
+                "A riconoscersi in un gruppo."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-c1-l5-e10",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "È simpatico, per carità, ma se la tira da morire.",
+          "translation": "He's nice, don't get me wrong, but he's incredibly full of himself."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-c1-l5-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Quali parole usavi da giovane che oggi nessuno dice più? Racconta, confrontale con quelle di oggi e di' se un adulto dovrebbe usare il gergo dei ragazzi.",
+          "keywords": [
+            "si diceva|dicevamo|dicevo|usavo|usavamo|parola|parole",
+            "oggi|adesso|ragazzi|giovani|figli|nipoti",
+            "secondo me|credo|penso|dovrebbe|meglio|dovrebbero"
+          ],
+          "modelAnswer": "Quando avevo quindici anni, di una cosa bella si diceva, in inglese, che era malvagia, e mia nonna si preoccupava. Oggi i ragazzi la guarderebbero come si guarda un telefono a gettoni. Il gergo è fatto per scadere: se lo capissero tutti, non servirebbe più. Per questo credo che un adulto debba capirlo, ma usarlo il meno possibile. Con mio nipote ho trovato un accordo: lui mi insegna le parole nuove, e io prometto di non dirle davanti ai suoi amici."
+        }
+      ]
+    }
+  ]
+}

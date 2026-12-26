@@ -1,0 +1,1134 @@
+{
+ "guest": "Ciao, e grazie! La persona che ti ha dato questo telefono sta imparando l'italiano, e tu le stai facendo un regalo. Parla come parli sempre, solo un po' più piano. Se non trova una parola, aspetta: ci arriva. Non correggere tutto, soltanto quello che non si capisce. Alla fine potrai lasciarle una frase da ricordare.",
+ "games": [
+  {
+   "id": "domande",
+   "title": "Una domanda a testa",
+   "english": "Take turns: one reads the question, the other answers",
+   "rules": "Chi legge la domanda ascolta la risposta e ne fa subito un'altra, sua. Poi si cambia.",
+   "cards": [
+    {
+     "level": "A1",
+     "text": "Dove abiti?"
+    },
+    {
+     "level": "A1",
+     "text": "Che cosa mangi a colazione?"
+    },
+    {
+     "level": "A1",
+     "text": "A che ora ti alzi?"
+    },
+    {
+     "level": "A1",
+     "text": "Hai fratelli o sorelle?"
+    },
+    {
+     "level": "A1",
+     "text": "Qual è il tuo colore preferito?"
+    },
+    {
+     "level": "A1",
+     "text": "Che cosa fai la domenica?"
+    },
+    {
+     "level": "A1",
+     "text": "Ti piace il caffè?"
+    },
+    {
+     "level": "A1",
+     "text": "Com'è la tua casa?"
+    },
+    {
+     "level": "A1",
+     "text": "Che lavoro fai?"
+    },
+    {
+     "level": "A1",
+     "text": "Quante lingue parli?"
+    },
+    {
+     "level": "A1",
+     "text": "Che cosa c'è nella tua borsa?"
+    },
+    {
+     "level": "A1",
+     "text": "Come si chiama la persona che ti sta più simpatica?"
+    },
+    {
+     "level": "A2",
+     "text": "Che cosa hai fatto ieri sera?"
+    },
+    {
+     "level": "A2",
+     "text": "Qual è il piatto che cucini meglio?"
+    },
+    {
+     "level": "A2",
+     "text": "Com'eri da piccolo o da piccola?"
+    },
+    {
+     "level": "A2",
+     "text": "Qual è stato il tuo ultimo viaggio?"
+    },
+    {
+     "level": "A2",
+     "text": "Che cosa farai l'estate prossima?"
+    },
+    {
+     "level": "A2",
+     "text": "Che cosa ti piaceva a scuola, e che cosa no?"
+    },
+    {
+     "level": "A2",
+     "text": "Preferisci il mare o la montagna? Perché?"
+    },
+    {
+     "level": "A2",
+     "text": "Qual è il regalo più bello che hai ricevuto?"
+    },
+    {
+     "level": "A2",
+     "text": "Che cosa fai quando non riesci a dormire?"
+    },
+    {
+     "level": "A2",
+     "text": "Qual è il tuo posto preferito in questa città?"
+    },
+    {
+     "level": "A2",
+     "text": "Che musica ascoltavi a quindici anni?"
+    },
+    {
+     "level": "A2",
+     "text": "Che cosa hai comprato di inutile quest'anno?"
+    },
+    {
+     "level": "B1",
+     "text": "Qual è la cosa più strana che hai mangiato?"
+    },
+    {
+     "level": "B1",
+     "text": "Quando ti sei perso o persa l'ultima volta?"
+    },
+    {
+     "level": "B1",
+     "text": "Che cosa cambieresti della tua giornata tipo?"
+    },
+    {
+     "level": "B1",
+     "text": "Chi ti ha insegnato qualcosa di importante?"
+    },
+    {
+     "level": "B1",
+     "text": "Che cosa faresti con un giorno libero in più ogni settimana?"
+    },
+    {
+     "level": "B1",
+     "text": "Qual è un'abitudine italiana che non capirai mai?"
+    },
+    {
+     "level": "B1",
+     "text": "Hai mai cambiato idea su una persona? Com'è andata?"
+    },
+    {
+     "level": "B1",
+     "text": "Che cosa ti fa arrabbiare anche se è una sciocchezza?"
+    },
+    {
+     "level": "B1",
+     "text": "Di quale tuo oggetto non ti libereresti mai?"
+    },
+    {
+     "level": "B1",
+     "text": "Che consiglio daresti a te a diciotto anni?"
+    },
+    {
+     "level": "B1",
+     "text": "Qual è il lavoro peggiore che hai fatto?"
+    },
+    {
+     "level": "B1",
+     "text": "Che cosa speri che succeda quest'anno?"
+    },
+    {
+     "level": "B2",
+     "text": "In che cosa sei diverso o diversa dai tuoi genitori?"
+    },
+    {
+     "level": "B2",
+     "text": "Qual è una regola che non sopporti, ma rispetti?"
+    },
+    {
+     "level": "B2",
+     "text": "Se potessi rivivere un giorno, quale sceglieresti?"
+    },
+    {
+     "level": "B2",
+     "text": "Di che cosa ti sei pentito o pentita per poi ricrederti?"
+    },
+    {
+     "level": "B2",
+     "text": "Quale tua opinione fa litigare gli amici?"
+    },
+    {
+     "level": "B2",
+     "text": "Che cosa penserebbe di te chi ti ha conosciuto dieci anni fa?"
+    },
+    {
+     "level": "B2",
+     "text": "Meglio una verità scomoda o una bugia gentile?"
+    },
+    {
+     "level": "B2",
+     "text": "Quando hai avuto più coraggio di quanto credessi?"
+    },
+    {
+     "level": "B2",
+     "text": "Che cosa si perde, vivendo lontano da casa?"
+    },
+    {
+     "level": "B2",
+     "text": "Qual è la cosa più utile che nessuno ti ha mai insegnato?"
+    },
+    {
+     "level": "B2",
+     "text": "Che cosa rende qualcuno una persona adulta?"
+    },
+    {
+     "level": "B2",
+     "text": "Quale abitudine di oggi farà ridere i nostri nipoti?"
+    },
+    {
+     "level": "C1",
+     "text": "C'è una parola della tua lingua che in italiano ti manca?"
+    },
+    {
+     "level": "C1",
+     "text": "Si può essere amici di qualcuno di cui non si condivide nulla?"
+    },
+    {
+     "level": "C1",
+     "text": "Che cosa hai smesso di voler dimostrare?"
+    },
+    {
+     "level": "C1",
+     "text": "Sei la stessa persona quando parli un'altra lingua?"
+    },
+    {
+     "level": "C1",
+     "text": "Che cosa si dovrebbe insegnare a scuola e non si insegna?"
+    },
+    {
+     "level": "C1",
+     "text": "Quale complimento ti mette a disagio?"
+    },
+    {
+     "level": "C1",
+     "text": "Che cosa ti ha tolto la fretta?"
+    },
+    {
+     "level": "C1",
+     "text": "Esiste una nostalgia per cose mai vissute?"
+    },
+    {
+     "level": "C1",
+     "text": "Qual è la forma di egoismo che perdoni più facilmente?"
+    },
+    {
+     "level": "C1",
+     "text": "Che cosa diresti a chi vuole imparare l'italiano e ha poco tempo?"
+    },
+    {
+     "level": "C1",
+     "text": "Quando è giusto non rispondere?"
+    },
+    {
+     "level": "C1",
+     "text": "Che cosa vorresti che si dicesse di te a una cena in cui non ci sei?"
+    }
+   ]
+  },
+  {
+   "id": "tabu",
+   "title": "Senza dirlo",
+   "english": "Explain the word without saying it, or the three below it",
+   "rules": "Guarda la parola senza mostrarla. Falla indovinare senza dire né lei né le tre parole sotto. Poi si cambia.",
+   "hidden": true,
+   "cards": [
+    {
+     "level": "A1",
+     "text": "caffè",
+     "never": [
+      "bere",
+      "bar",
+      "nero"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "gatto",
+     "never": [
+      "animale",
+      "casa",
+      "miao"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "domenica",
+     "never": [
+      "giorno",
+      "sabato",
+      "settimana"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "madre",
+     "never": [
+      "mamma",
+      "padre",
+      "figlio"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "pane",
+     "never": [
+      "mangiare",
+      "forno",
+      "bianco"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "pioggia",
+     "never": [
+      "acqua",
+      "ombrello",
+      "tempo"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "letto",
+     "never": [
+      "dormire",
+      "notte",
+      "camera"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "scuola",
+     "never": [
+      "studiare",
+      "insegnante",
+      "bambini"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "pizza",
+     "never": [
+      "mangiare",
+      "pomodoro",
+      "Napoli"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "treno",
+     "never": [
+      "stazione",
+      "viaggio",
+      "biglietto"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "sole",
+     "never": [
+      "caldo",
+      "giallo",
+      "estate"
+     ]
+    },
+    {
+     "level": "A1",
+     "text": "scarpe",
+     "never": [
+      "piedi",
+      "camminare",
+      "due"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "compleanno",
+     "never": [
+      "anni",
+      "festa",
+      "torta"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "farmacia",
+     "never": [
+      "medicine",
+      "malato",
+      "comprare"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "valigia",
+     "never": [
+      "viaggio",
+      "vestiti",
+      "partire"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "chiave",
+     "never": [
+      "porta",
+      "aprire",
+      "casa"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "frigorifero",
+     "never": [
+      "freddo",
+      "cucina",
+      "latte"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "ascensore",
+     "never": [
+      "salire",
+      "scale",
+      "piano"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "occhiali",
+     "never": [
+      "vedere",
+      "naso",
+      "leggere"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "neve",
+     "never": [
+      "bianca",
+      "freddo",
+      "inverno"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "cameriere",
+     "never": [
+      "ristorante",
+      "portare",
+      "piatti"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "nonna",
+     "never": [
+      "madre",
+      "vecchia",
+      "nipote"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "spiaggia",
+     "never": [
+      "mare",
+      "sabbia",
+      "estate"
+     ]
+    },
+    {
+     "level": "A2",
+     "text": "sveglia",
+     "never": [
+      "mattina",
+      "alzarsi",
+      "suonare"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "trasloco",
+     "never": [
+      "casa",
+      "scatole",
+      "cambiare"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "vicino",
+     "never": [
+      "casa",
+      "abitare",
+      "accanto"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "segreto",
+     "never": [
+      "dire",
+      "nessuno",
+      "sapere"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "sciopero",
+     "never": [
+      "lavoro",
+      "treni",
+      "protestare"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "bugia",
+     "never": [
+      "vero",
+      "dire",
+      "Pinocchio"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "ricetta",
+     "never": [
+      "cucinare",
+      "ingredienti",
+      "medico"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "traffico",
+     "never": [
+      "macchina",
+      "strada",
+      "fermo"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "vacanza",
+     "never": [
+      "lavoro",
+      "estate",
+      "partire"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "invidia",
+     "never": [
+      "volere",
+      "altri",
+      "geloso"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "mancia",
+     "never": [
+      "soldi",
+      "cameriere",
+      "ristorante"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "russare",
+     "never": [
+      "dormire",
+      "rumore",
+      "notte"
+     ]
+    },
+    {
+     "level": "B1",
+     "text": "coda",
+     "never": [
+      "aspettare",
+      "fila",
+      "animale"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "nostalgia",
+     "never": [
+      "passato",
+      "mancare",
+      "triste"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "pettegolezzo",
+     "never": [
+      "parlare",
+      "altri",
+      "segreto"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "scaramanzia",
+     "never": [
+      "fortuna",
+      "gatto",
+      "credere"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "pazienza",
+     "never": [
+      "aspettare",
+      "calma",
+      "perdere"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "compromesso",
+     "never": [
+      "accordo",
+      "due",
+      "rinunciare"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "abitudine",
+     "never": [
+      "sempre",
+      "fare",
+      "giorno"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "ricatto",
+     "never": [
+      "minaccia",
+      "soldi",
+      "segreto"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "pigrizia",
+     "never": [
+      "fare",
+      "divano",
+      "voglia"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "imbarazzo",
+     "never": [
+      "rosso",
+      "vergogna",
+      "figura"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "pendolare",
+     "never": [
+      "treno",
+      "lavoro",
+      "giorno"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "malinteso",
+     "never": [
+      "capire",
+      "sbagliare",
+      "parole"
+     ]
+    },
+    {
+     "level": "B2",
+     "text": "caparra",
+     "never": [
+      "soldi",
+      "affitto",
+      "casa"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "ironia",
+     "never": [
+      "contrario",
+      "ridere",
+      "dire"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "sprezzatura",
+     "never": [
+      "facile",
+      "eleganza",
+      "sforzo"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "campanilismo",
+     "never": [
+      "città",
+      "orgoglio",
+      "vicini"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "burocrazia",
+     "never": [
+      "moduli",
+      "uffici",
+      "Stato"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "ipocrisia",
+     "never": [
+      "falso",
+      "pensare",
+      "dire"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "malinconia",
+     "never": [
+      "triste",
+      "dolce",
+      "passato"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "diplomazia",
+     "never": [
+      "ambasciatore",
+      "tatto",
+      "Paesi"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "snobismo",
+     "never": [
+      "ricchi",
+      "superiore",
+      "guardare"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "omertà",
+     "never": [
+      "silenzio",
+      "mafia",
+      "parlare"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "dietrologia",
+     "never": [
+      "complotto",
+      "dietro",
+      "verità"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "buonsenso",
+     "never": [
+      "ragione",
+      "comune",
+      "saggio"
+     ]
+    },
+    {
+     "level": "C1",
+     "text": "arrangiarsi",
+     "never": [
+      "solo",
+      "cavarsela",
+      "problema"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dilemmi",
+   "title": "Tu che cosa faresti?",
+   "english": "Each says what they would do. Then try to change the other's mind",
+   "rules": "Rispondete tutti e due e dite perché. Poi provate a far cambiare idea all'altro, per un minuto.",
+   "cards": [
+    {
+     "level": "A2",
+     "text": "Vivere senza telefono o senza caffè?"
+    },
+    {
+     "level": "A2",
+     "text": "Una casa piccola in centro o una grande in campagna?"
+    },
+    {
+     "level": "A2",
+     "text": "Mangiare solo pasta o non mangiarla mai più?"
+    },
+    {
+     "level": "A2",
+     "text": "Sempre estate o sempre inverno?"
+    },
+    {
+     "level": "A2",
+     "text": "Una vacanza lunga vicino o una breve lontano?"
+    },
+    {
+     "level": "A2",
+     "text": "Arrivare sempre un'ora prima o sempre dieci minuti dopo?"
+    },
+    {
+     "level": "A2",
+     "text": "Cucinare o lavare i piatti, per tutta la vita?"
+    },
+    {
+     "level": "A2",
+     "text": "Un cane che parla o un gatto che cucina?"
+    },
+    {
+     "level": "B1",
+     "text": "Trovi un portafoglio con mille euro e nessun documento. Che cosa fai?"
+    },
+    {
+     "level": "B1",
+     "text": "Il tuo migliore amico canta malissimo e vuole fare un concerto. Glielo dici?"
+    },
+    {
+     "level": "B1",
+     "text": "Al ristorante dimenticano un piatto sul conto. Lo dici?"
+    },
+    {
+     "level": "B1",
+     "text": "Ti offrono il lavoro dei sogni in un posto dove piove sempre. Accetti?"
+    },
+    {
+     "level": "B1",
+     "text": "Un'amica ti regala un quadro orribile e viene spesso a trovarti. Dove lo metti?"
+    },
+    {
+     "level": "B1",
+     "text": "Vedi il compagno di un'amica con un'altra persona. Che cosa fai?"
+    },
+    {
+     "level": "B1",
+     "text": "Puoi sapere la data della tua morte. La vuoi sapere?"
+    },
+    {
+     "level": "B1",
+     "text": "Hai promesso di aiutare in un trasloco, ma ti offrono un biglietto per la finale. Che cosa fai?"
+    },
+    {
+     "level": "B2",
+     "text": "Se tutti sapessero che cosa pensi, quanti amici ti resterebbero?"
+    },
+    {
+     "level": "B2",
+     "text": "Un collega si prende il merito di un tuo lavoro. Lo fai notare davanti a tutti?"
+    },
+    {
+     "level": "B2",
+     "text": "Potresti leggere il diario di tua madre da giovane. Lo faresti?"
+    },
+    {
+     "level": "B2",
+     "text": "Una pillola cancella un ricordo doloroso, ma anche quello che ti ha insegnato. La prendi?"
+    },
+    {
+     "level": "B2",
+     "text": "Tuo figlio vuole lasciare l'università per aprire una gelateria. Che cosa gli dici?"
+    },
+    {
+     "level": "B2",
+     "text": "Il paese dei tuoi nonni ti dà una casa gratis, ma devi viverci cinque anni. Parti?"
+    },
+    {
+     "level": "B2",
+     "text": "Meglio essere bravi in una cosa sola o discreti in tutte?"
+    },
+    {
+     "level": "B2",
+     "text": "Scopri che un tuo eroe era una persona orribile. Butti via i suoi libri?"
+    },
+    {
+     "level": "C1",
+     "text": "Un romanzo scritto da una macchina ti commuove. Cambia qualcosa, quando lo scopri?"
+    },
+    {
+     "level": "C1",
+     "text": "È giusto perdonare chi non ha chiesto scusa?"
+    },
+    {
+     "level": "C1",
+     "text": "Meglio un'ingiustizia che un disordine, diceva Goethe. Sei d'accordo?"
+    },
+    {
+     "level": "C1",
+     "text": "Se la tua lingua madre sparisse domani, che cosa sparirebbe con lei?"
+    },
+    {
+     "level": "C1",
+     "text": "Si può criticare un Paese in cui si è ospiti?"
+    },
+    {
+     "level": "C1",
+     "text": "Preferiresti essere capito da pochi o frainteso da molti?"
+    },
+    {
+     "level": "C1",
+     "text": "Un'opera rubata due secoli fa va restituita, anche se là nessuno potrà vederla?"
+    },
+    {
+     "level": "C1",
+     "text": "Quanto deve costare la verità perché sia lecito tacerla?"
+    }
+   ]
+  },
+  {
+   "id": "storia",
+   "title": "Tre parole, una storia",
+   "english": "Tell a story together with the three words in it, a sentence each",
+   "rules": "Raccontate una storia insieme, una frase a testa. Le tre parole devono esserci tutte. Chi dice la terza la finisce.",
+   "cards": [
+    {
+     "level": "A1",
+     "text": "gatto · treno · pizza"
+    },
+    {
+     "level": "A1",
+     "text": "nonna · mare · telefono"
+    },
+    {
+     "level": "A1",
+     "text": "bar · pioggia · amico"
+    },
+    {
+     "level": "A1",
+     "text": "chiave · notte · cane"
+    },
+    {
+     "level": "A1",
+     "text": "domenica · torta · bicicletta"
+    },
+    {
+     "level": "A1",
+     "text": "scuola · neve · panino"
+    },
+    {
+     "level": "A2",
+     "text": "valigia · matrimonio · errore"
+    },
+    {
+     "level": "A2",
+     "text": "ascensore · medico · chitarra"
+    },
+    {
+     "level": "A2",
+     "text": "mercato · vicino · uovo"
+    },
+    {
+     "level": "A2",
+     "text": "vacanza · scarpe · polizia"
+    },
+    {
+     "level": "A2",
+     "text": "museo · nonno · segreto"
+    },
+    {
+     "level": "A2",
+     "text": "ristorante · zanzara · lettera"
+    },
+    {
+     "level": "B1",
+     "text": "trasloco · pappagallo · scommessa"
+    },
+    {
+     "level": "B1",
+     "text": "sciopero · amore · ombrello"
+    },
+    {
+     "level": "B1",
+     "text": "fantasma · condominio · lasagne"
+    },
+    {
+     "level": "B1",
+     "text": "bugia · traghetto · anello"
+    },
+    {
+     "level": "B1",
+     "text": "eredità · capra · notaio"
+    },
+    {
+     "level": "B1",
+     "text": "sonno · direttore · cassetto"
+    },
+    {
+     "level": "B2",
+     "text": "malinteso · statua · debito"
+    },
+    {
+     "level": "B2",
+     "text": "tradimento · gelato · tribunale"
+    },
+    {
+     "level": "B2",
+     "text": "nebbia · promessa · violino"
+    },
+    {
+     "level": "B2",
+     "text": "ricatto · nonna · ricetta"
+    },
+    {
+     "level": "B2",
+     "text": "rivale · ascensore · poesia"
+    },
+    {
+     "level": "B2",
+     "text": "testamento · melone · gemelli"
+    },
+    {
+     "level": "C1",
+     "text": "nostalgia · semaforo · impostore"
+    },
+    {
+     "level": "C1",
+     "text": "eredità · silenzio · mandarino"
+    },
+    {
+     "level": "C1",
+     "text": "diplomatico · pigiama · rancore"
+    },
+    {
+     "level": "C1",
+     "text": "faro · contrabbando · rimorso"
+    },
+    {
+     "level": "C1",
+     "text": "orologiaio · eclissi · bugia"
+    },
+    {
+     "level": "C1",
+     "text": "sindaco · miracolo · scontrino"
+    }
+   ]
+  },
+  {
+   "id": "bugia",
+   "title": "Due verità e una bugia",
+   "english": "Say three things about yourself: one is made up",
+   "rules": "Di' tre cose su di te: due vere e una inventata. L'altro fa tre domande e poi dice qual è la bugia.",
+   "cards": [
+    {
+     "level": "A1",
+     "text": "Tre cose che ti piacciono o non ti piacciono"
+    },
+    {
+     "level": "A1",
+     "text": "Tre cose sulla tua famiglia"
+    },
+    {
+     "level": "A1",
+     "text": "Tre cose che fai ogni giorno"
+    },
+    {
+     "level": "A2",
+     "text": "Tre cose che hai fatto da piccolo o da piccola"
+    },
+    {
+     "level": "A2",
+     "text": "Tre posti dove sei stato o stata"
+    },
+    {
+     "level": "A2",
+     "text": "Tre cose che sai fare"
+    },
+    {
+     "level": "B1",
+     "text": "Tre cose che ti sono successe in viaggio"
+    },
+    {
+     "level": "B1",
+     "text": "Tre lavori che hai fatto o che volevi fare"
+    },
+    {
+     "level": "B1",
+     "text": "Tre persone che hai conosciuto"
+    },
+    {
+     "level": "B2",
+     "text": "Tre cose che faresti se non dovessi lavorare"
+    },
+    {
+     "level": "B2",
+     "text": "Tre brutte figure"
+    },
+    {
+     "level": "B2",
+     "text": "Tre cose che nessuno, qui, sa di te"
+    },
+    {
+     "level": "C1",
+     "text": "Tre convinzioni che hai abbandonato"
+    },
+    {
+     "level": "C1",
+     "text": "Tre episodi che ti hanno cambiato"
+    },
+    {
+     "level": "C1",
+     "text": "Tre coincidenze incredibili"
+    }
+   ]
+  }
+ ]
+}

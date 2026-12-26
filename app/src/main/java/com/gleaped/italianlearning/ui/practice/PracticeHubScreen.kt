@@ -96,6 +96,10 @@ fun PracticeHubScreen(
     onDiary: () -> Unit,
     onFormal: () -> Unit = {},
     onFluency: () -> Unit = {},
+    onStories: () -> Unit = {},
+    onSay: () -> Unit = {},
+    onPosta: () -> Unit = {},
+    onADue: () -> Unit = {},
     onReactions: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -138,6 +142,9 @@ fun PracticeHubScreen(
                 ),
             )
         }
+        add(Drill("Le tue storie", "What people always ask you, until you can tell it without the page", "5 min", onStories))
+        add(Drill("A due", "An Italian beside you? Games for two, with one phone", "20 min", onADue))
+        add(Drill("Come si dice…?", "Find how to say a whole sentence, and keep it", "", onSay))
         add(Drill("Reagisci al volo", "Somebody tells you something: react at once", "3 min", onReactions))
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))
@@ -196,6 +203,7 @@ fun PracticeHubScreen(
         addAll(suited.map { it.second })
     }
     val writing = listOf(
+        Drill("La posta", "Messages from people who wait for your answer", "3 min", onPosta),
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
         Drill("I miei testi", "Everything you have written, with its model answer", "", onTexts),
     )

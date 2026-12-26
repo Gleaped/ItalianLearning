@@ -1,0 +1,881 @@
+{
+  "id": "viv-a2",
+  "level": "A2",
+  "title": "Vivere qui",
+  "format": 2,
+  "module": "a2-m3",
+  "objective": "By the end you can ask for a document at a counter, sort your rubbish, eat out without surprising anybody, and know what is closed when.",
+  "grammarFocus": "Mi serve, mi servono, si butta, si mangia, bisogna, chiuso per.",
+  "remedialUnitIds": [
+    "a2r-03",
+    "a2r-04"
+  ],
+  "vocabulary": [
+    {
+      "it": "il comune",
+      "en": "town hall",
+      "example": "Per la residenza devo andare in comune."
+    },
+    {
+      "it": "il codice fiscale",
+      "en": "Italian tax number",
+      "example": "Mi dice il codice fiscale, per favore?"
+    },
+    {
+      "it": "la residenza",
+      "en": "registered address",
+      "example": "Ho chiesto la residenza a Bologna."
+    },
+    {
+      "it": "compilare",
+      "en": "to fill in",
+      "example": "Deve compilare questo modulo."
+    },
+    {
+      "it": "lo sportello",
+      "en": "counter, window",
+      "example": "Lo sportello chiude all'una."
+    },
+    {
+      "it": "buttare",
+      "en": "to throw away",
+      "example": "Non buttare la bottiglia!"
+    },
+    {
+      "it": "la spazzatura",
+      "en": "rubbish",
+      "example": "Porti giù tu la spazzatura?"
+    },
+    {
+      "it": "l'umido",
+      "en": "food waste",
+      "example": "L'umido passa il lunedì."
+    },
+    {
+      "it": "il coperto",
+      "en": "cover charge",
+      "example": "Il coperto costa due euro."
+    },
+    {
+      "it": "fare la scarpetta",
+      "en": "to mop up the sauce with bread",
+      "example": "Con questo sugo devi fare la scarpetta."
+    },
+    {
+      "it": "il ponte",
+      "en": "long weekend (literally: bridge)",
+      "example": "Per il ponte andiamo al mare."
+    },
+    {
+      "it": "il giorno festivo",
+      "en": "public holiday",
+      "example": "Nei giorni festivi l'autobus passa ogni ora."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "viv-a2-t1",
+      "rule": "Mi serve, mi servono",
+      "tip": "The thing you need is the subject: mi serve un modulo, mi servono due foto.",
+      "example": {
+        "it": "Mi servono due foto.",
+        "en": "I need two photos."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Per il documento mi ___ (servire) due firme.",
+        "answers": [
+          "servono"
+        ],
+        "instruction": "Completa con la forma giusta."
+      }
+    },
+    {
+      "id": "viv-a2-t2",
+      "rule": "Si butta, si buttano",
+      "tip": "With si the verb agrees with the thing: il vetro si butta qui, le lattine si buttano lì.",
+      "example": {
+        "it": "Le bottiglie si buttano nel vetro.",
+        "en": "Bottles go in the glass bin."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "I giornali si ___ (mettere) nella carta.",
+        "answers": [
+          "mettono"
+        ],
+        "instruction": "Completa con la forma giusta."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "viv-a2-l1",
+      "title": "Mi serve un documento",
+      "minutes": 10,
+      "goal": "You can ask for a document at the town hall, say what you need and understand what is missing.",
+      "takeaway": "Mi serve for one thing, mi servono for more. And before you leave: a posto così?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'articolo.",
+          "sentence": "Scusi, vorrei ___ informazione.",
+          "answers": [
+            "un'"
+          ],
+          "explanation": "Informazione is feminine and starts with a vowel: un'informazione."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-a2-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Allo sportello",
+          "body": "The thing you need is the subject, as with piacere.\n\n| una cosa | più cose |\n|---|---|\n| Mi ==serve== un modulo. | Mi ==servono== due foto. |\n\n> **Il codice fiscale** is your personal code of letters and numbers. Everybody asks for it: the bank, the doctor, the gym, even the phone shop.",
+          "examples": [
+            {
+              "it": "Che cosa mi serve per la residenza?",
+              "en": "What do I need to register my address?"
+            },
+            {
+              "it": "Manca una firma, qui in basso.",
+              "en": "There's a signature missing, down here."
+            },
+            {
+              "it": "A posto così?",
+              "en": "Is that everything?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-a2-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la cosa a quello che si fa.",
+          "pairs": [
+            {
+              "left": "il modulo",
+              "right": "si compila"
+            },
+            {
+              "left": "la firma",
+              "right": "si mette in fondo"
+            },
+            {
+              "left": "il numerino",
+              "right": "si prende all'ingresso"
+            },
+            {
+              "left": "la fila",
+              "right": "si fa con pazienza"
+            },
+            {
+              "left": "lo sportello",
+              "right": "apre alle otto e mezza"
+            }
+          ],
+          "explanation": "Il numerino is the little ticket with your number: no numerino, no turn."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Per la carta d'identità mi ___ (servire) una foto.",
+          "answers": [
+            "serve"
+          ],
+          "explanation": "One photo, singular: mi serve."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l1-e05",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Signora, Le ___ (mancare) due firme.",
+          "answers": [
+            "mancano"
+          ],
+          "explanation": "Mancare works like servire: due firme is the subject, so mancano."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-a2-l1-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Buongiorno, è qui per la residenza? — No, quello è lo sportello sei, al primo piano. Qui facciamo solo le carte d'identità. — E devo prendere un altro numero? — Eh sì, signora, mi dispiace.",
+          "question": "Che cosa deve fare la signora?",
+          "options": [
+            "Fare la carta d'identità.",
+            "Salire e prendere un altro numero.",
+            "Tornare domani mattina con un documento."
+          ],
+          "answer": 1,
+          "explanation": "Lo sportello sei, al primo piano: she has to go up one floor and queue again."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-a2-l1-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "L'impiegato dice: «Il codice fiscale ce l'ha?» Che cosa rispondi?",
+          "options": [
+            "Sì, sono io.",
+            "Sì, eccolo.",
+            "No, grazie, basta così."
+          ],
+          "answer": 1,
+          "explanation": "Ce l'ha? asks whether you have it. Eccolo: here it is."
+        },
+        {
+          "type": "shadow",
+          "id": "viv-a2-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Mi scusi, che cosa mi serve per la residenza?",
+          "translation": "Excuse me, what do I need to register my address?"
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-a2-l1-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei in comune, allo sportello. Vuoi chiedere la residenza.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno. Mi dica."
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno. Vorrei chiedere la residenza. Che cosa mi serve?",
+              "hint": "Saluta e di' che cosa vuoi.",
+              "keywords": [
+                "residenza"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora, un documento, il codice fiscale e il contratto di casa. Ce li ha?"
+            },
+            {
+              "speaker": "you",
+              "text": "Il documento e il codice fiscale sì, eccoli. Il contratto è a casa.",
+              "hint": "Di' che cosa hai e che cosa no.",
+              "keywords": [
+                "documento|codice|contratto|passaporto|tutto|ecco|eccoli|casa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Va bene, il contratto me lo può mandare per e-mail. Intanto compili questo modulo."
+            },
+            {
+              "speaker": "you",
+              "text": "Certo. Scusi, qui che cosa devo scrivere?",
+              "hint": "Chiedi aiuto con il modulo.",
+              "keywords": [
+                "cosa|come|dove|scrivere|scrivo|metto|mettere|aiutare|aiuto|capisco|significa|vuol dire"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Lì il Suo indirizzo, e in fondo la firma. Ecco, perfetto. Le telefoniamo noi."
+            }
+          ],
+          "explanation": "You asked, you handed over what you had, and you weren't ashamed to ask about the form. Everybody asks about the form."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-a2-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Devi fare un documento in comune. Saluta, di' che cosa vuoi, chiedi che cosa ti serve e a che ora chiude lo sportello.",
+          "keywords": [
+            "buongiorno|salve|scusi",
+            "serve|servono|devo portare|documento|documenti",
+            "chiude|chiudete|orario|che ora|aperto|aperti"
+          ],
+          "modelAnswer": "Buongiorno. Vorrei fare la carta d'identità. Che cosa mi serve? Una foto o due? Ho il passaporto e il codice fiscale, eccoli. E a che ora chiude lo sportello? All'una? Allora vado a fare la foto e torno subito. Grazie mille!"
+        }
+      ]
+    },
+    {
+      "id": "viv-a2-l2",
+      "title": "Dove lo butto?",
+      "minutes": 10,
+      "goal": "You can sort your rubbish the Italian way, and ask a neighbour when you're not sure.",
+      "takeaway": "Il vetro si butta, le lattine si buttano. When in doubt: scusi, questo dove va?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il pronome.",
+          "sentence": "Il pane? ___ compro io.",
+          "answers": [
+            "Lo"
+          ],
+          "explanation": "Il pane, masculine singular: lo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-a2-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "La raccolta differenziata",
+          "body": "Almost every Italian town sorts its rubbish, often door to door, one kind a day.\n\n| bidone | che cosa |\n|---|---|\n| ==umido== | bucce, avanzi, fondi di caffè |\n| ==carta== | giornali, scatole |\n| ==plastica== | bottiglie, vasetti |\n| ==vetro== | bottiglie, barattoli |\n| ==indifferenziata== | tutto il resto |\n\n> The colours change from town to town: ask first.",
+          "examples": [
+            {
+              "it": "Il cartone della pizza dove si butta?",
+              "en": "Where does the pizza box go?"
+            },
+            {
+              "it": "Le bottiglie si buttano nel vetro.",
+              "en": "Bottles go in the glass bin."
+            },
+            {
+              "it": "Oggi passa la carta.",
+              "en": "Paper is collected today."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-a2-l2-e03",
+          "stage": "practise",
+          "instruction": "Dove si butta?",
+          "buckets": [
+            "umido",
+            "carta",
+            "vetro"
+          ],
+          "items": [
+            {
+              "text": "la buccia della banana",
+              "bucket": 0
+            },
+            {
+              "text": "il giornale di ieri",
+              "bucket": 1
+            },
+            {
+              "text": "la bottiglia del vino",
+              "bucket": 2
+            },
+            {
+              "text": "gli avanzi della cena",
+              "bucket": 0
+            },
+            {
+              "text": "la scatola delle scarpe",
+              "bucket": 1
+            },
+            {
+              "text": "il barattolo della marmellata",
+              "bucket": 2
+            }
+          ],
+          "explanation": "La buccia is the peel, gli avanzi are the leftovers."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa con il si.",
+          "sentence": "Le lattine si ___ (mettere) con la plastica.",
+          "answers": [
+            "mettono"
+          ],
+          "explanation": "Le lattine is plural, so si mettono. In some towns cans go with the glass instead."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l2-e05",
+          "stage": "practise",
+          "instruction": "Completa con il si.",
+          "sentence": "Il cartone sporco non si ___ (buttare) nella carta.",
+          "answers": [
+            "butta"
+          ],
+          "explanation": "Il cartone, singular: non si butta."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-a2-l2-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Scusi, signora! Stasera la plastica non passa. — Ah no? E quando passa? — Il giovedì. Stasera c'è l'umido. — Grazie, non lo sapevo. La riporto su.",
+          "question": "Perché la signora torna in casa con il sacchetto?",
+          "options": [
+            "Il bidone è pieno.",
+            "È la sera sbagliata.",
+            "Ha dimenticato le chiavi."
+          ],
+          "answer": 1,
+          "explanation": "La plastica passa il giovedì: tonight they collect food waste."
+        },
+        {
+          "type": "transform",
+          "id": "viv-a2-l2-e07",
+          "stage": "practise",
+          "instruction": "Chiedi dove si butta.",
+          "source": "Che cosa devo fare con questa bottiglia?",
+          "cue": "Dove si…",
+          "answers": [
+            "Dove si butta questa bottiglia?",
+            "Dove si mette questa bottiglia?"
+          ],
+          "explanation": "Dove si butta? is the question you will ask most in your first month."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "viv-a2-l2-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "L'umido passa il lunedì e il venerdì.",
+          "answers": [
+            "L'umido passa il lunedì e il venerdì."
+          ],
+          "explanation": "Il lunedì, with the article: every Monday."
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-a2-l2-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È sera. Scendi con la spazzatura e davanti ai bidoni incontri un vicino.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buonasera! Prima volta con la differenziata?"
+            },
+            {
+              "speaker": "you",
+              "text": "Buonasera! Sì, sono qui da poco. Questo dove si butta?",
+              "hint": "Saluta e chiedi dove si butta una cosa.",
+              "keywords": [
+                "dove|butta|buttano|butto|va|mette|metto|bidone"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Il cartone della pizza? Se è pulito, nella carta. Se è sporco, no."
+            },
+            {
+              "speaker": "you",
+              "text": "È un po' sporco. Allora dove lo metto?",
+              "hint": "Di' com'è e chiedi ancora.",
+              "keywords": [
+                "sporco|pulito|dove|allora|umido|metto|butto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora nell'indifferenziata. Qui, il bidone grigio."
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie! E la plastica quando passa?",
+              "hint": "Ringrazia e chiedi un giorno.",
+              "keywords": [
+                "quando|che giorno|passa|plastica|vetro|carta|umido"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Il giovedì sera. E il lunedì l'umido: non lo dimentichi, d'estate è terribile!"
+            }
+          ],
+          "explanation": "Neighbours love this question. It is often the first real conversation in a new building."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-a2-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un amico è ospite a casa tua. Spiegagli dove si buttano la carta, il vetro e gli avanzi, e quale sera passa l'umido.",
+          "keywords": [
+            "carta",
+            "vetro|bottiglie|bottiglia",
+            "umido|avanzi",
+            "lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|sera|mattina"
+          ],
+          "modelAnswer": "Allora, qui è facile. La carta si butta nel bidone blu e le bottiglie di vetro in quello verde. Gli avanzi vanno nell'umido, il piccolo, sotto il lavandino. L'umido passa il lunedì, quindi la domenica sera lo portiamo giù. Se non sei sicuro, chiedi a me!"
+        }
+      ]
+    },
+    {
+      "id": "viv-a2-l3",
+      "title": "A tavola: le regole non scritte",
+      "minutes": 10,
+      "goal": "You can eat out and at friends' without surprising anybody, and laugh about the rules.",
+      "takeaway": "Il cappuccino la mattina, il caffè dopo il dolce, e la scarpetta solo tra amici.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Per me gli spaghetti. E tu, che cosa ___ (prendere)?",
+          "answers": [
+            "prendi"
+          ],
+          "explanation": "Tu prendi: prendere is what you do with food and drink when you order."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-a2-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Si fa, non si fa",
+          "body": "Nobody will be angry. But everybody will notice.\n\n| si fa | non si fa |\n|---|---|\n| il cappuccino ==a colazione== | il cappuccino dopo cena |\n| il caffè ==dopo== il dolce | il caffè con la pizza |\n| gli spaghetti ==interi== | gli spaghetti tagliati |\n| il pane ==con== il secondo | il pane con il burro prima |\n\n> **Il coperto** on the bill is for bread and table. It is not a tip, and it is not a mistake.",
+          "examples": [
+            {
+              "it": "Si può avere il conto, per favore?",
+              "en": "Could we have the bill, please?"
+            },
+            {
+              "it": "Posso fare la scarpetta?",
+              "en": "May I mop up the sauce with bread?"
+            },
+            {
+              "it": "Ancora un po'? No, grazie, sono a posto.",
+              "en": "A little more? No thanks, I'm fine."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "viv-a2-l3-e03",
+          "stage": "practise",
+          "instruction": "Si fa o non si fa?",
+          "buckets": [
+            "si fa",
+            "non si fa"
+          ],
+          "items": [
+            {
+              "text": "un caffè dopo pranzo",
+              "bucket": 0
+            },
+            {
+              "text": "il ketchup sugli spaghetti",
+              "bucket": 1
+            },
+            {
+              "text": "dire «buon appetito»",
+              "bucket": 0
+            },
+            {
+              "text": "un cappuccino con la pizza",
+              "bucket": 1
+            },
+            {
+              "text": "portare un dolce, se ti invitano",
+              "bucket": 0
+            },
+            {
+              "text": "cominciare a mangiare per primi",
+              "bucket": 1
+            }
+          ],
+          "explanation": "You wait until everybody has their plate. Then buon appetito!"
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-a2-l3-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Prendete un caffè? — Sì, per me un cappuccino, grazie. — Alle dieci di sera? — Eh, lo so, sono inglese! — Ma no, figurati. Un cappuccino e due caffè, per favore!",
+          "question": "Che cosa succede?",
+          "options": [
+            "Un ospite ordina una cosa insolita, e gli altri sorridono.",
+            "Il cameriere dice che la sera il cappuccino non si può fare.",
+            "Uno degli amici si arrabbia."
+          ],
+          "answer": 0,
+          "explanation": "Figurati: don't worry about it. You can have your cappuccino, with a little teasing on top."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-a2-l3-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "A casa di amici la nonna ti offre il terzo piatto di lasagne. Non ne vuoi più. Che cosa dici?",
+          "options": [
+            "No, non mi piacciono: ne ho già mangiate troppe!",
+            "Buonissime, ma davvero non ce la faccio più!",
+            "Basta!"
+          ],
+          "answer": 1,
+          "explanation": "First the compliment, then non ce la faccio più: I can't manage any more."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l3-e06",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "La pasta non ___ taglia con il coltello.",
+          "answers": [
+            "si"
+          ],
+          "explanation": "Non si taglia: you don't cut it. Si for what people do in general."
+        },
+        {
+          "type": "translate",
+          "id": "viv-a2-l3-e07",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "What does the cover charge cost?",
+          "answers": [
+            "Quanto costa il coperto?",
+            "Quant'è il coperto?"
+          ],
+          "explanation": "Il coperto is a few euros a head, written on the menu.",
+          "also": [
+            "Quanto [costa|viene|è] il coperto"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-a2-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Complimenti, era tutto buonissimo. Posso fare la scarpetta?",
+          "translation": "Compliments, everything was delicious. May I mop up the sauce?"
+        },
+        {
+          "type": "roleplay",
+          "id": "viv-a2-l3-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei a pranzo dalla famiglia di un'amica. La mamma cucina benissimo e ti guarda mangiare.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, ti piace il ragù?"
+            },
+            {
+              "speaker": "you",
+              "text": "È buonissimo! Complimenti, signora.",
+              "hint": "Fai un complimento.",
+              "keywords": [
+                "buonissimo|buono|ottimo|squisito|complimenti|piace|delizioso|bravissima"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Troppo gentile! È la ricetta di mia madre. Ne vuoi ancora un po'?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, ma solo un pochino, grazie.",
+              "hint": "Accetta poco, o rifiuta con gentilezza.",
+              "keywords": [
+                "pochino|poco|po'|grazie|basta|a posto|non ce la faccio|pieno|piena|volentieri"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Un pochino, certo. Ecco qua. E adesso il caffè. Un cappuccino, forse?"
+            },
+            {
+              "speaker": "you",
+              "text": "No, no, dopo pranzo prendo un caffè, come voi!",
+              "hint": "Rispondi: che cosa si beve dopo pranzo?",
+              "keywords": [
+                "caffè|espresso|normale|macchiato"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Avete sentito, voi? Qui c'è qualcuno che è già di casa!"
+            }
+          ],
+          "explanation": "A compliment first, then a small helping. A cook hears un pochino as an invitation."
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-a2-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un amico inglese viene in Italia per la prima volta. Digli tre cose che si fanno o non si fanno a tavola.",
+          "keywords": [
+            "cappuccino|caffè|pasta|spaghetti|pane|coperto|pizza|scarpetta|appetito|vino",
+            "si|non|devi|puoi|mai"
+          ],
+          "modelAnswer": "Allora, ascolta. Il cappuccino si beve la mattina: dopo cena si prende un caffè. La pasta non si taglia con il coltello, mai. E prima di mangiare si dice buon appetito. Se il sugo è buono, tra amici puoi fare la scarpetta con il pane. Il coperto sul conto è normale: non è un errore!"
+        }
+      ]
+    },
+    {
+      "id": "viv-a2-l4",
+      "title": "Chiuso per ferie",
+      "minutes": 10,
+      "goal": "You can talk about Italian holidays, read the signs on the doors and plan a long weekend.",
+      "takeaway": "Fare il ponte: one day off between a holiday and the weekend. And at Ferragosto, buy your bread the day before.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il presente.",
+          "sentence": "A Natale ___ (noi, andare) dai nonni, come ogni anno.",
+          "answers": [
+            "andiamo"
+          ],
+          "explanation": "Andare: vado, vai, va, andiamo. Dai nonni: to our grandparents'."
+        },
+        {
+          "type": "grammar_note",
+          "id": "viv-a2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Quando è tutto chiuso",
+          "body": "| giorno | festa |\n|---|---|\n| 6 gennaio | l'==Epifania==, cioè la Befana |\n| 25 aprile | la ==Liberazione== |\n| 1º maggio | la festa dei ==lavoratori== |\n| 2 giugno | la festa della ==Repubblica== |\n| 15 agosto | ==Ferragosto== |\n| 1º novembre | ==Ognissanti== |\n| 26 dicembre | ==Santo Stefano== |\n\n> Holiday on Thursday? Many take Friday off too: **fanno il ponte**. Every town also closes for its own saint, **il patrono**.",
+          "examples": [
+            {
+              "it": "Chiuso per ferie dal 10 al 25 agosto.",
+              "en": "Closed for the holidays from 10 to 25 August."
+            },
+            {
+              "it": "Fate il ponte?",
+              "en": "Are you taking the long weekend?"
+            },
+            {
+              "it": "Domani è festa.",
+              "en": "Tomorrow is a holiday."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "viv-a2-l4-e03",
+          "stage": "practise",
+          "instruction": "Abbina la festa alla sua cosa.",
+          "pairs": [
+            {
+              "left": "Ferragosto",
+              "right": "tutti al mare, città vuota"
+            },
+            {
+              "left": "la Befana",
+              "right": "dolci nella calza"
+            },
+            {
+              "left": "Pasqua",
+              "right": "l'uovo di cioccolato"
+            },
+            {
+              "left": "Capodanno",
+              "right": "lenticchie a mezzanotte"
+            },
+            {
+              "left": "il patrono",
+              "right": "festa solo in quella città"
+            }
+          ],
+          "explanation": "Lentils at New Year stand for coins: the more you eat, the richer you get."
+        },
+        {
+          "type": "listen_choose",
+          "id": "viv-a2-l4-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Pronto, volevo prenotare per giovedì sera. — Giovedì è il venticinque aprile: siamo aperti solo a pranzo. — Ah, è vero! E venerdì? — Venerdì facciamo il ponte. Sabato siamo aperti tutto il giorno.",
+          "question": "Quando può cenare lì, la persona che telefona?",
+          "options": [
+            "Venerdì.",
+            "Giovedì.",
+            "Sabato."
+          ],
+          "answer": 2,
+          "explanation": "On Thursday they only do lunch, on Friday they're making a long weekend of it."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "viv-a2-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Sulla porta della farmacia leggi «Chiuso per turno». Che cosa vuol dire?",
+          "options": [
+            "La farmacia ha chiuso per sempre.",
+            "Apre tra dieci minuti.",
+            "Oggi è aperta un'altra farmacia."
+          ],
+          "answer": 2,
+          "explanation": "Pharmacies take turns. A list on the door says which one is open: farmacia di turno."
+        },
+        {
+          "type": "gap_fill",
+          "id": "viv-a2-l4-e06",
+          "stage": "practise",
+          "instruction": "Completa con la preposizione.",
+          "sentence": "Il negozio è chiuso ___ Natale fino alla Befana.",
+          "answers": [
+            "da"
+          ],
+          "explanation": "Da… fino a…: from Christmas until Epiphany."
+        },
+        {
+          "type": "transform",
+          "id": "viv-a2-l4-e07",
+          "stage": "practise",
+          "instruction": "Ricomincia la frase così.",
+          "source": "Siamo chiusi il 15 agosto.",
+          "cue": "Il 15 agosto il negozio…",
+          "answers": [
+            "Il 15 agosto il negozio è chiuso.",
+            "Il 15 agosto il negozio resta chiuso.",
+            "Il 15 agosto il negozio rimane chiuso."
+          ],
+          "explanation": "Il negozio, singular and masculine: è chiuso, resta chiuso."
+        },
+        {
+          "type": "translate",
+          "id": "viv-a2-l4-e08",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "Are you taking the long weekend?",
+          "answers": [
+            "Fai il ponte?",
+            "Fate il ponte?"
+          ],
+          "explanation": "Fare il ponte: to bridge the gap between the holiday and the weekend.",
+          "also": [
+            "[Fai|Fate|Farai|Farete] il ponte"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "viv-a2-l4-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Domani è festa: compriamo il pane oggi!",
+          "translation": "Tomorrow is a holiday: let's buy the bread today!"
+        },
+        {
+          "type": "speak_respond",
+          "id": "viv-a2-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta una festa del tuo Paese o della tua famiglia: quando è, che cosa si mangia, chi viene e che cosa è chiuso.",
+          "keywords": [
+            "festa|natale|pasqua|capodanno|compleanno|giorno",
+            "mangia|mangiamo|dolce|dolci|pranzo|cena|torta",
+            "famiglia|amici|parenti|nonni|tutti|insieme|chiuso|chiusi"
+          ],
+          "modelAnswer": "A casa mia la festa più bella è Natale. Il venticinque dicembre pranziamo tutti insieme, siamo quindici persone! Si mangia tantissimo, e il dolce lo fa sempre mia zia. I negozi sono chiusi, le strade sono vuote. Il giorno dopo non cucina nessuno: mangiamo gli avanzi e facciamo una passeggiata."
+        }
+      ]
+    }
+  ]
+}

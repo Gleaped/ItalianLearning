@@ -1,0 +1,944 @@
+{
+ "chapters": [
+  {
+   "level": "A1",
+   "title": "Sotto casa",
+   "english": "The first words, close to home",
+   "moments": [
+    {
+     "id": "bar",
+     "level": "A1",
+     "title": "Il solito caffè",
+     "when": "Lunedì, ore 8",
+     "story": "Entro nel bar sotto casa. «Buongiorno! Il solito?» chiede il barista. «Sì, grazie, e anche un cornetto.» Bevo il caffè al banco, pago e dico: «A domani!» Nessuno mi parla in inglese.",
+     "english": "I walk into the bar downstairs. “Morning! The usual?” asks the barista. “Yes please, and a croissant too.” I drink my coffee at the counter, pay and say: “See you tomorrow!” Nobody speaks English to me.",
+     "phrases": [
+      {
+       "it": "Un caffè e un cornetto, per favore.",
+       "en": "A coffee and a croissant, please."
+      },
+      {
+       "it": "Quant'è?",
+       "en": "How much is it?"
+      },
+      {
+       "it": "Grazie, a domani!",
+       "en": "Thanks, see you tomorrow!"
+      }
+     ],
+     "needs": [
+      "a1-02",
+      "a1-05-l4",
+      "a1-05-l5"
+     ],
+     "scene": "a1-bar",
+     "inItaly": {
+      "it": "Ordina la colazione in italiano. Se ti rispondono in inglese, continua in italiano.",
+      "en": "Order breakfast in Italian. If they answer in English, carry on in Italian."
+     },
+     "anywhere": {
+      "it": "Prepara un caffè e di' ad alta voce tutta la scena: saluta, ordina, chiedi il prezzo, saluta.",
+      "en": "Make a coffee and say the whole scene aloud: greet, order, ask the price, say goodbye."
+     }
+    },
+    {
+     "id": "vicina",
+     "level": "A1",
+     "title": "Due parole sulle scale",
+     "when": "Martedì, ore 18",
+     "story": "Sulle scale c'è la signora del terzo piano. «Lei è di qui?» chiede. «No, ma abito qui e studio l'italiano.» Lei è contenta. Parliamo del tempo, dei suoi figli e del suo gatto. Capisco quasi tutto.",
+     "english": "The lady from the third floor is on the stairs. “Are you from here?” she asks. “No, but I live here and I'm learning Italian.” She's pleased. We talk about the weather, her children and her cat. I understand almost everything.",
+     "phrases": [
+      {
+       "it": "Piacere, abito al secondo piano.",
+       "en": "Nice to meet you, I live on the second floor."
+      },
+      {
+       "it": "E Lei, da quanto tempo abita qui?",
+       "en": "And you, how long have you lived here?"
+      },
+      {
+       "it": "Buona serata, signora!",
+       "en": "Have a good evening!"
+      }
+     ],
+     "needs": [
+      "a1-01",
+      "a1-03",
+      "a1-09"
+     ],
+     "scene": "a1-vicina",
+     "inItaly": {
+      "it": "Saluta un vicino o una vicina e fai una domanda in più: come sta, da dove viene, come si chiama il cane.",
+      "en": "Greet a neighbour and ask one question more: how they are, where they're from, what the dog is called."
+     },
+     "anywhere": {
+      "it": "Presentati in italiano davanti allo specchio: nome, città, lavoro, famiglia. Un minuto, senza leggere.",
+      "en": "Introduce yourself in Italian to the mirror: name, town, work, family. One minute, without reading."
+     }
+    },
+    {
+     "id": "forno",
+     "level": "A1",
+     "title": "La spesa a parole",
+     "when": "Mercoledì, ore 10",
+     "story": "Oggi non vado al supermercato: vado dal fornaio e al mercato. «Mezzo chilo di pane, per favore. No, quello lì, più scuro.» Non indico con il dito: uso le parole. Il fornaio mi fa assaggiare la focaccia.",
+     "english": "Today I'm not going to the supermarket: I'm going to the baker's and the market. “Half a kilo of bread, please. No, that one, the darker one.” I don't point with my finger: I use words. The baker lets me taste the focaccia.",
+     "phrases": [
+      {
+       "it": "Vorrei mezzo chilo di pane.",
+       "en": "I'd like half a kilo of bread."
+      },
+      {
+       "it": "Quello lì, per favore.",
+       "en": "That one there, please."
+      },
+      {
+       "it": "Basta così, grazie.",
+       "en": "That's all, thanks."
+      }
+     ],
+     "needs": [
+      "a1-05-l6",
+      "a1-05-l7",
+      "a1-04"
+     ],
+     "scene": "a1-forno",
+     "inItaly": {
+      "it": "Compra tre cose in un negozio dove devi parlare: niente cassa automatica, niente dito.",
+      "en": "Buy three things in a shop where you have to talk: no self-checkout, no pointing."
+     },
+     "anywhere": {
+      "it": "Scrivi la lista della spesa in italiano e usala davvero, per una settimana.",
+      "en": "Write your shopping list in Italian and really use it, for a week."
+     }
+    },
+    {
+     "id": "cinema",
+     "level": "A1",
+     "title": "Ci vediamo alle otto",
+     "when": "Giovedì, ore 17",
+     "story": "Arriva un messaggio: «Cinema stasera?» Rispondo subito: «Sì, volentieri! A che ora?» Poi scrivo: «Prima mangiamo una pizza?» Quattro messaggi, tutto in italiano. Alle otto siamo davanti al cinema.",
+     "english": "A message comes in: “Cinema tonight?” I answer straight away: “Yes, I'd love to! What time?” Then I write: “Shall we have a pizza first?” Four messages, all in Italian. At eight we're outside the cinema.",
+     "phrases": [
+      {
+       "it": "Sì, volentieri! A che ora?",
+       "en": "Yes, I'd love to! What time?"
+      },
+      {
+       "it": "Stasera non posso, facciamo domani?",
+       "en": "I can't tonight, how about tomorrow?"
+      },
+      {
+       "it": "Ci vediamo lì alle otto.",
+       "en": "See you there at eight."
+      }
+     ],
+     "needs": [
+      "a1-07",
+      "a1-08",
+      "a1-04-l4"
+     ],
+     "scene": "a1-serata",
+     "inItaly": {
+      "it": "Invita qualcuno a fare una cosa insieme, con un messaggio in italiano. Decidete giorno e ora.",
+      "en": "Invite somebody to do something with you, in an Italian message. Settle the day and the time."
+     },
+     "anywhere": {
+      "it": "Metti il telefono in italiano per un giorno intero. Poi, se ti va, lascialo così.",
+      "en": "Switch your phone to Italian for a whole day. Then, if you like it, leave it like that."
+     }
+    },
+    {
+     "id": "festa",
+     "level": "A1",
+     "title": "Buon compleanno, Giulia!",
+     "when": "Sabato, ore 21",
+     "story": "Alla festa di Giulia ci sono quindici persone e io ne conosco due. «Ciao, piacere! Sei un'amica di Giulia?» Con qualcuno parlo di musica, con qualcuno di cucina. A mezzanotte cantiamo tutti «Tanti auguri a te». So le parole.",
+     "english": "There are fifteen people at Giulia's party and I know two of them. “Hi, nice to meet you! Are you a friend of Giulia's?” I talk about music with one, about cooking with another. At midnight we all sing “Happy birthday to you”. I know the words.",
+     "phrases": [
+      {
+       "it": "Tanti auguri! Questo è per te.",
+       "en": "Happy birthday! This is for you."
+      },
+      {
+       "it": "Come conosci Giulia?",
+       "en": "How do you know Giulia?"
+      },
+      {
+       "it": "Che musica ti piace?",
+       "en": "What music do you like?"
+      }
+     ],
+     "needs": [
+      "a1-08",
+      "a1-09",
+      "a1-10"
+     ],
+     "scene": "a1-festa",
+     "inItaly": {
+      "it": "Parla con una persona nuova per cinque minuti. Fai almeno tre domande.",
+      "en": "Talk to somebody new for five minutes. Ask at least three questions."
+     },
+     "anywhere": {
+      "it": "Impara «Tanti auguri a te» e cantala al prossimo compleanno, anche al telefono.",
+      "en": "Learn “Tanti auguri a te” and sing it at the next birthday, on the phone if need be."
+     }
+    }
+   ]
+  },
+  {
+   "level": "A2",
+   "title": "In giro",
+   "english": "Out and about, without a plan B in English",
+   "moments": [
+    {
+     "id": "treno",
+     "level": "A2",
+     "title": "Un treno in ritardo",
+     "when": "Venerdì, ore 7",
+     "story": "Il mio treno ha quaranta minuti di ritardo. Ascolto l'annuncio, capisco il nuovo binario e vado allo sportello: «Scusi, con questo biglietto posso prendere il treno dopo?» «Certo.» Una signora mi chiede: «Che cosa hanno detto?» E io le spiego tutto.",
+     "english": "My train is forty minutes late. I listen to the announcement, understand the new platform and go to the ticket office: “Excuse me, can I take the next train with this ticket?” “Of course.” A lady asks me: “What did they say?” And I explain it all to her.",
+     "phrases": [
+      {
+       "it": "Da che binario parte?",
+       "en": "Which platform does it leave from?"
+      },
+      {
+       "it": "Con questo biglietto posso prendere il treno dopo?",
+       "en": "Can I take the next train with this ticket?"
+      },
+      {
+       "it": "Devo cambiare a Bologna?",
+       "en": "Do I have to change at Bologna?"
+      }
+     ],
+     "needs": [
+      "a2r-03-l3",
+      "a2r-03-l7",
+      "a2-03"
+     ],
+     "scene": "a2-stazione",
+     "inItaly": {
+      "it": "Compra un biglietto allo sportello, non dalla macchinetta, e fai una domanda in più.",
+      "en": "Buy a ticket at the counter, not from the machine, and ask one extra question."
+     },
+     "anywhere": {
+      "it": "Cerca su un sito italiano un treno per la città che vuoi vedere: orario, prezzo, cambi. Poi dillo ad alta voce.",
+      "en": "On an Italian site, look up a train to the city you want to see: time, price, changes. Then say it aloud."
+     }
+    },
+    {
+     "id": "strada",
+     "level": "A2",
+     "title": "Questa volta la strada la so io",
+     "when": "Sabato, ore 11",
+     "story": "Un ragazzo con la valigia si ferma: «Scusi, sa dov'è la stazione?» Lo chiede a me! «Sì, è vicino. Vai dritto, poi gira a destra dopo la farmacia. Sono dieci minuti a piedi.» Lui ringrazia e va. Forse pensa: è una persona di qui.",
+     "english": "A young man with a suitcase stops: “Excuse me, do you know where the station is?” He's asking me! “Yes, it's close. Go straight on, then turn right after the chemist's. It's ten minutes on foot.” He says thanks and goes. Maybe he thinks I'm from here.",
+     "phrases": [
+      {
+       "it": "Vai dritto fino al semaforo.",
+       "en": "Go straight on as far as the traffic lights."
+      },
+      {
+       "it": "Gira a destra dopo la farmacia.",
+       "en": "Turn right after the chemist's."
+      },
+      {
+       "it": "Sono dieci minuti a piedi.",
+       "en": "It's ten minutes on foot."
+      }
+     ],
+     "needs": [
+      "a2r-03-l4",
+      "a2-03-l1",
+      "sp-a2-l1"
+     ],
+     "scene": "a2-indicazioni",
+     "inItaly": {
+      "it": "Chiedi la strada a qualcuno senza guardare la mappa, e ripeti le indicazioni per controllare.",
+      "en": "Ask somebody the way without looking at a map, and repeat the directions to check."
+     },
+     "anywhere": {
+      "it": "Spiega ad alta voce, in italiano, la strada da casa tua al negozio più vicino. Poi falla davvero, dicendo ogni svolta.",
+      "en": "Explain aloud, in Italian, the way from your home to the nearest shop. Then walk it, saying each turn."
+     }
+    },
+    {
+     "id": "ristorante",
+     "level": "A2",
+     "title": "Un tavolo per quattro",
+     "when": "Sabato, ore 20",
+     "story": "Siamo in quattro e ordino io per tutti. «Che cosa ci consiglia?» Il cameriere parla in fretta, ma va bene. Un'amica non mangia la carne, quindi chiedo che cosa c'è nel sugo. Alla fine dico: «Questa volta offro io.»",
+     "english": "There are four of us and I order for everyone. “What do you recommend?” The waiter talks fast, but that's fine. One friend doesn't eat meat, so I ask what's in the sauce. At the end I say: “This time it's on me.”",
+     "phrases": [
+      {
+       "it": "Che cosa ci consiglia?",
+       "en": "What do you recommend?"
+      },
+      {
+       "it": "C'è la carne nel sugo?",
+       "en": "Is there meat in the sauce?"
+      },
+      {
+       "it": "Ci porta il conto, per favore?",
+       "en": "Could you bring us the bill, please?"
+      }
+     ],
+     "needs": [
+      "a2-02-l3",
+      "a2r-04-l1",
+      "sp-a2-l3"
+     ],
+     "scene": "a2-ristorante",
+     "inItaly": {
+      "it": "Al ristorante chiedi un consiglio al cameriere e scegli quello che ti propone.",
+      "en": "At a restaurant, ask the waiter for a recommendation and choose what they suggest."
+     },
+     "anywhere": {
+      "it": "Cucina un piatto seguendo una ricetta in italiano, letta o vista in un video.",
+      "en": "Cook a dish from a recipe in Italian, written or on video."
+     }
+    },
+    {
+     "id": "parrucchiere",
+     "level": "A2",
+     "title": "Chiacchiere e forbici",
+     "when": "Martedì, ore 15",
+     "story": "«Li facciamo più corti?» «Solo un po', per favore.» Mentre taglia, il parrucchiere parla: le vacanze, il figlio, il calcio. Una volta avevo paura di queste chiacchiere. Adesso racconto anche io che cosa ho fatto domenica, e ridiamo.",
+     "english": "“Shall we take them shorter?” “Just a little, please.” While he cuts, the hairdresser talks: holidays, his son, football. I used to be afraid of this chatter. Now I also tell him what I did on Sunday, and we laugh.",
+     "phrases": [
+      {
+       "it": "Solo un po' più corti, per favore.",
+       "en": "Just a little shorter, please."
+      },
+      {
+       "it": "E Lei, dove è andato in vacanza?",
+       "en": "And you, where did you go on holiday?"
+      },
+      {
+       "it": "Domenica ho visto un bel film.",
+       "en": "On Sunday I saw a good film."
+      }
+     ],
+     "needs": [
+      "a2r-01",
+      "a2r-02-l5",
+      "sp-a2-l5"
+     ],
+     "scene": "a2-parrucchiere",
+     "inItaly": {
+      "it": "Dal parrucchiere, in taxi o in negozio: racconta una cosa che hai fatto questa settimana, prima che te lo chiedano.",
+      "en": "At the hairdresser's, in a taxi or a shop: tell them one thing you did this week, before they ask."
+     },
+     "anywhere": {
+      "it": "Racconta a voce la tua domenica per due minuti, come se parlassi al parrucchiere. Registrati e riascolta.",
+      "en": "Tell the story of your Sunday aloud for two minutes, as if to a hairdresser. Record it and listen back."
+     }
+    },
+    {
+     "id": "domenica",
+     "level": "A2",
+     "title": "Il pranzo della domenica",
+     "when": "Domenica, ore 13",
+     "story": "A tavola siamo in nove e parlano tutti insieme. La nonna mi mette nel piatto altre lasagne. «Sono buonissime, ma non ce la faccio più!» Tutti ridono. Poi lo zio racconta di quando era giovane, e io capisco il finale prima degli altri.",
+     "english": "There are nine of us at the table and everyone talks at once. Grandma puts more lasagne on my plate. “It's delicious, but I can't manage any more!” Everyone laughs. Then the uncle tells a story from his youth, and I get the ending before the others do.",
+     "phrases": [
+      {
+       "it": "È tutto buonissimo, complimenti!",
+       "en": "It's all delicious, well done!"
+      },
+      {
+       "it": "Basta così, davvero, grazie.",
+       "en": "That's enough, really, thank you."
+      },
+      {
+       "it": "E poi che cosa è successo?",
+       "en": "And then what happened?"
+      }
+     ],
+     "needs": [
+      "a2r-01-l5",
+      "a2-02-l1",
+      "viv-a2-l3",
+      "sp-a2-l6"
+     ],
+     "scene": "a2-nonna",
+     "inItaly": {
+      "it": "Resta a tavola con persone che parlano italiano fino al caffè, senza prendere il telefono.",
+      "en": "Stay at a table with people who are speaking Italian until coffee, without picking up your phone."
+     },
+     "anywhere": {
+      "it": "Guarda un pranzo di famiglia in un film italiano, prima con i sottotitoli italiani, poi senza.",
+      "en": "Watch a family lunch in an Italian film, first with Italian subtitles, then without."
+     }
+    }
+   ]
+  },
+  {
+   "level": "B1",
+   "title": "Casa mia",
+   "english": "Running a life in Italian",
+   "moments": [
+    {
+     "id": "casa",
+     "level": "B1",
+     "title": "Le chiavi in mano",
+     "when": "Lunedì, ore 12",
+     "story": "Il proprietario mi mostra l'appartamento. Prima di decidere chiedo tutto: le spese, il riscaldamento, la caparra, quando ci si può trasferire. Leggo il contratto con calma e gli faccio cambiare una riga. Poi firmo, e lui mi dà le chiavi.",
+     "english": "The owner shows me the flat. Before deciding I ask about everything: the bills, the heating, the deposit, when one can move in. I read the contract calmly and have him change one line. Then I sign, and he gives me the keys.",
+     "phrases": [
+      {
+       "it": "Le spese sono comprese nell'affitto?",
+       "en": "Are the bills included in the rent?"
+      },
+      {
+       "it": "Quanti mesi di caparra chiede?",
+       "en": "How many months' deposit do you ask for?"
+      },
+      {
+       "it": "Potrei rivederlo prima di decidere?",
+       "en": "Could I see it again before deciding?"
+      }
+     ],
+     "needs": [
+      "viv-b1-l1",
+      "b1-06",
+      "b1-10",
+      "b1-03-l1"
+     ],
+     "scene": "b1-affitto",
+     "inItaly": {
+      "it": "Telefona per un annuncio, anche solo per curiosità, e fai tre domande sull'appartamento.",
+      "en": "Ring up about a flat that is advertised, even just out of curiosity, and ask three questions."
+     },
+     "anywhere": {
+      "it": "Leggi cinque annunci di case in una città italiana e scegli la tua. Di' ad alta voce perché.",
+      "en": "Read five ads for homes in an Italian city and pick yours. Say aloud why."
+     }
+    },
+    {
+     "id": "idraulico",
+     "level": "B1",
+     "title": "Una telefonata difficile",
+     "when": "Martedì, ore 7",
+     "story": "Perde un tubo in cucina e c'è acqua dappertutto. Non scrivo a nessuno, non cerco le parole: chiamo l'idraulico. Gli spiego che cosa è successo e gli dico di fare presto. Mentre arriva, chiudo l'acqua come mi ha detto lui.",
+     "english": "A pipe is leaking in the kitchen and there's water everywhere. I don't write to anyone, I don't hunt for words: I ring the plumber. I explain what has happened and tell him to be quick. While he's on his way, I turn off the water as he told me to.",
+     "phrases": [
+      {
+       "it": "Perde un tubo, c'è acqua dappertutto.",
+       "en": "A pipe is leaking, there's water everywhere."
+      },
+      {
+       "it": "Quando potrebbe passare?",
+       "en": "When could you come by?"
+      },
+      {
+       "it": "Nel frattempo che cosa devo fare?",
+       "en": "What should I do in the meantime?"
+      }
+     ],
+     "needs": [
+      "b1-05",
+      "b1-02-l3",
+      "sp-a1-l4"
+     ],
+     "scene": "b1-idraulico",
+     "inItaly": {
+      "it": "Fai una telefonata che di solito eviteresti: un appuntamento, un'informazione, un tecnico.",
+      "en": "Make a phone call you would usually avoid: an appointment, some information, a technician."
+     },
+     "anywhere": {
+      "it": "Prepara e di' a voce la telefonata: chi sei, che cosa è successo, che cosa vuoi. Tutto in trenta secondi.",
+      "en": "Prepare the call and say it aloud: who you are, what has happened, what you want. All in thirty seconds."
+     }
+    },
+    {
+     "id": "medico",
+     "level": "B1",
+     "title": "Dal medico, senza interprete",
+     "when": "Giovedì, ore 9",
+     "story": "«Allora, che cosa si sente?» Spiego da quando ho mal di schiena, che cosa mi fa male e che cosa ho già provato. La dottoressa parla di esami e di una visita: se non capisco una parola, chiedo. Esco sapendo esattamente che cosa fare.",
+     "english": "“So, what's the matter?” I explain how long my back has hurt, what makes it worse and what I have already tried. The doctor talks about tests and a check-up: if I don't understand a word, I ask. I leave knowing exactly what to do.",
+     "phrases": [
+      {
+       "it": "Mi fa male la schiena da una settimana.",
+       "en": "My back has been hurting for a week."
+      },
+      {
+       "it": "Che cosa vuol dire, esattamente?",
+       "en": "What does that mean, exactly?"
+      },
+      {
+       "it": "Quante volte al giorno devo prenderlo?",
+       "en": "How many times a day should I take it?"
+      }
+     ],
+     "needs": [
+      "a2r-05-l5",
+      "viv-b1-l3",
+      "b1-06-l4",
+      "cg-02"
+     ],
+     "scene": "b1-medico",
+     "inItaly": {
+      "it": "In farmacia descrivi un piccolo problema a parole, senza dire il nome della medicina.",
+      "en": "At the chemist's, describe a small problem in words, without naming the medicine."
+     },
+     "anywhere": {
+      "it": "Impara le parole del tuo corpo: descrivi a voce l'ultima volta che non stavi bene, da quando a quando.",
+      "en": "Learn the words for your own body: describe aloud the last time you weren't well, from when to when."
+     }
+    },
+    {
+     "id": "partita",
+     "level": "B1",
+     "title": "Novanta minuti sul divano",
+     "when": "Domenica, ore 20:45",
+     "story": "Il divano è pieno. «Ma che fa? Tira!» Grido anche io, senza pensare alla grammatica. Al gol ci abbracciamo tutti. Poi discutiamo per un'ora: secondo me era fuorigioco, secondo Dario no. Alla fine ho poca voce, e tutta in italiano.",
+     "english": "The sofa is full. “What's he doing? Shoot!” I'm shouting too, without thinking about grammar. At the goal we all hug. Then we argue for an hour: I think it was offside, Dario doesn't. By the end I have little voice left, and all of it is Italian.",
+     "phrases": [
+      {
+       "it": "Ma dai, era fuorigioco!",
+       "en": "Come on, that was offside!"
+      },
+      {
+       "it": "Secondo me vincono loro.",
+       "en": "I think they'll win."
+      },
+      {
+       "it": "Accidenti, che sfortuna!",
+       "en": "Damn, what bad luck!"
+      }
+     ],
+     "needs": [
+      "sp-b1-l2",
+      "sp-b1-l7",
+      "cg-03-l1"
+     ],
+     "scene": "b1-partita",
+     "inItaly": {
+      "it": "Guarda una partita, un festival o un programma con altre persone e commenta ad alta voce.",
+      "en": "Watch a match, a festival or a show with other people and comment aloud."
+     },
+     "anywhere": {
+      "it": "Guarda dieci minuti di una partita o di un gioco a premi con il commento italiano e rispondi al televisore.",
+      "en": "Watch ten minutes of a match or a quiz show with Italian commentary, and talk back to the television."
+     }
+    },
+    {
+     "id": "viaggio",
+     "level": "B1",
+     "title": "Com'è andata?",
+     "when": "Lunedì, ore 21",
+     "story": "«Allora, com'è andata la vacanza?» Comincio dal traghetto perso e finisco con la cena a casa di sconosciuti. Nessuno mi interrompe. Mentre racconto mi accorgo che scelgo i tempi giusti senza pensarci: pioveva, avevamo fame, poi si è aperta una porta.",
+     "english": "“So, how was the holiday?” I start with the ferry we missed and end with dinner at the home of strangers. Nobody interrupts me. As I tell it I notice that I pick the right tenses without thinking: it was raining, we were hungry, then a door opened.",
+     "phrases": [
+      {
+       "it": "Non puoi capire che cosa ci è successo!",
+       "en": "You won't believe what happened to us!"
+      },
+      {
+       "it": "A un certo punto…",
+       "en": "At a certain point…"
+      },
+      {
+       "it": "Per fortuna, alla fine…",
+       "en": "Luckily, in the end…"
+      }
+     ],
+     "needs": [
+      "b1-01",
+      "b1-11",
+      "sp-b1-l8"
+     ],
+     "scene": "b1-vacanza",
+     "inItaly": {
+      "it": "Racconta a qualcuno un viaggio andato storto, dall'inizio alla fine, senza passare all'inglese.",
+      "en": "Tell someone about a trip that went wrong, from start to finish, without switching to English."
+     },
+     "anywhere": {
+      "it": "Scegli cinque foto di un viaggio e racconta la storia a voce, una foto alla volta.",
+      "en": "Pick five photos of a trip and tell the story aloud, one photo at a time."
+     }
+    }
+   ]
+  },
+  {
+   "level": "B2",
+   "title": "La mia gente",
+   "english": "Being yourself among other people",
+   "moments": [
+    {
+     "id": "aperitivo",
+     "level": "B2",
+     "title": "In mezzo agli altri",
+     "when": "Venerdì, ore 19",
+     "story": "Conosco solo chi mi ha invitato, eppure dopo dieci minuti sto raccontando di quella volta in ascensore. Qualcuno mi chiede da dove vengo, e dopo la risposta non si parla più del mio italiano: si parla di quello che penso. È questo che volevo.",
+     "english": "I only know the person who invited me, yet ten minutes later I'm telling the story of that time in the lift. Someone asks where I'm from, and after my answer nobody talks about my Italian any more: we talk about what I think. This is what I wanted.",
+     "phrases": [
+      {
+       "it": "Non ci crederai, ma l'altro giorno…",
+       "en": "You won't believe it, but the other day…"
+      },
+      {
+       "it": "E tu, come mai sei qui?",
+       "en": "And how come you're here?"
+      },
+      {
+       "it": "Dai, sentiamoci in settimana.",
+       "en": "Let's be in touch during the week."
+      }
+     ],
+     "needs": [
+      "sp-b2-l6",
+      "sp-b2-l5",
+      "viv-b2-l5",
+      "viv-b2-l7"
+     ],
+     "scene": "b2-aperitivo",
+     "inItaly": {
+      "it": "Vai a un incontro dove conosci al massimo una persona: un corso, una mostra, un gruppo di cammino.",
+      "en": "Go to something where you know one person at most: a class, an exhibition, a walking group."
+     },
+     "anywhere": {
+      "it": "Trova un gruppo di conversazione in linea e resta mezz'ora. Racconta almeno una storia.",
+      "en": "Find a conversation group online and stay for half an hour. Tell at least one story."
+     }
+    },
+    {
+     "id": "riunione",
+     "level": "B2",
+     "title": "Non sono d'accordo",
+     "when": "Mercoledì, ore 10",
+     "story": "In riunione tutti dicono di sì. Io no. «Capisco il vostro punto di vista, però se facessimo così perderemmo un mese.» Spiego perché, riporto quello che ha detto il cliente e propongo un'altra strada. Decidono di provarla.",
+     "english": "In the meeting everyone says yes. I don't. “I see your point, but if we did it that way we'd lose a month.” I explain why, report what the client said and suggest another way. They decide to try it.",
+     "phrases": [
+      {
+       "it": "Capisco il punto, però non mi convince.",
+       "en": "I see the point, but I'm not convinced."
+      },
+      {
+       "it": "Il cliente ha detto che gli servirebbe prima.",
+       "en": "The client said they would need it sooner."
+      },
+      {
+       "it": "E se provassimo così?",
+       "en": "What if we tried it this way?"
+      }
+     ],
+     "needs": [
+      "sp-b2-l2",
+      "b2-02-l4",
+      "b2-06"
+     ],
+     "scene": "b2-opinione",
+     "inItaly": {
+      "it": "In una discussione vera di' che non sei d'accordo, spiega perché e fai una proposta.",
+      "en": "In a real discussion, say that you disagree, explain why and make a proposal."
+     },
+     "anywhere": {
+      "it": "Leggi un articolo di opinione italiano e rispondi a voce per due minuti: dove ha ragione, dove no.",
+      "en": "Read an Italian opinion piece and answer it aloud for two minutes: where it's right, where it isn't."
+     }
+    },
+    {
+     "id": "sportello",
+     "level": "B2",
+     "title": "Il rimborso",
+     "when": "Giovedì, ore 16",
+     "story": "«Mi dispiace, non si può fare.» Un tempo avrei detto grazie e basta. Oggi no: con calma spiego il problema, cito la garanzia e chiedo chi può decidere. Mi viene detto di aspettare, e aspetto. Dopo mezz'ora ho il rimborso, e anche le scuse.",
+     "english": "“I'm sorry, it can't be done.” There was a time when I would have said thank you and left it there. Not today: I calmly explain the problem, quote the guarantee and ask who can decide. I'm told to wait, and I wait. Half an hour later I have the refund, and an apology too.",
+     "phrases": [
+      {
+       "it": "Il prodotto è ancora in garanzia.",
+       "en": "The product is still under guarantee."
+      },
+      {
+       "it": "Con chi potrei parlare?",
+       "en": "Who could I speak to?"
+      },
+      {
+       "it": "Vorrei che mi venisse rimborsato.",
+       "en": "I'd like to be refunded for it."
+      }
+     ],
+     "needs": [
+      "b2-04",
+      "b2-05",
+      "sp-b2-l4"
+     ],
+     "scene": "b2-reclamo",
+     "inItaly": {
+      "it": "Fatti cambiare o rimborsare una cosa che non va, di persona, senza scusarti.",
+      "en": "Have something that doesn't work exchanged or refunded, in person, without apologising."
+     },
+     "anywhere": {
+      "it": "Scrivi un vero reclamo, o una vera recensione, a un'azienda italiana: che cosa è successo e che cosa chiedi.",
+      "en": "Write a real complaint, or a real review, to an Italian company: what happened and what you are asking for."
+     }
+    },
+    {
+     "id": "amico",
+     "level": "B2",
+     "title": "Una sedia accanto",
+     "when": "Domenica, ore 23",
+     "story": "Mi chiama un amico e capisco dalla voce che qualcosa non va. Non cerco la frase perfetta. «Vuoi che venga da te?» Ascolto, faccio poche domande, gli dico che cosa farei al posto suo. Quando ci salutiamo mi dice: «Meno male che ci sei.»",
+     "english": "A friend rings and I can tell from his voice that something is wrong. I don't look for the perfect sentence. “Do you want me to come over?” I listen, ask few questions, tell him what I would do in his place. When we say goodbye he says: “I'm so glad you're there.”",
+     "phrases": [
+      {
+       "it": "Vuoi che venga da te?",
+       "en": "Do you want me to come over?"
+      },
+      {
+       "it": "Al posto tuo ne parlerei con lei.",
+       "en": "In your place I'd talk to her about it."
+      },
+      {
+       "it": "Se hai bisogno, io ci sono.",
+       "en": "If you need anything, I'm here."
+      }
+     ],
+     "needs": [
+      "b2-02-l3",
+      "b2-02-l5",
+      "cg-06"
+     ],
+     "scene": "b2-consiglio",
+     "inItaly": {
+      "it": "Chiedi «come stai?» a qualcuno e aspetta la risposta vera. Ascolta più di quanto parli.",
+      "en": "Ask somebody “come stai?” and wait for the real answer. Listen more than you talk."
+     },
+     "anywhere": {
+      "it": "Scrivi in italiano un messaggio a un amico che non senti da tempo. Se non parla italiano, traducilo per lui.",
+      "en": "Write a message in Italian to a friend you haven't heard from in a while. If they don't speak Italian, translate it for them."
+     }
+    },
+    {
+     "id": "pace",
+     "level": "B2",
+     "title": "Litigare e fare pace",
+     "when": "Lunedì, ore 22",
+     "story": "Abbiamo litigato in italiano, e non mi sono mancate le parole. Il giorno dopo chiamo io. «Avrei dovuto dirtelo subito.» «E io non avrei dovuto alzare la voce.» Restiamo zitti un attimo, poi ridiamo insieme. Ci si vuole bene anche così.",
+     "english": "We argued in Italian, and I wasn't short of words. The next day I'm the one who rings. “I should have told you straight away.” “And I shouldn't have raised my voice.” We're silent for a moment, then we laugh together. That's part of caring for each other too.",
+     "phrases": [
+      {
+       "it": "Avrei dovuto dirtelo subito.",
+       "en": "I should have told you straight away."
+      },
+      {
+       "it": "Mi è dispiaciuto, ma ti capisco.",
+       "en": "I was upset, but I understand you."
+      },
+      {
+       "it": "Facciamo pace?",
+       "en": "Shall we make up?"
+      }
+     ],
+     "needs": [
+      "b2-03",
+      "cg-07",
+      "sp-b1-l9"
+     ],
+     "scene": "b2-malinteso",
+     "inItaly": {
+      "it": "Di' a qualcuno una cosa vera che di solito tieni per te: un grazie, una scusa, un dispiacere.",
+      "en": "Tell someone a true thing you usually keep to yourself: a thank you, an apology, a hurt."
+     },
+     "anywhere": {
+      "it": "Scrivi nel diario una lite di tanto tempo fa: che cosa avresti dovuto dire? Poi dillo a voce.",
+      "en": "Write in your diary about an argument from long ago: what should you have said? Then say it aloud."
+     }
+    }
+   ]
+  },
+  {
+   "level": "C1",
+   "title": "La mia voce",
+   "english": "Saying exactly what you mean",
+   "moments": [
+    {
+     "id": "film",
+     "level": "C1",
+     "title": "Fino all'una di notte",
+     "when": "Sabato, ore 23",
+     "story": "Il film è finito da due ore e siamo ancora a tavola. «Non è che non mi sia piaciuto, è che il finale non regge.» Beatrice si scalda, io la prendo un po' in giro, lei ride. Nessuno ha ragione, ed è una delle serate più belle dell'anno.",
+     "english": "The film ended two hours ago and we're still at the table. “It's not that I didn't like it, it's that the ending doesn't hold up.” Beatrice gets heated, I tease her a little, she laughs. Nobody is right, and it's one of the best evenings of the year.",
+     "phrases": [
+      {
+       "it": "Non è che non mi sia piaciuto, è che…",
+       "en": "It's not that I didn't like it, it's that…"
+      },
+      {
+       "it": "Su questo ti do ragione, ma…",
+       "en": "I'll give you that, but…"
+      },
+      {
+       "it": "Quello che mi ha colpito è…",
+       "en": "What struck me is…"
+      }
+     ],
+     "needs": [
+      "c1-03",
+      "c1-09",
+      "c1-14-l2"
+     ],
+     "scene": "c1-cena",
+     "inItaly": {
+      "it": "Discuti di un film o di un libro per mezz'ora con chi non è d'accordo con te. Concedi almeno un punto.",
+      "en": "Argue about a film or a book for half an hour with someone who disagrees with you. Concede at least one point."
+     },
+     "anywhere": {
+      "it": "Guarda un film italiano senza sottotitoli e scrivi una recensione di dieci righe.",
+      "en": "Watch an Italian film without subtitles and write a ten-line review."
+     }
+    },
+    {
+     "id": "assemblea",
+     "level": "C1",
+     "title": "L'assemblea di condominio",
+     "when": "Martedì, ore 20:30",
+     "story": "Punto quattro all'ordine del giorno: la facciata. Volano parole grosse e preventivi. Prendo la parola, riassumo le due posizioni e propongo un compromesso. Il verbale, alla fine, chiedono a me di scriverlo: «Lei scrive meglio di noi.»",
+     "english": "Item four on the agenda: the façade. Harsh words and estimates fly. I take the floor, sum up the two positions and propose a compromise. In the end it's me they ask to write the minutes: “You write better than we do.”",
+     "phrases": [
+      {
+       "it": "Vorrei riprendere quello che diceva la signora.",
+       "en": "I'd like to pick up on what the lady was saying."
+      },
+      {
+       "it": "Se ho capito bene, le posizioni sono due.",
+       "en": "If I've understood correctly, there are two positions."
+      },
+      {
+       "it": "Propongo di metterlo a verbale.",
+       "en": "I propose we put it in the minutes."
+      }
+     ],
+     "needs": [
+      "c1-07",
+      "c1-09-l5",
+      "c1-14-l4"
+     ],
+     "scene": "c1-condominio",
+     "inItaly": {
+      "it": "Partecipa a una riunione pubblica, di quartiere o di condominio, e di' almeno una cosa.",
+      "en": "Go to a public meeting, of the neighbourhood or your building, and say at least one thing."
+     },
+     "anywhere": {
+      "it": "Ascolta venti minuti di un consiglio comunale registrato e scrivi un verbale di otto righe.",
+      "en": "Listen to twenty minutes of a recorded town council and write minutes in eight lines."
+     }
+    },
+    {
+     "id": "aumento",
+     "level": "C1",
+     "title": "Quanto valgo",
+     "when": "Venerdì, ore 11",
+     "story": "Ho preparato tre argomenti e una cifra. Lascio che finisca di parlare, poi dico con calma quello che ho fatto quest'anno. «Capisco che il momento sia delicato. Proprio per questo…» La cifra non è quella che speravo, ma quasi. E l'ho trattata io, in italiano.",
+     "english": "I've prepared three arguments and a figure. I let my manager finish, then calmly say what I have done this year. “I understand this is a delicate moment. That's exactly why…” The figure isn't what I hoped for, but nearly. And I negotiated it myself, in Italian.",
+     "phrases": [
+      {
+       "it": "Capisco che il momento sia delicato.",
+       "en": "I understand this is a delicate moment."
+      },
+      {
+       "it": "Alla luce dei risultati di quest'anno…",
+       "en": "In the light of this year's results…"
+      },
+      {
+       "it": "Potremmo venirci incontro?",
+       "en": "Could we meet halfway?"
+      }
+     ],
+     "needs": [
+      "c1-01",
+      "c1-13-l3",
+      "cg-08"
+     ],
+     "scene": "c1-trattativa",
+     "inItaly": {
+      "it": "Tratta su qualcosa di vero: un prezzo, una data, un compito. Resta gentile e non cedere subito.",
+      "en": "Negotiate over something real: a price, a date, a task. Stay polite and don't give in at once."
+     },
+     "anywhere": {
+      "it": "Scrivi in italiano tre ragioni per cui meriti un aumento, poi dille a voce senza leggere.",
+      "en": "Write three reasons in Italian why you deserve a raise, then say them aloud without reading."
+     }
+    },
+    {
+     "id": "ironia",
+     "level": "C1",
+     "title": "La battuta",
+     "when": "Lunedì, ore 11",
+     "story": "Alla macchinetta del caffè qualcuno dice: «Che organizzazione perfetta, eh?» Io aspetto un secondo e rispondo: «Svizzera.» Ridono tutti. Non l'ho tradotta, non l'ho preparata: mi è venuta in italiano. Torno alla scrivania felice come un bambino.",
+     "english": "At the coffee machine someone says: “Perfect organisation, eh?” I wait a second and answer: “Swiss.” Everyone laughs. I didn't translate it, I didn't prepare it: it came to me in Italian. I go back to my desk as happy as a child.",
+     "phrases": [
+      {
+       "it": "Eh, complimenti a chi ha avuto l'idea.",
+       "en": "Well, congratulations to whoever had that idea."
+      },
+      {
+       "it": "Per quanto ne so io…",
+       "en": "As far as I know…"
+      },
+      {
+       "it": "Non mi fare parlare, va'.",
+       "en": "Don't get me started."
+      }
+     ],
+     "needs": [
+      "c1-11",
+      "viv-c1-l4",
+      "c1-05",
+      "c1-06"
+     ],
+     "scene": "c1-macchinetta",
+     "inItaly": {
+      "it": "Fai ridere qualcuno in italiano. Va bene anche ridere di te.",
+      "en": "Make somebody laugh in Italian. Laughing at yourself counts."
+     },
+     "anywhere": {
+      "it": "Guarda dieci minuti di un comico italiano. Trova una battuta che capisci e raccontala a voce.",
+      "en": "Watch ten minutes of an Italian comedian. Find a joke you understand and tell it aloud."
+     }
+    },
+    {
+     "id": "discorso",
+     "level": "C1",
+     "title": "Due parole, davanti a tutti",
+     "when": "Sabato, ore 17",
+     "story": "La piazza è piena e il microfono fischia. Ho un foglio in tasca, ma non lo tiro fuori. Parlo del quartiere, di chi ci abita, di quello che potremmo fare insieme. A metà frase me ne rendo conto: è da stamattina che non penso in inglese.",
+     "english": "The square is full and the microphone whistles. I have a sheet of paper in my pocket, but I don't take it out. I talk about the neighbourhood, the people who live here, what we could do together. Halfway through a sentence I realise: I haven't thought in English since this morning.",
+     "phrases": [
+      {
+       "it": "Prometto che sarò breve.",
+       "en": "I promise I'll be brief."
+      },
+      {
+       "it": "Se siamo qui, è perché…",
+       "en": "If we are here, it's because…"
+      },
+      {
+       "it": "Vi lascio con una domanda.",
+       "en": "I'll leave you with a question."
+      }
+     ],
+     "needs": [
+      "sp-c1-l4",
+      "c1-12-l4",
+      "c1-14-l5"
+     ],
+     "scene": "c1-progetto",
+     "inItaly": {
+      "it": "Prendi la parola davanti ad almeno cinque persone: un brindisi, una presentazione, un saluto.",
+      "en": "Speak in front of at least five people: a toast, a presentation, a farewell."
+     },
+     "anywhere": {
+      "it": "Prepara un discorso di due minuti su una cosa a cui tieni e registralo tutto d'un fiato, senza foglio.",
+      "en": "Prepare a two-minute speech on something you care about and record it in one go, without notes."
+     }
+    }
+   ]
+  }
+ ]
+}

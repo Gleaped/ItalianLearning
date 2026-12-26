@@ -84,6 +84,12 @@ import com.gleaped.italianlearning.ui.course.UnitScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
+import com.gleaped.italianlearning.ui.life.LifeMomentScreen
+import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.PostaScreen
+import com.gleaped.italianlearning.ui.life.SayScreen
+import com.gleaped.italianlearning.ui.life.StoriesScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
 import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lookup.WordLookupHost
@@ -142,6 +148,14 @@ object Routes {
     const val DIARY = "diary"
     const val GROWTH = "growth"
     const val SESSION_END = "session-end"
+    const val LIFE = "life"
+    const val LIFE_MOMENT = "life/{momentId}"
+    /** One conversation, opened from outside its list. */
+    const val SCENE = "scene/{sceneId}"
+    const val STORIES = "stories"
+    const val POSTA = "posta?p={p}"
+    const val A_DUE = "a-due"
+    const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
     fun level(id: String) = "level/${Uri.encode(id)}"
@@ -152,6 +166,10 @@ object Routes {
     fun word(lemmaId: Long) = "word/$lemmaId"
     /** The entry with its forms first, the tables that hold [form] open. */
     fun wordForms(lemmaId: Long, form: String) = "word/$lemmaId?form=${Uri.encode(form)}"
+    fun lifeMoment(id: String) = "life/${Uri.encode(id)}"
+    fun posta(person: String = "") = "posta?p=$person"
+    fun say(query: String = "") = "say?q=${Uri.encode(query)}"
+    fun scene(id: String) = "scene/${Uri.encode(id)}"
     fun verbs(lemmaId: Long) = "verb/$lemmaId"
     fun settingsSection(id: String) = "settings/${Uri.encode(id)}"
 }
@@ -401,7 +419,35 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEndSession = { endSession() },
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
+                        onPosta = { nav.navigate(Routes.posta(it)) { launchSingleTop = true } },
+                        onLife = { id -> nav.navigate(if (id == null) Routes.LIFE else Routes.lifeMoment(id)) { launchSingleTop = true } },
                     )
+                }
+                composable(Routes.LIFE) {
+                    LifeScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.lifeMoment(it)) { launchSingleTop = true } })
+                }
+                composable(Routes.LIFE_MOMENT) { entry ->
+                    LifeMomentScreen(
+                        id = entry.arguments?.getString("momentId").orEmpty(),
+                        onBack = { nav.popBackStack() },
+                        onOpenNeed = { need ->
+                            val lesson = need.lessonId
+                            nav.navigate(if (lesson == null) Routes.unit(need.unitId) else Routes.lesson(need.unitId, lesson)) { launchSingleTop = true }
+                        },
+                        onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } },
+                        onRehearse = { nav.navigate(Routes.scene(it)) { launchSingleTop = true } },
+                    )
+                }
+                composable(Routes.A_DUE) { ADueScreen(onBack = { nav.popBackStack() }) }
+                composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
+                    PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } })
+                }
+                composable(Routes.SAY, arguments = listOf(navArgument("q") { defaultValue = "" })) { entry ->
+                    SayScreen(onBack = { nav.popBackStack() }, startQuery = entry.arguments?.getString("q").orEmpty())
+                }
+                composable(Routes.STORIES) { StoriesScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
+                composable(Routes.SCENE) { entry ->
+                    ConversationScreen(onBack = { nav.popBackStack() }, startScene = entry.arguments?.getString("sceneId"))
                 }
                 composable(Routes.SESSION_END) {
                     SessionEndScreen(
@@ -431,6 +477,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                         onOpenGrowth = { nav.navigate(Routes.GROWTH) { launchSingleTop = true } },
+                        onOpenLife = { nav.navigate(Routes.LIFE) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.GROWTH) {
@@ -486,6 +533,10 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             // A revisit chain ends back here, on the Palestra.
                             onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
                             onFluency = { go(Routes.FLUENCY) },
+                            onStories = { go(Routes.STORIES) },
+                            onSay = { go(Routes.say()) },
+                            onPosta = { go(Routes.posta()) },
+                            onADue = { go(Routes.A_DUE) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                         )
@@ -675,6 +726,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.LOOKUP) {
                     LookupScreen(
                         onBack = { nav.popBackStack() },
+                        onSay = { nav.navigate(Routes.say(it)) { launchSingleTop = true } },
                         onOpenEntry = { id, form -> nav.navigate(if (form == null) Routes.word(id) else Routes.wordForms(id, form)) },
                     )
                 }
@@ -775,6 +827,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     when (val target = link.target) {
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
+                        ReminderTarget.Say -> nav.navigate(Routes.say()) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
                         is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {

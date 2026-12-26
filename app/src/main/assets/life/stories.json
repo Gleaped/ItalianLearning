@@ -1,0 +1,420 @@
+{
+ "prompts": [
+  {
+   "id": "chi-sono",
+   "level": "A1",
+   "title": "Chi sono",
+   "question": "Chi sei? Presentati.",
+   "english": "Who are you? Introduce yourself.",
+   "points": [
+    {
+     "it": "Nome e città",
+     "en": "Name and town"
+    },
+    {
+     "it": "Che cosa fai",
+     "en": "What you do"
+    },
+    {
+     "it": "Che cosa ti piace",
+     "en": "What you like"
+    },
+    {
+     "it": "Perché studi l'italiano",
+     "en": "Why you are learning Italian"
+    }
+   ],
+   "example": "Mi chiamo Elena, ho trentadue anni e abito a Verona. Sono infermiera e lavoro in un ospedale grande. Mi piacciono i gatti, il caffè e i film vecchi. Nel tempo libero cammino molto. Studio il tedesco perché mia sorella abita a Berlino."
+  },
+  {
+   "id": "la-mia-gente",
+   "level": "A1",
+   "title": "Le persone della mia vita",
+   "question": "Chi sono le persone importanti per te?",
+   "english": "Who are the important people in your life?",
+   "points": [
+    {
+     "it": "Due o tre persone",
+     "en": "Two or three people"
+    },
+    {
+     "it": "Come si chiamano, quanti anni hanno",
+     "en": "Their names and ages"
+    },
+    {
+     "it": "Come sono",
+     "en": "What they are like"
+    },
+    {
+     "it": "Che cosa fate insieme",
+     "en": "What you do together"
+    }
+   ],
+   "example": "La mia famiglia è piccola. Mia madre si chiama Rita e ha settant'anni: è simpatica e parla con tutti. Mio fratello Luca abita a Torino e fa il cuoco. Poi c'è Paolo, il mio migliore amico. La domenica mangiamo insieme e guardiamo la partita."
+  },
+  {
+   "id": "la-mia-giornata",
+   "level": "A1",
+   "title": "Una mia giornata",
+   "question": "Com'è una tua giornata normale?",
+   "english": "What is a normal day like for you?",
+   "points": [
+    {
+     "it": "La mattina",
+     "en": "The morning"
+    },
+    {
+     "it": "Il lavoro o lo studio",
+     "en": "Work or study"
+    },
+    {
+     "it": "La sera",
+     "en": "The evening"
+    },
+    {
+     "it": "Il momento che preferisci",
+     "en": "Your favourite moment"
+    }
+   ],
+   "example": "Mi alzo alle sette e faccio colazione in piedi. Alle otto prendo l'autobus. Lavoro fino alle cinque e a pranzo mangio un panino con i colleghi. La sera cucino, leggo un po' e telefono a mia sorella. Il momento che preferisco è il primo caffè, quando la casa è ancora in silenzio."
+  },
+  {
+   "id": "dove-vivo",
+   "level": "A2",
+   "title": "Il posto dove vivo",
+   "question": "Com'è il posto dove vivi?",
+   "english": "What is the place where you live like?",
+   "points": [
+    {
+     "it": "Dov'è e com'è",
+     "en": "Where it is and what it's like"
+    },
+    {
+     "it": "Che cosa c'è vicino",
+     "en": "What is nearby"
+    },
+    {
+     "it": "Che cosa ti piace e che cosa no",
+     "en": "What you like and what you don't"
+    },
+    {
+     "it": "Com'era prima",
+     "en": "What it used to be like"
+    }
+   ],
+   "example": "Vivo in un quartiere tranquillo, a venti minuti dal centro. Sotto casa ci sono un panificio, un parco e una fermata del tram. Mi piace perché la gente si saluta ancora. Però la sera non c'è molto da fare. Quando ero piccola, qui c'erano solo campi: mio nonno ci coltivava i pomodori. Oggi al posto dei pomodori c'è un supermercato, ma il fico di mio nonno c'è ancora."
+  },
+  {
+   "id": "il-mio-lavoro",
+   "level": "A2",
+   "title": "Che cosa faccio",
+   "question": "Che lavoro fai? O che cosa studi?",
+   "english": "What work do you do? Or what do you study?",
+   "points": [
+    {
+     "it": "Che cosa fai, in parole semplici",
+     "en": "What you do, in simple words"
+    },
+    {
+     "it": "Con chi",
+     "en": "Who with"
+    },
+    {
+     "it": "Come hai cominciato",
+     "en": "How you started"
+    },
+    {
+     "it": "La parte più bella e la più noiosa",
+     "en": "The best part and the most boring one"
+    }
+   ],
+   "example": "Lavoro in un negozio di biciclette. Le vendo, ma soprattutto le riparo. Ho cominciato sei anni fa, quando ho aggiustato la bici di un vicino e lui mi ha pagato con una torta. Lavoro con altre due persone e ridiamo molto. La parte più bella è quando un bambino prova la sua prima bici. La più noiosa sono le fatture."
+  },
+  {
+   "id": "perche-italiano",
+   "level": "A2",
+   "title": "Perché l'italiano",
+   "question": "Perché impari l'italiano?",
+   "english": "Why are you learning Italian?",
+   "points": [
+    {
+     "it": "Com'è cominciato",
+     "en": "How it began"
+    },
+    {
+     "it": "Che cosa ti piace della lingua",
+     "en": "What you like about the language"
+    },
+    {
+     "it": "Che cosa è difficile",
+     "en": "What is hard"
+    },
+    {
+     "it": "Che cosa vuoi fare con l'italiano",
+     "en": "What you want to do with it"
+    }
+   ],
+   "example": "Tutto è cominciato con una canzone. L'ho sentita alla radio, non capivo niente, ma volevo sapere le parole. Così ho comprato un libro e ho imparato la prima strofa. Mi piace come suona la lingua, e gli italiani parlano anche con le mani! I verbi sono difficili, i pronomi di più. Un giorno vorrei stare a tavola con dieci persone e capire tutte le battute."
+  },
+  {
+   "id": "che-figura",
+   "level": "B1",
+   "title": "Che figura!",
+   "question": "Raccontami una volta che hai fatto una brutta figura.",
+   "english": "Tell me about a time you embarrassed yourself.",
+   "points": [
+    {
+     "it": "Dov'eri e con chi",
+     "en": "Where you were and who with"
+    },
+    {
+     "it": "Che cosa credevi",
+     "en": "What you thought was going on"
+    },
+    {
+     "it": "Che cosa è successo",
+     "en": "What happened"
+    },
+    {
+     "it": "Come è finita",
+     "en": "How it ended"
+    }
+   ],
+   "example": "Ero al matrimonio di un collega e non conoscevo quasi nessuno. A tavola una signora mi ha chiesto come trovavo il cibo. Volevo sembrare simpatico e ho detto che la pasta era scotta e che il cuoco doveva cambiare mestiere. Lei ha sorriso. Dopo un po' si è alzata, ha preso il microfono e ha ringraziato tutti: era la madre della sposa, e aveva cucinato lei. Per fortuna sapeva ridere. Da allora mi manda un messaggio ogni Natale: «Quest'anno la pasta è al dente.»"
+  },
+  {
+   "id": "il-viaggio",
+   "level": "B1",
+   "title": "Il viaggio che racconto sempre",
+   "question": "Qual è il viaggio che non dimentichi?",
+   "english": "Which trip will you never forget?",
+   "points": [
+    {
+     "it": "Dove, quando, con chi",
+     "en": "Where, when, who with"
+    },
+    {
+     "it": "Com'era il posto",
+     "en": "What the place was like"
+    },
+    {
+     "it": "L'imprevisto",
+     "en": "What went differently from the plan"
+    },
+    {
+     "it": "Che cosa ti è rimasto",
+     "en": "What has stayed with you"
+    }
+   ],
+   "example": "Tre anni fa siamo partiti per la Sardegna con una tenda e nessun programma. Il secondo giorno pioveva così forte che la strada era diventata un fiume. Ci siamo fermati davanti a una casa, l'unica con la luce accesa, e una signora ci ha fatto entrare senza chiederci niente. Ci ha dato degli asciugamani e un piatto di minestra. Abbiamo dormito in cucina, vicino al camino. Il mare l'abbiamo visto solo l'ultimo giorno. Eppure, quando mi chiedono com'è la Sardegna, io penso a quella minestra."
+  },
+  {
+   "id": "come-ci-siamo-conosciuti",
+   "level": "B1",
+   "title": "Come ci siamo conosciuti",
+   "question": "Come hai conosciuto una persona importante?",
+   "english": "How did you meet someone important to you?",
+   "points": [
+    {
+     "it": "Il primo incontro",
+     "en": "The first meeting"
+    },
+    {
+     "it": "Che cosa hai pensato",
+     "en": "What you thought"
+    },
+    {
+     "it": "Che cosa è cambiato",
+     "en": "What changed"
+    },
+    {
+     "it": "Com'è adesso",
+     "en": "What it's like now"
+    }
+   ],
+   "example": "Io e Carla ci siamo conosciute perché avevamo la stessa valigia. All'aeroporto ho preso la sua, e me ne sono accorta solo a casa, quando ho trovato dentro dodici libri di chimica. L'ho chiamata per scusarmi e lei era arrabbiatissima. Ci siamo viste in un bar per lo scambio, dovevamo restarci cinque minuti e siamo rimaste tre ore. Pensavo che fosse una persona fredda, invece è la più divertente che conosco. Oggi viaggiamo spesso insieme, con due valigie molto diverse."
+  },
+  {
+   "id": "il-mio-posto",
+   "level": "B1",
+   "title": "Un posto a cui tengo",
+   "question": "C'è un posto a cui sei legato o legata?",
+   "english": "Is there a place you are attached to?",
+   "points": [
+    {
+     "it": "Dov'è e com'è",
+     "en": "Where it is and what it's like"
+    },
+    {
+     "it": "Quando ci andavi o ci vai",
+     "en": "When you went or go there"
+    },
+    {
+     "it": "Un ricordo",
+     "en": "One memory"
+    },
+    {
+     "it": "Perché conta",
+     "en": "Why it matters"
+    }
+   ],
+   "example": "Dietro la stazione del mio paese c'è un muretto. Non ha niente di speciale: si vedono i binari, due alberi e un campo. Da ragazzi ci andavamo ogni sera, d'estate, con un gelato. Ci siamo innamorati, ci siamo lasciati, abbiamo deciso che cosa fare nella vita, tutto seduti lì. L'anno scorso ci sono tornato da solo e l'ho trovato più basso. Spero che non lo tolgano mai, perché è l'unico posto dove mi ricordo esattamente chi ero."
+  },
+  {
+   "id": "ci-credo",
+   "level": "B2",
+   "title": "Una cosa in cui credo",
+   "question": "In che cosa credi davvero?",
+   "english": "What do you really believe in?",
+   "points": [
+    {
+     "it": "La cosa, in una frase",
+     "en": "The thing, in one sentence"
+    },
+    {
+     "it": "Da dove viene",
+     "en": "Where it comes from"
+    },
+    {
+     "it": "Un esempio",
+     "en": "An example"
+    },
+    {
+     "it": "Che cosa direbbe chi non è d'accordo",
+     "en": "What someone who disagrees would say"
+    }
+   ],
+   "example": "Credo che si debba salutare chi si incontra sulle scale. Sembra una sciocchezza, e per anni lo è stata anche per me. Poi mi sono rotto una gamba, e chi mi ha portato la spesa per due mesi è stato il vicino del quarto piano, quello a cui dicevo solo buongiorno. Se non ci fossimo mai salutati, non avrebbe nemmeno saputo che esistevo. Qualcuno mi dirà che la gentilezza di facciata non serve a niente. Può darsi, ma io ho visto che la facciata, ogni tanto, ha una porta."
+  },
+  {
+   "id": "un-errore",
+   "level": "B2",
+   "title": "Un errore che mi è servito",
+   "question": "Quale errore ti ha insegnato qualcosa?",
+   "english": "Which mistake taught you something?",
+   "points": [
+    {
+     "it": "Che cosa hai fatto",
+     "en": "What you did"
+    },
+    {
+     "it": "Perché sembrava giusto",
+     "en": "Why it seemed right"
+    },
+    {
+     "it": "Le conseguenze",
+     "en": "What came of it"
+    },
+    {
+     "it": "Che cosa faresti oggi",
+     "en": "What you would do today"
+    }
+   ],
+   "example": "A venticinque anni ho rifiutato un lavoro all'estero perché avevo paura di non essere all'altezza. Mi sono detta che non era il momento, che i miei avevano bisogno di me, che ce ne sarebbero stati altri. Erano tutte scuse, e in fondo lo sapevo. Per un anno ho guardato le foto della collega che era partita al posto mio. Se potessi tornare indietro, partirei tremando, ma partirei. Da allora ho una regola: se l'unica ragione per dire di no è la paura, dico di sì e poi si vede."
+  },
+  {
+   "id": "spiegalo-a-me",
+   "level": "B2",
+   "title": "Spiegalo a chi non ne sa niente",
+   "question": "Spiegami una cosa che conosci bene.",
+   "english": "Explain something you know well.",
+   "points": [
+    {
+     "it": "Che cos'è, con un paragone",
+     "en": "What it is, with a comparison"
+    },
+    {
+     "it": "Come funziona, passo per passo",
+     "en": "How it works, step by step"
+    },
+    {
+     "it": "L'errore che fanno tutti",
+     "en": "The mistake everyone makes"
+    },
+    {
+     "it": "Perché ti appassiona",
+     "en": "Why you love it"
+    }
+   ],
+   "example": "Il lievito madre è come un animale domestico che vive in un barattolo. È fatto solo di acqua e farina, ma va nutrito: ogni settimana se ne butta via metà e si aggiunge farina fresca. Dopo qualche ora si gonfia, e a quel punto è pronto per il pane. L'errore che fanno tutti è avere fretta: vogliono una pagnotta in due ore, mentre il lievito ne chiede dodici. A me piace proprio questo. In una giornata in cui tutto deve essere fatto subito, c'è una cosa in cucina che se ne infischia."
+  },
+  {
+   "id": "da-non-perdere",
+   "level": "B2",
+   "title": "Lo devi vedere",
+   "question": "Che film o libro mi consigli, e perché?",
+   "english": "Which film or book do you recommend, and why?",
+   "points": [
+    {
+     "it": "Di che cosa parla, senza il finale",
+     "en": "What it's about, without the ending"
+    },
+    {
+     "it": "La scena che ti è rimasta",
+     "en": "The scene that stayed with you"
+    },
+    {
+     "it": "Un difetto",
+     "en": "One flaw"
+    },
+    {
+     "it": "A chi piacerebbe",
+     "en": "Who would like it"
+    }
+   ],
+   "example": "È la storia di un uomo che ripara orologi e di una ragazza che arriva sempre in ritardo. Detto così sembra una commedia leggera, e per la prima mezz'ora lo è. Poi lui smette di sentire il ticchettio, e il film cambia passo. C'è una scena in cui lei gli tiene la mano sul polso perché possa contare i secondi: al cinema non respirava nessuno. Il finale, secondo me, è un po' troppo spiegato. Te lo consiglio lo stesso, soprattutto se hai qualcuno che aspetti da tanto."
+  },
+  {
+   "id": "la-mia-idea",
+   "level": "C1",
+   "title": "L'idea che difendo",
+   "question": "Su che cosa non sei d'accordo con quasi nessuno?",
+   "english": "What do you disagree about with almost everyone?",
+   "points": [
+    {
+     "it": "La tesi, senza giri di parole",
+     "en": "The claim, plainly"
+    },
+    {
+     "it": "L'obiezione più forte",
+     "en": "The strongest objection"
+    },
+    {
+     "it": "Perché non ti convince del tutto",
+     "en": "Why it doesn't quite convince you"
+    },
+    {
+     "it": "Che cosa concedi",
+     "en": "What you concede"
+    }
+   ],
+   "example": "Sono convinta che la puntualità sia sopravvalutata. Non parlo dei treni, ci mancherebbe: parlo delle cene, delle visite, di tutto ciò che non ha un binario. Mi si obietta che arrivare in ritardo significa mancare di rispetto, ed è un argomento serio. Eppure le serate che ricordo sono quelle in cui qualcuno è arrivato tardi perché aveva aiutato uno sconosciuto, o perché non riusciva a staccarsi da un libro. Il rispetto, per come la vedo io, sta in quello che si porta, non nell'ora in cui si suona. Detto questo, se cucino io il risotto, siate puntuali."
+  },
+  {
+   "id": "la-mia-vita",
+   "level": "C1",
+   "title": "La mia vita in due minuti",
+   "question": "Raccontami come sei arrivato o arrivata fin qui.",
+   "english": "Tell me how you got to where you are.",
+   "points": [
+    {
+     "it": "Da dove parti",
+     "en": "Where you start from"
+    },
+    {
+     "it": "Il bivio",
+     "en": "The turning point"
+    },
+    {
+     "it": "Chi ti ha cambiato",
+     "en": "Who changed you"
+    },
+    {
+     "it": "Che cosa cerchi adesso",
+     "en": "What you are looking for now"
+    }
+   ],
+   "example": "Sono nato in un paese in cui tutti sapevano già che cosa avrei fatto: il negozio di mio padre, come mio padre e come suo padre. Fino a vent'anni l'ho creduto anch'io. Poi è arrivata una supplente di storia, tre mesi in tutto, che un giorno mi ha chiesto: «E a te, che cosa piacerebbe?» Non me l'aveva mai chiesto nessuno. Ci ho messo due anni a rispondere, e la risposta mi ha portato in tre città e in altrettanti mestieri. Mio padre ha chiuso il negozio l'anno in cui ho aperto il mio studio, e il primo tavolo me l'ha costruito lui. Se oggi cerco qualcosa, è di fare la stessa domanda a chi se l'aspetta meno."
+  }
+ ]
+}

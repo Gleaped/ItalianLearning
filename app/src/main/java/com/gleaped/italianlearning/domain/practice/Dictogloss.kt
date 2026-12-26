@@ -32,7 +32,7 @@ object Dictogloss {
     private val LEVEL_IN_ID = Regex("-(a1|a2|b1|b2|c1)-")
 
     /** Words that carry little meaning on their own; recall is scored on the rest. */
-    private val FUNCTION_WORDS = setOf(
+    internal val FUNCTION_WORDS = setOf(
         "il", "lo", "la", "i", "gli", "le", "l", "un", "uno", "una", "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
         "e", "o", "ma", "che", "non", "si", "mi", "ti", "ci", "vi", "ne", "del", "della", "dei", "delle", "degli", "dello",
         "al", "alla", "ai", "alle", "agli", "allo", "dal", "dalla", "nel", "nella", "nei", "nelle", "sul", "sulla", "è",
