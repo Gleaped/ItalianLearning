@@ -69,7 +69,106 @@ object SameAnswer {
     )
     private val ELIDED_BEFORE_E = mapOf("come" to "com'", "dove" to "dov'")
 
-    private val SYNONYMS = mapOf("adesso" to "ora", "soltanto" to "solo", "solamente" to "solo")
+    /** Words that translators swap freely in the same sentence, form by form; every one is read as the first of its group. */
+    private val SYNONYMS: Map<String, String> = """
+        ora adesso
+        solo soltanto solamente
+        qui qua
+        lì là
+        niente nulla
+        davvero veramente
+        ma però
+        insieme assieme
+        oppure o
+        subito immediatamente
+        abbastanza piuttosto
+        perfino persino
+        foto fotografia
+        bici bicicletta
+        televisione tv tele
+        aereo aeroplano
+        pianoforte piano
+        medico dottore
+        malato ammalato
+        malata ammalata
+        stanza camera
+        stanze camere
+        posto luogo
+        momento attimo
+        felice contento contenta
+        felici contenti contente
+        caro costoso
+        cara costosa
+        cari costosi
+        care costose
+        dimenticato scordato
+        cominciato iniziato
+        comincio inizio
+        cominci inizi
+        comincia inizia
+        cominciamo iniziamo
+        cominciate iniziate
+        cominciano iniziano
+        cominciare iniziare
+        comincerò inizierò
+        comincerà inizierà
+        mandato inviato spedito
+        mandare inviare spedire
+        mando invio spedisco
+        comprato acquistato
+        comprare acquistare
+        capito compreso
+        capire comprendere
+        capisco comprendo
+        usare utilizzare
+        usato utilizzato
+        rimasto restato
+        rimasta restata
+        rimasti restati
+        rimaste restate
+        rimanere restare
+        rimango resto
+        rimani resti
+        rimane resta
+        rimaniamo restiamo
+        rimangono restano
+        rimarrò resterò
+        rimarrà resterà
+        rimarremo resteremo
+        tornato ritornato
+        tornata ritornata
+        tornati ritornati
+        tornare ritornare
+        sembra pare
+        dispiace spiace
+        chiedere domandare
+        chiesto domandato
+    """.trim().lines().map { it.trim().split(" ") }.flatMap { group -> group.drop(1).map { it to group.first() } }.toMap()
+
+    /** "abito a Roma", "vivo con mia sorella": the same only where somebody has a home, not in "vivo una bella vita". */
+    private val LIVING = mapOf(
+        "vivo" to "abito", "vivi" to "abiti", "vive" to "abita", "viviamo" to "abitiamo", "vivete" to "abitate", "vivono" to "abitano", "vivere" to "abitare",
+        "vivevo" to "abitavo", "vivevi" to "abitavi", "viveva" to "abitava", "vivevamo" to "abitavamo", "vivevano" to "abitavano", "vissuto" to "abitato",
+    )
+    private val AT_HOME = setOf("a", "in", "qui", "qua", "lì", "là", "con", "da", "vicino", "al", "alla", "nel", "nella", "ancora", "insieme", "fuori")
+
+    /** Several words for one: "questa sera", "tutti i giorni", "la prossima settimana". */
+    private val PHRASES: List<Pair<List<String>, List<String>>> = listOf(
+        "questa sera" to "stasera", "questa mattina" to "stamattina", "questa notte" to "stanotte", "tutti i giorni" to "ogni giorno", "tutte le sere" to "ogni sera", "tutte le mattine" to "ogni mattina",
+        "la prossima settimana" to "la settimana prossima", "il prossimo mese" to "il mese prossimo", "il prossimo anno" to "l' anno prossimo", "la scorsa settimana" to "la settimana scorsa",
+        "lo scorso anno" to "l' anno scorso", "lo scorso mese" to "il mese scorso", "alla prossima settimana" to "alla settimana prossima", "che cosa" to "cosa", "via mail" to "per email", "via email" to "per email", "per mail" to "per email",
+        "l' auto" to "la macchina", "un' auto" to "una macchina", "dell' auto" to "della macchina", "nell' auto" to "nella macchina", "mia auto" to "mia macchina", "tua auto" to "tua macchina", "in auto" to "in macchina",
+        "l' hotel" to "l' albergo", "un hotel" to "un albergo", "in hotel" to "in albergo", "all' hotel" to "all' albergo",
+    ).map { (from, to) -> from.split(" ") to to.split(" ") }
+
+    private fun phrases(words: List<String>): List<String> {
+        var out = words
+        for ((from, to) in PHRASES) {
+            val at = (0..out.size - from.size).firstOrNull { out.subList(it, it + from.size) == from } ?: continue
+            out = out.take(at) + to + out.drop(at + from.size)
+        }
+        return out
+    }
     private val PLEASE = setOf("piacere", "cortesia")
 
     /** Time words and politeness that may open or close a sentence without changing it. */
@@ -80,7 +179,7 @@ object SameAnswer {
     )
 
     private fun italian(text: String, freedom: Freedom): List<String> {
-        val raw = AnswerDiff.words(text).map { it.key }
+        val raw = AnswerDiff.words(text).map { it.key }.let { if (freedom == Freedom.MEANING) phrases(it) else it }
         var out = raw.mapIndexed { i, w ->
             val next = raw.getOrNull(i + 1)
             val vowel = next != null && next.first() in VOWELS
@@ -90,6 +189,7 @@ object SameAnswer {
                 vowel && w in ELIDED -> ELIDED.getValue(w)
                 w in ELIDED_BEFORE_E && next != null && next in setOf("è", "e", "era", "erano", "eri") -> ELIDED_BEFORE_E.getValue(w)
                 freedom == Freedom.MEANING && w == "ora" && raw.getOrNull(i - 1)?.trimEnd('\'') in setOf("un", "l", "all", "che", "mezz", "dell") -> w
+                freedom == Freedom.MEANING && w in LIVING && (next == null || next in AT_HOME) -> LIVING.getValue(w)
                 freedom == Freedom.MEANING && w in SYNONYMS -> SYNONYMS.getValue(w)
                 freedom == Freedom.MEANING && w in PLEASE && raw.getOrNull(i - 1) == "per" -> "favore"
                 else -> w
