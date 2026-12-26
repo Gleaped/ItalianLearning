@@ -85,6 +85,7 @@ object WhatsNew {
         WhatsNewNote(101, "New: Dal mondo, in Pratica, Leggere e ascoltare. Bring any Italian here and understand it: share a page from your browser with Leggi in Italiano, paste a message or lyrics, or open the subtitles of a film. You see how much of it you know, which words to learn first, and can have it read aloud. And in other apps, select a word and tap Cerca in Italiano to look it up."),
         WhatsNewNote(102, "New: Italiano vero, in Pratica, Leggere e ascoltare. Podcasts, radio, series and read-aloud novels for your level, what your ear will meet in each and how to use it. Come back and say how much you followed: the app counts your hours and tells you when to try something harder."),
         WhatsNewNote(103, "New: Parole piccole, in Pratica, Leggere e ascoltare. When Italians speak fast it is the little words that vanish: gliel'ho, ce n'è, me lo. Hear a sentence, write only those, and the next ones come a little quicker."),
+        WhatsNewNote(104, "New: A tavola, in Pratica, Leggere e ascoltare. Twelve meals with the same family, from a birthday cake at A1 to a polite war over the broth at C1. Six voices, one table: follow who says what and what they mean, then somebody turns to you."),
     )
 
     /** The newest note the learner has not dismissed yet. */

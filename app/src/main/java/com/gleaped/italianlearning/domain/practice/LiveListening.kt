@@ -113,7 +113,7 @@ object LiveListening {
     }
 
     /** The Italian inside an English note, in quotation marks. */
-    private fun quoted(note: String): String =
+    internal fun quoted(note: String): String =
         note.split('*').mapIndexed { i, part -> if (i % 2 == 1) "«$part»" else part }.joinToString("")
 
     /** A round: pieces due again first, then new ones, those of the learner's [level] before the rest; never harder than one level up. */

@@ -128,6 +128,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   word). A shared address is fetched by the phone itself and its paragraphs taken out (`domain/reading/OutsideText.kt`); nothing
   is sent anywhere else. It shows the share of known words, the new words worth knowing first, and short pages to read or hear.
   Texts are kept in `outside.json` and in backups; pages read count in Progressi.
+- **A tavola** — in Pratica → Leggere e ascoltare: twelve meals with the same six people, each always with the same voice, talking
+  across one another at a table (`assets/practice/tavolata.txt`, `domain/practice/TableTalk.kt`; mixed like Dal vivo). Questions on
+  who said what and what was meant, the words with their speakers, and at the end somebody asks the learner something.
 - **Parole piccole** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: a sentence is heard, its run of
   articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
   spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in

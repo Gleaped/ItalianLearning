@@ -131,6 +131,7 @@ object Routes {
     const val LIVE = "live"
     const val REAL = "real"
     const val SMALL = "small"
+    const val TABLE = "table"
     const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
@@ -499,6 +500,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onOutside = { go(Routes.OUTSIDE) },
                             onReal = { go(Routes.REAL) },
                             onSmall = { go(Routes.SMALL) },
+                            onTable = { go(Routes.TABLE) },
                         )
                     }
                 }
@@ -507,6 +509,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.TABLE) {
+                    com.gleaped.italianlearning.ui.practice.TableScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.SMALL) {
                     com.gleaped.italianlearning.ui.practice.SmallWordsScreen(

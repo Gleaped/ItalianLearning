@@ -89,6 +89,7 @@ fun PracticeHubScreen(
     onOutside: () -> Unit = {},
     onReal: () -> Unit = {},
     onSmall: () -> Unit = {},
+    onTable: () -> Unit = {},
     onWalk: () -> Unit,
     onVerbs: () -> Unit,
     onPronouns: () -> Unit,
@@ -151,6 +152,7 @@ fun PracticeHubScreen(
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
+        add(Drill("A tavola", "A family at dinner, all talking at once, and you among them", "5 min", onTable))
         add(Drill("Parole piccole", "Catch the little words that vanish when people talk fast", "3 min", onSmall))
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
         add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
