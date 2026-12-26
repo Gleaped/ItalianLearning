@@ -311,6 +311,17 @@
      "reply": [
       "Perfetto!"
      ]
+    },
+    {
+     "match": [
+      "tè",
+      "acqua",
+      "succo"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto!"
+     ]
     }
    ],
    "reprompt": [

@@ -95,6 +95,7 @@ object WhatsNew {
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
         WhatsNewNote(82, "New: the app opens faster, and Oggi shows its plan at once, complete. The dictionary finds the everyday word first when you type English: receipt gives scontrino, to miss gives mancare."),
         WhatsNewNote(83, "New: the check of your own texts sees much more: a lost accent (perche, non e vero, c'e), a missing article (ho perso mio libro), quello libro, una rossa macchina, sono visto un film. It was tried on half a million correct sentences, so that it leaves good Italian alone."),
+        WhatsNewNote(84, "New: the people in Conversazione understand far more answers. All 58 scenes were tried with 700 replies nobody had planned: un chilo di pomodori, perché no, preferisco un tè. And your questions get a real answer more often."),
     )
 
     /** The newest note the learner has not dismissed yet. */

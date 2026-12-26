@@ -307,7 +307,16 @@
       "a più tardi",
       "capito",
       "ho capito",
-      "grazie"
+      "grazie",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "bye"
     }
@@ -336,6 +345,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "a che ora ci vediamo",
+    "dove ci vediamo",
+    "dove ci troviamo"
+   ],
+   "say": [
+    "Davanti al cinema, dieci minuti prima del film."
+   ]
+  },
   {
    "match": [
     "che film",

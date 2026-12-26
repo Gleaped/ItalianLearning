@@ -265,7 +265,18 @@
       "buongiorno",
       "buona",
       "ciao",
-      "mille"
+      "mille",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -305,6 +316,27 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "dove si compra il biglietto",
+    "dove compro il biglietto",
+    "biglietto"
+   ],
+   "say": [
+    "Il biglietto si compra al bar o in tabaccheria."
+   ]
+  },
+  {
+   "match": [
+    "dov'è la fermata",
+    "dove è la fermata",
+    "dove si prende l'autobus",
+    "dove prendo l'autobus"
+   ],
+   "say": [
+    "La fermata è qui davanti, dall'altra parte della strada."
+   ]
+  },
   {
    "match": [
     "biglietto",

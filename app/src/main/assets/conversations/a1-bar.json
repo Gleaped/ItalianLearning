@@ -301,7 +301,15 @@
       "cornetto",
       "panino",
       "brioche",
-      "vorrei"
+      "vorrei",
+      "perché no",
+      "tramezzino",
+      "toast",
+      "pizzetta",
+      "torta",
+      "biscotti",
+      "biscotto",
+      "anche"
      ],
      "next": "pay",
      "reply": [
@@ -456,7 +464,17 @@
       "ciao",
       "buona giornata",
       "grazie",
-      "buongiorno"
+      "buongiorno",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -496,6 +514,16 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "consigli",
+    "mi consiglia",
+    "cosa è buono"
+   ],
+   "say": [
+    "I cornetti alla crema: sono buonissimi!"
+   ]
+  },
   {
    "match": [
     "quanto costa un panino",
@@ -573,7 +601,8 @@
         "sì",
         "certo",
         "va bene",
-        "volentieri"
+        "volentieri",
+        "perché no"
        ],
        "next": "pay",
        "reply": [

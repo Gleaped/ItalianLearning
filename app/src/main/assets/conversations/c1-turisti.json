@@ -83,7 +83,9 @@
       "buona idea",
       "ottima idea",
       "sensato",
-      "ragionevole"
+      "ragionevole",
+      "finalmente",
+      "era ora"
      ],
      "next": "pro1",
      "reply": [
@@ -588,7 +590,9 @@
       "fila",
       "colpevole",
       "come tutti",
-      "purtroppo"
+      "purtroppo",
+      "lo ammetto",
+      "ammetto di sì"
      ],
      "next": "common",
      "reply": [

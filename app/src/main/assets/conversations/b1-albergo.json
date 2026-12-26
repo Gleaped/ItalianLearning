@@ -65,7 +65,10 @@
      "match": [
       "pronto",
       "buongiorno",
-      "salve"
+      "salve",
+      "chiamo",
+      "informazione",
+      "informazioni"
      ],
      "next": "what",
      "reply": [
@@ -94,7 +97,11 @@
       "prenotare",
       "prenotazione",
       "vorrei",
-      "posto"
+      "posto",
+      "prezzi",
+      "prezzo",
+      "quanto costa",
+      "due persone"
      ],
      "next": "type"
     }
@@ -115,7 +122,11 @@
    "expect": [
     {
      "match": [
-      "singola"
+      "singola",
+      "da solo",
+      "da sola",
+      "sono solo",
+      "sono sola"
      ],
      "next": "nights",
      "reply": [
@@ -125,7 +136,11 @@
     },
     {
      "match": [
-      "doppia"
+      "doppia",
+      "due letti",
+      "letti separati",
+      "due persone",
+      "siamo in due"
      ],
      "next": "nights",
      "reply": [
@@ -239,7 +254,12 @@
       "notte",
       "notti",
       "giorni",
-      "settimana"
+      "settimana",
+      "fino a",
+      "lunedì",
+      "domenica",
+      "weekend",
+      "fine settimana"
      ],
      "next": "price",
      "reply": [
@@ -339,6 +359,23 @@
      "reply": [
       "Va bene, nessun problema."
      ]
+    },
+    {
+     "match": [
+      "celiaco",
+      "celiaca",
+      "glutine",
+      "allergico",
+      "allergica",
+      "vegano",
+      "vegana",
+      "lattosio",
+      "intollerante"
+     ],
+     "next": "name",
+     "reply": [
+      "Va bene, nessun problema."
+     ]
     }
    ],
    "reprompt": [
@@ -374,7 +411,10 @@
       "d'accordo",
       "ottimo",
       "benissimo",
-      "grazie"
+      "grazie",
+      "accetto",
+      "gentile",
+      "prenoto"
      ],
      "next": "name",
      "reply": [
@@ -526,7 +566,18 @@
       "buongiorno",
       "buona",
       "ciao",
-      "presto"
+      "presto",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }

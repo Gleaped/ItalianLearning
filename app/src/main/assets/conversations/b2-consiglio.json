@@ -33,7 +33,14 @@
       "che hai",
       "faccia",
       "raccontami",
-      "dimmi"
+      "dimmi",
+      "stanca",
+      "aria",
+      "vedo",
+      "mi racconti",
+      "parlarne",
+      "posso aiutarti",
+      "tutto a posto"
      ],
      "next": "problem",
      "reply": [
@@ -196,7 +203,15 @@
       "coraggio",
       "dai",
       "forza",
-      "sono qui"
+      "sono qui",
+      "andrà bene",
+      "vedrai",
+      "andrà tutto bene",
+      "ce la fai",
+      "buona fortuna",
+      "niente",
+      "facci sapere",
+      "tienimi"
      ],
      "next": "bye"
     }

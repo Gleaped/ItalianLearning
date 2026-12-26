@@ -34,6 +34,51 @@
    "expect": [
     {
      "match": [
+      "chilo mele",
+      "chili mele",
+      "etti mele",
+      "etto mele",
+      "chilo pere",
+      "chili pere",
+      "etti pere",
+      "etto pere",
+      "chilo arance",
+      "chili arance",
+      "etti arance",
+      "etto arance",
+      "chilo fragole",
+      "chili fragole",
+      "etti fragole",
+      "etto fragole",
+      "chilo pomodori",
+      "chili pomodori",
+      "etti pomodori",
+      "etto pomodori",
+      "chilo pesche",
+      "chili pesche",
+      "etti pesche",
+      "etto pesche",
+      "chilo banane",
+      "chili banane",
+      "etti banane",
+      "etto banane",
+      "chilo uva",
+      "chili uva",
+      "etti uva",
+      "etto uva",
+      "chilo ciliegie",
+      "chili ciliegie",
+      "etti ciliegie",
+      "etto ciliegie"
+     ],
+     "next": "more",
+     "reply": [
+      "Ottima scelta: oggi è tutto freschissimo."
+     ],
+     "capture": "fruit"
+    },
+    {
+     "match": [
       "mele",
       "pere",
       "arance",
@@ -74,6 +119,48 @@
     "Abbiamo mele, pere, arance e fragole di stagione. Cosa prende?"
    ],
    "expect": [
+    {
+     "match": [
+      "chilo mele",
+      "chili mele",
+      "etti mele",
+      "etto mele",
+      "chilo pere",
+      "chili pere",
+      "etti pere",
+      "etto pere",
+      "chilo arance",
+      "chili arance",
+      "etti arance",
+      "etto arance",
+      "chilo fragole",
+      "chili fragole",
+      "etti fragole",
+      "etto fragole",
+      "chilo pomodori",
+      "chili pomodori",
+      "etti pomodori",
+      "etto pomodori",
+      "chilo pesche",
+      "chili pesche",
+      "etti pesche",
+      "etto pesche",
+      "chilo banane",
+      "chili banane",
+      "etti banane",
+      "etto banane",
+      "chilo uva",
+      "chili uva",
+      "etti uva",
+      "etto uva",
+      "chilo ciliegie",
+      "chili ciliegie",
+      "etti ciliegie",
+      "etto ciliegie"
+     ],
+     "next": "more",
+     "capture": "fruit"
+    },
     {
      "match": [
       "mele",
@@ -224,7 +311,16 @@
       "uva",
       "pesche",
       "cipolle",
-      "carote"
+      "carote",
+      "prezzemolo",
+      "basilico",
+      "aglio",
+      "melanzane",
+      "peperoni",
+      "spinaci",
+      "finocchi",
+      "fagiolini",
+      "sedano"
      ],
      "next": "extra",
      "reply": [
@@ -237,7 +333,9 @@
       "basta",
       "niente",
       "tutto",
-      "grazie"
+      "grazie",
+      "a posto",
+      "così"
      ],
      "next": "pay"
     }

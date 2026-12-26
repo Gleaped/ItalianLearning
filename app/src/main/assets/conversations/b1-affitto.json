@@ -47,6 +47,17 @@
    "expect": [
     {
      "match": [
+      "animali",
+      "animale",
+      "cane",
+      "cani",
+      "gatto",
+      "gatti"
+     ],
+     "next": "pets"
+    },
+    {
+     "match": [
       "quanto",
       "costa",
       "prezzo",
@@ -109,11 +120,26 @@
     },
     {
      "match": [
+      "animali",
+      "animale",
+      "cane",
+      "cani",
+      "gatto",
+      "gatti"
+     ],
+     "next": "pets"
+    },
+    {
+     "match": [
       "caro",
       "sconto",
       "meno",
       "trattare",
-      "trattabile"
+      "trattabile",
+      "troppo per me",
+      "un po' troppo",
+      "tanto",
+      "troppo"
      ],
      "next": "discount"
     },
@@ -191,7 +217,8 @@
       "passare",
       "sì",
       "volentieri",
-      "certo"
+      "certo",
+      "perché no"
      ],
      "next": "visit"
     }
@@ -221,7 +248,13 @@
       "passare",
       "sì",
       "volentieri",
-      "certo"
+      "certo",
+      "perché no",
+      "cane",
+      "gatto",
+      "tranquillo",
+      "tranquilla",
+      "bene"
      ],
      "next": "visit"
     },
@@ -230,7 +263,9 @@
       "no",
       "volevo solo sapere",
       "ci penso",
-      "ci devo pensare"
+      "ci devo pensare",
+      "troppo piccolo",
+      "non va bene"
      ],
      "next": "noDeal"
     }
@@ -271,7 +306,8 @@
       "sì",
       "volentieri",
       "certo",
-      "va bene"
+      "va bene",
+      "perché no"
      ],
      "next": "visit"
     }
@@ -614,7 +650,8 @@
         "arrivo",
         "a che ora",
         "posso",
-        "dopo il lavoro"
+        "dopo il lavoro",
+        "perché no"
        ],
        "next": "name",
        "reply": [
@@ -659,7 +696,8 @@
         "grazie",
         "perfetto",
         "sabato",
-        "benissimo"
+        "benissimo",
+        "perché no"
        ],
        "next": "name",
        "reply": [

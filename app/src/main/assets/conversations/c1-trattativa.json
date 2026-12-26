@@ -31,9 +31,26 @@
       "paga",
       "salario",
       "promozione",
-      "soldi"
+      "soldi",
+      "parlare aumento",
+      "parlare stipendio",
+      "parlare contratto",
+      "momento aumento",
+      "momento stipendio"
      ],
      "next": "why"
+    },
+    {
+     "match": [
+      "avermi ricevuto",
+      "ringrazio",
+      "quarto d'ora",
+      "un momento",
+      "minuti",
+      "disturbo",
+      "tempo"
+     ],
+     "next": "ask"
     },
     {
      "match": [
@@ -174,7 +191,11 @@
       "no",
       "quattro per cento",
       "cinque per cento",
-      "da casa"
+      "da casa",
+      "poco",
+      "mi sembra poco",
+      "speravo",
+      "mi aspettavo di più"
      ],
      "next": "extras"
     },
@@ -192,7 +213,9 @@
       "purché",
       "iscritto",
       "revisione",
-      "giugno"
+      "giugno",
+      "poco accetto",
+      "ma accetto"
      ],
      "next": "close"
     }
@@ -246,7 +269,13 @@
       "affare fatto",
       "volentieri",
       "ottimo",
-      "ragionevole"
+      "ragionevole",
+      "perché no",
+      "mi farebbe comodo",
+      "comodo",
+      "ottima idea",
+      "mi piacerebbe",
+      "apprezzo"
      ],
      "next": "close"
     }
