@@ -121,6 +121,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Dillo con altre parole** — in Pratica → Parlare, and in the plan by turns with *Reagisci al volo*: a word in English, to be
   described in Italian until Chiara or Marco guesses it. What is said adds up over the turns; half a description gets a wrong
   guess, no clue gets a question. `domain/conversation/Describing.kt`, 125 words in `assets/practice/describe.txt`.
+- **La tua mossa** — in Pratica → Parlare and in the plan: the phrases that steer a talk. The screen names a move (agree, disagree,
+  buy time, ask what was meant, check, say no, break in, change the subject, take your leave, keep them talking), somebody
+  speaks, and the learner makes it. `domain/practice/Moves.kt`, 80 lines in `assets/practice/moves.txt`.
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.

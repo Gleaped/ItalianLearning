@@ -80,6 +80,7 @@ class GuidedSessionTest {
         assertEquals("r1", later[2][1].lessonId)
         assertEquals("s1e1", later[6][1].lessonId)
         assertEquals("describe", later[6].last().route)
+        assertEquals("moves", DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 6 + 2 * DayPlan.TURNS)).last().route)
         // A lesson added behind the learner is something new for the day of older questions.
         val added = DayPlan.plan(SessionLength.NORMAL, busy.copy(round = 4, reviewReady = 6, addedLesson = lesson.copy(id = "new")))
         assertTrue(added.toString(), added.any { it.lessonId == "new" })
@@ -425,7 +426,7 @@ class GuidedSessionTest {
     fun aLittleMoreIsNotAlwaysTheSame() {
         val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "Fai tu le domande", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai tu le domande", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

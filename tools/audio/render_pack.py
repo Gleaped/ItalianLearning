@@ -571,8 +571,8 @@ def collect_practice(out: Lines):
                 out.add(line.split("|")[1].strip())
                 out.add(line.split("|")[4].strip())
     # Reagisci al volo: what one is told, and the two reactions shown (Reactions.parse).
-    f = practice / "reactions.txt"
-    if f.exists():
+    # and La tua mossa, whose lines are written the same way (Moves.parse).
+    for f in [practice / "reactions.txt", practice / "moves.txt"]:
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#") and line.count("|") == 5:
                 fields = line.split("|")

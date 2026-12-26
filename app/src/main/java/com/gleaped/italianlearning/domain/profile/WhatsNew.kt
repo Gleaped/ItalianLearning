@@ -83,6 +83,7 @@ object WhatsNew {
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
         WhatsNewNote(111, "New: Fai tu le domande, in Pratica, Parlare. In the scenes people ask and you answer; here you lead. Fourteen people to get to know, six things to find out about each, and only your own questions to do it with."),
         WhatsNewNote(112, "New: Dillo con altre parole, also in Parlare. You see a word in English and describe it in Italian until Chiara or Marco guesses it, which is what keeps a real conversation going when a word is missing. Both take turns in the plan of the day."),
+        WhatsNewNote(113, "New: La tua mossa, in Parlare too: the small phrases that steer a conversation. Agree, disagree politely, buy time, break in, change the subject, take your leave, each at the moment it is needed."),
     )
 
     /** The newest note the learner has not dismissed yet. */

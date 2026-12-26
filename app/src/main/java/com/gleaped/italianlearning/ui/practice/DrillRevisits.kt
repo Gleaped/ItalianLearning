@@ -24,7 +24,7 @@ val MemoryDrill.daily: DailyDrill?
         MemoryDrill.FAMILIES -> DailyDrill.FAMILIES
         MemoryDrill.FORMAL -> DailyDrill.FORMAL
         MemoryDrill.VERBS -> DailyDrill.VERBS
-        MemoryDrill.REACTIONS, MemoryDrill.PEOPLE, MemoryDrill.DESCRIBE -> null
+        MemoryDrill.REACTIONS, MemoryDrill.PEOPLE, MemoryDrill.DESCRIBE, MemoryDrill.MOVES -> null
     }
 
 /**
