@@ -286,6 +286,19 @@ class LearningRepository(private val db: AppDatabase) {
         )
     }
 
+    /** A sentence the learner looked for and found ([com.gleaped.italianlearning.domain.life.Gaps]): a card that asks for the Italian. */
+    suspend fun addOwnSentence(gap: com.gleaped.italianlearning.domain.life.Gap) {
+        val id = com.gleaped.italianlearning.domain.life.Gaps.cardId(gap)
+        // A new answer for the same English takes the place of the old card.
+        srs.delete(id, id)
+        srs.insertIfAbsent(listOf(newCard(id, gap.italian, gap.english, null, com.gleaped.italianlearning.domain.life.Gaps.UNIT_ID)))
+    }
+
+    suspend fun removeOwnSentence(gap: com.gleaped.italianlearning.domain.life.Gap) {
+        val id = com.gleaped.italianlearning.domain.life.Gaps.cardId(gap)
+        srs.delete(id, id)
+    }
+
     /** Adds core-word cards (see [CoreDeck]); cards already in the deck are left alone. */
     suspend fun addCoreWords(rows: List<com.gleaped.italianlearning.domain.dictionary.LemmaRow>) {
         val cards = rows.mapNotNull { row ->

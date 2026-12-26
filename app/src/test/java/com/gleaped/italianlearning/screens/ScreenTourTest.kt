@@ -46,6 +46,10 @@ import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.SayScreen
+import com.gleaped.italianlearning.ui.life.StoriesScreen
+import com.gleaped.italianlearning.domain.life.Gap
+import com.gleaped.italianlearning.domain.life.MyStory
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
 import com.gleaped.italianlearning.ui.progress.VoiceScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
@@ -313,6 +317,22 @@ class ScreenTourTest {
         show(app) { LifeMomentScreen(id = "casa", onBack = {}, onOpenNeed = {}, onRehearse = {}) }
         shot("life-moment")
         scrollShot("life-moment-lower")
+        show(app) { StoriesScreen(onBack = {}) }
+        shot("stories")
+        runBlocking { app.container.stories.put(MyStory("il-viaggio", "Il viaggio che racconto sempre", STORY, stage = 1)) }
+        show(app) { StoriesScreen(onBack = {}, startStory = "il-viaggio") }
+        shot("story-telling")
+        show(app) { StoriesScreen(onBack = {}, startStory = "che-figura") }
+        shot("story-writing")
+        show(app) { SayScreen(onBack = {}, startQuery = "I'm running late") }
+        Thread.sleep(6000)
+        shot("say")
+        runBlocking {
+            app.container.gaps.put(Gap(1, "It's not my fault", "Non è colpa mia.", 0))
+            app.container.gaps.put(Gap(2, "I was about to call you", "", 0))
+        }
+        show(app) { SayScreen(onBack = {}) }
+        shot("say-list")
         show(app, fontScale = LARGE) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         shot("large-progress")
         show(app, fontScale = LARGE) { SettingsScreen(section = "audio") }
@@ -383,6 +403,7 @@ class ScreenTourTest {
 
     private companion object {
         const val LARGE = 1.6f
+        const val STORY = "Tre anni fa siamo partiti per la Sardegna con una tenda. Il secondo giorno pioveva così forte che la strada era diventata un fiume. Una signora ci ha fatto entrare in casa senza chiederci niente."
         const val MISTAKE_UNIT = "b1-01"
         const val MISTAKE_LESSON = "b1-01-l3"
         const val MISTAKE_INDEX = 7

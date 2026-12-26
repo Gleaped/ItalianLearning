@@ -97,6 +97,25 @@ fun SayWhatYouWroteCard(written: String, words: Int) {
     )
 }
 
+/** "Le tue storie": tell a story of one's own; [onTold] when a take is finished. A new [key] starts afresh. */
+@Composable
+fun TellStoryCard(text: String, words: Int, key: String, onTold: () -> Unit) {
+    val task = remember(words) {
+        ExamTask(kind = "text", title = "Raccontala", examiner = emptyList(), minSeconds = secondsToSay(words), maxSeconds = 240)
+    }
+    androidx.compose.runtime.key(key) {
+        TellItCard(
+            task = task,
+            fileName = "story.m4a",
+            invitation = "Tell it aloud and listen back. The recording stays on the phone and goes when you leave.",
+            cue = "Come se parlassi con una persona.",
+            compareLabel = "Compare with my text",
+            original = { Text(text, style = MaterialTheme.typography.bodyLarge) },
+            onTold = onTold,
+        )
+    }
+}
+
 /**
  * Tell something aloud, listen to yourself and compare with the [original]. The recording stays on
  * the phone and is deleted on leaving. Never scored.
@@ -109,6 +128,7 @@ private fun TellItCard(
     cue: String,
     compareLabel: String,
     original: @Composable () -> Unit,
+    onTold: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -152,6 +172,7 @@ private fun TellItCard(
         recording = false
         if (recorder.stop()) {
             result = meter.result()
+            onTold()
             container.appScope.launch { container.learning.recordExtraPractice(1) }
         } else {
             problem = "Nothing was recorded. Try once more."

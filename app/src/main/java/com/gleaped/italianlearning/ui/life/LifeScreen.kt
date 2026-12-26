@@ -215,7 +215,7 @@ private fun MomentRow(step: LifeStep, first: Boolean, last: Boolean, onOpen: () 
 /** One moment: the story, what to have ready, a rehearsal and the real thing. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LifeMomentScreen(id: String, onBack: () -> Unit, onOpenNeed: (LifeNeed) -> Unit, onRehearse: (scene: String) -> Unit) {
+fun LifeMomentScreen(id: String, onBack: () -> Unit, onOpenNeed: (LifeNeed) -> Unit, onRehearse: (scene: String) -> Unit, onSay: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val state = rememberLife()
     val step = state?.steps?.firstOrNull { it.moment.id == id }
@@ -282,6 +282,11 @@ fun LifeMomentScreen(id: String, onBack: () -> Unit, onOpenNeed: (LifeNeed) -> U
             RealLife(m.inItaly, "In Italy")
             RealLife(m.anywhere, "Wherever you are")
             Happened(step)
+            if (step.lived != null) {
+                // What was missing there is the next thing worth learning.
+                Text("Was there something you couldn't say?", style = MaterialTheme.typography.bodyLarge)
+                OutlinedButton(onClick = onSay, modifier = Modifier.fillMaxWidth()) { Text("Come si dice…?") }
+            }
         }
     }
 }

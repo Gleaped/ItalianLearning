@@ -578,6 +578,12 @@ def collect_practice(out: Lines):
                 out.add(m.get("story"))
                 for p in m.get("phrases", []):
                     out.add(p.get("it"))
+    # Le tue storie: each question and somebody's answer.
+    f = ASSETS / "life" / "stories.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")).get("prompts", []):
+            out.add(p.get("question"))
+            out.add(p.get("example"))
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():
