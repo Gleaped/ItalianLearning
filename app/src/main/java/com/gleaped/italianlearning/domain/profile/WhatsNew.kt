@@ -84,6 +84,7 @@ object WhatsNew {
         WhatsNewNote(90, "New: the cards in Ripasso change as a word grows. First you read it, then you only hear it, then a common word is missing from a sentence and you put it in, in the right form. With the answer you see it in sentences from lessons you have already done."),
         WhatsNewNote(91, "New: Una frase tua. The app now notices which words come out in your own speech and writing, and brings you words you know but have never used: one true sentence about you with each. It takes turns in the plan on Oggi and is under Pratica. Progressi shows how many words you use, beside how many you know."),
         WhatsNewNote(92, "New: Ripasso learns how your memory works. It watches how often you still know a card when it comes back, and asks sooner or waits longer to fit you. La tua memoria in Progressi shows how many words you remember now, and how many would be left in a month without practice. You can turn this off in Settings, Studio."),
+        WhatsNewNote(93, "New: Le parole di oggi. From five in the afternoon, once the session is done, Oggi offers one minute with the day's new words, asked from the English before the night. To be asked by a reminder too, switch off Quiet once I've practised in Settings, Reminders."),
     )
 
     /** The newest note the learner has not dismissed yet. */

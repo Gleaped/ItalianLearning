@@ -185,6 +185,7 @@ class SettingsRepository(context: Context) {
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
         val lastSessionDay = longPreferencesKey("last_session_day")
+        val eveningWordsDay = longPreferencesKey("evening_words_day")
         val monthlyPutOffDay = longPreferencesKey("monthly_put_off_day")
         val planHint = stringPreferencesKey("plan_hint")
         val sessionCount = intPreferencesKey("session_count")
@@ -247,7 +248,7 @@ class SettingsRepository(context: Context) {
     suspend fun clearLearnerData() = edit { p ->
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
-            Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
+            Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.eveningWordsDay, Keys.sessionCount, Keys.recapSeenWeek,
             Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked,
         ).forEach { p.remove(it) }
     }
@@ -342,6 +343,10 @@ class SettingsRepository(context: Context) {
     suspend fun markSpeakDone(epochDay: Long) = edit { it[Keys.lastSpeakDay] = epochDay }
 
     /** The day (epoch day) a guided session was last finished; 0 = never. */
+    /** The last day "Le parole di oggi" was done. */
+    val eveningWordsDay: Flow<Long> = store.data.map { it[Keys.eveningWordsDay] ?: 0L }.distinctUntilChanged()
+    suspend fun setEveningWordsDay(epochDay: Long) = edit { it[Keys.eveningWordsDay] = epochDay }
+
     val lastSessionDay: Flow<Long> = store.data.map { it[Keys.lastSessionDay] ?: 0L }.distinctUntilChanged()
 
     /** The day (epoch day) the monthly look back was last put off; 0 = never. */

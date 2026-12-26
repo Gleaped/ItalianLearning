@@ -55,6 +55,7 @@ import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.DailyDrill
 import com.gleaped.italianlearning.domain.practice.DayInput
 import com.gleaped.italianlearning.domain.practice.DayPlan
+import com.gleaped.italianlearning.domain.practice.EveningWords
 import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -73,6 +74,7 @@ import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalTime
 
 @Composable
 fun HomeScreen(
@@ -84,6 +86,7 @@ fun HomeScreen(
     onEndSession: () -> Unit = {},
     onDoor: (PracticeDoor) -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
+    onEvening: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -120,6 +123,10 @@ fun HomeScreen(
         val lastSessionDay by container.settings.lastSessionDay.collectAsStateWithLifecycle(0L)
         val round by container.settings.sessionCount.collectAsStateWithLifecycle(0)
         val lastLength by container.settings.sessionLength.collectAsStateWithLifecycle(SessionLength.NORMAL)
+        val eveningDay by container.settings.eveningWordsDay.collectAsStateWithLifecycle(today)
+        val evening by produceState(false, eveningDay, lastSessionDay, o) {
+            value = eveningDay != today && EveningWords.time(LocalTime.now().hour) && container.learning.wordsOfToday().isNotEmpty()
+        }
         var chosen by rememberSaveable { mutableStateOf<SessionLength?>(null) }
         val length = chosen ?: SessionLength.suggested(lastLength, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val input = dayInput(o, round, today)
@@ -142,6 +149,7 @@ fun HomeScreen(
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
+            onEvening = onEvening.takeIf { evening },
             onOutside = DayPlan.outAndAbout(input)?.let { steps -> { onStartSession(steps) } },
         )
         if (session == null && planned.isEmpty() && lastSessionDay != today) {

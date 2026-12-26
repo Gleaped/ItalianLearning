@@ -312,7 +312,28 @@ class ScreenTourTest {
         shot("card-met-again")
         val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
         memory(app)
+        evening(app)
         ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
+    }
+
+    /** The day's new words, once more in the evening. */
+    private fun evening(app: ItalianoApp) {
+        val today = LocalDate.now().toEpochDay()
+        val words = listOf(Triple("scegliere", "to choose", "Non so quale scegliere."), Triple("la notizia", "news", "Ho una bella notizia."), Triple("spiegare", "to explain", "Me lo spieghi?"))
+        runBlocking {
+            app.container.database.srsDao().clear()
+            app.container.database.srsDao().insertAll(words.mapIndexed { i, (it, en, example) -> SrsCardEntity("v:a1-05:e$i", it, en, example, "a1-05", -5.0, 1, 4, today + 4, 0, today, today) })
+        }
+        show(app) { com.gleaped.italianlearning.ui.practice.EveningWordsScreen(onBack = {}) }
+        Thread.sleep(800)
+        shot("evening-words")
+        open("Show answer", scroll = false)
+        shot("evening-words-answer")
+        repeat(3) {
+            open("La sapevo", scroll = false)
+            open("Show answer", scroll = false)
+        }
+        shot("evening-words-end")
     }
 
     /** What the learner remembers now and would without practice, in Progressi. */

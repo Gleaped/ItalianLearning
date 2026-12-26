@@ -63,6 +63,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
   words without a card for the other direction, missing from a sentence in the form it needs. The sentence with the answer
   changes too: the card's own and those of finished lessons take turns (`domain/srs/MetSentences.kt`).
+- **Le parole di oggi** — from 17:00, when the day's session is done, Oggi offers up to eight words met or missed today, asked once
+  more from the English (`domain/practice/EveningWords.kt`). No review date changes. With *Quiet once I've practised* off, an
+  evening reminder asks three of them.
 - **La tua memoria** — every time a card comes back, the app notes how long it had been and whether it was still known
   (`domain/srs/MemoryCurve.kt`, memory.txt, in backups). After 120 such answers over two weeks the scheduler's pace moves
   half the way to what they show (0.5 to 1.8 of the usual growth), then watches again. In a simulated year this keeps recall

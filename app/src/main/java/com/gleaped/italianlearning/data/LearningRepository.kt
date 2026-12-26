@@ -437,6 +437,16 @@ class LearningRepository(private val db: AppDatabase) {
             }
     }
 
+    /** The words for this evening (see [com.gleaped.italianlearning.domain.practice.EveningWords]); empty when there are too few. */
+    suspend fun wordsOfToday(): List<com.gleaped.italianlearning.domain.practice.DayWord> {
+        val day = today()
+        val met = srs.all().filter { it.lastReviewedEpochDay == day && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }
+        return com.gleaped.italianlearning.domain.practice.EveningWords.pick(
+            met.filter { it.firstReviewedEpochDay == day || it.repetitions == 0 }
+                .map { com.gleaped.italianlearning.domain.practice.DayWord(it.front, it.back, it.example, missed = it.repetitions == 0) },
+        )
+    }
+
     /** The memory of every word already met, for [com.gleaped.italianlearning.domain.srs.MemoryCurve]. */
     suspend fun wordStates(): List<SrsState> =
         srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map { it.toState() }
