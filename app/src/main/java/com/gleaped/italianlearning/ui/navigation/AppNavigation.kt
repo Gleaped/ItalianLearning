@@ -130,6 +130,7 @@ object Routes {
     const val DICTOGLOSS = "dictogloss"
     const val LIVE = "live"
     const val REAL = "real"
+    const val OVERHEARD = "overheard"
     const val SMALL = "small"
     const val TABLE = "table"
     const val OUTSIDE = "outside"
@@ -499,6 +500,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onLive = { go(Routes.LIVE) },
                             onOutside = { go(Routes.OUTSIDE) },
                             onReal = { go(Routes.REAL) },
+                            onOverheard = { go(Routes.OVERHEARD) },
                             onSmall = { go(Routes.SMALL) },
                             onTable = { go(Routes.TABLE) },
                         )
@@ -506,6 +508,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.OUTSIDE) {
                     com.gleaped.italianlearning.ui.reading.OutsideScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.OVERHEARD) {
+                    com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { go(Routes.OUTSIDE) })
                 }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
@@ -816,6 +821,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     when (val target = link.target) {
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
+                        ReminderTarget.Overheard -> nav.navigate(Routes.OVERHEARD) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
                         is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {

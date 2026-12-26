@@ -45,6 +45,8 @@ sealed interface ReminderTarget {
     data object Review : ReminderTarget
     /** The dictionary search (from a launcher shortcut). */
     data object Lookup : ReminderTarget
+    /** Che hanno detto: the microphone for what is being said nearby (from a launcher shortcut). */
+    data object Overheard : ReminderTarget
     data class Challenge(val unitId: String, val tipId: String) : ReminderTarget
     /** An episode of the story. */
     data class Lesson(val unitId: String, val lessonId: String) : ReminderTarget

@@ -87,6 +87,10 @@ fun SpeechCapture(
     onFailure: () -> Unit = {},
     /** How long a pause may be before the answer counts as finished. */
     patience: Patience = Patience.REPEATING,
+    /** Under the closed microphone. */
+    invitation: String = "Tap the mic and speak",
+    /** While it listens on through pauses ([Patience.joins]). */
+    calmly: String = TAKE_YOUR_TIME,
 ) {
     val context = LocalContext.current
     val container = LocalAppContainer.current
@@ -195,7 +199,7 @@ fun SpeechCapture(
             created.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
                     if (!finished.get()) waiting = 0
-                    status = if (patience.joins) TAKE_YOUR_TIME else "Parla pure… (speak now)"
+                    status = if (patience.joins) calmly else "Parla pure… (speak now)"
                 }
 
                 override fun onBeginningOfSpeech() = Unit
@@ -327,7 +331,7 @@ fun SpeechCapture(
         transcribing = false
         partial = ""
         offerOfflinePack = false
-        status = if (patience.joins) TAKE_YOUR_TIME else "Ascolto…"
+        status = if (patience.joins) calmly else "Ascolto…"
         val engine: suspend (FloatArray) -> String? =
             if (useParakeet) { samples -> parakeet.transcribe(samples) } else { samples -> whisper.transcribe(whisperModel, samples) }
         // The models hear half a minute at a time.
@@ -499,7 +503,7 @@ fun SpeechCapture(
             )
         }
         Text(
-            text = status ?: if (listening) "Ascolto…" else "Tap the mic and speak",
+            text = status ?: if (listening) "Ascolto…" else invitation,
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )

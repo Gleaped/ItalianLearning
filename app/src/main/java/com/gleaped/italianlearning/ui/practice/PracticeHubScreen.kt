@@ -88,6 +88,7 @@ fun PracticeHubScreen(
     onLive: () -> Unit = {},
     onOutside: () -> Unit = {},
     onReal: () -> Unit = {},
+    onOverheard: () -> Unit = {},
     onSmall: () -> Unit = {},
     onTable: () -> Unit = {},
     onWalk: () -> Unit,
@@ -155,6 +156,7 @@ fun PracticeHubScreen(
         add(Drill("A tavola", "A family at dinner, all talking at once, and you among them", "5 min", onTable))
         add(Drill("Parole piccole", "Catch the little words that vanish when people talk fast", "3 min", onSmall))
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
+        add(Drill("Che hanno detto?", "Point the microphone at Italian you can't follow and read it", "", onOverheard))
         add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))

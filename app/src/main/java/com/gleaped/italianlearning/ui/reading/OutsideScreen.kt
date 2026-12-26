@@ -221,27 +221,34 @@ private fun TextRow(text: OutsideText, onOpen: () -> Unit, onRemove: () -> Unit)
 }
 
 /** What the app can say about a text once its words have been looked up. */
-private data class Reckoning(val known: KnownWords, val coverage: Coverage, val worth: List<String>)
+internal data class Reckoning(val known: KnownWords, val coverage: Coverage, val worth: List<String>)
+
+@Composable
+internal fun rememberReckoning(text: String): Reckoning? {
+    val dictionary = LocalAppContainer.current.dictionary
+    val base = rememberKnownWords()
+    val reckoning by produceState<Reckoning?>(null, base, text) {
+        val mine = base ?: return@produceState
+        value = withContext(Dispatchers.Default) {
+            // The library's own words are ranked already; those of this text are looked up now.
+            val ranks = dictionary.ranks(TextCoverage.tokens(text).toSet())
+            val known = OutsideTexts.knownIn(text, mine.copy(ranks = ranks))
+            Reckoning(known, TextCoverage.coverage(text, known), OutsideTexts.worthKnowing(text, known))
+        }
+    }
+    return reckoning
+}
 
 @Composable
 private fun Reader(text: OutsideText, onPage: (Int) -> Unit, onClose: () -> Unit) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
-    val base = rememberKnownWords()
     val pages = remember(text.text) { OutsideTexts.pages(text.text) }
     val page = text.page.coerceAtMost(pages.lastIndex)
     val words = pages[page]
     var readAlong by remember(page) { mutableStateOf(false) }
     var markNew by remember { mutableStateOf(true) }
-    val reckoning by produceState<Reckoning?>(null, base, text.text) {
-        val mine = base ?: return@produceState
-        value = withContext(Dispatchers.Default) {
-            // The library's own words are ranked already; those of this text are looked up now.
-            val ranks = container.dictionary.ranks(TextCoverage.tokens(text.text).toSet())
-            val known = OutsideTexts.knownIn(text.text, mine.copy(ranks = ranks))
-            Reckoning(known, TextCoverage.coverage(text.text, known), OutsideTexts.worthKnowing(text.text, known))
-        }
-    }
+    val reckoning = rememberReckoning(text.text)
     Text(text.title, style = MaterialTheme.typography.headlineSmall)
     if (pages.size > 1) {
         ProgressBar(progress = { page.toFloat() / pages.size }, modifier = Modifier.fillMaxWidth())
@@ -298,7 +305,7 @@ private fun Reader(text: OutsideText, onPage: (Int) -> Unit, onClose: () -> Unit
 
 /** The page as it is, with the words the learner has not met in colour. */
 @Composable
-private fun PlainText(text: String, known: KnownWords?) {
+internal fun PlainText(text: String, known: KnownWords?) {
     val new = SpanStyle(background = MaterialTheme.colorScheme.tertiaryContainer, color = MaterialTheme.colorScheme.onTertiaryContainer)
     val shown = remember(text, known, new) {
         buildAnnotatedString {
