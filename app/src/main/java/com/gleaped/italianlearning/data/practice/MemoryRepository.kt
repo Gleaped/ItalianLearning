@@ -32,27 +32,30 @@ class MemoryRepository(context: Context) {
     /** Null until [load] has run. */
     val log: StateFlow<MemoryLog?> = _log.asStateFlow()
 
-    suspend fun load(): MemoryLog = mutex.withLock { ensure() }
+    suspend fun load(): MemoryLog = locked { ensure() }
 
     /** Hands the scheduler the learner's pace, or the usual one when [adapts] is off. */
-    suspend fun follow(adapts: Boolean) = mutex.withLock {
+    suspend fun follow(adapts: Boolean) = locked {
         this.adapts = adapts
         ensure()
         apply()
     }
 
     /** Notes how a card in [state], as it was before the answer, was remembered on [day]. */
-    suspend fun record(state: SrsState, rating: Rating, day: Long) = mutex.withLock {
+    suspend fun record(state: SrsState, rating: Rating, day: Long) = locked {
         val recall = MemoryCurve.recall(state, rating, day)
         last = recall
         if (recall != null) save(MemoryCurve.add(ensure(), recall, tune = adapts))
     }
 
-    suspend fun undo() = mutex.withLock {
+    suspend fun undo() = locked {
         val log = ensure()
         if (last != null && log.recalls.lastOrNull() == last) save(MemoryCurve.undo(log))
         last = null
     }
+
+    /** Away from the screen's thread, so that nobody waits for a busy screen to let go of the lock. */
+    private suspend fun <T> locked(block: suspend () -> T): T = withContext(Dispatchers.Default) { mutex.withLock { block() } }
 
     private suspend fun ensure(): MemoryLog = _log.value ?: withContext(Dispatchers.IO) {
         SideFile.read(file)?.let(MemoryCurve::deserialize) ?: MemoryLog()

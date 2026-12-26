@@ -51,7 +51,10 @@ class WordUseRepository(
     /** Empty until [load] has run. */
     val uses: StateFlow<Map<String, PhraseUse>> = _uses.asStateFlow()
 
-    suspend fun load() = mutex.withLock { ensureLoaded() }
+    /** Away from the screen's thread, so that nobody waits for a busy screen to let go of the lock. */
+    private suspend fun <T> locked(block: suspend () -> T): T = withContext(Dispatchers.Default) { mutex.withLock { block() } }
+
+    suspend fun load() = locked { ensureLoaded() }
 
     private suspend fun lookup(): DictionaryLookup? = (dictionary.availability() as? DictionaryAvailability.Ready)?.lookup
 
@@ -84,8 +87,8 @@ class WordUseRepository(
     private suspend fun store(uses: Map<String, PhraseUse>) = withContext(Dispatchers.IO) { SideFile.write(file, Repertoire.serialize(uses)) }
 
     /** Counts the words of [text], the learner's own, for today. Returns those never used before. */
-    suspend fun record(text: String): List<String> = mutex.withLock {
-        val lookup = lookup() ?: return@withLock emptyList()
+    suspend fun record(text: String): List<String> = locked {
+        val lookup = lookup() ?: return@locked emptyList()
         ensureLoaded()
         val words = withContext(Dispatchers.IO) { lemmas(text, lookup) }
         val before = _uses.value
@@ -125,11 +128,11 @@ class WordUseRepository(
     suspend fun tried(word: WordToUse, used: Boolean) {
         val today = LocalDate.now().toEpochDay()
         memory.record(MemoryDrill.OWN_SENTENCE, word.cardId, used, today)
-        if (used) mutex.withLock {
+        if (used) locked {
             ensureLoaded()
-            val head = WordInSentence.headword(word.front) ?: return@withLock
+            val head = WordInSentence.headword(word.front) ?: return@locked
             // "Mi sono svegliato" was counted under svegliare already.
-            if (WordInSentence.names(head).any { _uses.value[it]?.lastDay == today }) return@withLock
+            if (WordInSentence.names(head).any { _uses.value[it]?.lastDay == today }) return@locked
             val next = Repertoire.record(_uses.value, listOf(head), today)
             _uses.value = next
             store(next)

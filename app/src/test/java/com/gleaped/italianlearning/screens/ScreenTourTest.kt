@@ -288,7 +288,7 @@ class ScreenTourTest {
         )
         runBlocking {
             app.container.database.progressDao().insertLessons(
-                app.container.content.load().units.values.filter { it.level == "A1" }.flatMap { u -> u.lessons.map { LessonProgressEntity(it.id, u.id, 1L, 5, 0, 0, 1) } },
+                app.container.content.load().units.values.filter { it.id in setOf("a1-05", "a1-06", "a1-07") }.flatMap { u -> u.lessons.map { LessonProgressEntity(it.id, u.id, 1L, 5, 0, 0, 1) } },
             )
         }
         for ((name, times) in listOf("listen" to 2, "gap" to 3)) {
@@ -297,9 +297,10 @@ class ScreenTourTest {
                 app.container.database.srsDao().insertAll(listOf(card("c:${word.id}", "disegnare", "to draw", "Mia figlia disegna benissimo.", times)))
             }
             show(app) { ReviewScreen(onDone = {}) }
+            waitFor("Show answer")
             shot("card-$name")
             if (name == "gap") type("disegnare")
-            open(if (name == "gap") "Check" else "Show answer", scroll = false)
+            open(if (name == "gap") "Check" else "Show answer")
             shot("card-$name-answer")
         }
         runBlocking {
@@ -307,11 +308,14 @@ class ScreenTourTest {
             app.container.database.srsDao().insertAll(listOf(card("v:a1-05:finire", "finire", "to finish", "Finisco alle sei.", 1)))
         }
         show(app) { ReviewScreen(onDone = {}) }
+        waitFor("Show answer")
         Thread.sleep(1500)
-        open("Show answer", scroll = false)
+        open("Show answer")
         shot("card-met-again")
         val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
+        println("Screen tour: the memory section")
         memory(app)
+        println("Screen tour: the words of the evening")
         evening(app)
         ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
     }
@@ -325,7 +329,7 @@ class ScreenTourTest {
             app.container.database.srsDao().insertAll(words.mapIndexed { i, (it, en, example) -> SrsCardEntity("v:a1-05:e$i", it, en, example, "a1-05", -5.0, 1, 4, today + 4, 0, today, today) })
         }
         show(app) { com.gleaped.italianlearning.ui.practice.EveningWordsScreen(onBack = {}) }
-        Thread.sleep(800)
+        waitFor("Show answer")
         shot("evening-words")
         open("Show answer", scroll = false)
         shot("evening-words-answer")
@@ -346,8 +350,7 @@ class ScreenTourTest {
             repeat(90) { app.container.memory.record(SrsState(-5.0, 3, 10 + it % 30, today, 0), if (it % 9 == 0) Rating.AGAIN else Rating.GOOD, today) }
         }
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
-        Thread.sleep(1500)
-        settle()
+        waitFor("La tua memoria")
         runCatching { rule.onAllNodes(hasText("La tua memoria"))[0].performScrollTo() }
         shot("progress-memory")
         runCatching { rule.onAllNodes(hasText("Tra tre mesi"))[0].performScrollTo() }
@@ -361,7 +364,8 @@ class ScreenTourTest {
             app.container.database.srsDao().insertAll(cards)
         }
         show(app) { com.gleaped.italianlearning.ui.practice.OwnSentenceScreen(onBack = {}) }
-        Thread.sleep(1500)
+        waitFor("Inizia")
+        Thread.sleep(1000)
         shot("own-sentence")
         open("Inizia", scroll = false)
         shot("own-sentence-word")
@@ -491,6 +495,11 @@ class ScreenTourTest {
             rule.mainClock.advanceTimeBy(300)
             rule.waitForIdle()
         }
+    }
+
+    /** Gives a screen that loads in many small steps the time to show [text]. */
+    private fun waitFor(text: String) {
+        repeat(25) { if (rule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isEmpty()) settle() }
     }
 
     private fun shot(name: String) {
