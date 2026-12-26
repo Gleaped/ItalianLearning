@@ -72,6 +72,10 @@ data class DayInput(
     val daysAway: Int = 0,
     /** Days between the two sessions before this one: whoever comes every Saturday is not back from a break each time. */
     val usualGap: Int = 1,
+    /** Sunday lunch: a meal of "A tavola", on Sundays only. */
+    val sundayTable: PlanItem? = null,
+    /** A month since the last Prova d'orecchio, or none yet. */
+    val earTestDue: Boolean = false,
 )
 
 /**
@@ -246,7 +250,8 @@ object DayPlan {
             }
             if (d.examWork != null) return listOfNotNull(review, examStep(d.examWork), speaking(d, preferScene = false))
         }
-        val drill = d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
+        // Once a month, from B1, the ear is measured in place of the drill.
+        val drill = EAR_TEST.takeIf { d.earTestDue && earTestSuits(d.level) && !inSeason(d) } ?: d.drill?.let { SessionStep(StepKind.DRILL, it.label, 3, route = it.route) }
         val main: List<SessionStep> = when (slot) {
             2 -> listOfNotNull(text(d, listenFirst = false) ?: lesson)
             // The story every other time, so that recordings and episodes both keep coming.
@@ -260,6 +265,13 @@ object DayPlan {
             4 -> listOfNotNull(mix(d) ?: lesson ?: text(d, listenFirst = false))
             // After the last lesson it is the learner's own Italian that carries on.
             else -> listOfNotNull(lesson ?: ownWords(d))
+        }
+        // On Sundays Italians eat with the family. Not for whoever comes only once a week: they need their lesson.
+        val table = d.sundayTable?.takeIf { d.usualGap < WEEKLY_GAP && !inSeason(d) }
+        if (table != null) {
+            val meal = tableStep(table)
+            val beside = lesson?.takeIf { (review?.minutes ?: 0) + meal.minutes + it.minutes <= room }
+            return listOfNotNull(review, beside ?: speaking, meal)
         }
         val used = listOfNotNull(review, speaking).sumOf { it.minutes } + main.sumOf { it.minutes }
         val extra = when (slot) {
@@ -293,6 +305,11 @@ object DayPlan {
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
+
+    private val EAR_TEST = SessionStep(StepKind.DRILL, "Prova d'orecchio", 5, route = EAR_TEST_ROUTE)
+
+    /** Real people at their own pace are too much before B1. */
+    fun earTestSuits(level: String): Boolean = StartLevel.LEVEL_ORDER.indexOf(level) >= StartLevel.LEVEL_ORDER.indexOf("B1")
 
     private val OWN_WORDS = listOf(
         SessionStep(StepKind.DRILL, "Diario", 5, route = "diary"),
@@ -377,6 +394,8 @@ object DayPlan {
 
     private fun lessonStep(l: PlanItem) = SessionStep(StepKind.LESSON, l.title, l.minutes.coerceAtLeast(1), l.unitId, l.id)
 
+    private fun tableStep(t: PlanItem) = SessionStep(StepKind.DRILL, "A tavola: ${t.title}", t.minutes, route = TABLE_ROUTE)
+
     private fun textStep(label: String, t: PlanItem) = SessionStep(StepKind.TEXT, label, t.minutes.coerceAtLeast(1), t.unitId, t.id)
 
     private fun talkStep(s: PlanItem) =
@@ -407,6 +426,8 @@ object DayPlan {
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
+            // Whoever has time left may as well spend it among Italians.
+            SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
         return extras[Math.floorMod(d.round / 2, extras.size)]
@@ -421,6 +442,12 @@ object DayPlan {
 
     const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
+    const val TABLE_ROUTE = "table"
+    const val REAL_ROUTE = "real"
+    const val EAR_TEST_ROUTE = "ear-test"
+
+    /** So many days between sessions is once a week. */
+    private const val WEEKLY_GAP = 5
 
     /**
      * The scene to play next: the least played at the learner's level or the one below; easier ones only when there

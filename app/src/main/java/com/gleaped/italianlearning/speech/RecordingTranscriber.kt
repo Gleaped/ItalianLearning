@@ -24,10 +24,10 @@ class RecordingTranscriber(
 
     private fun bestWhisper(): WhisperModel? = WhisperModel.byAccuracy.firstOrNull { whisper.isReady(it) }
 
-    /** The words in [file], or null when it could not be read or no recogniser could start. */
-    suspend fun transcribe(file: File, settings: Settings): String? = withContext(Dispatchers.Default) {
+    /** The words in the first [maxSeconds] of [file], or null when it could not be read or no recogniser could start. */
+    suspend fun transcribe(file: File, settings: Settings, maxSeconds: Int = Int.MAX_VALUE): String? = withContext(Dispatchers.Default) {
         val samples = try {
-            AudioSamples.decode(file)
+            AudioSamples.decode(file, maxSeconds = maxSeconds)
         } catch (e: Exception) {
             Log.w("RecordingTranscriber", "Recording not readable", e)
             null

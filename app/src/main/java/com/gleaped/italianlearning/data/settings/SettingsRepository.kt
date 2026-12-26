@@ -13,6 +13,12 @@ import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import com.gleaped.italianlearning.domain.srs.CoreDeck
 import com.gleaped.italianlearning.domain.feedback.ErrorEntry
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
+import com.gleaped.italianlearning.domain.practice.EarResult
+import com.gleaped.italianlearning.domain.practice.EarTest
+import com.gleaped.italianlearning.domain.practice.LiveLadder
+import com.gleaped.italianlearning.domain.practice.RealLog
+import com.gleaped.italianlearning.domain.practice.RealOpen
+import com.gleaped.italianlearning.domain.practice.RealSession
 import com.gleaped.italianlearning.domain.practice.SoundDrill
 import com.gleaped.italianlearning.domain.practice.SoundScore
 import android.content.Context
@@ -191,6 +197,12 @@ class SettingsRepository(context: Context) {
         val soundScores = stringPreferencesKey("sound_scores")
         val soundSeconds = longPreferencesKey("sound_seconds")
         val radioWords = stringPreferencesKey("radio_words")
+        val outsideWords = stringPreferencesKey("outside_words")
+        val smallLadder = stringPreferencesKey("small_words_ladder")
+        val earTests = stringPreferencesKey("ear_tests")
+        val realLog = stringPreferencesKey("real_italian_log")
+        val realOpen = stringPreferencesKey("real_italian_open")
+        val liveLadder = stringPreferencesKey("live_ladder")
         val walked = stringPreferencesKey("walked_words")
         val examDate = longPreferencesKey("exam_date_epoch_day")
         val whatsNewSeen = intPreferencesKey("whats_new_seen")
@@ -245,7 +257,8 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
-            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked,
+            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder, Keys.outsideWords,
+            Keys.realLog, Keys.realOpen, Keys.smallLadder, Keys.earTests,
         ).forEach { p.remove(it) }
     }
 
@@ -418,6 +431,42 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun addSoundSeconds(seconds: Long) = edit { it[Keys.soundSeconds] = (it[Keys.soundSeconds] ?: 0L) + seconds }
+
+    /** Words read in texts the learner brought along, for "Quanto italiano". */
+    val outsideWords: Flow<HeardWords> = store.data.map { HeardWords.decode(it[Keys.outsideWords].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun addOutsideWords(words: Int, today: Long) = edit {
+        it[Keys.outsideWords] = HeardWords.decode(it[Keys.outsideWords].orEmpty()).plus(words, today).encode()
+    }
+
+    /** Parole piccole: how quick the sentences are by now. */
+    val smallLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.smallLadder].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun setSmallLadder(ladder: LiveLadder) = edit { it[Keys.smallLadder] = ladder.encode() }
+
+    /** Every Prova d'orecchio so far, oldest first. */
+    val earTests: Flow<List<EarResult>> = store.data.map { EarTest.decode(it[Keys.earTests]) }.distinctUntilChanged()
+
+    suspend fun addEarTest(result: EarResult) = edit { it[Keys.earTests] = EarTest.encode(EarTest.decode(it[Keys.earTests]) + result) }
+
+    /** Italiano vero: what the learner listened to and watched outside the app. */
+    val realLog: Flow<RealLog> = store.data.map { RealLog.decode(it[Keys.realLog].orEmpty()) }.distinctUntilChanged()
+
+    /** Something opened and not told about yet. */
+    val realOpen: Flow<RealOpen?> = store.data.map { RealOpen.decode(it[Keys.realOpen].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun setRealOpen(open: RealOpen?) = edit { if (open == null) it.remove(Keys.realOpen) else it[Keys.realOpen] = open.encode() }
+
+    /** Counts [session] and closes what was open. */
+    suspend fun addReal(session: RealSession) = edit {
+        it[Keys.realLog] = RealLog.decode(it[Keys.realLog].orEmpty()).plus(session).encode()
+        it.remove(Keys.realOpen)
+    }
+
+    /** Dal vivo: how fast and how noisy it is for this learner by now. */
+    val liveLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.liveLadder].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun setLiveLadder(ladder: LiveLadder) = edit { it[Keys.liveLadder] = ladder.encode() }
 
     suspend fun setCoreWordsPerDay(value: Int) { edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
 

@@ -81,6 +81,17 @@ def spoken_without_name(text: str):
     text = NAME_AFTER_GREETING.sub(r"\1", text)
     return None if NAME_PLACEHOLDER in text else text
 
+# Spoken "c'ho" sounds like the word "ciò", but a voice that reads the letters says "co".
+SPOKEN_AVERE = re.compile(r"\b([Cc])'h(?=[oa])|\b([Cc])'(?=(?:abbiamo|avete|avev)\w*)")
+
+
+def as_said(text: str) -> str:
+    """[text] spelled the way it sounds, for the model only: the line keeps its own key."""
+    text = re.sub(r"\b([Cc])'ho\b", r"\1iò", text)
+    text = re.sub(r"\b([Cc])'ha\b", r"\1ià", text)
+    return SPOKEN_AVERE.sub(lambda m: (m.group(1) or m.group(2)) + "i", text)
+
+
 BECOMES = re.compile(r"\s+[→=]\s+")
 SPEAKER_LABEL = re.compile(r"^[A-Z][a-z]+: (?=[A-Z])")  # RoleplayTurn.said
 TASK_SENTENCE = re.compile(r"(?<=[.?!…])\s+")
@@ -570,6 +581,26 @@ def collect_practice(out: Lines):
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # Dal vivo: every line in the voice written before it (LiveListening.parse); the stars only mark what is worth hearing.
+    f = practice / "dalvivo.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if re.match(r"[a-f]:", line):
+                out.add(line[2:].replace("*", "").strip(), line[0], twins=line[0] in "ab")
+    # A tavola: everybody in the voice of their letter, also the question to the learner; the two answers have no speaker (TableTalks.parse).
+    f = practice / "tavolata.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if re.match(r"[a-f][:>]", line):
+                out.add(line[2:].strip(), line[0], twins=line[0] in "ab")
+            elif line.startswith("~"):
+                out.add(line[1:].strip())
+    # Parole piccole: its own sentences (SmallWords.parse); the brackets mark what is left open. The others are core words' sentences.
+    f = practice / "piccole.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if "|" in line and not line.startswith("#"):
+                out.add(re.sub(r"[\[\]]", "", line.partition("|")[2]).strip())
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():
@@ -766,7 +797,7 @@ class Cloner:
         instead of 50%, with every word still clear (Dec 24)."""
         seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}|{RUN}".encode()).hexdigest()[:8], 16))
         wavs, sr = self.model.generate_voice_clone(
-            text=[stress.with_accents(t) if accents else t for t in texts],
+            text=[as_said(stress.with_accents(t) if accents else t) for t in texts],
             language=[LANGUAGE] * len(texts),
             voice_clone_prompt=self.prompt(voice) * len(texts),
             max_new_tokens=max_tokens(texts),

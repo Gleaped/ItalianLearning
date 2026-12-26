@@ -8,6 +8,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material3.ScrollableTabRow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
+import com.gleaped.italianlearning.domain.practice.RealItalian
+import com.gleaped.italianlearning.domain.practice.RealLog
 import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
@@ -89,6 +91,7 @@ data class ProgressUiState(
     val volume: Volume,
     val delayed: Accuracy,
     val examMatters: Boolean,
+    val real: RealLog = RealLog(),
 )
 
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
@@ -100,7 +103,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
         }
         val today = LocalDate.now().toEpochDay()
         val skills = SkillStats.bySkill(attempts, today)
-        val volume = volumeOf(attempts, today).plus(container.settings.radioWords.first(), today)
+        val volume = volumeOf(attempts, today).plus(container.settings.radioWords.first(), today).plusRead(container.settings.outsideWords.first(), today)
         val settings = container.settings.current()
         val content = container.content.load()
         val level = CourseProgress(content.course, content.units, container.learning.completedLessonIds.first(), settings.unlockAllUnits, settings.startLevel).learnerLevel()
@@ -118,6 +121,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
             volume = volume,
             delayed = Retention.delayed(attempts),
             examMatters = StartLevel.examMatters(level, settings.examDateEpochDay),
+            real = container.settings.realLog.first(),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -155,7 +159,7 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 /** Accuracy by skill and the weakest grammar topics, from every answer given in lessons. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenRule: (topicId: String) -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}) {
+fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpenUnit: (String) -> Unit, onOpenWriting: () -> Unit, onOpenOral: () -> Unit = {}, onOpenPapers: () -> Unit = {}, onDrillErrors: () -> Unit = {}, onOpenRule: (topicId: String) -> Unit = {}, onOpenConversation: () -> Unit = {}, onOpenDiary: () -> Unit = {}, onOpenGrowth: () -> Unit = {}, onOpenEarTest: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: ProgressViewModel = viewModel(factory = ProgressViewModel.factory(container))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -223,11 +227,19 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         )
                     }
 
-                    if (!s.volume.isEmpty) {
+                    if (!s.volume.isEmpty || s.real.minutes > 0) {
                         Text("Quanto italiano", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                         Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
                         Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        if (s.real.minutes > 0) {
+                            Text(
+                                "Podcasts, radio and series: ${RealItalian.hours(s.real.minutes)} in all, ${RealItalian.hours(s.real.week(LocalDate.now().toEpochDay()))} this week",
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
                     }
+
+                    EarSection(onOpen = onOpenEarTest)
 
                     s.delayed.percent?.let {
                         Text("Quello che resta", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })

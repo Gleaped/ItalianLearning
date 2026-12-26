@@ -43,10 +43,16 @@ import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.ListenChoose
 import com.gleaped.italianlearning.content.ListenTranscribe
 import com.gleaped.italianlearning.content.Reading
+import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DrillMemory
+import com.gleaped.italianlearning.domain.practice.LiveListening
+import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import com.gleaped.italianlearning.domain.practice.Radio
 import com.gleaped.italianlearning.domain.practice.RadioLine
+import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.domain.reading.ReadAlong
 import com.gleaped.italianlearning.speech.RadioPlayer
+import com.gleaped.italianlearning.speech.RoomNoise
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
@@ -114,8 +120,25 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                 }
             }
         }
-        episode = Radio.episode(lines)
-        all = lines
+        // What was overheard once in Dal vivo and at the table comes by again, without questions.
+        val memory = DrillMemoryRepository.get(context)
+        memory.load()
+        val talk = withContext(Dispatchers.IO) {
+            fun read(path: String) = runCatching { context.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrDefault("")
+            fun met(drill: MemoryDrill) = DrillMemory.of(drill, memory.all.value).keys
+            Radio.talk(LiveListening.parse(read("practice/dalvivo.txt")), met(MemoryDrill.LIVE)) +
+                Radio.talk(TableTalks.parse(read("practice/tavolata.txt")).map { it.piece }, met(MemoryDrill.TABLE))
+        }
+        episode = Radio.episode(lines + talk)
+        all = lines + talk
+    }
+
+    // People and cups around the radio, on demand: understanding in a quiet room is only half of it.
+    val noise = remember { RoomNoise(context, container.tts) }
+    var noisy by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { noise.release() } }
+    LaunchedEffect(noisy) {
+        if (noisy) radio.playing.collect { if (it) noise.start() else noise.stop() } else noise.stop()
     }
 
     // Episodes that have followed by themselves since the learner last touched anything.
@@ -195,6 +218,7 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
                                 label = { Text(label) },
                             )
                         }
+                        ChoiceChip(selected = noisy, onClick = { noisy = !noisy }, label = { Text("In a bar") })
                     }
                     val progress = when {
                         finished -> 1f

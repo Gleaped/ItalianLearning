@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontStyle
 import com.gleaped.italianlearning.domain.progress.VoiceTimeline
+import com.gleaped.italianlearning.domain.practice.EarTest
 import com.gleaped.italianlearning.domain.progress.MonthlyLook
 import com.gleaped.italianlearning.data.progress.CTestRepository
 import java.io.File
@@ -69,6 +70,7 @@ import com.gleaped.italianlearning.ui.components.WhatsNewDialog
 import com.gleaped.italianlearning.domain.progress.Skill
 import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisits
+import com.gleaped.italianlearning.ui.practice.rememberSundayTable
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
 import kotlinx.coroutines.launch
@@ -216,6 +218,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     val oral by container.oral.entries.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { container.oral.load() }
+    val sundayTable = rememberSundayTable(today)
+    val earTests by container.settings.earTests.collectAsStateWithLifecycle(null)
     val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
     return DayInput(
         round = round,
@@ -242,6 +246,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
         usualGap = DayPlan.usualGap(o.activeDays, today),
+        sundayTable = sundayTable.takeIf { ready },
+        earTestDue = ready && earTests?.let { EarTest.nextDay(it, today) == null } == true,
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
         val drill = if (!ready) DailyDrill.EARS else {

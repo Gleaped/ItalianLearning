@@ -49,6 +49,31 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun onSundaysTheFamilyEatsTogether() {
+        val meal = PlanItem("tav-b1-1", "Chi porta il nonno?", 6)
+        fun plan(d: DayInput) = DayPlan.plan(SessionLength.NORMAL, d.copy(sundayTable = meal))
+        for (round in 0 until DayPlan.TURNS) {
+            val p = plan(day(round))
+            assertEquals(DayPlan.TABLE_ROUTE, p.last().route)
+            assertTrue(p.toString(), p.size <= DayPlan.MAX_STEPS && GuidedSession.minutes(p) <= 19 && p.any { it.kind == StepKind.LESSON })
+        }
+        // Whoever comes on Sundays only would never see a lesson on another day.
+        assertTrue(plan(day(0).copy(usualGap = 7)).none { it.route == DayPlan.TABLE_ROUTE })
+        // The last weeks before the exam are for the exam.
+        assertTrue((0 until DayPlan.TURNS).none { r -> plan(day(r).copy(examDaysLeft = 30)).any { it.route == DayPlan.TABLE_ROUTE } })
+    }
+
+    @Test
+    fun onceAMonthTheEarIsMeasured() {
+        fun turns(d: DayInput) = (0 until DayPlan.TURNS).count { r -> DayPlan.plan(SessionLength.NORMAL, d.copy(round = r, earTestDue = true)).any { it.route == DayPlan.EAR_TEST_ROUTE } }
+        val b1 = day(0).copy(level = "B1", drill = DailyDrill.NUMBERS)
+        assertTrue(turns(b1) >= 1)
+        assertEquals(0, turns(b1.copy(level = "A2")))
+        assertEquals(0, turns(b1.copy(examDaysLeft = 30)))
+        assertEquals("How much of real speech you catch", DayPlan.plan(SessionLength.NORMAL, b1.copy(round = 3, earTestDue = true)).first { it.route == DayPlan.EAR_TEST_ROUTE }.about)
+    }
+
+    @Test
     fun everyStepHasItsOwnTurn() {
         val busy = day(0).copy(reviewReady = 100, weakDue = 12, mixAvailable = true, story = story)
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, busy.copy(round = it)) }
@@ -317,7 +342,7 @@ class GuidedSessionTest {
     @Test
     fun beginnersOnlyGetDrillsTheyCanDo() {
         for (d in 20_000L..20_010L) {
-            assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.NUMBERS, DailyDrill.EARS))
+            assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.LIVE, DailyDrill.SMALL, DailyDrill.NUMBERS, DailyDrill.EARS))
             assertTrue(DailyDrill.choose(d, null, emptyMap(), DailyDrill.suited("A2")) in DailyDrill.suited("A2"))
             assertTrue(DailyDrill.VERBS in DailyDrill.suited("A1") { it == "a1-04" })
         }
@@ -421,7 +446,7 @@ class GuidedSessionTest {
     fun aLittleMoreIsNotAlwaysTheSame() {
         val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza", "Italiano vero"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

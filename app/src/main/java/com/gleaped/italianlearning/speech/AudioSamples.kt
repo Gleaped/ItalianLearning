@@ -11,8 +11,8 @@ import java.nio.ByteOrder
 
 /** Reads the sound out of a recording, the learner's own or one from the voice pack. */
 object AudioSamples {
-    /** The recording's sound as 16 kHz mono, or null when the file holds none. */
-    fun decode(file: File): FloatArray? {
+    /** The recording's sound as mono at [target] hertz, its first [maxSeconds] at most, or null when the file holds none. */
+    fun decode(file: File, target: Int = LongRecording.RATE, maxSeconds: Int = NO_LIMIT): FloatArray? {
         val extractor = MediaExtractor()
         var codec: MediaCodec? = null
         try {
@@ -68,13 +68,13 @@ object AudioSamples {
                         count += size
                     }
                     decoder.releaseOutputBuffer(ready, false)
-                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
+                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0 || count.toLong() >= maxSeconds.toLong() * rate * channels) break
                 } else {
                     idle++
                 }
             }
             if (count == 0) return null
-            return LongRecording.toMono16k(pcm.copyOf(count), rate, channels)
+            return LongRecording.toMono(pcm.copyOf(count), rate, channels, target)
         } finally {
             runCatching { codec?.stop() }
             runCatching { codec?.release() }
@@ -82,6 +82,7 @@ object AudioSamples {
         }
     }
 
+    private const val NO_LIMIT = Int.MAX_VALUE
     private const val WAIT_US = 10_000L
 
     /** A decoder that gives nothing for this many turns has failed. */

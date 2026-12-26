@@ -28,6 +28,7 @@ import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.navigation.AppNavigation
 import com.gleaped.italianlearning.ui.navigation.PendingDeepLink
 import com.gleaped.italianlearning.ui.onboarding.WelcomeScreen
+import com.gleaped.italianlearning.ui.reading.SharedIn
 import com.gleaped.italianlearning.ui.theme.ItalianoTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -114,6 +115,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(intent: Intent?) {
+        if (SharedIn.take(intent)) return
         val target = DeepLinks.parse(intent) ?: return
         pendingDeepLink = PendingDeepLink(target, ++deepLinkCounter)
     }

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Network is used only for the optional downloads in Settings (natural voices, Whisper model). Lessons work offline. -->
+    <!-- Network is used only for the optional downloads in Settings (natural voices, Whisper model) and to fetch a page the learner shares or pastes in "Dal mondo". Lessons work offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Speaking practice; requested the first time the learner taps the mic. -->
@@ -51,6 +51,25 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Dal mondo": a text or a page shared from the browser or a chat opens as something to read. -->
+            <intent-filter android:label="@string/share_read">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- "Che hanno detto?": a voice message shared from a chat is written down. -->
+            <intent-filter android:label="@string/share_write_down">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+            </intent-filter>
+            <!-- In the menu of any selected text: a word is looked up, more than that is opened to read. -->
+            <intent-filter android:label="@string/selection_look_up">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 
