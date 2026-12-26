@@ -96,6 +96,7 @@ object WhatsNew {
         WhatsNewNote(82, "New: the app opens faster, and Oggi shows its plan at once, complete. The dictionary finds the everyday word first when you type English: receipt gives scontrino, to miss gives mancare."),
         WhatsNewNote(83, "New: the check of your own texts sees much more: a lost accent (perche, non e vero, c'e), a missing article (ho perso mio libro), quello libro, una rossa macchina, sono visto un film. It was tried on half a million correct sentences, so that it leaves good Italian alone."),
         WhatsNewNote(84, "New: the people in Conversazione understand far more answers. All 58 scenes were tried with 700 replies nobody had planned: un chilo di pomodori, perché no, preferisco un tè. And your questions get a real answer more often."),
+        WhatsNewNote(85, "New: more right answers count. The drills on verbs, connectors, prepositions, numbers and Lei take the other right forms too (ricevei and ricevetti). After the check you can correct your own text before you finish, and in a role-play your turn opens at once."),
     )
 
     /** The newest note the learner has not dismissed yet. */

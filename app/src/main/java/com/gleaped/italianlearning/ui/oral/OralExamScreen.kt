@@ -184,6 +184,7 @@ fun OralExamScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) { Text("Inizia") }
                         }
+                        if (!onePart) TextButton(onClick = { single = false }, modifier = Modifier.fillMaxWidth()) { Text("The whole exam") }
                     } else {
                         Text("A full rehearsal of the CELI 3 oral", style = MaterialTheme.typography.titleLarge)
                         Text(
