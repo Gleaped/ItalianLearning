@@ -115,6 +115,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
   of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within
   minutes. Only the numbers are kept (`fluency.txt`, in backups); you can listen to your last round before leaving.
+- **Fai tu le domande** — in Pratica → Parlare, and once in eight sessions: fourteen people to get to know, and nobody asks
+  for you. Six things to find out about each, in your own questions; the person answers, asks back, and says so when they did
+  not follow. A tap on an open line shows a question for it. `domain/conversation/Asking.kt`, `assets/practice/people.json`.
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.

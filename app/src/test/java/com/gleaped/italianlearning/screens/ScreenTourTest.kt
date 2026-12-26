@@ -199,6 +199,12 @@ class ScreenTourTest {
             open("Choose from three", scroll = false)
             shot("drill-reactions-choices")
             back()
+            open("Fai tu le domande", scroll = false)
+            shot("asking")
+            open("Inizia", scroll = false)
+            shot("asking-talk")
+            back()
+            back()
             toTopLevel()
         }
         tab("Corso", "Course")

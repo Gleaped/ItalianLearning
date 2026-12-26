@@ -190,12 +190,12 @@ private fun ScenarioList(scenarios: List<Scenario>, picked: String?, onLevel: (S
     }
 }
 
-private enum class Who { PARTNER, YOU, HELP, PHRASE }
+internal enum class Who { PARTNER, YOU, HELP, PHRASE }
 
 /** Shown for a turn the learner passed on. */
 private const val SKIPPED = "…"
 
-private class Message(val who: Who, val text: String, val sub: String? = null)
+internal class Message(val who: Who, val text: String, val sub: String? = null)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -539,7 +539,7 @@ private const val ANSWERS_SHOWN = 3
 private val ARGUES = Regex("defend|opinion|raise your doubts|take a side|present your idea", RegexOption.IGNORE_CASE)
 
 @Composable
-private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
+internal fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
     val partner = m.who == Who.PARTNER
     val you = m.who == Who.YOU
     Row(

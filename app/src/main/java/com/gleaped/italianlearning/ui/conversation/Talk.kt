@@ -1,0 +1,225 @@
+package com.gleaped.italianlearning.ui.conversation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.domain.speech.Patience
+import com.gleaped.italianlearning.speech.SpeechFocus
+import com.gleaped.italianlearning.speech.TtsManager
+import com.gleaped.italianlearning.ui.components.KeepScreenOn
+import com.gleaped.italianlearning.ui.components.LocalAppContainer
+import com.gleaped.italianlearning.ui.lesson.SpeakOrType
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
+
+/** The microphone opens this long after the partner's last word, so it does not hear the echo. */
+private const val MIC_DELAY_MS = 250L
+
+/** Hands-free: this long without any speech means the partner was cut short, and the microphone opens anyway. */
+private const val QUIET_MS = 4_000L
+private const val QUIET_STEP_MS = 400L
+
+/**
+ * A talk with one partner: what was said, the partner's voice, and with hands-free the microphone that opens after
+ * each of their turns. The words come from elsewhere: "Fai tu le domande" and the free conversation both use it.
+ */
+class Talk internal constructor(
+    private val tts: TtsManager,
+    private val scope: CoroutineScope,
+    val partnerIsMan: Boolean,
+) {
+    internal val messages = mutableStateListOf<Message>()
+    internal var handsFree by mutableStateOf(false)
+    internal var listenNow by mutableIntStateOf(0)
+    var paused by mutableStateOf(false)
+        internal set
+
+    /** Counts the partner's turns; [awaiting] is the one after which the microphone still has to open. */
+    internal var turn by mutableIntStateOf(0)
+    internal var awaiting by mutableIntStateOf(0)
+    private var silences = 0
+    private var lastLine = ""
+
+
+    fun partnerSays(lines: List<String>, slow: Boolean = false, aloud: Boolean = true) {
+        val said = lines.filter { it.isNotBlank() }
+        said.forEach { messages.add(Message(Who.PARTNER, it)) }
+        if (said.isNotEmpty()) lastLine = said.joinToString(" ")
+        if (aloud) speak(said, slow)
+    }
+
+    fun help(text: String, sub: String? = null) {
+        messages.add(Message(Who.HELP, text, sub))
+    }
+
+    /** The learner has spoken; the microphone waits until the partner has answered. */
+    fun learnerSays(text: String, note: String? = null) {
+        tts.stop()
+        awaiting = 0
+        silences = 0
+        paused = false
+        messages.add(Message(Who.YOU, text, note))
+    }
+
+    private fun speak(lines: List<String>, slow: Boolean) {
+        val mine = ++turn
+        awaiting = mine
+        tts.speakSequence(lines, slow = slow, second = partnerIsMan) {
+            scope.launch {
+                delay(MIC_DELAY_MS)
+                openMic(mine)
+            }
+        }
+    }
+
+    internal fun openMic(ofTurn: Int) {
+        if (awaiting != ofTurn) return
+        awaiting = 0
+        if (handsFree && !paused) listenNow++
+    }
+
+    fun pause() {
+        tts.stop()
+        paused = true
+    }
+
+    /** Nothing was said: the line once more, slowly, then a wait for a tap. */
+    internal fun silence() {
+        if (!handsFree || paused) return
+        if (silences++ == 0) speak(listOf(lastLine), slow = true) else paused = true
+    }
+}
+
+/** [over]: the talk has ended, so nothing listens any more. */
+@Composable
+fun rememberTalk(key: Any?, partnerIsMan: Boolean, over: Boolean): Talk {
+    val container = LocalAppContainer.current
+    val tts = container.tts
+    val scope = rememberCoroutineScope()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val talk = remember(key) { Talk(tts, scope, partnerIsMan) }
+    val live = settings?.handsFree == true && settings?.speechNow() == true && !over
+    LaunchedEffect(talk, live) { talk.handsFree = live }
+    val current by rememberUpdatedState(talk)
+
+    // Another line tapped while the partner speaks cuts them short; once all is quiet for a while, the microphone opens anyway.
+    LaunchedEffect(talk, talk.turn, live) {
+        val mine = talk.turn
+        var quiet = 0L
+        while (live && mine > 0 && talk.awaiting == mine) {
+            delay(QUIET_STEP_MS)
+            quiet = if (tts.isSpeaking) 0L else quiet + QUIET_STEP_MS
+            if (quiet >= QUIET_MS) talk.openMic(mine)
+        }
+    }
+    val context = LocalContext.current
+    val focus = remember { SpeechFocus(context) { if (tts.isSpeaking) current.pause() } }
+    KeepScreenOn(live && !talk.paused)
+    DisposableEffect(live, talk.paused) {
+        if (live && !talk.paused) {
+            tts.soundHeldByTalk = true
+            focus.take()
+        }
+        onDispose {
+            tts.soundHeldByTalk = false
+            focus.release()
+        }
+    }
+    LaunchedEffect(tts) { tts.unplugged.drop(1).collect { if (current.handsFree) current.pause() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { current.pause() }
+    DisposableEffect(Unit) { onDispose { tts.stop() } }
+    return talk
+}
+
+/** The talk on screen: [header], what was said, [footer], and at the bottom the microphone while [asking]. */
+@Composable
+fun TalkView(
+    talk: Talk,
+    partnerName: String,
+    asking: Boolean,
+    onSaid: (List<String>) -> Unit,
+    onSkip: () -> Unit,
+    header: @Composable ColumnScope.() -> Unit,
+    footer: @Composable ColumnScope.() -> Unit = {},
+    showText: Boolean = true,
+    between: (@Composable () -> Unit)? = null,
+) {
+    val container = LocalAppContainer.current
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val scroll = rememberScrollState()
+    val revealed = remember(talk) { mutableStateListOf<Int>() }
+    LaunchedEffect(talk.messages.size, talk.messages.lastOrNull(), asking) {
+        delay(80)
+        if (talk.messages.size > 1) scroll.animateScrollTo(scroll.maxValue)
+    }
+    Column(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            header()
+            talk.messages.forEachIndexed { index, m ->
+                Bubble(
+                    m,
+                    partnerName = partnerName,
+                    partnerIsMan = talk.partnerIsMan,
+                    hidden = m.who == Who.PARTNER && !showText && index !in revealed,
+                    onReveal = { revealed.add(index) },
+                )
+            }
+            footer()
+        }
+        if (asking) {
+            HorizontalDivider()
+            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (talk.handsFree && talk.paused) {
+                    Text(
+                        "In pausa. Tap the mic when you are ready.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                }
+                SpeakOrType(
+                    answered = false,
+                    speechEnabled = settings?.speechNow() ?: true,
+                    onResponses = onSaid,
+                    onSkip = onSkip,
+                    clearAfterAnswer = true,
+                    patience = Patience.TALKING,
+                    listenNow = if (talk.handsFree) talk.listenNow else 0,
+                    onSilence = { talk.silence() },
+                    onFailure = { if (talk.handsFree) talk.pause() },
+                    between = between,
+                )
+            }
+        }
+    }
+}

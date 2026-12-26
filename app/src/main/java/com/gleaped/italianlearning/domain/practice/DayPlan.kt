@@ -228,6 +228,8 @@ object DayPlan {
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
         val speaking = when {
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
+            // And on a third, in place of a scene, the learner asks the questions.
+            slot == 5 && aboveA1 && !d.voiceDue -> ASKING
             slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
             else -> speaking(d, preferScene = scene)
         }
@@ -292,6 +294,7 @@ object DayPlan {
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
+    private val ASKING = SessionStep(StepKind.DRILL, "Fai tu le domande", 4, route = "asking")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val OWN_WORDS = listOf(

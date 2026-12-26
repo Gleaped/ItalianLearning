@@ -570,6 +570,20 @@ def collect_practice(out: Lines):
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # Fai tu le domande: what each person says, in their own voice, and the question that finds each thing out (Asking.kt).
+    f = practice / "people.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")):
+            voice = "a" if p["voice"] == "woman" else "b"
+            for line in [p["hello"], p["again"], p["invite"], p["bye"], "Come, scusi?" if p.get("lei") else "Come, scusa?"]:
+                out.add(line, voice)
+            for fact in p["facts"]:
+                for line in fact["say"] + ([fact["back"]] if fact.get("back") else []):
+                    out.add(line, voice)
+                out.add(fact["ask"])
+            for e in p.get("extra", []):
+                for line in e["say"]:
+                    out.add(line, voice)
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():
