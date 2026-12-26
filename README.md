@@ -118,6 +118,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.
+- **Dal vivo** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: short talks as one overhears them, with
+  the reductions of speech (*c'ho*, *'sta*, *aspè*), one question, then the words and what there was to hear. The phone puts the
+  recordings into their place itself (`domain/speech/LiveSound.kt`): a phone line, a bar full of the app's other voices, a
+  station hall, traffic, a noisy table. Five steps (`domain/practice/LiveListening.kt`) make it faster and louder, with people
+  talking over one another, as pieces are understood at the first hearing. Texts in `assets/practice/dalvivo.txt`.
 - **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the

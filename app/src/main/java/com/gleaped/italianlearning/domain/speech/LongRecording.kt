@@ -14,16 +14,16 @@ object LongRecording {
     private const val SEARCH_SECONDS = 9
     private const val WINDOW = RATE * 3 / 10
 
-    /** Interleaved 16-bit sound at [rate] with [channels] channels, as 16 kHz mono between -1 and 1. */
-    fun toMono16k(pcm: ShortArray, rate: Int, channels: Int): FloatArray {
+    /** Interleaved 16-bit sound at [rate] with [channels] channels, as mono between -1 and 1 at [target] hertz. */
+    fun toMono(pcm: ShortArray, rate: Int, channels: Int, target: Int = RATE): FloatArray {
         require(rate > 0 && channels > 0)
         val frames = pcm.size / channels
-        val size = (frames.toLong() * RATE / rate).toInt()
+        val size = (frames.toLong() * target / rate).toInt()
         val out = FloatArray(size)
         for (i in 0 until size) {
             // The average of the source frames each new sample covers, which also keeps high hiss from folding back.
-            val from = (i.toLong() * rate / RATE).toInt()
-            val to = ((i + 1L) * rate / RATE).toInt().coerceIn(from + 1, maxOf(frames, from + 1))
+            val from = (i.toLong() * rate / target).toInt()
+            val to = ((i + 1L) * rate / target).toInt().coerceIn(from + 1, maxOf(frames, from + 1))
             var sum = 0f
             var count = 0
             for (f in from until minOf(to, frames)) {

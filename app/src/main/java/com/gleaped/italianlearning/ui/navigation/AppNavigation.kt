@@ -126,6 +126,7 @@ object Routes {
     const val FLUENCY = "fluency"
     const val REACTIONS = "reactions"
     const val DICTOGLOSS = "dictogloss"
+    const val LIVE = "live"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -488,8 +489,16 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onFluency = { go(Routes.FLUENCY) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
+                            onLive = { go(Routes.LIVE) },
                         )
                     }
+                }
+                composable(Routes.LIVE) {
+                    com.gleaped.italianlearning.ui.practice.LiveScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.LIVE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.DICTOGLOSS) {
                     com.gleaped.italianlearning.ui.practice.DictoglossScreen(

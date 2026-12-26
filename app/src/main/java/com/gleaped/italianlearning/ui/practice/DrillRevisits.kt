@@ -25,6 +25,7 @@ val MemoryDrill.daily: DailyDrill?
         MemoryDrill.FORMAL -> DailyDrill.FORMAL
         MemoryDrill.VERBS -> DailyDrill.VERBS
         MemoryDrill.REACTIONS -> null
+        MemoryDrill.LIVE -> DailyDrill.LIVE
     }
 
 /**

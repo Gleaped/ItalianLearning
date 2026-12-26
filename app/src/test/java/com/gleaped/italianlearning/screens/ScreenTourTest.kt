@@ -201,6 +201,15 @@ class ScreenTourTest {
             back()
             toTopLevel()
         }
+        tab("Pratica")?.let {
+            open("Leggere e ascoltare", scroll = false)
+            open("Dal vivo", scroll = false)
+            shot("drill-live")
+            open("Inizia", scroll = false)
+            shot("drill-live-asking")
+            back()
+            toTopLevel()
+        }
         tab("Corso", "Course")
         open("A1 –")
         shot("level")

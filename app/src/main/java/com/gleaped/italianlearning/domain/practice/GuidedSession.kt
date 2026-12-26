@@ -70,6 +70,7 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
     COLLOCATIONS("Collocazioni", "collocations", "Words that go together"),
     FAMILIES("Famiglie di parole", "families", "Word families"),
     EARS("Orecchio", "ears", "Telling sounds apart"),
+    LIVE("Dal vivo", "live", "Real talk, with real noise"),
     ;
 
     companion object {
@@ -91,8 +92,8 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
 
         /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); pronouns, connectors and the formal Lei need B1 grammar. */
         fun suited(level: String, unitDone: (String) -> Boolean = { false }): Set<DailyDrill> = when (level) {
-            "A1" -> setOfNotNull(NUMBERS, EARS, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
-            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS)
+            "A1" -> setOfNotNull(NUMBERS, EARS, LIVE, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
+            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS, LIVE)
             else -> entries.toSet()
         }
 
@@ -110,9 +111,11 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
                 ?: revisit.filter { it.value >= REVISIT_MIN && it.key in allowed }.maxWithOrNull(compareBy<Map.Entry<DailyDrill, Int>> { it.value }.thenBy { -it.key.ordinal })?.key
             if (wanted != null && round % 2 == 0L) return wanted
             val others = (allowed - setOfNotNull(wanted)).ifEmpty { allowed }.sorted()
-            // The same turns of the plan never have a drill, so each time through starts five places further on.
+            // The same turns of the plan never have a drill, so each time through starts some places further on:
+            // a number of them that shares no divisor with the number of drills, or some would never come up.
+            val step = (5L..11L).first { s -> (2..s).none { s % it == 0L && others.size % it == 0L } }
             val turn = Math.floorMod(round, DayPlan.TURNS.toLong())
-            val at = (if (wanted == null) turn else turn / 2) + Math.floorDiv(round, DayPlan.TURNS.toLong()) * 5
+            val at = (if (wanted == null) turn else turn / 2) + Math.floorDiv(round, DayPlan.TURNS.toLong()) * step
             return others[Math.floorMod(at, others.size.toLong()).toInt()]
         }
     }

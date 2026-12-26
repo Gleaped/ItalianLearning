@@ -15,10 +15,10 @@ class LongRecordingTest {
     fun stereoAt44kBecomesMonoAt16k() {
         // One second: left at half volume, right silent.
         val pcm = ShortArray(44_100 * 2) { if (it % 2 == 0) 16_384 else 0 }
-        val out = LongRecording.toMono16k(pcm, 44_100, 2)
+        val out = LongRecording.toMono(pcm, 44_100, 2)
         assertEquals(16_000, out.size)
         out.forEach { assertEquals(0.25f, it, 0.001f) }
-        assertEquals(0, LongRecording.toMono16k(ShortArray(0), 44_100, 1).size)
+        assertEquals(0, LongRecording.toMono(ShortArray(0), 44_100, 1).size)
     }
 
     @Test

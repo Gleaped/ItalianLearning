@@ -13,6 +13,7 @@ enum class MemoryDrill(val key: String) {
     FAMILIES("fam"),
     FORMAL("lei"),
     REACTIONS("react"),
+    LIVE("live"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }

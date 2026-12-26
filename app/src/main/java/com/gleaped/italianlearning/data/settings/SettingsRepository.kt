@@ -13,6 +13,7 @@ import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import com.gleaped.italianlearning.domain.srs.CoreDeck
 import com.gleaped.italianlearning.domain.feedback.ErrorEntry
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
+import com.gleaped.italianlearning.domain.practice.LiveLadder
 import com.gleaped.italianlearning.domain.practice.SoundDrill
 import com.gleaped.italianlearning.domain.practice.SoundScore
 import android.content.Context
@@ -191,6 +192,7 @@ class SettingsRepository(context: Context) {
         val soundScores = stringPreferencesKey("sound_scores")
         val soundSeconds = longPreferencesKey("sound_seconds")
         val radioWords = stringPreferencesKey("radio_words")
+        val liveLadder = stringPreferencesKey("live_ladder")
         val walked = stringPreferencesKey("walked_words")
         val examDate = longPreferencesKey("exam_date_epoch_day")
         val whatsNewSeen = intPreferencesKey("whats_new_seen")
@@ -245,7 +247,7 @@ class SettingsRepository(context: Context) {
         listOf(
             Keys.errorLog, Keys.soundScores, Keys.soundSeconds, Keys.coreNextRank, Keys.coreLastDay, Keys.openedUnits,
             Keys.tipHistory, Keys.lastMixDay, Keys.lastSpeakDay, Keys.lastSessionDay, Keys.sessionCount, Keys.recapSeenWeek,
-            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked,
+            Keys.monthlyPutOffDay, Keys.planHint, Keys.radioWords, Keys.walked, Keys.liveLadder,
         ).forEach { p.remove(it) }
     }
 
@@ -418,6 +420,11 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun addSoundSeconds(seconds: Long) = edit { it[Keys.soundSeconds] = (it[Keys.soundSeconds] ?: 0L) + seconds }
+
+    /** Dal vivo: how fast and how noisy it is for this learner by now. */
+    val liveLadder: Flow<LiveLadder> = store.data.map { LiveLadder.decode(it[Keys.liveLadder].orEmpty()) }.distinctUntilChanged()
+
+    suspend fun setLiveLadder(ladder: LiveLadder) = edit { it[Keys.liveLadder] = ladder.encode() }
 
     suspend fun setCoreWordsPerDay(value: Int) { edit { it[Keys.coreWordsPerDay] = value.coerceIn(0, CoreDeck.MAX_PER_DAY) } }
 
