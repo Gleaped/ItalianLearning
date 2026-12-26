@@ -81,6 +81,9 @@ object WhatsNew {
         WhatsNewNote(70, "New for the first weeks: buy bread from Gino the baker, go to Giulia's birthday party, and learn what to say when you ring somebody up: Pronto? C'è Luca? And at B2, how to talk a friend into something: dai, fidati!"),
         WhatsNewNote(71, "New: Oggi says in a few words what every step of the plan is and how long it takes, and Normale stays at about 20 minutes at most. La tua voce, a short oral exam (Prova orale) and Reagisci al volo now take turns in the plan."),
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
+        WhatsNewNote(100, "New: La tua vita in italiano, on Oggi and in Progressi. Twenty-five moments, from the usual coffee to a speech in front of everybody. Each one shows the lessons it needs, lets you rehearse it with somebody who answers, and then sends you to live it for real."),
+        WhatsNewNote(101, "New: Le tue storie, in Pratica, Parlare. Sixteen things people always ask about: how you met, what you do, your worst journey. Write yours with help, have it checked, then tell it aloud with fewer and fewer notes until it is yours."),
+        WhatsNewNote(102, "New: Come si dice…? Write in English what you wanted to say, a whole sentence, and the app finds how Italians say it, among 100,000 sentences and without internet. What you keep comes back in Ripasso. It is in Pratica, Parlare, and behind the app icon when you hold it."),
     )
 
     /** The newest note the learner has not dismissed yet. */

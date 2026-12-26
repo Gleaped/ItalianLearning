@@ -122,6 +122,16 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the
   small words and endings that listening alone lets slip.
+- **La tua vita in italiano** — on Oggi and in Progressi: 25 moments from A1 to C1 (the usual coffee, signing for a flat,
+  a speech in front of everybody). Each has its story, three lines to have ready, the lessons it needs, a scene to
+  rehearse it in and a task for real life (`assets/life/moments.json`, written by `tools/authoring/vita.py`).
+- **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
+  help, check it, then tell it aloud with keywords, with a thread and at last with nothing, at growing intervals
+  (`assets/life/stories.json`, `tools/authoring/storie.py`).
+- **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
+  its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
+  Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,
+  `tools/dictionary/sentences.py`).
 - **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
   first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
   second try isn't counted as right first time, and the item still comes back soon.
