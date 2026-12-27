@@ -58,6 +58,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   recogniser, you can always **type instead** or **skip**.
 - **Review** — spaced repetition (FSRS with Again / Hard / Good / Easy; a word forgotten after months comes back tomorrow, then carries on from part of its old interval instead of from zero) over unit vocabulary and lesson
   flashcards, with a daily limit for new cards.
+  When more cards wait than a session shows, the weakest come first (easiest first only on the first three days after a
+  break), and two in three places for new words go to the unit being studied (`domain/srs/ReviewLoad.kt`).
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest

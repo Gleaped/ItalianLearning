@@ -342,11 +342,12 @@ class LearningRepository(private val db: AppDatabase) {
             fresh = minOf(srs.newCount(), ReviewLoad.newLeft(waiting.size, reviewedToday, dailyNewCards, srs.newIntroducedOn(day), cap)),
             limit = limit,
         )
-        val due = if (old >= waiting.size) waiting else waiting.sortedByDescending { Fsrs.recallOn(it.toState(), day) }.take(old)
+        val due = ReviewLoad.pick(waiting, old, cap) { Fsrs.recallOn(it.toState(), day) }
         if (allowance == 0) return due
         // About a quarter of the day's new cards are grammar, so rules are not stuck behind the vocabulary.
         val grammar = srs.newGrammarCards((allowance + 3) / 4)
-        val words = srs.newCards(allowance - grammar.size)
+        val room = allowance - grammar.size
+        val words = ReviewLoad.newWords(srs.newCards(room), srs.newestUnitCards(room), room, { it.id }) { it.sourceUnitId == Cards.DICTIONARY_UNIT_ID }
         val spare = allowance - grammar.size - words.size
         val moreGrammar = if (spare > 0) srs.newGrammarCards(grammar.size + spare).drop(grammar.size) else emptyList()
         return due + Cards.spread(words, grammar + moreGrammar)

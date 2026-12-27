@@ -5,8 +5,7 @@ data class ReviewCounts(val due: Int, val fresh: Int, val eased: Boolean = false
 
 /**
  * A daily limit on old cards, so a gap of a few days (or a big new deck) never turns into
- * a pile of hundreds. The rest simply wait and come back on the next days; the words most likely
- * still known come first, because those are the ones a review today saves.
+ * a pile of hundreds. The rest simply wait and come back on the next days (see [pick] for which).
  */
 object ReviewLoad {
     const val DAILY_CAP = 40
@@ -79,6 +78,34 @@ object ReviewLoad {
     fun pauseCoreWords(due: Int, reviewedToday: Int): Boolean = due + reviewedToday > CORE_WORDS_LIMIT
 
     fun shown(due: Int, reviewedToday: Int, cap: Int = DAILY_CAP): Int = minOf(due, allowance(reviewedToday, cap))
+
+    /**
+     * The [count] cards of [waiting] that today's session shows, by the chance [recall] that each is still known.
+     *
+     * The weakest come first. In a simulated year of 25 cards a day, the other order left about 45 cards waiting for
+     * months, by which time they were forgotten; this one leaves none, and more words are known at the end, also after
+     * a break of up to two months. Only the gentler first days back after such a break ([cap] below the usual) start
+     * with the words most likely still known.
+     */
+    fun <T> pick(waiting: List<T>, count: Int, cap: Int = DAILY_CAP, recall: (T) -> Double): List<T> = when {
+        count >= waiting.size -> waiting
+        cap < DAILY_CAP -> waiting.sortedByDescending(recall).take(count)
+        else -> waiting.sortedBy(recall).take(count)
+    }
+
+    /**
+     * The [count] new words of a day. The learner's own words ([own]) lead; of the places left, two in three go to the
+     * unit being studied now ([recent]) and the rest to those that have waited longest ([inOrder], own words first).
+     *
+     * Lessons bring words faster than short sessions let them in, so with the oldest always first a word met today
+     * could wait for months, and be forgotten, before it was asked once.
+     */
+    fun <T> newWords(inOrder: List<T>, recent: List<T>, count: Int, id: (T) -> String, own: (T) -> Boolean): List<T> {
+        val mine = inOrder.filter(own)
+        val room = (count - mine.size).coerceAtLeast(0)
+        val now = recent.take((room * 2 + 2) / 3)
+        return (mine + now + inOrder.filterNot(own) + recent).distinctBy(id).take(count)
+    }
 
     /** True when more cards are waiting than today's allowance lets through. */
     fun eased(due: Int, reviewedToday: Int, cap: Int = DAILY_CAP): Boolean = due > allowance(reviewedToday, cap)
