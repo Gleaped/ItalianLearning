@@ -632,6 +632,12 @@ def collect_practice(out: Lines):
                 out.add(said.get("it"), voice)
             out.add("Ecco, il tempo è passato. Dai un'occhiata!", voice)
             out.add(r.get("tell", {}).get("it"))
+    # Al bivio: every page; the choices are only read.
+    f = ASSETS / "life" / "bivi.json"
+    if f.exists():
+        for story in json.loads(f.read_text(encoding="utf-8")).get("stories", []):
+            for page in story.get("pages", []):
+                out.add(page.get("text"))
     # La posta: each letter and what comes back in its writer's voice, and the model answer.
     f = ASSETS / "life" / "posta.json"
     if f.exists():

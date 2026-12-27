@@ -88,6 +88,7 @@ import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.BivioScreen
 import com.gleaped.italianlearning.ui.life.FornelliScreen
 import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
@@ -176,6 +177,7 @@ object Routes {
     const val STORY_STEP = "own-story"
     const val PENSIERI = "pensieri"
     const val FORNELLI = "fornelli"
+    const val BIVIO = "bivio"
     const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
@@ -469,6 +471,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.A_DUE) { ADueScreen(onBack = { nav.popBackStack() }) }
+                composable(Routes.BIVIO) { BivioScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.FORNELLI) { FornelliScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.PENSIERI) { PensieriScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
                 composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
@@ -588,6 +591,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onADue = { go(Routes.A_DUE) },
                             onPensieri = { go(Routes.PENSIERI) },
                             onFornelli = { go(Routes.FORNELLI) },
+                            onBivio = { go(Routes.BIVIO) },
                             onReactions = { go(Routes.REACTIONS) },
                             onOwnSentence = { go(Routes.OWN_SENTENCE) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },

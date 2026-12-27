@@ -46,15 +46,15 @@ class WritingCorpusTest {
     private fun notes(text: String, kind: NoteKind = NoteKind.PATTERN) =
         WritingChecker.check(text, lookup::spelling, lookup::readings).notes.filter { it.kind == kind }
 
-    private fun texts(node: JsonElement, key: String = ""): List<String> = when (node) {
-        is JsonObject -> node.flatMap { (k, v) -> texts(v, k) }
-        is JsonArray -> node.flatMap { texts(it, key) }
-        is JsonPrimitive -> if (key in KEYS && node.isString) listOf(node.content) else emptyList()
+    private fun texts(node: JsonElement, key: String = "", inLife: Boolean = false): List<String> = when (node) {
+        is JsonObject -> node.flatMap { (k, v) -> texts(v, k, inLife) }
+        is JsonArray -> node.flatMap { texts(it, key, inLife) }
+        is JsonPrimitive -> if ((key in KEYS || (inLife && key == "text")) && node.isString) listOf(node.content) else emptyList()
     }
 
     @Test
     fun correctItalianIsLeftAlone() {
-        val course = File("src/main/assets").walk().filter { it.extension == "json" }.flatMap { texts(Json.parseToJsonElement(it.readText())) }.distinct().toList()
+        val course = File("src/main/assets").walk().filter { it.extension == "json" }.flatMap { texts(Json.parseToJsonElement(it.readText()), inLife = it.parentFile.name == "life") }.distinct().toList()
         assertTrue(course.size > 2_000)
         // "il/la coinquilino/a" is a headword, not a sentence.
         val sentences = course.filterNot { Regex("\\p{L}/(\\p{L})").containsMatchIn(it) }
@@ -167,7 +167,7 @@ class WritingCorpusTest {
     }
 
     private companion object {
-        /** The same as in tools/dictionary/test_fixture.py. */
+        /** The same as in tools/dictionary/test_fixture.py; in life/ also "text", which in the course may be half a sentence. */
         val KEYS = setOf("modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again", "it", "story", "model", "after")
     }
 }

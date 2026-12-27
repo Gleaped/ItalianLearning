@@ -125,6 +125,7 @@ object WhatsNew {
         WhatsNewNote(141, "New: Soldi, lavoro, uffici (B2), five lessons on the papers of an Italian life. A payslip and the line that doesn't add up, working for yourself and chasing an invoice, buying a home without being hurried, a bump at the traffic lights, and an appeal against a fine that isn't yours."),
         WhatsNewNote(142, "New: six conversations for real days. Ask Giulia out, survive a second helping at the family table, take a noisy car to the mechanic (B1); calm down the driver who bumped into you, view a flat without being hurried, contest a fine that isn't yours (B2)."),
         WhatsNewNote(143, "New: Ai fornelli. Eight Italian dishes, from bruschetta to risotto, that you really cook: the shopping list, then each step said aloud in Italian, with a timer, large enough to read from the stove. In Pratica, under Leggere e ascoltare."),
+        WhatsNewNote(144, "New: Al bivio. Stories in which you decide what happens next: a parcel that ticks (A2), a night in Bologna after the last train (B1), seven nights in the house of an uncle you hardly knew (B2). Sixteen endings to find. In Pratica, under Leggere e ascoltare."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -114,6 +114,8 @@ class AppContainer(context: Context) {
     /** A text file among the assets. Reads from disk: not on the main thread. */
     fun asset(path: String): String = appContext.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
 
+    /** The stories with choices. */
+    val bivi: com.gleaped.italianlearning.data.life.BivioRepository by lazy { com.gleaped.italianlearning.data.life.BivioRepository(appContext) }
     /** Who writes to the learner, and the answers. */
     val posta: com.gleaped.italianlearning.data.life.PostaRepository by lazy { com.gleaped.italianlearning.data.life.PostaRepository(appContext) }
     /** What the learner could not say, and the sentences to find it in. */

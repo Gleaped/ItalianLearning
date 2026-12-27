@@ -51,6 +51,7 @@ import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.BivioScreen
 import com.gleaped.italianlearning.ui.life.FornelliScreen
 import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
@@ -482,6 +483,13 @@ class ScreenTourTest {
         shot("fornelli-shopping")
         show(app) { FornelliScreen(onBack = {}, startRecipe = "carbonara", startStep = 1) }
         shot("fornelli-step")
+        show(app) { BivioScreen(onBack = {}) }
+        shot("bivio")
+        show(app) { BivioScreen(onBack = {}, startStory = "treno") }
+        shot("bivio-page")
+        runBlocking { app.container.bivi.put(com.gleaped.italianlearning.domain.life.BivioReading("treno", listOf("inizio", "sala", "camminata", "sveglia"), listOf("sveglia"))) }
+        show(app) { BivioScreen(onBack = {}, startStory = "treno") }
+        shot("bivio-ending")
         show(app) { PostaScreen(onBack = {}) }
         shot("posta")
         runBlocking {

@@ -1054,7 +1054,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** "dipende in gran parte dal tempo" */
         val IN_PART = setOf("gran", "grande", "parte", "buona", "larga", "ultima", "tutto", "primo", "modo", "misura", "qualche", "questo", "questi", "molti")
         val OPENERS = setOf("che", "ma", "perché", "quando", "mentre", "invece", "infatti", "però", "poi", "anche", "ieri", "oggi", "domani", "così", "quindi", "allora", "dove", "qui", "qua")
-        val COLOURS_FIXED = setOf("rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla", "bilingue", "trilingue", "chiave")
+        val COLOURS_FIXED = setOf("tipo", "rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla", "bilingue", "trilingue", "chiave")
         val SHADES = setOf("scuro", "chiaro", "acceso", "vivo", "pallido", "platino", "cenere", "pastello", "bottiglia", "mattone", "fuoco", "elettrico")
         val IS = setOf("è", "era", "sono", "erano")
         val DEGREE = setOf("molto", "troppo", "così", "più", "meno", "tanto", "poco", "sempre", "davvero", "veramente", "abbastanza", "proprio")

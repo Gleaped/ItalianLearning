@@ -197,6 +197,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
+- **Al bivio** — in Pratica → Leggere e ascoltare: three stories (A2, B1, B2) in which the reader decides what happens
+  next, with sixteen endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
 - **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
   says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
   `tools/authoring/fornelli.py`).

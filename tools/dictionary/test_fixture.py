@@ -19,14 +19,14 @@ OUT = os.path.join(ROOT, "test", "resources", "writing")
 KEYS = {"modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again", "it", "story", "model", "after"}  # the same as in WritingCorpusTest
 
 
-def texts(node, key=""):
+def texts(node, key="", in_life=False):
     if isinstance(node, dict):
         for k, v in node.items():
-            yield from texts(v, k)
+            yield from texts(v, k, in_life)
     elif isinstance(node, list):
         for v in node:
-            yield from texts(v, key)
-    elif isinstance(node, str) and key in KEYS:
+            yield from texts(v, key, in_life)
+    elif isinstance(node, str) and (key in KEYS or (in_life and key == "text")):
         yield node
 
 
@@ -36,7 +36,7 @@ def norm(word):
 
 def main():
     words = {"ricevette", "popolari", "salutarti", "accorga", "accorgerci", "trasferirmi", "penti", "pentirsi", "inginocchio", "inginocchiarsi", "sbatte", "sbattere"}
-    sources = [t for f in glob.glob(os.path.join(ROOT, "main", "assets", "**", "*.json"), recursive=True) for t in texts(json.load(open(f, encoding="utf-8")))]
+    sources = [t for f in glob.glob(os.path.join(ROOT, "main", "assets", "**", "*.json"), recursive=True) for t in texts(json.load(open(f, encoding="utf-8")), in_life=os.path.basename(os.path.dirname(f)) == "life")]
     sources += open(os.path.join(OUT, "slips.txt"), encoding="utf-8").read().split("\n")[1:]
     sources += open(os.path.join(OUT, "right.txt"), encoding="utf-8").read().split("\n")[1:]
     for text in sources:
