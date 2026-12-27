@@ -156,4 +156,17 @@ class GraderTest {
         assertEquals(Verdict.CORRECT, Grader.gradeKeywords(listOf("Uno, 2, 3, 4, 5"), listOf("uno", "due", "tre", "quattro", "cinque")).first)
         assertEquals(Verdict.ALMOST, Grader.gradeKeywords(listOf("Un caffè e 3 cornetti"), listOf("caffè", "due cornetti")).first)
     }
+
+    @Test
+    fun figuresCountInASentence() {
+        fun v(typed: String, answer: String) = Grader.gradeTyped(typed, listOf(answer)).verdict
+        assertEquals(Verdict.CORRECT, v("Sono le 10.", "Sono le dieci."))
+        assertEquals(Verdict.CORRECT, v("il treno parte alle 8:30", "Il treno parte alle otto e mezza."))
+        assertEquals(Verdict.CORRECT, v("Costa 3,50 euro", "Costa tre euro e cinquanta."))
+        assertEquals(Verdict.CORRECT, v("Mia madre è nata il dieci maggio.", "Mia madre è nata il 10 maggio."))
+        assertEquals(Verdict.WRONG, v("Sono le 11.", "Sono le dieci."))
+        assertEquals(Verdict.WRONG, v("È le 10.", "Sono le dieci."))
+        // The number by itself is the question.
+        assertEquals(Verdict.WRONG, v("10", "dieci"))
+    }
 }
