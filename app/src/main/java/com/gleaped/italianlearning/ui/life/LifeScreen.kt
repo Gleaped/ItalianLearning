@@ -237,7 +237,7 @@ fun LifeLetterScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit) {
                 if (part.open) {
                     Row(verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f).padding(top = 10.dp)) {
-                            LookupText(part.text.it, style = MaterialTheme.typography.titleMedium)
+                            LookupText(part.text.it, style = MaterialTheme.typography.bodyLarge)
                             if (english) Text(part.text.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                         }
                         SpeakerButton(part.text.it)

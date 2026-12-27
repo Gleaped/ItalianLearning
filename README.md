@@ -143,6 +143,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Vivere in Italia** — four units (`viv-a2`, `viv-b1`, `viv-b2`, `viv-c1`, 22 lessons) on daily life and shared
   culture: documents, rubbish, contracts, bills, doctors, interviews, then football images, Sanremo, the maturità,
   jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).
+- **Volersi bene, Le cose difficili da dire** — two units (`cuo-b1`, `cuo-b2`, ten lessons) for the people closest to you:
+  affection, missing somebody, going out, children, celebrations, condolences, comfort, apologies, saying no.
 - **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
   its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
   Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,

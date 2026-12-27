@@ -773,6 +773,15 @@
       "module": "b1-m4"
     },
     {
+      "id": "cuo-b1",
+      "level": "B1",
+      "order": 19,
+      "title": "Volersi bene",
+      "summary": "The Italian you need with the people closest to you: love and affection, missing somebody, going out together, children, and what to say at births, weddings and graduations.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,
@@ -796,6 +805,15 @@
       "order": 13,
       "title": "Quello che sanno tutti",
       "summary": "What every Italian knows and nobody explains: football in everyday speech, Sanremo, the maturità, the dates that count, jokes, superstitions and lines from films.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
+      "id": "cuo-b2",
+      "level": "B2",
+      "order": 14,
+      "title": "Le cose difficili da dire",
+      "summary": "The conversations that scare even Italians: condolences, comforting somebody, jealousy and apologies, asking for a big favour, saying no to people you love, and drawing out an old person's memories.",
       "available": true,
       "module": "b2-m4"
     },

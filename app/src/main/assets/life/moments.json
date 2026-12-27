@@ -782,7 +782,8 @@
      "needs": [
       "b2-02-l3",
       "b2-02-l5",
-      "cg-06"
+      "cg-06",
+      "cuo-b2-l2"
      ],
      "scene": "b2-consiglio",
      "inItaly": {
@@ -822,7 +823,8 @@
      "needs": [
       "b2-03",
       "cg-07",
-      "sp-b1-l9"
+      "sp-b1-l9",
+      "cuo-b2-l3"
      ],
      "scene": "b2-malinteso",
      "inItaly": {
