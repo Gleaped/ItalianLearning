@@ -31,7 +31,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -109,7 +109,7 @@ fun GrammarScreen(onOpenTopic: (String) -> Unit, onOpenUnit: (String) -> Unit = 
     val focus = LocalFocusManager.current
 
     when (load) {
-        ReferenceLoad.Loading -> Box(Modifier.fillMaxSize()) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+        ReferenceLoad.Loading -> Box(Modifier.fillMaxSize()) { Loading(Modifier.align(Alignment.Center)) }
         ReferenceLoad.Missing -> Box(Modifier.fillMaxSize().padding(24.dp)) {
             Text(
                 "The grammar reference isn't installed in this version of the app.",
@@ -252,7 +252,9 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
         value = container.content.course().units.associate { it.id to it.title }
     }
     val questions by produceState(0, container, topicId) {
-        value = com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(container.content.load().units.values, topicId).size
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            com.gleaped.italianlearning.domain.practice.RuleCheck.candidates(container.content.load().units.values, topicId).size
+        }
     }
 
     Scaffold(
@@ -267,7 +269,7 @@ fun GrammarTopicScreen(topicId: String, onBack: () -> Unit, onOpenUnit: (String)
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                load is ReferenceLoad.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                load is ReferenceLoad.Loading -> Loading(Modifier.align(Alignment.Center))
                 topic == null -> Text(
                     "This rule isn't available.",
                     modifier = Modifier.align(Alignment.Center).padding(24.dp),

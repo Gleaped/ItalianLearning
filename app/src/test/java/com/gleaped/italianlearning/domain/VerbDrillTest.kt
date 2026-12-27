@@ -63,4 +63,16 @@ class VerbDrillTest {
         assertEquals(listOf("succede", "succedono"), VerbDrill.questionsFor(succedere, TenseSet.ALL.titles).map { it.form })
         assertTrue(VerbDrill.questionsFor(verb("militare", table("Indicativo presente", "milito")), TenseSet.ALL.titles).isEmpty())
     }
+
+    @Test
+    fun theOtherRightFormsCount() {
+        val ricevere = verb("ricevere", table("Indicativo passato remoto", "ricevei|ricevesti|ricevé|ricevemmo|riceveste|riceverono"), table("Congiuntivo presente", "riceva|riceva|riceva|riceviamo|riceviate|ricevano"))
+        val all = VerbDrill.questionsFor(ricevere, TenseSet.ALL.titles)
+        listOf("ricevetti", "tu ricevesti", "ricevette", "ricevemmo", "riceveste", "ricevettero").forEachIndexed { i, said -> assertEquals(said, Verdict.CORRECT, VerbDrill.grade(said, all.filter { "remoto" in it.tense }[i])) }
+        assertEquals(Verdict.CORRECT, VerbDrill.grade("che io riceva", all.first { "Cong" in it.tense }))
+        val dare = verb("dare", table("Indicativo passato remoto", "diedi|desti|diede|demmo|deste|diedero"))
+        assertEquals(Verdict.CORRECT, VerbDrill.grade("dettero", VerbDrill.questionsFor(dare, TenseSet.PAST.titles).last()))
+        val vedere = verb("vedere", table("Indicativo passato prossimo", "ho visto|hai visto|ha visto|abbiamo visto|avete visto|hanno visto"))
+        assertEquals(Verdict.CORRECT, VerbDrill.grade("ho veduto", VerbDrill.questionsFor(vedere, TenseSet.EVERYDAY.titles).first()))
+    }
 }

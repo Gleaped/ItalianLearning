@@ -36,7 +36,8 @@
       "non saprei",
       "da una parte",
       "né sì né no",
-      "difficile"
+      "difficile",
+      "dipende da"
      ],
      "next": "depends"
     },
@@ -74,7 +75,8 @@
       "glielo regalerei",
       "lo comprerei",
       "non è presto",
-      "normale"
+      "normale",
+      "regole"
      ],
      "next": "pro1",
      "reply": [
@@ -493,7 +495,11 @@
       "pericoloso",
       "hai ragione",
       "rischio",
-      "rischi"
+      "rischi",
+      "un po' sì",
+      "preoccupa",
+      "preoccupata",
+      "preoccupato"
      ],
      "next": "rules",
      "reply": [
@@ -528,7 +534,12 @@
       "niente notte",
       "non letto",
       "niente letto",
-      "non camera"
+      "non camera",
+      "spento",
+      "spegnere",
+      "spegnerei",
+      "alle nove",
+      "alle dieci"
      ],
      "next": "mirror",
      "reply": [

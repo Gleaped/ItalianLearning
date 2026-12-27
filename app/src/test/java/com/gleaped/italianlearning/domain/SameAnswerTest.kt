@@ -5,6 +5,7 @@ import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SameAnswerTest {
@@ -34,6 +35,19 @@ class SameAnswerTest {
 
     @Test fun dictationStaysWordForWord() {
         assertEquals(Verdict.WRONG, grade("Io vado a casa", "Vado a casa", freedom = Freedom.NONE))
+    }
+
+    @Test fun anotherWordForTheSameThing() {
+        val right = listOf(
+            "Che cosa fai stasera?" to "Cosa fai questa sera?", "Vado in auto" to "Vado in macchina", "L'auto è nuova" to "La macchina è nuova", "Vivo a Roma" to "Abito a Roma",
+            "Ho iniziato il corso" to "Ho cominciato il corso", "Lavoro tutti i giorni" to "Lavoro ogni giorno", "Ti spedisco una foto" to "Ti mando una fotografia",
+            "Partiamo la prossima settimana" to "Partiamo la settimana prossima", "Sono rimasta qua" to "Sono restata qui", "Mi spiace, non c'è niente" to "Mi dispiace, non c'è nulla",
+        )
+        right.forEach { (given, stored) -> assertEquals(given, Verdict.CORRECT, grade(given, stored, freedom = Freedom.MEANING)) }
+        val wrong = listOf("Vivo una vita tranquilla" to "Abito una vita tranquilla", "Ho cominciato" to "Ho finito", "Un'auto rosso" to "Una macchina rossa", "Inizio il corso" to "Ho iniziato il corso")
+        wrong.forEach { (given, stored) -> assertTrue(given, grade(given, stored, freedom = Freedom.MEANING) != Verdict.CORRECT) }
+        // Where the form is what is practised, the word stays the one asked for.
+        assertTrue(grade("Vivo a Roma", "Abito a Roma", freedom = Freedom.FORM) != Verdict.CORRECT)
     }
 
     @Test fun english() {

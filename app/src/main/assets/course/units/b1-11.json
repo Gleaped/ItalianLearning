@@ -880,7 +880,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Racconta una giornata andata male o un posto piccolo che ti piace. Usa almeno due parole con -ino, -etto, -one o -accio.",
           "keywords": [
-            "giornataccia|tempaccio|casetta|casina|paesino|piazzetta|stradina|gattino|portone|pezzettino|telefonino|momentino|localino|ristorantino"
+            "giornataccia|tempaccio|casetta|casina|paesino|piazzetta|stradina|gattino|portone|pezzettino|telefonino|momentino|localino|ristorantino|giornatina|vinello|bacino|fratellino|sorellina|gattone|cagnolino|filmone|parolaccia|figuraccia|nasone|serataccia|orsetto|libretto|cenetta|casona|macchinina|macchinetta|pensierino|regalino|baretto|chiesetta|laghetto|isoletta|vecchietto|vecchietta|ragazzino|ragazzina|librone|giretto|stanzetta|tavolino|panino"
           ],
           "modelAnswer": "Mi piace molto un paesino in montagna. Ha una piazzetta con un ristorantino dove si mangia bene. Una volta ci siamo andati con un tempaccio terribile, ma è stato bello lo stesso."
         }

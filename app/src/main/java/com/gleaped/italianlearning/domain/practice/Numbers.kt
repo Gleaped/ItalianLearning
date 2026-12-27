@@ -247,12 +247,15 @@ object NumberDrill {
 
     private fun grouped(n: Long): String = "%,d".format(n).replace(',', '.')
 
+    private val THOUSANDS = Regex("\\d{1,3}(\\.\\d{3})+")
+
     /** Normalises a typed answer: spaces and euro signs go, a decimal comma becomes a point, h and . in times become a colon. */
     fun clean(input: String, kind: NumberKind): String {
         var s = input.trim().lowercase().replace("€", "").replace("euro", "").replace(" ", "")
         when (kind) {
             NumberKind.NUMBER, NumberKind.YEAR, NumberKind.PHONE -> s = s.replace(".", "").replace(",", "").replace("'", "")
-            NumberKind.PRICE -> s = s.replace(',', '.')
+            // "1.200,50" and "1.200": the point of the thousands is not the one before the cents.
+            NumberKind.PRICE -> s = (if (',' in s || THOUSANDS.matches(s)) s.replace(".", "") else s).replace(',', '.')
             NumberKind.TIME -> s = s.replace('.', ':').replace('h', ':').replace(',', ':').trimEnd(':')
             NumberKind.DATE -> s = s.replace('.', '/').replace('-', '/')
         }

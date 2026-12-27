@@ -81,13 +81,15 @@ fun PapersScreen(onBack: () -> Unit) {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
+            val wrong = { part: ExamPart -> fields[part].orEmpty().let { it.isNotBlank() && PaperLog.parseScore(it, part) == null } }
             ExamPart.entries.forEach { part ->
                 val text = fields[part].orEmpty()
                 OutlinedTextField(
                     value = text,
                     onValueChange = { fields[part] = it.filter(Char::isDigit).take(3) },
                     label = { Text("${part.italian} (${part.english}), out of ${part.max}") },
-                    isError = text.isNotBlank() && PaperLog.parseScore(text, part) == null,
+                    isError = wrong(part),
+                    supportingText = if (wrong(part)) { { Text("At most ${part.max}") } } else null,
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -95,7 +97,8 @@ fun PapersScreen(onBack: () -> Unit) {
             }
             val entered = ExamPart.entries.mapNotNull { p -> PaperLog.parseScore(fields[p].orEmpty(), p)?.let { p.name to it } }.toMap()
             Button(
-                enabled = entered.isNotEmpty(),
+                // A part with too many points would be left out without a word.
+                enabled = entered.isNotEmpty() && ExamPart.entries.none(wrong),
                 onClick = {
                     val paper = SavedPaper(
                         id = System.currentTimeMillis().toString(),

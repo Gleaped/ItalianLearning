@@ -12,7 +12,7 @@ class MissingWordsTest {
     private val english = mapOf(
         "screwdriver" to listOf(row("cacciavite", "screwdriver", 9000), row("giravite", "screwdriver", 40000)),
         "to lend" to listOf(row("prestare", "to lend", 2000)),
-        "key" to listOf(row("chiave", "key", 900), row("portachiavi", "key ring", 9000)),
+        "keys" to listOf(row("chiave", "key", 900), row("portachiavi", "key ring", 9000)),
         "tomcat" to listOf(row("gatto", "a male cat, see tomcat flap", 500)),
     )
     private val unknown = setOf("screwdriver", "keys", "tomcat", "bho")

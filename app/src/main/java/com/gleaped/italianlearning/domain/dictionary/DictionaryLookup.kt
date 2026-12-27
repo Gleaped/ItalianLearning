@@ -13,6 +13,10 @@ interface DictionaryStore {
 
     fun lemma(id: Long): LemmaRow?
 
+    /** The best rank of each of [norms] that has one. */
+    fun ranks(norms: Collection<String>): Map<String, Int> =
+        norms.mapNotNull { n -> formsByNorm(n, 5).firstNotNullOfOrNull { it.second.freqRank }?.let { n to it } }.toMap()
+
     fun meta(): Map<String, String>
 
     /** Content words ranked after [afterRank] by frequency, nearest first. */
@@ -21,7 +25,7 @@ interface DictionaryStore {
     /** The most frequent verbs, with their forms tables, up to rank [maxRank]. */
     fun verbsUpTo(maxRank: Int, limit: Int): List<LemmaRow> = emptyList()
 
-    /** Lemmas whose English meaning contains [text], most frequent first. */
+    /** Lemmas whose English meaning contains [text], most frequent first; set phrases and rare words only when they mean just that. */
     fun byMeaning(text: String, limit: Int): List<LemmaRow> = emptyList()
 
     /** The `lemma_detail` row of [id]; null when there is none (or the database predates version 3). */
@@ -59,6 +63,21 @@ object DictionarySql {
     /** Args: LIKE pattern, limit. A scan of the whole table, which takes well under a tenth of a second. */
     const val BY_MEANING =
         "SELECT $LEMMA_COLS FROM lemma l WHERE l.freq_rank IS NOT NULL AND l.gloss_en LIKE ? ESCAPE '\\' ORDER BY l.freq_rank LIMIT ?"
+
+    /** How many words [ranksOf] may ask for at once: older phones allow 999 arguments. */
+    const val RANKS_AT_ONCE = 500
+
+    /** Args: [count] form_norms. Columns: form_norm, best rank. Reads no entries, so thousands of words take a moment. */
+    fun ranksOf(count: Int): String =
+        "SELECT f.form_norm, MIN(l.freq_rank) FROM form f JOIN lemma l ON l.id = f.lemma_id " +
+            "WHERE l.freq_rank IS NOT NULL AND f.form_norm IN (${List(count) { "?" }.joinToString(",")}) GROUP BY f.form_norm"
+
+    /** Args: the meaning, LIKE patterns for it at the start of a longer one ("x ;%", "x,%"), limit. Words and phrases without a rank. */
+    const val UNRANKED_BY_MEANING =
+        "SELECT $LEMMA_COLS FROM lemma l WHERE l.freq_rank IS NULL AND (l.gloss_en = ? OR l.gloss_en LIKE ? ESCAPE '\\' OR l.gloss_en LIKE ? ESCAPE '\\') LIMIT ?"
+
+    /** Uses lemma_lemma. Args: lemma, pos. */
+    const val LEMMA_BY_WORD = "SELECT $LEMMA_COLS FROM lemma l WHERE l.lemma = ? AND l.pos = ? LIMIT 1"
 
     const val LEMMA_BY_ID = "SELECT $LEMMA_COLS FROM lemma l WHERE l.id = ?"
 
@@ -163,7 +182,9 @@ class DictionaryLookup(private val store: DictionaryStore) {
     fun fromEnglish(query: String, limit: Int = MAX_FROM_ENGLISH): List<LemmaRow> {
         val word = EnglishSearch.term(query)
         if (word.length < MIN_PREFIX) return emptyList()
-        return EnglishSearch.rank(word, store.byMeaning(word, MEANING_LIMIT)).take(limit)
+        val rows = EnglishSearch.lookedUp(word).flatMap { store.byMeaning(it, MEANING_LIMIT) }
+        val first = EnglishSearch.answers(query).mapNotNull { italian -> entryFor(italian)?.takeIf { it.lemma == italian } }
+        return (first + EnglishSearch.rank(word, rows, EnglishSearch.asksForVerb(query))).distinctBy { it.id }.take(limit)
     }
 
     /** Every entry [word] is a form of, with what the form is, commonest first. */
@@ -190,8 +211,8 @@ class DictionaryLookup(private val store: DictionaryStore) {
             ?: rows.firstOrNull()
     }
 
-    /** The best (lowest) frequency rank of any lemma that has [norm] as a form, or null when none has a rank. */
-    fun bestRank(norm: String): Int? = store.formsByNorm(norm, 5).firstNotNullOfOrNull { it.second.freqRank }
+    /** The best (lowest) frequency rank of any lemma that has each of [norms] as a form; words without one are left out. */
+    fun bestRanks(norms: Collection<String>): Map<String, Int> = store.ranks(norms)
 
     companion object {
         const val MAX_GROUPS = 30

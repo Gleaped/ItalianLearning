@@ -389,7 +389,7 @@
           "promptHelp": "What do you do on Saturdays? Say three sentences.",
           "keywords": [
             "sabato",
-            "di solito|esco|vado|faccio|mangio|lavoro"
+            "di solito|esco|vado|faccio|mangio|lavoro|compro|cucino|dormo|vedo|leggo|guardo|gioco|pulisco|resto|sto"
           ],
           "modelAnswer": "Il sabato di solito dormo fino alle nove. Poi vado al mercato. La sera esco con gli amici."
         }

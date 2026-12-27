@@ -676,7 +676,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Che cosa fai ogni giorno? Say two or three things (Ascolto…, cucino…, guardo…).",
           "keywords": [
-            "ascolto|guardo|cucino|compro|mangio|studio|lavoro|parlo"
+            "ascolto|guardo|cucino|compro|mangio|studio|lavoro|parlo|leggo|bevo|dormo|cammino|gioco|scrivo|telefono|chiamo|faccio|vado|prendo|ceno|pranzo|suono|canto|corro|esco"
           ],
           "modelAnswer": "Ogni giorno lavoro, ascolto la musica e cucino la cena."
         },

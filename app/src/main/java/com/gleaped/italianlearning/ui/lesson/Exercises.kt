@@ -13,7 +13,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.speech.QuietSpeech
 import androidx.compose.material3.Slider
 import androidx.compose.runtime.mutableStateMapOf
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.domain.progress.MockMarks
 import com.gleaped.italianlearning.domain.writing.CeliCriterion
@@ -54,7 +56,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -511,24 +515,37 @@ private fun SentenceBuildView(e: SentenceBuild, answered: Boolean, actions: Exer
 
 @Composable
 private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActions) {
-    val also = remember(e) { e.alsoRight() }
+    // Up to a thousand right wordings: they are written out, and the answer is held against them, away from the main thread.
+    val also by produceState<List<String>?>(null, e) { value = withContext(Dispatchers.Default) { e.alsoRight() } }
+    val all = remember(e, also) { e.answers + also.orEmpty() }
     var input by remember { mutableStateOf("") }
-    val check = {
-        val r = Grader.gradeTranslation(input, e.answers, also, if (e.fromItalian) Freedom.ENGLISH else Freedom.MEANING)
-        // Only Italian answers say anything about Italian mistakes.
-        val italian = !e.fromItalian
-        val other = r.verdict == Verdict.CORRECT && Grader.gradeTyped(input, e.answers, freedom = if (italian) Freedom.MEANING else Freedom.ENGLISH).verdict != Verdict.CORRECT
-        actions.answer(
-            Feedback(
-                r.verdict,
-                expected = r.expected,
-                // Right in the learner's own words: the course's wording is one more way to say it.
-                expectedLabel = if (other) "You can also say" else "Answer",
-                note = r.note,
-                given = input.takeIf { italian },
-                target = r.expected.takeIf { italian },
-            ),
-        )
+    var checking by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val check: () -> Unit = check@{
+        if (checking) return@check
+        checking = true
+        val said = input
+        scope.launch {
+            // Only Italian answers say anything about Italian mistakes.
+            val italian = !e.fromItalian
+            val freedom = if (italian) Freedom.MEANING else Freedom.ENGLISH
+            val (r, other) = withContext(Dispatchers.Default) {
+                val graded = Grader.gradeTranslation(said, e.answers, also ?: e.alsoRight(), freedom)
+                graded to (graded.verdict == Verdict.CORRECT && Grader.gradeTyped(said, e.answers, freedom = freedom).verdict != Verdict.CORRECT)
+            }
+            checking = false
+            actions.answer(
+                Feedback(
+                    r.verdict,
+                    expected = r.expected,
+                    // Right in the learner's own words: the course's wording is one more way to say it.
+                    expectedLabel = if (other) "You can also say" else "Answer",
+                    note = r.note,
+                    given = said.takeIf { italian },
+                    target = r.expected.takeIf { italian },
+                ),
+            )
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (e.joins) {
@@ -538,10 +555,10 @@ private fun TranslateView(e: Translate, answered: Boolean, actions: ExerciseActi
         } else {
             Text(e.source, style = MaterialTheme.typography.titleLarge)
         }
-        AnswerField(input, { input = it }, enabled = !answered, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian, imeAction = ImeAction.Done)
-        CheckButton(enabled = !answered && input.isNotBlank(), onClick = check)
+        AnswerField(input, { input = it }, enabled = !answered && !checking, onDone = check, singleLine = false, minLines = 2, accentKeys = !e.fromItalian, imeAction = ImeAction.Done)
+        CheckButton(enabled = !answered && !checking && input.isNotBlank(), onClick = check)
         if (!e.fromItalian) {
-            SayInstead(answered, e.answers + also, allowSlip = true, freedom = Freedom.MEANING) { heard ->
+            SayInstead(answered, all, allowSlip = true, freedom = Freedom.MEANING) { heard ->
                 input = heard
                 check()
             }
@@ -556,11 +573,27 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
     val rightOrder = remember(e) { e.pairs.indices.shuffled() }
     val matched = remember(e) { mutableStateListOf<Int>() }
     var selectedLeft by remember(e) { mutableIntStateOf(-1) }
+    var selectedRight by remember(e) { mutableIntStateOf(-1) }
     var wrongFlash by remember(e) { mutableIntStateOf(-1) }
     var mistakes by remember(e) { mutableIntStateOf(0) }
+    val join: (Int, Int) -> Unit = { left, right ->
+        selectedRight = -1
+        if (left == right) {
+            matched.add(right)
+            selectedLeft = -1
+            wrongFlash = -1
+            if (matched.size == e.pairs.size) {
+                actions.answer(Feedback(Grader.gradeMatchPairs(mistakes), note = if (mistakes > 0) "$mistakes wrong attempt(s)" else null))
+            }
+        } else {
+            mistakes++
+            selectedLeft = left
+            wrongFlash = right
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Tap an item on the left, then its match on the right.", style = MaterialTheme.typography.bodyMedium)
+        Text("Tap two that belong together, one on each side.", style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 e.pairs.forEachIndexed { i, pair ->
@@ -570,8 +603,8 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
                         answered = i in matched,
                         isCorrect = i in matched,
                         onClick = {
-                            selectedLeft = i
                             wrongFlash = -1
+                            if (selectedRight >= 0) join(i, selectedRight) else selectedLeft = i
                         },
                     )
                 }
@@ -580,22 +613,13 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
                 rightOrder.forEach { j ->
                     OptionButton(
                         text = e.pairs[j].right,
-                        selected = wrongFlash == j,
+                        selected = wrongFlash == j || selectedRight == j,
                         answered = j in matched || wrongFlash == j,
                         isCorrect = j in matched,
                         onClick = {
-                            if (answered || selectedLeft < 0) return@OptionButton
-                            if (selectedLeft == j) {
-                                matched.add(j)
-                                selectedLeft = -1
-                                wrongFlash = -1
-                                if (matched.size == e.pairs.size) {
-                                    actions.answer(Feedback(Grader.gradeMatchPairs(mistakes), note = if (mistakes > 0) "$mistakes wrong attempt(s)" else null))
-                                }
-                            } else {
-                                mistakes++
-                                wrongFlash = j
-                            }
+                            if (answered) return@OptionButton
+                            wrongFlash = -1
+                            if (selectedLeft >= 0) join(selectedLeft, j) else selectedRight = j
                         },
                     )
                 }
@@ -1040,10 +1064,7 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ListenControls(e.audioText, autoPlay = autoPlay, revealAfterAnswer = answered)
-        Text(
-            parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        GapText(parts, inputs)
         e.answers.indices.forEach { i ->
             AnswerField(
                 value = inputs[i],
@@ -1057,6 +1078,25 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
         }
         CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
     }
+}
+
+/** A text with numbered gaps; a word typed below shows in its place, so the sentence can be read as it will be. */
+@Composable
+private fun GapText(parts: List<String>, inputs: List<String>) {
+    val filled = SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    Text(
+        buildAnnotatedString {
+            parts.forEachIndexed { i, part ->
+                append(part)
+                if (i < parts.lastIndex) {
+                    append("[${i + 1}]")
+                    val word = inputs.getOrNull(i)?.trim().orEmpty()
+                    if (word.isNotEmpty()) withStyle(filled) { append(" $word") }
+                }
+            }
+        },
+        style = MaterialTheme.typography.bodyLarge,
+    )
 }
 
 private const val NOT_PLACED = -1
@@ -1130,7 +1170,7 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
     val bank = remember(e) { e.gaps.firstOrNull()?.options.orEmpty().takeIf { words -> words.size >= e.gaps.size && e.gaps.all { it.options == words } } }
     val placed = remember(e) { mutableStateListOf(*Array(e.gaps.size) { NOT_PLACED }) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val scope = rememberCoroutineScope()
     val marks = remember(e) { mutableStateListOf<Verdict>() }
     val check = {
         val results = e.gaps.mapIndexed { i, g -> Grader.gradeTyped(inputs.getOrElse(i) { "" }, g.answers, allowSlip = true).verdict }
@@ -1164,10 +1204,7 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
             CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
             return@Column
         }
-        Text(
-            parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        GapText(parts, inputs)
         e.gaps.indices.forEach { i ->
             val options = e.gaps[i].options
             if (options.isNotEmpty()) Hint("[${i + 1}] " + options.joinToString(" / "))
@@ -1227,7 +1264,8 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
             val man = e.manVoice(t)
             transcript.add(RoleplayLine(true, t.text, revealed = false, man = man, said = t.said))
             if (autoPlay) tts.speak(t.said, second = man)
-            awaitingNext = true
+            // The learner's turn opens at once, as in a real talk: there is nothing to tap in between.
+            if (e.turns.getOrNull(turn + 1)?.isNpc == false) turn += 1 else awaitingNext = true
         }
     }
 
@@ -1355,6 +1393,7 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
     val checked = remember(e) { mutableStateListOf(*Array(e.checklist.size) { false }) }
     val scores = remember(e) { mutableStateMapOf<String, Int>() }
     val container = LocalAppContainer.current
+    val exam = LocalExamConditions.current
     val words = AnswerNormalizer.wordCount(text)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(e.prompt, style = MaterialTheme.typography.titleLarge)
@@ -1379,6 +1418,10 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
             CheckButton(enabled = text.isNotBlank(), onClick = { selfCheck = true }, label = "I'm done — check my writing")
         } else {
             WritingNotes(text)
+            // What the notes show is best put right while the text is fresh. On a timed paper the text is handed in.
+            if (!answered && !exam) {
+                OutlinedButton(onClick = { selfCheck = false }, modifier = Modifier.fillMaxWidth()) { Text("Correct my text") }
+            }
             if (e.modelAnswer.isNotBlank()) {
                 SectionLabel("Model answer")
                 OutlinedCard(Modifier.fillMaxWidth()) {

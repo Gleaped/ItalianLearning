@@ -408,7 +408,12 @@
       "imbarazzata",
       "morire",
       "andato via",
-      "andata via"
+      "andata via",
+      "sparire",
+      "nascondermi",
+      "piangere",
+      "arrossito",
+      "arrossita"
      ],
      "next": "walk",
      "reply": [
@@ -695,7 +700,8 @@
       "il mio numero",
       "d'accordo",
       "perfetto",
-      "te lo do"
+      "te lo do",
+      "perché no"
      ],
      "next": "bye",
      "reply": [

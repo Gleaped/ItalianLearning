@@ -32,8 +32,7 @@ object MissingWords {
         return (marked + loose).distinctBy { EnglishSearch.term(it) }.take(MAX * 2).mapNotNull { english ->
             fun italian(word: String) = fromEnglish(word).filter { EnglishSearch.means(word, it) }.distinctBy { it.lemma }
                 .filterIndexed { i, row -> i == 0 || (row.freqRank ?: Int.MAX_VALUE) <= COMMON }.take(CHOICES)
-            // "Keys" and "meetings" are found under the singular.
-            val rows = italian(english).ifEmpty { if (english.endsWith("s")) italian(english.dropLast(1)) else emptyList() }
+            val rows = italian(english)
             if (rows.isEmpty()) null else MissingWord(EnglishSearch.term(english), rows)
         }.take(MAX).toList()
     }

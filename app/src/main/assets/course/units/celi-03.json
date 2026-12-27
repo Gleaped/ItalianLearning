@@ -870,7 +870,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Quali qualità apprezzi di più in un amico o in un vicino di casa? Usa almeno due nomi astratti (gentilezza, sincerità, disponibilità…).",
           "keywords": [
-            "gentilezza|sincerità|disponibilità|onestà|generosità|pazienza|simpatia|lealtà"
+            "gentilezza|sincerità|disponibilità|onestà|generosità|pazienza|simpatia|lealtà|umiltà|empatia|fiducia|rispetto|ironia|allegria|serenità|sensibilità|curiosità|discrezione|affidabilità|coraggio|bontà|intelligenza|puntualità"
           ],
           "modelAnswer": "In un vicino di casa apprezzo soprattutto la gentilezza e la disponibilità, perché fa piacere sapere di poter chiedere aiuto. In un amico, invece, per me conta di più la sincerità.",
           "explanation": "Gentile → gentilezza, sincero → sincerità, disponibile → disponibilità."

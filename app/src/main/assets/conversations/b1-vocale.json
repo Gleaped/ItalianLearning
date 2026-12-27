@@ -93,7 +93,8 @@
       "ti porto",
       "vengo",
       "ci penso io",
-      "auguri"
+      "auguri",
+      "perché no"
      ],
      "next": "time",
      "reply": [
@@ -141,7 +142,8 @@
       "meglio",
       "perfetto",
       "volentieri",
-      "certo"
+      "certo",
+      "perché no"
      ],
      "next": "time",
      "reply": [
@@ -205,7 +207,12 @@
       "noleggio",
       "affittare",
       "amico",
-      "amica"
+      "amica",
+      "guido io",
+      "la mia macchina",
+      "porto io la macchina",
+      "con la mia",
+      "noleggiamo"
      ],
      "next": "gift",
      "reply": [
@@ -418,7 +425,8 @@
       "a dopo",
       "ciao",
       "ci sentiamo",
-      "volentieri"
+      "volentieri",
+      "perché no"
      ],
      "next": "bye",
      "reply": [
@@ -430,7 +438,18 @@
       "mi piacciono",
       "i tuoi vocali",
       "come un podcast",
-      "divertenti"
+      "divertenti",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "bye",
      "reply": [

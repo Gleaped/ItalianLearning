@@ -320,7 +320,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Domani devi alzarti presto? Perché?",
           "keywords": [
-            "devo alzarmi|mi devo alzare|mi alzo",
+            "devo alzarmi|mi devo alzare|mi alzo|mi sveglio|alzarmi|svegliarmi|mi alzerò",
             "presto|tardi|perché"
           ],
           "modelAnswer": "Sì, domani devo alzarmi alle cinque perché ho il treno per Milano."

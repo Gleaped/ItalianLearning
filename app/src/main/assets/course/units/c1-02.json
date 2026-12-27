@@ -585,7 +585,7 @@
           "prompt": "Racconta in breve la vita di una persona famosa del passato. Usa almeno tre verbi al passato remoto: nacque, fece, scrisse, visse…",
           "keywords": [
             "nacque|visse|morì",
-            "fece|scrisse|disse|venne|vinse|prese|divenne|aprì|dipinse|scoprì"
+            "fece|scrisse|disse|venne|vinse|prese|divenne|aprì|dipinse|scoprì|fondò|governò|combatté|inventò|vide|andò|lasciò|diede|ebbe|cambiò|studiò|compose|girò|recitò|scelse|sposò|conobbe|guidò|partì|tornò|perse|costruì|pubblicò|fu"
           ],
           "modelAnswer": "Grazia Deledda nacque a Nuoro, in Sardegna. Scrisse il suo primo racconto da ragazza e più tardi si trasferì a Roma. Nel 1926 vinse il premio Nobel per la letteratura. Fece conoscere la Sardegna a tutto il mondo."
         },

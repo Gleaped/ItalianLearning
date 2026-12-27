@@ -4,6 +4,18 @@ package com.gleaped.italianlearning.domain.profile
 data class WhatsNewNote(val id: Int, val text: String) {
     /** The note in a list, where every line is new: "New: four more people" becomes "Four more people". */
     val plain: String get() = text.removePrefix("New: ").replaceFirstChar { it.uppercase() }
+
+    /** Its first sentences, as many as can be taken in at a glance. The rest is a tap away. */
+    val short: String get() {
+        val sentences = text.split(Regex("(?<=[.!?])\\s+(?=\\p{Lu})"))
+        var n = 1
+        while (n < sentences.size && sentences.take(n + 1).sumOf { it.length + 1 } <= GLANCE) n++
+        return sentences.take(n).joinToString(" ")
+    }
+
+    private companion object {
+        const val GLANCE = 150
+    }
 }
 
 object WhatsNew {
@@ -81,6 +93,10 @@ object WhatsNew {
         WhatsNewNote(70, "New for the first weeks: buy bread from Gino the baker, go to Giulia's birthday party, and learn what to say when you ring somebody up: Pronto? C'è Luca? And at B2, how to talk a friend into something: dai, fidati!"),
         WhatsNewNote(71, "New: Oggi says in a few words what every step of the plan is and how long it takes, and Normale stays at about 20 minutes at most. La tua voce, a short oral exam (Prova orale) and Reagisci al volo now take turns in the plan."),
         WhatsNewNote(72, "New at C1: write for real readers. Answer an editorial, review a book, turn a noisy meeting into calm minutes, give a short speech, and cut a text by a third. Three lessons on sounding Italian, five on fine points of grammar, eight longer texts, four long recordings and eighty advanced phrases for the drills. And ten writing tasks, one a week, under Corso, Laboratorio di scrittura."),
+        WhatsNewNote(82, "New: the app opens faster, and Oggi shows its plan at once, complete. The dictionary finds the everyday word first when you type English: receipt gives scontrino, to miss gives mancare."),
+        WhatsNewNote(83, "New: the check of your own texts sees much more: a lost accent (perche, non e vero, c'e), a missing article (ho perso mio libro), quello libro, una rossa macchina, sono visto un film. It was tried on half a million correct sentences, so that it leaves good Italian alone."),
+        WhatsNewNote(84, "New: the people in Conversazione understand far more answers. All 58 scenes were tried with 700 replies nobody had planned: un chilo di pomodori, perché no, preferisco un tè. And your questions get a real answer more often."),
+        WhatsNewNote(85, "New: more right answers count. The drills on verbs, connectors, prepositions, numbers and Lei take the other right forms too (ricevei and ricevetti). After the check you can correct your own text before you finish, and in a role-play your turn opens at once."),
         WhatsNewNote(120, "New: the cards in Ripasso change as a word grows. First you read it, then you only hear it, then a common word is missing from a sentence and you put it in, in the right form. With the answer you see it in sentences from lessons you have already done."),
         WhatsNewNote(121, "New: Una frase tua. The app now notices which words come out in your own speech and writing, and brings you words you know but have never used: one true sentence about you with each. It takes turns in the plan on Oggi and is under Pratica. Progressi shows how many words you use, beside how many you know."),
         WhatsNewNote(122, "New: Ripasso learns how your memory works. It watches how often you still know a card when it comes back, and asks sooner or waits longer to fit you. La tua memoria in Progressi shows how many words you remember now, and how many would be left in a month without practice. You can turn this off in Settings, Studio."),

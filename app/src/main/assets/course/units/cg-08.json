@@ -551,8 +551,8 @@
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi.",
           "prompt": "Un'amica cambia lavoro e città e ha un po' paura. Incoraggiala a voce con «chiunque», «qualunque cosa», «dovunque» o «comunque vada».",
           "keywords": [
-            "chiunque|qualunque cosa|qualunque|dovunque|ovunque|comunque vada|per quanto",
-            "succeda|vada|tu vada|sia|incontri|ti conosca"
+            "chiunque|qualunque cosa|qualunque|dovunque|ovunque|comunque vada|per quanto|dovunque tu|qualsiasi",
+            "succeda|vada|tu vada|sia|incontri|ti conosca|faccia|decida|capiti|accada|voglia"
           ],
           "modelAnswer": "Non avere paura: chiunque ti conosca sa quanto vali. Dovunque tu vada, troverai nuovi amici. Per quanto sia difficile all'inizio, dopo un mese ti sembrerà normale. Comunque vada, io ci sono."
         },

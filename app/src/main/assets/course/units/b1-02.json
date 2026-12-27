@@ -165,7 +165,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Dove fai la spesa di solito: al mercato, al supermercato o nei negozi sotto casa? Quando ci vai e come ci vai?",
           "keywords": [
-            "ci vado|ci vengo|ci passo",
+            "ci vado|ci vengo|ci passo|ci andiamo|vado|la faccio",
             "di solito|spesso|sempre"
           ],
           "modelAnswer": "Di solito faccio la spesa al supermercato vicino a casa. Ci vado il venerdì sera, a piedi. Al mercato invece ci vado solo il sabato, quando ho più tempo."

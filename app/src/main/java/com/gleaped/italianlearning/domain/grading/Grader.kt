@@ -52,13 +52,15 @@ object Grader {
         if (user.isEmpty()) return GradeResult(Verdict.WRONG, answers.first())
 
         // 1. Exact after normalisation.
-        answers.firstOrNull { AnswerNormalizer.normalize(it) == user }
+        val written = answers.map { AnswerNormalizer.normalize(it) }
+        answers.getOrNull(written.indexOf(user))
             ?.let { return GradeResult(Verdict.CORRECT, it) }
         // 2. Punctuation-only differences are fine too.
         val userBare = AnswerNormalizer.withoutPunctuation(input)
         // The sentence handed back as it stood is not a fix, even when only punctuation was wrong ("qual'è").
         if (unchanged != null && AnswerNormalizer.normalize(unchanged) == user) return GradeResult(Verdict.WRONG, closest(input, answers))
-        val bare = answers.filter { AnswerNormalizer.withoutPunctuation(it) == userBare }
+        val bares = written.map { AnswerNormalizer.bare(it) }
+        val bare = answers.filterIndexed { i, _ -> bares[i] == userBare }
         if (bare.isNotEmpty()) {
             // An apostrophe is spelling, not punctuation: "un amica" is a mistake teachers mark.
             val keys = AnswerDiff.words(input).map { it.key }
@@ -68,17 +70,18 @@ object Grader {
         // 3. Another way to write an accepted answer ("io vado" for "vado").
         // Not when the task is that very difference (the sentence to fix would pass as it stands).
         val strict = freedom == Freedom.NONE || (unchanged != null && answers.any { SameAnswer.match(unchanged, it, freedom) != null })
-        val same = if (strict) emptyList() else answers.mapNotNull { a -> SameAnswer.match(input, a, freedom)?.let { a to it } }
+        val matcher = SameAnswer.matcher(input, freedom)
+        val same = if (strict) emptyList() else answers.mapNotNull { a -> matcher(a)?.let { a to it } }
         same.firstOrNull { !it.second.accentsOff }?.let { (a, m) -> return GradeResult(Verdict.CORRECT, a, m.note) }
         // 4. Only accents differ -> almost.
         val userNoAccents = AnswerNormalizer.stripAccents(userBare)
-        answers.firstOrNull { AnswerNormalizer.stripAccents(AnswerNormalizer.withoutPunctuation(it)) == userNoAccents }
+        answers.getOrNull(bares.indexOfFirst { AnswerNormalizer.stripAccents(it) == userNoAccents })
             ?.let { return GradeResult(Verdict.ALMOST, it, ACCENT_NOTE) }
         same.firstOrNull()?.let { (a, _) -> return GradeResult(Verdict.ALMOST, a, ACCENT_NOTE) }
         // 5. One typing slip in a sentence -> almost.
         if (allowSlip) {
-            for (answer in answers) {
-                val word = slipWord(userBare, AnswerNormalizer.withoutPunctuation(answer)) ?: continue
+            for ((i, answer) in answers.withIndex()) {
+                val word = slipWord(userBare, bares[i]) ?: continue
                 return GradeResult(Verdict.ALMOST, answer, spellingNote(word))
             }
         }
