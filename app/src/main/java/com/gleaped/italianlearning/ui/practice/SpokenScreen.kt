@@ -148,7 +148,7 @@ fun SpokenScreen(
                         if (item.spoken) SpeakerButton(item.text, label = "Listen again")
                     }
                     if (!visible) TextButton(onClick = { shown = true }) { Text("Show the words") }
-                    Text("What does «${item.asked}» mean here?", style = MaterialTheme.typography.titleMedium)
+                    Text(item.question, style = MaterialTheme.typography.titleMedium)
                     options.forEach { option ->
                         OptionButton(option, selected = option == answer, answered = answer != null, isCorrect = option == item.meaning) {
                             if (picked == null) {

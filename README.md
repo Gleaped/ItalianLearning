@@ -154,7 +154,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
   `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
   loudness evened out).
-- **Come dicono davvero** — in Pratica → Leggere e ascoltare, and from B1 in turn with the daily drills: a hundred and fifty sentences
+- **Come dicono davvero** — in Pratica → Leggere e ascoltare, and from B1 in turn with the daily drills: nearly two hundred sentences
   as friends say or write them (*mi sa che*, *daje*, *al verde*, *cmq*), heard first; the learner says what the odd part means and reads where
   it is at home and whether to copy it (`assets/practice/parlato.txt`, `domain/practice/SpokenItalian.kt`).
 - **Notizie** — in Pratica → Leggere e ascoltare: the bulletin *Notizie in lingua facile* of RSI, the Swiss public radio, Monday to

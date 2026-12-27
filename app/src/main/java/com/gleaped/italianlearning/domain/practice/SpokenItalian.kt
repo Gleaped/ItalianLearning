@@ -9,6 +9,7 @@ enum class SpokenKind(val id: String, val label: String, val english: String) {
     REGION("regione", "Dalle Alpi alla Sicilia", "Words and turns of phrase that change with the place"),
     YOUNG("giovani", "Tra ragazzi", "What younger people say, and what is better only understood"),
     IDIOM("modi", "Modi di dire", "Al verde, in gamba, gatta ci cova: not to be guessed from their words"),
+    JOKE("colmi", "Il colmo", "The oldest jokes in Italy, each on a word with two meanings"),
     CHAT("chat", "In chat", "Messages: cmq, xké, tvb"),
     ;
 
@@ -29,6 +30,9 @@ data class SpokenItem(
 ) {
     val id: String get() = text
     val asked: String get() = text.substring(part)
+
+    /** What the learner is asked about [asked]; a joke plays on its other meaning. */
+    val question: String get() = if (kind == SpokenKind.JOKE) "What else does «$asked» mean, for the joke to work?" else "What does «$asked» mean here?"
 
     /** Messages are read; reading "cmq" aloud would make no sense. */
     val spoken: Boolean get() = kind != SpokenKind.CHAT

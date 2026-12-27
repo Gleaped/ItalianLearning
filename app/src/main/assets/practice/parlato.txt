@@ -1,6 +1,6 @@
 # "Come dicono davvero": what is said and written among friends, which no textbook sentence prepares for.
 # level | kind | sentence with [what is asked] | what it means | wrong | wrong | note
-# Kinds: corto (cut short in speech), regione, giovani, modi (idioms), chat (written, never read aloud by the app).
+# Kinds: corto (cut short in speech), regione, giovani, modi (idioms), colmi (jokes), chat (written, never read aloud by the app).
 
 # ---- corto
 A2 | corto | Guarda ['sta foto], quanto eravamo piccoli! | this photo | the best photo | an old photo | «'Sto», «'sta», «'sti», «'ste» are questo, questa, questi, queste without their beginning. You hear them all over Italy; you write them only in messages.
@@ -161,3 +161,37 @@ C1 | modi | Al colloquio [si è dato la zappa sui piedi]. | he harmed himself | 
 C1 | modi | Quel libro è [un mattone]. | heavy and boring | well built | full of facts | A brick: of books, films and dinners that lie heavy.
 C1 | modi | Dopo la lite hanno [messo una pietra sopra]. | let bygones be bygones | built a wall | put up a gravestone | Metterci una pietra sopra: a stone on top, and never a word more about it.
 C1 | modi | Il progetto [è andato a rotoli]. | has gone to the dogs | is rolling along nicely | has been posted | In rolls, rolling downhill: a rotoli, a catafascio, all'aria, a monte. Italian plans fail in many directions.
+
+# ---- colmi (the oldest jokes in Italy: qual è il colmo per…? The answer turns on a word with two meanings; the second one is asked for)
+A2 | colmi | Qual è il colmo per un dentista? — Mangiare la pasta [al dente]. | still firm | with a toothache | very cold | To the tooth: the only right way to eat pasta. Il colmo is the height of something, the last thing you would expect.
+A2 | colmi | Qual è il colmo per una gallina? — Avere la [pelle d'oca]. | goose pimples | feathers everywhere | good manners | Goose skin, from cold or from fear. Mi viene la pelle d'oca.
+A2 | colmi | Qual è il colmo per un orologiaio? — Avere i [minuti contati]. | hardly any time left | a broken watch | to pay by the hour | Counted minutes: in a great hurry.
+B1 | colmi | Qual è il colmo per un giardiniere? — Essere [piantato] dalla fidanzata. | left | kissed | watered | Piantare is to plant, and also to leave somebody just like that. Piantala! is stop it!
+B1 | colmi | Qual è il colmo per un idraulico? — Avere un figlio che non capisce [un tubo]. | a thing | a pipe | the lesson | Un tubo, a pipe, for nothing at all: non capisco un tubo. The polite cousin of ruder words.
+B1 | colmi | Qual è il colmo per un ortolano? — Avere un figlio a cui non importa [un cavolo]. | at all | about school | about food | Un cavolo, a cabbage: non me ne importa un cavolo. Che cavolo vuoi? is rather rude.
+B1 | colmi | Qual è il colmo per un cuoco? — [Andare a farsi friggere]. | to get lost | to cook lunch | to sunbathe | Vai a farti friggere!: go and get fried. Not kind, not very vulgar.
+B1 | colmi | Qual è il colmo per un barbiere? — Perdere il treno [per un pelo]. | by a whisker | on purpose | with a beard | Un pelo is a hair of the body or of a beard. Per un pelo: only just.
+B1 | colmi | Qual è il colmo per un macellaio? — Avere un figlio che è [un osso duro]. | a tough one | a vegetarian | very thin | A hard bone: somebody who does not give in.
+B1 | colmi | Qual è il colmo per un geologo? — Avere un figlio che è [una frana]. | hopeless at everything | always outdoors | heavy to carry | Una frana is a landslide. Sono una frana in cucina: I can't cook to save my life.
+B1 | colmi | Qual è il colmo per un pasticciere? — Mettersi [nei pasticci]. | in trouble | in the kitchen | on a diet | Un pasticcio is a pie and a mess. Che pasticcio!: what a mess.
+B1 | colmi | Qual è il colmo per un musicista? — Essere [suonato]. | a bit crazy | famous | deaf | Played, or struck like a bell. A boxer who has taken too many blows is suonato too.
+B1 | colmi | Qual è il colmo per un matematico? — Avere i [calcoli]. | kidney stones | exact change | clever children | Calcoli are sums, and stones in the kidneys: both come from the Latin for a pebble.
+B1 | colmi | Qual è il colmo per un elettricista? — Non essere [al corrente] di niente. | informed | connected | paid | La corrente is the current; essere al corrente is to know what is going on.
+B1 | colmi | Qual è il colmo per un astronomo? — [Vedere le stelle] senza telescopio. | to be in great pain | to fall in love | to sleep outdoors | With your thumb under a hammer you see the stars too: ho visto le stelle!
+B2 | colmi | Qual è il colmo per una sarta? — [Attaccare bottone] con tutti. | to start chatting | to pick a fight | to do repairs | To sew on a button, and to strike up a conversation with a stranger, sometimes in the hope of more.
+B2 | colmi | Qual è il colmo per un calzolaio? — Avere un socio che gli [fa le scarpe]. | plots to take his place | pays for his shoes | copies his work | Fare le scarpe a qualcuno: to undermine somebody behind their back. An office word.
+B2 | colmi | Qual è il colmo per un ottico? — Dover [chiudere un occhio]. | to turn a blind eye | to go to bed early | to sell for less | Per stavolta chiudo un occhio: I'll let you off this once. Non ho chiuso occhio, without un, is I didn't sleep.
+B2 | colmi | Qual è il colmo per un fornaio? — Rendere [pan per focaccia]. | tit for tat | the wrong change | good for evil | Bread for focaccia: to pay somebody back in their own coin.
+B2 | colmi | Qual è il colmo per un pescivendolo? — Non sapere [che pesci pigliare]. | what to do | what to cook | what to charge | Which fish to catch: not to know which way to turn. Pigliare is prendere, more homely.
+B2 | colmi | Qual è il colmo per un arciere? — Avere una figlia che [se la tira]. | is full of herself | aims badly | is in a rush | Tirarsela, to put on airs. An archer pulls the string; she pulls something else.
+B2 | colmi | Qual è il colmo per un cavaliere? — Perdere [le staffe]. | his temper | his way | the war | Le staffe are the stirrups. Who loses them falls off, or flies into a rage.
+B2 | colmi | Qual è il colmo per un fantino? — Non essere mai [a cavallo]. | in a good position | on time | at home | Siamo a cavallo!: we've made it, the hard part is behind us.
+B2 | colmi | Qual è il colmo per uno scultore? — Restare [di sasso]. | stunned | poor | alone | Made of stone, with surprise. Also di stucco, di ghiaccio, di sale.
+B2 | colmi | Qual è il colmo per un fruttivendolo? — Essere [alla frutta]. | at the end of one's tether | on a diet | in season | Fruit comes last at an Italian table: who is alla frutta has no strength, money or ideas left.
+B2 | colmi | Qual è il colmo per un ciclista? — Parlare [a ruota libera]. | without stopping to think | about sport | in a low voice | With the wheel running free: whatever comes into your head.
+B2 | colmi | Qual è il colmo per un pianista? — Toccare [il tasto sbagliato]. | a sore subject | another man's wife | the black key | Un tasto is a key of the piano, and a subject: non toccare quel tasto!
+C1 | colmi | Qual è il colmo per un lattaio? — [Far venire il latte alle ginocchia]. | to bore people to tears | to spill the milk | to give good service | Milk down to the knees: said of slow talkers and long speeches.
+C1 | colmi | Qual è il colmo per un direttore d'orchestra? — Farsi comandare [a bacchetta]. | with an iron hand | by musicians | in public | La bacchetta is the baton, and the teacher's cane of other times.
+C1 | colmi | Qual è il colmo per un fabbro? — Avere [una faccia di bronzo]. | a lot of cheek | a deep tan | a serious look | A face of bronze does not blush. Also faccia tosta.
+C1 | colmi | Qual è il colmo per un palombaro? — Vedere la verità [venire a galla]. | come out at last | sink for ever | swim away | A galla is afloat. La verità viene sempre a galla: truth will out.
+C1 | colmi | Qual è il colmo per un apicoltore? — Essere [punto sul vivo]. | hurt in one's pride | stung by a bee | asked too much | Stung in the living flesh: a remark that found the sore place.
