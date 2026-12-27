@@ -9,4 +9,7 @@
     <string name="widget_start">Inizia</string>
     <string name="widget_review">Ripasso</string>
     <string name="widget_description">Today at a glance: whether your review cards are waiting, with one tap to start.</string>
+    <string name="share_read">Leggi in Italiano</string>
+    <string name="selection_look_up">Cerca in Italiano</string>
+    <string name="share_write_down">Che hanno detto? Italiano</string>
 </resources>

@@ -18,4 +18,5 @@
     <include domain="file" path="say_again.txt" />
     <include domain="file" path="words.txt" />
     <include domain="file" path="memory.txt" />
+    <include domain="file" path="outside.json" />
 </full-backup-content>

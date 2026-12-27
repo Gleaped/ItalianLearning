@@ -4,9 +4,9 @@ import kotlin.random.Random
 
 /**
  * A recording from a finished lesson: what is said, and where it comes from. A text to read has its [sentences],
- * each recorded on its own, and a [title].
+ * each recorded on its own, and a [title]; talk between people has its [turns], each with its voice.
  */
-data class RadioLine(val lessonId: String, val level: String, val text: String, val sentences: List<String> = emptyList(), val title: String = "") {
+data class RadioLine(val lessonId: String, val level: String, val text: String, val sentences: List<String> = emptyList(), val title: String = "", val turns: List<LiveTurn> = emptyList()) {
     val words: Int get() = text.split(Regex("\\s+")).count { w -> w.any { it.isLetter() } }
 }
 
@@ -22,6 +22,10 @@ object Radio {
 
     /** Episodes that follow by themselves, so that a phone forgotten in a pocket goes quiet at some point. */
     const val IN_A_ROW = 4
+
+    /** The talk of "Dal vivo" and "A tavola" the learner has met, to be overheard again; [met] holds the ids. */
+    fun talk(pieces: List<LivePiece>, met: Set<String>): List<RadioLine> =
+        pieces.filter { it.id in met }.map { p -> RadioLine(p.id, p.level, p.turns.joinToString("\n") { it.text }, title = p.title, turns = p.turns) }
 
     /** Texts in an episode: a change from the short recordings, not a book. */
     private const val TEXTS = 2

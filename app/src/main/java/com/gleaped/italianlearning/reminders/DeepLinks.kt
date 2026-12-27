@@ -21,6 +21,7 @@ object DeepLinks {
     private const val OPEN_REVIEW = "review"
     private const val OPEN_EVENING = "evening"
     private const val OPEN_LOOKUP = "lookup"
+    private const val OPEN_OVERHEARD = "overheard"
     private const val OPEN_CHALLENGE = "challenge"
     private const val OPEN_LESSON = "lesson"
     private const val OPEN_CONVERSATIONS = "conversations"
@@ -34,6 +35,7 @@ object DeepLinks {
                 ReminderTarget.Review -> putExtra(EXTRA_OPEN, OPEN_REVIEW)
                 ReminderTarget.Evening -> putExtra(EXTRA_OPEN, OPEN_EVENING)
                 ReminderTarget.Lookup -> putExtra(EXTRA_OPEN, OPEN_LOOKUP)
+                ReminderTarget.Overheard -> putExtra(EXTRA_OPEN, OPEN_OVERHEARD)
                 ReminderTarget.Conversations -> putExtra(EXTRA_OPEN, OPEN_CONVERSATIONS)
                 is ReminderTarget.Lesson -> {
                     putExtra(EXTRA_OPEN, OPEN_LESSON)
@@ -57,6 +59,7 @@ object DeepLinks {
             OPEN_REVIEW -> ReminderTarget.Review
             OPEN_EVENING -> ReminderTarget.Evening
             OPEN_LOOKUP -> ReminderTarget.Lookup
+            OPEN_OVERHEARD -> ReminderTarget.Overheard
             OPEN_CONVERSATIONS -> ReminderTarget.Conversations
             OPEN_LESSON -> {
                 val unitId = intent.getStringExtra(EXTRA_UNIT_ID)
