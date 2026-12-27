@@ -132,6 +132,8 @@ object Routes {
     const val MOVES = "moves"
     const val ARGUE = "argue"
     const val INTERPRET = "interpret"
+    const val CALL = "call"
+    const val CALL_FROM = "call/{callId}"
     const val RAPID = "rapid"
     const val FREE_TALK = "free-talk"
     const val DICTOGLOSS = "dictogloss"
@@ -510,6 +512,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onMoves = { go(Routes.MOVES) },
                             onArgue = { go(Routes.ARGUE) },
                             onInterpret = { go(Routes.INTERPRET) },
+                            onCall = { go(Routes.CALL) },
                             onRapid = { go(Routes.RAPID) },
                             onFreeTalk = { go(Routes.FREE_TALK) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
@@ -589,6 +592,19 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.DESCRIBE) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.CALL) {
+                    com.gleaped.italianlearning.ui.conversation.CallScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.CALL) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.CALL_FROM) { entry ->
+                    com.gleaped.italianlearning.ui.conversation.CallScreen(
+                        onBack = { nav.popBackStack() },
+                        answered = entry.arguments?.getString("callId"),
                     )
                 }
                 composable(Routes.INTERPRET) {
@@ -897,6 +913,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         ReminderTarget.Overheard -> nav.navigate(Routes.OVERHEARD) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
+                        is ReminderTarget.Call -> nav.navigate(if (target.callId.isEmpty()) Routes.CALL else "${Routes.CALL}/${target.callId}") {
+                            popUpTo(Routes.CALL_FROM) { inclusive = true }
+                        }
                         is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {
                             // It takes the place of a lesson left open days ago.
                             popUpTo(Routes.LESSON) { inclusive = true }

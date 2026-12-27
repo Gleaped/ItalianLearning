@@ -34,6 +34,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -66,6 +67,16 @@ class AppContainer(context: Context) {
     /** The error notebook: every typed mistake with its reason. */
     val mistakes: com.gleaped.italianlearning.data.practice.MistakeRepository by lazy {
         com.gleaped.italianlearning.data.practice.MistakeRepository.get(appContext)
+    }
+    /** "Pronto?": who may ring, and who rings next. */
+    val phoneCalls: com.gleaped.italianlearning.data.practice.PhoneCalls by lazy {
+        com.gleaped.italianlearning.data.practice.PhoneCalls(appContext) {
+            val s = settings.current()
+            val loaded = content.load()
+            com.gleaped.italianlearning.domain.progress.CourseProgress(
+                loaded.course, loaded.units, learning.completedLessonIds.first(), s.unlockAllUnits, s.startLevel,
+            ).learnerLevel()
+        }
     }
     /** Answers of finished conversations that come back in "Parla". */
     val talkLog: com.gleaped.italianlearning.data.practice.TalkLogRepository by lazy {

@@ -87,6 +87,10 @@ data class Settings(
     val remindersPaused: Boolean = false,
     /** No reminders for the rest of a day on which the learner has practised. */
     val quietAfterPractice: Boolean = true,
+    /** "Pronto?" rings by itself once a day, at a time nobody knows. Off until asked for. */
+    val surpriseCalls: Boolean = false,
+    /** When the next one comes, 0 when none is set. */
+    val nextCallMillis: Long = 0,
     /** 0 = never opened. */
     val lastOpenedMillis: Long = 0L,
     /** 0 = never fired. */
@@ -184,6 +188,8 @@ class SettingsRepository(context: Context) {
         val listenFirst = booleanPreferencesKey("listen_first")
         val handsFree = booleanPreferencesKey("hands_free")
         val quietAfterPractice = booleanPreferencesKey("quiet_after_practice")
+        val surpriseCalls = booleanPreferencesKey("surprise_calls")
+        val nextCall = longPreferencesKey("next_call_millis")
         val quietSpeechUntil = longPreferencesKey("quiet_speech_until")
         val lastMixDay = longPreferencesKey("last_mix_day")
         val lastSpeakDay = longPreferencesKey("last_speak_day")
@@ -289,6 +295,8 @@ class SettingsRepository(context: Context) {
             themeMode = p[Keys.theme]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: defaults.themeMode,
             remindersPaused = p[Keys.remindersPaused] ?: defaults.remindersPaused,
             quietAfterPractice = p[Keys.quietAfterPractice] ?: defaults.quietAfterPractice,
+            surpriseCalls = p[Keys.surpriseCalls] ?: defaults.surpriseCalls,
+            nextCallMillis = p[Keys.nextCall] ?: defaults.nextCallMillis,
             lastOpenedMillis = p[Keys.lastOpened] ?: 0L,
             lastReminderFiredMillis = p[Keys.lastFired] ?: 0L,
             reminderGrammar = p[Keys.reminderGrammar] ?: defaults.reminderGrammar,
@@ -509,6 +517,8 @@ class SettingsRepository(context: Context) {
     suspend fun setThemeMode(value: ThemeMode) = edit { it[Keys.theme] = value.name }
     suspend fun setRemindersPaused(value: Boolean) = edit { it[Keys.remindersPaused] = value }
     suspend fun setQuietAfterPractice(value: Boolean) = edit { it[Keys.quietAfterPractice] = value }
+    suspend fun setSurpriseCalls(value: Boolean) = edit { it[Keys.surpriseCalls] = value }
+    suspend fun setNextCall(millis: Long) = edit { it[Keys.nextCall] = millis }
     suspend fun markOpened(nowMillis: Long) = edit { it[Keys.lastOpened] = nowMillis }
     suspend fun markReminderFired(nowMillis: Long) = edit { it[Keys.lastFired] = nowMillis }
     suspend fun setReminderGrammar(value: Boolean) = edit { it[Keys.reminderGrammar] = value }

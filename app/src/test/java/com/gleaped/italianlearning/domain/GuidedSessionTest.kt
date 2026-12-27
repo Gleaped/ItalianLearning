@@ -449,10 +449,10 @@ class GuidedSessionTest {
 
     @Test
     fun aLittleMoreIsNotAlwaysTheSame() {
-        // Every other time, once through all twelve.
-        val offers = (0 until 24).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
-        assertEquals(12, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "A raffica", "Fai tu le domande", "Ripasso a distanza", "Italiano vero"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        // Every other time, once through all thirteen.
+        val offers = (0 until 26).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
+        assertEquals(13, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "Pronto?", "A raffica", "Fai tu le domande", "Ripasso a distanza", "Italiano vero"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

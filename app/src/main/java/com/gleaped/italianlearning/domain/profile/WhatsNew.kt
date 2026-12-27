@@ -115,6 +115,7 @@ object WhatsNew {
         WhatsNewNote(117, "New: Fai da interprete, in Pratica, Parlare. Your friend Sam speaks only English, the waiter, the doctor or the builder only Italian, and you speak for both. You hear Italian and tell Sam what it means; Sam says something and you put it into Italian your own way."),
         WhatsNewNote(118, "New: Non sono d'accordo, in Pratica, Parlare. Sixteen people with an opinion, from the sea in summer to whether languages are still worth learning, and you hold the other side: a reason, an example, sì però, and a proposal of your own. The list under Parlare is now in three parts, so it is easier to choose."),
         WhatsNewNote(119, "New: tell your Diario instead of typing it, one sentence at a time, and have it checked all the same. Every talk now has a hands-free switch, so the microphone opens by itself when it is your turn. And Progressi, Quanto italiano counts the words you say on your own, and how long your answers get."),
+        WhatsNewNote(120, "New: Pronto?, in Pratica, Parlare. The phone rings and there is only a voice: a courier, a neighbour with water on his ceiling, somebody who says he is from your bank. Answer, find out what they want, and see afterwards whether you got it right. If you like, one call a day comes by surprise, at a time you don't know."),
     )
 
     /** The newest note the learner has not dismissed yet. */

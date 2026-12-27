@@ -640,6 +640,21 @@ def collect_practice(out: Lines):
             elif line.startswith(">"):
                 for model in fields[2:]:
                     out.add(model)
+    # Pronto?: everything the caller says, in their own voice (CallEngine.parse and pardon).
+    f = practice / "calls.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                out.add("Come, scusi?" if fields[5] == "lei" else "Come, scusa?", voice)
+            elif fields[0] == "t":
+                out.add(fields[1], voice)
+                for answer in fields[2:]:
+                    out.add(answer.split(">", 1)[1].strip(), voice)
+            elif fields[0] == "b":
+                out.add(fields[1], voice)
     # Non sono d'accordo: everything the other says, in their own voice, and the two good arguments (ArguingEngine.parse).
     f = practice / "opinions.txt"
     if f.exists():

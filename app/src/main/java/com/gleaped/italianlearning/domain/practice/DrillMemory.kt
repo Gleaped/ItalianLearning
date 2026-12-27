@@ -20,6 +20,8 @@ enum class MemoryDrill(val key: String) {
     MOVES("mossa"),
     INTERPRET("interprete"),
     OPINIONS("opinioni"),
+    /** Pronto?: the calls, right when what the caller wanted was understood. */
+    CALLS("pronto"),
     /** A raffica: whole patterns, right when most of the eight sentences were. */
     RAPID("raffica"),
     LIVE("live"),

@@ -52,6 +52,8 @@ sealed interface ReminderTarget {
     data class Lesson(val unitId: String, val lessonId: String) : ReminderTarget
     /** The list of conversations. */
     data object Conversations : ReminderTarget
+    /** "Pronto?": somebody is on the phone, by [callId]. */
+    data class Call(val callId: String) : ReminderTarget
 }
 
 /**

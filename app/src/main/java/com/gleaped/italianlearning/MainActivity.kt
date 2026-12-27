@@ -146,6 +146,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             container.settings.markOpened(System.currentTimeMillis())
             runCatching { container.reminderScheduler.reschedule() }
+            runCatching { container.reminderScheduler.scheduleCall() }
             // A few new core words a day; a failure here must not affect the app.
             runCatching { container.coreDeck.topUp() }
         }

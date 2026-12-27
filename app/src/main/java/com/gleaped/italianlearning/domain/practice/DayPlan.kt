@@ -313,9 +313,10 @@ object DayPlan {
     private val DESCRIBE = SessionStep(StepKind.DRILL, "Dillo con altre parole", 4, route = "describe")
     private val INTERPRET = SessionStep(StepKind.DRILL, "Fai da interprete", 5, route = "interpret")
     private val ARGUE = SessionStep(StepKind.DRILL, "Non sono d'accordo", 5, route = "argue")
+    private val CALL = SessionStep(StepKind.DRILL, "Pronto?", 4, route = "call")
     private val MOVES = SessionStep(StepKind.DRILL, "La tua mossa", 4, route = "moves")
     private val RAPID = SessionStep(StepKind.DRILL, "A raffica", 3, route = "rapid")
-    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET, ARGUE)
+    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET, ARGUE, CALL)
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val EAR_TEST = SessionStep(StepKind.DRILL, "Prova d'orecchio", 5, route = EAR_TEST_ROUTE)
@@ -442,6 +443,7 @@ object DayPlan {
             MOVES.takeIf { d.level != StartLevel.A1.id },
             INTERPRET.takeIf { d.level != StartLevel.A1.id },
             ARGUE.takeIf { d.level != StartLevel.A1.id },
+            CALL.takeIf { d.level != StartLevel.A1.id },
             RAPID.takeIf { d.level != StartLevel.A1.id },
             ASKING.takeIf { d.level != StartLevel.A1.id },
             // Whoever has time left may as well spend it among Italians.
