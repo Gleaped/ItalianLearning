@@ -12,7 +12,7 @@ W|Io ho una fame che non ci vedo.
 M|Andiamo da Gigi? La pizza è buona.
 W|Da Gigi? Ma c'è sempre la fila!
 q|M|Tu che dici? Pizza o altro?|pizz gigi > Ecco, due contro uno!|past pesc carn sush giappon cines altr trattor ristorant > W: Bella idea, finalmente qualcosa di diverso.|=non so ugual uguale > W: Come me, basta mangiare!|> Va bene, vediamo.
-i|You walked past this morning: Gigi is closed on Fridays. Tell them.|Scusate, ma Gigi il venerdì è chiuso.|chius ferm serrat > Chiuso? Ma dai! Meno male che ci sei tu.|> Come? Aspetta, che cosa c'è da Gigi?
+i|You walked past this morning: Gigi is closed on Fridays. Tell them.|Scusate, ma Gigi il venerdì è chiuso.|chius ferm serrat apert > Chiuso? Ma dai! Meno male che ci sei tu.|> Come? Aspetta, che cosa c'è da Gigi?
 M|Comunque Gigi è vicino. Dieci minuti a piedi.
 W|E va bene, ma se c'è la fila andiamo via.
 M|Perfetto, allora andiamo da Gigi.
@@ -23,7 +23,7 @@ W|Caro... quindici euro! Offri tu, no?
 q|W|Quanto vuoi spendere tu, più o meno?|dieci quindici venti trenta euro poc tant > Allora va benissimo il posto in piazza.|> Tanto stasera paga Dario!
 M|Io ho lasciato la macchina lontano, eh.
 W|Allora prendiamo il tram.
-q|M|Tu sei in macchina o a piedi?|macchin auto > W: Ecco, siamo salvi!|pied bici tram autobus metro > W: Allora tram per tutti.|> Va be', in qualche modo arriviamo.
+q|M|Tu sei in macchina o a piedi?|macchin =auto > W: Ecco, siamo salvi!|pied bici tram autobus metro > W: Allora tram per tutti.|> Va be', in qualche modo arriviamo.
 b|W|Dai, andiamo, che alle nove è tutto pieno!
 n|Why doesn't Sara want to go to Gigi's?|There is always a queue|The pizza is bad|It is too far
 n|Who should pay, says Sara?|Dario|You|Everybody for themselves
@@ -44,7 +44,7 @@ W|Venti? Io pensavo dieci.
 q|M|E tu? Venti vanno bene?|=sì certo bene va =ok perfett > W: E va bene, venti.|=no troppi tropp dieci quindic men > W: Vedi? Facciamo quindici.|> Allora facciamo quindici e non se ne parla più.
 W|E chi lo compra, questo regalo? Io lavoro fino a sabato.
 M|Non guardare me.
-q|W|Tu hai tempo domani?|=sì certo posso ho > Che tesoro! Ti mando subito i soldi.|=no non lavor impegn > M: E va bene, vado io. Come sempre.|> M: Lascia, vado io. Come sempre.
+q|W|Tu hai tempo domani?|=sì certo posso ho liber vad > Che tesoro! Ti mando subito i soldi.|=no non lavor impegn > M: E va bene, vado io. Come sempre.|> M: Lascia, vado io. Come sempre.
 b|M|Oh, e domenica alle otto in punto, che è una sorpresa!
 n|What did they give Giorgio last year?|A book|A bottle of wine|Concert tickets
 n|Why can't Marta buy the present?|She works until Saturday|She has no money|She doesn't know the shop
@@ -131,7 +131,7 @@ W|Aspetta, questa è la prima cosa sensata che dici oggi.
 q|W|Tu ci vai mai, da quelle parti, al sud?|=sì stat sicili pugli napol calabri sardegn volt > M: Allora poi ci dai qualche consiglio.|=no mai non ancora > M: Allora devi venire con noi!|> M: Il sud va visto, prima o poi.
 M|Resta il problema del cane.
 W|Mia madre no: l'ultima volta le ha mangiato il tappeto.
-q|M|Senti, a te piacciono i cani?|=sì molto piacc ador tant ho > W: Non rispondere troppo in fretta, che te lo lascia due settimane!|=no non paur allerg gatt > W: Peccato, ci avevamo quasi sperato.|> W: Povero chi se lo prende, quel cane!
+q|M|Senti, a te piacciono i cani?|=no non paur allerg gatt > W: Peccato, ci avevamo quasi sperato.|=sì molto piacc ador tant ho > W: Non rispondere troppo in fretta, che te lo lascia due settimane!|> W: Povero chi se lo prende, quel cane!
 b|W|Va bene: Calabria, il due agosto. Al cane ci penso io.
 n|When do they leave in the end?|On the second of August|On the first of August|In September
 n|Why Calabria?|It has the sea and the mountains|It is cheap|Chiara's mother lives there
