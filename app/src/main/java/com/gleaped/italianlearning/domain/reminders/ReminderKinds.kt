@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain.reminders
 
+import com.gleaped.italianlearning.domain.practice.DayWord
+import com.gleaped.italianlearning.domain.practice.EveningWords
 import com.gleaped.italianlearning.content.MultipleChoice
 import kotlin.random.Random
 import com.gleaped.italianlearning.content.GrammarTip
@@ -43,6 +45,8 @@ object ReminderRotation {
 sealed interface ReminderTarget {
     data object Today : ReminderTarget
     data object Review : ReminderTarget
+    /** The day's words, in the evening. */
+    data object Evening : ReminderTarget
     /** The dictionary search (from a launcher shortcut). */
     data object Lookup : ReminderTarget
     /** Che hanno detto: the microphone for what is being said nearby (from a launcher shortcut). */
@@ -182,6 +186,10 @@ object ReminderComposer {
         }
         return ReminderContent(ReminderKind.REVIEW, title, body, target = ReminderTarget.Review)
     }
+
+    /** In the evening of a day with new words: a question to answer in the head, there and then. */
+    fun evening(words: List<DayWord>): ReminderContent =
+        ReminderContent(ReminderKind.REVIEW, "Le parole di oggi", EveningWords.question(words), target = ReminderTarget.Evening)
 
     fun episode(story: String, title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
         ReminderKind.STORY,
