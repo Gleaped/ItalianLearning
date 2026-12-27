@@ -20,9 +20,13 @@ import com.gleaped.italianlearning.domain.speech.SpeakableText
 import com.gleaped.italianlearning.domain.speech.RecordedVoice
 import com.gleaped.italianlearning.domain.speech.RecordedVoices
 import com.gleaped.italianlearning.domain.speech.VoiceChoice
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 import java.util.Locale
 
 enum class TtsStatus { INITIALISING, READY, NO_ITALIAN_VOICE, UNAVAILABLE }
@@ -179,8 +183,47 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         sayPending()
     }
 
+    /** Lines being written to a file by the phone's voice, by utterance. */
+    private val writing = java.util.concurrent.ConcurrentHashMap<String, CompletableDeferred<Unit>>()
+
+    /**
+     * The phone's voice saying [text], written to [file]: for places that need the sound itself and have no
+     * recording of the line. False when the phone has no Italian voice or does not answer.
+     */
+    suspend fun write(text: String, second: Boolean, file: File): Boolean {
+        val ready = withTimeoutOrNull(WRITE_MS) { status.first { it != TtsStatus.INITIALISING } }
+        if (ready != TtsStatus.READY) return false
+        val id = "file-${file.name}"
+        val done = CompletableDeferred<Unit>()
+        writing[id] = done
+        tts.setSpeechRate(1f)
+        useVoice(second)
+        val asked = runCatching { tts.synthesizeToFile(text, null, file, id) }.getOrDefault(TextToSpeech.ERROR)
+        val finished = asked == TextToSpeech.SUCCESS && withTimeoutOrNull(WRITE_MS) { done.await() } != null
+        writing.remove(id)
+        return finished && file.length() > 0
+    }
+
+    /** The recording of [text] by talker [code] ('a' to 'f'), or null when it has not been downloaded. */
+    fun talkerFile(text: String, code: Char): File? = when (code) {
+        'a' -> recordingFor(text, second = false)
+        'b' -> recordingFor(text, second = true)
+        else -> runCatching { pack?.fileFor(text, code.toString()) }.getOrNull()
+    }
+
+    /** Other recordings, any [count] of them long enough to be a sentence: the people at the next table. */
+    fun someRecordings(count: Int): List<File> = pack?.some(count).orEmpty()
+
+    /** Plays [files] at exactly [speed], whatever the voice's usual pace. [onDone] runs after the last, not after a [stop]. */
+    fun playFiles(files: List<File>, speed: Float, gapMs: Long = 0, onDone: () -> Unit = {}) {
+        stop()
+        aboutToSpeak()
+        packPlayer.play(files, speed, gapMs, onDone)
+    }
+
     /** Called on the engine's own thread; a sequence cut short by [stop] never gets here. */
     private fun sequenceEnded(utteranceId: String?) {
+        writing[utteranceId.orEmpty()]?.complete(Unit)
         main.post {
             val waiting = afterSequence
             if (waiting != null && waiting.first == utteranceId) {
@@ -472,6 +515,9 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
 
         /** The phone's voice is started afresh at most this often. */
         const val RESTART_EVERY_MS = 20_000L
+
+        /** How long the phone's voice may take over one line written to a file. */
+        const val WRITE_MS = 10_000L
 
         /** How soon after the last word other apps get their sound back. */
         const val FOCUS_CHECK_MS = 800L

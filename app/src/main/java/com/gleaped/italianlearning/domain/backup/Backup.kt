@@ -76,7 +76,7 @@ object BackupCodec {
     const val VERSION = 1
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
-    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt")
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "outside.json")
 
     /** The side files a reset clears: scores and drill memory. What the learner wrote or said, and reports, stay. */
     val PROGRESS_FILES = listOf("phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt")
