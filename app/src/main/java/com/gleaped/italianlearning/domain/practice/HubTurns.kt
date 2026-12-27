@@ -19,12 +19,12 @@ enum class HubGroup(val italian: String) {
  */
 object HubTurns {
     private val GROUPS = mapOf(
-        HubGroup.PARTNER to listOf("Conversazione", "Quattro chiacchiere", "Fai tu le domande", "Dillo con altre parole", "A due"),
+        HubGroup.PARTNER to listOf("Conversazione", "Quattro chiacchiere", "Fai tu le domande", "Dillo con altre parole", "Fai da interprete", "A due"),
         HubGroup.QUICK to listOf("Reagisci al volo", "La tua mossa", "A raffica"),
         HubGroup.ABOUT_YOU to listOf("Parla", "Le tue storie", "Una frase tua", "Scioltezza"),
         HubGroup.PEOPLE to listOf("Dal vivo", "A tavola", "Parole piccole", "Prova d'orecchio"),
         HubGroup.OUTSIDE to listOf("Dal mondo", "Che hanno detto?", "Italiano vero"),
-        HubGroup.ANYTIME to listOf("In cammino", "Come si dice…?"),
+        HubGroup.ANYTIME to listOf("In cammino", "Come si dice…?", "Tra te e te"),
     ).flatMap { (group, titles) -> titles.map { it to group } }.toMap()
 
     /** Tools for a moment that comes by itself, and what needs somebody else or comes once a month: listed, never proposed. */
