@@ -26,7 +26,7 @@ enum class TalkTopic(val label: String, val english: String, val level: String, 
     DAY(
         "La tua giornata", "Your day", "A2", "la giornata di oggi",
         "Ciao! Allora, com'è andata la tua giornata?",
-        listOf("E stasera che cosa fai?", "Qual è stato il momento più bello di oggi?", "A che ora ti sei svegliato o svegliata?"),
+        listOf("E stasera che cosa fai?", "Qual è stato il momento più bello di oggi?", "A che ora comincia la tua giornata, di solito?"),
     ),
     WEEKEND(
         "Il fine settimana", "The weekend", "A2", "il fine settimana",
@@ -55,7 +55,7 @@ enum class TalkTopic(val label: String, val english: String, val level: String, 
     ),
     CHILDHOOD(
         "Da piccoli", "Childhood memories", "B1", "i ricordi d'infanzia",
-        "Oggi ho ritrovato una mia foto di quando avevo sei anni. E tu, com'eri da piccolo o da piccola?",
+        "Oggi ho ritrovato una mia foto di quando avevo sei anni. E tu, com'eri a sei anni?",
         listOf("A che cosa giocavi?", "Dove passavi le vacanze?", "C'è una persona che ricordi con affetto?"),
     ),
     PLACES(
@@ -99,7 +99,7 @@ enum class Rehearsal(
     FIRST_DAY(
         "Il primo giorno di lavoro", "A new colleague shows you round. Ask how things work here.", "A2", "Silvia", false, false,
         "Silvia, una collega gentile che accoglie una persona nuova in ufficio, le spiega orari, pausa pranzo e colleghi e vuole conoscerla",
-        "Ciao, benvenuto fra noi, o benvenuta! Io sono Silvia. Allora, com'è andato il viaggio stamattina?",
+        "Ciao, che piacere averti qui! Io sono Silvia. Allora, com'è andato il viaggio stamattina?",
         listOf("Hai già visto dov'è la cucina?", "Pranzi con noi, oggi?", "E prima dove lavoravi?"),
     ),
     TRAIN(
@@ -118,12 +118,12 @@ enum class Rehearsal(
         "Indietro non si prende", "What you bought broke after two days. The shop does not want it back.", "B1", "La negoziante", false, true,
         "la proprietaria di un negozio di elettrodomestici che non vuole restituire i soldi: propone prima la riparazione, poi un buono, e cede solo davanti a buone ragioni",
         "Buongiorno. Mi dica, c'è qualche problema?",
-        listOf("Ha lo scontrino con sé?", "È sicuro o sicura di averlo usato bene?", "Le andrebbe bene un buono?"),
+        listOf("Ha lo scontrino con sé?", "Ma l'ha usato come c'è scritto nelle istruzioni?", "Le andrebbe bene un buono?"),
     ),
     HURT_FRIEND(
         "Un amico offeso", "You forgot his birthday. Make up with him.", "B1", "Lorenzo", true, false,
         "Lorenzo, un vecchio amico offeso perché l'altra persona ha dimenticato il suo compleanno: all'inizio rispondi freddo, poi ti sciogli se le scuse sono sincere",
-        "Ah, ciao. Ti sei ricordato che esisto, o ti sei ricordata.",
+        "Ah, ciao. Allora esisto ancora, per te.",
         listOf("E perché non hai chiamato?", "Che cosa avevi di così importante da fare?", "E adesso come pensi di farti perdonare?"),
     ),
     INTERVIEW(
