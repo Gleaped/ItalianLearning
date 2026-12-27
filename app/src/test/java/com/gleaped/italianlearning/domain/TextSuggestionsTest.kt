@@ -83,4 +83,25 @@ class TextSuggestionsTest {
         assertEquals("lib-r-storia-a1-l0", next(StartLevel.A2))
         assertEquals("once begun, it goes on", "lib-r-storia-a1-l1", next(StartLevel.B1, "lib-r-storia-a1-l0"))
     }
+
+    @Test
+    fun theSecondStoryIsReadFromItsFirstPart() {
+        val ids = listOf("lib-r-storia-a1", "lib-r-storia-b1", "lib-r-storia-b2", "lib-r-mossa-b1", "lib-r-mossa-b2")
+        val stories = Course(units = ids.mapIndexed { i, id -> UnitRef(id, "LET", i, id, module = "storia") })
+        val units = ids.associateWith { unit(it, 9, 3) }
+        fun done(vararg parts: String) = parts.flatMap { listOf("$it-l0", "$it-l1") }.toSet()
+        fun next(level: String, start: StartLevel, done: Set<String>) =
+            TextSuggestions.nextEpisode(stories, units, done, KnownWords(known), level, start)?.lessonId
+        // Whoever starts at B2 joins only the first story late.
+        assertEquals("lib-r-storia-b2-l0", next("C1", StartLevel.B2, emptySet()))
+        assertEquals("lib-r-mossa-b1-l0", next("C1", StartLevel.B2, done(ids[2])))
+        // At B1 the first story stops before its B2 part, and the second is there meanwhile.
+        val atB1 = done(ids[0], ids[1])
+        assertEquals("lib-r-mossa-b1-l0", next("B1", StartLevel.A1, atB1))
+        assertEquals("lib-r-mossa-b1-l0", TextSuggestions.episodeWaiting(stories, units, atB1, "B1")?.second?.id)
+        // A part once begun is finished first, even when the other story could go on.
+        assertEquals("lib-r-mossa-b1-l1", next("C1", StartLevel.A1, atB1 + "lib-r-mossa-b1-l0"))
+        assertEquals("lib-r-mossa-b1-l1", TextSuggestions.episodeWaiting(stories, units, atB1 + "lib-r-mossa-b1-l0", "C1")?.second?.id)
+        assertNull("nothing begun yet", TextSuggestions.episodeWaiting(stories, units, emptySet(), "B1"))
+    }
 }

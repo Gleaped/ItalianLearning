@@ -1,0 +1,616 @@
+{
+ "id": "b2-incidente",
+ "title": "Un tamponamento",
+ "level": "B2",
+ "setting": "You are waiting at the lights when a car bumps into you from behind. The other driver gets out, very upset.",
+ "goal": "Calm her down, agree on what happened and fill in the accident form together.",
+ "partner": "l'altra guidatrice",
+ "partnerVoice": "woman",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Oddio, non ci posso credere, un'altra volta! Mi dica che non si è fatto male nessuno!"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Oddio, mi scusi, mi scusi! Non ho visto che era rosso! Lei sta bene?",
+    "Mamma mia, che disastro! È colpa mia, guardavo il telefono! Si è fatto male qualcuno?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "male al collo",
+      "collo",
+      "testa",
+      "schiena",
+      "mi fa male",
+      "ambulanza",
+      "gira la testa",
+      "non sto bene",
+      "dolore",
+      "ferito",
+      "ferita"
+     ],
+     "next": "hurt"
+    },
+    {
+     "match": [
+      "bene",
+      "tutto a posto",
+      "niente",
+      "tranquilla",
+      "calma",
+      "si calmi",
+      "non si preoccupi",
+      "nessuno",
+      "sto bene",
+      "per fortuna",
+      "non è successo niente",
+      "solo la macchina"
+     ],
+     "next": "form",
+     "reply": [
+      "Meno male! Mi tremano ancora le mani, guardi."
+     ]
+    },
+    {
+     "match": [
+      "ma come guida",
+      "attenta",
+      "stia attenta",
+      "pazza",
+      "incredibile",
+      "telefono",
+      "colpa sua",
+      "guardi che cosa ha fatto",
+      "arrabbiato",
+      "arrabbiata"
+     ],
+     "next": "form",
+     "reply": [
+      "Ha ragione, ha ragione su tutto. Sono mortificata."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lei come sta?"
+   ],
+   "hint": "Say you're fine and calm her down: Sto bene, stia tranquilla. E Lei?",
+   "model": "Io sto bene, stia tranquilla. Lei, piuttosto, si è fatta male?",
+   "otherwise": "form"
+  },
+  {
+   "id": "hurt",
+   "say": [
+    "Oddio. Chiamo subito il centododici? O vuole prima sedersi un momento?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "chiami",
+      "ambulanza",
+      "centododici",
+      "sì",
+      "subito",
+      "meglio",
+      "chiamiamo"
+     ],
+     "next": "form",
+     "reply": [
+      "Li ho chiamati, arrivano. Intanto non si muova troppo."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "sedermi",
+      "mi siedo",
+      "un momento",
+      "passa",
+      "non è grave",
+      "non serve",
+      "un attimo",
+      "acqua",
+      "aspettiamo"
+     ],
+     "next": "form",
+     "reply": [
+      "Ecco, si sieda qui. Però stasera si faccia vedere da un medico, me lo promette?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "Chiamo qualcuno?"
+   ],
+   "hint": "Decide: Sì, chiami. / No, mi siedo un momento.",
+   "model": "No, grazie, mi siedo un momento e poi vediamo.",
+   "otherwise": "form"
+  },
+  {
+   "id": "form",
+   "say": [
+    "Senta, dobbiamo proprio fare tutte le carte? Le do trecento euro e facciamo finta di niente."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "preferisco",
+      "modulo",
+      "constatazione",
+      "assicurazione",
+      "meglio di no",
+      "per sicurezza",
+      "sicuro",
+      "regolare",
+      "carte",
+      "compiliamo",
+      "danno",
+      "danni",
+      "non si sa mai",
+      "mi dispiace"
+     ],
+     "next": "facts",
+     "reply": [
+      "Sì, ha ragione, è più giusto così. Il modulo ce l'ho, da qualche parte… eccolo."
+     ]
+    },
+    {
+     "match": [
+      "polizia",
+      "vigili",
+      "carabinieri",
+      "chiamo"
+     ],
+     "next": "facts",
+     "reply": [
+      "La polizia? No, la prego, non serve! Facciamo il modulo, ho torto io, lo scrivo."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "va bene",
+      "d'accordo",
+      "accetto",
+      "trecento",
+      "contanti",
+      "quattrocento",
+      "cinquecento"
+     ],
+     "next": "sure"
+    }
+   ],
+   "reprompt": [
+    "Allora, soldi o modulo?"
+   ],
+   "hint": "Refuse politely: Preferisco fare la constatazione amichevole.",
+   "model": "Preferisco compilare il modulo, è più sicuro per tutti e due.",
+   "otherwise": "facts"
+  },
+  {
+   "id": "sure",
+   "say": [
+    "Davvero? Guardi però che il paraurti è messo male. E se sotto c'è altro?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "ha ragione",
+      "modulo",
+      "meglio",
+      "allora",
+      "no",
+      "constatazione",
+      "assicurazione",
+      "giusto",
+      "vero",
+      "facciamo"
+     ],
+     "next": "facts",
+     "reply": [
+      "Vede? Alla fine sono più onesta io del mio portafoglio. Ecco il modulo."
+     ]
+    },
+    {
+     "match": [
+      "non importa",
+      "va bene così",
+      "sì",
+      "sicuro",
+      "sicura",
+      "trecento",
+      "fa niente"
+     ],
+     "next": "facts",
+     "reply": [
+      "No, senta, poi non dormo. Facciamolo, questo modulo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Facciamo il modulo, allora?"
+   ],
+   "hint": "Change your mind: Ha ragione, facciamo il modulo.",
+   "model": "Ha ragione, allora è meglio fare il modulo.",
+   "otherwise": "facts"
+  },
+  {
+   "id": "facts",
+   "say": [
+    "Allora. Qui c'è scritto: descrizione dell'incidente. Che cosa scrivo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "fermo",
+      "ferma",
+      "aspettavo",
+      "semaforo",
+      "rosso",
+      "tamponato",
+      "tamponata",
+      "da dietro",
+      "dietro",
+      "verde",
+      "non ha frenato",
+      "frenato",
+      "urtato",
+      "distanza"
+     ],
+     "next": "photo",
+     "reply": [
+      "Fermo al semaforo… tamponato… Sì, è andata proprio così, purtroppo."
+     ]
+    },
+    {
+     "match": [
+      "colpa sua",
+      "colpa",
+      "torto",
+      "telefono",
+      "distratta",
+      "guardava"
+     ],
+     "next": "photo",
+     "reply": [
+      "Colpa mia, va bene. Però «telefono» lo devo scrivere per forza?"
+     ]
+    },
+    {
+     "match": [
+      "la verità",
+      "quello che è successo",
+      "i fatti",
+      "scriva lei",
+      "non so"
+     ],
+     "next": "photo",
+     "reply": [
+      "La verità, certo: il veicolo B ha tamponato il veicolo A. Io sono la B."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Lei dov'era, che cosa faceva?"
+   ],
+   "hint": "Give the facts: L'auto era ferma al semaforo e Lei mi ha tamponato.",
+   "model": "Scriva che aspettavo al semaforo rosso e che Lei mi ha tamponato da dietro.",
+   "otherwise": "photo",
+   "open": true,
+   "minContent": 2
+  },
+  {
+   "id": "photo",
+   "say": [
+    "Fatto. Adesso che cosa manca? Io queste cose non le ho mai fatte."
+   ],
+   "expect": [
+    {
+     "match": [
+      "foto",
+      "fotografie",
+      "fotografare",
+      "fotografiamo"
+     ],
+     "next": "sign",
+     "reply": [
+      "Le foto, giusto! Mi metto qui, così si vede bene anche la targa."
+     ]
+    },
+    {
+     "match": [
+      "firma",
+      "firmare",
+      "firmiamo",
+      "firme",
+      "firmi"
+     ],
+     "next": "sign",
+     "reply": [
+      "La firma. Ecco la mia: si legge? Mi trema ancora la mano."
+     ]
+    },
+    {
+     "match": [
+      "targa",
+      "targhe",
+      "assicurazione",
+      "patente",
+      "numero",
+      "numeri",
+      "telefono",
+      "polizza",
+      "nome",
+      "indirizzo",
+      "dati",
+      "documenti",
+      "testimoni",
+      "testimone",
+      "data",
+      "ora"
+     ],
+     "next": "sign",
+     "reply": [
+      "Giusto, i dati. Targa, polizza, telefono: ecco tutto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Le foto, i dati, le firme?"
+   ],
+   "hint": "Name what's missing: Mancano le firme e un paio di foto.",
+   "model": "Mancano le foto delle macchine e le due firme.",
+   "otherwise": "sign",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "sign",
+   "say": [
+    "Ecco, ci siamo. Senta, Lei è una persona gentilissima. Un altro mi avrebbe mangiata viva."
+   ],
+   "expect": [
+    {
+     "match": [
+      "capita",
+      "succede",
+      "può succedere",
+      "non si preoccupi",
+      "tutti",
+      "importante",
+      "nessuno",
+      "stare bene",
+      "figurati",
+      "si figuri",
+      "niente",
+      "tranquilla",
+      "pazienza",
+      "grazie",
+      "anche lei"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Mi fa quasi piangere, guardi."
+     ]
+    },
+    {
+     "match": [
+      "attenzione",
+      "attenta",
+      "telefono",
+      "la prossima volta",
+      "piano",
+      "guidi"
+     ],
+     "next": "coffee",
+     "reply": [
+      "Il telefono lo metto nel bagagliaio, giuro."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Davvero, grazie."
+   ],
+   "hint": "Be gracious: Sono cose che capitano. L'importante è che stiamo bene.",
+   "model": "Si figuri, sono cose che capitano. L'importante è stare bene.",
+   "otherwise": "coffee",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "coffee",
+   "say": [
+    "Posso almeno offrirLe un caffè? C'è un bar proprio qui."
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "lavoro",
+      "tardi",
+      "devo andare",
+      "fretta",
+      "un'altra volta",
+      "mi aspettano",
+      "non posso"
+     ],
+     "next": "byeno"
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "va bene",
+      "volentieri",
+      "d'accordo",
+      "perfetto",
+      "perché no",
+      "ok",
+      "benissimo",
+      "caffè",
+      "grazie",
+      "ci vuole",
+      "ne ho bisogno"
+     ],
+     "next": "bye"
+    }
+   ],
+   "reprompt": [
+    "Un caffè veloce?"
+   ],
+   "hint": "Accept, or excuse yourself: Volentieri, ci vuole proprio! / Grazie, ma sono in ritardo.",
+   "model": "Volentieri, un caffè ci vuole proprio!",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Venga. Parcheggio io… anzi no, meglio di no: andiamo a piedi."
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Capisco. Allora buona giornata, per quello che ne resta. E grazie ancora!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Si è fatta male?",
+   "en": "Are you hurt?"
+  },
+  {
+   "it": "Facciamo la constatazione amichevole.",
+   "en": "Let's fill in the agreed statement."
+  },
+  {
+   "it": "L'auto era ferma al semaforo.",
+   "en": "The car was standing at the lights."
+  },
+  {
+   "it": "Sono cose che capitano.",
+   "en": "These things happen."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "che assicurazione ha",
+    "qual è la sua assicurazione"
+   ],
+   "say": [
+    "Ho il foglio qui, nel cruscotto. Glielo faccio vedere subito."
+   ]
+  },
+  {
+   "match": [
+    "come si chiama",
+    "il suo nome"
+   ],
+   "say": [
+    "Mi chiamo Silvia Marini. Di solito guido bene, giuro."
+   ]
+  },
+  {
+   "match": [
+    "ha una penna",
+    "una penna"
+   ],
+   "say": [
+    "Una penna? Nella borsa ne ho sei, e ne scrive una."
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: she says it was you who braked for no reason.",
+   "states": [
+    {
+     "id": "facts",
+     "say": [
+      "Però scusi, eh, anche Lei: ha frenato di colpo! Il semaforo era ancora giallo!"
+     ],
+     "expect": [
+      {
+       "match": [
+        "rosso",
+        "fermo",
+        "ferma",
+        "aspettavo",
+        "non è vero",
+        "non sono d'accordo",
+        "già",
+        "ero",
+        "stavo"
+       ],
+       "next": "photo",
+       "reply": [
+        "Era rosso? Mah. Forse ha ragione, io guardavo da un'altra parte."
+       ]
+      },
+      {
+       "match": [
+        "distanza",
+        "sicurezza",
+        "vicina",
+        "troppo vicina",
+        "dietro",
+        "frenare",
+        "giallo"
+       ],
+       "next": "photo",
+       "reply": [
+        "La distanza… sì, quella effettivamente era poca."
+       ]
+      },
+      {
+       "match": [
+        "testimone",
+        "testimoni",
+        "telecamera",
+        "quel signore",
+        "chiediamo",
+        "polizia",
+        "vigili",
+        "foto"
+       ],
+       "next": "photo",
+       "reply": [
+        "No, no, lasci stare il signore. Va bene, era rosso."
+       ]
+      },
+      {
+       "match": [
+        "assicurazione",
+        "assicurazioni",
+        "decidono",
+        "versione",
+        "versioni",
+        "scriviamo tutte e due"
+       ],
+       "next": "photo",
+       "reply": [
+        "Ognuno scrive la sua versione, allora. Però la mia, a dirla tutta, non mi convince."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Era giallo o no?"
+     ],
+     "hint": "Stay calm and stick to the facts: Mi dispiace, ma era rosso e aspettavo già da un po'.",
+     "model": "Mi dispiace, ma era rosso, e aspettavo già da mezzo minuto.",
+     "otherwise": "photo",
+     "open": true,
+     "minContent": 2
+    }
+   ]
+  }
+ ]
+}

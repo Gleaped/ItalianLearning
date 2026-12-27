@@ -1,0 +1,1084 @@
+{
+  "id": "cuo-b2",
+  "level": "B2",
+  "title": "Le cose difficili da dire",
+  "format": 2,
+  "module": "b2-m4",
+  "objective": "By the end you can stand beside somebody who is suffering, say that something hurt you, apologise properly, refuse without wounding and ask the questions that make grandparents talk.",
+  "grammarFocus": "Mi dispiace che + congiuntivo, avrei/avresti dovuto, prendersela, rimanerci male, non me la sento di, indirect speech in the past.",
+  "remedialUnitIds": [
+    "b2-03",
+    "b2-06"
+  ],
+  "vocabulary": [
+    {
+      "it": "le condoglianze",
+      "en": "condolences",
+      "example": "Vorrei farti le mie condoglianze."
+    },
+    {
+      "it": "il lutto",
+      "en": "mourning, bereavement",
+      "example": "La famiglia è in lutto."
+    },
+    {
+      "it": "la scomparsa",
+      "en": "passing, death; disappearance",
+      "example": "Ho saputo della scomparsa di tuo padre."
+    },
+    {
+      "it": "consolare",
+      "en": "to comfort",
+      "example": "Nessuno riusciva a consolarlo."
+    },
+    {
+      "it": "sfogarsi",
+      "en": "to let it all out",
+      "example": "Avevo bisogno di sfogarmi con qualcuno."
+    },
+    {
+      "it": "rimanerci male",
+      "en": "to be hurt, to be upset",
+      "example": "Ci è rimasta male per quella frase."
+    },
+    {
+      "it": "prendersela",
+      "en": "to take offence",
+      "example": "Non te la prendere, scherzavo."
+    },
+    {
+      "it": "il rancore",
+      "en": "grudge, resentment",
+      "example": "Non porto rancore."
+    },
+    {
+      "it": "fare pace",
+      "en": "to make up",
+      "example": "Abbiamo litigato, ma poi abbiamo fatto pace."
+    },
+    {
+      "it": "la gelosia",
+      "en": "jealousy",
+      "example": "La gelosia ha rovinato la loro storia."
+    },
+    {
+      "it": "contare su",
+      "en": "to count on",
+      "example": "Sai che puoi contare su di me."
+    },
+    {
+      "it": "non sentirsela di",
+      "en": "not to feel up to",
+      "example": "Non me la sento di guidare stasera."
+    },
+    {
+      "it": "il senso di colpa",
+      "en": "feeling of guilt",
+      "example": "Dico sempre di sì per senso di colpa."
+    },
+    {
+      "it": "tramandare",
+      "en": "to hand down",
+      "example": "È una ricetta tramandata da mia nonna."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "cuo-b2-t1",
+      "rule": "Ci sono rimasto male",
+      "tip": "Rimanerci male says that something hurt, without accusing anybody: ci sono rimasta male quando non mi hai chiamato.",
+      "example": {
+        "it": "Non volevo che ci rimanessi male.",
+        "en": "I didn't want you to be hurt."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Non l'hanno invitato e ___ è rimasto male.",
+        "answers": [
+          "ci"
+        ],
+        "instruction": "Completa con una parola."
+      }
+    },
+    {
+      "id": "cuo-b2-t2",
+      "rule": "Avrei dovuto",
+      "tip": "The real apology looks back: avrei dovuto dirtelo, non avrei dovuto gridare.",
+      "example": {
+        "it": "Avrei dovuto ascoltarti.",
+        "en": "I should have listened to you."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Hai ragione tu: ___ (io, dovere) avvisarti prima.",
+        "answers": [
+          "avrei dovuto"
+        ],
+        "instruction": "Completa con il condizionale passato."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "cuo-b2-l1",
+      "title": "Quando muore qualcuno",
+      "minutes": 10,
+      "goal": "You can write and say the few words that are needed when somebody dies, and stand in line at an Italian funeral knowing what to do.",
+      "takeaway": "Few words: ho saputo, mi dispiace tanto, ti sono vicino. Then stay, and bring food.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Mi dispiace che tu non ___ (potere) venire.",
+          "answers": [
+            "possa"
+          ],
+          "explanation": "Mi dispiace che + congiuntivo: possa."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b2-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Poche parole",
+          "body": "| a chi | |\n|---|---|\n| a un amico | ==Mi dispiace tanto. Ti abbraccio.== |\n| a un collega | ==Le sono vicino in questo momento.== |\n| in un biglietto | ==Sentite condoglianze.== |\n\nItalians avoid **è morto** with the family: **è mancato, è venuto a mancare, se n'è andato**.\n\n> In many towns the **manifesti** on the walls say who has died and when the funeral is. You shake hands with the family, or embrace them. Nobody expects a speech.",
+          "examples": [
+            {
+              "it": "Ho saputo di tuo padre. Mi dispiace tanto.",
+              "en": "I heard about your father. I'm so sorry."
+            },
+            {
+              "it": "Se hai bisogno di qualcosa, ci sono.",
+              "en": "If you need anything, I'm here."
+            },
+            {
+              "it": "È stato un uomo buono.",
+              "en": "He was a good man."
+            }
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b2-l1-e03",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Una collega con cui dai del Lei torna in ufficio dopo la morte della madre. Che cosa le dici?",
+          "options": [
+            "Su, coraggio! La vita continua, vedrà che passa.",
+            "Ho saputo di Sua madre. Mi dispiace molto.",
+            "Come mai non è venuta la settimana scorsa?"
+          ],
+          "answer": 1,
+          "explanation": "Name the loss, say you're sorry, and stop there. La vita continua is true, and no help at all."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa con il participio.",
+          "sentence": "Il nonno è ___ a mancare domenica notte.",
+          "answers": [
+            "venuto"
+          ],
+          "explanation": "Venire a mancare: to pass away. The gentle form, used in notices and with the family."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b2-l1-e05",
+          "stage": "practise",
+          "instruction": "Dove lo dici?",
+          "buckets": [
+            "a voce, a un amico",
+            "su un biglietto formale"
+          ],
+          "items": [
+            {
+              "text": "Ti abbraccio forte.",
+              "bucket": 0
+            },
+            {
+              "text": "Porgiamo sentite condoglianze.",
+              "bucket": 1
+            },
+            {
+              "text": "Non so che cosa dire.",
+              "bucket": 0
+            },
+            {
+              "text": "Partecipiamo al vostro dolore.",
+              "bucket": 1
+            },
+            {
+              "text": "Stasera passo da te.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Non so che cosa dire is allowed. Between friends it's often the truest thing."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b2-l1-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Pronto, Carla? Ho saputo adesso. — Eh, sì. Stanotte. — Non so che dire. Mi dispiace tanto. — Grazie. — Hai mangiato? — No, non ho fame. — Alle otto sono lì con una minestra. Non devi parlare, se non ti va.",
+          "question": "Come aiuta l'amica?",
+          "options": [
+            "Fa un gesto concreto.",
+            "Cerca di farla ridere.",
+            "Dà molti buoni consigli."
+          ],
+          "answer": 0,
+          "explanation": "Hai mangiato? In Italy grief is accompanied with soup."
+        },
+        {
+          "type": "reading",
+          "id": "cuo-b2-l1-e07",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Un biglietto",
+          "passage": "Cara Teresa,\nho saputo di tuo fratello soltanto ieri e non trovo le parole, quindi userò quelle che ho.\n\nMi ricordo la sera in cui aggiustò la mia bicicletta sotto la pioggia, cantando, e non volle neanche un caffè. Tu dicevi che faceva così con tutti. Credo che sia questo che resta: le biciclette che vanno ancora.\n\nNon rispondermi, se non te la senti. Domenica passo a lasciarti qualcosa di caldo. Se vuoi compagnia, salgo; se no, lo trovi davanti alla porta.\n\nTi voglio bene.\nNora",
+          "questions": [
+            {
+              "question": "Perché Nora racconta della bicicletta?",
+              "options": [
+                "Per chiedere di aggiustarla.",
+                "Per ricordare com'era il fratello.",
+                "Per ringraziare Teresa del favore."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa farà Nora domenica?",
+              "options": [
+                "Porterà da mangiare senza disturbare.",
+                "Aspetterà una risposta di Teresa.",
+                "Andrà al funerale."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b2-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ho saputo adesso. Mi dispiace tanto. Se hai bisogno, ci sono.",
+          "translation": "I've just heard. I'm so sorry. If you need anything, I'm here."
+        },
+        {
+          "type": "free_write",
+          "id": "cuo-b2-l1-e09",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "È morta la nonna di un amico italiano, che tu avevi conosciuto. Scrivi un biglietto breve: di' che ti dispiace, ricorda qualcosa di lei e offri un aiuto concreto.",
+          "minWords": 40,
+          "checklist": [
+            "Ho nominato la persona",
+            "Ho raccontato un ricordo",
+            "Ho offerto qualcosa di preciso",
+            "Non ho dato consigli"
+          ],
+          "modelAnswer": "Caro Paolo,\nho saputo di nonna Ida e mi dispiace tantissimo. L'ho conosciuta un solo pomeriggio, ma mi ha riempito la borsa di limoni e mi ha chiesto se mangiavo abbastanza. Non lo dimenticherò. In questi giorni avrai mille cose da fare: sabato posso accompagnarti io in macchina, oppure stare con i bambini. Dimmi tu. Ti abbraccio forte."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b2-l2",
+      "title": "Consolare senza dire sciocchezze",
+      "minutes": 10,
+      "goal": "You can listen to somebody who is having a hard time and say things that help, not things that close the conversation.",
+      "takeaway": "Ti va di parlarne? Dev'essere stata dura. And then silence, which is also Italian.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperativo.",
+          "sentence": "Se dovessi avere bisogno di me, ___ (chiamare, tu) anche di notte!",
+          "answers": [
+            "chiamami",
+            "chiama"
+          ],
+          "explanation": "The imperative in the main clause: chiamami."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b2-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Frasi che aprono, frasi che chiudono",
+          "body": "| chiudono | aprono |\n|---|---|\n| Non è niente. | ==Dev'essere stata dura.== |\n| Dai, non piangere. | ==Piangi pure.== |\n| Io al posto tuo… | ==Ti va di parlarne?== |\n| C'è chi sta peggio. | ==Hai ragione di starci male.== |\n\n**Pure** gives permission: piangi pure, parla pure.\n\n> **Dev'essere** + participle guesses with care: dev'essere stato difficile.",
+          "examples": [
+            {
+              "it": "Vuoi che venga da te?",
+              "en": "Do you want me to come over?"
+            },
+            {
+              "it": "Non devi decidere adesso.",
+              "en": "You don't have to decide now."
+            },
+            {
+              "it": "Sfogati pure con me.",
+              "en": "Let it all out with me."
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l2-e03",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Dopo una settimana così, dev'___ stata durissima.",
+          "answers": [
+            "essere"
+          ],
+          "explanation": "Dev'essere stata: it must have been."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b2-l2-e04",
+          "stage": "practise",
+          "instruction": "Questa frase apre o chiude la conversazione?",
+          "buckets": [
+            "apre",
+            "chiude"
+          ],
+          "items": [
+            {
+              "text": "Racconta, ti ascolto.",
+              "bucket": 0
+            },
+            {
+              "text": "Vedrai che domani è già passato.",
+              "bucket": 1
+            },
+            {
+              "text": "Dev'essere stato un brutto colpo.",
+              "bucket": 0
+            },
+            {
+              "text": "Anche a me è successo, anzi peggio.",
+              "bucket": 1
+            },
+            {
+              "text": "Che cosa ti aiuterebbe, adesso?",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Vedrai che… is kind, and sometimes right. But said too soon it means: let's talk about something else."
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b2-l2-e05",
+          "stage": "practise",
+          "instruction": "Offri, senza imporre.",
+          "source": "Vengo da te?",
+          "cue": "Vuoi che…",
+          "answers": [
+            "Vuoi che venga da te?",
+            "Vuoi che io venga da te?"
+          ],
+          "explanation": "Vuoi che + congiuntivo: venga. It leaves the choice to the other person."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b2-l2-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora non ti hanno presa. — No. — Mi dispiace. Ci tenevi tanto. — Tantissimo. — Vuoi che ti dica qualcosa di intelligente o andiamo a mangiare un gelato? — Gelato.",
+          "question": "Che cosa fa bene l'amico?",
+          "options": [
+            "Spiega perché non l'hanno scelta.",
+            "Le trova un altro lavoro.",
+            "Chiede di che cosa lei ha bisogno."
+          ],
+          "answer": 2,
+          "explanation": "Ci tenevi tanto: it mattered so much to you. He says what she feels, then asks what she needs."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b2-l2-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un'amica ti racconta che si è lasciata con il ragazzo. Quale risposta la fa continuare?",
+          "options": [
+            "Ne trovi un altro in due giorni, bella come sei!",
+            "E tu adesso come stai?",
+            "Te l'avevo detto io che non andava bene!"
+          ],
+          "answer": 1,
+          "explanation": "A short question about her, not about him. Te l'avevo detto has never comforted anybody."
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b2-l2-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Dev'essere stata dura. Ti va di parlarne?",
+          "translation": "It must have been hard. Do you feel like talking about it?"
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b2-l2-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È tardi. Un amico ti telefona e dalla voce capisci che qualcosa non va.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ciao… scusa l'ora. Dormivi?"
+            },
+            {
+              "speaker": "you",
+              "text": "No, tranquillo. Che cosa è successo?",
+              "hint": "Rassicuralo e chiedi.",
+              "keywords": [
+                "successo|succede|dimmi|tranquillo|cosa|come|voce|figurati"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Niente. Cioè… mi hanno chiamato dall'ospedale per mio padre. Domani lo operano."
+            },
+            {
+              "speaker": "you",
+              "text": "Mi dispiace. Dev'essere stata una brutta giornata.",
+              "hint": "Di' che capisci come si sente.",
+              "keywords": [
+                "dispiace|dura|brutta|difficile|capisco|paura|preoccupato|mamma mia"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sì. E io sono qui, a trecento chilometri, a guardare il telefono."
+            },
+            {
+              "speaker": "you",
+              "text": "Vuoi che resti al telefono con te? Oppure ti accompagno domani.",
+              "hint": "Offri qualcosa di concreto.",
+              "keywords": [
+                "vuoi|accompagno|vengo|passo|resto|resti|venga|compagnia|insieme|macchina"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Resta un po' al telefono, dai. Raccontami qualcosa. Qualsiasi cosa."
+            }
+          ],
+          "explanation": "You asked, you named it, you offered. Then he told you what he needed, and that's how you know it worked."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b2-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un'amica ti ha appena detto che ha perso il lavoro. Rispondile: di' che ti dispiace, mostra che la capisci e offri un aiuto concreto.",
+          "keywords": [
+            "dispiace|accidenti|cavolo|mamma mia|no",
+            "dev'essere|capisco|dura|tenevi|difficile|ragione|immagino",
+            "vuoi|posso|se|insieme|passo|aiuto|aiutarti"
+          ],
+          "modelAnswer": "Oh no, mi dispiace tanto. Dopo dodici anni, poi. Dev'essere stato un colpo. Capisco che tu sia arrabbiata, lo sarei anch'io. Guarda, non devi decidere niente stasera. Se vuoi, domani passo da te con la cena e ne parliamo, oppure non ne parliamo affatto. E quando sarà il momento, il curriculum lo guardiamo insieme."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b2-l3",
+      "title": "Ci sono rimasto male",
+      "minutes": 10,
+      "goal": "You can say that somebody hurt you, without a war, and apologise in a way that works.",
+      "takeaway": "Ci sono rimasto male opens a door. Sei sempre il solito closes it.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il condizionale passato.",
+          "sentence": "Se me l'avessi detto, non mi ___ (arrabbiarsi).",
+          "answers": [
+            "sarei arrabbiato",
+            "sarei arrabbiata"
+          ],
+          "explanation": "Se + trapassato congiuntivo, then the condizionale passato."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b2-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dalla lite alla pace",
+          "body": "| | |\n|---|---|\n| ==ci sono rimasto male== | it hurt me |\n| ==te la sei presa?== | are you offended? |\n| ==non te la prendere== | don't take it badly |\n| ==me la sono presa== | I took it personally |\n| ==fare pace== | to make up |\n\nA real apology has three parts: **che cosa** hai fatto, **avrei dovuto…**, e **adesso**.\n\n> **Scusa se ti sei offeso** apologises for nothing. Italians notice too.",
+          "examples": [
+            {
+              "it": "Non avrei dovuto dirlo davanti a tutti.",
+              "en": "I shouldn't have said it in front of everybody."
+            },
+            {
+              "it": "Hai ragione, ho sbagliato.",
+              "en": "You're right, I was wrong."
+            },
+            {
+              "it": "Pace?",
+              "en": "Friends again?"
+            }
+          ]
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b2-l3-e03",
+          "stage": "practise",
+          "instruction": "Dillo con rimanerci male.",
+          "source": "Non mi hai invitato e mi ha fatto male.",
+          "cue": "Ci…",
+          "answers": [
+            "Ci sono rimasto male perché non mi hai invitato.",
+            "Ci sono rimasta male perché non mi hai invitata.",
+            "Ci sono rimasta male perché non mi hai invitato.",
+            "Ci sono rimasto male che non mi hai invitato.",
+            "Ci sono rimasto male.",
+            "Ci sono rimasta male."
+          ],
+          "explanation": "Rimanerci male, with essere: ci sono rimasto, ci sono rimasta."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l3-e04",
+          "stage": "practise",
+          "instruction": "Completa con il pronome.",
+          "sentence": "Era solo uno scherzo, non te ___ prendere!",
+          "answers": [
+            "la"
+          ],
+          "explanation": "Prendersela: me la prendo, te la prendi. Negative: non te la prendere, or non prendertela."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b2-l3-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Quale di queste è una scusa vera?",
+          "options": [
+            "Scusa, ma anche tu, quando ti ci metti…",
+            "Scusa se ti sei offesa, ma scherzavo.",
+            "Ho parlato troppo: avrei dovuto chiederti prima."
+          ],
+          "answer": 2,
+          "explanation": "It says what was done and what should have been done instead. After ma, an apology is usually over."
+        },
+        {
+          "type": "error_correction",
+          "id": "cuo-b2-l3-e06",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Se la sono preso perché non li abbiamo chiamati.",
+          "answers": [
+            "Se la sono presa perché non li abbiamo chiamati."
+          ],
+          "explanation": "In prendersela the participle agrees with la: presa, whoever is offended."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b2-l3-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Sei arrabbiata? — No. — Sicura? — Ho detto di no. — È per ieri sera, vero? Ho raccontato quella cosa davanti a tutti. — Era una cosa nostra. — Hai ragione. Non avrei dovuto. Mi dispiace. — Va bene. Ma il caffè me lo porti tu per una settimana.",
+          "question": "Per che cosa era arrabbiata, lei?",
+          "options": [
+            "Lui è arrivato tardi alla cena.",
+            "Lui ha dimenticato il caffè.",
+            "Lui ha rivelato una cosa privata."
+          ],
+          "answer": 2,
+          "explanation": "Era una cosa nostra: it was ours, private. No, said like that, is always yes."
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b2-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Hai ragione. Non avrei dovuto dirlo. Mi dispiace davvero.",
+          "translation": "You're right. I shouldn't have said it. I'm really sorry."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b2-l3-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un'amica è fredda con te da giorni. Hai dimenticato il suo compleanno.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ciao. Dimmi."
+            },
+            {
+              "speaker": "you",
+              "text": "Senti, ti sento strana. Ce l'hai con me?",
+              "hint": "Di' che hai notato qualcosa e chiedi.",
+              "keywords": [
+                "strana|fredda|successo|arrabbiata|offesa|presa|me|problema|va"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, figurati. È solo che martedì era il mio compleanno."
+            },
+            {
+              "speaker": "you",
+              "text": "Accidenti, hai ragione! Me ne sono dimenticato. Mi dispiace tanto.",
+              "hint": "Ammetti e chiedi scusa, senza un ma.",
+              "keywords": [
+                "ragione|scusa|scusami|dispiace|dimenticato|dimenticata|sbagliato|colpa|perdonami"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ci sono rimasta un po' male, sì. Da te non me l'aspettavo."
+            },
+            {
+              "speaker": "you",
+              "text": "Avrei dovuto chiamarti. Posso rimediare? Ti invito a cena.",
+              "hint": "Di' che cosa avresti dovuto fare e proponi qualcosa.",
+              "keywords": [
+                "avrei|dovuto|rimediare|cena|invito|pranzo|torta|festeggiamo|stasera|sabato"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Va bene. Ma la torta la voglio con le candeline. Tutte."
+            }
+          ],
+          "explanation": "Ce l'hai con me? is the question that ends most cold wars. She said no first, because everybody does."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b2-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta di una volta in cui tu e un'altra persona avete litigato: che cosa è successo, chi ha sbagliato e come avete fatto pace.",
+          "keywords": [
+            "litigato|lite|arrabbiato|arrabbiata|discusso|offeso|offesa|presa",
+            "avrei|avrebbe|dovuto|colpa|sbagliato|ragione",
+            "pace|scusa|chiesto|chiarito|parlato|alla fine"
+          ],
+          "modelAnswer": "Con mio fratello ho litigato per una bicicletta. Io l'avevo prestata a un amico senza dirgli niente, e l'amico l'ha persa. Lui ci è rimasto malissimo, perché gliel'aveva regalata il nonno. Avrei dovuto chiederglielo, lo so. Per un mese non ci siamo parlati. Alla fine ho comprato una bicicletta vecchia e l'abbiamo sistemata insieme, senza dire quasi niente. Quella è stata la nostra pace."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b2-l4",
+      "title": "Un favore grande, un no gentile",
+      "minutes": 10,
+      "goal": "You can ask for something that costs the other person an effort, and refuse one without losing a friend.",
+      "takeaway": "To ask: posso contare su di te? To refuse: non me la sento, mi dispiace. A reason helps, ten reasons don't.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Mi chiedevo se ___ (tu, potere) darmi una mano.",
+          "answers": [
+            "potessi"
+          ],
+          "explanation": "Mi chiedevo se + congiuntivo imperfetto: the softest question there is."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Chiedere e rifiutare",
+          "body": "| chiedere | rifiutare |\n|---|---|\n| ==Avrei un favore da chiederti.== | ==Ci ho pensato, ma non posso.== |\n| ==Sentiti libero di dire di no.== | ==Non me la sento di…== |\n| ==Posso contare su di te?== | ==Stavolta no, mi dispiace.== |\n\n**Non me la sento** is about you, not about them. It needs no proof.\n\n> An Italian who says **vediamo** or **ti faccio sapere** has probably said no.",
+          "examples": [
+            {
+              "it": "Non me la sento di firmare per te.",
+              "en": "I don't feel able to sign for you."
+            },
+            {
+              "it": "Se per te è un problema, non importa.",
+              "en": "If it's a problem for you, never mind."
+            },
+            {
+              "it": "Grazie per avermelo detto chiaramente.",
+              "en": "Thanks for telling me clearly."
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l4-e03",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Stasera sto poco bene: non me la ___ di uscire.",
+          "answers": [
+            "sento"
+          ],
+          "explanation": "Sentirsela di + infinitive: non me la sento di uscire."
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b2-l4-e04",
+          "stage": "practise",
+          "instruction": "Chiedilo in modo più delicato.",
+          "source": "Mi tieni il cane per due settimane?",
+          "cue": "Mi chiedevo se…",
+          "answers": [
+            "Mi chiedevo se potessi tenermi il cane per due settimane.",
+            "Mi chiedevo se tu potessi tenermi il cane per due settimane.",
+            "Mi chiedevo se potresti tenermi il cane per due settimane.",
+            "Mi chiedevo se mi potessi tenere il cane per due settimane.",
+            "Mi chiedevo se mi tenessi il cane per due settimane."
+          ],
+          "explanation": "The bigger the favour, the longer the sentence."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b2-l4-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Tuo cugino ti chiede di prestargli molti soldi. Non vuoi. Quale risposta è chiara e gentile?",
+          "options": [
+            "Ti voglio bene, ma soldi non ne presto. Posso aiutarti in un altro modo?",
+            "Ma sei matto? E a me chi me li ridà?",
+            "Vediamo, ti faccio sapere, adesso è un momento un po' così."
+          ],
+          "answer": 0,
+          "explanation": "Affection, a no, and an open door. The first one will bring him back next week."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b2-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Senti, sabato traslochi, vero? — Sì! Vieni? — Guarda, con la schiena che ho non me la sento di portare scatole. — Ah. Peccato. — Però posso cucinare per tutti. — Per tutti? Siamo in otto. — Appunto: è più faticoso delle scatole.",
+          "question": "Che cosa offre l'amico?",
+          "options": [
+            "Di trovare altre otto persone.",
+            "Di portare solo le scatole leggere.",
+            "Di preparare il pranzo."
+          ],
+          "answer": 2,
+          "explanation": "A no with something in its place is hardly a no."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b2-l4-e07",
+          "stage": "practise",
+          "instruction": "Che cosa vuol dire davvero?",
+          "buckets": [
+            "è un sì",
+            "è un no"
+          ],
+          "items": [
+            {
+              "text": "Conta su di me!",
+              "bucket": 0
+            },
+            {
+              "text": "Ti faccio sapere, eh.",
+              "bucket": 1
+            },
+            {
+              "text": "Volentieri, a che ora?",
+              "bucket": 0
+            },
+            {
+              "text": "Magari un'altra volta.",
+              "bucket": 1
+            },
+            {
+              "text": "Ci mancherebbe altro!",
+              "bucket": 0
+            },
+            {
+              "text": "Mi piacerebbe tanto, ma…",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Ci mancherebbe altro: of course, it goes without saying."
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b2-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ti ringrazio per aver pensato a me, ma non me la sento.",
+          "translation": "Thank you for thinking of me, but I don't feel up to it."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b2-l4-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un'amica vuole che tu faccia da testimone in una lite con il suo ex. Tu non vuoi.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ho bisogno di te. Domani vieni con me e gli dici che ho ragione io."
+            },
+            {
+              "speaker": "you",
+              "text": "Capisco che sei arrabbiata, ma non me la sento.",
+              "hint": "Mostra che la capisci, e di' di no.",
+              "keywords": [
+                "sento|posso|preferisco|capisco|no|dispiace|voglio"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma come? Sei la persona di cui mi fido di più!"
+            },
+            {
+              "speaker": "you",
+              "text": "Proprio per questo. Se vengo, peggioro le cose.",
+              "hint": "Dai una ragione, una sola.",
+              "keywords": [
+                "perché|proprio|peggio|peggioro|amico|amica|tutti e due|tra voi|giusto|cose"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Quindi mi lasci da sola."
+            },
+            {
+              "speaker": "you",
+              "text": "No. Ti aspetto fuori, e dopo andiamo a cena.",
+              "hint": "Offri qualcos'altro.",
+              "keywords": [
+                "aspetto|dopo|chiami|chiamami|cena|passo|ci sono|vicino|vicina|accompagno|insieme"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Uffa. Hai ragione, come sempre. Però la cena la paghi tu."
+            }
+          ],
+          "explanation": "You kept your no and you kept your friend. Notice that you never said scusa: there was nothing to apologise for."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b2-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Ti è mai capitato di dire di sì quando volevi dire di no? Racconta, e di' che cosa diresti oggi.",
+          "keywords": [
+            "detto|dico|sì|no|accettato|accettare",
+            "volevo|avrei|voluto|dovuto|colpa",
+            "oggi|adesso|direi|risponderei|la prossima volta"
+          ],
+          "modelAnswer": "Mi è capitato mille volte. L'anno scorso un collega mi ha chiesto di organizzare la festa di Natale dell'ufficio. Io non ne avevo nessuna voglia, ma ho detto di sì per non deluderlo. Ho passato un mese a prenotare, telefonare e litigare per il menù. Oggi gli direi: grazie per la fiducia, ma non me la sento. E poi, per compensare, porterei il dolce."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b2-l5",
+      "title": "Raccontami di quando",
+      "minutes": 10,
+      "goal": "You can ask an old person the questions that open a whole life, follow the story and pass it on.",
+      "takeaway": "Com'era…? Che cosa si mangiava? Chi c'era? Ask about a day, a room, a smell, not about history.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperfetto.",
+          "sentence": "Mio nonno diceva che da ragazzo ___ (andare) a scuola a piedi.",
+          "answers": [
+            "andava"
+          ],
+          "explanation": "Habit in the past: imperfetto."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Domande che aprono i cassetti",
+          "body": "| invece di | meglio |\n|---|---|\n| Com'era la guerra? | ==Che cosa si mangiava?== |\n| Eri felice? | ==Com'era la tua stanza?== |\n| Che lavoro facevi? | ==Raccontami il primo giorno.== |\n\nTo pass it on: **mi raccontava che… , diceva che… , mi ha detto che** + trapassato.\n\n> Many families spoke dialect at home. Ask: **come si diceva da voi?**",
+          "examples": [
+            {
+              "it": "Raccontami di quando hai conosciuto il nonno.",
+              "en": "Tell me about when you met Grandpa."
+            },
+            {
+              "it": "E poi che cosa è successo?",
+              "en": "And then what happened?"
+            },
+            {
+              "it": "Mi raccontava che erano partiti di notte.",
+              "en": "She used to tell me that they had left at night."
+            }
+          ]
+        },
+        {
+          "type": "reading",
+          "id": "cuo-b2-l5-e03",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "La valigia",
+          "passage": "La nonna Agnese raccontava sempre la stessa storia, ma ogni volta c'era un oggetto in più.\n\nDiceva che nel 1957 erano partiti per Torino in cinque, con una valigia sola. All'inizio nella valigia c'erano i vestiti e il pane. Qualche anno dopo ci trovammo anche un santino, poi una moka, e un Natale, all'improvviso, una gallina viva. «La gallina non me l'avevi mai detta» protestò mio padre. «Non me l'avevi mai chiesta» rispose lei.\n\nDopo la sua morte abbiamo ritrovato la valigia in cantina. Era piccolissima. Dentro c'erano cinque biglietti del treno, solo andata, e una piuma.",
+          "questions": [
+            {
+              "question": "Che cosa cambia ogni volta nel racconto della nonna?",
+              "options": [
+                "Diminuiscono i viaggiatori.",
+                "Si aggiunge un particolare.",
+                "Cambia la città di arrivo."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa dimostra la piuma?",
+              "options": [
+                "Che la nonna inventava tutto.",
+                "Che almeno la gallina era vera.",
+                "Che la valigia era di qualcun altro."
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché la nonna non aveva parlato prima della gallina?",
+              "options": [
+                "Nessuno gliel'aveva domandato.",
+                "Se ne vergognava.",
+                "Il figlio non voleva sentirne parlare."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b2-l5-e04",
+          "stage": "practise",
+          "instruction": "Riporta le parole della nonna.",
+          "source": "«Siamo partiti di notte.»",
+          "cue": "La nonna raccontava che…",
+          "answers": [
+            "La nonna raccontava che erano partiti di notte."
+          ],
+          "explanation": "In a story told by somebody else, siamo partiti becomes erano partiti."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b2-l5-e05",
+          "stage": "practise",
+          "instruction": "Completa con l'ausiliare.",
+          "sentence": "Mi raccontava che da giovane non ___ (avere) mai visto il mare.",
+          "answers": [
+            "aveva"
+          ],
+          "explanation": "Before the time of the story: trapassato, aveva visto."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b2-l5-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Nonno, com'era la tua cucina da piccolo? — Eh, la cucina… c'era il camino, e basta. D'inverno si viveva tutti lì. — E che odore c'era? — Fumo. E castagne. Aspetta… e la lana bagnata dei cappotti. Madonna, erano settant'anni che non ci pensavo.",
+          "question": "Quale domanda ha funzionato meglio?",
+          "options": [
+            "Quella sulla famiglia.",
+            "Quella sull'odore.",
+            "Quella sulla scuola."
+          ],
+          "answer": 1,
+          "explanation": "A smell opens a drawer that a date never will."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b2-l5-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Il nonno racconta e si ferma: «Ma a te queste cose non interessano…» Che cosa dici?",
+          "options": [
+            "Be', in effetti si è fatto tardi, magari un'altra volta.",
+            "Le ho lette in un libro.",
+            "Certo che mi interessano! E poi?"
+          ],
+          "answer": 2,
+          "explanation": "Ma a te non interessa… is not a statement, it's a question. The answer is: e poi?"
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b2-l5-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Raccontami di quando eri piccola tu.",
+          "translation": "Tell me about when you were little."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b2-l5-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "È domenica pomeriggio. Sei a casa della nonna di un'amica, e gli altri dormono.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ah, finalmente un po' di silenzio. Un altro caffè?"
+            },
+            {
+              "speaker": "you",
+              "text": "Volentieri. Signora, com'era questo paese quando Lei era bambina?",
+              "hint": "Accetta e fai una domanda sul passato.",
+              "keywords": [
+                "com'era|bambina|piccola|giovane|anni|tempo|paese|casa|quando"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Oh, un altro mondo. Non c'era nemmeno la strada. L'acqua si prendeva alla fontana."
+            },
+            {
+              "speaker": "you",
+              "text": "Alla fontana? E chi ci andava?",
+              "hint": "Riprendi una sua parola e chiedi di più.",
+              "keywords": [
+                "fontana|chi|acqua|strada|quando|come|davvero|andava|pesante"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Noi ragazze, tutte insieme. Era l'unico momento per parlare con i ragazzi, sa?"
+            },
+            {
+              "speaker": "you",
+              "text": "Ah! E ha conosciuto così Suo marito?",
+              "hint": "Segui il filo: c'è una storia d'amore.",
+              "keywords": [
+                "marito|conosciuto|amore|innamorata|lui|ragazzo|nonno|così"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Lui? No, no. Alla fontana conobbi un altro. Ma questa è una storia lunga: metto su la moka grande."
+            }
+          ],
+          "explanation": "You picked up her words, fontana, ragazzi, and followed them. The best stories come at the third question."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b2-l5-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta una storia che hai sentito da una persona anziana: chi te la raccontava, che cosa era successo e perché la ricordi ancora.",
+          "keywords": [
+            "nonno|nonna|zio|zia|vicino|vicina|signora|signore|anziano|anziana|padre|madre",
+            "raccontava|diceva|detto|raccontato",
+            "era|erano|aveva|avevano|c'era",
+            "ricordo|perché|ancora|ogni volta"
+          ],
+          "modelAnswer": "Me la raccontava la vicina di casa, la signora Ada. Diceva che da ragazza lavorava in una fabbrica di bottoni, e che una sera era rimasta chiusa dentro. Aveva passato la notte a dividere i bottoni per colore, per non avere paura. La mattina dopo il direttore l'aveva trovata addormentata su un arcobaleno. La ricordo ancora perché, quando ho paura anch'io, metto in ordine qualcosa."
+        }
+      ]
+    }
+  ]
+}
