@@ -1,0 +1,165 @@
+# "A raffica": sentences to change at speed, eight to a pattern.
+# A pattern: =id|level|title|what to do, in English|words the answer may leave out
+# A line of it: what the voice says|the answer, and with / between them other ones as right. The first is read aloud.
+=noi|A2|Anche noi…|Somebody tells you what they do. You do it too: say it with noi.|Anche noi
+Io prendo il treno.|Anche noi prendiamo il treno.
+Io esco stasera.|Anche noi usciamo stasera.
+Io bevo un caffè.|Anche noi beviamo un caffè.
+Io vado al mare.|Anche noi andiamo al mare.
+Io finisco alle sei.|Anche noi finiamo alle sei.
+Io ho fame.|Anche noi abbiamo fame.
+Io vengo domani.|Anche noi veniamo domani.
+Io faccio la spesa.|Anche noi facciamo la spesa.
+=ieri|A2|Ieri…|You hear what somebody does today. Say it about yesterday.|Ieri
+Oggi mangio a casa.|Ieri ho mangiato a casa.
+Oggi lavoro molto.|Ieri ho lavorato molto.
+Oggi vado al mercato.|Ieri sono andato al mercato./Ieri sono andata al mercato.
+Oggi prendo l'autobus.|Ieri ho preso l'autobus.
+Oggi vedo Marta.|Ieri ho visto Marta.
+Oggi esco con gli amici.|Ieri sono uscito con gli amici./Ieri sono uscita con gli amici.
+Oggi faccio la spesa.|Ieri ho fatto la spesa.
+Oggi leggo il giornale.|Ieri ho letto il giornale.
+=sto|A2|Proprio adesso|Say that it is going on right now, with sto or sta and the -ndo form.|
+Leggo un libro.|Sto leggendo un libro.
+Mangio.|Sto mangiando.
+Luca dorme.|Luca sta dormendo.
+Faccio la doccia.|Sto facendo la doccia.
+Bevo un caffè.|Sto bevendo un caffè.
+Cerco le chiavi.|Sto cercando le chiavi.
+Piove.|Sta piovendo.
+I bambini giocano.|I bambini stanno giocando.
+=mai|A2|Al contrario|Say the opposite: sempre becomes mai, ancora becomes più, qualcosa becomes niente, qualcuno becomes nessuno.|
+Mangio sempre la carne.|Non mangio mai la carne.
+Lavoro ancora qui.|Non lavoro più qui.
+Vedo qualcosa.|Non vedo niente./Non vedo nulla.
+Conosco qualcuno.|Non conosco nessuno.
+Arriva sempre in ritardo.|Non arriva mai in ritardo.
+Fumo ancora.|Non fumo più.
+Ho comprato qualcosa.|Non ho comprato niente./Non ho comprato nulla.
+C'è qualcuno.|Non c'è nessuno.
+=piace|A2|Mi piace, mi piacciono|Say the same with mi piace or mi piacciono.|
+Amo il mare.|Mi piace il mare.
+Amo i gatti.|Mi piacciono i gatti.
+Amo ballare.|Mi piace ballare.
+Amo le lingue.|Mi piacciono le lingue.
+Amo la musica italiana.|Mi piace la musica italiana.
+Amo gli spaghetti.|Mi piacciono gli spaghetti.
+Amo cucinare.|Mi piace cucinare.
+Amo questa città.|Mi piace questa città.
+=lo|A2|Sì, lo compro|Say yes, with lo, la, li or le instead of the thing.|Sì
+Compri il pane?|Sì, lo compro.
+Conosci Marta?|Sì, la conosco.
+Prendi le chiavi?|Sì, le prendo.
+Leggi i giornali?|Sì, li leggo.
+Bevi il caffè?|Sì, lo bevo.
+Vedi la macchina?|Sì, la vedo.
+Mangi le verdure?|Sì, le mangio.
+Inviti i vicini?|Sì, li invito.
+=domani|B1|Domani…|Say that it will happen tomorrow, in the future tense.|Domani
+Oggi lavoro fino a tardi.|Domani lavorerò fino a tardi.
+Oggi vado dal medico.|Domani andrò dal medico.
+Oggi è una bella giornata.|Domani sarà una bella giornata.
+Oggi faccio una torta.|Domani farò una torta.
+Oggi vengono i miei.|Domani verranno i miei.
+Oggi resto a casa.|Domani resterò a casa.
+Oggi finisco presto.|Domani finirò presto.
+Oggi ho molto da fare.|Domani avrò molto da fare.
+=prima|B1|Prima…|Things have changed. Say how they used to be, with the imperfetto.|Prima
+Adesso vivo in centro.|Prima vivevo in centro.
+Adesso bevo il tè.|Prima bevevo il tè.
+Adesso è magro.|Prima era magro.
+Adesso ho un cane.|Prima avevo un cane.
+Adesso faccio sport.|Prima facevo sport.
+Adesso usciamo ogni sera.|Prima uscivamo ogni sera.
+Adesso parlano poco.|Prima parlavano poco.
+Adesso dormo bene.|Prima dormivo bene.
+=ho|B1|Sì, l'ho visto|Say yes, with the pronoun before the passato prossimo. Mind the ending: l'ho vista, li ho visti.|Sì
+Hai visto Marta?|Sì, l'ho vista.
+Hai comprato il pane?|Sì, l'ho comprato.
+Hai chiuso la porta?|Sì, l'ho chiusa.
+Hai letto i messaggi?|Sì, li ho letti.
+Hai preso le chiavi?|Sì, le ho prese.
+Hai fatto i compiti?|Sì, li ho fatti.
+Hai chiamato tua sorella?|Sì, l'ho chiamata.
+Hai pagato il conto?|Sì, l'ho pagato.
+=ci|B1|Ci vado, ne prendo|Say yes, with ci for a place and ne for an amount.|Sì
+Vai spesso al cinema?|Sì, ci vado spesso.
+Vieni anche tu alla festa?|Sì, ci vengo anch'io.
+Pensi al lavoro?|Sì, ci penso.
+Bevi tre caffè?|Sì, ne bevo tre.
+Hai due fratelli?|Sì, ne ho due.
+Vuoi un po' di vino?|Sì, ne voglio un po'.
+Sei mai stato a Napoli?|Sì, ci sono stato./Sì, ci sono stata.
+Parli spesso di politica?|Sì, ne parlo spesso.
+=tempo|B1|Con più tempo…|You haven't the time. Say what you would do, with the condizionale.|Con più tempo
+Non leggo molto.|Con più tempo leggerei molto./Con più tempo leggerei di più.
+Non cucino.|Con più tempo cucinerei.
+Non vado in palestra.|Con più tempo andrei in palestra.
+Non studio il francese.|Con più tempo studierei il francese.
+Non faccio sport.|Con più tempo farei sport.
+Non vedo gli amici.|Con più tempo vedrei gli amici.
+Non viaggio.|Con più tempo viaggerei.
+Non sto con i bambini.|Con più tempo starei con i bambini.
+=penso|B1|Penso che…|Say it as your opinion. After penso che comes the congiuntivo.|
+Marco è stanco.|Penso che Marco sia stanco./Penso che sia stanco.
+Anna ha ragione.|Penso che Anna abbia ragione./Penso che abbia ragione.
+Il treno parte alle otto.|Penso che il treno parta alle otto./Penso che parta alle otto.
+Loro vengono in macchina.|Penso che loro vengano in macchina./Penso che vengano in macchina.
+Costa troppo.|Penso che costi troppo.
+Luca sa tutto.|Penso che Luca sappia tutto./Penso che sappia tutto.
+Fa freddo.|Penso che faccia freddo.
+Giulia vuole restare.|Penso che Giulia voglia restare./Penso che voglia restare.
+=te|B2|Sì, te lo do|Say yes, with both pronouns: me lo, te la, glieli.|Sì
+Mi dai il libro?|Sì, te lo do.
+Mi presti la penna?|Sì, te la presto.
+Ci porti il conto?|Sì, ve lo porto.
+Dai le chiavi a Marco?|Sì, gliele do.
+Mi mandi le foto?|Sì, te le mando.
+Racconti la storia ai bambini?|Sì, gliela racconto./Sì, la racconto loro.
+Mi spieghi i verbi?|Sì, te li spiego.
+Dici la verità a tua madre?|Sì, gliela dico.
+=se|B2|Se avessi…|Turn it round: say what would happen if things were different.|
+Non ho tempo, quindi non vengo.|Se avessi tempo, verrei.
+Non so nuotare, quindi non mi tuffo.|Se sapessi nuotare, mi tufferei.
+Non è vicino, quindi non ci vado.|Se fosse vicino, ci andrei.
+Non ho soldi, quindi non lo compro.|Se avessi soldi, lo comprerei./Se avessi i soldi, lo comprerei.
+Non parla inglese, quindi non trova lavoro.|Se parlasse inglese, troverebbe lavoro.
+Non fa caldo, quindi non usciamo.|Se facesse caldo, usciremmo.
+Non sono ricco, quindi lavoro.|Se fossi ricco, non lavorerei.
+Non posso, quindi non ti aiuto.|Se potessi, ti aiuterei.
+=detto|B2|Ha detto che…|Report what the person said, a day later: the present becomes the imperfetto.|
+Sono stanco.|Ha detto che era stanco.
+Non ho tempo.|Ha detto che non aveva tempo.
+Lavoro in banca.|Ha detto che lavorava in banca.
+Voglio partire.|Ha detto che voleva partire.
+Mio fratello sta male.|Ha detto che suo fratello stava male.
+Non capisco niente.|Ha detto che non capiva niente.
+Vivo da solo.|Ha detto che viveva da solo.
+Devo andare via.|Ha detto che doveva andare via.
+=bisogna|B2|Bisogna che tu…|Tell a friend what has to be done, with bisogna che tu and the congiuntivo.|
+Devi andare dal medico.|Bisogna che tu vada dal medico.
+Devi finire il lavoro.|Bisogna che tu finisca il lavoro.
+Devi dire la verità.|Bisogna che tu dica la verità.
+Devi essere paziente.|Bisogna che tu sia paziente.
+Devi fare presto.|Bisogna che tu faccia presto.
+Devi venire subito.|Bisogna che tu venga subito.
+Devi bere più acqua.|Bisogna che tu beva più acqua.
+Devi avere fiducia.|Bisogna che tu abbia fiducia.
+=saputo|C1|Se l'avessi saputo…|It is too late. Say what would have happened, with se avessi and avrei.|
+Non lo sapevo, quindi non sono venuto.|Se l'avessi saputo, sarei venuto./Se l'avessi saputo, sarei venuta.
+Non avevo tempo, quindi non ti ho chiamato.|Se avessi avuto tempo, ti avrei chiamato./Se avessi avuto tempo, ti avrei chiamata.
+Pioveva, quindi non siamo usciti.|Se non avesse piovuto, saremmo usciti./Se non fosse piovuto, saremmo usciti.
+Non ha studiato, quindi non ha passato l'esame.|Se avesse studiato, avrebbe passato l'esame.
+Non mi hai aiutato, quindi non ho finito.|Se mi avessi aiutato, avrei finito./Se mi avessi aiutata, avrei finito.
+Non ho visto il cartello, quindi mi sono perso.|Se avessi visto il cartello, non mi sarei perso./Se avessi visto il cartello, non mi sarei persa.
+Era tardi, quindi non ho telefonato.|Se non fosse stato tardi, avrei telefonato.
+Non c'era posto, quindi sono rimasto in piedi.|Se ci fosse stato posto, non sarei rimasto in piedi./Se ci fosse stato posto, non sarei rimasta in piedi.
+=sebbene|C1|Sebbene…|Join the two halves with sebbene and the congiuntivo.|
+È tardi, ma resto.|Sebbene sia tardi, resto.
+Sono stanco, ma esco.|Sebbene sia stanco, esco./Sebbene io sia stanco, esco.
+Piove, ma usciamo.|Sebbene piova, usciamo.
+Ha poco tempo, ma mi aiuta.|Sebbene abbia poco tempo, mi aiuta.
+Fa freddo, ma ci alleniamo fuori.|Sebbene faccia freddo, ci alleniamo fuori.
+Costa molto, ma lo compro.|Sebbene costi molto, lo compro.
+Non capisco tutto, ma mi piace.|Sebbene non capisca tutto, mi piace./Sebbene io non capisca tutto, mi piace.
+Va piano, ma arriva sempre.|Sebbene vada piano, arriva sempre.

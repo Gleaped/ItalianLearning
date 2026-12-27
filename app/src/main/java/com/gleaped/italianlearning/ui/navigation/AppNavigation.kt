@@ -127,6 +127,15 @@ object Routes {
     const val FORMAL = "formal"
     const val FLUENCY = "fluency"
     const val REACTIONS = "reactions"
+    const val ASKING = "asking"
+    const val DESCRIBE = "describe"
+    const val MOVES = "moves"
+    const val ARGUE = "argue"
+    const val INTERPRET = "interpret"
+    const val CALL = "call"
+    const val CALL_FROM = "call/{callId}"
+    const val RAPID = "rapid"
+    const val FREE_TALK = "free-talk"
     const val OWN_SENTENCE = "own-sentence"
     const val EVENING = "evening-words"
     const val DICTOGLOSS = "dictogloss"
@@ -501,6 +510,14 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onRevisitAll = { steps -> GuidedSessionHolder.start(steps, daily = false)?.let { openStep(it) } },
                             onFluency = { go(Routes.FLUENCY) },
                             onReactions = { go(Routes.REACTIONS) },
+                            onAsking = { go(Routes.ASKING) },
+                            onDescribe = { go(Routes.DESCRIBE) },
+                            onMoves = { go(Routes.MOVES) },
+                            onArgue = { go(Routes.ARGUE) },
+                            onInterpret = { go(Routes.INTERPRET) },
+                            onCall = { go(Routes.CALL) },
+                            onRapid = { go(Routes.RAPID) },
+                            onFreeTalk = { go(Routes.FREE_TALK) },
                             onOwnSentence = { go(Routes.OWN_SENTENCE) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                             onLive = { go(Routes.LIVE) },
@@ -561,6 +578,64 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.FluencyScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.FLUENCY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.ASKING) {
+                    com.gleaped.italianlearning.ui.conversation.AskingScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.ASKING) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.FREE_TALK) {
+                    com.gleaped.italianlearning.ui.conversation.FreeTalkScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.DESCRIBE) {
+                    com.gleaped.italianlearning.ui.conversation.DescribeScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DESCRIBE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.CALL) {
+                    com.gleaped.italianlearning.ui.conversation.CallScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.CALL) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.CALL_FROM) { entry ->
+                    com.gleaped.italianlearning.ui.conversation.CallScreen(
+                        onBack = { nav.popBackStack() },
+                        answered = entry.arguments?.getString("callId"),
+                    )
+                }
+                composable(Routes.INTERPRET) {
+                    com.gleaped.italianlearning.ui.conversation.InterpretScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.INTERPRET) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.ARGUE) {
+                    com.gleaped.italianlearning.ui.conversation.ArgueScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.ARGUE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.MOVES) {
+                    com.gleaped.italianlearning.ui.practice.MovesScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.MOVES) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.RAPID) {
+                    com.gleaped.italianlearning.ui.practice.RapidScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.RAPID) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }
@@ -853,6 +928,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         ReminderTarget.Overheard -> nav.navigate(Routes.OVERHEARD) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
+                        is ReminderTarget.Call -> nav.navigate(if (target.callId.isEmpty()) Routes.CALL else "${Routes.CALL}/${target.callId}") {
+                            popUpTo(Routes.CALL_FROM) { inclusive = true }
+                        }
                         is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {
                             // It takes the place of a lesson left open days ago.
                             popUpTo(Routes.LESSON) { inclusive = true }

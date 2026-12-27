@@ -146,6 +146,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             container.settings.markOpened(System.currentTimeMillis())
             runCatching { container.reminderScheduler.reschedule() }
+            runCatching { container.reminderScheduler.scheduleCall() }
             // A few new core words a day; a failure here must not affect the app.
             runCatching { container.coreDeck.topUp() }
         }
@@ -161,6 +162,7 @@ class MainActivity : ComponentActivity() {
         container.appScope.launch {
             runCatching { container.whisper.release() }
             runCatching { container.parakeet.release() }
+            runCatching { container.partner.release() }
         }
         // Keep the home-screen widget in step with what was just practised.
         TodayWidget.refresh(this)

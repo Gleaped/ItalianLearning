@@ -118,6 +118,15 @@ object Diary {
         return pool[index]
     }
 
+    /** [draft] with one more sentence, spoken: recognisers write no capital and no full stop. */
+    fun withSpoken(draft: String, said: String): String {
+        val words = said.trim()
+        if (words.isEmpty()) return draft
+        val sentence = words.replaceFirstChar { it.uppercase() } + if (words.last() in ".?!…") "" else "."
+        val before = draft.trimEnd()
+        return if (before.isEmpty()) sentence else before + (if (before.last() in ".?!…") " " else ". ") + sentence
+    }
+
     /** Sentences in [text], counted loosely: runs ending in . ! ? or the end of the text. */
     fun sentenceCount(text: String): Int =
         text.split('.', '!', '?', '…').count { part -> part.count { it.isLetter() } >= 3 }
