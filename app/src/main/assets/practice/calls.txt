@@ -53,7 +53,7 @@ n|What does he need at the end?|A name for the signature|Ten euros|Your address
 t|Ciao, sono Francesca dell'ufficio. Scusa se ti chiamo a quest'ora, hai due minuti?|=sì certo dimmi figurati nessun > Grazie, sei un angelo.|=no non occupat adesso > Capisco, ma è urgente: ci metto un attimo.|> Ti rubo solo un attimo.
 t|Domani la riunione con i clienti di Torino è alle nove, non più alle undici. Il treno arriva prima. Tu ce la fai?|=sì certo ce posso va problem bene > Meno male, senza di te non saprei come fare.|=no non impossibil tardi > Allora comincio io, e tu ci raggiungi appena puoi.|> Lo so, è presto.
 t|Mi serve anche la presentazione. L'hai già finita, o ti manca qualcosa?|finit pront fatt già > Fantastico! Mandamela stasera, così la stampo.|manc quasi non ancora domani stasera > Non ti preoccupare: mandami quello che hai entro mezzanotte.|> Basta che me la mandi stasera.
-t|E un'ultima cosa: uno dei clienti è vegetariano. Hai un'idea per il pranzo?|ristorant trattoria pizz posto conosc bar pesce verdur past > Ottima idea. Prenoto io, per sei.|=no non bo > Allora chiedo a mio marito, che conosce tutti i ristoranti della zona.|> Va bene, un posto lo troviamo.
+t|E un'ultima cosa: uno dei clienti è vegetariano. Hai un'idea per il pranzo?|ristorant trattoria pizz posto conosc bar pesce verdur past > Ottima idea. Prenoto io, per sei.|=no non boh > Allora chiedo a mio marito, che conosce tutti i ristoranti della zona.|> Va bene, un posto lo troviamo.
 b|Sei un tesoro, ti devo un caffè. A domani, alle nove, mi raccomando!
 n|What has changed?|The meeting is at nine, not eleven|The meeting is in Turin|The meeting is off
 n|What does she want tonight?|The presentation|The train tickets|A list of restaurants
@@ -70,7 +70,7 @@ n|What colour is the tap?|Red|Blue|He does not say
 =vinto|B1|woman|Radio Sole|a local radio station|lei
 t|Buon pomeriggio da Radio Sole! Sono Katia, e siamo in diretta. Con chi parlo?|> Che piacere! Un applauso!
 t|Oggi è il suo giorno fortunato: può vincere due biglietti per il concerto di domenica! Se la sente di rispondere a una domanda?|=sì pront certo vai > Ecco lo spirito giusto!|=no non aspett paur > Non abbia paura, la domanda è facilissima!|> Mi piace il suo entusiasmo!
-t|Attenzione: come si chiama la piazza più famosa di Venezia?|marco > Esatto! San Marco! I biglietti sono suoi!|=no non so bo > Le do un aiuto: è il nome di un santo. San Marco! Ma per lei facciamo un'eccezione: i biglietti sono suoi!|> Quasi! Era piazza San Marco. Ma oggi è festa, e i biglietti sono suoi!
+t|Attenzione: come si chiama la piazza più famosa di Venezia?|marco > Esatto! San Marco! I biglietti sono suoi!|=no non so boh > Le do un aiuto: è il nome di un santo. San Marco! Ma per lei facciamo un'eccezione: i biglietti sono suoi!|> Quasi! Era piazza San Marco. Ma oggi è festa, e i biglietti sono suoi!
 t|Li può ritirare in via Dante 30, entro venerdì alle sei. Con chi viene al concerto?|amic marit mogli mamma sorell fratell figli fidanzat ragazz amor > Che bello, chissà che faccia farà!|sol nessun =non > Senza nessuno? Allora chiami subito qualcuno, sono due posti!|> Vi divertirete, ne sono sicura.
 b|Complimenti ancora, e continuate ad ascoltare Radio Sole. Musica!
 n|What have you won?|Two concert tickets|A trip to Venice|A radio
@@ -80,7 +80,7 @@ n|Where?|Via Dante 30|Piazza San Marco|Via Dante 13
 t|Ehi, sono Matteo! Stai facendo qualcosa d'importante?|=no niente nient > Perfetto, perché ho un'idea.|=sì lavor stud cucin mangi > Allora fai una pausa, perché ho un'idea.|> Ascolta, ho un'idea.
 t|Domenica con gli altri andiamo al lago. Si parte alle sette e si torna per cena. Ci stai?|=sì certo volentier veng bell > Grande! Lo sapevo.|sette presto tard > Lo so, è presto, ma il lago all'alba è uno spettacolo.|=no non posso > Ma dai, rimanda! Il sole di domenica non torna.|> Pensaci, però dimmelo entro domani.
 t|Il problema è la macchina. In quella di Anna siamo già in cinque. Tu ne hai una?|=sì ho certo posso > Perfetto, allora porti anche me e il cane.|=no non > Allora chiedo a mio fratello, ma lui guida come un pazzo.|> Magari prendiamo il treno, allora.
-t|Per il pranzo ognuno porta una cosa. Tu che cosa fai?|insalat past panin tort dolc frutt pizz vin acqua formagg pane frittat riso > Buonissimo! Falla abbondante, che siamo in otto.|=non so bo > Allora porta la frutta, che non se la ricorda mai nessuno.|> Ottimo, segnato.
+t|Per il pranzo ognuno porta una cosa. Tu che cosa fai?|insalat past panin tort dolc frutt pizz vin acqua formagg pane frittat riso > Buonissimo! Falla abbondante, che siamo in otto.|=non so boh > Allora porta la frutta, che non se la ricorda mai nessuno.|> Ottimo, segnato.
 b|Allora a domenica! E non dimenticare il costume, anche se l'acqua è gelata. Ciao!
 n|What is the plan for Sunday?|A day at the lake|A dinner with Anna|A train trip to the sea
 n|When do they leave?|At seven|At eight|After lunch

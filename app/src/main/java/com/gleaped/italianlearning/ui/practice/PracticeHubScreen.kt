@@ -118,6 +118,7 @@ fun PracticeHubScreen(
     onArgue: () -> Unit = {},
     onInterpret: () -> Unit = {},
     onCall: () -> Unit = {},
+    onCompany: () -> Unit = {},
     onRapid: () -> Unit = {},
     onFreeTalk: () -> Unit = {},
     onOwnSentence: () -> Unit = {},
@@ -154,6 +155,7 @@ fun PracticeHubScreen(
         add(Drill("Conversazione", "Talk with a partner who answers what you say", "5 min", onConversation))
         add(Drill("Fai tu le domande", "Somebody new: ask your way to six things about them", "4 min", onAsking, WITH_SOMEBODY))
         add(Drill("Fai da interprete", "Sam speaks only English: speak for both", "5 min", onInterpret, WITH_SOMEBODY))
+        add(Drill("In compagnia", "Two Italians talk to each other: follow, answer, break in", "5 min", onCompany, WITH_SOMEBODY))
         add(Drill("Pronto?", "The phone rings: only a voice, and it wants something", "4 min", onCall, WITH_SOMEBODY))
         add(Drill("Non sono d'accordo", "They have an opinion, you hold the other one", "5 min", onArgue, WITH_SOMEBODY))
         add(Drill("Dillo con altre parole", "A word you don't have: describe it until they guess it", "4 min", onDescribe, WITH_SOMEBODY))

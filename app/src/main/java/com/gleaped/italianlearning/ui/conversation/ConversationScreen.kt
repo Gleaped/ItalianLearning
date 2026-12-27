@@ -195,7 +195,16 @@ internal enum class Who { PARTNER, YOU, HELP, PHRASE }
 /** Shown for a turn the learner passed on. */
 private const val SKIPPED = "…"
 
-internal class Message(val who: Who, val text: String, val sub: String? = null)
+internal class Message(
+    val who: Who,
+    val text: String,
+    val sub: String? = null,
+    /** Where more than one person talks to the learner: who this was. */
+    val by: Speaker? = null,
+)
+
+/** One of several people in a talk. */
+class Speaker(val name: String, val isMan: Boolean)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -562,8 +571,9 @@ internal fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidd
                 .then(if (partner || you) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite }),
         ) {
             Column(Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 6.dp)) {
-                if (partner && partnerName.isNotBlank()) {
-                    Text(partnerName, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val name = m.by?.name ?: partnerName
+                if (partner && name.isNotBlank()) {
+                    Text(name, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (hidden) {
@@ -574,7 +584,7 @@ internal fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidd
                     } else {
                         Text(m.text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     }
-                    if (partner) SpeakerButton(m.text, second = partnerIsMan)
+                    if (partner) SpeakerButton(m.text, second = m.by?.isMan ?: partnerIsMan)
                 }
                 m.sub?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }

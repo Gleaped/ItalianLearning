@@ -640,6 +640,31 @@ def collect_practice(out: Lines):
             elif line.startswith(">"):
                 for model in fields[2:]:
                     out.add(model)
+    # In compagnia: both people, each in their own voice (CompanyEngine.parse, spoken and pardon).
+    f = practice / "company.txt"
+    if f.exists():
+        def spoken(text, voice):
+            if text[:3] in ("W: ", "M: "):
+                voice, text = ("a" if text[0] == "W" else "b"), text[3:]
+            out.add(text, voice)
+
+        cut, pardon = None, ""
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            voice = "a" if len(fields) > 1 and fields[1] == "W" else "b"
+            if line.startswith("="):
+                pardon = "Come, scusi?" if fields[4] == "lei" else "Come, scusa?"
+            elif fields[0] in ("W", "M"):
+                out.add(fields[1], "a" if fields[0] == "W" else "b")
+            elif fields[0] == "i":
+                cut = fields
+                out.add(fields[2])
+            elif fields[0] in ("q", "x", "b"):
+                if fields[0] != "x":
+                    out.add(fields[2], voice)
+                out.add(pardon, voice)
+                for answer in (cut if fields[0] == "x" else fields)[3:]:
+                    spoken(answer.split(">", 1)[1].strip(), voice)
     # Pronto?: everything the caller says, in their own voice (CallEngine.parse and pardon).
     f = practice / "calls.txt"
     if f.exists():

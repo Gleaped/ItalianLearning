@@ -1,0 +1,202 @@
+# "In compagnia": two Italians talk to each other, and now and then to you.
+# =id|level|the woman|the man|lei or tu|where you are, in English
+# W|line or M|line: they talk to each other.
+# q|W or M|a question to you|beginnings of words in the answer > what they say to it|…|> what they say to anything else
+#   (=word counts whole; a list with =no is for a refusal, one with =sì for a yes; "W:" or "M:" before an answer: that one says it).
+# i|what you know and they don't, in English|a good way to say it|beginnings of words > what they say|> what they say to anything else
+#   Shown before the lines that follow; x|W or M after them is the moment to break in, and says who answers.
+# b|W or M|the last words. n|a question about what was said, in English|right|wrong|wrong
+
+=pizza|A2|Sara|Dario|tu|Friday evening. Sara and Dario are choosing a place to eat, and you are with them.
+W|Io ho una fame che non ci vedo.
+M|Andiamo da Gigi? La pizza è buona.
+W|Da Gigi? Ma c'è sempre la fila!
+q|M|Tu che dici? Pizza o altro?|pizz gigi > Ecco, due contro uno!|past pesc carn sush giappon cines altr trattor ristorant > W: Bella idea, finalmente qualcosa di diverso.|=non so ugual uguale > W: Come me, basta mangiare!|> Va bene, vediamo.
+i|You walked past this morning: Gigi is closed on Fridays. Tell them.|Scusate, ma Gigi il venerdì è chiuso.|chius ferm serrat > Chiuso? Ma dai! Meno male che ci sei tu.|> Come? Aspetta, che cosa c'è da Gigi?
+M|Comunque Gigi è vicino. Dieci minuti a piedi.
+W|E va bene, ma se c'è la fila andiamo via.
+M|Perfetto, allora andiamo da Gigi.
+x|M
+W|Allora proviamo il posto nuovo in piazza.
+M|Quello caro?
+W|Caro... quindici euro! Offri tu, no?
+q|W|Quanto vuoi spendere tu, più o meno?|dieci quindici venti trenta euro poc tant > Allora va benissimo il posto in piazza.|> Tanto stasera paga Dario!
+M|Io ho lasciato la macchina lontano, eh.
+W|Allora prendiamo il tram.
+q|M|Tu sei in macchina o a piedi?|macchin auto > W: Ecco, siamo salvi!|pied bici tram autobus metro > W: Allora tram per tutti.|> Va be', in qualche modo arriviamo.
+b|W|Dai, andiamo, che alle nove è tutto pieno!
+n|Why doesn't Sara want to go to Gigi's?|There is always a queue|The pizza is bad|It is too far
+n|Who should pay, says Sara?|Dario|You|Everybody for themselves
+n|What is Dario's problem with the car?|He parked far away|It is broken|His sister has it
+
+=regalo|A2|Marta|Luca|tu|Marta and Luca need a present for Giorgio, a friend of all three of you.
+M|Allora, il compleanno di Giorgio è domenica. Idee?
+W|Un libro?
+M|Un altro? Gliel'abbiamo regalato l'anno scorso.
+q|W|Tu lo conosci bene. Che cosa gli piace?|cucin mangi vin > M: Vero! Allora qualcosa per la cucina.|music concert canz > M: Vero! Allora due biglietti per un concerto.|sport calci corr bici montagn viagg > M: Vero! Allora qualcosa per il fine settimana.|=non so > M: Siamo messi bene!|> Bella idea, me la segno.
+i|Giorgio told you that he can't drink wine any more. Tell them.|Guardate che Giorgio non beve più.|bev alcol vin smess > Non beve più? E da quando? Per fortuna ce l'hai detto.|> Scusa, non ho capito. Giorgio che cosa?
+W|Senti, una bottiglia di vino buono e non ci pensiamo più.
+M|Sì, il vino piace a tutti.
+W|Allora andiamo in quell'enoteca vicino alla stazione.
+x|W
+M|Facciamo così: mettiamo venti euro a testa.
+W|Venti? Io pensavo dieci.
+q|M|E tu? Venti vanno bene?|=sì certo bene va =ok perfett > W: E va bene, venti.|=no troppi tropp dieci quindic men > W: Vedi? Facciamo quindici.|> Allora facciamo quindici e non se ne parla più.
+W|E chi lo compra, questo regalo? Io lavoro fino a sabato.
+M|Non guardare me.
+q|W|Tu hai tempo domani?|=sì certo posso ho > Che tesoro! Ti mando subito i soldi.|=no non lavor impegn > M: E va bene, vado io. Come sempre.|> M: Lascia, vado io. Come sempre.
+b|M|Oh, e domenica alle otto in punto, che è una sorpresa!
+n|What did they give Giorgio last year?|A book|A bottle of wine|Concert tickets
+n|Why can't Marta buy the present?|She works until Saturday|She has no money|She doesn't know the shop
+n|What should you remember about Sunday?|It is a surprise party|Everybody brings food|It starts at nine
+
+=treno-tardi|A2|Anna|Paolo|tu|On the platform. Anna and Paolo are waiting for the same train as you.
+W|Ma che ore sono? Il treno non arriva.
+M|Le sei e dieci. Doveva essere qui alle sei.
+W|E adesso perdo l'altro treno, a Bologna!
+q|M|Scusa, anche tu vai a Bologna?|=sì anch bologn > Ah, allora siamo nella stessa barca.|=no non milan rom firenz venez > Ah, chi scende prima è fortunato!|> Ah, ho capito.
+i|You heard the announcement: the train leaves from platform four today. Tell them.|Scusate, hanno detto che il treno parte dal binario quattro.|binari quattro altr camb > Dal quattro? Oddio, corriamo!|> Scusa, c'è troppo rumore. Che cosa hanno detto?
+W|Io chiedo in biglietteria.
+M|Ma no, aspettiamo qui. Prima o poi arriva.
+W|Hanno detto qualcosa, ma io non ho sentito niente.
+x|W
+M|Eccoci, che corsa! Io sono morto.
+W|Per fortuna ho solo uno zaino. Lui viaggia sempre con tre valigie.
+M|Sono i regali per tua madre!
+q|W|E tu? Viaggi con poche cose?|=sì poc zain solo > M: Un'altra persona intelligente.|=no tant valig molt grand > M: Vedi? Non sono l'unico!|> Eh, dipende dal viaggio.
+M|Guarda, arriva! No, è un treno merci.
+W|Io intanto mangio. Ho dei panini.
+q|W|Ne vuoi uno? Formaggio o prosciutto?|formagg > Ecco a te, è del mio paese.|prosciut > Ecco a te, l'ha fatto lui.|=no non > Davvero? Sono tanti!|> Prendi, prendi, non fare complimenti.
+b|M|Eccolo, stavolta è lui! Dai, saliamo.
+n|What is Anna's problem?|She will miss her next train in Bologna|She has lost her ticket|She is on the wrong train
+n|What is in Paolo's suitcases?|Presents for Anna's mother|Work things|Books
+n|What does Anna do while she waits?|She eats sandwiches|She rings her mother|She buys a ticket
+
+=trasloco|B1|Giulia|Marco|tu|Giulia and Marco are moving house, and you have come to help.
+W|Marco, quella scatola pesa un quintale. Che cosa c'è dentro?
+M|I miei fumetti. E quelli non si toccano.
+W|Quattro scatole di fumetti e nessuna pentola. Complimenti.
+q|W|Secondo te, uno a quarant'anni ha bisogno di quattro scatole di fumetti?|=sì certo perché bell ricord collezion > M: Finalmente qualcuno che mi capisce!|=no non tropp butt regal vend > Grazie! Te lo dicevo, Marco.|> M: Non rispondere, è una domanda pericolosa.
+i|You have measured it: the sofa is wider than the door. Tell them before they lift it.|Aspettate, il divano non passa dalla porta: è troppo largo.|larg pass entr grand misur port > Come non passa? E adesso che facciamo?|> W: Aspetta, Marco, fermo! Che cosa stavi dicendo?
+M|Adesso il divano. Io da una parte, tu dall'altra.
+W|Sei sicuro? Non dobbiamo prima smontarlo?
+M|Ma che smontare! Uno, due e tre, e siamo dentro.
+x|M
+W|Io lo sapevo. Bisogna passare dalla finestra.
+M|Dalla finestra? Siamo al terzo piano!
+q|M|Tu che cosa faresti?|smont pied togli > W: Togliamo i piedi, giusto! Così forse passa.|finestr gru cord > W: Vedi? La finestra non è un'idea così folle.|vend lasc butt compr nuov > W: Magari! È brutto da vent'anni.|chiam tecnic aiut ditt vicin > W: Ecco, chiamiamo qualcuno, prima che ci scappi il morto.|> Può funzionare. Almeno proviamo.
+W|Facciamo una pausa, va. Ho portato il caffè nel termos.
+M|E i bicchieri?
+W|I bicchieri sono in una scatola.
+M|In quale?
+q|W|Ti ricordi dove abbiamo messo i bicchieri?|cucin scatol lì là qui sotto camion macchin fumett > Che memoria! Meno male che ci sei tu.|=no non > M: Allora si beve dal termos, come in campeggio.|> Va be', li troviamo domani.
+b|M|Alla casa nuova! E al divano, che resti dov'è.
+n|What is in the heavy boxes?|Marco's comics|The pots and pans|Books from university
+n|Which floor is the flat on?|The third|The second|The fourth
+n|Where are the glasses?|In one of the boxes|In the thermos bag|In the old flat
+
+=film|B1|Elena|Tommaso|tu|You have just come out of the cinema with Elena and Tommaso.
+M|Due ore e mezza per dire che lei parte e lui resta.
+W|Ma non hai capito niente! Il finale è bellissimo.
+M|Il finale? Io mi sono svegliato sul finale.
+q|W|Dimmi che almeno a te è piaciuto!|=sì piaciut bell emozion tant molto > Oh, qualcuno con un cuore!|=no non noios lung lent brutt > M: Ah! Siamo in due contro uno.|insomm così abbast nì > M: Traduzione: noioso.|> Ne riparliamo davanti a un gelato.
+i|They have it wrong: the actor is the same one who played the priest in "Il ponte". Tell them.|No, è lo stesso attore che faceva il prete nel Ponte.|pret pont stess > Il prete! Ma certo! Hai una memoria da elefante.|> Zitto, Tommaso! Che cosa dicevi dell'attore?
+M|E poi lui, l'attore, chi è? Mai visto prima.
+W|Io la faccia la conosco, ma non mi viene in mente.
+M|Sarà uno nuovo.
+x|W
+W|A me la scena sotto la pioggia ha fatto piangere.
+M|A me ha fatto venire freddo.
+q|M|C'è stata almeno una scena che ti è rimasta impressa?|piogg > W: La pioggia, vero? Che meraviglia.|final fin ultim treno part > W: Il finale, vero? Lo sapevo.|=no nessun non > Neanche una! Mi sento meno solo.|> W: Sì, bella anche quella.
+W|La prossima volta scelgo ancora io, tanto tu dormi comunque.
+M|No, la prossima volta scelgo io: una commedia.
+q|W|E tu, che genere preferisci?|commedi rid divert > M: Commedia! Mercoledì, allora, tutti da me.|giall thriller polizies > Un bel giallo, perché no? Così Tommaso resta sveglio.|orror paur horror > Oddio no, poi non dormo per una settimana.|dramm amor romantic stori documentar > M: Oh no, un altro!|> Va bene, la prossima volta scegli tu.
+b|M|Intanto andiamo a mangiare qualcosa, che a dormire mi è venuta fame.
+n|What did Tommaso do during the film?|He slept|He cried|He left early
+n|What does he want to see next time?|A comedy|A thriller|A love story
+n|Which scene made Elena cry?|The one in the rain|The one at the station|The one in the church
+
+=vacanze|B1|Chiara|Stefano|tu|At a barbecue. Chiara and Stefano are planning a holiday, and they don't agree.
+W|Quest'estate mare. Non discuto.
+M|Ancora mare? Due settimane fermi sotto l'ombrellone, a quaranta gradi?
+W|Si chiama riposo, Stefano.
+q|M|Tu da che parte stai? Mare o montagna?|mar spiagg nuot > W: Ah, ecco! Persona di gran gusto.|montagn cammin fresc > Lo vedi, Chiara? Montagna!|tutt due entramb nessun lag citt > W: Che diplomazia!|> Risposta interessante.
+i|You read it this morning: there is a train strike on the first of August. Tell them.|Attenzione, il primo agosto c'è sciopero dei treni.|scioper tren > Sciopero? Il primo agosto? Non ci posso credere.|> Il primo agosto che cosa? Non ho sentito, c'è la musica.
+W|Comunque partiamo il primo agosto, in treno, così niente traffico.
+M|Il primo? Va bene. Prenoto i biglietti stasera.
+W|Bravo, prima che finiscano.
+x|W
+M|Allora partiamo il due. E andiamo in Calabria, che ci sono il mare e la montagna.
+W|Aspetta, questa è la prima cosa sensata che dici oggi.
+q|W|Tu ci vai mai, da quelle parti, al sud?|=sì stat sicili pugli napol calabri sardegn volt > M: Allora poi ci dai qualche consiglio.|=no mai non ancora > M: Allora devi venire con noi!|> M: Il sud va visto, prima o poi.
+M|Resta il problema del cane.
+W|Mia madre no: l'ultima volta le ha mangiato il tappeto.
+q|M|Senti, a te piacciono i cani?|=sì molto piacc ador tant ho > W: Non rispondere troppo in fretta, che te lo lascia due settimane!|=no non paur allerg gatt > W: Peccato, ci avevamo quasi sperato.|> W: Povero chi se lo prende, quel cane!
+b|W|Va bene: Calabria, il due agosto. Al cane ci penso io.
+n|When do they leave in the end?|On the second of August|On the first of August|In September
+n|Why Calabria?|It has the sea and the mountains|It is cheap|Chiara's mother lives there
+n|What did the dog do last time?|It ate a carpet|It ran away|It bit somebody
+
+=condominio|B2|Dottoressa Neri|Signor Bruni|lei|A residents' meeting. You live on the first floor, and the lift is on the agenda.
+M|Allora, l'ascensore. Tremila euro a testa. Io abito al piano terra, e l'ascensore non l'ho mai preso in vita mia.
+W|Neanch'io ho mai usato il suo giardino, eppure l'acqua la pago.
+M|Ma che c'entra il giardino!
+q|W|Lei che sta al primo piano, come la vede?|giust pag tutt insiem necess util serv favorevol accord anzian > Oh, un po' di buon senso.|tropp car non contrari poc > M: Ecco! E sta al primo, mica al piano terra.|dipend piano divid quot percent proporzion > M: In proporzione al piano? Questa sì che mi piace.|> M: Bella risposta, da avvocato.
+i|You asked in the town hall: there is public money for lifts, up to half the cost. Tell them.|Scusate, il comune ha un contributo per gli ascensori: paga fino alla metà.|comun contribut metà fond rimbors stat agevol sold > La metà? E lo scopriamo adesso, dopo tre riunioni?|> W: Prego, prego, dica. Bruni, lasci parlare!
+M|La signora Pina ha ottantacinque anni, d'accordo. Ma allora paghi chi lo usa.
+W|E chi le porta su la spesa, lei?
+M|Io dico solo che i soldi non crescono sugli alberi, e che nessuno ci regala niente.
+x|M
+W|Con la metà pagata la questione cambia, non le pare?
+M|Cambia, cambia... Bisogna vedere quante carte vogliono.
+q|M|E chi se ne occupa, di queste carte? Lei avrebbe tempo?|=sì certo posso volentier occup provo > W: Lo mettiamo a verbale, prima che ci ripensi.|=no non tempo lavor purtropp > W: Allora lo facciamo insieme, Bruni. Lei e io.|insiem aiut qualcun > W: Insieme, ottimo. In due si fa prima.|> W: Ne parliamo con calma alla fine.
+W|Passiamo al punto due: il cane del terzo piano.
+M|Quello abbaia alle sei di mattina, tutti i santi giorni.
+q|W|A lei dà fastidio?|=sì svegli dorm tant fastid sent > M: Lo vede? Non sono solo io!|=no non mai cane carin > M: Ma come fa? Dorme con i tappi?|> M: Bisognerebbe parlarne con il padrone, con le buone.
+b|W|Bene, la riunione è chiusa. Bruni, le carte dell'ascensore: aspetto lei.
+n|Why won't Mr Bruni pay for the lift?|He lives on the ground floor|He has no money|He thinks the lift is dangerous
+n|Who needs the lift most?|Pina, who is eighty-five|The family with the dog|Doctor Neri
+n|What is the second point?|A dog that barks at six in the morning|The water for the garden|The rubbish on the stairs
+
+=smart|B2|Federica|Alessio|tu|Lunch break. Two colleagues argue about working from home.
+W|Hai letto la mail? Dal primo del mese si torna in ufficio quattro giorni su cinque.
+M|Era ora. A casa ormai parlavo con il frigorifero.
+W|E io mi faccio due ore di treno al giorno per rispondere alle stesse mail.
+q|W|Tu come ti trovi meglio, a casa o qui?|cas concentr tranquill temp tren > M: Ecco, tutti contro la macchinetta del caffè.|uffici qui collegh person compagni > M: Oh, vedi che non sono strano io?|mist due metà dipend alcun giorn > Ecco, un po' e un po': ci vorrebbe tanto?|> Eh, bisognerebbe che ce lo chiedessero.
+i|You talked to the head of personnel: the rule is only a proposal, and there is a survey until Friday. Tell them.|Guardate che è solo una proposta: c'è un sondaggio fino a venerdì.|propost sondagg venerd question decis votar > Un sondaggio? E chi l'ha visto? Io rispondo subito.|> Scusa, ti abbiamo interrotto. Che cosa sai tu?
+M|Tanto ormai hanno deciso, è inutile lamentarsi.
+W|Come sempre. Decidono loro e noi lo leggiamo in una mail.
+M|Fatto sta che dal primo siamo tutti qui.
+x|M
+W|Allora scriviamo due righe insieme, noi tre. Tre risposte uguali contano di più.
+M|Io però scriverei che in ufficio si lavora meglio.
+W|Alessio!
+q|M|Dai, che cosa ci mettiamo, secondo te?|flessib libert sceg liber ognun > W: Che ognuno possa scegliere: perfetto.|tren traffic viagg ore spost > W: Le ore di viaggio, giusto! Quelle non le paga nessuno.|famigli figli bambin vita > W: La famiglia, certo. A quella non ci pensano mai.|collegh rapport squadr insiem > Lo vedi? I rapporti umani!|> W: Buono, lo scrivo così come l'hai detto.
+M|Sai che c'è? Il vero problema è la mensa.
+W|Su questo siamo d'accordo per una volta.
+q|M|Hai provato la pasta di oggi?|=sì cott scott cattiv orribil buon mangiat > W: Coraggio da leoni.|=no non panin insalat cas > W: Saggia decisione.|> W: Meglio non parlarne.
+b|W|Va bene, io vado, che alle due ho una riunione. Online, naturalmente, con gente seduta al piano di sotto.
+n|How often would they have to be in the office?|Four days out of five|Every day|Three days out of five
+n|What does Alessio like about the office?|He isn't alone there|The canteen|The short way home
+n|What is funny about Federica's meeting?|It is online with people one floor down|Nobody knows what it is about|It is about working from home
+
+=cena-c1|C1|Beatrice|Riccardo|tu|Dinner at Beatrice's. Riccardo, a teacher, has just said that young people don't read any more.
+M|Glielo dico da vent'anni, ai miei studenti: se non leggete, qualcun altro penserà al posto vostro.
+W|E loro da vent'anni ti guardano come si guarda un dinosauro.
+M|Un dinosauro con una biblioteca di tremila volumi, prego.
+q|M|Tu che ne pensi? È vero che si legge sempre meno, o è una lagna da vecchi?|men ver purtropp accord telefon schermi social > Ecco, vedi, Beatrice? Non sono il solo a dirlo.|modo divers altr ascolt audiolibr online legg ancor > W: Oh, ecco! Si legge diversamente, ecco tutto.|lagn sempr vecch greci ogni generazion > W: Lo dicevano già di noi, e prima ancora dei nostri nonni!|> Mah, il discorso meriterebbe un'altra bottiglia.
+i|You know the quotation: it isn't by Calvino but by Umberto Eco. Correct Riccardo politely.|Scusa se ti correggo, ma credo che la frase sia di Umberto Eco.|eco umberto > Eco! Hai ragione, che figura. Lo racconterò domani in classe.|> Prego, dimmi pure: Calvino, dicevo?
+M|Come diceva Calvino, chi non legge a settant'anni avrà vissuto una sola vita, la propria.
+W|Bella. E chi legge?
+M|Chi legge ne avrà vissute cinquemila. È Calvino, sono sicuro.
+x|M
+W|Segnatevi la data: Riccardo ha ammesso di avere torto.
+M|Ammetto un'imprecisione. Il torto è un'altra cosa.
+q|W|Tu invece quando cambi idea, lo dici, o fai finta di niente?|dico amett sempr sincer > Che rarità! Riccardo, prendi appunti.|fint nient zitt nascond > M: Oh, finalmente un po' di onestà.|dipend volt quand person > M: Dipende da chi hai davanti, eh? Come tutti.|> M: Domanda cattiva, risposta elegante.
+M|A proposito, e tu che cosa stai leggendo, in questo periodo?
+W|Non è un'interrogazione, Riccardo, è una cena!
+q|M|Ma no, è pura curiosità. Un libro che consiglieresti a tutti e due?|roman giall raccont stori libr autor poesi saggi titol > Me lo segno. Beatrice, hai una penna?|=non niente nessun temp poc > W: Una risposta sincera, vale doppio.|> Non lo conoscevo. Vedi che a cena si impara?
+b|W|Adesso basta letteratura, che il risotto non aspetta nessuno.
+n|What does Riccardo tell his students?|That others will think for them if they don't read|That books are cheaper than phones|That he has read five thousand books
+n|What does Beatrice compare him to?|A dinosaur|A library|A grandfather
+n|What does he admit in the end?|An inaccuracy, but not that he was wrong|That young people read enough|That he never read the book

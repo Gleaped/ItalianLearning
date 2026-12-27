@@ -148,6 +148,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   learner speaks for both. Heard Italian becomes one of three English meanings; Sam's lines are said in Italian in any words, and
   the app checks that every point came across, adding them up over the tries. `domain/conversation/Interpreting.kt`, 16 scenes
   from A2 to C1 in `assets/practice/interpreter.txt`.
+- **In compagnia** — in Pratica → Parlare and in the plan: two Italians talk to each other, each in their own voice, and the learner
+  listens, answers when one turns to them, and once in every scene breaks in with something only they know. Three questions
+  afterwards. `domain/conversation/Company.kt`, nine scenes from A2 to C1 in `assets/practice/company.txt`.
 - **Pronto?** — in Pratica → Parlare and in the plan: the phone rings, 14 callers from A1 to C1, nothing to read. Whatever the learner
   answers moves the call on, and what the caller says to it depends on the answer; three questions afterwards check what was
   understood. Switched on by the learner, one call a day comes as a notification between ten and eight.

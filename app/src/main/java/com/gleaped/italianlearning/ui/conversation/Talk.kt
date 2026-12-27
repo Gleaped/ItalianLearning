@@ -80,13 +80,25 @@ class Talk internal constructor(
     internal var awaiting by mutableIntStateOf(0)
     private var silences = 0
     private var lastLine = ""
+    private var lastByMan = partnerIsMan
     private var kept = 0
 
     fun partnerSays(lines: List<String>, slow: Boolean = false, aloud: Boolean = true) {
         val said = lines.filter { it.isNotBlank() }
         said.forEach { messages.add(Message(Who.PARTNER, it)) }
         if (said.isNotEmpty()) lastLine = said.joinToString(" ")
-        if (aloud) speak(said, slow)
+        lastByMan = partnerIsMan
+        if (aloud) speak(said.map { it to partnerIsMan }, slow)
+    }
+
+    /** Several people talk, to each other or to the learner. */
+    fun peopleSay(turns: List<Pair<Speaker, String>>, slow: Boolean = false) {
+        turns.forEach { (who, line) -> messages.add(Message(Who.PARTNER, line, by = who)) }
+        turns.lastOrNull()?.let { (who, line) ->
+            lastLine = line
+            lastByMan = who.isMan
+        }
+        speak(turns.map { (who, line) -> line to who.isMan }, slow)
     }
 
     fun help(text: String, sub: String? = null) {
@@ -100,16 +112,16 @@ class Talk internal constructor(
         silences = 0
         paused = false
         messages.add(Message(Who.YOU, text, slips.firstOrNull()?.let { "Si dice: “${it.better}”" } ?: note))
-        if (slips.isNotEmpty() && lastLine.isNotBlank() && kept++ < MAX_KEPT) keep(SecondGo(lastLine, slips.first().said, SayAgain.repaired(text, slips), slips.first().better, partnerIsMan))
+        if (slips.isNotEmpty() && lastLine.isNotBlank() && kept++ < MAX_KEPT) keep(SecondGo(lastLine, slips.first().said, SayAgain.repaired(text, slips), slips.first().better, lastByMan))
         scope.launch { counted(text).forEach { messages.add(Message(Who.PHRASE, "Nuova nel tuo repertorio: “${it.it}”", it.en)) } }
     }
 
-    private fun speak(lines: List<String>, slow: Boolean) {
+    private fun speak(lines: List<Pair<String, Boolean>>, slow: Boolean) {
         val mine = ++turn
         awaiting = mine
         // Back to nothing: a microphone new on the screen would take the last number for a new one, and hear the partner.
         listenNow = 0
-        tts.speakSequence(lines, slow = slow, second = partnerIsMan) {
+        tts.speakTurns(lines, slow = slow) {
             scope.launch {
                 delay(MIC_DELAY_MS)
                 openMic(mine)
@@ -138,7 +150,7 @@ class Talk internal constructor(
     /** Nothing was said: the line once more, slowly, then a wait for a tap. */
     internal fun silence() {
         if (!handsFree || paused) return
-        if (silences++ == 0) speak(listOf(lastLine), slow = true) else paused = true
+        if (silences++ == 0) speak(listOf(lastLine to lastByMan), slow = true) else paused = true
     }
 }
 
