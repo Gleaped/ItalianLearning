@@ -64,6 +64,7 @@ fun OverheardScreen(onBack: () -> Unit, onKept: () -> Unit) {
     // The voice message or recording that was opened: it can be heard beside its words, until the screen is left.
     var recording by remember { mutableStateOf<File?>(null) }
     var writing by remember { mutableStateOf(false) }
+    var subtitles by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -103,6 +104,20 @@ fun OverheardScreen(onBack: () -> Unit, onKept: () -> Unit) {
         SharedIn.done(item)
         // On the screen's own scope: taking the item ends this effect.
         scope.launch { writeDown(audio) }
+    }
+    if (subtitles) {
+        SubtitlesScreen(
+            onBack = { subtitles = false },
+            onKeep = { text ->
+                subtitles = false
+                if (text.isNotBlank()) {
+                    recording?.delete()
+                    recording = null
+                    heard = text
+                }
+            },
+        )
+        return
     }
     val chooser = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) scope.launch { writeDown(uri) } }
 
@@ -154,6 +169,9 @@ fun OverheardScreen(onBack: () -> Unit, onKept: () -> Unit) {
                 }
             }
             if (heard.isBlank()) {
+                if (!writing && container.transcriber.available()) {
+                    OutlinedButton(onClick = { tts.stop(); subtitles = true }, modifier = Modifier.fillMaxWidth()) { Text("Sottotitoli: write along with a film or a talk") }
+                }
                 if (!writing) TextButton(onClick = { chooser.launch(arrayOf("audio/*", "application/ogg")) }) { Text("Open a recording") }
                 return@Column
             }

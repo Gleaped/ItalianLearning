@@ -206,6 +206,41 @@ object WhisperRecorder {
     /** A second more than the endpointer allows. */
     fun bufferSamples(patience: Patience): Int = RATE * (patience.maxMs / 1000 + 1)
 
+    /**
+     * Hands over the microphone's sound a tenth of a second at a time until the caller is cancelled. False when it
+     * could not be opened or was taken away. [onFrame] must be quick: it runs between two readings.
+     */
+    @SuppressLint("MissingPermission") // the caller checks RECORD_AUDIO first
+    suspend fun stream(onFrame: (FloatArray) -> Unit): Boolean = withContext(Dispatchers.IO) {
+        val minBuffer = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        if (minBuffer <= 0) return@withContext false
+        val recorder = try {
+            AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, max(minBuffer, RATE * 2))
+        } catch (_: Exception) {
+            return@withContext false
+        }
+        val buffer = ShortArray(FRAME)
+        try {
+            if (recorder.state != AudioRecord.STATE_INITIALIZED) return@withContext false
+            recorder.startRecording()
+            while (coroutineContext.isActive) {
+                var got = 0
+                while (got < FRAME) {
+                    val n = recorder.read(buffer, got, FRAME - got)
+                    if (n <= 0) return@withContext false
+                    got += n
+                }
+                onFrame(FloatArray(FRAME) { buffer[it] / 32768f })
+            }
+            true
+        } catch (_: IllegalStateException) {
+            false
+        } finally {
+            runCatching { recorder.stop() }
+            recorder.release()
+        }
+    }
+
     /** Returns null if the microphone could not be opened. [stopRequested] is polled every 100 ms. */
     @SuppressLint("MissingPermission") // the caller checks RECORD_AUDIO first
     suspend fun record(

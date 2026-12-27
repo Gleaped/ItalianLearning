@@ -160,6 +160,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   back in reading order, columns and menus included, is `domain/vision/PageReader.kt`.
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
+  *Sottotitoli* writes along without stopping, a few seconds behind (`ui/reading/SubtitlesScreen.kt`; `domain/speech/LivePieces.kt`
+  cuts the sound at its pauses for the on-device recogniser).
   A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.
   Only the words are kept, never the sound (`ui/reading/OverheardScreen.kt`).
 - **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
