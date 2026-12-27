@@ -13,6 +13,7 @@
     <include domain="file" path="drills.txt" />
     <include domain="file" path="ctest.txt" />
     <include domain="file" path="fluency.txt" />
+    <include domain="file" path="talk.txt" />
     <include domain="file" path="mistakes.txt" />
     <include domain="file" path="mocks.txt" />
     <include domain="file" path="say_again.txt" />

@@ -1339,6 +1339,242 @@
           "modelAnswer": "Senti, domenica all'alba vado a vedere i fenicotteri. Lo so, l'alba è un'ora che tu conosci solo dal lato della sera. Ma dammi retta: quando si alzano in volo tutti insieme, il cielo diventa rosa, e ti assicuro che ne vale la pena. Al caffè penso io, tu porta solo una giacca. Male che vada, dormi in macchina. Pensaci, senza impegno. Però pensaci entro sabato!"
         }
       ]
+    },
+    {
+      "id": "sp-b2-l8",
+      "added": true,
+      "title": "Scusa se ti interrompo",
+      "minutes": 10,
+      "goal": "You can get into a lively conversation, hold your turn, and give it back politely.",
+      "takeaway": "Scusa se ti interrompo gets you in, fammi finire keeps you there, tu che ne pensi? passes it on.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l8-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa.",
+          "sentence": "Scusa se ti ___ (interrompere, io), ma ho una domanda.",
+          "answers": [
+            "interrompo"
+          ],
+          "explanation": "Interrompere goes like rompere: interrompo, ho interrotto."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-b2-l8-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Prendere, tenere e passare la parola",
+          "body": "At an Italian table several people talk at once, and it is not rude: it shows interest. You need three moves.\n\n| mossa | tra amici | più formale |\n|---|---|---|\n| entrare | ==Scusa se ti interrompo…== / ==Aspetta, posso dire una cosa?== | ==Se posso intervenire…== / ==Vorrei aggiungere una cosa.== |\n| restare | ==Fammi finire.== / ==Un attimo, arrivo al punto.== | ==Mi lasci concludere.== |\n| passare | ==Tu che ne pensi?== / ==Dico bene?== | ==Vorrei sentire anche Lei.== |\n\n> To come back to your point after an interruption: ==Dicevo…== / ==Come stavo dicendo…==",
+          "examples": [
+            {
+              "it": "Aspetta, fammi finire: il bello viene adesso!",
+              "en": "Wait, let me finish: the best bit is coming now!"
+            },
+            {
+              "it": "Dicevo, prima che mi interrompeste…",
+              "en": "As I was saying, before you interrupted me…"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-b2-l8-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, secondo me a Natale andiamo da mia madre, e poi… — Scusa se ti interrompo, ma l'anno scorso siamo stati da lei. — Fammi finire! Andiamo da mia madre il ventiquattro, e il venticinque dai tuoi. — Ah. Allora scusa, continua.",
+          "question": "Perché la donna dice «Fammi finire»?",
+          "options": [
+            "La sua proposta era completa solo alla fine.",
+            "Non vuole andare dai genitori di lui.",
+            "È offesa per l'anno scorso."
+          ],
+          "answer": 0,
+          "explanation": "Half of a proposal sounds unfair; the other half was coming. Fammi finire is firm and friendly at once."
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-b2-l8-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla mossa.",
+          "pairs": [
+            {
+              "left": "Posso dire una cosa?",
+              "right": "entrare nel discorso"
+            },
+            {
+              "left": "Un attimo, arrivo al punto.",
+              "right": "tenere la parola"
+            },
+            {
+              "left": "Tu come la vedi?",
+              "right": "passare la parola"
+            },
+            {
+              "left": "Dicevo…",
+              "right": "riprendere il filo"
+            },
+            {
+              "left": "Non era quello che intendevo.",
+              "right": "correggere un malinteso"
+            }
+          ],
+          "explanation": "Every one of them is under a second long, and changes who is speaking."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-b2-l8-e05",
+          "stage": "practise",
+          "instruction": "Completa.",
+          "sentence": "Mi ___ (lasciare, Lei) concludere, per favore.",
+          "answers": [
+            "lasci"
+          ],
+          "explanation": "The polite imperative of lasciare: mi lasci. To a friend: lasciami, or fammi."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-b2-l8-e06",
+          "stage": "practise",
+          "instruction": "Scegli la frase adatta.",
+          "prompt": "In riunione la direttrice parla da dieci minuti e c'è un errore nei numeri. Che cosa dici?",
+          "options": [
+            "Aspetta, hai sbagliato!",
+            "Mi scusi, se posso: credo che il dato sia un altro.",
+            "Basta, tocca a me.",
+            "Fammi finire."
+          ],
+          "answer": 1,
+          "explanation": "Mi scusi, se posso opens the door, credo che with the congiuntivo keeps it soft."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-b2-l8-e07",
+          "stage": "practise",
+          "instruction": "A chi lo dici?",
+          "buckets": [
+            "a un amico",
+            "in riunione"
+          ],
+          "items": [
+            {
+              "text": "Aspetta, fammi dire una cosa.",
+              "bucket": 0
+            },
+            {
+              "text": "Se posso intervenire…",
+              "bucket": 1
+            },
+            {
+              "text": "Oh, mi fai parlare?",
+              "bucket": 0
+            },
+            {
+              "text": "Vorrei aggiungere un'osservazione.",
+              "bucket": 1
+            },
+            {
+              "text": "Dai, lasciami finire!",
+              "bucket": 0
+            },
+            {
+              "text": "Mi lasci concludere.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Fammi and lasciami are tu; mi lasci is Lei. Oh, mi fai parlare? works only with people who love you."
+        },
+        {
+          "type": "transform",
+          "id": "sp-b2-l8-e08",
+          "stage": "practise",
+          "instruction": "Dillo a una persona a cui dai del Lei.",
+          "source": "Scusa se ti interrompo, ma devo andare.",
+          "cue": "Mi scusi…",
+          "answers": [
+            "Mi scusi se La interrompo, ma devo andare.",
+            "Mi scusi se la interrompo, ma devo andare.",
+            "Scusi se La interrompo, ma devo andare.",
+            "Scusi se la interrompo, ma devo andare."
+          ],
+          "explanation": "Ti becomes La, scusa becomes (mi) scusi."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-b2-l8-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Aspetta, fammi finire: il bello viene adesso!",
+          "translation": "Wait, let me finish: the best bit is coming now!"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-b2-l8-e10",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "A cena da amici. Paola racconta e non si ferma mai. Tu hai qualcosa da dire.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "E quindi io dico che le vacanze si fanno al mare, punto. La montagna è per chi ama soffrire, e poi in montagna piove, e poi…"
+            },
+            {
+              "speaker": "you",
+              "text": "Scusa se ti interrompo, ma io in montagna mi riposo.",
+              "hint": "Interrompila gentilmente e di' la tua.",
+              "keywords": [
+                "scusa|aspetta|un attimo|posso|un momento|fermati",
+                "montagna|mare|riposo|io|secondo me|per me|bello|bella"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ti riposi? Con quelle salite? Ma dai, non è possibile, anche mia cugina…"
+            },
+            {
+              "speaker": "you",
+              "text": "Aspetta, fammi finire. La mattina cammino, e il pomeriggio leggo.",
+              "hint": "Tieni la parola e finisci il tuo discorso.",
+              "keywords": [
+                "finire|aspetta|un attimo|un momento|lasciami|dicevo|arrivo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Va bene, va bene, ti ascolto. E la pioggia?"
+            },
+            {
+              "speaker": "you",
+              "text": "Quando piove si gioca a carte. Tu, piuttosto, che cosa fai al mare quando piove?",
+              "hint": "Rispondi, e passa la parola a lei.",
+              "keywords": [
+                "piove|pioggia|carte|leggo|libro|casa|dormo|cucino|museo|ombrello",
+                "tu|te|secondo te|pensi"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Eh… al mare, quando piove, mi lamento. Hai vinto tu. Passami il vino!"
+            }
+          ],
+          "explanation": "In, stay, and hand over: three moves in one minute, and Paola still likes you."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-b2-l8-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "A tavola tutti parlano di telefoni a scuola: vietarli o no? Entra nella conversazione, di' la tua opinione, tieni la parola quando ti interrompono e poi chiedi agli altri che cosa ne pensano.",
+          "keywords": [
+            "scusa|scusate|posso|vorrei|un attimo|aspettate|se posso",
+            "secondo me|penso|credo|per me|a mio parere|sono d'accordo",
+            "finire|arrivo al punto|dicevo|un momento|lasciatemi|fatemi",
+            "che ne pensate|voi|cosa ne pensi|che ne dite|secondo voi|tu"
+          ],
+          "modelAnswer": "Scusate se vi interrompo, ma vorrei dire una cosa. Secondo me vietarli e basta non serve: i ragazzi il telefono ce l'hanno in tasca lo stesso. Un attimo, fatemi finire! Dicevo, meglio insegnare a usarli: in classe si spengono, tranne quando servono per lavorare. Voi che ne pensate? Funzionerebbe?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

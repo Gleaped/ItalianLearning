@@ -190,12 +190,12 @@ private fun ScenarioList(scenarios: List<Scenario>, picked: String?, onLevel: (S
     }
 }
 
-private enum class Who { PARTNER, YOU, HELP, PHRASE }
+internal enum class Who { PARTNER, YOU, HELP, PHRASE }
 
 /** Shown for a turn the learner passed on. */
 private const val SKIPPED = "…"
 
-private class Message(val who: Who, val text: String, val sub: String? = null)
+internal class Message(val who: Who, val text: String, val sub: String? = null)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -392,6 +392,7 @@ private fun ScenePlayer(
         // A slip gets one quiet line under the answer; its explanation waits until the end.
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
         if (!again && !skipped && !said.isNullOrBlank()) {
+            container.appScope.launch { container.talkLog.add(said) }
             scope.launch {
                 launch { container.words.record(said) }
                 val caught = container.phrases.record(said)
@@ -540,7 +541,7 @@ private const val ANSWERS_SHOWN = 3
 private val ARGUES = Regex("defend|opinion|raise your doubts|take a side|present your idea", RegexOption.IGNORE_CASE)
 
 @Composable
-private fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
+internal fun Bubble(m: Message, partnerName: String, partnerIsMan: Boolean, hidden: Boolean, onReveal: () -> Unit) {
     val partner = m.who == Who.PARTNER
     val you = m.who == Who.YOU
     Row(

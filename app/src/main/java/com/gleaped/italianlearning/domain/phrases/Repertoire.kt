@@ -69,19 +69,21 @@ object Repertoire {
             .split(nonWord)
             .filter { it.isNotEmpty() }
 
-    /** Ids of the phrases that appear in [text] as whole words, in bank order. */
+    /**
+     * Ids of the phrases that appear in [text] as whole words, in bank order. "Non sono d'accordo" is a phrase of its
+     * own, so it does not count as "sono d'accordo" too.
+     */
     fun found(text: String, bank: List<Phrase>): List<String> {
         val words = tokens(text)
         if (words.isEmpty()) return emptyList()
-        return bank.filter { p -> (listOf(p.it) + p.forms).any { contains(words, tokens(it)) } }.map { it.id }
+        val hits = bank.mapNotNull { p -> (listOf(p.it) + p.forms).flatMap { places(words, tokens(it)) }.takeIf { it.isNotEmpty() }?.let { p to it } }
+        val denied = hits.flatMap { it.second }.filter { words[it.first] == "non" }
+        return hits.filter { (_, at) -> at.any { place -> denied.none { it.first < place.first && place.last <= it.last } } }.map { it.first.id }
     }
 
-    private fun contains(words: List<String>, part: List<String>): Boolean {
-        if (part.isEmpty() || part.size > words.size) return false
-        for (start in 0..words.size - part.size) {
-            if (part.indices.all { words[start + it] == part[it] }) return true
-        }
-        return false
+    private fun places(words: List<String>, part: List<String>): List<IntRange> {
+        if (part.isEmpty() || part.size > words.size) return emptyList()
+        return (0..words.size - part.size).filter { start -> part.indices.all { words[start + it] == part[it] } }.map { it until it + part.size }
     }
 
     /** Adds one day of use for each of [ids]; a phrase already counted [today] is left as it is. */

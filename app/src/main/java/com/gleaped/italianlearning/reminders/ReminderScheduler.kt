@@ -7,6 +7,7 @@ import android.content.Intent
 import com.gleaped.italianlearning.data.db.ReminderDao
 import com.gleaped.italianlearning.data.db.ReminderEntity
 import com.gleaped.italianlearning.data.settings.SettingsRepository
+import com.gleaped.italianlearning.domain.conversation.CallEngine
 import com.gleaped.italianlearning.domain.reminders.ReminderPlanner
 import com.gleaped.italianlearning.domain.reminders.ReminderSpec
 import java.time.DayOfWeek
@@ -58,6 +59,28 @@ class ReminderScheduler(
     }
 
     /**
+     * "Pronto?" by surprise: one alarm at a time nobody knows, kept until it has come, so that opening the app does not
+     * put it off. [after] is the moment from which the next may come.
+     */
+    suspend fun scheduleCall(after: ZonedDateTime = ZonedDateTime.now()) {
+        val s = settings.current()
+        val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
+        val pending = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE_CALL,
+            Intent(context, ReminderReceiver::class.java).setAction(ACTION_CALL),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        alarmManager.cancel(pending)
+        if (!s.surpriseCalls) {
+            if (s.nextCallMillis != 0L) settings.setNextCall(0)
+            return
+        }
+        val at = s.nextCallMillis.takeIf { it > after.toInstant().toEpochMilli() } ?: CallEngine.surprise(after).toInstant().toEpochMilli().also { settings.setNextCall(it) }
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+    }
+
+    /**
      * "Later": one more alarm, [ReminderPlanner.snooze] from now, separate from the regular one.
      * It carries the grammar tip to bring back, if the reminder was about one.
      */
@@ -79,8 +102,10 @@ class ReminderScheduler(
     companion object {
         const val ACTION_FIRE = "com.gleaped.italianlearning.action.REMINDER"
         const val ACTION_SNOOZED = "com.gleaped.italianlearning.action.REMINDER_SNOOZED"
+        const val ACTION_CALL = "com.gleaped.italianlearning.action.CALL"
         private const val REQUEST_CODE = 4201
         private const val REQUEST_CODE_SNOOZE = 4202
+        private const val REQUEST_CODE_CALL = 4203
 
         fun alarmIntent(context: Context): PendingIntent {
             val intent = Intent(context, ReminderReceiver::class.java).setAction(ACTION_FIRE)

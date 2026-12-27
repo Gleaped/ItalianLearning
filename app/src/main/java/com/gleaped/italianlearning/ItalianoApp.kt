@@ -34,6 +34,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -67,7 +68,20 @@ class AppContainer(context: Context) {
     val mistakes: com.gleaped.italianlearning.data.practice.MistakeRepository by lazy {
         com.gleaped.italianlearning.data.practice.MistakeRepository.get(appContext)
     }
+    /** "Pronto?": who may ring, and who rings next. */
+    val phoneCalls: com.gleaped.italianlearning.data.practice.PhoneCalls by lazy {
+        com.gleaped.italianlearning.data.practice.PhoneCalls(appContext) {
+            val s = settings.current()
+            val loaded = content.load()
+            com.gleaped.italianlearning.domain.progress.CourseProgress(
+                loaded.course, loaded.units, learning.completedLessonIds.first(), s.unlockAllUnits, s.startLevel,
+            ).learnerLevel()
+        }
+    }
     /** Answers of finished conversations that come back in "Parla". */
+    val talkLog: com.gleaped.italianlearning.data.practice.TalkLogRepository by lazy {
+        com.gleaped.italianlearning.data.practice.TalkLogRepository(appContext)
+    }
     val sayAgain: com.gleaped.italianlearning.data.practice.SayAgainRepository by lazy {
         com.gleaped.italianlearning.data.practice.SayAgainRepository(appContext)
     }
@@ -84,6 +98,8 @@ class AppContainer(context: Context) {
     val voicePack: VoicePack by lazy { VoicePack(appContext) }
     val whisper: WhisperEngine by lazy { WhisperEngine(appContext) }
     val parakeet: ParakeetEngine by lazy { ParakeetEngine(appContext) }
+    /** The optional language model that talks in "Quattro chiacchiere". */
+    val partner: com.gleaped.italianlearning.speech.PartnerEngine by lazy { com.gleaped.italianlearning.speech.PartnerEngine(appContext) }
     /** Writes down a recorded answer, when an on-device recogniser is installed. */
     val transcriber: com.gleaped.italianlearning.speech.RecordingTranscriber by lazy {
         com.gleaped.italianlearning.speech.RecordingTranscriber(whisper, parakeet, dictionary)

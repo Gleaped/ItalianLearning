@@ -61,7 +61,7 @@ data class Backup(
     val writing: List<SavedWriting> = emptyList(),
     /**
      * The smaller stores kept as files: exam papers, oral answers, flags, role-play history,
-     * phrase repertoire, traps, Palestra memory, C-test scores, Scioltezza results, the error notebook, answers to say again, words used, how cards were remembered, moments lived, the learner's stories, what they could not say, their letters, the stories with choices. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
+     * phrase repertoire, traps, Palestra memory, C-test scores, Scioltezza results, words said, the error notebook, answers to say again, words used, how cards were remembered, moments lived, the learner's stories, what they could not say, their letters, the stories with choices. Name to text; only names in [BackupCodec.SIDE_FILES] are restored.
      */
     val files: Map<String, String> = emptyMap(),
     /** Settings and the learner's counters, by name (see [PreferenceCodec]). What belongs to one phone is left out. */
@@ -76,10 +76,10 @@ object BackupCodec {
     const val VERSION = 1
 
     /** The private files that are part of the learner's progress (the voice pack and models are not). */
-    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "words.txt", "memory.txt", "outside.json", "life.json", "stories.json", "gaps.json", "posta.json", "bivi.json")
+    val SIDE_FILES = listOf("papers.json", "oral.json", "flags.json", "conversations.json", "phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "talk.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "words.txt", "memory.txt", "outside.json", "life.json", "stories.json", "gaps.json", "posta.json", "bivi.json")
 
     /** The side files a reset clears: scores and drill memory. What the learner wrote or said, and reports, stay. */
-    val PROGRESS_FILES = listOf("phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "words.txt", "memory.txt")
+    val PROGRESS_FILES = listOf("phrases.txt", "traps.txt", "drills.txt", "ctest.txt", "fluency.txt", "talk.txt", "mistakes.txt", "mocks.txt", "say_again.txt", "words.txt", "memory.txt")
 
     /** The side files of [backup] that may be written back, with names outside [SIDE_FILES] dropped. */
     fun restorableFiles(backup: Backup): Map<String, String> = backup.files.filterKeys { it in SIDE_FILES }

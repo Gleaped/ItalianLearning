@@ -26,6 +26,8 @@ object DeepLinks {
     private const val OPEN_CHALLENGE = "challenge"
     private const val OPEN_LESSON = "lesson"
     private const val OPEN_CONVERSATIONS = "conversations"
+    private const val OPEN_CALL = "call"
+    private const val EXTRA_CALL_ID = "call_id"
     private const val EXTRA_LESSON_ID = "lesson_id"
 
     fun intentFor(context: Context, target: ReminderTarget): Intent =
@@ -39,6 +41,10 @@ object DeepLinks {
                 ReminderTarget.Overheard -> putExtra(EXTRA_OPEN, OPEN_OVERHEARD)
                 ReminderTarget.Say -> putExtra(EXTRA_OPEN, OPEN_SAY)
                 ReminderTarget.Conversations -> putExtra(EXTRA_OPEN, OPEN_CONVERSATIONS)
+                is ReminderTarget.Call -> {
+                    putExtra(EXTRA_OPEN, OPEN_CALL)
+                    putExtra(EXTRA_CALL_ID, target.callId)
+                }
                 is ReminderTarget.Lesson -> {
                     putExtra(EXTRA_OPEN, OPEN_LESSON)
                     putExtra(EXTRA_UNIT_ID, target.unitId)
@@ -64,6 +70,7 @@ object DeepLinks {
             OPEN_OVERHEARD -> ReminderTarget.Overheard
             OPEN_SAY -> ReminderTarget.Say
             OPEN_CONVERSATIONS -> ReminderTarget.Conversations
+            OPEN_CALL -> ReminderTarget.Call(intent.getStringExtra(EXTRA_CALL_ID).orEmpty())
             OPEN_LESSON -> {
                 val unitId = intent.getStringExtra(EXTRA_UNIT_ID)
                 val lessonId = intent.getStringExtra(EXTRA_LESSON_ID)

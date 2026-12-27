@@ -42,10 +42,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gleaped.italianlearning.domain.speech.Patience
 import com.gleaped.italianlearning.domain.writing.Diary
 import com.gleaped.italianlearning.domain.writing.SavedWriting
 import com.gleaped.italianlearning.data.writing.Drafts
 import androidx.compose.ui.platform.LocalContext
+import com.gleaped.italianlearning.speech.SpeechCapture
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.components.LookupText
@@ -188,10 +190,27 @@ fun DiaryScreen(
                     },
                     enabled = true,
                     onDone = {},
-                    label = "Scrivi qui",
+                    label = "Scrivi qui, o raccontalo",
                     singleLine = false,
                     minLines = 5,
                 )
+                val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+                var micFails by remember { mutableStateOf(false) }
+                if (settings?.speechNow() == true && !micFails) {
+                    SpeechCapture(
+                        enabled = true,
+                        onResult = { heard ->
+                            heard.firstOrNull { it.isNotBlank() }?.let { said ->
+                                draft = Diary.withSpoken(draft, said)
+                                drafts.keep(draftKey, draft)
+                                container.appScope.launch { container.talkLog.add(said) }
+                            }
+                        },
+                        onUnavailable = { micFails = true },
+                        patience = Patience.TALKING,
+                        invitation = "Or tell it: one sentence at a time",
+                    )
+                }
                 val sentences = Diary.sentenceCount(draft)
                 Text(
                     if (sentences >= Diary.TARGET_SENTENCES) {

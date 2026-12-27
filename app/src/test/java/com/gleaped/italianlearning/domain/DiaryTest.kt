@@ -11,6 +11,14 @@ class DiaryTest {
     private fun entry(day: Long) = SavedWriting(id = "d$day", exerciseId = Diary.idFor(day), prompt = "p", text = "t", savedAtMillis = 0)
 
     @Test
+    fun spokenSentencesAreWrittenAsSentences() {
+        assertEquals("Oggi sono stato al mare.", Diary.withSpoken("", "oggi sono stato al mare"))
+        assertEquals("Ciao. È bello!", Diary.withSpoken("Ciao", "è bello!"))
+        assertEquals("Ciao! Tutto bene.", Diary.withSpoken("Ciao! ", "tutto bene"))
+        assertEquals("Ciao", Diary.withSpoken("Ciao", " "))
+    }
+
+    @Test
     fun everyLevelHasADozenQuestions() {
         Diary.LEVELS.forEach { level -> assertTrue(level, Diary.PROMPTS.count { it.level == level } >= 12) }
         assertEquals(Diary.PROMPTS.size, Diary.PROMPTS.map { it.italian }.toSet().size)

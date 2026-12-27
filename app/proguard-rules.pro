@@ -39,3 +39,7 @@
 -dontwarn org.objectweb.asm.**
 -dontwarn org.osgi.**
 -dontwarn io.airlift.compress.**
+
+# ---- LiteRT-LM: its JNI library calls back into these classes by name ----
+-keep class com.google.ai.edge.litertlm.** { *; }
+-dontwarn com.google.ai.edge.litertlm.**
