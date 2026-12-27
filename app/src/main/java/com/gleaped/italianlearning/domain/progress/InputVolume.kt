@@ -10,13 +10,16 @@ data class Volume(
     val heardTotal: Int,
     val heardWeek: Int,
 ) {
+    /** With what was read in texts from outside the course. */
+    fun plusRead(outside: HeardWords, today: Long) = copy(readTotal = readTotal + outside.total, readWeek = readWeek + outside.week(today))
+
     /** With what was heard on Radio. */
     fun plus(radio: HeardWords, today: Long) = copy(heardTotal = heardTotal + radio.total, heardWeek = heardWeek + radio.week(today))
 
     val isEmpty: Boolean get() = readTotal == 0 && heardTotal == 0
 }
 
-/** Words heard outside the lessons, on Radio: all of them, and by day for the last week. */
+/** Words met outside the lessons, heard on Radio or read in a text of the learner's own: all of them, and by day for the last week. */
 data class HeardWords(val total: Int = 0, val byDay: Map<Long, Int> = emptyMap()) {
     fun plus(words: Int, today: Long) = HeardWords(
         total + words,

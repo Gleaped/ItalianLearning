@@ -85,6 +85,13 @@ fun PracticeHubScreen(
     onEars: () -> Unit,
     onNumbers: () -> Unit,
     onRadio: () -> Unit,
+    onLive: () -> Unit = {},
+    onOutside: () -> Unit = {},
+    onReal: () -> Unit = {},
+    onOverheard: () -> Unit = {},
+    onSmall: () -> Unit = {},
+    onTable: () -> Unit = {},
+    onEarTest: () -> Unit = {},
     onWalk: () -> Unit,
     onVerbs: () -> Unit,
     onPronouns: () -> Unit,
@@ -146,6 +153,13 @@ fun PracticeHubScreen(
         o?.nextEpisode?.let { e -> add(Drill("La chiave di ottone: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
+        add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
+        add(Drill("A tavola", "A family at dinner, all talking at once, and you among them", "5 min", onTable))
+        add(Drill("Parole piccole", "Catch the little words that vanish when people talk fast", "3 min", onSmall))
+        add(Drill("Prova d'orecchio", "Once a month: how much you catch when real people speak", "5 min", onEarTest))
+        add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
+        add(Drill("Che hanno detto?", "Point the microphone at Italian you can't follow and read it", "", onOverheard))
+        add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }
@@ -170,6 +184,8 @@ fun PracticeHubScreen(
         DailyDrill.FORMAL to Drill("Dare del Lei", "Tu into Lei and back: come sta?, si sieda!", "3 min", onFormal),
         DailyDrill.TRAPS to Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps),
         DailyDrill.EARS to Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars),
+        DailyDrill.SMALL to Drill("Parole piccole", "Me l'ha detto, ce n'è: the little words, by ear", "3 min", onSmall),
+        DailyDrill.LIVE to Drill("Dal vivo", "Real talk with noise around it, faster as you follow it", "4 min", onLive),
         DailyDrill.NUMBERS to Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers),
     ).let { all ->
         // At A1 and A2 the drills that need later grammar wait behind one line, so the first one offered can be done.
@@ -193,7 +209,8 @@ fun PracticeHubScreen(
                 ),
             )
         }
-        addAll(suited.map { it.second })
+        // These two have their place under Leggere e ascoltare.
+        addAll(suited.filter { it.first != DailyDrill.LIVE && it.first != DailyDrill.SMALL }.map { it.second })
     }
     val writing = listOf(
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),

@@ -1,0 +1,678 @@
+# Dal vivo: short pieces of real talk, heard on the phone, in a bar, in a station (domain/practice/LiveListening.kt).
+#
+# @ id | level | place | title        place: phone, bar, station, street, table (people talking around you), tv
+# a: a line, said by voice a          a, d, e are women; b, c, f are men (c is old). *Stars* mark the piece worth hearing.
+# ? the question     = the right answer     - a wrong one (two or three)     ! what there was to hear, in English
+#
+# Every line is recorded: tools/audio/render_pack.py reads this file too.
+
+@ a1-01 | A1 | bar | Al banco
+b: Buongiorno, che cosa prende?
+a: *Un caffè e un cornetto*, per favore.
+b: Il cornetto con la crema?
+a: No, vuoto, grazie.
+? What does the customer order?
+= A coffee and a plain croissant
+- A coffee and a croissant with cream
+- Two coffees and a croissant
+! *Vuoto* means empty: a croissant with nothing inside. The customer says no to the cream.
+
+@ a1-02 | A1 | phone | Dove sei?
+d: Pronto, Luca? Dove sei?
+f: Sono *sull'autobus*. Arrivo tra dieci minuti.
+d: Va bene, ti aspetto davanti al cinema.
+? Where is Luca now?
+= On the bus
+- In front of the cinema
+- At home
+! *Sull'autobus* is said as one word: su and l'autobus run together.
+
+@ a1-03 | A1 | station | Il treno per Bologna
+a: Il treno per Bologna delle ore *nove e venti* è in partenza dal binario *quattro*.
+? Which platform does the train leave from?
+= Platform 4
+- Platform 9
+- Platform 20
+! Announcements always give the time first and the platform (*binario*) at the end.
+
+@ a1-04 | A1 | street | Scusi, la farmacia?
+b: Scusi, c'è una farmacia qui vicino?
+e: Sì, è *in fondo a destra*, dopo la banca.
+b: Grazie mille!
+? Where is the pharmacy?
+= At the end of the street, on the right
+- Before the bank, on the left
+- Opposite the bank
+! *In fondo* means at the far end. In the street you often catch only *destra* or *sinistra*: that is already half the answer.
+
+@ a1-05 | A1 | tv | Che cosa mangiamo?
+f: Che cosa mangiamo stasera?
+d: Mah, c'è la pasta, oppure *facciamo una pizza*.
+f: Pizza, pizza!
+? What will they eat?
+= Pizza
+- Pasta
+- They don't know yet
+! She offers two things. The last word of the talk settles it.
+
+@ a1-06 | A1 | table | La sorella di Marco
+e: E lei chi è?
+b: Lei è Giulia, *la sorella di Marco*.
+e: Ah, piacere! Io sono Anna.
+? Who is Giulia?
+= Marco's sister
+- Marco's wife
+- Anna's sister
+! *Piacere* is what you say when you meet somebody for the first time.
+
+@ a1-07 | A1 | phone | Un tavolo per tre
+c: Trattoria da Pino, buonasera.
+a: Buonasera, vorrei un tavolo per *tre* persone, *domani alle otto*.
+c: Domani alle otto. A che nome?
+a: Ferri. Grazie.
+? When is the table for?
+= Tomorrow at eight
+- This evening at eight
+- Tomorrow at three
+! The old man repeats what matters: *domani alle otto*. Italians do this on the phone, so the second time is your chance.
+
+@ a1-08 | A1 | bar | Quant'è?
+e: Scusi, *quant'è*?
+b: Due caffè e un'acqua… *tre euro e quaranta*.
+e: Ecco cinque euro.
+? How much does she have to pay?
+= 3.40 euros
+- 5 euros
+- 2.40 euros
+! *Quant'è?* is quanto è? in one breath. Two more numbers go by, but only one is the price.
+
+@ a2-01 | A2 | phone | Un cambio di programma
+b: Ciao, senti, stasera non posso, *sono ancora al lavoro*.
+a: Ah, peccato. Facciamo domani?
+b: Domani va benissimo. *Alla stessa ora*?
+a: Sì, alle sette. A domani!
+? What has changed?
+= They meet a day later, at the same time
+- They meet tonight, an hour later
+- They meet tomorrow, but earlier
+! *Senti* only opens the talk, like "listen". *Alla stessa ora*: at the same time.
+
+@ a2-02 | A2 | station | Ritardo
+e: Attenzione. Il treno regionale per Lecce viaggia con *venticinque minuti di ritardo*. Ci scusiamo per il disagio.
+f: Eh, ti pareva!
+? What does the traveller mean with "Ti pareva!"?
+= Of course it's late, as always
+- It seems to be on time after all
+- He didn't understand the announcement
+! *Ti pareva!* is the sigh of somebody who expected nothing better.
+
+@ a2-03 | A2 | bar | Offro io
+f: Allora, quanto ti devo?
+d: Ma che, scherzi? *Offro io*.
+f: No, dai, hai pagato anche ieri!
+d: E domani paghi tu, *va bene?*
+? Who pays today?
+= The woman
+- The man
+- Each pays half
+! *Offro io*: it's on me. *Ma che, scherzi?* is a friendly no.
+
+@ a2-04 | A2 | street | A piedi o in autobus?
+a: Scusi, per il museo?
+c: Eh, a piedi è lontano, signora. *Le conviene prendere* il quindici, la fermata è lì.
+a: E dove scendo?
+c: *Alla terza*, in piazza.
+? What does the old man advise?
+= To take a bus and get off at the third stop
+- To walk to the square
+- To take the third bus from the square
+! *Le conviene* plus a verb is advice: your best bet is to. *Il quindici* is the number 15 bus.
+
+@ a2-05 | A2 | tv | Le chiavi
+b: Hai visto le mie chiavi?
+e: *Le hai lasciate* in macchina, no?
+b: No, in macchina non ci sono.
+e: Allora guarda nella giacca, *quella blu*.
+? Where should he look now?
+= In his blue jacket
+- In the car
+- In the blue car
+! *Le hai* sounds like leài: the small le (the keys) hides in front of the verb.
+
+@ a2-06 | A2 | table | Un po' di torta
+d: Prendi ancora un po' di torta?
+b: No, grazie, *sono pieno*. Era buonissima.
+d: Un pezzettino piccolo piccolo!
+b: E va bene, *un pezzettino*.
+? What does he do in the end?
+= He has a small piece more
+- He says no because he doesn't like it
+- He takes some home
+! The first no is polite. *E va bene* is giving in: oh, all right then.
+
+@ a2-07 | A2 | phone | Lo studio medico
+e: Studio della dottoressa Neri, buongiorno.
+f: Buongiorno, vorrei *spostare* l'appuntamento di giovedì.
+e: Certo. Può *lunedì mattina*?
+f: Lunedì mattina lavoro. Il pomeriggio?
+e: Alle quattro e mezza.
+f: Perfetto.
+? When is the new appointment?
+= Monday at half past four
+- Thursday at half past four
+- Monday morning
+! Three days and times go by. *Perfetto* tells you which one won.
+
+@ a2-08 | A2 | bar | Il solito
+a: Ciao Franco, *il solito*?
+b: No, oggi niente caffè, *non ho dormito* stanotte.
+a: Una camomilla, allora!
+b: Brava.
+? Why doesn't Franco want a coffee?
+= He slept badly
+- He doesn't like the coffee there
+- He has already had one
+! *Il solito*: the usual. *Stanotte* here is the night just gone.
+
+@ a2-09 | A2 | street | Il parcheggio
+f: Guardi che qui *non si può parcheggiare*.
+e: Ah no? Ma *sono solo cinque minuti*!
+f: Eh, lo dicono tutti. Poi arriva la multa.
+? What is the man telling her?
+= That she may get a fine
+- That parking costs five euros
+- That he will watch her car
+! *Guardi che* is a warning, not "look". *La multa* is the fine.
+
+@ a2-10 | A2 | table | I nonni
+f: E i tuoi nonni come stanno?
+d: Bene! Mia nonna *ha compiuto novant'anni* sabato.
+f: Novanta! Auguri!
+? What happened on Saturday?
+= Her grandmother turned ninety
+- She visited her grandparents
+- Her grandfather had a party
+! *Compiere gli anni*: to have a birthday. *Novant'anni* is one word to the ear.
+
+@ a2-11 | A2 | station | Il binario è cambiato
+d: Il treno per Verona delle dodici e dieci *partirà dal binario sette* anziché dal binario due.
+c: Che ha detto?
+e: *Ha cambiato binario*, corra!
+? Where does the train leave from?
+= Platform 7
+- Platform 2
+- Platform 12
+! *Anziché* means instead of. The platform after it is the old one.
+
+@ a2-12 | A2 | phone | Il messaggio della mamma
+a: Ciao, sono la mamma. *Non dimenticare il pane*, e se il forno è chiuso, prendilo al supermercato. Ah, e *porta giù la spazzatura*! Un bacio.
+? What does his mother want?
+= Bread, and the rubbish taken out
+- Bread and something from the oven
+- Him to come to the supermarket with her
+! *Il forno* is the bakery here. *Porta giù la spazzatura*: take the rubbish down.
+
+@ b1-01 | B1 | phone | Ti richiamo
+b: Pronto? Sì, *dimmi*.
+d: Ti disturbo?
+b: Guarda, sto entrando in riunione, *ti richiamo fra un'oretta*, ok?
+d: Tranquillo, era solo per la cena.
+? Che cosa farà lui?
+= La chiamerà più tardi
+- Le scriverà un messaggio
+- Uscirà prima dalla riunione
+! *Un'oretta* is an hour, more or less. Italians shrink time to sound kinder.
+
+@ b1-02 | B1 | bar | C'ho fame
+d: Ragazzi, *c'ho una fame*!
+b: Eh, sono le due. *'Ndiamo* a mangiare qualcosa?
+d: Magari! Però una cosa veloce, *c'ho* il treno alle tre.
+? Perché deve essere una cosa veloce?
+= Perché lei parte alle tre
+- Perché il bar chiude alle tre
+- Perché lui ha poca fame
+! *C'ho* (said "ciò") is spoken Italian for ho. You will hear it everywhere, and write it nowhere.
+
+@ b1-03 | B1 | tv | 'Sta televisione
+c: Ma la puoi abbassare, *'sta televisione*? Non sento niente.
+e: Nonno, *è già bassa*. Dove hai messo l'apparecchio?
+c: Quale apparecchio?
+e: *Appunto*.
+? Perché il nonno non sente?
+= Non porta l'apparecchio acustico
+- La televisione è troppo alta
+- Sta parlando al telefono
+! *'Sta* is questa with its head cut off: 'sta televisione, 'sto telefono. *Appunto*: exactly my point.
+
+@ b1-04 | B1 | street | Il motorino
+f: Oh, ma *l'hai visto quello*? È passato col rosso!
+a: Sì, e *senza casco*. Roba da matti.
+f: Un giorno o l'altro si fa male.
+? Che cosa ha fatto la persona in motorino?
+= Non si è fermata al semaforo
+- Ha avuto un incidente
+- Ha perso il casco
+! *Passare col rosso*: to go through a red light. *Roba da matti*: crazy stuff.
+
+@ b1-05 | B1 | table | Chi viene?
+e: Allora, *siamo in otto*, giusto?
+f: Nove. *Viene pure* la ragazza di Matteo.
+e: Ah, e quando me lo dicevi?
+f: *Te lo sto dicendo* adesso!
+? Perché lei è un po' seccata?
+= Lo ha saputo all'ultimo momento
+- Matteo non viene più
+- La ragazza di Matteo le è antipatica
+! *E quando me lo dicevi?* is not a real question: you might have told me earlier. *Pure* here is also.
+
+@ b1-06 | B1 | phone | Il pacco
+c: Pronto, signora? Sono il corriere. *Sono qua sotto*, ma non risponde nessuno.
+a: Ah, scusi, non sono in casa! *Lo può lasciare* alla signora del primo piano?
+c: E come si chiama?
+a: Bassi. *Gliel'ho già detto*, a lei.
+? Dove finisce il pacco?
+= Dalla vicina del primo piano
+- Davanti al portone
+- Torna al magazzino
+! *Gliel'ho* packs three words into one sound: le, lo, ho.
+
+@ b1-07 | B1 | station | Lo sciopero
+a: *Causa sciopero*, i treni per l'aeroporto *non circolano*. È attivo un servizio di autobus *dal piazzale est*.
+b: Dov'è 'sto piazzale est?
+d: Mi segua, *ci sto andando anch'io*.
+? Come si arriva all'aeroporto oggi?
+= Con un autobus che parte vicino alla stazione
+- Con un treno da un altro binario
+- Solo in taxi
+! *Causa sciopero* without a or di is the language of notices: because of a strike.
+
+@ b1-08 | B1 | bar | Il conto diviso
+d: Com'è che facciamo, *alla romana*?
+f: Mah, io ho preso solo un'insalata…
+d: E va be', allora *ognuno paga il suo*.
+f: Grazie, eh.
+? Che cosa decidono?
+= Ciascuno paga quello che ha mangiato
+- Dividono il conto in parti uguali
+- Paga tutto lei
+! *Alla romana*: split evenly. His sentence stays open, and she understands: he would rather not.
+
+@ b1-09 | B1 | street | Il concerto
+b: Oh, ma *quant'è che aspettiamo*?
+e: Un'ora, più o meno.
+b: E il cancello *non l'hanno ancora aperto*?
+e: *Macché*! Dicono che manca un tecnico.
+? Perché aspettano ancora?
+= Manca una persona dello staff
+- Hanno perso i biglietti
+- Il concerto è stato annullato
+! *Quant'è che* plus the present: how long have we been. *Macché!* is a strong no.
+
+@ b1-10 | B1 | tv | Il telecomando
+e: *Me lo passi*, il telecomando?
+b: *Ce l'hai tu*.
+e: Io? Ah, *ce l'avevo* sotto il cuscino.
+? Dov'era il telecomando?
+= Sotto il cuscino di lei
+- In mano a lui
+- Sul tavolo
+! *Me lo passi, il telecomando?*: first the small word, then the thing itself. Speech does this all the time.
+
+@ b1-11 | B1 | phone | Il colloquio
+f: Allora, com'è andata?
+d: *Non lo so, guarda*. Mi hanno fatto mille domande.
+f: E ti hanno detto qualcosa?
+d: *Mi fanno sapere* entro venerdì.
+? Che cosa succede adesso?
+= Lei aspetta una risposta
+- Lei deve richiamare venerdì
+- Lei ha già avuto il posto
+! *Mi fanno sapere*: they'll let me know. *Non lo so* is often said "nollosò".
+
+@ b1-12 | B1 | table | La ricetta
+b: Signora, *buonissimo* questo sugo! Che cosa ci mette?
+a: Eh, *niente di che*: pomodoro, basilico, un filo d'olio.
+b: E basta?
+a: *E basta*. Però tre ore sul fuoco!
+? Qual è il segreto del sugo?
+= Cuoce molto a lungo
+- Ha molti ingredienti
+- È fatto con tanto olio
+! *Niente di che*: nothing special. *Un filo d'olio* is a thread of oil, a little.
+
+@ b1-13 | B1 | bar | La partita
+f: Che, *l'hai vista* ieri la partita?
+c: *Lasciamo perdere*.
+f: Così male?
+c: Tre a zero. *In casa*!
+? Com'è andata alla squadra dell'uomo anziano?
+= Ha perso davanti ai suoi tifosi
+- Ha vinto tre a zero
+- Non ha giocato
+! *Lasciamo perdere*: let's not talk about it. *In casa* is a home match, not at his house.
+
+@ b1-14 | B1 | station | L'ultimo treno
+e: Scusi, *è questo quello per Pisa*?
+c: Era quello, signorina. *È appena partito*.
+e: No! E il prossimo?
+c: Domattina, alle cinque e dieci.
+? Qual è il problema?
+= Era l'ultimo treno della sera
+- È salita sul treno sbagliato
+- Il treno ha dieci minuti di ritardo
+! *Era quello* against *è questo*: one small word in the past tense, and the train is gone.
+
+@ b1-15 | B1 | phone | Il vocale di Sara
+e: Ciao! Allora, io *sto uscendo adesso*, quindi *cinque minuti e sono lì*. Anzi no, facciamo dieci, *ché devo fare benzina*. Ordinami uno spritz!
+? Perché Sara arriva più tardi?
+= Si ferma dal benzinaio
+- È ancora al lavoro
+- Ha sbagliato strada
+! *Ché* is short for perché. *Facciamo dieci*: let's say ten. People correct themselves as they talk, and the last version counts.
+
+@ b1-16 | B1 | table | Al compleanno
+d: Oh, *mi raccomando*, non dirgli niente!
+f: Ma di che?
+d: Della festa! *Lui non sa niente*.
+f: Ops. *Mi sa che* gliel'ho già detto.
+? Che cosa ha fatto lui?
+= Ha rovinato la sorpresa
+- Ha dimenticato il regalo
+- Ha invitato la persona sbagliata
+! *Mi sa che*: I think, I'm afraid. *Mi raccomando* is please, it matters.
+
+@ b2-01 | B2 | bar | La nuova collega
+a: E la nuova com'è?
+f: Mah, *brava è brava*, per carità.
+a: Però?
+f: Però *se la tira un po'*.
+? Che cosa pensa lui della collega?
+= È competente ma si dà delle arie
+- È simpatica ma poco preparata
+- È timida e parla poco
+! *Brava è brava* gives something with one hand, and *per carità* gets ready to take it back. The real opinion comes after *però*. *Tirarsela*: to be full of oneself.
+
+@ b2-02 | B2 | phone | L'idraulico
+d: Mi aveva detto che *passava stamattina*!
+c: Eh, signora, *ha ragione*, ma m'è saltato un lavoro e s'è incastrato tutto.
+d: E quindi?
+c: Quindi *facciamo giovedì*, sul presto.
+? Che cosa le propone l'idraulico?
+= Di venire giovedì mattina
+- Di venire oggi, più tardi
+- Di chiamare un collega
+! *Passava* means he would come: speech uses the imperfetto for sarebbe passato. *Ha ragione* costs nothing and calms people.
+
+@ b2-03 | B2 | street | La manifestazione
+b: *Ma che è*, 'sto casino?
+e: C'è il corteo degli studenti. *Hanno chiuso mezzo centro*.
+b: E io come ci arrivo in ufficio?
+e: A piedi, *mi sa*. O te ne torni a casa!
+? Perché lui ha un problema?
+= Le strade sono bloccate da una protesta
+- L'ufficio oggi è chiuso
+- Ha perso il corteo dei suoi amici
+! *Casino* is a mess or a racket: very common, only among friends. *'Sto casino*: questo casino.
+
+@ b2-04 | B2 | table | Il trasloco di Andrea
+f: Ma alla fine Andrea *s'è trasferito*?
+a: Macché, *ci ha ripensato* all'ultimo.
+f: Ma se aveva già dato la disdetta!
+a: Infatti. *Mo' sta dai suoi*.
+? Dove abita Andrea adesso?
+= Con i genitori
+- Nella casa nuova
+- Nella vecchia casa in affitto
+! *I suoi* are his parents. *Mo'* (now) belongs to Rome and the South, and everyone understands it.
+
+@ b2-05 | B2 | tv | Il telegiornale
+c: Ma *che ha detto*, che aumentano di nuovo la luce?
+d: No, nonno, *hanno detto che la aumentavano*, invece alla fine *l'hanno bloccata* fino a marzo.
+c: *Meno male*, va'.
+? Che cosa succede al prezzo della luce?
+= Per ora resta uguale
+- Aumenta da subito
+- Diminuisce a marzo
+! *Aumentavano* here is a plan that did not happen. *Va'* at the end is a sigh, not an order to go.
+
+@ b2-06 | B2 | station | Un posto occupato
+f: Scusi, *guardi che quello sarebbe il mio posto*.
+e: Ah sì? Io ho carrozza quattro, posto dodici.
+f: *Questa è la tre*, signora.
+e: Oddio, *che figura*! Mi alzo subito.
+? Che errore ha fatto la signora?
+= È nella carrozza sbagliata
+- Ha preso il treno sbagliato
+- Ha il biglietto di ieri
+! *Sarebbe il mio posto* is polite and quite sure of itself. *Che figura!*: how embarrassing.
+
+@ b2-07 | B2 | bar | Un favore
+b: Senti, *non è che* mi presteresti la macchina sabato?
+d: Sabato… *no, è che* mi serve per mia madre.
+b: No, figurati, *chiedevo così*.
+? Lei gli presta la macchina?
+= No, ha già un impegno
+- Sì, ma solo la sera
+- Sì, se lui accompagna sua madre
+! *Non è che…?* opens a careful request; *è che* brings the reason for a no. *Chiedevo così*: I was only asking.
+
+@ b2-08 | B2 | phone | Il servizio clienti
+a: Per informazioni commerciali, *prema uno*. Per guasti, prema due. *Per parlare con un operatore, resti in linea*.
+f: Resto, resto…
+a: Il tempo di attesa stimato è *superiore* ai venti minuti.
+? Che cosa deve fare chi vuole parlare con una persona?
+= Non premere niente e aspettare
+- Premere uno
+- Richiamare tra venti minuti
+! *Restare in linea*: to hold. *Superiore a* is the stiff way to say più di.
+
+@ b2-09 | B2 | table | Il vino
+c: *Assaggia un po' qua*. Lo faccio io.
+b: Mmm. *Particolare*!
+c: Ti piace?
+b: È… *si sente che è fatto in casa*, ecco.
+? Che cosa pensa davvero del vino?
+= Non gli piace, ma non vuole dirlo
+- Lo trova eccezionale
+- Preferirebbe berne ancora
+! *Particolare* is the kindest way in Italian to say strange. The pause before and the *ecco* after do the rest.
+
+@ b2-10 | B2 | street | Il cane
+e: *Mica morde*, eh?
+f: Ma chi, lui? *È un pezzo di pane*.
+e: No, perché mi sta guardando il panino.
+? Com'è il cane, secondo il padrone?
+= Buono e tranquillo
+- Affamato e pericoloso
+- Piccolo ma cattivo
+! *Mica morde?*: he doesn't bite, does he? *Un pezzo di pane* is said of people and dogs without a mean bone.
+
+@ b2-11 | B2 | phone | Il voto
+d: Allora? *Sputa il rospo*!
+b: Ventotto.
+d: *E me lo dici così*?
+b: Eh, *ci sono rimasto male*. Puntavo al trenta.
+? Come si sente lui?
+= Deluso, anche se il voto è alto
+- Felicissimo del risultato
+- Preoccupato perché non ha passato l'esame
+! *Rimanerci male*: to be hurt or let down. *Sputa il rospo*, spit out the toad: out with it.
+
+@ b2-12 | B2 | bar | La vacanza in tenda
+a: Quindi niente albergo?
+f: *Ma va'*, tenda! Coi prezzi che ci sono…
+a: Tu in tenda? *Ti ci voglio vedere*!
+f: *Guarda che* da ragazzo ci andavo sempre.
+? Che cosa pensa lei dell'idea?
+= Non crede che lui resisterà in tenda
+- Vuole andare con lui
+- È invidiosa della vacanza
+! *Ti ci voglio vedere!* is not a wish to come along: I'd like to see you try. *Coi* is con i, normal in speech.
+
+@ b2-13 | B2 | tv | Il film
+e: *Aspè*, ma questo non era morto?
+b: *Era il fratello*, quello morto!
+e: Ah. E allora chi l'ha ammazzato?
+b: *Se stai zitta* magari lo scopriamo.
+? Perché lei è confusa?
+= Ha scambiato due personaggi
+- Ha perso l'inizio del film
+- Il film è in dialetto
+! *Aspè* is aspetta, cut short. *Quello morto* at the end says again who is meant.
+
+@ b2-14 | B2 | table | La politica a tavola
+c: Ai miei tempi *'ste cose non succedevano*.
+d: Nonno, *ogni volta la stessa solfa*.
+c: E ogni volta c'ho ragione!
+f: Dai, *passami il pane*, va', che è meglio.
+? Che cosa cerca di fare l'ultimo uomo?
+= Cambiare discorso prima che litighino
+- Dare ragione al nonno
+- Dire che ha ancora fame
+! *Che è meglio* is the tell-tale: let's drop it. *La stessa solfa*: the same old song.
+
+@ b2-15 | B2 | station | Si va o non si va
+a: *Si avvisano i signori viaggiatori* che il treno per Genova è *soppresso*.
+b: Soppresso? *Cioè, non parte proprio*?
+e: No no, *tocca prendere* quello dopo.
+? Che cosa devono fare i viaggiatori per Genova?
+= Aspettare un altro treno
+- Cambiare binario
+- Salire subito
+! *Soppresso*: cancelled. *Tocca* plus a verb: we have no choice but to.
+
+@ b2-16 | B2 | phone | L'affitto
+d: Guardi, l'appartamento *sarebbe ancora libero*, però…
+f: Però?
+d: Però *c'è già una mezza parola* con una coppia. *Se si sbriga*…
+? In che situazione è l'appartamento?
+= Qualcuno è quasi d'accordo per prenderlo
+- È già stato affittato
+- È libero, ma solo a metà
+! *Una mezza parola* is half a promise. *Se si sbriga* breaks off: if you're quick, it's yours.
+
+@ c1-01 | C1 | table | Il capo
+f: *Non è che sia cattivo*, eh. È che non ci arriva.
+a: Vabbè, *a pensar male*…
+f: *Si fa peccato*, lo so. *Ma spesso ci si azzecca*.
+? Che cosa insinua lei con «a pensar male»?
+= Che il capo lo faccia apposta
+- Che il capo sia una brava persona
+- Che lui sia ingiusto con tutti
+! A saying everybody knows, so half of it is enough: *a pensar male si fa peccato, ma spesso ci si azzecca*. Thinking ill is a sin, but you often guess right.
+
+@ c1-02 | C1 | bar | La cena di classe
+f: E alla cena, chi c'era?
+e: *I soliti quattro gatti*. Il Bianchi *non s'è neanche degnato* di rispondere.
+f: *Figurati se* veniva, quello.
+? Com'è andata la cena?
+= Sono venuti in pochi
+- È stata annullata da Bianchi
+- C'erano molti animali
+! *Quattro gatti*: hardly anyone. *Figurati se veniva*: as if he would ever come. An indicative does the work of a conditional.
+
+@ c1-03 | C1 | phone | Una mano
+c: *Non vorrei disturbare*, ma il cancello qua *non ne vuole sapere*.
+a: Provi a *dargli una botta*, in basso.
+c: Una botta… *Oh, eccolo là*! Che, ci vuole la laurea?
+? Che problema aveva l'uomo?
+= Il cancello non si apriva
+- Aveva perso le chiavi
+- Era caduto davanti al cancello
+! *Non ne vuole sapere*: it just won't. *Ci vuole la laurea?*: do you need a degree for this?
+
+@ c1-04 | C1 | street | I lavori in corso
+e: Dovevano finire a giugno, *'sti lavori*.
+f: *Sì, buonanotte*. Di che anno?
+e: *Intanto* i negozi chiudono.
+f: Eh, *campa cavallo*…
+? Che cosa pensa lui dei lavori?
+= Che non finiranno tanto presto
+- Che finiranno a giugno
+- Che si fanno soltanto di notte
+! *Sì, buonanotte!* and *campa cavallo* (che l'erba cresce) both say: don't hold your breath.
+
+@ c1-05 | C1 | tv | L'intervista al ministro
+a: Ministro, *lo rifarebbe*?
+b: Guardi, *la domanda è mal posta*. Quello che conta è *guardare avanti*.
+a: *Quindi non risponde*.
+b: Ho appena risposto.
+? Che cosa fa il ministro?
+= Evita la domanda
+- Ammette un errore
+- Annuncia un nuovo progetto
+! *La domanda è mal posta* sends the question back to the sender. When somebody wants to *guardare avanti*, ask what lies behind.
+
+@ c1-06 | C1 | table | L'eredità
+f: La casa al mare, *per dire*, a chi è andata?
+a: *Non me ne parlare*. Alla fine se la sono *mangiata gli avvocati*.
+f: E i fratelli?
+a: *Non si guardano più in faccia*.
+? Che cosa è successo in famiglia?
+= I soldi sono finiti in cause legali
+- Hanno venduto la casa a un avvocato
+- I fratelli hanno ristrutturato la casa
+! *Mangiarsi* a house is to use it all up. *Non si guardano più in faccia*: they no longer speak.
+
+@ c1-07 | C1 | bar | Una mezza verità
+f: Lui dice che *ti ha avvisata per tempo*.
+e: *Per tempo*! M'ha scritto alle undici di sera, *per la mattina dopo*.
+f: Ah. *Ecco, questo me l'aveva taciuto*.
+? Che cosa scopre lui?
+= Che l'altro gli ha raccontato solo una parte
+- Che lei non legge mai i messaggi
+- Che l'appuntamento era di sera
+! She repeats *per tempo* with another melody, and it turns into its opposite. *Tacere qualcosa a qualcuno*: to keep it from them.
+
+@ c1-08 | C1 | phone | La candidatura
+a: Il suo profilo è *indubbiamente interessante*. *Ci teniamo a dirle* che la selezione è stata molto combattuta.
+b: Capisco. *Quindi è un no*.
+a: *Terremo il suo curriculum in evidenza*.
+? Che cosa vuole dire la donna?
+= Che il posto è andato a un altro
+- Che la selezione è ancora aperta
+- Che lui comincia presto
+! Praise first, then *combattuta*, then the file they'll keep. Nobody says no, and everybody hears it.
+
+@ c1-09 | C1 | station | Il ritardo spiegato
+e: *Per un guasto agli impianti di circolazione*, i treni potranno subire *variazioni*.
+c: *Tradotto*: mettiti comodo.
+e: Il prossimo aggiornamento *verrà fornito* tra trenta minuti.
+? Che cosa ha capito il viaggiatore?
+= Che l'attesa sarà lunga
+- Che il treno è comodo
+- Che deve prendere un altro treno
+! *Subire variazioni* can mean anything from five minutes to never. *Tradotto*: in plain words.
+
+@ c1-10 | C1 | street | L'amico ritrovato
+b: *Ma non mi dire*! Sei proprio tu?
+d: In carne e ossa. *Ti trovo bene*!
+b: Bugiarda. *Ho messo su dieci chili*.
+d: *Portati benissimo*.
+? In che tono parlano?
+= Scherzano con affetto
+- Litigano per una bugia
+- Si danno del Lei con freddezza
+! *Mettere su* chili: to put on weight. *Portati benissimo* agrees with i chili: you wear them well.
+
+@ c1-11 | C1 | table | Il ristorante alla moda
+a: E com'era, *'sto posto tanto decantato*?
+f: Guarda, *tre foglie in croce* e un conto da mutuo.
+a: Però il servizio…
+f: Il servizio, *niente da dire*. *Almeno quello*.
+? Che cosa salva lui del ristorante?
+= Soltanto il servizio
+- Il cibo, ma non il prezzo
+- Niente, neanche il servizio
+! *Tre foglie in croce*: next to nothing on the plate. *Almeno quello* passes judgement on all the rest.
+
+@ c1-12 | C1 | bar | La promessa
+e: Guarda che stavolta *ci conto*.
+c: *Parola mia*.
+e: L'ultima volta *la tua parola è durata fino al bancone*.
+c: Eh, *quanto la fai lunga*!
+? Che cosa rimprovera lei all'uomo?
+= Di non mantenere le promesse
+- Di bere troppo caffè
+- Di parlare troppo a lungo
+! *Ci conto*: I'm counting on it. *Farla lunga*: to make a big thing of something.
