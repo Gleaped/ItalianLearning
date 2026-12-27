@@ -146,7 +146,7 @@ object Routes {
     const val SMALL = "small"
     const val TABLE = "table"
     const val DRAMA = DayPlan.DRAMA_ROUTE
-    const val VOICE_NOTES = "voice-notes"
+    const val VOICE_NOTES = DayPlan.VOICE_NOTES_ROUTE
     const val SPOKEN = "spoken"
     const val SIGNS = "signs"
     const val EAR_TEST = DayPlan.EAR_TEST_ROUTE
@@ -555,7 +555,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
                 }
                 composable(Routes.VOICE_NOTES) {
-                    com.gleaped.italianlearning.ui.practice.VoiceNotesScreen(onBack = { nav.popBackStack() })
+                    com.gleaped.italianlearning.ui.practice.VoiceNotesScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.VOICE_NOTES) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.DRAMA) {
                     com.gleaped.italianlearning.ui.practice.DramaScreen(

@@ -63,6 +63,7 @@ data class SessionStep(
             "reactions" to "React to what people tell you",
             DayPlan.REAL_ROUTE to "A podcast, the radio or a series",
             DayPlan.NEWS_ROUTE to "Today's news in plain Italian",
+            DayPlan.VOICE_NOTES_ROUTE to "A voice message, and what it wants from you",
             DayPlan.EAR_TEST_ROUTE to "How much of real speech you catch",
             DayPlan.TABLE_ROUTE to "The family at Sunday lunch",
             DayPlan.DRAMA_ROUTE to "The next episode, only for the ear",

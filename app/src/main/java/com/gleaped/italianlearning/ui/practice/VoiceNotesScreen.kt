@@ -52,7 +52,12 @@ import kotlin.random.Random
 
 /** "Vocali": one message at a time. Heard at the speed of one's choice, three questions, then the words and two replies. */
 @Composable
-fun VoiceNotesScreen(onBack: () -> Unit) {
+fun VoiceNotesScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: one message, then a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val tts = container.tts
@@ -112,8 +117,9 @@ fun VoiceNotesScreen(onBack: () -> Unit) {
                 },
                 onNext = {
                     tts.stop()
-                    next()
+                    if (onFinished != null) onFinished() else next()
                 },
+                nextLabel = if (onFinished != null) finishLabel else "Prossimo vocale",
                 heard = DrillMemory.of(MemoryDrill.NOTES, states).size,
                 of = all.size,
             )
@@ -129,6 +135,7 @@ private fun Message(
     onSpeed: (Float) -> Unit,
     onAnswered: (Boolean) -> Unit,
     onNext: () -> Unit,
+    nextLabel: String,
     heard: Int,
     of: Int,
 ) {
@@ -212,5 +219,5 @@ private fun Message(
     } else {
         TextButton(onClick = { replies = true }) { Text("Two replies that would do") }
     }
-    CheckButton(enabled = true, onClick = onNext, label = "Prossimo vocale")
+    CheckButton(enabled = true, onClick = onNext, label = nextLabel)
 }
