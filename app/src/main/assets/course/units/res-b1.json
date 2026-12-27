@@ -1,0 +1,683 @@
+{
+  "id": "res-b1",
+  "level": "B1",
+  "title": "Restiamo in italiano",
+  "format": 2,
+  "module": "b1-m4",
+  "objective": "By the end you can win a conversation back from English, ask to be corrected the way that helps you, take a compliment and get back into a talk you have lost.",
+  "grammarFocus": "Preferire and dispiacere + di, imperative with mi, se + present, stare + gerundio, perdere il filo.",
+  "remedialUnitIds": [
+    "b1-02",
+    "b1-05"
+  ],
+  "vocabulary": [
+    {
+      "it": "fare pratica",
+      "en": "to practise",
+      "example": "Vorrei fare pratica, le dispiace?"
+    },
+    {
+      "it": "passare all'inglese",
+      "en": "to switch to English",
+      "example": "Appena esito, passano tutti all'inglese."
+    },
+    {
+      "it": "esitare",
+      "en": "to hesitate",
+      "example": "Se esito, dammi un secondo."
+    },
+    {
+      "it": "l'accento",
+      "en": "accent",
+      "example": "Hai un accento leggero, molto carino."
+    },
+    {
+      "it": "cavarsela",
+      "en": "to get by",
+      "example": "Con l'italiano me la cavo."
+    },
+    {
+      "it": "il filo del discorso",
+      "en": "the thread of the conversation",
+      "example": "Scusate, ho perso il filo del discorso."
+    },
+    {
+      "it": "correggere",
+      "en": "to correct",
+      "example": "Mi correggi quando sbaglio?"
+    },
+    {
+      "it": "interrompere",
+      "en": "to interrupt",
+      "example": "Correggimi alla fine, senza interrompere."
+    },
+    {
+      "it": "la figuraccia",
+      "en": "embarrassing moment",
+      "example": "Ho fatto una figuraccia, ma abbiamo riso tutti."
+    },
+    {
+      "it": "fare uno sforzo",
+      "en": "to make an effort",
+      "example": "Fa uno sforzo e parla più piano."
+    },
+    {
+      "it": "sciogliersi",
+      "en": "to loosen up",
+      "example": "Dopo dieci minuti la lingua si scioglie."
+    },
+    {
+      "it": "abituarsi",
+      "en": "to get used to",
+      "example": "Pian piano ci si abitua."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "res-b1-t1",
+      "rule": "Le dispiace se…?",
+      "tip": "Le dispiace se + present: do you mind if…? With a friend: ti dispiace se…?",
+      "example": {
+        "it": "Le dispiace se parliamo in italiano?",
+        "en": "Do you mind if we speak Italian?"
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Le ___ se continuiamo in italiano?",
+        "answers": [
+          "dispiace",
+          "spiace"
+        ],
+        "instruction": "Completa la richiesta."
+      }
+    },
+    {
+      "id": "res-b1-t2",
+      "rule": "Correggimi, dimmi, aspettami",
+      "tip": "With tu, mi goes on the end: correggimi. With Lei it goes in front: mi corregga.",
+      "example": {
+        "it": "Se sbaglio, mi corregga pure!",
+        "en": "If I make a mistake, please correct me!"
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Se sbaglio, ___! (correggere, tu, me)",
+        "answers": [
+          "correggimi"
+        ],
+        "instruction": "Completa con l'imperativo."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "res-b1-l1",
+      "title": "Rispondono in inglese",
+      "minutes": 10,
+      "goal": "You can bring a conversation back into Italian when somebody switches to English for you.",
+      "takeaway": "They switch to be kind. Smile, say why, and carry on in Italian.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Quando ___ (parlare, io) piano, tutti passano all'inglese.",
+          "answers": [
+            "parlo"
+          ],
+          "explanation": "Quando + present for what always happens."
+        },
+        {
+          "type": "grammar_note",
+          "id": "res-b1-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Riportare tutti in italiano",
+          "body": "| | |\n|---|---|\n| ==Possiamo continuare in italiano?== | can we go on in Italian? |\n| ==Sto imparando, mi serve la pratica.== | I'm learning, I need the practice |\n| ==Le dispiace se parliamo in italiano?== | do you mind…? |\n| ==Un attimo, ci arrivo!== | wait, I'll get there! |\n\nThe switch is meant kindly, so thank them first.\n\n> **Or just go on in Italian.** Most people follow you back.",
+          "examples": [
+            {
+              "it": "Grazie, ma possiamo continuare in italiano?",
+              "en": "Thanks, but can we go on in Italian?"
+            },
+            {
+              "it": "Un attimo, ci arrivo!",
+              "en": "One second, I'll get there!"
+            },
+            {
+              "it": "Sto imparando, abbia pazienza!",
+              "en": "I'm learning, bear with me!"
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l1-e03",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Sto imparando l'italiano: mi ___ fare pratica.",
+          "answers": [
+            "serve",
+            "piace",
+            "aiuta"
+          ],
+          "explanation": "Mi serve: I need it. Mi piace and mi aiuta work too."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "res-b1-l1-e04",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Al bar il cameriere ti chiede in inglese che cosa vuoi. Che cosa rispondi?",
+          "options": [
+            "In Italia si parla italiano, sa?",
+            "Un cappuccino, grazie. Le dispiace se parliamo in italiano? Sto imparando.",
+            "Scusi, il mio italiano è terribile. Va bene l'inglese."
+          ],
+          "answer": 1,
+          "explanation": "The order first, then the request with its reason. He has a queue, but also a heart."
+        },
+        {
+          "type": "listen_choose",
+          "id": "res-b1-l1-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Buongiorno! Le porto il menù in inglese? — No, grazie, in italiano. Vorrei un tè al limone. — Ah, parla italiano! — Ci provo. Se parlo solo inglese, non imparo mai. — Ha ragione. Allora, tè caldo o freddo?",
+          "question": "Perché il cliente parla in italiano?",
+          "options": [
+            "Non ha capito la domanda.",
+            "Vuole imparare la lingua.",
+            "Non sa l'inglese."
+          ],
+          "answer": 1,
+          "explanation": "Ci provo: I try. Two words that make everybody patient."
+        },
+        {
+          "type": "transform",
+          "id": "res-b1-l1-e06",
+          "stage": "practise",
+          "instruction": "Trasforma l'ordine in una richiesta gentile.",
+          "source": "Parliamo in italiano!",
+          "cue": "Le dispiace se…?",
+          "answers": [
+            "Le dispiace se parliamo in italiano?",
+            "Le dispiace se parliamo italiano?"
+          ],
+          "explanation": "Le dispiace se + present. The same wish, with a door left open."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "res-b1-l1-e07",
+          "stage": "practise",
+          "instruction": "Che effetto ha la frase?",
+          "buckets": [
+            "aiuta a restare in italiano",
+            "porta all'inglese"
+          ],
+          "items": [
+            {
+              "text": "Un attimo, ci arrivo!",
+              "bucket": 0
+            },
+            {
+              "text": "Parla inglese, per caso?",
+              "bucket": 1
+            },
+            {
+              "text": "Come si dice quella cosa per aprire il vino?",
+              "bucket": 0
+            },
+            {
+              "text": "Lasciamo stare, in inglese è più facile.",
+              "bucket": 1
+            },
+            {
+              "text": "Può ripetere più piano?",
+              "bucket": 0
+            }
+          ],
+          "explanation": "A question in Italian about Italian keeps you in Italian."
+        },
+        {
+          "type": "shadow",
+          "id": "res-b1-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Grazie, ma possiamo continuare in italiano? Sto imparando.",
+          "translation": "Thanks, but can we go on in Italian? I'm learning."
+        },
+        {
+          "type": "roleplay",
+          "id": "res-b1-l1-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "In un negozio di scarpe la commessa sente il tuo accento e propone l'inglese.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno! Parliamo in inglese, se preferisce. Mi dica!"
+            },
+            {
+              "speaker": "you",
+              "text": "Grazie, ma preferisco l'italiano. Sto imparando!",
+              "hint": "Ringrazia e chiedi di parlare in italiano.",
+              "keywords": [
+                "italiano",
+                "imparando|imparare|pratica|possiamo|dispiace|preferisco|studio"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma certo! Mi scusi, con i turisti lo faccio sempre. Che cosa cerca?"
+            },
+            {
+              "speaker": "you",
+              "text": "Cerco un paio di scarpe comode, numero quaranta.",
+              "hint": "Di' che cosa cerchi e il numero.",
+              "keywords": [
+                "scarpe|stivali|sandali|paio",
+                "numero|quaranta|trentotto|trentanove|quarantuno|quarantadue|quarantatré|porto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Guardi queste: suola in gomma e tomaia in camoscio."
+            },
+            {
+              "speaker": "you",
+              "text": "Scusi, che cosa vuol dire camoscio?",
+              "hint": "Una parola non la conosci: chiedila in italiano.",
+              "keywords": [
+                "cosa|significa|dire|capito|camoscio|tomaia|suola|spiegare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È una pelle morbida, un po' come il velluto. Tocchi! E comunque parla proprio bene."
+            }
+          ],
+          "explanation": "You asked for a word in Italian and got it in Italian. That's the whole trick."
+        }
+      ]
+    },
+    {
+      "id": "res-b1-l2",
+      "title": "Correggimi!",
+      "minutes": 10,
+      "goal": "You can ask for corrections the way that helps you, and enjoy a compliment without denying it.",
+      "takeaway": "Say when and how you want to be corrected. Then say grazie and use the right form at once.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: scrivi l'imperativo con i due pronomi, in una parola.",
+          "sentence": "Se sbaglio, ___! (dire, tu, a me, l'errore: lo)",
+          "answers": [
+            "dimmelo"
+          ],
+          "explanation": "Di' + me + lo: dimmelo, all in one word."
+        },
+        {
+          "type": "grammar_note",
+          "id": "res-b1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Chiedere una correzione",
+          "body": "| | |\n|---|---|\n| ==Mi correggi, se sbaglio?== | will you correct me? |\n| ==Solo gli errori grossi.== | only the big ones |\n| ==Dimmelo alla fine.== | tell me at the end |\n| ==Si dice così?== | is that how you say it? |\n| ==Suona naturale?== | does it sound natural? |\n\nItalians rarely correct a guest: it seems rude. **Ask, and they love it.**\n\n> To a compliment: **Grazie, ci lavoro da un po'!**",
+          "examples": [
+            {
+              "it": "Si dice «al dentista»? — No, «dal dentista».",
+              "en": "Do you say “al dentista”? — No, “dal dentista”."
+            },
+            {
+              "it": "Correggimi solo gli errori grossi.",
+              "en": "Only correct my big mistakes."
+            },
+            {
+              "it": "Grazie, ci lavoro da un po'!",
+              "en": "Thanks, I've been working on it for a while!"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "res-b1-l2-e03",
+          "stage": "practise",
+          "instruction": "Abbina.",
+          "pairs": [
+            {
+              "left": "Si dice così?",
+              "right": "Is that how you say it?"
+            },
+            {
+              "left": "Suona naturale?",
+              "right": "Does it sound natural?"
+            },
+            {
+              "left": "Dimmelo alla fine.",
+              "right": "Tell me at the end."
+            },
+            {
+              "left": "Me lo ripeti?",
+              "right": "Will you say it again for me?"
+            },
+            {
+              "left": "Me la cavo.",
+              "right": "I get by."
+            }
+          ],
+          "explanation": "Me la cavo: modest, true and very Italian."
+        },
+        {
+          "type": "listen_choose",
+          "id": "res-b1-l2-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Domani ho un appuntamento al dentista. — Dal dentista. — Ah, grazie: ho un appuntamento dal dentista, alle tre. — Ti fa male un dente? — No, ma da lui trovo sempre le riviste più belle!",
+          "question": "Che cosa fa chi viene corretto?",
+          "options": [
+            "Si scusa e smette di parlare.",
+            "Ripete la forma giusta e continua.",
+            "Chiede di spiegare la regola."
+          ],
+          "answer": 1,
+          "explanation": "Repeat it once and go on. The next time, da lui, came out right by itself."
+        },
+        {
+          "type": "transform",
+          "id": "res-b1-l2-e05",
+          "stage": "practise",
+          "instruction": "Passa dal Lei al tu.",
+          "source": "Mi corregga, per favore.",
+          "cue": "tu",
+          "answers": [
+            "Correggimi, per favore.",
+            "Correggimi per favore."
+          ],
+          "explanation": "Lei: mi corregga. Tu: correggimi."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "res-b1-l2-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un'amica ti dice: «Ma come parli bene!» Che cosa rispondi?",
+          "options": [
+            "Grazie! Ci lavoro da un po'. Se sbaglio, però, dimmelo.",
+            "Lo so.",
+            "No, no, parlo malissimo, è vergognoso."
+          ],
+          "answer": 0,
+          "explanation": "Take it, then use the moment to ask for help."
+        },
+        {
+          "type": "error_correction",
+          "id": "res-b1-l2-e07",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Puoi mi correggere quando sbaglio?",
+          "answers": [
+            "Puoi correggermi quando sbaglio?",
+            "Mi puoi correggere quando sbaglio?"
+          ],
+          "explanation": "Mi goes before puoi or on the end of correggere, never in between."
+        },
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l2-e08",
+          "stage": "practise",
+          "instruction": "Completa con il verbo «dire».",
+          "sentence": "Preferisco che tu me lo ___ alla fine.",
+          "answers": [
+            "dica"
+          ],
+          "explanation": "Preferisco che + congiuntivo: che tu me lo dica."
+        },
+        {
+          "type": "speak_respond",
+          "id": "res-b1-l2-e09",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un amico italiano vuole aiutarti con la lingua. Spiegagli quando correggerti, che cosa ti riesce difficile e che cosa ti piace dell'italiano.",
+          "keywords": [
+            "correggi|correggimi|correggermi|dimmi|dimmelo|errori|sbaglio",
+            "difficile|difficili|fatica|confondo|dimentico|problema",
+            "piace|piacciono|bello|bella|adoro|amo"
+          ],
+          "modelAnswer": "Guarda, se sbaglio dimmelo pure, ma alla fine della frase, sennò perdo il filo. Gli errori piccoli lasciali stare. Mi confondo ancora con i pronomi, soprattutto quando sono due, e al telefono faccio fatica. Però mi piace tantissimo come suona, e mi piace quando mi viene una frase senza pensarci. Succede sempre più spesso."
+        }
+      ]
+    },
+    {
+      "id": "res-b1-l3",
+      "title": "Ho perso il filo",
+      "minutes": 10,
+      "goal": "At a table of fast talkers you can say you are lost, get a hand up and take part again.",
+      "takeaway": "Nobody follows everything. Ask about the last thing you caught, and you're back in.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Scusate, non ___ (seguire, io) più.",
+          "answers": [
+            "seguo"
+          ],
+          "explanation": "Non seguo più, or non vi seguo più."
+        },
+        {
+          "type": "grammar_note",
+          "id": "res-b1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Rientrare nel discorso",
+          "body": "| | |\n|---|---|\n| ==Ho perso il filo.== | I've lost the thread |\n| ==Di chi state parlando?== | who are you talking about? |\n| ==Fin qui c'ero, e poi?== | I was with you up to there, and then? |\n| ==In due parole?== | in short? |\n| ==Quindi, se ho capito bene…== | so, if I've got it right… |\n\nAsk **one person**, not the whole table.\n\n> A nod when you haven't understood works once. The second time somebody asks: **e tu che ne pensi?**",
+          "examples": [
+            {
+              "it": "Aspetta, di chi state parlando?",
+              "en": "Wait, who are you talking about?"
+            },
+            {
+              "it": "Fin qui c'ero. E poi lui che ha detto?",
+              "en": "I was with you up to there. And then what did he say?"
+            },
+            {
+              "it": "Quindi, se ho capito bene, si sposano?",
+              "en": "So, if I've got it right, they're getting married?"
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "res-b1-l3-e03",
+          "stage": "practise",
+          "instruction": "Che cosa fa chi parla?",
+          "buckets": [
+            "chiedo aiuto",
+            "prendo la parola"
+          ],
+          "items": [
+            {
+              "text": "Me lo spieghi in due parole?",
+              "bucket": 0
+            },
+            {
+              "text": "A proposito, a me è successa una cosa simile.",
+              "bucket": 1
+            },
+            {
+              "text": "Di chi state parlando?",
+              "bucket": 0
+            },
+            {
+              "text": "Posso dire una cosa?",
+              "bucket": 1
+            },
+            {
+              "text": "Che cosa vuol dire «sbolognare»?",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Both are ways back in. The second works even when you missed half."
+        },
+        {
+          "type": "gap_fill",
+          "id": "res-b1-l3-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Scusa, ho perso il ___. Di chi parlate?",
+          "answers": [
+            "filo"
+          ],
+          "explanation": "Il filo del discorso: the thread of the talk."
+        },
+        {
+          "type": "reading",
+          "id": "res-b1-l3-e05",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "La cena in sei",
+          "passage": "La prima volta che ho cenato con la famiglia di Irene, eravamo in sei e parlavano in sette. Capivo una frase su tre. Per un'ora ho sorriso, ho mangiato e ho detto «sì, sì».\n\nPoi lo zio ha posato la forchetta e mi ha chiesto: «E tu, lo faresti?» Silenzio. Aspettavano tutti.\n\n«Dipende» ho detto. «Che cosa?»\n\nHanno riso per cinque minuti. Lo zio voleva sapere se avrei venduto la casa al mare. Da quella sera, però, la nonna di Irene si siede sempre accanto a me. Ogni tanto si avvicina e, sottovoce, mi racconta di che cosa stanno parlando gli altri. A modo suo, naturalmente.",
+          "questions": [
+            {
+              "question": "Perché chi racconta dice «sì, sì»?",
+              "options": [
+                "È d'accordo con tutti.",
+                "Vuole andare a casa.",
+                "Non riesce a seguire."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa voleva sapere lo zio?",
+              "options": [
+                "Un'opinione su una vendita.",
+                "Se il pranzo era buono.",
+                "Quando si sposa Irene."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa è cambiato da quella sera?",
+              "options": [
+                "Parlano tutti più piano.",
+                "Lo zio non viene più.",
+                "Qualcuno aiuta a capire."
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "multiple_choice",
+          "id": "res-b1-l3-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "A tavola ridono tutti e tu non hai capito la battuta. Che cosa fai?",
+          "options": [
+            "Rido forte anch'io e spero.",
+            "Dico a tutti di parlare più piano.",
+            "Chiedo a chi mi sta vicino: «Me la spieghi?»"
+          ],
+          "answer": 2,
+          "explanation": "One neighbour, one short question. And a joke explained badly is often funnier."
+        },
+        {
+          "type": "transform",
+          "id": "res-b1-l3-e07",
+          "stage": "practise",
+          "instruction": "Controlla di aver capito.",
+          "source": "Loro si sposano a giugno.",
+          "cue": "Quindi, se ho capito bene…?",
+          "answers": [
+            "Quindi, se ho capito bene, si sposano a giugno?",
+            "Quindi se ho capito bene si sposano a giugno?",
+            "Quindi, se ho capito bene, loro si sposano a giugno?"
+          ],
+          "explanation": "Say back what you understood: if it's wrong, somebody will put it right."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "res-b1-l3-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Aspetta, fin qui c'ero. E poi che cosa è successo?",
+          "answers": [
+            "Aspetta, fin qui c'ero. E poi che cosa è successo?"
+          ],
+          "explanation": "Fin qui c'ero: I was with you up to there."
+        },
+        {
+          "type": "roleplay",
+          "id": "res-b1-l3-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "A cena parlano tutti insieme. Il tuo vicino si accorge che non segui più.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Tutto bene? Mi sembri con la testa a mille chilometri."
+            },
+            {
+              "speaker": "you",
+              "text": "Ho perso il filo. Di chi state parlando?",
+              "hint": "Ammetti che non segui e chiedi di chi parlano.",
+              "keywords": [
+                "filo|seguo|capito|capisco|perso|veloce|veloci",
+                "chi|cosa|parlando|parlate"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Di Sergio, il cugino di Anna. Ha comprato una barca e non sa nuotare!"
+            },
+            {
+              "speaker": "you",
+              "text": "Quindi, se ho capito bene, ha una barca e ha paura dell'acqua?",
+              "hint": "Ripeti quello che hai capito.",
+              "keywords": [
+                "barca|nuotare|acqua|mare",
+                "quindi|capito|bene|davvero|cioè|dici|serio|ma"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Esatto! E domenica ci vuole portare tutti al largo. Tu ci verresti?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, ma il salvagente lo porto io!",
+              "hint": "Rispondi con una battuta.",
+              "keywords": [
+                "sì|no|certo|mai|salvagente|dipende|nuoto|volentieri|paura|vengo|verrei"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Questa la devo dire a tutti. Ragazzi, silenzio un attimo!"
+            }
+          ],
+          "explanation": "Three lines ago you were lost, and now the whole table is listening to you."
+        },
+        {
+          "type": "free_write",
+          "id": "res-b1-l3-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Racconta una volta in cui non hai capito qualcosa in una lingua straniera: dov'eri, che cosa è successo e com'è finita.",
+          "minWords": 40,
+          "checklist": [
+            "Ho detto dove e con chi",
+            "Ho usato passato prossimo e imperfetto",
+            "Ho raccontato come è finita"
+          ],
+          "modelAnswer": "Ero in un ristorante a Lecce e il cameriere parlava velocissimo. Ha detto qualcosa e io ho risposto «sì, grazie». Dopo dieci minuti è arrivato un piatto enorme di ricci di mare. Non li avevo mai visti! Il signore del tavolo accanto mi ha fatto vedere come si mangiano, e alla fine abbiamo preso il caffè insieme."
+        }
+      ]
+    }
+  ]
+}

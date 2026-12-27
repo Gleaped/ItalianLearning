@@ -515,8 +515,85 @@ Il silenzio che segue, per un interprete, è il più bello del mondo.
 «Venga» dice Boldrini, e le porge il braccio. «Andiamo in cucina.» Poi, a te, da sopra la spalla: «Lei no. Lei si riposi.»""", "Lei si riposi"),
 }
 
+TELEFONO = {
+    "inizio": ("""È domenica. C'è il sole. Sei al parco con un gelato. Su una panchina c'è un telefono, ma non c'è nessuno.
+
+Il telefono suona. Sullo schermo leggi: «Mamma».""",
+               [("Rispondo: «Pronto?»", "mamma"), ("Non rispondo. Guardo chi c'è nel parco.", "parco"), ("Porto il telefono al bar del parco.", "bar")]),
+    "mamma": ("""«Pronto, Matteo? Dove sei? Il pranzo è pronto! Siamo tutti a tavola!»
+
+La signora parla molto veloce. Poi dice: «Ma tu non sei Matteo. Chi sei?»""",
+              [("«Ho trovato il telefono al parco.»", "indirizzo"), ("«Conosco Matteo!»", "amico")]),
+    "parco": ("""Vicino alla fontana c'è un ragazzo. Cerca una cosa sotto le panchine. Poi guarda in una borsa. Poi guarda nella fontana!
+
+Il telefono suona ancora. «Mamma». Tre, quattro, cinque volte.""",
+              [("Vado dal ragazzo: «È tuo, questo?»", "ragazzo"), ("Rispondo alla mamma.", "mamma")]),
+    "bar": ("""La barista si chiama Teresa. Guarda il telefono e ride. «È di Matteo! Viene qui ogni domenica. Prende un caffè e dimentica sempre una cosa. Il cappello, le chiavi, una volta il cane!»
+
+«E adesso dov'è?» chiedi.
+
+«Alla fontana, forse. O dalla mamma: abita qui vicino, al numero sette.»""",
+            [("Vado alla fontana.", "ragazzo"), ("Vado al numero sette.", "casa")]),
+    "indirizzo": ("""«Al parco? Ah, quel ragazzo! Perde sempre tutto!» La signora ride. «Senti, noi abitiamo qui vicino, in via Verdi, al numero sette. Vieni! Hai già mangiato?»
+
+Hai mangiato solo un gelato.""",
+                  [("«Grazie, vengo subito!»", "casa"), ("«Prima cerco Matteo.»", "ragazzo")]),
+    "amico": ("""«Conosci Matteo? Bene! E come ti chiami? Lui non mi racconta mai niente. Che lavoro fai? Hai fame? Ti piacciono le lasagne?»
+
+Quattro domande! Senti anche una voce di bambina: «Nonna, chi è?»""",
+              [("«Sì, mi piacciono molto le lasagne.»", "casa"), ("«Scusi, non è vero. Non conosco Matteo.»", "indirizzo")]),
+    "ragazzo": ("""«Il mio telefono! Grazie! Grazie mille!» Matteo guarda lo schermo e diventa bianco. «Nove telefonate di mia madre. È l'una e mezza. Il pranzo è all'una!»
+
+Poi ti guarda. «Hai fame? Con te a tavola, mia madre non mi dice niente.»""",
+                [("«Va bene, andiamo!»", "corsa"), ("«No, grazie. Ma prendiamo un caffè, un giorno?»", "caffe")]),
+    "corsa": ("""Camminate veloci. Matteo parla tutto il tempo: di sua madre, di sua sorella, del suo lavoro in una scuola.
+
+Davanti alla porta si ferma. «Aspetta. Oggi è il compleanno di mia madre. E io non ho i fiori!»
+
+Nel parco ci sono molti fiori. C'è anche un cartello: «Non toccare i fiori».""",
+              [("Compriamo un gelato grande per tutti.", "gelato"), ("Diciamo la verità alla mamma.", "verita")]),
+    "casa": ("""Al numero sette apre una signora con un vestito rosso. Dietro di lei ci sono sette persone, due bambini e un cane.
+
+«Ecco il telefono» dici. «E Matteo?» chiede lei. «Matteo non c'è.»
+
+La signora prende il telefono e poi prende la tua giacca. «Siediti. Quello è il posto di Matteo. Chi arriva tardi mangia in cucina!»""",
+             [("Mi siedo e mangio le lasagne.", "lasagne"), ("Aspetto Matteo alla porta.", "porta")]),
+    "gelato": ("""Entrate con un gelato enorme: cioccolato, limone e fragola. I bambini gridano. La mamma guarda l'orologio, guarda Matteo, guarda il gelato.
+
+«Sei in ritardo» dice. Poi prende un cucchiaio. «Però al limone è il mio preferito.»
+
+Mangiate prima il gelato e poi le lasagne. La nonna dice che va bene così: è domenica.""", "Prima il dolce"),
+    "verita": ("""«Mamma, ho perso il telefono, ho dimenticato i fiori e sono in ritardo» dice Matteo. «Ma a pranzo siamo in due.»
+
+La mamma ti guarda. Poi guarda Matteo e ride. «Trentadue anni, e ogni domenica è uguale!»
+
+A tavola c'è già un piatto in più. «C'è sempre» ti dice la bambina. «La nonna dice che qualcuno arriva.»""", "Il piatto in più"),
+    "lasagne": ("""Le lasagne sono buonissime. Ne mangi due piatti. La signora è molto contenta.
+
+Alle due Matteo apre la porta. «Mamma, scusa, ho perso il telefono e…» Vede il telefono sul tavolo. Vede te al suo posto, con il suo bicchiere.
+
+«Ma chi è?» chiede.
+
+«È di famiglia» dice la mamma. «Il tuo piatto è in cucina.»""", "Il posto di Matteo"),
+    "porta": ("""Dopo dieci minuti arriva un ragazzo. Corre. Non ha il telefono, non ha il cappello e ha una scarpa aperta.
+
+«Tu sei Matteo» dici. «Il telefono è dentro. Tua madre è arrabbiata. Le lasagne sono calde.»
+
+Lui ti guarda e ride. «Tu sai tutto di me, e io non so il tuo nome!»
+
+Dalla cucina una voce grida: «Allora? Entrate, tutti e due!»""", "Tutti e due"),
+    "caffe": ("""La domenica dopo torni al parco. Matteo è al bar, con due caffè sul tavolo. Uno è per te.
+
+Parlate per due ore. Lui parla piano, perché tu impari l'italiano, e quando non capisci fa un disegno.
+
+Poi guarda l'orologio. «L'una! Il pranzo!» E corre via.
+
+Sul tavolo c'è il suo telefono. Suona. «Mamma».""", "Ogni domenica"),
+}
+
 STORIES = [
     ("gatto", "Il gatto alla finestra", "A black cat with a red collar comes in", "A1", GATTO),
+    ("telefono", "Il telefono sulla panchina", "A phone rings on a bench in the park, and it says Mamma", "A1", TELEFONO),
     ("pacco", "Il pacco del terzo piano", "A parcel that isn't yours, and it ticks", "A2", PACCO),
     ("treno", "L'ultimo treno", "A night in Bologna, and an interview at nine in Florence", "B1", TRENO),
     ("zio", "La casa dello zio Elio", "Seven nights in a village on a mountain, and one question", "B2", ZIO),

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Writes "Vivere in Italia" (viv-a2, viv-b1, viv-b2, viv-c1) and the two units on feelings (cuo-b1, cuo-b2), the one on money and offices (sol-b2) and the one on chat (chat-b1) into the course.
+"""Writes "Vivere in Italia" (viv-a2, viv-b1, viv-b2, viv-c1) and the two units on feelings (cuo-b1, cuo-b2), the one on money and offices (sol-b2) the one on chat (chat-b1) and the one on staying in Italian (res-b1) into the course.
 
     python3 -B tools/authoring/vivere/build.py
 
-The lessons are in a2.py, b1.py, b2.py, c1.py, cuore_b1.py, cuore_b2.py, soldi_b2.py and chat_b1.py, written with the short names of kit.py.
+The lessons are in a2.py, b1.py, b2.py, c1.py, cuore_b1.py, cuore_b2.py, soldi_b2.py, chat_b1.py and restiamo_b1.py, written with the short names of kit.py.
 """
 import json
 import zlib
@@ -16,6 +16,7 @@ import c1
 import chat_b1
 import cuore_b1
 import cuore_b2
+import restiamo_b1
 import soldi_b2
 
 ASSETS = Path(__file__).resolve().parents[3] / "app" / "src" / "main" / "assets" / "course"
@@ -43,7 +44,7 @@ def mixed(e, where):
 def main():
     path = ASSETS / "course.json"
     course = json.loads(path.read_text(encoding="utf-8"))
-    for m in (a2, b1, b2, c1, cuore_b1, cuore_b2, soldi_b2, chat_b1):
+    for m in (a2, b1, b2, c1, cuore_b1, cuore_b2, soldi_b2, chat_b1, restiamo_b1):
         u = dict(m.UNIT)
         uid = u["id"]
         summary = u.pop("summary")
