@@ -43,9 +43,6 @@ class WordUseRepository(
     private val memory = DrillMemoryRepository.get(context)
     private val mutex = Mutex()
     private var loaded = false
-
-    /** Places in the frequency list looked up so far: they never change, and Oggi asks for hundreds. */
-    private val ranks = java.util.concurrent.ConcurrentHashMap<String, Int>()
     private val _uses = MutableStateFlow<Map<String, PhraseUse>>(emptyMap())
 
     /** Empty until [load] has run. */
@@ -109,9 +106,12 @@ class WordUseRepository(
         val deck = learning.deckWords()
         return withContext(Dispatchers.IO) {
             runCatching {
+                // Every rank in one question: a deck holds thousands of words, and Oggi waits for the answer.
+                val norms = deck.mapNotNull { card -> WordInSentence.headword(card.front)?.let(WordNormalizer::normalize) }.distinct()
+                val ranks = lookup.bestRanks(norms)
                 ActiveWords.toUse(
                     deck, _uses.value, level,
-                    rankOf = { head -> ranks.getOrPut(head) { lookup.bestRank(WordNormalizer.normalize(head)) ?: UNRANKED }.takeIf { it != UNRANKED } },
+                    rankOf = { head -> ranks[WordNormalizer.normalize(head)] },
                     resting = { id -> tried[id]?.let { it.due > today } == true },
                 )
             }.onFailure { Log.w(TAG, "no words to use", it) }.getOrDefault(emptyList())
@@ -142,6 +142,5 @@ class WordUseRepository(
     companion object {
         const val FILE = "words.txt"
         private const val TAG = "WordUse"
-        private const val UNRANKED = -1
     }
 }
