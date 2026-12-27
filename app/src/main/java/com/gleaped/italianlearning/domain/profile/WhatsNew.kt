@@ -133,6 +133,7 @@ object WhatsNew {
         WhatsNewNote(144, "New: Al bivio. Stories in which you decide what happens next: a cat at the window (A1), a parcel that ticks (A2), a night in Bologna after the last train (B1), seven nights in the house of an uncle you hardly knew (B2), a morning as an interpreter (C1). In Pratica, under Leggere e ascoltare."),
         WhatsNewNote(145, "New: Ci scriviamo! (B1), four lessons on Italian in chat. What cmq and tvb stand for, how to survive a group that never decides, a voice message that gets to the point, and why ok with a full stop sounds like a slap."),
         WhatsNewNote(146, "New: Restiamo in italiano (B1), three lessons for when the waiter answers in English, when nobody dares to correct you, and when a table of six has left you behind."),
+        WhatsNewNote(147, "New in Al bivio: Il telefono sulla panchina (A1). A phone rings on a bench in the park, and on the screen it says Mamma. Five endings, most of them at a table."),
     )
 
     /** The newest note the learner has not dismissed yet. */
