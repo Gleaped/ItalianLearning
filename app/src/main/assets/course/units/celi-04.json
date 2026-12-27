@@ -343,7 +343,11 @@
             "parlano",
             "sulla"
           ],
-          "explanation": "Si parla di… : formula impersonale per introdurre un tema."
+          "explanation": "Si parla di… : formula impersonale per introdurre un tema.",
+          "accepted": [
+            "Si parla molto oggi della settimana di quattro giorni",
+            "Si parla molto della settimana di quattro giorni oggi"
+          ]
         },
         {
           "type": "reading",

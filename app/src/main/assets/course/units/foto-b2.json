@@ -128,7 +128,10 @@
             "funziona",
             "dice"
           ],
-          "explanation": "Si direbbe che + congiuntivo: funzioni."
+          "explanation": "Si direbbe che + congiuntivo: funzioni.",
+          "accepted": [
+            "Si direbbe che funzioni bene il progetto"
+          ]
         },
         {
           "type": "listen_choose",

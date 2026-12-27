@@ -645,7 +645,10 @@
           ],
           "instruction": "Metti le parole in ordine.",
           "explanation": "Mi pare che + congiuntivo; entrambe concorda con proposte (femminile).",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Riassumendo mi pare che abbiano dei meriti entrambe le proposte"
+          ]
         },
         {
           "type": "roleplay",

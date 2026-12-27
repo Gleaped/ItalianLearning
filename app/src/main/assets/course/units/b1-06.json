@@ -477,7 +477,10 @@
             "saprei"
           ],
           "explanation": "Mi saprebbe dire…? is a very polite way to ask a stranger.",
-          "stage": "practise"
+          "stage": "practise",
+          "accepted": [
+            "Mi saprebbe dire la posta dov'è"
+          ]
         },
         {
           "type": "listen_transcribe",

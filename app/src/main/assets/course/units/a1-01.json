@@ -284,7 +284,10 @@
             "chiami",
             "Sono"
           ],
-          "explanation": "Mi chiamo + name is the usual way to say your name."
+          "explanation": "Mi chiamo + name is the usual way to say your name.",
+          "accepted": [
+            "Sono Anna"
+          ]
         },
         {
           "type": "roleplay",

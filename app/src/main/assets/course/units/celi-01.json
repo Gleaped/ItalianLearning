@@ -520,7 +520,10 @@
             "Entrambe",
             "tornerà"
           ],
-          "explanation": "Entrambi (m./misto) – entrambe (f.). Tornerebbe: condizionale, perché è un'ipotesi."
+          "explanation": "Entrambi (m./misto) – entrambe (f.). Tornerebbe: condizionale, perché è un'ipotesi.",
+          "accepted": [
+            "Entrambi hanno lasciato Milano ma solo Elena non tornerebbe indietro mai"
+          ]
         },
         {
           "type": "error_correction",
