@@ -225,7 +225,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the
   small words and endings that listening alone lets slip.
-- **La tua vita in italiano** — on Oggi and in Progressi: 28 moments from A1 to C1 (the usual coffee, signing for a flat,
+- **La tua vita in italiano** — on Oggi and in Progressi: 29 moments from A1 to C1 (the usual coffee, signing for a flat,
   a speech in front of everybody). Each has its story, three lines to have ready, the lessons it needs, a scene to
   rehearse it in and a task for real life (`assets/life/moments.json`, written by `tools/authoring/vita.py`).
 - **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
