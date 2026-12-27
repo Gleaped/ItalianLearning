@@ -235,7 +235,9 @@ object DayPlan {
             // On another, in place of a scene, the learner asks the questions.
             slot == 5 && aboveA1 && !d.voiceDue -> ASKING
             // News to react to, a word to describe, a move to make, sentences to change: one each time round.
-            slot == 6 && !scene && aboveA1 && !d.voiceDue -> QUICK[Math.floorMod(Math.floorDiv(turn(d), TURNS), QUICK.size)]
+            // Twice in eight sessions, half the list apart, so that none stays away for long.
+            (slot == 2 || slot == 6) && !scene && aboveA1 && !d.voiceDue ->
+                QUICK[Math.floorMod(Math.floorDiv(turn(d), TURNS) + (if (slot == 2) QUICK.size / 2 else 0), QUICK.size)]
             else -> speaking(d, preferScene = scene)
         }
         if (isExamTurn(d)) {
