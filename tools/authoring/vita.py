@@ -144,7 +144,7 @@ CHAPTERS = [
          "«Mi dispiace, non si può fare.» Un tempo avrei detto grazie e basta. Oggi no: con calma spiego il problema, cito la garanzia e chiedo chi può decidere. Mi viene detto di aspettare, e aspetto. Dopo mezz'ora ho il rimborso, e anche le scuse.",
          "“I'm sorry, it can't be done.” There was a time when I would have said thank you and left it there. Not today: I calmly explain the problem, quote the guarantee and ask who can decide. I'm told to wait, and I wait. Half an hour later I have the refund, and an apology too.",
          [("Il prodotto è ancora in garanzia.", "The product is still under guarantee."), ("Con chi potrei parlare?", "Who could I speak to?"), ("Vorrei che mi venisse rimborsato.", "I'd like to be refunded for it.")],
-         ["b2-04", "b2-05", "sp-b2-l4"], "b2-reclamo",
+         ["b2-04", "b2-05", "sp-b2-l4", "sol-b2-l5"], "b2-reclamo",
          ("Fatti cambiare o rimborsare una cosa che non va, di persona, senza scusarti.", "Have something that doesn't work exchanged or refunded, in person, without apologising."),
          ("Scrivi un vero reclamo, o una vera recensione, a un'azienda italiana: che cosa è successo e che cosa chiedi.", "Write a real complaint, or a real review, to an Italian company: what happened and what you are asking for.")),
         ("amico", "Una sedia accanto", "Domenica, ore 23",

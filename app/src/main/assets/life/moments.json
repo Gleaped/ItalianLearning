@@ -742,7 +742,8 @@
      "needs": [
       "b2-04",
       "b2-05",
-      "sp-b2-l4"
+      "sp-b2-l4",
+      "sol-b2-l5"
      ],
      "scene": "b2-reclamo",
      "inItaly": {

@@ -818,6 +818,15 @@
       "module": "b2-m4"
     },
     {
+      "id": "sol-b2",
+      "level": "B2",
+      "order": 15,
+      "title": "Soldi, lavoro, uffici",
+      "summary": "The papers of an Italian life: a payslip, working for yourself with an accountant, buying a home, a bump with the car, and a fine that isn't yours.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
       "id": "sp-c1",
       "level": "C1",
       "order": 17,

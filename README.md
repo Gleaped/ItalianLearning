@@ -177,6 +177,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).
 - **Volersi bene, Le cose difficili da dire** — two units (`cuo-b1`, `cuo-b2`, ten lessons) for the people closest to you:
   affection, missing somebody, going out, children, celebrations, condolences, comfort, apologies, saying no.
+- **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
+  yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
   its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
   Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,

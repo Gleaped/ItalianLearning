@@ -117,6 +117,7 @@ object WhatsNew {
         WhatsNewNote(138, "New: Tra te e te, two minutes of thinking in Italian wherever you are: in the kitchen, in a queue, on the train, before you fall asleep. A question about what is in front of you, your own thought first, then two that somebody else might have had. In Pratica, Parlare."),
         WhatsNewNote(139, "New: A questo ritmo. La tua vita in italiano says in which month you reach the end of each level if you go on as in the last four weeks, and what one more lesson a week would change."),
         WhatsNewNote(140, "New: ten lessons on what matters most. Volersi bene (B1): ti amo or ti voglio bene, missing somebody, asking somebody out, playing with children, the right words at a wedding. Le cose difficili da dire (B2): condolences, comfort, a real apology, a kind no, and the questions that make grandparents talk."),
+        WhatsNewNote(141, "New: Soldi, lavoro, uffici (B2), five lessons on the papers of an Italian life. A payslip and the line that doesn't add up, working for yourself and chasing an invoice, buying a home without being hurried, a bump at the traffic lights, and an appeal against a fine that isn't yours."),
     )
 
     /** The newest note the learner has not dismissed yet. */
