@@ -20,6 +20,7 @@ enum class Place(val id: String, val italian: String) {
     STREET("street", "Per strada"),
     TABLE("table", "A tavola, con altri che parlano"),
     TV("tv", "A casa, con la TV accesa"),
+    HOME("home", "In una stanza tranquilla"),
     ;
 
     companion object {
@@ -51,7 +52,7 @@ object LiveSound {
         val heard = when (place) {
             Place.PHONE -> band(voices, 320f, 3_300f).also { x -> for (i in x.indices) x[i] = tanh(x[i] * 2.2f) / 1.9f }
             Place.STATION -> echo(band(voices, 350f, 3_800f), seconds = 1.5f, wet = 0.42f)
-            Place.BAR, Place.TABLE, Place.TV -> echo(voices, seconds = 0.45f, wet = 0.12f)
+            Place.BAR, Place.TABLE, Place.TV, Place.HOME -> echo(voices, seconds = 0.45f, wet = 0.12f)
             Place.STREET -> voices.copyOf()
         }
         val around = around(place, voices.size, crowd, random)
@@ -64,6 +65,7 @@ object LiveSound {
     /** What goes on in [place] while people talk, [size] samples of it, at no particular loudness. */
     private fun around(place: Place, size: Int, crowd: List<FloatArray>, random: Random): FloatArray = when (place) {
         Place.PHONE -> hiss(size, random)
+        Place.HOME -> FloatArray(size)
         Place.BAR -> plus(babble(size, crowd, voicesAtOnce = 6, random), clinks(size, random), 0.5f)
         Place.STATION -> plus(echo(babble(size, crowd, voicesAtOnce = 5, random), 1.5f, 0.6f), rumble(size, random), 0.5f)
         Place.STREET -> traffic(size, random)

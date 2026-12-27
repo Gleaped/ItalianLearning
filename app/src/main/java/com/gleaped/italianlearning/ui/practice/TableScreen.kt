@@ -42,12 +42,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.LiveLadder
 import com.gleaped.italianlearning.domain.practice.LiveListening
 import com.gleaped.italianlearning.domain.practice.LiveStage
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import com.gleaped.italianlearning.domain.practice.PlanItem
+import com.gleaped.italianlearning.domain.practice.RadioDrama
+import com.gleaped.italianlearning.domain.practice.TableQuestion
 import com.gleaped.italianlearning.domain.practice.TableTalk
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.speech.LiveStudio
@@ -180,7 +183,15 @@ fun TableScreen(
 }
 
 @Composable
-private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswered: (Boolean) -> Unit, onDone: () -> Unit, doneLabel: String) {
+internal fun Meal(
+    talk: TableTalk,
+    stage: LiveStage,
+    studio: LiveStudio,
+    onAnswered: (Boolean) -> Unit,
+    onDone: () -> Unit,
+    doneLabel: String,
+    people: Map<Char, TableTalks.Person> = TableTalks.PEOPLE,
+) {
     val tts = LocalAppContainer.current.tts
     var take by remember { mutableStateOf<LiveTake?>(null) }
     var voiceless by remember { mutableStateOf(false) }
@@ -206,12 +217,17 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
         return
     }
     val ready = take
+    if (!started && talk.before.isNotEmpty()) {
+        Text("Fin qui", style = MaterialTheme.typography.titleMedium)
+        LookupText(talk.before)
+        OutlinedButton(onClick = { tts.speak(talk.before, second = talk.manTells) }, modifier = Modifier.fillMaxWidth()) { Text("Ascolta il riassunto") }
+    }
     if (!started) {
         Text("Chi c'è", style = MaterialTheme.typography.titleMedium)
         Text("Tap a name to hear the voice.", style = MaterialTheme.typography.bodyMedium)
         OutlinedCard(Modifier.fillMaxWidth()) {
             talk.present.forEachIndexed { i, voice ->
-                val person = TableTalks.PEOPLE.getValue(voice)
+                val person = people.getValue(voice)
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                 Column(
                     Modifier
@@ -237,33 +253,9 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     ) { Text(if (ready == null) "Un attimo…" else if (started) "Ascolta di nuovo" else "Ascolta") }
     if (!started || ready == null) return
 
-    talk.questions.forEachIndexed { q, question ->
-        val chosen = picked[q]
-        Text(question.text, style = MaterialTheme.typography.titleMedium)
-        options[q].forEach { option ->
-            val colors = when {
-                chosen == null -> ButtonDefaults.outlinedButtonColors()
-                option == question.right -> ButtonDefaults.outlinedButtonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                option == chosen -> ButtonDefaults.outlinedButtonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.errorContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.onErrorContainer,
-                )
-                else -> ButtonDefaults.outlinedButtonColors()
-            }
-            OutlinedButton(
-                onClick = {
-                    val now = picked + (q to option)
-                    picked = now
-                    if (now.size == talk.questions.size) onAnswered(talk.questions.withIndex().all { (i, x) -> now[i] == x.right })
-                },
-                enabled = chosen == null,
-                colors = colors,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-            ) { Text(option) }
-        }
+    TableQuestions(talk.questions, options, picked) { now ->
+        picked = now
+        if (now.size == talk.questions.size) onAnswered(talk.questions.withIndex().all { (i, x) -> now[i] == x.right })
     }
     if (!finished) return
 
@@ -273,7 +265,7 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 8.dp)) {
             talk.turns.forEachIndexed { i, turn ->
-                val name = TableTalks.PEOPLE.getValue(turn.voice).name
+                val name = people.getValue(turn.voice).name
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                         Text(name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
@@ -291,7 +283,7 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
         LookupText(talk.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
     }
 
-    val asker = TableTalks.PEOPLE.getValue(talk.asked.voice)
+    val asker = people.getValue(talk.asked.voice)
     Text("E tu?", style = MaterialTheme.typography.titleLarge)
     Text("${asker.name} turns to you. Answer aloud, before you look.", style = MaterialTheme.typography.bodyMedium)
     LookupText(talk.asked.text, style = MaterialTheme.typography.titleMedium)
@@ -314,10 +306,41 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     CheckButton(enabled = true, onClick = onDone, label = doneLabel)
 }
 
-/** What the day's plan has to know about Sunday lunch: the [meal], or none on other days. */
+/** The questions of a talk, each with its [options]; [picked] holds the answers given so far, by the question's place. */
+@Composable
+internal fun TableQuestions(questions: List<TableQuestion>, options: List<List<String>>, picked: Map<Int, String>, onPicked: (Map<Int, String>) -> Unit) {
+    questions.forEachIndexed { q, question ->
+        val chosen = picked[q]
+        Text(question.text, style = MaterialTheme.typography.titleMedium)
+        options[q].forEach { option ->
+            val colors = when {
+                chosen == null -> ButtonDefaults.outlinedButtonColors()
+                option == question.right -> ButtonDefaults.outlinedButtonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                option == chosen -> ButtonDefaults.outlinedButtonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.errorContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onErrorContainer,
+                )
+                else -> ButtonDefaults.outlinedButtonColors()
+            }
+            OutlinedButton(
+                onClick = {
+                    onPicked(picked + (q to option))
+                },
+                enabled = chosen == null,
+                colors = colors,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) { Text(option) }
+        }
+    }
+}
+
+/** What the day's plan has to know about the weekend: Sunday's [meal] or Saturday's episode of the radio play, or none on other days. */
 class SundayTable(val meal: PlanItem?)
 
-/** The meal for the day's plan on a Sunday; null until it has been looked up. */
+/** The meal for the day's plan on a Sunday, the episode on a Saturday; null until it has been looked up. */
 @Composable
 fun rememberSundayTable(today: Long): SundayTable? {
     val level = rememberLearnerLevel()
@@ -325,21 +348,31 @@ fun rememberSundayTable(today: Long): SundayTable? {
     val memory = remember { DrillMemoryRepository.get(context) }
     val states by memory.all.collectAsStateWithLifecycle()
     var all by remember { mutableStateOf<List<TableTalk>?>(null) }
-    val sunday = LocalDate.ofEpochDay(today).dayOfWeek == DayOfWeek.SUNDAY
-    LaunchedEffect(sunday) {
-        if (!sunday) return@LaunchedEffect
+    val day = LocalDate.ofEpochDay(today).dayOfWeek
+    val sunday = day == DayOfWeek.SUNDAY
+    val saturday = day == DayOfWeek.SATURDAY
+    LaunchedEffect(day) {
+        if (!sunday && !saturday) return@LaunchedEffect
         memory.load()
-        all = withContext(Dispatchers.IO) { readMeals(context) }
+        all = withContext(Dispatchers.IO) { if (sunday) readMeals(context) else readEpisodes(context) }
     }
-    if (!sunday) return SundayTable(null)
+    if (!sunday && !saturday) return SundayTable(null)
     val meals = all
     if (meals == null || level == null) return null
+    if (saturday) {
+        val episode = RadioDrama.next(meals, DrillMemory.of(MemoryDrill.DRAMA, states).keys).takeIf { DayPlan.earTestSuits(level) }
+        return SundayTable(episode?.let { PlanItem(it.id, it.title, MEAL_MINUTES) })
+    }
     val mine = DrillMemory.of(MemoryDrill.TABLE, states)
     return SundayTable(TableTalks.next(meals, level, mine, today)?.let { PlanItem(it.id, it.title, MEAL_MINUTES) })
 }
 
 private fun readMeals(context: Context): List<TableTalk> = runCatching {
     TableTalks.parse(context.assets.open("practice/tavolata.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
+}.getOrDefault(emptyList())
+
+internal fun readEpisodes(context: Context): List<TableTalk> = runCatching {
+    TableTalks.parse(context.assets.open("practice/radiodramma.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
 }.getOrDefault(emptyList())
 
 private const val MEAL_MINUTES = 6
