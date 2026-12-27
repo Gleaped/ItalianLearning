@@ -30,7 +30,7 @@ class LivePieces(
         val level = sqrt(sum / frame)
         // The floor falls at once and rises slowly, so that a room that grows louder is learned too.
         floor = if (floor == 0f || level < floor) level else floor * 1.01f + 0.00001f
-        val voice = level > maxOf(QUIETEST_VOICE, floor * 2.5f)
+        val voice = level > maxOf(QUIETEST_VOICE, floor * VOICE_OVER_ROOM)
         if (!voice && speech == 0) {
             // Before anybody speaks only the last moment is kept, for the first sound of a word.
             hold(samples, level)
@@ -72,7 +72,7 @@ class LivePieces(
         val piece = held.copyOf(frames * frame).takeIf { speech >= LEAST_SPEECH }
         drop(frames)
         // After a cut in the middle of speech, what follows goes on being speech.
-        speech = loud.count { it > maxOf(QUIETEST_VOICE, floor * 2.5f) }
+        speech = loud.count { it > maxOf(QUIETEST_VOICE, floor * VOICE_OVER_ROOM) }
         quiet = 0
         return piece
     }
@@ -91,8 +91,11 @@ class LivePieces(
         /** In frames of a tenth of a second. */
         private const val SHORT_PAUSE = 4
         private const val LONG_PAUSE = 8
-        private const val LEAD_FRAMES = 3
+        private const val LEAD_FRAMES = 5
         private const val LEAST_SPEECH = 3
-        private const val QUIETEST_VOICE = 0.006f
+        private const val QUIETEST_VOICE = 0.003f
+
+        /** How far a voice stands out from the room; low, because losing a word is worse than reading a noise. */
+        private const val VOICE_OVER_ROOM = 1.7f
     }
 }

@@ -22,7 +22,7 @@ class LivePiecesTest {
         assertTrue(p.hear(4.0, VOICE).isEmpty())
         val out = p.hear(1.0, QUIET)
         assertEquals(1, out.size)
-        assertEquals(4.7, out.single(), 0.11)
+        assertEquals(4.9, out.single(), 0.11)
     }
 
     @Test
@@ -40,8 +40,8 @@ class LivePiecesTest {
         p.hear(0.2, VOICE / 4)
         val out = p.hear(4.0, VOICE)
         assertEquals(1, out.size)
-        // In the middle of the dip, 9 seconds in, with the lead of three tenths before the first word.
-        assertEquals(9.4, out.single(), 0.11)
+        // In the middle of the dip, 9 seconds in, with the lead of half a second before the first word.
+        assertEquals(9.6, out.single(), 0.11)
         // Nothing is lost: the rest is there when listening ends.
         assertEquals(4.1, p.rest()!!.size / rate.toDouble(), 0.11)
     }
