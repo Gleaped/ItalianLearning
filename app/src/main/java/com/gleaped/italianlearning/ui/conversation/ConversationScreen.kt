@@ -393,6 +393,7 @@ private fun ScenePlayer(
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
         if (!again && !skipped && !said.isNullOrBlank()) {
             scope.launch {
+                launch { container.words.record(said) }
                 val caught = container.phrases.record(said)
                 caught.found.filter { f -> used.none { it.id == f.id } }.forEach { used.add(it) }
                 caught.firsts.forEach { p ->

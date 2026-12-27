@@ -437,6 +437,26 @@ class LearningRepository(private val db: AppDatabase) {
             }
     }
 
+    /** The words for this evening (see [com.gleaped.italianlearning.domain.practice.EveningWords]); empty when there are too few. */
+    suspend fun wordsOfToday(): List<com.gleaped.italianlearning.domain.practice.DayWord> {
+        val day = today()
+        val met = srs.all().filter { it.lastReviewedEpochDay == day && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }
+        return com.gleaped.italianlearning.domain.practice.EveningWords.pick(
+            met.filter { it.firstReviewedEpochDay == day || it.repetitions == 0 }
+                .map { com.gleaped.italianlearning.domain.practice.DayWord(it.front, it.back, it.example, missed = it.repetitions == 0) },
+        )
+    }
+
+    /** The memory of every word already met, for [com.gleaped.italianlearning.domain.srs.MemoryCurve]. */
+    suspend fun wordStates(): List<SrsState> =
+        srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map { it.toState() }
+
+    /** The word cards already met, for [com.gleaped.italianlearning.domain.words.ActiveWords]. */
+    suspend fun deckWords(): List<com.gleaped.italianlearning.domain.words.DeckWord> =
+        srs.all().filter { it.firstReviewedEpochDay != null && it.dueEpochDay < Cards.PARKED_DAY && Cards.kindOf(it.id) == CardKind.RECOGNISE }.map {
+            com.gleaped.italianlearning.domain.words.DeckWord(it.id, it.sourceUnitId, it.front, it.back, it.example, it.intervalDays, it.repetitions)
+        }
+
     /** Italian of word cards reviewed long enough to be safely known (interval of [days] or more). */
     suspend fun secureWordFronts(days: Int): List<String> =
         srs.all().filter { Cards.kindOf(it.id) == CardKind.RECOGNISE && it.intervalDays >= days }.map { it.front }

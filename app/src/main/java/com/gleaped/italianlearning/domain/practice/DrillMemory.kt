@@ -18,6 +18,9 @@ enum class MemoryDrill(val key: String) {
     TABLE("table"),
     SPOKEN("spoken"),
     SIGNS("signs"),
+
+    /** "Una frase tua": the words tried in a sentence of the learner's own, by card id. */
+    OWN_SENTENCE("own"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }
