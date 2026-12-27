@@ -59,8 +59,8 @@ object ActiveWords {
     fun firstsToday(uses: Map<String, PhraseUse>, today: Long): List<String> =
         if (uses.size < ENOUGH_FOR_FIRSTS) emptyList() else fresh(uses, today, last = 1)
 
-    /** Below this rank stand essere, fare and the like, which need no practice of their own. */
-    private const val COMMONEST = 60
+    /** The commonest sixty are in every sentence; the rarest are for reading. */
+    private val ANY_RANK = 60..8000
 
     /** Which part of the frequency list suits the learner: commoner words are surely used already, rarer ones can wait. */
     fun ranks(level: String): IntRange = when (level) {
@@ -72,7 +72,8 @@ object ActiveWords {
     }
 
     /**
-     * Known words not yet the learner's own, the most useful first; the commonest only when nothing better is left. [ranks] gives the rank of a normalised word, and
+     * Known words not yet the learner's own, the most useful first. Those outside the learner's part of the frequency
+     * list only fill up a round, nearest first, when that part has too few. [ranks] gives the rank of a normalised word, and
      * [resting] says which cards were tried lately.
      */
     fun toUse(
@@ -83,18 +84,21 @@ object ActiveWords {
         resting: (cardId: String) -> Boolean,
     ): List<WordToUse> {
         val range = ranks(level)
-        return deck.asSequence()
+        val all = deck.asSequence()
             .filter { Cards.kindOf(it.cardId) == CardKind.RECOGNISE && it.intervalDays >= KNOWN_DAYS && it.repetitions > 0 && !resting(it.cardId) }
             .mapNotNull { card ->
                 val head = WordInSentence.headword(card.front)?.takeIf { it.length > 2 } ?: return@mapNotNull null
                 if (days(card.front, uses) >= OWNED_DAYS) return@mapNotNull null
-                val rank = rankOf(head)?.takeIf { it in COMMONEST..range.last } ?: return@mapNotNull null
+                val rank = rankOf(head)?.takeIf { it in ANY_RANK } ?: return@mapNotNull null
                 WordToUse(card.cardId, card.front, card.back, card.example, rank)
             }
             .distinctBy { WordInSentence.headword(it.front) }
-            // Once used, a word is worth keeping warm before another is started.
-            .sortedWith(compareByDescending<WordToUse> { days(it.front, uses) }.thenBy { it.rank !in range }.thenBy { it.rank })
             .toList()
+        val (suited, others) = all.partition { it.rank in range }
+        // Once used, a word is worth keeping warm before another is started.
+        val best = suited.sortedWith(compareByDescending<WordToUse> { days(it.front, uses) }.thenBy { it.rank })
+        val missing = (OwnSentence.SIZE - best.size).coerceAtLeast(0)
+        return best + others.sortedBy { if (it.rank < range.first) range.first - it.rank else it.rank - range.last }.take(missing)
     }
 }
 

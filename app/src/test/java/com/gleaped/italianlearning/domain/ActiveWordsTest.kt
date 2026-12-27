@@ -97,4 +97,11 @@ class ActiveWordsTest {
             assertEquals(0, turns(length, ready = false))
         }
     }
+
+    @Test fun wordsOutsideTheLevelFillUpARound() {
+        val ranks = mapOf("comune" to 179, "solito" to 417, "giusto" to 900, "raro" to 4100, "lontano" to 7000, "ovunque" to 20)
+        val deck = ranks.keys.mapIndexed { i, w -> DeckWord("v:a:$i", "a", w, "", null, 20, 4) }
+        val found = ActiveWords.toUse(deck, emptyMap(), "B1", { ranks[it] }, resting = { false })
+        assertEquals(listOf("giusto", "raro", "solito", "comune"), found.map { it.front })
+    }
 }

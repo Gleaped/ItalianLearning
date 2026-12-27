@@ -18,6 +18,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,6 +57,8 @@ fun SessionCard(
     onOutside: (() -> Unit)? = null,
     /** Opens "Le parole di oggi"; null unless it is evening and there are words waiting. */
     onEvening: (() -> Unit)? = null,
+    /** Opens Ripasso once the session is done; null when hardly any cards are left for today. */
+    onSpare: (() -> Unit)? = null,
 ) {
     if (active == null && planned.isEmpty() && !doneToday) return
     var more by rememberSaveable { mutableStateOf(false) }
@@ -77,6 +80,10 @@ fun SessionCard(
                     if (onEvening != null) {
                         BigButton("Le parole di oggi", onEvening)
                         Text("One minute with today's new words, before the night.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } else if (onSpare != null) {
+                        // One offer at a time: in the evening the day's words come first.
+                        OutlinedButton(onClick = onSpare, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Due minuti liberi?") }
+                        Text("A few more cards. A second short round is the surest way to know more words.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (tomorrow != null) {
                         Column {

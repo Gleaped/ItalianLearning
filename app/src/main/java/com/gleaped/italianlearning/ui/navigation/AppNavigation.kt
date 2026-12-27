@@ -459,6 +459,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
                         onEvening = { nav.navigate(Routes.EVENING) { launchSingleTop = true } },
+                        onReview = { nav.navigateTopLevel(Routes.REVIEW) },
                         onPosta = { nav.navigate(Routes.posta(it)) { launchSingleTop = true } },
                         onLife = { id -> nav.navigate(if (id == null) Routes.LIFE else Routes.lifeMoment(id)) { launchSingleTop = true } },
                     )
