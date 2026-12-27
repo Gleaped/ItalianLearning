@@ -20,12 +20,12 @@ class RadioDramaTest {
 
     @Test
     fun everyEpisodeIsReadWhole() {
-        assertEquals((1..12).map { "radio-%02d".format(it) }, all.map { it.id })
+        assertEquals((1..20).map { "radio-%02d".format(it) }, all.map { it.id })
         assertEquals(text.lines().count { Regex("[a-f]:.*").matches(it) }, all.sumOf { it.turns.size })
         for (t in all) {
             val place = text.lines().first { it.startsWith("@ ${t.id} ") }.substringAfterLast('|').trim()
             assertEquals(t.id, Place.of(place), t.place)
-            assertTrue(t.id, t.before.length > 60 && t.turns.size in 14..20 && t.present.size in 2..4)
+            assertTrue(t.id, t.before.length > 60 && t.turns.size in 14..20 && t.present.size in 2..5)
             assertTrue(t.id, t.questions.size == 3 && t.questions.all { it.wrong.size == 2 && it.text.endsWith("?") } && t.answers.size == 2)
             assertTrue(t.id, t.asked.text.endsWith("?") && t.asked.voice in t.present)
             assertTrue(t.id, t.turns.zipWithNext().none { (x, y) -> x.voice == y.voice })
@@ -63,6 +63,8 @@ class RadioDramaTest {
         assertEquals("radio-03", RadioDrama.next(all, setOf("radio-01", "radio-02"))?.id)
         assertEquals(listOf("radio-01"), RadioDrama.open(all, setOf("radio-01")).map { it.id })
         assertNull(RadioDrama.next(all, all.map { it.id }.toSet()))
-        assertEquals(12, RadioDrama.number(all, all.last()))
+        assertEquals(20, RadioDrama.number(all, all.last()))
+        assertEquals("La valigia sbagliata", RadioDrama.title(all, all[11]))
+        assertEquals("Il quadro che non c'era", RadioDrama.title(all, all[12]))
     }
 }

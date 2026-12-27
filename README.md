@@ -177,7 +177,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **A tavola** — in Pratica → Leggere e ascoltare: twelve meals with the same six people, each always with the same voice, talking
   across one another at a table (`assets/practice/tavolata.txt`, `domain/practice/TableTalk.kt`; mixed like Dal vivo). Questions on
   who said what and what was meant, the words with their speakers, and at the end somebody asks the learner something.
-- **Radiodramma** — in Pratica → Leggere e ascoltare: "La valigia sbagliata", a mystery in twelve episodes for the ear alone
+- **Radiodramma** — in Pratica → Leggere e ascoltare: "La valigia sbagliata" (B1, twelve episodes) and "Il quadro che non c'era" (B2, eight), for the ear alone
   (`assets/practice/radiodramma.txt`, `domain/practice/RadioDrama.kt`; built and mixed like A tavola). A recap in Italian, the
   episode in its place (station, phone, workshop), questions, the text, and a question for the learner. Titles to come stay hidden.
 - **Vocali** — in Pratica → Leggere e ascoltare: sixteen rambling voice messages (`assets/practice/vocali.txt`,

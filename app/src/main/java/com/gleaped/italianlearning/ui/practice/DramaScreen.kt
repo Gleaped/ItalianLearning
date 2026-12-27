@@ -115,9 +115,9 @@ fun DramaScreen(
             if (all.isEmpty()) return@Column
             val heard = DrillMemory.of(MemoryDrill.DRAMA, states).keys
             val next = RadioDrama.next(all, heard)
-            Text(RadioDrama.TITLE, style = MaterialTheme.typography.titleLarge)
+            Text(RadioDrama.title(all, next), style = MaterialTheme.typography.titleLarge)
             Text(
-                "A mystery in ${all.size} episodes of two minutes, only for the ear. One a day is a good pace, but nobody will stop you. Level B1; with the recap in Italian you can try it earlier.",
+                "Two mysteries with the same people, ${all.size} episodes of two minutes, only for the ear. One a day is a good pace, but nobody will stop you. The first story is B1, the second B2, and each episode begins with what happened so far.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (next != null) {

@@ -188,7 +188,7 @@ fun PracticeHubScreen(
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
         add(Drill("A tavola", "A family at dinner, all talking at once, and you among them", "5 min", onTable))
-        add(Drill("Radiodramma", "La valigia sbagliata: a mystery in twelve episodes, only for the ear", "5 min", onDrama))
+        add(Drill("Radiodramma", "La valigia sbagliata: a mystery in episodes, only for the ear", "5 min", onDrama))
         add(Drill("Vocali", "Long, untidy voice messages: what do they want from you?", "3 min", onVoiceNotes))
         add(Drill("Parole piccole", "Catch the little words that vanish when people talk fast", "3 min", onSmall))
         add(Drill("Come dicono davvero", "Mi sa che, daje, cmq: what no textbook sentence prepares you for", "3 min", onSpoken))

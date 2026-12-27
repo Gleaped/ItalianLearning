@@ -1,4 +1,4 @@
-# "Radiodramma": La valigia sbagliata, a mystery in twelve episodes, to be followed by ear.
+# "Radiodramma": La valigia sbagliata, a mystery in twelve episodes, to be followed by ear, and a second one after it.
 # @ id | level | title | when and where, in English | place (phone, bar, station, street, table, tv, home)
 # < what happened so far, in Italian, read by a woman and a man in turn
 # a: Marta   b: Davide   c: Ettore   d: l'ispettrice Bassi   e: Sonia   f: Corrado   (always the same voices)
@@ -424,3 +424,279 @@ c> E Lei? C'è qualcuno che aspetta da tanto tempo?
 ~ Sì, un vecchio amico che vive lontano.
 ~ No, ma dopo questa storia ho voglia di telefonare a tutti.
 ! *Se non prendevi un caffè…*: in speech two imperfetti do the work of *se non avessi preso, avresti avuto*. *Ce ne hai messo, di tempo*: it took you long enough. *Volevo ben dire*: I thought as much.
+
+# ---- the second story, "Il quadro che non c'era": the same people half a year later, a level higher
+
+@ radio-13 | B2 | Un foglio nella cassa | Half a year later, in Ettore's workshop. Lucia wants to play again, so the violin is open on the bench. | home
+< Sono passati sei mesi. Lucia è rimasta a Bologna, e in autunno lei ed Ettore si sposano. Corrado se l'è cavata con una multa e tante scuse. Una mattina Ettore chiama Marta: ha aperto il violino, e dentro c'era qualcosa.
+c: Venga, venga. Si metta gli occhiali, se ce li ha. Io con i miei non ci capisco niente.
+a: Che cos'è? Un biglietto dell'autobus?
+c: Magari. Era incollato all'interno della cassa. Se non avessi dovuto rifare la catena, non l'avrei mai trovato.
+a: C'è un timbro. «Monte di Pietà di Cremona, 3 marzo 1965.»
+c: Marzo del sessantacinque. Un mese prima che partissero.
+a: E sotto: «Un dipinto a olio, marina con barche, cornice dorata.» Poi una cifra. E una firma che non si legge.
+c: Io quella firma la conosco. È del padre di Lucia.
+a: Quindi, prima di partire, aveva dato in pegno un quadro.
+c: Per pagare il viaggio, immagino. Ma perché nasconderlo lì dentro?
+a: Forse non l'ha nascosto lui. Forse è stata Lucia.
+c: Gliel'ho chiesto stamattina. È diventata rossa come una ragazzina e ha cambiato discorso.
+a: E Lei?
+c: Io ho aspettato sessant'anni, signorina. Posso aspettare fino a pranzo.
+a: Mi lasci fare una foto. Conosco qualcuno che, davanti a un mistero così, non dorme più.
+? Why did Ettore open the violin?
+= It needed a repair
+- Lucia told him to look inside
+- He was searching for his signature
+? What had been given as security for a loan?
+= A painting of the sea
+- A gold ring
+- The violin itself
+? How did Lucia react to his question?
+= She blushed and avoided it
+- She told him the whole story
+- She got angry and left
+c> Secondo Lei faccio male a non insistere?
+~ No, fa benissimo. Quando sarà pronta, ne parlerà lei.
+~ Io insisterei. Dopo sessant'anni basta segreti!
+! *Dare in pegno*: to pawn. *Se l'è cavata con una multa*: he got off with a fine. *La catena* of a violin is no chain but the bass bar under its top.
+
+@ radio-14 | B2 | Riscattato | Sonia has spent a day in the archives and rings Davide, who is at work. | phone
+< Nel violino c'era la ricevuta di un quadro dato in pegno nel 1965 dal padre di Lucia. Marta ha mandato la foto a Sonia, che da un anno scrive per il giornale della città. E Sonia, naturalmente, non ha dormito.
+e: Davide, sei solo? Puoi parlare?
+b: Sono all'ufficio bagagli, Sonia. Con me ci sono quattordici ombrelli. Dimmi.
+e: Allora, sono andata a Cremona, in archivio. I registri del Monte di Pietà li hanno tenuti tutti, figurati.
+b: E il quadro c'è?
+e: C'era. È stato riscattato nel gennaio del sessantasei.
+b: Riscattato vuol dire che qualcuno è andato lì, ha pagato e se l'è portato via.
+e: Esatto. E per farlo ci voleva la ricevuta. Quella che abbiamo noi.
+b: Aspetta. Se la ricevuta era chiusa nel violino, e il violino era in Argentina…
+e: Appunto. Chi ha ritirato il quadro ne aveva un'altra. Falsa.
+b: E il nome? Ci sarà pure un nome, su quel registro.
+e: C'è, c'è. Sei seduto?
+b: Su una valigia non reclamata. Spara.
+e: «Valenti Osvaldo, antiquario, Venezia.»
+b: Valenti. Come Corrado!
+e: Suo padre. E adesso indovina chi mi ha appena scritto un messaggio.
+? What did Sonia find in the archive?
+= The pawnshop's old registers
+- The painting itself
+- A letter from Lucia's father
+? Why must the second receipt have been false?
+= The real one was in the violin
+- It had the wrong date on it
+- Davide recognised the writing
+? Who took the painting away in 1966?
+= Corrado's father
+- Lucia's father
+- An unknown lady from Venice
+b> E tu, al messaggio di Corrado, risponderesti?
+~ Sì, ma solo per vedere cosa vuole.
+~ Neanche per sogno. Uno così mente come respira.
+! *Riscattare*: to redeem a pledge, also to buy somebody free. *Ci sarà pure un nome*: there must be a name, mustn't there. *Spara!*: go on, tell me.
+
+@ radio-15 | B2 | Chi non muore si rivede | The bar opposite the theatre, the same table as last time. | bar
+< Nel 1966 il quadro è stato ritirato con una ricevuta falsa da Osvaldo Valenti, il padre di Corrado. E proprio adesso Corrado vuole parlare con Marta. Lei accetta: stesso bar, stesso tavolo.
+f: Grazie di essere venuta. Non ero sicuro che lo facesse.
+a: Neanch'io, se è per questo. Ha dieci minuti.
+f: Me ne bastano cinque. Guardi qui: è il catalogo di un'asta. Pagina trentuno.
+a: «Marina con barche, olio su tela, cornice originale.» E allora?
+f: Quel quadro è stato in casa nostra per trent'anni. Stava in corridoio, sopra il telefono.
+a: Bella coincidenza. E chi lo vende, Lei?
+f: No. Lo vende il mio ex socio. Mio padre glielo cedette nel novantasei, per un debito.
+a: E perché lo viene a raccontare a me?
+f: Perché dietro la tela c'è scritto un nome. Da bambino lo leggevo sempre. «A Lucia, per i suoi diciott'anni.»
+a: Era suo. Il quadro era di Lucia!
+f: Glielo aveva regalato il nonno. E mio padre lo sapeva benissimo.
+a: Signor Valenti, l'ultima volta Lei mi ha mentito dalla prima parola all'ultima.
+f: Lo so. Infatti non Le chiedo di credermi. Le chiedo di andare a vedere.
+a: Quando c'è, quest'asta?
+f: Sabato. E parte da duecentomila.
+? What does Corrado show her?
+= The catalogue of a sale
+- A photo of his father
+- A page of his diary
+? Where did he often see the painting?
+= At home, as a child
+- In his former partner's shop
+- In a church in Venice
+? What is written on the back?
+= A dedication to Lucia
+- The painter's address
+- The price it was sold for
+a> Tu gli credi, questa volta?
+~ Un po' sì: che ci guadagna, a raccontarlo?
+~ No. Il lupo perde il pelo ma non il vizio.
+! *Chi non muore si rivede*: said to somebody one had not expected to meet again. *Se è per questo*: if it comes to that. *Parte da duecentomila*: the bidding starts there.
+
+@ radio-16 | B2 | Fidarsi è bene | Dinner at Marta's. Four people, three opinions, one lasagna. | table
+< Corrado dice che il quadro era un regalo per Lucia, e che sabato va all'asta per duecentomila euro. Lo vende il suo ex socio. Ma ci si può fidare di uno che ha già mentito? A casa di Marta se ne discute a tavola.
+e: Per me è una trappola. Punto. Mi passi il sale?
+b: Una trappola per cosa, scusa? Noi non abbiamo niente da rubare.
+e: Abbiamo la ricevuta! L'unica prova che il quadro non è suo.
+a: Sonia ha ragione. Se gliela facciamo vedere, quella sparisce.
+b: E allora non gliela facciamo vedere. Però il catalogo esiste, l'asta esiste. Ho controllato.
+c: Posso dire una cosa anch'io, o siete tutti giovani?
+a: Ci mancherebbe, signor Ettore. Dica.
+c: Quel ragazzo, l'altro giorno, è passato in bottega. È rimasto sulla porta dieci minuti. Poi mi ha chiesto se mi serviva una mano con la legna.
+e: E Lei?
+c: Gli ho dato la scopa. Ha spazzato tutto, è andato via e non ha voluto niente.
+b: Questo non dimostra che dice la verità.
+c: No. Dimostra che sa spazzare. Però uno che vuole fregarti, di solito, non comincia dal pavimento.
+e: D'accordo. Facciamo così: sabato non aspettiamo. Domani andiamo a vederlo noi, questo quadro. Io e Davide.
+b: Noi due? E con che scusa?
+e: Siamo una coppia ricchissima e molto annoiata. Tu non parlare e andrà tutto bene.
+? What is Sonia afraid of?
+= Losing the receipt
+- Being recognised by Corrado
+- Paying too much for the painting
+? What did Corrado do in the workshop?
+= He swept the floor
+- He stole some wood
+- He asked for money
+? What is the plan for the next day?
+= Two of them will pose as buyers
+- Ettore will speak to the partner
+- They will call the inspector
+c> E Lei, a uno così, una seconda possibilità la darebbe?
+~ Sì, ma tenendo gli occhi aperti.
+~ Una sì. Due no.
+! *Fidarsi è bene, non fidarsi è meglio*: the proverb behind the title. *Ci mancherebbe*: of course, please do. *Fregare*: to cheat, colloquial.
+
+@ radio-17 | B2 | Una coppia annoiata | In front of the auction house. Sonia and Davide have just come out and are trying not to run. | street
+< Sonia e Davide sono andati alla casa d'aste. Hanno fatto finta di essere una coppia con molti soldi e poca pazienza. Ed ecco che escono, un po' troppo in fretta.
+e: Cammina normale. Non ti girare.
+b: Sto camminando normale! È la giacca di mio cugino che non cammina.
+e: Ma ti sembra il caso di dire che abbiamo tre cavalli?
+b: Mi ha chiesto che cosa facciamo la domenica! Mi sono fatto prendere dal panico.
+e: Vabbè. Hai visto il retro?
+b: L'ho visto quando il tipo è andato a prendere l'acqua. C'è un cartoncino nuovo, incollato sopra. Con la colla ancora lucida.
+e: Quindi stanno coprendo la dedica.
+b: Un angolo si alzava. Io ho letto solo tre lettere: «L, u, c.»
+e: Luc! È lei, è Lucia! Hai fatto la foto?
+b: Certo che l'ho fatta. Cioè, spero. Tieni, guarda tu, a me tremano le mani.
+e: Questo è il tuo pollice.
+b: Vai avanti.
+e: Pollice, pollice, soffitto… Eccola! Davide, si legge benissimo.
+b: Dici che basta, per l'ispettrice?
+e: Una foto fatta di nascosto da uno con tre cavalli? No. Ci serve qualcuno che c'era, nel novantasei.
+b: E l'unico che c'era è Corrado.
+? What did Davide say that annoyed Sonia?
+= That they own horses
+- That he sells paintings
+- That they were in a hurry
+? What did he notice on the back of the painting?
+= A new piece of card
+- An old price in lire
+- A hole in the canvas
+? Why is the photo not enough?
+= They need a witness
+- The words cannot be read
+- It shows another painting
+e> E tu te la caveresti, a fare finta di essere ricco?
+~ Benissimo: starei zitto e guarderei l'orologio.
+~ Per niente. Mi metterei a ridere dopo un minuto.
+! *Fare finta di*: to pretend. *Ma ti sembra il caso di…?*: do you really think that was a good idea? *Farsi prendere dal panico*: to panic.
+
+@ radio-18 | B2 | Il registro nero | The police station, on Friday evening. Corrado has come of his own accord, with a bag. | home
+< Dietro il quadro, sotto un cartoncino nuovo, si legge ancora il nome di Lucia. Ma una foto non basta: ci vuole qualcuno che racconti come sono andate le cose. Venerdì sera Corrado si presenta dall'ispettrice Bassi.
+d: Signor Valenti. Se è venuto a chiedermi un favore, sono le otto e non ho ancora cenato.
+f: Sono venuto a portarLe questo.
+d: Un quaderno. E che cosa sarebbe?
+f: Il registro di mio padre. Tutto quello che ha comprato e venduto in quarant'anni. Anche quello che non doveva.
+d: E ce l'ha avuto Lei per tutto questo tempo?
+f: Sì. Legga sotto gennaio sessantasei. È la sua calligrafia.
+d: «Marina, dal Monte, con carta fatta da G.» Con carta fatta. Una ricevuta falsa, dunque.
+f: E più avanti, novantasei: «Ceduta a Bruni, che sa tutto.» Bruni è il mio ex socio.
+d: Lei si rende conto che in questo quaderno ci sarà anche la Sua firma, da qualche parte?
+f: Dal duemilatre in poi. Quattro volte. Le ho segnate con un foglietto giallo.
+d: Me le ha segnate Lei. E perché lo fa? Per la zia?
+f: Mia zia mi ha invitato al matrimonio, ispettrice. Dopo quello che le ho fatto. Mi ha scritto a mano: «Vieni, e portati una giacca, che fa fresco.»
+d: Capisco. Si sieda. Ne avremo per un po'.
+f: L'asta è domani alle undici.
+d: Allora vorrà dire che domani alle undici ci vado anch'io. Le piace la pizza, Valenti?
+? What does Corrado bring?
+= His father's notebook
+- The false receipt
+- A letter from his partner
+? Why does it take courage to hand it over?
+= It also proves what he did
+- His partner is waiting outside
+- His aunt has forbidden it
+? What made him do it?
+= An invitation to the wedding
+- The fear of prison
+- The reward of two hundred thousand euros
+d> Lei, al posto suo, le Sue firme le avrebbe segnate?
+~ Credo di no. Avrei sperato che non le vedesse nessuno.
+~ Sì. Se racconti una cosa, la racconti tutta.
+! *E che cosa sarebbe?*: and what might that be? *Vorrà dire che…*: in that case, then. *Rendersi conto*: to realise.
+
+@ radio-19 | B2 | Chi offre di più? | Saturday, five to eleven, the last row of the auction hall. Marta and Davide are whispering. | tv
+< Corrado ha consegnato alla polizia il registro del padre, con tutte le prove. Anche contro sé stesso. È sabato, mancano cinque minuti alle undici, e in sala non c'è un posto libero.
+a: Vedi l'ispettrice?
+b: No. E non risponde al telefono.
+a: E se non arriva? Se lo vendono, il quadro parte per chissà dove.
+b: Tranquilla. Male che vada, lo compriamo noi.
+a: Con che soldi, Davide?
+b: Ho quarantadue euro e un buono pasto.
+a: Zitto, lo stanno portando. Oddio, è bellissimo. Guarda che luce.
+b: Duecentomila. Duecentodieci. Ma questi alzano la mano come se ordinassero un caffè!
+a: Duecentoquaranta. E adesso si è fermato. Dov'è la Bassi?
+b: «Duecentoquaranta e uno, duecentoquaranta e due…» Marta, che fai?
+a: Trecentomila!
+b: Sei impazzita?
+a: Prendo tempo! Tanto se arriva lei non pago, e se non arriva scappiamo.
+d: Buongiorno a tutti. Restate seduti, per favore. Signor Bruni, La prego, non dalla finestra: siamo al secondo piano.
+b: Tre secondi. Hai posseduto un quadro da trecentomila euro per tre secondi.
+d: Signora Ferri, abbassi pure la mano. Ha già fatto abbastanza.
+? Why does Marta make a bid?
+= To gain time
+- She has fallen in love with the picture
+- Somebody lent her the money
+? How much money does Davide have?
+= Next to nothing
+- Just enough for the first bid
+- Two hundred and ten euros
+? What does the seller try to do in the end?
+= Escape through the window
+- Raise the price again
+- Deny that he knows Corrado
+b> E tu? Avresti alzato la mano?
+~ Mai nella vita! Sarei svenuto.
+~ Sì, ma avrei detto duecentocinquanta, non trecento.
+! *Male che vada*: at worst. *Tanto*: anyway, since it makes no difference. *Abbassi pure la mano*: *pure* gives leave, you can put your hand down now.
+
+@ radio-20 | B2 | Una vecchia porta | A Saturday in October, in the courtyard of the town hall. Rice everywhere. | street
+< Bruni è stato denunciato, e il quadro è tornato a Lucia, che l'ha regalato al museo della città. Adesso è ottobre. Nel cortile del Comune Ettore e Lucia si sono appena sposati.
+a: Ettore, ha il riso nei capelli.
+c: Lasci, lasci. Ho aspettato tanto per averlo.
+e: Allora, il titolo ce l'ho: «Sposi dopo sessant'anni, grazie a una valigia sbagliata.» Che ne dite?
+b: Troppo lungo. E manca il mio nome.
+e: Il tuo nome c'è, sotto la foto. «Al centro, un uomo con tre cavalli.»
+f: Permesso. Io andrei, si sta facendo tardi. Volevo solo salutare.
+c: Lei non va da nessuna parte, Valenti. Lunedì alle otto L'aspetto in bottega.
+f: Per la legna?
+c: Per imparare. Sa cosa serve, per fare un buon violino?
+f: Un legno pregiato, immagino. Abete, acero…
+c: Una vecchia porta. E qualcuno che abbia voglia di stare zitto e guardare. La porta ce l'ho già.
+a: Davide, ma tu perché hai portato una valigia a un matrimonio?
+b: Perché tra due ore c'è un treno per Venezia. E io avrei due biglietti.
+a: È grigia. È uguale alla mia.
+b: È la tua, Marta. L'ho scambiata apposta.
+e: Ah, ecco. Volevo ben dire!
+? What happened to the painting?
+= It is now in a museum
+- It paid for the wedding
+- It hangs over Ettore's bench
+? What does Ettore offer Corrado?
+= A chance to learn his trade
+- An old violin
+- Money for the notebook
+? What has Davide planned?
+= A journey with Marta
+- A speech for the bride and groom
+- A trick to make Sonia laugh
+a> E tu, saliresti su quel treno?
+~ Certo! La valigia è già pronta.
+~ Prima vorrei sapere chi ha preparato la mia valigia.
+! *Io andrei*: I should be going, softer than *vado*. *Apposta*: on purpose. *Io avrei due biglietti*: a conditional that asks without asking.
