@@ -465,6 +465,10 @@ object DayPlan {
             RAPID.takeIf { d.level != StartLevel.A1.id },
             ASKING.takeIf { d.level != StartLevel.A1.id },
             OWN_SENTENCE.takeIf { d.wordsToUse },
+            // Italian with something else to look forward to: a story to steer, a thought, a dish.
+            SessionStep(StepKind.DRILL, "Al bivio", 5, route = "bivio"),
+            SessionStep(StepKind.DRILL, "Tra te e te", 2, route = "pensieri"),
+            SessionStep(StepKind.DRILL, "Ai fornelli", 30, route = "fornelli"),
             // Whoever has time left may as well spend it among Italians.
             SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
