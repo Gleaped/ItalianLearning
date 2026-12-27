@@ -394,6 +394,7 @@ private fun ScenePlayer(
         if (!again && !skipped && !said.isNullOrBlank()) {
             container.appScope.launch { container.talkLog.add(said) }
             scope.launch {
+                launch { container.words.record(said) }
                 val caught = container.phrases.record(said)
                 caught.found.filter { f -> used.none { it.id == f.id } }.forEach { used.add(it) }
                 caught.firsts.forEach { p ->

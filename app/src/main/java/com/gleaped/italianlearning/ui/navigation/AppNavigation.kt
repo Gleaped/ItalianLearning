@@ -136,6 +136,8 @@ object Routes {
     const val CALL_FROM = "call/{callId}"
     const val RAPID = "rapid"
     const val FREE_TALK = "free-talk"
+    const val OWN_SENTENCE = "own-sentence"
+    const val EVENING = "evening-words"
     const val DICTOGLOSS = "dictogloss"
     const val LIVE = "live"
     const val REAL = "real"
@@ -420,6 +422,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onEndSession = { endSession() },
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
+                        onEvening = { nav.navigate(Routes.EVENING) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.SESSION_END) {
@@ -515,6 +518,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onCall = { go(Routes.CALL) },
                             onRapid = { go(Routes.RAPID) },
                             onFreeTalk = { go(Routes.FREE_TALK) },
+                            onOwnSentence = { go(Routes.OWN_SENTENCE) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                             onLive = { go(Routes.LIVE) },
                             onOutside = { go(Routes.OUTSIDE) },
@@ -639,6 +643,16 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.ReactionsScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.REACTIONS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.EVENING) {
+                    com.gleaped.italianlearning.ui.practice.EveningWordsScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.OWN_SENTENCE) {
+                    com.gleaped.italianlearning.ui.practice.OwnSentenceScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.OWN_SENTENCE) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }
@@ -910,6 +924,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     when (val target = link.target) {
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
+                        ReminderTarget.Evening -> nav.navigate(Routes.EVENING) { launchSingleTop = true }
                         ReminderTarget.Overheard -> nav.navigate(Routes.OVERHEARD) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }

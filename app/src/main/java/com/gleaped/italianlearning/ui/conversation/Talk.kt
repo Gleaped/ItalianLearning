@@ -154,7 +154,10 @@ fun rememberTalk(key: Any?, partnerIsMan: Boolean, over: Boolean): Talk {
             tts, scope, partnerIsMan,
             counted = { said ->
                 // Outlives the screen: the last words of a talk count too.
-                container.appScope.launch { container.talkLog.add(said) }
+                container.appScope.launch {
+                    container.talkLog.add(said)
+                    container.words.record(said)
+                }
                 container.phrases.record(said).firsts
             },
             keep = { go -> container.appScope.launch { container.sayAgain.add(listOf(go), LocalDate.now().toEpochDay()) } },

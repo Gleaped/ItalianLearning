@@ -18,6 +18,8 @@
         <include domain="file" path="mistakes.txt" />
         <include domain="file" path="mocks.txt" />
         <include domain="file" path="say_again.txt" />
+        <include domain="file" path="words.txt" />
+        <include domain="file" path="memory.txt" />
         <include domain="file" path="outside.json" />
     </cloud-backup>
     <device-transfer>
@@ -37,6 +39,8 @@
         <include domain="file" path="mistakes.txt" />
         <include domain="file" path="mocks.txt" />
         <include domain="file" path="say_again.txt" />
+        <include domain="file" path="words.txt" />
+        <include domain="file" path="memory.txt" />
         <include domain="file" path="outside.json" />
     </device-transfer>
 </data-extraction-rules>

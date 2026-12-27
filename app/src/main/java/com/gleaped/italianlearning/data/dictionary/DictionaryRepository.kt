@@ -19,6 +19,9 @@ import com.gleaped.italianlearning.domain.dictionary.LookupGroup
 import com.gleaped.italianlearning.domain.grading.AnswerDiff
 import com.gleaped.italianlearning.domain.tutor.Correction
 import com.gleaped.italianlearning.domain.tutor.MistakeExplainer
+import com.gleaped.italianlearning.domain.dictionary.Spelling
+import com.gleaped.italianlearning.domain.writing.MissingWord
+import com.gleaped.italianlearning.domain.writing.MissingWords
 import com.gleaped.italianlearning.domain.writing.SpokenGrammar
 import com.gleaped.italianlearning.domain.writing.WritingChecker
 import com.gleaped.italianlearning.domain.writing.WritingNote
@@ -114,6 +117,19 @@ class DictionaryRepository(context: Context) {
                 SpokenGrammar.notes(answers, already) { word -> lookup.readings(word) }
             } catch (e: SQLiteException) {
                 Log.w(TAG, "spoken check failed", e)
+                emptyList()
+            }
+        }
+    }
+
+    /** English words in [text] with the Italian for them (see [MissingWords]); empty when the dictionary is not available. */
+    suspend fun missingWords(text: String): List<MissingWord> {
+        val lookup = (availability() as? DictionaryAvailability.Ready)?.lookup ?: return emptyList()
+        return withContext(Dispatchers.IO) {
+            try {
+                MissingWords.find(text, unknown = { lookup.spelling(it).kind == Spelling.UNKNOWN }, fromEnglish = { lookup.fromEnglish(it) })
+            } catch (e: SQLiteException) {
+                Log.w(TAG, "missing words failed", e)
                 emptyList()
             }
         }

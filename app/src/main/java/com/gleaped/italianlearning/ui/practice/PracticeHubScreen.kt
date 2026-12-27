@@ -120,6 +120,7 @@ fun PracticeHubScreen(
     onCall: () -> Unit = {},
     onRapid: () -> Unit = {},
     onFreeTalk: () -> Unit = {},
+    onOwnSentence: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
     onOralExam: () -> Unit = {},
@@ -171,6 +172,7 @@ fun PracticeHubScreen(
                 ),
             )
         }
+        add(Drill("Una frase tua", "Words you know but don't use yet, in a sentence about you", "4 min", onOwnSentence, ON_YOUR_OWN))
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency, ON_YOUR_OWN))
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk, ON_YOUR_OWN))
     }

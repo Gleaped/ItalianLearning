@@ -145,6 +145,7 @@ fun MovesScreen(
         if (words.isNotBlank() && !hinted) container.appScope.launch {
             container.phrases.record(words)
             container.talkLog.add(words)
+            container.words.record(words)
         }
         when (r.fit) {
             // A phrase read off the screen comes back sooner.

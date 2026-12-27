@@ -217,6 +217,8 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
 
                     VocabSection()
 
+                    MemorySection()
+
                     VoiceTimelineSection()
 
                     // Only what has something to say: empty sections would just be homework.

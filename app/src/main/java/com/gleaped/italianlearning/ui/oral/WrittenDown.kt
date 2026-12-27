@@ -51,6 +51,7 @@ fun WrittenDown(recorder: AnswerRecorder, take: Any, seconds: Int?) {
     val grammar by produceState(emptyList<WritingNote>(), answer) {
         value = answer?.let { container.dictionary.checkSpoken(listOf(it.text), it.slips.map { slip -> slip.said }).take(SpokenAnswer.MAX_SLIPS - it.slips.size) }.orEmpty()
         container.mistakes.addOwn(value)
+        answer?.let { container.words.record(it.text) }
     }
 
     val done = answer

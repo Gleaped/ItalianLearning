@@ -128,6 +128,14 @@ fun DiaryScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+            if (todayEntry == null || editing) {
+                Text(
+                    "Missing a word? Write it in English and go on. You get the Italian when you save.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
             if (todayEntry != null && !editing) {
                 Text(if (yesterdays) "Ieri" else "Oggi", style = MaterialTheme.typography.titleLarge)
                 EntryCard(todayEntry, expanded = true)
