@@ -81,6 +81,13 @@ interface SrsDao {
     @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999 AND id NOT LIKE 'g:%' ORDER BY (id LIKE 'd:%') DESC, (id LIKE 'c:%'), rowid LIMIT :limit")
     suspend fun newCards(limit: Int): List<SrsCardEntity>
 
+    /** New words of the unit whose words joined the deck last, in the order of its lessons. */
+    @Query(
+        "SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999 AND (id LIKE 'v:%' OR id LIKE 'f:%') AND sourceUnitId = " +
+            "(SELECT sourceUnitId FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND dueEpochDay < 9999999 AND (id LIKE 'v:%' OR id LIKE 'f:%') ORDER BY rowid DESC LIMIT 1) ORDER BY rowid LIMIT :limit",
+    )
+    suspend fun newestUnitCards(limit: Int): List<SrsCardEntity>
+
     @Query("SELECT * FROM srs_cards WHERE firstReviewedEpochDay IS NULL AND id LIKE 'g:%' ORDER BY rowid LIMIT :limit")
     suspend fun newGrammarCards(limit: Int): List<SrsCardEntity>
 

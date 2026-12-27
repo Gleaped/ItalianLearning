@@ -14,6 +14,15 @@ class RepertoireTest {
     private val bank = Repertoire.parse(File("src/main/assets/phrases/repertoire.json").readText())
 
     @Test
+    fun aDeniedPhraseIsNotTheOther() {
+        val bank = Repertoire.parse(java.io.File("src/main/assets/phrases/repertoire.json").readText())
+        fun said(text: String) = Repertoire.found(text, bank).map { id -> bank.first { it.id == id }.it }
+        assertTrue("sono d'accordo" !in said("No, non sono d'accordo") && "non sono d'accordo" in said("No, non sono d'accordo"))
+        assertTrue("sono d'accordo" in said("Sono d'accordo con te"))
+        assertTrue("sono d'accordo" in said("Prima non ero convinta, ora sono d'accordo"))
+    }
+
+    @Test
     fun bankIsWellFormed() {
         assertTrue(bank.size >= 100)
         assertEquals(bank.size, bank.map { it.id }.toSet().size)

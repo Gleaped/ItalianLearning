@@ -1,14 +1,14 @@
 package com.gleaped.italianlearning.domain.practice
 
 /** A heading inside a door of Pratica, for a door with too many activities to read as one list. */
-enum class HubGroup(val italian: String) {
-    LEVEL("Al tuo livello"),
-    PARTNER("Con qualcuno"),
-    QUICK("Botta e risposta"),
-    ABOUT_YOU("Di te"),
-    PEOPLE("Gente vera"),
-    OUTSIDE("Là fuori"),
-    ANYTIME("Quando ti serve"),
+enum class HubGroup(val label: String) {
+    LEVEL("Al tuo livello · At your level"),
+    PARTNER("Con qualcuno · With somebody"),
+    QUICK("Pronti in bocca · Quick answers"),
+    ON_YOUR_OWN("Per conto tuo · On your own"),
+    PEOPLE("Gente vera · Real people"),
+    OUTSIDE("Là fuori · Out there"),
+    ANYTIME("Quando ti serve · When you need it"),
 }
 
 /**
@@ -19,16 +19,16 @@ enum class HubGroup(val italian: String) {
  */
 object HubTurns {
     private val GROUPS = mapOf(
-        HubGroup.PARTNER to listOf("Conversazione", "Quattro chiacchiere", "Fai tu le domande", "Dillo con altre parole", "Fai da interprete", "A due"),
-        HubGroup.QUICK to listOf("Reagisci al volo", "La tua mossa", "A raffica"),
-        HubGroup.ABOUT_YOU to listOf("Parla", "Le tue storie", "Una frase tua", "Scioltezza"),
+        HubGroup.PARTNER to listOf("Conversazione", "Quattro chiacchiere", "Fai tu le domande", "Dillo con altre parole", "Fai da interprete", "Pronto?", "Non sono d'accordo", "In compagnia", "Passaparola", "A due"),
+        HubGroup.QUICK to listOf("Reagisci al volo", "La tua mossa", "A raffica", "Parla"),
+        HubGroup.ON_YOUR_OWN to listOf("Le tue storie", "Una frase tua", "Scioltezza", "In cammino"),
         HubGroup.PEOPLE to listOf("Dal vivo", "A tavola", "Parole piccole", "Come dicono davvero", "Notizie", "Radiodramma", "Vocali", "Prova d'orecchio"),
         HubGroup.OUTSIDE to listOf("Dal mondo", "Che hanno detto?", "Che c'è scritto?", "Cartelli e bollette", "Italiano vero", "Ai fornelli"),
-        HubGroup.ANYTIME to listOf("In cammino", "Come si dice…?", "Tra te e te"),
+        HubGroup.ANYTIME to listOf("Come si dice…?", "Tra te e te"),
     ).flatMap { (group, titles) -> titles.map { it to group } }.toMap()
 
     /** Tools for a moment that comes by itself, and what needs somebody else or comes once a month: listed, never proposed. */
-    private val NOT_PROPOSED = setOf("A due", "Prova d'orecchio")
+    private val NOT_PROPOSED = setOf("A due", "In cammino", "Prova d'orecchio")
 
     fun groupOf(title: String): HubGroup = GROUPS[key(title)] ?: HubGroup.LEVEL
 
