@@ -109,7 +109,16 @@ object Cards {
     }
 
     /** Grades a typed recall; accents only off is "almost". */
-    fun gradeRecall(typed: String, front: String): Verdict = Grader.gradeTyped(typed, acceptedRecall(front)).verdict
+    fun gradeRecall(typed: String, front: String): Verdict = Grader.gradeTyped(typed, acceptedRecall(front) + otherArticle(front)).verdict
+
+    /** "un cane" for "il cane": the other article of the same gender is as right. An elided "l'" does not tell the gender, so its two are left out. */
+    private fun otherArticle(front: String): List<String> = plain(front).split('/').map { it.trim() }.mapNotNull { entry ->
+        val article = entry.substringBefore(' ', "").lowercase()
+        val noun = entry.substringAfter(' ').trim()
+        OTHER_ARTICLE[article]?.takeIf { noun.isNotEmpty() && ' ' !in noun && noun.first().lowercaseChar() !in "aeiouàèéìòù" }?.let { "$it $noun" }
+    }
+
+    private val OTHER_ARTICLE = mapOf("il" to "un", "lo" to "uno", "la" to "una", "un" to "il", "uno" to "lo", "una" to "la")
 
     /**
      * A spoken answer: the best of the recogniser's [alternatives]. Speech often comes with a

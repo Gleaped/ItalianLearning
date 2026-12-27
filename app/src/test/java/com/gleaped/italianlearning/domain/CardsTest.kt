@@ -52,6 +52,10 @@ class CardsTest {
         assertEquals(Verdict.WRONG, Cards.gradeRecall("il", "il/la collega"))
         assertEquals(Verdict.CORRECT, Cards.gradeRecall("magari", "magari / forse"))
         assertEquals(Verdict.CORRECT, Cards.gradeRecall("forse", "magari / forse"))
+        assertEquals(Verdict.CORRECT, Cards.gradeRecall("un cane", "il cane"))
+        assertEquals(Verdict.CORRECT, Cards.gradeRecall("la valigia", "una valigia"))
+        assertEquals(Verdict.WRONG, Cards.gradeRecall("una cane", "il cane"))
+        assertEquals(Verdict.WRONG, Cards.gradeRecall("il amico", "un amico"))
     }
 
     @Test
