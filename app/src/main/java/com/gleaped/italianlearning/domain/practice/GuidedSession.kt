@@ -77,6 +77,7 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
     LIVE("Dal vivo", "live", "Real talk, with real noise"),
     SMALL("Parole piccole", "small", "The little words that vanish"),
     SPOKEN("Come dicono davvero", "spoken", "What people really say"),
+    SIGNS("Cartelli e bollette", "signs", "Signs, tickets and bills"),
     ;
 
     companion object {
@@ -98,8 +99,8 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
 
         /** The drills a learner at [level] can already do; at A1 two more open with their unit ([unitDone]); pronouns, connectors and the formal Lei need B1 grammar. */
         fun suited(level: String, unitDone: (String) -> Boolean = { false }): Set<DailyDrill> = when (level) {
-            "A1" -> setOfNotNull(NUMBERS, EARS, LIVE, SMALL, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
-            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS, LIVE, SMALL)
+            "A1" -> setOfNotNull(NUMBERS, EARS, LIVE, SMALL, SIGNS, VERBS.takeIf { unitDone(A1_VERBS) }, PREPOSITIONS.takeIf { unitDone(A1_PREPOSITIONS) })
+            "A2" -> setOf(TRAPS, NUMBERS, VERBS, PREPOSITIONS, COLLOCATIONS, FAMILIES, EARS, LIVE, SMALL, SIGNS)
             else -> entries.toSet()
         }
 

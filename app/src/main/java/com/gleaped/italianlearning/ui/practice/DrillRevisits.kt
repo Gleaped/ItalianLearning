@@ -28,6 +28,7 @@ val MemoryDrill.daily: DailyDrill?
         MemoryDrill.LIVE -> DailyDrill.LIVE
         MemoryDrill.SMALL -> DailyDrill.SMALL
         MemoryDrill.SPOKEN -> DailyDrill.SPOKEN
+        MemoryDrill.SIGNS -> DailyDrill.SIGNS
     }
 
 /**

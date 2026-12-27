@@ -17,6 +17,7 @@ enum class MemoryDrill(val key: String) {
     SMALL("small"),
     TABLE("table"),
     SPOKEN("spoken"),
+    SIGNS("signs"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }

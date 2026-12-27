@@ -150,6 +150,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
   share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used
   nowhere else (`domain/practice/EarTest.kt`).
+- **Cartelli e bollette** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: 34 signs, tickets, labels, bills and
+  letters from A1 to C1, each with two things to find in it and its office words explained (`assets/practice/scritte.txt`,
+  `domain/practice/WrittenItaly.kt`).
 - **Che c'è scritto?** — in Pratica → Leggere e ascoltare, and under Share on any picture: the writing in a photo or a screenshot as
   text, with the unknown words marked, to look up, hear or keep in Dal mondo. Read on the phone by the two small
   [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) networks (Apache 2.0; 6.5 MB in `assets/eyes`, made by
