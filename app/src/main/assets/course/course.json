@@ -782,6 +782,15 @@
       "module": "b1-m4"
     },
     {
+      "id": "chat-b1",
+      "level": "B1",
+      "order": 20,
+      "title": "Ci scriviamo!",
+      "summary": "Italian life runs on chat: the short forms, the group that never sleeps, the voice message of four minutes, and the full stop that sounds like a slap.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,

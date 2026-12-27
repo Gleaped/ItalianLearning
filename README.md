@@ -195,6 +195,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   affection, missing somebody, going out, children, celebrations, condolences, comfort, apologies, saying no.
 - **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
   yourself, buying a home, a bump with the car, a fine that isn't yours.
+- **Ci scriviamo!** — unit `chat-b1`, four lessons on Italian in chat: short forms, groups, voice messages, tone.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
 - **Al bivio** — in Pratica → Leggere e ascoltare: five stories (A1 to C1) in which the reader decides what happens
