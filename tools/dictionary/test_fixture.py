@@ -16,7 +16,7 @@ import unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src")
 OUT = os.path.join(ROOT, "test", "resources", "writing")
-KEYS = {"modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again"}  # the same as in WritingCorpusTest
+KEYS = {"modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again", "it", "story", "model", "after"}  # the same as in WritingCorpusTest
 
 
 def texts(node, key=""):

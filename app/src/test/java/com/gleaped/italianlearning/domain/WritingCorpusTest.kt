@@ -56,7 +56,9 @@ class WritingCorpusTest {
     fun correctItalianIsLeftAlone() {
         val course = File("src/main/assets").walk().filter { it.extension == "json" }.flatMap { texts(Json.parseToJsonElement(it.readText())) }.distinct().toList()
         assertTrue(course.size > 2_000)
-        assertEquals(emptyList<String>(), course.flatMap { text -> notes(text.replace("**", "")).map { "${it.quote}: ${it.message} (${text.take(60)})" } })
+        // "il/la coinquilino/a" is a headword, not a sentence.
+        val sentences = course.filterNot { Regex("\\p{L}/(\\p{L})").containsMatchIn(it) }
+        assertEquals(emptyList<String>(), sentences.flatMap { text -> notes(text.replace("**", "")).map { "${it.quote}: ${it.message} (${text.take(60)})" } })
     }
 
     @Test
@@ -166,6 +168,6 @@ class WritingCorpusTest {
 
     private companion object {
         /** The same as in tools/dictionary/test_fixture.py. */
-        val KEYS = setOf("modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again")
+        val KEYS = setOf("modelAnswer", "passage", "audioText", "material", "example", "imageText", "say", "again", "it", "story", "model", "after")
     }
 }
