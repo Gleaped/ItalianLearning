@@ -76,6 +76,7 @@ enum class DailyDrill(val label: String, val route: String, val english: String)
     EARS("Orecchio", "ears", "Telling sounds apart"),
     LIVE("Dal vivo", "live", "Real talk, with real noise"),
     SMALL("Parole piccole", "small", "The little words that vanish"),
+    SPOKEN("Come dicono davvero", "spoken", "What people really say"),
     ;
 
     companion object {

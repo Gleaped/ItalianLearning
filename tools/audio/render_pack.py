@@ -603,6 +603,13 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if "|" in line and not line.startswith("#"):
                 out.add(re.sub(r"[\[\]]", "", line.partition("|")[2]).strip())
+    # Come dicono davvero: every sentence but the chat messages (SpokenItalian.parse), without the brackets.
+    f = practice / "parlato.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [p.strip() for p in line.split("|")]
+            if len(fields) == 7 and not line.startswith("#") and fields[1] != "chat":
+                out.add(re.sub(r"[\[\]]", "", fields[2]))
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

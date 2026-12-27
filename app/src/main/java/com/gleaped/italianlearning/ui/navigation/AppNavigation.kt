@@ -133,6 +133,7 @@ object Routes {
     const val OVERHEARD = "overheard"
     const val SMALL = "small"
     const val TABLE = "table"
+    const val SPOKEN = "spoken"
     const val EAR_TEST = DayPlan.EAR_TEST_ROUTE
     const val NEWS = DayPlan.NEWS_ROUTE
     const val OUTSIDE = "outside"
@@ -508,6 +509,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onTable = { go(Routes.TABLE) },
                             onEarTest = { go(Routes.EAR_TEST) },
                             onNews = { go(Routes.NEWS) },
+                            onSpoken = { go(Routes.SPOKEN) },
                         )
                     }
                 }
@@ -542,6 +544,13 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.practice.EarTestScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.EAR_TEST) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.SPOKEN) {
+                    com.gleaped.italianlearning.ui.practice.SpokenScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.SPOKEN) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }

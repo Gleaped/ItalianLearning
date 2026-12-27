@@ -93,6 +93,7 @@ fun PracticeHubScreen(
     onTable: () -> Unit = {},
     onEarTest: () -> Unit = {},
     onNews: () -> Unit = {},
+    onSpoken: () -> Unit = {},
     onWalk: () -> Unit,
     onVerbs: () -> Unit,
     onPronouns: () -> Unit,
@@ -157,6 +158,7 @@ fun PracticeHubScreen(
         add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
         add(Drill("A tavola", "A family at dinner, all talking at once, and you among them", "5 min", onTable))
         add(Drill("Parole piccole", "Catch the little words that vanish when people talk fast", "3 min", onSmall))
+        add(Drill("Come dicono davvero", "Mi sa che, daje, cmq: what no textbook sentence prepares you for", "3 min", onSpoken))
         add(Drill("Notizie", "Today's radio news in plain Italian, and the papers' headlines", "5 min", onNews))
         add(Drill("Prova d'orecchio", "Once a month: how much you catch when real people speak", "5 min", onEarTest))
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
@@ -187,6 +189,7 @@ fun PracticeHubScreen(
         DailyDrill.TRAPS to Drill("Trappole", "False friends and English-shaped sentences", "3 min", onTraps),
         DailyDrill.EARS to Drill("Orecchio", "Hear a word, pick which of two it was: pala or palla?", "3 min", onEars),
         DailyDrill.SMALL to Drill("Parole piccole", "Me l'ha detto, ce n'è: the little words, by ear", "3 min", onSmall),
+        DailyDrill.SPOKEN to Drill("Come dicono davvero", "What friends say and write, from anywhere in Italy", "3 min", onSpoken),
         DailyDrill.LIVE to Drill("Dal vivo", "Real talk with noise around it, faster as you follow it", "4 min", onLive),
         DailyDrill.NUMBERS to Drill("Numeri al volo", "Prices, times, dates and phone numbers said fast", "3 min", onNumbers),
     ).let { all ->
@@ -211,8 +214,8 @@ fun PracticeHubScreen(
                 ),
             )
         }
-        // These two have their place under Leggere e ascoltare.
-        addAll(suited.filter { it.first != DailyDrill.LIVE && it.first != DailyDrill.SMALL }.map { it.second })
+        // These three have their place under Leggere e ascoltare.
+        addAll(suited.filter { it.first !in listOf(DailyDrill.LIVE, DailyDrill.SMALL, DailyDrill.SPOKEN) }.map { it.second })
     }
     val writing = listOf(
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
