@@ -35,6 +35,10 @@ object Fsrs {
     @Volatile
     var desiredRetention: Double = DEFAULT_RETENTION
 
+    /** How fast the learner's own memories grow beside the usual, from [MemoryCurve]; 1.0 until enough is known. */
+    @Volatile
+    var pace: Double = MemoryCurve.USUAL
+
     /**
      * Interval factor for a target [retention]: the days until recall falls to that chance, relative
      * to the days at 90 %. Higher retention gives shorter intervals (about 0.5 at 95 %), lower gives longer.
@@ -67,7 +71,7 @@ object Fsrs {
         if (state.easiness < 0) -state.easiness
         else (1.0 + (2.8 - state.easiness.coerceIn(1.3, 2.8)) / 1.5 * 8.0).coerceIn(1.0, 10.0)
 
-    fun review(state: SrsState, rating: Rating, todayEpochDay: Long, retention: Double = desiredRetention): SrsState {
+    fun review(state: SrsState, rating: Rating, todayEpochDay: Long, retention: Double = desiredRetention, pace: Double = this.pace): SrsState {
         val scale = intervalScale(retention)
         val isNew = state.repetitions == 0 && state.intervalDays == 0 && state.lapses == 0
         if (isNew) {
@@ -77,7 +81,7 @@ object Fsrs {
                 // Not known at first sight is no lapse: there was nothing to forget yet.
                 state.copy(easiness = -d0, repetitions = 0, intervalDays = 1, dueEpochDay = todayEpochDay + 1)
             } else {
-                val days = intervalFor(s0 * scale)
+                val days = intervalFor(s0 * pace * scale)
                 state.copy(
                     easiness = -d0, repetitions = 1, intervalDays = days, dueEpochDay = todayEpochDay + days,
                 )
@@ -108,7 +112,7 @@ object Fsrs {
         if (relearning && elapsed == 0.0) return state.copy(dueEpochDay = todayEpochDay + 1)
         val hard = if (rating == Rating.HARD) w[15] else 1.0
         val easy = if (rating == Rating.EASY) w[16] else 1.0
-        val s1 = s * (1 + exp(w[8]) * (11 - d) * s.pow(-w[9]) * (exp(w[10] * (1 - r)) - 1) * hard * easy)
+        val s1 = s * (1 + exp(w[8]) * (11 - d) * s.pow(-w[9]) * (exp(w[10] * (1 - r)) - 1) * hard * easy * pace)
         // A pass never shrinks the interval, and Hard < Good < Easy always differ by a day at least.
         var days = intervalFor(max(s1, s + 1) * scale)
         if (rating == Rating.HARD) days = max(1, min(days, max(state.intervalDays + 1, (state.intervalDays * 1.2).roundToInt())))

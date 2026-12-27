@@ -52,6 +52,7 @@ data class SessionStep(
         private val OWN_WORDS = mapOf(
             "fluency" to "One story, told three times",
             "diary" to "A few lines about your day",
+            "own-sentence" to "Words you know, in your own sentences",
             "reactions" to "React to what people tell you",
             DayPlan.REAL_ROUTE to "A podcast, the radio or a series",
             DayPlan.EAR_TEST_ROUTE to "How much of real speech you catch",

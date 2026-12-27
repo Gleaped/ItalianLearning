@@ -167,6 +167,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         container.tts.playSample(voice)
     }
     fun setDailyNewCards(v: Int) = update { repo.setDailyNewCards(v) }
+    fun setAdaptPace(v: Boolean) = update { repo.setAdaptPace(v) }
     fun setDesiredRetention(v: Int) = update { repo.setDesiredRetention(v) }
     fun setExamDate(epochDay: Long) = update { repo.setExamDate(epochDay) }
     fun setOwnGoal(value: String) = update { repo.setOwnGoal(value) }
@@ -764,6 +765,12 @@ private fun StudySettings(vm: SettingsViewModel, settings: Settings) {
             "go to 93 or 95 in the weeks before an exam.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    SwitchRow(
+        "Follow my memory",
+        "Ripasso learns from your answers how long words really stay with you, and asks sooner or later to fit.",
+        settings.adaptPace,
+        vm::setAdaptPace,
     )
     Text(
         if (settings.coreWordsPerDay == 0) "Core words: off" else "Core words added each day: ${settings.coreWordsPerDay}",
