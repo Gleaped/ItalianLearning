@@ -297,9 +297,10 @@ object DayPlan {
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val ASKING = SessionStep(StepKind.DRILL, "Fai tu le domande", 4, route = "asking")
     private val DESCRIBE = SessionStep(StepKind.DRILL, "Dillo con altre parole", 4, route = "describe")
+    private val INTERPRET = SessionStep(StepKind.DRILL, "Fai da interprete", 5, route = "interpret")
     private val MOVES = SessionStep(StepKind.DRILL, "La tua mossa", 4, route = "moves")
     private val RAPID = SessionStep(StepKind.DRILL, "A raffica", 3, route = "rapid")
-    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID)
+    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET)
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val OWN_WORDS = listOf(
@@ -417,6 +418,7 @@ object DayPlan {
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
             DESCRIBE.takeIf { d.level != StartLevel.A1.id },
             MOVES.takeIf { d.level != StartLevel.A1.id },
+            INTERPRET.takeIf { d.level != StartLevel.A1.id },
             RAPID.takeIf { d.level != StartLevel.A1.id },
             ASKING.takeIf { d.level != StartLevel.A1.id },
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },

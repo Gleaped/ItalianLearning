@@ -529,6 +529,9 @@ def capitalise(text: str) -> str:
 
 
 # What whoever guesses may say about any word: DescribingEngine.common.
+# What the Italian says when only part has come across, and when nothing has (Interpreting.common).
+INTERPRET_LINES = ["Sì? E poi?", "Come, scusi?"]
+
 DESCRIBE_LINES = [
     "Dimmi, che cosa cerchi?", "E adesso, che cosa cerchi?", "Ma allora lo sai già!", "Prova a dirmelo con altre parole.",
     "Mi arrendo! Che cos'è?", "Come, scusa?", "E a che cosa serve?", "Dove si trova, di solito?", "Com'è fatto?", "Di che cosa è fatto?",
@@ -601,6 +604,21 @@ def collect_practice(out: Lines):
             for e in p.get("extra", []):
                 for line in e["say"]:
                     out.add(line, voice)
+    # Fai da interprete: what the Italian says, in their own voice, and the ways to say Sam's lines (Interpreting.parse).
+    f = practice / "interpreter.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line[1:].split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                for common in INTERPRET_LINES:
+                    out.add(common, voice)
+            elif line.startswith(("<", "!")):
+                out.add(fields[0], voice)
+            elif line.startswith(">"):
+                for model in fields[2:]:
+                    out.add(model)
     # Dillo con altre parole: the words take turns between the woman and the man who guess (Describing.kt).
     f = practice / "describe.txt"
     if f.exists():

@@ -87,6 +87,7 @@ object WhatsNew {
         WhatsNewNote(114, "New: A raffica, eight sentences and one change, with no tapping: Oggi mangio a casa, ieri ho mangiato a casa. For the forms you know but do not yet have ready when you speak, from the passato prossimo to se l'avessi saputo."),
         WhatsNewNote(115, "New: three short lessons on keeping a conversation alive: a question from their own words (A2), getting round a missing word (B1), and Scusa se ti interrompo (B2). Find them in the course among the speaking units."),
         WhatsNewNote(116, "New, if you want it: Quattro chiacchiere, in Pratica, Parlare. Talk about anything with Giulia or Marco, played by a language model that runs on your phone. It is a download of about 2.5 or 3.5 GB, asked for once; after that it needs no connection and nothing you say leaves the phone. It keeps a talk going well, but it can be wrong about facts, so the corrections come from the app."),
+        WhatsNewNote(117, "New: Fai da interprete, in Pratica, Parlare. Your friend Sam speaks only English, the waiter, the doctor or the builder only Italian, and you speak for both. You hear Italian and tell Sam what it means; Sam says something and you put it into Italian your own way."),
     )
 
     /** The newest note the learner has not dismissed yet. */
