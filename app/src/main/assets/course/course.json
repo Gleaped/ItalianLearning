@@ -764,6 +764,33 @@
       "module": "b1-m4"
     },
     {
+      "id": "viv-b1",
+      "level": "B1",
+      "order": 18,
+      "title": "Casa, salute, lavoro",
+      "summary": "What you need to run a life in Italy: the rental contract, the bills, the family doctor, the school system, a job interview and a day at the office.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
+      "id": "cuo-b1",
+      "level": "B1",
+      "order": 19,
+      "title": "Volersi bene",
+      "summary": "The Italian you need with the people closest to you: love and affection, missing somebody, going out together, children, and what to say at births, weddings and graduations.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
+      "id": "chat-b1",
+      "level": "B1",
+      "order": 20,
+      "title": "Ci scriviamo!",
+      "summary": "Italian life runs on chat: the short forms, the group that never sleeps, the voice message of four minutes, and the full stop that sounds like a slap.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,
@@ -782,11 +809,47 @@
       "module": "b2-m2"
     },
     {
+      "id": "viv-b2",
+      "level": "B2",
+      "order": 13,
+      "title": "Quello che sanno tutti",
+      "summary": "What every Italian knows and nobody explains: football in everyday speech, Sanremo, the maturità, the dates that count, jokes, superstitions and lines from films.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
+      "id": "cuo-b2",
+      "level": "B2",
+      "order": 14,
+      "title": "Le cose difficili da dire",
+      "summary": "The conversations that scare even Italians: condolences, comforting somebody, jealousy and apologies, asking for a big favour, saying no to people you love, and drawing out an old person's memories.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
+      "id": "sol-b2",
+      "level": "B2",
+      "order": 15,
+      "title": "Soldi, lavoro, uffici",
+      "summary": "The papers of an Italian life: a payslip, working for yourself with an accountant, buying a home, a bump with the car, and a fine that isn't yours.",
+      "available": true,
+      "module": "b2-m4"
+    },
+    {
       "id": "sp-c1",
       "level": "C1",
       "order": 17,
       "title": "Registro e sfumature parlate",
       "summary": "Hear register and nuance, and speak with precision and fluency.",
+      "available": true,
+      "module": "c1-m3"
+    },
+    {
+      "id": "viv-c1",
+      "level": "C1",
+      "order": 18,
+      "title": "Citare senza saperlo",
+      "summary": "The quotations, headlines and wordplay that educated Italian runs on: Dante at the bar, Manzoni in politics, the palaces of Rome, puns, and how twenty-year-olds talk.",
       "available": true,
       "module": "c1-m3"
     },
@@ -1340,6 +1403,15 @@
       "module": "a2-m3"
     },
     {
+      "id": "viv-a2",
+      "level": "A2",
+      "order": 14,
+      "title": "Vivere qui",
+      "summary": "The first weeks in Italy: documents at the town hall, sorting the rubbish, the unwritten rules at the table, and the holidays when everything is shut.",
+      "available": true,
+      "module": "a2-m3"
+    },
+    {
       "id": "celi-14",
       "level": "CELI3",
       "order": 14,
@@ -1428,6 +1500,33 @@
       "summary": "4 listening texts at C1: Italian as it is spoken in Naples, Florence, Sicily and Sardinia, with questions.",
       "available": true,
       "module": "asc-c1"
+    },
+    {
+      "id": "lib-r-mossa-b1",
+      "level": "LET",
+      "order": 60,
+      "title": "Mossa in busta, prima parte",
+      "summary": "Part 1 of a story in twelve episodes, at B1 (about 249 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
+    },
+    {
+      "id": "lib-r-mossa-b2",
+      "level": "LET",
+      "order": 61,
+      "title": "Mossa in busta, seconda parte",
+      "summary": "Part 2 of a story in twelve episodes, at B2 (about 281 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
+    },
+    {
+      "id": "lib-r-mossa-c1",
+      "level": "LET",
+      "order": 62,
+      "title": "Mossa in busta, terza parte",
+      "summary": "Part 3 of a story in twelve episodes, at C1 (about 303 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
     }
   ],
   "modules": [
@@ -1548,8 +1647,8 @@
     {
       "id": "storia",
       "level": "LET",
-      "title": "Racconto a puntate",
-      "description": "Una storia in sedici puntate, da A1 a B2. Comincia dalla prima: ogni parte è un po' più ricca."
+      "title": "Racconti a puntate",
+      "description": "Due storie a puntate. «La chiave di ottone» va da A1 a B2, «Mossa in busta» da B1 a C1. Comincia ogni storia dalla prima parte."
     },
     {
       "id": "let-a1",

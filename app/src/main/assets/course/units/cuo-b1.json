@@ -1,0 +1,1093 @@
+{
+  "id": "cuo-b1",
+  "level": "B1",
+  "title": "Volersi bene",
+  "format": 2,
+  "module": "b1-m4",
+  "objective": "By the end you can tell people what they mean to you, say you miss them, ask somebody out, look after a child for an afternoon and find the right words at a celebration.",
+  "grammarFocus": "Indirect pronouns with voler bene and mancare, reciprocal si, diminutives, auguri per and congratulazioni per.",
+  "remedialUnitIds": [
+    "a2r-04",
+    "a2r-05"
+  ],
+  "vocabulary": [
+    {
+      "it": "voler bene a",
+      "en": "to love, to be fond of",
+      "example": "Voglio bene a mia sorella."
+    },
+    {
+      "it": "innamorarsi di",
+      "en": "to fall in love with",
+      "example": "Si è innamorato di una collega."
+    },
+    {
+      "it": "l'affetto",
+      "en": "affection",
+      "example": "Ti saluto con affetto."
+    },
+    {
+      "it": "mancare a",
+      "en": "to be missed by",
+      "example": "Mi manca la mia famiglia."
+    },
+    {
+      "it": "la nostalgia",
+      "en": "longing, homesickness",
+      "example": "Ho nostalgia di casa."
+    },
+    {
+      "it": "mettersi insieme",
+      "en": "to become a couple",
+      "example": "Si sono messi insieme a marzo."
+    },
+    {
+      "it": "lasciarsi",
+      "en": "to split up",
+      "example": "Si sono lasciati, ma sono rimasti amici."
+    },
+    {
+      "it": "il fidanzato",
+      "en": "boyfriend, fiancé",
+      "example": "Il fidanzato di Marta fa il cuoco."
+    },
+    {
+      "it": "la fidanzata",
+      "en": "girlfriend, fiancée",
+      "example": "La mia fidanzata abita a Torino."
+    },
+    {
+      "it": "il nascondiglio",
+      "en": "hiding place",
+      "example": "Questo è il mio nascondiglio segreto."
+    },
+    {
+      "it": "fare la nanna",
+      "en": "to go to sleep (child's word)",
+      "example": "È ora di fare la nanna."
+    },
+    {
+      "it": "la laurea",
+      "en": "degree, graduation",
+      "example": "Domani festeggiamo la laurea di Pietro."
+    },
+    {
+      "it": "gli sposi",
+      "en": "bride and groom",
+      "example": "Viva gli sposi!"
+    },
+    {
+      "it": "il neonato",
+      "en": "newborn",
+      "example": "Il neonato dorme tutto il giorno."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "cuo-b1-t1",
+      "rule": "Ti voglio bene",
+      "tip": "Voler bene goes with a: voglio bene a mia madre, le voglio bene. Bene never changes.",
+      "example": {
+        "it": "Ai miei nonni voglio un bene dell'anima.",
+        "en": "I love my grandparents with all my heart."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Marco è un amico vero: ___ voglio molto bene.",
+        "answers": [
+          "gli"
+        ],
+        "instruction": "Completa con il pronome."
+      }
+    },
+    {
+      "id": "cuo-b1-t2",
+      "rule": "Mi manchi",
+      "tip": "Turn the English round: the person you miss is the subject. Mi manchi: I miss you. Ti manco? Do you miss me?",
+      "example": {
+        "it": "Mi mancano i miei amici.",
+        "en": "I miss my friends."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Quando non ci sei, mi ___ (mancare, tu).",
+        "answers": [
+          "manchi"
+        ],
+        "instruction": "Completa con il presente."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "cuo-b1-l1",
+      "title": "Ti amo o ti voglio bene?",
+      "minutes": 10,
+      "goal": "You can tell friends, family and the love of your life what you feel, each with the right words.",
+      "takeaway": "Ti amo is for one person. Ti voglio bene is for everybody else you love.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il pronome.",
+          "sentence": "Scrivo a mia nonna. ___ scrivo ogni domenica.",
+          "answers": [
+            "Le"
+          ],
+          "explanation": "A mia nonna, indirect: le."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b1-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Due modi di amare",
+          "body": "English has one verb. Italian has two.\n\n| a chi | |\n|---|---|\n| al tuo amore | ==Ti amo.== |\n| a tua madre, a un amico | ==Ti voglio bene.== |\n| a una torta | ==La adoro!== |\n\nVoler bene goes with **a**: voglio bene **a** mio fratello, **gli** voglio bene.\n\n> A message between friends often ends **tvb**: ti voglio bene.",
+          "examples": [
+            {
+              "it": "Ti voglio un bene dell'anima.",
+              "en": "I love you to bits."
+            },
+            {
+              "it": "Sono pazza di lui.",
+              "en": "I'm crazy about him."
+            },
+            {
+              "it": "A Lucia vogliono bene tutti.",
+              "en": "Everybody loves Lucia."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b1-l1-e03",
+          "stage": "practise",
+          "instruction": "Che cosa dici?",
+          "buckets": [
+            "ti amo",
+            "ti voglio bene"
+          ],
+          "items": [
+            {
+              "text": "a tuo marito, a lume di candela",
+              "bucket": 0
+            },
+            {
+              "text": "a tua cugina che parte",
+              "bucket": 1
+            },
+            {
+              "text": "alla nonna, al telefono",
+              "bucket": 1
+            },
+            {
+              "text": "nella lettera che chiede di sposarti",
+              "bucket": 0
+            },
+            {
+              "text": "a un amico che ti ha aiutato",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Couples say ti voglio bene too: it's tenderness. But ti amo to a cousin makes the whole table look up."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa con il pronome.",
+          "sentence": "Mia sorella è terribile, ma ___ voglio bene.",
+          "answers": [
+            "le"
+          ],
+          "explanation": "Voler bene a lei: le voglio bene."
+        },
+        {
+          "type": "error_correction",
+          "id": "cuo-b1-l1-e05",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Amo molto i miei amici: li voglio bene.",
+          "answers": [
+            "Amo molto i miei amici: gli voglio bene.",
+            "Amo molto i miei amici: voglio loro bene."
+          ],
+          "explanation": "Voler bene a loro: gli voglio bene. Li is a direct object, and the object here is already bene."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b1-l1-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Hai finito con la valigia? — Quasi. Mamma, non piangere, vado solo a Bologna! — Lo so, lo so. Chiamami quando arrivi. — Ti chiamo, promesso. Ti voglio bene. — Anch'io, tesoro. Hai preso il maglione?",
+          "question": "Come risponde la mamma all'affetto del figlio?",
+          "options": [
+            "Con le lacrime e un regalo.",
+            "Con un lungo discorso.",
+            "Con parole dolci e una domanda pratica."
+          ],
+          "answer": 2,
+          "explanation": "Hai preso il maglione? In a family, this too means ti voglio bene."
+        },
+        {
+          "type": "translate",
+          "id": "cuo-b1-l1-e07",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "I love my brother.",
+          "answers": [
+            "Voglio bene a mio fratello."
+          ],
+          "explanation": "Voler bene a. Amo mio fratello isn't wrong, but it sounds like a poem.",
+          "also": [
+            "[Voglio bene a|Voglio molto bene a|Amo|Io voglio bene a] mio fratello"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b1-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ti voglio bene, anche quando non te lo dico.",
+          "translation": "I love you, even when I don't tell you."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b1-l1-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Tua zia ti accompagna alla stazione. Il treno parte tra cinque minuti.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, hai tutto? I panini, l'acqua, il caricatore?"
+            },
+            {
+              "speaker": "you",
+              "text": "Sì, zia, ho tutto. Grazie di questi giorni.",
+              "hint": "Rassicurala e ringrazia.",
+              "keywords": [
+                "sì|tutto|grazie|bellissimi|bene|preso"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ma figurati! La casa è vuota senza di te. Quando torni?"
+            },
+            {
+              "speaker": "you",
+              "text": "Torno presto, a Pasqua. Mi mancherai!",
+              "hint": "Di' quando torni e una cosa gentile.",
+              "keywords": [
+                "presto|torno|pasqua|natale|estate|mese|settimana|mancherai|manchi|appena"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Anche tu, tanto. Dai, sali, che parte!"
+            },
+            {
+              "speaker": "you",
+              "text": "Ciao, zia. Ti voglio bene!",
+              "hint": "Salutala con affetto.",
+              "keywords": [
+                "bene|bacio|baci|abbraccio|ciao|affetto|voglio"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Anch'io, amore! E mangia qualcosa di caldo!"
+            }
+          ],
+          "explanation": "Italians call nieces, nephews, children and sometimes customers amore or tesoro. It costs nothing and it warms."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b1-l1-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Parla di una persona a cui vuoi bene: chi è, com'è, che cosa fate insieme e perché è importante per te.",
+          "keywords": [
+            "bene|affetto|importante|adoro|amo",
+            "è|ha|sa|fa",
+            "insieme|sempre|quando|perché"
+          ],
+          "modelAnswer": "Vi parlo di Teresa. Non è della mia famiglia, ma è come se lo fosse. Ci conosciamo da vent'anni e ci sentiamo quasi ogni giorno. Lei parla tantissimo, io ascolto, e poi facciamo il contrario. Quando ho un problema non mi dà consigli: mi porta una torta. Le voglio un bene dell'anima, perché con lei non devo spiegare niente."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b1-l2",
+      "title": "Mi manchi",
+      "minutes": 10,
+      "goal": "You can say you miss somebody, stay close from far away and talk about home.",
+      "takeaway": "Mi manchi: you are missing to me. The person you miss does the work.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il presente.",
+          "sentence": "Mi piacciono i tuoi messaggi. E a te ___ (piacere) i miei?",
+          "answers": [
+            "piacciono"
+          ],
+          "explanation": "I miei messaggi, plural: piacciono. Mancare works the same way."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Mancare",
+          "body": "Like piacere, turned round: what you miss is the subject.\n\n| English | italiano |\n|---|---|\n| I miss you | ==mi manchi== |\n| do you miss me? | ==ti manco?== |\n| she misses her friends | ==le mancano== gli amici |\n| I missed you | ==mi sei mancato / mancata== |\n\n> Missed a train? That's **perdere**: ho perso il treno.",
+          "examples": [
+            {
+              "it": "Mi manca il mare.",
+              "en": "I miss the sea."
+            },
+            {
+              "it": "Ci siamo mancati.",
+              "en": "We missed each other."
+            },
+            {
+              "it": "Non vedo l'ora di rivederti.",
+              "en": "I can't wait to see you again."
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l2-e03",
+          "stage": "practise",
+          "instruction": "Completa con il presente.",
+          "sentence": "Da quando vivo qui, mi ___ (mancare) i pranzi della domenica.",
+          "answers": [
+            "mancano"
+          ],
+          "explanation": "I pranzi, plural: mi mancano."
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b1-l2-e04",
+          "stage": "practise",
+          "instruction": "Dillo con mancare.",
+          "source": "Sento la tua mancanza.",
+          "cue": "Mi…",
+          "answers": [
+            "Mi manchi.",
+            "Mi manchi tu."
+          ],
+          "explanation": "Tu is the subject: manchi."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b1-l2-e05",
+          "stage": "practise",
+          "instruction": "«Mi manca» o «ho perso»?",
+          "buckets": [
+            "mancare",
+            "perdere"
+          ],
+          "items": [
+            {
+              "text": "un amico lontano",
+              "bucket": 0
+            },
+            {
+              "text": "l'autobus delle otto",
+              "bucket": 1
+            },
+            {
+              "text": "il profumo di casa",
+              "bucket": 0
+            },
+            {
+              "text": "le chiavi",
+              "bucket": 1
+            },
+            {
+              "text": "la partita di ieri in televisione",
+              "bucket": 1
+            },
+            {
+              "text": "i nonni",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Mi manca what I'd like to have near me; ho perso what I didn't catch or can't find."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b1-l2-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Mi senti? — Sì, ma non ti vedo. — Aspetta… adesso? — Eccoti! Hai tagliato i capelli! — Due settimane fa. Vedi da quanto non mi chiami? — Hai ragione, scusa. Mi sei mancata.",
+          "question": "Perché l'uomo chiede scusa?",
+          "options": [
+            "Non chiama da un po'.",
+            "Il telefono non funziona.",
+            "Non gli piacciono i capelli."
+          ],
+          "answer": 0,
+          "explanation": "Vedi da quanto non mi chiami? You see how long you haven't called me? A reproach, and an affectionate one."
+        },
+        {
+          "type": "translate",
+          "id": "cuo-b1-l2-e07",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "Do you miss your city?",
+          "answers": [
+            "Ti manca la tua città?",
+            "Le manca la Sua città?"
+          ],
+          "explanation": "La tua città is the subject: ti manca.",
+          "also": [
+            "[Ti manca|A te manca] la tua città",
+            "La tua città ti manca"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b1-l2-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Mi manchi. Non vedo l'ora di rivederti.",
+          "translation": "I miss you. I can't wait to see you again."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b1-l2-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Videochiamata con un amico italiano che non vedi da mesi.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ma guarda chi si vede! Allora, come stai laggiù?"
+            },
+            {
+              "speaker": "you",
+              "text": "Bene, ma mi mancate tutti!",
+              "hint": "Di' come stai e che senti la loro mancanza.",
+              "keywords": [
+                "bene|male|insomma|manchi|mancate|manca|mancano|nostalgia"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Anche tu ci manchi. Il giovedì, senza di te, non è lo stesso. Che cosa ti manca di più?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi manca il caffè al bar con voi, la mattina.",
+              "hint": "Racconta una cosa che ti manca.",
+              "keywords": [
+                "manca|mancano|caffè|mare|cibo|pizza|sole|bar|voi|chiacchiere"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Te lo tengo in caldo. Quando torni a trovarci?"
+            },
+            {
+              "speaker": "you",
+              "text": "Spero a giugno. Non vedo l'ora!",
+              "hint": "Di' quando speri di tornare.",
+              "keywords": [
+                "spero|presto|giugno|luglio|agosto|estate|primavera|natale|anno|ora|mese"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Segno tutto sul calendario, eh! Un abbraccio forte."
+            }
+          ],
+          "explanation": "Un abbraccio is how most calls and messages between friends end. Nobody has to be near enough for a real one."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b1-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Sei lontano da casa. Lascia un messaggio vocale a una persona cara: di' come stai, che cosa ti manca e quando vi vedrete.",
+          "keywords": [
+            "manca|mancano|manchi|mancate|nostalgia",
+            "sto|va|bene|tutto",
+            "torno|vediamo|vedremo|presto|ora|quando"
+          ],
+          "modelAnswer": "Ciao! Ti mando un messaggio perché ho sentito la nostra canzone alla radio e ho pensato a te. Qui va tutto bene: il lavoro mi piace e la gente è gentile. Però mi mancano le nostre serate, e mi manca perfino la tua cucina! Torno il venti dicembre e resto due settimane. Non vedo l'ora. Un bacio grande!"
+        }
+      ]
+    },
+    {
+      "id": "cuo-b1-l3",
+      "title": "Ci mettiamo insieme?",
+      "minutes": 10,
+      "goal": "You can invite somebody out, say yes or no kindly, and tell the story of a couple.",
+      "takeaway": "Uscire insieme, mettersi insieme, lasciarsi, tornare insieme: most love stories fit in four verbs.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il passato prossimo.",
+          "sentence": "Io e Paola ___ (conoscersi) al mare due anni fa.",
+          "answers": [
+            "ci siamo conosciuti",
+            "ci siamo conosciute"
+          ],
+          "explanation": "Reflexive with essere: ci siamo conosciuti, or conosciute for two women."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Una storia in cinque verbi",
+          "body": "| italiano | |\n|---|---|\n| ==piacersi== | to like each other |\n| ==uscire insieme== | to go out |\n| ==mettersi insieme== | to become a couple |\n| ==lasciarsi== | to split up |\n| ==tornare insieme== | to get back together |\n\nTo ask: **Ti va di…?** To say no and stay kind: **Sei molto gentile, ma…**\n\n> Fidanzato can mean engaged, but today it's mostly just boyfriend. Il mio **ragazzo**, la mia **ragazza** are the same, a little lighter.",
+          "examples": [
+            {
+              "it": "Ti va di uscire sabato?",
+              "en": "Do you feel like going out on Saturday?"
+            },
+            {
+              "it": "Stanno insieme da tre anni.",
+              "en": "They've been together for three years."
+            },
+            {
+              "it": "Ci siamo lasciati, ma siamo amici.",
+              "en": "We split up, but we're friends."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "cuo-b1-l3-e03",
+          "stage": "practise",
+          "instruction": "Abbina il momento della storia.",
+          "pairs": [
+            {
+              "left": "si sono piaciuti",
+              "right": "la prima sera, alla festa"
+            },
+            {
+              "left": "sono usciti insieme",
+              "right": "un cinema e una pizza"
+            },
+            {
+              "left": "si sono messi insieme",
+              "right": "adesso sono una coppia"
+            },
+            {
+              "left": "si sono lasciati",
+              "right": "ognuno per la sua strada"
+            },
+            {
+              "left": "sono tornati insieme",
+              "right": "un'altra possibilità"
+            }
+          ],
+          "explanation": "All of them with essere, so all of them agree: si sono lasciati, si sono lasciate."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l3-e04",
+          "stage": "practise",
+          "instruction": "Completa con il verbo stare.",
+          "sentence": "Giulio e Anna ___ insieme da sei anni.",
+          "answers": [
+            "stanno"
+          ],
+          "explanation": "Stare insieme: to be a couple. The present, because it's still true."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b1-l3-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Una persona simpatica ti chiede di uscire, ma non ti interessa. Che cosa rispondi?",
+          "options": [
+            "Forse, vediamo, magari un giorno, chissà!",
+            "Ma figurati, con te?",
+            "Ti ringrazio, ma preferisco che restiamo amici."
+          ],
+          "answer": 2,
+          "explanation": "Clear and kind. Vediamo means no to an Italian, but it can take weeks to understand."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b1-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ma tu e Davide state ancora insieme? — No, ci siamo lasciati a settembre. — Oh, mi dispiace. — No, guarda, meglio così. E poi… — E poi? — E poi ieri mi ha scritto, e stasera andiamo a cena.",
+          "question": "A che punto è la storia?",
+          "options": [
+            "È finita per sempre.",
+            "Si sposano a settembre.",
+            "Forse ricomincia."
+          ],
+          "answer": 2,
+          "explanation": "E poi… Whenever somebody stops there, ask: e poi?"
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b1-l3-e07",
+          "stage": "practise",
+          "instruction": "Chiedilo in modo più leggero.",
+          "source": "Vuoi venire al cinema con me?",
+          "cue": "Ti va…",
+          "answers": [
+            "Ti va di venire al cinema con me?",
+            "Ti va di andare al cinema con me?"
+          ],
+          "explanation": "Ti va di + infinitive: lighter than vuoi, and easier to refuse."
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b1-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ti va di bere qualcosa, uno di questi giorni?",
+          "translation": "Do you feel like having a drink one of these days?"
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b1-l3-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Alla fine del corso di ballo parli con una persona che ti piace.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Però, quanti progressi! Il mese scorso mi pestavi i piedi."
+            },
+            {
+              "speaker": "you",
+              "text": "Merito tuo! Senti, ti va di bere qualcosa?",
+              "hint": "Scherza e invitala a bere qualcosa.",
+              "keywords": [
+                "va|vuoi|bere|caffè|aperitivo|uscire|andiamo|gelato|cena"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Stasera non posso, domani mi alzo alle sei. Un'altra volta?"
+            },
+            {
+              "speaker": "you",
+              "text": "Certo! Magari sabato? C'è un posto carino qui vicino.",
+              "hint": "Proponi un altro giorno.",
+              "keywords": [
+                "sabato|domenica|venerdì|domani|quando|magari|giorno|settimana|certo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sabato va benissimo. Però scelgo io la musica!"
+            },
+            {
+              "speaker": "you",
+              "text": "D'accordo. Alle otto davanti alla scuola?",
+              "hint": "Accetta e di' ora e posto.",
+              "keywords": [
+                "alle|ore|davanti|d'accordo|perfetto|va bene|dove|sette|otto|nove"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Perfetto. E lascia a casa quelle scarpe!"
+            }
+          ],
+          "explanation": "Un'altra volta can be a polite no. When it's followed by a real day, it's a yes."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b1-l3-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta come si è conosciuta una coppia: i tuoi genitori, due amici o due personaggi di un film.",
+          "keywords": [
+            "conosciuti|conosciute|incontrati|incontrate|visti",
+            "poi|dopo|allora|alla fine",
+            "insieme|sposati|innamorati|lasciati|usciti|piaciuti"
+          ],
+          "modelAnswer": "I miei nonni si sono conosciuti su un treno, nel sessantuno. Lui le ha chiesto se il posto era libero, e il vagone era vuoto. Hanno parlato fino a Firenze. Poi si sono scritti per un anno, perché abitavano lontano. Alla fine lui è arrivato con una valigia e un mazzo di fiori. Si sono sposati a giugno, e litigano ancora per il finestrino."
+        }
+      ]
+    },
+    {
+      "id": "cuo-b1-l4",
+      "title": "Con i bambini",
+      "minutes": 10,
+      "goal": "You can play with an Italian child, explain a game, stop a disaster and tell them it's bedtime.",
+      "takeaway": "Giochiamo a…? Facciamo che io ero… Attento! And at nine: a nanna.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperativo.",
+          "sentence": "Luca, ___ (mettersi) le scarpe!",
+          "answers": [
+            "mettiti"
+          ],
+          "explanation": "Tu imperative with the pronoun attached: mettiti."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "La lingua dei piccoli",
+          "body": "| ai bambini si dice | |\n|---|---|\n| ==la nanna== | sleep |\n| ==la pappa== | food |\n| ==la bua== | something that hurts |\n| ==il ciuccio== | dummy, pacifier |\n\nEverything gets smaller: man**ina**, pied**ino**, minest**rina**. Games of pretend use the imperfetto: **Facciamo che io ero il drago!**\n\n> No with tu is **non** + infinitive: **non toccare, non correre**.",
+          "examples": [
+            {
+              "it": "Giochiamo a nascondino?",
+              "en": "Shall we play hide-and-seek?"
+            },
+            {
+              "it": "Tocca a te!",
+              "en": "Your turn!"
+            },
+            {
+              "it": "Chi arriva ultimo lava i piatti!",
+              "en": "Last one there does the dishes!"
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l4-e03",
+          "stage": "practise",
+          "instruction": "Completa come direbbe un bambino.",
+          "sentence": "Facciamo che io ___ (essere) il pirata e tu la nave!",
+          "answers": [
+            "ero"
+          ],
+          "explanation": "In games of pretend children use the imperfetto: io ero, tu eri."
+        },
+        {
+          "type": "transform",
+          "id": "cuo-b1-l4-e04",
+          "stage": "practise",
+          "instruction": "Dillo con l'imperativo.",
+          "source": "Non devi toccare il forno.",
+          "cue": "Non…",
+          "answers": [
+            "Non toccare il forno!",
+            "Non toccare il forno."
+          ],
+          "explanation": "Negative imperative with tu: non + infinitive."
+        },
+        {
+          "type": "match_pairs",
+          "id": "cuo-b1-l4-e05",
+          "stage": "practise",
+          "instruction": "Abbina il gioco alla regola.",
+          "pairs": [
+            {
+              "left": "nascondino",
+              "right": "uno conta, gli altri spariscono"
+            },
+            {
+              "left": "acchiapparella",
+              "right": "si corre e ci si tocca"
+            },
+            {
+              "left": "un due tre stella",
+              "right": "chi si muove torna indietro"
+            },
+            {
+              "left": "le belle statuine",
+              "right": "si resta fermi"
+            },
+            {
+              "left": "il gioco dell'oca",
+              "right": "si tira il dado"
+            }
+          ],
+          "explanation": "Every region has its own name for tag: acchiapparella, ce l'hai, guardie e ladri…"
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b1-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Zio, giochiamo a nascondino? — Va bene. Chi conta? — Conti tu! Fino a venti, e non guardare! — Uno, due, tre… — Zio! — Che c'è? — Dove mi nascondo?",
+          "question": "Perché la scena fa ridere?",
+          "options": [
+            "Non c'è posto per nascondersi in casa.",
+            "Lo zio conta troppo in fretta.",
+            "La bambina chiede aiuto a chi deve cercarla."
+          ],
+          "answer": 2,
+          "explanation": "Conti tu, conta lui: contare is to count. Dove mi nascondo? is a question for anybody but the uncle."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "cuo-b1-l4-e07",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Lavati i denti e poi a nanna!",
+          "answers": [
+            "Lavati i denti e poi a nanna!"
+          ],
+          "explanation": "Lavati i denti: wash your teeth, with the article. A nanna: off to bed."
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b1-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ancora cinque minuti, e poi si va a dormire.",
+          "translation": "Five more minutes, and then it's bedtime."
+        },
+        {
+          "type": "roleplay",
+          "id": "cuo-b1-l4-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Stasera guardi tu il figlio di un'amica. Ha sei anni e non ha sonno.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Non voglio dormire! Giochiamo ancora?"
+            },
+            {
+              "speaker": "you",
+              "text": "Va bene, ma solo cinque minuti. A che cosa giochiamo?",
+              "hint": "Metti un limite e chiedi a che cosa.",
+              "keywords": [
+                "minuti|cinque|dieci|ultimo|ultima|poi|cosa|gioco|giochiamo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "A draghi! Facciamo che tu eri il drago e io scappavo!"
+            },
+            {
+              "speaker": "you",
+              "text": "Eccomi! Sono il drago e ho una fame terribile!",
+              "hint": "Fai il drago!",
+              "keywords": [
+                "drago|fame|mangio|prendo|scappa|arrivo|fuoco|paura"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Aiuto! Non mi prendi! Ancora, ancora!"
+            },
+            {
+              "speaker": "you",
+              "text": "No, basta, adesso il drago va a dormire. E anche tu!",
+              "hint": "Porta il drago, e il bambino, a letto.",
+              "keywords": [
+                "dormire|nanna|letto|basta|stanco|storia|favola|denti"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Uffa… Però mi racconti una storia? Quella del drago che non voleva dormire."
+            }
+          ],
+          "explanation": "Children are the best partners there are: they repeat everything, they never correct you, and they always want one more."
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b1-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Spiega a un bambino le regole di un gioco facile: quanti giocano, che cosa si fa e chi vince.",
+          "keywords": [
+            "si|devi|dovete|bisogna",
+            "prima|poi|quando",
+            "vince|perde|vinci|tocca|ultimo|primo"
+          ],
+          "modelAnswer": "Allora, ascolta bene. Si gioca in tre o più. Uno si mette davanti al muro, chiude gli occhi e dice: un, due, tre, stella! Gli altri intanto camminano. Quando lui si gira, tutti devono stare fermi come statue. Chi si muove torna indietro. Vince chi arriva per primo al muro. Hai capito? Dai, comincia tu!"
+        }
+      ]
+    },
+    {
+      "id": "cuo-b1-l5",
+      "title": "Le parole giuste per una festa",
+      "minutes": 10,
+      "goal": "You can congratulate people on a baby, a wedding, a degree or a new job, by voice and on a card.",
+      "takeaway": "Auguri for what comes, congratulazioni or complimenti for what has been done.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperativo.",
+          "sentence": "Domani è il compleanno di Sara: ___ (noi, farle) una sorpresa!",
+          "answers": [
+            "facciamole"
+          ],
+          "explanation": "Noi imperative with the pronoun attached: facciamole."
+        },
+        {
+          "type": "grammar_note",
+          "id": "cuo-b1-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Auguri, congratulazioni, complimenti",
+          "body": "| quando | si dice |\n|---|---|\n| compleanno, Natale | ==Auguri!== |\n| una nascita, un matrimonio | ==Auguri! Congratulazioni!== |\n| una laurea, un lavoro | ==Congratulazioni!== |\n| un piatto, un vestito | ==Complimenti!== |\n| prima di un esame | ==In bocca al lupo!== |\n\n> A **fiocco** on a door, pink or light blue, means a baby has arrived. **Confetti** aren't paper: they're sugared almonds, white for weddings, red for a degree.",
+          "examples": [
+            {
+              "it": "Congratulazioni per la laurea!",
+              "en": "Congratulations on your degree!"
+            },
+            {
+              "it": "Tanti auguri di buon compleanno!",
+              "en": "Happy birthday!"
+            },
+            {
+              "it": "Vi auguro ogni felicità.",
+              "en": "I wish you every happiness."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "cuo-b1-l5-e03",
+          "stage": "practise",
+          "instruction": "Che cosa dici?",
+          "buckets": [
+            "auguri",
+            "congratulazioni",
+            "complimenti"
+          ],
+          "items": [
+            {
+              "text": "Compie quarant'anni.",
+              "bucket": 0
+            },
+            {
+              "text": "Si è laureata ieri.",
+              "bucket": 1
+            },
+            {
+              "text": "Ha cucinato un risotto perfetto.",
+              "bucket": 2
+            },
+            {
+              "text": "È la vigilia di Natale.",
+              "bucket": 0
+            },
+            {
+              "text": "L'hanno assunto!",
+              "bucket": 1
+            },
+            {
+              "text": "Che bella giacca!",
+              "bucket": 2
+            }
+          ],
+          "explanation": "Weddings and babies take both auguri and congratulazioni: something has happened, and something begins."
+        },
+        {
+          "type": "gap_fill",
+          "id": "cuo-b1-l5-e04",
+          "stage": "practise",
+          "instruction": "Completa con la preposizione.",
+          "sentence": "Congratulazioni ___ il nuovo lavoro!",
+          "answers": [
+            "per"
+          ],
+          "explanation": "Congratulazioni per, auguri per: what the good words are for."
+        },
+        {
+          "type": "listen_choose",
+          "id": "cuo-b1-l5-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "C'è un fiocco rosa sulla porta dei Ferri! — Davvero? È nata? — Stanotte. Tre chili e mezzo, si chiama Emma. — Che bello! Dobbiamo portare qualcosa. — Sì, ma non i fiori: portiamo delle lasagne.",
+          "question": "Che cosa è successo ai vicini?",
+          "options": [
+            "Hanno aperto un ristorante.",
+            "Si sono sposati stanotte.",
+            "Hanno avuto una bambina."
+          ],
+          "answer": 2,
+          "explanation": "Fiocco rosa: a girl. And with a newborn in the house, lasagne are worth more than roses."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "cuo-b1-l5-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "A un matrimonio qualcuno alza il bicchiere e grida «Viva gli sposi!». Che cosa fai?",
+          "options": [
+            "Rispondi «Viva!» e bevi.",
+            "Resti in silenzio per rispetto.",
+            "Dici «Grazie, altrettanto!» e ti siedi."
+          ],
+          "answer": 0,
+          "explanation": "Viva! And if everybody shouts bacio, bacio, the couple has to kiss."
+        },
+        {
+          "type": "translate",
+          "id": "cuo-b1-l5-e07",
+          "stage": "practise",
+          "instruction": "Traduci.",
+          "direction": "en_it",
+          "source": "Congratulations on your wedding!",
+          "answers": [
+            "Congratulazioni per il vostro matrimonio!",
+            "Auguri per il vostro matrimonio!",
+            "Congratulazioni per il matrimonio!"
+          ],
+          "explanation": "Per + the reason. Vostro, because there are two of them.",
+          "also": [
+            "[Congratulazioni|Auguri|Tanti auguri] per [il vostro|il tuo|il] matrimonio"
+          ]
+        },
+        {
+          "type": "shadow",
+          "id": "cuo-b1-l5-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Congratulazioni! Te lo meriti proprio.",
+          "translation": "Congratulations! You really deserve it."
+        },
+        {
+          "type": "free_write",
+          "id": "cuo-b1-l5-e09",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Una coppia di amici si sposa. Scrivi un biglietto: fai gli auguri, ricorda un momento passato insieme e augura qualcosa per il futuro.",
+          "minWords": 40,
+          "checklist": [
+            "Ho cominciato con «Cari…» e i nomi",
+            "Ho ricordato un momento",
+            "Ho augurato qualcosa per il futuro",
+            "Ho firmato con affetto"
+          ],
+          "modelAnswer": "Cari Marta e Luigi,\nfinalmente! Mi ricordo ancora la sera in cui vi siete conosciuti: Luigi ha rovesciato il vino e Marta ha riso per un'ora. Da allora non avete più smesso, né Luigi di rovesciare, né Marta di ridere. Vi auguro una casa piena di amici, di musica e di bicchieri robusti. Vi voglio bene.\nUn abbraccio forte"
+        },
+        {
+          "type": "speak_respond",
+          "id": "cuo-b1-l5-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Fai un piccolo brindisi per un amico che si è laureato: congratulati, racconta qualcosa di lui e augura il meglio.",
+          "keywords": [
+            "congratulazioni|complimenti|bravo|auguri|brindiamo|brindisi",
+            "ricordo|sempre|quando|anni|studiato|esame",
+            "auguro|futuro|spero|salute|viva|cin cin"
+          ],
+          "modelAnswer": "Un momento di attenzione, per favore! Vorrei fare un brindisi a Pietro. Congratulazioni, dottore! Mi ricordo quando studiava in cucina, di notte, con il frigorifero aperto per non addormentarsi. Ci ha messo sette anni, ma quanti anni divertenti! Ti auguro un lavoro che ti piaccia e un frigorifero sempre pieno. Alziamo i bicchieri: a Pietro!"
+        }
+      ]
+    }
+  ]
+}

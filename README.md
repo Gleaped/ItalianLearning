@@ -200,6 +200,43 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the
   small words and endings that listening alone lets slip.
+- **La tua vita in italiano** — on Oggi and in Progressi: 28 moments from A1 to C1 (the usual coffee, signing for a flat,
+  a speech in front of everybody). Each has its story, three lines to have ready, the lessons it needs, a scene to
+  rehearse it in and a task for real life (`assets/life/moments.json`, written by `tools/authoring/vita.py`).
+- **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
+  help, check it, then tell it aloud with keywords, with a thread and at last with nothing, at growing intervals
+  (`assets/life/stories.json`, `tools/authoring/storie.py`).
+- **Una lettera dal futuro** — in La tua vita in italiano: the learner, a few years on, writes about the life they have
+  now. Each part is in English until its moment is within reach, and in Italian from then on.
+- **A questo ritmo** — also there: the month in which each level ends at the pace of the last four weeks (`Pace`).
+- **Tra te e te** — in Pratica → Parlare: two minutes of thinking in Italian about what is around you, in ten everyday
+  places (`assets/life/pensieri.json`, `tools/authoring/pensieri.py`).
+- **La posta** — eight people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
+  C1. You answer, the app wonders about questions you may have missed, checks the Italian, and they write back
+  (`assets/life/posta.json`, `tools/authoring/posta.py`).
+- **A due** — in Pratica → Parlare: five games for the learner and an Italian beside them, one phone between the two,
+  with a page in Italian for the guest and a sentence to keep at the end (`assets/life/adue.json`, `tools/authoring/adue.py`).
+- **Mossa in busta** — a second serial story after La chiave di ottone: twelve episodes from B1 to C1
+  (`lib-r-mossa-*`, `tools/authoring/mossa.py`).
+- **Vivere in Italia** — four units (`viv-a2`, `viv-b1`, `viv-b2`, `viv-c1`, 22 lessons) on daily life and shared
+  culture: documents, rubbish, contracts, bills, doctors, interviews, then football images, Sanremo, the maturità,
+  jokes, films, quotations, headlines and slang (`tools/authoring/vivere/`).
+- **Volersi bene, Le cose difficili da dire** — two units (`cuo-b1`, `cuo-b2`, ten lessons) for the people closest to you:
+  affection, missing somebody, going out, children, celebrations, condolences, comfort, apologies, saying no.
+- **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
+  yourself, buying a home, a bump with the car, a fine that isn't yours.
+- **Ci scriviamo!** — unit `chat-b1`, four lessons on Italian in chat: short forms, groups, voice messages, tone.
+- **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
+  car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
+- **Al bivio** — in Pratica → Leggere e ascoltare: five stories (A1 to C1) in which the reader decides what happens
+  next, with twenty-five endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
+- **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
+  says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
+  `tools/authoring/fornelli.py`).
+- **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
+  its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
+  Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,
+  `tools/dictionary/sentences.py`).
 - **Prompt first in the Palestra** — in Trappole (write), Pronomi, Preposizioni and Dare del Lei a wrong answer
   first gets a hint ("one word, starts with “d”") and one more try; only then is the answer shown. Right on the
   second try isn't counted as right first time, and the item still comes back soon.

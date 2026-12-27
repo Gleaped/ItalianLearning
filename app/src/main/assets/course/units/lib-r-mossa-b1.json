@@ -1,0 +1,787 @@
+{
+  "id": "lib-r-mossa-b1",
+  "level": "LET",
+  "title": "Mossa in busta, prima parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «Mossa in busta» (livello B1).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e quello che non dicono.",
+  "lessons": [
+    {
+      "id": "lib-r-mossa-b1-l1",
+      "title": "1. La busta",
+      "minutes": 8,
+      "goal": "Comincia qui: una storia in dodici puntate.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b1-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "1. La busta",
+          "passage": "Irene guida l'ultimo autobus della notte. Ha trentadue anni, abita a Genova da sempre e questo lavoro le piace, soprattutto dopo mezzanotte: la città è vuota, il mare è una riga nera e nessuno le chiede se si è fermata allo stop.\n\nGiovedì sera, al capolinea, ha spento il motore e ha fatto il giro dei sedili, come tutte le notti. La gente dimentica di tutto. In sei anni ha trovato ombrelli, una dentiera, un violino e perfino una tartaruga, che adesso abita a casa sua e si chiama Multa.\n\nQuesta volta, sull'ultimo sedile in fondo, c'era una busta bianca. Sopra non c'era scritto nessun nome, solo un numero: 36, la linea dell'autobus.\n\nIrene l'ha girata due volte tra le mani. Non era chiusa bene. «Se la porto all'ufficio oggetti smarriti,» ha pensato «la buttano via domani.» Così l'ha aperta.\n\nDentro c'era un foglio con un disegno: un quadrato con sessantaquattro caselle, e sulle caselle dei piccoli segni a matita, re, regine, cavalli. Era una partita a scacchi, a metà. E sotto, in una scrittura elegante e un po' tremante, c'erano tre parole:\n\n«Riprendiamo? Tocca a te.»\n\nIrene si è seduta. Suo nonno le aveva insegnato a giocare quando aveva sette anni, e da quando lui era morto non aveva più toccato una scacchiera. Ha guardato il disegno a lungo. Il bianco era nei guai, ma non era ancora perduto.\n\nPoi ha guardato l'autobus vuoto. Chi giocava a scacchi con un autobus?",
+          "questions": [
+            {
+              "question": "Perché a Irene piace il suo lavoro?",
+              "options": [
+                "Conosce molti passeggeri",
+                "Finisce presto",
+                "Di notte la città è tranquilla",
+                "Guadagna molto bene"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa è Multa?",
+              "options": [
+                "Una collega",
+                "Un autobus",
+                "Una busta",
+                "Una tartaruga"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa c'era nella busta?",
+              "options": [
+                "Una lettera d'amore",
+                "Una partita non finita",
+                "Dei soldi",
+                "Un biglietto dell'autobus"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Chi ha insegnato gli scacchi a Irene?",
+              "options": [
+                "Un collega",
+                "Un passeggero",
+                "Il nonno",
+                "Nessuno"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b1-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Irene ___ l'ultimo autobus ___ notte. Ha trentadue anni, abita a Genova da ___ e questo ___ le piace, soprattutto dopo mezzanotte: la città è vuota, il mare è una riga nera e ___ le chiede se si è fermata allo stop.",
+          "gaps": [
+            {
+              "answers": [
+                "guida"
+              ],
+              "options": [
+                "della",
+                "sempre",
+                "lavoro",
+                "guida",
+                "nessuno"
+              ]
+            },
+            {
+              "answers": [
+                "della"
+              ],
+              "options": [
+                "della",
+                "sempre",
+                "lavoro",
+                "guida",
+                "nessuno"
+              ]
+            },
+            {
+              "answers": [
+                "sempre"
+              ],
+              "options": [
+                "della",
+                "sempre",
+                "lavoro",
+                "guida",
+                "nessuno"
+              ]
+            },
+            {
+              "answers": [
+                "lavoro"
+              ],
+              "options": [
+                "della",
+                "sempre",
+                "lavoro",
+                "guida",
+                "nessuno"
+              ]
+            },
+            {
+              "answers": [
+                "nessuno"
+              ],
+              "options": [
+                "della",
+                "sempre",
+                "lavoro",
+                "guida",
+                "nessuno"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l1-c1",
+          "stage": "learn",
+          "front": "il capolinea",
+          "back": "last stop, terminus",
+          "example": "Giovedì sera, al capolinea, ha spento il motore e ha fatto il giro dei sedili, come tutte le notti."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l1-c2",
+          "stage": "learn",
+          "front": "la busta",
+          "back": "envelope",
+          "example": "Questa volta, sull'ultimo sedile in fondo, c'era una busta bianca."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l1-c3",
+          "stage": "learn",
+          "front": "la scacchiera",
+          "back": "chessboard",
+          "example": "Da anni non toccava una scacchiera."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l1-c4",
+          "stage": "learn",
+          "front": "essere nei guai",
+          "back": "to be in trouble",
+          "example": "Il bianco era nei guai."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b1-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa faresti tu con la busta? Perché?",
+          "keywords": [
+            "la busta|la lascerei|la porterei|risponderei|aprirei|farei",
+            "perché|così"
+          ],
+          "modelAnswer": "Io farei come Irene: la aprirei. Poi risponderei alla mossa e lascerei la busta sullo stesso sedile, perché sono troppo curiosa."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b1-l2",
+      "title": "2. La risposta",
+      "minutes": 8,
+      "goal": "Finora: Irene guida l'ultimo autobus della notte. Su un sedile ha trovato una partita a scacchi e tre parole: «Riprendiamo? Tocca a te.»",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b1-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "2. La risposta",
+          "passage": "Per una settimana Irene ha pensato solo a quella partita. Ha tirato fuori la vecchia scacchiera del nonno e l'ha messa sul tavolo della cucina. Multa ha mangiato un pedone, che per fortuna era di legno buono e ha resistito.\n\nMercoledì ne ha parlato con Walter, il meccanico del deposito, che ha cinquantotto anni e un'opinione su tutto.\n\n«È uno scherzo» ha detto lui, pulendosi le mani. «Oppure è una setta.»\n\n«Una setta che gioca a scacchi sul 36?»\n\n«Le peggiori.»\n\nMa la sera stessa Irene ha deciso. Ha preso un foglio, ha disegnato la scacchiera e ha spostato il cavallo bianco: una mossa prudente, che difendeva il re. Sotto ha scritto: «Ecco. Ma tu chi sei?» Poi ha messo tutto in una busta uguale all'altra e, giovedì, prima dell'ultima corsa, l'ha lasciata in fondo, sullo stesso sedile.\n\nDurante il viaggio guardava lo specchio più della strada. Sono salite undici persone. Sono scese undici persone. Le è sembrato che nessuno andasse in fondo.\n\nAl capolinea ha spento il motore e ha camminato piano tra i sedili. La sua busta non c'era più. Al suo posto ce n'era un'altra.\n\n«Mossa curiosa» diceva il foglio. «Una volta avresti attaccato. Stai invecchiando anche tu.»\n\nIl nero aveva risposto con un alfiere, veloce e cattivo. Alla domanda di Irene, invece, non aveva risposto nessuno.\n\nIrene ha letto la frase tre volte. «Una volta.» Chi scriveva era sicuro di conoscerla. O meglio: era sicuro di conoscere la persona che, secondo lui, guidava quell'autobus.",
+          "questions": [
+            {
+              "question": "Che cosa pensa Walter?",
+              "options": [
+                "Che è pericoloso",
+                "Che è una lettera d'amore",
+                "Che Irene ha torto",
+                "Che è uno scherzo"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che tipo di mossa fa Irene?",
+              "options": [
+                "Prudente",
+                "Coraggiosa",
+                "Sbagliata",
+                "Veloce"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa succede durante il viaggio?",
+              "options": [
+                "Irene vede chi scrive",
+                "L'autobus si ferma",
+                "Nessuno sale",
+                "Qualcuno cambia la busta"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa capisce Irene alla fine?",
+              "options": [
+                "L'altro la conosce bene",
+                "L'altro non vuole più giocare",
+                "L'altro la prende per un'altra persona",
+                "L'altro è Walter"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b1-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Per una ___ Irene ha pensato solo a quella partita. Ha ___ fuori la vecchia ___ del nonno e l'ha messa sul ___ della cucina. Multa ha mangiato un pedone, che per ___ era di legno buono e ha resistito.",
+          "gaps": [
+            {
+              "answers": [
+                "settimana"
+              ],
+              "options": [
+                "fortuna",
+                "tirato",
+                "scacchiera",
+                "tavolo",
+                "settimana"
+              ]
+            },
+            {
+              "answers": [
+                "tirato"
+              ],
+              "options": [
+                "fortuna",
+                "tirato",
+                "scacchiera",
+                "tavolo",
+                "settimana"
+              ]
+            },
+            {
+              "answers": [
+                "scacchiera"
+              ],
+              "options": [
+                "fortuna",
+                "tirato",
+                "scacchiera",
+                "tavolo",
+                "settimana"
+              ]
+            },
+            {
+              "answers": [
+                "tavolo"
+              ],
+              "options": [
+                "fortuna",
+                "tirato",
+                "scacchiera",
+                "tavolo",
+                "settimana"
+              ]
+            },
+            {
+              "answers": [
+                "fortuna"
+              ],
+              "options": [
+                "fortuna",
+                "tirato",
+                "scacchiera",
+                "tavolo",
+                "settimana"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l2-c1",
+          "stage": "learn",
+          "front": "il deposito",
+          "back": "depot",
+          "example": "Walter lavora al deposito degli autobus."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l2-c2",
+          "stage": "learn",
+          "front": "spostare",
+          "back": "to move (something)",
+          "example": "Irene ha spostato il cavallo bianco."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l2-c3",
+          "stage": "learn",
+          "front": "prudente",
+          "back": "cautious",
+          "example": "È stata una mossa prudente."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l2-c4",
+          "stage": "learn",
+          "front": "invecchiare",
+          "back": "to grow old",
+          "example": "Stai invecchiando anche tu."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b1-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta che cosa ha fatto Irene questa settimana.",
+          "keywords": [
+            "ha|è",
+            "mossa|busta|scacchiera|cavallo|sedile"
+          ],
+          "modelAnswer": "Irene ha preso la scacchiera del nonno e ha studiato la partita. Poi ha scritto la sua mossa e giovedì ha lasciato la busta in fondo all'autobus. Al capolinea ha trovato la risposta."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b1-l3",
+      "title": "3. Undici passeggeri",
+      "minutes": 8,
+      "goal": "Finora: Irene ha risposto alla mossa. Chi scrive è convinto di conoscerla: «Una volta avresti attaccato.»",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b1-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "3. Undici passeggeri",
+          "passage": "La partita andava avanti da cinque settimane, una mossa ogni giovedì. Irene aveva comprato un quaderno e ci scriveva tutto, come un detective: chi saliva, dove si sedeva, dove scendeva.\n\nC'era la signora con il violoncello, che occupava due posti e chiedeva scusa allo strumento quando l'autobus frenava. C'erano due infermieri che dormivano in piedi. C'era un uomo con un ombrello anche quando non pioveva. C'era una coppia che litigava fino a piazza Manin e faceva pace subito dopo. E c'era un ragazzo con le cuffie, sui sedici anni, sempre con lo zaino sulle ginocchia.\n\nNessuno sembrava una persona che scrive «Stai invecchiando anche tu».\n\nLe lettere, intanto, diventavano più lunghe. «Ti ricordi il bar di Oreste?» c'era scritto una volta. «Tu ordinavi sempre il chinotto e poi bevevi il mio.» E un'altra: «Hai cambiato modo di giocare. È come se muovesse un'altra mano.»\n\nQuella frase le ha fatto venire i brividi.\n\n«Diglielo» le ha consigliato Walter. «Scrivi: scusi, ha sbagliato persona.»\n\n«E se poi smette?»\n\n«Appunto. Così torniamo a parlare di calcio.»\n\nMa Irene non voleva che smettesse. Il giovedì era diventato il giorno più bello della settimana. Così ha avuto un'altra idea. Se la partita era cominciata prima di lei, da qualche parte qualcuno se la ricordava. A Genova c'era un solo posto in cui la gente si ricorda una partita a scacchi per tutta la vita: il vecchio circolo, nei caruggi, sopra il negozio delle corde.\n\nIl lunedì, che era il suo giorno libero, Irene ha messo in borsa il disegno della prima busta ed è andata a bussare.",
+          "questions": [
+            {
+              "question": "Che cosa scrive Irene nel quaderno?",
+              "options": [
+                "Le mosse di suo nonno",
+                "I consigli di Walter",
+                "Una storia inventata",
+                "Informazioni sui passeggeri"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Come sono le nuove lettere?",
+              "options": [
+                "Sono sempre più brevi",
+                "Contengono minacce",
+                "Chiedono dei soldi",
+                "Parlano di ricordi"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Perché Irene non dice la verità?",
+              "options": [
+                "Walter glielo ha vietato",
+                "Non conosce l'indirizzo",
+                "Vuole vincere",
+                "Ha paura che la partita finisca"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Dove va Irene lunedì?",
+              "options": [
+                "Al bar di Oreste",
+                "Al deposito",
+                "In un circolo di scacchi",
+                "Dalla signora con il violoncello"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b1-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "La ___ andava avanti da ___ settimane, una mossa ogni giovedì. Irene aveva ___ un quaderno e ci scriveva tutto, come un detective: chi saliva, dove si sedeva, dove scendeva. C'era la ___ con il violoncello, che occupava due posti e ___ scusa allo strumento quando l'autobus frenava.",
+          "gaps": [
+            {
+              "answers": [
+                "partita"
+              ],
+              "options": [
+                "cinque",
+                "partita",
+                "comprato",
+                "signora",
+                "chiedeva"
+              ]
+            },
+            {
+              "answers": [
+                "cinque"
+              ],
+              "options": [
+                "cinque",
+                "partita",
+                "comprato",
+                "signora",
+                "chiedeva"
+              ]
+            },
+            {
+              "answers": [
+                "comprato"
+              ],
+              "options": [
+                "cinque",
+                "partita",
+                "comprato",
+                "signora",
+                "chiedeva"
+              ]
+            },
+            {
+              "answers": [
+                "signora"
+              ],
+              "options": [
+                "cinque",
+                "partita",
+                "comprato",
+                "signora",
+                "chiedeva"
+              ]
+            },
+            {
+              "answers": [
+                "chiedeva"
+              ],
+              "options": [
+                "cinque",
+                "partita",
+                "comprato",
+                "signora",
+                "chiedeva"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l3-c1",
+          "stage": "learn",
+          "front": "le cuffie",
+          "back": "headphones",
+          "example": "In fondo c'era un ragazzo con le cuffie."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l3-c2",
+          "stage": "learn",
+          "front": "frenare",
+          "back": "to brake",
+          "example": "L'autobus ha frenato all'improvviso."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l3-c3",
+          "stage": "learn",
+          "front": "i brividi",
+          "back": "shivers",
+          "example": "Quella frase le ha fatto venire i brividi."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l3-c4",
+          "stage": "learn",
+          "front": "il circolo",
+          "back": "club",
+          "example": "Il circolo è sopra il negozio delle corde."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b1-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Chi scrive le lettere, secondo te? Descrivi un passeggero e di' perché sospetti di lui o di lei.",
+          "keywords": [
+            "secondo me|penso|credo|potrebbe",
+            "perché|siccome|sempre|ombrello|violoncello|cuffie|zaino"
+          ],
+          "modelAnswer": "Secondo me è l'uomo con l'ombrello. Lo porta anche quando non piove, quindi forse è un segnale. E poi chi gioca a scacchi pensa sempre al futuro, anche alla pioggia."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b1-l4",
+      "title": "4. Il circolo",
+      "minutes": 8,
+      "goal": "Finora: Irene gioca da settimane con qualcuno che la scambia per un'altra persona. Per capire, va al vecchio circolo degli scacchi.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b1-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "4. Il circolo",
+          "passage": "Il circolo era una stanza lunga, con otto tavoli e un orologio che andava indietro. A quell'ora c'era solo una signora di circa ottant'anni che giocava contro sé stessa, e perdeva.\n\n«Siamo chiusi» ha detto senza alzare gli occhi. «Da quarant'anni, si può dire.»\n\nIrene ha messo il disegno sul tavolo. La signora l'ha guardato un attimo, poi si è tolta gli occhiali, li ha puliti e l'ha guardato di nuovo.\n\n«Dove l'ha preso?»\n\n«Sul 36.»\n\nLa signora si chiamava Ines e aveva insegnato matematica a mezza Genova. Si è alzata, ha aperto un armadio e ha tirato fuori un registro grande e pieno di polvere. Ha trovato la pagina senza cercarla.\n\n«Finale del torneo, 14 maggio 1987. Bianco: Ettore Parodi. Nero: Lidia Costa. Partita sospesa alla ventitreesima mossa, ore 23 e 40.»\n\nEra la stessa posizione, casella per casella.\n\n«Sospesa perché?»\n\n«Si faceva così, quando era tardi. Chi doveva muovere scriveva la mossa di nascosto, la chiudeva in una busta e la partita riprendeva il giorno dopo. Si chiama mossa in busta.» Ines ha girato la pagina. Dopo, era bianca. «Solo che il giorno dopo Lidia non è venuta. Era partita nella notte, con una nave. Non ha lasciato nemmeno un biglietto.»\n\n«E lui?»\n\n«Ettore l'ha aspettata qui fino a sera, con la giacca buona. Poi è andato a lavorare.» Ines ha chiuso il registro piano, come si chiude la porta di una camera dove qualcuno dorme. «Faceva l'autista. Per trent'anni ha guidato l'ultimo 36.»",
+          "questions": [
+            {
+              "question": "Chi è Ines?",
+              "options": [
+                "La donna che è partita",
+                "La madre di Ettore",
+                "Una passeggera del 36",
+                "Una ex insegnante che gioca al circolo"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Perché la partita è stata sospesa?",
+              "options": [
+                "Ettore stava male",
+                "Hanno litigato",
+                "Mancava un pezzo",
+                "Era tardi"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa è una mossa in busta?",
+              "options": [
+                "Una mossa vietata",
+                "Una mossa spedita per posta",
+                "Una mossa scritta in segreto",
+                "L'ultima mossa della partita"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che lavoro faceva Ettore?",
+              "options": [
+                "Il marinaio",
+                "Il professore",
+                "Il barista",
+                "L'autista"
+              ],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b1-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Il ___ era una stanza lunga, con otto ___ e un orologio che ___ indietro. A quell'ora c'era solo una signora di circa ottant'anni che ___ contro sé stessa, e perdeva. «Siamo chiusi» ha ___ senza alzare gli occhi.",
+          "gaps": [
+            {
+              "answers": [
+                "circolo"
+              ],
+              "options": [
+                "circolo",
+                "tavoli",
+                "giocava",
+                "detto",
+                "andava"
+              ]
+            },
+            {
+              "answers": [
+                "tavoli"
+              ],
+              "options": [
+                "circolo",
+                "tavoli",
+                "giocava",
+                "detto",
+                "andava"
+              ]
+            },
+            {
+              "answers": [
+                "andava"
+              ],
+              "options": [
+                "circolo",
+                "tavoli",
+                "giocava",
+                "detto",
+                "andava"
+              ]
+            },
+            {
+              "answers": [
+                "giocava"
+              ],
+              "options": [
+                "circolo",
+                "tavoli",
+                "giocava",
+                "detto",
+                "andava"
+              ]
+            },
+            {
+              "answers": [
+                "detto"
+              ],
+              "options": [
+                "circolo",
+                "tavoli",
+                "giocava",
+                "detto",
+                "andava"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l4-c1",
+          "stage": "learn",
+          "front": "il registro",
+          "back": "register, record book",
+          "example": "Si è alzata, ha aperto un armadio e ha tirato fuori un registro grande e pieno di polvere."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l4-c2",
+          "stage": "learn",
+          "front": "la polvere",
+          "back": "dust",
+          "example": "Il registro era pieno di polvere."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l4-c3",
+          "stage": "learn",
+          "front": "sospeso",
+          "back": "suspended, adjourned",
+          "example": "La partita è stata sospesa alle 23 e 40."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b1-l4-c4",
+          "stage": "learn",
+          "front": "tirare fuori",
+          "back": "to take out",
+          "example": "Ha tirato fuori un registro."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b1-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Racconta che cosa è successo il 14 maggio 1987 e il giorno dopo.",
+          "keywords": [
+            "ettore|lidia",
+            "sospesa|partita|nave|aspettato|aspettata"
+          ],
+          "modelAnswer": "Ettore e Lidia giocavano la finale del torneo. Alle 23 e 40 la partita è stata sospesa. Il giorno dopo Ettore ha aspettato Lidia fino a sera, ma lei era partita con una nave."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "il capolinea",
+      "en": "last stop, terminus",
+      "example": "Giovedì sera, al capolinea, ha spento il motore e ha fatto il giro dei sedili, come tutte le notti."
+    },
+    {
+      "it": "la busta",
+      "en": "envelope",
+      "example": "Questa volta, sull'ultimo sedile in fondo, c'era una busta bianca."
+    },
+    {
+      "it": "la scacchiera",
+      "en": "chessboard",
+      "example": "Da anni non toccava una scacchiera."
+    },
+    {
+      "it": "essere nei guai",
+      "en": "to be in trouble",
+      "example": "Il bianco era nei guai."
+    },
+    {
+      "it": "il deposito",
+      "en": "depot",
+      "example": "Walter lavora al deposito degli autobus."
+    },
+    {
+      "it": "spostare",
+      "en": "to move (something)",
+      "example": "Irene ha spostato il cavallo bianco."
+    },
+    {
+      "it": "prudente",
+      "en": "cautious",
+      "example": "È stata una mossa prudente."
+    },
+    {
+      "it": "invecchiare",
+      "en": "to grow old",
+      "example": "Stai invecchiando anche tu."
+    },
+    {
+      "it": "le cuffie",
+      "en": "headphones",
+      "example": "In fondo c'era un ragazzo con le cuffie."
+    },
+    {
+      "it": "frenare",
+      "en": "to brake",
+      "example": "L'autobus ha frenato all'improvviso."
+    },
+    {
+      "it": "i brividi",
+      "en": "shivers",
+      "example": "Quella frase le ha fatto venire i brividi."
+    },
+    {
+      "it": "il circolo",
+      "en": "club",
+      "example": "Il circolo è sopra il negozio delle corde."
+    },
+    {
+      "it": "il registro",
+      "en": "register, record book",
+      "example": "Si è alzata, ha aperto un armadio e ha tirato fuori un registro grande e pieno di polvere."
+    },
+    {
+      "it": "la polvere",
+      "en": "dust",
+      "example": "Il registro era pieno di polvere."
+    },
+    {
+      "it": "sospeso",
+      "en": "suspended, adjourned",
+      "example": "La partita è stata sospesa alle 23 e 40."
+    },
+    {
+      "it": "tirare fuori",
+      "en": "to take out",
+      "example": "Ha tirato fuori un registro."
+    }
+  ]
+}

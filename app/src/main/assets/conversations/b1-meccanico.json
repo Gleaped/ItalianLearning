@@ -1,0 +1,697 @@
+{
+ "id": "b1-meccanico",
+ "title": "Dal meccanico",
+ "level": "B1",
+ "setting": "Your car makes a strange noise and a light has come on. You take it to a garage.",
+ "goal": "Describe the problem, get an estimate and agree when you can collect the car.",
+ "partner": "il meccanico",
+ "partnerVoice": "man",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Ah, bentornato alla macchina! Stavolta che cos'ha, questa signora?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno! Aspetti che mi pulisco le mani. Che cosa succede?",
+    "Buongiorno. Mi dica, che problema ha la macchina?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "rumore",
+      "rumori",
+      "fischio",
+      "fischia",
+      "batte",
+      "strano",
+      "suono",
+      "vibra",
+      "trema",
+      "gratta",
+      "stridono"
+     ],
+     "next": "when",
+     "reply": [
+      "Un rumore. Sono la mia specialità, i rumori."
+     ]
+    },
+    {
+     "match": [
+      "spia",
+      "luce",
+      "lampeggia",
+      "accesa",
+      "cruscotto",
+      "motore"
+     ],
+     "next": "when",
+     "reply": [
+      "La spia accesa: può essere tutto e può essere niente."
+     ]
+    },
+    {
+     "match": [
+      "freni",
+      "frena",
+      "frenare",
+      "freno"
+     ],
+     "next": "when",
+     "reply": [
+      "Con i freni non si scherza. Ha fatto bene a venire."
+     ]
+    },
+    {
+     "match": [
+      "non parte",
+      "batteria",
+      "non si accende",
+      "parte male",
+      "si ferma",
+      "si spegne",
+      "si è fermata"
+     ],
+     "next": "when",
+     "reply": [
+      "Sarà la batteria. Con questo freddo ne cambio due al giorno."
+     ]
+    },
+    {
+     "match": [
+      "tagliando",
+      "controllo",
+      "revisione",
+      "gomme",
+      "gomma",
+      "olio",
+      "viaggio",
+      "bucata"
+     ],
+     "next": "when",
+     "reply": [
+      "Un bel controllo, giusto. Meglio adesso che in autostrada."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È un rumore, una luce, o non parte?"
+   ],
+   "hint": "Describe it: Fa un rumore strano e si è accesa una spia.",
+   "model": "Si è accesa una spia rossa e la macchina fa un rumore strano.",
+   "otherwise": "when"
+  },
+  {
+   "id": "when",
+   "say": [
+    "E quando lo fa? Sempre, o solo in certi momenti?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sempre",
+      "continuamente",
+      "tutto il tempo"
+     ],
+     "next": "quote",
+     "reply": [
+      "Sempre. Meglio: così lo sento anch'io, e non mi fa fare brutte figure."
+     ]
+    },
+    {
+     "match": [
+      "freno",
+      "frenare",
+      "curva",
+      "curve",
+      "giro",
+      "velocità",
+      "autostrada",
+      "vado veloce",
+      "accelero",
+      "salita",
+      "parto",
+      "discesa",
+      "sessanta",
+      "cento",
+      "quando"
+     ],
+     "next": "quote",
+     "reply": [
+      "Ah, ecco. Allora un'idea ce l'ho già."
+     ]
+    },
+    {
+     "match": [
+      "mattina",
+      "freddo",
+      "accendo",
+      "la mattina",
+      "all'inizio",
+      "appena",
+      "piove",
+      "quando piove",
+      "pioggia"
+     ],
+     "next": "quote",
+     "reply": [
+      "A freddo, quindi. Tipico."
+     ]
+    },
+    {
+     "match": [
+      "ogni tanto",
+      "a volte",
+      "qualche volta",
+      "dipende",
+      "non so",
+      "raramente",
+      "ieri",
+      "da ieri",
+      "giorni",
+      "settimana",
+      "stamattina"
+     ],
+     "next": "quote",
+     "reply": [
+      "E naturalmente davanti a me non lo farà. Fanno tutte così."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Quando frena, quando parte, sempre?"
+   ],
+   "hint": "Say when: Solo quando freno. / La mattina, quando fa freddo.",
+   "model": "Solo quando freno, soprattutto in discesa.",
+   "otherwise": "quote",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "quote",
+   "say": [
+    "Secondo me sono le pastiglie dei freni. Se è così, con il lavoro siamo intorno ai centottanta euro. Che dice, procedo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "preventivo",
+      "per iscritto",
+      "scritto",
+      "sicuro",
+      "prima mi chiami",
+      "mi chiami",
+      "prima di fare",
+      "telefona",
+      "telefoni",
+      "avvisi"
+     ],
+     "next": "ready",
+     "reply": [
+      "Giusto. Prima guardo, poi La chiamo, e senza il Suo sì non tocco niente."
+     ]
+    },
+    {
+     "match": [
+      "troppo",
+      "caro",
+      "tanto",
+      "sconto",
+      "meno",
+      "di più",
+      "costoso",
+      "parecchio"
+     ],
+     "next": "discount",
+     "reply": [
+      "Eh, i pezzi costano."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "ci penso",
+      "ci devo pensare",
+      "devo pensarci",
+      "un altro",
+      "chiedo"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Come vuole. Però con quei freni vada piano, mi raccomando."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "va bene",
+      "volentieri",
+      "d'accordo",
+      "perfetto",
+      "perché no",
+      "ok",
+      "benissimo",
+      "proceda",
+      "procedi",
+      "faccia",
+      "faccia pure"
+     ],
+     "next": "ready",
+     "reply": [
+      "Allora la metto subito sul ponte."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Centottanta euro: procedo o no?"
+   ],
+   "hint": "Agree, bargain, or ask for a call first: Va bene, ma prima mi chiami.",
+   "model": "Va bene, ma prima di cambiare i pezzi mi chiami, per favore.",
+   "otherwise": "ready"
+  },
+  {
+   "id": "discount",
+   "say": [
+    "Posso montare pezzi non originali: vanno bene lo stesso, e scendiamo a centoquaranta. Che facciamo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "originali",
+      "quelli buoni",
+      "meglio gli originali",
+      "preferisco gli originali"
+     ],
+     "next": "ready",
+     "reply": [
+      "Come vuole: originali, e non se ne parla per tre anni."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "ci penso",
+      "ci devo pensare",
+      "devo pensarci",
+      "chiedo"
+     ],
+     "next": "byeno",
+     "reply": [
+      "Ci pensi, ma non troppo: sono i freni."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "va bene",
+      "volentieri",
+      "d'accordo",
+      "perfetto",
+      "perché no",
+      "ok",
+      "benissimo",
+      "centoquaranta",
+      "non originali",
+      "quelli",
+      "gli altri",
+      "facciamo",
+      "risparmio",
+      "così"
+     ],
+     "next": "ready",
+     "reply": [
+      "Bene, affare fatto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Originali a centottanta, o gli altri a centoquaranta?"
+   ],
+   "hint": "Choose: Va bene, facciamo centoquaranta.",
+   "model": "Va bene, facciamo centoquaranta con gli altri pezzi.",
+   "otherwise": "ready"
+  },
+  {
+   "id": "ready",
+   "say": [
+    "Per quando Le serve?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "oggi",
+      "stasera",
+      "subito",
+      "prima possibile",
+      "il prima possibile",
+      "urgente",
+      "domani",
+      "domattina",
+      "lavoro"
+     ],
+     "next": "pickup",
+     "reply": [
+      "Mamma mia, tutti di corsa. Domani sera alle sei: di più non posso."
+     ]
+    },
+    {
+     "match": [
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "settimana",
+      "fine settimana",
+      "weekend",
+      "viaggio",
+      "vacanza"
+     ],
+     "next": "pickup",
+     "reply": [
+      "Allora ce la faccio con calma."
+     ]
+    },
+    {
+     "match": [
+      "con calma",
+      "quando vuole",
+      "non c'è fretta",
+      "senza fretta",
+      "non ho fretta",
+      "nessuna fretta",
+      "non è urgente",
+      "quando può"
+     ],
+     "next": "pickup",
+     "reply": [
+      "Un cliente senza fretta! Devo fare una foto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Domani, o può aspettare?"
+   ],
+   "hint": "Say when you need it: Mi serve per venerdì, perché parto.",
+   "model": "Mi serve per venerdì, perché parto per il weekend.",
+   "otherwise": "pickup"
+  },
+  {
+   "id": "pickup",
+   "say": [
+    "Mi lasci le chiavi e un numero di telefono. E come torna a casa, adesso?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "a piedi",
+      "autobus",
+      "tram",
+      "metro",
+      "taxi",
+      "treno",
+      "amico",
+      "amica",
+      "moglie",
+      "marito",
+      "bicicletta",
+      "vengono a prendermi",
+      "vicino",
+      "cammino"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ottimo. E se piove, un ombrello glielo presto io."
+     ]
+    },
+    {
+     "match": [
+      "macchina sostitutiva",
+      "un'altra macchina",
+      "auto sostitutiva",
+      "prestare",
+      "sostitutiva",
+      "avete una macchina"
+     ],
+     "next": "bye",
+     "reply": [
+      "Una macchina da darLe ce l'avrei, ma è più vecchia della Sua. Se si accontenta…"
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "non so",
+      "boh",
+      "bella domanda"
+     ],
+     "next": "bye",
+     "reply": [
+      "C'è l'autobus qui davanti, il dodici. Passa ogni dieci minuti, dicono."
+     ]
+    },
+    {
+     "match": [
+      "ecco",
+      "chiavi",
+      "numero",
+      "tre"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, La chiamo io."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Va a piedi, prende l'autobus?"
+   ],
+   "hint": "Hand over the keys and say how you're going: Ecco le chiavi. Prendo l'autobus.",
+   "model": "Ecco le chiavi. Torno con l'autobus, la fermata è qui vicino.",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 1,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Allora ci sentiamo. E non si preoccupi per la macchina: ne ho viste di peggio, e camminano ancora."
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Se cambia idea, sono qui fino alle sette. Arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "La macchina fa un rumore strano.",
+   "en": "The car makes a strange noise."
+  },
+  {
+   "it": "Si è accesa una spia.",
+   "en": "A warning light has come on."
+  },
+  {
+   "it": "Mi fa un preventivo?",
+   "en": "Can you give me an estimate?"
+  },
+  {
+   "it": "Prima di procedere mi chiami.",
+   "en": "Call me before you go ahead."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "è grave",
+    "è pericoloso",
+    "pericolosa",
+    "posso guidare"
+   ],
+   "say": [
+    "Per tornare a casa piano piano, sì. Per andare in montagna, no."
+   ]
+  },
+  {
+   "match": [
+    "garanzia"
+   ],
+   "say": [
+    "Sui pezzi c'è la garanzia di due anni, e sul lavoro c'è la mia parola."
+   ]
+  },
+  {
+   "match": [
+    "carta",
+    "come posso pagare",
+    "posso pagare con la carta",
+    "bancomat"
+   ],
+   "say": [
+    "Carta, contanti, come preferisce. E la ricevuta gliela faccio sempre."
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: he finds a second problem, and it costs more.",
+   "states": [
+    {
+     "id": "quote",
+     "say": [
+      "Allora, l'ho guardata un attimo. Oltre ai freni, ci sono anche due gomme da cambiare. In tutto fanno quattrocento euro."
+     ],
+     "expect": [
+      {
+       "match": [
+        "solo i freni",
+        "soltanto i freni",
+        "prima i freni",
+        "le gomme no",
+        "gomme dopo",
+        "gomme un'altra volta",
+        "i freni sì",
+        "per ora"
+       ],
+       "next": "ready",
+       "reply": [
+        "Va bene, prima i freni. Le gomme arrivano a fine mese, non oltre."
+       ]
+      },
+      {
+       "match": [
+        "vedere",
+        "mi faccia vedere",
+        "sicuro",
+        "davvero",
+        "necessario",
+        "proprio",
+        "perché",
+        "consumate",
+        "urgente"
+       ],
+       "next": "discount",
+       "reply": [
+        "Venga a vedere: qui il disegno non c'è più. Con la pioggia non tengono."
+       ]
+      },
+      {
+       "match": [
+        "troppo",
+        "caro",
+        "tanto",
+        "quattrocento",
+        "sconto",
+        "non posso",
+        "non ho",
+        "costoso"
+       ],
+       "next": "discount",
+       "reply": [
+        "Lo so, sono tanti tutti insieme."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "ci penso",
+        "ci devo pensare",
+        "devo pensarci",
+        "un altro",
+        "chiedo"
+       ],
+       "next": "byeno",
+       "reply": [
+        "È giusto, chieda anche a un altro. Ma vada piano."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri",
+        "d'accordo",
+        "perfetto",
+        "perché no",
+        "ok",
+        "benissimo",
+        "proceda",
+        "faccia"
+       ],
+       "next": "ready",
+       "reply": [
+        "Allora faccio tutto, e per tre anni non mi vede più."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Tutto insieme, o solo i freni?"
+     ],
+     "hint": "Question it, or choose: È proprio necessario? / Per ora solo i freni.",
+     "model": "È proprio necessario cambiare anche le gomme? Per ora farei solo i freni.",
+     "otherwise": "ready"
+    },
+    {
+     "id": "discount",
+     "say": [
+      "Facciamo così: i freni subito, e le gomme il mese prossimo, a prezzo scontato. Può andare?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "no",
+        "ci penso",
+        "ci devo pensare",
+        "devo pensarci"
+       ],
+       "next": "byeno",
+       "reply": [
+        "Ci pensi. Però quei freni, mi creda, non aspettano."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "certo",
+        "va bene",
+        "volentieri",
+        "d'accordo",
+        "perfetto",
+        "perché no",
+        "ok",
+        "benissimo",
+        "così",
+        "facciamo",
+        "mese prossimo",
+        "può andare",
+        "grazie"
+       ],
+       "next": "ready",
+       "reply": [
+        "Bene, allora comincio dai freni."
+       ]
+      }
+     ],
+     "reprompt": [
+      "I freni adesso, le gomme dopo?"
+     ],
+     "hint": "Agree: Sì, così va bene.",
+     "model": "Sì, così va bene, grazie.",
+     "otherwise": "ready"
+    }
+   ]
+  }
+ ]
+}

@@ -111,7 +111,7 @@ class ReminderContentBuilder(
         val completed = learning.completedLessonIds.first()
         val level = CourseProgress(all.course, all.units, completed, startLevel = settings.current().startLevel).learnerLevel()
         val (unit, lesson) = TextSuggestions.episodeWaiting(all.course, all.units, completed, level) ?: return null
-        return ReminderComposer.episode(lesson.title, lesson.minutes, unit.id, lesson.id)
+        return ReminderComposer.episode(TextSuggestions.seriesOf(unit), lesson.title, lesson.minutes, unit.id, lesson.id)
     }
 
     private suspend fun friend(): ReminderContent? {

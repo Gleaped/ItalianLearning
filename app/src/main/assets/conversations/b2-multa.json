@@ -1,0 +1,661 @@
+{
+ "id": "b2-multa",
+ "title": "Quella multa non è mia",
+ "level": "B2",
+ "setting": "You have received a fine from a city you have never been to. You are at the desk of the local police.",
+ "goal": "Explain the mistake, keep calm when he doubts you and find out how to have the fine cancelled.",
+ "partner": "l'agente allo sportello",
+ "partnerVoice": "man",
+ "minutes": 7,
+ "start": "greet",
+ "again": [
+  "Di nuovo qui? Mi dica che non ne è arrivata un'altra."
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Buongiorno. Numero ventisei… è Lei? Mi dica.",
+    "Prego, avanti. Ha il verbale con sé?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "multa",
+      "verbale",
+      "errore",
+      "sbagliata",
+      "sbagliato",
+      "contestare",
+      "ricorso",
+      "non è mia",
+      "sbaglio",
+      "arrivata",
+      "ricevuto",
+      "ecco",
+      "sì"
+     ],
+     "next": "why",
+     "reply": [
+      "Una multa. Vediamo… divieto di sosta, Bari, quattro maggio."
+     ]
+    }
+   ],
+   "reprompt": [
+    "È per una multa?"
+   ],
+   "hint": "Say why you're here: Ho ricevuto una multa, ma c'è un errore.",
+   "model": "Buongiorno, ho ricevuto questa multa, ma credo che ci sia un errore.",
+   "otherwise": "why"
+  },
+  {
+   "id": "why",
+   "say": [
+    "E perché, secondo Lei, sarebbe sbagliata?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "targa",
+      "numero",
+      "lettera",
+      "otto",
+      "corrisponde",
+      "un'altra macchina",
+      "non è la mia macchina",
+      "modello",
+      "colore"
+     ],
+     "next": "doubt",
+     "reply": [
+      "La targa, dice. Interessante."
+     ]
+    },
+    {
+     "match": [
+      "mai stato",
+      "mai stata",
+      "bari",
+      "non ero",
+      "a casa",
+      "lavoro",
+      "ero",
+      "trecento chilometri",
+      "lontano",
+      "un'altra città",
+      "quel giorno",
+      "lavoravo",
+      "in vacanza",
+      "estero"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Non c'era. Lo dicono in molti."
+     ]
+    },
+    {
+     "match": [
+      "meccanico",
+      "officina",
+      "riparazione",
+      "garage",
+      "venduta",
+      "venduto",
+      "rubata",
+      "ricevuta"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Ah, e questo si può dimostrare?"
+     ]
+    },
+    {
+     "match": [
+      "ingiusta",
+      "ingiusto",
+      "non è giusto",
+      "vergogna",
+      "assurdo",
+      "non pago",
+      "non voglio pagare"
+     ],
+     "next": "doubt",
+     "reply": [
+      "Capisco che dia fastidio. Ma a me servono fatti."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Che cosa non torna?"
+   ],
+   "hint": "Give the reason: Quel giorno la macchina era dal meccanico. / La targa non è la mia.",
+   "model": "La targa non corrisponde: la mia finisce con un otto, qui invece c'è una B.",
+   "otherwise": "doubt",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "doubt",
+   "say": [
+    "Senta, io sto a questo sportello da vent'anni, e tutti mi dicono che la multa non è loro. Perché dovrei crederLe?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "libretto",
+      "documento",
+      "documenti",
+      "ricevuta",
+      "prova",
+      "prove",
+      "foto",
+      "fotografia",
+      "dimostrare",
+      "controllare",
+      "controlli",
+      "guardi",
+      "fattura",
+      "biglietto",
+      "testimoni",
+      "testimone",
+      "datore",
+      "ecco"
+     ],
+     "next": "check",
+     "reply": [
+      "Ah, ecco, questo cambia le cose. Mi faccia vedere."
+     ]
+    },
+    {
+     "match": [
+      "capisco",
+      "ha ragione",
+      "immagino",
+      "mi rendo conto",
+      "però"
+     ],
+     "next": "proof",
+     "reply": [
+      "La ringrazio della comprensione. È raro, qui."
+     ]
+    },
+    {
+     "match": [
+      "non mi crede",
+      "parola",
+      "giuro",
+      "verità",
+      "onesto",
+      "onesta",
+      "è vero",
+      "sincero",
+      "bugiardo",
+      "vergogna"
+     ],
+     "next": "proof",
+     "reply": [
+      "Non dico di no. Ma con le parole il computer non fa niente."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ha qualcosa da farmi vedere?"
+   ],
+   "hint": "Don't get angry, offer proof: Capisco, ma ho qui il libretto. Può controllare?",
+   "model": "La capisco, ma ho portato il libretto: può controllare la targa.",
+   "otherwise": "proof"
+  },
+  {
+   "id": "proof",
+   "say": [
+    "Ha un documento, una ricevuta, qualunque cosa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sì",
+      "libretto",
+      "ricevuta",
+      "ecco",
+      "documento",
+      "foto",
+      "mail",
+      "biglietto",
+      "telefono",
+      "fattura",
+      "patente",
+      "scontrino",
+      "copia"
+     ],
+     "next": "check",
+     "reply": [
+      "Bene, bene. Vediamo un po'."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "a casa",
+      "non ho",
+      "dimenticato",
+      "dimenticata",
+      "non con me",
+      "adesso no",
+      "posso portare",
+      "domani",
+      "mandare"
+     ],
+     "next": "check",
+     "reply": [
+      "Può mandarlo anche per mail. Intanto guardo la foto dell'infrazione."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Anche una foto sul telefono va bene."
+   ],
+   "hint": "Show it, or say where it is: Sì, ecco il libretto. / Ce l'ho a casa, posso mandarlo?",
+   "model": "Sì, ecco il libretto della macchina.",
+   "otherwise": "check"
+  },
+  {
+   "id": "check",
+   "say": [
+    "Dunque. Ma guarda un po'. Nella foto c'è un furgone bianco. Lei ha un furgone?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "macchina",
+      "utilitaria",
+      "piccola",
+      "rossa",
+      "blu",
+      "nera",
+      "grigia",
+      "una fiat",
+      "panda",
+      "mai",
+      "non ho",
+      "magari"
+     ],
+     "next": "how",
+     "reply": [
+      "Eh no, infatti. Hanno letto male la targa. Capita, quando piove."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo"
+     ],
+     "next": "how",
+     "reply": [
+      "Ce l'ha? Però la targa è diversa, quindi non è il Suo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un furgone bianco, così grande."
+   ],
+   "hint": "Answer, with a smile if you like: No, ho una macchina piccola e rossa.",
+   "model": "No, ho una macchina piccola, e per giunta rossa.",
+   "otherwise": "how"
+  },
+  {
+   "id": "how",
+   "say": [
+    "Ha ragione Lei, è un errore di lettura. Però io non la posso cancellare così, con un dito."
+   ],
+   "expect": [
+    {
+     "match": [
+      "ricorso",
+      "come",
+      "devo",
+      "fare",
+      "modulo",
+      "domanda",
+      "scrivere",
+      "chi",
+      "a chi",
+      "procedura",
+      "conviene",
+      "che cosa",
+      "quindi",
+      "allora"
+     ],
+     "next": "deadline",
+     "reply": [
+      "Compila questo modulo, allega la copia del libretto e la foto, e chiede l'annullamento."
+     ]
+    },
+    {
+     "match": [
+      "assurdo",
+      "ma come",
+      "incredibile",
+      "errore vostro",
+      "colpa vostra",
+      "non è giusto",
+      "perché io",
+      "scherza"
+     ],
+     "next": "deadline",
+     "reply": [
+      "Lo so, lo so. Ha sbagliato la macchina e la carta la fa Lei. È un modulo solo, però."
+     ]
+    },
+    {
+     "match": [
+      "pagare",
+      "pago",
+      "devo pagare",
+      "intanto"
+     ],
+     "next": "deadline",
+     "reply": [
+      "No, non paghi! Se paga, è come dire che aveva torto. Faccia il modulo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Vuole sapere come si fa?"
+   ],
+   "hint": "Ask what to do: E allora come devo fare per farla annullare?",
+   "model": "Allora che cosa devo fare per farla annullare?",
+   "otherwise": "deadline"
+  },
+  {
+   "id": "deadline",
+   "say": [
+    "Lo può consegnare anche adesso, se vuole. Ha altre domande?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "quanto tempo",
+      "quando",
+      "risposta",
+      "entro",
+      "settimane",
+      "mesi",
+      "aspettare",
+      "quanto ci vuole",
+      "arriva"
+     ],
+     "next": "bye",
+     "reply": [
+      "Un paio di mesi, se va bene. Tenga la copia con il timbro: quella vale oro."
+     ]
+    },
+    {
+     "match": [
+      "copia",
+      "timbro",
+      "ricevuta",
+      "prova",
+      "conferma"
+     ],
+     "next": "bye",
+     "reply": [
+      "Certo, Le faccio una copia con il timbro. La tenga come una reliquia."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "grazie",
+      "tutto chiaro",
+      "a posto",
+      "adesso",
+      "penna",
+      "compilo",
+      "basta così",
+      "gentile"
+     ],
+     "next": "bye",
+     "reply": [
+      "Allora ecco la penna. E scriva stampatello, mi raccomando: abbiamo già visto che cosa succede."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "una domanda",
+      "se non",
+      "succede"
+     ],
+     "next": "bye",
+     "reply": [
+      "Se non risponde nessuno, venga da me. Sono qui da vent'anni, non scappo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tutto chiaro?"
+   ],
+   "hint": "Ask for a stamped copy, or for the timing: Mi dà una copia con il timbro?",
+   "model": "Sì: mi può dare una copia con il timbro? E quanto tempo ci vuole?",
+   "otherwise": "bye",
+   "open": true,
+   "minContent": 1,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Ecco fatto. Sa che Lei è la prima persona, oggi, che non ha gridato? Buona giornata."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Vorrei contestare questa multa.",
+   "en": "I'd like to contest this fine."
+  },
+  {
+   "it": "La targa non corrisponde.",
+   "en": "The number plate doesn't match."
+  },
+  {
+   "it": "Può controllare, per favore?",
+   "en": "Could you check, please?"
+  },
+  {
+   "it": "Come faccio a farla annullare?",
+   "en": "How do I get it cancelled?"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanto devo pagare",
+    "quanto costa la multa",
+    "quant'è"
+   ],
+   "say": [
+    "Sarebbero quarantadue euro. Ma aspetti, prima vediamo se è Sua."
+   ]
+  },
+  {
+   "match": [
+    "se non pago"
+   ],
+   "say": [
+    "Se non fa niente, aumenta. Per questo è meglio chiarire subito."
+   ]
+  },
+  {
+   "match": [
+    "posso parlare con un responsabile",
+    "responsabile"
+   ],
+   "say": [
+    "Il responsabile sono io. Mi dispiace per tutti e due."
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: the photo really does show your car, and you have to explain why it was parked there.",
+   "states": [
+    {
+     "id": "check",
+     "say": [
+      "Dunque… no, guardi: la targa è giusta, ed è proprio la Sua macchina. Era davanti a un ospedale."
+     ],
+     "expect": [
+      {
+       "match": [
+        "urgenza",
+        "emergenza",
+        "pronto soccorso",
+        "ospedale",
+        "male",
+        "malato",
+        "malata",
+        "figlio",
+        "figlia",
+        "madre",
+        "padre",
+        "amico",
+        "amica",
+        "incinta",
+        "parto",
+        "dottore",
+        "ambulanza"
+       ],
+       "next": "how",
+       "reply": [
+        "Al pronto soccorso. Eh, in quel momento chi guarda i cartelli. Allora si può provare."
+       ]
+      },
+      {
+       "match": [
+        "amico",
+        "prestata",
+        "prestato",
+        "non guidavo",
+        "guidava",
+        "fratello",
+        "sorella",
+        "marito",
+        "moglie",
+        "rubata"
+       ],
+       "next": "how",
+       "reply": [
+        "Guidava un'altra persona. Allora bisogna dichiarare chi, con nome e cognome."
+       ]
+      },
+      {
+       "match": [
+        "ha ragione",
+        "mi dispiace",
+        "scusi",
+        "dimenticato",
+        "dimenticata",
+        "vero",
+        "errore mio",
+        "colpa mia",
+        "non ricordavo",
+        "pago"
+       ],
+       "next": "how",
+       "reply": [
+        "Apprezzo la sincerità. Se paga subito, c'è lo sconto. Se invece aveva un buon motivo, si può provare."
+       ]
+      },
+      {
+       "match": [
+        "cartello",
+        "non si vedeva",
+        "segnale",
+        "non c'era",
+        "disco",
+        "parcheggio",
+        "minuti",
+        "cinque minuti",
+        "due minuti"
+       ],
+       "next": "how",
+       "reply": [
+        "Il cartello c'è, ma è dietro un albero. Non è il primo che me lo dice."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Se lo ricorda, adesso?"
+     ],
+     "hint": "Explain: Ha ragione, ma era un'emergenza: portavo un'amica al pronto soccorso.",
+     "model": "Ha ragione, adesso ricordo: portavo un'amica al pronto soccorso.",
+     "otherwise": "how",
+     "open": true,
+     "minContent": 2
+    },
+    {
+     "id": "how",
+     "say": [
+      "Non Le prometto niente, ma un ricorso ben scritto, con una ricevuta, a volte passa."
+     ],
+     "expect": [
+      {
+       "match": [
+        "come",
+        "devo",
+        "fare",
+        "modulo",
+        "scrivere",
+        "domanda",
+        "ricorso",
+        "che cosa",
+        "a chi",
+        "allegare",
+        "provo",
+        "proviamo"
+       ],
+       "next": "deadline",
+       "reply": [
+        "Scrive che cosa è successo, allega le carte e chiede l'annullamento. Poche righe, senza poesia."
+       ]
+      },
+      {
+       "match": [
+        "pago",
+        "pagare",
+        "preferisco pagare",
+        "sconto",
+        "quanto"
+       ],
+       "next": "deadline",
+       "reply": [
+        "Come vuole. Ma se paga, il ricorso non lo può più fare: decida con calma."
+       ]
+      },
+      {
+       "match": [
+        "grazie",
+        "gentile",
+        "va bene",
+        "capisco"
+       ],
+       "next": "deadline",
+       "reply": [
+        "Di niente. Ecco il modulo."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Vuole provare?"
+     ],
+     "hint": "Ask how, or decide to pay: Proviamo. Che cosa devo scrivere?",
+     "model": "Allora proviamo: che cosa devo scrivere nel ricorso?",
+     "otherwise": "deadline"
+    }
+   ]
+  }
+ ]
+}

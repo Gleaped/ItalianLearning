@@ -729,6 +729,58 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if "|" in line and not line.startswith("#"):
                 out.add(re.sub(r"[\[\]]", "", line.partition("|")[2]).strip())
+    # La tua vita in italiano: each moment's story and its three lines.
+    f = ASSETS / "life" / "moments.json"
+    if f.exists():
+        book = json.loads(f.read_text(encoding="utf-8"))
+        # The letter from the future: how it begins and ends, and a part for each moment.
+        out.add(book.get("opening", {}).get("it"))
+        out.add(book.get("closing", {}).get("it"))
+        for chapter in book.get("chapters", []):
+            for m in chapter.get("moments", []):
+                out.add(m.get("story"))
+                out.add(m.get("letter", {}).get("it"))
+                for p in m.get("phrases", []):
+                    out.add(p.get("it"))
+    # Tra te e te: the questions and the two thoughts of each.
+    f = ASSETS / "life" / "pensieri.json"
+    if f.exists():
+        for place in json.loads(f.read_text(encoding="utf-8")).get("places", []):
+            for q in place.get("questions", []):
+                for part in ("ask", "short", "full"):
+                    out.add(q.get(part, {}).get("it"))
+    # Ai fornelli: everything the cook says in the cook's voice (Fornelli.TIME_IS_UP in both), and how somebody tells it, which has no set speaker.
+    f = ASSETS / "life" / "fornelli.json"
+    if f.exists():
+        for r in json.loads(f.read_text(encoding="utf-8")).get("recipes", []):
+            voice = "b" if r.get("voice") == "man" else "a"
+            for said in [r.get("hello", {}), r.get("table", {}), *r.get("shopping", []), *r.get("steps", [])]:
+                out.add(said.get("it"), voice)
+            out.add("Ecco, il tempo è passato. Dai un'occhiata!", voice)
+            out.add(r.get("tell", {}).get("it"))
+    # Al bivio: every page; the choices are only read.
+    f = ASSETS / "life" / "bivi.json"
+    if f.exists():
+        for story in json.loads(f.read_text(encoding="utf-8")).get("stories", []):
+            for page in story.get("pages", []):
+                out.add(page.get("text"))
+    # La posta: each letter and what comes back in its writer's voice, and the model answer.
+    f = ASSETS / "life" / "posta.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")).get("people", []):
+            voice = "b" if p.get("voice") == "man" else "a"
+            for letter in p.get("letters", []):
+                out.add(letter.get("text"), voice)
+                out.add(letter.get("after"), voice)
+                if letter.get("no"):
+                    out.add(letter["no"].get("after"), voice)
+                out.add(letter.get("model"))
+    # Le tue storie: each question and somebody's answer.
+    f = ASSETS / "life" / "stories.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")).get("prompts", []):
+            out.add(p.get("question"))
+            out.add(p.get("example"))
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

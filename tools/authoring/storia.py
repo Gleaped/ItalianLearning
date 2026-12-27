@@ -377,6 +377,7 @@ if __name__ == "__main__":
     path = COURSE / "course.json"
     course = json.loads(path.read_text(encoding="utf-8"))
     story = next(m for m in course["modules"] if m["id"] == MODULE)
+    # mossa.py adds a second story to the module and says so in this line: run it after this one.
     story["description"] = "Una storia in sedici puntate, da A1 a B2. Comincia dalla prima: ogni parte è un po' più ricca."
     course["modules"].remove(story)
     course["modules"].insert(next(i for i, m in enumerate(course["modules"]) if m["level"] == "LET"), story)

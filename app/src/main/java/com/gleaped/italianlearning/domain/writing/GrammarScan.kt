@@ -410,7 +410,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             note(i, i + 1, "“chi” is singular in Italian: chi vuole, chi arriva.")
         }
         // "Marco e Lucia va", "io e Marco vado"
-        if (!follows(i) && (words[i].capital || person == "io") && follows(i + 3) && lower(i + 1) == "e" && isFinite(i + 3) && !words[i + 3].capital) {
+        if (!follows(i) && (words[i].capital || person == "io") && follows(i + 3) && lower(i + 1) == "e" && !words[i + 1].capital && isFinite(i + 3) && !words[i + 3].capital) {
             val withMe = w == "io" || lower(i + 2) == "io"
             if ((withMe || words[i + 2].capital) && !isVerbOnly(i)) {
                 val all = forms(i + 3)
@@ -1054,7 +1054,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** "dipende in gran parte dal tempo" */
         val IN_PART = setOf("gran", "grande", "parte", "buona", "larga", "ultima", "tutto", "primo", "modo", "misura", "qualche", "questo", "questi", "molti")
         val OPENERS = setOf("che", "ma", "perché", "quando", "mentre", "invece", "infatti", "però", "poi", "anche", "ieri", "oggi", "domani", "così", "quindi", "allora", "dove", "qui", "qua")
-        val COLOURS_FIXED = setOf("rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla", "bilingue", "trilingue", "chiave")
+        val COLOURS_FIXED = setOf("tipo", "rosa", "viola", "blu", "beige", "marrone", "arancione", "bordeaux", "lilla", "bilingue", "trilingue", "chiave")
         val SHADES = setOf("scuro", "chiaro", "acceso", "vivo", "pallido", "platino", "cenere", "pastello", "bottiglia", "mattone", "fuoco", "elettrico")
         val IS = setOf("è", "era", "sono", "erano")
         val DEGREE = setOf("molto", "troppo", "così", "più", "meno", "tanto", "poco", "sempre", "davvero", "veramente", "abbastanza", "proprio")

@@ -63,6 +63,16 @@ class LearningRepository(private val db: AppDatabase) {
     val completedLessonIds: Flow<Set<String>> =
         progress.observeLessons().map { list -> list.map { it.lessonId }.toSet() }
 
+    /**
+     * Each finished lesson with its day. Lessons ticked off together by a level test have one and the same time and are
+     * left out: nobody did them that day.
+     */
+    val lessonDays: Flow<List<Pair<String, Long>>> = progress.observeLessons().map { list ->
+        val zone = java.time.ZoneId.systemDefault()
+        list.groupBy { it.completedAtMillis }.values.filter { it.size == 1 }.flatten()
+            .map { it.lessonId to java.time.Instant.ofEpochMilli(it.completedAtMillis).atZone(zone).toLocalDate().toEpochDay() }
+    }
+
     val activeDays: Flow<List<Long>> =
         progress.observeActivity().map { list -> list.filter { it.lessonsCompleted > 0 || it.cardsReviewed > 0 }.map { it.epochDay } }
 
@@ -284,6 +294,19 @@ class LearningRepository(private val db: AppDatabase) {
         srs.insertIfAbsent(
             listOf(newCard(Cards.dictionaryId(lemmaId), lemma.trim(), back, example?.takeIf { it.isNotBlank() }, Cards.DICTIONARY_UNIT_ID)),
         )
+    }
+
+    /** A sentence the learner looked for and found ([com.gleaped.italianlearning.domain.life.Gaps]): a card that asks for the Italian. */
+    suspend fun addOwnSentence(gap: com.gleaped.italianlearning.domain.life.Gap) {
+        val id = com.gleaped.italianlearning.domain.life.Gaps.cardId(gap)
+        // A new answer for the same English takes the place of the old card.
+        srs.delete(id, id)
+        srs.insertIfAbsent(listOf(newCard(id, gap.italian, gap.english, null, com.gleaped.italianlearning.domain.life.Gaps.UNIT_ID)))
+    }
+
+    suspend fun removeOwnSentence(gap: com.gleaped.italianlearning.domain.life.Gap) {
+        val id = com.gleaped.italianlearning.domain.life.Gaps.cardId(gap)
+        srs.delete(id, id)
     }
 
     /** Adds core-word cards (see [CoreDeck]); cards already in the deck are left alone. */
