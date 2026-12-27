@@ -776,8 +776,7 @@ private fun StudySettings(vm: SettingsViewModel, settings: Settings) {
         steps = CoreDeck.MAX_PER_DAY - 1,
     )
     Text(
-        "Each day the most frequent nouns, verbs, adjectives and adverbs the course has not taught yet join your review cards, " +
-            "starting from words you probably know. They are offered within the new cards per day above, so raise that number to meet them sooner.",
+        "The commonest words the course has not taught yet join your review cards, within the new cards per day above. Raise that number to meet them sooner.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -996,8 +995,7 @@ private fun RecordedVoicesSection(container: AppContainer, style: String, onSele
         if (state.outdated) {
             "New, far more natural voices are available. Download them again to replace the old recordings."
         } else {
-            "Natural Italian voices, made with a speech model, for every lesson line, dialogue and role-play. Lines are spoken by a woman or a man, " +
-                "about half each, so choose the woman's and the man's voice you like best. Each downloads once on Wi-Fi, then works offline."
+            "A woman or a man speaks each line, about half each. Choose the two voices you like best. Each downloads once on Wi-Fi, then works offline."
         },
         style = MaterialTheme.typography.bodySmall,
         color = if (state.outdated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1138,9 +1136,7 @@ private fun WhisperSection(
     }
     Text(
         when {
-            parakeetChosen -> "Parakeet is the fastest. It guesses the language by itself, so with an accent it can drift into " +
-                "English or other languages. If a Whisper model is also downloaded, answers that don't look Italian are " +
-                "checked again with Whisper, which always listens for Italian. About 490 MB to download."
+            parakeetChosen -> "The fastest, about 490 MB. With an accent it can drift into other languages; with a Whisper model downloaded too, such answers are checked again in Italian."
             whisperModel == WhisperModel.BASE -> "Whisper Base is a small download and quick, but it mishears more Italian."
             whisperModel == WhisperModel.SMALL -> "Whisper Small is more accurate than Base but slower and uses more memory."
             else -> "Whisper Turbo is the most accurate and always listens for Italian. It is slower than Parakeet " +

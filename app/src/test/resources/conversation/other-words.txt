@@ -1,0 +1,724 @@
+a1-albergo/greet > nights: Sì, a nome Baker
+a1-albergo/greet > name: Ho una camera per due notti
+a1-albergo/greet > nights: Sì, dovrebbe essere a nome di mio marito
+a1-albergo/passport > room: Ecco a Lei
+a1-albergo/passport > room: Ce l'ho in macchina, vado a prenderlo
+a1-albergo/passport > room: Va bene la patente?
+a1-albergo/room > breakfast: C'è l'ascensore?
+a1-albergo/room > breakfast: Preferirei una camera più tranquilla
+a1-albergo/room > breakfast: Benissimo, grazie
+a1-albergo/breakfast > help: Alle otto e mezza
+a1-albergo/breakfast > help: Non faccio colazione
+a1-albergo/breakfast > help: Presto, perché parto alle sette
+a1-albergo/help > bye: La password del wifi, per favore
+a1-albergo/help > bye: No, è tutto
+a1-albergo/help > bye: Dove posso parcheggiare?
+a1-albergo/bye > end: Grazie, buonanotte
+a1-albergo/bye > end: A domani
+a1-bar/greet > food: Per me un latte macchiato
+a1-bar/greet > pay: Un cappuccino e una brioche
+a1-bar/greet > what: Quello che prende lei
+a1-bar/what > food: Un caffè lungo
+a1-bar/what > food: Acqua frizzante
+a1-bar/what > food: Una spremuta d'arancia
+a1-bar/drink > pay: Un caffè macchiato
+a1-bar/drink > pay: Una cioccolata calda
+a1-bar/drink > pay: Niente caffè, un tè al limone
+a1-bar/food > paydrink: No, sono a posto così
+a1-bar/food > pay: Un tramezzino al tonno
+a1-bar/food > food: Cosa mi consigli?
+a1-bar/pay > bye: Ecco cinque euro
+a1-bar/pay > bye: Tieni il resto
+a1-bar/pay > bye: Posso pagare con il telefono?
+a1-bar/paydrink > bye: Ecco a te
+a1-bar/paydrink > bye: Pago con la carta
+a1-bar/paydrink > bye: Hai da cambiare venti euro?
+a1-bar/bye > end: Anche a te
+a1-bar/bye > end: Ciao, a domani
+a1-corso/hello > why: Un po' stanco, e tu?
+a1-corso/hello > why: Non c'è male
+a1-corso/hello > why: Bene, ma l'italiano è difficile
+a1-corso/coffee > when: Volentieri!
+a1-corso/coffee > tomorrow: Mi dispiace, devo tornare al lavoro
+a1-corso/coffee > when: Perché no?
+a1-corso/tomorrow > when: Sono libero dopo le cinque
+a1-corso/tomorrow > bye: Sì, lavoro tutto il giorno
+a1-corso/tomorrow > when: Niente di speciale
+a1-corso/bye > end: A dopo!
+a1-corso/bye > end: Va bene, andiamo
+a1-famiglia/greet > who: No, siamo solo in tre
+a1-famiglia/greet > who: Sì, siamo in tanti
+a1-famiglia/greet > who: Abbastanza grande, ho quattro figli
+a1-famiglia/who > where: Ho un fratello più piccolo
+a1-famiglia/who > where: Mia moglie e due bambine
+a1-famiglia/who > where: Solo io e mia mamma
+a1-famiglia/coffee > later: Mi piacerebbe, ma devo andare
+a1-famiglia/coffee > bye: Con piacere
+a1-famiglia/coffee > bye: Volentieri, offro io
+a1-farmacia/greet > what: Non mi sento bene
+a1-farmacia/greet > since: Ho la tosse
+a1-farmacia/greet > since: Avete qualcosa per il mal di stomaco?
+a1-farmacia/what > since: Ho il naso chiuso
+a1-farmacia/what > since: Mi fa male la testa
+a1-farmacia/what > since: Ho la febbre da ieri
+a1-farmacia/since > advice: Da ieri sera
+a1-farmacia/since > advice: Da un paio di giorni
+a1-farmacia/since > advice: Da questa mattina
+a1-farmacia/advice > advice: Prima o dopo mangiato?
+a1-farmacia/advice > pay: Ho capito
+a1-farmacia/advice > explain: Per quanti giorni?
+a1-farmacia/explain > pay: Ho capito, grazie
+a1-farmacia/explain > pay: D'accordo
+a1-farmacia/explain > pay: Una dopo pranzo e una dopo cena
+a1-farmacia/pay > bye: In contanti
+a1-farmacia/pay > bye: Con il bancomat
+a1-farmacia/pay > bye: Ecco dieci euro
+a1-gelateria/greet > size: Cono, grazie
+a1-gelateria/greet > flavour: Una coppetta piccola
+a1-gelateria/greet > which: Vorrei un gelato al cioccolato
+a1-gelateria/which > size: In coppetta
+a1-gelateria/which > size: Nel cono
+a1-gelateria/which > size: È uguale
+a1-gelateria/size > flavour: Quello medio
+a1-gelateria/size > flavour: Il più grande che hai!
+a1-gelateria/size > flavour: Piccolo, con limone e fragola
+a1-gelateria/cream > pay: Un po', grazie
+a1-gelateria/cream > pay: No, senza panna
+a1-gelateria/cream > pay: Sì, tanta!
+a1-gelateria/pay > like: Ecco tre euro
+a1-gelateria/pay > like: Accetti la carta?
+a1-gelateria/pay > like: Tieni
+a1-gelateria/like > bye: È buonissimo
+a1-gelateria/like > bye: Non male
+a1-gelateria/like > bye: Il pistacchio è fantastico
+a1-gelateria/bye > end: Ciao, grazie!
+a1-gelateria/bye > end: Buona giornata anche a te
+a1-presentarsi/nice > end: Grazie, sei gentile
+a1-presentarsi/nice > end: Anche a me
+a1-presentarsi/nice > end: Davvero? Studio da poco
+a1-serata/greet > greet: Che film è?
+a1-serata/greet > other: Stasera non posso, lavoro
+a1-serata/greet > time: Sì, a che ora?
+a1-serata/other > time: Domani va bene
+a1-serata/other > time: Sì, domani sono libero
+a1-serata/other > byeno: No, domani parto
+a1-serata/food > home: Mangio con te
+a1-serata/food > home: Ho già mangiato
+a1-serata/food > home: A casa, grazie
+a1-serata/meet > bye: Perfetto, a dopo
+a1-serata/meet > meet: A che ora ci vediamo?
+a1-serata/meet > bye: Sì, conosco il posto
+a1-taxi/hurry > first: Il mio treno parte alle nove
+a1-taxi/hurry > first: No, con calma
+a1-taxi/hurry > first: Sì, sono in ritardo
+a1-taxi/first > where: No, ci vengo spesso
+a1-taxi/first > where: Sì, è la prima volta
+a1-taxi/first > where: Sono già stato qui l'anno scorso
+a1-taxi/stay > eat: Fino a domenica
+a1-taxi/stay > eat: Solo due giorni
+a1-taxi/stay > eat: Una settimana, sono in vacanza
+a1-taxi/pay > bag: Tenga il resto
+a1-taxi/pay > bag: Posso pagare con la carta?
+a1-taxi/pay > bag: Ecco venti euro
+a1-taxi/bag > bye: Sì, grazie, è pesante
+a1-taxi/bag > bye: No, faccio io
+a1-taxi/bag > bye: La prendo io, grazie
+a1-taxi/bye > end: Grazie mille, arrivederci
+a1-taxi/bye > end: Buon lavoro!
+a1-vicina/greet > work: Sì, al terzo piano
+a1-vicina/greet > work: Piacere, sono Tom
+a1-vicina/greet > work: No, sono qui in vacanza
+a1-vicina/coffee > bye: Volentieri, grazie
+a1-vicina/coffee > byeno: Un'altra volta, adesso devo uscire
+a1-vicina/coffee > bye: Preferisco un tè
+a2-indicazioni/ask > where: Sì, mi sono perso
+a2-indicazioni/ask > directions: Scusi, sa dov'è la stazione?
+a2-indicazioni/ask > directions: Grazie, cerco un bancomat
+a2-indicazioni/where > directions: Devo andare in centro
+a2-indicazioni/where > directions: Una farmacia aperta
+a2-indicazioni/where > directions: L'albergo Roma
+a2-indicazioni/directions > confirm: A destra al semaforo, giusto?
+a2-indicazioni/directions > directions: Può ripetere, per favore?
+a2-indicazioni/directions > far: È lontano?
+a2-indicazioni/far > confirm: Allora vado a piedi
+a2-indicazioni/far > far: Dov'è la fermata?
+a2-indicazioni/far > confirm: Preferisco l'autobus
+a2-indicazioni/confirm > end: Grazie mille
+a2-indicazioni/confirm > end: Molto gentile
+a2-mercato/greet > more: Un chilo di pomodori
+a2-mercato/greet > greet: Quanto costano le fragole?
+a2-mercato/greet > which: Vorrei della frutta
+a2-mercato/which > qty: Prendo le pere
+a2-mercato/which > which: Che cosa è più dolce?
+a2-mercato/which > more: Mezzo chilo di fragole
+a2-mercato/qty > more: Due chili
+a2-mercato/qty > more: Solo tre o quattro
+a2-mercato/qty > more: Un chilo basta
+a2-mercato/more > extra: Anche due limoni
+a2-mercato/more > pay: Basta così
+a2-mercato/more > pay: No, grazie, è tutto
+a2-mercato/extra > pay: Sono a posto
+a2-mercato/extra > extra: Un po' di prezzemolo
+a2-mercato/pay > bye: Ecco cinque euro
+a2-mercato/pay > bye: Posso pagare con la carta?
+a2-mercato/pay > bye: Ecco a Lei
+a2-negozio/greet > size: Sto solo guardando
+a2-negozio/greet > size: Cerco una giacca leggera
+a2-negozio/greet > size: Vorrei provare quella giacca in vetrina
+a2-negozio/size > colour: Porto la quarantotto
+a2-negozio/size > colour: Una media
+a2-negozio/size > colour: Non so la taglia italiana
+a2-negozio/colour > try: Quella blu
+a2-negozio/colour > colour: Non avete il rosso?
+a2-negozio/colour > try: Nera, grazie
+a2-negozio/try > smaller: Mi va un po' stretta
+a2-negozio/try > price: È perfetta
+a2-negozio/try > smaller: Le maniche sono troppo lunghe
+a2-negozio/smaller > price: Adesso va bene
+a2-negozio/smaller > think: È ancora larga
+a2-negozio/smaller > price: Molto meglio
+a2-negozio/price > think: È un po' cara
+a2-negozio/price > pay: Va bene, la prendo
+a2-negozio/price > think: Ci devo pensare
+a2-negozio/think > bye: Grazie, torno domani
+a2-negozio/think > bye: Va bene, grazie
+a2-negozio/think > bye: No, non serve
+a2-negozio/pay > bye: In contanti, grazie
+a2-negozio/pay > bye: Sì, con la carta
+a2-negozio/pay > pay: Posso avere lo scontrino?
+a2-negozio/bye > end: Grazie, arrivederci
+a2-negozio/bye > end: Anche a Lei
+a2-parrucchiere/greet > length: Solo una spuntatina
+a2-parrucchiere/greet > length: Vorrei cambiare taglio
+a2-parrucchiere/greet > length: Taglio e piega, grazie
+a2-parrucchiere/colour > length: Un biondo scuro
+a2-parrucchiere/colour > length: Più scuro del mio
+a2-parrucchiere/colour > colour: Non lo so, Lei che cosa dice?
+a2-parrucchiere/length > chat: Solo due dita
+a2-parrucchiere/length > chat: Corti, molto corti
+a2-parrucchiere/length > chat: Lasci la lunghezza così
+a2-parrucchiere/temp > pay: Mi piacciono molto
+a2-parrucchiere/temp > pay: Un po' troppo corti
+a2-parrucchiere/temp > pay: Sono perfetti
+a2-parrucchiere/pay > bye: No, La chiamo io
+a2-parrucchiere/pay > bye: Sì, il venti va bene?
+a2-parrucchiere/pay > pay: Quanto Le devo?
+a2-ristorante/greet > table: No, siamo in due
+a2-ristorante/greet > table: Sì, a nome Smith
+a2-ristorante/greet > table: Avete un tavolo per tre?
+a2-ristorante/table > drink: Io prendo il risotto
+a2-ristorante/table > which: Che cosa c'è di vegetariano?
+a2-ristorante/table > which: Per me una margherita
+a2-ristorante/which > drink: La pasta
+a2-ristorante/which > drink: Quella ai funghi
+a2-ristorante/which > drink: Mi porti la pizza
+a2-ristorante/drink > ask: Mezzo litro di vino rosso
+a2-ristorante/drink > ask: Acqua naturale
+a2-ristorante/drink > ask: Una bottiglia di acqua frizzante
+a2-ristorante/ask > bill: Tutto ottimo
+a2-ristorante/ask > bill: Manca il sale
+a2-ristorante/ask > bill: Potrei avere altro pane?
+a2-ristorante/bill > pay: Un tiramisù e un caffè
+a2-ristorante/bill > pay: No, il conto, per favore
+a2-ristorante/bill > bill: Che dolci avete?
+a2-ristorante/pay > bye: Paghiamo separatamente
+a2-ristorante/pay > bye: Con la carta
+a2-ristorante/pay > bye: Ecco trenta euro, tenga il resto
+a2-ristorante/bye > end: Abbiamo mangiato benissimo
+a2-ristorante/bye > end: Arrivederci e grazie
+a2-stazione/greet > when: Un biglietto per Bologna
+a2-stazione/greet > when: Vorrei andare a Firenze
+a2-stazione/greet > when: Due biglietti per Napoli, per favore
+a2-stazione/when > train: Domani mattina
+a2-stazione/when > train: Il prima possibile
+a2-stazione/when > train: Sabato prossimo
+a2-stazione/train > return: Quello più economico
+a2-stazione/train > return: Prendo il primo
+a2-stazione/train > train: Quanto ci mette il regionale?
+a2-stazione/trainpm > return: Il Frecciarossa
+a2-stazione/trainpm > return: Quello che costa meno
+a2-stazione/trainpm > return: Il secondo
+a2-stazione/return > pay: Andata e ritorno, torno domenica
+a2-stazione/return > pay: Solo andata
+a2-stazione/return > pay: Ritorno lunedì
+a2-stazione/pay > bye: Pago con la carta
+a2-stazione/pay > bye: Ecco quaranta euro
+a2-stazione/pay > bye: Da quale binario parte?
+a2-telefono/greet > idea: Niente, sono libero
+a2-telefono/greet > busy: Sabato lavoro, ma domenica posso
+a2-telefono/greet > busy: Devo studiare per un esame
+a2-telefono/busy > idea: Venerdì sera sì
+a2-telefono/busy > idea: No, purtroppo no
+a2-telefono/busy > idea: Domenica dopo cena
+a2-telefono/film > day: Il giallo
+a2-telefono/film > day: Preferisco ridere
+a2-telefono/film > day: Per me è uguale
+a2-telefono/music > day: Li adoro
+a2-telefono/music > day: Non la conosco
+a2-telefono/music > day: Sì, soprattutto i Beatles
+a2-telefono/day > where: Sabato alle otto
+a2-telefono/day > where: Venerdì dopo il lavoro
+a2-telefono/day > where: Quando vuoi tu
+a2-telefono/late > bye: Va bene, ti aspetto
+a2-telefono/late > bye: Come sempre!
+a2-telefono/late > bye: No, vieni puntuale
+b1-affitto/greet > free: Buongiorno, chiamo per l'annuncio
+b1-affitto/greet > free: Salve, ho visto l'appartamento su internet
+b1-affitto/greet > free: È ancora disponibile l'appartamento?
+b1-affitto/free > price: Quanto costa al mese?
+b1-affitto/free > rooms: Quante stanze ci sono?
+b1-affitto/free > pets: Si possono tenere animali?
+b1-affitto/price > discount: È un po' troppo per me
+b1-affitto/price > price: Le bollette sono comprese?
+b1-affitto/price > visit: Va bene, quando posso vederlo?
+b1-affitto/rooms > rooms: C'è un balcone?
+b1-affitto/rooms > rooms: È arredato?
+b1-affitto/rooms > visit: Mi interessa, vorrei vederlo
+b1-affitto/pets > visit: Ho un gatto molto tranquillo
+b1-affitto/pets > visit: Sì, mi piacerebbe
+b1-affitto/pets > visit: Quando posso venire?
+b1-affitto/discount > visit: Sì, va bene lo stesso
+b1-affitto/discount > noDeal: No, è troppo caro per me
+b1-affitto/discount > visit: Volentieri
+b1-affitto/visit > name: Giovedì lavoro fino alle sette
+b1-affitto/visit > name: Alle sei è perfetto
+b1-affitto/visit > other: Si potrebbe fare venerdì?
+b1-affitto/other > name: Sabato va benissimo
+b1-affitto/other > name: Neanche sabato posso
+b1-affitto/other > name: Sì, a sabato
+b1-albergo/greet > type: Vorrei prenotare una stanza
+b1-albergo/greet > type: Avete camere libere per il ponte?
+b1-albergo/greet > what: Chiamo per un'informazione
+b1-albergo/what > type: Cerco una camera per due persone
+b1-albergo/what > type: Volevo sapere i prezzi
+b1-albergo/what > what: Avete il parcheggio?
+b1-albergo/type > nights: Una matrimoniale
+b1-albergo/type > nights: Con due letti separati
+b1-albergo/type > nights: Singola, grazie
+b1-albergo/nights > price: Tre notti dal dieci
+b1-albergo/nights > nights2: Dal venerdì alla domenica
+b1-albergo/nights > price: Una settimana ad agosto
+b1-albergo/nights2 > price: Solo una
+b1-albergo/nights2 > price: Quattro notti
+b1-albergo/nights2 > price: Fino a lunedì
+b1-albergo/price > breakfast: È compresa la colazione?
+b1-albergo/price > discount: Un po' caro, non avete niente di meno costoso?
+b1-albergo/price > name: Va bene
+b1-albergo/breakfast > name: Si può fare più tardi?
+b1-albergo/breakfast > name: Sono celiaco
+b1-albergo/breakfast > name: Perfetto
+b1-albergo/discount > name: Molto gentile, accetto
+b1-albergo/discount > name: Va bene, allora prenoto
+b1-albergo/discount > byeno: Purtroppo è ancora troppo
+b1-albergo/confirm > confirm: A che ora è il check-in?
+b1-albergo/confirm > bye: No, è tutto, grazie
+b1-albergo/confirm > confirm: Posso cancellare?
+b1-albergo/confirm_more > bye: Avete il wifi?
+b1-albergo/confirm_more > bye: C'è un parcheggio?
+b1-albergo/confirm_more > bye: Accettate i cani?
+b1-albergo/bye > end: Grazie, arrivederci
+b1-albergo/bye > end: A presto
+b1-anagrafe/greet > docs: Devo cambiare residenza
+b1-anagrafe/greet > docs: Mi sono appena trasferito qui
+b1-anagrafe/greet > docs: Vorrei registrare il mio nuovo indirizzo
+b1-anagrafe/docs > missing: Il documento sì, il codice fiscale no
+b1-anagrafe/docs > address: Eccoli
+b1-anagrafe/docs > missing: Ho solo il passaporto
+b1-anagrafe/missing > address: Posso portarlo domani
+b1-anagrafe/missing > address: Glielo mando per email?
+b1-anagrafe/missing > address: Torno la settimana prossima
+b1-anagrafe/home > visit: Siamo in affitto
+b1-anagrafe/home > visit: L'abbiamo comprata
+b1-anagrafe/home > visit: È di mia suocera
+b1-anagrafe/visit > ask: La sera dopo le sei
+b1-anagrafe/visit > ask: Lavoro da casa, quindi quasi sempre
+b1-anagrafe/visit > ask: Il sabato mattina
+b1-anagrafe/ask > bye: Quanto tempo ci vuole?
+b1-anagrafe/ask > bye: No, tutto chiaro
+b1-anagrafe/ask > bye: Devo pagare qualcosa?
+b1-assistenza/since > tried: Da ieri pomeriggio
+b1-assistenza/since > tried: È da due giorni che non funziona
+b1-assistenza/since > tried: Stamattina
+b1-assistenza/lights > tech: Ce n'è una rossa che lampeggia
+b1-assistenza/lights > tech: Sono tutte spente
+b1-assistenza/lights > tech: Vedo due luci verdi
+b1-assistenza/tech > phone: Domani mattina sono a casa
+b1-assistenza/tech > phone: Solo la sera
+b1-assistenza/tech > phone: Mercoledì, tutto il giorno
+b1-assistenza/sum > bye: No, La ringrazio
+b1-assistenza/sum > bye: Devo preparare qualcosa?
+b1-assistenza/sum > sum: Quanto dura l'intervento?
+b1-colloquio/question > close: Quali sono gli orari?
+b1-colloquio/question > close: Quante persone lavorano qui?
+b1-colloquio/question > close: No, è tutto chiaro
+b1-colloquio/question_more > close: Si può lavorare da casa?
+b1-colloquio/question_more > close: Quando si comincia?
+b1-colloquio/question_more > close: Com'è lo stipendio?
+b1-colloquio/close > end: Grazie a voi
+b1-colloquio/close > end: Aspetto una vostra risposta
+b1-idraulico/greet > since: Ho una perdita in bagno
+b1-idraulico/greet > since: C'è acqua dappertutto
+b1-idraulico/greet > since: Si è rotto un tubo
+b1-idraulico/water > close: No, non so dov'è
+b1-idraulico/water > when: Sì, l'ho già chiusa
+b1-idraulico/water > close: Ci provo subito
+b1-idraulico/close > when: Fatto, si è fermata
+b1-idraulico/close > when: Non gira, è bloccata
+b1-idraulico/close > when: Ecco, l'ho trovato
+b1-idraulico/when > urgent: Non può venire prima?
+b1-idraulico/when > price: Giovedì va bene
+b1-idraulico/when > urgent: È un'emergenza!
+b1-idraulico/urgent > price: L'acqua arriva al piano di sotto
+b1-idraulico/urgent > price: Il pavimento si sta rovinando
+b1-idraulico/urgent > price: Il vicino si è già lamentato
+b1-idraulico/price > address: È parecchio
+b1-idraulico/price > address: D'accordo, venga
+b1-idraulico/price > address: Mi può fare la fattura?
+b1-medico/greet > since: Ho mal di pancia da due giorni
+b1-medico/greet > since: Mi gira la testa
+b1-medico/greet > since: Sono caduto e mi fa male il ginocchio
+b1-medico/vague > since: Qui, sulla destra
+b1-medico/vague > since: Soprattutto quando respiro
+b1-medico/vague > since: Alla schiena
+b1-medico/since > other: È cominciato lunedì
+b1-medico/since > other: Da circa una settimana
+b1-medico/since > other: Da stanotte
+b1-medico/other > advice: Ho preso solo un'aspirina
+b1-medico/other > advice: Ho anche un po' di febbre
+b1-medico/other > advice: Nient'altro
+b1-medico/advice > dose: Quante volte al giorno?
+b1-medico/advice > work: Devo stare a casa dal lavoro?
+b1-medico/advice > done: Ho capito, grazie
+b1-medico/dose > dose: Prima o dopo i pasti?
+b1-medico/dose > dose: Per quanti giorni?
+b1-medico/dose > done: Va bene
+b1-medico/work > done: Me ne servirebbero tre
+b1-medico/work > done: La ringrazio
+b1-medico/work > done: Non serve, lavoro da casa
+b1-medico/done > end: Arrivederci, dottoressa
+b1-medico/done > end: Grazie di tutto
+b1-organizzare/greet > place: Sabato prossimo
+b1-organizzare/greet > place: Per me venerdì è perfetto
+b1-organizzare/greet > place: Il fine settimana sarebbe meglio
+b1-organizzare/place > who: Potremmo farla da me
+b1-organizzare/place > who: In quella pizzeria vicino al fiume
+b1-organizzare/place > who: A casa si spende meno
+b1-organizzare/confirm > bye: Ci penso io
+b1-organizzare/confirm > bye: Scrivi tu, per favore
+b1-organizzare/confirm > bye: Facciamo un gruppo
+b1-pronto-soccorso/greet > where: Mi sono tagliato un dito
+b1-pronto-soccorso/greet > where: Sono scivolato sulle scale
+b1-pronto-soccorso/greet > where: Ho un forte dolore al petto
+b1-pronto-soccorso/where > scale: Al polso
+b1-pronto-soccorso/where > scale: Qui dietro
+b1-pronto-soccorso/where > scale: La caviglia, non riesco a camminare
+b1-pronto-soccorso/scale > since: Direi sette
+b1-pronto-soccorso/scale > since: È insopportabile
+b1-pronto-soccorso/scale > since: Cinque o sei
+b1-pronto-soccorso/allergy > alone: Sono allergico alla penicillina
+b1-pronto-soccorso/allergy > alone: Prendo una pastiglia per la pressione
+b1-pronto-soccorso/allergy > alone: Nessuna allergia
+b1-pronto-soccorso/alone > ask: C'è mia moglie fuori
+b1-pronto-soccorso/alone > ask: Sono venuto da solo
+b1-pronto-soccorso/alone > ask: Può chiamare mio figlio?
+b1-pronto-soccorso/ask > bye: Quanto dovrò aspettare?
+b1-pronto-soccorso/ask > bye: Posso bere qualcosa?
+b1-pronto-soccorso/ask > bye: No, va bene
+b1-smarrimento/greet > where: Ho perso il portafoglio
+b1-smarrimento/greet > where: Mi hanno rubato la borsa
+b1-smarrimento/greet > where: Non trovo più il passaporto
+b1-smarrimento/block > advice: Non ancora
+b1-smarrimento/block > form: Sì, ho chiamato la banca
+b1-smarrimento/block > form: Non avevo carte
+b1-smarrimento/advice > form: Lo faccio adesso
+b1-smarrimento/advice > form: Va bene, chiamo subito
+b1-smarrimento/advice > form: Non ho il numero
+b1-smarrimento/form > bye: Il documento era nel portafoglio
+b1-smarrimento/form > bye: Abito in via Verdi dodici
+b1-smarrimento/form > bye: Ecco la patente
+b1-vocale/greet > otherday: Domenica purtroppo lavoro
+b1-vocale/greet > time: Ci vengo volentieri
+b1-vocale/greet > time: Che bella idea! A che ora?
+b1-vocale/otherday > time: Sabato mi va bene
+b1-vocale/otherday > train: Neanche sabato, mi dispiace
+b1-vocale/otherday > time: Sì, meglio
+b1-vocale/train > gift: Meglio la macchina
+b1-vocale/train > gift: Prendiamo il treno, è più comodo
+b1-vocale/train > train: Guido io
+b1-vocale/time > gift: Passo alle undici
+b1-vocale/time > gift: Verso mezzogiorno meno un quarto
+b1-vocale/time > gift: Alle undici e mezza sono da voi
+b1-vocale/gift > bye0: Dei fiori
+b1-vocale/gift > bye0: Una torta fatta in casa
+b1-vocale/gift > bye0: Una foto di tutta la famiglia
+b1-vocale/bye0 > bye: Va bene, a domenica
+b1-vocale/bye0 > bye: Ci sentiamo
+b2-aperitivo/greet > italy: Lavoriamo insieme
+b2-aperitivo/greet > italy: Siamo vicini di casa
+b2-aperitivo/greet > italy: È un'amica di mia sorella
+b2-aperitivo/italy > job: Parlate sempre di cibo
+b2-aperitivo/italy > job: Siete molto calorosi, ma arrivate in ritardo
+b2-aperitivo/italy > job: Più o meno come tutti
+b2-aperitivo/job > story: Insegno in una scuola media
+b2-aperitivo/job > story: Sono in pensione
+b2-aperitivo/job > story: Al momento sto cercando lavoro
+b2-aperitivo/story > ending: Una volta ho mandato un messaggio alla persona sbagliata
+b2-aperitivo/story > walk: Mai, per fortuna
+b2-aperitivo/story > ending: Sono arrivato al matrimonio il giorno dopo
+b2-aperitivo/ending > walk: Sono scoppiato a ridere
+b2-aperitivo/ending > walk: Volevo sparire
+b2-aperitivo/ending > walk: Ho chiesto scusa a tutti
+b2-aperitivo/walk > bring: Mi piacerebbe molto
+b2-aperitivo/walk > other: Domenica ho già un impegno
+b2-aperitivo/walk > bring: Dipende da quanto è lunga
+b2-aperitivo/other > number: Durante la settimana, la sera
+b2-aperitivo/other > number: Meglio il sabato
+b2-aperitivo/other > number: Il mese prossimo
+b2-aperitivo/bring > number: Una bottiglia di vino
+b2-aperitivo/bring > number: Potrei fare un'insalata di riso
+b2-aperitivo/bring > number: Il dolce
+b2-aperitivo/number > bye: Te lo scrivo qui
+b2-aperitivo/number > bye: Chiedilo a Marta
+b2-aperitivo/number > bye: Certo, tre quattro sette
+b2-cellulare/greet > con1: Io aspetterei ancora un paio d'anni
+b2-cellulare/greet > greet: Secondo me sì, ma con delle regole
+b2-cellulare/greet > greet: Dipende
+b2-cellulare/depends > con1: Da quanto è maturo
+b2-cellulare/depends > con1: Da voi, soprattutto
+b2-cellulare/depends > con1: Dipende da come lo usa
+b2-cellulare/con1 > con2: Può parlare con loro a scuola
+b2-cellulare/con1 > con2: Non credo che sia un buon motivo
+b2-cellulare/con1 > con2: I suoi amici lo capiranno
+b2-cellulare/con2 > rules: Basta un telefono vecchio, senza internet
+b2-cellulare/con2 > rules: Può chiedere a un adulto
+b2-cellulare/con2 > rules: Potreste andare a prenderlo voi
+b2-cellulare/pro1 > pro2: Che anche gli adulti fanno così
+b2-cellulare/pro1 > pro2: Che basta mettere dei limiti
+b2-cellulare/pro1 > pro2: Dille che i tempi sono cambiati
+b2-cellulare/pro2 > rules: Certo, ma si possono mettere dei filtri
+b2-cellulare/pro2 > pro2: Un po' sì
+b2-cellulare/pro2 > rules: Bisogna parlarne con lui
+b2-cellulare/rules > mirror: Niente telefono a tavola
+b2-cellulare/rules > mirror: Un'ora al giorno e mai in camera da letto
+b2-cellulare/rules > rules: Lo spegnerei alle nove
+b2-cellulare/mirror > advice: Troppo, lo ammetto
+b2-cellulare/mirror > advice: Un paio d'ore
+b2-cellulare/mirror > advice: Quasi mai, preferisco leggere
+b2-cellulare/advice > bye: Aspetta che faccia la prima media
+b2-cellulare/advice > bye: Fidati di tuo figlio
+b2-cellulare/advice > bye: Compragli un telefono semplice
+b2-consiglio/greet > problem: Che cosa è successo?
+b2-consiglio/greet > problem: Mi dispiace, vuoi parlarne?
+b2-consiglio/greet > problem: Hai l'aria stanca
+b2-consiglio/decide > bye: Figurati, fammi sapere
+b2-consiglio/decide > bye: In bocca al lupo
+b2-consiglio/decide > bye: Vedrai che andrà bene
+b2-esame-presentarsi/close > bye: Va bene, sono pronto
+b2-esame-presentarsi/close > bye: Grazie
+b2-opinione/whynot > compromise: Basta fidarsi delle persone
+b2-opinione/whynot > compromise: Guardo i risultati, non le ore
+b2-opinione/whynot > compromise: Ci sentiamo ogni mattina
+b2-opinione/agree > end: Grazie a te
+b2-opinione/agree > end: Fammi sapere che cosa dice
+b2-reclamo/greet > detail: La lavatrice che ho comprato da voi si è rotta
+b2-reclamo/greet > detail: Vorrei fare un reclamo
+b2-reclamo/greet > detail: Ho un problema con un elettrodomestico
+b2-reclamo/detail > want: Non si accende più, e lo scontrino ce l'ho
+b2-reclamo/detail > receipt: Fa un rumore strano e perde acqua
+b2-reclamo/detail > receipt: Si ferma a metà del lavaggio
+b2-reclamo/receipt > want: Sì, eccolo
+b2-reclamo/receipt > want: L'ho perso, ma ho pagato con la carta
+b2-reclamo/receipt > want: Devo cercarlo
+b2-reclamo/want > refund: Rivoglio i miei soldi
+b2-reclamo/want > swap: Preferirei una lavatrice nuova
+b2-reclamo/want > repair: Se possibile, la riparazione
+b2-reclamo/refund > end_ok: Perfetto
+b2-reclamo/refund > end_ok: Quindici giorni sono tanti
+b2-reclamo/refund > end_ok: Va bene, aspetto
+b2-reclamo/swap > urgent: Non si può fare prima?
+b2-reclamo/swap > end_ok: Va benissimo
+b2-reclamo/swap > urgent: Ho due bambini piccoli, mi serve subito
+b2-reclamo/urgent > end_ok: Tre giorni vanno bene
+b2-reclamo/urgent > end_ok: Meglio, grazie
+b2-reclamo/urgent > end_ok: Pazienza
+b2-reclamo/repair > end_ok: Domani pomeriggio
+b2-reclamo/repair > end_ok: Quando volete, sono sempre a casa
+b2-reclamo/repair > end_ok: Mercoledì dopo le due
+b2-reclamo/end_ok > end2: No, è tutto
+b2-reclamo/end_ok > end_ok: Devo pagare il trasporto?
+b2-reclamo/end_ok > end2: La ringrazio per l'aiuto
+b2-reclamo/end_ok_more > end2: Quando arriva la conferma?
+b2-reclamo/end_ok_more > end2: Mi può dare il suo nome?
+b2-reclamo/end_ok_more > end2: Niente, grazie
+b2-vicino/greet > intro: Sono il vicino del piano di sotto
+b2-vicino/greet > react: Mi scusi se La disturbo, ma la musica è troppo alta
+b2-vicino/greet > react: Non riesco a dormire
+b2-vicino/intro > react: Sì, è per la musica
+b2-vicino/intro > react: Di notte si sente tutto
+b2-vicino/intro > react: Vorrei parlarLe del rumore
+b2-vicino/intro_more > react: La sera la musica è troppo forte
+b2-vicino/intro_more > react: Mio figlio non dorme
+b2-vicino/intro_more > react: Riguarda il rumore
+b2-vicino/deal > bye: Affare fatto
+b2-vicino/deal > bye: D'accordo, grazie della comprensione
+b2-vicino/deal > bye: Il sabato non è un problema
+b2-vicino/dealten > bye: Perfetto, grazie
+b2-vicino/dealten > bye: Va benissimo
+b2-vicino/dealten > bye: Sì, siamo d'accordo
+b2-vicino/dealphones > bye: Certamente
+b2-vicino/dealphones > bye: La ringrazio
+b2-vicino/dealphones > bye: Sì, d'accordo
+c1-cena/cut > char: Taglierei la scena in ospedale
+c1-cena/cut > char: Il finale, senza dubbio
+c1-cena/cut > char: Lascerei tutto com'è
+c1-condominio/vote > bye: Sono favorevole
+c1-condominio/vote > byeno: Io voto contro
+c1-condominio/vote > byeno: Prima vorrei leggere i preventivi
+c1-dibattito/agree2 > end: Volentieri, magari davanti a un caffè
+c1-dibattito/agree2 > end: Ne riparliamo
+c1-favore/ask > detail: Mi piacerebbe, ma lavoro tutto il giorno
+c1-favore/ask > ask: Quanto è grande?
+c1-favore/ask > terms: Con piacere, adoro i cani
+c1-favore/press > press: Vivo in un monolocale
+c1-favore/detail > terms: Va bene, ci sto
+c1-favore/detail > alt: Quaranta chili? Non me la sento
+c1-favore/detail > detail: Dove dorme di solito?
+c1-favore/alt > half: Cercherei una pensione per cani
+c1-favore/alt > half: Chiederei a tua sorella
+c1-favore/alt > half: Lo porterei con te
+c1-favore/half > terms: Per un fine settimana sì
+c1-favore/half > thanks: Neanche così, mi dispiace
+c1-favore/half > terms: Va bene, ma solo due giorni
+c1-favore/terms > thanks: Che tu mi lasci cibo e guinzaglio
+c1-favore/terms > thanks: Voglio una cena al tuo ritorno
+c1-favore/terms > thanks: Nessuna condizione
+c1-macchinetta/news > signs: Non ne so niente
+c1-macchinetta/news > reason: L'ho sentito anch'io
+c1-macchinetta/news > news: Chi te l'ha detto?
+c1-macchinetta/signs > signs: Mi è sembrata nervosa
+c1-macchinetta/signs > next: Niente di particolare
+c1-macchinetta/signs > next: Ha sempre la porta chiusa
+c1-macchinetta/reason > next: Avrà trovato di meglio
+c1-macchinetta/reason > next: Preferisco non fare ipotesi
+c1-macchinetta/reason > next: Per me c'entra il nuovo direttore
+c1-macchinetta/discreet > next: Non credo proprio
+c1-macchinetta/discreet > next: Io starei tranquilla
+c1-macchinetta/discreet > next: Non posso dirti niente
+c1-macchinetta/next > meeting: Tu saresti perfetta
+c1-macchinetta/next > meeting: Bianchi, senza dubbio
+c1-macchinetta/next > meeting: Nessuno, francamente
+c1-macchinetta/meeting > lunch: Tre ore buttate
+c1-macchinetta/meeting > lunch: Un capolavoro, davvero
+c1-macchinetta/meeting > lunch: Mi sono quasi addormentato
+c1-macchinetta/lunch > bye: Contaci
+c1-macchinetta/lunch > bye: Domani ho un impegno
+c1-macchinetta/lunch > bye: Volentieri, ma offri tu
+c1-progetto/sponsor > sponsor: Con un contratto chiaro
+c1-progetto/sponsor > noise: Metterei un limite ai negozi
+c1-progetto/sponsor > noise: Chiedendo il controllo ai cittadini
+c1-progetto/task > bye: Certo, gliele mando mercoledì
+c1-progetto/task > bye: Mi servirebbe qualche giorno in più
+c1-progetto/task > bye: Senz'altro
+c1-trattativa/greet > why: Sì, volevo parlare del mio stipendio
+c1-trattativa/greet > ask: La ringrazio per avermi ricevuto
+c1-trattativa/greet > ask: Avrebbe un quarto d'ora?
+c1-trattativa/ask > why: Vorrei un aumento
+c1-trattativa/ask > why: Da due anni il mio stipendio è fermo
+c1-trattativa/ask > why: Si tratta della mia retribuzione
+c1-trattativa/budget > counter: Capisco, ma i risultati parlano chiaro
+c1-trattativa/budget > counter: E se ne riparlassimo a giugno?
+c1-trattativa/budget > counter: Potremmo trovare una soluzione diversa
+c1-trattativa/counter > extras: Mi sembra poco
+c1-trattativa/counter > close: Posso avere la revisione per iscritto?
+c1-trattativa/counter > close: Accetto
+c1-trattativa/extras > close: Un giorno in più mi farebbe comodo
+c1-trattativa/extras > close: Preferirei due giorni
+c1-trattativa/extras > close: Sì, è un buon compromesso
+c1-trattativa/last > close: Un corso di formazione
+c1-trattativa/last > last: Più responsabilità
+c1-trattativa/last > close: Un titolo diverso
+c1-trattativa/close > bye: La ringrazio
+c1-trattativa/close > bye: Aspetto la lettera
+c1-turisti/greet > pro1: Mi pare una pessima idea
+c1-turisti/greet > greet: Finalmente, era ora
+c1-turisti/greet > con1: Non so, ci sono pro e contro
+c1-turisti/pro1 > pro2: Chi ama la città pagherà volentieri
+c1-turisti/pro1 > pro2: Meno turisti, ma che spendono di più
+c1-turisti/pro1 > pro2: Il comune potrebbe aiutarvi
+c1-turisti/pro2 > decide: Esagera un po'
+c1-turisti/pro2 > decide: Anche i musei si pagano
+c1-turisti/pro2 > decide: In parte ha ragione
+c1-turisti/con1 > con2: Bisogna limitare gli affitti brevi
+c1-turisti/con1 > con2: Un biglietto non risolve niente
+c1-turisti/con1 > con2: Capisco, ma è la loro città
+c1-turisti/con2 > decide: No, certo, ad agosto è un inferno
+c1-turisti/con2 > decide: Basterebbe distribuire i visitatori
+c1-turisti/con2 > decide: È così dappertutto
+c1-turisti/decide > traveller: Vieterei le grandi navi
+c1-turisti/decide > traveller: Darei più case ai residenti
+c1-turisti/decide > traveller: Metterei un numero chiuso
+c1-turisti/traveller > traveller: Ammetto di sì
+c1-turisti/traveller > common: No, preferisco i posti tranquilli
+c1-turisti/traveller > common: La faccio all'alba
+c1-turisti/common > bye: Che la città va protetta
+c1-turisti/common > bye: Che così non si può andare avanti
+c1-turisti/common > bye: Sul fatto che servono regole
+a2-ristorante/which > drink: La pizza ai funghi
+a2-ristorante/which > drink: Il risotto ai funghi
+a2-ristorante/table > drink: Una pizza margherita
+a2-ristorante/table > drink: Il risotto
+a2-parrucchiere/colour > colour: Lei che cosa dice?
+a2-parrucchiere/colour > length: Un rosso scuro
+b2-cellulare/pro2 > rules: Un po' sì, ma mi fido
+b1-smarrimento/advice > form: Non posso chiamare
+a1-bar/food > paydrink: No, grazie, anche il caffè è poco
+a1-bar/food > paydrink: Solo il caffè
+a1-bar/food > paydrink: No, e anche il conto
+a1-corso/tomorrow > bye: No, non sono libero
+a1-corso/tomorrow > when: Domani non posso, sabato sì
+a1-corso/tomorrow > when: Non ho impegni
+a1-vicina/coffee > byeno: Preferisco di no
+a1-vicina/coffee > byeno: No, grazie, non bevo caffè
+a1-vicina/coffee > byeno: Preferirei un'altra volta
+a2-mercato/greet > qty: Vorrei delle mele
+a2-mercato/greet > more: Tre etti di ciliegie
+a2-mercato/greet > qty: Due pomodori
+a2-mercato/which > qty: Le pere
+a2-mercato/which > more: Due chili di arance
+b1-affitto/price > discount: Non è troppo caro
+b1-affitto/price > pets: Accettate cani?
+b1-affitto/pets > visit: Bene, vorrei vederlo
+b1-affitto/pets > noDeal: No, è troppo piccolo
+b1-affitto/pets > noDeal: Ci penso
+b1-idraulico/water > close: No, non ci riesco
+b1-idraulico/water > close: Non so dov'è, ci provo
+b1-albergo/type > nights: Siamo in tre
+b1-albergo/type > nights: Sono da sola
+b1-albergo/type > nights: Una camera per due persone
+b1-medico/work > done: Va bene, tre giorni
+b1-medico/work > done: Grazie, due giorni bastano
+c1-macchinetta/next > meeting: Non saprei
+c1-macchinetta/next > meeting: Direi qualcuno da fuori
+c1-macchinetta/next > meeting: Bianchi, ha esperienza
+c1-favore/terms > thanks: Niente, ma mi paghi il veterinario
+c1-favore/terms > thanks: Non voglio niente
+c1-trattativa/greet > why: Sì, ha un momento per parlare di un aumento?
+c1-trattativa/greet > ask: Sì, grazie
+c1-trattativa/counter > close: È poco, ma accetto
+c1-trattativa/counter > close: Va bene, ne riparliamo a giugno
+b2-vicino/deal > bye: No, alle undici è troppo tardi
+b2-vicino/deal > bye: Non sono d'accordo
+b2-reclamo/swap > end_ok: Va bene, aspetto
+b2-reclamo/swap > urgent: Prima è meglio
+c1-condominio/vote > bye: Sì, votiamo
+c1-condominio/vote > byeno: Non ancora, vorrei più tempo
+c1-turisti/greet > greet: Era ora! Sono favorevole
+c1-turisti/greet > con1: Non sono d'accordo
+b2-consiglio/decide > bye: Non è niente
+b2-consiglio/decide > bye: Buona fortuna!
+a1-corso/tomorrow > bye: Sabato non posso
+a1-corso/tomorrow > when: Domani lavoro, venerdì va bene
+b2-reclamo/swap > urgent: Non posso aspettare
+b2-reclamo/swap > urgent: Cinque giorni sono troppi, non posso aspettare tanto
+a1-corso/tomorrow > when: Domani purtroppo no, giovedì sì
+a2-telefono/day > where: Venerdì no, sabato sì

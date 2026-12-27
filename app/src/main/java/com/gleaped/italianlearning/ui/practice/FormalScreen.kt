@@ -130,8 +130,7 @@ fun FormalScreen(
                 LeiPhase.SETUP -> {
                     Text("Tu or Lei", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "In shops, offices, with older people and in any formal letter, Italians use Lei. You get a sentence " +
-                            "and say it the other way: Come stai? becomes Come sta?, Siediti! becomes Si sieda!",
+                        "With people you don’t know, Italians use Lei. Say each sentence the other way: Come stai? becomes Come sta?",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     FormalMode.entries.forEach { option ->

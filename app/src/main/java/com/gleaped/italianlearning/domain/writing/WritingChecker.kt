@@ -2,6 +2,7 @@ package com.gleaped.italianlearning.domain.writing
 
 import com.gleaped.italianlearning.domain.dictionary.Spelling
 import com.gleaped.italianlearning.domain.dictionary.SpellingResult
+import com.gleaped.italianlearning.domain.dictionary.WordNormalizer
 import com.gleaped.italianlearning.domain.tutor.Reading
 
 /** What kind of thing a note is about. */
@@ -83,7 +84,7 @@ object WritingChecker {
         Rule(Regex(w("(?:il|un|la|una)\\s+(?:amici|studenti|ragazzi|libri|giorni|anni|amiche|ragazze|case|persone)"), RegexOption.IGNORE_CASE), "A plural noun needs a plural article (i ragazzi, le persone)."),
         Rule(Regex(w("mi\\s+piace\\s+(?:i|le|gli|quei|queste|questi)"), RegexOption.IGNORE_CASE), "A plural thing liked takes “piacciono”: mi piacciono i film."),
         Rule(Regex(w("qual['’]è"), RegexOption.IGNORE_CASE), "“qual è” is written without an apostrophe."),
-        Rule(Regex(w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
+        Rule(Regex("(?<!davanti )(?<!dietro )(?<!intorno )(?<!vicino )(?<!accanto )(?<!sopra )(?<!oltre )" + w("(?:a me mi|a te ti|a lui gli|a lei le|a noi ci|a voi vi)"), RegexOption.IGNORE_CASE), "“a me mi” and its kind double the pronoun. Fine in speech, but in a formal text use one of them."),
         Rule(Regex(w("un['’](?:amico|altro|anno|aereo|albergo|appuntamento|ufficio|uomo|albero|esempio|errore|orario|incontro|impiegato|ospedale)"), RegexOption.IGNORE_CASE), "A masculine noun takes “un”, without an apostrophe (un amico, un altro)."),
         Rule(Regex(w("(?:più meglio|più peggio|più migliore|più peggiore)"), RegexOption.IGNORE_CASE), "“meglio”, “peggio”, “migliore” and “peggiore” are already comparatives: no “più”."),
         Rule(Regex(w("pò"), RegexOption.IGNORE_CASE), "“un po’” is written with an apostrophe, not an accent."),
@@ -112,6 +113,26 @@ object WritingChecker {
             "www http https org com sig dott prof ecc kili kilo youtube tiktok facebook instagram google " +
             "insegnamo compierò compierà compieranno innaffiando rendicontare agorafobico agorafobica dormigliona dormiglione sbronzato sbronzata appisolato appisolata impanicato impanicata infortunato infortunata calendule calcagna risvoltini spremitore monella scolaretta pasticcera romanticone lunghetto pochetto ditino sorpresina autoscoperta multicolore monolingua gemellata antigas antitrust millennium vien affar man"
         ).split(" ").toSet()
+
+    /**
+     * Words that are rare or odd Italian without their accent ("perche" are fish, "cosi" are thingies),
+     * so that the dictionary knows them and would let them pass. Nobody writing an ordinary text means them.
+     */
+    private val LOST_ACCENT = listOf(
+        "perché", "così", "già", "sarà", "città", "caffè", "però", "andrò", "sarò", "età", "dirò", "dirà", "libertà", "difficoltà", "finché", "felicità", "capacità", "verrò", "starò", "starà",
+        "uscì", "abilità", "porterà", "pagherà", "pietà", "passerà", "troverò", "parlerà", "canterà", "gravità", "vanità", "infelicità", "umidità", "utilità", "anziché", "benché", "pulì", "farò",
+    ).associateBy { WordNormalizer.normalize(it) }
+
+    private val BEFORE_A_NOUN = Regex("(?:il|un|di|del|al|dal|nel|sul|grande|vecchio|quel|questo|la|una|le)\\s+$", RegexOption.IGNORE_CASE)
+
+    /** The word with its accent when it stands there without, though it is a word that way too. */
+    private fun lostAccent(word: String, text: String, at: Int): String? {
+        val right = LOST_ACCENT[word.lowercase()] ?: return null
+        // "Sara": a name. "il faro", "una passera": the noun.
+        if (right == "sarà" && word[0].isUpperCase()) return null
+        if (right in setOf("farò", "passerà", "però") && BEFORE_A_NOUN.containsMatchIn(text.substring(maxOf(0, at - 12), at))) return null
+        return right
+    }
 
     private val OPENING_QUOTE = Regex("(?:^|[\\s(])['‘](?:\\p{L}|$)")
 
@@ -176,7 +197,7 @@ object WritingChecker {
                     continue
                 }
                 if (NUMBER_WORD.matches(word.lowercase()) || word.lowercase() in EVERYDAY_WORDS) continue
-                val result = spelling(word)
+                val result = lostAccent(word, trimmed, match.range.first)?.let { SpellingResult(Spelling.ACCENT, it) } ?: spelling(word)
                 when (result.kind) {
                     Spelling.KNOWN -> Unit
                     Spelling.ACCENT -> {

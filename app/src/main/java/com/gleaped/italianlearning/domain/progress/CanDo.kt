@@ -46,7 +46,8 @@ object CanDo {
             .mapNotNull { ref ->
                 val unit = units[ref.id] ?: return@mapNotNull null
                 val text = statement(unit.objective) ?: return@mapNotNull null
-                val done = unit.lessons.isNotEmpty() && unit.lessons.all { it.id in completedLessonIds || it.added }
+                // A unit written later as a whole has only added lessons: one of them done is the least that counts.
+                val done = unit.lessons.any { it.id in completedLessonIds } && unit.lessons.all { it.id in completedLessonIds || it.added }
                 CanDoItem(unit.id, ref.level, text, done)
             }
     }

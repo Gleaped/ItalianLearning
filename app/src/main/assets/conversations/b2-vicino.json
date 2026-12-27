@@ -109,7 +109,15 @@
       "disturbo",
       "disturbare",
       "sentire",
-      "problema"
+      "problema",
+      "dorme",
+      "svegliare",
+      "sveglia",
+      "bambino",
+      "bambina",
+      "figlio",
+      "figlia",
+      "lavoro presto"
      ],
      "next": "react"
     }
@@ -255,7 +263,9 @@
       "alle dieci",
       "dopo le dieci",
       "prima",
-      "troppo tardi"
+      "troppo tardi",
+      "non sono d'accordo",
+      "non va bene"
      ],
      "next": "bye",
      "reply": [
@@ -274,7 +284,14 @@
       "ottimo",
       "giusto",
       "comprensione",
-      "sì"
+      "sì",
+      "affare fatto",
+      "non è un problema",
+      "nessun problema",
+      "certamente",
+      "ringrazio",
+      "siamo d'accordo",
+      "volentieri"
      ],
      "next": "bye"
     }
@@ -347,7 +364,13 @@
       "ottimo",
       "giusto",
       "comprensione",
-      "sì"
+      "sì",
+      "affare fatto",
+      "certamente",
+      "ringrazio",
+      "nessun problema",
+      "siamo d'accordo",
+      "volentieri"
      ],
      "next": "bye"
     }

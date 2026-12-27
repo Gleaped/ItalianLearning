@@ -62,8 +62,7 @@ private class GapChoiceConfig(
 private val CONNECTORS = GapChoiceConfig(
     title = "Connettivi",
     heading = "The words that hold it together",
-    intro = "Sebbene, purché, anzi, eppure, infatti: connectors are what make Italian sound joined-up, and the " +
-        "CELI writing marks them. Pick the one that fits; each answer says what it means and which mood it takes.",
+    intro = "Sebbene, purché, anzi, eppure: pick the one that fits. Each answer says what it means and which mood it takes.",
     asset = "practice/connectors.json",
     levels = listOf(
         Triple("B1", "Fino al B1", "perché, siccome, invece, infatti, mentre, appena"),
@@ -76,8 +75,7 @@ private val CONNECTORS = GapChoiceConfig(
 private val COLLOCATIONS = GapChoiceConfig(
     title = "Collocazioni",
     heading = "Words that go together",
-    intro = "Italian makes a walk (fare una passeggiata), gives a look (dare un'occhiata), takes a decision " +
-        "(prendere una decisione) and has hunger (avere fame). Pick the verb that gives the meaning in English.",
+    intro = "Italian makes a walk (fare una passeggiata) and has hunger (avere fame). Pick the verb that gives the meaning in English.",
     asset = "practice/collocations.json",
     levels = listOf(
         Triple("A2", "Fino all'A2", "fare colazione, apparecchiare la tavola, avere fretta"),
@@ -91,8 +89,7 @@ private val COLLOCATIONS = GapChoiceConfig(
 private val FAMILIES = GapChoiceConfig(
     title = "Famiglie di parole",
     heading = "One root, many words",
-    intro = "Decidere, la decisione, deciso, decisivo: whoever knows one word can guess its family. Choose the member " +
-        "that fits the sentence. After two right answers you write it yourself, as in the word-formation task of the CELI.",
+    intro = "Decidere, la decisione, deciso, decisivo. Choose the member of the family that fits. After two right answers you write it yourself, as in the CELI.",
     asset = "practice/families.json",
     levels = listOf(
         Triple("A2", "Fino all'A2", "pizzeria, giocatrice, lentamente, partenza"),

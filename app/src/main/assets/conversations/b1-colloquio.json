@@ -292,7 +292,18 @@
       "buona",
       "piacere",
       "giornata",
-      "aspetto"
+      "aspetto",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -441,7 +452,8 @@
         "no",
         "va bene",
         "d'accordo",
-        "volentieri"
+        "volentieri",
+        "perché no"
        ],
        "next": "question",
        "reply": [

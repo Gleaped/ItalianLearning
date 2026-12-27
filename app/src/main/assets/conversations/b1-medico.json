@@ -199,7 +199,13 @@
       "petto",
       "polso",
       "dito",
-      "qui"
+      "qui",
+      "respiro",
+      "destra",
+      "sinistra",
+      "dietro",
+      "davanti",
+      "quando"
      ],
      "next": "since",
      "reply": [
@@ -429,7 +435,10 @@
       "una settimana",
       "di più",
       "non bastano",
-      "non basta"
+      "non basta",
+      "tre",
+      "quattro giorni",
+      "cinque giorni"
      ],
      "next": "done",
      "reply": [
@@ -460,7 +469,9 @@
       "ok",
       "d'accordo",
       "capito",
-      "sì"
+      "sì",
+      "ringrazio",
+      "gentile"
      ],
      "next": "done"
     }
@@ -485,7 +496,18 @@
       "arrivederci",
       "buongiorno",
       "buona",
-      "ciao"
+      "ciao",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -525,6 +547,26 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "quanti giorni",
+    "quanto tempo",
+    "fino a quando"
+   ],
+   "say": [
+    "Per cinque giorni. Se poi non passa, mi richiami."
+   ]
+  },
+  {
+   "match": [
+    "prima o dopo",
+    "prima dei pasti",
+    "stomaco vuoto"
+   ],
+   "say": [
+    "Sempre dopo i pasti."
+   ]
+  },
   {
    "match": [
     "lavorare",

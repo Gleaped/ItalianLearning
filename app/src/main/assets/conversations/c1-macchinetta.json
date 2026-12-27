@@ -1,645 +1,664 @@
 {
-  "id": "c1-macchinetta",
-  "title": "Alla macchinetta del caffè",
-  "level": "C1",
-  "setting": "Ten in the morning, by the office coffee machine. Silvia, a colleague, has heard a rumour and hopes you know more.",
-  "goal": "Make small talk, stay discreet without being cold, and catch the irony (per quanto ne so, detto tra noi, una meraviglia…).",
-  "partner": "Silvia",
-  "partnerVoice": "woman",
-  "minutes": 6,
-  "start": "greet",
-  "again": [
-    "Ah, di nuovo qui, tu e questo caffè terribile. Come andiamo oggi?"
-  ],
-  "states": [
+ "id": "c1-macchinetta",
+ "title": "Alla macchinetta del caffè",
+ "level": "C1",
+ "setting": "Ten in the morning, by the office coffee machine. Silvia, a colleague, has heard a rumour and hopes you know more.",
+ "goal": "Make small talk, stay discreet without being cold, and catch the irony (per quanto ne so, detto tra noi, una meraviglia…).",
+ "partner": "Silvia",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Ah, di nuovo qui, tu e questo caffè terribile. Come andiamo oggi?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ah, ecco un'altra vittima! Anche tu qui a rischiare la vita con questo caffè?",
+    "Buongiorno! Attenzione, oggi il caffè sa di zuppa. Come andiamo?"
+   ],
+   "expect": [
     {
-      "id": "greet",
-      "say": [
-        "Ah, ecco un'altra vittima! Anche tu qui a rischiare la vita con questo caffè?",
-        "Buongiorno! Attenzione, oggi il caffè sa di zuppa. Come andiamo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "coraggio",
-            "rischio",
-            "sopravvivo",
-            "abitudine",
-            "abituato",
-            "abituata",
-            "meglio di niente",
-            "disperazione",
-            "veleno"
-          ],
-          "next": "news",
-          "reply": [
-            "Ecco lo spirito giusto."
-          ]
-        },
-        {
-          "match": [
-            "bene",
-            "tutto bene",
-            "benissimo",
-            "non c'è male"
-          ],
-          "next": "news",
-          "reply": [
-            "Beato chi sta bene di lunedì."
-          ]
-        },
-        {
-          "match": [
-            "stanco",
-            "stanca",
-            "sonno",
-            "dormito",
-            "male",
-            "insomma",
-            "così così",
-            "lavoro"
-          ],
-          "next": "news",
-          "reply": [
-            "A chi lo dici."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Allora, sopravvivi?"
-      ],
-      "hint": "Play along: Eh, a quest'ora berrei qualsiasi cosa, purché sia calda.",
-      "model": "Eh, a quest'ora berrei qualsiasi cosa, purché sia calda.",
-      "otherwise": "news",
-      "anything": true
+     "match": [
+      "coraggio",
+      "rischio",
+      "sopravvivo",
+      "abitudine",
+      "abituato",
+      "abituata",
+      "meglio di niente",
+      "disperazione",
+      "veleno"
+     ],
+     "next": "news",
+     "reply": [
+      "Ecco lo spirito giusto."
+     ]
     },
     {
-      "id": "news",
-      "say": [
-        "Senti, ma è vera la storia della dottoressa Ferri? Dicono che se ne va.",
-        "Tu che sai sempre tutto: la dottoressa Ferri lascia davvero l'azienda?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "non lo so",
-            "non ne so",
-            "per quanto ne so",
-            "non so niente",
-            "non mi risulta",
-            "mai sentito",
-            "non saprei",
-            "prima volta",
-            "non è vero",
-            "no"
-          ],
-          "next": "signs",
-          "reply": [
-            "Strano, al terzo piano non si parla d'altro."
-          ]
-        },
-        {
-          "match": [
-            "ho sentito",
-            "pare",
-            "sembra",
-            "dicono",
-            "è vero",
-            "sì",
-            "a quanto pare",
-            "confermo"
-          ],
-          "next": "reason",
-          "reply": [
-            "Lo sapevo!"
-          ]
-        },
-        {
-          "match": [
-            "non posso",
-            "preferisco",
-            "non mi va",
-            "non sta a me",
-            "chiedilo a lei",
-            "discreto",
-            "discreta",
-            "riservato",
-            "voci",
-            "pettegolezzi"
-          ],
-          "next": "discreet",
-          "reply": [
-            "Ho capito, bocca cucita."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Se ne va o non se ne va?"
-      ],
-      "hint": "Hedge: Per quanto ne so, non c'è ancora niente di ufficiale.",
-      "model": "Per quanto ne so, non c'è ancora niente di ufficiale.",
-      "otherwise": "signs",
-      "open": true,
-      "minContent": 3,
-      "followUp": [
-        "Dai, a me lo puoi dire."
-      ]
+     "match": [
+      "bene",
+      "tutto bene",
+      "benissimo",
+      "non c'è male"
+     ],
+     "next": "news",
+     "reply": [
+      "Beato chi sta bene di lunedì."
+     ]
     },
     {
-      "id": "signs",
-      "say": [
-        "E tu non hai notato niente, in questi giorni? Che impressione ti ha fatto?",
-        "Però qualcosa di strano c'è. Tu come l'hai vista, ultimamente?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "stanca",
-            "nervosa",
-            "tesa",
-            "preoccupata",
-            "strana",
-            "silenziosa",
-            "distratta"
-          ],
-          "next": "next",
-          "reply": [
-            "Vedi? L'ho pensato anch'io."
-          ]
-        },
-        {
-          "match": [
-            "normale",
-            "come sempre",
-            "tranquilla",
-            "serena",
-            "contenta",
-            "solita",
-            "niente di strano",
-            "allegra"
-          ],
-          "next": "next",
-          "reply": [
-            "Tranquilla, dici. Troppo tranquilla."
-          ]
-        },
-        {
-          "match": [
-            "telefono",
-            "telefonate",
-            "riunioni",
-            "porta chiusa",
-            "ufficio",
-            "scatoloni",
-            "scrivania"
-          ],
-          "next": "next",
-          "reply": [
-            "La porta chiusa! È sempre un brutto segno."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Ti è sembrata quella di sempre?"
-      ],
-      "hint": "Describe an impression: Mi è sembrata un po' stanca, ma non ci farei troppo caso.",
-      "model": "Mi è sembrata un po' stanca, ma non ci farei troppo caso.",
-      "otherwise": "next",
-      "open": true,
-      "minContent": 3,
-      "followUp": [
-        "In che senso? Racconta!"
-      ]
-    },
-    {
-      "id": "reason",
-      "say": [
-        "E secondo te perché se ne va? Io un'idea ce l'avrei.",
-        "E il motivo? Perché un motivo ci sarà pure."
-      ],
-      "expect": [
-        {
-          "match": [
-            "offerta",
-            "altra azienda",
-            "lavoro migliore",
-            "stipendio",
-            "guadagna",
-            "soldi",
-            "concorrenza",
-            "carriera"
-          ],
-          "next": "next",
-          "reply": [
-            "È quello che dico io: le avranno fatto un'offerta."
-          ]
-        },
-        {
-          "match": [
-            "famiglia",
-            "figli",
-            "città",
-            "trasferisce",
-            "personali",
-            "pensione",
-            "riposo"
-          ],
-          "next": "next",
-          "reply": [
-            "Speriamo che sia per una cosa bella, allora."
-          ]
-        },
-        {
-          "match": [
-            "stanca",
-            "stress",
-            "troppo lavoro",
-            "direttore",
-            "litigato",
-            "ambiente",
-            "non sopporta"
-          ],
-          "next": "next",
-          "reply": [
-            "Con due riunioni al giorno, chi non sarebbe stanco?"
-          ]
-        },
-        {
-          "match": [
-            "non lo so",
-            "non saprei",
-            "affari suoi",
-            "non ne ho idea"
-          ],
-          "next": "next",
-          "reply": [
-            "Sei più prudente di un avvocato."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Un'altra offerta, motivi di famiglia?"
-      ],
-      "hint": "Speculate: Può darsi che le abbiano fatto un'offerta migliore, ma non vorrei sbagliarmi.",
-      "model": "Può darsi che le abbiano fatto un'offerta migliore, ma non vorrei sbagliarmi.",
-      "otherwise": "next",
-      "open": true,
-      "minContent": 3,
-      "followUp": [
-        "Tutto qui? Tu sai qualcosa."
-      ]
-    },
-    {
-      "id": "discreet",
-      "say": [
-        "Allora ti chiedo solo questo: io mi devo preoccupare?",
-        "Rispetto. Però una cosa me la puoi dire: cambierà qualcosa per noi?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "no",
-            "tranquilla",
-            "non credo",
-            "non ti preoccupare",
-            "niente",
-            "non penso",
-            "stai serena",
-            "figurati"
-          ],
-          "next": "next",
-          "reply": [
-            "Mi fido, eh."
-          ]
-        },
-        {
-          "match": [
-            "forse",
-            "può darsi",
-            "dipende",
-            "chissà",
-            "vedremo",
-            "presto per dirlo"
-          ],
-          "next": "next",
-          "reply": [
-            "Che risposta diplomatica."
-          ]
-        },
-        {
-          "match": [
-            "sì",
-            "un po'",
-            "cambierà",
-            "cambierà qualcosa"
-          ],
-          "next": "next",
-          "reply": [
-            "Oddio. Mi serve un altro caffè."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Un cenno con la testa mi basta."
-      ],
-      "hint": "Reassure without telling: Io non mi preoccuperei, ma sarebbe meglio che ne parlassi con lei.",
-      "model": "Io non mi preoccuperei, ma sarebbe meglio che ne parlassi con lei.",
-      "otherwise": "next",
-      "open": true,
-      "minContent": 1
-    },
-    {
-      "id": "next",
-      "say": [
-        "Detto tra noi: se dovesse andarsene, chi ci vedresti al suo posto?",
-        "Mettiamo che se ne vada. Che tipo di persona ci vorrebbe, qui?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "silvia",
-            "ci vedrei te",
-            "vedrei bene te",
-            "tu saresti",
-            "dovresti farlo tu"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Io? Ma smettila! Però continua."
-          ]
-        },
-        {
-          "match": [
-            "potrei farlo io",
-            "ci vedrei me",
-            "mi propongo",
-            "mi candido",
-            "magari io",
-            "io stesso",
-            "io stessa"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Ah, ecco dove volevi arrivare!"
-          ]
-        },
-        {
-          "match": [
-            "ascolti",
-            "ascoltare",
-            "paziente",
-            "pazienza",
-            "calma",
-            "empatia",
-            "umana",
-            "gentile"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Qualcuno che ascolti: sarebbe una rivoluzione."
-          ]
-        },
-        {
-          "match": [
-            "esperienza",
-            "competente",
-            "esperto",
-            "esperta",
-            "deciso",
-            "decisa",
-            "interna",
-            "interno",
-            "collega"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Una persona che conosca la casa, sono d'accordo."
-          ]
-        },
-        {
-          "match": [
-            "giovane",
-            "nuovo",
-            "nuova",
-            "fuori",
-            "esterno",
-            "esterna",
-            "idee"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Aria fresca! Purché non apra anche le finestre."
-          ]
-        },
-        {
-          "match": [
-            "nessuno",
-            "non saprei",
-            "non sta a me",
-            "difficile"
-          ],
-          "next": "meeting",
-          "reply": [
-            "Diplomazia pura."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Una persona di qui o qualcuno da fuori?"
-      ],
-      "hint": "Describe an ideal with the congiuntivo: Ci vorrebbe una persona che sappia ascoltare e che conosca bene il settore.",
-      "model": "Ci vorrebbe una persona che sappia ascoltare e che conosca bene il settore.",
-      "otherwise": "meeting",
-      "open": true,
-      "minContent": 1
-    },
-    {
-      "id": "meeting",
-      "say": [
-        "A proposito di gioie: la riunione di ieri. Una meraviglia, no?",
-        "E della riunione di ieri vogliamo parlare? Tre ore di puro piacere."
-      ],
-      "expect": [
-        {
-          "match": [
-            "meraviglia",
-            "indimenticabile",
-            "splendida",
-            "emozionante",
-            "capolavoro",
-            "non vedo l'ora",
-            "magnifica",
-            "piacere"
-          ],
-          "next": "lunch",
-          "reply": [
-            "Vedo che parliamo la stessa lingua."
-          ]
-        },
-        {
-          "match": [
-            "lunga",
-            "lunghissima",
-            "noiosa",
-            "noia",
-            "infinita",
-            "dormivo",
-            "addormentato",
-            "addormentata",
-            "inutile",
-            "tre ore"
-          ],
-          "next": "lunch",
-          "reply": [
-            "Alla seconda ora ho contato le mattonelle del soffitto."
-          ]
-        },
-        {
-          "match": [
-            "utile",
-            "interessante",
-            "importante",
-            "bella",
-            "mi è piaciuta"
-          ],
-          "next": "lunch",
-          "reply": [
-            "Dici sul serio? No, aspetta, dici sul serio."
-          ]
-        },
-        {
-          "match": [
-            "non c'ero",
-            "assente",
-            "persa",
-            "non sono venuto",
-            "non sono venuta"
-          ],
-          "next": "lunch",
-          "reply": [
-            "Che fortuna! Cioè, che peccato."
-          ]
-        }
-      ],
-      "reprompt": [
-        "Non dirmi che ti è piaciuta!"
-      ],
-      "hint": "Answer irony with irony: Indimenticabile, guarda. Non vedo l'ora della prossima.",
-      "model": "Indimenticabile, guarda. Non vedo l'ora della prossima.",
-      "otherwise": "lunch",
-      "open": true,
-      "minContent": 1
-    },
-    {
-      "id": "lunch",
-      "say": [
-        "Uh, si è fatto tardi. Ma domani a pranzo mi racconti il resto, vero?",
-        "Devo scappare. Domani pranziamo insieme, così continuiamo?"
-      ],
-      "expect": [
-        {
-          "match": [
-            "volentieri",
-            "certo",
-            "va bene",
-            "sì",
-            "con piacere",
-            "d'accordo",
-            "ci sto",
-            "a domani"
-          ],
-          "next": "bye",
-          "reply": [
-            "Perfetto, porto io il dolce."
-          ]
-        },
-        {
-          "match": [
-            "non posso",
-            "purtroppo",
-            "domani no",
-            "impegno",
-            "difficile",
-            "un'altra volta",
-            "vediamo",
-            "magari"
-          ],
-          "next": "bye",
-          "reply": [
-            "Ho capito, è un no gentile. Un'altra volta, allora."
-          ]
-        },
-        {
-          "match": [
-            "non c'è altro",
-            "niente da raccontare",
-            "ti ho detto tutto"
-          ],
-          "next": "bye",
-          "reply": [
-            "Sì, sì, dicono tutti così."
-          ]
-        }
-      ],
-      "reprompt": [
-        "A pranzo, domani?"
-      ],
-      "hint": "Accept, keeping your distance: Volentieri, a patto che non si parli di lavoro.",
-      "model": "Volentieri, a patto che non si parli di lavoro.",
-      "otherwise": "bye",
-      "goal": true,
-      "open": true,
-      "minContent": 1
-    },
-    {
-      "id": "bye",
-      "say": [
-        "Acqua in bocca, eh! Io non ti ho chiesto niente e tu non mi hai detto niente. Buon lavoro!",
-        "E mi raccomando: di tutto questo, neanche una parola. A dopo!"
-      ],
-      "end": true
+     "match": [
+      "stanco",
+      "stanca",
+      "sonno",
+      "dormito",
+      "male",
+      "insomma",
+      "così così",
+      "lavoro"
+     ],
+     "next": "news",
+     "reply": [
+      "A chi lo dici."
+     ]
     }
-  ],
-  "faq": [
+   ],
+   "reprompt": [
+    "Allora, sopravvivi?"
+   ],
+   "hint": "Play along: Eh, a quest'ora berrei qualsiasi cosa, purché sia calda.",
+   "model": "Eh, a quest'ora berrei qualsiasi cosa, purché sia calda.",
+   "otherwise": "news",
+   "anything": true
+  },
+  {
+   "id": "news",
+   "say": [
+    "Senti, ma è vera la storia della dottoressa Ferri? Dicono che se ne va.",
+    "Tu che sai sempre tutto: la dottoressa Ferri lascia davvero l'azienda?"
+   ],
+   "expect": [
     {
-      "match": [
-        "chi te l'ha detto",
-        "da chi l'hai saputo",
-        "dove l'hai sentito"
-      ],
-      "say": [
-        "Me l'ha detto uno che l'ha sentito da un'altra. Fonte sicurissima, insomma."
-      ]
+     "match": [
+      "non lo so",
+      "non ne so",
+      "per quanto ne so",
+      "non so niente",
+      "non mi risulta",
+      "mai sentito",
+      "non saprei",
+      "prima volta",
+      "non è vero",
+      "no"
+     ],
+     "next": "signs",
+     "reply": [
+      "Strano, al terzo piano non si parla d'altro."
+     ]
     },
     {
-      "match": [
-        "quanto costa il caffè"
-      ],
-      "say": [
-        "Cinquanta centesimi. Troppi."
-      ]
+     "match": [
+      "ho sentito",
+      "pare",
+      "sembra",
+      "dicono",
+      "è vero",
+      "sì",
+      "a quanto pare",
+      "confermo"
+     ],
+     "next": "reason",
+     "reply": [
+      "Lo sapevo!"
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "preferisco",
+      "non mi va",
+      "non sta a me",
+      "chiedilo a lei",
+      "discreto",
+      "discreta",
+      "riservato",
+      "voci",
+      "pettegolezzi"
+     ],
+     "next": "discreet",
+     "reply": [
+      "Ho capito, bocca cucita."
+     ]
     }
-  ],
-  "phrases": [
+   ],
+   "reprompt": [
+    "Se ne va o non se ne va?"
+   ],
+   "hint": "Hedge: Per quanto ne so, non c'è ancora niente di ufficiale.",
+   "model": "Per quanto ne so, non c'è ancora niente di ufficiale.",
+   "otherwise": "signs",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "Dai, a me lo puoi dire."
+   ]
+  },
+  {
+   "id": "signs",
+   "say": [
+    "E tu non hai notato niente, in questi giorni? Che impressione ti ha fatto?",
+    "Però qualcosa di strano c'è. Tu come l'hai vista, ultimamente?"
+   ],
+   "expect": [
     {
-      "it": "Per quanto ne so…",
-      "en": "As far as I know…"
+     "match": [
+      "stanca",
+      "nervosa",
+      "tesa",
+      "preoccupata",
+      "strana",
+      "silenziosa",
+      "distratta"
+     ],
+     "next": "next",
+     "reply": [
+      "Vedi? L'ho pensato anch'io."
+     ]
     },
     {
-      "it": "Non vorrei sbagliarmi, ma…",
-      "en": "I may be wrong, but…"
+     "match": [
+      "normale",
+      "come sempre",
+      "tranquilla",
+      "serena",
+      "contenta",
+      "solita",
+      "niente di strano",
+      "allegra",
+      "niente di particolare",
+      "niente di speciale"
+     ],
+     "next": "next",
+     "reply": [
+      "Tranquilla, dici. Troppo tranquilla."
+     ]
     },
     {
-      "it": "Detto tra noi…",
-      "en": "Between you and me…"
-    },
-    {
-      "it": "Ci vorrebbe una persona che sappia ascoltare.",
-      "en": "It would take somebody who knows how to listen."
-    },
-    {
-      "it": "Acqua in bocca!",
-      "en": "Mum's the word!"
+     "match": [
+      "telefono",
+      "telefonate",
+      "riunioni",
+      "porta chiusa",
+      "ufficio",
+      "scatoloni",
+      "scrivania"
+     ],
+     "next": "next",
+     "reply": [
+      "La porta chiusa! È sempre un brutto segno."
+     ]
     }
-  ]
+   ],
+   "reprompt": [
+    "Ti è sembrata quella di sempre?"
+   ],
+   "hint": "Describe an impression: Mi è sembrata un po' stanca, ma non ci farei troppo caso.",
+   "model": "Mi è sembrata un po' stanca, ma non ci farei troppo caso.",
+   "otherwise": "next",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "In che senso? Racconta!"
+   ]
+  },
+  {
+   "id": "reason",
+   "say": [
+    "E secondo te perché se ne va? Io un'idea ce l'avrei.",
+    "E il motivo? Perché un motivo ci sarà pure."
+   ],
+   "expect": [
+    {
+     "match": [
+      "offerta",
+      "altra azienda",
+      "lavoro migliore",
+      "stipendio",
+      "guadagna",
+      "soldi",
+      "concorrenza",
+      "carriera"
+     ],
+     "next": "next",
+     "reply": [
+      "È quello che dico io: le avranno fatto un'offerta."
+     ]
+    },
+    {
+     "match": [
+      "famiglia",
+      "figli",
+      "città",
+      "trasferisce",
+      "personali",
+      "pensione",
+      "riposo"
+     ],
+     "next": "next",
+     "reply": [
+      "Speriamo che sia per una cosa bella, allora."
+     ]
+    },
+    {
+     "match": [
+      "stanca",
+      "stress",
+      "troppo lavoro",
+      "direttore",
+      "litigato",
+      "ambiente",
+      "non sopporta"
+     ],
+     "next": "next",
+     "reply": [
+      "Con due riunioni al giorno, chi non sarebbe stanco?"
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "non saprei",
+      "affari suoi",
+      "non ne ho idea"
+     ],
+     "next": "next",
+     "reply": [
+      "Sei più prudente di un avvocato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un'altra offerta, motivi di famiglia?"
+   ],
+   "hint": "Speculate: Può darsi che le abbiano fatto un'offerta migliore, ma non vorrei sbagliarmi.",
+   "model": "Può darsi che le abbiano fatto un'offerta migliore, ma non vorrei sbagliarmi.",
+   "otherwise": "next",
+   "open": true,
+   "minContent": 3,
+   "followUp": [
+    "Tutto qui? Tu sai qualcosa."
+   ]
+  },
+  {
+   "id": "discreet",
+   "say": [
+    "Allora ti chiedo solo questo: io mi devo preoccupare?",
+    "Rispetto. Però una cosa me la puoi dire: cambierà qualcosa per noi?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "tranquilla",
+      "non credo",
+      "non ti preoccupare",
+      "niente",
+      "non penso",
+      "stai serena",
+      "figurati"
+     ],
+     "next": "next",
+     "reply": [
+      "Mi fido, eh."
+     ]
+    },
+    {
+     "match": [
+      "forse",
+      "può darsi",
+      "dipende",
+      "chissà",
+      "vedremo",
+      "presto per dirlo"
+     ],
+     "next": "next",
+     "reply": [
+      "Che risposta diplomatica."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "un po'",
+      "cambierà",
+      "cambierà qualcosa"
+     ],
+     "next": "next",
+     "reply": [
+      "Oddio. Mi serve un altro caffè."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un cenno con la testa mi basta."
+   ],
+   "hint": "Reassure without telling: Io non mi preoccuperei, ma sarebbe meglio che ne parlassi con lei.",
+   "model": "Io non mi preoccuperei, ma sarebbe meglio che ne parlassi con lei.",
+   "otherwise": "next",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "next",
+   "say": [
+    "Detto tra noi: se dovesse andarsene, chi ci vedresti al suo posto?",
+    "Mettiamo che se ne vada. Che tipo di persona ci vorrebbe, qui?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "silvia",
+      "ci vedrei te",
+      "vedrei bene te",
+      "tu saresti",
+      "dovresti farlo tu"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Io? Ma smettila! Però continua."
+     ]
+    },
+    {
+     "match": [
+      "potrei farlo io",
+      "ci vedrei me",
+      "mi propongo",
+      "mi candido",
+      "magari io",
+      "io stesso",
+      "io stessa"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Ah, ecco dove volevi arrivare!"
+     ]
+    },
+    {
+     "match": [
+      "ascolti",
+      "ascoltare",
+      "paziente",
+      "pazienza",
+      "calma",
+      "empatia",
+      "umana",
+      "gentile"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Qualcuno che ascolti: sarebbe una rivoluzione."
+     ]
+    },
+    {
+     "match": [
+      "esperienza",
+      "competente",
+      "esperto",
+      "esperta",
+      "deciso",
+      "decisa",
+      "interna",
+      "interno",
+      "collega"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Una persona che conosca la casa, sono d'accordo."
+     ]
+    },
+    {
+     "match": [
+      "giovane",
+      "nuovo",
+      "nuova",
+      "fuori",
+      "esterno",
+      "esterna",
+      "idee"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Aria fresca! Purché non apra anche le finestre."
+     ]
+    },
+    {
+     "match": [
+      "nessuno",
+      "non saprei",
+      "non sta a me",
+      "difficile"
+     ],
+     "next": "meeting",
+     "reply": [
+      "Diplomazia pura."
+     ]
+    },
+    {
+     "match": [
+      "senza dubbio",
+      "sicuramente",
+      "direi",
+      "bianchi",
+      "rossi",
+      "il direttore",
+      "la direttrice"
+     ],
+     "next": "meeting"
+    }
+   ],
+   "reprompt": [
+    "Una persona di qui o qualcuno da fuori?"
+   ],
+   "hint": "Describe an ideal with the congiuntivo: Ci vorrebbe una persona che sappia ascoltare e che conosca bene il settore.",
+   "model": "Ci vorrebbe una persona che sappia ascoltare e che conosca bene il settore.",
+   "otherwise": "meeting",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "meeting",
+   "say": [
+    "A proposito di gioie: la riunione di ieri. Una meraviglia, no?",
+    "E della riunione di ieri vogliamo parlare? Tre ore di puro piacere."
+   ],
+   "expect": [
+    {
+     "match": [
+      "meraviglia",
+      "indimenticabile",
+      "splendida",
+      "emozionante",
+      "capolavoro",
+      "non vedo l'ora",
+      "magnifica",
+      "piacere"
+     ],
+     "next": "lunch",
+     "reply": [
+      "Vedo che parliamo la stessa lingua."
+     ]
+    },
+    {
+     "match": [
+      "lunga",
+      "lunghissima",
+      "noiosa",
+      "noia",
+      "infinita",
+      "dormivo",
+      "addormentato",
+      "addormentata",
+      "inutile",
+      "tre ore"
+     ],
+     "next": "lunch",
+     "reply": [
+      "Alla seconda ora ho contato le mattonelle del soffitto."
+     ]
+    },
+    {
+     "match": [
+      "utile",
+      "interessante",
+      "importante",
+      "bella",
+      "mi è piaciuta"
+     ],
+     "next": "lunch",
+     "reply": [
+      "Dici sul serio? No, aspetta, dici sul serio."
+     ]
+    },
+    {
+     "match": [
+      "non c'ero",
+      "assente",
+      "persa",
+      "non sono venuto",
+      "non sono venuta"
+     ],
+     "next": "lunch",
+     "reply": [
+      "Che fortuna! Cioè, che peccato."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Non dirmi che ti è piaciuta!"
+   ],
+   "hint": "Answer irony with irony: Indimenticabile, guarda. Non vedo l'ora della prossima.",
+   "model": "Indimenticabile, guarda. Non vedo l'ora della prossima.",
+   "otherwise": "lunch",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "lunch",
+   "say": [
+    "Uh, si è fatto tardi. Ma domani a pranzo mi racconti il resto, vero?",
+    "Devo scappare. Domani pranziamo insieme, così continuiamo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "volentieri",
+      "certo",
+      "va bene",
+      "sì",
+      "con piacere",
+      "d'accordo",
+      "ci sto",
+      "a domani",
+      "perché no",
+      "contaci",
+      "promesso",
+      "puoi contarci",
+      "non vedo l'ora"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, porto io il dolce."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "purtroppo",
+      "domani no",
+      "impegno",
+      "difficile",
+      "un'altra volta",
+      "vediamo",
+      "magari"
+     ],
+     "next": "bye",
+     "reply": [
+      "Ho capito, è un no gentile. Un'altra volta, allora."
+     ]
+    },
+    {
+     "match": [
+      "non c'è altro",
+      "niente da raccontare",
+      "ti ho detto tutto"
+     ],
+     "next": "bye",
+     "reply": [
+      "Sì, sì, dicono tutti così."
+     ]
+    }
+   ],
+   "reprompt": [
+    "A pranzo, domani?"
+   ],
+   "hint": "Accept, keeping your distance: Volentieri, a patto che non si parli di lavoro.",
+   "model": "Volentieri, a patto che non si parli di lavoro.",
+   "otherwise": "bye",
+   "goal": true,
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Acqua in bocca, eh! Io non ti ho chiesto niente e tu non mi hai detto niente. Buon lavoro!",
+    "E mi raccomando: di tutto questo, neanche una parola. A dopo!"
+   ],
+   "end": true
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "chi te l'ha detto",
+    "da chi l'hai saputo",
+    "dove l'hai sentito"
+   ],
+   "say": [
+    "Me l'ha detto uno che l'ha sentito da un'altra. Fonte sicurissima, insomma."
+   ]
+  },
+  {
+   "match": [
+    "quanto costa il caffè"
+   ],
+   "say": [
+    "Cinquanta centesimi. Troppi."
+   ]
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Per quanto ne so…",
+   "en": "As far as I know…"
+  },
+  {
+   "it": "Non vorrei sbagliarmi, ma…",
+   "en": "I may be wrong, but…"
+  },
+  {
+   "it": "Detto tra noi…",
+   "en": "Between you and me…"
+  },
+  {
+   "it": "Ci vorrebbe una persona che sappia ascoltare.",
+   "en": "It would take somebody who knows how to listen."
+  },
+  {
+   "it": "Acqua in bocca!",
+   "en": "Mum's the word!"
+  }
+ ]
 }

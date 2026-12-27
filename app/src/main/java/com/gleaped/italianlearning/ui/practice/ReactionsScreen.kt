@@ -158,8 +158,7 @@ fun ReactionsScreen(
                 ReactPhase.SETUP -> {
                     Text("Che bello! Mi dispiace! Figurati!", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Somebody tells you something. The microphone opens as soon as they finish: react at once, in a word or two, " +
-                            "the way you would to a friend. Good news, bad luck, an apology, a present: each has its own reactions.",
+                        "Somebody tells you something. The microphone opens as soon as they finish: react at once, in a word or two, as you would to a friend.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     DrillMemoryNote(MemoryDrill.REACTIONS, all.size)
