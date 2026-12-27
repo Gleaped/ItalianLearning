@@ -282,7 +282,7 @@ private fun RunningLesson(s: LessonUiState.Running, vm: LessonViewModel, ruleFor
                     if (s.inRetry) {
                         "Riproviamo  ·  ${s.retryLeft} to get right"
                     } else {
-                        listOfNotNull(stageLabel(s.exercise.stage, s.unit.level), "${s.index + 1} of ${s.lesson.exercises.size}").joinToString("  ·  ")
+                        listOfNotNull(stageLabel(s.exercise.stage, s.unit.level), "${s.index + 1}\u00A0of\u00A0${s.lesson.exercises.size}").joinToString("  ·  ")
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
