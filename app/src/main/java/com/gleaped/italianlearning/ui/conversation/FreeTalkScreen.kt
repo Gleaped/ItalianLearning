@@ -12,7 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.FilterChip
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -124,8 +124,8 @@ fun FreeTalkScreen(onBack: () -> Unit) {
                     PartnerDownload(partner)
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = !rehearsing, onClick = { rehearsing = false }, label = { Text("Just chat") })
-                        FilterChip(selected = rehearsing, onClick = { rehearsing = true }, label = { Text("Prova generale") })
+                        ChoiceChip(selected = !rehearsing, onClick = { rehearsing = false }, label = { Text("Just chat") })
+                        ChoiceChip(selected = rehearsing, onClick = { rehearsing = true }, label = { Text("Prova generale") })
                     }
                     if (rehearsing) {
                         Rehearsals(level) { part = it }
@@ -181,10 +181,10 @@ private fun Rehearsals(level: String, onStart: (TalkPart) -> Unit) {
                 minLines = 2,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = !man, onClick = { man = false }, label = { Text("Woman") })
-                FilterChip(selected = man, onClick = { man = true }, label = { Text("Man") })
-                FilterChip(selected = formal, onClick = { formal = true }, label = { Text("Lei") })
-                FilterChip(selected = !formal, onClick = { formal = false }, label = { Text("Tu") })
+                ChoiceChip(selected = !man, onClick = { man = false }, label = { Text("Woman") })
+                ChoiceChip(selected = man, onClick = { man = true }, label = { Text("Man") })
+                ChoiceChip(selected = formal, onClick = { formal = true }, label = { Text("Lei") })
+                ChoiceChip(selected = !formal, onClick = { formal = false }, label = { Text("Tu") })
             }
             Button(
                 onClick = { onStart(FreeTalk.rehearseOwn(situation, man, formal, level)) },

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.gleaped.italianlearning.ui.components.ChoiceChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -122,6 +123,13 @@ class Talk internal constructor(
         if (handsFree && !paused) listenNow++
     }
 
+    /** It is the learner's turn although the partner said nothing just now: hands-free, the microphone opens. */
+    fun listen() {
+        tts.stop()
+        awaiting = 0
+        if (handsFree && !paused) listenNow++
+    }
+
     fun pause() {
         tts.stop()
         paused = true
@@ -232,6 +240,23 @@ fun TalkView(
         if (asking) {
             HorizontalDivider()
             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Offered until the first answer; whoever has it on can always switch it off here.
+                if (settings?.speechNow() == true && (talk.handsFree || talk.messages.none { it.who == Who.YOU })) {
+                    ChoiceChip(
+                        selected = talk.handsFree,
+                        onClick = {
+                            val on = !talk.handsFree
+                            container.appScope.launch { container.settings.setHandsFree(on) }
+                            if (on) {
+                                talk.handsFree = true
+                                // While the partner is speaking, the microphone waits for the end.
+                                if (talk.awaiting == 0) talk.listen()
+                            }
+                        },
+                        label = { Text("Hands-free: the microphone opens by itself") },
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                }
                 if (talk.handsFree && talk.paused) {
                     Text(
                         "In pausa. Tap the mic when you are ready.",

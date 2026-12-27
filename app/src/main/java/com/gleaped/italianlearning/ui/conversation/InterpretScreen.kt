@@ -57,6 +57,7 @@ import com.gleaped.italianlearning.ui.practice.RoundEnd
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -140,6 +141,8 @@ private class Passed(val say: InterpretStep.Say, val alone: Boolean)
 /** After so many tries that fell short, the app shows how it could be said and the talk goes on. */
 private const val TRIES = 3
 
+private const val READING_MS = 2_000L
+
 @Composable
 private fun Interpreted(
     scene: InterpretScene,
@@ -193,6 +196,13 @@ private fun Interpreted(
     }
 
     LaunchedEffect(scene) { open(0) }
+    // What Sam says is read, not heard: a moment for that, and then hands-free listens.
+    LaunchedEffect(scene, at) {
+        if (task != null) {
+            delay(READING_MS)
+            if (tries == 0) talk.listen()
+        }
+    }
 
     fun settle(alone: Boolean) {
         val s = task ?: return
