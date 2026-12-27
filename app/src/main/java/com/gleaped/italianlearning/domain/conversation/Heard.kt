@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.conversation
 
+import com.gleaped.italianlearning.domain.speech.FiguresHeard
 import com.gleaped.italianlearning.domain.speech.ItalianNumbers
 
 /**
@@ -176,12 +177,8 @@ class Heard private constructor(
         ).map { (said, plain) -> Regex("(?<!\\p{L})(?:$said)(?!\\p{L})", RegexOption.IGNORE_CASE) to plain }
 
         /** Recognisers write "alle 7", "10:30" and "2 gusti"; the scenes listen for words. */
-        private val CLOCK = Regex("(?<!\\d)(\\d{1,2})[:.](\\d{2})(?!\\d)")
-
         private fun plain(text: String): String {
-            val spelled = ItalianNumbers.spellOut(
-                CLOCK.replace(text) { m -> m.groupValues[1] + if (m.groupValues[2] == "00") "" else " " + m.groupValues[2] },
-            ).first()
+            val spelled = ItalianNumbers.spellOut(FiguresHeard.everyday(text)).first()
             return EVERYDAY.fold(spelled.replace('’', '\'')) { t, (said, plain) -> said.replace(t, plain) }
         }
 

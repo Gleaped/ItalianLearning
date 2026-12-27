@@ -6,6 +6,7 @@ import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.SpokenAnswer
 import com.gleaped.italianlearning.domain.grading.Verdict
+import com.gleaped.italianlearning.domain.speech.FiguresHeard
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -66,5 +67,14 @@ class FiguresHeardTest {
         assertEquals("glielo dico", SpokenAnswer.pick(listOf("glielo dico"), listOf("Gliel'ho detto.")))
         val picked = SpokenAnswer.pick(listOf("è un amica di Marco"), listOf("È un'amica di Marco."))!!
         assertEquals(Verdict.CORRECT, Grader.gradeTyped(picked, listOf("È un'amica di Marco.")).verdict)
+    }
+
+    @Test
+    fun theScenesHearTheTimeAsPeopleSayIt() {
+        assertEquals("alle 8 e mezza", FiguresHeard.everyday("alle 20:30"))
+        assertEquals("alle 15", FiguresHeard.everyday("alle 15:00"))
+        assertEquals("a mezzogiorno e mezza", FiguresHeard.everyday("a 12:30"))
+        assertEquals("il treno delle 16 e 20", FiguresHeard.everyday("il treno delle 16:20"))
+        assertEquals("alle 7 e 20", FiguresHeard.everyday("alle 7:20"))
     }
 }

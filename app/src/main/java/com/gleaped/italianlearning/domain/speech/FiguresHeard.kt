@@ -27,6 +27,19 @@ object FiguresHeard {
         }.distinct()
     }
 
+    /** [text] with its times as people mostly say them: "8:30" and "20:30" are "8 e mezza", "12:15" is "mezzogiorno e un quarto". */
+    fun everyday(text: String): String = CLOCK.replace(text) { m ->
+        val h = m.groupValues[1].toInt()
+        val minutes = m.groupValues[2].toInt()
+        when {
+            minutes == 0 -> "$h"
+            h == 12 -> say(h, minutes, Way.EVERYDAY).replaceFirst("12", "mezzogiorno")
+            // The station's "16:20" keeps its sixteen; nobody says "sixteen and a half".
+            minutes % 15 == 0 -> say(h, minutes, Way.EVERYDAY_12)
+            else -> say(h, minutes, Way.NUMBERS)
+        }
+    }
+
     /** By the numbers, in quarters and halves, and counted back from the next hour; the evening on either clock. */
     private enum class Way(val everyday: Boolean, val back: Boolean, val twelve: Boolean) {
         NUMBERS(false, false, false), EVERYDAY(true, false, false), BACK(true, true, false),
