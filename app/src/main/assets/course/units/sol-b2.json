@@ -1,0 +1,1038 @@
+{
+  "id": "sol-b2",
+  "level": "B2",
+  "title": "Soldi, lavoro, uffici",
+  "format": 2,
+  "module": "b2-m4",
+  "objective": "By the end you can ask the questions that save you money: what was taken off your pay, what an invoice should say, what you are signing at the notary's, and why you are not going to pay that fine.",
+  "grammarFocus": "Passive with venire and andare, farsi + infinitive, a patto che and a meno che, reporting what happened, formal requests.",
+  "remedialUnitIds": [
+    "b2-05",
+    "b2-04"
+  ],
+  "vocabulary": [
+    {
+      "it": "la busta paga",
+      "en": "payslip",
+      "example": "Non capisco una riga della mia busta paga."
+    },
+    {
+      "it": "lo stipendio lordo",
+      "en": "gross salary",
+      "example": "Mi hanno detto lo stipendio lordo, non il netto."
+    },
+    {
+      "it": "la trattenuta",
+      "en": "deduction (from pay)",
+      "example": "Che cos'è questa trattenuta di trenta euro?"
+    },
+    {
+      "it": "la tredicesima",
+      "en": "extra month's pay in December",
+      "example": "Con la tredicesima cambiamo il frigorifero."
+    },
+    {
+      "it": "gli arretrati",
+      "en": "back pay",
+      "example": "A marzo mi hanno pagato gli arretrati."
+    },
+    {
+      "it": "il commercialista",
+      "en": "accountant, tax adviser",
+      "example": "Il commercialista mi ha chiesto tutte le ricevute."
+    },
+    {
+      "it": "la partita IVA",
+      "en": "VAT number; self-employed status",
+      "example": "Lavora in proprio, con la partita IVA."
+    },
+    {
+      "it": "la fattura",
+      "en": "invoice",
+      "example": "La fattura va pagata entro trenta giorni."
+    },
+    {
+      "it": "mettersi in proprio",
+      "en": "to set up on one's own",
+      "example": "Dopo dieci anni si è messa in proprio."
+    },
+    {
+      "it": "il mutuo",
+      "en": "mortgage",
+      "example": "Abbiamo un mutuo di vent'anni."
+    },
+    {
+      "it": "il notaio",
+      "en": "notary",
+      "example": "Domani firmiamo dal notaio."
+    },
+    {
+      "it": "la caparra",
+      "en": "deposit, earnest money",
+      "example": "Se ci ripensi, perdi la caparra."
+    },
+    {
+      "it": "la constatazione amichevole",
+      "en": "agreed accident statement",
+      "example": "Compiliamo la constatazione amichevole e firmiamo tutti e due."
+    },
+    {
+      "it": "tamponare",
+      "en": "to bump into the car in front",
+      "example": "Mi hanno tamponato al semaforo."
+    },
+    {
+      "it": "fare ricorso",
+      "en": "to appeal",
+      "example": "Ho fatto ricorso contro la multa."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "sol-b2-t1",
+      "rule": "Va pagata, viene pagata",
+      "tip": "Va pagata: it must be paid. Viene pagata ogni mese: it gets paid, every month.",
+      "example": {
+        "it": "Il modulo va firmato da tutti e due.",
+        "en": "The form has to be signed by both."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Attenzione: la domanda ___ presentata entro venerdì, altrimenti è tardi.",
+        "answers": [
+          "va",
+          "deve essere",
+          "dev'essere"
+        ],
+        "instruction": "Completa: è obbligatorio."
+      }
+    },
+    {
+      "id": "sol-b2-t2",
+      "rule": "A patto che, a meno che",
+      "tip": "A patto che sets a condition, a meno che non makes an exception. Both take the congiuntivo.",
+      "example": {
+        "it": "Firmo, a patto che me lo mettiate per iscritto.",
+        "en": "I'll sign, provided you put it in writing for me."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Compriamo la casa, a patto che la banca ci ___ (dare) il mutuo.",
+        "answers": [
+          "dia"
+        ],
+        "instruction": "Completa con il congiuntivo."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "sol-b2-l1",
+      "title": "La busta paga",
+      "minutes": 10,
+      "goal": "You can find your way around an Italian payslip and ask about a line that doesn't add up.",
+      "takeaway": "Lordo is what they promise, netto is what arrives. For everything in between: a che cosa si riferisce questa voce?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Gli stipendi ___ (venire) pagati il ventisette di ogni mese.",
+          "answers": [
+            "vengono"
+          ],
+          "explanation": "Venire + participio: vengono pagati, they get paid."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sol-b2-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Dal lordo al netto",
+          "body": "| voce | |\n|---|---|\n| ==il lordo== | before deductions |\n| ==le trattenute== | contributi, imposte |\n| ==il netto== | what you get |\n| ==le ferie residue== | holidays left |\n| ==il TFR== | paid when you leave |\n\nTo ask about a line: **a che cosa si riferisce…?**\n\n> Always ask whether a salary is **lordo o netto**, and over how many **mensilità**: thirteen, sometimes fourteen.",
+          "examples": [
+            {
+              "it": "Sono duemila lordi o netti?",
+              "en": "Is that two thousand gross or net?"
+            },
+            {
+              "it": "A che cosa si riferisce questa voce?",
+              "en": "What does this item refer to?"
+            },
+            {
+              "it": "Mi risultano dodici giorni di ferie.",
+              "en": "By my count I have twelve days of holiday."
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "sol-b2-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la voce alla spiegazione.",
+          "pairs": [
+            {
+              "left": "la tredicesima",
+              "right": "arriva a dicembre"
+            },
+            {
+              "left": "gli straordinari",
+              "right": "le ore in più"
+            },
+            {
+              "left": "il TFR",
+              "right": "quando vai via"
+            },
+            {
+              "left": "gli arretrati",
+              "right": "soldi di mesi passati"
+            }
+          ],
+          "explanation": "Money has a calendar of its own."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l1-e04",
+          "stage": "practise",
+          "instruction": "Completa la frase passiva.",
+          "sentence": "Dal lordo ___ tolti i contributi e le imposte.",
+          "answers": [
+            "vengono",
+            "sono",
+            "vanno"
+          ],
+          "explanation": "Vengono tolti: they are taken off."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sol-b2-l1-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ufficio personale, buongiorno. — Buongiorno. Nella busta di maggio mancano gli straordinari. — Quante ore erano? — Undici. — Ah, vedo. Sono arrivate dopo il venti, quindi le trova a giugno. — Con gli arretrati, quindi. — Esatto.",
+          "question": "Perché mancano gli straordinari?",
+          "options": [
+            "Il capo non li ha approvati.",
+            "Sono stati comunicati in ritardo.",
+            "Sono già compresi nel netto."
+          ],
+          "answer": 1,
+          "explanation": "Le trova a giugno: they'll be in June's payslip. Missing isn't always lost."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sol-b2-l1-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "A un colloquio ti offrono «ventottomila euro». Quale domanda è la più utile?",
+          "options": [
+            "Posso pensarci qualche giorno?",
+            "E quando vengono pagati?",
+            "Lordi, immagino. Su quante mensilità?"
+          ],
+          "answer": 2,
+          "explanation": "Divided by thirteen or fourteen, the same figure gives a different month."
+        },
+        {
+          "type": "transform",
+          "id": "sol-b2-l1-e07",
+          "stage": "practise",
+          "instruction": "Chiedilo in modo formale.",
+          "source": "Che cos'è questa trattenuta?",
+          "cue": "A che cosa…",
+          "answers": [
+            "A che cosa si riferisce questa trattenuta?",
+            "A cosa si riferisce questa trattenuta?"
+          ],
+          "explanation": "Riferirsi a: the question starts with the preposition, a che cosa."
+        },
+        {
+          "type": "shadow",
+          "id": "sol-b2-l1-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Mi scusi, a che cosa si riferisce questa trattenuta?",
+          "translation": "Excuse me, what does this deduction refer to?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sol-b2-l1-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Nella tua busta paga ci sono otto giorni di ferie in meno. Vai all'ufficio personale.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Prego, si accomodi. Mi dica."
+            },
+            {
+              "speaker": "you",
+              "text": "Buongiorno. C'è qualcosa che non mi torna nella busta paga.",
+              "hint": "Saluta e di' che c'è un problema.",
+              "keywords": [
+                "busta|paga|torna|errore|problema|capisco|conti"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Vediamo. Che cosa non Le torna?"
+            },
+            {
+              "speaker": "you",
+              "text": "Mi risultano quindici giorni di ferie, ma qui ne vedo sette.",
+              "hint": "Spiega la differenza.",
+              "keywords": [
+                "ferie|giorni",
+                "quindici|sette|otto|meno|mancano"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ha ragione, è strano. Ad agosto quanti giorni ha preso?"
+            },
+            {
+              "speaker": "you",
+              "text": "Una settimana sola. Ho qui la mail con l'approvazione.",
+              "hint": "Rispondi e di' che hai una prova.",
+              "keywords": [
+                "settimana|cinque|giorni|mail|email|approvazione|prova|foglio|scritto"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Allora l'errore è nostro. Lo correggo e il mese prossimo li ritrova tutti."
+            }
+          ],
+          "explanation": "Non mi torna: it doesn't add up. It points at the numbers, not at the person behind the desk."
+        }
+      ]
+    },
+    {
+      "id": "sol-b2-l2",
+      "title": "Mettersi in proprio",
+      "minutes": 10,
+      "goal": "You can talk about working for yourself, understand your accountant and chase an unpaid invoice.",
+      "takeaway": "La fattura va pagata entro trenta giorni. On day thirty-one, a polite mail; on day sixty, a sollecito.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'infinito.",
+          "sentence": "Prima di ___ (mettersi) in proprio, ho lavorato dieci anni in uno studio.",
+          "answers": [
+            "mettermi"
+          ],
+          "explanation": "Prima di + infinito: the pronoun agrees with the person, mettermi."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sol-b2-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Le cose da fare",
+          "body": "**Andare + participio** = dovere:\n\n| | |\n|---|---|\n| La fattura ==va emessa==. | it must be issued |\n| Le ricevute ==vanno conservate==. | they must be kept |\n| ==Andava fatto== ieri. | it should have been done |\n\n**Farsi + infinito**: ==mi faccio seguire== da una commercialista.\n\n> Rules and rates change nearly every year. Italians don't learn them: they ring the **commercialista**.",
+          "examples": [
+            {
+              "it": "Mi sono messa in proprio l'anno scorso.",
+              "en": "I set up on my own last year."
+            },
+            {
+              "it": "Le ricevute vanno conservate.",
+              "en": "Receipts must be kept."
+            },
+            {
+              "it": "La fattura risulta ancora da pagare.",
+              "en": "The invoice still appears to be unpaid."
+            }
+          ]
+        },
+        {
+          "type": "transform",
+          "id": "sol-b2-l2-e03",
+          "stage": "practise",
+          "instruction": "Dillo con andare + participio.",
+          "source": "Bisogna conservare le ricevute.",
+          "cue": "Le ricevute…",
+          "answers": [
+            "Le ricevute vanno conservate.",
+            "Le ricevute devono essere conservate."
+          ],
+          "explanation": "Vanno conservate, feminine plural like ricevute."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sol-b2-l2-e04",
+          "stage": "practise",
+          "instruction": "Chi lo dice?",
+          "buckets": [
+            "dipendente",
+            "in proprio"
+          ],
+          "items": [
+            {
+              "text": "Ho le ferie pagate.",
+              "bucket": 0
+            },
+            {
+              "text": "Emetto fattura.",
+              "bucket": 1
+            },
+            {
+              "text": "Prendo la tredicesima.",
+              "bucket": 0
+            },
+            {
+              "text": "Mi scelgo i clienti.",
+              "bucket": 1
+            },
+            {
+              "text": "Se mi ammalo, non guadagno.",
+              "bucket": 1
+            },
+            {
+              "text": "Timbro il cartellino.",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Timbrare il cartellino: to clock in. People say it even where there's no clock any more."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sol-b2-l2-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Allora, com'è stare senza capo? — Il capo adesso sono io, ed è peggio di quello di prima. — In che senso? — Quello di prima il sabato mi lasciava in pace.",
+          "question": "Che cosa pensa, della sua nuova vita?",
+          "options": [
+            "Ha finalmente i sabati liberi.",
+            "Scherza: lavora anche troppo.",
+            "È pentito e vuole tornare indietro."
+          ],
+          "answer": 1,
+          "explanation": "Il capo sono io, ed è peggio: the standard joke of the self-employed, and it's true."
+        },
+        {
+          "type": "reading",
+          "id": "sol-b2-l2-e06",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Un sollecito gentile",
+          "passage": "Gentile dottor Riva,\nspero che stia bene. Le scrivo perché la fattura numero 14, del 3 marzo, risulta ancora da pagare. Il termine era il 2 aprile.\n\nImmagino che si tratti di una svista: capita anche a me, quando le carte si accumulano. Gliela allego di nuovo, così non deve cercarla.\n\nLe sarei grata se potesse provvedere entro la fine della settimana. Se invece ci fosse un problema con il lavoro consegnato, me lo dica pure: preferisco saperlo.\n\nCordiali saluti,\nMarta Leone",
+          "questions": [
+            {
+              "question": "Perché Marta parla di «una svista»?",
+              "options": [
+                "Per lasciare al cliente una via d'uscita.",
+                "Per ammettere un proprio errore.",
+                "Per dire che la fattura è sbagliata."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa vuole ottenere?",
+              "options": [
+                "Il pagamento in pochi giorni.",
+                "Una nuova data di consegna.",
+                "Un altro lavoro dallo stesso cliente."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l2-e07",
+          "stage": "practise",
+          "instruction": "Completa con il congiuntivo.",
+          "sentence": "Le sarei grato se ___ (potere, Lei) provvedere entro venerdì.",
+          "answers": [
+            "potesse"
+          ],
+          "explanation": "Le sarei grato se + congiuntivo imperfetto: potesse. Provvedere stands in for pagare, which nobody likes to write."
+        },
+        {
+          "type": "free_write",
+          "id": "sol-b2-l2-e08",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Un cliente non ti ha ancora pagato un lavoro consegnato due mesi fa. Scrivigli una mail gentile ma chiara: ricorda la fattura e la data, chiedi il pagamento entro un giorno preciso.",
+          "minWords": 45,
+          "checklist": [
+            "Ho indicato fattura e data",
+            "Ho chiesto un giorno preciso",
+            "Il tono resta cortese",
+            "Ho chiuso con un saluto formale"
+          ],
+          "modelAnswer": "Gentile dottoressa Conti,\nLe scrivo a proposito della fattura numero 8, del 10 ottobre, che risulta ancora da pagare. Il termine era il 10 novembre. Immagino che si tratti di una svista, perciò gliela allego di nuovo. Le sarei grato se potesse provvedere entro venerdì 20. Se ci fosse qualche problema, mi chiami pure: sono in ufficio ogni mattina.\n\nCordiali saluti"
+        }
+      ]
+    },
+    {
+      "id": "sol-b2-l3",
+      "title": "Comprare casa",
+      "minutes": 10,
+      "goal": "You can follow the steps of buying a home in Italy, name your conditions and refuse to be hurried.",
+      "takeaway": "Proposta, compromesso, rogito: three signatures. Before each of them, ask: e se ci ripenso?",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Se la banca ci ___ (dare) il mutuo, compreremmo subito.",
+          "answers": [
+            "desse"
+          ],
+          "explanation": "Se + congiuntivo imperfetto, condizionale: se desse, compreremmo."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sol-b2-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Tre firme",
+          "body": "| | |\n|---|---|\n| ==la proposta== | the offer, on paper |\n| ==il compromesso== | the binding contract, with la caparra |\n| ==il rogito== | the final deed, dal notaio |\n\nConditions take the **congiuntivo**:\n- ==a patto che== la banca **dia** il mutuo\n- ==a meno che== non **ci siano** problemi\n\n> The offer you sign can already bind you. Ask first, sign after: **vorrei farla leggere a qualcuno**.",
+          "examples": [
+            {
+              "it": "Firmo, a patto che me lo scriviate.",
+              "en": "I'll sign, provided you put it in writing."
+            },
+            {
+              "it": "Compriamo, a meno che non salti il mutuo.",
+              "en": "We're buying, unless the mortgage falls through."
+            },
+            {
+              "it": "Il prezzo è trattabile?",
+              "en": "Is the price negotiable?"
+            }
+          ]
+        },
+        {
+          "type": "listen_order",
+          "id": "sol-b2-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rimetti in ordine.",
+          "question": "Ascolta le frasi e toccale nell'ordine giusto.",
+          "sentences": [
+            "Prima abbiamo fatto la proposta.",
+            "Dopo due settimane abbiamo firmato il compromesso.",
+            "Poi la banca ci ha concesso il mutuo.",
+            "Infine siamo andati dal notaio per il rogito."
+          ],
+          "explanation": "Proposta, compromesso, rogito. The keys come with the last one."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l3-e04",
+          "stage": "practise",
+          "instruction": "Completa con il congiuntivo.",
+          "sentence": "La prendiamo, a meno che non ___ (esserci) problemi con i documenti.",
+          "answers": [
+            "ci siano"
+          ],
+          "explanation": "A meno che non + congiuntivo: ci siano."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sol-b2-l3-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "L'agente dice: «Firmi oggi, c'è già un'altra persona interessata.» Quale risposta ti protegge meglio?",
+          "options": [
+            "Prima la faccio leggere a una persona di fiducia.",
+            "Allora firmo subito, non vorrei perderla!",
+            "Non mi interessa più, arrivederci."
+          ],
+          "answer": 0,
+          "explanation": "The other buyer is in every flat in Italy. A paper that can't wait a day is a paper to read twice."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sol-b2-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "La cucina è luminosa, vero? — Sì. Però quella macchia? — Quale? — Quella sul soffitto, a forma di Sardegna. — Ah, quella. È vecchia, l'hanno già riparata. — Allora me lo mette per iscritto.",
+          "question": "Che cosa vuole il cliente?",
+          "options": [
+            "Uno sconto sul prezzo.",
+            "Una cucina meno luminosa.",
+            "Una garanzia scritta sulla riparazione."
+          ],
+          "answer": 2,
+          "explanation": "Me lo mette per iscritto: five words worth a new roof."
+        },
+        {
+          "type": "error_correction",
+          "id": "sol-b2-l3-e07",
+          "stage": "practise",
+          "instruction": "C'è un errore. Riscrivi la frase giusta.",
+          "sentence": "Compro la casa a patto che il tetto è riparato.",
+          "answers": [
+            "Compro la casa a patto che il tetto sia riparato.",
+            "Compro la casa a patto che il tetto venga riparato."
+          ],
+          "explanation": "A patto che + congiuntivo: sia riparato."
+        },
+        {
+          "type": "shadow",
+          "id": "sol-b2-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Prima di firmare, vorrei far leggere la proposta a qualcuno.",
+          "translation": "Before signing, I'd like somebody to read the offer."
+        },
+        {
+          "type": "roleplay",
+          "id": "sol-b2-l3-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un agente immobiliare vuole farti firmare la proposta. La casa ti piace, ma costa troppo.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Allora, Le piace? Guardi che luce! Se vuole, ho qui la proposta."
+            },
+            {
+              "speaker": "you",
+              "text": "Mi piace molto, ma il prezzo è un po' alto. È trattabile?",
+              "hint": "Di' che ti piace e chiedi del prezzo.",
+              "keywords": [
+                "prezzo|trattabile|alto|cara|caro|costa|sconto|scendere"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Qualcosa si può fare. Ma stasera viene a vederla un'altra coppia."
+            },
+            {
+              "speaker": "you",
+              "text": "Capisco, ma non firmo niente senza averlo letto bene.",
+              "hint": "Non farti mettere fretta.",
+              "keywords": [
+                "leggere|letto|firmo|firmare|calma|pensarci|domani|tempo|fretta|notaio|avvocato"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È giusto. E la macchia sul soffitto, l'ha vista: è già stata riparata."
+            },
+            {
+              "speaker": "you",
+              "text": "Bene. Allora la compro, a patto che me lo mettiate per iscritto.",
+              "hint": "Metti una condizione.",
+              "keywords": [
+                "patto|condizione|iscritto|scriva|scritto|garanzia|scrivete|solo se|se"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Lei è una persona che sa quello che vuole. Le preparo una copia da portare a casa."
+            }
+          ],
+          "explanation": "You praised, you asked, you waited. In a negotiation the calm one is the one with the pen still in the pocket."
+        }
+      ]
+    },
+    {
+      "id": "sol-b2-l4",
+      "title": "Un piccolo incidente",
+      "minutes": 10,
+      "goal": "You can deal with a bump on the road: stay calm, say what happened, fill in the form and ring the insurance.",
+      "takeaway": "Nessuno si è fatto male? First that. Then the photos, the blue form and two signatures.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con l'imperfetto.",
+          "sentence": "Mentre ___ (aspettare, io) al semaforo, mi hanno tamponato.",
+          "answers": [
+            "aspettavo"
+          ],
+          "explanation": "Imperfetto for the scene, passato prossimo for the bang."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sol-b2-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Che cosa è successo",
+          "body": "| | |\n|---|---|\n| ==mi ha tamponato== | hit me from behind |\n| ==mi ha tagliato la strada== | cut me off |\n| ==non mi ha dato la precedenza== | didn't give way |\n| ==ho frenato di colpo== | I braked suddenly |\n\nAgreed on what happened? Fill in **la constatazione amichevole**, il modulo blu, and both sign.\n\n> Somebody hurt? Call **112**, and don't move anything.",
+          "examples": [
+            {
+              "it": "Si è fatto male qualcuno?",
+              "en": "Is anybody hurt?"
+            },
+            {
+              "it": "Ero fermo e mi ha tamponato.",
+              "en": "I was standing still and he hit me from behind."
+            },
+            {
+              "it": "Facciamo la constatazione amichevole?",
+              "en": "Shall we fill in the agreed statement?"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "sol-b2-l4-e03",
+          "stage": "practise",
+          "instruction": "Abbina la scena alle parole.",
+          "pairs": [
+            {
+              "left": "l'auto dietro non frena in tempo",
+              "right": "un tamponamento"
+            },
+            {
+              "left": "passa, ma toccava a te",
+              "right": "non ha dato la precedenza"
+            },
+            {
+              "left": "ti passa davanti all'improvviso",
+              "right": "ti ha tagliato la strada"
+            },
+            {
+              "left": "l'auto non parte più",
+              "right": "chiami il carro attrezzi"
+            }
+          ],
+          "explanation": "Il carro attrezzi: the tow truck."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l4-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Il modulo va firmato da ___ e due i conducenti.",
+          "answers": [
+            "tutti"
+          ],
+          "explanation": "Tutti e due: both. With two signatures the insurers accept your version sooner."
+        },
+        {
+          "type": "listen_choose",
+          "id": "sol-b2-l4-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Pronto, assicurazione. — Buongiorno, devo denunciare un sinistro. — Ci sono feriti? — No, per fortuna, solo il paraurti. — Avete compilato il modulo? — Sì, e abbiamo firmato tutti e due. — Perfetto, così facciamo prima.",
+          "question": "Che cosa significa «denunciare un sinistro» qui?",
+          "options": [
+            "Chiamare un'ambulanza.",
+            "Comunicare un incidente all'assicurazione.",
+            "Accusare l'altro guidatore di un reato."
+          ],
+          "answer": 1,
+          "explanation": "Il sinistro: an accident, in insurance Italian only. Nobody says it at home."
+        },
+        {
+          "type": "listen_order",
+          "id": "sol-b2-l4-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rimetti in ordine.",
+          "question": "Ascolta il racconto e tocca le frasi nell'ordine giusto.",
+          "sentences": [
+            "Ero ferma al semaforo e pensavo alla cena.",
+            "All'improvviso ho sentito una botta da dietro.",
+            "Siamo scesi tutti e due, spaventati.",
+            "Alla fine abbiamo compilato il modulo sul cofano."
+          ],
+          "explanation": "Una botta: a bang, a blow. Il cofano, the bonnet, is where these forms get written."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sol-b2-l4-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "L'altro guidatore dice: «Niente modulo, Le do duecento euro e siamo a posto.» Che cosa rispondi?",
+          "options": [
+            "Va bene, ma me li dia in contanti e subito.",
+            "Preferisco fare il modulo: è più sicuro per tutti e due.",
+            "Lei mi vuole imbrogliare, chiamo i carabinieri!"
+          ],
+          "answer": 1,
+          "explanation": "Damage often hides behind the bumper. You refuse the deal without accusing the person."
+        },
+        {
+          "type": "transform",
+          "id": "sol-b2-l4-e08",
+          "stage": "practise",
+          "instruction": "Metti la frase al passivo.",
+          "source": "Un signore mi ha tamponato.",
+          "cue": "Sono…",
+          "answers": [
+            "Sono stato tamponato da un signore.",
+            "Sono stata tamponata da un signore.",
+            "Sono stato tamponato.",
+            "Sono stata tamponata."
+          ],
+          "explanation": "Passive in the past: sono stato, sono stata tamponata."
+        },
+        {
+          "type": "roleplay",
+          "id": "sol-b2-l4-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei al semaforo e un'auto ti tampona. Scendi. L'altra guidatrice è agitatissima.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Oddio, mi scusi! Non L'ho vista! Guardavo il navigatore!"
+            },
+            {
+              "speaker": "you",
+              "text": "Stia tranquilla. Si è fatta male?",
+              "hint": "Calmala e chiedi come sta.",
+              "keywords": [
+                "tranquilla|calma|male|bene|sta|niente|preoccupi|successo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "No, no, sto bene. E Lei? Guardi che cosa ho combinato al Suo paraurti!"
+            },
+            {
+              "speaker": "you",
+              "text": "Tutto a posto. Facciamo due foto e compiliamo il modulo.",
+              "hint": "Proponi che cosa fare.",
+              "keywords": [
+                "foto|modulo|constatazione|assicurazione|compiliamo|spostiamo|scriviamo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Il modulo ce l'ho, ma non l'ho mai compilato. Che cosa scriviamo?"
+            },
+            {
+              "speaker": "you",
+              "text": "Scriviamo che aspettavo il verde e che Lei mi ha tamponato.",
+              "hint": "Racconta i fatti, con ordine.",
+              "keywords": [
+                "aspettavo|fermo|ferma|semaforo|tamponato|tamponata|dietro|rosso|verde|frenato"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "È andata proprio così. Firmo qui? Grazie, un altro mi avrebbe urlato in faccia."
+            }
+          ],
+          "explanation": "Stia tranquilla came before the bumper. After that, the facts were easy to agree on."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sol-b2-l4-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta un piccolo incidente, tuo o di qualcuno che conosci: dov'eri, che cosa è successo, com'è finita.",
+          "keywords": [
+            "ero|stavo|guidavo|andavo|aspettavo|era|mentre",
+            "tamponato|tamponata|frenato|caduto|caduta|urtato|botta|rotto|colpito|scontrato",
+            "poi|alla fine|per fortuna|così|dopo"
+          ],
+          "modelAnswer": "Due anni fa andavo al lavoro in bicicletta. Pioveva e la strada era scivolosa. A un certo punto una macchina mi ha tagliato la strada, io ho frenato di colpo e la ruota è scivolata. Per fortuna andavo piano, e si è rotto soltanto il fanale. Il signore è sceso, più pallido di me, mi ha chiesto dieci volte se mi facesse male qualcosa e mi ha accompagnato fino all'ufficio con la bicicletta nel bagagliaio. Alla fine mi ha pagato il fanale e anche un caffè."
+        }
+      ]
+    },
+    {
+      "id": "sol-b2-l5",
+      "title": "Una multa che non è mia",
+      "minutes": 10,
+      "goal": "You can read a fine, spot the mistake in it and write a short, sober appeal.",
+      "takeaway": "Il sottoscritto… chiede l'annullamento. Dates, facts, papers attached. No anger: anger is not a proof.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l5-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "La multa ___ (andare) pagata entro sessanta giorni.",
+          "answers": [
+            "va"
+          ],
+          "explanation": "Andare + participio: va pagata, it has to be paid."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sol-b2-l5-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Pagare o contestare",
+          "body": "Pay within days and you usually get **uno sconto**, but you **give up the appeal**.\n\nUn ricorso, in ordine:\n1. ==Il sottoscritto / La sottoscritta…==\n2. ==premesso che…== (the facts)\n3. ==chiede l'annullamento…==\n4. ==Si allega…== (the papers)\n\n> Check **targa**, date and place: mistakes hide there. The deadlines are printed on the fine.",
+          "examples": [
+            {
+              "it": "Quel giorno la mia auto era dal meccanico.",
+              "en": "That day my car was at the mechanic's."
+            },
+            {
+              "it": "La targa indicata non è la mia.",
+              "en": "The number plate shown isn't mine."
+            },
+            {
+              "it": "Si allega copia della ricevuta.",
+              "en": "A copy of the receipt is attached."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sol-b2-l5-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Trecento chilometri da casa? — Così dice la multa. — Ma tu a Bari non ci sei mai stato! — Infatti. E guarda la targa: finisce con una B. La mia finisce con un'otto. — Fai ricorso. — Certo che lo faccio.",
+          "question": "Perché farà ricorso?",
+          "options": [
+            "Hanno letto male la targa.",
+            "Ha già pagato quella multa.",
+            "Aveva prestato l'auto a un amico."
+          ],
+          "answer": 0,
+          "explanation": "La targa: a B and an 8 look alike in the rain. It happens."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sol-b2-l5-e04",
+          "stage": "practise",
+          "instruction": "Completa con l'imperfetto.",
+          "sentence": "Il giorno dell'infrazione l'auto non si ___ (trovare) a Bari, bensì in officina.",
+          "answers": [
+            "trovava"
+          ],
+          "explanation": "Imperfetto: si trovava. Bensì: but rather, the formal ma."
+        },
+        {
+          "type": "cloze_text",
+          "id": "sol-b2-l5-e05",
+          "stage": "practise",
+          "instruction": "Completa il ricorso con: allega, annullamento, premesso, sottoscritto.",
+          "text": "Il ___ Marco Neri, proprietario dell'auto indicata, ___ che il 4 maggio il veicolo era in officina, chiede l'___ della multa. Si ___ copia della ricevuta.",
+          "gaps": [
+            {
+              "answers": [
+                "sottoscritto"
+              ]
+            },
+            {
+              "answers": [
+                "premesso"
+              ]
+            },
+            {
+              "answers": [
+                "annullamento"
+              ]
+            },
+            {
+              "answers": [
+                "allega"
+              ]
+            }
+          ],
+          "explanation": "The skeleton of every Italian appeal: who, why, what, papers."
+        },
+        {
+          "type": "transform",
+          "id": "sol-b2-l5-e06",
+          "stage": "practise",
+          "instruction": "Scrivilo in modo impersonale.",
+          "source": "Allego la ricevuta.",
+          "cue": "Si…",
+          "answers": [
+            "Si allega la ricevuta."
+          ],
+          "explanation": "Si allega: the letter speaks by itself, nobody says io."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sol-b2-l5-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Quale frase sta bene in un ricorso?",
+          "options": [
+            "Vi giuro che io lì non c'ero, chiedetelo a mia moglie.",
+            "È una vergogna, siete sempre i soliti!",
+            "Come risulta dalla ricevuta allegata, l'auto era in officina."
+          ],
+          "answer": 2,
+          "explanation": "A date and a paper beat an oath."
+        },
+        {
+          "type": "shadow",
+          "id": "sol-b2-l5-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Vorrei contestare questa multa: la targa non corrisponde.",
+          "translation": "I'd like to contest this fine: the number plate doesn't match."
+        },
+        {
+          "type": "roleplay",
+          "id": "sol-b2-l5-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Sei allo sportello della polizia locale con una multa che non è tua.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno. Il numero del verbale, per cortesia."
+            },
+            {
+              "speaker": "you",
+              "text": "Eccolo. Vorrei contestare questa multa: c'è un errore.",
+              "hint": "Da' il numero e di' perché sei lì.",
+              "keywords": [
+                "contestare|errore|ricorso|sbagliata|sbagliato|multa|verbale|mia"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Dicono tutti così, sa. Che errore ci sarebbe?"
+            },
+            {
+              "speaker": "you",
+              "text": "La targa non corrisponde: la mia finisce con un otto, questa con una B.",
+              "hint": "Spiega l'errore con precisione.",
+              "keywords": [
+                "targa|numero|otto|lettera|corrisponde|diversa|finisce"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mi faccia vedere il libretto. Ah. Effettivamente."
+            },
+            {
+              "speaker": "you",
+              "text": "Che cosa devo fare adesso? Mi conviene fare ricorso?",
+              "hint": "Chiedi come procedere.",
+              "keywords": [
+                "fare|faccio|ricorso|modulo|domanda|scrivere|procedere|conviene|devo|annullare"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Compili questo modulo e alleghi la copia del libretto. Stavolta ha ragione Lei."
+            }
+          ],
+          "explanation": "Il verbale: the official record of the fine. Dicono tutti così didn't need an answer, and you gave it none."
+        },
+        {
+          "type": "free_write",
+          "id": "sol-b2-l5-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Hai ricevuto una multa per un giorno in cui la tua auto era dal meccanico. Scrivi un ricorso breve e formale: chi sei, che cosa è successo, che cosa chiedi, che cosa alleghi.",
+          "minWords": 45,
+          "checklist": [
+            "Ho cominciato con il sottoscritto o la sottoscritta",
+            "Ho scritto i fatti con le date",
+            "Ho chiesto l'annullamento",
+            "Ho elencato gli allegati"
+          ],
+          "modelAnswer": "La sottoscritta Laura Bianchi, proprietaria dell'auto indicata nel verbale numero 2231, premesso che il giorno 4 maggio il veicolo si trovava presso l'officina Gatti di Modena, dove è rimasto dal 2 al 6 maggio, chiede l'annullamento della multa.\n\nSi allegano la copia del verbale, la ricevuta dell'officina e la copia di un documento.\n\nDistinti saluti"
+        }
+      ]
+    }
+  ]
+}

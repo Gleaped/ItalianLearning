@@ -51,6 +51,8 @@ sealed interface ReminderTarget {
     data object Lookup : ReminderTarget
     /** Che hanno detto: the microphone for what is being said nearby (from a launcher shortcut). */
     data object Overheard : ReminderTarget
+    /** "Come si dice…?" (from a launcher shortcut). */
+    data object Say : ReminderTarget
     data class Challenge(val unitId: String, val tipId: String) : ReminderTarget
     /** An episode of the story. */
     data class Lesson(val unitId: String, val lessonId: String) : ReminderTarget
@@ -191,9 +193,9 @@ object ReminderComposer {
     fun evening(words: List<DayWord>): ReminderContent =
         ReminderContent(ReminderKind.REVIEW, "Le parole di oggi", EveningWords.question(words), target = ReminderTarget.Evening)
 
-    fun episode(title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
+    fun episode(story: String, title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
         ReminderKind.STORY,
-        "La chiave di ottone",
+        story,
         "The next episode is waiting: $title. About $minutes minutes.",
         target = ReminderTarget.Lesson(unitId, lessonId),
     )

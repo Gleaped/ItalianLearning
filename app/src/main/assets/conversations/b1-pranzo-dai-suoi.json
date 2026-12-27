@@ -1,0 +1,553 @@
+{
+ "id": "b1-pranzo-dai-suoi",
+ "title": "A pranzo dai suoi",
+ "level": "B1",
+ "setting": "Your partner Luca has taken you to meet his family. In the kitchen, his mother has two minutes alone with you.",
+ "goal": "Be kind, answer her questions, survive the second helping and offer to help.",
+ "partner": "la mamma di Luca",
+ "partnerVoice": "woman",
+ "minutes": 6,
+ "start": "greet",
+ "again": [
+  "Eccoti di nuovo! Vieni, vieni in cucina, che di là guardano la partita."
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Finalmente ci conosciamo! Luca parla sempre di te. Accomodati, accomodati.",
+    "Benvenuti, tutti e due! Finalmente ti vedo. Il viaggio, com'è andato?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "piacere",
+      "lieto",
+      "lieta",
+      "contento",
+      "contenta",
+      "grazie",
+      "invito",
+      "anch'io",
+      "anche per me",
+      "bella casa",
+      "buongiorno",
+      "felice",
+      "bene",
+      "fiori",
+      "vino",
+      "portato",
+      "dolce",
+      "pensiero"
+     ],
+     "next": "how",
+     "reply": [
+      "Ma che gentile! Dammi pure del tu, eh, che qui siamo in famiglia."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tutto bene?"
+   ],
+   "hint": "Say you're glad: Piacere di conoscerLa. Ho portato un dolce.",
+   "model": "Piacere! Grazie dell'invito. Ho portato un dolce.",
+   "otherwise": "how"
+  },
+  {
+   "id": "how",
+   "say": [
+    "Allora, dimmi un po': com'è che vi siete conosciuti, voi due? Luca non mi racconta mai niente."
+   ],
+   "expect": [
+    {
+     "match": [
+      "lavoro",
+      "ufficio",
+      "collega",
+      "colleghi",
+      "riunione"
+     ],
+     "next": "taste",
+     "reply": [
+      "Al lavoro! E lui che diceva che in ufficio si annoia."
+     ]
+    },
+    {
+     "match": [
+      "festa",
+      "amici",
+      "cena",
+      "compleanno",
+      "matrimonio",
+      "amica",
+      "amico",
+      "bar",
+      "concerto"
+     ],
+     "next": "taste",
+     "reply": [
+      "Ecco, e io che gli dicevo sempre: esci, che la gente non viene in casa a cercarti."
+     ]
+    },
+    {
+     "match": [
+      "corso",
+      "scuola",
+      "università",
+      "lezione",
+      "italiano",
+      "studiavo",
+      "studiare"
+     ],
+     "next": "taste",
+     "reply": [
+      "Studiando! E allora qualcosa di buono lo studio l'ha fatto."
+     ]
+    },
+    {
+     "match": [
+      "internet",
+      "online",
+      "app",
+      "sito",
+      "telefono",
+      "messaggio",
+      "scritto",
+      "chat"
+     ],
+     "next": "taste",
+     "reply": [
+      "Sul telefono? Io e mio marito ci siamo conosciuti sul tram. Si vede che cambia solo il mezzo."
+     ]
+    },
+    {
+     "match": [
+      "vacanza",
+      "viaggio",
+      "treno",
+      "aereo",
+      "mare",
+      "montagna",
+      "spiaggia",
+      "aeroporto"
+     ],
+     "next": "taste",
+     "reply": [
+      "In viaggio! Che cosa romantica. A me ha detto solo: ci siamo incontrati."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Al lavoro, da amici, in viaggio?"
+   ],
+   "hint": "Tell her in two sentences: Ci siamo conosciuti a una festa. Lui non ballava, e io neanche.",
+   "model": "Ci siamo conosciuti a una festa di amici: lui non ballava, e io neanche.",
+   "otherwise": "taste",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "taste",
+   "say": [
+    "Vieni qua, assaggia il sugo e dimmi la verità: ci manca qualcosa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sale",
+      "un po' di sale",
+      "pepe",
+      "basilico",
+      "zucchero",
+      "aglio",
+      "peperoncino",
+      "olio",
+      "vino"
+     ],
+     "next": "second",
+     "reply": [
+      "Bravo chi parla chiaro! Hai ragione, un pizzico ce lo metto."
+     ]
+    },
+    {
+     "match": [
+      "buono",
+      "buonissimo",
+      "perfetto",
+      "squisito",
+      "niente",
+      "ottimo",
+      "delizioso",
+      "mai mangiato",
+      "non manca",
+      "va bene così",
+      "fantastico",
+      "eccezionale",
+      "ricetta"
+     ],
+     "next": "second",
+     "reply": [
+      "Eh, sono sei ore che sta sul fuoco. Mia madre ne faceva otto."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Dimmi la verità, qui non si offende nessuno."
+   ],
+   "hint": "Praise it: È buonissimo, non manca niente. Or dare: Forse un po' di sale.",
+   "model": "È buonissimo, non manca niente. Mi dai la ricetta?",
+   "otherwise": "second",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "second",
+   "say": [
+    "Ecco, siediti. Questo è il primo, poi c'è l'arrosto, e poi il pesce. Te ne metto ancora un po'?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "no",
+      "basta",
+      "poco",
+      "pochissimo",
+      "pieno",
+      "piena",
+      "non ce la faccio",
+      "troppo",
+      "sono a posto",
+      "metà",
+      "davvero",
+      "così va bene",
+      "non riesco",
+      "scoppio"
+     ],
+     "next": "insist",
+     "reply": [
+      "Come, basta? Ma se non hai mangiato niente!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "certo",
+      "volentieri",
+      "grazie",
+      "ancora",
+      "un po'",
+      "buono",
+      "buonissimo",
+      "perché no"
+     ],
+     "next": "help",
+     "reply": [
+      "Così mi piaci! A Luca glielo dico sempre: impara."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Ancora un pochino?"
+   ],
+   "hint": "Accept a little, or refuse kindly: Pochissimo, grazie, che poi c'è l'arrosto!",
+   "model": "È buonissimo, ma poco, grazie: voglio lasciare un posto per l'arrosto.",
+   "otherwise": "help"
+  },
+  {
+   "id": "insist",
+   "say": [
+    "Solo un cucchiaio. Che sarà mai, un cucchiaio?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sì",
+      "va bene",
+      "solo un cucchiaio",
+      "un cucchiaio",
+      "uno",
+      "d'accordo",
+      "hai vinto",
+      "ok",
+      "poco",
+      "piccolo"
+     ],
+     "next": "help",
+     "reply": [
+      "Ecco. Un cucchiaio dei miei, però."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "davvero",
+      "non posso",
+      "non ce la faccio",
+      "dopo",
+      "arrosto",
+      "dolce",
+      "più tardi",
+      "da portare",
+      "a casa",
+      "domani",
+      "pieno",
+      "piena"
+     ],
+     "next": "help",
+     "reply": [
+      "Va bene, va bene. Allora te lo metto in una scatola, e domani mi pensi."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un cucchiaino?"
+   ],
+   "hint": "Give in, or find a way out: Davvero non ce la faccio, ma lo porto volentieri a casa!",
+   "model": "Davvero non ce la faccio, ma se vuoi lo porto a casa.",
+   "otherwise": "help"
+  },
+  {
+   "id": "help",
+   "say": [
+    "E adesso questi piatti… guarda che confusione che c'è qui."
+   ],
+   "expect": [
+    {
+     "match": [
+      "aiuto",
+      "aiutare",
+      "lavo",
+      "faccio io",
+      "do una mano",
+      "una mano",
+      "asciugo",
+      "sparecchio",
+      "posso",
+      "lascia",
+      "ci penso io",
+      "insieme",
+      "dammi",
+      "porto"
+     ],
+     "next": "end_ok",
+     "reply": [
+      "Ma no, sei un ospite! Va bene, tu asciughi, e intanto ti racconto di quando Luca è scappato con la bicicletta."
+     ]
+    },
+    {
+     "match": [
+      "bella",
+      "cucina",
+      "non importa",
+      "niente",
+      "grazie",
+      "che pranzo",
+      "buono"
+     ],
+     "next": "end_ok",
+     "reply": [
+      "Lascia stare, i piatti non scappano. Prima il caffè."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Tu che dici, li laviamo adesso?"
+   ],
+   "hint": "Offer to help: Ti do una mano. Tu lavi e io asciugo.",
+   "model": "Lascia, ti do una mano io: tu lavi e io asciugo.",
+   "otherwise": "end_ok"
+  },
+  {
+   "id": "end_ok",
+   "say": [
+    "Senti, te lo dico adesso che siamo solo noi due, con i piatti: ero un po' preoccupata, e invece sono contenta."
+   ],
+   "expect": [
+    {
+     "match": [
+      "anch'io",
+      "anche io",
+      "grazie",
+      "contento",
+      "contenta",
+      "felice",
+      "bene",
+      "famiglia",
+      "casa",
+      "emozionato",
+      "emozionata",
+      "paura",
+      "nervoso",
+      "nervosa",
+      "preoccupato",
+      "preoccupata",
+      "agitato",
+      "agitata",
+      "bello",
+      "gentile",
+      "voglio bene",
+      "accoglienza"
+     ],
+     "next": "end",
+     "reply": [
+      "Allora domenica prossima venite di nuovo. Faccio le lasagne."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Hai capito, no?"
+   ],
+   "hint": "Say how you felt: Grazie. Anch'io avevo un po' paura, ma mi sento già a casa.",
+   "model": "Grazie, anch'io avevo un po' paura, e invece mi sento a casa.",
+   "otherwise": "end",
+   "open": true,
+   "minContent": 1,
+   "goal": true
+  },
+  {
+   "id": "end",
+   "say": [
+    "Forza, di là, che il caffè si raffredda. Luca! Porta le tazzine!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Grazie dell'invito, è un piacere conoscervi.",
+   "en": "Thank you for having me, it's a pleasure to meet you."
+  },
+  {
+   "it": "È buonissimo, ma davvero basta così.",
+   "en": "It's delicious, but really, that's enough."
+  },
+  {
+   "it": "Ti do una mano con i piatti.",
+   "en": "I'll give you a hand with the dishes."
+  },
+  {
+   "it": "Mi sento già a casa.",
+   "en": "I feel at home already."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "ricetta",
+    "come si fa il sugo",
+    "come lo fai"
+   ],
+   "say": [
+    "Il segreto è la cipolla: deve piangere lei, non tu. E poi tempo, tanto tempo."
+   ]
+  },
+  {
+   "match": [
+    "com'era luca",
+    "luca da piccolo",
+    "da bambino"
+   ],
+   "say": [
+    "Luca? Un terremoto. Una volta ha messo il gatto nella lavatrice. Spenta, per fortuna."
+   ]
+  },
+  {
+   "match": [
+    "dov'è il bagno",
+    "il bagno"
+   ],
+   "say": [
+    "In fondo al corridoio, a destra. Non guardare il disordine!"
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: she asks when the two of you are getting married.",
+   "states": [
+    {
+     "id": "taste",
+     "say": [
+      "E allora, quando vi sposate? No, scherzo… però, dico, ci pensate?"
+     ],
+     "expect": [
+      {
+       "match": [
+        "presto",
+        "vediamo",
+        "chissà",
+        "non so",
+        "un giorno",
+        "forse",
+        "più avanti",
+        "calma",
+        "c'è tempo",
+        "troppo presto",
+        "non ancora",
+        "ci pensiamo",
+        "magari",
+        "prima o poi"
+       ],
+       "next": "second",
+       "reply": [
+        "Va bene, va bene, non ho detto niente. Io ho il vestito già pronto, comunque."
+       ]
+      },
+      {
+       "match": [
+        "no",
+        "stiamo bene così",
+        "mai",
+        "non ci pensiamo",
+        "non vogliamo",
+        "non serve",
+        "non credo",
+        "non ci crediamo"
+       ],
+       "next": "second",
+       "reply": [
+        "Eh, oggi si fa così. L'importante è che vi vogliate bene."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "l'anno prossimo",
+        "in estate",
+        "a settembre",
+        "a giugno",
+        "in primavera",
+        "ci pensiamo"
+       ],
+       "next": "second",
+       "reply": [
+        "Davvero? Non dico niente a nessuno! Beh, a mia sorella sì."
+       ]
+      },
+      {
+       "match": [
+        "chiedi a luca",
+        "luca",
+        "chiedilo a lui",
+        "decide lui",
+        "lui"
+       ],
+       "next": "second",
+       "reply": [
+        "A lui? Lui diventa rosso e parla di calcio."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Dai, a me puoi dirlo!"
+     ],
+     "hint": "Smile and slip away: Chissà! Per ora stiamo bene così.",
+     "model": "Chissà! Un giorno, forse. Per ora stiamo bene così.",
+     "otherwise": "second",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
+ ]
+}
