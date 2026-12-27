@@ -179,7 +179,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Al bar: che cosa prendi? Say what you have.",
           "keywords": [
-            "prendo|vorrei"
+            "prendo|vorrei|per me|un caffè|un cappuccino|un tè|un cornetto|bevo"
           ],
           "modelAnswer": "Prendo un caffè e un cornetto."
         }

@@ -176,7 +176,7 @@
           "prompt": "Che cosa hai mangiato ieri a pranzo? E che cosa hai fatto dopo?",
           "promptHelp": "What did you have for lunch yesterday? And what did you do afterwards?",
           "keywords": [
-            "ho mangiato",
+            "ho mangiato|ho preso|ho cucinato|abbiamo mangiato",
             "ho|sono"
           ],
           "modelAnswer": "Ieri a pranzo ho mangiato un panino. Dopo ho lavorato fino alle sei."
@@ -379,7 +379,7 @@
           "prompt": "Dove sei andato o andata sabato scorso? Con chi?",
           "promptHelp": "Where did you go last Saturday? Who with?",
           "keywords": [
-            "sono andato|sono andata|siamo andati|siamo andate|sono uscito|sono uscita",
+            "sono andato|sono andata|siamo andati|siamo andate|sono uscito|sono uscita|sono stato|sono stata|siamo stati|siamo state|siamo usciti|siamo uscite",
             "con|da solo|da sola"
           ],
           "modelAnswer": "Sabato scorso sono andata al mare con degli amici. Siamo tornati la sera tardi."
@@ -554,7 +554,7 @@
           "prompt": "Che cosa hai letto, visto o scritto questa settimana?",
           "promptHelp": "What did you read, see or write this week?",
           "keywords": [
-            "ho letto|ho visto|ho scritto"
+            "ho letto|ho visto|ho scritto|ho guardato|ho finito|ho cominciato"
           ],
           "modelAnswer": "Questa settimana ho letto un libro, ho visto un film e ho scritto una mail al mio capo."
         }

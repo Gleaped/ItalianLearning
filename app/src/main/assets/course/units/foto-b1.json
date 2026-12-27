@@ -189,7 +189,7 @@
           "instruction": "Rispondi a voce, in 3 o 4 frasi.",
           "prompt": "Hai mai cambiato casa? Racconta com'è andata, oppure di' che cosa porteresti per prima cosa.",
           "keywords": [
-            "casa|trasloco|appartamento|trasferito|trasferita",
+            "casa|trasloco|appartamento|trasferito|trasferita|cambiato|traslocato",
             "ho|abbiamo|sono|porterei|prenderei"
           ],
           "modelAnswer": "Sì, ho cambiato casa tre anni fa. Mi hanno aiutato due amici, ma il divano non passava dalla porta! Alla fine l'abbiamo regalato al vicino. La prima cosa che ho portato è stata la macchina del caffè.",

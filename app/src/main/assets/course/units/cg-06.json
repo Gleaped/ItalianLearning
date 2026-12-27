@@ -356,7 +356,7 @@
           "prompt": "Pensa alla tua infanzia. Cosa volevi che i tuoi genitori facessero o dicessero? Di' due frasi con volevo che.",
           "keywords": [
             "volevo che",
-            "facessero|dicessero|lasciassero|fossero|avessero|comprassero|portassero|giocassero"
+            "facessero|dicessero|lasciassero|fossero|avessero|comprassero|portassero|giocassero|aiutassero|ascoltassero|dessero|permettessero|litigassero|passassero|tornassero|smettessero|venissero|stessero|leggessero|lavorassero|restassero|mandassero"
           ],
           "modelAnswer": "Volevo che i miei genitori mi lasciassero giocare di più. Volevo che dicessero sì più spesso!",
           "instruction": "Rispondi a voce.",

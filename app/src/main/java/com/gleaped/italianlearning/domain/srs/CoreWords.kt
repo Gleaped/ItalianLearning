@@ -27,7 +27,7 @@ data class CoreWord(
 }
 
 /** The hand-written entries (assets/practice/core_words.json) of the most common words. Pure Kotlin. */
-class CoreWords(words: List<CoreWord>) {
+class CoreWords(val words: List<CoreWord>) {
     private val byKey = words.associateBy { key(it.lemma, it.pos) }
 
     val size: Int get() = byKey.size

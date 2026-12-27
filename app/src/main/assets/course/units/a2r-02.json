@@ -523,7 +523,7 @@
           "prompt": "Che cosa facevi sempre d'estate quando avevi dieci anni?",
           "promptHelp": "What did you always do in the summer when you were ten?",
           "keywords": [
-            "andavo|andavamo|facevo|facevamo|giocavo|giocavamo|passavo|passavamo",
+            "andavo|andavamo|facevo|facevamo|giocavo|giocavamo|passavo|passavamo|nuotavo|leggevo|uscivo|dormivo|stavo|correvo|mangiavo|aiutavo|guardavo",
             "sempre|ogni|di solito|spesso"
           ],
           "modelAnswer": "Ogni estate andavamo al mare con i miei cugini. Di solito giocavo sulla spiaggia tutto il giorno e la sera mangiavamo un gelato."

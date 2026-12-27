@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.text.font.FontStyle
 import com.gleaped.italianlearning.domain.progress.VoiceTimeline
+import com.gleaped.italianlearning.domain.practice.EarTest
 import com.gleaped.italianlearning.domain.progress.MonthlyLook
 import com.gleaped.italianlearning.data.progress.CTestRepository
 import java.io.File
@@ -72,6 +73,7 @@ import com.gleaped.italianlearning.ui.life.rememberLife
 import com.gleaped.italianlearning.ui.life.rememberPosta
 import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisitsWhenRead
+import com.gleaped.italianlearning.ui.practice.rememberSundayTable
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
 import kotlinx.coroutines.launch
@@ -227,6 +229,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     // Whoever starts above A1 already has Italian to use, so the first day is a whole session, not only a lesson.
     val ready = o.speakAvailable || o.startLevel != StartLevel.A1
     val oral by container.oral.entries.collectAsStateWithLifecycle()
+    val sundayTable = rememberSundayTable(today)
+    val earTests by container.settings.earTests.collectAsStateWithLifecycle(null)
     val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
     val canSpeak = canSpeak()
     // Nobody writes before the first lesson.
@@ -237,7 +241,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val monthly = monthlyDue(today)
     val errors = errorLog
     val known = scenes
-    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null || (begun && posta == null) || ownStories == null) return null
+    val tests = earTests
+    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null || sundayTable == null || tests == null || (begun && posta == null) || ownStories == null) return null
     return DayInput(
         round = round,
         level = level,
@@ -265,6 +270,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
         usualGap = DayPlan.usualGap(o.activeDays, today),
+        sundayTable = sundayTable.meal.takeIf { ready },
+        earTestDue = ready && EarTest.nextDay(tests, today) == null,
     ).let { d ->
         // A first day from zero: telling sounds apart needs no words yet. The turn, not the round: near the exam every other round has no drill.
         val drill = if (!ready) DailyDrill.EARS else {

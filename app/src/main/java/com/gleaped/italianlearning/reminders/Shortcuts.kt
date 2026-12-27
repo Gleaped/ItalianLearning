@@ -6,7 +6,7 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import com.gleaped.italianlearning.domain.reminders.ReminderTarget
 
-/** Launcher shortcuts (long-press the app icon): review, today's lesson, a sentence to find and the dictionary. */
+/** Launcher shortcuts (long-press the app icon): review, today's lesson, a sentence to find, the dictionary and what is being said nearby. */
 object Shortcuts {
     fun publish(context: Context) {
         runCatching {
@@ -15,6 +15,7 @@ object Shortcuts {
                 shortcut(context, "today", "Prossima lezione", "Next lesson", ReminderTarget.Today),
                 shortcut(context, "say", "Come si dice…?", "How do you say…?", ReminderTarget.Say),
                 shortcut(context, "lookup", "Dizionario", "Dictionary", ReminderTarget.Lookup),
+                shortcut(context, "overheard", "Che hanno detto?", "What did they say?", ReminderTarget.Overheard),
             )
             ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
         }

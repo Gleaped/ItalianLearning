@@ -171,7 +171,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Un amico vuole imparare l'italiano. Che consigli gli dai? Usa l'imperativo (tu).",
           "keywords": [
-            "ascolta|leggi|parla|guarda|studia|prova|scrivi|impara"
+            "ascolta|leggi|parla|guarda|studia|prova|scrivi|impara|usa|fai|fa'|vai|va'|cerca|ripeti|non avere paura|leggere|ascoltare|parlare|devi|puoi"
           ],
           "modelAnswer": "Ascolta la radio ogni giorno. Leggi un libro facile. Non avere paura di parlare!"
         }
@@ -555,7 +555,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Proponi un programma agli amici per sabato. Usa «Andiamo…», «Prendiamo…», «Facciamo…».",
           "keywords": [
-            "andiamo|prendiamo|facciamo|mangiamo|vediamo"
+            "andiamo|prendiamo|facciamo|mangiamo|vediamo|andare|usciamo|restiamo|giochiamo|cuciniamo|troviamoci|ceniamo|facciamoci"
           ],
           "modelAnswer": "Sabato andiamo al lago! Prendiamo il treno delle nove e facciamo un picnic."
         }

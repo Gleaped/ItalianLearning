@@ -182,7 +182,7 @@
           "prompt": "Se avessi un mese libero, che cosa faresti? Dimmi tre cose.",
           "keywords": [
             "se avessi",
-            "farei|andrei|visiterei|partirei|leggerei|imparerei|dormirei|viaggerei"
+            "farei|andrei|visiterei|partirei|leggerei|imparerei|dormirei|viaggerei|mi riposerei|scriverei|cucinerei|passerei|starei|camminerei|studierei|resterei|prenderei|tornerei|girerei|organizzerei|suonerei|vedrei|porterei|dipingerei"
           ],
           "modelAnswer": "Se avessi un mese libero, farei un lungo viaggio in Sicilia. Se avessi abbastanza soldi, andrei anche in Grecia. Poi dormirei fino a tardi ogni mattina!",
           "instruction": "Rispondi ad alta voce in 3 o 4 frasi."

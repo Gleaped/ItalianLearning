@@ -4,7 +4,7 @@ A personal, offline Android app for learning Italian from **CEFR B1 to C1**, wit
 **A2 refresher** units you can drop into at any time. Built for one learner (it asks your name on first run), sideloaded
 and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
-- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet); lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
+- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
 - Kotlin · Jetpack Compose · Material 3 · Room · DataStore · minSdk 26 / target SDK 37.
 
 ## Features
@@ -118,6 +118,38 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.
+- **Dal vivo** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: short talks as one overhears them, with
+  the reductions of speech (*c'ho*, *'sta*, *aspè*), one question, then the words and what there was to hear. The phone puts the
+  recordings into their place itself (`domain/speech/LiveSound.kt`): a phone line, a bar full of the app's other voices, a
+  station hall, traffic, a noisy table. Five steps (`domain/practice/LiveListening.kt`) make it faster and louder, with people
+  talking over one another, as pieces are understood at the first hearing. Texts in `assets/practice/dalvivo.txt`.
+- **Dal mondo** — in Pratica → Leggere e ascoltare: any Italian from outside, pasted, opened from a file (.txt, .srt, .vtt) or
+  shared from another app (*Leggi in Italiano* in the share sheet; *Cerca in Italiano* in the menu of a selection looks up a
+  word). A shared address is fetched by the phone itself and its paragraphs taken out (`domain/reading/OutsideText.kt`); nothing
+  is sent anywhere else. It shows the share of known words, the new words worth knowing first, and short pages to read or hear.
+  Texts are kept in `outside.json` and in backups; pages read count in Progressi.
+- **A tavola** — in Pratica → Leggere e ascoltare: twelve meals with the same six people, each always with the same voice, talking
+  across one another at a table (`assets/practice/tavolata.txt`, `domain/practice/TableTalk.kt`; mixed like Dal vivo). Questions on
+  who said what and what was meant, the words with their speakers, and at the end somebody asks the learner something.
+- **Parole piccole** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: a sentence is heard, its run of
+  articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
+  spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in
+  `assets/practice/piccole.txt`; the others are made from the core words' sentences (`domain/practice/SmallWords.kt`).
+  From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
+  `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
+  loudness evened out).
+- **Prova d'orecchio** — in Pratica → Leggere e ascoltare, and from B1 once a month in the day's plan: six sentences by real
+  people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
+  share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used
+  nowhere else (`domain/practice/EarTest.kt`).
+- **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
+  (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
+  A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.
+  Only the words are kept, never the sound (`ui/reading/OverheardScreen.kt`).
+- **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
+  ear will meet in each and how to use it (`assets/practice/vero.txt`). It opens the site or app; back in the app, the learner says
+  how long and how much was followed. `domain/practice/RealItalian.kt` counts the hours (shown in Progressi) and chooses the next
+  ones: the same voice while it still teaches, a level up when it was easy, one down when it was lost.
 - **Ricostruisci** — in Pratica → Leggere e ascoltare, a dictogloss: hear a short stretch (18 to 45 words) of a reading
   passage at your level twice, without the text, then write it back as fully as you can. The original then shows the
   words that didn't come back in bold, with the share of key words recalled. Rebuilding a text makes you notice the

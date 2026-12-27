@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.speech
 
+import com.gleaped.italianlearning.domain.practice.LiveListening
 import com.gleaped.italianlearning.domain.practice.RadioLine
 import com.gleaped.italianlearning.domain.speech.AudioKey
 import com.gleaped.italianlearning.domain.speech.SpeakerGender
@@ -106,12 +107,15 @@ class RadioPlayer(
         _current.value = index
         val line = lines[index]
         val text = line.text
-        val files = runCatching { if (line.sentences.isEmpty()) shared.packFiles(text) else shared.textFiles(line.sentences, text) }.getOrNull()
+        val files = runCatching {
+            if (line.turns.isNotEmpty()) line.turns.map { shared.talkerFile(it.text, it.voice) }.takeIf { null !in it }?.filterNotNull()
+            else if (line.sentences.isEmpty()) shared.packFiles(text) else shared.textFiles(line.sentences, text)
+        }.getOrNull()
         audible = files != null || ttsReady
         if (audible) anyAudible = true
         if (files != null) {
             shared.stop()
-            player.play(files, speed = pace, gapMs = if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
+            player.play(files, speed = pace, gapMs = if (line.turns.isNotEmpty()) TURN_GAP_MS else if (line.sentences.isEmpty()) 0 else SENTENCE_GAP_MS) { next(index, mine) }
             return
         }
         if (!ttsReady) {
@@ -121,10 +125,11 @@ class RadioPlayer(
         }
         tts.setSpeechRate(0.95f * pace)
         // A text is one voice from beginning to end.
-        val turns = line.sentences.ifEmpty { SpeakableText.dialogueTurns(text) }
+        val turns = line.turns.map { it.text }.ifEmpty { line.sentences.ifEmpty { SpeakableText.dialogueTurns(text) } }
         val second = line.sentences.isEmpty() && turns.size > 1 && SpeakerGender.startsSecond(turns)
         turns.forEachIndexed { t, turn ->
-            tts.setPitch(if (line.sentences.isEmpty() && AudioKey.voiceForTurn(t, second) == AudioKey.VOICE_SECOND) 0.8f else 1.0f)
+            val low = if (line.turns.isNotEmpty()) line.turns[t].voice in LiveListening.MEN else line.sentences.isEmpty() && AudioKey.voiceForTurn(t, second) == AudioKey.VOICE_SECOND
+            tts.setPitch(if (low) 0.8f else 1.0f)
             val id = if (t == turns.lastIndex) "r$mine-$index-end" else "r$mine-$index-$t"
             tts.speak(turn, if (t == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
         }
@@ -165,6 +170,7 @@ class RadioPlayer(
 
     private companion object {
         const val SENTENCE_GAP_MS = 350L
+        const val TURN_GAP_MS = 150L
         const val NEXT_LIST_MS = 3_000L
     }
 
