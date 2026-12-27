@@ -22,8 +22,8 @@ object HubTurns {
         HubGroup.PARTNER to listOf("Conversazione", "Quattro chiacchiere", "Fai tu le domande", "Dillo con altre parole", "Fai da interprete", "A due"),
         HubGroup.QUICK to listOf("Reagisci al volo", "La tua mossa", "A raffica"),
         HubGroup.ABOUT_YOU to listOf("Parla", "Le tue storie", "Una frase tua", "Scioltezza"),
-        HubGroup.PEOPLE to listOf("Dal vivo", "A tavola", "Parole piccole", "Prova d'orecchio"),
-        HubGroup.OUTSIDE to listOf("Dal mondo", "Che hanno detto?", "Italiano vero"),
+        HubGroup.PEOPLE to listOf("Dal vivo", "A tavola", "Parole piccole", "Come dicono davvero", "Notizie", "Prova d'orecchio"),
+        HubGroup.OUTSIDE to listOf("Dal mondo", "Che hanno detto?", "Che c'è scritto?", "Italiano vero", "Ai fornelli"),
         HubGroup.ANYTIME to listOf("In cammino", "Come si dice…?", "Tra te e te"),
     ).flatMap { (group, titles) -> titles.map { it to group } }.toMap()
 
