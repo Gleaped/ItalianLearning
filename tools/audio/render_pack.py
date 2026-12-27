@@ -665,6 +665,22 @@ def collect_practice(out: Lines):
                 out.add(pardon, voice)
                 for answer in (cut if fields[0] == "x" else fields)[3:]:
                     spoken(answer.split(">", 1)[1].strip(), voice)
+    # Passaparola: the message in the voice of whoever left it, the questions in the other, the model in any (Retelling.parse).
+    f = practice / "messages.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            if line.startswith("="):
+                sender, listener = ("a", "b") if fields[2] == "woman" else ("b", "a")
+                out.add("Come, scusa?", listener)
+            elif fields[0] == "s":
+                out.add(fields[1], sender)
+            elif fields[0] == "p":
+                out.add(fields[2], listener)
+            elif fields[0] == "b":
+                out.add(fields[1], listener)
+            elif fields[0] == "m":
+                out.add(fields[1])
     # Pronto?: everything the caller says, in their own voice (CallEngine.parse and pardon).
     f = practice / "calls.txt"
     if f.exists():

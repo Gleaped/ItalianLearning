@@ -321,9 +321,10 @@ object DayPlan {
     private val ARGUE = SessionStep(StepKind.DRILL, "Non sono d'accordo", 5, route = "argue")
     private val CALL = SessionStep(StepKind.DRILL, "Pronto?", 4, route = "call")
     private val COMPANY = SessionStep(StepKind.DRILL, "In compagnia", 5, route = "company")
+    private val RETELL = SessionStep(StepKind.DRILL, "Passaparola", 5, route = "retell")
     private val MOVES = SessionStep(StepKind.DRILL, "La tua mossa", 4, route = "moves")
     private val RAPID = SessionStep(StepKind.DRILL, "A raffica", 3, route = "rapid")
-    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET, ARGUE, CALL, COMPANY)
+    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET, ARGUE, CALL, COMPANY, RETELL)
     private val OWN_SENTENCE = SessionStep(StepKind.DRILL, "Una frase tua", 4, route = "own-sentence")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
@@ -453,6 +454,7 @@ object DayPlan {
             ARGUE.takeIf { d.level != StartLevel.A1.id },
             CALL.takeIf { d.level != StartLevel.A1.id },
             COMPANY.takeIf { d.level != StartLevel.A1.id },
+            RETELL.takeIf { d.level != StartLevel.A1.id },
             RAPID.takeIf { d.level != StartLevel.A1.id },
             ASKING.takeIf { d.level != StartLevel.A1.id },
             OWN_SENTENCE.takeIf { d.wordsToUse },

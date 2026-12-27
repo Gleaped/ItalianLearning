@@ -1,0 +1,184 @@
+# "Passaparola": somebody leaves you a voice message, and somebody else wants to know what they said.
+# =id|level|woman or man (who left it)|their name|who asks (of the other sex)|the situation, in English
+# s|a sentence of the message
+# p|what has to come across, in English|what the other one asks when it is missing|beginnings of the words that say it (=word counts whole)
+# r|what they said of themselves > what you say of them
+# m|a sentence of a good way to tell it
+# b|what the other one says when they know it all
+=giulia-treno|A2|woman|Giulia|Marco|Giulia was coming to dinner tonight. Marco is in the kitchen and heard your phone.
+s|Ciao, sono Giulia! Senti, ho perso il treno delle sei.
+s|Adesso sono alla stazione di Firenze e aspetto quello delle sette e venti.
+s|Quindi arrivo tardi, verso le nove. Voi cominciate a mangiare!
+s|Ah, e porto io il dolce: ho comprato una torta al cioccolato.
+p|what happened to her|Allora? Che cosa è successo?|pers tren
+p|when she will arrive|E a che ora arriva?|nov tard ritard
+p|that you should start eating|Ma noi che facciamo, l'aspettiamo?|comincia mangia inizia aspett
+p|what she is bringing|Porta qualcosa?|dolc tort cioccolat
+r|ho perso > ha perso
+r|sono alla stazione > è alla stazione
+r|arrivo tardi > arriva tardi
+r|porto > porta
+r|ho comprato > ha comprato
+m|Ha chiamato Giulia: ha perso il treno e arriva verso le nove.
+m|Dice che possiamo cominciare a mangiare, e che porta lei il dolce.
+b|Va bene, allora io metto l'acqua per la pasta. E la torta la tengo d'occhio io!
+=paolo-chiavi|A2|man|Paolo|Sara|Paolo, who shares the flat with you and Sara, has left a message.
+s|Ehi, sono Paolo. Un disastro: ho lasciato le chiavi in casa e sono fuori, al freddo.
+s|Tu quando torni? Io vado al bar all'angolo e aspetto lì.
+s|Se vedi Sara, dille che la lavatrice ha finito, i vestiti sono ancora dentro.
+s|E compra il latte, per favore, che è finito anche quello.
+p|what he forgot|Che cosa ha combinato, questa volta?|chiav
+p|where he is waiting|E adesso dov'è?|=bar angolo
+p|what is in the washing machine|Ha detto qualcosa anche per me?|lavatric vestit
+p|what you should buy|Ci serve qualcosa per casa?|latte
+r|ho lasciato > ha lasciato
+r|sono fuori > è fuori
+r|vado al bar > va al bar
+r|aspetto > aspetta
+m|Paolo ha lasciato le chiavi in casa e aspetta al bar all'angolo.
+m|Dice che la lavatrice ha finito, e che dobbiamo comprare il latte.
+b|Le chiavi! È la terza volta questo mese. Va bene, scendo io.
+=elena-medico|A2|woman|Elena|Dario|Elena is ill at home. Dario works with you both and asks about her.
+s|Ciao, sono Elena. Sono stata dal medico stamattina: ho l'influenza.
+s|Devo stare a letto fino a giovedì e prendere uno sciroppo terribile.
+s|Venerdì torno al lavoro, credo.
+s|Puoi dire a Dario che i documenti sono sulla mia scrivania, nella cartella verde?
+p|what she has|Come sta? Che cos'ha?|influenz malat
+p|how long she has to stay in bed|E per quanto tempo deve stare a casa?|giovedì
+p|when she comes back|Quindi quando torna?|venerdì
+p|where the documents are|E i miei documenti? Ne ha parlato?|scrivani cartell verd
+r|ho l'influenza > ha l'influenza
+r|devo stare > deve stare
+r|sono stata dal medico > è stata dal medico
+r|torno al lavoro > torna al lavoro
+r|sulla mia scrivania > sulla sua scrivania
+m|Elena ha l'influenza e deve stare a letto fino a giovedì; venerdì torna al lavoro.
+m|I documenti sono sulla sua scrivania, nella cartella verde.
+b|Poverina. Le mando un messaggio, e vado subito a prendere la cartella.
+=luca-casa|B1|man|Luca|Anna|Luca went to see a flat for himself and Anna. She is with you and dying to know.
+s|Allora, sono appena uscito dalla casa di via Mazzini. Ho pensato subito ad Anna: c'è un balcone enorme, pieno di sole!
+s|Però ci sono due problemi. Il primo è il rumore: sotto c'è un bar che chiude alle due di notte.
+s|Il secondo è il riscaldamento, che è vecchissimo e andrebbe cambiato.
+s|Il proprietario chiede settecento euro, ma secondo me a seicentocinquanta ce la dà.
+s|Gli ho detto che rispondiamo entro lunedì.
+p|what he liked|Allora, com'è? Gli è piaciuta?|balcon sol
+p|the noise|E dov'è il problema? Ce n'è sempre uno.|rumor bar nott
+p|the heating|Solo quello? Non c'era altro da sistemare?|riscaldament vecch cambi
+p|the price|E quanto vuole il proprietario?|settecento seicento 700 650
+p|when they have to answer|E entro quando dobbiamo decidere?|lunedì
+r|sono uscito > è uscito
+r|ho pensato > ha pensato
+r|gli ho detto > gli ha detto
+r|rispondiamo > rispondete
+m|Luca ha visto la casa: c'è un balcone enorme, pieno di sole.
+m|Però sotto c'è un bar rumoroso, e il riscaldamento è vecchio e andrebbe cambiato.
+m|Il proprietario chiede settecento euro, ma Luca pensa che si possa scendere. Dovete rispondere entro lunedì.
+b|Un balcone! Al rumore ci si abitua. Io dico di sì, chiamalo!
+=nonna-ricetta|B1|woman|nonna Pina|Matteo|Matteo's grandmother has left the recipe he asked for on your phone, because he never answers.
+s|Pronto? Parla questo coso? Sono la nonna di Matteo. Lui non risponde mai, allora lo dico a te.
+s|Per il ragù ci vuole la carne mista, metà manzo e metà maiale, non solo manzo come fa lui.
+s|La cipolla va tagliata fine fine e cotta piano, che non deve diventare scura.
+s|E poi la pazienza: almeno tre ore sul fuoco basso, senza coperchio.
+s|E digli che domenica lo aspetto a pranzo, e che si tagli i capelli.
+p|which meat|Dai, dimmi: che carne ci vuole?|mist maial metà
+p|how to cook the onion|E la cipolla? Con la cipolla sbaglio sempre.|fin pian scur lent
+p|how long it cooks|E quanto deve cuocere?|=tre =3 ore
+p|what happens on Sunday|Nient'altro? Di solito vuole vedermi.|domenic pranz
+p|the hair|Tutto qui? Neanche una critica?|capell
+r|lo aspetto > ti aspetta
+m|Tua nonna dice che ci vuole la carne mista, metà manzo e metà maiale.
+m|La cipolla va tagliata fine e cotta piano, e il ragù deve cuocere almeno tre ore.
+m|Domenica ti aspetta a pranzo, e vuole che ti tagli i capelli.
+b|I capelli! Lo sapevo. Va bene, tre ore di ragù e poi dal barbiere.
+=stefano-macchina|B1|man|Stefano|Chiara|Stefano borrowed Chiara's car this morning. She asks you why he doesn't answer her.
+s|Senti, sono Stefano, ma non dire niente a Chiara finché non hai sentito tutto.
+s|Stamattina, mentre parcheggiavo, ho toccato un palo. Piano, eh! Si è rotta solo la luce dietro, a destra.
+s|L'ho già portata dal meccanico. È pronta domani alle cinque, e pago tutto io, naturalmente.
+s|Stasera, per farmi perdonare, vorrei portarla a cena in quel posto di pesce che le piace tanto.
+p|what happened|Che cosa ha fatto alla mia macchina? Dimmi la verità.|palo toccat parcheggi incident urtat sbattut
+p|what is broken|Oddio. E che cosa si è rotto?|luce fanal faro dietro
+p|when it is ready|E quando la riavrò?|doman cinque
+p|who pays|E il meccanico chi lo paga?|paga pagh pago
+p|tonight's plan|E pensa di cavarsela così?|cena pesc ristorant fuori
+r|ho toccato > ha toccato
+r|parcheggiavo > parcheggiava
+r|l'ho portata > l'ha portata
+r|pago > paga
+r|vorrei > vorrebbe
+m|Stefano ha toccato un palo mentre parcheggiava, e si è rotta la luce dietro.
+m|L'ha già portata dal meccanico: è pronta domani alle cinque, e paga lui.
+m|Stasera, per farsi perdonare, vorrebbe portarti a cena nel posto di pesce che ti piace.
+b|Un palo! E va bene. Però stasera prendo l'aragosta.
+=preside|B2|woman|la professoressa Conti|Riccardo|The headmistress has left you a message about your friends' son Tommaso. His father Riccardo asks about it.
+s|Buongiorno, sono la professoressa Conti, della scuola di Tommaso. Non riesco a rintracciare i genitori, e lei è il primo numero sulla lista.
+s|Nulla di grave, non si preoccupi: Tommaso sta benissimo.
+s|È successo che stamattina ha liberato le rane del laboratorio di scienze, perché, dice, volevano tornare a casa.
+s|Ne abbiamo ritrovate undici su dodici. L'ultima, temiamo, è in sala professori.
+s|Vorrei incontrare i genitori mercoledì alle quattro. Non per punirlo, sia chiaro: per capire come incanalare tanto spirito d'iniziativa.
+p|that he is well|La scuola? È successo qualcosa a Tommaso?|bene grave tranquill
+p|what he did|E allora che cosa ha combinato?|ran liber
+p|why he did it|Le rane? Ma perché, santo cielo?|casa tornar vole
+p|how many are missing|E le hanno riprese tutte?|undici manc una ultima dodici professori
+p|the meeting|Vogliono vederci, immagino.|mercoledì quattro incontr
+r|vorrei incontrare > vorrebbe incontrare
+r|non riesco > non riesce
+r|abbiamo ritrovato > hanno ritrovato
+m|Ha chiamato la professoressa Conti: Tommaso sta bene, non è niente di grave.
+m|Ha liberato le rane del laboratorio, perché secondo lui volevano tornare a casa. Ne hanno ritrovate undici su dodici.
+m|Vorrebbe incontrarvi mercoledì alle quattro, non per punirlo, ma per capire come incanalare le sue energie.
+b|Undici su dodici... Non ridere, ti prego. Mercoledì alle quattro, segnato.
+=capo-riunione|B2|man|il direttore|Federica|Your boss rang while Federica was in a meeting. It is about her.
+s|Buongiorno, sono Ferrari. Cercavo Federica, ma ha il telefono spento, quindi mi affido a lei.
+s|Il cliente di Milano ha accettato la nostra offerta, a condizione che consegniamo entro la fine di marzo invece che ad aprile.
+s|Io avrei detto di sì, ma prima di firmare vorrei il parere di Federica, perché il lavoro ricadrebbe su di lei.
+s|Se accetta, le do due persone in più. Mi basta una risposta entro stasera, anche con un messaggio.
+p|the client's answer|Ferrari? Oddio. Hanno accettato o no?|accettat =sì
+p|the condition|C'è sempre un ma. Qual è?|marzo prima anticip
+p|what he wants from Federica|E che cosa vuole da me, il permesso?|parer opinion pens decid
+p|the help she would get|Da sola non ce la faccio, lo sa?|due person
+p|by when|E quanto tempo ho per pensarci?|staser sera oggi
+r|cercavo > ti cercava
+r|vorrei > vorrebbe
+r|avrei detto > avrebbe detto
+r|le do > ti dà
+m|Il cliente di Milano ha accettato, a condizione che consegniamo entro la fine di marzo.
+m|Ferrari direbbe di sì, ma prima vorrebbe il tuo parere, perché il lavoro ricadrebbe su di te.
+m|Se accetti, ti dà due persone in più. Vuole una risposta entro stasera.
+b|Marzo è una follia. Ma con due persone in più... Va bene, gli scrivo subito.
+=zia-eredita|C1|woman|la zia Ornella|Tommaso|Aunt Ornella never rings without a reason, and never gets to it. Her nephew Tommaso wants the short version.
+s|Tesoro, sono la zia Ornella. Ti chiamo fra un temporale e l'altro, che qui non smette da martedì e ho il gatto che non mi parla più.
+s|Dunque, è venuto il notaio, quello con le orecchie, per la casa al mare del povero Alfonso. Pare che spetti a Tommaso, figurati, a lui che si scotta con la luna.
+s|C'è però un cavillo: chi eredita la casa si prende anche l'inquilino, il maresciallo Tozzi, che ci abita dal settantotto e paga ventimila lire al mese. Lire, capisci?
+s|Tommaso deve decidere entro il trenta, altrimenti passa tutto al comune, che ne farebbe un parcheggio.
+s|Io, fossi in lui, accetterei: il maresciallo ha novant'anni e fa delle melanzane divine.
+p|what he inherits|Senza il gatto e i temporali, per favore. Che cosa voleva?|casa mare eredit
+p|the catch|Una casa al mare? A me? Dov'è il trucco?|inquilin maresciall tozzi abit
+p|the deadline|E devo decidere subito?|trent entro
+p|what happens otherwise|E se dico di no?|comun parchegg
+p|her advice|E la zia che cosa farebbe?|accett melanzan =sì
+r|ti chiamo > ha chiamato
+r|accetterei > accetterebbe
+m|È venuto il notaio: la casa al mare di Alfonso spetta a te.
+m|C'è però un cavillo: ti prendi anche l'inquilino, un maresciallo che ci abita dal settantotto.
+m|Devi decidere entro il trenta, altrimenti passa tutto al comune, che ne farebbe un parcheggio. La zia, al posto tuo, accetterebbe.
+b|Una casa al mare con maresciallo incluso. Solo nella mia famiglia. E va bene, accetto: per le melanzane.
+=regista|C1|man|il regista|Beatrice|A theatre director auditioned Beatrice last week. He couldn't reach her and rang you.
+s|Buonasera, sono Valli, il regista. Mi hanno dato questo numero perché Beatrice, a quanto pare, non accende il telefono dai tempi di Goldoni.
+s|Le dica che il provino mi ha colpito, e non succede spesso. Per la protagonista, però, ho scelto un'altra: Beatrice è troppo ironica per morire di tisi al terzo atto.
+s|Le propongo invece la parte della governante, che è più piccola ma è l'unica che fa ridere, e che il pubblico si porta a casa.
+s|Le prove cominciano il dieci gennaio, a Torino, e il compenso, ahimè, è quello che è.
+s|Se le interessa, mi aspetto una telefonata, non un messaggio: voglio sentire come dice di sì.
+p|how the audition went|Valli? Com'è andato il provino? Dimmi subito.|colpit bene piaciut
+p|the main part|Allora la protagonista sono io!|altr no non iron
+p|the part he offers|E per me che cosa resta?|governant piccol ridere
+p|when and where the rehearsals are|E quando si comincerebbe?|dieci gennaio torino
+p|how to answer him|Gli scrivo subito un messaggio?|telefon chiam voce sentire
+r|ho scelto > ha scelto
+r|propongo > ti propone
+r|mi ha colpito > l'ha colpito
+r|mi aspetto > si aspetta
+r|voglio sentire > vuole sentire
+m|Il provino l'ha colpito, ma per la protagonista ha scelto un'altra: dice che sei troppo ironica.
+m|Ti propone invece la governante, una parte più piccola, ma è l'unica che fa ridere.
+m|Le prove cominciano il dieci gennaio a Torino. Se ti interessa, devi telefonargli: vuole sentire come dici di sì.
+b|La governante! Quella che ruba la scena a tutti. Passami il telefono, faccio le prove del sì.

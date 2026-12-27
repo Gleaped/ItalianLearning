@@ -56,6 +56,7 @@ data class SessionStep(
             "describe" to "Describe a word you don't have",
             "interpret" to "Speak for a friend who has no Italian",
             "company" to "Two Italians talk, and you among them",
+            "retell" to "Hear a message and pass it on",
             "call" to "The phone rings: only a voice",
             "argue" to "Hold the other opinion: a reason, an example, sì però",
             "moves" to "Steer the talk: agree, break in, take your leave",
