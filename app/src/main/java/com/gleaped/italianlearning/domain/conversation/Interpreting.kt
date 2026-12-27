@@ -7,7 +7,12 @@ import com.gleaped.italianlearning.domain.profile.StartLevel
 import kotlin.random.Random
 
 /** One thing that has to come across, named in English, with the beginnings of words that say it. A word after = counts whole. */
-data class Point(val label: String, val clues: List<String>)
+data class Point(val label: String, val clues: List<String>) {
+    fun isIn(tokens: List<String>): Boolean = clues.any { clue ->
+        val plain = AnswerNormalizer.tokens(clue.removePrefix("=")).joinToString("")
+        tokens.any { if (clue.startsWith("=")) it == plain else it.startsWith(plain) }
+    }
+}
 
 /** One step of a scene for "Fai da interprete". */
 sealed interface InterpretStep {
@@ -66,12 +71,7 @@ class Interpreting(private val say: InterpretStep.Say) {
 
     private fun missing() = say.points.filterIndexed { i, _ -> i !in across }
 
-    private fun pointsIn(tokens: List<String>): Set<Int> = say.points.indices.filter { i ->
-        say.points[i].clues.any { clue ->
-            val plain = AnswerNormalizer.tokens(clue.removePrefix("=")).joinToString("")
-            tokens.any { if (clue.startsWith("=")) it == plain else it.startsWith(plain) }
-        }
-    }.toSet()
+    private fun pointsIn(tokens: List<String>): Set<Int> = say.points.indices.filter { say.points[it].isIn(tokens) }.toSet()
 
     companion object {
         private const val MAX_GUESSES = 3

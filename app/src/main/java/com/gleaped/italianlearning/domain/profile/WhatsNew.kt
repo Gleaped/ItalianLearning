@@ -144,6 +144,7 @@ object WhatsNew {
         WhatsNewNote(160, "New: the check of your texts and conversations knows 150 more ways English slips into Italian: il telefono non lavora, conosco dove abita, vado a cinema, voglio lui venire, ti chiamo indietro. Each comes with what Italians say."),
         WhatsNewNote(161, "New: what you say counts, however the phone spells it. Alle 7 and alle sette, ce l'ho and c'è l'ho are the same answer, and 217 role-play turns understand more ways of saying the same thing."),
         WhatsNewNote(162, "New: Pratica proposes something else each time, the activity you have not opened for longest, and its long lists are sorted under headings. With large text on your phone, long answers keep their words whole."),
+        WhatsNewNote(163, "New: In compagnia and Passaparola, in Pratica, Parlare. Two Italians talk to each other and sometimes turn to you, and once in every scene you have to break in, because you know something they don't. And somebody leaves you a voice message that you pass on to somebody else in your own words: ho perso il treno becomes ha perso il treno. Talks like these now come round more often in the plan of the day."),
     )
 
     /** The newest note the learner has not dismissed yet. */

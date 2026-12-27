@@ -1,6 +1,5 @@
 package com.gleaped.italianlearning.domain.conversation
 
-import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.ItemMemory
 import com.gleaped.italianlearning.domain.profile.StartLevel
@@ -50,7 +49,7 @@ class CallEngine(val call: PhoneCall, private val lines: PartnerLines = PartnerL
         Asides.askedAbout(said)?.let { (kind, word) -> return CallReply(listOf(lines.howToSay.random(random)), aside = true, word = word, meaning = kind == Response.Kind.MEANING) }
         if (heard.tokens.size <= Asides.SHORT && Asides.says(heard, Asides.WAIT_REQUESTS)) return CallReply(listOf(lines.wait.random(random)), aside = true)
         if (heard.isEnglish) return CallReply(listOf(lines.inItalian.random(random)), aside = true)
-        return next(answerTo(call.turns[at], said, heard))
+        return next(call.turns[at].let { AnswerFit.find(it.answers, said) ?: it.otherwise })
     }
 
     /** The learner lets the caller talk on. */
@@ -63,33 +62,9 @@ class CallEngine(val call: PhoneCall, private val lines: PartnerLines = PartnerL
         return CallReply(listOfNotNull(answer, last), over)
     }
 
-    private fun answerTo(turn: CallTurn, said: String, heard: Heard): String {
-        // "Non c'è problema" is a yes, whatever it sounds like.
-        val plain = NO_PROBLEM.replace(said, " ")
-        val tokens = AnswerNormalizer.tokens(plain)
-        val refuses = tokens.firstOrNull() == "no" || "non" in tokens
-        // "Non è un problema" to "È un problema?": the caller has an answer to just that.
-        if (plain != said) turn.answers.firstOrNull { (clues, _) -> "problem" in clues }?.let { return it.second }
-        val refusal = turn.answers.firstOrNull { (clues, _) -> "=no" in clues }
-        // A yes wins over the words that follow it, a refusal too: "sì, non vedo l'ora" and "no, non vengo".
-        if (tokens.firstOrNull() in YES) turn.answers.firstOrNull { (clues, _) -> clues.any { it in YES_CLUES } }?.let { return it.second }
-        if (refuses && refusal != null) return refusal.second
-        return turn.answers.firstOrNull { (clues, _) -> matches(clues, tokens) }?.second
-            ?: if (plain != said) turn.answers.firstOrNull { (clues, _) -> clues.any { it in YES_CLUES } }?.second ?: turn.otherwise else turn.otherwise
-    }
-
-    private fun matches(clues: List<String>, tokens: List<String>) = clues.any { clue ->
-        val plain = AnswerNormalizer.tokens(clue.removePrefix("=")).joinToString("")
-        tokens.any { if (clue.startsWith("=")) it == plain else it.startsWith(plain) }
-    }
-
     private fun pardon() = if (call.lei) "Come, scusi?" else "Come, scusa?"
 
     companion object {
-        private val NO_PROBLEM = Regex("(?<!\\p{L})(non (c'è|è un|ci sono) problem\\p{L}*|nessun problema|non vedo l'ora|perché no)(?!\\p{L})", RegexOption.IGNORE_CASE)
-        private val YES = AnswerNormalizer.tokens("sì certo certamente volentieri").toSet()
-        private val YES_CLUES = setOf("=sì", "certo")
-
         fun parse(raw: String): List<PhoneCall> {
             val out = ArrayList<PhoneCall>()
             var head = emptyList<String>()
@@ -113,7 +88,7 @@ class CallEngine(val call: PhoneCall, private val lines: PartnerLines = PartnerL
                     }
                     f[0] == "t" -> turns += CallTurn(
                         f[1],
-                        f.subList(2, f.size - 1).map { it.substringBefore(" > ").split(' ') to it.substringAfter(" > ") },
+                        AnswerFit.parse(f.subList(2, f.size - 1)),
                         f.last().removePrefix(">").trim(),
                     )
                     f[0] == "b" -> bye = f[1]
