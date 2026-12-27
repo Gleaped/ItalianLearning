@@ -14,6 +14,7 @@ import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.SamplerConfig
 import java.io.File
 import java.security.MessageDigest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -151,15 +152,27 @@ class PartnerEngine(context: Context) {
     suspend fun answer(said: String, instructions: String, before: List<TalkLine>): String? = withContext(Dispatchers.Default) {
         lock.withLock {
             if (conversation == null && !beginLocked(instructions, before)) return@withLock null
-            runCatching {
-                val text = StringBuilder()
-                conversation!!.sendMessageStream(said).collect { if (it.finishReason == null) text.append(it.toString()) }
-                text.toString()
-            }.getOrElse {
+            generate(said) ?: run {
                 closeConversation()
-                null
+                if (!onGraphicsChip) return@run null
+                // It loaded on the graphics chip but cannot answer there: from now on it works without.
+                releaseLocked()
+                doubt.createNewFile()
+                if (beginLocked(instructions, before)) generate(said) else null
             }
         }
+    }
+
+    private suspend fun generate(said: String): String? = try {
+        val text = StringBuilder()
+        conversation!!.sendMessageStream(said).collect { if (it.finishReason == null) text.append(it.toString()) }
+        if (onGraphicsChip) doubt.delete()
+        text.toString()
+    } catch (e: CancellationException) {
+        closeConversation()
+        throw e
+    } catch (e: Exception) {
+        null
     }
 
     /** The talk goes on without the model having the oldest lines in mind any more. */
@@ -180,11 +193,17 @@ class PartnerEngine(context: Context) {
         return conversation != null
     }
 
+    private val doubt = File(app.filesDir, "partner-without-gpu")
+    private var onGraphicsChip = false
+
     private fun load(): Engine? {
         val model = _state.value.installed ?: return null
         // The graphics chip is several times faster, but not every phone lets an app use it this way.
-        val backends = listOf(Backend.GPU(), Backend.CPU())
+        // A phone where it once failed there, or took the whole app down with it, does without: [doubt] stays until it has answered.
+        val backends = if (doubt.exists()) listOf(Backend.CPU()) else listOf(Backend.GPU(), Backend.CPU())
         for (backend in backends) {
+            onGraphicsChip = backend is Backend.GPU
+            if (onGraphicsChip) doubt.createNewFile()
             val e = Engine(EngineConfig(modelPath = file(model).absolutePath, backend = backend, maxNumTokens = CONTEXT_TOKENS, cacheDir = app.cacheDir.absolutePath))
             if (runCatching { e.initialize() }.isSuccess) {
                 engine = e
@@ -206,6 +225,8 @@ class PartnerEngine(context: Context) {
     private fun releaseLocked() {
         closeConversation()
         runCatching { engine?.close() }
+        // Closed in good order: nothing went wrong on the graphics chip.
+        if (engine != null && onGraphicsChip) doubt.delete()
         engine = null
     }
 
