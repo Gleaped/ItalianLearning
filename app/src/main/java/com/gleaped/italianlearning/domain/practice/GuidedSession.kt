@@ -58,6 +58,7 @@ data class SessionStep(
             DayPlan.NEWS_ROUTE to "Today's news in plain Italian",
             DayPlan.EAR_TEST_ROUTE to "How much of real speech you catch",
             DayPlan.TABLE_ROUTE to "The family at Sunday lunch",
+            DayPlan.DRAMA_ROUTE to "The next episode, only for the ear",
             "dictogloss" to "Hear a text, write it back",
         )
     }

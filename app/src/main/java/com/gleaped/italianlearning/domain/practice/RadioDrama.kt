@@ -7,6 +7,9 @@ package com.gleaped.italianlearning.domain.practice
 object RadioDrama {
     const val TITLE = "La valigia sbagliata"
 
+    /** What the ids of its episodes begin with. */
+    const val ID = "radio-"
+
     /** The first episode not heard yet; null when the story is over. */
     fun next(all: List<TableTalk>, heard: Set<String>): TableTalk? = all.firstOrNull { it.id !in heard }
 

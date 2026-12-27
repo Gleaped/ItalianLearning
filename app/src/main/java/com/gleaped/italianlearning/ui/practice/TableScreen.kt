@@ -42,12 +42,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.R
 import com.gleaped.italianlearning.data.practice.DrillMemoryRepository
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.DrillMemory
 import com.gleaped.italianlearning.domain.practice.LiveLadder
 import com.gleaped.italianlearning.domain.practice.LiveListening
 import com.gleaped.italianlearning.domain.practice.LiveStage
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import com.gleaped.italianlearning.domain.practice.PlanItem
+import com.gleaped.italianlearning.domain.practice.RadioDrama
 import com.gleaped.italianlearning.domain.practice.TableTalk
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.speech.LiveStudio
@@ -327,10 +329,10 @@ internal fun Meal(
     CheckButton(enabled = true, onClick = onDone, label = doneLabel)
 }
 
-/** What the day's plan has to know about Sunday lunch: the [meal], or none on other days. */
+/** What the day's plan has to know about the weekend: Sunday's [meal] or Saturday's episode of the radio play, or none on other days. */
 class SundayTable(val meal: PlanItem?)
 
-/** The meal for the day's plan on a Sunday; null until it has been looked up. */
+/** The meal for the day's plan on a Sunday, the episode on a Saturday; null until it has been looked up. */
 @Composable
 fun rememberSundayTable(today: Long): SundayTable? {
     val level = rememberLearnerLevel()
@@ -338,21 +340,31 @@ fun rememberSundayTable(today: Long): SundayTable? {
     val memory = remember { DrillMemoryRepository.get(context) }
     val states by memory.all.collectAsStateWithLifecycle()
     var all by remember { mutableStateOf<List<TableTalk>?>(null) }
-    val sunday = LocalDate.ofEpochDay(today).dayOfWeek == DayOfWeek.SUNDAY
-    LaunchedEffect(sunday) {
-        if (!sunday) return@LaunchedEffect
+    val day = LocalDate.ofEpochDay(today).dayOfWeek
+    val sunday = day == DayOfWeek.SUNDAY
+    val saturday = day == DayOfWeek.SATURDAY
+    LaunchedEffect(day) {
+        if (!sunday && !saturday) return@LaunchedEffect
         memory.load()
-        all = withContext(Dispatchers.IO) { readMeals(context) }
+        all = withContext(Dispatchers.IO) { if (sunday) readMeals(context) else readEpisodes(context) }
     }
-    if (!sunday) return SundayTable(null)
+    if (!sunday && !saturday) return SundayTable(null)
     val meals = all
     if (meals == null || level == null) return null
+    if (saturday) {
+        val episode = RadioDrama.next(meals, DrillMemory.of(MemoryDrill.DRAMA, states).keys).takeIf { DayPlan.earTestSuits(level) }
+        return SundayTable(episode?.let { PlanItem(it.id, it.title, MEAL_MINUTES) })
+    }
     val mine = DrillMemory.of(MemoryDrill.TABLE, states)
     return SundayTable(TableTalks.next(meals, level, mine, today)?.let { PlanItem(it.id, it.title, MEAL_MINUTES) })
 }
 
 private fun readMeals(context: Context): List<TableTalk> = runCatching {
     TableTalks.parse(context.assets.open("practice/tavolata.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
+}.getOrDefault(emptyList())
+
+internal fun readEpisodes(context: Context): List<TableTalk> = runCatching {
+    TableTalks.parse(context.assets.open("practice/radiodramma.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
 }.getOrDefault(emptyList())
 
 private const val MEAL_MINUTES = 6

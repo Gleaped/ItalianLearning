@@ -44,7 +44,12 @@ import java.time.LocalDate
 
 /** "Radiodramma": the story so far, the next episode, and those already heard. Titles still to come stay hidden. */
 @Composable
-fun DramaScreen(onBack: () -> Unit) {
+fun DramaScreen(
+    onBack: () -> Unit,
+    /** Set when the screen is a step of the day's session: the episode then ends with a button to the next step. */
+    onFinished: (() -> Unit)? = null,
+    finishLabel: String = "",
+) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val tts = container.tts
@@ -65,11 +70,7 @@ fun DramaScreen(onBack: () -> Unit) {
     }
     LaunchedEffect(Unit) {
         memory.load()
-        all = withContext(Dispatchers.IO) {
-            runCatching {
-                TableTalks.parse(context.assets.open("practice/radiodramma.txt").bufferedReader(Charsets.UTF_8).use { it.readText() })
-            }.getOrDefault(emptyList())
-        }
+        all = withContext(Dispatchers.IO) { readEpisodes(context) }
     }
     BackHandler(enabled = open != null) {
         tts.stop()
@@ -104,9 +105,9 @@ fun DramaScreen(onBack: () -> Unit) {
                     },
                     onDone = {
                         tts.stop()
-                        open = null
+                        if (onFinished != null) onFinished() else open = null
                     },
-                    doneLabel = "Fine della puntata",
+                    doneLabel = if (onFinished != null) finishLabel else "Fine della puntata",
                     people = TableTalks.CAST,
                 )
                 return@Column

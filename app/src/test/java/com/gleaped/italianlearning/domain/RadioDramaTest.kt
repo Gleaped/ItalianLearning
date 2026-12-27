@@ -1,7 +1,11 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.practice.DayInput
+import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.LiveListening
+import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.RadioDrama
+import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.domain.speech.Place
 import org.junit.Assert.assertEquals
@@ -43,6 +47,14 @@ class RadioDramaTest {
         val questions = all.flatMap { it.questions }
         val longest = questions.count { q -> q.wrong.all { it.length < q.right.length } }
         assertTrue("$longest of ${questions.size}", longest <= questions.size * 0.4)
+    }
+
+    @Test
+    fun hasItsOwnStepInThePlan() {
+        val episode = all.first().let { PlanItem(it.id, it.title, 6) }
+        val step = DayPlan.plan(SessionLength.NORMAL, DayInput(level = "B1", round = 0, sundayTable = episode)).last()
+        assertEquals(DayPlan.DRAMA_ROUTE, step.route)
+        assertEquals("Radiodramma: Non è la mia", step.label)
     }
 
     @Test
