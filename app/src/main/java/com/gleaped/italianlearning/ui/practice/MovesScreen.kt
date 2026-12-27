@@ -142,7 +142,10 @@ fun MovesScreen(
         said = words.takeIf { it.isNotBlank() }
         result = r
         // The same phrases as in the repertoire of Progressi, said by the learner, unless they were read out.
-        if (words.isNotBlank() && !hinted) container.appScope.launch { container.phrases.record(words) }
+        if (words.isNotBlank() && !hinted) container.appScope.launch {
+            container.phrases.record(words)
+            container.talkLog.add(words)
+        }
         when (r.fit) {
             // A phrase read off the screen comes back sooner.
             MoveFit.FITS, MoveFit.BARE -> settle(line, !hinted)

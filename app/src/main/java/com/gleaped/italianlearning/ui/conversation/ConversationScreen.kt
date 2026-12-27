@@ -392,6 +392,7 @@ private fun ScenePlayer(
         // A slip gets one quiet line under the answer; its explanation waits until the end.
         messages.add(Message(Who.YOU, if (skipped) SKIPPED else said.orEmpty(), r.corrections.firstOrNull()?.let { "Si dice: “${it.better}”" }))
         if (!again && !skipped && !said.isNullOrBlank()) {
+            container.appScope.launch { container.talkLog.add(said) }
             scope.launch {
                 val caught = container.phrases.record(said)
                 caught.found.filter { f -> used.none { it.id == f.id } }.forEach { used.add(it) }

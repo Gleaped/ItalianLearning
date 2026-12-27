@@ -144,7 +144,11 @@ fun rememberTalk(key: Any?, partnerIsMan: Boolean, over: Boolean): Talk {
     val talk = remember(key) {
         Talk(
             tts, scope, partnerIsMan,
-            counted = { container.phrases.record(it).firsts },
+            counted = { said ->
+                // Outlives the screen: the last words of a talk count too.
+                container.appScope.launch { container.talkLog.add(said) }
+                container.phrases.record(said).firsts
+            },
             keep = { go -> container.appScope.launch { container.sayAgain.add(listOf(go), LocalDate.now().toEpochDay()) } },
         )
     }

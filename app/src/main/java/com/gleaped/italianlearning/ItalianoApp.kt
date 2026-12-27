@@ -68,6 +68,9 @@ class AppContainer(context: Context) {
         com.gleaped.italianlearning.data.practice.MistakeRepository.get(appContext)
     }
     /** Answers of finished conversations that come back in "Parla". */
+    val talkLog: com.gleaped.italianlearning.data.practice.TalkLogRepository by lazy {
+        com.gleaped.italianlearning.data.practice.TalkLogRepository(appContext)
+    }
     val sayAgain: com.gleaped.italianlearning.data.practice.SayAgainRepository by lazy {
         com.gleaped.italianlearning.data.practice.SayAgainRepository(appContext)
     }

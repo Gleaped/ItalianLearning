@@ -12,6 +12,7 @@ import com.gleaped.italianlearning.domain.progress.CourseProgress
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.ui.components.ProgressBar
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -61,12 +62,14 @@ import com.gleaped.italianlearning.domain.progress.SkillScore
 import com.gleaped.italianlearning.domain.progress.Standing
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import com.gleaped.italianlearning.domain.progress.WeakTopic
+import com.gleaped.italianlearning.domain.progress.TalkLog
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.gleaped.italianlearning.content.ListenChoose
@@ -223,10 +226,22 @@ fun ProgressScreen(onBack: (() -> Unit)?, onExamSettings: () -> Unit = {}, onOpe
                         )
                     }
 
-                    if (!s.volume.isEmpty) {
+                    val spoken by produceState<TalkLog.Summary?>(null) { value = container.talkLog.summary() }
+                    if (!s.volume.isEmpty || spoken?.isEmpty == false) {
                         Text("Quanto italiano", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-                        Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
-                        Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        if (!s.volume.isEmpty) Text("Read: ${s.volume.readTotal} words in all, ${s.volume.readWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        if (!s.volume.isEmpty) Text("Heard: ${s.volume.heardTotal} words in all, ${s.volume.heardWeek} this week", style = MaterialTheme.typography.bodyLarge)
+                        spoken?.takeUnless { it.isEmpty }?.let { t ->
+                            Text("Said in your own words: ${t.words} words in all, ${t.week} this week", style = MaterialTheme.typography.bodyLarge)
+                            val now = t.perTurn?.let { "%.1f".format(Locale.ENGLISH, it) }
+                            val before = t.perTurnBefore?.let { "%.1f".format(Locale.ENGLISH, it) }
+                            Text(
+                                "Your longest answer in a conversation: ${t.longest} words." +
+                                    (if (now == null) "" else " On average $now" + (if (before == null) "." else ", a month earlier $before.")),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
 
                     s.delayed.percent?.let {
