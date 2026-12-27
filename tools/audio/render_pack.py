@@ -94,6 +94,13 @@ SIGNS = [
     (re.compile(r"(?<=\d) = (?=\d)"), " uguale "),
     (re.compile(r"(?<=\d)/60\b"), " su sessanta"),
     (re.compile(r"\b([XVI]{2,5})(?= secolo\b)"), lambda m: CENTURIES.get(m.group(1), m.group(1))),
+    # What people type in a chat is said in full: the voice made "Cencime TQ" of "cmq".
+    (re.compile(r"\bCmq dom\b"), "Comunque domani"),
+    (re.compile(r"\bCmq\b"), "Comunque"),
+    (re.compile(r"\bcmq\b"), "comunque"),
+    (re.compile(r"\bNn\b"), "Non"),
+    (re.compile(r"\bnn\b"), "non"),
+    (re.compile(r"\btvb\b"), "ti voglio bene"),
 ]
 
 
