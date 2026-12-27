@@ -251,10 +251,12 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
   yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Ci scriviamo!** — unit `chat-b1`, four lessons on Italian in chat: short forms, groups, voice messages, tone.
+- **Restiamo in italiano** — unit `res-b1`, three lessons on staying in Italian: when they answer in English, when you
+  want to be corrected, when you have lost the thread.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
-- **Al bivio** — in Pratica → Leggere e ascoltare: five stories (A1 to C1) in which the reader decides what happens
-  next, with twenty-five endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
+- **Al bivio** — in Pratica → Leggere e ascoltare: six stories (A1 to C1) in which the reader decides what happens
+  next, with thirty endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
 - **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
   says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
   `tools/authoring/fornelli.py`).

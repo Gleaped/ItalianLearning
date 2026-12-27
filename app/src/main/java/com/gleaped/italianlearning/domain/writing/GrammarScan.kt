@@ -120,7 +120,18 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             }
             on("posizione-pronomi") { pronouns(i) }
         }
+        carriedOver()
         return found.map { it.note }.distinctBy { it.message to it.quote?.lowercase() }
+    }
+
+    /** Whole phrases taken word for word from English, where the rules above have said nothing yet. */
+    private fun carriedOver() {
+        for (hit in EnglishCalques.find(text, spoken)) {
+            val from = words.indexOfFirst { it.end > hit.range.first }
+            val to = words.indexOfLast { it.start <= hit.range.last }
+            if (from < 0 || to < from || found.any { it.from <= to && it.to >= from }) continue
+            note(from, to, hit.calque.message, hit.calque.topic)
+        }
     }
 
     private inline fun on(topic: String?, rules: () -> Unit) {

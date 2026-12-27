@@ -668,8 +668,8 @@
               "text": "Buongiorno. Ho perso il portafoglio ieri.",
               "hint": "Ho perso il portafoglio.",
               "keywords": [
-                "perso",
-                "portafoglio"
+                "perso|rubato|trovo",
+                "portafoglio|portafogli"
               ]
             },
             {
@@ -681,9 +681,9 @@
               "text": "Ero in autobus. Quando sono scesa, ho visto che non avevo più il portafoglio.",
               "hint": "Quando sono sceso…",
               "keywords": [
-                "autobus",
-                "quando|ho visto",
-                "avevo"
+                "autobus|treno|metro|tram|bar|casa|negozio|supermercato|ufficio|in",
+                "quando|ho visto|mi sono accorto|mi sono accorta|mentre|prima",
+                "avevo|c'era|ero|era|stavo"
               ]
             },
             {
@@ -695,8 +695,8 @@
               "text": "Appena me ne sono accorta, ho bloccato la carta. Poi sono venuta qui.",
               "hint": "Appena me ne sono accorto…",
               "keywords": [
-                "appena|subito",
-                "bloccato|carta|chiamato"
+                "appena|subito|poi|prima",
+                "bloccato|carta|chiamato|telefonato|cercato|venuto|venuta|tornato|tornata"
               ]
             }
           ]

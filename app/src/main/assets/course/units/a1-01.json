@@ -303,8 +303,8 @@
               "text": "Mi chiamo {name}. E tu?",
               "hint": "Say your name and ask back: E tu?",
               "keywords": [
-                "mi chiamo",
-                "e tu"
+                "mi chiamo|sono|io sono",
+                "e tu|e lei|tu come ti chiami"
               ]
             },
             {
@@ -316,7 +316,7 @@
               "text": "Piacere!",
               "hint": "Say: Nice to meet you.",
               "keywords": [
-                "piacere"
+                "piacere|molto lieto|molto lieta"
               ]
             }
           ]

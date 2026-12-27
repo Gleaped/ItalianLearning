@@ -25,7 +25,7 @@ class SayAgainTest {
     }
 
     @Test fun aSlipThatCannotBeFoundGivesTheRightWords() {
-        assertEquals("Un'amica.", SayAgain.repaired("un, amica", LearnerErrors.find("un amica")))
+        assertEquals("Un amico.", SayAgain.repaired("uno, amico", LearnerErrors.find("uno amico")))
     }
 
     @Test fun aLongAnswerIsCutToThePart() {

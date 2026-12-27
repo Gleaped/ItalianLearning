@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gleaped.italianlearning.content.ChooseMood
@@ -63,18 +64,22 @@ fun ChooseMoodView(e: ChooseMood, answered: Boolean, actions: ExerciseActions) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         LookupText(e.sentence.replace("___", "_____"), style = MaterialTheme.typography.titleLarge)
         if (e.verb.isNotBlank()) Hint(e.verb)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            e.options.forEachIndexed { i, option ->
-                Column(Modifier.weight(1f)) {
-                    OptionButton(
-                        text = option,
-                        selected = mood == i,
-                        answered = answered,
-                        isCorrect = i == e.answer,
-                        onClick = { mood = i },
-                    )
-                }
+        val choice: @Composable (Int) -> Unit = { i ->
+            OptionButton(
+                text = e.options[i],
+                selected = mood == i,
+                answered = answered,
+                isCorrect = i == e.answer,
+                onClick = { mood = i },
+            )
+        }
+        // Side by side only when the names fit whole: "congiuntivo trapassato" in a third of the screen breaks inside its words.
+        if (e.options.size <= 2 && e.options.all { it.length <= 12 } && LocalDensity.current.fontScale <= 1.15f) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                e.options.indices.forEach { i -> Column(Modifier.weight(1f)) { choice(i) } }
             }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { e.options.indices.forEach { choice(it) } }
         }
         if (needsForm && mood >= 0) {
             AnswerField(form, { form = it }, enabled = !answered, onDone = check, label = "The verb form")
@@ -179,7 +184,7 @@ fun SortBucketsView(e: SortBuckets, answered: Boolean, actions: ExerciseActions)
                             FilterChip(
                                 selected = picks[i] == b || isAnswer,
                                 onClick = { if (!answered) picks[i] = b },
-                                label = { Text(bucket) },
+                                label = { Text(bucket, modifier = Modifier.padding(vertical = 4.dp)) },
                                 colors = if (isAnswer) {
                                     FilterChipDefaults.filterChipColors(selectedContainerColor = verdictColor(Verdict.CORRECT))
                                 } else if (answered && picks[i] == b) {

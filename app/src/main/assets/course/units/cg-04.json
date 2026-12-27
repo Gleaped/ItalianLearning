@@ -322,8 +322,8 @@
               "text": "Ciao Marco, sai dov'è Giulia? Non risponde.",
               "hint": "Chiedi dov'è Giulia.",
               "keywords": [
-                "Giulia",
-                "dov'è"
+                "giulia",
+                "dov'è|dove|sai|vista|sentita|casa"
               ]
             },
             {
@@ -335,8 +335,8 @@
               "text": "Pensi che sia già arrivata in ufficio?",
               "hint": "Pensi che + sia + arrivata.",
               "keywords": [
-                "sia",
-                "arrivata"
+                "sia|abbia|penso che|pensi che|credi che",
+                "arrivata|andata|preso|perso|uscita|ufficio|partita"
               ]
             },
             {
@@ -348,8 +348,8 @@
               "text": "Va bene, grazie. Spero che sia arrivata senza problemi.",
               "hint": "Spero che + sia arrivata.",
               "keywords": [
-                "spero che",
-                "sia arrivata"
+                "spero che|credo che|penso che|immagino che",
+                "sia arrivata|sia|abbia"
               ]
             },
             {

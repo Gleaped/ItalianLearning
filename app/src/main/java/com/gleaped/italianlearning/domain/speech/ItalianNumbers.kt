@@ -56,11 +56,16 @@ object ItalianNumbers {
 
     /**
      * [text] with whole numbers spelled out, as a learner's answer is written ("ho 3 gatti" becomes
-     * "ho tre gatti"). A lone "1" could be un, una or uno, so each is offered. Times, decimals and
-     * numbers inside words are left alone. Returns just [text] when it has no number.
+     * "ho tre gatti"). A lone "1" could be un, una or uno, so each is offered, and so is
+     * each way of telling a time ("7:30"). Numbers inside words are left alone. Returns just [text]
+     * when it has no number.
      */
     fun spellOut(text: String): List<String> {
         if (text.none { it in '0'..'9' }) return listOf(text)
+        return FiguresHeard.readings(text).flatMap(::spellWhole).distinct()
+    }
+
+    private fun spellWhole(text: String): List<String> {
         val others = DIGITS.replace(text) { m -> if (m.value == "1") m.value else spell(m.value) ?: m.value }
         if (!STANDALONE_ONE.containsMatchIn(others)) return listOf(others)
         return listOf("uno", "un", "una").map { one -> STANDALONE_ONE.replace(others, one) }

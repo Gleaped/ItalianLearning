@@ -4,7 +4,8 @@ import com.gleaped.italianlearning.domain.grading.AnswerNormalizer
 
 /**
  * Common slips of learners that can be spotted in a transcript with a pattern. They are
- * shown as a gentle "si dice" note after the partner's reply, never as a red mark. Pure Kotlin.
+ * shown as a gentle "si dice" note after the partner's reply, never as a red mark. Only what can be
+ * heard belongs here: "un amica" is how a recogniser spells a perfect "un'amica". Pure Kotlin.
  */
 object LearnerErrors {
 
@@ -26,10 +27,6 @@ object LearnerErrors {
     )
 
     private val RULES = listOf(
-        Rule(
-            "un-acqua", Regex("(?<!\\p{L})un (acqua|amica|ora|isola|idea|opinione|erba|estate|università|attrice|arancia)(?!\\p{L})"),
-            "Feminine nouns that start with a vowel take un', with an apostrophe.",
-        ) { "un'" + it.groupValues[1] },
         Rule(
             "age-essere", Regex("(?<!\\p{L})(?:io )?sono (\\d{1,3}) anni(?!\\p{L})"),
             "Age uses avere in Italian, not essere.",
@@ -65,6 +62,8 @@ object LearnerErrors {
         Rule(
             "se-condizionale", Regex("(?<!\\p{L})se (?:io )?(avrei|sarei|potrei|vorrei|farei)(?!\\p{L})"),
             "After se in an unreal condition use the imperfetto congiuntivo, not the conditional.",
+            // "Volevo sapere se potrei…", "mi ha chiesto se sarei andato": an indirect question takes the conditional.
+            unless = Regex("(?<!\\p{L})(?:chie[dst]\\p{L}*|sapere|so|sa|sai|sapevo|sapeva|dimmi|dirmi|dica|capire|vedere|vediamo|domand\\p{L}*) (?:\\p{L}+ )?se "),
         ) { "se " + IF_CLAUSE.getValue(it.groupValues[1]) },
         Rule(
             "sono-fame", Regex("(?<!\\p{L})sono (fame|sete|sonno|caldo|freddo|paura)(?!\\p{L})"),

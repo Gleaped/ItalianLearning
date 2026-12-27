@@ -349,7 +349,7 @@
               "text": "Buongiorno. Vorrei dei pomodori per l'insalata.",
               "hint": "Ask for some tomatoes (dei pomodori).",
               "keywords": [
-                "vorrei|mi dà|prendo",
+                "vorrei|mi dà|prendo|volevo|mi dia|avrei bisogno",
                 "pomodori"
               ]
             },
@@ -363,7 +363,7 @@
               "hint": "Say half a kilo, with ne.",
               "keywords": [
                 "ne",
-                "mezzo chilo"
+                "mezzo chilo|mezzo|chilo|cinque"
               ]
             },
             {
@@ -376,7 +376,7 @@
               "hint": "Ask for apples, six of them.",
               "keywords": [
                 "mele",
-                "ne"
+                "ne|sei"
               ]
             },
             {
@@ -388,8 +388,8 @@
               "text": "Sì, basta così, grazie. Quant'è?",
               "hint": "That is all; ask how much.",
               "keywords": [
-                "basta|nient'altro",
-                "quant'è|quanto"
+                "basta|nient'altro|niente altro|è tutto|sono a posto",
+                "quant'è|quanto|pago"
               ]
             },
             {
@@ -743,8 +743,8 @@
               "text": "Non ci ho ancora pensato. E tu?",
               "hint": "Say you have not thought about it yet.",
               "keywords": [
-                "non ci ho",
-                "pensato"
+                "non ci ho|ci ho|ci sto|ci devo|ci penso",
+                "pensato|pensando|pensare|penso|ancora"
               ]
             },
             {
@@ -756,8 +756,8 @@
               "text": "Mi sembra una bella idea. Ci pensi tu o ci penso io?",
               "hint": "Say it is a nice idea and ask who takes care of it.",
               "keywords": [
-                "bella idea|buona idea|ottima idea",
-                "ci pensi|ci penso"
+                "bella idea|buona idea|ottima idea|mi piace|perfetto|perfetta|penso che|idea",
+                "ci pensi|ci penso|ci pensiamo|pensarci|lo compri|lo compro|te ne occupi"
               ]
             },
             {
@@ -769,7 +769,7 @@
               "text": "Va bene, ne parliamo domani. Grazie!",
               "hint": "Agree to talk about it tomorrow.",
               "keywords": [
-                "ne parliamo"
+                "ne parliamo|parliamone|ne possiamo parlare"
               ]
             }
           ]

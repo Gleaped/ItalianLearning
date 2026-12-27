@@ -496,8 +496,8 @@
               "text": "Ti aiuterei volentieri, solo che sabato ho già un impegno.",
               "hint": "Prima la gentilezza, poi il limite.",
               "keywords": [
-                "volentieri",
-                "solo che"
+                "volentieri|mi piacerebbe|ti aiuterei|vorrei|mi dispiace|guarda",
+                "solo che|ma|però|purtroppo|impegno"
               ]
             },
             {
@@ -509,8 +509,8 @@
               "text": "Non è che non voglia, è che l'ho promesso a mia sorella da un mese.",
               "hint": "Usa non è che + congiuntivo, poi la ragione vera.",
               "keywords": [
-                "non è che",
-                "è che"
+                "non è che|non posso|purtroppo|mi dispiace",
+                "è che|ho promesso|l'ho promesso|promesso|perché|impegno|già"
               ]
             },
             {
@@ -522,8 +522,8 @@
               "text": "Hai provato a chiedere a Davide? Magari la prossima volta ci organizziamo prima.",
               "hint": "Proponi un'alternativa.",
               "keywords": [
-                "hai provato",
-                "magari"
+                "hai provato|puoi|potresti|prova|perché non|senti|chiedi",
+                "magari|chiedere|chiedi|davide|forse|prossima volta|qualcun altro|collega"
               ]
             },
             {

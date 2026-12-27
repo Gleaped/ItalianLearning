@@ -343,7 +343,11 @@
             "parlano",
             "sulla"
           ],
-          "explanation": "Si parla di… : formula impersonale per introdurre un tema."
+          "explanation": "Si parla di… : formula impersonale per introdurre un tema.",
+          "accepted": [
+            "Si parla molto oggi della settimana di quattro giorni",
+            "Si parla molto della settimana di quattro giorni oggi"
+          ]
         },
         {
           "type": "reading",
@@ -634,8 +638,8 @@
               "text": "Prima leggo bene la traccia e numero tutti i punti che devo svolgere.",
               "hint": "Say you read the prompt and number the points.",
               "keywords": [
-                "traccia",
-                "punti"
+                "traccia|testo|consegna|domanda|titolo|leggo",
+                "punti|punto|numero|sottolineo|leggo|parole"
               ]
             },
             {
@@ -647,8 +651,8 @@
               "text": "No, prima faccio una scaletta di cinque minuti, poi scrivo e alla fine lascio dieci minuti per rileggere.",
               "hint": "Explain the plan, writing and rereading.",
               "keywords": [
-                "scaletta",
-                "rileggere"
+                "scaletta|schema|appunti|lista|idee",
+                "rileggere|rileggo|controllare|controllo|ricontrollo|correggere"
               ]
             },
             {
@@ -660,8 +664,8 @@
               "text": "Controllo il registro, gli accordi, il congiuntivo e conto le parole.",
               "hint": "Name what you check.",
               "keywords": [
-                "registro",
-                "parole"
+                "registro|accordi|congiuntivo|verbi|errori|ortografia|accenti|doppie|articoli|grammatica|punteggiatura",
+                "parole|verbi|accenti|errori|virgole|concordanze|preposizioni|tempi"
               ]
             },
             {
