@@ -31,14 +31,8 @@ target_link_libraries(italiano_whisper PRIVATE whisper log)
 
 # "Che c'è scritto?" runs two small networks on ONNX Runtime (MIT), whose library sherpa-onnx already brings
 # (see fetchSherpaOnnx in build.gradle.kts). Only its C header is needed here: the library is opened at run time.
-set(ORT_HEADER_DIR ${CMAKE_CURRENT_BINARY_DIR}/onnxruntime)
-file(DOWNLOAD
-    https://raw.githubusercontent.com/microsoft/onnxruntime/v1.17.3/include/onnxruntime/core/session/onnxruntime_c_api.h
-    ${ORT_HEADER_DIR}/onnxruntime_c_api.h
-    EXPECTED_HASH SHA256=7e47eb78563da119f740dc0ddfda96800e779e0bcbd169a9a49e9c10746c4cd5
-)
 add_library(italiano_eyes SHARED eyes_jni.cpp)
-target_include_directories(italiano_eyes PRIVATE ${ORT_HEADER_DIR})
+target_include_directories(italiano_eyes PRIVATE third_party/onnxruntime)
 target_compile_options(italiano_eyes PRIVATE -O2)
 target_link_options(italiano_eyes PRIVATE -Wl,-z,max-page-size=16384)
 target_link_libraries(italiano_eyes PRIVATE dl)
