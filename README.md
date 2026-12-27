@@ -60,6 +60,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   flashcards, with a daily limit for new cards.
   When more cards wait than a session shows, the weakest come first (easiest first only on the first three days after a
   break), and two in three places for new words go to the unit being studied (`domain/srs/ReviewLoad.kt`).
+  After the session Oggi offers more cards for a spare moment (*Due minuti liberi?*): in a simulated year 40 cards a day
+  instead of 25 mean about 950 words known instead of 650.
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
