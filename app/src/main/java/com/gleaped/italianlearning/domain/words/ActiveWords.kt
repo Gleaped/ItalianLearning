@@ -59,6 +59,9 @@ object ActiveWords {
     fun firstsToday(uses: Map<String, PhraseUse>, today: Long): List<String> =
         if (uses.size < ENOUGH_FOR_FIRSTS) emptyList() else fresh(uses, today, last = 1)
 
+    /** Below this rank stand essere, fare and the like, which need no practice of their own. */
+    private const val COMMONEST = 60
+
     /** Which part of the frequency list suits the learner: commoner words are surely used already, rarer ones can wait. */
     fun ranks(level: String): IntRange = when (level) {
         "A1" -> 60..1500
@@ -69,7 +72,7 @@ object ActiveWords {
     }
 
     /**
-     * Known words not yet the learner's own, the most useful first. [ranks] gives the rank of a normalised word, and
+     * Known words not yet the learner's own, the most useful first; the commonest only when nothing better is left. [ranks] gives the rank of a normalised word, and
      * [resting] says which cards were tried lately.
      */
     fun toUse(
@@ -85,12 +88,12 @@ object ActiveWords {
             .mapNotNull { card ->
                 val head = WordInSentence.headword(card.front)?.takeIf { it.length > 2 } ?: return@mapNotNull null
                 if (days(card.front, uses) >= OWNED_DAYS) return@mapNotNull null
-                val rank = rankOf(head)?.takeIf { it in range } ?: return@mapNotNull null
+                val rank = rankOf(head)?.takeIf { it in COMMONEST..range.last } ?: return@mapNotNull null
                 WordToUse(card.cardId, card.front, card.back, card.example, rank)
             }
             .distinctBy { WordInSentence.headword(it.front) }
             // Once used, a word is worth keeping warm before another is started.
-            .sortedWith(compareByDescending<WordToUse> { days(it.front, uses) }.thenBy { it.rank })
+            .sortedWith(compareByDescending<WordToUse> { days(it.front, uses) }.thenBy { it.rank !in range }.thenBy { it.rank })
             .toList()
     }
 }
