@@ -107,7 +107,8 @@
     },
     {
      "match": [
-      "pizza"
+      "pizza",
+      "margherita"
      ],
      "next": "drink",
      "reply": [
@@ -191,7 +192,9 @@
     },
     {
      "match": [
-      "risotto"
+      "risotto",
+      "quella funghi",
+      "quello funghi"
      ],
      "next": "drink",
      "reply": [
@@ -201,7 +204,8 @@
     },
     {
      "match": [
-      "pizza"
+      "pizza",
+      "margherita"
      ],
      "next": "drink",
      "reply": [
@@ -532,7 +536,17 @@
       "arrivederci",
       "buonasera",
       "buona serata",
-      "ciao"
+      "ciao",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata"
      ],
      "next": "end"
     }

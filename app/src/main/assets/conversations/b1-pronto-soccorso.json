@@ -133,7 +133,12 @@
       "non riesco braccio",
       "non riesco mano",
       "non riesco a muovere",
-      "non muovo"
+      "non muovo",
+      "qui",
+      "dietro",
+      "anca",
+      "fianco",
+      "costole"
      ],
      "next": "scale",
      "reply": [

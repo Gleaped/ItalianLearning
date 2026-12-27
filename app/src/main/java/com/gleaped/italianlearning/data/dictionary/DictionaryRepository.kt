@@ -179,9 +179,7 @@ class DictionaryRepository(context: Context) {
         val ready = availability() as? DictionaryAvailability.Ready ?: return emptyMap()
         return withContext(Dispatchers.IO) {
             try {
-                val out = HashMap<String, Int>()
-                for (norm in norms) ready.lookup.bestRank(norm)?.let { out[norm] = it }
-                out
+                ready.lookup.bestRanks(norms)
             } catch (e: SQLiteException) {
                 Log.w(TAG, "rank lookup failed", e)
                 emptyMap()
@@ -309,7 +307,8 @@ class DictionaryRepository(context: Context) {
     }
 
     /** Changes with every install or update of the APK. */
-    private fun apkStamp(): String {
+    /** Different after every update of the app. */
+    fun apkStamp(): String {
         val info = appContext.packageManager.getPackageInfo(appContext.packageName, 0)
         return "${PackageInfoCompat.getLongVersionCode(info)}-${info.lastUpdateTime}"
     }
@@ -392,8 +391,20 @@ private class SqliteDictionaryStore(private val db: SQLiteDatabase, private val 
 
     override fun byMeaning(text: String, limit: Int): List<LemmaRow> {
         val literal = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        return db.rawQuery(DictionarySql.BY_MEANING, arrayOf("%$literal%", limit.toString())).use { c ->
+        fun read(sql: String, vararg args: String): List<LemmaRow> = db.rawQuery(sql, args).use { c ->
             buildList { while (c.moveToNext()) add(c.lemmaAt(0)) }
+        }
+        val everyday = coreWords.meaning(text).take(MAX_EVERYDAY).flatMap { read(DictionarySql.LEMMA_BY_WORD, it.lemma, it.pos) }
+        return everyday +
+            read(DictionarySql.BY_MEANING, "%$literal%", limit.toString()) +
+            read(DictionarySql.UNRANKED_BY_MEANING, text, "$literal ;%", "$literal,%", MAX_EVERYDAY.toString())
+    }
+
+    override fun ranks(norms: Collection<String>): Map<String, Int> = buildMap {
+        norms.chunked(DictionarySql.RANKS_AT_ONCE).forEach { some ->
+            db.rawQuery(DictionarySql.ranksOf(some.size), some.toTypedArray()).use { c ->
+                while (c.moveToNext()) put(c.getString(0), c.getInt(1))
+            }
         }
     }
 
@@ -438,4 +449,8 @@ private class SqliteDictionaryStore(private val db: SQLiteDatabase, private val 
         formsJson = str(o + 10) ?: "{}",
         core = coreWords.find(str(o + 1).orEmpty(), str(o + 2).orEmpty()),
     )
+
+    private companion object {
+        const val MAX_EVERYDAY = 40
+    }
 }
