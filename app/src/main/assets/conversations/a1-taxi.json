@@ -533,7 +533,8 @@
       "è questa",
       "quella",
       "va bene",
-      "gentile"
+      "gentile",
+      "perché no"
      ],
      "next": "bye",
      "reply": [
@@ -576,7 +577,16 @@
       "buon lavoro",
       "anche a lei",
       "ciao",
-      "buonasera"
+      "buonasera",
+      "anche a te",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona serata"
      ],
      "next": "end"
     }

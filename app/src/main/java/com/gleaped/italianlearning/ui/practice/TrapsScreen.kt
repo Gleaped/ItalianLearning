@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -160,14 +160,12 @@ fun TrapsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             when (phase) {
-                TrapPhase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                TrapPhase.LOADING -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Loading() }
 
                 TrapPhase.SETUP -> {
                     Text("The traps English sets", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Attualmente isn't “actually”, you don't “take” a photo, and you've lived here da tre anni. " +
-                            "These are the mistakes English speakers make in Italian, met on purpose. New ones are a choice " +
-                            "between two sentences; once you've avoided one twice you write it yourself.",
+                        "The mistakes English speakers make, met on purpose. Choose between two sentences; once you’ve avoided a trap twice, you write it yourself.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     val disarmed = Traps.disarmed(states)

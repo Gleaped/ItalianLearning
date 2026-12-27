@@ -33,7 +33,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -141,7 +141,7 @@ fun ConversationScreen(
         val list = scenarios
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
-                list == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                list == null -> Loading(Modifier.align(Alignment.Center))
                 chosen != null -> ScenePlayer(
                     plain = chosen, lines = lines, onUnderWay = { underWay = it }, onExit = { chosenId = null }, onFinished = onFinished,
                     finishLabel = finishLabel,

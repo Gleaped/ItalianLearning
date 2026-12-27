@@ -48,7 +48,7 @@ object TextSuggestions {
             val unit = units[ref.id] ?: return@forEach
             val distance = levelPenalty(ref.module, learnerLevel)
             unit.lessons.filter { it.id !in completedLessonIds }.forEach { lesson ->
-                val coverage = TextCoverage.coverage(TextCoverage.passageOf(lesson), known)
+                val coverage = TextCoverage.coverage(lesson.passageWords, known)
                 if (coverage.total < MIN_WORDS) return@forEach
                 // Too hard counts double against, so a slightly easy text beats a slightly hard one.
                 val gap = coverage.share - TARGET
@@ -85,7 +85,7 @@ object TextSuggestions {
             val unit = units[ref.id] ?: return@forEach
             val lesson = unit.lessons.firstOrNull { it.id !in completedLessonIds } ?: return@forEach
             val level = levelOf(ref.id)
-            val percent = TextCoverage.coverage(TextCoverage.passageOf(lesson), known).percent
+            val percent = TextCoverage.coverage(lesson.passageWords, known).percent
             return TextSuggestion(unit.id, lesson.id, lesson.title, percent).takeIf { level < learner || (level == learner && percent >= if (level == 0) FIRST_EPISODE_KNOWN else EPISODE_KNOWN) }
         }
         return null

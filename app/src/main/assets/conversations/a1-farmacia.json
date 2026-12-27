@@ -146,7 +146,10 @@
       "sciroppo",
       "crema",
       "sta male",
-      "sto male"
+      "sto male",
+      "non mi sento bene",
+      "non sto bene",
+      "consiglio"
      ],
      "next": "what"
     }
@@ -384,7 +387,13 @@
       "certo",
       "ottimo",
       "sì",
-      "chiaro"
+      "chiaro",
+      "dopo pranzo",
+      "dopo cena",
+      "due al giorno",
+      "ho capito",
+      "okay",
+      "pranzo"
      ],
      "next": "pay"
     }
@@ -476,6 +485,17 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "prima o dopo",
+    "stomaco pieno",
+    "stomaco vuoto",
+    "prima di mangiare"
+   ],
+   "say": [
+    "Dopo i pasti, con un bicchiere d'acqua."
+   ]
+  },
   {
    "match": [
     "carta",

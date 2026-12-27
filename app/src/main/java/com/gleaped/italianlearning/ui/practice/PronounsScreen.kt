@@ -100,8 +100,7 @@ fun PronounsScreen(
                 ProPhase.SETUP -> {
                     Text("Say it with pronouns", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "Italians don't repeat “the book” and “to Paolo”: they say glielo. You get a sentence and " +
-                            "rewrite it with pronouns, from a single lo up to gliel'ha data and dammelo. It never runs out.",
+                        "Italians don’t repeat “the book” and “to Paolo”: they say glielo. Rewrite each sentence with its pronouns.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     PronounLevel.entries.forEach { option ->

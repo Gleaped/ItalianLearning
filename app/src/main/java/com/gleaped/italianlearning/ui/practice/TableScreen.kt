@@ -314,23 +314,28 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     CheckButton(enabled = true, onClick = onDone, label = doneLabel)
 }
 
-/** The meal for the day's plan on a Sunday; null on other days. */
+/** What the day's plan has to know about Sunday lunch: the [meal], or none on other days. */
+class SundayTable(val meal: PlanItem?)
+
+/** The meal for the day's plan on a Sunday; null until it has been looked up. */
 @Composable
-fun rememberSundayTable(today: Long): PlanItem? {
+fun rememberSundayTable(today: Long): SundayTable? {
     val level = rememberLearnerLevel()
     val context = LocalContext.current
     val memory = remember { DrillMemoryRepository.get(context) }
     val states by memory.all.collectAsStateWithLifecycle()
-    var all by remember { mutableStateOf<List<TableTalk>>(emptyList()) }
+    var all by remember { mutableStateOf<List<TableTalk>?>(null) }
     val sunday = LocalDate.ofEpochDay(today).dayOfWeek == DayOfWeek.SUNDAY
     LaunchedEffect(sunday) {
         if (!sunday) return@LaunchedEffect
         memory.load()
         all = withContext(Dispatchers.IO) { readMeals(context) }
     }
-    if (!sunday || level == null) return null
+    if (!sunday) return SundayTable(null)
+    val meals = all
+    if (meals == null || level == null) return null
     val mine = DrillMemory.of(MemoryDrill.TABLE, states)
-    return TableTalks.next(all, level, mine, today)?.let { PlanItem(it.id, it.title, MEAL_MINUTES) }
+    return SundayTable(TableTalks.next(meals, level, mine, today)?.let { PlanItem(it.id, it.title, MEAL_MINUTES) })
 }
 
 private fun readMeals(context: Context): List<TableTalk> = runCatching {

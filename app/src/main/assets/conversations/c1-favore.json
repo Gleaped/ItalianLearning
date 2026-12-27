@@ -28,7 +28,8 @@
       "certo",
       "dimmi",
       "volentieri",
-      "sì"
+      "sì",
+      "perché no"
      ],
      "next": "ask",
      "reply": [
@@ -101,7 +102,8 @@
       "sì",
       "lo terrei",
       "nessun problema",
-      "ok"
+      "ok",
+      "perché no"
      ],
      "next": "terms"
     },
@@ -116,7 +118,10 @@
       "che cane",
       "non saprei",
       "vediamo",
-      "mangia"
+      "mangia",
+      "quanto è grande",
+      "che razza",
+      "quanti anni"
      ],
      "next": "detail",
      "reply": [
@@ -151,7 +156,8 @@
       "mi hai convinto",
       "mi hai convinta",
       "volentieri",
-      "ci sto"
+      "ci sto",
+      "perché no"
      ],
      "next": "terms"
     },
@@ -180,7 +186,11 @@
       "giardino",
       "spazio",
       "mobili",
-      "divano"
+      "divano",
+      "monolocale",
+      "terrazzo",
+      "balcone",
+      "piccolo"
      ],
      "next": "alt",
      "reply": [
@@ -275,7 +285,8 @@
       "sì",
       "lo terrei",
       "nessun problema",
-      "ok"
+      "ok",
+      "perché no"
      ],
      "next": "terms"
     }
@@ -307,7 +318,8 @@
       "mi hai convinto",
       "mi hai convinta",
       "volentieri",
-      "ci sto"
+      "ci sto",
+      "perché no"
      ],
      "next": "terms"
     },
@@ -413,7 +425,8 @@
       "solo sabato",
       "solo domenica",
       "domenica sì",
-      "sabato sì"
+      "sabato sì",
+      "perché no"
      ],
      "next": "terms"
     },
@@ -534,6 +547,19 @@
      "reply": [
       "Ti scrivo tutto, ora per ora."
      ]
+    },
+    {
+     "match": [
+      "nessuna condizione",
+      "nessuna",
+      "niente",
+      "lo faccio volentieri",
+      "non voglio niente"
+     ],
+     "next": "thanks",
+     "reply": [
+      "Una cena, come minimo. Scegli tu il posto."
+     ]
     }
    ],
    "reprompt": [
@@ -607,6 +633,15 @@
   }
  ],
  "faq": [
+  {
+   "match": [
+    "dove dorme",
+    "dorme"
+   ],
+   "say": [
+    "Dorme sulla sua coperta, vicino alla porta."
+   ]
+  },
   {
    "match": [
     "dove vai",
@@ -690,7 +725,8 @@
         "lo faccio",
         "con piacere",
         "d'accordo",
-        "ci sto"
+        "ci sto",
+        "perché no"
        ],
        "next": "terms"
       },
@@ -822,7 +858,8 @@
         "lo faccio",
         "con piacere",
         "d'accordo",
-        "ci sto"
+        "ci sto",
+        "perché no"
        ],
        "next": "terms"
       },
@@ -996,7 +1033,8 @@
         "purché",
         "con piacere",
         "venerdì",
-        "posso"
+        "posso",
+        "perché no"
        ],
        "next": "terms"
       }

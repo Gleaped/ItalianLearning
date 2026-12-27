@@ -342,7 +342,8 @@
       "va bene",
       "certo",
       "solo una",
-      "solo un assaggio"
+      "solo un assaggio",
+      "perché no"
      ],
      "next": "dessert",
      "reply": [
@@ -450,7 +451,8 @@
       "che gentile",
       "troppo gentile",
       "non doveva",
-      "non dovevi"
+      "non dovevi",
+      "perché no"
      ],
      "next": "bye",
      "reply": [
@@ -637,7 +639,8 @@
         "la aiuto",
         "dammi",
         "mi faccia vedere",
-        "provo"
+        "provo",
+        "perché no"
        ],
        "next": "phone2",
        "reply": [

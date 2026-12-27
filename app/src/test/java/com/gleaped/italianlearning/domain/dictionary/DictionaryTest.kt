@@ -79,6 +79,13 @@ class DictionaryLookupTest {
         )
         assertEquals("casa", EnglishSearch.rank("house", rows).first().lemma)
         assertTrue(EnglishSearch.rank("house", rows).none { it.lemma == "ascia" })
+        // A bare word is a noun first; "to" in front asks for the verb.
+        val kinds = listOf(
+            LemmaRow(91, "ospitare", "verb", null, "to house", null, null, null, 10, null, "[]"),
+            LemmaRow(92, "casa", "noun", "f", "house", null, null, null, 90, null, "[]"),
+        )
+        assertEquals("casa", EnglishSearch.rank("house", kinds).first().lemma)
+        assertEquals("ospitare", EnglishSearch.rank("house", kinds, verb = EnglishSearch.asksForVerb("to house")).first().lemma)
         assertEquals("go", EnglishSearch.term("  To go "))
         assertEquals("tomato", EnglishSearch.term("tomato"))
     }

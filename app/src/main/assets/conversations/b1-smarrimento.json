@@ -294,7 +294,8 @@
       "non ho il telefono",
       "senza telefono",
       "non posso chiamare",
-      "come faccio"
+      "come faccio",
+      "non ho il numero"
      ],
      "next": "form",
      "reply": [
@@ -311,7 +312,11 @@
       "capito",
       "certo",
       "ottimo",
-      "subito"
+      "subito",
+      "lo faccio",
+      "adesso",
+      "li chiamo",
+      "chiamo"
      ],
      "next": "form"
     }

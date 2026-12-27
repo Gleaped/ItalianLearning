@@ -331,7 +331,8 @@
       "volentieri",
       "prende",
       "la prendo",
-      "la compro"
+      "la compro",
+      "perché no"
      ],
      "next": "pay",
      "reply": [
@@ -349,7 +350,10 @@
       "costa troppo",
       "non la prendo",
       "non posso",
-      "non mi convince"
+      "non mi convince",
+      "ci penso",
+      "ci devo pensare",
+      "devo pensarci"
      ],
      "next": "think",
      "reply": [
@@ -377,7 +381,13 @@
       "ritorno",
       "tornare",
       "pensare",
-      "va bene"
+      "va bene",
+      "non serve",
+      "no",
+      "non importa",
+      "ci penso",
+      "gentile",
+      "torno"
      ],
      "next": "bye"
     }
@@ -427,7 +437,18 @@
       "arrivederci",
       "buona",
       "ciao",
-      "giornata"
+      "giornata",
+      "anche a te",
+      "anche a lei",
+      "altrettanto",
+      "a presto",
+      "a domani",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata",
+      "buona serata"
      ],
      "next": "end"
     }
@@ -469,6 +490,15 @@
  "faq": [
   {
    "match": [
+    "lo scontrino",
+    "scontrino"
+   ],
+   "say": [
+    "Lo scontrino è nella borsa."
+   ]
+  },
+  {
+   "match": [
     "quanto costa",
     "quanto viene",
     "perché costa"
@@ -484,7 +514,15 @@
     "in grigio",
     "in marrone",
     "in giallo",
-    "in rosa"
+    "in rosa",
+    "avete il rosso",
+    "avete il bianco",
+    "avete il grigio",
+    "avete il marrone",
+    "avete il giallo",
+    "avete rosso",
+    "ce l'avete in",
+    "altri colori"
    ],
    "say": [
     "No, mi dispiace, ci sono solo questi tre colori."

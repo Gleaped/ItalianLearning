@@ -248,6 +248,21 @@ class ConversationEngineTest {
         assertEquals("greet", e.current.id)
     }
 
+    /** Good answers in words the scenes did not expect at first ("scene/state > next state: answer"). */
+    @Test
+    fun goodAnswersInOtherWordsAreUnderstood() {
+        val scenes = scenarios().associate { it.second.id to it.second }
+        val wrong = File("src/test/resources/conversation/other-words.txt").readLines().filter { ": " in it }.mapNotNull { line ->
+            val (place, said) = line.split(": ", limit = 2)
+            val (scene, state, next) = place.split("/", " > ")
+            val e = ConversationEngine(scenes.getValue(scene).copy(start = state), Random(11)).also { it.open() }
+            val r = e.respond(listOf(said))
+            "$line => ${r.kind}, ${e.current.id}: ${r.lines}"
+                .takeIf { r.kind == Response.Kind.REPAIR || "Questo non lo so." in r.lines || e.current.id != next }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     /** Natural replies that once got a wrong reaction, or none. */
     @Test
     fun ordinaryRepliesAreUnderstood() {
