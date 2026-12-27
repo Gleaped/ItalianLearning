@@ -150,6 +150,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
   share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used
   nowhere else (`domain/practice/EarTest.kt`).
+- **Che c'è scritto?** — in Pratica → Leggere e ascoltare, and under Share on any picture: the writing in a photo or a screenshot as
+  text, with the unknown words marked, to look up, hear or keep in Dal mondo. Read on the phone by the two small
+  [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) networks (Apache 2.0; 6.5 MB in `assets/eyes`, made by
+  `tools/eyes/shrink_models.py`) on the ONNX Runtime that sherpa-onnx brings. Finding the lines, straightening them and putting them
+  back in reading order, columns and menus included, is `domain/vision/PageReader.kt`.
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
   A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.

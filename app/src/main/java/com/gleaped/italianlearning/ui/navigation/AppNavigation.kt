@@ -131,6 +131,7 @@ object Routes {
     const val LIVE = "live"
     const val REAL = "real"
     const val OVERHEARD = "overheard"
+    const val WRITTEN = "written"
     const val SMALL = "small"
     const val TABLE = "table"
     const val SPOKEN = "spoken"
@@ -505,6 +506,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onOutside = { go(Routes.OUTSIDE) },
                             onReal = { go(Routes.REAL) },
                             onOverheard = { go(Routes.OVERHEARD) },
+                            onWritten = { go(Routes.WRITTEN) },
                             onSmall = { go(Routes.SMALL) },
                             onTable = { go(Routes.TABLE) },
                             onEarTest = { go(Routes.EAR_TEST) },
@@ -518,6 +520,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.OVERHEARD) {
                     com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
+                }
+                composable(Routes.WRITTEN) {
+                    com.gleaped.italianlearning.ui.reading.WrittenScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
                 }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
@@ -847,7 +852,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             val shared by SharedIn.waiting.collectAsStateWithLifecycle()
             LaunchedEffect(shared) {
                 // The screen itself takes the text; a single word is looked up where one is.
-                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(if (shared?.audio != null) Routes.OVERHEARD else Routes.OUTSIDE) { launchSingleTop = true } }
+                val item = shared?.takeIf { !it.isWord } ?: return@LaunchedEffect
+                val screen = if (item.audio != null) Routes.OVERHEARD else if (item.photo != null) Routes.WRITTEN else Routes.OUTSIDE
+                LeaveGuards.ask { nav.navigate(screen) { launchSingleTop = true } }
             }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {

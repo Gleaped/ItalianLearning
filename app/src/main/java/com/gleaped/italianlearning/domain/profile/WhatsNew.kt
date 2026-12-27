@@ -108,6 +108,7 @@ object WhatsNew {
         WhatsNewNote(108, "New: Prova d'orecchio, in Pratica, Leggere e ascoltare. Once a month six sentences by real Italians, each a little quicker, and one honest number: how many of their words you catch. From B1 it takes its place in the day's plan by itself, and Progressi, Il tuo orecchio shows it growing."),
         WhatsNewNote(140, "New: Notizie, in Pratica, Leggere e ascoltare. Real radio news, read in plain Italian from Monday to Friday: hear it, tick what it was about, then read the words. Then the hourly news at full speed, which the phone writes down for you, and the headlines of the papers, the ones you can read most of first. It needs the internet, and only when you open it."),
         WhatsNewNote(141, "New: Come dicono davvero, in Pratica, Leggere e ascoltare. A hundred things Italians say and write that no textbook sentence prepares you for: mi sa che, daje, che ne so, l'anguria that is a cocomero in Rome, and what cmq and tvb mean in a chat. Hear one, say what it means, and learn where it is at home."),
+        WhatsNewNote(142, "New: Che c'è scritto?, in Pratica, Leggere e ascoltare. Photograph a sign, a menu, a letter from the bank, or share a screenshot: the words appear as text, the ones you don't know in colour. Tap to look them up, put them in your deck, hear the whole. The photo is read on your phone and never leaves it."),
     )
 
     /** The newest note the learner has not dismissed yet. */

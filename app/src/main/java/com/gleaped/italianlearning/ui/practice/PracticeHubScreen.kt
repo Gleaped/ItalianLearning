@@ -89,6 +89,7 @@ fun PracticeHubScreen(
     onOutside: () -> Unit = {},
     onReal: () -> Unit = {},
     onOverheard: () -> Unit = {},
+    onWritten: () -> Unit = {},
     onSmall: () -> Unit = {},
     onTable: () -> Unit = {},
     onEarTest: () -> Unit = {},
@@ -163,6 +164,7 @@ fun PracticeHubScreen(
         add(Drill("Prova d'orecchio", "Once a month: how much you catch when real people speak", "5 min", onEarTest))
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
         add(Drill("Che hanno detto?", "Point the microphone at Italian you can't follow and read it", "", onOverheard))
+        add(Drill("Che c'è scritto?", "Photograph a sign, a menu or a letter and read it", "", onWritten))
         add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))

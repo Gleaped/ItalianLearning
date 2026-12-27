@@ -29,6 +29,9 @@
 # ---- Whisper JNI bridge: the native side looks these methods up by name ----
 -keep class com.gleaped.italianlearning.speech.WhisperNative { *; }
 
+# ---- ONNX Runtime bridge of "Che c'è scritto?": found by name from the native side ----
+-keep class com.gleaped.italianlearning.vision.EyesNative { *; }
+
 # ---- sherpa-onnx (Parakeet): the JNI library reads these classes' fields and methods by name ----
 -keep class com.k2fsa.sherpa.onnx.** { *; }
 
