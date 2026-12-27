@@ -130,6 +130,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   (`assets/life/stories.json`, `tools/authoring/storie.py`).
 - **Una lettera dal futuro** — in La tua vita in italiano: the learner, a few years on, writes about the life they have
   now. Each part is in English until its moment is within reach, and in Italian from then on.
+- **A questo ritmo** — also there: the month in which each level ends at the pace of the last four weeks (`Pace`).
 - **Tra te e te** — in Pratica → Parlare: two minutes of thinking in Italian about what is around you, in ten everyday
   places (`assets/life/pensieri.json`, `tools/authoring/pensieri.py`).
 - **La posta** — six people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to

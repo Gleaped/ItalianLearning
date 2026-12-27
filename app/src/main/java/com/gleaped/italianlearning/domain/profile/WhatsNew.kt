@@ -105,6 +105,7 @@ object WhatsNew {
         WhatsNewNote(106, "New: Mossa in busta, a second story in twelve episodes, from B1 to C1. A night bus from Genoa, a chess game broken off forty years ago, and an envelope nobody ever opened. It comes in the session of the day after La chiave di ottone, and it is in Impara, under Racconti a puntate."),
         WhatsNewNote(107, "New: Una lettera dal futuro. You, a few years from now, write to yourself about the life you have in Italian. Today most of it is in English. It turns into Italian part by part, as the moments of La tua vita come within reach. On Oggi, La tua vita in italiano."),
         WhatsNewNote(108, "New: Tra te e te, two minutes of thinking in Italian wherever you are: in the kitchen, in a queue, on the train, before you fall asleep. A question about what is in front of you, your own thought first, then two that somebody else might have had. In Pratica, Parlare."),
+        WhatsNewNote(109, "New: A questo ritmo. La tua vita in italiano says in which month you reach the end of each level if you go on as in the last four weeks, and what one more lesson a week would change."),
     )
 
     /** The newest note the learner has not dismissed yet. */

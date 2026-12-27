@@ -52,6 +52,8 @@ data class SessionStep(
         private val OWN_WORDS = mapOf(
             "fluency" to "One story, told three times",
             "diary" to "A few lines about your day",
+            "letter" to "Somebody is waiting for your answer",
+            "own-story" to "Tell your own story again",
             "reactions" to "React to what people tell you",
             "dictogloss" to "Hear a text, write it back",
         )

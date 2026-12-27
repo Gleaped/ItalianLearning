@@ -158,6 +158,10 @@ object Routes {
     const val STORIES = "stories"
     const val POSTA = "posta?p={p}"
     const val A_DUE = "a-due"
+
+    /** La posta and Le tue storie as steps of the day. */
+    const val LETTER_STEP = "letter"
+    const val STORY_STEP = "own-story"
     const val PENSIERI = "pensieri"
     const val SAY = "say?q={q}"
 
@@ -456,6 +460,22 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 }
                 composable(Routes.SAY, arguments = listOf(navArgument("q") { defaultValue = "" })) { entry ->
                     SayScreen(onBack = { nav.popBackStack() }, startQuery = entry.arguments?.getString("q").orEmpty())
+                }
+                composable(Routes.LETTER_STEP) {
+                    PostaScreen(
+                        onBack = { nav.popBackStack() },
+                        onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } },
+                        onFinished = if (session?.isCurrentDrill(Routes.LETTER_STEP) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.STORY_STEP) {
+                    StoriesScreen(
+                        onBack = { nav.popBackStack() },
+                        onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } },
+                        onFinished = if (session?.isCurrentDrill(Routes.STORY_STEP) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.STORIES) { StoriesScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
                 composable(Routes.SCENE) { entry ->

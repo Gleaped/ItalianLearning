@@ -453,4 +453,15 @@ class GuidedSessionTest {
         assertTrue(steps.flatten().count { it.lessonId == "w" } >= 3)
         assertTrue(steps.all { it.size in 2..DayPlan.MAX_STEPS })
     }
+
+    @Test
+    fun aLetterAndAStoryOfOnesOwnHaveTheirTurns() {
+        fun routes(d: (Int) -> DayInput) = (0 until DayPlan.TURNS).map { r -> DayPlan.plan(SessionLength.NORMAL, d(r)).map { it.route } }
+        val without = routes { day(it) }
+        assertTrue(without.none { "letter" in it || "own-story" in it })
+        val with = routes { day(it).copy(letterWaiting = true, ownStoryDue = true) }
+        assertEquals(listOf(1, 7), with.indices.filter { "letter" in with[it] })
+        assertEquals(listOf(0), with.indices.filter { "own-story" in with[it] })
+        assertTrue("told aloud, so not without the microphone", routes { day(it).copy(ownStoryDue = true, canSpeak = false) }.none { "own-story" in it })
+    }
 }

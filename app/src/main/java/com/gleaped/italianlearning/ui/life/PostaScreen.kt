@@ -60,6 +60,7 @@ import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.components.WritingNotes
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -83,13 +84,23 @@ fun rememberPosta(): PostaState? {
     return received?.let { PostaState(b, it) }
 }
 
-/** "La posta": the people who write, and the conversation with each. [startPerson] opens one at once. */
+/**
+ * "La posta": the people who write, and the conversation with each. [startPerson] opens one at once. As a step of the
+ * day ([onFinished]) it opens on whoever has been waiting longest, and goes on once they have their answer.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PostaScreen(onBack: () -> Unit, startPerson: String? = null, onSay: () -> Unit = {}) {
+fun PostaScreen(onBack: () -> Unit, startPerson: String? = null, onSay: () -> Unit = {}, onFinished: (() -> Unit)? = null, finishLabel: String = "") {
     val container = LocalAppContainer.current
     val state = rememberPosta()
     var openId by rememberSaveable { mutableStateOf(startPerson) }
+    var begun by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state != null) {
+        if (onFinished != null && state != null && !begun) {
+            begun = true
+            openId = state.waiting?.id
+        }
+    }
     val person = state?.book?.people?.firstOrNull { it.id == openId }
     BackHandler(enabled = openId != null) { openId = null }
     DisposableEffect(openId) { onDispose { container.tts.stop() } }
@@ -106,15 +117,15 @@ fun PostaScreen(onBack: () -> Unit, startPerson: String? = null, onSay: () -> Un
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 state == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                person != null -> Exchange(person, state.of(person), onSay)
-                else -> Letterbox(state) { openId = it }
+                person != null -> Exchange(person, state.of(person), onSay, onFinished, finishLabel)
+                else -> Letterbox(state, onFinished, finishLabel) { openId = it }
             }
         }
     }
 }
 
 @Composable
-private fun Letterbox(state: PostaState, onOpen: (String) -> Unit) {
+private fun Letterbox(state: PostaState, onFinished: (() -> Unit)?, finishLabel: String, onOpen: (String) -> Unit) {
     val known = state.book.people.map { it to state.of(it) }.filter { it.second.isNotEmpty() }
         .sortedWith(compareByDescending<Pair<Correspondent, List<Pair<Letter, Received>>>> { it.second.last().second.open }.thenByDescending { it.second.last().second.day })
     Column(
@@ -138,12 +149,13 @@ private fun Letterbox(state: PostaState, onOpen: (String) -> Unit) {
                 }
             }
         }
+        if (onFinished != null) CheckButton(enabled = true, onClick = onFinished, label = finishLabel)
     }
 }
 
 /** Everything written with one person, the oldest first, and the field for the answer that is due. */
 @Composable
-private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>>, onSay: () -> Unit) {
+private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>>, onSay: () -> Unit, onFinished: (() -> Unit)?, finishLabel: String) {
     val scroll = rememberScrollState()
     // A conversation opens at its end, like any chat.
     LaunchedEffect(person.id, scroll.maxValue > 0) { scroll.scrollTo(scroll.maxValue) }
@@ -163,6 +175,7 @@ private fun Exchange(person: Correspondent, letters: List<Pair<Letter, Received>
                 if (justSent == letter.id) Afterwards(letter, r.reply) else Model(letter)
             }
         }
+        if (onFinished != null && letters.none { it.second.open }) CheckButton(enabled = true, onClick = onFinished, label = finishLabel)
     }
 }
 

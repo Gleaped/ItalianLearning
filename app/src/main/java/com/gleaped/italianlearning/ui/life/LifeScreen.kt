@@ -60,6 +60,8 @@ import com.gleaped.italianlearning.domain.life.LifeStep
 import com.gleaped.italianlearning.domain.life.Lived
 import com.gleaped.italianlearning.domain.profile.StartLevel
 import com.gleaped.italianlearning.domain.progress.CourseProgress
+import com.gleaped.italianlearning.domain.progress.Pace
+import com.gleaped.italianlearning.domain.progress.PaceReport
 import com.gleaped.italianlearning.ui.components.ItalianText
 import com.gleaped.italianlearning.ui.components.ItalianoTopBar
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
@@ -74,7 +76,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** The road and where the learner stands on it. */
-data class LifeState(val book: LifeBook, val steps: List<LifeStep>, val next: LifeStep?) {
+data class LifeState(val book: LifeBook, val steps: List<LifeStep>, val next: LifeStep?, val pace: PaceReport? = null) {
     fun count(stage: LifeStage): Int = steps.count { it.stage == stage }
 }
 
@@ -85,11 +87,12 @@ fun rememberLife(): LifeState? {
     val completed by container.learning.completedLessonIds.collectAsStateWithLifecycle(null)
     val played by container.conversations.entries.collectAsStateWithLifecycle()
     val lived by container.life.lived.collectAsStateWithLifecycle()
+    val days by container.learning.lessonDays.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) {
         container.conversations.loadLog()
         container.life.load()
     }
-    val state by produceState<LifeState?>(null, completed, played, lived) {
+    val state by produceState<LifeState?>(null, completed, played, lived, days) {
         val done = completed ?: return@produceState
         value = withContext(Dispatchers.Default) {
             val book = container.life.book()
@@ -97,7 +100,12 @@ fun rememberLife(): LifeState? {
             val settings = container.settings.current()
             val progress = CourseProgress(content.course, content.units, done, settings.unlockAllUnits, settings.startLevel)
             val steps = Life.steps(book, content.units, progress::isUnitComplete, { it in done }, ConversationLog.completions(played).keys, lived, settings.startLevel)
-            LifeState(book, steps, Life.next(steps, settings.startLevel))
+            // Only the course's own lessons, added ones that are skipped left out: what stands between here and the end of a level.
+            val left = progress.studyPath.filter { it.available }.groupBy { it.level }
+                .map { (level, refs) -> level to refs.sumOf { r -> content.units[r.id]?.lessons.orEmpty().count { it.id !in done && !progress.skipped(r.id, it) } } }
+            val own = progress.studyPath.flatMap { r -> content.units[r.id]?.lessons.orEmpty().map { it.id } }.toSet()
+            val pace = Pace.report(left, days.filter { it.first in own }.map { it.second }, LocalDate.now().toEpochDay())
+            LifeState(book, steps, Life.next(steps, settings.startLevel), pace)
         }
     }
     return state
@@ -125,11 +133,15 @@ fun LifeScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit, onLetter: () ->
             )
             state.next?.let { NextCard(it) { onOpen(it.moment.id) } }
             LetterCard(state, onLetter)
+            state.pace?.let { PaceNote(it) }
             val byId = state.steps.associateBy { it.moment.id }
             state.book.chapters.forEach { chapter ->
                 Column(Modifier.padding(top = 12.dp)) {
                     Text("${chapter.title} · ${chapter.level}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(chapter.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    state.pace?.of(chapter.level)?.let {
+                        Text("A questo ritmo: ${Pace.month(it.day)}", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                    }
                 }
                 Column {
                     val steps = chapter.moments.mapNotNull { byId[it.id] }
@@ -171,6 +183,23 @@ private fun NextCard(step: LifeStep, onOpen: () -> Unit) {
 private fun letterCount(parts: List<LetterPart>): String {
     val open = parts.count { it.open }
     return if (open == parts.size) "All of it is in Italian now." else "$open of ${parts.size} parts are in Italian. The rest changes as you go."
+}
+
+/** What the dates beside the chapters rest on, and what one lesson a week more would change. */
+@Composable
+private fun PaceNote(pace: PaceReport) {
+    val last = pace.arrivals.lastOrNull() ?: return
+    val week = Math.round(pace.perWeek).coerceAtLeast(1)
+    val rate = if (week == 1L) "about one lesson a week" else "about $week lessons a week"
+    val sooner = Pace.month(last.sooner).takeIf { it != Pace.month(last.day) }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("A questo ritmo", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "You do $rate. At that pace the ${last.level} lessons end in ${Pace.month(last.day)}" +
+                (sooner?.let { ", and with one more a week in $it." } ?: ".") + " The dates below move with you.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
 }
 
 @Composable

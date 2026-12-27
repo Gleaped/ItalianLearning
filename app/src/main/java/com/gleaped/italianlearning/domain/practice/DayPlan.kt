@@ -64,6 +64,10 @@ data class DayInput(
     val oralRehearsalDue: Boolean = false,
     /** A month since the last recording of "La tua voce nel tempo", and the microphone may be used. */
     val voiceDue: Boolean = false,
+    /** Somebody of La posta is waiting for an answer. */
+    val letterWaiting: Boolean = false,
+    /** One of the learner's own stories is due to be told again. */
+    val ownStoryDue: Boolean = false,
     /** The microphone may be used. Without it, what only works aloud stays out of the plan; the rest is typed. */
     val canSpeak: Boolean = true,
     /** Days until the exam; null when no date is set. */
@@ -227,6 +231,8 @@ object DayPlan {
         // On another of the eight, instead of lines to say, news to react to at once.
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
         val speaking = when {
+            // Whoever has written a story of their own tells it when its day has come.
+            slot == 0 && !scene && d.ownStoryDue && d.canSpeak && !d.voiceDue -> OWN_STORY
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
             slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
             else -> speaking(d, preferScene = scene)
@@ -267,7 +273,8 @@ object DayPlan {
             3 -> emptyList()
             4 -> listOf(d.addedLesson?.let(::lessonStep) ?: lesson, drill)
             0, 5 -> listOf(weak(d), drill, mix(d))
-            else -> listOf(drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
+            // Twice in eight sessions there is a letter to answer, if one has come.
+            else -> listOf(LETTER.takeIf { d.letterWaiting }, drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         val middle = main + listOfNotNull(extra)
         return if (slot % 2 == 1 && speaking != null) listOfNotNull(speaking) + middle + listOfNotNull(review)
@@ -291,6 +298,8 @@ object DayPlan {
 
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
+    private val LETTER = SessionStep(StepKind.DRILL, "La posta", 5, route = "letter")
+    private val OWN_STORY = SessionStep(StepKind.DRILL, "Le tue storie", 4, route = "own-story")
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
@@ -405,6 +414,8 @@ object DayPlan {
         val usual = d.story?.let { textStep("${it.series.ifEmpty { STORY_TITLE }}: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
+            LETTER.takeIf { d.letterWaiting },
+            OWN_STORY.takeIf { d.ownStoryDue && d.canSpeak },
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },

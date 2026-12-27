@@ -54,6 +54,7 @@ import com.gleaped.italianlearning.domain.coverage.TextSuggestion
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.DailyDrill
 import com.gleaped.italianlearning.domain.practice.DayInput
+import com.gleaped.italianlearning.domain.life.Stories
 import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
@@ -228,10 +229,15 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val oral by container.oral.entries.collectAsStateWithLifecycle()
     val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
     val canSpeak = canSpeak()
+    // Nobody writes before the first lesson.
+    val begun = o.completedLessons.isNotEmpty()
+    val posta = if (begun) rememberPosta() else null
+    val ownStories by container.stories.stories.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.stories.load() }
     val monthly = monthlyDue(today)
     val errors = errorLog
     val known = scenes
-    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null) return null
+    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null || (begun && posta == null) || ownStories == null) return null
     return DayInput(
         round = round,
         level = level,
@@ -253,6 +259,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
         canSpeak = canSpeak,
         shortExamWork = o.shortExam?.let { (u, l) -> item(u, l) },
         voiceDue = monthly.kind == MonthlyLook.Kind.VOICE,
+        letterWaiting = ready && posta?.waiting != null,
+        ownStoryDue = Stories.due(ownStories.orEmpty(), today).isNotEmpty(),
         examDaysLeft = daysLeft,
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,

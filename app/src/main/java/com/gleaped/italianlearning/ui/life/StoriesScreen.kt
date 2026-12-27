@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -57,17 +58,19 @@ import com.gleaped.italianlearning.ui.components.SpeakerButton
 import com.gleaped.italianlearning.ui.components.WritingNotes
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.AnswerField
+import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.lesson.TellStoryCard
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
  * "Le tue storie": the learner's own answers to what everybody is asked, written once, corrected, and
- * told aloud with less and less in front of them ([Stories]). [startStory] opens one at once.
+ * told aloud with less and less in front of them ([Stories]). [startStory] opens one at once. As a step of the day
+ * ([onFinished]) it opens the story that is due, and goes on once that has been told.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StoriesScreen(onBack: () -> Unit, startStory: String? = null, onSay: () -> Unit = {}) {
+fun StoriesScreen(onBack: () -> Unit, startStory: String? = null, onSay: () -> Unit = {}, onFinished: (() -> Unit)? = null, finishLabel: String = "") {
     val container = LocalAppContainer.current
     val saved by container.stories.stories.collectAsStateWithLifecycle()
     val book by produceState<StoryBook?>(null) {
@@ -75,7 +78,17 @@ fun StoriesScreen(onBack: () -> Unit, startStory: String? = null, onSay: () -> U
         value = container.stories.book()
     }
     var openId by rememberSaveable { mutableStateOf(startStory) }
+    var begun by rememberSaveable { mutableStateOf(false) }
+    val today = LocalDate.now().toEpochDay()
+    LaunchedEffect(saved != null) {
+        if (onFinished != null && !begun) {
+            openId = Stories.due(saved ?: return@LaunchedEffect, today).firstOrNull()?.id
+            begun = true
+        }
+    }
     val prompt = book?.prompts?.firstOrNull { it.id == openId }
+    // The step is done when the story it opened has been told, or when none was due any more.
+    val told = saved?.let { list -> if (openId == null) true else list.any { it.id == openId && it.dueDay > today } } == true
     val leave = { if (openId != null && startStory == null) openId = null else onBack() }
     BackHandler(enabled = openId != null && startStory == null) { leave() }
     DisposableEffect(openId) { onDispose { container.tts.stop() } }
@@ -89,12 +102,15 @@ fun StoriesScreen(onBack: () -> Unit, startStory: String? = null, onSay: () -> U
     ) { padding ->
         val b = book
         val mine = saved
-        Box(Modifier.fillMaxSize().padding(padding)) {
-            when {
-                b == null || mine == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                prompt != null -> StoryPage(prompt, mine.firstOrNull { it.id == prompt.id }, onSay)
-                else -> StoryList(b, mine) { openId = it }
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                when {
+                    b == null || mine == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    prompt != null -> StoryPage(prompt, mine.firstOrNull { it.id == prompt.id }, onSay)
+                    else -> StoryList(b, mine) { openId = it }
+                }
             }
+            if (onFinished != null && begun && told) Box(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) { CheckButton(enabled = true, onClick = onFinished, label = finishLabel) }
         }
     }
 }
