@@ -103,6 +103,8 @@ object WhatsNew {
         WhatsNewNote(104, "New: La posta. Giulia, Marco, your landlady, a colleague, Zia Rosa and Dottor Riva write to you, one message a day at most, and wait for your answer. The app says what you may have left out, checks your Italian, and they write back. Oggi says when somebody has written, and all of it is in Pratica, Scrivere."),
         WhatsNewNote(105, "New: A due, for the evenings with an Italian beside you. Five games for two people and one phone: questions in turn, a word to explain without saying it, dilemmas, a story in three words, two truths and a lie. At the end your friend leaves you a sentence, and it comes back in Ripasso. In Pratica, Parlare."),
         WhatsNewNote(106, "New: Mossa in busta, a second story in twelve episodes, from B1 to C1. A night bus from Genoa, a chess game broken off forty years ago, and an envelope nobody ever opened. It comes in the session of the day after La chiave di ottone, and it is in Impara, under Racconti a puntate."),
+        WhatsNewNote(107, "New: Una lettera dal futuro. You, a few years from now, write to yourself about the life you have in Italian. Today most of it is in English. It turns into Italian part by part, as the moments of La tua vita come within reach. On Oggi, La tua vita in italiano."),
+        WhatsNewNote(108, "New: Tra te e te, two minutes of thinking in Italian wherever you are: in the kitchen, in a queue, on the train, before you fall asleep. A question about what is in front of you, your own thought first, then two that somebody else might have had. In Pratica, Parlare."),
     )
 
     /** The newest note the learner has not dismissed yet. */

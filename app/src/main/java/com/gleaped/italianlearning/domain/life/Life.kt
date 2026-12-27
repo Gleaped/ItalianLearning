@@ -28,15 +28,25 @@ data class LifeMoment(
     /** The same moment for real: for someone in Italy, and for someone anywhere else. */
     val inItaly: LifeLine,
     val anywhere: LifeLine,
+    /** What the letter from the future says about it. */
+    val letter: LifeLine? = null,
 )
 
 @Serializable
 data class LifeChapter(val level: String, val title: String, val english: String, val moments: List<LifeMoment>)
 
 @Serializable
-data class LifeBook(val chapters: List<LifeChapter>) {
+data class LifeBook(
+    val chapters: List<LifeChapter>,
+    /** How the letter from the future begins and ends. */
+    val opening: LifeLine? = null,
+    val closing: LifeLine? = null,
+) {
     val moments: List<LifeMoment> get() = chapters.flatMap { it.moments }
 }
+
+/** One part of the letter from the future: in Italian once the learner is ready for its moment ([open]), in English until then. */
+data class LetterPart(val text: LifeLine, val moment: LifeMoment?, val open: Boolean)
 
 /** A moment that really happened, with the learner's own words about it. */
 @Serializable
@@ -89,6 +99,16 @@ object Life {
             else -> LifeStage.AHEAD
         }
         LifeStep(m, needs, stage, real)
+    }
+
+    /**
+     * "Una lettera dal futuro": the learner, a few years on, writes about the life they have now. The first and the
+     * last lines can be read from the start; the rest turns into Italian as its moments come within reach.
+     */
+    fun letter(book: LifeBook, steps: List<LifeStep>): List<LetterPart> = buildList {
+        book.opening?.let { add(LetterPart(it, null, true)) }
+        steps.forEach { s -> s.moment.letter?.let { add(LetterPart(it, s.moment, s.stage != LifeStage.AHEAD)) } }
+        book.closing?.let { add(LetterPart(it, null, true)) }
     }
 
     private fun need(id: String, units: Map<String, CourseUnit>, unitDone: (String) -> Boolean, lessonDone: (String) -> Boolean, start: StartLevel): LifeNeed? {

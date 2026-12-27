@@ -1,4 +1,12 @@
 {
+ "opening": {
+  "it": "Ciao! Sono io, cioè tu, tra qualche anno. Ti scrivo in italiano, perché adesso vivo così.",
+  "en": "Hi! It's me, that is, you, a few years from now. I'm writing in Italian, because this is how I live now."
+ },
+ "closing": {
+  "it": "Come ho fatto? Un po' ogni giorno, e tanti errori davanti a persone gentili. Ti aspetto qui. A presto!",
+  "en": "How did I do it? A little every day, and lots of mistakes in front of kind people. I'll be waiting for you here. See you soon!"
+ },
  "chapters": [
   {
    "level": "A1",
@@ -39,6 +47,10 @@
      "anywhere": {
       "it": "Prepara un caffè e di' ad alta voce tutta la scena: saluta, ordina, chiedi il prezzo, saluta.",
       "en": "Make a coffee and say the whole scene aloud: greet, order, ask the price, say goodbye."
+     },
+     "letter": {
+      "it": "La mattina scendo al bar. Non ordino più: il barista mi vede e prepara il caffè.",
+      "en": "In the morning I go down to the bar. I don't order any more: the barista sees me and makes the coffee."
      }
     },
     {
@@ -75,6 +87,10 @@
      "anywhere": {
       "it": "Presentati in italiano davanti allo specchio: nome, città, lavoro, famiglia. Un minuto, senza leggere.",
       "en": "Introduce yourself in Italian to the mirror: name, town, work, family. One minute, without reading."
+     },
+     "letter": {
+      "it": "La signora del terzo piano mi racconta tutto: il gatto, i figli, il ginocchio. Io le parlo di te.",
+      "en": "The lady on the third floor tells me everything: the cat, the children, her knee. I tell her about you."
      }
     },
     {
@@ -111,6 +127,10 @@
      "anywhere": {
       "it": "Scrivi la lista della spesa in italiano e usala davvero, per una settimana.",
       "en": "Write your shopping list in Italian and really use it, for a week."
+     },
+     "letter": {
+      "it": "Dal fornaio dico «quello lì» e lui sa già quale pane mi piace.",
+      "en": "At the baker's I say “that one” and he already knows which bread I like."
      }
     },
     {
@@ -147,6 +167,10 @@
      "anywhere": {
       "it": "Metti il telefono in italiano per un giorno intero. Poi, se ti va, lascialo così.",
       "en": "Switch your phone to Italian for a whole day. Then, if you like it, leave it like that."
+     },
+     "letter": {
+      "it": "Il giovedì arriva sempre lo stesso messaggio: «Cinema?» Rispondo prima di pensare.",
+      "en": "On Thursdays the same message always comes: “Cinema?” I answer before I think."
      }
     },
     {
@@ -183,6 +207,10 @@
      "anywhere": {
       "it": "Impara «Tanti auguri a te» e cantala al prossimo compleanno, anche al telefono.",
       "en": "Learn “Tanti auguri a te” and sing it at the next birthday, on the phone if need be."
+     },
+     "letter": {
+      "it": "Alle feste non resto più vicino alla porta. Vado in cucina, perché in Italia si parla lì.",
+      "en": "At parties I don't stay near the door any more. I go into the kitchen, because in Italy that's where people talk."
      }
     }
    ]
@@ -226,6 +254,10 @@
      "anywhere": {
       "it": "Cerca su un sito italiano un treno per la città che vuoi vedere: orario, prezzo, cambi. Poi dillo ad alta voce.",
       "en": "On an Italian site, look up a train to the city you want to see: time, price, changes. Then say it aloud."
+     },
+     "letter": {
+      "it": "I treni sono ancora in ritardo: questo non è cambiato. Però adesso capisco l'annuncio e lo spiego io agli altri.",
+      "en": "The trains are still late: that hasn't changed. But now I understand the announcement, and I'm the one who explains it to the others."
      }
     },
     {
@@ -262,6 +294,10 @@
      "anywhere": {
       "it": "Spiega ad alta voce, in italiano, la strada da casa tua al negozio più vicino. Poi falla davvero, dicendo ogni svolta.",
       "en": "Explain aloud, in Italian, the way from your home to the nearest shop. Then walk it, saying each turn."
+     },
+     "letter": {
+      "it": "Ieri una turista mi ha chiesto la strada in inglese. Ho risposto in italiano, per abitudine, e abbiamo riso tutti e due.",
+      "en": "Yesterday a tourist asked me the way in English. I answered in Italian, out of habit, and we both laughed."
      }
     },
     {
@@ -298,6 +334,10 @@
      "anywhere": {
       "it": "Cucina un piatto seguendo una ricetta in italiano, letta o vista in un video.",
       "en": "Cook a dish from a recipe in Italian, written or on video."
+     },
+     "letter": {
+      "it": "Quando usciamo a cena, il menù non lo apro quasi più. Chiedo che cosa c'è di buono e mi fido.",
+      "en": "When we go out to dinner I hardly open the menu any more. I ask what's good and trust the answer."
      }
     },
     {
@@ -334,6 +374,10 @@
      "anywhere": {
       "it": "Racconta a voce la tua domenica per due minuti, come se parlassi al parrucchiere. Registrati e riascolta.",
       "en": "Tell the story of your Sunday aloud for two minutes, as if to a hairdresser. Record it and listen back."
+     },
+     "letter": {
+      "it": "Ti ricordi la paura di sederti dal parrucchiere? Adesso ci vado anche per sapere le notizie del quartiere.",
+      "en": "Do you remember being afraid to sit down at the hairdresser's? Now I go there for the neighbourhood news too."
      }
     },
     {
@@ -371,6 +415,10 @@
      "anywhere": {
       "it": "Guarda un pranzo di famiglia in un film italiano, prima con i sottotitoli italiani, poi senza.",
       "en": "Watch a family lunch in an Italian film, first with Italian subtitles, then without."
+     },
+     "letter": {
+      "it": "La domenica a pranzo ho un posto fisso, tra lo zio e la finestra. La nonna dice che mangio poco. Lo dice a tutti.",
+      "en": "At Sunday lunch I have my own place, between the uncle and the window. Grandma says I eat too little. She says that to everybody."
      }
     }
    ]
@@ -415,6 +463,10 @@
      "anywhere": {
       "it": "Leggi cinque annunci di case in una città italiana e scegli la tua. Di' ad alta voce perché.",
       "en": "Read five ads for homes in an Italian city and pick yours. Say aloud why."
+     },
+     "letter": {
+      "it": "Le chiavi di casa sono qui accanto, mentre ti scrivo. Il contratto l'ho letto riga per riga, e una riga l'ho fatta cambiare.",
+      "en": "The keys to the flat are here beside me as I write. I read the contract line by line, and I had one line changed."
      }
     },
     {
@@ -451,6 +503,10 @@
      "anywhere": {
       "it": "Prepara e di' a voce la telefonata: chi sei, che cosa è successo, che cosa vuoi. Tutto in trenta secondi.",
       "en": "Prepare the call and say it aloud: who you are, what has happened, what you want. All in thirty seconds."
+     },
+     "letter": {
+      "it": "Quando si rompe qualcosa, telefono. Una volta provavo la telefonata allo specchio per mezz'ora; adesso mi accorgo solo dopo che era in italiano.",
+      "en": "When something breaks, I phone. I used to rehearse the call in the mirror for half an hour; now I only notice afterwards that it was in Italian."
      }
     },
     {
@@ -488,6 +544,10 @@
      "anywhere": {
       "it": "Impara le parole del tuo corpo: descrivi a voce l'ultima volta che non stavi bene, da quando a quando.",
       "en": "Learn the words for your own body: describe aloud the last time you weren't well, from when to when."
+     },
+     "letter": {
+      "it": "Dal medico ci vado senza nessuno che traduca. Non è che il mal di schiena passi prima, però almeno so spiegare com'è.",
+      "en": "I go to the doctor's without anybody to translate. It doesn't make the backache go away any sooner, but at least I can explain what it's like."
      }
     },
     {
@@ -524,6 +584,10 @@
      "anywhere": {
       "it": "Guarda dieci minuti di una partita o di un gioco a premi con il commento italiano e rispondi al televisore.",
       "en": "Watch ten minutes of a match or a quiz show with Italian commentary, and talk back to the television."
+     },
+     "letter": {
+      "it": "Durante le partite urlo cose che nessun libro insegna. Secondo i miei amici, il congiuntivo mi viene meglio quando perdiamo.",
+      "en": "During matches I shout things no book teaches. According to my friends, my subjunctive gets better when we're losing."
      }
     },
     {
@@ -560,6 +624,10 @@
      "anywhere": {
       "it": "Scegli cinque foto di un viaggio e racconta la storia a voce, una foto alla volta.",
       "en": "Pick five photos of a trip and tell the story aloud, one photo at a time."
+     },
+     "letter": {
+      "it": "Mi piace raccontare, e la gente ascolta. La storia del traghetto perso è migliorata con gli anni, come succede a tutte le storie.",
+      "en": "I like telling stories, and people listen. The one about the missed ferry has got better over the years, as all stories do."
      }
     }
    ]
@@ -604,6 +672,10 @@
      "anywhere": {
       "it": "Trova un gruppo di conversazione in linea e resta mezz'ora. Racconta almeno una storia.",
       "en": "Find a conversation group online and stay for half an hour. Tell at least one story."
+     },
+     "letter": {
+      "it": "Quando qualcuno mi chiede da dove vengo, rispondo, e poi la conversazione va avanti. Una volta si fermava lì, ti ricordi?",
+      "en": "When somebody asks me where I'm from, I answer, and then the conversation goes on. It used to stop there, remember?"
      }
     },
     {
@@ -640,6 +712,10 @@
      "anywhere": {
       "it": "Leggi un articolo di opinione italiano e rispondi a voce per due minuti: dove ha ragione, dove no.",
       "en": "Read an Italian opinion piece and answer it aloud for two minutes: where it's right, where it isn't."
+     },
+     "letter": {
+      "it": "In riunione dico di no, se penso di no. Ci ho messo un po' a capire che non bastava conoscere le parole: dovevo anche credere che toccasse a me.",
+      "en": "In meetings I say no if I think no. It took me a while to understand that knowing the words wasn't enough: I also had to believe it was my turn."
      }
     },
     {
@@ -676,6 +752,10 @@
      "anywhere": {
       "it": "Scrivi un vero reclamo, o una vera recensione, a un'azienda italiana: che cosa è successo e che cosa chiedi.",
       "en": "Write a real complaint, or a real review, to an Italian company: what happened and what you are asking for."
+     },
+     "letter": {
+      "it": "Se un rimborso non arriva, chiedo, insisto, sorrido. Se avessi saputo prima quanto conta la calma, avrei risparmiato una stampante e due amicizie.",
+      "en": "If a refund doesn't come, I ask, I insist, I smile. Had I known sooner how much staying calm matters, I'd have saved a printer and two friendships."
      }
     },
     {
@@ -712,6 +792,10 @@
      "anywhere": {
       "it": "Scrivi in italiano un messaggio a un amico che non senti da tempo. Se non parla italiano, traducilo per lui.",
       "en": "Write a message in Italian to a friend you haven't heard from in a while. If they don't speak Italian, translate it for them."
+     },
+     "letter": {
+      "it": "Una notte un amico mi ha chiamato e non riusciva a parlare. Non ho cercato la frase giusta: ho ascoltato. È stata la conversazione più importante che io abbia mai avuto in italiano, e avrò detto dieci parole.",
+      "en": "One night a friend rang me and couldn't speak. I didn't look for the right sentence: I listened. It was the most important conversation I've ever had in Italian, and I must have said ten words."
      }
     },
     {
@@ -748,6 +832,10 @@
      "anywhere": {
       "it": "Scrivi nel diario una lite di tanto tempo fa: che cosa avresti dovuto dire? Poi dillo a voce.",
       "en": "Write in your diary about an argument from long ago: what should you have said? Then say it aloud."
+     },
+     "letter": {
+      "it": "Ho litigato in italiano e ho fatto pace in italiano. Se dovessi indicarti il giorno in cui questa lingua è diventata mia, sceglierei quello.",
+      "en": "I've quarrelled in Italian and made up in Italian. If I had to show you the day this language became mine, that's the one I'd choose."
      }
     }
    ]
@@ -791,6 +879,10 @@
      "anywhere": {
       "it": "Guarda un film italiano senza sottotitoli e scrivi una recensione di dieci righe.",
       "en": "Watch an Italian film without subtitles and write a ten-line review."
+     },
+     "letter": {
+      "it": "Certe sere si resta a tavola fino all'una a smontare un film che, in fondo, è piaciuto a tutti. È uno dei motivi per cui ne è valsa la pena.",
+      "en": "Some evenings we sit at the table until one, taking apart a film that everybody actually liked. It's one of the reasons why it was worth it."
      }
     },
     {
@@ -827,6 +919,10 @@
      "anywhere": {
       "it": "Ascolta venti minuti di un consiglio comunale registrato e scrivi un verbale di otto righe.",
       "en": "Listen to twenty minutes of a recorded town council and write minutes in eight lines."
+     },
+     "letter": {
+      "it": "All'assemblea di condominio mi danno la parola volentieri, forse perché, a differenza di altri, poi la restituisco.",
+      "en": "At the residents' meeting they're happy to give me the floor, perhaps because, unlike some, I give it back."
      }
     },
     {
@@ -863,6 +959,10 @@
      "anywhere": {
       "it": "Scrivi in italiano tre ragioni per cui meriti un aumento, poi dille a voce senza leggere.",
       "en": "Write three reasons in Italian why you deserve a raise, then say them aloud without reading."
+     },
+     "letter": {
+      "it": "Ho imparato a dire quanto valgo e poi a tacere, che è la parte difficile. Il silenzio, lo scoprirai, si capisce in tutte le lingue.",
+      "en": "I've learnt to say what I'm worth and then keep quiet, which is the hard part. Silence, you'll find, is understood in every language."
      }
     },
     {
@@ -900,6 +1000,10 @@
      "anywhere": {
       "it": "Guarda dieci minuti di un comico italiano. Trova una battuta che capisci e raccontala a voce.",
       "en": "Watch ten minutes of an Italian comedian. Find a joke you understand and tell it aloud."
+     },
+     "letter": {
+      "it": "Faccio battute. Non tutte riescono, beninteso; ma quando una cade nel vuoto, cade come quella di chiunque altro, e non c'è complimento più grande.",
+      "en": "I make jokes. They don't all work, mind you; but when one falls flat, it falls flat like anybody else's, and there's no greater compliment."
      }
     },
     {
@@ -936,6 +1040,10 @@
      "anywhere": {
       "it": "Prepara un discorso di due minuti su una cosa a cui tieni e registralo tutto d'un fiato, senza foglio.",
       "en": "Prepare a two-minute speech on something you care about and record it in one go, without notes."
+     },
+     "letter": {
+      "it": "E sì, una volta ho parlato in piazza, con il microfono che fischiava. Mi tremavano le mani, la lingua no.",
+      "en": "And yes, once I spoke in the square, with the microphone whistling. My hands were shaking, my tongue wasn't."
      }
     }
    ]

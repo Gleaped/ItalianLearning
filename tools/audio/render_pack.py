@@ -575,11 +575,23 @@ def collect_practice(out: Lines):
     # La tua vita in italiano: each moment's story and its three lines.
     f = ASSETS / "life" / "moments.json"
     if f.exists():
-        for chapter in json.loads(f.read_text(encoding="utf-8")).get("chapters", []):
+        book = json.loads(f.read_text(encoding="utf-8"))
+        # The letter from the future: how it begins and ends, and a part for each moment.
+        out.add(book.get("opening", {}).get("it"))
+        out.add(book.get("closing", {}).get("it"))
+        for chapter in book.get("chapters", []):
             for m in chapter.get("moments", []):
                 out.add(m.get("story"))
+                out.add(m.get("letter", {}).get("it"))
                 for p in m.get("phrases", []):
                     out.add(p.get("it"))
+    # Tra te e te: the questions and the two thoughts of each.
+    f = ASSETS / "life" / "pensieri.json"
+    if f.exists():
+        for place in json.loads(f.read_text(encoding="utf-8")).get("places", []):
+            for q in place.get("questions", []):
+                for part in ("ask", "short", "full"):
+                    out.add(q.get(part, {}).get("it"))
     # La posta: each letter and what comes back in its writer's voice, and the model answer.
     f = ASSETS / "life" / "posta.json"
     if f.exists():

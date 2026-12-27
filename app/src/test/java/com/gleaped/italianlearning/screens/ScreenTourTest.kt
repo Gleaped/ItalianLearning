@@ -44,9 +44,11 @@ import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
+import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
@@ -319,6 +321,8 @@ class ScreenTourTest {
         show(app) { LifeMomentScreen(id = "casa", onBack = {}, onOpenNeed = {}, onRehearse = {}) }
         shot("life-moment")
         scrollShot("life-moment-lower")
+        show(app) { LifeLetterScreen(onBack = {}, onOpen = {}) }
+        shot("life-letter")
         show(app) { StoriesScreen(onBack = {}) }
         shot("stories")
         runBlocking { app.container.stories.put(MyStory("il-viaggio", "Il viaggio che racconto sempre", STORY, stage = 1)) }
@@ -330,6 +334,10 @@ class ScreenTourTest {
         shot("a-due")
         show(app) { ADueScreen(onBack = {}, startGame = "dilemmi") }
         shot("a-due-game")
+        show(app) { PensieriScreen(onBack = {}) }
+        shot("pensieri")
+        show(app) { PensieriScreen(onBack = {}, startPlace = "fila") }
+        shot("pensieri-question")
         show(app) { PostaScreen(onBack = {}) }
         shot("posta")
         runBlocking {

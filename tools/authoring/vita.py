@@ -201,17 +201,82 @@ CHAPTERS = [
     ]),
 ]
 
+# "Una lettera dal futuro": the learner writes to themselves from a few years ahead. One part for each moment; the
+# app shows it in Italian once the learner is ready for that moment, and in English until then.
+LETTER = {
+    "bar": ("La mattina scendo al bar. Non ordino più: il barista mi vede e prepara il caffè.",
+            "In the morning I go down to the bar. I don't order any more: the barista sees me and makes the coffee."),
+    "vicina": ("La signora del terzo piano mi racconta tutto: il gatto, i figli, il ginocchio. Io le parlo di te.",
+               "The lady on the third floor tells me everything: the cat, the children, her knee. I tell her about you."),
+    "forno": ("Dal fornaio dico «quello lì» e lui sa già quale pane mi piace.",
+              "At the baker's I say “that one” and he already knows which bread I like."),
+    "cinema": ("Il giovedì arriva sempre lo stesso messaggio: «Cinema?» Rispondo prima di pensare.",
+               "On Thursdays the same message always comes: “Cinema?” I answer before I think."),
+    "festa": ("Alle feste non resto più vicino alla porta. Vado in cucina, perché in Italia si parla lì.",
+              "At parties I don't stay near the door any more. I go into the kitchen, because in Italy that's where people talk."),
+    "treno": ("I treni sono ancora in ritardo: questo non è cambiato. Però adesso capisco l'annuncio e lo spiego io agli altri.",
+              "The trains are still late: that hasn't changed. But now I understand the announcement, and I'm the one who explains it to the others."),
+    "strada": ("Ieri una turista mi ha chiesto la strada in inglese. Ho risposto in italiano, per abitudine, e abbiamo riso tutti e due.",
+               "Yesterday a tourist asked me the way in English. I answered in Italian, out of habit, and we both laughed."),
+    "ristorante": ("Quando usciamo a cena, il menù non lo apro quasi più. Chiedo che cosa c'è di buono e mi fido.",
+                   "When we go out to dinner I hardly open the menu any more. I ask what's good and trust the answer."),
+    "parrucchiere": ("Ti ricordi la paura di sederti dal parrucchiere? Adesso ci vado anche per sapere le notizie del quartiere.",
+                     "Do you remember being afraid to sit down at the hairdresser's? Now I go there for the neighbourhood news too."),
+    "domenica": ("La domenica a pranzo ho un posto fisso, tra lo zio e la finestra. La nonna dice che mangio poco. Lo dice a tutti.",
+                 "At Sunday lunch I have my own place, between the uncle and the window. Grandma says I eat too little. She says that to everybody."),
+    "casa": ("Le chiavi di casa sono qui accanto, mentre ti scrivo. Il contratto l'ho letto riga per riga, e una riga l'ho fatta cambiare.",
+             "The keys to the flat are here beside me as I write. I read the contract line by line, and I had one line changed."),
+    "idraulico": ("Quando si rompe qualcosa, telefono. Una volta provavo la telefonata allo specchio per mezz'ora; adesso mi accorgo solo dopo che era in italiano.",
+                  "When something breaks, I phone. I used to rehearse the call in the mirror for half an hour; now I only notice afterwards that it was in Italian."),
+    "medico": ("Dal medico ci vado senza nessuno che traduca. Non è che il mal di schiena passi prima, però almeno so spiegare com'è.",
+               "I go to the doctor's without anybody to translate. It doesn't make the backache go away any sooner, but at least I can explain what it's like."),
+    "partita": ("Durante le partite urlo cose che nessun libro insegna. Secondo i miei amici, il congiuntivo mi viene meglio quando perdiamo.",
+                "During matches I shout things no book teaches. According to my friends, my subjunctive gets better when we're losing."),
+    "viaggio": ("Mi piace raccontare, e la gente ascolta. La storia del traghetto perso è migliorata con gli anni, come succede a tutte le storie.",
+                "I like telling stories, and people listen. The one about the missed ferry has got better over the years, as all stories do."),
+    "aperitivo": ("Quando qualcuno mi chiede da dove vengo, rispondo, e poi la conversazione va avanti. Una volta si fermava lì, ti ricordi?",
+                  "When somebody asks me where I'm from, I answer, and then the conversation goes on. It used to stop there, remember?"),
+    "riunione": ("In riunione dico di no, se penso di no. Ci ho messo un po' a capire che non bastava conoscere le parole: dovevo anche credere che toccasse a me.",
+                 "In meetings I say no if I think no. It took me a while to understand that knowing the words wasn't enough: I also had to believe it was my turn."),
+    "sportello": ("Se un rimborso non arriva, chiedo, insisto, sorrido. Se avessi saputo prima quanto conta la calma, avrei risparmiato una stampante e due amicizie.",
+                  "If a refund doesn't come, I ask, I insist, I smile. Had I known sooner how much staying calm matters, I'd have saved a printer and two friendships."),
+    "amico": ("Una notte un amico mi ha chiamato e non riusciva a parlare. Non ho cercato la frase giusta: ho ascoltato. È stata la conversazione più importante che io abbia mai avuto in italiano, e avrò detto dieci parole.",
+              "One night a friend rang me and couldn't speak. I didn't look for the right sentence: I listened. It was the most important conversation I've ever had in Italian, and I must have said ten words."),
+    "pace": ("Ho litigato in italiano e ho fatto pace in italiano. Se dovessi indicarti il giorno in cui questa lingua è diventata mia, sceglierei quello.",
+             "I've quarrelled in Italian and made up in Italian. If I had to show you the day this language became mine, that's the one I'd choose."),
+    "film": ("Certe sere si resta a tavola fino all'una a smontare un film che, in fondo, è piaciuto a tutti. È uno dei motivi per cui ne è valsa la pena.",
+             "Some evenings we sit at the table until one, taking apart a film that everybody actually liked. It's one of the reasons why it was worth it."),
+    "assemblea": ("All'assemblea di condominio mi danno la parola volentieri, forse perché, a differenza di altri, poi la restituisco.",
+                  "At the residents' meeting they're happy to give me the floor, perhaps because, unlike some, I give it back."),
+    "aumento": ("Ho imparato a dire quanto valgo e poi a tacere, che è la parte difficile. Il silenzio, lo scoprirai, si capisce in tutte le lingue.",
+                "I've learnt to say what I'm worth and then keep quiet, which is the hard part. Silence, you'll find, is understood in every language."),
+    "ironia": ("Faccio battute. Non tutte riescono, beninteso; ma quando una cade nel vuoto, cade come quella di chiunque altro, e non c'è complimento più grande.",
+               "I make jokes. They don't all work, mind you; but when one falls flat, it falls flat like anybody else's, and there's no greater compliment."),
+    "discorso": ("E sì, una volta ho parlato in piazza, con il microfono che fischiava. Mi tremavano le mani, la lingua no.",
+                 "And yes, once I spoke in the square, with the microphone whistling. My hands were shaking, my tongue wasn't."),
+}
+OPENING = ("Ciao! Sono io, cioè tu, tra qualche anno. Ti scrivo in italiano, perché adesso vivo così.",
+           "Hi! It's me, that is, you, a few years from now. I'm writing in Italian, because this is how I live now.")
+CLOSING = ("Come ho fatto? Un po' ogni giorno, e tanti errori davanti a persone gentili. Ti aspetto qui. A presto!",
+           "How did I do it? A little every day, and lots of mistakes in front of kind people. I'll be waiting for you here. See you soon!")
+
+
+def line(pair):
+    return {"it": pair[0], "en": pair[1]}
+
+
 def moment(m, level):
     mid, title, when, story, english, phrases, needs, scene, italy, anywhere = m
     return {
         "id": mid, "level": level, "title": title, "when": when, "story": story, "english": english,
         "phrases": [{"it": i, "en": e} for i, e in phrases], "needs": needs, "scene": scene,
         "inItaly": {"it": italy[0], "en": italy[1]}, "anywhere": {"it": anywhere[0], "en": anywhere[1]},
+        "letter": line(LETTER[mid]),
     }
 
 
 def main():
-    data = {"chapters": [
+    data = {"opening": line(OPENING), "closing": line(CLOSING), "chapters": [
         {"level": level, "title": title, "english": english, "moments": [moment(m, level) for m in moments]}
         for level, title, english, moments in CHAPTERS]}
     out = ASSETS / "life/moments.json"

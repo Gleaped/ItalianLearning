@@ -1,0 +1,914 @@
+{
+ "places": [
+  {
+   "id": "cucina",
+   "title": "In cucina",
+   "english": "Cooking, or waiting for the coffee",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa stai preparando?",
+      "en": "What are you making?"
+     },
+     "short": {
+      "it": "Preparo la pasta.",
+      "en": "I'm making pasta."
+     },
+     "full": {
+      "it": "Faccio la pasta con quello che c'è: due pomodori, un po' di tonno e tanta fantasia.",
+      "en": "I'm making pasta with what there is: two tomatoes, a bit of tuna and a lot of imagination."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa c'è sul tavolo?",
+      "en": "What's on the table?"
+     },
+     "short": {
+      "it": "C'è un bicchiere e c'è il pane.",
+      "en": "There's a glass and there's the bread."
+     },
+     "full": {
+      "it": "Sul tavolo ci sono le chiavi, che cercavo da stamattina.",
+      "en": "On the table are the keys, which I've been looking for since this morning."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa manca in frigo?",
+      "en": "What's missing in the fridge?"
+     },
+     "short": {
+      "it": "Manca il latte.",
+      "en": "There's no milk."
+     },
+     "full": {
+      "it": "Mancano le uova, e senza uova la torta non si fa. Devo ricordarmi di comprarle.",
+      "en": "There are no eggs, and without eggs there's no cake. I must remember to buy them."
+     }
+    },
+    {
+     "ask": {
+      "it": "Quanto tempo ci vuole ancora?",
+      "en": "How much longer will it take?"
+     },
+     "short": {
+      "it": "Ancora cinque minuti.",
+      "en": "Five more minutes."
+     },
+     "full": {
+      "it": "Ci vogliono altri cinque minuti: faccio in tempo ad apparecchiare.",
+      "en": "It needs another five minutes: I've got time to lay the table."
+     }
+    },
+    {
+     "ask": {
+      "it": "Com'è venuto?",
+      "en": "How did it turn out?"
+     },
+     "short": {
+      "it": "È buono, ma manca il sale.",
+      "en": "It's good, but it needs salt."
+     },
+     "full": {
+      "it": "Non è venuto male. La prossima volta ci metto meno aglio e lo tolgo prima dal fuoco.",
+      "en": "It hasn't turned out badly. Next time I'll put in less garlic and take it off the heat sooner."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che profumo senti? Che cosa ti ricorda?",
+      "en": "What can you smell? What does it remind you of?"
+     },
+     "short": {
+      "it": "Sento il caffè. Mi piace!",
+      "en": "I can smell coffee. I like it!"
+     },
+     "full": {
+      "it": "Questo profumo mi ricorda le domeniche a casa dei nonni, quando qualcun altro lavava i piatti.",
+      "en": "This smell reminds me of Sundays at my grandparents', when somebody else did the dishes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "strada",
+   "title": "Per strada",
+   "english": "Walking somewhere",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa vedi davanti a te?",
+      "en": "What can you see in front of you?"
+     },
+     "short": {
+      "it": "Vedo una chiesa e un cane nero.",
+      "en": "I can see a church and a black dog."
+     },
+     "full": {
+      "it": "C'è una signora che parla al telefono con le mani, come se dall'altra parte la vedessero.",
+      "en": "There's a lady talking on the phone with her hands, as if they could see her at the other end."
+     }
+    },
+    {
+     "ask": {
+      "it": "Dove stai andando, e perché?",
+      "en": "Where are you going, and why?"
+     },
+     "short": {
+      "it": "Vado in centro. Devo comprare un libro.",
+      "en": "I'm going into town. I have to buy a book."
+     },
+     "full": {
+      "it": "Sto andando a piedi perché l'autobus l'ho perso per un pelo.",
+      "en": "I'm walking because I missed the bus by a whisker."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che tempo fa?",
+      "en": "What's the weather like?"
+     },
+     "short": {
+      "it": "C'è il sole, ma fa freddo.",
+      "en": "It's sunny, but it's cold."
+     },
+     "full": {
+      "it": "Sembra che voglia piovere, e naturalmente l'ombrello è a casa.",
+      "en": "It looks like rain, and of course the umbrella is at home."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come diresti a qualcuno la strada fin qui?",
+      "en": "How would you tell somebody the way here?"
+     },
+     "short": {
+      "it": "Vai dritto e poi gira a sinistra.",
+      "en": "Go straight on and then turn left."
+     },
+     "full": {
+      "it": "Esci dalla stazione, attraversi la piazza e dopo il semaforo mi vedi.",
+      "en": "Come out of the station, cross the square, and after the traffic lights you'll see me."
+     }
+    },
+    {
+     "ask": {
+      "it": "Scegli una persona che passa. Chi è, secondo te?",
+      "en": "Pick somebody passing by. Who are they, do you think?"
+     },
+     "short": {
+      "it": "È un medico. Ha molta fretta.",
+      "en": "He's a doctor. He's in a great hurry."
+     },
+     "full": {
+      "it": "Secondo me insegna musica, è in ritardo e ha appena litigato con qualcuno a cui vuole bene.",
+      "en": "I think they teach music, they're late, and they've just had a row with somebody they love."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa è cambiato in questa strada?",
+      "en": "What has changed in this street?"
+     },
+     "short": {
+      "it": "Qui c'era un bar. Adesso c'è una banca.",
+      "en": "There used to be a bar here. Now there's a bank."
+     },
+     "full": {
+      "it": "Una volta qui si trovava posto per la macchina. Adesso hanno messo gli alberi, e in fondo è meglio così.",
+      "en": "You used to find somewhere to park here. Now they've planted trees, and really it's better that way."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fila",
+   "title": "In fila",
+   "english": "Queuing, waiting, on hold",
+   "questions": [
+    {
+     "ask": {
+      "it": "Quante persone ci sono prima di te?",
+      "en": "How many people are there before you?"
+     },
+     "short": {
+      "it": "Ci sono quattro persone prima di me.",
+      "en": "There are four people before me."
+     },
+     "full": {
+      "it": "Ne ho quattro davanti, e la prima sta pagando in monetine.",
+      "en": "There are four in front of me, and the first is paying in small coins."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa farai appena finisci qui?",
+      "en": "What will you do as soon as you've finished here?"
+     },
+     "short": {
+      "it": "Dopo prendo un caffè.",
+      "en": "Then I'll have a coffee."
+     },
+     "full": {
+      "it": "Appena esco, mi siedo da qualche parte e non faccio niente per dieci minuti.",
+      "en": "As soon as I get out, I'll sit down somewhere and do nothing for ten minutes."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa dici se qualcuno ti passa davanti?",
+      "en": "What do you say if somebody jumps the queue?"
+     },
+     "short": {
+      "it": "Scusi, c'ero prima io.",
+      "en": "Excuse me, I was here first."
+     },
+     "full": {
+      "it": "Mi scusi, forse non se n'è accorto, ma la fila comincia laggiù.",
+      "en": "Excuse me, perhaps you didn't notice, but the queue starts back there."
+     }
+    },
+    {
+     "ask": {
+      "it": "Quale notizia ti ha colpito in questi giorni?",
+      "en": "What news has struck you these days?"
+     },
+     "short": {
+      "it": "Ho letto una notizia sul mare.",
+      "en": "I read some news about the sea."
+     },
+     "full": {
+      "it": "Pare che vogliano chiudere il cinema del quartiere. Se succede davvero, stavolta scrivo al giornale.",
+      "en": "Apparently they want to close the local cinema. If it really happens, this time I'm writing to the paper."
+     }
+    },
+    {
+     "ask": {
+      "it": "A che cosa serve la cosa che hai in mano?",
+      "en": "What is the thing in your hand for?"
+     },
+     "short": {
+      "it": "È il telefono. Serve per tutto!",
+      "en": "It's the phone. It's for everything!"
+     },
+     "full": {
+      "it": "È una ricevuta: serve se devo cambiare la giacca, e infatti di solito la perdo.",
+      "en": "It's a receipt: I need it if I have to exchange the jacket, which is why I usually lose it."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come va la pazienza, da uno a dieci?",
+      "en": "How is your patience, from one to ten?"
+     },
+     "short": {
+      "it": "Sei. Sono qui da venti minuti.",
+      "en": "Six. I've been here for twenty minutes."
+     },
+     "full": {
+      "it": "Stamattina era nove. Adesso è quattro, e quello davanti ha appena detto «un'ultima cosa».",
+      "en": "This morning it was nine. Now it's four, and the one in front has just said “one last thing”."
+     }
+    }
+   ]
+  },
+  {
+   "id": "viaggio",
+   "title": "In viaggio",
+   "english": "On a train, a bus, in the passenger seat",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa vedi dal finestrino?",
+      "en": "What can you see from the window?"
+     },
+     "short": {
+      "it": "Vedo le montagne e un fiume.",
+      "en": "I can see the mountains and a river."
+     },
+     "full": {
+      "it": "Passano case, orti, panni stesi. Mi piacerebbe sapere chi abita in quella con le persiane blu.",
+      "en": "Houses, vegetable gardens and washing go by. I'd love to know who lives in the one with the blue shutters."
+     }
+    },
+    {
+     "ask": {
+      "it": "A che ora arrivi? Chi ti aspetta?",
+      "en": "What time do you arrive? Who's waiting for you?"
+     },
+     "short": {
+      "it": "Arrivo alle sette. Non mi aspetta nessuno.",
+      "en": "I arrive at seven. Nobody's waiting for me."
+     },
+     "full": {
+      "it": "Dovrei arrivare alle sette, ma conoscendo questa linea ho detto alle otto.",
+      "en": "I should arrive at seven, but knowing this line I told them eight."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa hai nella borsa?",
+      "en": "What have you got in your bag?"
+     },
+     "short": {
+      "it": "Ho l'acqua, un libro e le chiavi.",
+      "en": "I've got water, a book and my keys."
+     },
+     "full": {
+      "it": "Mi porto sempre dietro un libro che non leggo: mi fa compagnia.",
+      "en": "I always carry a book that I don't read: it keeps me company."
+     }
+    },
+    {
+     "ask": {
+      "it": "Qual è stato il tuo viaggio più lungo?",
+      "en": "What was your longest journey?"
+     },
+     "short": {
+      "it": "Quattordici ore di aereo. Che fatica!",
+      "en": "Fourteen hours on a plane. So tiring!"
+     },
+     "full": {
+      "it": "Una notte intera in pullman, accanto a un signore che russava in due lingue.",
+      "en": "A whole night on a coach, next to a man who snored in two languages."
+     }
+    },
+    {
+     "ask": {
+      "it": "Dove vorresti andare, se potessi scendere dove vuoi?",
+      "en": "Where would you like to go, if you could get off anywhere?"
+     },
+     "short": {
+      "it": "Vorrei andare in Sicilia.",
+      "en": "I'd like to go to Sicily."
+     },
+     "full": {
+      "it": "Se potessi, scenderei alla prossima stazione, senza guardare neanche il nome.",
+      "en": "If I could, I'd get off at the next station, without even looking at its name."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa stanno dicendo quelli vicino a te?",
+      "en": "What are the people near you saying?"
+     },
+     "short": {
+      "it": "Parlano del lavoro.",
+      "en": "They're talking about work."
+     },
+     "full": {
+      "it": "Stanno decidendo chi deve dirlo alla mamma. Che cosa, non l'ho ancora capito.",
+      "en": "They're deciding who has to tell Mum. Tell her what, I haven't worked out yet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lavoro",
+   "title": "Al lavoro",
+   "english": "Between one thing and the next",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa devi fare adesso?",
+      "en": "What do you have to do now?"
+     },
+     "short": {
+      "it": "Devo scrivere tre e-mail.",
+      "en": "I have to write three emails."
+     },
+     "full": {
+      "it": "Prima finisco questa cosa, poi rispondo a tutti, e poi forse mangio.",
+      "en": "First I'll finish this, then I'll answer everybody, and then maybe I'll eat."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa hai già fatto oggi?",
+      "en": "What have you done so far today?"
+     },
+     "short": {
+      "it": "Ho già fatto due telefonate.",
+      "en": "I've already made two phone calls."
+     },
+     "full": {
+      "it": "Ho risolto un problema che ieri mi sembrava enorme. Ne sono spuntati altri due.",
+      "en": "I've solved a problem that seemed huge yesterday. Two more have popped up."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come spiegheresti il tuo lavoro a un bambino?",
+      "en": "How would you explain your job to a child?"
+     },
+     "short": {
+      "it": "Lavoro con i numeri e con le persone.",
+      "en": "I work with numbers and with people."
+     },
+     "full": {
+      "it": "Hai presente quando un gioco non funziona e nessuno sa perché? Ecco, a me chiedono perché.",
+      "en": "You know when a toy doesn't work and nobody knows why? Well, I'm the one they ask why."
+     }
+    },
+    {
+     "ask": {
+      "it": "Chi ti ha aiutato oggi?",
+      "en": "Who has helped you today?"
+     },
+     "short": {
+      "it": "Una collega mi ha aiutato molto.",
+      "en": "A colleague helped me a lot."
+     },
+     "full": {
+      "it": "Mi ha dato una mano una collega, e non le ho nemmeno detto grazie. Rimedio subito.",
+      "en": "A colleague gave me a hand, and I didn't even say thank you. I'll put that right now."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa puoi rimandare a domani?",
+      "en": "What can you put off until tomorrow?"
+     },
+     "short": {
+      "it": "La riunione può aspettare.",
+      "en": "The meeting can wait."
+     },
+     "full": {
+      "it": "Il rapporto può aspettare: tanto, prima di lunedì non lo legge nessuno.",
+      "en": "The report can wait: nobody's going to read it before Monday anyway."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa cambieresti, se decidessi tu?",
+      "en": "What would you change if it were up to you?"
+     },
+     "short": {
+      "it": "Vorrei una stanza più grande.",
+      "en": "I'd like a bigger room."
+     },
+     "full": {
+      "it": "Se decidessi io, abolirei le riunioni in cui si decide quando fare la prossima riunione.",
+      "en": "If it were up to me, I'd abolish the meetings that decide when to have the next meeting."
+     }
+    }
+   ]
+  },
+  {
+   "id": "spesa",
+   "title": "A fare la spesa",
+   "english": "In a shop or a supermarket",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa ti serve?",
+      "en": "What do you need?"
+     },
+     "short": {
+      "it": "Mi servono il pane e la frutta.",
+      "en": "I need bread and fruit."
+     },
+     "full": {
+      "it": "Mi serve solo il pane, ma so già che uscirò con due borse.",
+      "en": "I only need bread, but I already know I'll come out with two bags."
+     }
+    },
+    {
+     "ask": {
+      "it": "Quanto costa? È caro?",
+      "en": "How much is it? Is it expensive?"
+     },
+     "short": {
+      "it": "Tre euro. Non è caro.",
+      "en": "Three euros. It's not expensive."
+     },
+     "full": {
+      "it": "Quattro euro per un'insalata già lavata? La lavo io, grazie.",
+      "en": "Four euros for a salad that's already washed? I'll wash it myself, thanks."
+     }
+    },
+    {
+     "ask": {
+      "it": "Meglio questo o quello? Perché?",
+      "en": "This one or that one? Why?"
+     },
+     "short": {
+      "it": "Prendo questo: è più buono.",
+      "en": "I'll take this one: it's nicer."
+     },
+     "full": {
+      "it": "Quello costa meno, ma questo dura di più. Alla fine conviene questo.",
+      "en": "That one's cheaper, but this one lasts longer. In the end this one's better value."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa cucini stasera?",
+      "en": "What are you cooking tonight?"
+     },
+     "short": {
+      "it": "Stasera faccio il riso.",
+      "en": "Tonight I'm making rice."
+     },
+     "full": {
+      "it": "Stasera viene gente, quindi niente esperimenti: lasagne, e nessuno si lamenta.",
+      "en": "People are coming tonight, so no experiments: lasagne, and nobody complains."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa hai dimenticato?",
+      "en": "What have you forgotten?"
+     },
+     "short": {
+      "it": "Ho dimenticato la lista!",
+      "en": "I've forgotten the list!"
+     },
+     "full": {
+      "it": "Ho dimenticato la lista, che era molto bella e sta benissimo sul tavolo della cucina.",
+      "en": "I've forgotten the list, which was lovely and looks very nice on the kitchen table."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come chiedi una cosa che non trovi?",
+      "en": "How do you ask for something you can't find?"
+     },
+     "short": {
+      "it": "Scusi, dov'è lo zucchero?",
+      "en": "Excuse me, where's the sugar?"
+     },
+     "full": {
+      "it": "Scusi, cercavo il lievito, quello per le torte: lo tenete qui o l'avete spostato?",
+      "en": "Excuse me, I was looking for baking powder, the kind for cakes: do you keep it here, or have you moved it?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "casa",
+   "title": "Mentre riordini",
+   "english": "Tidying up, the washing, the dishes",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa stai facendo, passo per passo?",
+      "en": "What are you doing, step by step?"
+     },
+     "short": {
+      "it": "Lavo i piatti. Poi pulisco il tavolo.",
+      "en": "I'm washing the dishes. Then I'll wipe the table."
+     },
+     "full": {
+      "it": "Prima raccolgo i vestiti, poi li piego, e poi li rimetto sulla sedia, dove stavano benissimo.",
+      "en": "First I pick up the clothes, then I fold them, and then I put them back on the chair, where they were perfectly fine."
+     }
+    },
+    {
+     "ask": {
+      "it": "Di chi è questa cosa?",
+      "en": "Whose is this?"
+     },
+     "short": {
+      "it": "È la giacca di mio fratello.",
+      "en": "It's my brother's jacket."
+     },
+     "full": {
+      "it": "Questa sciarpa non è mia. Chissà chi l'ha lasciata qui, e quando torna a prenderla.",
+      "en": "This scarf isn't mine. I wonder who left it here, and when they'll come back for it."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa potresti buttare via?",
+      "en": "What could you throw away?"
+     },
+     "short": {
+      "it": "Butto via questi giornali.",
+      "en": "I'll throw away these newspapers."
+     },
+     "full": {
+      "it": "Questo non lo uso da tre anni. Se lo butto, mi servirà domani.",
+      "en": "I haven't used this for three years. If I throw it out, I'll need it tomorrow."
+     }
+    },
+    {
+     "ask": {
+      "it": "Da dove viene un oggetto che ti piace?",
+      "en": "Where does something you like come from?"
+     },
+     "short": {
+      "it": "Questa tazza viene da Roma.",
+      "en": "This cup comes from Rome."
+     },
+     "full": {
+      "it": "Questa lampada me l'ha regalata un'amica quando ho cambiato casa. Fa poca luce, ma è quella giusta.",
+      "en": "A friend gave me this lamp when I moved house. It doesn't give much light, but it's the right light."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa sta ascoltando il tuo vicino?",
+      "en": "What is your neighbour listening to?"
+     },
+     "short": {
+      "it": "Ascolta la radio. È forte!",
+      "en": "He's listening to the radio. It's loud!"
+     },
+     "full": {
+      "it": "Il vicino ha rimesso la stessa canzone. Ormai la so a memoria anch'io.",
+      "en": "The neighbour has put the same song on again. By now I know it by heart too."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come vorresti la tua casa ideale?",
+      "en": "What would your ideal home be like?"
+     },
+     "short": {
+      "it": "Vorrei una casa con un balcone.",
+      "en": "I'd like a home with a balcony."
+     },
+     "full": {
+      "it": "Mi basterebbe un balcone su cui bere il caffè e nessuno che trapani il sabato mattina.",
+      "en": "A balcony to drink my coffee on would do, and nobody drilling on Saturday mornings."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "title": "Mentre ti muovi",
+   "english": "Running, at the gym, stretching",
+   "questions": [
+    {
+     "ask": {
+      "it": "Come sta il tuo corpo?",
+      "en": "How is your body?"
+     },
+     "short": {
+      "it": "Mi fanno male le gambe.",
+      "en": "My legs hurt."
+     },
+     "full": {
+      "it": "Il ginocchio si lamenta, la schiena tace: poteva andare peggio.",
+      "en": "My knee is complaining, my back is silent: it could have been worse."
+     }
+    },
+    {
+     "ask": {
+      "it": "Quanto manca?",
+      "en": "How much longer?"
+     },
+     "short": {
+      "it": "Ancora dieci minuti.",
+      "en": "Ten more minutes."
+     },
+     "full": {
+      "it": "Mancano dieci minuti, che in palestra sono molto più lunghi.",
+      "en": "There are ten minutes left, which are much longer at the gym."
+     }
+    },
+    {
+     "ask": {
+      "it": "Conta fino a venti, poi all'indietro.",
+      "en": "Count to twenty, then backwards."
+     },
+     "short": {
+      "it": "Diciotto, diciannove, venti!",
+      "en": "Eighteen, nineteen, twenty!"
+     },
+     "full": {
+      "it": "Venti, diciannove, diciotto… all'indietro è tutta un'altra cosa.",
+      "en": "Twenty, nineteen, eighteen… backwards is another matter altogether."
+     }
+    },
+    {
+     "ask": {
+      "it": "Perché lo fai?",
+      "en": "Why do you do it?"
+     },
+     "short": {
+      "it": "Perché dopo sto bene.",
+      "en": "Because I feel good afterwards."
+     },
+     "full": {
+      "it": "Lo faccio perché dopo sto bene, e perché dopo mangio senza pensarci.",
+      "en": "I do it because I feel good afterwards, and because afterwards I eat without thinking about it."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa diresti a chi non ha voglia?",
+      "en": "What would you say to somebody who can't be bothered?"
+     },
+     "short": {
+      "it": "Dai, vieni! Solo mezz'ora.",
+      "en": "Come on! Just half an hour."
+     },
+     "full": {
+      "it": "Non aspettare di averne voglia: la voglia arriva dopo i primi cinque minuti.",
+      "en": "Don't wait until you feel like it: that comes after the first five minutes."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa farai quando torni a casa?",
+      "en": "What will you do when you get home?"
+     },
+     "short": {
+      "it": "Faccio la doccia e mangio.",
+      "en": "I'll have a shower and eat."
+     },
+     "full": {
+      "it": "Appena torno mi butto sotto la doccia, e poi guai a chi mi chiama.",
+      "en": "As soon as I'm back I'll jump in the shower, and then nobody had better call me."
+     }
+    }
+   ]
+  },
+  {
+   "id": "finestra",
+   "title": "Alla finestra",
+   "english": "Two minutes of nothing",
+   "questions": [
+    {
+     "ask": {
+      "it": "Che cosa succede qui fuori?",
+      "en": "What's going on outside?"
+     },
+     "short": {
+      "it": "Due bambini giocano a pallone.",
+      "en": "Two children are playing football."
+     },
+     "full": {
+      "it": "Un gatto aspetta che si apra una porta. Conosco la sensazione.",
+      "en": "A cat is waiting for a door to open. I know the feeling."
+     }
+    },
+    {
+     "ask": {
+      "it": "Di che colore è il cielo?",
+      "en": "What colour is the sky?"
+     },
+     "short": {
+      "it": "È grigio e un po' giallo.",
+      "en": "It's grey and a bit yellow."
+     },
+     "full": {
+      "it": "Il cielo ha quel colore che nelle foto non viene mai.",
+      "en": "The sky is that colour that never comes out in photos."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che rumori senti?",
+      "en": "What sounds can you hear?"
+     },
+     "short": {
+      "it": "Sento le macchine e un uccello.",
+      "en": "I can hear the cars and a bird."
+     },
+     "full": {
+      "it": "Se ci faccio caso, sento il frigorifero, una moto lontana e qualcuno che ride.",
+      "en": "If I pay attention, I can hear the fridge, a motorbike far away and somebody laughing."
+     }
+    },
+    {
+     "ask": {
+      "it": "A chi stai pensando?",
+      "en": "Who are you thinking about?"
+     },
+     "short": {
+      "it": "Penso a mia sorella.",
+      "en": "I'm thinking about my sister."
+     },
+     "full": {
+      "it": "Penso a una persona che non sento da mesi. Invece di pensarci, potrei chiamarla.",
+      "en": "I'm thinking about somebody I haven't heard from in months. Instead of thinking, I could ring them."
+     }
+    },
+    {
+     "ask": {
+      "it": "Come passerai il prossimo fine settimana?",
+      "en": "How will you spend next weekend?"
+     },
+     "short": {
+      "it": "Sabato vado al mare.",
+      "en": "On Saturday I'm going to the seaside."
+     },
+     "full": {
+      "it": "Se il tempo regge, vado a camminare; se non regge, ho una scusa perfetta.",
+      "en": "If the weather holds, I'll go walking; if it doesn't, I have a perfect excuse."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa non hai ancora detto a nessuno?",
+      "en": "What haven't you told anybody yet?"
+     },
+     "short": {
+      "it": "Voglio cambiare lavoro.",
+      "en": "I want to change jobs."
+     },
+     "full": {
+      "it": "C'è una cosa che vorrei fare da anni. A dirla ad alta voce, in un'altra lingua, fa meno paura.",
+      "en": "There's something I've wanted to do for years. Said out loud, in another language, it's less frightening."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sera",
+   "title": "Prima di dormire",
+   "english": "The day, told to yourself",
+   "questions": [
+    {
+     "ask": {
+      "it": "Com'è andata oggi, in una frase?",
+      "en": "How did today go, in one sentence?"
+     },
+     "short": {
+      "it": "È andata bene.",
+      "en": "It went well."
+     },
+     "full": {
+      "it": "È cominciata male ed è finita con una risata: non mi lamento.",
+      "en": "It started badly and ended with a laugh: I'm not complaining."
+     }
+    },
+    {
+     "ask": {
+      "it": "Qual è stato il momento migliore?",
+      "en": "What was the best moment?"
+     },
+     "short": {
+      "it": "Il pranzo con Marco.",
+      "en": "Lunch with Marco."
+     },
+     "full": {
+      "it": "Il momento migliore: dieci minuti in cui non è successo assolutamente niente.",
+      "en": "The best moment: ten minutes in which absolutely nothing happened."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa hai imparato oggi?",
+      "en": "What did you learn today?"
+     },
+     "short": {
+      "it": "Ho imparato una parola nuova.",
+      "en": "I learnt a new word."
+     },
+     "full": {
+      "it": "Ho imparato che prima di rispondere conviene bere un bicchiere d'acqua.",
+      "en": "I've learnt that before answering it's a good idea to drink a glass of water."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa rifaresti in un altro modo?",
+      "en": "What would you do differently?"
+     },
+     "short": {
+      "it": "Vorrei arrivare prima.",
+      "en": "I'd like to arrive earlier."
+     },
+     "full": {
+      "it": "Avrei dovuto telefonare invece di scrivere: in due minuti ci saremmo capiti.",
+      "en": "I should have phoned instead of writing: we'd have understood each other in two minutes."
+     }
+    },
+    {
+     "ask": {
+      "it": "Chi vuoi ringraziare?",
+      "en": "Who do you want to thank?"
+     },
+     "short": {
+      "it": "Grazie al signore dell'autobus.",
+      "en": "Thanks to the man on the bus."
+     },
+     "full": {
+      "it": "Vorrei ringraziare chi mi ha tenuto la porta: ne avevo più bisogno di quanto sembrasse.",
+      "en": "I'd like to thank whoever held the door for me: I needed it more than it looked."
+     }
+    },
+    {
+     "ask": {
+      "it": "Che cosa succede domani?",
+      "en": "What's happening tomorrow?"
+     },
+     "short": {
+      "it": "Domani mi alzo alle sette.",
+      "en": "Tomorrow I get up at seven."
+     },
+     "full": {
+      "it": "Domani mi aspetta una giornata lunga, ma ci penso domani. Buonanotte.",
+      "en": "There's a long day ahead of me tomorrow, but I'll think about that tomorrow. Good night."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -128,6 +128,10 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Le tue storie** — in Pratica → Parlare: 16 stories about yourself that people always ask for. Write one with
   help, check it, then tell it aloud with keywords, with a thread and at last with nothing, at growing intervals
   (`assets/life/stories.json`, `tools/authoring/storie.py`).
+- **Una lettera dal futuro** — in La tua vita in italiano: the learner, a few years on, writes about the life they have
+  now. Each part is in English until its moment is within reach, and in Italian from then on.
+- **Tra te e te** — in Pratica → Parlare: two minutes of thinking in Italian about what is around you, in ten everyday
+  places (`assets/life/pensieri.json`, `tools/authoring/pensieri.py`).
 - **La posta** — six people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
   C1. You answer, the app wonders about questions you may have missed, checks the Italian, and they write back
   (`assets/life/posta.json`, `tools/authoring/posta.py`).

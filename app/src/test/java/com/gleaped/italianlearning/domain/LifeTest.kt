@@ -47,10 +47,18 @@ class LifeTest {
 
     /** The learner is whoever reads it, so no story or line may show a man or a woman. */
     @Test fun nobodyIsTold() = book.moments.forEach { m ->
-        (m.phrases.map { it.it } + m.story).forEach { text ->
+        (m.phrases.map { it.it } + m.story + m.letter!!.it).forEach { text ->
             val own = Regex("\\b(sono|ero|sarei|fossi|mi sento|mi sono)( già| appena| molto| davvero)? \\p{L}+(ato|uto|ito|ata|uta|ita|anco|anca|ento|enta)\\b", RegexOption.IGNORE_CASE).find(text)
             assertEquals("${m.id}: $text", null, own?.value)
         }
+    }
+
+    @Test fun theLetterTurnsIntoItalian() {
+        fun open(start: StartLevel) = Life.letter(book, steps(start = start)).count { it.open }
+        assertEquals(27, Life.letter(book, steps()).size)
+        assertEquals("only its first and last lines for a beginner", 2, open(StartLevel.A1))
+        assertEquals(12, open(StartLevel.B1))
+        assertEquals("what has been lived is always open", true, Life.letter(book, steps(lived = listOf(Lived("ironia", 1)))).first { it.moment?.id == "ironia" }.open)
     }
 
     @Test fun stagesFollowWhatWasDone() {

@@ -50,6 +50,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.conversation.ConversationLog
+import com.gleaped.italianlearning.domain.life.LetterPart
 import com.gleaped.italianlearning.domain.life.Life
 import com.gleaped.italianlearning.domain.life.LifeBook
 import com.gleaped.italianlearning.domain.life.LifeLine
@@ -105,7 +106,7 @@ fun rememberLife(): LifeState? {
 /** "La tua vita in italiano": twenty-five moments, from the first coffee to speaking in public. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LifeScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit) {
+fun LifeScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit, onLetter: () -> Unit = {}) {
     val state = rememberLife()
     Scaffold(topBar = { LifeBar("La tua vita in italiano", onBack) }) { padding ->
         if (state == null) {
@@ -123,6 +124,7 @@ fun LifeScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             state.next?.let { NextCard(it) { onOpen(it.moment.id) } }
+            LetterCard(state, onLetter)
             val byId = state.steps.associateBy { it.moment.id }
             state.book.chapters.forEach { chapter ->
                 Column(Modifier.padding(top = 12.dp)) {
@@ -161,6 +163,65 @@ private fun NextCard(step: LifeStep, onOpen: () -> Unit) {
             Text("Il prossimo", style = MaterialTheme.typography.titleSmall)
             Text(step.moment.title, style = MaterialTheme.typography.titleLarge)
             Text(todo(step), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** How much of the letter can be read in Italian. */
+private fun letterCount(parts: List<LetterPart>): String {
+    val open = parts.count { it.open }
+    return if (open == parts.size) "All of it is in Italian now." else "$open of ${parts.size} parts are in Italian. The rest changes as you go."
+}
+
+@Composable
+private fun LetterCard(state: LifeState, onLetter: () -> Unit) {
+    OutlinedCard(onClick = onLetter, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Una lettera dal futuro", style = MaterialTheme.typography.titleLarge)
+            Text("From you, a few years from now. " + letterCount(Life.letter(state.book, state.steps)), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** The letter from the future: every part in Italian once its moment is within reach, in English until then. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LifeLetterScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit) {
+    val container = LocalAppContainer.current
+    val state = rememberLife()
+    var english by rememberSaveable { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { container.tts.stop() } }
+    Scaffold(topBar = { LifeBar("Una lettera dal futuro", onBack) }) { padding ->
+        if (state == null) {
+            Box(Modifier.fillMaxSize().padding(padding)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            return@Scaffold
+        }
+        val parts = Life.letter(state.book, state.steps)
+        val next = parts.firstOrNull { !it.open }
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(letterCount(parts), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { english = !english }) { Text(if (english) "Hide the English" else "Show the English too") }
+            parts.forEach { part ->
+                if (part.open) {
+                    Row(verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f).padding(top = 10.dp)) {
+                            LookupText(part.text.it, style = MaterialTheme.typography.titleMedium)
+                            if (english) Text(part.text.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                        }
+                        SpeakerButton(part.text.it)
+                    }
+                } else {
+                    Text(part.text.en, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Only the first one still closed says what opens it: a button under each would drown the letter.
+                    val moment = part.moment
+                    if (part === next && moment != null) {
+                        OutlinedButton(onClick = { onOpen(moment.id) }, modifier = Modifier.fillMaxWidth()) { Text("Turn this into Italian: ${moment.title}") }
+                    }
+                }
+            }
         }
     }
 }

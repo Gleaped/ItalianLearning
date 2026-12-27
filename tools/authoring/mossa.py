@@ -223,7 +223,7 @@ E in fondo, dentro una busta di plastica perché non prendesse umidità, un'altr
 
 «Nessuno ha mai ripreso.»
 
-Irene la tenne contro la luce. Si vedeva l'ombra di una scritta, ma non si riusciva a leggere. Le sarebbe bastato un dito. Per cinque settimane aveva fatto le mosse di quell'uomo; la mossa vera, l'unica che contava, era lì da trentanove anni.
+Irene la tenne contro la luce. Si vedeva l'ombra di una scritta, ma non si riusciva a leggere. Le sarebbe bastato un dito. Per sette settimane aveva fatto le mosse di quell'uomo; la mossa vera, l'unica che contava, era lì da trentanove anni.
 
 «Non è mia» disse alla fine.
 
@@ -318,7 +318,7 @@ Il motore era spento. Da qualche parte, giù al porto, una nave suonò due volte
 
 Si chinarono tutti e tre sulla scacchiera. Provarono. Ettore aveva torto: le mosse erano undici, e alla settima il nero avrebbe avuto una via d'uscita. Lidia la trovò in meno di un minuto e scoppiò a ridere, una risata bassa e lunghissima, che a un certo punto divenne un'altra cosa e poi tornò a essere una risata.
 
-«Avrei vinto io» annunciò all'autobus, asciugandosi gli occhi con il fazzoletto dello sconosciuto. «Che restasse agli atti.»
+«Avrei vinto io» annunciò all'autobus, asciugandosi gli occhi con il fazzoletto dello sconosciuto. «Che resti agli atti.»
 
 Poi guardò la scacchiera ancora un momento. Con due dita prese un pezzo, il più piccolo, un pedone di quelli a cui nessuno bada, e lo spinse avanti di una casella.
 

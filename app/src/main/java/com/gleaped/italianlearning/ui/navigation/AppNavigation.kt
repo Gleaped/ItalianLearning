@@ -84,9 +84,11 @@ import com.gleaped.italianlearning.ui.course.UnitScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarScreen
 import com.gleaped.italianlearning.ui.grammar.GrammarTopicScreen
 import com.gleaped.italianlearning.ui.home.HomeScreen
+import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
 import com.gleaped.italianlearning.ui.life.StoriesScreen
@@ -149,12 +151,14 @@ object Routes {
     const val GROWTH = "growth"
     const val SESSION_END = "session-end"
     const val LIFE = "life"
+    const val LIFE_LETTER = "life-letter"
     const val LIFE_MOMENT = "life/{momentId}"
     /** One conversation, opened from outside its list. */
     const val SCENE = "scene/{sceneId}"
     const val STORIES = "stories"
     const val POSTA = "posta?p={p}"
     const val A_DUE = "a-due"
+    const val PENSIERI = "pensieri"
     const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
@@ -424,7 +428,14 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.LIFE) {
-                    LifeScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.lifeMoment(it)) { launchSingleTop = true } })
+                    LifeScreen(
+                        onBack = { nav.popBackStack() },
+                        onOpen = { nav.navigate(Routes.lifeMoment(it)) { launchSingleTop = true } },
+                        onLetter = { nav.navigate(Routes.LIFE_LETTER) { launchSingleTop = true } },
+                    )
+                }
+                composable(Routes.LIFE_LETTER) {
+                    LifeLetterScreen(onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.lifeMoment(it)) { launchSingleTop = true } })
                 }
                 composable(Routes.LIFE_MOMENT) { entry ->
                     LifeMomentScreen(
@@ -439,6 +450,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.A_DUE) { ADueScreen(onBack = { nav.popBackStack() }) }
+                composable(Routes.PENSIERI) { PensieriScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
                 composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
                     PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } })
                 }
@@ -537,6 +549,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onSay = { go(Routes.say()) },
                             onPosta = { go(Routes.posta()) },
                             onADue = { go(Routes.A_DUE) },
+                            onPensieri = { go(Routes.PENSIERI) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                         )
