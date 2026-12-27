@@ -534,6 +534,14 @@ def capitalise(text: str) -> str:
 # What the Italian says when only part has come across, and when nothing has (Interpreting.common).
 INTERPRET_LINES = ["Sì? E poi?", "Come, scusi?"]
 
+# What anybody with an opinion may say (ArguingEngine.common).
+ARGUE_LINES = [
+    "Mah, non mi convinci.", "Può darsi.", "Dici?", "Non la vedo così.", "Come, scusa?",
+    "Così è troppo facile! Non c'è proprio niente che diresti contro?", "Tutto qui? Spiegati meglio.",
+    "Su questo punto, almeno, mi darai ragione.", "E perché, secondo te?", "Dammi almeno una ragione.", "Fammi un esempio.",
+    "Ma a te è mai successo?", "E allora tu che cosa proponi?", "E tu, come faresti?",
+]
+
 DESCRIBE_LINES = [
     "Dimmi, che cosa cerchi?", "E adesso, che cosa cerchi?", "Ma allora lo sai già!", "Prova a dirmelo con altre parole.",
     "Mi arrendo! Che cos'è?", "Come, scusa?", "E a che cosa serve?", "Dove si trova, di solito?", "Com'è fatto?", "Di che cosa è fatto?",
@@ -621,6 +629,22 @@ def collect_practice(out: Lines):
             elif line.startswith(">"):
                 for model in fields[2:]:
                     out.add(model)
+    # Non sono d'accordo: everything the other says, in their own voice, and the two good arguments (ArguingEngine.parse).
+    f = practice / "opinions.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                for common in ARGUE_LINES:
+                    out.add(common, voice)
+            elif fields[0] in ("o", "c", "e"):
+                out.add(fields[1], voice)
+            elif fields[0] == "r":
+                out.add(fields[2], voice)
+            elif fields[0] == "m":
+                out.add(fields[1])
     # Dillo con altre parole: the words take turns between the woman and the man who guess (Describing.kt).
     f = practice / "describe.txt"
     if f.exists():

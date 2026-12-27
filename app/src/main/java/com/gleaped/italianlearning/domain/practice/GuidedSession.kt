@@ -55,6 +55,7 @@ data class SessionStep(
             "asking" to "You ask, they answer",
             "describe" to "Describe a word you don't have",
             "interpret" to "Speak for a friend who has no Italian",
+            "argue" to "Hold the other opinion: a reason, an example, sì però",
             "moves" to "Steer the talk: agree, break in, take your leave",
             "rapid" to "Change sentences at speed",
             "reactions" to "React to what people tell you",
