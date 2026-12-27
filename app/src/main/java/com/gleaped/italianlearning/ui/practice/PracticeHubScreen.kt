@@ -1,6 +1,12 @@
 package com.gleaped.italianlearning.ui.practice
 
+import android.content.Context
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.core.content.edit
+import com.gleaped.italianlearning.domain.practice.HubTurns
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -117,6 +123,7 @@ fun PracticeHubScreen(
     onOpenRule: (topicId: String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
+    val context = LocalContext.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
     val overview by vm.overview.collectAsStateWithLifecycle()
     val o = overview
@@ -258,19 +265,38 @@ fun PracticeHubScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
-            val first = drills.firstOrNull()
+            // Where many activities stand behind one door, each gets its turn as the one proposed.
+            val many = door == PracticeDoor.SPEAK || door == PracticeDoor.READ
+            val opened = remember { HubOpened(context) }
+            // Read once as the door opens: back from a round, the next in line is proposed.
+            val lastOpened = remember(door) { opened.all() }
+            val turn = if (many) HubTurns.next(drills.map { it.title }, lastOpened) else null
+            val first = drills.firstOrNull { it.title == turn } ?: drills.firstOrNull()
+            val noted: (Drill) -> Drill = { d -> if (many) d.copy(onOpen = { opened.note(HubTurns.key(d.title), LocalDate.now().toEpochDay()); d.onOpen() }) else d }
             if (first == null) {
                 Text("Niente da ripassare.", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 4.dp))
                 Text("Nothing to go over right now.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
             } else {
-                RecommendedCard(first)
+                RecommendedCard(noted(first))
             }
             if (drills.size > 1) {
                 Text("Scegli tu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    drills.drop(1).forEachIndexed { i, drill ->
-                        if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                        DrillRow(drill)
+                val rest = drills.filter { it !== first }.map(noted)
+                val groups = if (many && rest.size > LONG_LIST) rest.groupBy { HubTurns.groupOf(it.title) } else mapOf(null to rest)
+                groups.forEach { (group, inGroup) ->
+                    if (group != null) {
+                        Text(
+                            group.italian,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 4.dp).semantics { heading() },
+                        )
+                    }
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        inGroup.forEachIndexed { i, drill ->
+                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                            DrillRow(drill)
+                        }
                     }
                 }
             }
@@ -298,6 +324,18 @@ fun PracticeHubScreen(
             }
         }
     }
+}
+
+/** A list longer than this is read in groups. */
+private const val LONG_LIST = 6
+
+/** The day each activity was last opened from Pratica, on this phone. */
+private class HubOpened(context: Context) {
+    private val prefs = context.applicationContext.getSharedPreferences("hub_opened", Context.MODE_PRIVATE)
+
+    fun all(): Map<String, Long> = prefs.all.mapNotNull { (title, day) -> (day as? Long)?.let { title to it } }.toMap()
+
+    fun note(title: String, day: Long) = prefs.edit { putLong(title, day) }
 }
 
 /** One door: a name, what is behind it, and nothing else. */
