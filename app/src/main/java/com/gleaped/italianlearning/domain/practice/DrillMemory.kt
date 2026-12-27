@@ -22,6 +22,9 @@ enum class MemoryDrill(val key: String) {
     OPINIONS("opinioni"),
     /** A raffica: whole patterns, right when most of the eight sentences were. */
     RAPID("raffica"),
+    LIVE("live"),
+    SMALL("small"),
+    TABLE("table"),
     /** Coniuga: only forms once missed are remembered (the drill is endless), keyed by [VerbDrill.key]. */
     VERBS("verb"),
 }

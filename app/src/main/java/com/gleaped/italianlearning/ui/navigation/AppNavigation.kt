@@ -87,6 +87,8 @@ import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lookup.LookupScreen
 import com.gleaped.italianlearning.ui.lookup.WordEntryScreen
 import com.gleaped.italianlearning.ui.lookup.WordLookupHost
+import com.gleaped.italianlearning.ui.reading.SharedIn
+import com.gleaped.italianlearning.ui.reading.SharedWordLookup
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
 import com.gleaped.italianlearning.ui.settings.SettingsScreen
@@ -133,6 +135,13 @@ object Routes {
     const val RAPID = "rapid"
     const val FREE_TALK = "free-talk"
     const val DICTOGLOSS = "dictogloss"
+    const val LIVE = "live"
+    const val REAL = "real"
+    const val OVERHEARD = "overheard"
+    const val SMALL = "small"
+    const val TABLE = "table"
+    const val EAR_TEST = DayPlan.EAR_TEST_ROUTE
+    const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
     const val RADIO = "radio"
@@ -397,6 +406,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             // Long-press an Italian word on any screen to look it up.
             CompositionLocalProvider(LocalOnSessionStep provides onStep) {
             WordLookupHost {
+            SharedWordLookup()
             NavHost(navController = nav, startDestination = Routes.TODAY, modifier = Modifier.weight(1f)) {
                 composable(Routes.TODAY) {
                     HomeScreen(
@@ -438,6 +448,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onOpenConversation = { nav.navigate(Routes.CONVERSATION) { launchSingleTop = true } },
                         onOpenDiary = { nav.navigate(Routes.DIARY) { launchSingleTop = true } },
                         onOpenGrowth = { nav.navigate(Routes.GROWTH) { launchSingleTop = true } },
+                        onOpenEarTest = { nav.navigate(Routes.EAR_TEST) { launchSingleTop = true } },
                     )
                 }
                 composable(Routes.GROWTH) {
@@ -502,8 +513,52 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onRapid = { go(Routes.RAPID) },
                             onFreeTalk = { go(Routes.FREE_TALK) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
+                            onLive = { go(Routes.LIVE) },
+                            onOutside = { go(Routes.OUTSIDE) },
+                            onReal = { go(Routes.REAL) },
+                            onOverheard = { go(Routes.OVERHEARD) },
+                            onSmall = { go(Routes.SMALL) },
+                            onTable = { go(Routes.TABLE) },
+                            onEarTest = { go(Routes.EAR_TEST) },
                         )
                     }
+                }
+                composable(Routes.OUTSIDE) {
+                    com.gleaped.italianlearning.ui.reading.OutsideScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.OVERHEARD) {
+                    com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
+                }
+                composable(Routes.REAL) {
+                    com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.TABLE) {
+                    com.gleaped.italianlearning.ui.practice.TableScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.TABLE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.EAR_TEST) {
+                    com.gleaped.italianlearning.ui.practice.EarTestScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.EAR_TEST) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.SMALL) {
+                    com.gleaped.italianlearning.ui.practice.SmallWordsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.SMALL) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.LIVE) {
+                    com.gleaped.italianlearning.ui.practice.LiveScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.LIVE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.DICTOGLOSS) {
                     com.gleaped.italianlearning.ui.practice.DictoglossScreen(
@@ -826,6 +881,11 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             }
             }
           }
+            val shared by SharedIn.waiting.collectAsStateWithLifecycle()
+            LaunchedEffect(shared) {
+                // The screen itself takes the text; a single word is looked up where one is.
+                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(if (shared?.audio != null) Routes.OVERHEARD else Routes.OUTSIDE) { launchSingleTop = true } }
+            }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {
                 val link = deepLink ?: return@LaunchedEffect
@@ -834,6 +894,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     when (val target = link.target) {
                         ReminderTarget.Today -> nav.navigateTopLevel(Routes.TODAY)
                         ReminderTarget.Review -> nav.navigateTopLevel(Routes.REVIEW)
+                        ReminderTarget.Overheard -> nav.navigate(Routes.OVERHEARD) { launchSingleTop = true }
                         ReminderTarget.Lookup -> nav.navigate(Routes.LOOKUP) { launchSingleTop = true }
                         ReminderTarget.Conversations -> nav.navigate(Routes.CONVERSATION) { launchSingleTop = true }
                         is ReminderTarget.Lesson -> nav.navigate(Routes.lesson(target.unitId, target.lessonId)) {

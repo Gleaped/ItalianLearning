@@ -1,0 +1,427 @@
+# "A tavola": the same family at the table all year round, four to six people talking at once.
+# @ id | level | title | when and why, in English
+# a: Giulia   b: Marco, her husband   c: nonno Aldo   d: Rosa, Giulia's mother   e: Chiara, Giulia's friend   f: zio Dino
+# ? question  = right  - wrong (several questions each)
+# > what somebody at the table asks you at the end, spoken by the voice before it (d> ...)
+# ~ two answers you could give    ! what there was to hear
+
+@ tav-a1-1 | A1 | La cena del venerdì | Friday evening. Rosa has cooked, and everybody sits down.
+d: A tavola! È pronto!
+b: Arrivo! Che buon profumo.
+c: Che cosa c'è da mangiare?
+d: Pasta al forno, papà.
+c: Ah, bene. Io ho fame.
+a: Mamma, io oggi non mangio la carne.
+d: Per te c'è la pasta con le verdure.
+a: Grazie, mamma.
+f: E il vino? Dov'è il vino?
+b: È in cucina. Lo prendo io.
+c: Per me solo acqua, grazie.
+f: Papà, un bicchiere piccolo!
+c: No, no. Domani vado dal medico.
+? What does Rosa bring to the table?
+= Baked pasta
+- Meat and potatoes
+- Vegetable soup
+? Who does not eat meat today?
+= Giulia
+- Marco
+- Nonno Aldo
+? Why does nonno Aldo drink water?
+= He is seeing the doctor tomorrow
+- There is no wine left
+- He does not like the wine that Marco brought
+d> E tu, che cosa bevi?
+~ Un po' di vino, grazie.
+~ Per me acqua, per favore.
+! *Lo prendo io*: the little *lo* is the wine. *Da mangiare* after *che cosa c'è*: what is there to eat.
+
+@ tav-a1-2 | A1 | Il compleanno di Giulia | Giulia turns thirty-two. Cake, presents and a phone that rings.
+e: Tanti auguri, Giulia!
+a: Chiara! Grazie! Vieni, siediti qui.
+e: Questo è per te. È un libro.
+a: Che bello! Grazie mille.
+c: Quanti anni hai, Giulia?
+a: Trentadue, nonno.
+c: Trentadue! Sei una bambina.
+b: Ecco la torta! È al cioccolato.
+f: L'hai fatta tu, Marco?
+b: No, l'ho comprata in pasticceria.
+d: Un attimo, il telefono. Pronto? Sì, siamo tutti qui.
+a: Chi è, mamma?
+d: È tua zia. Dice auguri!
+f: Dai, Giulia, le candeline!
+? What is Chiara's present?
+= A book
+- A cake
+- A telephone
+? Where does the cake come from?
+= Marco bought it at a pastry shop
+- Marco made it at home last night
+- Rosa made it this morning
+? Who is on the phone?
+= Giulia's aunt
+- A friend of Chiara's
+- Somebody from the pastry shop
+a> E tu, quando fai gli anni?
+~ Il dieci maggio.
+~ A novembre, il ventidue.
+! *L'hai fatta tu?* and *l'ho comprata*: the *l'* is the cake, and both sound like one word.
+
+@ tav-a2-1 | A2 | Dove andiamo in vacanza? | A Sunday lunch in May. Everybody wants to go somewhere else.
+b: Allora, quest'estate dove si va?
+a: Al mare, no? Come sempre.
+f: Ancora al mare? Io andrei in montagna.
+d: In montagna piove.
+f: Ma non è vero! L'anno scorso ha fatto bello per due settimane.
+c: Io resto a casa. Ho l'orto.
+a: Nonno, l'orto lo guarda la vicina.
+c: La vicina? Quella mi fa morire i pomodori.
+b: E se facciamo una settimana per uno? Prima il mare, poi la montagna.
+d: E chi paga?
+b: Eh. Dividiamo.
+a: Io però ho solo dieci giorni ad agosto.
+f: Allora sentite, dieci giorni tutti insieme, e scelgo io.
+d: Tu? L'ultima volta che hai scelto tu, siamo finiti in un albergo senza bagno.
+f: Il bagno c'era! Era in corridoio.
+? Who would like to go to the mountains?
+= Zio Dino
+- Marco
+- Rosa
+? Why does nonno Aldo want to stay at home?
+= He does not trust the neighbour with his tomatoes
+- He is afraid it will rain
+- He has spent all his money on the garden
+? What was wrong with the hotel Dino chose?
+= The bathroom was in the corridor
+- It was too far from the sea
+- It was dirty and cost far too much
+? How long does Giulia have in August?
+= Ten days
+- One week
+- Two weeks
+f> Tu che dici, mare o montagna?
+~ Io preferisco il mare, mi dispiace!
+~ Montagna, così stiamo al fresco.
+! *Dove si va?* means where are *we* going. *Quella mi fa morire i pomodori*: *quella* for a person is not polite, and *mi* says they are his tomatoes.
+
+@ tav-a2-2 | A2 | La casa nuova | Giulia and Marco have found a flat. The family has opinions.
+a: Allora, l'abbiamo vista. È bellissima.
+d: Quante camere?
+a: Due, più la cucina. E un balcone grande così.
+c: A che piano?
+b: Al quarto.
+c: Con l'ascensore?
+b: Ehm. No.
+c: Allora non vi vengo a trovare.
+a: Nonno, ti portiamo su noi!
+f: E quanto vi chiedono?
+b: Ottocento al mese, più le spese.
+f: Ottocento? Senza ascensore? È troppo.
+e: Guarda che in centro è poco. Io ne pago novecento per una stanza e mezza.
+d: Ma la cucina è grande? Ci sta un tavolo?
+a: Ci sta, mamma. Per sei persone.
+d: Allora prendetela.
+? What does nonno Aldo not like about the flat?
+= It is on the fourth floor without a lift
+- It has two rooms and a very small kitchen
+- It is too far from the centre
+? Who thinks the rent is not high at all?
+= Chiara
+- Zio Dino
+- Marco
+? What convinces Rosa?
+= A table for six fits in the kitchen
+- The balcony is large and full of sun
+- The rent is low
+b> E tu, a che piano abiti?
+~ Al secondo, ma c'è l'ascensore.
+~ Al piano terra, per fortuna.
+! *Ci sta*: it fits. *Ne pago novecento*: *ne* is the euros. *Grande così* comes with the hands.
+
+@ tav-a2-3 | A2 | Pasqua dai nonni | Easter lunch goes on, and on.
+d: Chi vuole ancora un po' di agnello?
+b: Io no, grazie, sono pieno.
+d: Ma se non hai mangiato niente!
+b: Rosa, ne ho presi tre piatti.
+c: Quando ero giovane io, a Pasqua si mangiava fino alle sei.
+f: E poi si dormiva fino a martedì.
+a: Nonno, racconta della capra!
+c: Quale capra?
+a: Dai, quella che è entrata in chiesa.
+c: Ah! Era il cinquantotto. Il prete parlava, e questa capra è arrivata fino all'altare.
+e: No! E il prete?
+c: Il prete ha detto: almeno lei è venuta.
+e: Bellissima!
+d: Sì, sì, bella la capra. Ma il dolce lo mangiate, vero?
+b: Rosa, abbi pietà.
+? How much has Marco eaten?
+= Three plates
+- Almost nothing
+- One small piece
+? What happened in church when nonno Aldo was young?
+= A goat walked up to the altar
+- The priest fell asleep
+- A goat ate the flowers at the altar
+? What did the priest mean?
+= Many people had not come to church
+- A goat at Easter brings luck to everybody
+- The goat was his own
+d> Tu lo mangi un pezzo di dolce, vero?
+~ Sì, ma piccolo piccolo, per favore.
+~ Grazie, magari fra dieci minuti.
+! *Ma se non hai mangiato niente!* This *se* is a protest, not an if. *Si mangiava*, *si dormiva*: what people used to do.
+
+@ tav-b1-1 | B1 | Chi porta il nonno? | Nonno Aldo has an appointment on Thursday, and nobody has time.
+d: Giovedì alle tre papà ha la visita dall'oculista. Chi lo porta?
+f: Io giovedì sono a Bologna, te l'avevo detto.
+d: A me non hai detto niente.
+f: Come no! Sabato, al telefono.
+a: Io potrei, ma dovrei uscire prima dal lavoro, e il capo già mi guarda storto.
+c: Guardate che ci vado da solo. L'autobus lo so prendere.
+d: Papà, con le gocce negli occhi poi non ci vedi.
+c: Ci vedo benissimo.
+b: Va be', ce lo porto io. Giovedì lavoro da casa.
+d: Sei un tesoro. Alle due e mezza, però, che poi c'è traffico.
+c: Le due e un quarto. In ritardo non ci sono mai arrivato in vita mia.
+f: Al tuo matrimonio sì!
+c: Quella era tua madre.
+? Why can't Dino take his father?
+= He will be in Bologna
+- He has to work from home that day
+- His car is at the garage
+? Why should nonno Aldo not go alone?
+= After the eye drops he won't see well
+- He does not know the bus
+- He gets lost easily in the city centre
+? Who takes him in the end?
+= Marco
+- Giulia
+- Rosa
+? Who was late at the wedding, according to the grandfather?
+= The bride
+- The priest
+- He himself
+c> E tu, ci arrivi puntuale, agli appuntamenti?
+~ Quasi sempre. Diciamo cinque minuti dopo.
+~ Io sì, sono sempre in anticipo.
+! *Mi guarda storto*: gives me dirty looks. *Ce lo porto io*: *ce* there, *lo* him. *Che poi c'è traffico*: this *che* means because.
+
+@ tav-b1-2 | B1 | Il segreto di Chiara | Dinner with friends. Chiara has news and cannot keep it to herself.
+a: Chiara, sei strana stasera. Che hai?
+e: Io? Niente. Mi passi il pane?
+b: Ha la faccia di una che ha vinto alla lotteria.
+e: Ma va'. Magari.
+f: S'è fidanzata, te lo dico io.
+e: Dino, non mi sono fidanzata. Anzi.
+a: Anzi che? Dai, non farti pregare.
+e: E va bene. Mi hanno presa. A Lisbona. Parto a settembre.
+a: No! Il posto nello studio? Ma è quello che volevi!
+e: Lo so. Non l'ho ancora detto a nessuno, i miei non lo sanno.
+b: Bisogna brindare!
+d: E la casa? E il gatto?
+e: Ecco, a proposito del gatto. Giulia...
+a: Ah, adesso ho capito perché hai portato il vino buono.
+? What is Chiara's news?
+= She has got a job in Lisbon
+- She is engaged
+- She has won some money in the lottery
+? Who does not know yet?
+= Chiara's parents
+- Giulia and Marco
+- The people at the office
+? What does Chiara want from Giulia?
+= That she takes the cat
+- That she comes along to Lisbon
+- That she lends her some money
+? How does Giulia guess?
+= Chiara has brought a good wine
+- Chiara has not eaten anything
+- Marco had told her before dinner
+a> Tu lo terresti, il gatto di Chiara?
+~ Volentieri, ma i gatti mi fanno starnutire.
+~ Per qualche mese sì, perché no?
+! *Anzi* turns the last thing round: not engaged, quite the opposite. *Magari* alone: I wish. *Mi hanno presa*: they took me, I got it.
+
+@ tav-b1-3 | B1 | La ricetta della nonna | Three people in the kitchen, and three ways to make ragù.
+b: Oggi il ragù lo faccio io. Aldo, mi dici come lo faceva tua moglie?
+c: Ci metteva la carota, la cipolla e il sedano.
+d: Il sedano no, papà. La mamma il sedano non ce lo metteva.
+c: Come non ce lo metteva? L'ho mangiato per cinquant'anni!
+d: E per cinquant'anni non te ne sei accorto.
+f: L'importante è il vino. Rosso.
+d: Bianco.
+f: Rosso, Rosa! Il bianco è per il pesce.
+b: Scusate, io ho la padella sul fuoco. Rosso o bianco?
+d: Bianco. E poi tre ore, piano piano.
+b: Tre ore? Ma sono le undici e mezza!
+a: Io intanto ordino le pizze.
+c: La nonna si rivolta nella tomba.
+? What do Aldo and Rosa disagree about?
+= Whether there was celery in it
+- How much meat goes in
+- Who taught the grandmother the recipe
+? Which wine does Rosa put in the ragù?
+= White
+- Red
+- None
+? Why does Giulia talk about pizza?
+= The ragù needs three hours and it is late
+- The meat has burnt
+- Nobody likes ragù
+b> Aiutami tu: vino rosso o bianco?
+~ Io ci metto il rosso, ma non dirlo a Rosa.
+~ Bianco. Con Rosa non si discute.
+! *Il sedano non ce lo metteva*: the thing first, then *ce lo* takes it up again. *Si rivolta nella tomba*: she is turning in her grave.
+
+@ tav-b2-1 | B2 | La casa al mare | Aldo wants to sell the old house by the sea. Lunch goes quiet, then loud.
+c: Ho deciso. La casa al mare la vendo.
+d: Come, la vendi? E quando ce l'avresti detto?
+c: Adesso. Ve lo sto dicendo adesso.
+f: Papà, scusa, ma quella casa è anche nostra.
+c: Tua? Tu non ci metti piede da quattro anni.
+f: Perché ho lavorato! E comunque il tetto chi l'ha pagato?
+d: Ah, ci risiamo col tetto.
+a: Non potremmo affittarla? Così almeno le spese se le paga da sola.
+b: Con quello che chiedono ad agosto, in due anni il tetto te lo rifai.
+f: Ecco, bravo. Uno che ragiona.
+c: E chi ci va a cambiare le lenzuola ai turisti? Io? A ottantaquattro anni?
+d: Papà, non è per le lenzuola. È che lì c'è ancora la roba della mamma.
+c: Appunto.
+d: Appunto cosa?
+c: Appunto non ci riesco più, a entrare. Va bene?
+a: Nonno. Non devi decidere oggi.
+? Why does Aldo really want to sell?
+= It hurts him to go into the house
+- He needs the money to repair the roof
+- He is tired of the tourists
+? What does Dino keep coming back to?
+= That he paid for the roof
+- That nobody told him in time
+- That he wants to live there
+? Who proposes letting the house?
+= Giulia
+- Marco
+- Rosa
+? What does Rosa mean by "ci risiamo col tetto"?
+= We have heard this many times
+- The roof is leaking again after the rain
+- We must repair it together
+a> Tu che faresti, al posto suo?
+~ Aspetterei un anno prima di decidere.
+~ La terrei, ma capisco che per lui è difficile.
+! *E quando ce l'avresti detto?* The conditional is a reproach. *Appunto* first looks like agreement, and then it is not. *La casa al mare la vendo*: said twice, for weight.
+
+@ tav-b2-2 | B2 | Referendum a tavola | They want to close the square to cars. Dino has a shop there.
+b: Avete visto? Vogliono chiudere la piazza alle macchine.
+a: Era ora!
+f: Era ora un corno. E il negozio? I clienti da dove mi arrivano, col paracadute?
+e: A piedi, Dino. Come in tutta Europa.
+f: Eh, in tutta Europa. La signora Pina ha novant'anni e la spesa se la porta in spalla.
+d: Su questo non ha tutti i torti.
+e: Ma la signora Pina il permesso ce l'avrebbe, l'hanno scritto.
+f: Sulla carta. Poi voglio vedere.
+b: A Pontevedra l'hanno fatto, e i negozi lavorano più di prima.
+f: E io mi trasferisco a Ponte quello che è!
+c: Quando ero ragazzo io, la piazza era senza macchine.
+a: Visto? Il nonno è moderno.
+c: Non c'erano macchine perché non c'erano soldi.
+f: Ecco. Grazie, papà.
+? What does Dino fear?
+= Fewer customers for his shop
+- Higher taxes
+- That he will have to move house
+? Who partly agrees with Dino?
+= Rosa
+- Chiara
+- Giulia
+? What does Chiara say about signora Pina?
+= She would get a permit
+- She should move
+- She never goes shopping
+? What does the grandfather's last remark do?
+= It takes the point away from Giulia
+- It proves that closing the square would work
+- It says that the past was better
+e> E tu, la chiuderesti la piazza?
+~ Sì, ma darei un permesso a chi abita lì.
+~ Non so, bisognerebbe provare per qualche mese.
+! *Era ora un corno*: a friend's rude way to say not at all. *Non ha tutti i torti*: Rosa half agrees. *Poi voglio vedere*: I don't believe it.
+
+@ tav-c1-1 | C1 | La predica di Natale | Christmas dinner. Everything is said politely, and nothing is meant that way.
+d: No, no, state comodi. Faccio tutto io, come sempre.
+a: Mamma, te l'ho chiesto tre volte se ti serviva una mano.
+d: E io infatti non ho detto niente.
+f: Ottimo, questo brodo. Leggero.
+d: Leggero.
+f: Nel senso buono! Delicato.
+b: A me piace così. Quello di mia madre, per dire, è più carico, ma così si sente meglio il tortellino.
+d: Ah, quello di tua madre è più carico.
+a: Marco, mangia.
+c: Io ci avrei messo un pizzico di sale.
+d: Papà, il sale te l'ha tolto il medico.
+c: Il medico a Natale non c'è.
+e: Rosa, lo dico da ospite: io un brodo così me lo sogno.
+d: Vedi? C'è chi le cose le apprezza. Chiara, cara, un altro mestolo.
+e: Ma, veramente, sarei a posto così.
+d: Un mestolino.
+? What does Rosa want to be told at the start?
+= That nobody helps her, and they should notice
+- That she would rather be left alone
+- That dinner is late, and that it is all Giulia's fault
+? What mistake does Marco make?
+= He compares the broth with his mother's
+- He asks for more salt
+- He says that he is not hungry any more
+? How does Dino try to save himself?
+= He says that light was meant as praise
+- He blames the doctor
+- He asks for a second plate
+? What happens to Chiara because of her compliment?
+= She has to eat more than she wants
+- Rosa gives her the recipe
+- She is asked to help in the kitchen
+d> E a te, com'è il brodo? Sinceramente.
+~ Squisito. Non cambierei niente.
+~ Buonissimo, davvero. Però basta così, che scoppio.
+! *Leggero*, repeated by Rosa, is no longer a compliment. *E io infatti non ho detto niente* says exactly the opposite. *Sarei a posto così*: a soft no, too soft for Rosa.
+
+@ tav-c1-2 | C1 | L'ultimo a sapere le cose | Somebody was seen at an estate agent's, and somebody else has talked.
+f: Allora, a quando il trasloco?
+a: Quale trasloco?
+f: Ah. Niente, niente. Mi sarò confuso.
+d: Quale trasloco, Giulia?
+b: Rosa, non è come sembra.
+d: Non sembra niente, se nessuno mi dice niente.
+a: Dino, ma tu chi te l'ha detto?
+f: Io non c'entro! È Chiara che vi ha visti uscire dall'agenzia.
+e: Scusa, ma io l'avevo raccontato a te come una cosa carina, mica perché la mettessi in piazza.
+b: Volevamo dirvelo a cose fatte. È solo un'idea, per ora.
+d: Un'idea dove?
+a: Torino.
+d: Torino. E certo. Mica dietro l'angolo, no, Torino.
+c: A Torino ci ho fatto il militare. Bella città. Fredda.
+d: Papà, non ti ci mettere anche tu.
+c: Rosa, i figli vanno. Tu a vent'anni volevi andare in Argentina.
+d: E infatti sono rimasta qui.
+c: E me l'hai rinfacciato per quarant'anni.
+? How did the news get out?
+= Chiara told Dino, and Dino could not keep quiet
+- Rosa saw them at the agency
+- The agency rang at Rosa's
+? What did Giulia and Marco want to do?
+= Tell the family once everything was settled
+- Leave without telling anyone
+- Ask Rosa for advice before looking further
+? What is Rosa most hurt about?
+= That she is the last to know
+- That Torino is cold
+- That Chiara was there
+? Why does Aldo bring up Argentina?
+= To remind Rosa that she once wanted to leave too
+- To suggest that the whole family should move there
+- To change the subject
+c> Tu ce l'hai, la famiglia lontana?
+~ Sì, e la distanza si sente, soprattutto la domenica.
+~ No, stanno tutti a dieci minuti, nel bene e nel male.
+! *Mica perché la mettessi in piazza*: not so that you would tell the whole town. *Mi sarò confuso*: I must have got it wrong, and nobody believes him. *A cose fatte*: when it is all settled. *Non ti ci mettere anche tu*: don't you start.

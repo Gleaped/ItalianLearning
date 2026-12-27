@@ -71,6 +71,13 @@ class VoicePack(context: Context) {
         return known[AudioKey.key(text, voice) + ".m4a"]
     }
 
+    /** Any [count] recordings as long as a sentence. */
+    fun some(count: Int): List<File> {
+        val files = known.values.toList()
+        if (files.isEmpty()) return emptyList()
+        return generateSequence { files.random() }.take(count * 40).filter { it.length() > SENTENCE_BYTES }.distinct().take(count).toList()
+    }
+
     /** The sample line in [voice]: from its pack, else the short copy inside the app, so it can be heard before the download. */
     fun sampleOf(voice: RecordedVoice): File? = fileFor(RecordedVoices.SAMPLE, voice.code) ?: runCatching {
         val name = AudioKey.key(RecordedVoices.SAMPLE, voice.code) + ".m4a"
@@ -193,6 +200,9 @@ class VoicePack(context: Context) {
     private companion object {
         /** Kept in each pack's folder: the server's tag of the recordings in it. */
         const val VERSION_FILE = "version.txt"
+
+        /** A recording of about three seconds. */
+        const val SENTENCE_BYTES = 20_000L
     }
 }
 
