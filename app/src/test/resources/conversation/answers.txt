@@ -1,0 +1,175 @@
+# What learners may say to the callers of "Pronto?" and to the two of "In compagnia": scene|turn|words|how the answer to it begins.
+nino|0|sì, per quattro persone|Perfetto
+nino|0|sì sono io|Perfetto
+nino|1|alle nove va bene|Grazie mille
+nino|1|mmm è un po' tardi|Mi dispiace
+nino|1|non c'è un tavolo alle otto?|Mi dispiace
+nino|2|fuori se possibile|Bella idea
+nino|2|vorrei stare dentro|Va bene, dentro
+nino|3|sì, un bambino di tre anni|Che bello
+nino|3|no solo adulti|Va bene, quattro
+luca|0|no, non mi disturbi|Meno male
+luca|0|sto lavorando|Allora faccio subito
+luca|1|sì, vengo volentieri|Che bello
+luca|1|che bella idea, certo|Che bello
+luca|1|purtroppo sabato sono a Milano, non posso|Oh no
+luca|2|porto una bottiglia di vino|Perfetto
+luca|2|certo, che cosa vuoi?|Perfetto
+luca|3|vengo in autobus|Bene, l'autobus
+luca|3|in macchina|Allora attenzione
+dentista|0|sì, mi dica|Bene
+dentista|1|va bene, venerdì alle undici|Benissimo
+dentista|1|venerdì mattina non posso, lavoro|Allora c'è posto
+dentista|1|preferisco il pomeriggio|La sera c'è
+dentista|3|no, sono già venuto l'anno scorso|Perfetto, allora ha già
+dentista|3|sì è la prima volta|Allora porti
+mamma|0|sto bene grazie e lei?|Che bella
+mamma|0|sono un po' stanco|Oh, povera
+mamma|1|no, non è qui|E dove sarà
+mamma|1|sì, è qui con me|Ah, meno male
+mamma|2|grazie, vengo volentieri|Ecco
+mamma|2|stasera non posso, mi dispiace|Allora te ne metto
+mamma|3|sì, mi piace molto|Meno male
+mamma|3|non posso, sono allergico|Allora per te
+pacco|0|sì, sono a casa, arrivo|Ah, forse
+pacco|0|no, sono al lavoro|Eh, lo immaginavo
+pacco|1|sì, è giusto|Bene, almeno
+pacco|1|no, è il numero 54|Allora ho sbagliato
+pacco|2|può lasciarlo al bar|Perfetto, suono
+pacco|2|al vicino, per favore|Perfetto, suono
+pacco|2|scendo subito|La aspetto
+pacco|2|può tornare domani?|Domani ripasso
+collega|0|sì certo, dimmi|Grazie, sei
+collega|0|non adesso, sto cucinando|Capisco
+collega|1|nessun problema, ci sono|Meno male
+collega|1|alle nove è impossibile per me|Allora comincio
+collega|2|è quasi pronta|Fantastico
+collega|2|non ancora, la finisco domani|Non ti preoccupare
+collega|3|conosco un ristorante vicino alla stazione|Ottima
+collega|3|non lo so|Allora chiedo
+vicino|0|sì, sto facendo la doccia|Ecco
+vicino|0|no, sono fuori casa|Strano
+vicino|1|sì, controllo subito|Grazie
+vicino|1|non sono a casa|Allora mi dica
+vicino|2|non lo so, dov'è?|Dietro la porta
+vicino|2|sì, l'ho trovato|Ecco, lo chiuda
+vicino|3|lo chiami lei, grazie|Va bene, gli dico
+vicino|3|lo chiamo io|Allora le mando
+vinto|1|sì, sono pronto|Ecco lo spirito
+vinto|1|ho paura di sbagliare|Non abbia
+vinto|2|piazza San Marco|Esatto
+vinto|2|non lo so|Le do un aiuto
+vinto|3|con mia moglie|Che bello
+vinto|3|da solo|Senza nessuno
+invito|0|no, niente di speciale|Perfetto
+invito|0|sto mangiando|Allora fai
+invito|1|volentieri, che bello|Grande
+invito|1|le sette è troppo presto per me|Lo so, è presto
+invito|1|domenica non posso|Ma dai
+invito|2|sì, ho una macchina|Perfetto
+invito|2|no, non ho la macchina|Allora chiedo
+invito|3|porto un'insalata|Buonissimo
+invito|3|non so cucinare|Allora porta
+banca|0|chi parla? quale banca?|È naturale
+banca|1|no, non sono stato io|Come temevo
+banca|2|no, non le do il codice|Guardi
+banca|2|perché ha bisogno del codice?|Guardi
+banca|3|no, chiamo la polizia|Come vuole
+agenzia|0|sì, mi interessa ancora|Bene
+agenzia|0|no, ho già trovato una casa|Peccato
+agenzia|1|no, non è un problema per me|Ottimo
+agenzia|1|sì, ho una valigia pesante|Capisco
+agenzia|2|è troppo caro, massimo ottocento|Provo
+agenzia|2|va bene|Perfetto
+agenzia|3|sabato mattina, grazie|Sabato
+agenzia|3|mercoledì va bene|Mercoledì
+giornalista|0|sì, volentieri|La ringrazio
+giornalista|0|non ho molto tempo|Solo tre
+giornalista|1|perché amo la cucina italiana|La bellezza
+giornalista|1|per il mio lavoro|Quindi
+giornalista|1|mia nonna era italiana|Ah, il cuore
+giornalista|2|il congiuntivo|Si consoli
+giornalista|2|gli italiani parlano troppo veloce|Ha ragione
+giornalista|3|parlare tanto e non avere paura|Bel consiglio
+giornalista|3|guardare film italiani|Ottimo
+giornalista|3|studiare un po' ogni giorno|Saggio
+zia|0|sì, certo che mi ricordo|Che memoria
+zia|0|scusi, non mi ricordo|Ma sì, ero
+zia|1|volentieri|Lo sapevo
+zia|1|dipende, a settembre lavoro molto|Ma non ti
+zia|2|posso chiedere ai miei amici|Magnifico
+zia|2|no, è difficile, tutto è caro|Eh, con quello
+zia|3|sì, è il mio, grazie|Allora te lo
+zia|3|no, non è mio|No? Allora
+direttore|0|certo, mi dica|La ringrazio
+direttore|0|scusi, chi è lei?|Ha ragione, mi
+direttore|1|con piacere, è un onore|Mi fa felice
+direttore|1|il mio italiano non è perfetto|È proprio
+direttore|2|avrei bisogno di un microfono|Nessun problema
+direttore|2|vorrei un aiuto con le domande|Volentieri
+direttore|2|no, non ho bisogno di niente|Magari
+pizza|0|per me una pizza|Ecco, due
+pizza|0|preferisco il pesce|Bella idea
+pizza|0|per me è uguale|Come me
+pizza|1|oggi Gigi è chiuso|Chiuso
+pizza|1|non è aperto il venerdì|Chiuso
+pizza|2|al massimo venti euro|Allora va benissimo
+pizza|3|sono venuto a piedi|Allora tram
+regalo|0|gli piace cucinare|Vero! Allora qualcosa per la cucina
+regalo|0|ama la musica|Vero! Allora due
+regalo|0|non lo so|Siamo messi
+regalo|1|Giorgio non può bere vino|Non beve più
+regalo|1|ha smesso di bere|Non beve più
+regalo|2|sì, venti va bene|E va bene, venti
+regalo|2|è troppo per me|Vedi? Facciamo
+regalo|3|domani sono libero, ci vado io|Che tesoro
+regalo|3|no, domani lavoro|E va bene, vado
+treno-tardi|0|sì, vado a Bologna|Ah, allora
+treno-tardi|0|no, scendo a Milano|Ah, chi
+treno-tardi|1|il treno è al binario quattro|Dal quattro
+treno-tardi|2|ho solo uno zaino|Un'altra persona
+treno-tardi|2|ho due valigie grandi|Vedi? Non
+treno-tardi|3|formaggio, grazie|Ecco a te, è del
+treno-tardi|3|no grazie, ho già mangiato|Davvero
+trasloco|0|certo, i fumetti sono belli|Finalmente
+trasloco|0|no, sono troppe|Grazie! Te
+trasloco|1|la porta è troppo piccola per il divano|Come non passa
+trasloco|1|il divano è più largo della porta|Come non passa
+trasloco|2|possiamo togliere i piedi|Togliamo
+trasloco|2|chiamerei un tecnico|Ecco, chiamiamo
+trasloco|3|forse nella scatola in cucina|Che memoria
+trasloco|3|non mi ricordo|Allora si beve
+film|0|sì, mi è piaciuto molto|Oh, qualcuno
+film|0|era troppo lungo|Ah! Siamo
+film|1|è lo stesso attore del Ponte|Il prete
+film|2|la scena della pioggia|La pioggia
+film|2|no, nessuna|Neanche una
+film|3|preferisco le commedie|Commedia
+vacanze|0|preferisco il mare|Ah, ecco
+vacanze|0|la montagna è più bella|Lo vedi
+vacanze|1|il primo agosto i treni non vanno|Sciopero
+vacanze|2|no, non ci sono mai stato|Allora devi
+vacanze|2|sì, sono stato in Sicilia|Allora poi
+vacanze|3|sì, mi piacciono|Non rispondere
+vacanze|3|ho paura dei cani|Peccato
+condominio|0|secondo me è giusto pagare tutti|Oh, un po'
+condominio|0|tremila euro sono troppi|Ecco! E sta
+condominio|1|il comune paga la metà|La metà
+condominio|1|ci sono soldi pubblici|La metà
+condominio|2|posso farlo io|Lo mettiamo
+condominio|2|mi dispiace, non ho tempo|Allora lo facciamo
+condominio|3|sì, mi sveglia ogni mattina|Lo vede
+condominio|3|no, non lo sento mai|Ma come
+smart|0|mi concentro meglio a casa|Ecco, tutti
+smart|0|preferisco l'ufficio|Oh, vedi
+smart|1|non è ancora deciso, è una proposta|Un sondaggio
+smart|1|potete rispondere al sondaggio|Un sondaggio
+smart|2|che ognuno può scegliere|Che ognuno
+smart|2|che perdiamo due ore in treno|Le ore
+smart|3|sì, era orribile|Coraggio
+smart|3|no, ho mangiato un panino|Saggia
+cena-c1|0|purtroppo sì, i giovani guardano solo il telefono|Ecco, vedi
+cena-c1|0|secondo me si legge in modo diverso|Oh, ecco
+cena-c1|1|veramente è di Umberto Eco|Eco! Hai
+cena-c1|2|lo dico sempre|Che rarità
+cena-c1|3|vi consiglio un romanzo di Elena Ferrante|Me lo segno

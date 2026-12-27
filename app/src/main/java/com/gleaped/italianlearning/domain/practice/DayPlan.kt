@@ -231,17 +231,18 @@ object DayPlan {
         val scene = length == SessionLength.FULL || slot % 2 == 1
         // Once in eight sessions, from A2, the same story told three times.
         // On another of the eight, instead of lines to say, news to react to at once.
+        val cycle = Math.floorDiv(turn(d), TURNS)
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
         // And every other time round a sentence of the learner's own with words known but never used.
         val speaking = when {
-            slot == 2 && !scene && d.wordsToUse && !d.voiceDue && Math.floorMod(Math.floorDiv(turn(d), TURNS), 2) == 0 -> OWN_SENTENCE
+            slot == 2 && !scene && d.wordsToUse && !d.voiceDue && !oddCycle(d) -> OWN_SENTENCE
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
-            // On another, in place of a scene, the learner asks the questions.
-            slot == 5 && aboveA1 && !d.voiceDue -> ASKING
-            // News to react to, a word to describe, a move to make, sentences to change: one each time round.
-            // Twice in eight sessions, half the list apart, so that none stays away for long.
+            // In place of a scene, a talk of another kind: once in eight sessions, and twice every other time round.
+            slot == 5 && aboveA1 && !d.voiceDue -> TALKS[Math.floorMod(cycle + (cycle + 1) / 2, TALKS.size)]
+            slot == 3 && oddCycle(d) && aboveA1 && !d.voiceDue -> TALKS[Math.floorMod(cycle + cycle / 2, TALKS.size)]
+            // What has to be ready in the mouth: news to react to, a word to describe, a move to make, sentences to change.
             (slot == 2 || slot == 6) && !scene && aboveA1 && !d.voiceDue ->
-                QUICK[Math.floorMod(Math.floorDiv(turn(d), TURNS) + (if (slot == 2) QUICK.size / 2 else 0), QUICK.size)]
+                QUICK[Math.floorMod(cycle + (if (slot == 2) QUICK.size / 2 else 0), QUICK.size)]
             else -> speaking(d, preferScene = scene)
         }
         if (isExamTurn(d)) {
@@ -324,7 +325,8 @@ object DayPlan {
     private val RETELL = SessionStep(StepKind.DRILL, "Passaparola", 5, route = "retell")
     private val MOVES = SessionStep(StepKind.DRILL, "La tua mossa", 4, route = "moves")
     private val RAPID = SessionStep(StepKind.DRILL, "A raffica", 3, route = "rapid")
-    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID, INTERPRET, ARGUE, CALL, COMPANY, RETELL)
+    private val QUICK = listOf(REACTIONS, DESCRIBE, MOVES, RAPID)
+    private val TALKS = listOf(ASKING, CALL, ARGUE, RETELL, INTERPRET, COMPANY)
     private val OWN_SENTENCE = SessionStep(StepKind.DRILL, "Una frase tua", 4, route = "own-sentence")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
