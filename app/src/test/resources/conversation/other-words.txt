@@ -722,3 +722,42 @@ b2-reclamo/swap > urgent: Non posso aspettare
 b2-reclamo/swap > urgent: Cinque giorni sono troppi, non posso aspettare tanto
 a1-corso/tomorrow > when: Domani purtroppo no, giovedì sì
 a2-telefono/day > where: Venerdì no, sabato sì
+b1-invito/greet > when: Ti andrebbe un gelato o una birra?
+b1-invito/greet > what: Sabato sei libera?
+b1-invito/when > where: Tutti e due vanno bene
+b1-pranzo-dai-suoi/second > insist: No, grazie, sono a posto così
+b1-pranzo-dai-suoi/second > help: Sì, grazie, ancora un po'
+b1-pranzo-dai-suoi/help > end_ok: Dai, asciugo io
+b1-meccanico/greet > when: Fa un fischio quando accelero
+b1-meccanico/greet > when: La mattina non parte
+b1-meccanico/quote > discount: È un po' caro, mi fa uno sconto?
+b1-meccanico/quote > ready: Va bene, proceda pure
+b1-meccanico/quote > byeno: No, ci devo pensare
+b2-incidente/greet > hurt: Mi fa male il collo
+b2-incidente/greet > form: Sto bene, non si preoccupi
+b2-incidente/form > facts: No, preferisco fare il modulo
+b2-incidente/form > sure: Va bene, trecento euro
+b2-incidente/coffee > byeno: Grazie, ma devo andare al lavoro
+b2-casa/rush > terms: Vorrei leggerla con calma a casa
+b2-casa/rush > sure: Sì, dove firmo?
+b2-casa/last > byeno: Non lo so, vediamo
+b2-multa/doubt > check: Ho qui il libretto, guardi
+b2-multa/doubt > proof: Le giuro che è vero
+b2-multa/how > deadline: Come faccio a fare ricorso?
+b1-invito/greet > smile: Sì, vado a prendere l'autobus
+b1-invito/smile > what: Anche a me fa piacere parlare con te
+b1-invito/where > number: Ti vengo a prendere alle otto
+b1-pranzo-dai-suoi/greet > how: Il viaggio è andato bene, grazie
+b1-pranzo-dai-suoi/insist > help: Va bene, ma solo uno
+b1-meccanico/ready > pickup: Mi serve entro sabato
+b1-meccanico/ready > pickup: Non c'è fretta
+b2-incidente/form > facts: Mi dispiace, ma chiamo la polizia
+b2-incidente/sure > facts: Forse ha ragione Lei
+b2-incidente/coffee > bye: Sì, un caffè lo prendo volentieri
+b2-casa/greet > ask: Non mi convince molto
+b2-casa/price > rush: Offro centonovantamila euro
+b2-casa/rush > terms: Allora che firmi l'altra coppia
+b2-casa/sure > terms: No, aspetti, allora ci penso
+b2-multa/proof > check: Ce l'ho a casa, lo posso mandare?
+b2-multa/check > how: Ma no, ho una Panda!
+b2-multa/how > deadline: Quindi devo pagare lo stesso?

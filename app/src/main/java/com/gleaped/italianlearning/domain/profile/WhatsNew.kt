@@ -118,6 +118,7 @@ object WhatsNew {
         WhatsNewNote(139, "New: A questo ritmo. La tua vita in italiano says in which month you reach the end of each level if you go on as in the last four weeks, and what one more lesson a week would change."),
         WhatsNewNote(140, "New: ten lessons on what matters most. Volersi bene (B1): ti amo or ti voglio bene, missing somebody, asking somebody out, playing with children, the right words at a wedding. Le cose difficili da dire (B2): condolences, comfort, a real apology, a kind no, and the questions that make grandparents talk."),
         WhatsNewNote(141, "New: Soldi, lavoro, uffici (B2), five lessons on the papers of an Italian life. A payslip and the line that doesn't add up, working for yourself and chasing an invoice, buying a home without being hurried, a bump at the traffic lights, and an appeal against a fine that isn't yours."),
+        WhatsNewNote(142, "New: six conversations for real days. Ask Giulia out, survive a second helping at the family table, take a noisy car to the mechanic (B1); calm down the driver who bumped into you, view a flat without being hurried, contest a fine that isn't yours (B2)."),
     )
 
     /** The newest note the learner has not dismissed yet. */
