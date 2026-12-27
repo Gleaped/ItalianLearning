@@ -264,7 +264,8 @@
       "perfetto",
       "okay",
       "grazie",
-      "benissimo"
+      "benissimo",
+      "perché no"
      ],
      "next": "breakfast",
      "reply": [
@@ -336,7 +337,8 @@
       "perfetto",
       "okay",
       "grazie",
-      "colazione"
+      "colazione",
+      "perché no"
      ],
      "next": "help",
      "reply": [
@@ -431,7 +433,15 @@
       "arrivederci",
       "a domani",
       "buonasera",
-      "anche a lei"
+      "anche a lei",
+      "anche a te",
+      "altrettanto",
+      "a presto",
+      "alla prossima",
+      "gentile",
+      "benissimo",
+      "perfetto",
+      "buona giornata"
      ],
      "next": "end"
     }

@@ -19,7 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -59,8 +59,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.SpeakerButton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 private enum class Step { INTRO, PREPARE, SPEAK, REVIEW, DONE }
@@ -92,7 +94,7 @@ fun OralScreen(
     var prompts by remember { mutableStateOf<List<OralPrompt>?>(null) }
     LaunchedEffect(Unit) {
         container.oral.load()
-        prompts = OralLog.pick(OralLog.candidates(container.content.load().units))
+        prompts = withContext(Dispatchers.Default) { OralLog.pick(OralLog.candidates(container.content.load().units)) }
     }
 
     var step by remember { mutableStateOf(Step.INTRO) }
@@ -120,7 +122,7 @@ fun OralScreen(
     ) { padding ->
         val list = prompts
         if (list == null) {
-            Box(Modifier.fillMaxSize().padding(padding)) { CircularProgressIndicator(Modifier.align(Alignment.Center)) }
+            Box(Modifier.fillMaxSize().padding(padding)) { Loading(Modifier.align(Alignment.Center)) }
             return@Scaffold
         }
         Column(
@@ -140,9 +142,7 @@ fun OralScreen(
                 Step.INTRO -> {
                     Text("A round of ${list.size} speaking tasks", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "For each task you get time to prepare and make notes on paper, then you speak for a minute or two while the phone records you. " +
-                            "You listen back, read a model answer and score yourself on the four criteria the examiners use. " +
-                            "The recording stays on the phone and is deleted when you leave.",
+                        "For each task you prepare, then speak for a minute or two. You listen back, read a model answer and score yourself. The recording stays on the phone and is deleted when you leave.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text("Preparation time per task", style = MaterialTheme.typography.titleSmall)
@@ -276,7 +276,7 @@ fun OralScreen(
                     Button(
                         onClick = {
                             scope.launch {
-                                prompts = OralLog.pick(OralLog.candidates(container.content.load().units))
+                                prompts = withContext(Dispatchers.Default) { OralLog.pick(OralLog.candidates(container.content.load().units)) }
                                 index = 0
                                 roundScores.clear()
                                 step = Step.INTRO

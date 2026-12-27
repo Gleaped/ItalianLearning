@@ -15,7 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
+import com.gleaped.italianlearning.ui.components.Loading
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -155,7 +155,7 @@ fun WalkScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabel
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 status == HandsFreeStatus.STARTING || (ready && (chosen == null || loading)) ->
-                    CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    Loading(Modifier.align(Alignment.Center))
                 status != HandsFreeStatus.READY -> WalkMessage(
                     "Hands-free practice needs an Italian voice. Download the recorded voices in Impostazioni, Voci e audio, " +
                         "or install Italian for the phone's own voice in Android settings, then come back.",

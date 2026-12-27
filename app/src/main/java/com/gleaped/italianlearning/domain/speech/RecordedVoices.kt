@@ -39,15 +39,15 @@ object RecordedVoices {
     const val DEFAULT_PACK = "voicepack.zip"
 
     val women: List<RecordedVoice> = listOf(
-        RecordedVoice(AudioKey.VOICE_MAIN, "Chiara", "Calm, natural standard Italian, like an audiobook narrator. Comes with the sound-training voices.", DEFAULT_PACK, "Calm and clear", 400),
-        RecordedVoice("g", "Velluto", "Low and velvety, slow and soothing, like late-night radio.", "voicepack-g.zip", "Low and velvety", 280),
-        RecordedVoice("i", "Vivace", "Young, warm and lively, like a radio presenter chatting with a friend.", "voicepack-i.zip", "Warm and lively", 250),
+        RecordedVoice(AudioKey.VOICE_MAIN, "Chiara", "Calm, natural standard Italian, like an audiobook narrator. Comes with the sound-training voices.", DEFAULT_PACK, "Calm and clear", 560),
+        RecordedVoice("g", "Velluto", "Low and velvety, slow and soothing, like late-night radio.", "voicepack-g.zip", "Low and velvety", 300),
+        RecordedVoice("i", "Vivace", "Young, warm and lively, like a radio presenter chatting with a friend.", "voicepack-i.zip", "Warm and lively", 290),
     )
 
     val men: List<RecordedVoice> = listOf(
-        RecordedVoice(AudioKey.VOICE_SECOND, "Marco", "Clear, friendly standard Italian at a calm pace. Comes with the sound-training voices.", DEFAULT_PACK, "Clear and friendly", 400),
-        RecordedVoice("h", "Velluto", "Deep and rich, calm and unhurried.", "voicepack-h.zip", "Deep and rich", 140),
-        RecordedVoice("j", "Vivace", "Young, upbeat and expressive, like chatting with a friend.", "voicepack-j.zip", "Upbeat and expressive", 130),
+        RecordedVoice(AudioKey.VOICE_SECOND, "Marco", "Clear, friendly standard Italian at a calm pace. Comes with the sound-training voices.", DEFAULT_PACK, "Clear and friendly", 560),
+        RecordedVoice("h", "Velluto", "Deep and rich, calm and unhurried.", "voicepack-h.zip", "Deep and rich", 270),
+        RecordedVoice("j", "Vivace", "Young, upbeat and expressive, like chatting with a friend.", "voicepack-j.zip", "Upbeat and expressive", 250),
     )
 
     val all: List<RecordedVoice> = women + men

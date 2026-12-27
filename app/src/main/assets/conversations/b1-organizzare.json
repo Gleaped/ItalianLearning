@@ -80,6 +80,16 @@
     },
     {
      "match": [
+      "fine settimana",
+      "weekend"
+     ],
+     "next": "place",
+     "reply": [
+      "Allora facciamo sabato."
+     ]
+    },
+    {
+     "match": [
       "uguale",
       "decidi tu",
       "scegli tu",

@@ -594,6 +594,17 @@
     },
     {
      "match": [
+      "devo preparare",
+      "preparare",
+      "devo fare qualcosa"
+     ],
+     "next": "bye",
+     "reply": [
+      "Le mando subito un messaggio con tutti i dati."
+     ]
+    },
+    {
+     "match": [
       "sì",
       "numero",
       "conferma",

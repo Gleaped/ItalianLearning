@@ -9,6 +9,7 @@ import com.gleaped.italianlearning.domain.dictionary.SpellingResult
 import com.gleaped.italianlearning.domain.writing.NoteKind
 import com.gleaped.italianlearning.domain.writing.SpokenGrammar
 import com.gleaped.italianlearning.domain.writing.WritingChecker
+import com.gleaped.italianlearning.domain.writing.WritingNote
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -63,6 +64,14 @@ class WritingCorpusTest {
         val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }
         assertTrue(slips.size > 90)
         assertEquals(emptyList<String>(), slips.filter { notes(it).isEmpty() })
+    }
+
+    /** "perche" are fish and "cosi" are thingies, so the dictionary alone would let them pass. */
+    @Test
+    fun aLostAccentIsSeen() {
+        val lost = mapOf("Non vengo perche sono stanco." to "perché", "Sono gia arrivato." to "già", "Mi piace, pero costa troppo." to "però", "Domani andro al mare." to "andrò", "Vivo in una citta grande." to "città", "Cosi va bene." to "così")
+        lost.forEach { (text, right) -> assertTrue(text, notes(text, NoteKind.SPELLING).any { right in it.message }) }
+        listOf("Sara arriva domani.", "Il faro si vede da lontano.", "Su un pero cresce una pera.").forEach { assertEquals(it, emptyList<WritingNote>(), notes(it, NoteKind.SPELLING)) }
     }
 
     /** Good Italian that sits right beside a rule. */
