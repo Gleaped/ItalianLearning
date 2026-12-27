@@ -414,6 +414,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         onDoor = { nav.navigate(Routes.practiceDoor(it.id)) { launchSingleTop = true } },
                         onOpenUnit = { nav.navigate(Routes.unit(it)) { launchSingleTop = true } },
                         onEvening = { nav.navigate(Routes.EVENING) { launchSingleTop = true } },
+                        onReview = { nav.navigateTopLevel(Routes.REVIEW) },
                     )
                 }
                 composable(Routes.SESSION_END) {

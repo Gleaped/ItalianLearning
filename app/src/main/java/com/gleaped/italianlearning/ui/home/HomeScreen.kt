@@ -79,6 +79,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 import java.time.LocalTime
 
+/** So many cards make a spare moment worth it. */
+private const val SPARE_CARDS = 5
+
 @Composable
 fun HomeScreen(
     onCourse: () -> Unit,
@@ -90,6 +93,7 @@ fun HomeScreen(
     onDoor: (PracticeDoor) -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
     onEvening: () -> Unit = {},
+    onReview: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -155,6 +159,7 @@ fun HomeScreen(
             onResume = onResumeSession,
             onEnd = onEndSession,
             onEvening = onEvening.takeIf { evening },
+            onSpare = onReview.takeIf { o.dueReviews + o.newCards >= SPARE_CARDS },
             onOutside = DayPlan.outAndAbout(input)?.let { steps -> { onStartSession(steps) } },
         )
         if (session == null && planned.isEmpty() && lastSessionDay != today) {
