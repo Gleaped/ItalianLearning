@@ -28,3 +28,11 @@ target_compile_options(italiano_whisper PRIVATE -O3)
 # Android 15+ devices may use 16 KB memory pages.
 target_link_options(italiano_whisper PRIVATE -Wl,-z,max-page-size=16384)
 target_link_libraries(italiano_whisper PRIVATE whisper log)
+
+# "Che c'è scritto?" runs two small networks on ONNX Runtime (MIT), whose library sherpa-onnx already brings
+# (see fetchSherpaOnnx in build.gradle.kts). Only its C header is needed here: the library is opened at run time.
+add_library(italiano_eyes SHARED eyes_jni.cpp)
+target_include_directories(italiano_eyes PRIVATE third_party/onnxruntime)
+target_compile_options(italiano_eyes PRIVATE -O2)
+target_link_options(italiano_eyes PRIVATE -Wl,-z,max-page-size=16384)
+target_link_libraries(italiano_eyes PRIVATE dl)

@@ -474,10 +474,10 @@ class SettingsRepository(context: Context) {
 
     suspend fun setRealOpen(open: RealOpen?) = edit { if (open == null) it.remove(Keys.realOpen) else it[Keys.realOpen] = open.encode() }
 
-    /** Counts [session] and closes what was open. */
-    suspend fun addReal(session: RealSession) = edit {
+    /** Counts [session] and closes what was open, unless it was heard here in the app. */
+    suspend fun addReal(session: RealSession, closes: Boolean = true) = edit {
         it[Keys.realLog] = RealLog.decode(it[Keys.realLog].orEmpty()).plus(session).encode()
-        it.remove(Keys.realOpen)
+        if (closes) it.remove(Keys.realOpen)
     }
 
     /** Dal vivo: how fast and how noisy it is for this learner by now. */

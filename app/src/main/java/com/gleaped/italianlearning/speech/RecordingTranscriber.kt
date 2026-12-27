@@ -32,6 +32,11 @@ class RecordingTranscriber(
             Log.w("RecordingTranscriber", "Recording not readable", e)
             null
         } ?: return@withContext null
+        transcribe(samples, settings)
+    }
+
+    /** The words in [samples] (16 kHz, one channel), or null when no recogniser could start. */
+    suspend fun transcribe(samples: FloatArray, settings: Settings): String? = withContext(Dispatchers.Default) {
         val chosen = WhisperModel.of(settings.whisperModel).takeIf { settings.whisperModel != ParakeetEngine.ID && whisper.isReady(it) }
         val out = StringBuilder()
         for (piece in LongRecording.pieces(samples)) {

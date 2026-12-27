@@ -152,9 +152,15 @@ object Routes {
     const val LIVE = "live"
     const val REAL = "real"
     const val OVERHEARD = "overheard"
+    const val WRITTEN = "written"
     const val SMALL = "small"
     const val TABLE = "table"
+    const val DRAMA = DayPlan.DRAMA_ROUTE
+    const val VOICE_NOTES = DayPlan.VOICE_NOTES_ROUTE
+    const val SPOKEN = "spoken"
+    const val SIGNS = "signs"
     const val EAR_TEST = DayPlan.EAR_TEST_ROUTE
+    const val NEWS = DayPlan.NEWS_ROUTE
     const val OUTSIDE = "outside"
     const val EARS = "ears"
     const val WALK = "walk"
@@ -617,9 +623,15 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onOutside = { go(Routes.OUTSIDE) },
                             onReal = { go(Routes.REAL) },
                             onOverheard = { go(Routes.OVERHEARD) },
+                            onWritten = { go(Routes.WRITTEN) },
                             onSmall = { go(Routes.SMALL) },
                             onTable = { go(Routes.TABLE) },
+                            onDrama = { go(Routes.DRAMA) },
+                            onVoiceNotes = { go(Routes.VOICE_NOTES) },
                             onEarTest = { go(Routes.EAR_TEST) },
+                            onNews = { go(Routes.NEWS) },
+                            onSpoken = { go(Routes.SPOKEN) },
+                            onSigns = { go(Routes.SIGNS) },
                         )
                     }
                 }
@@ -629,8 +641,25 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                 composable(Routes.OVERHEARD) {
                     com.gleaped.italianlearning.ui.reading.OverheardScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
                 }
+                composable(Routes.WRITTEN) {
+                    com.gleaped.italianlearning.ui.reading.WrittenScreen(onBack = { nav.popBackStack() }, onKept = { nav.navigate(Routes.OUTSIDE) { launchSingleTop = true } })
+                }
                 composable(Routes.REAL) {
                     com.gleaped.italianlearning.ui.practice.RealScreen(onBack = { nav.popBackStack() })
+                }
+                composable(Routes.VOICE_NOTES) {
+                    com.gleaped.italianlearning.ui.practice.VoiceNotesScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.VOICE_NOTES) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.DRAMA) {
+                    com.gleaped.italianlearning.ui.practice.DramaScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.DRAMA) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
                 }
                 composable(Routes.TABLE) {
                     com.gleaped.italianlearning.ui.practice.TableScreen(
@@ -639,10 +668,35 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                         finishLabel = nextLabel(),
                     )
                 }
+                composable(Routes.NEWS) {
+                    com.gleaped.italianlearning.ui.reading.NewsScreen(
+                        onBack = { nav.popBackStack() },
+                        onArticle = { headline ->
+                            com.gleaped.italianlearning.ui.reading.SharedIn.offer(headline.link, headline.title)
+                            nav.navigate(Routes.OUTSIDE) { launchSingleTop = true }
+                        },
+                        onFinished = if (session?.isCurrentDrill(Routes.NEWS) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
                 composable(Routes.EAR_TEST) {
                     com.gleaped.italianlearning.ui.practice.EarTestScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.EAR_TEST) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.SPOKEN) {
+                    com.gleaped.italianlearning.ui.practice.SpokenScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.SPOKEN) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.SIGNS) {
+                    com.gleaped.italianlearning.ui.practice.SignsScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.SIGNS) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }
@@ -1008,7 +1062,9 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
             val shared by SharedIn.waiting.collectAsStateWithLifecycle()
             LaunchedEffect(shared) {
                 // The screen itself takes the text; a single word is looked up where one is.
-                if (shared?.isWord == false) LeaveGuards.ask { nav.navigate(if (shared?.audio != null) Routes.OVERHEARD else Routes.OUTSIDE) { launchSingleTop = true } }
+                val item = shared?.takeIf { !it.isWord } ?: return@LaunchedEffect
+                val screen = if (item.audio != null) Routes.OVERHEARD else if (item.photo != null) Routes.WRITTEN else Routes.OUTSIDE
+                LeaveGuards.ask { nav.navigate(screen) { launchSingleTop = true } }
             }
             // After NavHost in the same composition, so the graph is set before navigating.
             LaunchedEffect(deepLink) {

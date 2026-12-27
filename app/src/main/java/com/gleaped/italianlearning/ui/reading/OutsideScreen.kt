@@ -17,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,11 +46,9 @@ import com.gleaped.italianlearning.domain.reading.OutsideTexts
 import com.gleaped.italianlearning.domain.speech.TextLanguage
 import com.gleaped.italianlearning.ui.components.ChoiceChip
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
-import com.gleaped.italianlearning.ui.components.LocalWordLookup
 import com.gleaped.italianlearning.ui.components.LookupHint
 import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.ProgressBar
-import com.gleaped.italianlearning.ui.components.WordLookupRequest
 import com.gleaped.italianlearning.ui.components.rememberKnownWords
 import com.gleaped.italianlearning.ui.lesson.CheckButton
 import com.gleaped.italianlearning.ui.lesson.ReadAlongPassage
@@ -109,7 +106,7 @@ fun OutsideScreen(onBack: () -> Unit) {
     }
 
     LaunchedEffect(shared) {
-        val item = shared?.takeIf { !it.isWord && it.audio == null } ?: return@LaunchedEffect
+        val item = shared?.takeIf { !it.isWord && it.audio == null && it.photo == null } ?: return@LaunchedEffect
         open = null
         SharedIn.done(item)
         // On the screen's own scope: taking the item ends this effect.
@@ -161,7 +158,7 @@ fun OutsideScreen(onBack: () -> Unit) {
             Text("Il tuo italiano, fuori da qui", style = MaterialTheme.typography.titleLarge)
             Text(
                 "Paste any Italian you want to understand: an article, a message, a recipe, song lyrics, the subtitles of a film. Or the address of a page. " +
-                    "In your browser, tap Share and choose Leggi in Italiano. For a sign, a letter or a menu, copy the words with your phone's camera and paste them.",
+                    "In your browser, tap Share and choose Leggi in Italiano. For a sign, a letter or a menu, take a photo in Che c'è scritto?",
                 style = MaterialTheme.typography.bodyMedium,
             )
             OutlinedTextField(
@@ -264,15 +261,7 @@ private fun Reader(text: OutsideText, onPage: (Int) -> Unit, onClose: () -> Unit
             },
             style = MaterialTheme.typography.bodyMedium,
         )
-        val lookup = LocalWordLookup.current
-        if (r.worth.isNotEmpty() && lookup != null && r.coverage.band != CoverageBand.COMFORTABLE) {
-            Text("Words worth knowing first", style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                r.worth.forEach { word ->
-                    SuggestionChip(onClick = { lookup(WordLookupRequest(word, OutsideTexts.sentenceWith(word, text.text))) }, label = { Text(word) })
-                }
-            }
-        }
+        if (r.coverage.band != CoverageBand.COMFORTABLE) WorthWords(r.worth, text.text, "Words worth knowing first")
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ChoiceChip(selected = readAlong, onClick = { container.tts.stop(); readAlong = !readAlong }, label = { Text("Leggi e ascolta") })
