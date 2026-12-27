@@ -1,6 +1,151 @@
 {
  "stories": [
   {
+   "id": "gatto",
+   "title": "Il gatto alla finestra",
+   "english": "A black cat with a red collar comes in",
+   "level": "A1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "È sera. Sei a casa. Senti un rumore alla finestra. Apri. C'è un gatto nero con gli occhi verdi.\n\nIl gatto entra e va in cucina. Ha un collare rosso. Sul collare c'è un nome: «Napoleone».",
+     "choices": [
+      {
+       "it": "Do al gatto un po' di latte.",
+       "to": "latte"
+      },
+      {
+       "it": "Chiedo al vicino: «È Suo?»",
+       "to": "vicino"
+      },
+      {
+       "it": "Apro la porta: «Ciao, Napoleone!»",
+       "to": "strada"
+      }
+     ]
+    },
+    {
+     "id": "latte",
+     "text": "Il gatto guarda il latte. Poi guarda te. Non beve.\n\nVa davanti al frigorifero e dice: «Miao.» Apri il frigorifero. Ci sono del formaggio, due uova e un po' di pesce.",
+     "choices": [
+      {
+       "it": "Gli do il pesce.",
+       "to": "pesce"
+      },
+      {
+       "it": "Gli do il formaggio.",
+       "to": "formaggio"
+      }
+     ]
+    },
+    {
+     "id": "vicino",
+     "text": "Il vicino si chiama Bruno. Apre la porta. Ha in mano una fotografia.\n\n«Un gatto nero? No, io ho un cane.» Poi guarda bene. «Ma questo è il gatto della pizzeria! Si chiama Napoleone. La signora Carmela lo cerca da ieri!»",
+     "choices": [
+      {
+       "it": "Vado in pizzeria con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "Prima gli do da mangiare.",
+       "to": "latte"
+      }
+     ]
+    },
+    {
+     "id": "strada",
+     "text": "Il gatto esce, ma non va via. Si siede sulle scale e ti guarda. «Miao.» Scende due scale e ti guarda ancora. «Miao!»\n\nVuole andare in un posto. E vuole andare con te.",
+     "choices": [
+      {
+       "it": "Prendo la giacca e vado con lui.",
+       "to": "segui"
+      },
+      {
+       "it": "Fa freddo. Torno in casa.",
+       "to": "casa"
+      }
+     ]
+    },
+    {
+     "id": "pesce",
+     "text": "Napoleone mangia tutto il pesce. È molto contento. Poi va sul tuo letto e dorme.\n\nAlle undici suona il telefono. È Bruno, il vicino: «Hai un gatto nero in casa? È della pizzeria! La signora Carmela piange da ieri!»",
+     "choices": [
+      {
+       "it": "Vado in pizzeria adesso, con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "«Domani. Adesso il gatto dorme.»",
+       "to": "domani"
+      }
+     ]
+    },
+    {
+     "id": "formaggio",
+     "text": "Il gatto mangia il formaggio. Tutto. Poi mangia anche il tuo pane.\n\nAdesso tu non hai la cena. Napoleone va alla porta e ti guarda: «Miao.» Forse conosce un ristorante?",
+     "choices": [
+      {
+       "it": "Vado con lui.",
+       "to": "segui"
+      },
+      {
+       "it": "Mangio due uova e vado a letto.",
+       "to": "domani"
+      }
+     ]
+    },
+    {
+     "id": "segui",
+     "text": "Il gatto cammina davanti a te. A destra, poi a sinistra, poi sempre dritto. Conosce bene la città!\n\nArrivate in una piazza piccola. C'è una pizzeria con una luce gialla. Il gatto va alla porta e aspetta.",
+     "choices": [
+      {
+       "it": "Entro con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "Guardo dalla finestra.",
+       "to": "finestra"
+      }
+     ]
+    },
+    {
+     "id": "finestra",
+     "text": "Dentro ci sono dieci tavoli, ma non c'è nessuno. Una signora è seduta da sola. Ha una fotografia di un gatto nero. Piange.\n\nIl gatto guarda la signora. Poi guarda te.",
+     "choices": [
+      {
+       "it": "Apro la porta e dico: «Signora! È qui!»",
+       "to": "pizzeria"
+      }
+     ]
+    },
+    {
+     "id": "casa",
+     "text": "Chiudi la porta. Il gatto resta fuori. Guardi la TV, ma pensi al gatto.\n\nDopo dieci minuti apri la porta. Il gatto non c'è più. Sulle scale c'è il collare rosso. Dentro c'è un numero di telefono.",
+     "choices": [
+      {
+       "it": "Telefono.",
+       "to": "telefono"
+      }
+     ]
+    },
+    {
+     "id": "pizzeria",
+     "text": "«Napoleone!» La signora Carmela prende il gatto e lo bacia. Poi bacia anche te.\n\n«Che cosa mangi? Una margherita? Due? Per te è gratis. Sempre!»\n\nMangi una pizza buonissima. Napoleone dorme sotto il tuo tavolo.",
+     "ending": "Pizza gratis"
+    },
+    {
+     "id": "domani",
+     "text": "La mattina il gatto non c'è. La finestra è aperta. Sul tavolo c'è una cosa: un pesce! Un pesce piccolo e fresco. Per te.\n\nLa sera, alla stessa ora, senti un rumore alla finestra. «Miao.»\n\nAdesso Napoleone ha due case.",
+     "ending": "Due case"
+    },
+    {
+     "id": "telefono",
+     "text": "«Pronto? Qui è la pizzeria Da Carmela.»\n\n«Buonasera, signora. Ho il collare del Suo gatto.»\n\n«Napoleone? È qui! È arrivato adesso! Ma chi è Lei?»\n\nParlate per mezz'ora. Al telefono! In italiano! Alla fine la signora dice: «Domani sera vieni a mangiare da noi. Napoleone ti aspetta.»",
+     "ending": "Mezz'ora al telefono"
+    }
+   ]
+  },
+  {
    "id": "pacco",
    "title": "Il pacco del terzo piano",
    "english": "A parcel that isn't yours, and it ticks",
@@ -525,6 +670,188 @@
      "id": "silenzio",
      "text": "Al notaio mandi due righe: «Ho capito perché è rimasto. Non sta a me dirlo.» Sai benissimo che cosa stai rischiando.\n\nLa risposta arriva dopo una settimana, e non è del notaio. È una busta vecchia, ingiallita, con la scrittura dello zio: «Da consegnare a chi saprà tacere.»\n\nDentro ci sono la chiave della casa e un biglietto. «Bravo, brava, chiunque tu sia. Parlare, prima o poi, ci riescono tutti. Io ho taciuto troppo, tu il giusto. Dille che nell'ottantasei la giornata, poi, fu bellissima.»\n\nGlielo dici un lunedì. Rosaria sta stendendo il bucato. Non si volta, ma smette di piovere: o almeno così scrivi, quella sera, nel quaderno.",
      "ending": "Chi sa tacere"
+    }
+   ]
+  },
+  {
+   "id": "interprete",
+   "title": "L'interprete",
+   "english": "You translate for two people who want to like each other",
+   "level": "C1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "Il telefono squilla alle sette di mattina: l'interprete ufficiale ha la febbre, e fra due ore, in una cascina della Bassa, il signor Ermete Boldrini dovrebbe vendere il suo formaggio a una catena di negozi inglese. Boldrini l'inglese non lo parla e se ne vanta. La signora Whitlock, che rappresenta la catena, dell'italiano conosce soltanto «grazie» e «purtroppo».\n\nVi sedete intorno a un tavolo lungo quanto una barca. La signora assaggia, annuisce e dice, in inglese, che il formaggio è «interessante».\n\nBoldrini si volta verso di te. «Allora? Che ha detto?»\n\nSai benissimo che cosa significa «interesting» in bocca a un'inglese.",
+     "choices": [
+      {
+       "it": "«Dice che è interessante.» Alla lettera, e pazienza.",
+       "to": "lettera"
+      },
+      {
+       "it": "«Dice che non è sicura che faccia al caso suo.»",
+       "to": "senso"
+      },
+      {
+       "it": "«Dice che non ha mai assaggiato niente di simile.»",
+       "to": "miele"
+      }
+     ]
+    },
+    {
+     "id": "lettera",
+     "text": "«Interessante» ripete Boldrini, e la parola gli resta in bocca come un sasso. «Interessante è un documentario. Interessante è un cugino che ha studiato. Un formaggio o è buono o non lo è.»\n\nSi alza, taglia un altro pezzo, più vecchio, più scuro, e lo spinge attraverso il tavolo. «Le dica che questo ha trentasei mesi e che l'altro era per i turisti.»\n\nLa signora Whitlock aspetta, con la penna a mezz'aria. Ha visto benissimo che qualcosa non è andato.",
+     "choices": [
+      {
+       "it": "Traduco tutto, turisti compresi.",
+       "to": "turisti"
+      },
+      {
+       "it": "«Il signor Boldrini vorrebbe farLe assaggiare la sua riserva.»",
+       "to": "riserva"
+      }
+     ]
+    },
+    {
+     "id": "senso",
+     "text": "Boldrini non si offende. Anzi, sembra quasi sollevato. «Meno male» dice. «Una che dice quello che pensa.»\n\nIn realtà è quello che pensi tu che lei pensi, ma ormai la frase è sul tavolo, accanto al coltello.\n\n«Le chieda che cosa non va» continua lui. «Senza giri di parole.»\n\nLa signora Whitlock, alla domanda, ti guarda sorpresa. Poi posa la penna. Il sapore è straordinario, dice; è la crosta che la preoccupa. I suoi clienti la butterebbero via, e con la crosta butterebbero via il prezzo.",
+     "choices": [
+      {
+       "it": "Riferisco parola per parola.",
+       "to": "crosta"
+      },
+      {
+       "it": "Aggiungo di mio che forse si può vendere già tagliato.",
+       "to": "consiglio"
+      }
+     ]
+    },
+    {
+     "id": "miele",
+     "text": "Boldrini si illumina. Manda a chiamare la moglie, il figlio, una bottiglia. In cinque minuti la signora Whitlock si ritrova con un bicchiere in mano e otto persone che la guardano con affetto.\n\n«Che cosa ha detto loro, esattamente?» ti chiede a bassa voce, in un inglese che potrebbe tagliare il vetro.\n\nNon hai mentito, tecnicamente. Ma fra «tecnicamente» e la verità c'è una distanza che i presenti stanno riempiendo di lambrusco.",
+     "choices": [
+      {
+       "it": "Le confesso che ho abbellito la frase.",
+       "to": "confessione"
+      },
+      {
+       "it": "«È l'ospitalità di qui: fanno così con tutti.»",
+       "to": "festa"
+      }
+     ]
+    },
+    {
+     "id": "turisti",
+     "text": "Traduci tutto. Alla parola «turisti» la signora Whitlock alza un sopracciglio, uno solo, e tu pensi che la giornata finisca lì.\n\nInvece scoppia a ridere: una risata enorme, inattesa, che fa abbaiare il cane in cortile. «Gli dica» risponde, asciugandosi gli occhi «che sono vent'anni che aspetto un fornitore che mi insulti prima di pranzo. Di solito lo fanno dopo la firma.»\n\nLo dici. Boldrini, che ha riso senza capire soltanto perché rideva lei, adesso ride perché ha capito.",
+     "choices": [
+      {
+       "it": "Propongo di parlare di prezzi, finché l'aria è buona.",
+       "to": "prezzo"
+      },
+      {
+       "it": "Taccio: il momento è loro.",
+       "to": "silenzio"
+      }
+     ]
+    },
+    {
+     "id": "riserva",
+     "text": "La tua versione scivola via liscia. La signora assaggia il trentasei mesi, chiude gli occhi e per un po' non dice niente in nessuna lingua.\n\n«Che faccia ha fatto?» sussurra Boldrini. «Quella non me la deve tradurre.»\n\nPoi, più piano: «Lei però non ha detto «turisti». L'ho sentito, che non l'ha detto. In inglese si dice quasi uguale.»",
+     "choices": [
+      {
+       "it": "«Ho preferito tenerlo per me. Ho sbagliato?»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«Non esiste una parola esatta, in questo contesto.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "crosta",
+     "text": "«La crosta?» Boldrini è incredulo. «La crosta è la parte migliore! Mia madre la metteva nel minestrone. Noi da bambini ce la contendevamo.»\n\nLo traduci così com'è, minestrone e bambini compresi, e mentre parli ti accorgi che la signora Whitlock ha ripreso la penna. Scrive in fretta.\n\n«Mi racconti ancora di sua madre» dice.\n\nNon sta più comprando un formaggio. Sta comprando la storia da stampare sulla carta.",
+     "choices": [
+      {
+       "it": "Racconto a Boldrini che cosa ho appena capito.",
+       "to": "alleanza"
+      },
+      {
+       "it": "Traduco e basta: è il mio mestiere.",
+       "to": "silenzio"
+      }
+     ]
+    },
+    {
+     "id": "consiglio",
+     "text": "Lo dici in inglese alla signora e in italiano a Boldrini, con lo stesso tono con cui si propone di aprire una finestra.\n\nCala il gelo da entrambe le parti. «Tagliato?» fa Boldrini. «E questo l'ha detto lei, o l'ha detto Lei?» La maiuscola si sente.\n\nLa signora Whitlock, intanto, ti osserva con una curiosità nuova. «Non sapevo che l'interprete avesse un'opinione» dice. Non è un rimprovero. Non del tutto, almeno.",
+     "choices": [
+      {
+       "it": "«Ha ragione, mi scusi. L'idea era mia.»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«L'ha detto la signora, più o meno.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "confessione",
+     "text": "La signora Whitlock ti ascolta fino in fondo. Poi beve un sorso di lambrusco, che a giudicare dalla faccia trova, anche quello, interessante.\n\n«La prossima volta» dice «lasci che siano loro a decidere se offendersi. È un lusso che spetta anche a chi non sa l'inglese.»\n\nÈ la cosa più giusta che ti abbiano mai detto sul tuo lavoro, e te l'ha detta una persona a cui hai appena complicato la mattinata.\n\n«E adesso» aggiunge «gli dica che cosa penso davvero. Con le Sue parole, ma che siano le mie.»",
+     "choices": [
+      {
+       "it": "«Il sapore La commuove; la crosta La spaventa.»",
+       "to": "crosta"
+      },
+      {
+       "it": "Le chiedo di dirlo lei, in italiano, con il mio aiuto.",
+       "to": "grazie"
+      }
+     ]
+    },
+    {
+     "id": "festa",
+     "text": "La spiegazione regge per un'ora. Si mangia, si brinda, si canta persino. Poi il figlio di Boldrini, che ha fatto sei mesi a Leeds e nessuno te l'aveva detto, si china verso il padre e gli mormora qualcosa.\n\nLa musica si spegne. Non era neppure accesa, ma si spegne.\n\n«Mio figlio» dice Boldrini, scandendo «sostiene che la signora aveva detto un'altra cosa.»",
+     "choices": [
+      {
+       "it": "«È vero. Volevo che cominciaste bene.»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«Dipende da come si traduce.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "prezzo",
+     "text": "Boldrini scrive una cifra su un tovagliolo e lo fa scivolare verso il centro del tavolo. La signora Whitlock lo gira, ne scrive un'altra e lo rimanda indietro. Il tovagliolo va avanti e indietro quattro volte senza che nessuno pronunci una parola.\n\nTi rendi conto, con una punta di malinconia, che per la prima volta in tutta la mattina non servi a niente.\n\nAlla quinta il tovagliolo resta fermo. Si stringono la mano. «E Lei» dice Boldrini «che cosa fa lì in piedi? Si sieda. Questo lo capiamo tutti» e ti versa da bere.",
+     "ending": "Il tovagliolo"
+    },
+    {
+     "id": "silenzio",
+     "text": "Il silenzio dura più di quanto un interprete dovrebbe permettere. Ti costa uno sforzo fisico non riempirlo.\n\nEd è lì, in quel vuoto, che la signora Whitlock allunga la mano, prende la crosta dal piatto di Boldrini e la morde. Mastica a lungo. Ha gli occhi lucidi, forse per la durezza, forse no.\n\n«Purtroppo» dice, in italiano, cercando la parola «purtroppo… è buonissimo.»\n\nNon lo traduci. Non ce n'è bisogno, e poi non sapresti fare di meglio.",
+     "ending": "Purtroppo, buonissimo"
+    },
+    {
+     "id": "fiducia",
+     "text": "Boldrini ti guarda a lungo, come guarderebbe una forma da battere con il martelletto per sentire se suona vuota.\n\n«Chi traduce» dice infine «sta in casa di due persone e ha le chiavi di tutte e due. Oggi Lei me le ha fatte vedere, le chiavi. Va bene così.»\n\nL'accordo si firma nel pomeriggio. In fondo al contratto Boldrini fa aggiungere una riga, a penna: per ogni incontro futuro, l'interprete sarà la stessa persona. La signora Whitlock la legge, la fa tradurre e, prima di firmare, ti chiede con un mezzo sorriso: «Me l'ha tradotta giusta, questa?»",
+     "ending": "Le chiavi di due case"
+    },
+    {
+     "id": "bugia",
+     "text": "Lo dici con sicurezza, ed è proprio la sicurezza a tradirti. Boldrini non replica. Chiude il coltello, lo ripone in tasca e da quel momento risponde a monosillabi.\n\nL'accordo si fa lo stesso, per una cifra che non entusiasma nessuno. Ti pagano, ti ringraziano, ti accompagnano al cancello.\n\nSolo in treno, aprendo la borsa, trovi un pezzo di formaggio avvolto nella carta e un biglietto: «Trentasei mesi. Per chi traduce. Le parole che mancano si sentono come il sale.»\n\nNon sapresti dire se sia un rimprovero o un regalo. In nessuna delle due lingue.",
+     "ending": "Come il sale"
+    },
+    {
+     "id": "alleanza",
+     "text": "«Vuole la storia?» Boldrini si gratta il mento. «Mia madre, il minestrone, la guerra, la stalla? Gliela do. Ma non sulla carta di un formaggio già grattugiato.»\n\nLo riferisci. Lei ribatte. Lui controbatte. Senza accorgertene hai smesso di dire «il signore dice» e «la signora dice»: dici «io», ora per l'uno, ora per l'altra, e nessuno si confonde.\n\nAlle due del pomeriggio c'è un accordo, una zuppa in tavola e, nella zuppa, una crosta.\n\nLa trovi tu, nel tuo piatto. «È la tradizione» spiega la moglie di Boldrini. «Tocca a chi ha parlato di più.»",
+     "ending": "La crosta nel piatto"
+    },
+    {
+     "id": "grazie",
+     "text": "Ci vogliono dieci minuti. Le suggerisci le parole una alla volta, lei se le appunta come si sentono, storpiandole con impegno. Boldrini aspetta a braccia conserte.\n\nPoi la signora Whitlock si alza in piedi, si schiarisce la voce e legge dal foglietto: «Signor Boldrini. Il suo formaggio mi piace molto. La crosta mi fa paura. Mi insegna?»\n\nIl silenzio che segue, per un interprete, è il più bello del mondo.\n\n«Venga» dice Boldrini, e le porge il braccio. «Andiamo in cucina.» Poi, a te, da sopra la spalla: «Lei no. Lei si riposi.»",
+     "ending": "Lei si riposi"
     }
    ]
   }

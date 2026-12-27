@@ -350,10 +350,177 @@ Glielo dici un lunedì. Rosaria sta stendendo il bucato. Non si volta, ma smette
                  "Chi sa tacere"),
 }
 
+GATTO = {
+    "inizio": ("""È sera. Sei a casa. Senti un rumore alla finestra. Apri. C'è un gatto nero con gli occhi verdi.
+
+Il gatto entra e va in cucina. Ha un collare rosso. Sul collare c'è un nome: «Napoleone».""",
+               [("Do al gatto un po' di latte.", "latte"), ("Chiedo al vicino: «È Suo?»", "vicino"), ("Apro la porta: «Ciao, Napoleone!»", "strada")]),
+    "latte": ("""Il gatto guarda il latte. Poi guarda te. Non beve.
+
+Va davanti al frigorifero e dice: «Miao.» Apri il frigorifero. Ci sono del formaggio, due uova e un po' di pesce.""",
+              [("Gli do il pesce.", "pesce"), ("Gli do il formaggio.", "formaggio")]),
+    "vicino": ("""Il vicino si chiama Bruno. Apre la porta. Ha in mano una fotografia.
+
+«Un gatto nero? No, io ho un cane.» Poi guarda bene. «Ma questo è il gatto della pizzeria! Si chiama Napoleone. La signora Carmela lo cerca da ieri!»""",
+               [("Vado in pizzeria con il gatto.", "pizzeria"), ("Prima gli do da mangiare.", "latte")]),
+    "strada": ("""Il gatto esce, ma non va via. Si siede sulle scale e ti guarda. «Miao.» Scende due scale e ti guarda ancora. «Miao!»
+
+Vuole andare in un posto. E vuole andare con te.""",
+               [("Prendo la giacca e vado con lui.", "segui"), ("Fa freddo. Torno in casa.", "casa")]),
+    "pesce": ("""Napoleone mangia tutto il pesce. È molto contento. Poi va sul tuo letto e dorme.
+
+Alle undici suona il telefono. È Bruno, il vicino: «Hai un gatto nero in casa? È della pizzeria! La signora Carmela piange da ieri!»""",
+              [("Vado in pizzeria adesso, con il gatto.", "pizzeria"), ("«Domani. Adesso il gatto dorme.»", "domani")]),
+    "formaggio": ("""Il gatto mangia il formaggio. Tutto. Poi mangia anche il tuo pane.
+
+Adesso tu non hai la cena. Napoleone va alla porta e ti guarda: «Miao.» Forse conosce un ristorante?""",
+                  [("Vado con lui.", "segui"), ("Mangio due uova e vado a letto.", "domani")]),
+    "segui": ("""Il gatto cammina davanti a te. A destra, poi a sinistra, poi sempre dritto. Conosce bene la città!
+
+Arrivate in una piazza piccola. C'è una pizzeria con una luce gialla. Il gatto va alla porta e aspetta.""",
+              [("Entro con il gatto.", "pizzeria"), ("Guardo dalla finestra.", "finestra")]),
+    "finestra": ("""Dentro ci sono dieci tavoli, ma non c'è nessuno. Una signora è seduta da sola. Ha una fotografia di un gatto nero. Piange.
+
+Il gatto guarda la signora. Poi guarda te.""",
+                 [("Apro la porta e dico: «Signora! È qui!»", "pizzeria")]),
+    "casa": ("""Chiudi la porta. Il gatto resta fuori. Guardi la TV, ma pensi al gatto.
+
+Dopo dieci minuti apri la porta. Il gatto non c'è più. Sulle scale c'è il collare rosso. Dentro c'è un numero di telefono.""",
+             [("Telefono.", "telefono")]),
+    "pizzeria": ("""«Napoleone!» La signora Carmela prende il gatto e lo bacia. Poi bacia anche te.
+
+«Che cosa mangi? Una margherita? Due? Per te è gratis. Sempre!»
+
+Mangi una pizza buonissima. Napoleone dorme sotto il tuo tavolo.""", "Pizza gratis"),
+    "domani": ("""La mattina il gatto non c'è. La finestra è aperta. Sul tavolo c'è una cosa: un pesce! Un pesce piccolo e fresco. Per te.
+
+La sera, alla stessa ora, senti un rumore alla finestra. «Miao.»
+
+Adesso Napoleone ha due case.""", "Due case"),
+    "telefono": ("""«Pronto? Qui è la pizzeria Da Carmela.»
+
+«Buonasera, signora. Ho il collare del Suo gatto.»
+
+«Napoleone? È qui! È arrivato adesso! Ma chi è Lei?»
+
+Parlate per mezz'ora. Al telefono! In italiano! Alla fine la signora dice: «Domani sera vieni a mangiare da noi. Napoleone ti aspetta.»""", "Mezz'ora al telefono"),
+}
+
+INTERPRETE = {
+    "inizio": ("""Il telefono squilla alle sette di mattina: l'interprete ufficiale ha la febbre, e fra due ore, in una cascina della Bassa, il signor Ermete Boldrini dovrebbe vendere il suo formaggio a una catena di negozi inglese. Boldrini l'inglese non lo parla e se ne vanta. La signora Whitlock, che rappresenta la catena, dell'italiano conosce soltanto «grazie» e «purtroppo».
+
+Vi sedete intorno a un tavolo lungo quanto una barca. La signora assaggia, annuisce e dice, in inglese, che il formaggio è «interessante».
+
+Boldrini si volta verso di te. «Allora? Che ha detto?»
+
+Sai benissimo che cosa significa «interesting» in bocca a un'inglese.""",
+               [("«Dice che è interessante.» Alla lettera, e pazienza.", "lettera"), ("«Dice che non è sicura che faccia al caso suo.»", "senso"), ("«Dice che non ha mai assaggiato niente di simile.»", "miele")]),
+    "lettera": ("""«Interessante» ripete Boldrini, e la parola gli resta in bocca come un sasso. «Interessante è un documentario. Interessante è un cugino che ha studiato. Un formaggio o è buono o non lo è.»
+
+Si alza, taglia un altro pezzo, più vecchio, più scuro, e lo spinge attraverso il tavolo. «Le dica che questo ha trentasei mesi e che l'altro era per i turisti.»
+
+La signora Whitlock aspetta, con la penna a mezz'aria. Ha visto benissimo che qualcosa non è andato.""",
+                [("Traduco tutto, turisti compresi.", "turisti"), ("«Il signor Boldrini vorrebbe farLe assaggiare la sua riserva.»", "riserva")]),
+    "senso": ("""Boldrini non si offende. Anzi, sembra quasi sollevato. «Meno male» dice. «Una che dice quello che pensa.»
+
+In realtà è quello che pensi tu che lei pensi, ma ormai la frase è sul tavolo, accanto al coltello.
+
+«Le chieda che cosa non va» continua lui. «Senza giri di parole.»
+
+La signora Whitlock, alla domanda, ti guarda sorpresa. Poi posa la penna. Il sapore è straordinario, dice; è la crosta che la preoccupa. I suoi clienti la butterebbero via, e con la crosta butterebbero via il prezzo.""",
+              [("Riferisco parola per parola.", "crosta"), ("Aggiungo di mio che forse si può vendere già tagliato.", "consiglio")]),
+    "miele": ("""Boldrini si illumina. Manda a chiamare la moglie, il figlio, una bottiglia. In cinque minuti la signora Whitlock si ritrova con un bicchiere in mano e otto persone che la guardano con affetto.
+
+«Che cosa ha detto loro, esattamente?» ti chiede a bassa voce, in un inglese che potrebbe tagliare il vetro.
+
+Non hai mentito, tecnicamente. Ma fra «tecnicamente» e la verità c'è una distanza che i presenti stanno riempiendo di lambrusco.""",
+              [("Le confesso che ho abbellito la frase.", "confessione"), ("«È l'ospitalità di qui: fanno così con tutti.»", "festa")]),
+    "turisti": ("""Traduci tutto. Alla parola «turisti» la signora Whitlock alza un sopracciglio, uno solo, e tu pensi che la giornata finisca lì.
+
+Invece scoppia a ridere: una risata enorme, inattesa, che fa abbaiare il cane in cortile. «Gli dica» risponde, asciugandosi gli occhi «che sono vent'anni che aspetto un fornitore che mi insulti prima di pranzo. Di solito lo fanno dopo la firma.»
+
+Lo dici. Boldrini, che ha riso senza capire soltanto perché rideva lei, adesso ride perché ha capito.""",
+                [("Propongo di parlare di prezzi, finché l'aria è buona.", "prezzo"), ("Taccio: il momento è loro.", "silenzio")]),
+    "riserva": ("""La tua versione scivola via liscia. La signora assaggia il trentasei mesi, chiude gli occhi e per un po' non dice niente in nessuna lingua.
+
+«Che faccia ha fatto?» sussurra Boldrini. «Quella non me la deve tradurre.»
+
+Poi, più piano: «Lei però non ha detto «turisti». L'ho sentito, che non l'ha detto. In inglese si dice quasi uguale.»""",
+                [("«Ho preferito tenerlo per me. Ho sbagliato?»", "fiducia"), ("«Non esiste una parola esatta, in questo contesto.»", "bugia")]),
+    "crosta": ("""«La crosta?» Boldrini è incredulo. «La crosta è la parte migliore! Mia madre la metteva nel minestrone. Noi da bambini ce la contendevamo.»
+
+Lo traduci così com'è, minestrone e bambini compresi, e mentre parli ti accorgi che la signora Whitlock ha ripreso la penna. Scrive in fretta.
+
+«Mi racconti ancora di sua madre» dice.
+
+Non sta più comprando un formaggio. Sta comprando la storia da stampare sulla carta.""",
+               [("Racconto a Boldrini che cosa ho appena capito.", "alleanza"), ("Traduco e basta: è il mio mestiere.", "silenzio")]),
+    "consiglio": ("""Lo dici in inglese alla signora e in italiano a Boldrini, con lo stesso tono con cui si propone di aprire una finestra.
+
+Cala il gelo da entrambe le parti. «Tagliato?» fa Boldrini. «E questo l'ha detto lei, o l'ha detto Lei?» La maiuscola si sente.
+
+La signora Whitlock, intanto, ti osserva con una curiosità nuova. «Non sapevo che l'interprete avesse un'opinione» dice. Non è un rimprovero. Non del tutto, almeno.""",
+                  [("«Ha ragione, mi scusi. L'idea era mia.»", "fiducia"), ("«L'ha detto la signora, più o meno.»", "bugia")]),
+    "confessione": ("""La signora Whitlock ti ascolta fino in fondo. Poi beve un sorso di lambrusco, che a giudicare dalla faccia trova, anche quello, interessante.
+
+«La prossima volta» dice «lasci che siano loro a decidere se offendersi. È un lusso che spetta anche a chi non sa l'inglese.»
+
+È la cosa più giusta che ti abbiano mai detto sul tuo lavoro, e te l'ha detta una persona a cui hai appena complicato la mattinata.
+
+«E adesso» aggiunge «gli dica che cosa penso davvero. Con le Sue parole, ma che siano le mie.»""",
+                    [("«Il sapore La commuove; la crosta La spaventa.»", "crosta"), ("Le chiedo di dirlo lei, in italiano, con il mio aiuto.", "grazie")]),
+    "festa": ("""La spiegazione regge per un'ora. Si mangia, si brinda, si canta persino. Poi il figlio di Boldrini, che ha fatto sei mesi a Leeds e nessuno te l'aveva detto, si china verso il padre e gli mormora qualcosa.
+
+La musica si spegne. Non era neppure accesa, ma si spegne.
+
+«Mio figlio» dice Boldrini, scandendo «sostiene che la signora aveva detto un'altra cosa.»""",
+              [("«È vero. Volevo che cominciaste bene.»", "fiducia"), ("«Dipende da come si traduce.»", "bugia")]),
+    "prezzo": ("""Boldrini scrive una cifra su un tovagliolo e lo fa scivolare verso il centro del tavolo. La signora Whitlock lo gira, ne scrive un'altra e lo rimanda indietro. Il tovagliolo va avanti e indietro quattro volte senza che nessuno pronunci una parola.
+
+Ti rendi conto, con una punta di malinconia, che per la prima volta in tutta la mattina non servi a niente.
+
+Alla quinta il tovagliolo resta fermo. Si stringono la mano. «E Lei» dice Boldrini «che cosa fa lì in piedi? Si sieda. Questo lo capiamo tutti» e ti versa da bere.""", "Il tovagliolo"),
+    "silenzio": ("""Il silenzio dura più di quanto un interprete dovrebbe permettere. Ti costa uno sforzo fisico non riempirlo.
+
+Ed è lì, in quel vuoto, che la signora Whitlock allunga la mano, prende la crosta dal piatto di Boldrini e la morde. Mastica a lungo. Ha gli occhi lucidi, forse per la durezza, forse no.
+
+«Purtroppo» dice, in italiano, cercando la parola «purtroppo… è buonissimo.»
+
+Non lo traduci. Non ce n'è bisogno, e poi non sapresti fare di meglio.""", "Purtroppo, buonissimo"),
+    "fiducia": ("""Boldrini ti guarda a lungo, come guarderebbe una forma da battere con il martelletto per sentire se suona vuota.
+
+«Chi traduce» dice infine «sta in casa di due persone e ha le chiavi di tutte e due. Oggi Lei me le ha fatte vedere, le chiavi. Va bene così.»
+
+L'accordo si firma nel pomeriggio. In fondo al contratto Boldrini fa aggiungere una riga, a penna: per ogni incontro futuro, l'interprete sarà la stessa persona. La signora Whitlock la legge, la fa tradurre e, prima di firmare, ti chiede con un mezzo sorriso: «Me l'ha tradotta giusta, questa?»""", "Le chiavi di due case"),
+    "bugia": ("""Lo dici con sicurezza, ed è proprio la sicurezza a tradirti. Boldrini non replica. Chiude il coltello, lo ripone in tasca e da quel momento risponde a monosillabi.
+
+L'accordo si fa lo stesso, per una cifra che non entusiasma nessuno. Ti pagano, ti ringraziano, ti accompagnano al cancello.
+
+Solo in treno, aprendo la borsa, trovi un pezzo di formaggio avvolto nella carta e un biglietto: «Trentasei mesi. Per chi traduce. Le parole che mancano si sentono come il sale.»
+
+Non sapresti dire se sia un rimprovero o un regalo. In nessuna delle due lingue.""", "Come il sale"),
+    "alleanza": ("""«Vuole la storia?» Boldrini si gratta il mento. «Mia madre, il minestrone, la guerra, la stalla? Gliela do. Ma non sulla carta di un formaggio già grattugiato.»
+
+Lo riferisci. Lei ribatte. Lui controbatte. Senza accorgertene hai smesso di dire «il signore dice» e «la signora dice»: dici «io», ora per l'uno, ora per l'altra, e nessuno si confonde.
+
+Alle due del pomeriggio c'è un accordo, una zuppa in tavola e, nella zuppa, una crosta.
+
+La trovi tu, nel tuo piatto. «È la tradizione» spiega la moglie di Boldrini. «Tocca a chi ha parlato di più.»""", "La crosta nel piatto"),
+    "grazie": ("""Ci vogliono dieci minuti. Le suggerisci le parole una alla volta, lei se le appunta come si sentono, storpiandole con impegno. Boldrini aspetta a braccia conserte.
+
+Poi la signora Whitlock si alza in piedi, si schiarisce la voce e legge dal foglietto: «Signor Boldrini. Il suo formaggio mi piace molto. La crosta mi fa paura. Mi insegna?»
+
+Il silenzio che segue, per un interprete, è il più bello del mondo.
+
+«Venga» dice Boldrini, e le porge il braccio. «Andiamo in cucina.» Poi, a te, da sopra la spalla: «Lei no. Lei si riposi.»""", "Lei si riposi"),
+}
+
 STORIES = [
+    ("gatto", "Il gatto alla finestra", "A black cat with a red collar comes in", "A1", GATTO),
     ("pacco", "Il pacco del terzo piano", "A parcel that isn't yours, and it ticks", "A2", PACCO),
     ("treno", "L'ultimo treno", "A night in Bologna, and an interview at nine in Florence", "B1", TRENO),
     ("zio", "La casa dello zio Elio", "Seven nights in a village on a mountain, and one question", "B2", ZIO),
+    ("interprete", "L'interprete", "You translate for two people who want to like each other", "C1", INTERPRETE),
 ]
 
 
