@@ -4,7 +4,7 @@ A personal, offline Android app for learning Italian from **CEFR B1 to C1**, wit
 **A2 refresher** units you can drop into at any time. Built for one learner (it asks your name on first run), sideloaded
 and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
-- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
+- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) the news you open in Notizie, and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
 - Kotlin · Jetpack Compose · Material 3 · Room · DataStore · minSdk 26 / target SDK 37.
 
 ## Features
@@ -138,6 +138,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
   `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
   loudness evened out).
+- **Notizie** — in Pratica → Leggere e ascoltare: the bulletin *Notizie in lingua facile* of RSI, the Swiss public radio, Monday to
+  Friday, heard first (tick what it was about), then read; its hourly *Notiziario* at full speed, which the on-device recogniser
+  writes down; and the headlines of ANSA and Il Post, sorted by how many of their words
+  the learner knows, which open in Dal mondo. Everything comes from the publishers' own pages to the phone when the screen is
+  opened (`domain/reading/News.kt`, `data/reading/NewsRepository.kt`); the app keeps the last twelve bulletins for reading offline.
 - **Prova d'orecchio** — in Pratica → Leggere e ascoltare, and from B1 once a month in the day's plan: six sentences by real
   people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
   share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used

@@ -446,7 +446,7 @@ class GuidedSessionTest {
     fun aLittleMoreIsNotAlwaysTheSame() {
         val offers = (0 until 16).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
         assertEquals(8, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza", "Italiano vero"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Ripasso a distanza", "Italiano vero", "Notizie"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

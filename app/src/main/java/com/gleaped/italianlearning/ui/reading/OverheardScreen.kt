@@ -6,7 +6,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +16,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,9 +38,7 @@ import com.gleaped.italianlearning.domain.speech.Patience
 import com.gleaped.italianlearning.speech.SpeechCapture
 import com.gleaped.italianlearning.speech.SpeechUnavailable
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
-import com.gleaped.italianlearning.ui.components.LocalWordLookup
 import com.gleaped.italianlearning.ui.components.LookupHint
-import com.gleaped.italianlearning.ui.components.WordLookupRequest
 import com.gleaped.italianlearning.ui.practice.DrillScaffold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -167,16 +163,7 @@ fun OverheardScreen(onBack: () -> Unit, onKept: () -> Unit) {
                 Column(Modifier.padding(16.dp)) { PlainText(heard, reckoning?.known) }
             }
             LookupHint()
-            val lookup = LocalWordLookup.current
-            val worth = reckoning?.worth.orEmpty()
-            if (worth.isNotEmpty() && lookup != null) {
-                Text("Words worth knowing", style = MaterialTheme.typography.titleSmall)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    worth.forEach { word ->
-                        SuggestionChip(onClick = { lookup(WordLookupRequest(word, OutsideTexts.sentenceWith(word, heard))) }, label = { Text(word) })
-                    }
-                }
-            }
+            WorthWords(reckoning?.worth.orEmpty(), heard, "Words worth knowing")
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 // A recording has its own voice, above.
                 if (recording == null) {

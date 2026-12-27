@@ -78,6 +78,21 @@ fun RetellHeardCard(recording: String) {
     )
 }
 
+private val TELLING_NEWS = RETELLING.copy(title = "Hai sentito?", minSeconds = 15, maxSeconds = 90)
+
+/** After the news: pass one piece of it on, as one does at dinner. */
+@Composable
+fun TellNewsCard(news: String) {
+    TellItCard(
+        task = TELLING_NEWS,
+        fileName = "retelling.m4a",
+        invitation = "Choose one piece of news and tell it to a friend, starting with Hai sentito? Say what you think of it too. It isn't scored.",
+        cue = "Hai sentito? Pare che… Secondo me…",
+        compareLabel = "Compare with the news",
+        original = { LookupText(news, style = MaterialTheme.typography.bodyLarge) },
+    )
+}
+
 /** Two words a second: an easy speaking pace, so a text of [words] words takes about this long to say. */
 private fun secondsToSay(words: Int): Int = (words / 2).coerceIn(15, 90)
 

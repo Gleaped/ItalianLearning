@@ -106,6 +106,7 @@ object WhatsNew {
         WhatsNewNote(106, "New: on Sundays the day's plan sits down to lunch with the family of A tavola. And Radio can now play in a bar, with cups and voices around it, and brings back the talks you have met in Dal vivo and A tavola."),
         WhatsNewNote(107, "New: real people in Parole piccole. From B1 on, three sentences of every round are said by Italians who sat down and read them aloud, each with a voice, a pace and a room of their own. No two sound the same, and that is the point."),
         WhatsNewNote(108, "New: Prova d'orecchio, in Pratica, Leggere e ascoltare. Once a month six sentences by real Italians, each a little quicker, and one honest number: how many of their words you catch. From B1 it takes its place in the day's plan by itself, and Progressi, Il tuo orecchio shows it growing."),
+        WhatsNewNote(140, "New: Notizie, in Pratica, Leggere e ascoltare. Real radio news, read in plain Italian from Monday to Friday: hear it, tick what it was about, then read the words. Then the hourly news at full speed, which the phone writes down for you, and the headlines of the papers, the ones you can read most of first. It needs the internet, and only when you open it."),
     )
 
     /** The newest note the learner has not dismissed yet. */

@@ -476,7 +476,7 @@ private fun SettingsMenu(settings: Settings, reminders: List<ReminderEntity>, on
     TextButton(onClick = { news = true }) { Text("Novità: what's new in the app") }
     if (news) WhatsNewDialog(WhatsNew.unseen(0)) { news = false }
     Text(
-        "Italiano works fully offline. Nothing leaves your phone: no account, no tracking.",
+        "Italiano works offline. Nothing about you leaves your phone: no account, no tracking. Only Notizie and the pages you open in Dal mondo are fetched from the internet, when you ask for them.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

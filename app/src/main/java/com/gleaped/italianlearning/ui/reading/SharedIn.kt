@@ -41,6 +41,11 @@ object SharedIn {
         return true
     }
 
+    /** Hands Dal mondo the address of a page, from inside the app. */
+    fun offer(address: String, title: String) {
+        _waiting.value = Item(address, title)
+    }
+
     fun done(item: Item) {
         _waiting.compareAndSet(item, null)
     }

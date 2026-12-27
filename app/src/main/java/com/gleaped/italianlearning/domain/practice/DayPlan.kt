@@ -427,6 +427,7 @@ object DayPlan {
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
             // Whoever has time left may as well spend it among Italians.
+            SessionStep(StepKind.DRILL, "Notizie", 5, route = NEWS_ROUTE).takeIf { d.level != StartLevel.A1.id },
             SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
         )
@@ -445,6 +446,7 @@ object DayPlan {
     const val TABLE_ROUTE = "table"
     const val REAL_ROUTE = "real"
     const val EAR_TEST_ROUTE = "ear-test"
+    const val NEWS_ROUTE = "news"
 
     /** So many days between sessions is once a week. */
     private const val WEEKLY_GAP = 5
