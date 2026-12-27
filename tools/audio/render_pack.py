@@ -615,6 +615,21 @@ def collect_practice(out: Lines):
         for line in DESCRIBE_LINES:
             out.add(line, "a")
             out.add(line, "b")
+    # Quattro chiacchiere: the written lines of the partner, in the friend's own voice (FreeTalk.lines). What the model says
+    # in between is new every time and has no recording.
+    free = ROOT / "app/src/main/java/com/gleaped/italianlearning/domain/partner/FreeTalk.kt"
+    if free.exists():
+        source = free.read_text(encoding="utf-8")
+        topics = source[source.index("enum class TalkTopic"):source.index("fun openingBy")]
+        for opening, asks in re.findall(r'\n        "([^"\n]*)",\n        listOf\((.*)\)', topics):
+            out.add(opening.replace("sopravvissuto anch'io", "sopravvissuta anch'io"), "a")
+            out.add(opening, "b")
+            for ask in re.findall(r'"([^"]*)"', asks):
+                out.add(ask, "a")
+                out.add(ask, "b")
+        for line in re.findall(r'const val (?:WHO_I_AM|GET_HELP|BYE) = "([^"]*)"', source):
+            out.add(line, "a")
+            out.add(line, "b")
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.
     f = practice / "lei.json"
     if f.exists():

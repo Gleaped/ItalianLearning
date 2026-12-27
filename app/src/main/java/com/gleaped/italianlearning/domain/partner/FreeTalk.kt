@@ -98,7 +98,7 @@ data class LocalReply(val line: String, val kind: Kind, val word: String? = null
 
 /**
  * The rules around a small language model: what it is told, what it is never asked, and how its answers are tidied.
- * Tested against Gemma in tools/partner: good at keeping a talk going, unreliable about grammar and about itself.
+ * Tried out with Gemma: good at keeping a talk going, unreliable about grammar and about itself.
  */
 object FreeTalk {
     private const val MAX_SENTENCES = 3
@@ -109,6 +109,8 @@ object FreeTalk {
 
     const val WHO_I_AM = "Sono un programma nel tuo telefono, non una persona vera. Però con me puoi parlare quanto vuoi."
     const val GET_HELP = "Mi dispiace tanto che tu stia così male. Io sono solo un programma: parlane adesso con una persona di cui ti fidi, o chiama il 112."
+
+    const val BYE = "Ciao, a presto!"
 
     /** The slips the model makes most, and how an Italian says it. */
     private val SLIPS = listOf(
@@ -209,5 +211,5 @@ object FreeTalk {
 
     /** Every written line, for the recorded voices. */
     fun lines(companion: Friend): List<String> =
-        TalkTopic.entries.flatMap { listOf(it.openingBy(companion)) + it.asks } + listOf(WHO_I_AM, GET_HELP)
+        TalkTopic.entries.flatMap { listOf(it.openingBy(companion)) + it.asks } + listOf(WHO_I_AM, GET_HELP, BYE)
 }

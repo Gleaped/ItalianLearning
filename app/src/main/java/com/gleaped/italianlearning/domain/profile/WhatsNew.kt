@@ -86,6 +86,7 @@ object WhatsNew {
         WhatsNewNote(113, "New: La tua mossa, in Parlare too: the small phrases that steer a conversation. Agree, disagree politely, buy time, break in, change the subject, take your leave, each at the moment it is needed."),
         WhatsNewNote(114, "New: A raffica, eight sentences and one change, with no tapping: Oggi mangio a casa, ieri ho mangiato a casa. For the forms you know but do not yet have ready when you speak, from the passato prossimo to se l'avessi saputo."),
         WhatsNewNote(115, "New: three short lessons on keeping a conversation alive: a question from their own words (A2), getting round a missing word (B1), and Scusa se ti interrompo (B2). Find them in the course among the speaking units."),
+        WhatsNewNote(116, "New, if you want it: Quattro chiacchiere, in Pratica, Parlare. Talk about anything with Giulia or Marco, played by a language model that runs on your phone. It is a download of about 2.5 or 3.5 GB, asked for once; after that it needs no connection and nothing you say leaves the phone. It keeps a talk going well, but it can be wrong about facts, so the corrections come from the app."),
     )
 
     /** The newest note the learner has not dismissed yet. */

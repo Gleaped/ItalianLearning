@@ -256,7 +256,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
         }
         mine += said
         if (FreeTalk.leaves(said)) {
-            partnerSays("Ciao, a presto!")
+            partnerSays(FreeTalk.BYE)
             finish()
             return
         }
@@ -287,7 +287,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
                 }
             }
             if (!over && !thinking && mine.size >= 2) {
-                OutlinedButton(onClick = { partnerSays("Ciao, a presto!"); finish() }, modifier = Modifier.fillMaxWidth()) { Text("Say goodbye") }
+                OutlinedButton(onClick = { partnerSays(FreeTalk.BYE); finish() }, modifier = Modifier.fillMaxWidth()) { Text("Say goodbye") }
             }
             if (over) Afterwards(mine, corrections.values.toList(), grammar, askedWords, onExit)
         },
