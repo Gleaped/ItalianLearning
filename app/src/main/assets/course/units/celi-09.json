@@ -1071,9 +1071,9 @@
               "text": "Buonasera. È strano: ho prenotato una camera singola per due notti a nome mio. Può ricontrollare la prenotazione?",
               "hint": "Explain the problem.",
               "keywords": [
-                "ho prenotato",
-                "per due notti",
-                "prenotazione"
+                "ho prenotato|avevo prenotato|prenotato",
+                "per due notti|due notti|singola|camera|notti|stanza",
+                "prenotazione|controllare|ricontrollare|nome|conferma"
               ]
             },
             {
@@ -1085,9 +1085,9 @@
               "text": "Mi dispiace, ma ho la conferma via e-mail. Potrebbe cercare una soluzione, magari in un altro albergo della stessa catena?",
               "hint": "Insist politely and propose something.",
               "keywords": [
-                "conferma",
-                "potrebbe",
-                "soluzione"
+                "conferma|email|mail|mostrare",
+                "potrebbe|può|potreste|sarebbe|vorrei|si potrebbe",
+                "soluzione|altro albergo|altra camera|un altro|trovare|cercare"
               ]
             },
             {
@@ -1099,8 +1099,8 @@
               "text": "In quel caso vorrei che l'albergo pagasse la differenza, visto che l'errore non è mio.",
               "hint": "Ask who pays.",
               "keywords": [
-                "differenza",
-                "errore"
+                "differenza|paghi|pagasse|pagate|paga|pagare|pagaste|spese",
+                "errore|colpa|sbagliato|vostro|prenotato"
               ]
             }
           ],

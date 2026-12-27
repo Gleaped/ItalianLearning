@@ -520,9 +520,9 @@
               "text": "Buongiorno. Purtroppo ho un problema con un frullatore che ho comprato qui due settimane fa: non funziona più.",
               "hint": "Greet and explain the problem.",
               "keywords": [
-                "purtroppo",
+                "purtroppo|problema|mi dispiace|ho comprato|buongiorno",
                 "frullatore",
-                "non funziona"
+                "non funziona|rotto|si è rotto|difettoso|guasto|smesso"
               ]
             },
             {
@@ -534,8 +534,8 @@
               "text": "Sì, eccolo. Sarebbe possibile avere un rimborso?",
               "hint": "Show the receipt and ask for a refund politely.",
               "keywords": [
-                "scontrino|eccolo|ecco",
-                "rimborso"
+                "scontrino|eccolo|ecco|sì|ce l'ho",
+                "rimborso|rimborsarmi|rimborsare|indietro|soldi|restituire"
               ]
             },
             {
@@ -547,9 +547,9 @@
               "text": "Capisco, però tre settimane sono tante. E se me lo cambiaste con uno nuovo? Dovrebbe essere ancora in garanzia.",
               "hint": "Object politely and propose an alternative.",
               "keywords": [
-                "capisco",
-                "però",
-                "garanzia"
+                "capisco|mi dispiace|ho capito|comprendo",
+                "però|ma|tuttavia|troppo|troppe|tante",
+                "garanzia|cambiaste|cambiare|cambiarlo|nuovo|sostituire|sostituirlo|altro"
               ]
             },
             {
@@ -619,8 +619,8 @@
               "text": "Buongiorno signora Galli, sono {name}, l'inquilino di via Roma. La chiamo perché la caldaia si è rotta e da tre giorni non ho l'acqua calda.",
               "hint": "Introduce yourself and explain the problem.",
               "keywords": [
-                "caldaia",
-                "acqua calda"
+                "caldaia|riscaldamento",
+                "acqua calda|acqua|rotta|non funziona|guasta|freddo"
               ]
             },
             {
@@ -632,9 +632,9 @@
               "text": "Capisco, ma è un problema urgente. Potrebbe darmi il numero del suo idraulico? Così lo chiamo io.",
               "hint": "Insist politely and propose a solution.",
               "keywords": [
-                "urgente",
-                "potrebbe",
-                "idraulico"
+                "urgente|aspettare|freddo|bambini|subito|capisco",
+                "potrebbe|può|potrei|sarebbe|posso",
+                "idraulico|tecnico|numero|qualcuno"
               ]
             },
             {
@@ -646,9 +646,9 @@
               "text": "Domani pomeriggio sono a casa dalle due in poi. Vorrei che la fattura fosse intestata a lei, visto che la caldaia è sua.",
               "hint": "Give your availability and clarify who pays (vorrei che + cong. imperfetto).",
               "keywords": [
-                "domani",
-                "vorrei che",
-                "fattura"
+                "domani|oggi|sempre|pomeriggio|mattina|dopo|dalle|sera",
+                "vorrei che|preferirei che|vorrei|le chiederei|potrebbe|può",
+                "fattura|spese|spesa|conto|paga|pagare|pagasse"
               ]
             },
             {

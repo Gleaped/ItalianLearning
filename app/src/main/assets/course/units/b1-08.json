@@ -135,8 +135,8 @@
               "text": "Buongiorno, vorrei prenotare una visita oculistica.",
               "hint": "Polite request: vorrei…",
               "keywords": [
-                "vorrei",
-                "prenotare|visita"
+                "vorrei|volevo|dovrei|potrei|avrei",
+                "prenotare|visita|appuntamento"
               ]
             },
             {
@@ -148,7 +148,7 @@
               "text": "Sì, ce l'ho. Gliela leggo?",
               "hint": "Say you have it (ce l'ho) and offer to read it to her.",
               "keywords": [
-                "ce l'ho"
+                "ce l'ho|eccola|l'ho"
               ]
             },
             {
@@ -173,7 +173,7 @@
               "text": "Sì, grazie. Intanto prenoto il 14. Che cosa devo portare?",
               "hint": "Accept, book the 14th and ask what to bring.",
               "keywords": [
-                "portare|prenoto"
+                "portare|prenoto|devo"
               ]
             },
             {
@@ -185,7 +185,7 @@
               "text": "Perfetto. Allora il 14 sarò lì alle otto e un quarto. Grazie mille!",
               "hint": "Confirm with a future.",
               "keywords": [
-                "sarò|verrò|arriverò"
+                "sarò|verrò|arriverò|ci sarò|porterò"
               ]
             },
             {
@@ -536,7 +536,7 @@
               "text": "Sì! Partiremo presto, verso le sette, così eviteremo il traffico.",
               "hint": "Say when you'll leave (futuro).",
               "keywords": [
-                "partiremo|andremo"
+                "partiremo|andremo|partirei|ci vedremo|ci alzeremo|usciremo|dovremo"
               ]
             },
             {
@@ -548,8 +548,8 @@
               "text": "Potremmo prendere la mia macchina. Tu porta i panini, io porto l'acqua.",
               "hint": "Suggest (condizionale) and give an instruction (tu).",
               "keywords": [
-                "potremmo|dovremmo",
-                "porta|prendi"
+                "potremmo|dovremmo|potresti|sarebbe|io prenderei|andrei",
+                "porta|prendi|compra|ricorda|ricordati|vieni|guida|passa"
               ]
             },
             {
@@ -561,8 +561,8 @@
               "text": "Se pioverà, andremo al museo della montagna. Controlla le previsioni sabato sera e fammi sapere.",
               "hint": "Se + futuro; then two tu imperatives.",
               "keywords": [
-                "se pioverà|se piove",
-                "fammi sapere|controlla|chiama|scrivimi"
+                "se pioverà|se piove|se farà|se fa",
+                "fammi sapere|controlla|chiama|scrivimi|chiamami|guarda|dimmi"
               ]
             },
             {
@@ -574,7 +574,7 @@
               "text": "Ottimo, a domenica allora!",
               "hint": "Close the conversation.",
               "keywords": [
-                "domenica|a presto|ciao"
+                "domenica|a presto|ciao|d'accordo|perfetto"
               ]
             }
           ],

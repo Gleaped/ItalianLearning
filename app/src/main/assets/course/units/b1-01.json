@@ -955,8 +955,8 @@
               "text": "Bene, grazie! Sabato siamo andati al mare, io e i miei amici.",
               "hint": "Say where you went on Saturday (passato prossimo).",
               "keywords": [
-                "sabato",
-                "sono|siamo"
+                "sabato|domenica|fine settimana|venerdì",
+                "sono|siamo|ho|abbiamo"
               ]
             },
             {
@@ -980,7 +980,7 @@
               "text": "Mentre tornavamo a casa, abbiamo trovato un ristorante sul porto e abbiamo cenato lì.",
               "hint": "Mentre + imperfetto, then what happened.",
               "keywords": [
-                "mentre",
+                "mentre|quando|poi|allora|così",
                 "abbiamo|siamo|ho|sono|è"
               ]
             },
@@ -993,7 +993,7 @@
               "text": "Sì, alla fine ci siamo divertiti molto. E lei, che cosa ha fatto?",
               "hint": "Sum up and ask her back (Lei).",
               "keywords": [
-                "alla fine|insomma|è stato|ci siamo",
+                "alla fine|insomma|è stato|è stata|ci siamo|mi sono|sì",
                 "lei"
               ]
             },

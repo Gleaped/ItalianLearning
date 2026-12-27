@@ -662,8 +662,8 @@
               "text": "Grazie, signor Conti. Prima di andare avanti, sentiamo anche la signora Neri. Prego, a lei la parola.",
               "hint": "Gestisci i turni con cortesia.",
               "keywords": [
-                "a lei la parola",
-                "prego"
+                "a lei la parola|sentiamo|parola|signora neri|la signora",
+                "prego|grazie|signora|adesso|ora|pensa"
               ]
             },
             {
@@ -676,8 +676,8 @@
               "text": "Se ho capito bene, lei non è contraria al lavoro da remoto in sé, ma alla perdita di contatto tra i colleghi.",
               "hint": "Riformula la posizione.",
               "keywords": [
-                "se ho capito bene",
-                "contraria"
+                "se ho capito bene|quindi|cioè|allora|in altre parole",
+                "contraria|contatto|colleghi|parlarsi|parlare"
               ]
             },
             {
@@ -695,8 +695,8 @@
               "text": "Mi pare quindi che siate d'accordo su un punto: il contatto diretto è importante. E se fissassimo un giorno in cui tutti sono in ufficio?",
               "hint": "Trova il punto comune e proponi.",
               "keywords": [
-                "d'accordo",
-                "e se"
+                "d'accordo|in comune|entrambi|tutti e due",
+                "e se|potremmo|proporrei|si potrebbe|che ne dite|propongo"
               ]
             },
             {
@@ -714,8 +714,8 @@
               "text": "Tirando le somme: due giorni da remoto, un giorno fisso tutti in presenza e una verifica tra tre mesi. Lo metto a verbale.",
               "hint": "Riassumi e chiudi formalmente.",
               "keywords": [
-                "tirando le somme",
-                "verbale"
+                "tirando le somme|riassumendo|quindi|allora|ricapitolando|in sintesi|insomma",
+                "verbale|giorni|giorno|tre mesi|d'accordo"
               ]
             }
           ],

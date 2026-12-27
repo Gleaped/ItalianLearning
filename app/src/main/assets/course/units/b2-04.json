@@ -522,7 +522,7 @@
               "text": "Buongiorno, sono {name}. La chiamo in merito al reclamo che ho inviato la settimana scorsa.",
               "hint": "Presentati e spiega il motivo: in merito a…",
               "keywords": [
-                "in merito",
+                "in merito|a proposito|riguardo|per il|per un|per via",
                 "reclamo"
               ]
             },
@@ -535,8 +535,8 @@
               "text": "Mi rendo conto che non è colpa sua, ma mi aspettavo che l'annuncio fosse corretto. Il venti per cento mi sembra poco.",
               "hint": "Riconosci il suo punto, poi esprimi l'aspettativa delusa.",
               "keywords": [
-                "mi aspettavo che|speravo che|pensavo che",
-                "fosse"
+                "mi aspettavo che|speravo che|pensavo che|credevo che|mi sarei aspettato|mi sarei aspettata",
+                "fosse|foste|avesse|corrispondesse|offriste"
               ]
             },
             {
@@ -548,8 +548,8 @@
               "text": "Se mi rimborsaste il quaranta per cento, considererei chiusa la questione.",
               "hint": "Fai una proposta con se + congiuntivo imperfetto.",
               "keywords": [
-                "se mi rimborsaste|se mi restituiste|se mi deste",
-                "considererei|accetterei|sarei"
+                "se mi rimborsaste|se mi restituiste|se mi deste|se mi offriste|se poteste|se mi",
+                "considererei|accetterei|sarei|andrebbe|chiuderei"
               ]
             },
             {
@@ -561,8 +561,8 @@
               "text": "Va bene, accetto il trenta per cento, purché mi mandiate la conferma per email.",
               "hint": "Accetta, ma metti una condizione con purché.",
               "keywords": [
-                "purché|a condizione che|a patto che",
-                "conferma|mandiate|email"
+                "purché|a condizione che|a patto che|basta che|sempre che",
+                "conferma|mandiate|email|scritto|inviate|arrivi"
               ]
             }
           ]

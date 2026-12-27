@@ -587,8 +587,8 @@
               "text": "Sì, la linea sarà chiusa per tre settimane per dei lavori.",
               "hint": "Passive, future.",
               "keywords": [
-                "sarà chiusa|verrà chiusa|resterà chiusa",
-                "lavori|settimane"
+                "sarà chiusa|verrà chiusa|resterà chiusa|rimarrà chiusa|è chiusa|è stata chiusa|sarà interrotta|verrà interrotta",
+                "lavori|settimane|settimana|giorni|mese"
               ]
             },
             {
@@ -600,8 +600,8 @@
               "text": "Hanno detto che i treni sarebbero stati sostituiti da autobus.",
               "hint": "Hanno detto che + condizionale passato.",
               "keywords": [
-                "hanno detto",
-                "sostituiti|autobus"
+                "hanno detto|hanno annunciato|ho letto|ho sentito|dicono",
+                "sostituiti|autobus|bus|navetta"
               ]
             },
             {

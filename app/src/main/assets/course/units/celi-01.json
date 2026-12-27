@@ -747,8 +747,8 @@
               "text": "Un'intervista a Giulia, che ha fondato un Repair Café: è un incontro gratuito in cui dei volontari aiutano a riparare oggetti rotti.",
               "hint": "Say what the text is about (Il testo parla di… / È un'intervista a…).",
               "keywords": [
-                "intervista",
-                "riparare"
+                "intervista|articolo|parla|storia|testo",
+                "riparare|riparano|repair|giulia|aggiustare|volontari|oggetti"
               ]
             },
             {
@@ -760,8 +760,8 @@
               "text": "Perché lavorava in un negozio e vedeva troppi apparecchi buttati per un piccolo guasto.",
               "hint": "Give the reason in the third person (lavorava, vedeva).",
               "keywords": [
-                "perché",
-                "lavorava"
+                "perché|siccome|voleva",
+                "lavorava|vedeva|voleva|buttati|buttavano|negozio|pensava"
               ]
             },
             {
@@ -773,8 +773,8 @@
               "text": "Secondo me sì, perché si risparmia e si inquina meno. In più è un modo per conoscere altre persone.",
               "hint": "Give your opinion with a reason.",
               "keywords": [
-                "secondo me",
-                "perché"
+                "secondo me|penso|credo|per me|sì|direi",
+                "perché|così|quindi|inquina|risparmia|aiuta"
               ]
             },
             {

@@ -513,8 +513,8 @@
               "text": "Il dolce lo porto io, faccio un tiramisù.",
               "hint": "Start with il dolce and pick it up with lo.",
               "keywords": [
-                "il dolce",
-                "lo porto"
+                "il dolce|lo porto|dolce",
+                "lo porto|lo faccio|lo porta|lo prendo|lo compro|ci penso"
               ]
             },
             {
@@ -526,8 +526,8 @@
               "text": "No, il vino lo prende Marco. Lui se ne intende.",
               "hint": "The wine: Marco is getting it.",
               "keywords": [
-                "il vino",
-                "lo prende"
+                "il vino|vino|no|sì",
+                "lo prende|lo porta|lo compro|lo prendo|lo compra|lo porto|ci pensa|ci penso"
               ]
             },
             {
@@ -539,8 +539,8 @@
               "text": "Di sedie ne ho solo sei. Ce le hai tu, due sedie pieghevoli?",
               "hint": "Answer with ne, then ask her with ce le hai.",
               "keywords": [
-                "ne ho",
-                "ce le hai"
+                "ne ho|ne abbiamo|me ne",
+                "ce le hai|ne hai|me ne|porti|portare|ce ne hai|ce n'è"
               ]
             },
             {
@@ -552,8 +552,8 @@
               "text": "Giulia l'ho chiamata ieri, ma non mi ha ancora risposto.",
               "hint": "Giulia first, then l'ho chiamata.",
               "keywords": [
-                "l'ho chiamata",
-                "risposto"
+                "l'ho chiamata|l'ho invitata|l'ho sentita|le ho scritto|l'ho vista|non l'ho|la chiamo|la invito",
+                "risposto|viene|detto|ancora|ieri|verrà|sa"
               ]
             },
             {
@@ -856,8 +856,8 @@
               "text": "Buongiorno, signor Bassi. La chiamo per la lavatrice: non è che si sia rotta, è lo scarico che perde.",
               "hint": "Non è che + congiuntivo; then è … che.",
               "keywords": [
-                "non è che",
-                "è lo scarico"
+                "non è che|lavatrice",
+                "è lo scarico|scarico|è il tubo|perde|che perde"
               ]
             },
             {
@@ -869,8 +869,8 @@
               "text": "Sì, è stato il mio vicino a chiamarne uno. Dice che bisogna cambiare il tubo.",
               "hint": "È stato + soggetto + a + infinito.",
               "keywords": [
-                "è stato",
-                "a chiamarne"
+                "è stato|è stata|sono stato|sono stata",
+                "a chiamarne|a chiamarlo|a chiamare|a dirmi|a consigliarmi|tubo"
               ]
             },
             {
@@ -882,8 +882,8 @@
               "text": "Circa centoventi euro. Quello che vorrei sapere è chi paga la riparazione.",
               "hint": "Quello che vorrei sapere è…",
               "keywords": [
-                "quello che",
-                "riparazione"
+                "quello che|ciò che|quel che",
+                "riparazione|paga|spese|pagare"
               ]
             },
             {
@@ -896,7 +896,7 @@
               "hint": "Il preventivo first, then glielo.",
               "keywords": [
                 "preventivo",
-                "glielo"
+                "glielo|mandarglielo|inviarglielo"
               ]
             }
           ]

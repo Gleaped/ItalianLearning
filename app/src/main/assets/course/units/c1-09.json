@@ -550,8 +550,8 @@
               "text": "Sì, vorrei intervenire io. In linea di principio sono d'accordo che la facciata vada rifatta.",
               "hint": "Chiedi la parola e concedi un punto.",
               "keywords": [
-                "vorrei",
-                "d'accordo"
+                "vorrei|posso|permette|intervenire|dire",
+                "d'accordo|principio|giusto|ragione|condivido|necessari"
               ]
             },
             {
@@ -563,8 +563,8 @@
               "text": "Mi permetterei però di far notare che due rate così ravvicinate sarebbero pesanti per molte famiglie.",
               "hint": "Obietta con il condizionale di attenuazione.",
               "keywords": [
-                "mi permetterei",
-                "rate"
+                "mi permetterei|però|direi|vorrei|mi sembra|mi sembrerebbe|avrei",
+                "rate|famiglie|pesanti|pesante|spesa|cara|costo|costi"
               ]
             },
             {
@@ -576,8 +576,8 @@
               "text": "Non so se sia davvero così urgente. Sarebbe forse il caso di chiedere un altro preventivo e dividere la spesa in più rate.",
               "hint": "Esprimi un dubbio (non so se + congiuntivo) e proponi un'alternativa.",
               "keywords": [
-                "non so se",
-                "preventivo"
+                "non so se|non sono sicuro|non sono sicura|non mi sembra|non credo|forse|sarebbe",
+                "preventivo|preventivi|aspettare|dividere|rate|rimandare"
               ]
             },
             {
@@ -589,8 +589,8 @@
               "text": "Direi che vale la pena di aspettare un mese: tutto sommato, ci guadagniamo tutti.",
               "hint": "Concludi con un'opinione attenuata.",
               "keywords": [
-                "direi",
-                "tutto sommato"
+                "direi|mi pare|credo|penso|secondo me|sarebbe",
+                "tutto sommato|in fondo|in fin dei conti|insomma|alla fine|conviene|vale la pena|aspettare"
               ]
             }
           ]
@@ -936,8 +936,8 @@
               "text": "Lasciamo finire Sara. Se ho capito bene, tu hai già un volo prenotato per la prima settimana?",
               "hint": "Gestisci il turno e riformula.",
               "keywords": [
-                "se ho capito bene",
-                "volo"
+                "se ho capito bene|se ho ben capito|quindi|cioè|allora|lasciamo",
+                "volo|prenotato|biglietto"
               ]
             },
             {
@@ -955,8 +955,8 @@
               "text": "Mi pare che siate d'accordo su una cosa: tutti e due avete bisogno di almeno una settimana all'inizio di agosto.",
               "hint": "Trova il punto comune.",
               "keywords": [
-                "mi pare",
-                "d'accordo"
+                "mi pare|mi sembra|direi|vedo che|in fondo",
+                "d'accordo|tutti e due|entrambi|in comune|settimana"
               ]
             },
             {
@@ -969,8 +969,8 @@
               "text": "E se Sara prendesse la prima settimana e Giorgio la seconda, e poi Giorgio recuperasse l'ultima settimana di agosto?",
               "hint": "Proponi un compromesso: e se + congiuntivo imperfetto.",
               "keywords": [
-                "e se",
-                "settimana"
+                "e se|potremmo|che ne dite|si potrebbe|proporrei",
+                "settimana|settimane|prima"
               ]
             },
             {
@@ -988,8 +988,8 @@
               "text": "Perfetto. Tirando le somme, ci siamo venuti incontro: lo comunico io al responsabile.",
               "hint": "Riassumi e chiudi.",
               "keywords": [
-                "tirando le somme",
-                "venuti incontro"
+                "tirando le somme|riassumendo|allora|quindi|insomma|in sintesi|ricapitolando",
+                "venuti incontro|d'accordo|soluzione|compromesso|responsabile|settimana"
               ]
             }
           ]

@@ -712,8 +712,8 @@
               "text": "Scusa, pensavo che la riunione fosse domani.",
               "hint": "Pensavo che + imperfetto di essere",
               "keywords": [
-                "pensavo che",
-                "fosse"
+                "pensavo che|credevo che|non sapevo che|ero convinto che|ero convinta che|mi sembrava che",
+                "fosse|cominciasse|iniziasse|avessero|aveste|ci fosse"
               ]
             },
             {
@@ -725,8 +725,8 @@
               "text": "No, pensavo che aveste cambiato la data.",
               "hint": "Pensavo che + trapassato (voi)",
               "keywords": [
-                "pensavo che",
-                "aveste"
+                "pensavo che|credevo che|non sapevo che|speravo che|nessuno mi",
+                "aveste|avessi|avessero|fosse|fossero|avesse"
               ]
             },
             {
@@ -738,8 +738,8 @@
               "text": "Volentieri. Vorrei che mi mandaste l'ordine del giorno.",
               "hint": "Vorrei che + imperfetto (voi)",
               "keywords": [
-                "vorrei che",
-                "mandaste"
+                "vorrei che|preferirei che|mi piacerebbe che|sarebbe meglio che|volentieri",
+                "mandaste|mandassi|fosse|scrivessi|scriveste|dicessi|spiegassi|spiegaste|cominciasse|ci fosse|avvisassi"
               ]
             },
             {

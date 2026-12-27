@@ -524,7 +524,7 @@
               "text": "Mah, se fossi in te ci penserei bene. Con l'assicurazione e il parcheggio spenderesti parecchio.",
               "hint": "Dai un consiglio con se fossi in te + condizionale.",
               "keywords": [
-                "se fossi in te|al tuo posto"
+                "se fossi in te|al tuo posto|se fossi al tuo posto|se la comprassi|se comprassi"
               ]
             },
             {
@@ -536,8 +536,8 @@
               "text": "Se usassi il car sharing solo nel fine settimana, risparmieresti un sacco di soldi.",
               "hint": "Proponi un'alternativa con se + congiuntivo imperfetto.",
               "keywords": [
-                "se usassi|se prendessi|se noleggiassi",
-                "risparmieresti|spenderesti"
+                "se usassi|se prendessi|se noleggiassi|se la noleggiassi|se andassi|se affittassi|se provassi|se la",
+                "risparmieresti|spenderesti|potresti|avresti|costerebbe|sarebbe|pagheresti|dovresti"
               ]
             },
             {
@@ -550,7 +550,7 @@
               "hint": "Rispondi con un'ipotesi reale (tipo 1) e un'alternativa: altrimenti…",
               "keywords": [
                 "se prenoti|se",
-                "altrimenti"
+                "altrimenti|puoi|se no|sennò|in alternativa|trovi|troverai"
               ]
             }
           ]

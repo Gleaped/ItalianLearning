@@ -699,8 +699,8 @@
               "text": "Prima di tutto dovresti bloccare il bancomat: chiama subito la banca.",
               "hint": "First she should block her bank card.",
               "keywords": [
-                "dovresti|devi|potresti",
-                "bloccare"
+                "dovresti|devi|potresti|al tuo posto|chiama|io",
+                "bloccare|bloccherei|blocca|banca|bloccarlo"
               ]
             },
             {
@@ -712,8 +712,8 @@
               "text": "Dovresti fare la denuncia ai carabinieri o alla polizia.",
               "hint": "She should report the loss to the police.",
               "keywords": [
-                "dovresti",
-                "denuncia"
+                "dovresti|devi|potresti|bisogna|al tuo posto|vai",
+                "denuncia|denunciare|polizia|carabinieri"
               ]
             },
             {
@@ -725,8 +725,8 @@
               "text": "Sì, con la denuncia potresti chiedere una nuova carta all'anagrafe.",
               "hint": "Yes – with the report she could apply for a new card.",
               "keywords": [
-                "potresti",
-                "anagrafe"
+                "potresti|puoi|dovresti|devi",
+                "anagrafe|carta|comune"
               ]
             },
             {
@@ -738,8 +738,8 @@
               "text": "Al tuo posto lo sposterei a domani. Oggi è meglio sistemare tutto.",
               "hint": "If you were her, you'd move it to tomorrow.",
               "keywords": [
-                "al tuo posto|se fossi in te",
-                "sposterei|rimanderei"
+                "al tuo posto|se fossi in te|io|dovresti|potresti",
+                "sposterei|rimanderei|spostare|spostarlo|rimandare|rimandarlo|sposterei|cambierei|chiamerei"
               ]
             },
             {
@@ -901,8 +901,8 @@
               "text": "Buongiorno. Vorrei avere qualche informazione sull'appartamento in affitto in via Mazzini.",
               "hint": "Say you'd like some information about the flat to rent.",
               "keywords": [
-                "vorrei",
-                "affitto"
+                "vorrei|volevo|mi piacerebbe|potrei|chiamo",
+                "affitto|appartamento|informazioni"
               ]
             },
             {
@@ -914,8 +914,8 @@
               "text": "Mi potrebbe dire quanto sono le spese condominiali?",
               "hint": "Ask how much the service charges are.",
               "keywords": [
-                "potrebbe",
-                "spese"
+                "potrebbe|vorrei|potrei|sarebbe|può",
+                "spese|condominiali"
               ]
             },
             {
@@ -927,7 +927,7 @@
               "text": "Perfetto. Sarebbe possibile vederlo questa settimana?",
               "hint": "Ask if you could see it this week.",
               "keywords": [
-                "sarebbe possibile|potrei|potremmo|si potrebbe"
+                "sarebbe possibile|potrei|potremmo|si potrebbe|vorrei|mi piacerebbe"
               ]
             },
             {
@@ -939,7 +939,7 @@
               "text": "Giovedì alle sei andrebbe benissimo. Mi potrebbe mandare l'indirizzo esatto per messaggio?",
               "hint": "Accept and ask her to text the exact address.",
               "keywords": [
-                "andrebbe|va bene|perfetto",
+                "andrebbe|va bene|perfetto|benissimo|d'accordo|certo",
                 "potrebbe|indirizzo"
               ]
             },

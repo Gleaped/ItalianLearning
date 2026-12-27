@@ -678,8 +678,8 @@
               "text": "Prima di firmare vorrei chiederle un paio di chiarimenti, se possibile.",
               "hint": "Chiedi con cortesia dei chiarimenti.",
               "keywords": [
-                "vorrei",
-                "chiarimenti"
+                "vorrei|potrei|avrei|volevo|mi piacerebbe",
+                "chiarimenti|domande|domanda|chiederle|chiarire|dubbi|dubbio"
               ]
             },
             {
@@ -691,8 +691,8 @@
               "text": "All'articolo 4 si parla di recesso: se ho capito bene, posso lasciare l'appartamento quando voglio, ma con sei mesi di preavviso?",
               "hint": "Verifica di aver capito la clausola sul recesso.",
               "keywords": [
-                "recesso",
-                "preavviso"
+                "recesso|capito bene|lasciare|articolo",
+                "preavviso|mesi|anticipo"
               ]
             },
             {
@@ -704,8 +704,8 @@
               "text": "E le spese condominiali sono comprese nel canone o vanno pagate a parte?",
               "hint": "Chiedi delle spese condominiali (andare + participio).",
               "keywords": [
-                "spese",
-                "canone"
+                "spese|condominiali",
+                "canone|comprese|incluse|a parte|pagate|affitto"
               ]
             },
             {
@@ -717,8 +717,8 @@
               "text": "Perfetto. Un'ultima cosa: qualora volessi ospitare un amico per qualche mese, ci sarebbero problemi?",
               "hint": "Chiedi un'informazione ipotetica con qualora.",
               "keywords": [
-                "qualora",
-                "ospitare"
+                "qualora|se volessi|nel caso|se dovessi",
+                "ospitare|amico|amica|subaffittare|animale|cane|gatto|lasciare|problemi|rinnovare"
               ]
             },
             {

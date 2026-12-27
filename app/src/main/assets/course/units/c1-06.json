@@ -656,8 +656,8 @@
               "text": "Hai ragione, scusami tantissimo. Me ne sono dimenticato del tutto, è stata una settimana terribile.",
               "hint": "Chiedi scusa e ammetti di aver dimenticato (dimenticarsene).",
               "keywords": [
-                "scusa|scusami|mi dispiace",
-                "dimenticato|dimenticata"
+                "scusa|scusami|mi dispiace|perdonami|hai ragione",
+                "dimenticato|dimenticata|passato di mente|scordato|scordata"
               ]
             },
             {
@@ -669,8 +669,8 @@
               "text": "Lo so, e capisco che te la sia presa. Ce l'hai ancora con me?",
               "hint": "Riconosci che si è offesa e chiedi se è ancora arrabbiata.",
               "keywords": [
-                "presa",
-                "ce l'hai"
+                "presa|offesa|arrabbiata|capisco",
+                "ce l'hai|arrabbiata|offesa|ancora"
               ]
             },
             {
@@ -682,8 +682,8 @@
               "text": "Ti va se ti invito a cena io sabato? Così festeggiamo con calma e mi faccio perdonare.",
               "hint": "Proponi di rimediare.",
               "keywords": [
-                "sabato",
-                "perdonare"
+                "sabato|cena|domani|invito|offro|settimana",
+                "perdonare|invito|offro|cucino|rimediare"
               ]
             },
             {
@@ -695,8 +695,8 @@
               "text": "Te lo prometto. Grazie di non avercela con me.",
               "hint": "Prometti e ringrazia.",
               "keywords": [
-                "prometto",
-                "grazie"
+                "prometto|promesso|giuro|certo|tranquilla|non me ne",
+                "grazie|capito|dimentico|dimenticherò|mai"
               ]
             }
           ],

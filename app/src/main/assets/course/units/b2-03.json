@@ -819,8 +819,8 @@
               "text": "Scusami tanto, Chiara. Avrei voluto esserci, ma ho avuto un problema al lavoro.",
               "hint": "Scusati: avrei voluto esserci, ma…",
               "keywords": [
-                "avrei voluto|sarei venuto|sarei venuta|mi sarebbe piaciuto",
-                "scusami|scusa|mi dispiace"
+                "avrei voluto|sarei venuto|sarei venuta|mi sarebbe piaciuto|avrei dovuto|volevo venire",
+                "scusami|scusa|mi dispiace|perdonami"
               ]
             },
             {
@@ -832,7 +832,7 @@
               "text": "Hai ragione, avrei dovuto avvisarti. Mi dispiace davvero.",
               "hint": "Ammetti l'errore con avrei dovuto.",
               "keywords": [
-                "avrei dovuto"
+                "avrei dovuto|avrei potuto|dovevo|potevo"
               ]
             },
             {
@@ -844,8 +844,8 @@
               "text": "Promesso. Ti va se ti offro un aperitivo questa settimana per farmi perdonare?",
               "hint": "Prometti e proponi qualcosa per farti perdonare.",
               "keywords": [
-                "prometto|promesso",
-                "perdonare|ti offro|ti invito"
+                "prometto|promesso|giuro|certo|hai ragione|la prossima volta",
+                "perdonare|ti offro|ti invito|offro io|offrirti|invitarti"
               ]
             }
           ]
