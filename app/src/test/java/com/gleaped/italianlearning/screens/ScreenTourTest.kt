@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -203,6 +205,8 @@ class ScreenTourTest {
             shot("asking")
             open("Inizia", scroll = false)
             shot("asking-talk")
+            says("Che lavoro fai?")
+            shot("asking-answered")
             back()
             back()
             open("A raffica", scroll = false)
@@ -214,6 +218,11 @@ class ScreenTourTest {
             shot("argue")
             open("Inizia", scroll = false)
             shot("argue-talk")
+            says("Non sono d'accordo, perché secondo me non è sempre così")
+            says("Per esempio mia sorella fa il contrario ed è contenta")
+            shot("argue-under-way")
+            says("È vero, ma si potrebbe provare")
+            shot("argue-end")
             back()
             open("Fai da interprete", scroll = false)
             shot("interpret")
@@ -499,11 +508,25 @@ class ScreenTourTest {
             // A screen that is still reading its data gets a moment to show the button.
             repeat(3) { if (rule.onAllNodes(matcher).fetchSemanticsNodes().isEmpty()) settle() }
             val node = rule.onAllNodes(matcher)[0]
-            if (scroll) runCatching { node.performScrollTo() }
-            node.performClick()
+            if (scroll) {
+                runCatching { node.performScrollTo() }
+                node.performClick()
+            } else {
+                // Without scrolling the button may be below the edge, where no finger reaches it.
+                node.performSemanticsAction(SemanticsActions.OnClick)
+            }
             settle()
         }.onFailure { println("Screen tour: could not open $text (${it.message})") }
         println("Screen tour: opened $text")
+    }
+
+    /** Types [text] into a talk and sends it. */
+    private fun says(text: String) {
+        runCatching {
+            if (rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty()) open("Type instead", scroll = false)
+            type(text)
+            open("Send", scroll = false)
+        }.onFailure { println("Screen tour: could not say $text (${it.message})") }
     }
 
     private fun clickDescription(description: String) {
