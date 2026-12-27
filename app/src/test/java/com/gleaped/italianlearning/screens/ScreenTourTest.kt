@@ -218,6 +218,12 @@ class ScreenTourTest {
             // The first one leads from the meal to the list of meals.
             back()
             back()
+            open("Radiodramma", scroll = false)
+            shot("drama")
+            open("Comincia", scroll = false)
+            shot("drama-episode")
+            back()
+            back()
             open("Parole piccole", scroll = false)
             shot("drill-small")
             open("Inizia", scroll = false)

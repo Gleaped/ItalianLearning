@@ -18,6 +18,7 @@ enum class MemoryDrill(val key: String) {
     TABLE("table"),
     SPOKEN("spoken"),
     SIGNS("signs"),
+    DRAMA("drama"),
 
     /** "Una frase tua": the words tried in a sentence of the learner's own, by card id. */
     OWN_SENTENCE("own"),

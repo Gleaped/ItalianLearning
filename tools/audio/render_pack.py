@@ -589,14 +589,19 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if re.match(r"[a-f]:", line):
                 out.add(line[2:].replace("*", "").strip(), line[0], twins=line[0] in "ab")
-    # A tavola: everybody in the voice of their letter, also the question to the learner; the two answers have no speaker (TableTalks.parse).
-    f = practice / "tavolata.txt"
-    if f.exists():
+    # A tavola and Radiodramma: everybody in the voice of their letter, also the question to the learner; the two answers have no
+    # speaker, and a woman and a man tell the story so far in turn (TableTalks.parse, TableTalk.manTells).
+    for f in (practice / "tavolata.txt", practice / "radiodramma.txt"):
+        episode = 0
         for line in f.read_text(encoding="utf-8").splitlines():
             if re.match(r"[a-f][:>]", line):
                 out.add(line[2:].strip(), line[0], twins=line[0] in "ab")
             elif line.startswith("~"):
                 out.add(line[1:].strip())
+            elif line.startswith("@"):
+                episode = int(re.search(r"(\d+) \|", line).group(1))
+            elif line.startswith("<"):
+                out.add(line[1:].strip(), "a" if episode % 2 else "b")
     # Parole piccole: its own sentences (SmallWords.parse); the brackets mark what is left open. The others are core words' sentences.
     f = practice / "piccole.txt"
     if f.exists():

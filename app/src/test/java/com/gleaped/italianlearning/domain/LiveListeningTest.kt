@@ -32,7 +32,8 @@ class LiveListeningTest {
             assertTrue(p.id, p.turns.none { '*' in it.text } && '*' !in p.note)
         }
         assertEquals(StartLevel.LEVEL_ORDER.toSet(), pieces.map { it.level }.toSet())
-        assertEquals(Place.entries.toSet(), pieces.map { it.place }.toSet())
+        // The quiet room belongs to the radio play.
+        assertEquals(Place.entries.toSet() - Place.HOME, pieces.map { it.place }.toSet())
     }
 
     @Test

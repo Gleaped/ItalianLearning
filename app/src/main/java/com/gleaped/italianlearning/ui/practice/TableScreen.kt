@@ -180,7 +180,15 @@ fun TableScreen(
 }
 
 @Composable
-private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswered: (Boolean) -> Unit, onDone: () -> Unit, doneLabel: String) {
+internal fun Meal(
+    talk: TableTalk,
+    stage: LiveStage,
+    studio: LiveStudio,
+    onAnswered: (Boolean) -> Unit,
+    onDone: () -> Unit,
+    doneLabel: String,
+    people: Map<Char, TableTalks.Person> = TableTalks.PEOPLE,
+) {
     val tts = LocalAppContainer.current.tts
     var take by remember { mutableStateOf<LiveTake?>(null) }
     var voiceless by remember { mutableStateOf(false) }
@@ -206,12 +214,17 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
         return
     }
     val ready = take
+    if (!started && talk.before.isNotEmpty()) {
+        Text("Fin qui", style = MaterialTheme.typography.titleMedium)
+        LookupText(talk.before)
+        OutlinedButton(onClick = { tts.speak(talk.before, second = talk.manTells) }, modifier = Modifier.fillMaxWidth()) { Text("Ascolta il riassunto") }
+    }
     if (!started) {
         Text("Chi c'è", style = MaterialTheme.typography.titleMedium)
         Text("Tap a name to hear the voice.", style = MaterialTheme.typography.bodyMedium)
         OutlinedCard(Modifier.fillMaxWidth()) {
             talk.present.forEachIndexed { i, voice ->
-                val person = TableTalks.PEOPLE.getValue(voice)
+                val person = people.getValue(voice)
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                 Column(
                     Modifier
@@ -273,7 +286,7 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 8.dp)) {
             talk.turns.forEachIndexed { i, turn ->
-                val name = TableTalks.PEOPLE.getValue(turn.voice).name
+                val name = people.getValue(turn.voice).name
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                         Text(name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
@@ -291,7 +304,7 @@ private fun Meal(talk: TableTalk, stage: LiveStage, studio: LiveStudio, onAnswer
         LookupText(talk.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
     }
 
-    val asker = TableTalks.PEOPLE.getValue(talk.asked.voice)
+    val asker = people.getValue(talk.asked.voice)
     Text("E tu?", style = MaterialTheme.typography.titleLarge)
     Text("${asker.name} turns to you. Answer aloud, before you look.", style = MaterialTheme.typography.bodyMedium)
     LookupText(talk.asked.text, style = MaterialTheme.typography.titleMedium)
