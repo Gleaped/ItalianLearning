@@ -591,6 +591,86 @@
      }
     },
     {
+     "id": "invito",
+     "level": "B1",
+     "title": "Due biglietti per sabato",
+     "when": "Giovedì, ore 21",
+     "story": "Dopo il corso camminiamo insieme fino alla fermata. Ho la frase pronta da una settimana, ma quando arriva il momento ne dico un'altra, più semplice: «Ti va di uscire, sabato?» L'autobus passa e non lo prende nessuno dei due.",
+     "english": "After class we walk to the stop together. I've had the sentence ready for a week, but when the moment comes I say another one, a simpler one: “Do you feel like going out on Saturday?” The bus goes by and neither of us takes it.",
+     "phrases": [
+      {
+       "it": "Ti va di uscire, sabato?",
+       "en": "Do you feel like going out on Saturday?"
+      },
+      {
+       "it": "Con te si sta bene.",
+       "en": "It's nice being with you."
+      },
+      {
+       "it": "Allora passo a prenderti alle otto.",
+       "en": "Then I'll pick you up at eight."
+      }
+     ],
+     "needs": [
+      "cuo-b1-l1",
+      "cuo-b1-l3",
+      "b1-06-l5"
+     ],
+     "scene": "b1-invito",
+     "inItaly": {
+      "it": "Invita qualcuno: a cena, al cinema, a fare due passi. Proponi un giorno e un'ora precisi.",
+      "en": "Ask somebody out: to dinner, to the cinema, for a walk. Suggest an exact day and time."
+     },
+     "anywhere": {
+      "it": "Scrivi l'invito che manderesti a una persona che ti piace, poi dillo a voce senza leggere.",
+      "en": "Write the invitation you would send to somebody you like, then say it aloud without reading."
+     },
+     "letter": {
+      "it": "Quella sera alla fermata l'autobus è passato, e noi siamo rimasti lì a parlare. Certe frasi conviene dirle semplici.",
+      "en": "That evening at the stop the bus went by, and we stayed there talking. Some sentences are best said simply."
+     }
+    },
+    {
+     "id": "suoi",
+     "level": "B1",
+     "title": "A pranzo dai suoi",
+     "when": "Domenica, ore 12:30",
+     "story": "La mamma mi porta in cucina e mi fa assaggiare il sugo. Vuole sapere come ci siamo conosciuti, e io glielo racconto, anche il pezzo ridicolo. Rifiuto la terza porzione tre volte. Quando asciugo i piatti con lei, capisco che è andata bene.",
+     "english": "The mother takes me into the kitchen and lets me taste the sauce. She wants to know how we met, and I tell her, the ridiculous bit too. I refuse the third helping three times. When I'm drying the dishes with her, I realise it has gone well.",
+     "phrases": [
+      {
+       "it": "È buonissimo, ma davvero basta così.",
+       "en": "It's delicious, but really, that's enough."
+      },
+      {
+       "it": "Ci siamo conosciuti a una festa.",
+       "en": "We met at a party."
+      },
+      {
+       "it": "Ti do una mano con i piatti.",
+       "en": "I'll give you a hand with the dishes."
+      }
+     ],
+     "needs": [
+      "viv-a2-l3",
+      "b1-01-l5",
+      "cuo-b1-l5"
+     ],
+     "scene": "b1-pranzo-dai-suoi",
+     "inItaly": {
+      "it": "A casa di qualcuno, entra in cucina, chiedi una ricetta e offri il tuo aiuto.",
+      "en": "At somebody's home, go into the kitchen, ask for a recipe and offer your help."
+     },
+     "anywhere": {
+      "it": "Cucina un piatto italiano seguendo una ricetta in italiano, e racconta a voce come l'hai fatto.",
+      "en": "Cook an Italian dish from a recipe in Italian, and tell aloud how you made it."
+     },
+     "letter": {
+      "it": "In cucina, dai suoi, c'è un grembiule che ormai è il mio. Il segreto del sugo non me l'hanno ancora detto, ma ci sto lavorando.",
+      "en": "In the family's kitchen there's an apron that is mine by now. They still haven't told me the secret of the sauce, but I'm working on it."
+     }
+    },
+    {
      "id": "viaggio",
      "level": "B1",
      "title": "Com'è andata?",
@@ -757,6 +837,46 @@
      "letter": {
       "it": "Se un rimborso non arriva, chiedo, insisto, sorrido. Se avessi saputo prima quanto conta la calma, avrei risparmiato una stampante e due amicizie.",
       "en": "If a refund doesn't come, I ask, I insist, I smile. Had I known sooner how much staying calm matters, I'd have saved a printer and two friendships."
+     }
+    },
+    {
+     "id": "comprare",
+     "level": "B2",
+     "title": "Tre firme",
+     "when": "Venerdì, ore 15",
+     "story": "L'agente ha fretta: dice che alle sei viene un'altra coppia. Io no. Chiedo perché vendono, chi ha riparato il tetto e quanto si paga di spese. Compreremo, a patto che la banca ci dia il mutuo e che me lo mettano per iscritto. La penna resta in tasca fino a lunedì.",
+     "english": "The agent is in a hurry: he says another couple is coming at six. I'm not. I ask why they're selling, who repaired the roof and how much the charges are. We'll buy, provided the bank gives us the mortgage and they put it in writing for me. The pen stays in my pocket until Monday.",
+     "phrases": [
+      {
+       "it": "Prima di firmare, vorrei far leggere la proposta a qualcuno.",
+       "en": "Before signing, I'd like somebody to read the offer."
+      },
+      {
+       "it": "Firmo, a patto che me lo scriviate.",
+       "en": "I'll sign, provided you put it in writing."
+      },
+      {
+       "it": "Ci sono lavori in programma?",
+       "en": "Is any work planned?"
+      }
+     ],
+     "needs": [
+      "sol-b2-l3",
+      "b2-02-l4",
+      "viv-b1-l1"
+     ],
+     "scene": "b2-casa",
+     "inItaly": {
+      "it": "Prima di firmare qualcosa, fai tre domande scomode, con un sorriso. Anche solo per un abbonamento.",
+      "en": "Before signing something, ask three awkward questions, with a smile. Even if it's only a subscription."
+     },
+     "anywhere": {
+      "it": "Scegli una casa in vendita su un sito italiano e prepara a voce le domande per l'agente e la tua offerta.",
+      "en": "Pick a home for sale on an Italian site and prepare aloud your questions for the agent and your offer."
+     },
+     "letter": {
+      "it": "Dal notaio ho fatto rileggere una pagina due volte. Nessuno si è offeso, e se qualcuno si fosse offeso, avrei chiesto di rileggerla una terza.",
+      "en": "At the notary's I had one page read out twice. Nobody took offence, and if anybody had, I'd have asked to hear it a third time."
      }
     },
     {

@@ -111,7 +111,7 @@ fun rememberLife(): LifeState? {
     return state
 }
 
-/** "La tua vita in italiano": twenty-five moments, from the first coffee to speaking in public. */
+/** "La tua vita in italiano": twenty-eight moments, from the first coffee to speaking in public. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LifeScreen(onBack: () -> Unit, onOpen: (id: String) -> Unit, onLetter: () -> Unit = {}) {

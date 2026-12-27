@@ -25,7 +25,7 @@ class LifeTest {
     ) = Life.steps(book, content.units, { u -> content.units[u]!!.lessons.all { it.id in done } }, { it in done }, played, lived, start)
 
     @Test fun everyMomentLeadsSomewhere() {
-        assertEquals(25, book.moments.map { it.id }.toSet().size)
+        assertEquals(28, book.moments.map { it.id }.toSet().size)
         val shown = steps()
         book.moments.zip(shown).forEach { (m, step) ->
             assertEquals("${m.id}: a need that is not in the course", m.needs.size, step.needs.size)
@@ -33,7 +33,7 @@ class LifeTest {
             assertEquals(m.id, 3, m.phrases.size)
             assertTrue(m.id, m.english.isNotBlank() && m.inItaly.en.isNotBlank() && m.anywhere.en.isNotBlank())
         }
-        assertEquals("each scene rehearses one moment", 25, book.moments.map { it.scene }.toSet().size)
+        assertEquals("each scene rehearses one moment", 28, book.moments.map { it.scene }.toSet().size)
     }
 
     /** Nothing a moment needs comes from a later level than the moment itself. */
@@ -55,7 +55,7 @@ class LifeTest {
 
     @Test fun theLetterTurnsIntoItalian() {
         fun open(start: StartLevel) = Life.letter(book, steps(start = start)).count { it.open }
-        assertEquals(27, Life.letter(book, steps()).size)
+        assertEquals(30, Life.letter(book, steps()).size)
         assertEquals("only its first and last lines for a beginner", 2, open(StartLevel.A1))
         assertEquals(12, open(StartLevel.B1))
         assertEquals("what has been lived is always open", true, Life.letter(book, steps(lived = listOf(Lived("ironia", 1)))).first { it.moment?.id == "ironia" }.open)
