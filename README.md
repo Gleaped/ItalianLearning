@@ -165,7 +165,7 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **A questo ritmo** — also there: the month in which each level ends at the pace of the last four weeks (`Pace`).
 - **Tra te e te** — in Pratica → Parlare: two minutes of thinking in Italian about what is around you, in ten everyday
   places (`assets/life/pensieri.json`, `tools/authoring/pensieri.py`).
-- **La posta** — six people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
+- **La posta** — eight people write to you (Pratica → Scrivere, and a line on Oggi), one message a day at most, from A1 to
   C1. You answer, the app wonders about questions you may have missed, checks the Italian, and they write back
   (`assets/life/posta.json`, `tools/authoring/posta.py`).
 - **A due** — in Pratica → Parlare: five games for the learner and an Italian beside them, one phone between the two,
