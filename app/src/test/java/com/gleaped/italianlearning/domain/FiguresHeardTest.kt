@@ -1,6 +1,8 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
+import com.gleaped.italianlearning.domain.grading.SpokenAnswer
 import com.gleaped.italianlearning.domain.grading.Verdict
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 import org.junit.Assert.assertEquals
@@ -45,5 +47,10 @@ class FiguresHeardTest {
     @Test
     fun aTimeInFiguresUsesTheKeyword() {
         assertEquals(Verdict.CORRECT, Grader.gradeKeywords(listOf("mi alzo alle 7:30"), listOf("alle sette e mezza")).first)
+    }
+
+    @Test
+    fun aTranslationSaidAloudMayHoldATime() {
+        assertEquals("ci vediamo alle sette e mezza", SpokenAnswer.pick(listOf("ci vediamo alle 7:30"), listOf("Ci vediamo alle sette e mezza."), false, Freedom.NONE)?.lowercase()?.trim('.'))
     }
 }
