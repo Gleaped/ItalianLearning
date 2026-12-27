@@ -32,6 +32,9 @@ class GuidedSessionTest {
 
     private fun kinds(length: SessionLength, d: DayInput) = DayPlan.plan(length, d).map { it.kind }
 
+    /** The talks other than a scene, in the order in which they come. */
+    private val TALKS = setOf("asking", "call", "argue", "retell", "interpret", "company")
+
     @Test
     fun theShortSessionHasPeopleAndTheStoryToo() {
         val plans = (0 until DayPlan.TURNS).map { DayPlan.plan(SessionLength.SHORT, day(it).copy(story = story, reviewReady = 100)) }
@@ -114,6 +117,19 @@ class GuidedSessionTest {
     }
 
     @Test
+    fun everyKindOfTalkComesRound() {
+        val steps = (0 until 4 * DayPlan.TURNS).map { DayPlan.plan(SessionLength.NORMAL, day(it).copy(scene = scene, story = story, drill = null)) }
+        // Within four times through the turns, about a month, each of the six has come once, one after the other.
+        assertEquals(TALKS.toList(), steps.flatten().map { it.route }.filter { it in TALKS })
+        // Something said at speed is there every week.
+        val quick = setOf("reactions", "describe", "moves", "rapid")
+        assertTrue(steps.chunked(DayPlan.TURNS).all { week -> week.flatten().count { it.route in quick } == 2 })
+        assertEquals(quick, steps.flatten().map { it.route }.filter { it in quick }.toSet())
+        // And scenes stay the most frequent talk.
+        assertTrue(steps.count { p -> p.any { it.kind == StepKind.TALK } } >= 10)
+    }
+
+    @Test
     fun theFirstDayAboveA1IsAWholeSession() {
         val first = day(0).copy(reviewReady = 0, speakAvailable = false)
         assertEquals(listOf(StepKind.LESSON, StepKind.DRILL, StepKind.TALK), kinds(SessionLength.NORMAL, first))
@@ -132,8 +148,8 @@ class GuidedSessionTest {
         val d = day(0).copy(reviewReady = 100, examDaysLeft = 100, story = story)
         val plans = (0 until 24).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it)) }
         assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.EXAM } })
-        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.TALK || it.route == "asking" } })
-        assertEquals(2, plans.count { p -> p.any { it.route == "asking" } })
+        assertEquals(8, plans.count { p -> p.any { it.kind == StepKind.TALK || it.route in TALKS } })
+        assertEquals(3, plans.count { p -> p.any { it.route in TALKS } })
         assertEquals(2, plans.count { p -> p.any { it.lessonId == "s1e1" } })
         // In the last weeks a text at the learner's own level is better practice than an easy episode.
         val season = (0 until 16).map { DayPlan.plan(SessionLength.NORMAL, d.copy(round = it, examDaysLeft = 40)) }
@@ -449,10 +465,10 @@ class GuidedSessionTest {
 
     @Test
     fun aLittleMoreIsNotAlwaysTheSame() {
-        // Every other time, once through all eighteen.
-        val offers = (0 until 36).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
-        assertEquals(18, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "Pronto?", "A raffica", "Fai tu le domande", "Al bivio", "Tra te e te", "Ai fornelli", "Ripasso a distanza", "Italiano vero", "Notizie", "Vocali"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        // Every other time, once through all twenty.
+        val offers = (0 until 40).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
+        assertEquals(20, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "Pronto?", "In compagnia", "Passaparola", "A raffica", "Fai tu le domande", "Al bivio", "Tra te e te", "Ai fornelli", "Ripasso a distanza", "Italiano vero", "Notizie", "Vocali"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

@@ -510,7 +510,8 @@
           "instruction": "Scrivi la parola che manca.",
           "sentence": "Non mi ___ mai.",
           "answers": [
-            "annoiavo"
+            "annoiavo",
+            "annoio"
           ],
           "hint": "to get bored, io · a…",
           "explanation": "annoiarsi = to get bored"
@@ -869,7 +870,7 @@
               "text": "Piacere, mi chiamo {name}. Abito qui da un mese.",
               "hint": "Say your name and that you live here since a month.",
               "keywords": [
-                "mi chiamo"
+                "mi chiamo|sono|io sono"
               ]
             },
             {
@@ -881,7 +882,7 @@
               "text": "Prima abitavo in una città vicino al mare.",
               "hint": "Abitare → imperfetto.",
               "keywords": [
-                "abitavo"
+                "abitavo|vivevo|stavo|ero"
               ]
             },
             {
@@ -893,8 +894,8 @@
               "text": "Era tranquilla. C'erano molti parchi e la gente era gentile.",
               "hint": "Describe: era…, c'erano…",
               "keywords": [
-                "era",
-                "c'erano|c'era"
+                "era|c'era|mi piaceva",
+                "c'erano|c'era|avevo|avevamo|aveva|conoscevo"
               ]
             },
             {
@@ -906,8 +907,8 @@
               "text": "Di solito andavo a correre sulla spiaggia e la sera leggevo.",
               "hint": "Habits: di solito + imperfetto.",
               "keywords": [
-                "di solito|spesso|ogni|sempre",
-                "andavo|giocavo|facevo|leggevo|uscivo|guardavo"
+                "di solito|spesso|ogni|sempre|la sera|il sabato|la domenica|nel fine settimana|qualche volta|quasi mai",
+                "andavo|giocavo|facevo|leggevo|uscivo|guardavo|suonavo|cucinavo|correvo|nuotavo|stavo|ascoltavo|andavamo|vedevo|camminavo|lavoravo"
               ]
             },
             {

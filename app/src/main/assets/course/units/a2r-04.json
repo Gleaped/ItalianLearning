@@ -152,7 +152,7 @@
               "text": "Sì, grazie. Vorrei vedere la giacca blu in vetrina.",
               "hint": "Vorrei vedere…",
               "keywords": [
-                "vorrei|posso|mi fa vedere",
+                "vorrei|posso|mi fa vedere|può farmi vedere|cerco|cercavo|potrei",
                 "giacca|vedere"
               ]
             },
@@ -165,7 +165,7 @@
               "text": "Porto la cinquanta. Posso provarla?",
               "hint": "Provare + la.",
               "keywords": [
-                "provarla|la posso provare"
+                "provarla|la posso provare|la provo|la vorrei provare"
               ]
             },
             {
@@ -177,7 +177,7 @@
               "text": "Mi sta bene. La prendo!",
               "hint": "Mi sta bene = it fits/suits me. La = the jacket.",
               "keywords": [
-                "la prendo|mi sta bene"
+                "la prendo|mi sta bene|mi sta|mi va bene|la compro|è perfetta"
               ]
             },
             {
@@ -188,7 +188,7 @@
               "speaker": "you",
               "text": "Sì, con la carta, grazie.",
               "keywords": [
-                "carta|contanti"
+                "carta|contanti|bancomat|telefono"
               ]
             }
           ]
@@ -489,8 +489,8 @@
               "text": "Sì! Il pane l'ho comprato e il latte l'ho già messo in frigo.",
               "hint": "L'ho + participle.",
               "keywords": [
-                "l'ho",
-                "pane"
+                "l'ho|ho comprato|ho preso|li ho|le ho|l'abbiamo",
+                "pane|latte|sì|comprato|preso"
               ]
             },
             {
@@ -502,8 +502,8 @@
               "text": "Le uova le ho prese, ma i pomodori non li ho trovati.",
               "hint": "Le ho prese; non li ho trovati.",
               "keywords": [
-                "le ho",
-                "li ho"
+                "le ho|le uova le|le abbiamo",
+                "li ho|comprate|prese|dimenticate|trovate|finite"
               ]
             },
             {

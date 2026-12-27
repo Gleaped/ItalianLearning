@@ -1131,9 +1131,9 @@
               "text": "Buongiorno. Ho fatto l'iscrizione al corso di yoga del martedì sera e ho pagato dieci lezioni in anticipo, ma l'orario è cambiato e purtroppo non posso più frequentare.",
               "hint": "Explain the situation.",
               "keywords": [
-                "iscritto|iscritta|iscrizione",
-                "in anticipo",
-                "orario"
+                "iscritto|iscritta|iscrizione|corso",
+                "in anticipo|pagato|già|dieci",
+                "orario|giorno|cambiato|giovedì|spostato|martedì"
               ]
             },
             {
@@ -1145,9 +1145,9 @@
               "text": "Capisco, però il cambio non dipende da me. Sarebbe possibile spostare le otto lezioni rimaste su un altro corso?",
               "hint": "Object politely and propose an alternative.",
               "keywords": [
-                "capisco",
-                "però",
-                "sarebbe possibile"
+                "capisco|mi dispiace|comprendo|ho capito",
+                "però|ma|tuttavia",
+                "sarebbe possibile|potrei|potrebbe|si potrebbe|potremmo|vorrei|può"
               ]
             },
             {
@@ -1159,9 +1159,9 @@
               "text": "Il giovedì per me va bene. E se non mi piacesse, potrei avere un buono da usare più avanti?",
               "hint": "Accept and ask for a guarantee (se + congiuntivo imperfetto).",
               "keywords": [
-                "giovedì",
-                "potrei",
-                "buono"
+                "giovedì|va bene|pilates|d'accordo",
+                "potrei|sarebbe|potrebbe|avrei|vorrei|posso",
+                "buono|rimborso|cambiare|piacesse|provare|soldi"
               ]
             },
             {

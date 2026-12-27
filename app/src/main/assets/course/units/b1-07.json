@@ -879,7 +879,7 @@
               "text": "Non lo so, avrà trovato traffico.",
               "hint": "Guess about the past: futuro anteriore.",
               "keywords": [
-                "avrà"
+                "avrà|sarà|si sarà"
               ]
             },
             {
@@ -891,7 +891,7 @@
               "text": "Sarà in macchina e non potrà rispondere.",
               "hint": "Guess about now: futuro semplice.",
               "keywords": [
-                "sarà|starà"
+                "sarà|starà|avrà|dovrà"
               ]
             },
             {
@@ -903,8 +903,8 @@
               "text": "Sì, ordiniamo da bere. Appena sarà arrivato, ordineremo da mangiare.",
               "hint": "Appena + futuro anteriore, then futuro.",
               "keywords": [
-                "appena",
-                "ordineremo"
+                "appena|quando|intanto|dopo che",
+                "ordineremo|mangeremo|sceglieremo|ordiniamo|arriverà|arrivato"
               ]
             },
             {
@@ -916,7 +916,7 @@
               "text": "Finalmente! Avrà fame, poverino.",
               "hint": "One more guess about how he feels now.",
               "keywords": [
-                "avrà"
+                "avrà|sarà|dovrà|starà|vorrà"
               ]
             },
             {

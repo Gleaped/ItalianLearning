@@ -492,6 +492,30 @@ class TtsManager(context: Context, private val pack: VoicePack? = null) {
         }
     }
 
+    /**
+     * Two people talking to each other: every line in its own voice, one after another. Without a recording of each, the
+     * phone's voices take turns. [onDone] as in [speakSequence].
+     */
+    fun speakTurns(turns: List<Pair<String, Boolean>>, slow: Boolean = false, onDone: () -> Unit = {}) {
+        val first = turns.firstOrNull()
+        if (first == null) {
+            onDone()
+            return
+        }
+        val files = runCatching { turns.map { (line, man) -> pack?.let { fileFor(it, line, if (man) AudioKey.VOICE_SECOND else AudioKey.VOICE_MAIN) } } }.getOrDefault(listOf(null))
+        if (files.any { it == null }) {
+            // Neighbouring lines of one voice go together.
+            val same = turns.takeWhile { it.second == first.second }
+            speakSequence(same.map { it.first }, slow, second = first.second) { speakTurns(turns.drop(same.size), slow, onDone) }
+            return
+        }
+        afterSequence = null
+        pending = null
+        if (_status.value == TtsStatus.READY) tts.stop()
+        aboutToSpeak()
+        packPlayer.play(files.filterNotNull(), speed = (if (slow) 0.75f else 1.0f) * (baseRate / 0.9f).coerceIn(0.6f, 1.4f), onDone = onDone)
+    }
+
     private fun useVoice(second: Boolean) {
         val other = secondVoice
         val voice = if (second && other != null) other else mainVoice

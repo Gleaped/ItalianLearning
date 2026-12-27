@@ -344,7 +344,7 @@ private fun OnThePhone(
         },
         footer = {
             if (over) {
-                Notes(call, onDone = { right -> remember(good = right == call.notes.size) }) {
+                Notes(call.notes, "Che cosa voleva?", "This call will ring again soon.", onDone = { right -> remember(good = right == call.notes.size) }) {
                     if (grammar.isNotEmpty()) {
                         Text("Worth fixing", style = MaterialTheme.typography.titleSmall)
                         grammar.forEach { note ->
@@ -360,26 +360,26 @@ private fun OnThePhone(
     )
 }
 
-/** What was the call about? One question after the other, then [after]. */
+/** What was it about? One question after the other, then [after]. */
 @Composable
-private fun Notes(call: PhoneCall, onDone: (Int) -> Unit, after: @Composable () -> Unit) {
-    var given by remember(call) { mutableStateOf<List<Boolean>>(emptyList()) }
-    Text("Che cosa voleva?", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+internal fun Notes(notes: List<CallNote>, title: String, soon: String, onDone: (Int) -> Unit, after: @Composable () -> Unit) {
+    var given by remember(notes) { mutableStateOf<List<Boolean>>(emptyList()) }
+    Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
     given.forEachIndexed { i, right ->
-        val note = call.notes[i]
+        val note = notes[i]
         Text(note.question, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text((if (right) "✓ " else "No. It was: ") + note.right, style = MaterialTheme.typography.bodyLarge)
     }
-    val open = call.notes.getOrNull(given.size)
+    val open = notes.getOrNull(given.size)
     if (open != null) {
         NoteQuestion(open) { right ->
             given = given + right
-            if (given.size == call.notes.size) onDone(given.count { it })
+            if (given.size == notes.size) onDone(given.count { it })
         }
     } else {
         val right = given.count { it }
         Text(
-            if (right == call.notes.size) "You got everything that mattered, by ear alone." else "$right of ${call.notes.size}. This call will ring again soon.",
+            if (right == notes.size) "You got everything that mattered, by ear alone." else "$right of ${notes.size}. $soon",
             style = MaterialTheme.typography.bodyLarge,
         )
         after()

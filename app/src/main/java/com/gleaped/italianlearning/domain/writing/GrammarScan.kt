@@ -120,7 +120,18 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             }
             on("posizione-pronomi") { pronouns(i) }
         }
+        carriedOver()
         return found.map { it.note }.distinctBy { it.message to it.quote?.lowercase() }
+    }
+
+    /** Whole phrases taken word for word from English, where the rules above have said nothing yet. */
+    private fun carriedOver() {
+        for (hit in EnglishCalques.find(text, spoken)) {
+            val from = words.indexOfFirst { it.end > hit.range.first }
+            val to = words.indexOfLast { it.start <= hit.range.last }
+            if (from < 0 || to < from || found.any { it.from <= to && it.to >= from }) continue
+            note(from, to, hit.calque.message, hit.calque.topic)
+        }
     }
 
     private inline fun on(topic: String?, rules: () -> Unit) {
@@ -1021,7 +1032,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
         /** Two nouns in one spelling, or people of either gender. */
         val EITHER_GENDER = setOf(
             "numero", "pro", "via", "fronte", "fine", "capitale", "radio", "metro", "chat", "manager", "leader", "ex", "forte", "forti", "eco", "macro", "micro", "post", "vite", "assi", "asse", "emoticon", "cheesecake", "caricabatterie",
-            "boss", "partner", "designer", "influencer", "blogger", "tutor", "coach", "chef", "guida", "specie", "guardia", "spia", "medico", "ministro", "sindaco", "presidente", "soprano", "vigile", "email", "mail", "rosa", "viola", "pirla",
+            "boss", "giudice", "giudici", "magistrato", "interprete", "interpreti", "custode", "custodi", "portavoce", "partner", "designer", "influencer", "blogger", "tutor", "coach", "chef", "guida", "specie", "guardia", "spia", "medico", "ministro", "sindaco", "presidente", "soprano", "vigile", "email", "mail", "rosa", "viola", "pirla",
             "media", "meme", "mango", "passatempo", "battistrada", "lavastoviglie", "lavapiatti", "zip", "console", "testimonial", "granata", "fucsia", "martini", "vodka",
             "testimone", "preside", "rock", "serial", "carcere", "carceri", "fronti", "noce", "moto", "tempura", "portafogli", "file", "viscere", "copilota", "arpione", "capoccia", "mitra", "istrice", "digitale", "neuro", "moti", "pulci",
         )

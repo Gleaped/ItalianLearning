@@ -132,9 +132,9 @@
               "text": "Non benissimo. Pioveva, e in stazione ho scoperto che il treno era già partito.",
               "hint": "Pioveva… il treno era già partito…",
               "keywords": [
-                "pioveva",
-                "treno",
-                "già|partito"
+                "pioveva|c'era|faceva|ero|era|avevo",
+                "treno|stazione",
+                "già|partito|perso"
               ]
             },
             {
@@ -146,8 +146,8 @@
               "text": "Ne ho preso un altro, ma aveva un'ora di ritardo.",
               "hint": "Ne ho preso un altro.",
               "keywords": [
-                "ne ho preso|un altro",
-                "tardi|ritardo"
+                "ne ho preso|un altro|ho preso|ho aspettato|sono tornato|sono tornata|dopo",
+                "tardi|ritardo|ore|ora|treno|casa"
               ]
             }
           ]
@@ -297,7 +297,7 @@
               "hint": "La lavatrice si è rotta.",
               "keywords": [
                 "lavatrice",
-                "rotta|non funziona|non parte"
+                "rotta|non funziona|non parte|non va|rotto|problema|guasta"
               ]
             },
             {
@@ -309,8 +309,8 @@
               "text": "Sì, ma non funziona. Potrebbe mandare un tecnico questa settimana?",
               "hint": "Potrebbe mandare…",
               "keywords": [
-                "potrebbe",
-                "tecnico"
+                "potrebbe|può|vorrei|sarebbe possibile|potreste",
+                "tecnico|qualcuno|idraulico"
               ]
             },
             {
@@ -322,7 +322,7 @@
               "text": "Va bene, grazie. Aspetto la sua telefonata.",
               "hint": "Aspetto la sua telefonata.",
               "keywords": [
-                "aspetto|grazie"
+                "aspetto|grazie|ringrazio|va bene"
               ]
             }
           ]

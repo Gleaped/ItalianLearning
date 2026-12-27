@@ -758,8 +758,8 @@
               "text": "Credo che finisca alle cinque.",
               "hint": "Credo che… + finire",
               "keywords": [
-                "credo che",
-                "finisca"
+                "credo che|penso che|spero che|secondo me|mi sembra che|immagino che",
+                "finisca|duri"
               ]
             },
             {
@@ -771,8 +771,8 @@
               "text": "Spero che capisca la situazione.",
               "hint": "Spero che… + capire",
               "keywords": [
-                "spero che",
-                "capisca"
+                "spero che|credo che|penso che|voglio che|dubito che|immagino che",
+                "capisca|sappia|veda|ascolti"
               ]
             },
             {
@@ -784,8 +784,8 @@
               "text": "Sì, grazie! Voglio che tu prepari le slide, io finisco il report.",
               "hint": "Voglio che tu… + preparare",
               "keywords": [
-                "voglio che",
-                "prepari"
+                "voglio che|vorrei che|preferisco che|spero che|è meglio che",
+                "prepari|preparassi|finisca|scriva|faccia"
               ]
             }
           ]

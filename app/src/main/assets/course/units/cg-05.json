@@ -343,8 +343,8 @@
               "text": "Va bene, purché tu faccia il mio turno domenica.",
               "hint": "Condizione: purché + congiuntivo",
               "keywords": [
-                "purché|a patto che|a condizione che",
-                "faccia"
+                "purché|a patto che|a condizione che|basta che|sempre che",
+                "faccia|venga|prenda|lavori|possa|sia|aiuti|dia|paghi|offra"
               ]
             },
             {
@@ -356,8 +356,8 @@
               "text": "Sì, a meno che lunedì non ci sia la riunione.",
               "hint": "Eccezione: a meno che (non) + congiuntivo",
               "keywords": [
-                "a meno che",
-                "sia"
+                "a meno che|purché|a patto che|a condizione che|basta che|nonostante|benché",
+                "sia|debba|abbia|cambi|venga|faccia|possa"
               ]
             },
             {
@@ -369,8 +369,8 @@
               "text": "Perfetto, a condizione che tu mi mandi un messaggio per confermare.",
               "hint": "a condizione che + congiuntivo",
               "keywords": [
-                "a condizione che|a patto che|purché",
-                "mandi|scriva|dica"
+                "a condizione che|a patto che|purché|basta che|a meno che",
+                "mandi|scriva|dica|chiami|confermi|faccia|sia|arrivi|cambi|avvisi"
               ]
             },
             {

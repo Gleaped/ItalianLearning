@@ -184,9 +184,9 @@
               "text": "Cerco un appartamento che abbia due camere e che sia vicino alla metropolitana.",
               "hint": "Cerco un appartamento che…",
               "keywords": [
-                "cerco",
-                "abbia",
-                "sia"
+                "cerco|vorrei|voglio|ho bisogno|mi serve|preferisco",
+                "abbia|sia|avesse|costi|fosse|costasse",
+                "sia|abbia|costi|vicino|vicina|fosse|avesse|stia"
               ]
             },
             {
@@ -198,8 +198,8 @@
               "text": "Mi serve una casa che abbia il balcone e che non costi più di mille euro al mese.",
               "hint": "Mi serve una casa che…",
               "keywords": [
-                "che abbia",
-                "non costi"
+                "che abbia|che sia|che ci sia|con|abbia|vorrei",
+                "non costi|costi|sia|balcone|posto auto|mille|euro"
               ]
             },
             {
@@ -746,8 +746,8 @@
               "text": "Sì. Benché lo abbiano riparato due volte, si blocca ancora.",
               "hint": "Benché + congiuntivo.",
               "keywords": [
-                "benché",
-                "abbiano"
+                "benché|sebbene|nonostante|malgrado|per quanto",
+                "abbiano|abbia|sia|siano|funzioni"
               ]
             },
             {
@@ -759,8 +759,8 @@
               "text": "Chiunque sia il responsabile, serve una soluzione definitiva.",
               "hint": "Chiunque + essere.",
               "keywords": [
-                "chiunque",
-                "sia"
+                "chiunque|qualunque|qualsiasi|comunque|chi",
+                "sia|abbia|venga|faccia|succeda|costi|dica"
               ]
             },
             {
@@ -772,8 +772,8 @@
               "text": "Grazie. Spero che possa venire domani.",
               "hint": "Spero che + potere.",
               "keywords": [
-                "spero che",
-                "possa"
+                "spero che|voglio che|bisogna che|vorrei che|mi auguro che|purché|è importante che|credo che",
+                "possa|venga|sia|arrivi|riesca|venisse|sappia|ripari|funzioni|trovi"
               ]
             }
           ],

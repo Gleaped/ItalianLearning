@@ -150,6 +150,12 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   learner speaks for both. Heard Italian becomes one of three English meanings; Sam's lines are said in Italian in any words, and
   the app checks that every point came across, adding them up over the tries. `domain/conversation/Interpreting.kt`, 16 scenes
   from A2 to C1 in `assets/practice/interpreter.txt`.
+- **In compagnia** — in Pratica → Parlare and in the plan: two Italians talk to each other, each in their own voice, and the learner
+  listens, answers when one turns to them, and once in every scene breaks in with something only they know. Three questions
+  afterwards. `domain/conversation/Company.kt`, twelve scenes from A2 to C1 in `assets/practice/company.txt`.
+- **Passaparola** — in Pratica → Parlare and in the plan: a voice message, and somebody who wants to know what it said. The learner
+  tells it, what is missing is asked for, and "ho perso il treno" taken over as it was gets "ha perso". `domain/conversation/Retelling.kt`,
+  fourteen messages from A2 to C1 in `assets/practice/messages.txt`.
 - **Pronto?** — in Pratica → Parlare and in the plan: the phone rings, 14 callers from A1 to C1, nothing to read. Whatever the learner
   answers moves the call on, and what the caller says to it depends on the answer; three questions afterwards check what was
   understood. Switched on by the learner, one call a day comes as a notification between ten and eight.
@@ -251,10 +257,12 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
   yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Ci scriviamo!** — unit `chat-b1`, four lessons on Italian in chat: short forms, groups, voice messages, tone.
+- **Restiamo in italiano** — unit `res-b1`, three lessons on staying in Italian: when they answer in English, when you
+  want to be corrected, when you have lost the thread.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
-- **Al bivio** — in Pratica → Leggere e ascoltare: five stories (A1 to C1) in which the reader decides what happens
-  next, with twenty-five endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
+- **Al bivio** — in Pratica → Leggere e ascoltare: six stories (A1 to C1) in which the reader decides what happens
+  next, with thirty endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
 - **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
   says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
   `tools/authoring/fornelli.py`).

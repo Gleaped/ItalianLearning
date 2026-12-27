@@ -828,8 +828,8 @@
               "text": "Buongiorno, abito qui da pochi giorni e vorrei informazioni sulla raccolta differenziata.",
               "hint": "Say you've just moved and ask about recycling collection.",
               "keywords": [
-                "trasferito|trasferita|da poco|da pochi giorni",
-                "raccolta"
+                "trasferito|trasferita|da poco|da pochi giorni|appena arrivato|appena arrivata|nuovo|nuova|abito",
+                "raccolta|rifiuti|differenziata|spazzatura"
               ]
             },
             {
@@ -841,8 +841,8 @@
               "text": "Grazie. E per il pagamento della tassa sui rifiuti come devo fare?",
               "hint": "Ask about payment of the waste tax (il pagamento).",
               "keywords": [
-                "pagamento",
-                "tassa"
+                "pagamento|pagare|pago|si paga",
+                "tassa|rifiuti"
               ]
             },
             {
@@ -854,7 +854,7 @@
               "text": "Perfetto. C'è una scadenza per la dichiarazione?",
               "hint": "Ask if there's a deadline (la scadenza).",
               "keywords": [
-                "scadenza|entro quando|termine"
+                "scadenza|entro quando|termine|limite|quanto tempo|quando"
               ]
             },
             {

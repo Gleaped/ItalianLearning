@@ -347,8 +347,8 @@
               "text": "Non me ne parlare! Gli operai sono arrivati con tre ore di ritardo.",
               "hint": "React and say they were three hours late.",
               "keywords": [
-                "ritardo",
-                "arrivati"
+                "ritardo|tardi|tre ore",
+                "arrivati|ritardo|arrivano|operai"
               ]
             },
             {
@@ -360,8 +360,8 @@
               "text": "Mica tanto. Lo specchio del bagno l'hanno rotto mentre scendevano le scale.",
               "hint": "Start with lo specchio and pick it up with l'.",
               "keywords": [
-                "lo specchio",
-                "l'hanno rotto"
+                "lo specchio|specchio",
+                "l'hanno rotto|l'hanno|hanno rotto|rotto"
               ]
             },
             {
@@ -373,8 +373,8 @@
               "text": "Sicurissimo, sono stati loro a farlo cadere. Li ho visti io!",
               "hint": "Sono stati loro a + infinitive.",
               "keywords": [
-                "sono stati loro",
-                "a farlo"
+                "sono stati loro|loro|sono stati",
+                "a farlo|a romperlo|a rompere|a far|visti|visto"
               ]
             },
             {
@@ -386,8 +386,8 @@
               "text": "Non è che abbia molta voglia di litigare, ma il reclamo lo scrivo stasera.",
               "hint": "Non è che + congiuntivo; then il reclamo lo scrivo…",
               "keywords": [
-                "non è che",
-                "il reclamo lo"
+                "non è che|voglia|adesso",
+                "il reclamo lo|reclamo"
               ]
             },
             {
@@ -596,8 +596,8 @@
               "text": "Buongiorno, sono {name}. La chiamo in merito al mio reclamo, pratica numero 7741.",
               "hint": "Introduce yourself and give the file number.",
               "keywords": [
-                "in merito",
-                "pratica"
+                "in merito|a proposito|riguardo|per il",
+                "pratica|reclamo|numero"
               ]
             },
             {
@@ -609,8 +609,8 @@
               "text": "La ringrazio, ma non è il ritardo che contesto: è il danno allo specchio.",
               "hint": "Correct the misunderstanding with a cleft sentence.",
               "keywords": [
-                "non è il ritardo",
-                "è il danno"
+                "non è il ritardo|non è per il ritardo|non è del ritardo|non è tanto il ritardo|il ritardo",
+                "è il danno|danno|specchio"
               ]
             },
             {
@@ -622,8 +622,8 @@
               "text": "La fattura purtroppo non ce l'ho più, ma posso inviarVi le foto e un preventivo.",
               "hint": "La fattura … non ce l'ho; offer photos and an estimate.",
               "keywords": [
-                "ce l'ho",
-                "preventivo"
+                "ce l'ho|fattura|trovo",
+                "preventivo|foto|scontrino"
               ]
             },
             {
@@ -635,8 +635,8 @@
               "text": "Perfetto, glieli mando entro venerdì. Le sarei grata se potesse confermarmi la ricezione.",
               "hint": "Promise to send them; ask politely (Le sarei grato/a se…).",
               "keywords": [
-                "glieli",
-                "potesse"
+                "glieli|mandarglieli|inviarglieli|li mando|li invio|glieli invio",
+                "potesse|confermare|confermarmi|conferma"
               ]
             },
             {

@@ -925,8 +925,8 @@
               "text": "Sì, vada dritto fino al semaforo, poi giri a destra.",
               "hint": "Go straight to the traffic lights, then turn right.",
               "keywords": [
-                "vada|continui|prosegua",
-                "giri|destra"
+                "vada|continui|prosegua|deve andare|cammini",
+                "giri|destra|deve girare"
               ]
             },
             {
@@ -938,8 +938,8 @@
               "text": "No, ci vogliono cinque minuti a piedi. È all'angolo, accanto alla banca.",
               "hint": "Say it takes five minutes; it's on the corner by the bank.",
               "keywords": [
-                "ci vogliono|cinque minuti",
-                "accanto|vicino|angolo"
+                "ci vogliono|cinque minuti|vicino|vicina|a piedi|ci si mette",
+                "accanto|vicino|angolo|di fianco|vicina|banca"
               ]
             },
             {
@@ -951,7 +951,7 @@
               "text": "Sì, prenda il 12. La fermata è proprio davanti alla farmacia.",
               "hint": "Tell them to take the number 12; the stop is in front of the pharmacy.",
               "keywords": [
-                "prenda"
+                "prenda|può prendere|deve prendere"
               ]
             },
             {
@@ -963,7 +963,7 @@
               "text": "Si figuri! Buona giornata.",
               "hint": "Reply politely.",
               "keywords": [
-                "si figuri|prego|di niente"
+                "si figuri|prego|di niente|di nulla|buona giornata|non c'è di che|ci mancherebbe"
               ]
             }
           ],

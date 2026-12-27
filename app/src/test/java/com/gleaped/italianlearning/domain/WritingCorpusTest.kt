@@ -61,6 +61,17 @@ class WritingCorpusTest {
         assertEquals(emptyList<String>(), sentences.flatMap { text -> notes(text.replace("**", "")).map { "${it.quote}: ${it.message} (${text.take(60)})" } })
     }
 
+    /** The talks of Parlare are kept as plain lines, Italian and English side by side. */
+    @Test
+    fun theTalksAreRightToo() {
+        val lines = listOf("calls", "company", "messages", "interpreter", "opinions", "moves", "rapid", "reactions").flatMap { name ->
+            File("src/main/assets/practice/$name.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") && !it.startsWith("=") }
+                .flatMap { row -> row.split('|', '>', '<').map { it.trim().removePrefix("W: ").removePrefix("M: ").removePrefix("!") } }
+        }.filter { it.isNotEmpty() && it.last() in ".!?»" && ' ' in it && !com.gleaped.italianlearning.domain.conversation.Heard.of(it).isEnglish }.distinct()
+        assertTrue("${lines.size}", lines.size > 1_000)
+        assertEquals(emptyList<String>(), lines.flatMap { text -> notes(text).map { "${it.quote}: ${it.message} (${text.take(60)})" } })
+    }
+
     @Test
     fun everySlipIsFound() {
         val slips = WritingCorpusTest::class.java.getResourceAsStream("/writing/slips.txt")!!.bufferedReader().readLines().filter { it.isNotBlank() && !it.startsWith("#") }

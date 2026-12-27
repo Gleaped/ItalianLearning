@@ -662,7 +662,7 @@
               "text": "Sì, grazie. Scusi, come arrivo alla stazione?",
               "hint": "Stazione → alla.",
               "keywords": [
-                "alla stazione"
+                "alla stazione|la stazione"
               ]
             },
             {
@@ -674,7 +674,7 @@
               "text": "Fino alla piazza e poi a destra. È lontano?",
               "hint": "Repeat the directions to check.",
               "keywords": [
-                "piazza",
+                "piazza|dritto",
                 "destra"
               ]
             },
@@ -688,7 +688,7 @@
               "hint": "Vicino a + la.",
               "keywords": [
                 "farmacia",
-                "vicino alla"
+                "vicino|vicina|qui|zona|accanto"
               ]
             },
             {
@@ -699,7 +699,7 @@
               "speaker": "you",
               "text": "Grazie mille, molto gentile!",
               "keywords": [
-                "grazie"
+                "grazie|ringrazio|gentile"
               ]
             }
           ]
@@ -1268,7 +1268,7 @@
               "text": "E da quale binario parte?",
               "hint": "Ask which platform it leaves from.",
               "keywords": [
-                "binario"
+                "binario|da dove"
               ]
             },
             {

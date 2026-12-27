@@ -1,6 +1,12 @@
 package com.gleaped.italianlearning.ui.practice
 
+import android.content.Context
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.core.content.edit
+import com.gleaped.italianlearning.domain.practice.HubTurns
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -59,7 +65,7 @@ data class Drill(
     val detail: String,
     val minutes: String,
     val onOpen: () -> Unit,
-    /** Long lists are cut in parts: the drills with the same group stand together under its name. */
+    /** Long lists are cut in parts: the drills with the same group stand together under its name; without one, [HubTurns] says where it stands. */
     val group: String = "",
 )
 
@@ -131,6 +137,8 @@ fun PracticeHubScreen(
     onArgue: () -> Unit = {},
     onInterpret: () -> Unit = {},
     onCall: () -> Unit = {},
+    onRetell: () -> Unit = {},
+    onCompany: () -> Unit = {},
     onRapid: () -> Unit = {},
     onFreeTalk: () -> Unit = {},
     onOwnSentence: () -> Unit = {},
@@ -154,6 +162,7 @@ fun PracticeHubScreen(
     onOpenRule: (topicId: String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
+    val context = LocalContext.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
     val overview by vm.overview.collectAsStateWithLifecycle()
     val o = overview
@@ -167,7 +176,9 @@ fun PracticeHubScreen(
         add(Drill("Conversazione", "Talk with a partner who answers what you say", "5 min", onConversation))
         add(Drill("Fai tu le domande", "Somebody new: ask your way to six things about them", "4 min", onAsking, WITH_SOMEBODY))
         add(Drill("Fai da interprete", "Sam speaks only English: speak for both", "5 min", onInterpret, WITH_SOMEBODY))
+        add(Drill("In compagnia", "Two Italians talk to each other: follow, answer, break in", "5 min", onCompany, WITH_SOMEBODY))
         add(Drill("Pronto?", "The phone rings: only a voice, and it wants something", "4 min", onCall, WITH_SOMEBODY))
+        add(Drill("Passaparola", "Hear a voice message, then tell somebody what it said", "5 min", onRetell, WITH_SOMEBODY))
         add(Drill("Non sono d'accordo", "They have an opinion, you hold the other one", "5 min", onArgue, WITH_SOMEBODY))
         add(Drill("Dillo con altre parole", "A word you don't have: describe it until they guess it", "4 min", onDescribe, WITH_SOMEBODY))
         add(Drill("Quattro chiacchiere", "Talk about anything with a partner who lives on your phone", "5 min", onFreeTalk, WITH_SOMEBODY))
@@ -330,17 +341,26 @@ fun PracticeHubScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
-            val first = drills.firstOrNull()
+            // Where many activities stand behind one door, each gets its turn as the one proposed.
+            val many = door == PracticeDoor.SPEAK || door == PracticeDoor.READ
+            val opened = remember { HubOpened(context) }
+            // Read once as the door opens: back from a round, the next in line is proposed.
+            val lastOpened = remember(door) { opened.all() }
+            val turn = if (many) HubTurns.next(drills.map { it.title }, lastOpened) else null
+            val first = drills.firstOrNull { it.title == turn } ?: drills.firstOrNull()
+            val noted: (Drill) -> Drill = { d -> if (many) d.copy(onOpen = { opened.note(HubTurns.key(d.title), LocalDate.now().toEpochDay()); d.onOpen() }) else d }
             if (first == null) {
                 Text("Niente da ripassare.", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 4.dp))
                 Text("Nothing to go over right now.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp))
             } else {
-                RecommendedCard(first)
+                RecommendedCard(noted(first))
             }
             if (drills.size > 1) {
                 Text("Scegli tu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                drills.drop(1).groupBy { it.group }.forEach { (group, rows) ->
-                    if (group.isNotEmpty()) {
+                val rest = drills.filter { it !== first }.map(noted)
+                val groups = if (many && rest.size > LONG_LIST) rest.groupBy { it.group.ifEmpty { HubTurns.groupOf(it.title).label } } else mapOf(null to rest)
+                groups.forEach { (group, inGroup) ->
+                    if (group != null) {
                         Text(
                             group,
                             style = MaterialTheme.typography.labelLarge,
@@ -349,7 +369,7 @@ fun PracticeHubScreen(
                         )
                     }
                     OutlinedCard(Modifier.fillMaxWidth()) {
-                        rows.forEachIndexed { i, drill ->
+                        inGroup.forEachIndexed { i, drill ->
                             if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                             DrillRow(drill)
                         }
@@ -380,6 +400,18 @@ fun PracticeHubScreen(
             }
         }
     }
+}
+
+/** A list longer than this is read in groups. */
+private const val LONG_LIST = 6
+
+/** The day each activity was last opened from Pratica, on this phone. */
+private class HubOpened(context: Context) {
+    private val prefs = context.applicationContext.getSharedPreferences("hub_opened", Context.MODE_PRIVATE)
+
+    fun all(): Map<String, Long> = prefs.all.mapNotNull { (title, day) -> (day as? Long)?.let { title to it } }.toMap()
+
+    fun note(title: String, day: Long) = prefs.edit { putLong(title, day) }
 }
 
 /** One door: a name, what is behind it, and nothing else. */
