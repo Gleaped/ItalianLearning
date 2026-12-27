@@ -1,5 +1,7 @@
 package com.gleaped.italianlearning.domain
 
+import com.gleaped.italianlearning.domain.conversation.Correction
+import com.gleaped.italianlearning.domain.conversation.LearnerErrors
 import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.SpokenAnswer
@@ -52,5 +54,17 @@ class FiguresHeardTest {
     @Test
     fun aTranslationSaidAloudMayHoldATime() {
         assertEquals("ci vediamo alle sette e mezza", SpokenAnswer.pick(listOf("ci vediamo alle 7:30"), listOf("Ci vediamo alle sette e mezza."), false, Freedom.NONE)?.lowercase()?.trim('.'))
+    }
+
+    /** "Un amica" and "un'amica" sound the same, so nobody who said it is told about the apostrophe. */
+    @Test
+    fun anApostropheCannotBeHeard() {
+        assertEquals(emptyList<Correction>(), LearnerErrors.find("viene anche un amica"))
+        assertEquals(emptyList<Correction>(), LearnerErrors.find("volevo sapere se potrei pagare domani"))
+        assertEquals("se avessi", LearnerErrors.find("se avrei tempo verrei").single().better)
+        assertEquals("Gliel'ho detto.", SpokenAnswer.pick(listOf("glielo detto"), listOf("Gliel'ho detto.")))
+        assertEquals("glielo dico", SpokenAnswer.pick(listOf("glielo dico"), listOf("Gliel'ho detto.")))
+        val picked = SpokenAnswer.pick(listOf("è un amica di Marco"), listOf("È un'amica di Marco."))!!
+        assertEquals(Verdict.CORRECT, Grader.gradeTyped(picked, listOf("È un'amica di Marco.")).verdict)
     }
 }

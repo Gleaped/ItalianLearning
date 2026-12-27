@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain.grading
 
 import com.gleaped.italianlearning.domain.speech.ItalianNumbers
+import com.gleaped.italianlearning.domain.speech.SpokenWords
 
 /**
  * Turns what the speech recogniser heard into an answer for a typed exercise (translate,
@@ -27,6 +28,8 @@ object SpokenAnswer {
                 .sortedByDescending { AnswerNormalizer.tokens(it).size }
                 .firstOrNull { containsRun(words, AnswerNormalizer.tokens(it)) }
             if (inside != null) return inside
+            // "Glielo detto" is how a recogniser may spell a perfect "gliel'ho detto".
+            accepted.firstOrNull { it.isNotBlank() && SpokenWords.coversAll(alt, it) && SpokenWords.leftOver(alt, it).isEmpty() }?.let { return it }
         }
         heard.firstOrNull { Grader.gradeTyped(it, accepted, allowSlip, freedom).verdict == Verdict.ALMOST }?.let { return it }
         // A wrong answer is shown as the recogniser wrote it.
