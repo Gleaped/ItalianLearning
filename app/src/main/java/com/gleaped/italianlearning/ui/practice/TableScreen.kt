@@ -50,6 +50,7 @@ import com.gleaped.italianlearning.domain.practice.LiveStage
 import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.RadioDrama
+import com.gleaped.italianlearning.domain.practice.TableQuestion
 import com.gleaped.italianlearning.domain.practice.TableTalk
 import com.gleaped.italianlearning.domain.practice.TableTalks
 import com.gleaped.italianlearning.speech.LiveStudio
@@ -252,33 +253,9 @@ internal fun Meal(
     ) { Text(if (ready == null) "Un attimo…" else if (started) "Ascolta di nuovo" else "Ascolta") }
     if (!started || ready == null) return
 
-    talk.questions.forEachIndexed { q, question ->
-        val chosen = picked[q]
-        Text(question.text, style = MaterialTheme.typography.titleMedium)
-        options[q].forEach { option ->
-            val colors = when {
-                chosen == null -> ButtonDefaults.outlinedButtonColors()
-                option == question.right -> ButtonDefaults.outlinedButtonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                option == chosen -> ButtonDefaults.outlinedButtonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.errorContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.onErrorContainer,
-                )
-                else -> ButtonDefaults.outlinedButtonColors()
-            }
-            OutlinedButton(
-                onClick = {
-                    val now = picked + (q to option)
-                    picked = now
-                    if (now.size == talk.questions.size) onAnswered(talk.questions.withIndex().all { (i, x) -> now[i] == x.right })
-                },
-                enabled = chosen == null,
-                colors = colors,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-            ) { Text(option) }
-        }
+    TableQuestions(talk.questions, options, picked) { now ->
+        picked = now
+        if (now.size == talk.questions.size) onAnswered(talk.questions.withIndex().all { (i, x) -> now[i] == x.right })
     }
     if (!finished) return
 
@@ -327,6 +304,37 @@ internal fun Meal(
         TextButton(onClick = { answers = true }) { Text("Two answers that would do") }
     }
     CheckButton(enabled = true, onClick = onDone, label = doneLabel)
+}
+
+/** The questions of a talk, each with its [options]; [picked] holds the answers given so far, by the question's place. */
+@Composable
+internal fun TableQuestions(questions: List<TableQuestion>, options: List<List<String>>, picked: Map<Int, String>, onPicked: (Map<Int, String>) -> Unit) {
+    questions.forEachIndexed { q, question ->
+        val chosen = picked[q]
+        Text(question.text, style = MaterialTheme.typography.titleMedium)
+        options[q].forEach { option ->
+            val colors = when {
+                chosen == null -> ButtonDefaults.outlinedButtonColors()
+                option == question.right -> ButtonDefaults.outlinedButtonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                option == chosen -> ButtonDefaults.outlinedButtonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.errorContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onErrorContainer,
+                )
+                else -> ButtonDefaults.outlinedButtonColors()
+            }
+            OutlinedButton(
+                onClick = {
+                    onPicked(picked + (q to option))
+                },
+                enabled = chosen == null,
+                colors = colors,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) { Text(option) }
+        }
+    }
 }
 
 /** What the day's plan has to know about the weekend: Sunday's [meal] or Saturday's episode of the radio play, or none on other days. */

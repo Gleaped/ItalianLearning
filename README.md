@@ -180,6 +180,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Radiodramma** — in Pratica → Leggere e ascoltare: "La valigia sbagliata", a mystery in twelve episodes for the ear alone
   (`assets/practice/radiodramma.txt`, `domain/practice/RadioDrama.kt`; built and mixed like A tavola). A recap in Italian, the
   episode in its place (station, phone, workshop), questions, the text, and a question for the learner. Titles to come stay hidden.
+- **Vocali** — in Pratica → Leggere e ascoltare: sixteen rambling voice messages (`assets/practice/vocali.txt`,
+  `domain/practice/VoiceNotes.kt`), played at 1, 1.5 or 2 times the speed; three questions on what is wanted, the words, two replies.
 - **Parole piccole** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: a sentence is heard, its run of
   articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
   spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in

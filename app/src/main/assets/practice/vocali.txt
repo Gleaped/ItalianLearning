@@ -1,0 +1,372 @@
+# "Vocali": voice messages as Italians send them, long, untidy, with the point somewhere in the middle.
+# @ id | level | who sends it | who that is to you, in English | place (phone, bar, station, street, table, tv, home)
+# a: to f: the lines of the message, all in one voice   ? question  = right  - wrong
+# ~ two replies you could send   ! what there was to hear
+
+@ voc-a2-1 | A2 | Giulia | Your friend. You are having dinner together tonight. | street
+a: Ciao! Senti, sono ancora in ufficio, ho finito adesso.
+a: Allora, per stasera: il ristorante non va bene, è chiuso il lunedì. Che stupida, non ci ho pensato!
+a: Quindi facciamo così: ci vediamo a casa mia, alle otto. No, aspetta, alle otto è presto. Otto e mezza.
+a: Io preparo una pasta, tu porta il vino. Bianco, eh, perché c'è il pesce.
+a: Ah, e non suonare al campanello, che il bambino dorme! Mandami un messaggio quando sei sotto.
+a: Ciao ciao, a dopo!
+? Why are you not going to the restaurant?
+= It is closed today
+- It is too expensive
+- Giulia finishes work too late
+? What time does she want you there?
+= Half past eight
+- Eight o'clock
+- Half past seven
+? What should you do when you arrive?
+= Send a message
+- Ring the bell
+- Call the baby's father
+~ Va bene! Porto il bianco. Ti scrivo quando arrivo.
+~ Perfetto, a dopo. Il dolce lo porto io?
+! *No, aspetta*: the first time she says is not the one that counts. *Che il bambino dorme*: this *che* only means because.
+
+@ voc-a2-2 | A2 | Signor Franco | He lives next door and has your spare key. | home
+c: Buongiorno, sono Franco, il vicino. Senta, scusi se La disturbo.
+c: È arrivato un pacco per Lei. Io ho firmato, spero che vada bene.
+c: Il pacco è qui da me, però io oggi pomeriggio esco, vado da mia figlia.
+c: Allora può passare prima delle due, oppure stasera dopo cena. Io vado a letto alle dieci.
+c: È un pacco grande, eh! Pesa. Magari venga con qualcuno.
+c: Ecco, tutto qui. Arrivederci. Ma come si spegne, questo… ah, ecco.
+? What has Franco got for you?
+= A parcel
+- A letter to sign
+- A key he found
+? When can you not go?
+= In the afternoon
+- After dinner
+- Before two o'clock
+? What does he advise?
+= Do not come alone
+- Bring a document
+- Ask his daughter
+~ Grazie mille, signor Franco! Passo stasera verso le nove.
+~ Molto gentile. Vengo all'una con mio fratello.
+! *Magari venga con qualcuno*: *magari* makes advice sound light. *Venga* is the polite form, from venire.
+
+@ voc-a2-3 | A2 | Marco | A colleague. You take the same train every morning. | station
+b: Oh, buongiorno! Allora, brutte notizie. Sono in stazione e il nostro treno non c'è.
+b: Cioè, c'è, ma ha quaranta minuti di ritardo. Quaranta!
+b: Io prendo l'autobus, quello delle sette e cinquanta. Parte da davanti al bar.
+b: Se fai in fretta lo prendi anche tu. Il biglietto te lo compro io, non ti preoccupare.
+b: Se non ce la fai, scrivimi, così lo dico al capo.
+b: Dai, corri!
+? What is wrong with the train?
+= It is late
+- It has been cancelled
+- It leaves from another platform
+? What is Marco going to do?
+= Take the bus
+- Wait for the train
+- Go home again
+? What will he do if you cannot make it?
+= Tell the boss
+- Wait for you in the bar
+- Buy a ticket for the next one
+~ Arrivo! Cinque minuti e sono lì.
+~ Non ce la faccio. Dillo tu al capo, per favore.
+! *Se non ce la fai*: if you can't make it, from farcela. *Cioè, c'è, ma…*: he puts right what he has just said.
+
+@ voc-b1-1 | B1 | Chiara | Your friend, on her way back from a weekend away. | street
+e: Ciao bella gente! No, vabbè, che weekend. Poi ti racconto con calma.
+e: Allora, il motivo per cui ti chiamo. Anzi, non ti chiamo, ti mando un vocale. Vabbè, hai capito.
+e: Domani dovrei portare la macchina dal meccanico, no? E però ho una riunione alle nove che non posso proprio saltare.
+e: Quindi mi chiedevo: non è che ci andresti tu? Le chiavi le lascio al bar sotto casa.
+e: Non devi aspettare, eh. La lasci lì e basta. Poi a riprenderla ci penso io.
+e: Se puoi, sei un angelo. Se non puoi, amici come prima. Fammi sapere entro stasera, però, che se no devo disdire!
+? What does Chiara want?
+= Take her car to the garage
+- Lend her your car
+- Pick her up at nine
+? Where will the keys be?
+= At the bar downstairs
+- At the garage
+- With her colleague at the office
+? By when does she need an answer?
+= This evening
+- Tomorrow at nine
+- There is no hurry
+~ Ci vado io, tranquilla. Mi devi un caffè!
+~ Mi dispiace, domattina proprio non posso. Prova con Marco.
+! *Non è che ci andresti tu?*: the favour hides in a question that seems to expect a no. *Amici come prima*: no hard feelings.
+
+@ voc-b1-2 | B1 | Zio Dino | Your uncle. He has something to sell. | home
+f: Ehilà! Come andiamo? Tutto bene? Qui tutto bene, si tira avanti.
+f: Senti un po', tu non cercavi una bicicletta? Perché io la mia la do via. Con questo ginocchio, ormai…
+f: È buona, eh! L'avrò usata dieci volte. L'ho pagata quattrocento euro, a te la lascio a cento. Anzi, sai che ti dico? Ottanta.
+f: L'unica cosa, bisogna cambiare una gomma, quella davanti. Roba da poco.
+f: Però decidi presto, che la vuole anche il figlio del barbiere. Io preferirei darla a te, chiaramente.
+f: E vieni a trovarci, che la zia dice che non ti fai mai vedere!
+? Why is he giving up the bicycle?
+= He has a bad knee
+- He needs the money
+- He has bought a better one
+? How much does he want from you in the end?
+= Eighty euros
+- A hundred euros
+- Four hundred euros
+? What is wrong with it?
+= A tyre
+- The brakes
+- The front light does not work
+~ La prendo io, zio! Passo sabato, così saluto anche la zia.
+~ Grazie, zio, ma una bici ce l'ho già. Dalla al figlio del barbiere.
+! *La do via*: I'm giving it away, or selling it cheap. *L'avrò usata dieci volte*: a future for a guess, I must have used it ten times. *Non ti fai mai vedere*: you never come to see us.
+
+@ voc-b1-3 | B1 | Rosa | Your landlady. She never quite says that she is angry. | home
+d: Buonasera, sono Rosa. Tutto a posto? Mi fa piacere.
+d: Guardi, è una sciocchezza, eh. Mi ha chiamato la signora del terzo piano. Quella con il cane, ha presente?
+d: Ecco, dice che ieri sera da voi c'era un po' di musica. Ma io lo so com'è, siete giovani, ci mancherebbe.
+d: È solo che era l'una e mezza. E la signora si alza alle cinque.
+d: Io Le chiedo solo una cortesia: dopo le undici, magari, la musica un pochino più bassa.
+d: Ah, e già che ci siamo: l'affitto di questo mese non l'ho ancora visto. Sarà la banca, immagino. Buona serata!
+? Who has complained?
+= The neighbour with the dog
+- Rosa's daughter
+- Somebody from the bank
+? What does Rosa ask for?
+= Quieter music after eleven
+- No more parties in the house
+- An apology to the neighbour
+? What does she mention at the very end?
+= You have not paid the rent
+- The rent is going up
+- She is changing her bank
+~ Ha ragione, mi scusi. Da stasera, dopo le undici, silenzio. E l'affitto lo pago subito.
+~ Mi dispiace molto. Chiedo scusa alla signora, e domani controllo il bonifico.
+! *È una sciocchezza*, *magari*, *un pochino*, *già che ci siamo*: the softer the words, the more she means it. *Sarà la banca*: it is not the bank, and she knows.
+
+@ voc-b1-4 | B1 | Marco | Your friend is in a shop, buying Giulia's present. | bar
+b: Allora, aiuto. Sono qui per il regalo di Giulia e non so che pesci prendere.
+b: Dunque, c'è una borsa. Bella, marrone, però costa un occhio della testa.
+b: Poi ci sarebbe una lampada, che secondo me a lei piacerebbe un sacco. Ma dove la mette, una lampada, in quella casa?
+b: Oppure le regaliamo il corso di ceramica. Ne parlava l'altro giorno, ti ricordi? E sono sessanta euro, trenta a testa.
+b: Io andrei su quello. Però decidi tu, che la conosci meglio.
+b: Rispondimi subito, perché qui chiudono tra un quarto d'ora e la commessa mi guarda male.
+? What is wrong with the bag?
+= The price
+- The colour
+- The size
+? Which present does Marco prefer?
+= The pottery course
+- The lamp
+- The bag
+? What does he want from you?
+= A quick decision
+- Money for the lamp
+- The address of the shop
+~ Il corso, il corso! Ci metto anch'io i trenta euro.
+~ Aspetta, il corso no: non ha mai tempo. Prendi la lampada.
+! *Costa un occhio della testa*: an arm and a leg. *Ci sarebbe una lampada*: there would be, that is, here is one more idea. *Trenta a testa*: thirty each.
+
+@ voc-b1-5 | B1 | Nonno Aldo | He has just learned to send voice messages. | tv
+c: Pronto? Pronto? Ah no, qui parlo solo io. Allora.
+c: Sono il nonno. Volevo dirti che domenica non siamo da tua madre, siamo da noi.
+c: Tua madre dice che è stanca, ma secondo me è per via del forno, che si è rotto un'altra volta.
+c: Quindi cucina la nonna. Fa i tortellini. In brodo, non con la panna, perché la panna sui tortellini è un delitto.
+c: Tu dovresti portare le sedie. Quelle pieghevoli, che hai in cantina. Ne bastano quattro.
+c: E vieni a piedi, se puoi, perché con il mercato non si parcheggia. Ah no, con le sedie come fai? Va be', arrangiati. Ciao, ciao.
+? Where is lunch on Sunday?
+= At the grandparents'
+- At your mother's
+- At the market
+? According to nonno, what is the real reason?
+= A broken oven
+- His daughter is tired
+- There is no place to park
+? What do you have to bring?
+= Four chairs
+- The cream
+- Meat for the broth
+~ Ciao nonno! Porto le sedie, vengo in macchina presto.
+~ Va bene, nonno. Quattro sedie, e niente panna!
+! *Per via di*: because of. *Arrangiati*: sort it out yourself, here with affection. Nobody in Emilia jokes about cream on tortellini.
+
+@ voc-b1-6 | B1 | Studio del dottor Riva | The doctor's secretary, about your appointment. | home
+e: Buongiorno, chiamo dallo studio del dottor Riva. È per l'appuntamento di mercoledì alle undici.
+e: Purtroppo mercoledì il dottore è fuori, a un congresso, e quindi dobbiamo spostare tutto.
+e: Le posso proporre giovedì alle nove meno un quarto, oppure il lunedì dopo, nel pomeriggio, a partire dalle tre e mezza.
+e: Le ricordo che per le analisi deve venire a digiuno. Niente caffè, nemmeno senza zucchero. Lo dico perché ci provano tutti.
+e: Se però sceglie il pomeriggio, le analisi le facciamo un'altra volta, perché il laboratorio chiude a mezzogiorno.
+e: Ah, e porti la ricetta dell'altra volta, quella rosa. Mi richiami entro domani, per favore. Grazie, buona giornata.
+? Why is Wednesday no longer possible?
+= The doctor is away
+- The laboratory is closed
+- There are too many patients that day
+? What must you not do before the tests?
+= Eat or drink coffee
+- Take your medicine
+- Go to work
+? What happens if you come on Monday?
+= You need another day for the tests
+- You see a different doctor
+- You pay less for the visit
+~ Buongiorno, va bene giovedì alle nove meno un quarto. Vengo a digiuno.
+~ Preferisco lunedì alle quattro. Per le analisi mi dà un altro appuntamento?
+! *A digiuno*: without having eaten. *Nemmeno*: not even. *Le analisi le facciamo*: the thing comes first, and *le* picks it up again.
+
+@ voc-b2-1 | B2 | Giulia | Your friend tells you about an evening. Listen for what she does not say. | home
+a: Allora, com'è andata ieri? Mah. Guarda, non so nemmeno da dove cominciare.
+a: Lui è simpatico, per carità. Educato, puntuale, tutto quello che vuoi. Però ha parlato due ore di pannelli solari.
+a: Due ore! A un certo punto mi sono messa a contare le bottiglie dietro il bancone. Quarantasei, se ti interessa.
+a: E poi, quando è arrivato il conto, ha tirato fuori il telefono e ha fatto la divisione. Con i decimali. Io avevo preso solo un'insalata.
+a: Comunque mi ha già scritto, vuole rivedermi giovedì. E io non so che dirgli, perché mi dispiace, capisci?
+a: Tu che con le parole ci sai fare, inventami qualcosa. Ma qualcosa di gentile, mi raccomando.
+? What was the evening like for her?
+= Boring
+- Frightening
+- Surprisingly nice
+? What bothered her about the bill?
+= He divided it to the cent
+- He did not pay his part
+- He had chosen an expensive place
+? What does she want from you?
+= A kind excuse
+- Advice about solar panels
+- To come along on Thursday
+~ Scrivigli la verità, con garbo: «Sei una bella persona, ma non è scattato niente.»
+~ Digli che giovedì hai un corso. Di pannelli solari, magari.
+! *Per carità*: I'm not saying anything against him, and then she does. *Mi sono messa a contare*: I started counting. *Tutto quello che vuoi… però*: the praise is only there for the *però*.
+
+@ voc-b2-2 | B2 | Ingegner Ferri | A client. You sent him an offer last week. | bar
+f: Sì, buongiorno, sono Ferri. Le mando un vocale perché sono in giro e non riesco a scrivere.
+f: Allora, ho guardato il preventivo. Nel complesso ci siamo, ecco. Il lavoro è fatto bene, su questo niente da dire.
+f: Ci sarebbero un paio di cosette. La prima è il prezzo del trasporto, che mi sembra, come dire, un po' generoso.
+f: La seconda sono i tempi. Lei mi scrive fine maggio. Noi il quindici maggio abbiamo l'inaugurazione, quindi, capisce anche Lei.
+f: Se mi viene incontro su queste due cose, io firmo anche domani. Sul resto non stiamo lì a discutere.
+f: Mi faccia sapere entro giovedì, perché venerdì ho la riunione con i soci e vorrei arrivarci con un foglio in mano.
+? What does he think of the offer?
+= He is nearly ready to sign
+- He finds the work poor
+- He has chosen somebody else
+? What does he think about the transport?
+= It costs too much
+- It is a generous gift
+- It takes too long
+? When must the work be finished for him?
+= By the middle of May
+- By the end of May
+- By next Friday
+~ Buongiorno, ingegnere. Sul trasporto posso toglierLe il venti per cento, e consegniamo il dodici maggio.
+~ La ringrazio. Il trasporto lo rivediamo volentieri; sui tempi Le do una risposta mercoledì.
+! *Un po' generoso*, *un paio di cosette*, *capisce anche Lei*: this is how a client says too dear and too late. *Se mi viene incontro*: if you meet me halfway.
+
+@ voc-b2-3 | B2 | Chiara | Your flatmate, about the flat. She is trying to stay calm. | home
+e: Allora. Io non sono arrabbiata, lo dico subito. Sono solo un filo stanca.
+e: Stamattina mi alzo, vado in cucina, e il lavandino sembra il Titanic. I piatti di tre giorni. Tre.
+e: E non dire che erano di Paolo, perché Paolo è a Torino da venerdì.
+e: Poi apro il frigo, e il mio yogurt, quello col mio nome scritto sopra, grande così, non c'è più.
+e: Ora, io capisco che hai gli esami e tutto quanto. Però viviamo in tre, mica in uno.
+e: Quindi stasera ci sediamo e facciamo i turni, per iscritto. E lo yogurt lo voglio alla pesca.
+? How does Chiara feel, whatever she says?
+= Angry
+- Worried about your exams
+- Amused by the whole thing
+? Why can Paolo not have done it?
+= He is away
+- He never cooks
+- He told her so himself
+? What does she want to do this evening?
+= Agree on a rota
+- Go shopping together
+- Look for a third flatmate
+~ Hai ragione su tutto. I piatti li faccio adesso, e lo yogurt te lo ricompro. Alla pesca.
+~ Scusami, davvero. Stasera ci sono, e cucino io.
+! *Un filo stanca*: a little tired, and it means furious. *Mica in uno*: *mica* says no with a raised eyebrow. *Stamattina mi alzo, vado…*: a story told in the present, to bring you into the kitchen.
+
+@ voc-b2-4 | B2 | Davide | He is lost on the way to your house in the country. | street
+b: Oh, eccomi. Allora, io sono fermo davanti a una chiesetta gialla, con un cane che mi guarda malissimo.
+b: Il navigatore dice che sono arrivato. Arrivato dove, non si sa.
+b: Tu mi avevi detto: dopo il ponte a sinistra. Ma di ponti ne ho passati due! E io ho girato al primo.
+b: Dici che dovevo tirare dritto? No perché qui la strada diventa sterrata, e io ho la macchina di mio padre. Se gliela riporto col fango mi ammazza.
+b: Allora, facciamo che torno indietro fino al ponte e ti aspetto lì. Se mi vieni a prendere tu, è meglio.
+b: E sbrigati, che ho il gelato in macchina!
+? What did Davide probably do wrong?
+= He turned too early
+- He missed the first bridge
+- He followed the wrong car
+? Why does he not want to drive on?
+= His father's car would get dirty
+- The dog is in the way
+- He has no petrol left
+? Where will he wait?
+= At the bridge
+- In front of the church
+- Where the track begins
+~ Sì, dovevi girare al secondo ponte! Aspettami lì, arrivo in cinque minuti.
+~ Fermo lì, non ti muovere. E mangia il gelato, prima che si sciolga!
+! *Tirare dritto*: to go straight on. *Strada sterrata*: a road without tar. *No perché…* opens a sentence that explains why one asks; it says no to nothing.
+
+@ voc-c1-1 | C1 | Professoressa Neri | Your former professor. You asked whether she would write you a reference. | home
+d: Buonasera, che bella sorpresa. Ho letto la Sua mail con piacere, e anche con un pizzico di rimorso, perché Le rispondo dopo dieci giorni.
+d: Dunque, la lettera. Gliela scrivo volentieri, ci mancherebbe altro. Mi permetta però una riserva.
+d: Lei mi chiede di parlare delle Sue capacità organizzative. Ora, io di Lei ricordo una tesi splendida. Consegnata, se non erro, con sette mesi di ritardo.
+d: Non vorrei trovarmi nella posizione di dover tacere una cosa per poterne dire un'altra. Non so se mi spiego.
+d: Parliamo piuttosto della Sua curiosità, che è una dote più rara. Su quello posso sbilanciarmi senza arrossire.
+d: Mi mandi due righe con le scadenze. Questa volta quelle vere.
+? Will she write the letter?
+= Yes, but on another subject
+- No, she has too little time
+- Yes, exactly as you asked
+? What does she remember about the thesis?
+= It was very good and very late
+- It was well organised
+- She never finished reading it
+? What does she hint at in her last words?
+= You do not respect deadlines
+- The last letter was lost
+- She is leaving the university
+~ La ringrazio, professoressa. Ha ragione su tutto, anche sul ritardo. Le scadenze Gliele mando stasera.
+~ La ringrazio di cuore. La curiosità va benissimo, e la data è il dieci, quella vera.
+! *Una riserva*: a doubt, a condition. *Sbilanciarsi*: to commit oneself further than one safely can. *Non so se mi spiego*: she knows perfectly well that she does.
+
+@ voc-c1-2 | C1 | Rosa | Your aunt, about a family matter. | tv
+d: Tesoro, sono la zia. Non è successo niente, non ti preoccupare. Cioè, qualcosa è successo, ma niente di grave.
+d: Hai presente la casa al mare della nonna? Ecco. Tuo cugino Paolo se n'è uscito a tavola dicendo che lui la venderebbe. Così, tra il secondo e la frutta.
+d: Apriti cielo. Tua madre si è alzata, tuo zio ha detto quello che ha detto, e io mi sono ritrovata a consolare il fidanzato di Paolo, che poveretto non c'entrava niente.
+d: Ora, tra me e te: Paolo non ha tutti i torti. Il tetto fa acqua e nessuno ci mette un euro. Però certe cose si dicono con un minimo di tatto.
+d: Il fatto è che a te danno retta tutti, chissà perché. Quindi, se domenica buttassi lì una mezza parola, che so, che per quest'anno la si potrebbe affittare…
+d: Io non ti ho detto niente, eh. Questa telefonata non c'è mai stata.
+? What did Paolo suggest?
+= Selling the house by the sea
+- Repairing the roof
+- Moving in with his fiancé
+? What does the aunt really think of his idea?
+= There is some sense in it
+- It is out of the question
+- It came from somebody else
+? What does she want you to do?
+= Drop a hint about letting the house
+- Make Paolo apologise to everybody
+- Pay for part of the repairs
+~ Capito, zia. Domenica butto lì l'idea dell'affitto, come se fosse mia.
+~ Zia, io in mezzo non mi ci metto. Ma se me lo chiedono, dico quello che penso.
+! *Se n'è uscito dicendo*: he came out with it. *Apriti cielo*: all hell broke loose. *Buttare lì una mezza parola*: to drop a hint as if by chance. *Non ha tutti i torti*: he has a point.
+
+@ voc-c1-3 | C1 | Corrado | A colleague, after a meeting that you missed. | bar
+f: Eccomi. Allora, ti sei perso uno spettacolo. Ti faccio il riassunto, poi mi dici tu.
+f: Il direttore arriva con venti minuti di ritardo, si siede, e dice: «Ragazzi, parliamoci chiaro.» E tu sai che quando dice così non c'è niente di chiaro.
+f: In sostanza: il progetto non lo chiudono, lo «mettono in pausa». Che, tradotto, vuol dire che lo chiudono a settembre, quando siamo tutti al mare e nessuno fiata.
+f: La Bassi ha provato a obiettare qualcosa, e lui l'ha gelata: «Ne parliamo in separata sede.» Silenzio di tomba.
+f: Poi, uscendo, mi fa: «E quel posto vuoto accanto a te, di chi era?» Io ho detto che eri dal dentista.
+f: Quindi, da questo momento, tu hai mal di denti. Regolati.
+? What will happen to the project, according to Corrado?
+= It will be closed quietly
+- It will start again in September
+- It has been given to la Bassi
+? What did the director do when somebody objected?
+= He cut her short
+- He laughed and agreed
+- He left the room at once
+? What did Corrado do for you?
+= He made up an excuse
+- He took notes at the meeting
+- He defended your idea
+~ Grazie, ti devo un favore. Quale dente mi fa male?
+~ Dal dentista? Ma se gli ho scritto che ero in treno!
+! *Mi fa*: he says to me; in stories *fare* means to say. *Nessuno fiata*: nobody breathes a word. *In separata sede*: in private, that is, never. *Regolati*: act accordingly.

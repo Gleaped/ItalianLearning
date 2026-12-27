@@ -122,6 +122,7 @@ object WhatsNew {
         WhatsNewNote(143, "New: Cartelli e bollette, in Pratica, Leggere e ascoltare. The Italian of walls, tickets, tins and envelopes: a strike notice, a washing label, the electricity bill, a letter from the tax office. Find what you need, learn the words only such texts use. It takes its turn in the daily plan."),
         WhatsNewNote(144, "New: Sottotitoli. Put the phone beside the television, a match or somebody giving a talk, and it writes along, a few seconds behind, with the words you don't know in colour. Watch first, look down when you lose the thread, and go over it afterwards. In Pratica, Leggere e ascoltare, Che hanno detto? It needs a recogniser on the phone (Impostazioni, Parlare), and nothing leaves it."),
         WhatsNewNote(145, "New: Radiodramma, in Pratica, Leggere e ascoltare. La valigia sbagliata: Marta takes the wrong suitcase off a train, and somebody very polite wants it back. A mystery in twelve short episodes, only for the ear, with the same voices from the first to the last. Listen well to the first phone calls: the answer is in there. From B1 an episode also comes in the plan on Saturdays."),
+        WhatsNewNote(146, "New: Vocali, in Pratica, Leggere e ascoltare. Sixteen voice messages as Italians send them: they start with something else, change their mind halfway and ask the favour at the end. Find out what they want, at normal speed, at one and a half or at double, and answer."),
     )
 
     /** The newest note the learner has not dismissed yet. */

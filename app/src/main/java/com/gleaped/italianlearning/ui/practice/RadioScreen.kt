@@ -50,6 +50,7 @@ import com.gleaped.italianlearning.domain.practice.MemoryDrill
 import com.gleaped.italianlearning.domain.practice.Radio
 import com.gleaped.italianlearning.domain.practice.RadioLine
 import com.gleaped.italianlearning.domain.practice.TableTalks
+import com.gleaped.italianlearning.domain.practice.VoiceNotes
 import com.gleaped.italianlearning.domain.reading.ReadAlong
 import com.gleaped.italianlearning.speech.RadioPlayer
 import com.gleaped.italianlearning.speech.RoomNoise
@@ -128,7 +129,8 @@ fun RadioScreen(onBack: () -> Unit, onFinished: (() -> Unit)? = null, finishLabe
             fun met(drill: MemoryDrill) = DrillMemory.of(drill, memory.all.value).keys
             Radio.talk(LiveListening.parse(read("practice/dalvivo.txt")), met(MemoryDrill.LIVE)) +
                 Radio.talk(TableTalks.parse(read("practice/tavolata.txt")).map { it.piece }, met(MemoryDrill.TABLE)) +
-                Radio.talk(TableTalks.parse(read("practice/radiodramma.txt")).map { it.piece }, met(MemoryDrill.DRAMA))
+                Radio.talk(TableTalks.parse(read("practice/radiodramma.txt")).map { it.piece }, met(MemoryDrill.DRAMA)) +
+                Radio.talk(VoiceNotes.parse(read("practice/vocali.txt")).map { it.piece }, met(MemoryDrill.NOTES))
         }
         episode = Radio.episode(lines + talk)
         all = lines + talk

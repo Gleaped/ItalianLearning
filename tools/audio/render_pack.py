@@ -728,6 +728,14 @@ def collect_practice(out: Lines):
                 episode = int(re.search(r"(\d+) \|", line).group(1))
             elif line.startswith("<"):
                 out.add(line[1:].strip(), "a" if episode % 2 else "b")
+    # Vocali: every line in its sender's voice; the two replies have no speaker (VoiceNotes.parse).
+    f = practice / "vocali.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if re.match(r"[a-f]:", line):
+                out.add(line[2:].strip(), line[0], twins=line[0] in "ab")
+            elif line.startswith("~"):
+                out.add(line[1:].strip())
     # Parole piccole: its own sentences (SmallWords.parse); the brackets mark what is left open. The others are core words' sentences.
     f = practice / "piccole.txt"
     if f.exists():
