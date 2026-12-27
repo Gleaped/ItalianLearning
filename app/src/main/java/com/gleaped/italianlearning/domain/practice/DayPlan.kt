@@ -50,6 +50,8 @@ data class DayInput(
     val speakAvailable: Boolean = false,
     /** Enough questions from weeks ago for a Ripasso a distanza. */
     val probeAvailable: Boolean = false,
+    /** Enough words known for a while and never used, for a round of "Una frase tua". */
+    val wordsToUse: Boolean = false,
     val speakDoneToday: Boolean = false,
     /** A conversation; null while someone starting from zero has no lessons behind them. */
     val scene: PlanItem? = null,
@@ -210,7 +212,7 @@ object DayPlan {
         val season = examEvery(d) > 0 && inSeason(d)
         return when (Math.floorMod(d.round, TURNS)) {
             1, 5 -> listOfNotNull(review(d, SHORT_CARDS), speaking(d, preferScene = true))
-            3 -> if (season && d.canSpeak) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), speaking(d, preferScene = false))
+            3 -> if (season && d.canSpeak) listOf(ORAL_PART) else listOfNotNull(weak(d) ?: older(d) ?: review(d, SHORT_CARDS_MAIN), OWN_SENTENCE.takeIf { d.wordsToUse && oddCycle(d) } ?: speaking(d, preferScene = false))
             7 -> d.shortExamWork?.takeIf { season }?.let { listOf(examStep(it)) }
                 ?: listOfNotNull(review(d, SHORT_CARDS_TEXT), text(d, listenFirst = Math.floorDiv(d.round, TURNS) % 2 == 1) ?: speaking(d, preferScene = true))
             else -> listOfNotNull(lesson ?: d.scene?.let(::talkStep))
@@ -230,7 +232,9 @@ object DayPlan {
         // Once in eight sessions, from A2, the same story told three times.
         // On another of the eight, instead of lines to say, news to react to at once.
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
+        // And once a sentence of the learner's own with words known but never used.
         val speaking = when {
+            slot == 2 && !scene && d.wordsToUse && !d.voiceDue -> OWN_SENTENCE
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
             slot == 6 && !scene && aboveA1 && !d.voiceDue -> REACTIONS
             else -> speaking(d, preferScene = scene)
@@ -278,7 +282,9 @@ object DayPlan {
             2, 6 -> listOf(lesson)
             3 -> emptyList()
             4 -> listOf(d.addedLesson?.let(::lessonStep) ?: lesson, drill)
-            0, 5 -> listOf(weak(d), drill, mix(d))
+            // Words that are only understood get their turn to be used, once for sure and once when nothing was missed.
+            0 -> listOf(weak(d), OWN_SENTENCE.takeIf { d.wordsToUse }, drill, mix(d))
+            5 -> listOf(OWN_SENTENCE.takeIf { d.wordsToUse }, weak(d), drill, mix(d))
             else -> listOf(drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         val middle = main + listOfNotNull(extra)
@@ -304,6 +310,7 @@ object DayPlan {
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
+    private val OWN_SENTENCE = SessionStep(StepKind.DRILL, "Una frase tua", 4, route = "own-sentence")
     private val FLUENCY = SessionStep(StepKind.DRILL, "Scioltezza", 5, route = "fluency")
 
     private val EAR_TEST = SessionStep(StepKind.DRILL, "Prova d'orecchio", 5, route = EAR_TEST_ROUTE)
@@ -426,6 +433,7 @@ object DayPlan {
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
+            OWN_SENTENCE.takeIf { d.wordsToUse },
             // Whoever has time left may as well spend it among Italians.
             SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },

@@ -56,6 +56,7 @@ import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.DailyDrill
 import com.gleaped.italianlearning.domain.practice.DayInput
 import com.gleaped.italianlearning.domain.practice.DayPlan
+import com.gleaped.italianlearning.domain.practice.EveningWords
 import com.gleaped.italianlearning.domain.practice.PlanItem
 import com.gleaped.italianlearning.domain.practice.SessionLength
 import com.gleaped.italianlearning.domain.practice.SessionStep
@@ -74,7 +75,9 @@ import com.gleaped.italianlearning.ui.practice.rememberSundayTable
 import com.gleaped.italianlearning.ui.session.GuidedSessionHolder
 import com.gleaped.italianlearning.ui.session.SessionCard
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
+import java.time.LocalTime
 
 @Composable
 fun HomeScreen(
@@ -86,6 +89,7 @@ fun HomeScreen(
     onEndSession: () -> Unit = {},
     onDoor: (PracticeDoor) -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
+    onEvening: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -125,6 +129,10 @@ fun HomeScreen(
         }
 
         val session by GuidedSessionHolder.state.collectAsStateWithLifecycle()
+        val eveningDay by container.settings.eveningWordsDay.collectAsStateWithLifecycle(today)
+        val evening by produceState(false, eveningDay, lastSessionDay, o) {
+            value = eveningDay != today && EveningWords.time(LocalTime.now().hour) && container.learning.wordsOfToday().isNotEmpty()
+        }
         var chosen by rememberSaveable { mutableStateOf<SessionLength?>(null) }
         val length = chosen ?: SessionLength.suggested(lastLength ?: SessionLength.NORMAL, o.daysAway.takeIf { DayPlan.longerThanUsual(it, DayPlan.usualGap(o.activeDays, today)) } ?: 0)
         val planned = remember(input, length) { DayPlan.plan(length, input) }
@@ -146,6 +154,7 @@ fun HomeScreen(
             onStart = { onStartSession(planned) },
             onResume = onResumeSession,
             onEnd = onEndSession,
+            onEvening = onEvening.takeIf { evening },
             onOutside = DayPlan.outAndAbout(input)?.let { steps -> { onStartSession(steps) } },
         )
         if (session == null && planned.isEmpty() && lastSessionDay != today) {
@@ -212,6 +221,10 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val scenes by produceState(container.conversations.scenariosNow) {
         value = container.conversations.scenarios()
     }
+    // The dictionary may still be unpacking on the very first day: the plan does not wait for it.
+    val wordsToUse by produceState<Boolean?>(null, level) {
+        value = withTimeoutOrNull(WORDS_WAIT_MILLIS) { container.words.toUse(level).isNotEmpty() } ?: false
+    }
     val logsRead by produceState(false) {
         container.conversations.loadLog()
         container.oral.load()
@@ -231,7 +244,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val errors = errorLog
     val known = scenes
     val tests = earTests
-    if (errors == null || known == null || !logsRead || revisit == null || canSpeak == null || monthly == null || sundayTable == null || tests == null) return null
+    if (errors == null || known == null || !logsRead || revisit == null || wordsToUse == null || canSpeak == null || monthly == null || sundayTable == null || tests == null) return null
     return DayInput(
         round = round,
         level = level,
@@ -245,6 +258,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
         mixAvailable = o.mixAvailable,
         speakAvailable = o.speakAvailable,
         probeAvailable = o.probeAvailable,
+        wordsToUse = wordsToUse == true,
         speakDoneToday = o.speakDoneToday,
         scene = DayPlan.sceneFor(known, timesPlayed, level, restedDays, o.progress::isUnitComplete).takeIf { ready },
         knownScene = DayPlan.knownScene(known, timesPlayed),
@@ -274,6 +288,7 @@ private const val DAY_MILLIS = 86_400_000L
 private const val SOME_DAYS_AWAY = 3
 
 /** Minutes assumed for a library text whose lesson gives none. */
+private const val WORDS_WAIT_MILLIS = 700L
 private const val TEXT_MINUTES = 5
 
 /** One line under the greeting: a welcome back, the days of Italian so far, or a word of calm. */

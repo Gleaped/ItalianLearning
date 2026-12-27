@@ -2,6 +2,8 @@ package com.gleaped.italianlearning.reminders
 
 import com.gleaped.italianlearning.domain.progress.SkillStats
 import java.time.LocalDate
+import java.time.LocalTime
+import com.gleaped.italianlearning.domain.practice.EveningWords
 import com.gleaped.italianlearning.content.GrammarTip
 import com.gleaped.italianlearning.data.LearningRepository
 import com.gleaped.italianlearning.data.conversation.ConversationRepository
@@ -34,6 +36,12 @@ class ReminderContentBuilder(
     suspend fun build(seed: Long, inactive: Boolean, practicedToday: Boolean): ReminderContent {
         val s = settings.current()
         val state = settings.currentReminderState()
+        // Words met today are worth one more look before the night, whatever kind's turn it is.
+        if (practicedToday && ReminderKind.REVIEW in s.allowedReminderKinds && EveningWords.time(LocalTime.now().hour) &&
+            settings.eveningWordsDay.first() != LocalDate.now().toEpochDay()
+        ) {
+            learning.wordsOfToday().takeIf { it.isNotEmpty() }?.let { return ReminderComposer.evening(it) }
+        }
         val ready = learning.reviewReadyCount(s.dailyNewCards)
         for (kind in ReminderRotation.order(state.sequence, s.allowedReminderKinds, inactive)) {
             val built = when (kind) {

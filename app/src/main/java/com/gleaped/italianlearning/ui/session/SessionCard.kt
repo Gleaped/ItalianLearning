@@ -54,6 +54,8 @@ fun SessionCard(
     onEnd: () -> Unit,
     /** Starts a session for busy hands instead of the plan; null when there is nothing to hear yet. */
     onOutside: (() -> Unit)? = null,
+    /** Opens "Le parole di oggi"; null unless it is evening and there are words waiting. */
+    onEvening: (() -> Unit)? = null,
 ) {
     if (active == null && planned.isEmpty() && !doneToday) return
     var more by rememberSaveable { mutableStateOf(false) }
@@ -72,6 +74,10 @@ fun SessionCard(
                 doneToday && !more -> {
                     Title("Per oggi è fatta")
                     Text("You're done for today.", style = MaterialTheme.typography.bodyMedium)
+                    if (onEvening != null) {
+                        BigButton("Le parole di oggi", onEvening)
+                        Text("One minute with today's new words, before the night.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     if (tomorrow != null) {
                         Column {
                             Text("Domani: ${tomorrow.title}", style = MaterialTheme.typography.bodyLarge)

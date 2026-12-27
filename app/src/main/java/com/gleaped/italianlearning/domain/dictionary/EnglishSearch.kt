@@ -76,6 +76,14 @@ object EnglishSearch {
     /** The word to look for: lowercase, without "to" or an article. */
     fun term(query: String): String = LEAD.replace(query.trim().lowercase(), "").trim()
 
+    /** Whether [row] means [english] itself, and not only something longer that mentions it. */
+    fun means(english: String, row: LemmaRow): Boolean {
+        val wanted = lookedUp(term(english))
+        return (row.glosses + listOfNotNull(row.plainMeaning)).any { gloss ->
+            NOTE.replace(gloss.lowercase(), "").split(',', ';').any { LEAD.replace(it.trim().trimEnd('.', '!'), "").trim() in wanted }
+        }
+    }
+
     /** [term] and, where the two differ, its other English spelling. */
     fun spellings(term: String): List<String> =
         (listOf(term) + SPELLINGS.mapNotNull { (british, american) -> if (term == british) american else if (term == american) british else null }).distinct()
