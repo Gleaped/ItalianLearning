@@ -133,10 +133,37 @@ object VerbDrill {
                 val other = if (both && table.title in COMPOUND) otherAuxiliary(form, person) else null
                 VerbQuestion(
                     verb.id, verb.lemma, shortMeaning(verb.firstGloss), table.title, person, form,
-                    accepted(form) + other?.let { accepted(it) }.orEmpty(),
+                    (accepted(form) + other?.let { accepted(it) }.orEmpty()).flatMap { listOf(it) + twins(verb.lemma, table.title, it) }.distinct(),
                 )
             }
         }
+    }
+
+    /** Whole words with a second form that is just as right. */
+    private val TWINS = mapOf(
+        "devo" to "debbo", "devono" to "debbono", "debba" to "deva", "debbano" to "devano",
+        "diedi" to "detti", "diede" to "dette", "diedero" to "dettero",
+        "perso" to "perduto", "persa" to "perduta", "persi" to "perduti", "perse" to "perdute",
+        "visto" to "veduto", "vista" to "veduta", "visti" to "veduti", "viste" to "vedute",
+    )
+
+    /** The passato remoto of a regular verb in -ere has two sets of endings: credei and credetti, ricevé and ricevette. */
+    private val REMOTO = listOf("ei" to "etti", "é" to "ette", "erono" to "ettero")
+
+    /** Other right forms beside [form]: "ricevetti" for "ricevei", "debbo" for "devo". */
+    private fun twins(lemma: String, title: String, form: String): List<String> {
+        val words = form.split(' ')
+        val out = ArrayList<String>()
+        val last = words.last()
+        if (title == "Indicativo passato remoto" && (lemma.endsWith("ere") || lemma.endsWith("ersi")) && !lemma.startsWith("batt")) {
+            for ((short, long) in REMOTO) {
+                if (last.endsWith(long)) out += last.removeSuffix(long) + short
+                else if (last.endsWith(short)) out += last.removeSuffix(short) + long
+            }
+        }
+        // "persi" is the passato remoto too, and "perduti" is not.
+        if (words.size > 1 || title != "Indicativo passato remoto" || lemma.startsWith("dar")) TWINS[last]?.let { out += it }
+        return out.map { (words.dropLast(1) + it).joinToString(" ") }
     }
 
     private val COMPOUND = setOf(
@@ -193,7 +220,11 @@ object VerbDrill {
         return (0 until deepest).flatMap { i -> byTense.mapNotNull { it.getOrNull(i) } }.take(size).shuffled(random)
     }
 
-    /** Grades [typed] against the question; a missing accent is "almost", a leading subject pronoun is ignored. */
-    fun grade(typed: String, q: VerbQuestion): Verdict =
-        q.accepted.map { Grader.gradeConjugation(typed, it).verdict }.minByOrNull { it.ordinal } ?: Verdict.WRONG
+    /** Grades [typed] against the question; a missing accent is "almost", a leading subject pronoun or "che" is ignored. */
+    fun grade(typed: String, q: VerbQuestion): Verdict {
+        val said = typed.trim().let { if (q.tense.startsWith("Congiuntivo")) CHE.replace(it, "") else it }
+        return q.accepted.map { Grader.gradeConjugation(said, it).verdict }.minByOrNull { it.ordinal } ?: Verdict.WRONG
+    }
+
+    private val CHE = Regex("^(?:che|ch')\\s*", RegexOption.IGNORE_CASE)
 }

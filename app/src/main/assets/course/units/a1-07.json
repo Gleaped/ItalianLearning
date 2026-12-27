@@ -909,7 +909,7 @@
           "prompt": "Che cosa devi fare domani?",
           "promptHelp": "What do you have to do tomorrow?",
           "keywords": [
-            "devo"
+            "devo|dobbiamo"
           ],
           "modelAnswer": "Domani devo lavorare fino alle cinque. Poi devo fare la spesa."
         }

@@ -534,7 +534,7 @@
           "prompt": "Che cosa ti piace fare nel tempo libero?",
           "promptHelp": "What do you like doing in your free time?",
           "keywords": [
-            "mi piace"
+            "mi piace|mi piacciono|adoro|amo"
           ],
           "modelAnswer": "Nel tempo libero mi piace leggere e fare una passeggiata. Mi piace anche cucinare."
         }
@@ -861,7 +861,7 @@
           "prompt": "Com'è la tua mattina? Say when you wake up and two things you do.",
           "keywords": [
             "mi sveglio|mi alzo",
-            "faccio|mi lavo|mi vesto|esco|bevo|prendo|mangio"
+            "faccio|mi lavo|mi vesto|esco|bevo|prendo|mangio|leggo|preparo|guardo|corro|vado|lavoro|porto|ascolto"
           ],
           "modelAnswer": "Mi sveglio alle sette, mi lavo e faccio colazione. Alle otto esco."
         }

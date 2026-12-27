@@ -573,11 +573,27 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
     val rightOrder = remember(e) { e.pairs.indices.shuffled() }
     val matched = remember(e) { mutableStateListOf<Int>() }
     var selectedLeft by remember(e) { mutableIntStateOf(-1) }
+    var selectedRight by remember(e) { mutableIntStateOf(-1) }
     var wrongFlash by remember(e) { mutableIntStateOf(-1) }
     var mistakes by remember(e) { mutableIntStateOf(0) }
+    val join: (Int, Int) -> Unit = { left, right ->
+        selectedRight = -1
+        if (left == right) {
+            matched.add(right)
+            selectedLeft = -1
+            wrongFlash = -1
+            if (matched.size == e.pairs.size) {
+                actions.answer(Feedback(Grader.gradeMatchPairs(mistakes), note = if (mistakes > 0) "$mistakes wrong attempt(s)" else null))
+            }
+        } else {
+            mistakes++
+            selectedLeft = left
+            wrongFlash = right
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Tap an item on the left, then its match on the right.", style = MaterialTheme.typography.bodyMedium)
+        Text("Tap two that belong together, one on each side.", style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 e.pairs.forEachIndexed { i, pair ->
@@ -587,8 +603,8 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
                         answered = i in matched,
                         isCorrect = i in matched,
                         onClick = {
-                            selectedLeft = i
                             wrongFlash = -1
+                            if (selectedRight >= 0) join(i, selectedRight) else selectedLeft = i
                         },
                     )
                 }
@@ -597,22 +613,13 @@ private fun MatchPairsView(e: MatchPairs, answered: Boolean, actions: ExerciseAc
                 rightOrder.forEach { j ->
                     OptionButton(
                         text = e.pairs[j].right,
-                        selected = wrongFlash == j,
+                        selected = wrongFlash == j || selectedRight == j,
                         answered = j in matched || wrongFlash == j,
                         isCorrect = j in matched,
                         onClick = {
-                            if (answered || selectedLeft < 0) return@OptionButton
-                            if (selectedLeft == j) {
-                                matched.add(j)
-                                selectedLeft = -1
-                                wrongFlash = -1
-                                if (matched.size == e.pairs.size) {
-                                    actions.answer(Feedback(Grader.gradeMatchPairs(mistakes), note = if (mistakes > 0) "$mistakes wrong attempt(s)" else null))
-                                }
-                            } else {
-                                mistakes++
-                                wrongFlash = j
-                            }
+                            if (answered) return@OptionButton
+                            wrongFlash = -1
+                            if (selectedLeft >= 0) join(selectedLeft, j) else selectedRight = j
                         },
                     )
                 }
@@ -1058,10 +1065,7 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ListenControls(e.audioText, autoPlay = autoPlay, revealAfterAnswer = answered)
-        Text(
-            parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        GapText(parts, inputs)
         e.answers.indices.forEach { i ->
             AnswerField(
                 value = inputs[i],
@@ -1075,6 +1079,25 @@ private fun GapListenView(e: GapListen, answered: Boolean, autoPlay: Boolean, ac
         }
         CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
     }
+}
+
+/** A text with numbered gaps; a word typed below shows in its place, so the sentence can be read as it will be. */
+@Composable
+private fun GapText(parts: List<String>, inputs: List<String>) {
+    val filled = SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    Text(
+        buildAnnotatedString {
+            parts.forEachIndexed { i, part ->
+                append(part)
+                if (i < parts.lastIndex) {
+                    append("[${i + 1}]")
+                    val word = inputs.getOrNull(i)?.trim().orEmpty()
+                    if (word.isNotEmpty()) withStyle(filled) { append(" $word") }
+                }
+            }
+        },
+        style = MaterialTheme.typography.bodyLarge,
+    )
 }
 
 private const val NOT_PLACED = -1
@@ -1182,10 +1205,7 @@ private fun ClozeTextView(e: ClozeText, answered: Boolean, actions: ExerciseActi
             CheckButton(enabled = !answered && inputs.all { it.isNotBlank() }, onClick = check)
             return@Column
         }
-        Text(
-            parts.withIndex().joinToString("") { (i, p) -> if (i < parts.lastIndex) "$p [${i + 1}]" else p },
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        GapText(parts, inputs)
         e.gaps.indices.forEach { i ->
             val options = e.gaps[i].options
             if (options.isNotEmpty()) Hint("[${i + 1}] " + options.joinToString(" / "))
@@ -1245,7 +1265,8 @@ private fun RoleplayView(e: Roleplay, answered: Boolean, autoPlay: Boolean, spee
             val man = e.manVoice(t)
             transcript.add(RoleplayLine(true, t.text, revealed = false, man = man, said = t.said))
             if (autoPlay) tts.speak(t.said, second = man)
-            awaitingNext = true
+            // The learner's turn opens at once, as in a real talk: there is nothing to tap in between.
+            if (e.turns.getOrNull(turn + 1)?.isNpc == false) turn += 1 else awaitingNext = true
         }
     }
 
@@ -1373,6 +1394,7 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
     val checked = remember(e) { mutableStateListOf(*Array(e.checklist.size) { false }) }
     val scores = remember(e) { mutableStateMapOf<String, Int>() }
     val container = LocalAppContainer.current
+    val exam = LocalExamConditions.current
     val words = AnswerNormalizer.wordCount(text)
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(e.prompt, style = MaterialTheme.typography.titleLarge)
@@ -1397,6 +1419,10 @@ private fun FreeWriteView(e: FreeWrite, answered: Boolean, sayIt: Boolean, actio
             CheckButton(enabled = text.isNotBlank(), onClick = { selfCheck = true }, label = "I'm done — check my writing")
         } else {
             WritingNotes(text)
+            // What the notes show is best put right while the text is fresh. On a timed paper the text is handed in.
+            if (!answered && !exam) {
+                OutlinedButton(onClick = { selfCheck = false }, modifier = Modifier.fillMaxWidth()) { Text("Correct my text") }
+            }
             if (e.modelAnswer.isNotBlank()) {
                 SectionLabel("Model answer")
                 OutlinedCard(Modifier.fillMaxWidth()) {

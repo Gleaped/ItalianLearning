@@ -534,7 +534,7 @@
           "instruction": "Rispondi ad alta voce in 3 frasi.",
           "prompt": "Che cosa faresti se vincessi un viaggio? E che cosa avresti fatto diversamente nella tua vita?",
           "keywords": [
-            "farei|andrei|vorrei|partirei|visiterei",
+            "farei|andrei|vorrei|partirei|visiterei|porterei|sceglierei|inviterei|prenderei|passerei",
             "avrei|sarei|se avessi|se fossi"
           ],
           "modelAnswer": "Se vincessi un viaggio, andrei in Giappone. Se avessi studiato di più a scuola, oggi parlerei meglio le lingue."

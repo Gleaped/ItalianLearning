@@ -173,8 +173,8 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa mangeresti volentieri stasera? Usa «mangerei» e «preferirei».",
           "keywords": [
-            "mangerei|vorrei|prenderei",
-            "preferirei|mi piacerebbe"
+            "mangerei|vorrei|prenderei|cucinerei|ordinerei",
+            "preferirei|mi piacerebbe|prenderei|vorrei|andrebbe"
           ],
           "modelAnswer": "Stasera mangerei volentieri una pizza, ma preferirei qualcosa di leggero. Forse prenderei solo un po' di pasta e una macedonia.",
           "stage": "use"
