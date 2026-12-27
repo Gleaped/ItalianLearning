@@ -146,6 +146,169 @@
    ]
   },
   {
+   "id": "telefono",
+   "title": "Il telefono sulla panchina",
+   "english": "A phone rings on a bench in the park, and it says Mamma",
+   "level": "A1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "È domenica. C'è il sole. Sei al parco con un gelato. Su una panchina c'è un telefono, ma non c'è nessuno.\n\nIl telefono suona. Sullo schermo leggi: «Mamma».",
+     "choices": [
+      {
+       "it": "Rispondo: «Pronto?»",
+       "to": "mamma"
+      },
+      {
+       "it": "Non rispondo. Guardo chi c'è nel parco.",
+       "to": "parco"
+      },
+      {
+       "it": "Porto il telefono al bar del parco.",
+       "to": "bar"
+      }
+     ]
+    },
+    {
+     "id": "mamma",
+     "text": "«Pronto, Matteo? Dove sei? Il pranzo è pronto! Siamo tutti a tavola!»\n\nLa signora parla molto veloce. Poi dice: «Ma tu non sei Matteo. Chi sei?»",
+     "choices": [
+      {
+       "it": "«Ho trovato il telefono al parco.»",
+       "to": "indirizzo"
+      },
+      {
+       "it": "«Conosco Matteo!»",
+       "to": "amico"
+      }
+     ]
+    },
+    {
+     "id": "parco",
+     "text": "Vicino alla fontana c'è un ragazzo. Cerca una cosa sotto le panchine. Poi guarda in una borsa. Poi guarda nella fontana!\n\nIl telefono suona ancora. «Mamma». Tre, quattro, cinque volte.",
+     "choices": [
+      {
+       "it": "Vado dal ragazzo: «È tuo, questo?»",
+       "to": "ragazzo"
+      },
+      {
+       "it": "Rispondo alla mamma.",
+       "to": "mamma"
+      }
+     ]
+    },
+    {
+     "id": "bar",
+     "text": "La barista si chiama Teresa. Guarda il telefono e ride. «È di Matteo! Viene qui ogni domenica. Prende un caffè e dimentica sempre una cosa. Il cappello, le chiavi, una volta il cane!»\n\n«E adesso dov'è?» chiedi.\n\n«Alla fontana, forse. O dalla mamma: abita qui vicino, al numero sette.»",
+     "choices": [
+      {
+       "it": "Vado alla fontana.",
+       "to": "ragazzo"
+      },
+      {
+       "it": "Vado al numero sette.",
+       "to": "casa"
+      }
+     ]
+    },
+    {
+     "id": "indirizzo",
+     "text": "«Al parco? Ah, quel ragazzo! Perde sempre tutto!» La signora ride. «Senti, noi abitiamo qui vicino, in via Verdi, al numero sette. Vieni! Hai già mangiato?»\n\nHai mangiato solo un gelato.",
+     "choices": [
+      {
+       "it": "«Grazie, vengo subito!»",
+       "to": "casa"
+      },
+      {
+       "it": "«Prima cerco Matteo.»",
+       "to": "ragazzo"
+      }
+     ]
+    },
+    {
+     "id": "amico",
+     "text": "«Conosci Matteo? Bene! E come ti chiami? Lui non mi racconta mai niente. Che lavoro fai? Hai fame? Ti piacciono le lasagne?»\n\nQuattro domande! Senti anche una voce di bambina: «Nonna, chi è?»",
+     "choices": [
+      {
+       "it": "«Sì, mi piacciono molto le lasagne.»",
+       "to": "casa"
+      },
+      {
+       "it": "«Scusi, non è vero. Non conosco Matteo.»",
+       "to": "indirizzo"
+      }
+     ]
+    },
+    {
+     "id": "ragazzo",
+     "text": "«Il mio telefono! Grazie! Grazie mille!» Matteo guarda lo schermo e diventa bianco. «Nove telefonate di mia madre. È l'una e mezza. Il pranzo è all'una!»\n\nPoi ti guarda. «Hai fame? Con te a tavola, mia madre non mi dice niente.»",
+     "choices": [
+      {
+       "it": "«Va bene, andiamo!»",
+       "to": "corsa"
+      },
+      {
+       "it": "«No, grazie. Ma prendiamo un caffè, un giorno?»",
+       "to": "caffe"
+      }
+     ]
+    },
+    {
+     "id": "corsa",
+     "text": "Camminate veloci. Matteo parla tutto il tempo: di sua madre, di sua sorella, del suo lavoro in una scuola.\n\nDavanti alla porta si ferma. «Aspetta. Oggi è il compleanno di mia madre. E io non ho i fiori!»\n\nNel parco ci sono molti fiori. C'è anche un cartello: «Non toccare i fiori».",
+     "choices": [
+      {
+       "it": "Compriamo un gelato grande per tutti.",
+       "to": "gelato"
+      },
+      {
+       "it": "Diciamo la verità alla mamma.",
+       "to": "verita"
+      }
+     ]
+    },
+    {
+     "id": "casa",
+     "text": "Al numero sette apre una signora con un vestito rosso. Dietro di lei ci sono sette persone, due bambini e un cane.\n\n«Ecco il telefono» dici. «E Matteo?» chiede lei. «Matteo non c'è.»\n\nLa signora prende il telefono e poi prende la tua giacca. «Siediti. Quello è il posto di Matteo. Chi arriva tardi mangia in cucina!»",
+     "choices": [
+      {
+       "it": "Mi siedo e mangio le lasagne.",
+       "to": "lasagne"
+      },
+      {
+       "it": "Aspetto Matteo alla porta.",
+       "to": "porta"
+      }
+     ]
+    },
+    {
+     "id": "gelato",
+     "text": "Entrate con un gelato enorme: cioccolato, limone e fragola. I bambini gridano. La mamma guarda l'orologio, guarda Matteo, guarda il gelato.\n\n«Sei in ritardo» dice. Poi prende un cucchiaio. «Però al limone è il mio preferito.»\n\nMangiate prima il gelato e poi le lasagne. La nonna dice che va bene così: è domenica.",
+     "ending": "Prima il dolce"
+    },
+    {
+     "id": "verita",
+     "text": "«Mamma, ho perso il telefono, ho dimenticato i fiori e sono in ritardo» dice Matteo. «Ma a pranzo siamo in due.»\n\nLa mamma ti guarda. Poi guarda Matteo e ride. «Trentadue anni, e ogni domenica è uguale!»\n\nA tavola c'è già un piatto in più. «C'è sempre» ti dice la bambina. «La nonna dice che qualcuno arriva.»",
+     "ending": "Il piatto in più"
+    },
+    {
+     "id": "lasagne",
+     "text": "Le lasagne sono buonissime. Ne mangi due piatti. La signora è molto contenta.\n\nAlle due Matteo apre la porta. «Mamma, scusa, ho perso il telefono e…» Vede il telefono sul tavolo. Vede te al suo posto, con il suo bicchiere.\n\n«Ma chi è?» chiede.\n\n«È di famiglia» dice la mamma. «Il tuo piatto è in cucina.»",
+     "ending": "Il posto di Matteo"
+    },
+    {
+     "id": "porta",
+     "text": "Dopo dieci minuti arriva un ragazzo. Corre. Non ha il telefono, non ha il cappello e ha una scarpa aperta.\n\n«Tu sei Matteo» dici. «Il telefono è dentro. Tua madre è arrabbiata. Le lasagne sono calde.»\n\nLui ti guarda e ride. «Tu sai tutto di me, e io non so il tuo nome!»\n\nDalla cucina una voce grida: «Allora? Entrate, tutti e due!»",
+     "ending": "Tutti e due"
+    },
+    {
+     "id": "caffe",
+     "text": "La domenica dopo torni al parco. Matteo è al bar, con due caffè sul tavolo. Uno è per te.\n\nParlate per due ore. Lui parla piano, perché tu impari l'italiano, e quando non capisci fa un disegno.\n\nPoi guarda l'orologio. «L'una! Il pranzo!» E corre via.\n\nSul tavolo c'è il suo telefono. Suona. «Mamma».",
+     "ending": "Ogni domenica"
+    }
+   ]
+  },
+  {
    "id": "pacco",
    "title": "Il pacco del terzo piano",
    "english": "A parcel that isn't yours, and it ticks",

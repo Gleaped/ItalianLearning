@@ -361,8 +361,8 @@
               "text": "Buongiorno. Ieri sono passato per uno sciroppo per la tosse, ma non ce l'avevate.",
               "hint": "Say you came yesterday but they did not have the syrup.",
               "keywords": [
-                "sono passato|sono venuto|ieri",
-                "ce l'avevate|non c'era|sciroppo"
+                "sono passato|sono passata|sono venuto|sono venuta|ieri|ero venuto|ero venuta",
+                "ce l'avevate|non c'era|non l'avevate|sciroppo"
               ]
             },
             {
@@ -375,7 +375,7 @@
               "hint": "Take two (ne).",
               "keywords": [
                 "ne",
-                "due"
+                "due|uno|tre"
               ]
             },
             {
@@ -387,7 +387,7 @@
               "text": "Sì, ce l'ho. Eccola.",
               "hint": "Yes, you have it.",
               "keywords": [
-                "ce l'ho"
+                "ce l'ho|eccola"
               ]
             },
             {
@@ -399,8 +399,8 @@
               "text": "Me li può mettere in una busta, per favore?",
               "hint": "Ask her to put them in a bag (me li).",
               "keywords": [
-                "me li|me le|può metterli",
-                "busta|sacchetto"
+                "me li|me le|può metterli|mettermeli|metterli|li può mettere",
+                "busta|sacchetto|borsa"
               ]
             },
             {
@@ -773,8 +773,8 @@
               "text": "Lunga! C'era una fila enorme e ci ho messo due ore.",
               "hint": "Describe the queue (imperfetto) and say how long it took you (metterci).",
               "keywords": [
-                "c'era",
-                "ci ho messo"
+                "c'era|c'erano|era",
+                "ci ho messo|ci ho|ci sono volute|ho aspettato|sono stato|sono stata"
               ]
             },
             {
@@ -786,8 +786,8 @@
               "text": "L'ho richiesta, ma me la spediscono a casa tra qualche giorno.",
               "hint": "You applied for it; they will send it to you (me la).",
               "keywords": [
-                "l'ho richiesta",
-                "me la"
+                "l'ho richiesta|l'ho chiesta|l'ho fatta|ho fatto|ho richiesto|ho chiesto",
+                "me la|arriva|arriverà"
               ]
             },
             {
@@ -800,7 +800,7 @@
               "hint": "Yes, you have it; you will bring it back tonight.",
               "keywords": [
                 "ce l'ho",
-                "te lo"
+                "te lo|riportartelo|portartelo|ridartelo"
               ]
             },
             {
@@ -813,7 +813,7 @@
               "hint": "Say how many you have and offer three (te ne).",
               "keywords": [
                 "ne ho",
-                "te ne"
+                "te ne|dartene|te le|dartele"
               ]
             },
             {

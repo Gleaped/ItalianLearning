@@ -51,6 +51,13 @@ class ActiveWordsTest {
     }
 
     @Test
+    fun theCommonestWordsComeLastButTheyCome() {
+        val ranks = mapOf("scegliere" to 250, "viaggio" to 900, "essere" to 5)
+        val deck = listOf(deck("v:a:1", "scegliere"), deck("v:a:2", "il viaggio"), deck("v:a:3", "essere"))
+        assertEquals(listOf("il viaggio", "scegliere"), ActiveWords.toUse(deck, emptyMap(), "B1", { ranks[it] }, resting = { false }).map { it.front })
+    }
+
+    @Test
     fun newWordsOfTheWeek() {
         val uses = mapOf("a" to PhraseUse(1, 100), "b" to PhraseUse(1, 93), "c" to PhraseUse(2, 100), "d" to PhraseUse(1, 97))
         assertEquals(listOf("a", "d"), ActiveWords.fresh(uses, today = 100))
@@ -89,5 +96,12 @@ class ActiveWordsTest {
             assertTrue("$length", turns(length, ready = true) in 1..5)
             assertEquals(0, turns(length, ready = false))
         }
+    }
+
+    @Test fun wordsOutsideTheLevelFillUpARound() {
+        val ranks = mapOf("comune" to 179, "solito" to 417, "giusto" to 900, "raro" to 4100, "lontano" to 7000, "ovunque" to 20)
+        val deck = ranks.keys.mapIndexed { i, w -> DeckWord("v:a:$i", "a", w, "", null, 20, 4) }
+        val found = ActiveWords.toUse(deck, emptyMap(), "B1", { ranks[it] }, resting = { false })
+        assertEquals(listOf("giusto", "raro", "solito", "comune"), found.map { it.front })
     }
 }

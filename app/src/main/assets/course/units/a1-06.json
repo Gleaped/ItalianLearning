@@ -854,7 +854,7 @@
               "speaker": "you",
               "text": "Scusi, per andare alla stazione?",
               "keywords": [
-                "scusi",
+                "scusi|scusa|mi scusi|buongiorno",
                 "stazione"
               ]
             },
@@ -1044,7 +1044,7 @@
               "text": "Mi hanno rubato il telefono.",
               "hint": "Say that someone has stolen your phone.",
               "keywords": [
-                "rubato|perso|ambulanza|aiuto"
+                "rubato|perso|ambulanza|aiuto|ladro|incidente|male"
               ]
             },
             {
@@ -1056,8 +1056,8 @@
               "text": "Sono in via Roma, al numero dodici.",
               "hint": "Say where you are: via Roma, number 12.",
               "keywords": [
-                "via roma",
-                "dodici"
+                "via roma|via",
+                "dodici|numero"
               ]
             },
             {

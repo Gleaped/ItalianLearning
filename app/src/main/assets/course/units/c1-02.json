@@ -796,8 +796,8 @@
               "text": "È la storia di un medico che nel 1920 lasciò Napoli e partì per l'Argentina.",
               "hint": "Introduce the protagonist and the first events (lasciò, partì).",
               "keywords": [
-                "lasciò",
-                "partì"
+                "lasciò|andò|partì|nacque|visse|decise|perse|trovò",
+                "partì|andò|decise|arrivò|lasciò|fu|tornò|incontrò"
               ]
             },
             {
@@ -809,8 +809,8 @@
               "text": "Era molto povero e in città non trovava lavoro. Un giorno ricevette una lettera da un cugino.",
               "hint": "Background in imperfetto, then the event (ricevette).",
               "keywords": [
-                "era",
-                "ricevette"
+                "era|aveva|voleva|non trovava|viveva",
+                "ricevette|decise|arrivò|morì|lesse|perse|incontrò|scrisse|ci fu|seppe"
               ]
             },
             {
@@ -822,8 +822,8 @@
               "text": "Gli disse che a Buenos Aires c'era bisogno di medici. Così vendette tutto e prese la nave.",
               "hint": "Disse (dire), vendette, prese.",
               "keywords": [
-                "disse",
-                "prese"
+                "disse|scrisse|raccontò|spiegò|chiese",
+                "prese|vendette|partì|decise|lasciò|andò|comprò"
               ]
             },
             {
@@ -835,8 +835,8 @@
               "text": "Quando arrivò al porto, nessuno lo aspettava. Fu l'inizio di una nuova vita.",
               "hint": "Arrivò, fu – and one background detail.",
               "keywords": [
-                "arrivò",
-                "fu"
+                "arrivò|scese|sbarcò|salì|partì|incontrò",
+                "fu|era|aspettava|cominciò|trovò|vide|c'era"
               ]
             }
           ]

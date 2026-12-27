@@ -810,8 +810,8 @@
               "text": "Sì, bellissima! Allora rompo io il ghiaccio: sono {name}, conosco Luca dall'università. E tu?",
               "hint": "Introduce yourself – use rompere il ghiaccio.",
               "keywords": [
-                "rompo il ghiaccio|rompo io il ghiaccio|rompere il ghiaccio",
-                "luca"
+                "rompo il ghiaccio|rompo io il ghiaccio|rompere il ghiaccio|ghiaccio|sono|mi chiamo",
+                "luca|conosco|amico|amica|collega"
               ]
             },
             {
@@ -823,8 +823,8 @@
               "text": "A occhio e croce saremo una trentina. Luca conosce mezzo mondo!",
               "hint": "Give a rough estimate with a occhio e croce.",
               "keywords": [
-                "a occhio e croce",
-                "trentina"
+                "a occhio e croce|circa|più o meno|saremo|direi",
+                "trentina|ventina|cinquantina|quarantina|persone|centinaio|almeno"
               ]
             },
             {
@@ -836,8 +836,8 @@
               "text": "Studio per l'esame CELI di giugno. Non vedo l'ora di sostenerlo, ma ho anche un po' paura.",
               "hint": "Say you're preparing for the exam: non vedo l'ora di + sostenere.",
               "keywords": [
-                "non vedo l'ora",
-                "sostenerlo"
+                "non vedo l'ora|esame|celi",
+                "sostenerlo|sostenere|esame|farlo|darlo|finire|giugno"
               ]
             },
             {
@@ -849,8 +849,8 @@
               "text": "Sì, almeno mezz'ora al giorno. Chi dorme non piglia pesci!",
               "hint": "Say how often – and add a proverb.",
               "keywords": [
-                "al giorno",
-                "chi dorme"
+                "al giorno|ogni|tutti i giorni|settimana|sì|quasi",
+                "chi dorme|piglia|chi va piano|roma|proverbio|sbagliando"
               ]
             },
             {
@@ -862,7 +862,7 @@
               "text": "Crepi! Grazie mille.",
               "hint": "Answer the good-luck wish.",
               "keywords": [
-                "crepi"
+                "crepi|viva il lupo|grazie"
               ]
             }
           ],

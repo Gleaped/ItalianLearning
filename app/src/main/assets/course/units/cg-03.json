@@ -508,8 +508,8 @@
               "text": "Capisco! Spero che vada tutto bene.",
               "hint": "Spero che + andare (va → vada).",
               "keywords": [
-                "spero che",
-                "vada"
+                "spero che|credo che|penso che|voglio che|bisogna che",
+                "vada|sia|stia|passi|abbia|faccia|possa|riesca|superi"
               ]
             },
             {
@@ -521,8 +521,8 @@
               "text": "Non ti preoccupare, ce la farai! Spero che tu dorma bene stanotte.",
               "hint": "Spero che tu + dormire.",
               "keywords": [
-                "spero che",
-                "dorma"
+                "spero che|voglio che|bisogna che|è meglio che|penso che|credo che|è importante che",
+                "dorma|sia|abbia|stia|possa|riesca|ricordi|vada|riposi"
               ]
             },
             {
@@ -865,8 +865,8 @@
               "text": "È importante che tu prenoti il furgone presto.",
               "hint": "È importante che tu + prenotare.",
               "keywords": [
-                "è importante che",
-                "prenoti"
+                "è importante che|bisogna che|è meglio che|è necessario che|ti consiglio|spero che|voglio che",
+                "prenoti|chieda|prepari|faccia|chiami|abbia|cominci|trovi|metta|inizi|compri|cerchi|sia|scriva"
               ]
             },
             {

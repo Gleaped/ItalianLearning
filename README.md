@@ -4,7 +4,7 @@ A personal, offline Android app for learning Italian from **CEFR B1 to C1**, wit
 **A2 refresher** units you can drop into at any time. Built for one learner (it asks your name on first run), sideloaded
 and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 
-- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
+- No accounts, no ads, no tracking. The only network use is the optional downloads in Settings (natural voices, an on-device speech model: Whisper or Parakeet) the news you open in Notizie, and a page you share or paste into Dal mondo; lessons need no connection. Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0) runs through sherpa-onnx (Apache 2.0).
 - Kotlin · Jetpack Compose · Material 3 · Room · DataStore · minSdk 26 / target SDK 37.
 
 ## Features
@@ -60,6 +60,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   flashcards, with a daily limit for new cards.
   When more cards wait than a session shows, the weakest come first (easiest first only on the first three days after a
   break), and two in three places for new words go to the unit being studied (`domain/srs/ReviewLoad.kt`).
+  After the session Oggi offers more cards for a spare moment (*Due minuti liberi?*): in a simulated year 40 cards a day
+  instead of 25 mean about 950 words known instead of 650.
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
@@ -183,6 +185,11 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **A tavola** — in Pratica → Leggere e ascoltare: twelve meals with the same six people, each always with the same voice, talking
   across one another at a table (`assets/practice/tavolata.txt`, `domain/practice/TableTalk.kt`; mixed like Dal vivo). Questions on
   who said what and what was meant, the words with their speakers, and at the end somebody asks the learner something.
+- **Radiodramma** — in Pratica → Leggere e ascoltare: "La valigia sbagliata" (B1, twelve episodes) and "Il quadro che non c'era" (B2, eight), for the ear alone
+  (`assets/practice/radiodramma.txt`, `domain/practice/RadioDrama.kt`; built and mixed like A tavola). A recap in Italian, the
+  episode in its place (station, phone, workshop), questions, the text, and a question for the learner. Titles to come stay hidden.
+- **Vocali** — in Pratica → Leggere e ascoltare: sixteen rambling voice messages (`assets/practice/vocali.txt`,
+  `domain/practice/VoiceNotes.kt`), played at 1, 1.5 or 2 times the speed; three questions on what is wanted, the words, two replies.
 - **Parole piccole** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: a sentence is heard, its run of
   articles, prepositions, pronouns and auxiliaries is left open, and only that is written (*gliel'ho*, *ce n'è*, *con i*). A
   spelling that sounds the same (*lo* for *l'ho*) counts as heard. Five speeds. Its own sentences are in
@@ -190,12 +197,30 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   From B1 on, three of a round are said by real people: `assets/practice/voci.txt`, clips in `assets/voices/real`, made by
   `tools/audio/real_voices.py` from [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0; pauses cut,
   loudness evened out).
+- **Come dicono davvero** — in Pratica → Leggere e ascoltare, and from B1 in turn with the daily drills: more than two hundred sentences
+  as friends say or write them (*mi sa che*, *daje*, *al verde*, *cmq*), heard first; the learner says what the odd part means and reads where
+  it is at home and whether to copy it (`assets/practice/parlato.txt`, `domain/practice/SpokenItalian.kt`).
+- **Notizie** — in Pratica → Leggere e ascoltare: the bulletin *Notizie in lingua facile* of RSI, the Swiss public radio, Monday to
+  Friday, heard first (tick what it was about), then read; its hourly *Notiziario* at full speed, which the on-device recogniser
+  writes down; and the headlines of ANSA and Il Post, sorted by how many of their words
+  the learner knows, which open in Dal mondo. Everything comes from the publishers' own pages to the phone when the screen is
+  opened (`domain/reading/News.kt`, `data/reading/NewsRepository.kt`); the app keeps the last twelve bulletins for reading offline.
 - **Prova d'orecchio** — in Pratica → Leggere e ascoltare, and from B1 once a month in the day's plan: six sentences by real
   people (three women, three men, at 1, 1.2 and 1.4 times their pace), heard twice at most and written down. The result is the
   share of words caught, kept by month in Progressi → *Il tuo orecchio*. Its 72 sentences (`assets/practice/orecchio.txt`) are used
   nowhere else (`domain/practice/EarTest.kt`).
+- **Cartelli e bollette** — in Pratica → Leggere e ascoltare, and in turn with the daily drills: 34 signs, tickets, labels, bills and
+  letters from A1 to C1, each with two things to find in it and its office words explained (`assets/practice/scritte.txt`,
+  `domain/practice/WrittenItaly.kt`).
+- **Che c'è scritto?** — in Pratica → Leggere e ascoltare, and under Share on any picture: the writing in a photo or a screenshot as
+  text, with the unknown words marked, to look up, hear or keep in Dal mondo. Read on the phone by the two small
+  [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) networks (Apache 2.0; 6.5 MB in `assets/eyes`, made by
+  `tools/eyes/shrink_models.py`) on the ONNX Runtime that sherpa-onnx brings. Finding the lines, straightening them and putting them
+  back in reading order, columns and menus included, is `domain/vision/PageReader.kt`.
 - **Che hanno detto?** — in Pratica → Leggere e ascoltare, and under the app's icon: the speech recogniser on what is said nearby
   (television, radio, an announcement), as text with the unknown words marked, to look up, hear slowly or keep in Dal mondo.
+  *Sottotitoli* writes along without stopping, a few seconds behind (`ui/reading/SubtitlesScreen.kt`; `domain/speech/LivePieces.kt`
+  cuts the sound at its pauses for the on-device recogniser).
   A voice message shared from a chat, or any recording, is written down by the on-device recogniser and can be heard slowly.
   Only the words are kept, never the sound (`ui/reading/OverheardScreen.kt`).
 - **Italiano vero** — in Pratica → Leggere e ascoltare: podcasts, radio, series and novels read aloud, from A1 to C1, with what the
@@ -232,10 +257,12 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Soldi, lavoro, uffici** — unit `sol-b2`, five lessons on the papers of an Italian life: a payslip, working for
   yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Ci scriviamo!** — unit `chat-b1`, four lessons on Italian in chat: short forms, groups, voice messages, tone.
+- **Restiamo in italiano** — unit `res-b1`, three lessons on staying in Italian: when they answer in English, when you
+  want to be corrected, when you have lost the thread.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
-- **Al bivio** — in Pratica → Leggere e ascoltare: five stories (A1 to C1) in which the reader decides what happens
-  next, with twenty-five endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
+- **Al bivio** — in Pratica → Leggere e ascoltare: six stories (A1 to C1) in which the reader decides what happens
+  next, with thirty endings (`assets/life/bivi.json`, `tools/authoring/bivi.py`).
 - **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
   says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
   `tools/authoring/fornelli.py`).

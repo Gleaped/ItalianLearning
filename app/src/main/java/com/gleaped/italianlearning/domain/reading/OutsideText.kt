@@ -116,7 +116,7 @@ object OutsideTexts {
         "deg" to "°", "middot" to "·", "bull" to "•", "shy" to "",
     )
 
-    private fun plain(html: String): String {
+    internal fun plain(html: String): String {
         val text = html.replace(Regex("(?i)<br\\s*/?>"), " ").replace(TAG, "")
         return ENTITY.replace(text) { m ->
             val name = m.groupValues[1]

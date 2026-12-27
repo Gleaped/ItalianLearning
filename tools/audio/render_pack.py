@@ -756,11 +756,24 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if re.match(r"[a-f]:", line):
                 out.add(line[2:].replace("*", "").strip(), line[0], twins=line[0] in "ab")
-    # A tavola: everybody in the voice of their letter, also the question to the learner; the two answers have no speaker (TableTalks.parse).
-    f = practice / "tavolata.txt"
-    if f.exists():
+    # A tavola and Radiodramma: everybody in the voice of their letter, also the question to the learner; the two answers have no
+    # speaker, and a woman and a man tell the story so far in turn (TableTalks.parse, TableTalk.manTells).
+    for f in (practice / "tavolata.txt", practice / "radiodramma.txt"):
+        episode = 0
         for line in f.read_text(encoding="utf-8").splitlines():
             if re.match(r"[a-f][:>]", line):
+                out.add(line[2:].strip(), line[0], twins=line[0] in "ab")
+            elif line.startswith("~"):
+                out.add(line[1:].strip())
+            elif line.startswith("@"):
+                episode = int(re.search(r"(\d+) \|", line).group(1))
+            elif line.startswith("<"):
+                out.add(line[1:].strip(), "a" if episode % 2 else "b")
+    # Vocali: every line in its sender's voice; the two replies have no speaker (VoiceNotes.parse).
+    f = practice / "vocali.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if re.match(r"[a-f]:", line):
                 out.add(line[2:].strip(), line[0], twins=line[0] in "ab")
             elif line.startswith("~"):
                 out.add(line[1:].strip())
@@ -770,6 +783,13 @@ def collect_practice(out: Lines):
         for line in f.read_text(encoding="utf-8").splitlines():
             if "|" in line and not line.startswith("#"):
                 out.add(re.sub(r"[\[\]]", "", line.partition("|")[2]).strip())
+    # Come dicono davvero: every sentence but the chat messages (SpokenItalian.parse), without the brackets.
+    f = practice / "parlato.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [p.strip() for p in line.split("|")]
+            if len(fields) == 7 and not line.startswith("#") and fields[1] != "chat":
+                out.add(re.sub(r"[\[\]]", "", fields[2]))
     # La tua vita in italiano: each moment's story and its three lines.
     f = ASSETS / "life" / "moments.json"
     if f.exists():

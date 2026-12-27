@@ -377,6 +377,9 @@ fun OptionButton(
             1.dp,
             if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
         ),
+        // Not the round ends of a button: an answer can run over several lines, and round corners would cut into them.
+        shape = MaterialTheme.shapes.large,
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
     ) {
         Text(remember(text) { inItalian(text) }, textAlign = TextAlign.Start, modifier = Modifier.weight(1f).padding(vertical = 4.dp))
         if (mark != null) {

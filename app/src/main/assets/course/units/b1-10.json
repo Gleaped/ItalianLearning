@@ -615,9 +615,9 @@
               "text": "Buongiorno. Mi serve una cosa che si mette nel muro per appendere una mensola.",
               "hint": "una cosa che si mette nel muro…",
               "keywords": [
-                "cosa",
-                "muro",
-                "mensola"
+                "cosa|qualcosa|quella|quelle|quelli",
+                "muro|parete",
+                "mensola|appendere|attaccare|scaffale|quadro"
               ]
             },
             {
@@ -629,8 +629,8 @@
               "text": "Non lo so. Mi dà quelli che vanno bene per un muro di mattoni?",
               "hint": "quelli che vanno bene per…",
               "keywords": [
-                "quelli che",
-                "muro"
+                "quelli che|quello che|quelli|che vanno|che va",
+                "muro|parete|mattoni"
               ]
             },
             {
@@ -642,8 +642,8 @@
               "text": "No, grazie. Il trapano ce l'ho già.",
               "hint": "Il trapano ce l'ho già.",
               "keywords": [
-                "trapano",
-                "già"
+                "trapano|ce l'ho",
+                "già|ce l'ho|no"
               ]
             }
           ]

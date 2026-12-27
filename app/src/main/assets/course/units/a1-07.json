@@ -693,7 +693,7 @@
               "speaker": "you",
               "text": "Grazie, volentieri! Posso portare il dolce?",
               "keywords": [
-                "volentieri|grazie|posso|certo|che cosa porto"
+                "volentieri|grazie|posso|certo|sì|che bello|che cosa porto"
               ]
             },
             {
@@ -704,7 +704,7 @@
               "speaker": "you",
               "text": "Sì, alle otto va bene. Grazie!",
               "keywords": [
-                "alle|otto|bene|perfetto"
+                "alle|otto|bene|perfetto|sì|certo|posso|d'accordo"
               ]
             }
           ]

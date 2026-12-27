@@ -331,8 +331,8 @@
               "text": "Buongiorno. Ho presentato la domanda di residenza un mese fa, ma non ho ancora ricevuto risposta.",
               "hint": "Explain the problem.",
               "keywords": [
-                "domanda|richiesta",
-                "residenza|risposta"
+                "domanda|richiesta|residenza|pratica",
+                "residenza|risposta|mese|settimane"
               ]
             },
             {
@@ -344,8 +344,8 @@
               "text": "Certo. Mi avevano detto che sarebbe bastata una settimana. Potreste controllare, per favore?",
               "hint": "Report what you had been told, then ask politely.",
               "keywords": [
-                "avevano detto|avevate detto|aveva detto",
-                "potreste|potrebbe|sarebbe"
+                "avevano detto|avevate detto|aveva detto|detto che|avevano assicurato",
+                "potreste|potrebbe|sarebbe|può"
               ]
             },
             {

@@ -350,7 +350,7 @@
               "text": "Sì, eccolo, glielo do subito.",
               "hint": "Yes, hand it over (glielo).",
               "keywords": [
-                "glielo"
+                "glielo|eccolo|ce l'ho|l'ho compilato"
               ]
             },
             {
@@ -362,8 +362,8 @@
               "text": "Sì, grazie. Il numero me lo può scrivere sulla ricevuta?",
               "hint": "Ask for the tracking number on the receipt (me lo).",
               "keywords": [
-                "me lo",
-                "ricevuta"
+                "me lo|me lo può|può scrivermelo|scrivermelo|me la",
+                "ricevuta|scontrino|numero|codice"
               ]
             },
             {
@@ -558,8 +558,8 @@
               "text": "Buongiorno. Ieri ho comprato questo maglione, ma è troppo piccolo. Me lo può cambiare?",
               "hint": "Explain the problem and ask to change it (me lo).",
               "keywords": [
-                "me lo",
-                "cambiare"
+                "me lo|cambiarmelo|cambiarlo|lo posso|lo vorrei|provarlo",
+                "cambiare|cambiarmelo|cambiarlo|piccolo|stretto"
               ]
             },
             {
@@ -571,7 +571,7 @@
               "text": "Sì, ce l'ho. Eccolo.",
               "hint": "Yes, you have it (ce l'ho).",
               "keywords": [
-                "ce l'ho"
+                "ce l'ho|eccolo"
               ]
             },
             {
@@ -595,8 +595,8 @@
               "text": "Va benissimo, me lo prendo. Me lo può mettere in una busta?",
               "hint": "It fits: say you will take it and ask for a bag.",
               "keywords": [
-                "lo prendo|me lo",
-                "busta|sacchetto"
+                "lo prendo|me lo|lo compro|prenderlo",
+                "busta|sacchetto|borsa"
               ]
             },
             {

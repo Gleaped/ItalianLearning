@@ -919,8 +919,8 @@
               "text": "Secondo me il treno è più comodo della macchina.",
               "hint": "Più comodo di + la macchina = della macchina.",
               "keywords": [
-                "più comodo",
-                "della"
+                "più comodo|più veloce|più comoda|più bello|più rapido|più economico|più economica|meno caro|meglio",
+                "della|del|che|di"
               ]
             },
             {
@@ -932,7 +932,7 @@
               "text": "Non credo. Con la benzina e il parcheggio, la macchina costa quanto il treno.",
               "hint": "Equality: costa quanto…",
               "keywords": [
-                "quanto|come"
+                "quanto|come|più|meno"
               ]
             },
             {
@@ -944,8 +944,8 @@
               "text": "Prenderemo il treno delle otto e arriveremo verso le dieci.",
               "hint": "Futuro: prenderemo, arriveremo.",
               "keywords": [
-                "prenderemo|partiremo",
-                "arriveremo|saremo"
+                "prenderemo|partiremo|andremo|usciremo|dovremo",
+                "arriveremo|saremo|torneremo|partiremo|alle"
               ]
             },
             {

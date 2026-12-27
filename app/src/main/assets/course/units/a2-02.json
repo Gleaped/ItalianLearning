@@ -498,8 +498,8 @@
               "text": "Buongiorno, vorrei prenotare una camera doppia per due notti.",
               "hint": "Vorrei + infinito.",
               "keywords": [
-                "vorrei",
-                "prenotare|camera"
+                "vorrei|volevo|potrei|mi piacerebbe|ho bisogno",
+                "prenotare|camera|stanza"
               ]
             },
             {
@@ -524,7 +524,7 @@
               "text": "Sì, mi piacerebbe avere una camera tranquilla, se possibile.",
               "hint": "Mi piacerebbe + infinito.",
               "keywords": [
-                "mi piacerebbe|vorrei"
+                "mi piacerebbe|vorrei|preferirei|potrei|sarebbe possibile"
               ]
             },
             {

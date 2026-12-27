@@ -355,8 +355,8 @@
               "text": "Vai dritto fino al semaforo e poi gira a sinistra.",
               "hint": "Imperativo tu: vai, gira.",
               "keywords": [
-                "vai|va'",
-                "gira"
+                "vai|va'|va|cammina|continua|prendi",
+                "gira|giri|svolta|vai"
               ]
             },
             {
@@ -368,7 +368,7 @@
               "text": "Prendi la prima strada a destra. Il mio portone è il numero dieci.",
               "hint": "Prendi la prima strada…",
               "keywords": [
-                "prendi"
+                "prendi|gira|vai|suona|attraversa|sali|cammina"
               ]
             },
             {
@@ -735,7 +735,7 @@
               "text": "Mettilo sul tavolo.",
               "hint": "Mettere + lo.",
               "keywords": [
-                "mettilo"
+                "mettilo|lascialo|appoggialo"
               ]
             },
             {
@@ -747,7 +747,7 @@
               "text": "Portala in cucina.",
               "hint": "Portare + la.",
               "keywords": [
-                "portala"
+                "portala|mettila|lasciala|spostala"
               ]
             },
             {
@@ -759,8 +759,8 @@
               "text": "Sì, dammi una mano con questa valigia, poi chiamami quando arrivi.",
               "hint": "Dammi…, chiamami…",
               "keywords": [
-                "dammi",
-                "chiamami"
+                "dammi|portami|aiutami|prendimi",
+                "chiamami|scrivimi|dimmi|telefonami|portami|aiutami"
               ]
             },
             {

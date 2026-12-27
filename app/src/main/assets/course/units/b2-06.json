@@ -503,8 +503,8 @@
               "text": "Sì, ha detto che il tecnico sarebbe venuto giovedì a controllare la caldaia.",
               "hint": "Ha detto che + condizionale passato.",
               "keywords": [
-                "ha detto che",
-                "sarebbe"
+                "ha detto che|mi ha detto|diceva che",
+                "sarebbe|verrà|avrebbe"
               ]
             },
             {
@@ -516,8 +516,8 @@
               "text": "Ha detto che mi avrebbe richiamato per l'orario preciso.",
               "hint": "Report a second promise.",
               "keywords": [
-                "avrebbe",
-                "richiamato|telefonato|chiamato"
+                "avrebbe|ha detto",
+                "richiamato|telefonato|chiamato|mandato|scritto|avvisato|fatto sapere|pagato"
               ]
             },
             {

@@ -206,6 +206,7 @@ class ScreenTourTest {
         toTopLevel()
         tab("Pratica")?.let {
             open("Parlare", scroll = false)
+            shot("practice-speaking")
             open("Scioltezza", scroll = false)
             shot("drill-fluency")
             back()
@@ -305,10 +306,33 @@ class ScreenTourTest {
             // The first one leads from the meal to the list of meals.
             back()
             back()
+            open("Radiodramma", scroll = false)
+            shot("drama")
+            open("Comincia", scroll = false)
+            shot("drama-episode")
+            back()
+            back()
+            open("Vocali", scroll = false)
+            shot("voice-notes")
+            open("Ascolta il vocale", scroll = false)
+            shot("voice-notes-listening")
+            back()
             open("Parole piccole", scroll = false)
             shot("drill-small")
             open("Inizia", scroll = false)
             shot("drill-small-asking")
+            back()
+            open("Come dicono davvero", scroll = false)
+            shot("drill-spoken")
+            open("Inizia", scroll = false)
+            shot("drill-spoken-asking")
+            back()
+            open("Cartelli e bollette", scroll = false)
+            open("Inizia", scroll = false)
+            shot("drill-signs")
+            back()
+            open("Notizie", scroll = false)
+            shot("news")
             back()
             open("Prova d'orecchio", scroll = false)
             shot("ear-test")
@@ -320,6 +344,9 @@ class ScreenTourTest {
             back()
             open("Che hanno detto?", scroll = false)
             shot("overheard")
+            back()
+            open("Che c'è scritto?", scroll = false)
+            shot("written")
             back()
             open("Italiano vero", scroll = false)
             shot("real")
@@ -374,6 +401,7 @@ class ScreenTourTest {
         cardFaces(app)
         pictureTask(app)
         largeText(app)
+        exercises(app)
         // Last, because a scene listens and speaks: if it ever stalls, the rest of the tour is safe.
         conversation(app)
     }
@@ -594,6 +622,19 @@ class ScreenTourTest {
         shot("large-review")
     }
 
+    /** The exercises with the most on them, each as it is and with large text: long course texts crowd these first. */
+    private fun exercises(app: ItalianoApp) {
+        for ((name, at) in BUSY) {
+            val unit = at.first.substringBeforeLast("-l")
+            for (large in listOf(false, true)) {
+                runBlocking { app.container.settings.saveLessonCheckpoint(LessonCheckpoint(unit, at.first, at.second, emptyMap())) }
+                show(app, fontScale = if (large) LARGE else 1f) { LessonScreen(unitId = unit, lessonId = at.first, onClose = {}, onOpenLesson = { _, _ -> }, onReview = {}) }
+                open("Continua dal passo")
+                shot((if (large) "large-" else "exercise-") + name)
+            }
+        }
+    }
+
     /** A scene as it is played, from the first line to its closing card, and the oral exam's front page. */
     private fun conversation(app: ItalianoApp) {
         show(app) { OralExamScreen(onBack = {}) }
@@ -655,6 +696,15 @@ class ScreenTourTest {
 
     private companion object {
         const val LARGE = 1.6f
+
+        /** Name, lesson and place in it of the exercises in [exercises]. */
+        val BUSY = listOf(
+            "pairs" to ("c1-14-l4" to 3), "buckets" to ("c1-13-l2" to 4), "cloze" to ("celi-09-l2" to 3),
+            "conjugation" to ("b1-07-l4" to 4), "build" to ("c1-07-l5" to 7), "order" to ("sp-b2-l6" to 2),
+            "roleplay" to ("sp-b1-l6" to 9), "write" to ("celi-15-l1" to 7), "mood" to ("cg-07-l2" to 4),
+            "minimal-pair" to ("c1-15-l1" to 5), "trigger" to ("cg-08-l2" to 3), "gap-listen" to ("foto-b1-l1" to 3),
+            "speak" to ("foto-b2-l2" to 9), "reading" to ("celi-09-l1" to 4), "transform" to ("cg-05-l3" to 7),
+        )
         const val STORY = "Tre anni fa siamo partiti per la Sardegna con una tenda. Il secondo giorno pioveva così forte che la strada era diventata un fiume. Una signora ci ha fatto entrare in casa senza chiederci niente."
         const val MISTAKE_UNIT = "b1-01"
         const val MISTAKE_LESSON = "b1-01-l3"

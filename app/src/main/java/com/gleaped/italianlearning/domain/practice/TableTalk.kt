@@ -19,12 +19,18 @@ data class TableTalk(
     val asked: LiveTurn,
     val answers: List<String>,
     val note: String,
+    val place: Place = Place.TABLE,
+    /** What happened before, in Italian; empty where every talk stands alone. */
+    val before: String = "",
 ) {
     /** Those who speak, in the order they are first heard. */
     val present: List<Char> get() = turns.map { it.voice }.distinct()
 
-    /** For [LiveListening]'s studio: the whole talk as one piece at a table. */
-    val piece: LivePiece get() = LivePiece(id, level, Place.TABLE, title, turns, "", "", emptyList(), "")
+    /** A woman and a man tell the story so far in turn: she the first episode, he the second. Mirrored in render_pack.py. */
+    val manTells: Boolean get() = (id.takeLastWhile(Char::isDigit).toIntOrNull() ?: 0) % 2 == 0
+
+    /** For [LiveListening]'s studio: the whole talk as one piece in its place. */
+    val piece: LivePiece get() = LivePiece(id, level, place, title, turns, "", "", emptyList(), "")
 }
 
 /**
@@ -44,12 +50,23 @@ object TableTalks {
         'f' to Person("Zio Dino", "Rosa's brother"),
     )
 
+    /** The voices of the "Radiodramma" ([RadioDrama]). */
+    val CAST = mapOf(
+        'a' to Person("Marta", "took the wrong suitcase"),
+        'b' to Person("Davide", "works at the lost property office"),
+        'c' to Person("Ettore", "mends violins"),
+        'd' to Person("L'ispettrice Bassi", "of the police"),
+        'e' to Person("Sonia", "Marta's best friend"),
+        'f' to Person("Corrado Valenti", "very polite, and in a hurry"),
+    )
+
     fun parse(text: String): List<TableTalk> {
         val out = ArrayList<TableTalk>()
         var head: List<String>? = null
         var turns = ArrayList<LiveTurn>()
         var questions = ArrayList<TableQuestion>()
         var asked: LiveTurn? = null
+        var before = ""
         var answers = ArrayList<String>()
         for (raw in text.lineSequence()) {
             val line = raw.trim()
@@ -61,15 +78,17 @@ object TableTalks {
                     turns = ArrayList()
                     questions = ArrayList()
                     asked = null
+                    before = ""
                     answers = ArrayList()
                 }
+                line[0] == '<' -> before = rest
                 line[0] == '?' -> questions += TableQuestion(rest, "", emptyList())
                 line[0] == '=' -> questions += (questions.removeLastOrNull() ?: continue).copy(right = rest)
                 line[0] == '-' -> questions += (questions.removeLastOrNull() ?: continue).let { it.copy(wrong = it.wrong + rest) }
                 line[0] == '~' -> answers += rest
                 line[0] == '!' -> {
-                    val h = head?.takeIf { it.size == 4 } ?: continue
-                    out += TableTalk(h[0], h[1], h[2], h[3], turns, questions, asked ?: continue, answers, LiveListening.quoted(rest))
+                    val h = head?.takeIf { it.size in 4..5 } ?: continue
+                    out += TableTalk(h[0], h[1], h[2], h[3], turns, questions, asked ?: continue, answers, LiveListening.quoted(rest), h.getOrNull(4)?.let(Place::of) ?: Place.TABLE, before)
                 }
                 line[0] in PEOPLE && line[1] == ':' -> turns += LiveTurn(line[0], line.drop(2).trim())
                 line[0] in PEOPLE && line[1] == '>' -> asked = LiveTurn(line[0], line.drop(2).trim())

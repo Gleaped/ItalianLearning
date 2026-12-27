@@ -383,7 +383,7 @@
               "text": "Sto cucinando. E tu?",
               "hint": "Say what you're doing, with sto + gerundio.",
               "keywords": [
-                "sto"
+                "sto|sono"
               ]
             },
             {

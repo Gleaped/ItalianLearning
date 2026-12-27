@@ -1,0 +1,374 @@
+# "Cartelli e bollette": Italian as it stands on walls, tickets, tins and envelopes, where nobody writes for learners.
+# @ id | level | look (sign, paper, ticket, label, screen) | what it is
+# the text as it stands
+# ? question | right | wrong | wrong      (in English at A1 and A2, in Italian from B1)
+# ! word: what it means here
+
+@ porta | A1 | sign | On the door of a shop
+TIRARE
+Orario
+lun–sab 9.00–13.00 / 16.00–19.30
+domenica CHIUSO
+? How do you open the door? | You pull it | You push it | You ring the bell
+? You come at two on Tuesday. What do you find? | It's shut until four | It's open | It's shut all day
+! tirare: to pull (spingere is to push)
+! orario: opening hours; the gap after lunch is normal in smaller towns
+
+@ bar | A1 | sign | Beside the till of a bar
+PRIMA SI PAGA ALLA CASSA
+poi si ordina al banco
+Caffè € 1,30 · al tavolo € 2,50
+Bagno: chiedere la chiave
+? What do you do first? | Pay at the till | Order at the counter | Sit down
+? Why might a coffee cost 2.50? | You drink it sitting at a table | It is a double | It is after noon
+! la cassa: the till; keep the receipt and show it at the counter
+! al banco: standing at the counter
+
+@ wc | A1 | sign | In a station
+SERVIZI IGIENICI
+UOMINI — DONNE — BABY ROOM
+Guasto. Usare quelli al binario 1
+? What is this about? | Toilets | A hygiene shop | A changing room for sport
+? Why must you go on to platform 1? | These are out of order | These are full | These are being cleaned
+! guasto: out of order; also fuori servizio
+! binario: platform
+
+@ scontrino | A1 | ticket | A receipt from the supermarket
+LATTE FRESCO 1L        1,89
+PANE INTEGRALE         2,40
+MELE KG 1,2            2,99
+SACCHETTO BIO          0,10
+SCONTO CARTA          -0,50
+TOTALE EURO            6,88
+CONTANTE              10,00
+RESTO                  3,12
+? What cost ten cents? | The bag | The bread | The card
+? How much did you get back? | 3.12 | 0.50 | 6.88
+! resto: change
+! sconto carta: a discount for holders of the shop's card
+! contante, contanti: cash
+
+@ farmacia | A1 | sign | On a pharmacy's shutter
+FARMACIA CHIUSA
+Farmacia di turno stanotte:
+Dott.ssa Leoni, via Garibaldi 42
+In caso di emergenza chiamare il 112
+? You need medicine at eleven at night. Where do you go? | To via Garibaldi | Back here, and ring | To the hospital, there is nothing else
+? What is 112? | The number for emergencies | A house number | The bus that goes there
+! di turno: on duty; at night and on holidays one pharmacy in the area is always open
+! stanotte: tonight
+
+@ treno | A2 | ticket | A regional train ticket
+REGIONALE VELOCE 3174
+Pisa Centrale 09:32 — Firenze S.M.N. 10:33
+2ª classe · 1 adulto
+Posto non assegnato
+Biglietto valido solo per la data indicata.
+Convalidare prima della partenza.
+? What must you do before you get on? | Stamp the ticket | Book a seat | Show it at the office
+? Where do you sit? | Anywhere in second class | In the numbered seat | In first class
+! convalidare, timbrare: to stamp the paper ticket in the machine on the platform; forget it and you may be fined
+! posto non assegnato: no reserved seat
+
+@ partenze | A2 | screen | The board in a station
+09:15  ROMA TERMINI   IC 581    BIN 4   IN PARTENZA
+09:22  LIVORNO        R 18432   BIN 2   RIT 15'
+09:30  MILANO C.LE    FR 9524   BIN —
+09:35  LUCCA          R 18670   CANCELLATO
+? When will the Livorno train leave? | At about 9:37 | At 9:15 | At 9:22 sharp
+? What do you do for Milan? | Wait: the platform is not known yet | Run to platform 4 | Take another train
+! RIT: ritardo, how many minutes late
+! BIN: binario, the platform; it often appears a few minutes before
+
+@ maglione | A2 | label | Sewn into a jumper
+70% LANA 30% ACRILICO
+LAVARE A MANO, ACQUA FREDDA
+NON CANDEGGIARE
+NON ASCIUGARE IN ASCIUGATRICE
+STIRARE A BASSA TEMPERATURA
+? What happens if you put it in the washing machine at 60? | You probably ruin it | Nothing, that is right | It only loses the smell
+? Where must it not go? | In the dryer | On the line | Under the iron
+! candeggiare: to bleach
+! stirare: to iron
+
+@ latte | A2 | label | On a carton
+LATTE PARZIALMENTE SCREMATO UHT
+Da consumarsi preferibilmente entro: vedi sopra
+Una volta aperto conservare in frigorifero e consumare entro 3 giorni
+AGITARE PRIMA DELL'USO
+? You opened it on Monday. Until when is it good? | Thursday | The date on the top | Next Monday
+? What do you do before pouring? | Shake it | Warm it | Look at the top
+! entro: by, within; da consumarsi entro is use by, preferibilmente entro is best before
+! agitare: to shake
+! scremato: skimmed; intero is whole
+
+@ parcheggio | A2 | sign | On a post in the street
+P a pagamento
+giorni feriali 8–20
+€ 1,50 l'ora — max 2 ore
+RESIDENTI escluso
+Zona rimozione forzata oltre la linea
+? When is parking free? | On Sundays | On Saturday morning | After two hours
+? What happens beyond the line? | Your car is towed away | You pay more | Only residents may park
+! giorni feriali: working days, and Saturday counts; giorni festivi are Sundays and holidays
+! rimozione forzata: cars are towed
+
+@ spiaggia | A2 | sign | At the entrance to a beach
+SPIAGGIA LIBERA
+Balneazione non sicura per mancanza di servizio di salvataggio
+Divieto di accesso ai cani dal 1° giugno al 30 settembre
+Non lasciare rifiuti
+? What does the beach cost? | Nothing | It depends on the season | You pay for the umbrella only
+? What is missing? | Lifeguards | Showers | Bins
+! libera: free to use; at a stabilimento or bagno you pay for umbrella and beds
+! balneazione: bathing in the sea, a word met only on signs
+! divieto di: it is forbidden to
+
+@ ascensore | A2 | sign | In a lift
+PORTATA MASSIMA 4 PERSONE – 320 KG
+In caso di blocco premere il pulsante giallo e attendere
+NON USARE IN CASO DI INCENDIO
+? The lift stops between two floors. What do you do? | Press the yellow button and wait | Force the door | Press your floor again
+? When should you take the stairs? | When there is a fire | When you are alone | When you carry something
+! portata: how much it can carry
+! premere il pulsante: to press the button
+! incendio: a fire that burns something down; fuoco is fire itself
+
+@ pacco | A2 | paper | A slip in your letter box
+AVVISO DI GIACENZA
+Oggi 14/01 alle ore 11.40 non è stato possibile consegnare il pacco per assenza del destinatario.
+Può ritirarlo dal 15/01, entro 30 giorni, all'ufficio postale di via Roma 8, con questo avviso e un documento.
+? Why did you not get the parcel? | You weren't in | The address was wrong | It is damaged
+? What do you take to the post office? | This slip and an ID | Only a receipt | Thirty euros
+! giacenza: a parcel or letter waiting to be collected
+! destinatario: the person it is addressed to; mittente is the sender
+! ritirare: to collect
+
+@ menu | A2 | paper | The foot of a menu
+Coperto € 2,50
+Acqua 0,75 l € 3,00
+* In mancanza del prodotto fresco si usa prodotto surgelato.
+Per allergie e intolleranze chiedere al personale.
+MENÙ DEL GIORNO solo a pranzo, esclusi sabato e festivi
+? What does coperto mean? | A charge for sitting at the table | A tip for the waiter | A covered terrace
+? A dish has a star. What may it be? | Frozen | Spicy | Without meat
+! coperto: a fixed sum per person, for bread and table
+! surgelato: frozen
+! festivi: Sundays and public holidays
+
+@ sciopero | B1 | sign | Alla fermata dell'autobus
+SCIOPERO GENERALE DEI TRASPORTI
+venerdì 17 – intera giornata
+Il servizio sarà garantito nelle fasce 5.30–8.30 e 17.00–20.00.
+Fuori da tali orari non si assicura la regolarità delle corse.
+? A che ora puoi contare su un autobus? | Alle otto del mattino | A mezzogiorno | Alle nove di sera
+? Che cosa succede a mezzogiorno? | Forse passa qualcosa, forse no | I bus passano regolarmente | Si viaggia gratis
+! fasce garantite: the hours when, by law, trains and buses run even during a strike
+! corse: here, the runs of a bus, not races
+
+@ condominio | B1 | paper | Nell'ingresso di un palazzo
+AVVISO AI SIGNORI CONDÒMINI
+Si comunica che giovedì 14, dalle ore 8.30 alle ore 13.00, verrà sospesa l'erogazione dell'acqua per lavori di manutenzione.
+Si raccomanda di chiudere i rubinetti e di non usare gli elettrodomestici.
+Ci scusiamo per il disagio.
+L'amministratore
+? Che cosa mancherà giovedì mattina? | L'acqua | La luce | L'ascensore
+? Che cosa conviene non fare quella mattina? | Avviare la lavatrice | Uscire di casa | Chiudere i rubinetti
+! condòmini: the owners of the flats in a building; the building itself is il condominio
+! erogazione: the supply of water, gas or power
+! disagio: inconvenience
+
+@ foglietto | B1 | label | Il foglietto di una medicina
+POSOLOGIA: adulti 1 compressa ogni 8 ore, a stomaco pieno. Non superare le 3 compresse al giorno.
+CONTROINDICAZIONI: ulcera, gravidanza.
+EFFETTI INDESIDERATI: sonnolenza. Non mettersi alla guida.
+Tenere fuori dalla portata dei bambini.
+? Quando va presa? | Dopo aver mangiato | Prima dei pasti | Solo la sera
+? Perché è meglio non guidare? | Perché può far venire sonno | Perché fa male allo stomaco | Perché si vede meno bene
+! posologia: how much to take and when
+! compressa: tablet; also pastiglia
+! a stomaco pieno: after food; a stomaco vuoto or a digiuno is before it
+! fuori dalla portata: out of reach
+
+@ bolletta | B1 | paper | Una bolletta della luce
+Periodo: 1 novembre – 31 dicembre
+Consumo effettivo: 412 kWh
+Importo da pagare: € 118,40
+Scadenza: 28 gennaio
+Modalità di pagamento: addebito diretto su conto corrente. Non è necessario effettuare alcun versamento.
+? Che cosa devi fare? | Niente: i soldi partono da soli dal conto | Andare in posta entro il 28 | Leggere il contatore
+? Il consumo è... | quello misurato davvero | una stima | quello dell'anno intero
+! scadenza: the date by which to pay
+! addebito diretto: direct debit; also domiciliazione
+! consumo effettivo: what the meter says; consumo stimato is a guess, put right later
+
+@ palestra | B1 | sign | All'entrata di una palestra
+È obbligatorio l'uso dell'asciugamano sugli attrezzi e di scarpe pulite.
+Si prega di rimettere a posto i pesi dopo l'uso.
+La direzione non risponde di oggetti smarriti o lasciati incustoditi negli spogliatoi.
+? Ti rubano l'orologio negli spogliatoi. La palestra... | non paga niente | te lo ricompra | chiama la direzione
+? Che cosa non può mancare nella tua borsa? | Un asciugamano | Un lucchetto | Un paio di pesi
+! non risponde di: is not responsible for
+! smarrito: lost; the lost property office is l'ufficio oggetti smarriti
+! incustodito: left unattended
+
+@ rifiuti | B1 | paper | Sul portone, dal comune
+RACCOLTA DIFFERENZIATA PORTA A PORTA
+lunedì e giovedì: organico
+martedì: plastica e lattine
+mercoledì: carta e cartone
+venerdì: indifferenziato
+Esporre i sacchi dopo le ore 21 della sera precedente. Il vetro va nelle campane verdi.
+? Quando metti fuori i giornali vecchi? | Martedì dopo le nove di sera | Mercoledì a mezzogiorno | Venerdì mattina
+? E le bottiglie di vetro? | Si portano ai contenitori in strada | Si mettono con le lattine | Si lasciano sul portone il lunedì
+! organico: food waste; also umido
+! indifferenziato: whatever cannot be sorted; also secco
+! campane: the big bell-shaped bins
+
+@ annuncio | B1 | screen | Un annuncio in rete
+AFFITTASI bilocale zona San Frediano, 50 mq, 3° piano s.a., termoautonomo, ristrutturato, parz. arredato. € 850/mese + spese cond. No agenzie. Solo referenziati. Libero da subito.
+? Che cosa manca nel palazzo? | L'ascensore | Il riscaldamento | Il portone
+? 850 euro bastano per tutto? | No, ci sono anche le spese del condominio | Sì, tutto è compreso | No, bisogna pagare l'agenzia
+! bilocale: two rooms besides kitchen and bath; monolocale is a studio
+! s.a.: senza ascensore
+! termoautonomo: with its own heating, paid by use
+! referenziati: people who can show that they are reliable, usually a pay slip
+
+@ museo | B1 | sign | In un museo
+È consentito fotografare senza flash e senza cavalletto.
+Zaini e ombrelli vanno depositati al guardaroba (gratuito).
+Ultimo ingresso 45 minuti prima della chiusura.
+La visita è sospesa nella sala 7 per restauro.
+? Puoi fare foto? | Sì, ma senza flash | No, mai | Solo nella sala 7
+? Il museo chiude alle 19. A che ora puoi entrare al massimo? | Alle 18.15 | Alle 18.45 | Alle 19
+! è consentito: it is allowed; è vietato, it is not
+! vanno depositati: must be left; andare with a participle is a must
+! guardaroba: here the cloakroom, elsewhere a wardrobe
+
+@ ricetta | B1 | label | Sul retro di un pacco di pasta
+Cottura: 11 minuti (al dente 9)
+Portare a ebollizione 1 litro d'acqua ogni 100 g di pasta. Salare, buttare la pasta, mescolare. Scolare e saltare in padella con il sugo.
+Conservare in luogo fresco e asciutto.
+? Quando si mette il sale? | Quando l'acqua bolle | Alla fine | Con il sugo
+? Che cosa si fa dopo aver scolato la pasta? | Si finisce in padella con il sugo | Si lascia riposare 9 minuti | Si sciacqua con l'acqua fredda
+! scolare: to drain
+! saltare in padella: to toss in the pan
+! portare a ebollizione: to bring to the boil
+
+@ multa | B2 | paper | Sotto il tergicristallo
+AVVISO DI ACCERTATA VIOLAZIONE
+Il veicolo targato FX 318 KL sostava in corrispondenza di un passo carrabile.
+Importo: € 42,00, ridotto a € 29,40 se versato entro 5 giorni.
+Avverso il presente verbale è ammesso ricorso entro i termini di legge.
+? Dove avevi lasciato la macchina? | Davanti a un'uscita per le auto | Su un marciapiede | In una zona a pagamento
+? Che cosa succede se paghi subito? | Paghi di meno | Non puoi più guidare | Perdi il diritto alla riduzione
+! passo carrabile: a gateway for cars; never park in front of it
+! versare: to pay in; un versamento is a payment
+! ricorso: appeal; avverso is contro, in the language of offices
+
+@ garanzia | B2 | paper | Nella scatola di un elettrodomestico
+La garanzia ha durata di 24 mesi dalla data di acquisto, comprovata da scontrino o fattura.
+Sono esclusi i danni derivanti da uso improprio, incuria o interventi effettuati da personale non autorizzato.
+La riparazione non comporta il prolungamento della garanzia.
+? In quale caso la garanzia non vale? | Se l'ha aperto un amico che se ne intende | Se si rompe dopo venti mesi | Se hai conservato lo scontrino
+? Dopo una riparazione la garanzia... | dura quanto prima | riparte da zero | si allunga di 24 mesi
+! comprovata: proved
+! incuria: neglect
+! comportare: to involve, to bring with it
+
+@ banca | B2 | paper | Una lettera della banca
+Gentile Cliente,
+La informiamo che, a decorrere dal 1° marzo, il canone mensile del Suo conto passerà da € 4,00 a € 5,50.
+Qualora non intendesse accettare la modifica, potrà recedere dal contratto senza spese entro la suddetta data.
+In assenza di comunicazioni la modifica si intenderà accettata.
+? Se non fai niente... | il conto costerà di più | il conto verrà chiuso | resta tutto com'è
+? Che cosa puoi fare gratis entro il 1° marzo? | Chiudere il conto | Abbassare il canone | Rimandare la modifica
+! a decorrere da: starting from
+! canone: a fee paid at regular times
+! recedere: to withdraw from a contract
+! suddetta: the one just named; office Italian for questa
+
+@ comune | B2 | screen | Sul sito di un comune
+Il rilascio della carta d'identità elettronica avviene esclusivamente su appuntamento.
+Presentarsi muniti di fototessera recente, del documento scaduto o in scadenza e della ricevuta di versamento.
+In caso di smarrimento occorre esibire la denuncia.
+La carta verrà recapitata a domicilio entro sei giorni lavorativi.
+? Hai perso la carta. Che cosa ti serve in più? | La denuncia fatta alla polizia o ai carabinieri | Due testimoni | La vecchia carta
+? La carta nuova... | arriva a casa per posta | si ritira allo sportello | si stampa subito
+! rilascio: the issuing of a document
+! muniti di: with, bringing along
+! esibire: to show
+! recapitare: to deliver
+
+@ assicurazione | B2 | paper | Prima di partire
+La polizza copre le spese mediche urgenti sostenute all'estero fino a un massimale di € 30.000, con una franchigia di € 100 per sinistro.
+Restano a carico dell'assicurato le cure relative a patologie preesistenti.
+? Spendi 400 euro dal medico. Quanto ti rimborsano? | 300 euro | 400 euro | 100 euro
+? Chi paga le cure per una malattia che avevi già? | Tu | L'assicurazione | Metà per uno
+! franchigia: the part you pay yourself
+! sinistro: in insurance, any accident or damage; elsewhere, left or sinister
+! a carico di: to be paid by
+
+@ lavoro | B2 | screen | Un'offerta di lavoro
+Azienda leader nel settore cerca, per sostituzione maternità, impiegato/a amministrativo/a.
+Requisiti: diploma, buona conoscenza del pacchetto Office, disponibilità immediata. Gradita esperienza nel ruolo.
+Si offre: contratto a tempo determinato di 9 mesi, buoni pasto, possibilità di proroga.
+? Quanto dura il posto? | Nove mesi, forse di più | È fisso | Finché l'azienda vuole
+? L'esperienza è... | utile ma non necessaria | obbligatoria | inutile
+! tempo determinato: fixed-term; tempo indeterminato is the permanent job everybody dreams of
+! buoni pasto: lunch vouchers
+! proroga: extension
+! gradita: welcome, a plus
+
+@ lapide | C1 | sign | Una lapide su un muro
+IN QUESTA CASA
+NACQUE E VISSE
+FINO ALL'ESILIO
+LA POETESSA
+CHE DIEDE VOCE AI VINTI
+IL COMUNE POSE
+NEL CENTENARIO DELLA NASCITA
+? Chi ha messo la lapide? | La città | La poetessa | I vinti
+? Perché la poetessa lasciò la casa? | Dovette andare in esilio | Morì giovane | Si trasferì per lavoro
+! nacque, visse, diede, pose: passato remoto of nascere, vivere, dare, porre; walls are full of it
+! i vinti: the defeated
+! pose: put this here; the object, the stone itself, is left unsaid
+
+@ gazzetta | C1 | paper | Una lettera dell'Agenzia delle Entrate
+Dal controllo della dichiarazione è emersa una differenza d'imposta pari a € 212,00, cui si aggiungono sanzioni e interessi.
+Il contribuente che ritenga infondata la pretesa può fornire chiarimenti entro 30 giorni dal ricevimento della presente.
+Decorso inutilmente tale termine, le somme saranno iscritte a ruolo.
+? Che cosa pensa l'ufficio? | Che hai pagato troppo poco | Che ti spetta un rimborso | Che la dichiarazione manca
+? Se non rispondi e non paghi... | la somma verrà riscossa d'autorità | la pratica si chiude | ricevi altri trenta giorni
+! pari a: equal to, of
+! contribuente: taxpayer
+! pretesa: a claim; not a pretence, which is finta or finzione
+! iscrivere a ruolo: to hand a debt over for collection
+
+@ contratto | C1 | paper | In un contratto d'affitto
+Il conduttore si obbliga a riconsegnare l'immobile nello stato in cui lo ha ricevuto, salvo il normale deperimento d'uso.
+È fatto divieto di sublocare, in tutto o in parte, pena la risoluzione di diritto del contratto.
+Il deposito cauzionale sarà restituito previa verifica dello stato dell'immobile.
+? Chi è il conduttore? | Chi prende la casa in affitto | Il padrone di casa | L'agente
+? Affitti una stanza a un amico. Che cosa rischi? | Di perdere la casa | Solo una multa | Niente, se è una stanza sola
+! conduttore: tenant, in contracts; locatore is the landlord; on television it is the presenter
+! pena: on pain of
+! previa verifica: after checking
+! deposito cauzionale: security deposit; people say la caparra or la cauzione
+
+@ mostra | C1 | sign | All'ingresso di una mostra
+Lungi dal proporre un percorso esaustivo, la mostra accosta opere distanti per epoca e intenti, lasciando al visitatore il compito di ricucirne le fila.
+L'assenza di didascalie non è una dimenticanza.
+? Che cosa non troverai accanto ai quadri? | Le spiegazioni | Le cornici | I custodi
+? Le opere sono in ordine di tempo? | No, sono accostate apposta senza un ordine | Sì, dalla più antica | Sì, ma manca la fine
+! lungi da: far from; only in careful writing
+! ricucire le fila: to pick up the threads
+! didascalia: the caption beside a picture
+
+@ dizionario | C1 | paper | Sul giornale, una rettifica
+Per un refuso, nell'articolo di ieri si leggeva che il sindaco «ha rassegnato le dimissioni». Il sindaco, invero, le ha minacciate ma non presentate. Ce ne scusiamo con l'interessato e con i lettori.
+? Il sindaco è ancora in carica? | Sì | No | Il giornale non lo dice
+? Di chi è la colpa? | Del giornale | Del sindaco | Dei lettori
+! refuso: a misprint
+! rassegnare le dimissioni: to resign
+! invero: in truth; a word of careful, slightly ironic prose

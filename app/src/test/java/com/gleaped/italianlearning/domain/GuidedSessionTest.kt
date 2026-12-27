@@ -363,7 +363,7 @@ class GuidedSessionTest {
     @Test
     fun beginnersOnlyGetDrillsTheyCanDo() {
         for (d in 20_000L..20_010L) {
-            assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.LIVE, DailyDrill.SMALL, DailyDrill.NUMBERS, DailyDrill.EARS))
+            assertTrue(DailyDrill.choose(d, null, mapOf(DailyDrill.TRAPS to 9), DailyDrill.suited("A1")) in setOf(DailyDrill.LIVE, DailyDrill.SMALL, DailyDrill.SIGNS, DailyDrill.NUMBERS, DailyDrill.EARS))
             assertTrue(DailyDrill.choose(d, null, emptyMap(), DailyDrill.suited("A2")) in DailyDrill.suited("A2"))
             assertTrue(DailyDrill.VERBS in DailyDrill.suited("A1") { it == "a1-04" })
         }
@@ -465,10 +465,10 @@ class GuidedSessionTest {
 
     @Test
     fun aLittleMoreIsNotAlwaysTheSame() {
-        // Every other time, once through all eighteen.
-        val offers = (0 until 36).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
-        assertEquals(18, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
-        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "Pronto?", "In compagnia", "Passaparola", "A raffica", "Fai tu le domande", "Al bivio", "Tra te e te", "Ai fornelli", "Ripasso a distanza", "Italiano vero"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
+        // Every other time, once through all twenty.
+        val offers = (0 until 40).map { DayPlan.more(day(it).copy(story = story, probeAvailable = true))!!.label }
+        assertEquals(20, offers.count { it.startsWith(DayPlan.STORY_TITLE) })
+        assertEquals(setOf("Diario", "Ricostruisci", "Scioltezza", "Reagisci al volo", "Dillo con altre parole", "La tua mossa", "Fai da interprete", "Non sono d'accordo", "Pronto?", "In compagnia", "Passaparola", "A raffica", "Fai tu le domande", "Al bivio", "Tra te e te", "Ai fornelli", "Ripasso a distanza", "Italiano vero", "Notizie", "Vocali"), offers.filterNot { it.startsWith(DayPlan.STORY_TITLE) }.toSet())
     }
 
     @Test

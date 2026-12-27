@@ -334,8 +334,8 @@
               "text": "Credo che venga molta gente, perché c'è il problema del tetto.",
               "hint": "Credo che… + venire",
               "keywords": [
-                "credo che",
-                "venga"
+                "credo che|penso che|spero che|immagino che|dubito che|mi sembra che",
+                "venga|vengano|ci sia|siano|sia"
               ]
             },
             {
@@ -347,8 +347,8 @@
               "text": "Anch'io voglio che rimanga fino alla fine.",
               "hint": "Voglio che… + rimanere",
               "keywords": [
-                "voglio che",
-                "rimanga"
+                "voglio che|spero che|credo che|penso che|preferisco che",
+                "rimanga|resti|sia|venga|vada"
               ]
             },
             {
@@ -676,9 +676,9 @@
               "text": "Capisco! Spero che stia tranquilla e che abbia fortuna.",
               "hint": "Spero che… stare / avere",
               "keywords": [
-                "spero che",
-                "stia",
-                "abbia"
+                "spero che|credo che|penso che|voglio che|sono sicuro che|sono sicura che",
+                "stia|sia|vada|possa|riesca|dorma",
+                "abbia|passi|superi|faccia|sia|ce la|venga|vada"
               ]
             },
             {
@@ -690,8 +690,8 @@
               "text": "Penso che sia pronta: se studia, va tutto bene.",
               "hint": "Penso che… + essere",
               "keywords": [
-                "penso che",
-                "sia"
+                "penso che|credo che|spero che|sono sicuro|sono sicura|immagino che",
+                "sia|abbia|possa|sappia|ce la"
               ]
             },
             {

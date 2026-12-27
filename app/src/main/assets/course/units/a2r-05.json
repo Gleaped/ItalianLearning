@@ -693,7 +693,7 @@
               "text": "Che giornata! Mi sento a pezzi, ho corso tutto il giorno.",
               "hint": "Mi sento = I feel.",
               "keywords": [
-                "mi sento|sono stanco|sono stanca"
+                "mi sento|sono stanco|sono stanca|stanco|stanca|stanchissimo|stanchissima|a pezzi|sono distrutto|sono distrutta"
               ]
             },
             {
@@ -705,7 +705,7 @@
               "text": "Sì, adesso mi riposo un po'.",
               "hint": "Riposarsi: mi riposo.",
               "keywords": [
-                "mi riposo|mi rilasso|riposarmi"
+                "mi riposo|mi rilasso|riposarmi|rilassarmi|mi sdraio|mi siedo|mi faccio|mi metto"
               ]
             },
             {
@@ -717,7 +717,7 @@
               "text": "Sì, volentieri! Ci vediamo al bar della piazza alle dieci?",
               "hint": "Ci vediamo = we'll see each other.",
               "keywords": [
-                "ci vediamo"
+                "ci vediamo|vediamoci|ci troviamo|ci incontriamo|volentieri"
               ]
             },
             {
@@ -875,7 +875,8 @@
           "instruction": "Trova l'errore e scrivi la frase giusta.",
           "sentence": "Ho due problema con la macchina.",
           "answers": [
-            "Ho due problemi con la macchina."
+            "Ho due problemi con la macchina.",
+            "Ho un problema con la macchina."
           ],
           "explanation": "Il problema is masculine and its plural is regular in -i: i problemi."
         },

@@ -22,6 +22,7 @@ object Grader {
 
     const val ACCENT_NOTE = "Almost! Check the accents."
     const val APOSTROPHE_NOTE = "Almost! Check the apostrophe."
+    const val FIGURES_NOTE = "Figures are fine here. Try saying the number in Italian, too."
 
     /** Sentences shorter than this get no spelling tolerance: in a short answer every letter is the point. */
     private const val MIN_WORDS_FOR_SLIP = 3
@@ -73,6 +74,8 @@ object Grader {
         val matcher = SameAnswer.matcher(input, freedom)
         val same = if (strict) emptyList() else answers.mapNotNull { a -> matcher(a)?.let { a to it } }
         same.firstOrNull { !it.second.accentsOff }?.let { (a, m) -> return GradeResult(Verdict.CORRECT, a, m.note) }
+        // "Alle 7" for "alle sette" in a sentence, or the other way round. A number alone is asked for in words.
+        if (freedom != Freedom.ENGLISH) sameInWords(input, answers)?.let { return GradeResult(Verdict.CORRECT, it, FIGURES_NOTE.takeIf { input.any(Char::isDigit) }) }
         // 4. Only accents differ -> almost.
         val userNoAccents = AnswerNormalizer.stripAccents(userBare)
         answers.getOrNull(bares.indexOfFirst { AnswerNormalizer.stripAccents(it) == userNoAccents })
@@ -86,6 +89,17 @@ object Grader {
             }
         }
         return GradeResult(Verdict.WRONG, closest(input, answers))
+    }
+
+    /** The answer that is the same sentence as [input] once the figures of both are read out; null when neither has any. */
+    private fun sameInWords(input: String, answers: List<String>): String? {
+        fun figures(text: String) = text.any { it in '0'..'9' }
+        val typed = figures(input)
+        val said by lazy { ItalianNumbers.spellOut(input).map { AnswerNormalizer.withoutPunctuation(it) } }
+        return answers.firstOrNull { a ->
+            (typed || figures(a)) && AnswerNormalizer.tokens(a).size >= MIN_WORDS_FOR_SLIP &&
+                ItalianNumbers.spellOut(a).any { AnswerNormalizer.withoutPunctuation(it) in said }
+        }
     }
 
     /**

@@ -370,7 +370,7 @@
               "text": "Buongiorno, mi chiamo {name} e chiamo da casa.",
               "hint": "Introduce yourself.",
               "keywords": [
-                "mi chiamo"
+                "mi chiamo|sono|chiamo da"
               ]
             },
             {
@@ -382,8 +382,8 @@
               "text": "Secondo me è un'idea interessante, ma non funziona per tutti i lavori.",
               "hint": "Give a nuanced opinion (ma…).",
               "keywords": [
-                "secondo me",
-                "ma"
+                "secondo me|penso|credo|per me|mi sembra|a mio avviso",
+                "ma|però|anche se|tuttavia|perché|dipende"
               ]
             },
             {
@@ -395,8 +395,8 @@
               "text": "Per esempio negli ospedali o nei negozi servirebbero più persone, quindi bisognerebbe fare delle prove settore per settore.",
               "hint": "Give an example and a proposal (condizionale).",
               "keywords": [
-                "per esempio",
-                "bisognerebbe"
+                "per esempio|ad esempio|penso|negli|nei|chi|se",
+                "bisognerebbe|servirebbero|servirebbe|sarebbe|dovrebbero|si potrebbe|potrebbero|dovrebbe|vorrei|farei|avrebbero"
               ]
             },
             {
@@ -408,7 +408,7 @@
               "text": "Grazie a voi e buon lavoro!",
               "hint": "Thank them and say goodbye.",
               "keywords": [
-                "grazie"
+                "grazie|ringrazio|arrivederci|buona giornata"
               ]
             }
           ],

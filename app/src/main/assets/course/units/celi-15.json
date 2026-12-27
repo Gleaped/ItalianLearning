@@ -1088,9 +1088,9 @@
               "text": "Buonasera. Veramente no: avevo prenotato una camera tranquilla, ma quella che mi avete dato è sulla strada e c'è molto rumore.",
               "hint": "Explain the problem politely.",
               "keywords": [
-                "prenotato",
-                "tranquilla",
-                "rumore"
+                "prenotato|chiesto|richiesto",
+                "tranquilla|silenziosa|strada|cortile",
+                "rumore|rumorosa|dormire|traffico|sento"
               ]
             },
             {
@@ -1102,8 +1102,8 @@
               "text": "Capisco, ma nella prenotazione l'avevo scritto chiaramente. Non ci sarebbe una camera sul cortile, anche più piccola?",
               "hint": "Insist politely and suggest an alternative.",
               "keywords": [
-                "prenotazione",
-                "cortile"
+                "prenotazione|prenotato|scritto|chiesto|capisco",
+                "cortile|altra camera|un'altra|piccola|cambiare|tranquilla|altra stanza"
               ]
             },
             {
@@ -1115,8 +1115,8 @@
               "text": "Il balcone non mi serve, purché si possa dormire. Qualcuno potrebbe aiutarmi con le valigie?",
               "hint": "Accept on a condition and ask for help.",
               "keywords": [
-                "purché",
-                "valigie"
+                "purché|a condizione che|a patto che|basta che|va bene|non mi serve|l'importante",
+                "valigie|valigia|bagagli|aiutarmi|aiutare|aiuto"
               ]
             },
             {
@@ -1128,7 +1128,7 @@
               "text": "È molto gentile, La ringrazio. Allora aspetto qui, faccia con calma.",
               "hint": "Thank and close.",
               "keywords": [
-                "ringrazio|grazie"
+                "ringrazio|grazie|gentile"
               ]
             }
           ],

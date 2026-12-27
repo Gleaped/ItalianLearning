@@ -791,6 +791,15 @@
       "module": "b1-m4"
     },
     {
+      "id": "res-b1",
+      "level": "B1",
+      "order": 21,
+      "title": "Restiamo in italiano",
+      "summary": "The waiter answers in English, a friend is too polite to correct you, a table of six leaves you behind. How to keep the conversation in Italian without spoiling it.",
+      "available": true,
+      "module": "b1-m4"
+    },
+    {
       "id": "sp-b2",
       "level": "B2",
       "order": 4,

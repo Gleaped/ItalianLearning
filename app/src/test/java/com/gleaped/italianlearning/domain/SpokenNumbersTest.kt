@@ -42,8 +42,8 @@ class SpokenNumbersTest {
         assertEquals(Verdict.CORRECT, Grader.gradeTyped(picked, accepted).verdict)
         val one = SpokenAnswer.pick(listOf("vorrei 1 caffè"), listOf("Vorrei un caffè."))!!
         assertEquals("vorrei un caffè", one)
-        // Times stay as they are, and a wrong answer is shown as heard.
-        assertEquals(listOf("alle 8:30"), ItalianNumbers.spellOut("alle 8:30"))
+        // A time is read in each way it is said, and a wrong answer is shown as heard.
+        assertEquals(listOf("alle otto e trenta", "alle otto e mezza"), ItalianNumbers.spellOut("alle 8:30"))
         assertEquals("ho 4 fratelli", SpokenAnswer.pick(listOf("ho 4 fratelli"), accepted))
     }
 

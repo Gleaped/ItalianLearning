@@ -240,7 +240,10 @@
             "c'è",
             "il"
           ],
-          "explanation": "Dov'è + singular place."
+          "explanation": "Dov'è + singular place.",
+          "accepted": [
+            "Scusi, la stazione dov'è"
+          ]
         },
         {
           "type": "roleplay",

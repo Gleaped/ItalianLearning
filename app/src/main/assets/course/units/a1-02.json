@@ -846,8 +846,8 @@
               "text": "Buongiorno! Un caffè e due cornetti, per favore.",
               "hint": "Order a coffee and two croissants. Per favore = please.",
               "keywords": [
-                "un caffè",
-                "due cornetti"
+                "un caffè|caffè",
+                "due cornetti|cornetti"
               ]
             },
             {
