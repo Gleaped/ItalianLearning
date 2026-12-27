@@ -59,6 +59,16 @@ class InterpretingTest {
     }
 
     @Test
+    fun learnersComeAcross() {
+        val rows = File("src/test/resources/conversation/interpreting.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('|') }
+        assertTrue(rows.size > 60)
+        val lost = rows.mapNotNull { (id, turn, words) ->
+            say(id, turn.toInt()).carried(listOf(words)).takeUnless { it.all }?.let { "$id $turn: $words -> ${it.missing.map { p -> p.label }}" }
+        }
+        assertEquals("", lost.joinToString("\n"))
+    }
+
+    @Test
     fun aMomentIsNoAnswer() {
         assertEquals(LocalAside.WAIT, say("farmacia", 0).carried(listOf("un attimo")).aside)
         assertEquals(LocalAside.REPEAT, say("farmacia", 0).carried(listOf("può ripetere?")).aside)
