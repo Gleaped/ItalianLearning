@@ -51,3 +51,14 @@ internal fun WorthWords(words: List<String>, text: String, title: String) {
         }
     }
 }
+
+/** After something heard: the few words of [text] still new to the learner, to be kept with one tap. Nothing while they are looked for, or when there are none. */
+@Composable
+internal fun NewWordsOf(text: String) {
+    val worth = rememberReckoning(text)?.worth.orEmpty()
+    // A name often stands alone at the start of a line ("Sonia? Scusa l'ora"), where nothing tells it from a word.
+    WorthWords(remember(worth) { worth.filter { it in text }.take(HEARD_WORDS) }, text, "New words in it")
+}
+
+/** Few enough to be learned from one hearing. */
+private const val HEARD_WORDS = 5
