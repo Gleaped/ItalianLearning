@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Network is used only for the optional downloads in Settings (natural voices, Whisper model). Lessons work offline. -->
+    <!-- Network is used only for the optional downloads in Settings (natural voices, recognisers, the conversation partner). Lessons work offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Speaking practice; requested the first time the learner taps the mic. -->
@@ -41,6 +41,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Italiano"
         tools:targetApi="31">
+
+        <!-- The language model of "Quattro chiacchiere" runs on the graphics chip where the phone lets it. -->
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
 
         <activity
             android:name=".MainActivity"

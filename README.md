@@ -121,6 +121,14 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
 - **Dillo con altre parole** — in Pratica → Parlare, and in the plan by turns with *Reagisci al volo*: a word in English, to be
   described in Italian until Chiara or Marco guesses it. What is said adds up over the turns; half a description gets a wrong
   guess, no clue gets a question. `domain/conversation/Describing.kt`, 125 words in `assets/practice/describe.txt`.
+- **Quattro chiacchiere** — in Pratica → Parlare, optional: free talk about eleven subjects with Giulia or Marco, played by Gemma 4
+  (E2B or E4B, fetched on request from Hugging Face) through LiteRT-LM, on the phone and offline. The app keeps the reins: the
+  opening, spare questions, "come si dice", "puoi ripetere", "sei una persona vera?" and all corrections are its own, and the
+  model's lines are tidied before they are spoken. `domain/partner/FreeTalk.kt`, `speech/PartnerEngine.kt`.
+- **Fai da interprete** — in Pratica → Parlare and in the plan: Sam speaks only English, the other person only Italian, and the
+  learner speaks for both. Heard Italian becomes one of three English meanings; Sam's lines are said in Italian in any words, and
+  the app checks that every point came across, adding them up over the tries. `domain/conversation/Interpreting.kt`, 16 scenes
+  from A2 to C1 in `assets/practice/interpreter.txt`.
 - **A raffica** — in Pratica → Parlare and in the plan: eight sentences, one change (ieri, penso che, te lo do, se avessi), hands-free.
   The sentence, the learner's version, the right one, and on; a slip is said again and comes back at the end. A pattern returns
   when due. `domain/practice/Rapid.kt`, `assets/practice/rapid.txt`.

@@ -207,6 +207,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // Streams the Parakeet model's .tar.bz2 straight to disk while downloading.
     implementation(libs.commons.compress)
+    // LiteRT-LM (Apache 2.0) runs the optional language model of "Quattro chiacchiere" on the phone.
+    implementation(libs.litertlm.android)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
