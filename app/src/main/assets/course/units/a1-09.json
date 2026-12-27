@@ -715,7 +715,7 @@
           "prompt": "Parla di un'amica o di un amico: come si chiamano le persone della sua famiglia?",
           "promptHelp": "Talk about a friend: what are the people in their family called?",
           "keywords": [
-            "suo|sua|i suoi|le sue",
+            "suo|sua|i suoi|le sue|il padre|la madre",
             "si chiama|si chiamano"
           ],
           "modelAnswer": "La mia amica Laura ha una famiglia grande. Suo padre si chiama Piero, sua madre si chiama Anna e i suoi fratelli si chiamano Luca e Paolo."
@@ -1068,7 +1068,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Com'è una persona della tua famiglia? Say two things about how they look, with one colour.",
           "keywords": [
-            "capelli|occhi|alto|alta|basso|bassa"
+            "capelli|occhi|alto|alta|basso|bassa|magro|magra|giovane|bello|bella|robusto|robusta"
           ],
           "modelAnswer": "Mio padre è alto. Ha i capelli neri e gli occhi verdi."
         }

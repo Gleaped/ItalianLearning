@@ -54,8 +54,32 @@ object ConnectorDrill {
     fun cue(gap: ConnectorGap, state: ItemMemory?): String? =
         if ((state?.box ?: 0) < WRITE_FROM || '|' in gap.answer || gap.answer.length <= SHORT_WORD) null else gap.answer.take(2).lowercase() + "…"
 
+    /** Other words that begin like the answer and fit its gap just as well. */
+    private val AS_GOOD = mapOf(
+        "perciò" to listOf("per questo", "pertanto", "per questo motivo"),
+        "inoltre" to listOf("in più"),
+        "invece" to listOf("in realtà"),
+        "per di più" to listOf("per giunta"),
+        "infine" to listOf("in conclusione"),
+        "innanzitutto" to listOf("in primo luogo", "innanzi tutto"),
+        "dato che" to listOf("dal momento che"),
+        "finché" to listOf("fino a quando", "fin quando"),
+        "a patto che" to listOf("a condizione che"),
+        "a condizione che" to listOf("a patto che"),
+        "tant'è che" to listOf("tanto che"),
+        "talmente" to listOf("tanto"),
+        "seppur" to listOf("seppure", "sebbene"),
+        "sebbene" to listOf("seppure"),
+        "qualunque cosa" to listOf("qualsiasi cosa"),
+        "qualunque" to listOf("qualsiasi"),
+        "ciò nonostante" to listOf("ciononostante"),
+        "cosicché" to listOf("così che"),
+        "in modo che" to listOf("in maniera che"),
+    )
+
     /** The verdict on a written word; a missing accent or one slip in a longer phrase is "almost". */
-    fun grade(input: String, gap: ConnectorGap): GradeResult = Grader.gradeTyped(input, listOf(gap.answer), allowSlip = true)
+    fun grade(input: String, gap: ConnectorGap): GradeResult =
+        Grader.gradeTyped(input, listOf(gap.answer) + AS_GOOD[gap.answer.lowercase()].orEmpty(), allowSlip = true)
 
     fun question(gap: ConnectorGap, random: Random = Random.Default): ConnectorQuestion =
         ConnectorQuestion(gap, (listOf(gap.answer) + gap.wrong).distinct().shuffled(random))

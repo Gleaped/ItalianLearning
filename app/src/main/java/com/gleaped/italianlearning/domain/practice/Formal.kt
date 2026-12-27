@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.practice
 
+import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
 import com.gleaped.italianlearning.domain.grading.Verdict
 import kotlinx.serialization.Serializable
@@ -66,7 +67,15 @@ object FormalDrill {
 
     /** Correct or almost (an accent or one small slip) counts as right; the note says what to fix. */
     fun check(input: String, q: FormalQuestion): Pair<Verdict, String?> {
-        val r = Grader.gradeTyped(input, q.accepted, allowSlip = true)
-        return r.verdict to r.note
+        fun grade(said: String) = Grader.gradeTyped(said, q.accepted, allowSlip = true, freedom = Freedom.FORM, unchanged = q.prompt)
+        val r = grade(input)
+        if (r.verdict == Verdict.CORRECT) return r.verdict to r.note
+        // "Lei come sta?" and "Come sta Lei?" are as formal as "Come sta?".
+        val bare = (if (q.toLei) LEI else TU).replace(input, "")
+        val other = if (bare == input || bare.isBlank()) r else grade(bare)
+        return if (other.verdict.ordinal < r.verdict.ordinal) other.verdict to other.note else r.verdict to r.note
     }
+
+    private val LEI = Regex("(?<!\\p{L})lei(?!\\p{L}),?\\s?", RegexOption.IGNORE_CASE)
+    private val TU = Regex("(?<!\\p{L})tu(?!\\p{L}),?\\s?", RegexOption.IGNORE_CASE)
 }

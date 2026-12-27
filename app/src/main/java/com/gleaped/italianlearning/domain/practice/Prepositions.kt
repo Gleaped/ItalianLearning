@@ -78,7 +78,7 @@ object PrepositionDrill {
         val prep = PREPS.random(random)
         val noun = NOUNS.random(random)
         val answer = joined(prep, noun)
-        return PrepQuestion("$prep + $noun = ___", listOf(listOf(answer)), "$prep + ${article(noun)} = ${form(prep, noun)}", answer)
+        return PrepQuestion("$prep + $noun = ___", listOf(listOf(answer, form(prep, noun))), "$prep + ${article(noun)} = ${form(prep, noun)}", answer)
     }
 
     fun gapQuestion(gap: PrepGap): PrepQuestion {

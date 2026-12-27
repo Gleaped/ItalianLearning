@@ -164,8 +164,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa mangerai stasera? E chi chiamerai?",
           "keywords": [
-            "mangerò|prenderò|cucinerò",
-            "chiamerò|telefonerò"
+            "mangerò|prenderò|cucinerò|farò|preparerò|ordinerò|mangeremo|andrò",
+            "chiamerò|telefonerò|non chiamerò|scriverò|sentirò|chiameremo"
           ],
           "modelAnswer": "Stasera mangerò una pizza con degli amici. Poi chiamerò mia madre per sapere come sta."
         }
@@ -372,7 +372,7 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Che cosa farai il prossimo fine settimana?",
           "keywords": [
-            "farò|andrò|sarò|uscirò|resterò|lavorerò|visiterò"
+            "farò|andrò|sarò|uscirò|resterò|lavorerò|visiterò|andremo|faremo|starò|leggerò|vedrò|dormirò|studierò|cucinerò|partirò|guarderò|pulirò|incontrerò|giocherò|passerò|rimarrò"
           ],
           "modelAnswer": "Sabato mattina farò la spesa e poi andrò in palestra. Domenica, se farà bel tempo, andrò al lago con degli amici e la sera mi riposerò."
         }
