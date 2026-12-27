@@ -10,6 +10,7 @@ enum class SpokenKind(val id: String, val label: String, val english: String) {
     YOUNG("giovani", "Tra ragazzi", "What younger people say, and what is better only understood"),
     IDIOM("modi", "Modi di dire", "Al verde, in gamba, gatta ci cova: not to be guessed from their words"),
     JOKE("colmi", "Il colmo", "The oldest jokes in Italy, each on a word with two meanings"),
+    PAPER("giornali", "Titoli di giornale", "Headlines: è giallo, il Colle, le Fiamme gialle"),
     CHAT("chat", "In chat", "Messages: cmq, xké, tvb"),
     ;
 
@@ -40,7 +41,7 @@ data class SpokenItem(
 
 /**
  * "Come dicono davvero": the short forms, idioms, regional words, slang and chat spellings that a learner meets the first
- * day among Italians and never in a course. Understanding them is the aim, so the answers are in English and the
+ * day among Italians and in their papers and never in a course. Understanding them is the aim, so the answers are in English and the
  * note says whether to use them. Pure Kotlin.
  */
 object SpokenItalian {
