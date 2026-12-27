@@ -313,10 +313,8 @@ class ScreenTourTest {
         open("Show answer")
         shot("card-met-again")
         val known = listOf("ricordare" to "to remember", "scegliere" to "to choose", "spiegare" to "to explain", "la notizia" to "news")
-        println("Screen tour: the memory section")
-        memory(app)
-        println("Screen tour: the words of the evening")
-        evening(app)
+        watched("the memory section") { memory(app) }
+        watched("the words of the evening") { evening(app) }
         ownSentence(app, known.mapIndexed { i, (it, en) -> card("c:${900_000 + i}", it, en, "", 4).copy(example = null, intervalDays = 20) })
     }
 
@@ -347,9 +345,12 @@ class ScreenTourTest {
             app.container.database.srsDao().insertAll(
                 (1..120).map { SrsCardEntity("v:a1-05:w$it", "parola$it", "word $it", null, "a1-05", -5.0, 4, 5 + it % 40, today + it % 5, 0, today - 60, today - it % 40) },
             )
+            println("Screen tour: cards are in")
             repeat(90) { app.container.memory.record(SrsState(-5.0, 3, 10 + it % 30, today, 0), if (it % 9 == 0) Rating.AGAIN else Rating.GOOD, today) }
         }
+        println("Screen tour: answers are in")
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
+        println("Screen tour: progress is shown")
         waitFor("La tua memoria")
         runCatching { rule.onAllNodes(hasText("La tua memoria"))[0].performScrollTo() }
         shot("progress-memory")
@@ -547,6 +548,17 @@ class ScreenTourTest {
         }
     }
 
+    /** A stop that reads and writes the app's stores itself: says where it is, and where it is stuck. */
+    private fun watched(step: String, stop: () -> Unit) {
+        println("Screen tour: $step")
+        val watchdog = stuckReport(step)
+        try {
+            stop()
+        } finally {
+            watchdog.cancel()
+        }
+    }
+
     /** If a step takes over a minute, prints where the test thread is stuck, once. */
     private fun stuckReport(step: String): java.util.Timer {
         val testThread = Thread.currentThread()
@@ -555,7 +567,7 @@ class ScreenTourTest {
                 object : java.util.TimerTask() {
                     override fun run() {
                         println("Screen tour: STUCK at $step")
-                        Thread.getAllStackTraces().filterKeys { it == testThread || it.name.contains("main", ignoreCase = true) }.forEach { (t, frames) ->
+                        Thread.getAllStackTraces().filterKeys { it == testThread || it.name.contains("main", ignoreCase = true) || it.name.contains("Dispatcher") || it.name.contains("room", ignoreCase = true) }.forEach { (t, frames) ->
                             println("Screen tour: thread ${t.name}")
                             frames.take(40).forEach { println("Screen tour:   at $it") }
                         }
