@@ -352,10 +352,9 @@ class ScreenTourTest {
         show(app) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         println("Screen tour: progress is shown")
         waitFor("La tua memoria")
-        runCatching { rule.onAllNodes(hasText("La tua memoria"))[0].performScrollTo() }
-        shot("progress-memory")
-        runCatching { rule.onAllNodes(hasText("Tra tre mesi"))[0].performScrollTo() }
-        shot("progress-memory-lower")
+        // Swiped, not scrolled to: with the clock held still, scrolling to a node far down never comes to an end.
+        scrollShot("progress-memory")
+        scrollShot("progress-memory-lower")
     }
 
     /** Words known but never used, each in a sentence of one's own. */
