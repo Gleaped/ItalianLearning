@@ -755,6 +755,7 @@ internal fun SpeakOrType(
     between: (@Composable () -> Unit)? = null,
     /** Whether the learner types instead of speaking; passed in where the choice must outlast this one answer. */
     typingChosen: MutableState<Boolean> = remember { mutableStateOf(!speechEnabled) },
+    skipLabel: String = "Skip",
 ) {
     val container = LocalAppContainer.current
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -829,7 +830,7 @@ internal fun SpeakOrType(
             }
         }
         if (!answered) {
-            SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true, between = between)
+            SpeechFallbackRow(showTypeInstead = !typing, onTypeInstead = { chosenTyping = true }, onSkip = onSkip, enabled = true, between = between, skipLabel = skipLabel)
             if (quiet) {
                 TextButton(onClick = {
                     chosenTyping = false
