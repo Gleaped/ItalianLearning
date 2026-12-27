@@ -1,5 +1,6 @@
 package com.gleaped.italianlearning.domain.grading
 
+import com.gleaped.italianlearning.domain.speech.FiguresHeard
 import com.gleaped.italianlearning.domain.speech.ItalianNumbers
 import com.gleaped.italianlearning.domain.speech.SpokenWords
 
@@ -276,7 +277,7 @@ object Grader {
         if (responses.isEmpty()) return Verdict.WRONG to emptyList()
         if (keywords.isEmpty()) return Verdict.CORRECT to emptyList()
         // Recognisers write "2 cornetti" for "due cornetti", so an answer is read with its numbers spelled out as well.
-        val best = responses.flatMap { listOf(it) + ItalianNumbers.spellOut(it) }.distinct()
+        val best = responses.flatMap { said -> listOf(said) + FiguresHeard.readings(said).flatMap { ItalianNumbers.spellOut(it) } }.distinct()
             .map { r -> keywords.filter { containsKeyword(r, it) } }
             .maxByOrNull { it.size }
             .orEmpty()
