@@ -1,0 +1,876 @@
+{
+  "id": "chat-b1",
+  "level": "B1",
+  "title": "Ci scriviamo!",
+  "format": 2,
+  "module": "b1-m4",
+  "objective": "By the end you can read a friend's messages at first sight, answer in a group without causing a war, record a voice message that people listen to and hear the tone behind three words.",
+  "grammarFocus": "Ci and ne in short replies, stare per and stare + gerundio, informal imperative, ellipsis and word order in chat.",
+  "remedialUnitIds": [
+    "b1-02",
+    "b1-05"
+  ],
+  "vocabulary": [
+    {
+      "it": "il messaggino",
+      "en": "text, little message",
+      "example": "Mandami un messaggino quando arrivi."
+    },
+    {
+      "it": "il vocale",
+      "en": "voice message",
+      "example": "Ti mando un vocale, faccio prima."
+    },
+    {
+      "it": "la spunta blu",
+      "en": "blue tick (message read)",
+      "example": "Vedo la spunta blu, ma non risponde."
+    },
+    {
+      "it": "la faccina",
+      "en": "emoji, smiley",
+      "example": "Senza faccina sembrava arrabbiato."
+    },
+    {
+      "it": "il gruppo",
+      "en": "group; group chat",
+      "example": "Lo scrivo nel gruppo."
+    },
+    {
+      "it": "silenziare",
+      "en": "to mute",
+      "example": "Ho silenziato il gruppo per otto ore."
+    },
+    {
+      "it": "inoltrare",
+      "en": "to forward",
+      "example": "Mi inoltri la mail della scuola?"
+    },
+    {
+      "it": "allegare",
+      "en": "to attach",
+      "example": "Ti allego la foto del documento."
+    },
+    {
+      "it": "il profilo",
+      "en": "profile",
+      "example": "Ha una foto del cane sul profilo."
+    },
+    {
+      "it": "sbagliare chat",
+      "en": "to send it to the wrong chat",
+      "example": "Scusate, ho sbagliato chat!"
+    },
+    {
+      "it": "aggiungere",
+      "en": "to add",
+      "example": "Chi mi aggiunge al gruppo?"
+    },
+    {
+      "it": "rispondere a tono",
+      "en": "to answer in kind, to the point",
+      "example": "Non sapevo che cosa dire e non ho risposto a tono."
+    }
+  ],
+  "grammarTips": [
+    {
+      "id": "chat-b1-t1",
+      "rule": "Ci sono, ci sto",
+      "tip": "Ci sono: I'm in, I'll be there. Ci sto: I agree to the plan. Non ci sono: count me out.",
+      "example": {
+        "it": "Sabato ci sono, domenica no.",
+        "en": "I'm free on Saturday, not on Sunday."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Pizza stasera? Io ci ___!",
+        "answers": [
+          "sto",
+          "sono"
+        ],
+        "instruction": "Completa: accetti."
+      }
+    },
+    {
+      "id": "chat-b1-t2",
+      "rule": "Sto arrivando, sto per uscire",
+      "tip": "Sto + gerundio: I'm doing it. Sto per + infinito: I'm about to.",
+      "example": {
+        "it": "Sto per salire in metro, non prende.",
+        "en": "I'm about to get on the metro, there's no signal."
+      },
+      "challenge": {
+        "type": "gap_fill",
+        "sentence": "Aspettami, sto ___ uscire di casa!",
+        "answers": [
+          "per"
+        ],
+        "instruction": "Completa con una parola."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "chat-b1-l1",
+      "title": "Cmq nn ti preoccupare",
+      "minutes": 10,
+      "goal": "You can read the short forms Italians type, and know which ones to use and where.",
+      "takeaway": "Read them all, write few. Cmq and tvb between friends, never to the landlord.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l1-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Ti mando il documento appena ___ (potere, io).",
+          "answers": [
+            "posso",
+            "potrò"
+          ],
+          "explanation": "Appena + presente or futuro: appena posso, appena potrò."
+        },
+        {
+          "type": "grammar_note",
+          "id": "chat-b1-l1-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Le parole senza vocali",
+          "body": "| in chat | per intero |\n|---|---|\n| ==cmq== | comunque |\n| ==nn== | non |\n| ==xké, perké== | perché |\n| ==qlc== | qualcosa, qualcuno |\n| ==msg== | messaggio |\n| ==tvb== | ti voglio bene |\n| ==dom== | domani, domenica |\n\nToday the phone writes whole words by itself, so many of these are fading. **Cmq** and **tvb** hold out.\n\n> **Ahah** is the Italian laugh. **Hahaha** looks foreign.",
+          "examples": [
+            {
+              "it": "Cmq dom ci sono!",
+              "en": "Anyway, I'll be there tomorrow!"
+            },
+            {
+              "it": "Ahah, muoio!",
+              "en": "Haha, I'm dying!"
+            },
+            {
+              "it": "Nn ti preoccupare, tvb",
+              "en": "Don't worry, love you"
+            }
+          ]
+        },
+        {
+          "type": "match_pairs",
+          "id": "chat-b1-l1-e03",
+          "stage": "practise",
+          "instruction": "Abbina la forma breve alla parola intera.",
+          "pairs": [
+            {
+              "left": "cmq",
+              "right": "comunque"
+            },
+            {
+              "left": "nn",
+              "right": "non"
+            },
+            {
+              "left": "xké",
+              "right": "perché"
+            },
+            {
+              "left": "qlc",
+              "right": "qualcosa"
+            },
+            {
+              "left": "tvb",
+              "right": "ti voglio bene"
+            }
+          ],
+          "explanation": "Read them aloud as whole words: nobody says «ci emme cu»."
+        },
+        {
+          "type": "transform",
+          "id": "chat-b1-l1-e04",
+          "stage": "practise",
+          "instruction": "Riscrivi il messaggio con le parole intere.",
+          "source": "nn vengo xké lavoro",
+          "cue": "Scrivi tutto per intero.",
+          "answers": [
+            "Non vengo perché lavoro.",
+            "Non vengo, perché lavoro."
+          ],
+          "explanation": "Nn, non. Xké, perché. A teacher's hair turns white, but everybody understands."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "chat-b1-l1-e05",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Quale messaggio va bene per la proprietaria di casa?",
+          "options": [
+            "Buongiorno signora, il bagno perde ancora. Quando può venire qualcuno?",
+            "cmq il bagno perde, xké nn viene nessuno??",
+            "Signoraaa il bagnooo ahah"
+          ],
+          "answer": 0,
+          "explanation": "Whole words, a greeting, one clear question. Friends get the rest."
+        },
+        {
+          "type": "reading",
+          "id": "chat-b1-l1-e06",
+          "stage": "practise",
+          "instruction": "Leggi e rispondi.",
+          "title": "Una mattina in chat",
+          "passage": "Giulia: sei sveglio??\nDario: no\nGiulia: ahah cretino. cmq ho perso le chiavi\nDario: di nuovo\nGiulia: eh\nDario: guarda nel frigo\nGiulia: ma figurati se\nGiulia: …\nGiulia: erano nel frigo\nDario: visto?\nGiulia: nn dirlo a nessuno\nDario: l'ho già scritto nel gruppo",
+          "questions": [
+            {
+              "question": "Che cosa risponde Giulia quando scrive «eh»?",
+              "options": [
+                "Chiede di ripetere.",
+                "Si arrabbia con Dario.",
+                "Ammette che è vero."
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Giulia non finisce la frase «ma figurati se»?",
+              "options": [
+                "Ha trovato le chiavi.",
+                "Ha finito la batteria.",
+                "Non vuole più parlare."
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa ha fatto Dario alla fine?",
+              "options": [
+                "Lo ha raccontato a tutti.",
+                "Ha mantenuto il segreto.",
+                "Ha nascosto le chiavi."
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l1-e07",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Sono in riunione, ti scrivo ___ esco.",
+          "answers": [
+            "appena",
+            "quando"
+          ],
+          "explanation": "Appena esco: as soon as I'm out."
+        },
+        {
+          "type": "listen_transcribe",
+          "id": "chat-b1-l1-e08",
+          "stage": "practise",
+          "instruction": "Ascolta e scrivi.",
+          "audioText": "Comunque non ti preoccupare, ci penso io.",
+          "answers": [
+            "Comunque non ti preoccupare, ci penso io."
+          ],
+          "explanation": "Comunque: anyway. Ci penso io: leave it to me."
+        },
+        {
+          "type": "free_write",
+          "id": "chat-b1-l1-e09",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Un'amica ti scrive: «cmq sabato poi che si fa?? nn ho capito niente». Rispondi con due o tre messaggi brevi: dove, quando, che cosa deve portare.",
+          "minWords": 15,
+          "checklist": [
+            "Ho detto dove e quando",
+            "Ho detto che cosa portare",
+            "Il tono è da amici"
+          ],
+          "modelAnswer": "Ahah, tranquilla, neanche io! Allora: sabato alle otto da Marco. Tu porta il dolce, io porto il vino. Se fai tardi scrivimi, che ti aspettiamo."
+        }
+      ]
+    },
+    {
+      "id": "chat-b1-l2",
+      "title": "Il gruppo",
+      "minutes": 10,
+      "goal": "You can survive an Italian group chat: say yes or no, propose a day and leave without a drama.",
+      "takeaway": "Ci sono. Non ci sono. Two words are enough, and they save forty messages.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l2-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il verbo.",
+          "sentence": "Domani sera ___ (esserci, io) anch'io!",
+          "answers": [
+            "ci sono",
+            "ci sarò"
+          ],
+          "explanation": "Esserci: ci sono, I'll be there."
+        },
+        {
+          "type": "grammar_note",
+          "id": "chat-b1-l2-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Sopravvivere al gruppo",
+          "body": "| | |\n|---|---|\n| ==Ci sono!== | I'm in |\n| ==Io passo.== | I'll skip it |\n| ==Per me va bene tutto.== | anything's fine |\n| ==Mi adeguo.== | I'll go along |\n| ==Ragazzi, si decide?== | shall we decide? |\n| ==Scusate, ho sbagliato chat!== | wrong chat, sorry! |\n\n**Ragazzi** is for everybody, also at sixty.\n\n> **Per me va bene tutto**, written by eight people, is why nobody ever eats.",
+          "examples": [
+            {
+              "it": "Ragazzi, giovedì chi c'è?",
+              "en": "Guys, who's in on Thursday?"
+            },
+            {
+              "it": "Io passo, sono a pezzi.",
+              "en": "I'll skip it, I'm shattered."
+            },
+            {
+              "it": "Facciamo alle otto e non se ne parla più.",
+              "en": "Let's say eight and that's that."
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "chat-b1-l2-e03",
+          "stage": "practise",
+          "instruction": "Verrà o non verrà?",
+          "buckets": [
+            "ci sarà",
+            "non ci sarà"
+          ],
+          "items": [
+            {
+              "text": "Presente!",
+              "bucket": 0
+            },
+            {
+              "text": "Io passo, ragazzi.",
+              "bucket": 1
+            },
+            {
+              "text": "Ci sto!",
+              "bucket": 0
+            },
+            {
+              "text": "Stavolta mi sa di no.",
+              "bucket": 1
+            },
+            {
+              "text": "Contatemi!",
+              "bucket": 0
+            },
+            {
+              "text": "Magari la prossima.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Mi sa di no: I don't think so. Magari la prossima: a friendly no."
+        },
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l2-e04",
+          "stage": "practise",
+          "instruction": "Completa con una parola.",
+          "sentence": "Siamo in sei. Se vieni anche tu, ___ siamo in sette.",
+          "answers": [
+            "allora",
+            "poi"
+          ],
+          "explanation": "Allora ties the two halves together: then we're seven."
+        },
+        {
+          "type": "listen_choose",
+          "id": "chat-b1-l2-e05",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Hai visto il gruppo? — Cento messaggi. — E allora, a che ora ci vediamo? — Boh. Ho letto della cugina di Fabio, di un gatto e di una ricetta. L'ora non c'è.",
+          "question": "Che cosa non hanno ancora deciso?",
+          "options": [
+            "L'ora dell'appuntamento.",
+            "Il regalo per la cugina.",
+            "Chi porta il gatto."
+          ],
+          "answer": 0,
+          "explanation": "A hundred messages and no time. That's a healthy Italian group."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "chat-b1-l2-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Nel gruppo tutti scrivono «per me va bene tutto». Quale messaggio aiuta di più?",
+          "options": [
+            "Allora facciamo da Gino alle otto. Chi c'è?",
+            "Anche per me va bene tutto!",
+            "Ma perché nessuno decide mai niente qui?"
+          ],
+          "answer": 0,
+          "explanation": "A place, an hour and a question that takes one word to answer."
+        },
+        {
+          "type": "transform",
+          "id": "chat-b1-l2-e07",
+          "stage": "practise",
+          "instruction": "Dillo in chat, più breve.",
+          "source": "Vengo anch'io alla cena.",
+          "cue": "Rispondi con «esserci».",
+          "answers": [
+            "Ci sono anch'io.",
+            "Ci sono anche io.",
+            "Ci sarò anch'io.",
+            "Ci sono anch'io alla cena."
+          ],
+          "explanation": "Ci sono replaces the whole sentence."
+        },
+        {
+          "type": "shadow",
+          "id": "chat-b1-l2-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ragazzi, si decide? Facciamo alle otto da Gino.",
+          "translation": "Guys, shall we decide? Let's say eight at Gino's."
+        },
+        {
+          "type": "roleplay",
+          "id": "chat-b1-l2-e09",
+          "stage": "use",
+          "partnerVoice": "woman",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un'amica ti telefona perché nel gruppo nessuno decide.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Aiuto. Sono duecento messaggi e non sappiamo ancora dove si mangia!"
+            },
+            {
+              "speaker": "you",
+              "text": "Lo so, sto impazzendo anch'io. Decidiamo noi due?",
+              "hint": "Di' che sei d'accordo e proponi di decidere.",
+              "keywords": [
+                "decidiamo|decido|noi|anch'io|impazzendo|lo so|vero|basta"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sì, ti prego. Allora: pizza o cinese?"
+            },
+            {
+              "speaker": "you",
+              "text": "Pizza, da Gino, alle otto.",
+              "hint": "Proponi un posto e un'ora.",
+              "keywords": [
+                "pizza|cinese|da",
+                "otto|sette|nove|mezza|alle|ore"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Perfetto. E se poi qualcuno dice che non gli va bene?"
+            },
+            {
+              "speaker": "you",
+              "text": "Hanno scritto tutti che va bene tutto. Adesso si arrangiano!",
+              "hint": "Rispondi con una battuta.",
+              "keywords": [
+                "tutti|tutto|bene|arrangiano|peccato|tardi|pazienza|prossima|scritto|dice"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ahah, giusto! Lo scrivi tu nel gruppo? Se lo scrivo io, ricominciano."
+            }
+          ],
+          "explanation": "Decidiamo noi due? That's how every group in Italy is really run."
+        },
+        {
+          "type": "speak_respond",
+          "id": "chat-b1-l2-e10",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Racconta di un gruppo in cui sei: chi c'è, di che cosa si parla e che cosa ti fa ridere o ti dà fastidio.",
+          "keywords": [
+            "gruppo|chat|messaggi",
+            "scrive|scrivono|parla|parliamo|manda|mandano|risponde",
+            "ridere|fastidio|piace|bello|troppo|simpatico|simpatica|divertente"
+          ],
+          "modelAnswer": "Sono in un gruppo con i miei cugini, si chiama «Domenica dalla nonna», anche se la nonna il telefono non ce l'ha. Mio cugino manda ogni mattina la foto del suo caffè, e mia cugina risponde sempre con una faccina che dorme. Mi danno fastidio i messaggi a mezzanotte, però quando uno di noi ha un problema rispondono tutti in due minuti. Per questo non lo silenzio mai. Quasi mai."
+        }
+      ]
+    },
+    {
+      "id": "chat-b1-l3",
+      "title": "Ti mando un vocale",
+      "minutes": 10,
+      "goal": "You can record a voice message that gets to the point, and make sense of the ones that don't.",
+      "takeaway": "Say first what it's about, then the story. And apologise if it's over a minute.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l3-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il gerundio.",
+          "sentence": "Ti sto ___ (mandare) un vocale, aspetta.",
+          "answers": [
+            "mandando"
+          ],
+          "explanation": "Sto + gerundio: sto mandando."
+        },
+        {
+          "type": "grammar_note",
+          "id": "chat-b1-l3-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Un vocale che si ascolta",
+          "body": "1. **Chi e perché**: ==Ciao, sono io. Ti chiamo per sabato.==\n2. **La cosa**: ==In pratica, non trovo i biglietti.==\n3. **Che cosa vuoi**: ==Mi fai sapere entro stasera?==\n\n| riempitivi | |\n|---|---|\n| ==praticamente, in pratica== | basically |\n| ==niente…== | so, anyway |\n| ==cioè== | I mean |\n\n> **Niente** at the start of a story means the story is about to begin.",
+          "examples": [
+            {
+              "it": "Scusa il vocale lungo!",
+              "en": "Sorry about the long voice message!"
+            },
+            {
+              "it": "Niente, volevo solo dirti che ho trovato casa.",
+              "en": "So, I just wanted to tell you I've found a flat."
+            },
+            {
+              "it": "Ti ascolto dopo, adesso sono in treno.",
+              "en": "I'll listen later, I'm on the train now."
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "chat-b1-l3-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ciao Bea, scusa il vocale. Niente, ieri sono andata da quel dottore, sai, quello di mia sorella, che poi mia sorella ha cambiato lavoro, te l'ho detto? Vabbè. Insomma, sabato non posso. Facciamo domenica? Fammi sapere!",
+          "question": "Che cosa vuole dire questo messaggio?",
+          "options": [
+            "Sua sorella ha trovato lavoro.",
+            "Vuole spostare l'appuntamento.",
+            "Cerca un nuovo dottore."
+          ],
+          "answer": 1,
+          "explanation": "Insomma announces the point. Everything before it was the weather."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "chat-b1-l3-e04",
+          "stage": "practise",
+          "instruction": "A che cosa serve la frase?",
+          "buckets": [
+            "comincia il racconto",
+            "arriva al punto"
+          ],
+          "items": [
+            {
+              "text": "Niente, ieri ero al mercato…",
+              "bucket": 0
+            },
+            {
+              "text": "Insomma, mi serve la macchina.",
+              "bucket": 1
+            },
+            {
+              "text": "Allora, non sai che cosa è successo.",
+              "bucket": 0
+            },
+            {
+              "text": "Morale: non vengo.",
+              "bucket": 1
+            },
+            {
+              "text": "In poche parole, ho vinto io.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Morale, in poche parole, insomma: prick up your ears, here comes the point."
+        },
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l3-e05",
+          "stage": "practise",
+          "instruction": "Completa con il verbo.",
+          "sentence": "Ti ___ per dirti che i biglietti li ho presi io.",
+          "answers": [
+            "chiamo",
+            "scrivo"
+          ],
+          "explanation": "Ti chiamo per, ti scrivo per + infinito: the reason, right at the start."
+        },
+        {
+          "type": "listen_order",
+          "id": "chat-b1-l3-e06",
+          "stage": "practise",
+          "instruction": "Ascolta e rimetti in ordine il vocale.",
+          "question": "Ascolta le frasi e toccale nell'ordine giusto.",
+          "sentences": [
+            "Ciao Marta, sono io, ti rubo un minuto.",
+            "Praticamente il treno di domani è cancellato.",
+            "Potremmo andare in macchina con Luca.",
+            "Fammi sapere entro le nove, un bacio!"
+          ],
+          "explanation": "Hello, the thing, the idea, the question. Ti rubo un minuto: I'm stealing a minute of your time."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "chat-b1-l3-e07",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Un amico ti manda un vocale di sette minuti mentre lavori. Che cosa gli scrivi?",
+          "options": [
+            "Sono al lavoro, lo ascolto dopo! È urgente?",
+            "Sei impossibile, non lo ascolto.",
+            "Ok."
+          ],
+          "answer": 0,
+          "explanation": "It says when, and it asks the only thing that matters. A bare Ok would be cold."
+        },
+        {
+          "type": "shadow",
+          "id": "chat-b1-l3-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Niente, volevo solo dirti che ci vediamo alle nove.",
+          "translation": "So, I just wanted to tell you that we're meeting at nine."
+        },
+        {
+          "type": "speak_respond",
+          "id": "chat-b1-l3-e09",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Registra un vocale per un'amica: il ristorante di stasera è chiuso. Di' subito che cosa è successo, proponi un'altra idea e chiedi una risposta.",
+          "keywords": [
+            "ciao|ehi|senti",
+            "chiuso|chiusa|problema|purtroppo|ristorante",
+            "potremmo|possiamo|andiamo|facciamo|che ne dici|altro",
+            "sapere|dimmi|rispondi|scrivimi|va bene"
+          ],
+          "modelAnswer": "Ciao Marta, sono io! Allora, piccolo problema: il ristorante stasera è chiuso, l'ho appena visto sul loro sito. Potremmo andare dal greco vicino al cinema, che non è male e non serve prenotare. Che ne dici? Fammi sapere entro le sei, così avviso gli altri. Un bacio, ciao, ciao!"
+        },
+        {
+          "type": "free_write",
+          "id": "chat-b1-l3-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Riassumi in due frasi per il gruppo il vocale di un amico: ha perso il treno, arriva alle nove, chiede di ordinare per lui una margherita.",
+          "minWords": 12,
+          "checklist": [
+            "Ho detto che arriva tardi",
+            "Ho detto che cosa vuole mangiare",
+            "Sono al massimo due frasi"
+          ],
+          "modelAnswer": "Marco ha perso il treno e arriva alle nove. Dice di ordinargli una margherita!"
+        }
+      ]
+    },
+    {
+      "id": "chat-b1-l4",
+      "title": "Il punto che gela",
+      "minutes": 10,
+      "goal": "You can hear the tone of a written message, soften your own and repair one that went wrong.",
+      "takeaway": "Ok, ok! and ok. are three different answers. When in doubt, add a word or ring.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l4-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa con il congiuntivo.",
+          "sentence": "Pensavo che tu ___ (essere) arrabbiata.",
+          "answers": [
+            "fossi"
+          ],
+          "explanation": "Pensavo che + congiuntivo imperfetto: fossi."
+        },
+        {
+          "type": "grammar_note",
+          "id": "chat-b1-l4-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Tre lettere, tre toni",
+          "body": "| | come suona |\n|---|---|\n| ==ok!== | contento |\n| ==ok== | normale |\n| ==ok.== | freddo |\n| ==okk, okok== | allegro |\n| ==va bene…== | non va bene |\n| ==come vuoi== | non sono d'accordo |\n\nTo soften: **dai, figurati, tranquilla, quando puoi**.\n\n> **Come vuoi**, with no smile after it, has ended engagements.",
+          "examples": [
+            {
+              "it": "Figurati, quando puoi!",
+              "en": "No worries, whenever you can!"
+            },
+            {
+              "it": "Va bene… come vuoi.",
+              "en": "Fine… as you like."
+            },
+            {
+              "it": "Scusa, riletto sembra freddo: scherzavo!",
+              "en": "Sorry, on rereading it sounds cold: I was joking!"
+            }
+          ]
+        },
+        {
+          "type": "sort_buckets",
+          "id": "chat-b1-l4-e03",
+          "stage": "practise",
+          "instruction": "Che cosa si sente dietro le parole?",
+          "buckets": [
+            "tutto bene",
+            "c'è un problema"
+          ],
+          "items": [
+            {
+              "text": "Ma certo, dai!",
+              "bucket": 0
+            },
+            {
+              "text": "Fai come vuoi.",
+              "bucket": 1
+            },
+            {
+              "text": "Tranquilla, figurati!",
+              "bucket": 0
+            },
+            {
+              "text": "Ok.",
+              "bucket": 1
+            },
+            {
+              "text": "Se lo dici tu.",
+              "bucket": 1
+            },
+            {
+              "text": "Volentieri!",
+              "bucket": 0
+            }
+          ],
+          "explanation": "Se lo dici tu: if you say so. It never means yes."
+        },
+        {
+          "type": "listen_choose",
+          "id": "chat-b1-l4-e04",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Leggi un po'. — «Va bene, fai come vuoi.» — E allora? Ha detto che va bene. — No, no. Guarda: c'è il punto. — Quale punto? — Alla fine. Lei il punto non lo mette mai. — Chiamala.",
+          "question": "Perché pensano che lei sia arrabbiata?",
+          "options": [
+            "Non ha ancora risposto.",
+            "Ha scritto un messaggio troppo lungo.",
+            "Ha messo un punto alla fine."
+          ],
+          "answer": 2,
+          "explanation": "Between friends a full stop is a door closing."
+        },
+        {
+          "type": "transform",
+          "id": "chat-b1-l4-e05",
+          "stage": "practise",
+          "instruction": "Rendi il messaggio più gentile.",
+          "source": "Mandami la foto.",
+          "cue": "Quando puoi…",
+          "answers": [
+            "Quando puoi, mi mandi la foto?",
+            "Quando puoi mi mandi la foto?",
+            "Quando puoi, mandami la foto.",
+            "Quando puoi mandami la foto.",
+            "Quando puoi, mi manderesti la foto?"
+          ],
+          "explanation": "Quando puoi and a question mark: the same request, and a different morning."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "chat-b1-l4-e06",
+          "stage": "practise",
+          "instruction": "Scegli la risposta giusta.",
+          "prompt": "Hai scritto «Ok.» e l'amico ci è rimasto male. Che cosa scrivi?",
+          "options": [
+            "Sei troppo sensibile, sai?",
+            "Ma no, scrivevo di corsa! Che bella notizia!",
+            "Ok ok ok ok."
+          ],
+          "answer": 1,
+          "explanation": "Say why, then say the thing that was missing."
+        },
+        {
+          "type": "gap_fill",
+          "id": "chat-b1-l4-e07",
+          "stage": "practise",
+          "instruction": "Completa con un aggettivo.",
+          "sentence": "Scusa, non volevo essere ___: scrivevo con una mano sola!",
+          "answers": [
+            "freddo",
+            "fredda",
+            "scortese",
+            "antipatico",
+            "antipatica"
+          ],
+          "explanation": "Freddo, fredda: cold. Cooler than scortese, rude."
+        },
+        {
+          "type": "shadow",
+          "id": "chat-b1-l4-e08",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Ma no, figurati! Scrivevo di corsa.",
+          "translation": "Not at all, don't worry! I was writing in a rush."
+        },
+        {
+          "type": "roleplay",
+          "id": "chat-b1-l4-e09",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Un amico ti telefona: il tuo messaggio gli è sembrato strano.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Ciao. Senti, ma ce l'hai con me?"
+            },
+            {
+              "speaker": "you",
+              "text": "Io? No! Perché?",
+              "hint": "Mostra che ti sorprende e chiedi perché.",
+              "keywords": [
+                "no|perché|io|figurati|macché|assolutamente|cosa"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Mah, ti ho scritto che ho trovato lavoro e mi hai risposto «ok.»"
+            },
+            {
+              "speaker": "you",
+              "text": "Scusa! Ero in autobus e scrivevo di corsa. È una notizia bellissima!",
+              "hint": "Spiega e fai i complimenti.",
+              "keywords": [
+                "scusa|scusami|corsa|autobus|lavoro|riunione",
+                "bellissima|bello|bella|contento|contenta|felice|bravo|complimenti|auguri"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Ah, ecco! Io stavo già cercando che cosa avevo fatto."
+            },
+            {
+              "speaker": "you",
+              "text": "Niente! Anzi, stasera festeggiamo. Offro io.",
+              "hint": "Rassicuralo e proponi qualcosa.",
+              "keywords": [
+                "festeggiamo|festeggiare|offro|stasera|cena|bere|brindiamo|birra|vediamo"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Volentieri! E stavolta rispondi con un punto esclamativo."
+            }
+          ],
+          "explanation": "He rang. That's the lesson: when a message sounds strange, a voice repairs it in ten seconds."
+        },
+        {
+          "type": "free_write",
+          "id": "chat-b1-l4-e10",
+          "stage": "use",
+          "instruction": "Scrivi.",
+          "prompt": "Un'amica ti ha scritto: «Va bene, fai come vuoi.» Hai annullato la vostra cena. Rispondile: chiedi scusa, spiega in una frase e proponi un'altra sera.",
+          "minWords": 25,
+          "checklist": [
+            "Ho chiesto scusa",
+            "Ho dato una sola ragione",
+            "Ho proposto un giorno",
+            "Il tono è caldo"
+          ],
+          "modelAnswer": "Hai ragione, scusami. Ti ho avvisata tardi e ci tenevi. Mi hanno chiamato dal lavoro e non ho saputo dire di no. Facciamo giovedì? Cucino io, e il dolce lo scegli tu."
+        }
+      ]
+    }
+  ]
+}

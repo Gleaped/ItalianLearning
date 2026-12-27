@@ -123,6 +123,19 @@ class AppContainer(context: Context) {
     val words: com.gleaped.italianlearning.data.words.WordUseRepository by lazy {
         com.gleaped.italianlearning.data.words.WordUseRepository(appContext, dictionary, writing, learning)
     }
+    /** The moments of "La tua vita in italiano" and the ones that have happened. */
+    val life: com.gleaped.italianlearning.data.life.LifeRepository by lazy { com.gleaped.italianlearning.data.life.LifeRepository(appContext) }
+    /** The learner's own stories. */
+    val stories: com.gleaped.italianlearning.data.life.StoryRepository by lazy { com.gleaped.italianlearning.data.life.StoryRepository(appContext) }
+    /** A text file among the assets. Reads from disk: not on the main thread. */
+    fun asset(path: String): String = appContext.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
+
+    /** The stories with choices. */
+    val bivi: com.gleaped.italianlearning.data.life.BivioRepository by lazy { com.gleaped.italianlearning.data.life.BivioRepository(appContext) }
+    /** Who writes to the learner, and the answers. */
+    val posta: com.gleaped.italianlearning.data.life.PostaRepository by lazy { com.gleaped.italianlearning.data.life.PostaRepository(appContext) }
+    /** What the learner could not say, and the sentences to find it in. */
+    val gaps: com.gleaped.italianlearning.data.life.GapRepository by lazy { com.gleaped.italianlearning.data.life.GapRepository(appContext) }
     val papers: PaperRepository by lazy { PaperRepository(appContext) }
     val backup: BackupRepository by lazy { BackupRepository(database, writing, settings, appContext.filesDir, com.gleaped.italianlearning.data.writing.Drafts(appContext)) }
     val snapshots: com.gleaped.italianlearning.data.backup.SnapshotStore by lazy {

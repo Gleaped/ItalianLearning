@@ -117,6 +117,13 @@ fun PracticeHubScreen(
     onDiary: () -> Unit,
     onFormal: () -> Unit = {},
     onFluency: () -> Unit = {},
+    onStories: () -> Unit = {},
+    onSay: () -> Unit = {},
+    onPosta: () -> Unit = {},
+    onADue: () -> Unit = {},
+    onPensieri: () -> Unit = {},
+    onFornelli: () -> Unit = {},
+    onBivio: () -> Unit = {},
     onReactions: () -> Unit = {},
     onAsking: () -> Unit = {},
     onDescribe: () -> Unit = {},
@@ -179,12 +186,16 @@ fun PracticeHubScreen(
                 ),
             )
         }
+        add(Drill("Le tue storie", "What people always ask you, until you can tell it without the page", "5 min", onStories, ON_YOUR_OWN))
+        add(Drill("A due", "An Italian beside you? Games for two, with one phone", "20 min", onADue, WITH_SOMEBODY))
+        add(Drill("Tra te e te", "Think in Italian about what is around you, without a sound if you like", "2 min", onPensieri, ON_YOUR_OWN))
+        add(Drill("Come si dice…?", "Find how to say a whole sentence, and keep it", "", onSay, READY_WORDS))
         add(Drill("Una frase tua", "Words you know but don't use yet, in a sentence about you", "4 min", onOwnSentence, ON_YOUR_OWN))
         add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency, ON_YOUR_OWN))
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk, ON_YOUR_OWN))
     }
     val readListen = buildList {
-        o?.nextEpisode?.let { e -> add(Drill("La chiave di ottone: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
+        o?.nextEpisode?.let { e -> add(Drill("${e.series}: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Dal vivo", "People talking in a bar, on the phone, in a station", "4 min", onLive))
@@ -194,6 +205,8 @@ fun PracticeHubScreen(
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
         add(Drill("Che hanno detto?", "Point the microphone at Italian you can't follow and read it", "", onOverheard))
         add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
+        add(Drill("Al bivio", "Stories that ask you what to do next", "5 min", onBivio))
+        add(Drill("Ai fornelli", "Cook a real dish while somebody tells you in Italian what to do", "30 min", onFornelli))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }
@@ -247,6 +260,7 @@ fun PracticeHubScreen(
         addAll(suited.filter { it.first != DailyDrill.LIVE && it.first != DailyDrill.SMALL }.map { it.second })
     }
     val writing = listOf(
+        Drill("La posta", "Messages from people who wait for your answer", "3 min", onPosta),
         Drill("Diario", "Today's question, in three sentences", "5 min", onDiary),
         Drill("I miei testi", "Everything you have written, with its model answer", "", onTexts),
     )

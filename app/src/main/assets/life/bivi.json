@@ -1,0 +1,859 @@
+{
+ "stories": [
+  {
+   "id": "gatto",
+   "title": "Il gatto alla finestra",
+   "english": "A black cat with a red collar comes in",
+   "level": "A1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "È sera. Sei a casa. Senti un rumore alla finestra. Apri. C'è un gatto nero con gli occhi verdi.\n\nIl gatto entra e va in cucina. Ha un collare rosso. Sul collare c'è un nome: «Napoleone».",
+     "choices": [
+      {
+       "it": "Do al gatto un po' di latte.",
+       "to": "latte"
+      },
+      {
+       "it": "Chiedo al vicino: «È Suo?»",
+       "to": "vicino"
+      },
+      {
+       "it": "Apro la porta: «Ciao, Napoleone!»",
+       "to": "strada"
+      }
+     ]
+    },
+    {
+     "id": "latte",
+     "text": "Il gatto guarda il latte. Poi guarda te. Non beve.\n\nVa davanti al frigorifero e dice: «Miao.» Apri il frigorifero. Ci sono del formaggio, due uova e un po' di pesce.",
+     "choices": [
+      {
+       "it": "Gli do il pesce.",
+       "to": "pesce"
+      },
+      {
+       "it": "Gli do il formaggio.",
+       "to": "formaggio"
+      }
+     ]
+    },
+    {
+     "id": "vicino",
+     "text": "Il vicino si chiama Bruno. Apre la porta. Ha in mano una fotografia.\n\n«Un gatto nero? No, io ho un cane.» Poi guarda bene. «Ma questo è il gatto della pizzeria! Si chiama Napoleone. La signora Carmela lo cerca da ieri!»",
+     "choices": [
+      {
+       "it": "Vado in pizzeria con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "Prima gli do da mangiare.",
+       "to": "latte"
+      }
+     ]
+    },
+    {
+     "id": "strada",
+     "text": "Il gatto esce, ma non va via. Si siede sulle scale e ti guarda. «Miao.» Scende due scale e ti guarda ancora. «Miao!»\n\nVuole andare in un posto. E vuole andare con te.",
+     "choices": [
+      {
+       "it": "Prendo la giacca e vado con lui.",
+       "to": "segui"
+      },
+      {
+       "it": "Fa freddo. Torno in casa.",
+       "to": "casa"
+      }
+     ]
+    },
+    {
+     "id": "pesce",
+     "text": "Napoleone mangia tutto il pesce. È molto contento. Poi va sul tuo letto e dorme.\n\nAlle undici suona il telefono. È Bruno, il vicino: «Hai un gatto nero in casa? È della pizzeria! La signora Carmela piange da ieri!»",
+     "choices": [
+      {
+       "it": "Vado in pizzeria adesso, con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "«Domani. Adesso il gatto dorme.»",
+       "to": "domani"
+      }
+     ]
+    },
+    {
+     "id": "formaggio",
+     "text": "Il gatto mangia il formaggio. Tutto. Poi mangia anche il tuo pane.\n\nAdesso tu non hai la cena. Napoleone va alla porta e ti guarda: «Miao.» Forse conosce un ristorante?",
+     "choices": [
+      {
+       "it": "Vado con lui.",
+       "to": "segui"
+      },
+      {
+       "it": "Mangio due uova e vado a letto.",
+       "to": "domani"
+      }
+     ]
+    },
+    {
+     "id": "segui",
+     "text": "Il gatto cammina davanti a te. A destra, poi a sinistra, poi sempre dritto. Conosce bene la città!\n\nArrivate in una piazza piccola. C'è una pizzeria con una luce gialla. Il gatto va alla porta e aspetta.",
+     "choices": [
+      {
+       "it": "Entro con il gatto.",
+       "to": "pizzeria"
+      },
+      {
+       "it": "Guardo dalla finestra.",
+       "to": "finestra"
+      }
+     ]
+    },
+    {
+     "id": "finestra",
+     "text": "Dentro ci sono dieci tavoli, ma non c'è nessuno. Una signora è seduta da sola. Ha una fotografia di un gatto nero. Piange.\n\nIl gatto guarda la signora. Poi guarda te.",
+     "choices": [
+      {
+       "it": "Apro la porta e dico: «Signora! È qui!»",
+       "to": "pizzeria"
+      }
+     ]
+    },
+    {
+     "id": "casa",
+     "text": "Chiudi la porta. Il gatto resta fuori. Guardi la TV, ma pensi al gatto.\n\nDopo dieci minuti apri la porta. Il gatto non c'è più. Sulle scale c'è il collare rosso. Dentro c'è un numero di telefono.",
+     "choices": [
+      {
+       "it": "Telefono.",
+       "to": "telefono"
+      }
+     ]
+    },
+    {
+     "id": "pizzeria",
+     "text": "«Napoleone!» La signora Carmela prende il gatto e lo bacia. Poi bacia anche te.\n\n«Che cosa mangi? Una margherita? Due? Per te è gratis. Sempre!»\n\nMangi una pizza buonissima. Napoleone dorme sotto il tuo tavolo.",
+     "ending": "Pizza gratis"
+    },
+    {
+     "id": "domani",
+     "text": "La mattina il gatto non c'è. La finestra è aperta. Sul tavolo c'è una cosa: un pesce! Un pesce piccolo e fresco. Per te.\n\nLa sera, alla stessa ora, senti un rumore alla finestra. «Miao.»\n\nAdesso Napoleone ha due case.",
+     "ending": "Due case"
+    },
+    {
+     "id": "telefono",
+     "text": "«Pronto? Qui è la pizzeria Da Carmela.»\n\n«Buonasera, signora. Ho il collare del Suo gatto.»\n\n«Napoleone? È qui! È arrivato adesso! Ma chi è Lei?»\n\nParlate per mezz'ora. Al telefono! In italiano! Alla fine la signora dice: «Domani sera vieni a mangiare da noi. Napoleone ti aspetta.»",
+     "ending": "Mezz'ora al telefono"
+    }
+   ]
+  },
+  {
+   "id": "pacco",
+   "title": "Il pacco del terzo piano",
+   "english": "A parcel that isn't yours, and it ticks",
+   "level": "A2",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "È sabato mattina. Suonano alla porta. Un ragazzo ti dà un pacco e va via di corsa. Il pacco è grande e leggero. Fa un piccolo rumore: tic, tic, tic.\n\nLeggi il nome: «Signora Fanti, terzo piano». Tu abiti al secondo.",
+     "choices": [
+      {
+       "it": "Porto subito il pacco al terzo piano.",
+       "to": "scale"
+      },
+      {
+       "it": "Prima ascolto bene: che cosa fa tic tic?",
+       "to": "ascolta"
+      }
+     ]
+    },
+    {
+     "id": "ascolta",
+     "text": "Metti l'orecchio sul pacco. Tic, tic, tic. È un orologio? E poi un altro rumore, molto piccolo: «Cu.»\n\nAspetti. Niente. Poi ancora: «Cu.»\n\nSulla scatola c'è una scritta piccola: «Fragile. Non aprire prima del 12.» Oggi è il 10.",
+     "choices": [
+      {
+       "it": "Vado al terzo piano. Non è il mio pacco!",
+       "to": "scale"
+      },
+      {
+       "it": "Apro un po' la scatola. Solo un po'.",
+       "to": "apri"
+      }
+     ]
+    },
+    {
+     "id": "apri",
+     "text": "Apri la scatola piano piano. Dentro c'è un orologio a cucù, vecchio e molto bello. L'uccellino di legno esce, ti guarda e dice: «Cu.» Poi non torna più dentro.\n\nAdesso l'orologio non fa più tic. Silenzio.\n\nC'è anche un biglietto: «Per Lidia. Cinquant'anni insieme. Tuo Aldo.»",
+     "choices": [
+      {
+       "it": "Vado dalla signora Fanti e le dico tutto.",
+       "to": "verita"
+      },
+      {
+       "it": "Chiudo la scatola e cerco un orologiaio.",
+       "to": "orologiaio"
+      }
+     ]
+    },
+    {
+     "id": "scale",
+     "text": "Sali al terzo piano e suoni. Apre un signore anziano, in pigiama. Vede il pacco e diventa tutto rosso.\n\n«Shh!» dice. «Mia moglie è in cucina! È un regalo per lei. Lunedì sono cinquant'anni di matrimonio. In casa non c'è un posto segreto: lei trova sempre tutto.»\n\nDalla cucina, una voce: «Aldo, chi è?»",
+     "choices": [
+      {
+       "it": "«Buongiorno, signora! Cerco un po' di zucchero!»",
+       "to": "zucchero"
+      },
+      {
+       "it": "«Posso tenere io il pacco fino a lunedì.»",
+       "to": "segreto"
+      }
+     ]
+    },
+    {
+     "id": "zucchero",
+     "text": "La signora Lidia arriva con lo zucchero, il caffè e tre biscotti. «Si sieda! Lei è del secondo piano, vero? Non parliamo mai!»\n\nParlate per un'ora: dei suoi figli, del suo giardino, di un viaggio in treno nel 1974. Il signor Aldo, intanto, sta in piedi davanti al pacco e non si muove.\n\n«Aldo,» dice lei «che cosa c'è dietro di te?»",
+     "choices": [
+      {
+       "it": "«È mio! È un orologio per la mia cucina.»",
+       "to": "bugia"
+      },
+      {
+       "it": "Guardo il signor Aldo e non dico niente.",
+       "to": "scoperto"
+      }
+     ]
+    },
+    {
+     "id": "segreto",
+     "text": "Il signor Aldo ti stringe la mano forte. «Grazie! Lunedì alle otto, va bene?»\n\nPer due giorni il pacco sta sotto il tuo letto. Tic, tic, tic. La notte dormi poco. Domenica sera pensi: e se l'orologio è rotto? Non fa cucù da ieri.",
+     "choices": [
+      {
+       "it": "Apro il pacco e guardo.",
+       "to": "apri"
+      },
+      {
+       "it": "Non lo tocco. Lunedì è domani.",
+       "to": "lunedi"
+      }
+     ]
+    },
+    {
+     "id": "bugia",
+     "text": "«Un orologio!» dice la signora Lidia. «Che bello! Mio padre aveva un orologio a cucù. Io ero bambina e parlavo con l'uccellino.»\n\nIl signor Aldo ti guarda. Ha gli occhi lucidi.\n\nPorti il pacco a casa tua. La sera il signor Aldo suona alla tua porta: «Sa una cosa? Quell'orologio è proprio il suo. L'ho cercato per tre anni.»",
+     "choices": [
+      {
+       "it": "Teniamo il segreto fino a lunedì.",
+       "to": "lunedi"
+      },
+      {
+       "it": "«Allora non aspettiamo! Andiamo su adesso.»",
+       "to": "scoperto"
+      }
+     ]
+    },
+    {
+     "id": "verita",
+     "text": "La signora Lidia apre la porta. Tu dici: «Mi scusi. Questo pacco è per Lei. L'ho aperto, e adesso l'orologio non funziona.»\n\nLei guarda l'uccellino. Lo prende con due dita, lo gira e lo spinge piano. «Cucù!» Tic, tic, tic.\n\n«Bisogna fare così» dice. «Lo so da quando avevo sei anni. Era di mio padre.» Poi ride e piange insieme.\n\nIl signor Aldo arriva in pigiama: «Ma era per lunedì!»",
+     "ending": "Il cucù torna a casa"
+    },
+    {
+     "id": "orologiaio",
+     "text": "L'orologiaio ha un negozio piccolo e gli occhiali sul naso. Guarda l'orologio e sorride.\n\n«Ma questo l'ho venduto io, a un signore molto simpatico! Non è rotto. L'uccellino vuole una mano.» Lo spinge piano: «Cucù!»\n\n«Quant'è?» chiedi.\n\n«Niente. Ma mi racconti com'è andata, lunedì.»\n\nLunedì alle otto lasci il pacco davanti alla porta del terzo piano, suoni e scappi. Dalle scale senti una risata, e poi: cucù, cucù, cucù.",
+     "ending": "Un amico segreto"
+    },
+    {
+     "id": "lunedi",
+     "text": "Lunedì alle otto il signor Aldo prende il pacco. Alle nove suonano alla tua porta: è la signora Lidia, con un vestito blu e una torta.\n\n«Lei ha dormito due notti con il mio orologio» dice. «Adesso viene a cena da noi.»\n\nA tavola siete in dodici. Alle dieci l'uccellino esce e canta dieci volte. Tutti contano ad alta voce, anche tu.",
+     "ending": "Dodici a tavola"
+    },
+    {
+     "id": "scoperto",
+     "text": "La signora Lidia apre il pacco sul tavolo della cucina. Vede l'orologio e non parla più.\n\n«È quello di papà» dice alla fine. «Aldo, dove l'hai trovato?»\n\n«In un mercato, a Modena. Ti ho sentito parlare di quest'orologio per cinquant'anni.»\n\nL'uccellino esce: «Cucù!» Il caffè è freddo, ma nessuno se ne accorge. Tu ti alzi piano piano per andare via.\n\n«E Lei dove va?» dice la signora. «La torta è per tre.»",
+     "ending": "Due giorni prima"
+    }
+   ]
+  },
+  {
+   "id": "treno",
+   "title": "L'ultimo treno",
+   "english": "A night in Bologna, and an interview at nine in Florence",
+   "level": "B1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "Bologna, stazione centrale, 23:47. Corri sul binario con lo zaino che ti salta sulle spalle e vedi due luci rosse che si allontanano. Era l'ultimo treno per Firenze.\n\nDomani mattina alle nove hai un colloquio di lavoro, quello che aspetti da mesi. Il prossimo treno parte alle 5:40. Il telefono è al quattro per cento.\n\nAccanto a te c'è un'altra persona che ha perso lo stesso treno: una donna con una custodia da violoncello più alta di lei. Dice una parola che nei libri di italiano non si trova.",
+     "choices": [
+      {
+       "it": "Le chiedo se anche lei va a Firenze.",
+       "to": "violoncello"
+      },
+      {
+       "it": "Esco e cerco un albergo.",
+       "to": "piazza"
+      },
+      {
+       "it": "Mi siedo in sala d'attesa e aspetto.",
+       "to": "sala"
+      }
+     ]
+    },
+    {
+     "id": "violoncello",
+     "text": "«Firenze, sì» risponde. «Mi chiamo Agnese. Domani alle dieci ho un'audizione, e quel treno era la mia unica idea.» Poi guarda il violoncello come si guarda un parente difficile.\n\n«Ascolta,» dice «ho un amico che suona in un locale qui vicino. Chiude tardi, e lui ha la macchina. Oppure dividiamo un taxi, ma costerà un occhio della testa.»",
+     "choices": [
+      {
+       "it": "Andiamo dal suo amico.",
+       "to": "locale"
+      },
+      {
+       "it": "Meglio il taxi: almeno è sicuro.",
+       "to": "taxi"
+      }
+     ]
+    },
+    {
+     "id": "piazza",
+     "text": "La piazza davanti alla stazione è quasi vuota. Il primo albergo è pieno, il secondo costa quanto l'affitto di un mese. Nel terzo il portiere, un signore con i baffi, alza gli occhi da un cruciverba.\n\n«Camere non ce ne sono» dice. «C'è una fiera. Però, se mi aiuta con questa, La lascio dormire sul divano. Sette lettere: chi lo perde, lo aspetta.»",
+     "choices": [
+      {
+       "it": "«Il treno! No… quello ne ha cinque.»",
+       "to": "cruciverba"
+      },
+      {
+       "it": "Lo ringrazio e torno in stazione.",
+       "to": "sala"
+      }
+     ]
+    },
+    {
+     "id": "sala",
+     "text": "In sala d'attesa ci sono sei persone, una macchinetta del caffè e una luce che trema. Ti siedi accanto a un ragazzo in divisa da cuoco che dorme con la testa sullo zaino.\n\nVerso l'una si sveglia di colpo. «Che ore sono?» Glielo dici. Lui si mette le mani nei capelli. «Il pane! Alle due devo essere al forno, e ho perso l'autobus.»\n\nTi guarda. «Sai guidare un furgone?»",
+     "choices": [
+      {
+       "it": "«Sì. Dove si va?»",
+       "to": "forno"
+      },
+      {
+       "it": "«No, ma so camminare in fretta. Ti accompagno.»",
+       "to": "camminata"
+      },
+      {
+       "it": "«Mi dispiace, io domani ho un colloquio.»",
+       "to": "alba"
+      }
+     ]
+    },
+    {
+     "id": "locale",
+     "text": "Il locale è una cantina con otto tavoli e un pianoforte. L'amico di Agnese si chiama Ruggero e sta suonando. Quando vede il violoncello, fa un segno con la testa: vieni.\n\nAgnese si siede e suona. Per venti minuti nessuno nella sala muove un bicchiere. Alla fine Ruggero dice: «Vi porto a Firenze. Ma a una condizione: la macchina è vecchia, e chi sta davanti deve tenermi sveglio parlando.»\n\nAgnese dorme già, abbracciata al violoncello. Tocca a te.",
+     "choices": [
+      {
+       "it": "Gli racconto tutta la mia vita, dall'inizio.",
+       "to": "strada"
+      },
+      {
+       "it": "Gli faccio domande: parla lui, io ascolto.",
+       "to": "ruggero"
+      }
+     ]
+    },
+    {
+     "id": "taxi",
+     "text": "Il tassista si chiama Oreste e appena sente «Firenze» spegne il tassametro. «Facciamo un prezzo» dice, e ne dice uno che vi fa male.\n\nAgnese conta i soldi. Tu conti i tuoi. Mancano trenta euro.\n\n«Il violoncello lo sa suonare davvero?» chiede Oreste. «Perché oggi è il compleanno di mia moglie, e io mi sono dimenticato il regalo.»",
+     "choices": [
+      {
+       "it": "«Un concerto a mezzanotte e mezza! Andiamo.»",
+       "to": "serenata"
+      },
+      {
+       "it": "Offro il mio orologio per i trenta euro.",
+       "to": "orologio"
+      }
+     ]
+    },
+    {
+     "id": "cruciverba",
+     "text": "«Appunto» dice il portiere, deluso. Vi mettete a pensare insieme. Chi lo perde, lo aspetta. Sette lettere.\n\nPassano le definizioni, una dopo l'altra: il fiume di Torino, un formaggio con i buchi, il contrario di «mai». All'una e un quarto ti alzi di colpo dal divano.\n\n«Autobus!»\n\nIl portiere scrive, conta le caselle e ti guarda con rispetto. «Sono ventidue anni che faccio questo lavoro» dice. «È la prima volta che finisco il cruciverba prima dell'alba. A che ora La sveglio?»",
+     "choices": [
+      {
+       "it": "«Alle cinque, per favore. E con un caffè.»",
+       "to": "sveglia"
+      },
+      {
+       "it": "«Non dormo: ne facciamo un altro?»",
+       "to": "alba"
+      }
+     ]
+    },
+    {
+     "id": "forno",
+     "text": "Il furgone fa più rumore che strada. Il ragazzo si chiama Dario, ha ventitré anni e parla solo di lievito. Arrivate alle due meno tre minuti.\n\nNel forno fa un caldo bellissimo. Il capo, un uomo enorme con la farina anche nelle sopracciglia, ti mette un grembiule in mano senza chiederti niente.\n\nAlle quattro hai fatto duecento panini. Non sono tutti uguali, ma sono tutti panini. Il capo ne apre uno, ci mette la mortadella e te lo dà. Poi guarda l'orologio: «Ma tu non avevi un treno?»",
+     "choices": [
+      {
+       "it": "«Il treno! Corro!»",
+       "to": "treno_farina"
+      },
+      {
+       "it": "«Avete bisogno di qualcuno anche domani?»",
+       "to": "fornaio"
+      }
+     ]
+    },
+    {
+     "id": "camminata",
+     "text": "Attraversate Bologna di notte, sotto i portici, quasi correndo. Dario ti insegna le scorciatoie, tu gli racconti del colloquio. «E che cosa rispondi, se ti chiedono qual è il tuo difetto?» domanda lui.\n\nCi pensi per due strade. «Che perdo i treni.»\n\nDario ride così forte che si apre una finestra. «Dilla, questa! Dilla davvero!»\n\nArrivate al forno alle due in punto. Lui ti dà un sacchetto caldo. «Per il viaggio.»",
+     "choices": [
+      {
+       "it": "Torno in stazione e preparo il colloquio.",
+       "to": "sveglia"
+      },
+      {
+       "it": "Resto a guardare come si fa il pane.",
+       "to": "forno"
+      }
+     ]
+    },
+    {
+     "id": "alba",
+     "text": "Il resto della notte passa piano. Bevi tre caffè, uno peggiore dell'altro. Verso le quattro prendi un foglio e scrivi le risposte per il colloquio, in italiano, con tutte le parole che ti servono. Poi lo rileggi, lo pieghi e lo butti: ormai le sai.\n\nAlle 5:40 il treno parte con quattro minuti di anticipo, cosa che in Italia succede una volta ogni dieci anni. Tu, per fortuna, hai già trovato posto.\n\nAlle nove entri in una stanza con tre persone sedute dietro un tavolo. «Ha fatto buon viaggio?» chiede una di loro.",
+     "ending": "Il treno delle 5:40"
+    },
+    {
+     "id": "strada",
+     "text": "Cominci da quando avevi quattro anni e un cane di nome Biscotto. A Sasso Marconi hai già finito la scuola. A Barberino piove, e tu racconti un amore andato male con tutti i particolari, scegliendo i tempi verbali come si scelgono le scarpe.\n\nRuggero non ha più sonno. «E poi?» chiede ogni volta. «E poi?»\n\nArrivate a Firenze alle tre e mezza. Ti accorgi di aver parlato per un'ora e quaranta in italiano, senza cercare una parola. «Per il colloquio non ti preoccupare» dice Ruggero. «Io ti assumerei solo per sapere come va a finire.»",
+     "ending": "Un'ora e quaranta"
+    },
+    {
+     "id": "ruggero",
+     "text": "«Io?» dice Ruggero. «Non me lo chiede mai nessuno.»\n\nAveva cominciato con il violino, a sei anni, perché il pianoforte non passava dalla porta di casa. A diciotto è scappato con un circo: suonava mentre gli altri cadevano. Ha avuto due mogli e un ristorante, e del ristorante ha nostalgia.\n\nQuando vi fermate davanti alla stazione di Firenze sono le quattro. «Sai una cosa?» dice. «Erano anni che cercavo le parole per certe storie. Ascolti bene, tu.»\n\nTi scrive un numero su un biglietto del locale. «Il giovedì ci serve qualcuno che presenti i musicisti. Pensaci.»",
+     "ending": "Chi sa ascoltare"
+    },
+    {
+     "id": "serenata",
+     "text": "Terzo piano, luci spente. Agnese si siede sul cofano del taxi, sistema il violoncello e comincia. Una finestra si apre, poi un'altra. Al quarto minuto esce sul balcone una signora in vestaglia.\n\n«Oreste,» dice «sei tu che hai pagato questa ragazza?»\n\n«Con un viaggio a Firenze, Teresa! Auguri!»\n\nSilenzio. Poi la signora scompare e torna giù con una torta, quattro forchette e la giacca. «Vengo anch'io. Firenze di notte non l'ho mai vista.»\n\nPartite in cinque, contando il violoncello. Alle nove meno dieci, davanti alla porta del colloquio, hai ancora lo zucchero a velo sulla manica.",
+     "ending": "Teresa viene con noi"
+    },
+    {
+     "id": "orologio",
+     "text": "Oreste prende l'orologio, lo guarda, lo avvicina all'orecchio. Poi te lo ridà. «È fermo» dice. «Da quanto?»\n\nLo guardi anche tu. Segna le 23:31. Allora il treno non era in anticipo: era il tuo orologio a essere in ritardo, da chissà quando.\n\nOreste scuote la testa e accende il motore. «Salite. I trenta euro me li portate quando passate da Bologna. La gente torna sempre, a Bologna.»\n\nUn mese dopo, con il primo stipendio, compri un orologio nuovo. Poi prendi un treno, in perfetto orario, con trenta euro in una busta.",
+     "ending": "Trenta euro in una busta"
+    },
+    {
+     "id": "sveglia",
+     "text": "Alle cinque qualcuno ti tocca una spalla. Un caffè, un odore di pane, la luce che comincia appena. Il treno è puntuale, il posto è vicino al finestrino.\n\nAl colloquio ti chiedono qual è il tuo peggior difetto. Ti viene in mente la notte appena passata. «Perdo i treni» rispondi. «Però poi trovo sempre qualcuno.»\n\nLa donna al centro del tavolo posa la penna. Gli altri due si guardano.\n\n«Quando potrebbe cominciare?» chiede.",
+     "ending": "Il difetto giusto"
+    },
+    {
+     "id": "treno_farina",
+     "text": "Corri per tutta via Indipendenza con il grembiule ancora addosso e salti sul treno mentre le porte si chiudono. La gente ti guarda. Hai la farina nei capelli, sulle scarpe, dappertutto.\n\nAl colloquio provi a scusarti, ma una delle tre persone annusa l'aria. «È pane fresco?»\n\nApri lo zaino. Dario ci ha messo dodici panini, senza dirti niente.\n\nIl colloquio dura un'ora e mezza. Della tua esperienza si parla negli ultimi cinque minuti, con la bocca piena.",
+     "ending": "Dodici panini"
+    },
+    {
+     "id": "fornaio",
+     "text": "Il capo ti guarda a lungo. «Si comincia alle due. Di notte. Anche a Natale.»\n\n«Lo so.»\n\n«La paga è quella che è.»\n\n«Lo so.»\n\n«Allora prendi quella scopa.»\n\nAlle nove, a Firenze, tre persone aspettano davanti a una sedia vuota. Tu, a Bologna, dormi come non dormivi da anni. Hai scritto un messaggio breve e gentile: «Vi ringrazio, ma questa notte ho trovato un altro lavoro.»\n\nIl telefono si è spento subito dopo. Aveva resistito abbastanza.",
+     "ending": "Si comincia alle due"
+    }
+   ]
+  },
+  {
+   "id": "zio",
+   "title": "La casa dello zio Elio",
+   "english": "Seven nights in a village on a mountain, and one question",
+   "level": "B2",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "La lettera del notaio arriva di martedì, tra una bolletta e la pubblicità di una pizzeria. Lo zio Elio, che hai visto tre volte in vita tua e che a tavola parlava soltanto con il cane, ti ha lasciato la sua casa a Pietrascura, trecentododici abitanti, in cima a una montagna del Molise.\n\nC'è però una condizione, scritta di suo pugno: «La casa sarà tua se ci passi sette notti di fila, e se alla fine sai dirmi perché non me ne sono mai andato.»\n\nIl notaio, al telefono, tossisce. «La risposta va consegnata a me, per iscritto. Suo zio mi ha lasciato la soluzione in una busta chiusa.»\n\nLa prima sera arrivi con il buio. La chiave è sotto il vaso, come in tutte le case del mondo.",
+     "choices": [
+      {
+       "it": "Entro e comincio a cercare tra le sue carte.",
+       "to": "carte"
+      },
+      {
+       "it": "Prima vado al bar: in un paese così sanno tutto.",
+       "to": "bar"
+      }
+     ]
+    },
+    {
+     "id": "carte",
+     "text": "La casa odora di legna e di mele. Non c'è polvere: qualcuno continua a pulire. Nello studio trovi quaranta quaderni uguali, uno per anno, pieni di numeri. Date, orari, gradi, millimetri. Nessuna parola.\n\nSolo nell'ultimo, all'ultima pagina, una frase: «Oggi R. non è passata. Forse domani.»\n\nMentre leggi, al piano di sotto qualcuno gira una chiave nella porta.",
+     "choices": [
+      {
+       "it": "Scendo e chiedo chi è.",
+       "to": "rosa"
+      },
+      {
+       "it": "Resto in silenzio e ascolto.",
+       "to": "passi"
+      }
+     ]
+    },
+    {
+     "id": "bar",
+     "text": "Nel bar ci sono quattro uomini, un mazzo di carte e un silenzio che cade appena apri la porta. Ordini un amaro. Lo bevi. Nessuno parla.\n\n«Lei è qui per la casa di Elio» dice finalmente uno. Non è una domanda.\n\n«Che tipo era?» chiedi.\n\nSi guardano. «Uno che contava la pioggia» dice il più vecchio. «E che aveva ragione sulla frana, quando nessuno gli credeva» aggiunge un altro. Il terzo gli dà un calcio sotto il tavolo.",
+     "choices": [
+      {
+       "it": "«Quale frana?»",
+       "to": "frana"
+      },
+      {
+       "it": "Faccio finta di niente e chiedo di giocare a carte.",
+       "to": "scopa"
+      }
+     ]
+    },
+    {
+     "id": "rosa",
+     "text": "È una donna di una settantina d'anni, con una cesta di uova e nessuna intenzione di spaventarsi. «Ah, l'erede» dice. «Io sono Rosaria. Le lenzuola le ho cambiate ieri.»\n\nR., dunque.\n\nAppoggia le uova, guarda il quaderno che hai ancora in mano e per un attimo si siede. «Quarant'anni gli ho portato le uova, il lunedì» dice. «E per quarant'anni mi ha detto che piove, o che non piove.»",
+     "choices": [
+      {
+       "it": "«E Lei che cosa avrebbe voluto sentirsi dire?»",
+       "to": "domanda"
+      },
+      {
+       "it": "Le mostro l'ultima pagina, senza dire niente.",
+       "to": "pagina"
+      }
+     ]
+    },
+    {
+     "id": "passi",
+     "text": "I passi vanno sicuri fino alla cucina: chiunque sia, conosce la casa. Senti aprire uno sportello, versare dell'acqua, e poi una voce di donna che parla piano.\n\n«Sono venuta lo stesso,» dice «anche se oggi non è lunedì. Hanno mandato qualcuno, sai. Speriamo che non la vendano a quelli dell'albergo.»\n\nParla con una fotografia. Se scendessi adesso, la spaventeresti. Se aspettassi, ascolteresti qualcosa che non è per te.",
+     "choices": [
+      {
+       "it": "Faccio rumore apposta, poi scendo.",
+       "to": "rosa"
+      },
+      {
+       "it": "Aspetto che esca, e il giorno dopo la cerco in paese.",
+       "to": "bar"
+      }
+     ]
+    },
+    {
+     "id": "frana",
+     "text": "Nel novembre del 1994, raccontano, lo zio Elio bussò a tutte le porte alle due di notte. Aveva i suoi quaderni sotto il braccio. Diceva che la terra non poteva bere altra acqua, che i numeri parlavano chiaro. Lo mandarono al diavolo in parecchi.\n\n«Mia madre no» dice il più vecchio. «Mia madre gli credette, e con lei metà della via di sotto. Alle cinque la via di sotto non c'era più.»\n\nNel bar non si sente volare una mosca.\n\n«Non morì nessuno» dice alla fine. «E nessuno lo ringraziò. Di certe cose, qui, ci si vergogna in silenzio.»",
+     "choices": [
+      {
+       "it": "«Allora ringraziamolo adesso.»",
+       "to": "targa"
+      },
+      {
+       "it": "Torno a casa a cercare il quaderno del 1994.",
+       "to": "quaderno"
+      }
+     ]
+    },
+    {
+     "id": "scopa",
+     "text": "Perdi quattro partite di fila, con dignità. Alla quinta il vecchio ti guarda le carte senza farsi problemi e sospira. «Tuo zio giocava peggio» dice, ed è passato al tu.\n\nDa quel momento la conversazione prende il largo. Parlano dello zio come di un cattivo tempo passato: si alzava alle cinque, saliva sulla collina, leggeva i suoi strumenti, scendeva. Tutti i giorni, anche a Natale, anche con la febbre.\n\n«E per chi lo faceva?» chiedi.\n\nUno ride. «Questo lo sa Rosaria. O forse non lo sa nemmeno lei, che è peggio.»",
+     "choices": [
+      {
+       "it": "«E dove la trovo, Rosaria?»",
+       "to": "rosa"
+      },
+      {
+       "it": "La mattina dopo salgo anch'io sulla collina.",
+       "to": "collina"
+      }
+     ]
+    },
+    {
+     "id": "domanda",
+     "text": "Rosaria sistema le uova nel piatto, una per una, e impiega più tempo del necessario.\n\n«Una volta, nell'ottantasei, me lo chiese quasi» dice. «Disse: Rosaria, domani sarà una bella giornata. E io, stupida, risposi: speriamo, che ho il bucato da stendere.» Ride, ma non del tutto. «Lui prese le uova e disse che forse sul tardi si annuvolava.»\n\nFuori comincia a piovere. Lei alza la testa, per abitudine, verso le scale: aspetta che qualcuno, da sopra, dica quanti millimetri.",
+     "choices": [
+      {
+       "it": "Le chiedo di accompagnarmi sulla collina, domani.",
+       "to": "collina_due"
+      },
+      {
+       "it": "Scrivo al notaio: credo di aver capito.",
+       "to": "risposta_amore"
+      }
+     ]
+    },
+    {
+     "id": "pagina",
+     "text": "Rosaria legge la frase, e la rilegge. Poi chiude il quaderno e ci posa sopra la mano aperta, come per tenerlo fermo.\n\n«Quel lunedì avevo l'influenza» dice.\n\nRestate così, senza parlare, finché il gatto non decide che è ora di cena. Sulla porta si volta. «Negli altri quaderni non c'è niente, li ho spolverati tutti. Numeri. Però il lunedì…» Si ferma. «Guardi i lunedì.»",
+     "choices": [
+      {
+       "it": "Passo la notte a guardare i lunedì.",
+       "to": "lunedi"
+      },
+      {
+       "it": "La lascio andare: sono cose sue.",
+       "to": "collina"
+      }
+     ]
+    },
+    {
+     "id": "targa",
+     "text": "La mattina dopo il più vecchio, che si chiama Donato, bussa alla tua porta con una piastrella bianca e un pennellino. «Io scrivo male» dice. «Lei che ha studiato, che cosa ci mettiamo?»\n\nCi pensate un giorno intero, in sei. Qualcuno vuole una poesia, qualcun altro la data. Alla fine sulla piastrella c'è una riga sola:\n\n«Qui abitava Elio, che bussò.»\n\nLa settima sera, davanti al muro, c'è tutto il paese. Nessuno fa discorsi. Donato bussa due volte sulla porta, piano, e poi si va a mangiare.",
+     "choices": [
+      {
+       "it": "Scrivo al notaio che cosa ho capito.",
+       "to": "risposta_paese"
+      }
+     ]
+    },
+    {
+     "id": "quaderno",
+     "text": "Il quaderno del 1994 è più gonfio degli altri: si è bagnato e poi asciugato. Alla data della frana i numeri si fermano, e per undici giorni non c'è niente.\n\nPoi, con un'altra penna: «Vogliono che me ne vada. Dicono che porto male. Se resto, dovranno vedermi ogni giorno e ricordarsi. Se me ne vado, la prossima volta nessuno conterà la pioggia.»\n\nSotto, la riga del giorno dopo: «Ore 5:10. Tre gradi. Sereno.»\n\nEra tornato sulla collina.",
+     "choices": [
+      {
+       "it": "Leggo quella pagina ad alta voce, al bar.",
+       "to": "targa"
+      },
+      {
+       "it": "Domattina alle cinque ci salgo anch'io.",
+       "to": "collina"
+      }
+     ]
+    },
+    {
+     "id": "collina",
+     "text": "Sali alle cinque, con la torcia tra i denti. In cima ci sono una casetta di legno bianca, un imbuto di metallo, un termometro. E una panchina, voltata non verso la valle, come ti aspetteresti, ma verso il paese.\n\nTi siedi. Da lì si vede ogni finestra. Una alla volta si accendono: il forno, Donato, la maestra, una cucina con le tende gialle. Alle sei e dieci Pietrascura è tutta sveglia, e tu hai la sensazione, assurda, di averla svegliata tu.\n\nL'imbuto contiene quattro millimetri d'acqua. Nessuno li ha ancora scritti.",
+     "choices": [
+      {
+       "it": "Apro un quaderno nuovo e li scrivo.",
+       "to": "quarantuno"
+      },
+      {
+       "it": "Scendo e scrivo la mia risposta al notaio.",
+       "to": "risposta_paese"
+      }
+     ]
+    },
+    {
+     "id": "collina_due",
+     "text": "Salite insieme, piano, perché Rosaria ha un ginocchio che prevede la pioggia meglio degli strumenti. In cima si ferma davanti alla panchina.\n\n«È voltata dalla parte sbagliata» dici. «La vista è di là.»\n\nRosaria non risponde. Guarda verso il paese, e tu segui il suo sguardo: tetti, il campanile, e, esattamente in mezzo, una finestra con le tende gialle.\n\n«Sono le mie» dice.\n\nPoi si siede, dalla parte sinistra, lasciando libera l'altra. «Bella giornata, sì» dice a nessuno. «Avevi ragione tu.»",
+     "choices": [
+      {
+       "it": "Scrivo al notaio: adesso lo so.",
+       "to": "risposta_amore"
+      },
+      {
+       "it": "Non scrivo niente. Certe risposte non sono mie.",
+       "to": "silenzio"
+      }
+     ]
+    },
+    {
+     "id": "lunedi",
+     "text": "Alle tre di notte hai davanti quaranta quaderni aperti. I numeri del lunedì sono come gli altri: gradi, vento, pioggia. Ti fanno male gli occhi. Poi te ne accorgi.\n\nOgni lunedì, da quarant'anni, c'è scritto «sereno».\n\nAnche il lunedì della nevicata del 2005. Anche quello del terremoto. Anche quello, novembre 1994, in cui diluviava da tre giorni e lui stava per bussare a tutte le porte. Un uomo che non ha mai sbagliato un millimetro in vita sua, un giorno alla settimana mentiva.\n\nO forse no.",
+     "choices": [
+      {
+       "it": "Porto i quaderni a Rosaria.",
+       "to": "collina_due"
+      },
+      {
+       "it": "Scrivo al notaio una parola sola: «Sereno».",
+       "to": "risposta_amore"
+      }
+     ]
+    },
+    {
+     "id": "risposta_amore",
+     "text": "Il notaio legge il tuo foglio, si toglie gli occhiali e apre la busta dello zio. Dentro c'è un cartoncino, con la stessa scrittura dei quaderni.\n\n«Perché il lunedì arrivavano le uova.»\n\nRestate zitti tutti e due. Fuori, nella piazza del capoluogo, passa un autobus.\n\n«Devo dire» mormora il notaio, piegando il cartoncino con una cura che non gli avresti attribuito «che in trentun anni di professione è la prima eredità che mi fa venire voglia di telefonare a qualcuno.»\n\nLa casa è tua. Il lunedì dopo, alle otto, sul tavolo c'è una cesta. Vai alla finestra, guardi le nuvole nere sopra la valle e dici: «Sereno.»",
+     "ending": "Il lunedì"
+    },
+    {
+     "id": "risposta_paese",
+     "text": "«Perché qualcuno doveva contare la pioggia», hai scritto. Il notaio confronta il tuo foglio con il cartoncino dello zio. Sospira.\n\n«Non è quello che c'è scritto qui.»\n\nTi si ferma il cuore. Lui gira il cartoncino. Dietro, più in piccolo, c'è un'altra riga: «Se la risposta è diversa dalla mia, ma è buona, vale lo stesso. Sulle ragioni degli altri mi sono sbagliato spesso.»\n\nLa casa è tua. Quello che c'era scritto davanti il notaio non te lo dice, e tu non glielo chiedi. Però, uscendo, lo vedi sorridere.\n\nIn paese ti aspettano per la rivincita a carte.",
+     "ending": "Una risposta buona"
+    },
+    {
+     "id": "quarantuno",
+     "text": "«Ore 5:20. Due gradi. Pioggia, quattro millimetri.» La tua scrittura, sotto quarant'anni della sua, sembra uscita dalla scuola elementare.\n\nIl giorno dopo ci torni. E quello dopo ancora. La settima mattina trovi Donato seduto sulla panchina, con un termos. Non dice perché è venuto; ti versa il caffè nel tappo e guarda le finestre accendersi.\n\nAl notaio non scrivi che cosa hai capito: gli mandi la fotografia del quaderno numero quarantuno, aperto alla prima pagina.\n\nRisponde in giornata, lui che non risponde mai. «Va bene così. Mi dica soltanto: domani, ombrello?»",
+     "ending": "Quaderno quarantuno"
+    },
+    {
+     "id": "silenzio",
+     "text": "Al notaio mandi due righe: «Ho capito perché è rimasto. Non sta a me dirlo.» Sai benissimo che cosa stai rischiando.\n\nLa risposta arriva dopo una settimana, e non è del notaio. È una busta vecchia, ingiallita, con la scrittura dello zio: «Da consegnare a chi saprà tacere.»\n\nDentro ci sono la chiave della casa e un biglietto. «Bravo, brava, chiunque tu sia. Parlare, prima o poi, ci riescono tutti. Io ho taciuto troppo, tu il giusto. Dille che nell'ottantasei la giornata, poi, fu bellissima.»\n\nGlielo dici un lunedì. Rosaria sta stendendo il bucato. Non si volta, ma smette di piovere: o almeno così scrivi, quella sera, nel quaderno.",
+     "ending": "Chi sa tacere"
+    }
+   ]
+  },
+  {
+   "id": "interprete",
+   "title": "L'interprete",
+   "english": "You translate for two people who want to like each other",
+   "level": "C1",
+   "pages": [
+    {
+     "id": "inizio",
+     "text": "Il telefono squilla alle sette di mattina: l'interprete ufficiale ha la febbre, e fra due ore, in una cascina della Bassa, il signor Ermete Boldrini dovrebbe vendere il suo formaggio a una catena di negozi inglese. Boldrini l'inglese non lo parla e se ne vanta. La signora Whitlock, che rappresenta la catena, dell'italiano conosce soltanto «grazie» e «purtroppo».\n\nVi sedete intorno a un tavolo lungo quanto una barca. La signora assaggia, annuisce e dice, in inglese, che il formaggio è «interessante».\n\nBoldrini si volta verso di te. «Allora? Che ha detto?»\n\nSai benissimo che cosa significa «interesting» in bocca a un'inglese.",
+     "choices": [
+      {
+       "it": "«Dice che è interessante.» Alla lettera, e pazienza.",
+       "to": "lettera"
+      },
+      {
+       "it": "«Dice che non è sicura che faccia al caso suo.»",
+       "to": "senso"
+      },
+      {
+       "it": "«Dice che non ha mai assaggiato niente di simile.»",
+       "to": "miele"
+      }
+     ]
+    },
+    {
+     "id": "lettera",
+     "text": "«Interessante» ripete Boldrini, e la parola gli resta in bocca come un sasso. «Interessante è un documentario. Interessante è un cugino che ha studiato. Un formaggio o è buono o non lo è.»\n\nSi alza, taglia un altro pezzo, più vecchio, più scuro, e lo spinge attraverso il tavolo. «Le dica che questo ha trentasei mesi e che l'altro era per i turisti.»\n\nLa signora Whitlock aspetta, con la penna a mezz'aria. Ha visto benissimo che qualcosa non è andato.",
+     "choices": [
+      {
+       "it": "Traduco tutto, turisti compresi.",
+       "to": "turisti"
+      },
+      {
+       "it": "«Il signor Boldrini vorrebbe farLe assaggiare la sua riserva.»",
+       "to": "riserva"
+      }
+     ]
+    },
+    {
+     "id": "senso",
+     "text": "Boldrini non si offende. Anzi, sembra quasi sollevato. «Meno male» dice. «Una che dice quello che pensa.»\n\nIn realtà è quello che pensi tu che lei pensi, ma ormai la frase è sul tavolo, accanto al coltello.\n\n«Le chieda che cosa non va» continua lui. «Senza giri di parole.»\n\nLa signora Whitlock, alla domanda, ti guarda sorpresa. Poi posa la penna. Il sapore è straordinario, dice; è la crosta che la preoccupa. I suoi clienti la butterebbero via, e con la crosta butterebbero via il prezzo.",
+     "choices": [
+      {
+       "it": "Riferisco parola per parola.",
+       "to": "crosta"
+      },
+      {
+       "it": "Aggiungo di mio che forse si può vendere già tagliato.",
+       "to": "consiglio"
+      }
+     ]
+    },
+    {
+     "id": "miele",
+     "text": "Boldrini si illumina. Manda a chiamare la moglie, il figlio, una bottiglia. In cinque minuti la signora Whitlock si ritrova con un bicchiere in mano e otto persone che la guardano con affetto.\n\n«Che cosa ha detto loro, esattamente?» ti chiede a bassa voce, in un inglese che potrebbe tagliare il vetro.\n\nNon hai mentito, tecnicamente. Ma fra «tecnicamente» e la verità c'è una distanza che i presenti stanno riempiendo di lambrusco.",
+     "choices": [
+      {
+       "it": "Le confesso che ho abbellito la frase.",
+       "to": "confessione"
+      },
+      {
+       "it": "«È l'ospitalità di qui: fanno così con tutti.»",
+       "to": "festa"
+      }
+     ]
+    },
+    {
+     "id": "turisti",
+     "text": "Traduci tutto. Alla parola «turisti» la signora Whitlock alza un sopracciglio, uno solo, e tu pensi che la giornata finisca lì.\n\nInvece scoppia a ridere: una risata enorme, inattesa, che fa abbaiare il cane in cortile. «Gli dica» risponde, asciugandosi gli occhi «che sono vent'anni che aspetto un fornitore che mi insulti prima di pranzo. Di solito lo fanno dopo la firma.»\n\nLo dici. Boldrini, che ha riso senza capire soltanto perché rideva lei, adesso ride perché ha capito.",
+     "choices": [
+      {
+       "it": "Propongo di parlare di prezzi, finché l'aria è buona.",
+       "to": "prezzo"
+      },
+      {
+       "it": "Taccio: il momento è loro.",
+       "to": "silenzio"
+      }
+     ]
+    },
+    {
+     "id": "riserva",
+     "text": "La tua versione scivola via liscia. La signora assaggia il trentasei mesi, chiude gli occhi e per un po' non dice niente in nessuna lingua.\n\n«Che faccia ha fatto?» sussurra Boldrini. «Quella non me la deve tradurre.»\n\nPoi, più piano: «Lei però non ha detto «turisti». L'ho sentito, che non l'ha detto. In inglese si dice quasi uguale.»",
+     "choices": [
+      {
+       "it": "«Ho preferito tenerlo per me. Ho sbagliato?»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«Non esiste una parola esatta, in questo contesto.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "crosta",
+     "text": "«La crosta?» Boldrini è incredulo. «La crosta è la parte migliore! Mia madre la metteva nel minestrone. Noi da bambini ce la contendevamo.»\n\nLo traduci così com'è, minestrone e bambini compresi, e mentre parli ti accorgi che la signora Whitlock ha ripreso la penna. Scrive in fretta.\n\n«Mi racconti ancora di sua madre» dice.\n\nNon sta più comprando un formaggio. Sta comprando la storia da stampare sulla carta.",
+     "choices": [
+      {
+       "it": "Racconto a Boldrini che cosa ho appena capito.",
+       "to": "alleanza"
+      },
+      {
+       "it": "Traduco e basta: è il mio mestiere.",
+       "to": "silenzio"
+      }
+     ]
+    },
+    {
+     "id": "consiglio",
+     "text": "Lo dici in inglese alla signora e in italiano a Boldrini, con lo stesso tono con cui si propone di aprire una finestra.\n\nCala il gelo da entrambe le parti. «Tagliato?» fa Boldrini. «E questo l'ha detto lei, o l'ha detto Lei?» La maiuscola si sente.\n\nLa signora Whitlock, intanto, ti osserva con una curiosità nuova. «Non sapevo che l'interprete avesse un'opinione» dice. Non è un rimprovero. Non del tutto, almeno.",
+     "choices": [
+      {
+       "it": "«Ha ragione, mi scusi. L'idea era mia.»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«L'ha detto la signora, più o meno.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "confessione",
+     "text": "La signora Whitlock ti ascolta fino in fondo. Poi beve un sorso di lambrusco, che a giudicare dalla faccia trova, anche quello, interessante.\n\n«La prossima volta» dice «lasci che siano loro a decidere se offendersi. È un lusso che spetta anche a chi non sa l'inglese.»\n\nÈ la cosa più giusta che ti abbiano mai detto sul tuo lavoro, e te l'ha detta una persona a cui hai appena complicato la mattinata.\n\n«E adesso» aggiunge «gli dica che cosa penso davvero. Con le Sue parole, ma che siano le mie.»",
+     "choices": [
+      {
+       "it": "«Il sapore La commuove; la crosta La spaventa.»",
+       "to": "crosta"
+      },
+      {
+       "it": "Le chiedo di dirlo lei, in italiano, con il mio aiuto.",
+       "to": "grazie"
+      }
+     ]
+    },
+    {
+     "id": "festa",
+     "text": "La spiegazione regge per un'ora. Si mangia, si brinda, si canta persino. Poi il figlio di Boldrini, che ha fatto sei mesi a Leeds e nessuno te l'aveva detto, si china verso il padre e gli mormora qualcosa.\n\nLa musica si spegne. Non era neppure accesa, ma si spegne.\n\n«Mio figlio» dice Boldrini, scandendo «sostiene che la signora aveva detto un'altra cosa.»",
+     "choices": [
+      {
+       "it": "«È vero. Volevo che cominciaste bene.»",
+       "to": "fiducia"
+      },
+      {
+       "it": "«Dipende da come si traduce.»",
+       "to": "bugia"
+      }
+     ]
+    },
+    {
+     "id": "prezzo",
+     "text": "Boldrini scrive una cifra su un tovagliolo e lo fa scivolare verso il centro del tavolo. La signora Whitlock lo gira, ne scrive un'altra e lo rimanda indietro. Il tovagliolo va avanti e indietro quattro volte senza che nessuno pronunci una parola.\n\nTi rendi conto, con una punta di malinconia, che per la prima volta in tutta la mattina non servi a niente.\n\nAlla quinta il tovagliolo resta fermo. Si stringono la mano. «E Lei» dice Boldrini «che cosa fa lì in piedi? Si sieda. Questo lo capiamo tutti» e ti versa da bere.",
+     "ending": "Il tovagliolo"
+    },
+    {
+     "id": "silenzio",
+     "text": "Il silenzio dura più di quanto un interprete dovrebbe permettere. Ti costa uno sforzo fisico non riempirlo.\n\nEd è lì, in quel vuoto, che la signora Whitlock allunga la mano, prende la crosta dal piatto di Boldrini e la morde. Mastica a lungo. Ha gli occhi lucidi, forse per la durezza, forse no.\n\n«Purtroppo» dice, in italiano, cercando la parola «purtroppo… è buonissimo.»\n\nNon lo traduci. Non ce n'è bisogno, e poi non sapresti fare di meglio.",
+     "ending": "Purtroppo, buonissimo"
+    },
+    {
+     "id": "fiducia",
+     "text": "Boldrini ti guarda a lungo, come guarderebbe una forma da battere con il martelletto per sentire se suona vuota.\n\n«Chi traduce» dice infine «sta in casa di due persone e ha le chiavi di tutte e due. Oggi Lei me le ha fatte vedere, le chiavi. Va bene così.»\n\nL'accordo si firma nel pomeriggio. In fondo al contratto Boldrini fa aggiungere una riga, a penna: per ogni incontro futuro, l'interprete sarà la stessa persona. La signora Whitlock la legge, la fa tradurre e, prima di firmare, ti chiede con un mezzo sorriso: «Me l'ha tradotta giusta, questa?»",
+     "ending": "Le chiavi di due case"
+    },
+    {
+     "id": "bugia",
+     "text": "Lo dici con sicurezza, ed è proprio la sicurezza a tradirti. Boldrini non replica. Chiude il coltello, lo ripone in tasca e da quel momento risponde a monosillabi.\n\nL'accordo si fa lo stesso, per una cifra che non entusiasma nessuno. Ti pagano, ti ringraziano, ti accompagnano al cancello.\n\nSolo in treno, aprendo la borsa, trovi un pezzo di formaggio avvolto nella carta e un biglietto: «Trentasei mesi. Per chi traduce. Le parole che mancano si sentono come il sale.»\n\nNon sapresti dire se sia un rimprovero o un regalo. In nessuna delle due lingue.",
+     "ending": "Come il sale"
+    },
+    {
+     "id": "alleanza",
+     "text": "«Vuole la storia?» Boldrini si gratta il mento. «Mia madre, il minestrone, la guerra, la stalla? Gliela do. Ma non sulla carta di un formaggio già grattugiato.»\n\nLo riferisci. Lei ribatte. Lui controbatte. Senza accorgertene hai smesso di dire «il signore dice» e «la signora dice»: dici «io», ora per l'uno, ora per l'altra, e nessuno si confonde.\n\nAlle due del pomeriggio c'è un accordo, una zuppa in tavola e, nella zuppa, una crosta.\n\nLa trovi tu, nel tuo piatto. «È la tradizione» spiega la moglie di Boldrini. «Tocca a chi ha parlato di più.»",
+     "ending": "La crosta nel piatto"
+    },
+    {
+     "id": "grazie",
+     "text": "Ci vogliono dieci minuti. Le suggerisci le parole una alla volta, lei se le appunta come si sentono, storpiandole con impegno. Boldrini aspetta a braccia conserte.\n\nPoi la signora Whitlock si alza in piedi, si schiarisce la voce e legge dal foglietto: «Signor Boldrini. Il suo formaggio mi piace molto. La crosta mi fa paura. Mi insegna?»\n\nIl silenzio che segue, per un interprete, è il più bello del mondo.\n\n«Venga» dice Boldrini, e le porge il braccio. «Andiamo in cucina.» Poi, a te, da sopra la spalla: «Lei no. Lei si riposi.»",
+     "ending": "Lei si riposi"
+    }
+   ]
+  }
+ ]
+}

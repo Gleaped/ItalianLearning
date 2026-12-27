@@ -1,0 +1,791 @@
+{
+  "id": "lib-r-mossa-c1",
+  "level": "LET",
+  "title": "Mossa in busta, terza parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «Mossa in busta» (livello C1).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e quello che non dicono.",
+  "lessons": [
+    {
+      "id": "lib-r-mossa-c1-l1",
+      "title": "9. Corsa speciale",
+      "minutes": 8,
+      "goal": "Finora: Nell'armadietto di Ettore c'è la busta del 1987, ancora chiusa. Irene decide di portarla a Lidia, a modo suo.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-c1-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "9. Corsa speciale",
+          "passage": "Giovedì, a mezzanotte e quaranta, il 36 fece una cosa che in settantun anni di servizio non aveva mai fatto: svoltò a sinistra.\n\nI passeggeri della notte se ne accorsero uno alla volta. La signora con il violoncello alzò un sopracciglio. I due infermieri si svegliarono, videro sfilare una strada sconosciuta e, con la calma di chi ne ha viste di peggio, si riaddormentarono. La coppia smise di litigare, il che, considerato che non erano ancora a piazza Manin, fu il segno più evidente che qualcosa non andava.\n\n«Deviazione» annunciò Irene al microfono. E poiché mentire non le era mai riuscito bene: «Cioè, no. È una faccenda privata. Chi ha fretta può scendere, chi non ce l'ha mi fa un favore.»\n\nNon scese nessuno. L'uomo con l'ombrello, anzi, si spostò due file più avanti.\n\nL'autobus si fermò sotto la casa che guardava il porto, occupando metà della via e, per intero, la pazienza di un tassista. Samir scese di corsa. Ci mise undici minuti, durante i quali nessuno guardò l'orologio e tutti guardarono il portone.\n\nLidia comparve al braccio del ragazzo, con un cappotto blu e un bastone che portava come si porta un'arma da cerimonia. Si fermò davanti alla porta aperta. Dal marciapiede, per la prima volta, vedeva il posto di guida di fronte e non di spalle.\n\nVide una giovane donna con un berretto troppo grande.\n\nIrene si era preparata un discorso. Lo aveva provato a Multa, che si era ritirata nel guscio. Adesso, di quel discorso, non le restava nemmeno il verbo.\n\n«Buonasera, signora Costa» disse. «Sono io quella che difende.»\n\nCi fu un silenzio in cui si sentì soltanto il motore. Lidia guardò il berretto, le mani sul volante, di nuovo il berretto. Poi appoggiò il bastone sul primo gradino e salì.\n\n«Lo sapevo» disse, passandole accanto. «Lui la regina non l'avrebbe mossa così presto neanche sotto tortura.»",
+          "questions": [
+            {
+              "question": "Come reagiscono i passeggeri alla deviazione?",
+              "options": [
+                "Protestano con forza",
+                "Restano tutti a bordo",
+                "Scendono quasi tutti",
+                "Chiamano la polizia"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Irene confessa che la faccenda è privata?",
+              "options": [
+                "Non è capace di mentire",
+                "Teme il tassista",
+                "Glielo chiede Samir",
+                "Vuole farsi pubblicità"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa rivela la battuta finale di Lidia?",
+              "options": [
+                "È furiosa con Irene",
+                "Non ha riconosciuto Irene",
+                "Aveva già capito tutto",
+                "Credeva ancora che giocasse Ettore"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che effetto ha il tono con cui è raccontata la scena?",
+              "options": [
+                "Mette in ridicolo Lidia",
+                "Rende tutto minaccioso",
+                "Alleggerisce la tensione",
+                "Accusa l'azienda dei trasporti"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-c1-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Giovedì, a ___ e quaranta, il 36 fece una cosa che in settantun anni di ___ non aveva mai fatto: ___ a sinistra. I passeggeri ___ notte se ne ___ uno alla volta. La signora con il violoncello alzò un sopracciglio.",
+          "gaps": [
+            {
+              "answers": [
+                "mezzanotte"
+              ],
+              "options": [
+                "della",
+                "accorsero",
+                "svoltò",
+                "mezzanotte",
+                "servizio"
+              ]
+            },
+            {
+              "answers": [
+                "servizio"
+              ],
+              "options": [
+                "della",
+                "accorsero",
+                "svoltò",
+                "mezzanotte",
+                "servizio"
+              ]
+            },
+            {
+              "answers": [
+                "svoltò"
+              ],
+              "options": [
+                "della",
+                "accorsero",
+                "svoltò",
+                "mezzanotte",
+                "servizio"
+              ]
+            },
+            {
+              "answers": [
+                "della"
+              ],
+              "options": [
+                "della",
+                "accorsero",
+                "svoltò",
+                "mezzanotte",
+                "servizio"
+              ]
+            },
+            {
+              "answers": [
+                "accorsero"
+              ],
+              "options": [
+                "della",
+                "accorsero",
+                "svoltò",
+                "mezzanotte",
+                "servizio"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l1-c1",
+          "stage": "learn",
+          "front": "svoltare",
+          "back": "to turn (a vehicle)",
+          "example": "L'autobus svoltò a sinistra."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l1-c2",
+          "stage": "learn",
+          "front": "la faccenda",
+          "back": "matter, business",
+          "example": "È una faccenda privata."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l1-c3",
+          "stage": "learn",
+          "front": "comparire",
+          "back": "to appear",
+          "example": "Lidia comparve al braccio del ragazzo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l1-c4",
+          "stage": "learn",
+          "front": "il guscio",
+          "back": "shell",
+          "example": "La tartaruga si era ritirata nel guscio."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-c1-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Prova a dire tu a Lidia quello che Irene non riesce a dire: chi sei, che cosa hai fatto e perché.",
+          "keywords": [
+            "mi dispiace|scusi|perdoni|mi scusi",
+            "ettore|busta|lettere|mossa|mosse|partita",
+            "perché|credevo|avrei|non sapevo|volevo"
+          ],
+          "modelAnswer": "Signora, Le devo delle scuse. Le mosse che ha ricevuto le ho fatte io. All'inizio non sapevo di chi fosse la partita; quando l'ho capito, avrei dovuto fermarmi. Non l'ho fatto perché aspettavo il giovedì quanto Lei. Ettore è morto a gennaio. Mi dispiace che debba saperlo da me, e così tardi."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-c1-l2",
+      "title": "10. Alla ripresa",
+      "minutes": 8,
+      "goal": "Finora: Irene ha portato l'autobus sotto casa di Lidia, che aveva già capito di non giocare con Ettore.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-c1-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "10. Alla ripresa",
+          "passage": "«Da quando lo sa?» chiese Irene.\n\n«Dalla seconda busta.» Lidia si era seduta in fondo, al suo posto: quello su cui per sette settimane si erano seduti, al posto suo, i fogli. «Ettore avrebbe attaccato e avrebbe perso. Lei si è difesa. Mi sono detta: o è diventato saggio, o è morto. E un uomo così non diventa saggio.»\n\nNessuno, sull'autobus, finse di non ascoltare. La signora con il violoncello si era addirittura tolta il cappello.\n\n«E perché ha continuato?»\n\nLidia ci pensò con la stessa serietà che metteva nelle aperture. «Perché finché arrivava una risposta, non ero costretta a chiedere. Alla mia età si impara che le domande hanno questo difetto: che dopo si sa.» Passò il pollice sul manico del bastone. «Quando?»\n\n«A gennaio.»\n\n«Io sono tornata a ottobre dell'anno scorso.» Lo disse senza alzare la voce. «Per tre mesi ho rimandato. Mi pareva scortese piombargli in casa. Volevo prima perdere un po' di peso.»\n\nFu l'uomo con l'ombrello a porgerle un fazzoletto. Lei lo guardò come se le avesse offerto un pesce, poi lo prese.\n\nIrene andò al posto di guida e tornò con la busta giallina. Gliela mise in mano senza spiegazioni, perché non ce n'era bisogno: la data era scritta sopra, e così la grafia, e trentanove anni.\n\n«Era nel suo armadietto. Non l'ha mai aperta nessuno.»\n\nLidia la pesò sul palmo. Ci sono oggetti che, a guardarli, sembrano aver aspettato apposta. «C'è scritto: da aprire alla ripresa» osservò. «Ettore era un disastro in tutto, ma il regolamento lo rispettava.» Alzò gli occhi verso Samir. «Ce l'hai, la scacchiera?»\n\nIl ragazzo l'aveva. La tirò fuori dallo zaino, la aprì sul sedile e, senza sbagliare una casella, dispose i pezzi come stavano alle ore 23 e 40 del 14 maggio 1987.\n\nAllora Lidia Costa, davanti a undici testimoni e a un tassista che nel frattempo era salito a protestare ed era rimasto, ruppe la cera.",
+          "questions": [
+            {
+              "question": "Perché Lidia ha continuato a giocare?",
+              "options": [
+                "Per rimandare una brutta notizia",
+                "Per smascherare Irene",
+                "Per vincere il torneo",
+                "Per non deludere Samir"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa rimpiange Lidia, senza dirlo apertamente?",
+              "options": [
+                "Di aver lasciato gli scacchi",
+                "Di aver aspettato troppo a cercarlo",
+                "Di essere tornata a Genova",
+                "Di aver letto le lettere"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Che cosa intende con «le domande hanno questo difetto: che dopo si sa»?",
+              "options": [
+                "Fare domande è maleducato",
+                "Le risposte sono spesso false",
+                "A volte si preferisce restare nel dubbio",
+                "I vecchi sanno già tutto"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa mostra il gesto di Samir con i pezzi?",
+              "options": [
+                "Vuole giocare lui",
+                "Non ha capito la situazione",
+                "Conosce la posizione a memoria",
+                "Ha fretta di andarsene"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-c1-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "«Da ___ lo sa?» chiese Irene. «Dalla ___ busta.» Lidia si era seduta in fondo, al suo posto: ___ su cui per sette settimane si ___ seduti, al posto suo, i fogli. «Ettore ___ attaccato e avrebbe perso.",
+          "gaps": [
+            {
+              "answers": [
+                "quando"
+              ],
+              "options": [
+                "erano",
+                "avrebbe",
+                "quando",
+                "quello",
+                "seconda"
+              ]
+            },
+            {
+              "answers": [
+                "seconda"
+              ],
+              "options": [
+                "erano",
+                "avrebbe",
+                "quando",
+                "quello",
+                "seconda"
+              ]
+            },
+            {
+              "answers": [
+                "quello"
+              ],
+              "options": [
+                "erano",
+                "avrebbe",
+                "quando",
+                "quello",
+                "seconda"
+              ]
+            },
+            {
+              "answers": [
+                "erano"
+              ],
+              "options": [
+                "erano",
+                "avrebbe",
+                "quando",
+                "quello",
+                "seconda"
+              ]
+            },
+            {
+              "answers": [
+                "avrebbe"
+              ],
+              "options": [
+                "erano",
+                "avrebbe",
+                "quando",
+                "quello",
+                "seconda"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l2-c1",
+          "stage": "learn",
+          "front": "rimandare",
+          "back": "to put off",
+          "example": "Per tre mesi ho rimandato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l2-c2",
+          "stage": "learn",
+          "front": "piombare",
+          "back": "to turn up unannounced; to plunge",
+          "example": "Mi pareva scortese piombargli in casa."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l2-c3",
+          "stage": "learn",
+          "front": "porgere",
+          "back": "to hand, to hold out",
+          "example": "L'uomo le porse un fazzoletto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l2-c4",
+          "stage": "learn",
+          "front": "il regolamento",
+          "back": "rules, regulations",
+          "example": "Ettore rispettava il regolamento."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-c1-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "«Finché arrivava una risposta, non ero costretta a chiedere.» Ti è mai capitato di rimandare una domanda per paura della risposta?",
+          "keywords": [
+            "risposta|domanda|sapere|chiedere|chiesto",
+            "paura|rimandato|rimandavo|preferivo|temevo|aspettato",
+            "quando|una volta|alla fine|poi"
+          ],
+          "modelAnswer": "Sì, e per una sciocchezza, o almeno così mi dicevo. Avevo fatto un esame medico e per due settimane non ho ritirato il risultato. Finché la busta era all'ospedale, stavo bene. Alla fine ci è andata mia sorella. Non era niente, ma ricordo ancora il sollievo e, subito dopo, la vergogna: avevo passato due settimane ad avere paura di un foglio."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-c1-l3",
+      "title": "11. Ventiquattresima",
+      "minutes": 8,
+      "goal": "Finora: Lidia ha tra le mani la mossa che Ettore chiuse in una busta trentanove anni fa. La cera è rotta.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-c1-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "11. Ventiquattresima",
+          "passage": "Dentro c'era un foglietto piegato in quattro. Lidia lo aprì, lo lesse, lo richiuse. Poi lo riaprì, come si torna indietro a controllare di aver spento il gas.\n\nNessuno osò chiedere. Fu lei a porgerlo a Irene. «Legga Lei. Ad alta voce. Io non ho gli occhiali», e li aveva sul naso.\n\nLa scrittura era quella di uno che al deposito firmava i turni: diritta, spigolosa, con le maiuscole troppo grandi.\n\n«Ventiquattresima mossa del bianco» lesse Irene. «Offro la patta. Ho guardato bene, potrei vincere in nove mosse, ma non mi interessa. Quello che vorrei è che domani sera, invece di riprendere, venissi a cena. So che di solito in una busta si mette altro. Se accetti, non dire niente: muovi un pezzo qualsiasi. Se non accetti, muovi un pezzo qualsiasi e faccio finta di niente anch'io. E.»\n\nIl motore era spento. Da qualche parte, giù al porto, una nave suonò due volte.\n\n«Nove mosse» disse infine Lidia. Le tremava la voce, ma non per quello che credevano tutti. «Nove! Samir, fammi vedere quella torre.»\n\nSi chinarono tutti e tre sulla scacchiera. Provarono. Ettore aveva torto: le mosse erano undici, e alla settima il nero avrebbe avuto una via d'uscita. Lidia la trovò in meno di un minuto e scoppiò a ridere, una risata bassa e lunghissima, che a un certo punto divenne un'altra cosa e poi tornò a essere una risata.\n\n«Avrei vinto io» annunciò all'autobus, asciugandosi gli occhi con il fazzoletto dello sconosciuto. «Che resti agli atti.»\n\nPoi guardò la scacchiera ancora un momento. Con due dita prese un pezzo, il più piccolo, un pedone di quelli a cui nessuno bada, e lo spinse avanti di una casella.\n\n«Un pezzo qualsiasi» disse.",
+          "questions": [
+            {
+              "question": "Che cosa conteneva la busta?",
+              "options": [
+                "Una mossa geniale",
+                "Una lettera d'addio",
+                "Un invito a cena",
+                "La rinuncia al torneo"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Lidia dice di non avere gli occhiali?",
+              "options": [
+                "Li ha persi salendo",
+                "Non riconosce la scrittura",
+                "È troppo commossa per leggere",
+                "Vuole mettere alla prova Irene"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa la fa ridere?",
+              "options": [
+                "Samir sbaglia la mossa",
+                "Il tassista protesta",
+                "Ettore aveva calcolato male",
+                "La cena era già pagata"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa significa la mossa del pedone?",
+              "options": [
+                "Accetta l'invito",
+                "Vuole ricominciare da capo",
+                "Rinuncia alla partita",
+                "Dimostra di avere ragione"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-c1-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Dentro c'era un ___ ___ in quattro. Lidia lo aprì, lo lesse, lo richiuse. Poi lo riaprì, come si ___ indietro a ___ di aver ___ il gas. Nessuno osò chiedere. Fu lei a porgerlo a Irene.",
+          "gaps": [
+            {
+              "answers": [
+                "foglietto"
+              ],
+              "options": [
+                "foglietto",
+                "spento",
+                "torna",
+                "piegato",
+                "controllare"
+              ]
+            },
+            {
+              "answers": [
+                "piegato"
+              ],
+              "options": [
+                "foglietto",
+                "spento",
+                "torna",
+                "piegato",
+                "controllare"
+              ]
+            },
+            {
+              "answers": [
+                "torna"
+              ],
+              "options": [
+                "foglietto",
+                "spento",
+                "torna",
+                "piegato",
+                "controllare"
+              ]
+            },
+            {
+              "answers": [
+                "controllare"
+              ],
+              "options": [
+                "foglietto",
+                "spento",
+                "torna",
+                "piegato",
+                "controllare"
+              ]
+            },
+            {
+              "answers": [
+                "spento"
+              ],
+              "options": [
+                "foglietto",
+                "spento",
+                "torna",
+                "piegato",
+                "controllare"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l3-c1",
+          "stage": "learn",
+          "front": "la patta",
+          "back": "draw (in chess)",
+          "example": "Offro la patta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l3-c2",
+          "stage": "learn",
+          "front": "una via d'uscita",
+          "back": "a way out",
+          "example": "Il nero avrebbe avuto una via d'uscita."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l3-c3",
+          "stage": "learn",
+          "front": "badare a",
+          "back": "to pay attention to",
+          "example": "Un pedone a cui nessuno bada."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l3-c4",
+          "stage": "learn",
+          "front": "agli atti",
+          "back": "on the record",
+          "example": "Che resti agli atti: avrei vinto io."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-c1-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Spiega il gesto finale di Lidia a chi non ha letto la storia.",
+          "keywords": [
+            "pedone|pezzo|mossa",
+            "accetta|accettare|invito|cena|sì",
+            "ettore|busta|trentanove|anni"
+          ],
+          "modelAnswer": "Trentanove anni prima Ettore l'aveva invitata a cena, ma l'aveva fatto dentro una busta che lei non ha mai aperto. Le chiedeva di rispondere muovendo un pezzo qualsiasi. Quando Lidia spinge avanti il pedone, non sta giocando: sta dicendo di sì, a un uomo che non può più saperlo, davanti a persone che lo sapranno per lui."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-c1-l4",
+      "title": "12. Capolinea",
+      "minutes": 8,
+      "goal": "Finora: Nella busta c'era un invito a cena. Lidia, dopo trentanove anni, ha accettato.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-c1-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "12. Capolinea",
+          "passage": "Della deviazione l'azienda venne a sapere tutto, grazie a un reclamo del tassista scritto, per la verità, in termini così commossi che il direttore non riuscì a capire di che cosa si lamentasse. Irene ebbe due giorni di sospensione, che trascorse al circolo. Ines aveva fatto riparare l'orologio, e da allora il circolo risultò aperto.\n\nLa cena si fece il 15 maggio. Il tavolo era per due, ma si presentarono in quattordici, chi con una sedia, chi con una teglia. Walter arrivò con la giacca buona. A capotavola misero il berretto, e nessuno ne parlò, né ce ne fu bisogno. Lidia ordinò un chinotto e lo bevve tutto lei.\n\nSamir quell'estate vinse il torneo dei ragazzi, perse quello degli adulti e fu promosso con un debito in matematica, circostanza che Ines prese come un'offesa personale. Quanto a Multa, mangiò un secondo pedone, stavolta di plastica, con conseguenze che è meglio non raccontare.\n\nIrene continuò a guidare l'ultimo 36. Certe notti Lidia si sedeva in fondo, scendeva al capolinea, guardava le luci e risaliva. Non parlavano quasi. C'è un modo di stare zitti che si impara solo avendo detto prima tutto.\n\nUn giovedì di novembre, facendo il giro dei sedili, Irene trovò un guanto, un biglietto della lotteria e un uomo addormentato, che accompagnò alla porta. L'ultimo posto era vuoto. Rimase a guardarlo.\n\nPoi andò a prendere la borsa. Tirò fuori un foglio, disegnò sessantaquattro caselle, ci mise i pezzi al loro posto, tutti, dal primo all'ultimo, come all'inizio di qualsiasi cosa, e mosse un cavallo.\n\nSotto scrisse tre parole. Chiuse la busta, non troppo bene, perché chi l'avesse trovata potesse aprirla senza sentirsi in colpa, e la appoggiò sul sedile.\n\nSpense le luci. Fuori, il mare era una riga nera.\n\n«Cominciamo?» diceva il foglio. «Tocca a te.»",
+          "questions": [
+            {
+              "question": "Come punisce l'azienda Irene?",
+              "options": [
+                "Con una breve sospensione",
+                "Con una multa",
+                "Con il licenziamento",
+                "Con un cambio di linea"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa rappresenta il berretto a capotavola?",
+              "options": [
+                "Lo scherzo di Walter",
+                "Il premio del torneo",
+                "L'assenza di Ettore",
+                "La nuova divisa di Irene"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Irene non chiude bene la busta?",
+              "options": [
+                "Ha finito la colla",
+                "Ha fretta di tornare a casa",
+                "Vuole che qualcuno la apra",
+                "Teme che sia vietato"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che rapporto c'è tra il finale e l'inizio della storia?",
+              "options": [
+                "La prima busta era di Irene",
+                "La partita di Ettore ricomincia",
+                "Irene prende il posto di chi scrive",
+                "Irene vuole ritrovare Lidia"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-c1-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Della ___ l'azienda venne a ___ tutto, grazie a un reclamo del ___ scritto, per la verità, in termini così ___ che il direttore non riuscì a ___ di che cosa si lamentasse. Irene ebbe due giorni di sospensione, che trascorse al circolo.",
+          "gaps": [
+            {
+              "answers": [
+                "deviazione"
+              ],
+              "options": [
+                "commossi",
+                "sapere",
+                "tassista",
+                "deviazione",
+                "capire"
+              ]
+            },
+            {
+              "answers": [
+                "sapere"
+              ],
+              "options": [
+                "commossi",
+                "sapere",
+                "tassista",
+                "deviazione",
+                "capire"
+              ]
+            },
+            {
+              "answers": [
+                "tassista"
+              ],
+              "options": [
+                "commossi",
+                "sapere",
+                "tassista",
+                "deviazione",
+                "capire"
+              ]
+            },
+            {
+              "answers": [
+                "commossi"
+              ],
+              "options": [
+                "commossi",
+                "sapere",
+                "tassista",
+                "deviazione",
+                "capire"
+              ]
+            },
+            {
+              "answers": [
+                "capire"
+              ],
+              "options": [
+                "commossi",
+                "sapere",
+                "tassista",
+                "deviazione",
+                "capire"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l4-c1",
+          "stage": "learn",
+          "front": "il reclamo",
+          "back": "complaint",
+          "example": "Ho fatto reclamo alla compagnia aerea."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l4-c2",
+          "stage": "learn",
+          "front": "a capotavola",
+          "back": "at the head of the table",
+          "example": "A capotavola misero il berretto."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l4-c3",
+          "stage": "learn",
+          "front": "la teglia",
+          "back": "baking tin",
+          "example": "Qualcuno arrivò con una teglia di lasagne."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-c1-l4-c4",
+          "stage": "learn",
+          "front": "sentirsi in colpa",
+          "back": "to feel guilty",
+          "example": "Poteva aprirla senza sentirsi in colpa."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-c1-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Hai trovato tu la busta sull'ultimo sedile. Racconta che cosa succede dopo.",
+          "keywords": [
+            "busta|foglio|mossa|sedile|autobus",
+            "ho|sono|avevo|era|decisi|risposi|scrissi|presi",
+            "poi|dopo|il giorno dopo|la settimana dopo|giovedì|alla fine"
+          ],
+          "modelAnswer": "Avevo sbagliato autobus, come al solito, e mi ero seduta in fondo per non farmi notare. La busta era lì, mezza aperta. A scacchi non so giocare, perciò la portai a mia figlia, che ha nove anni e non perde mai. «È facile» disse, e mosse un pedone. Il giovedì dopo tornammo insieme. Non so ancora chi scriva, ma siamo alla dodicesima mossa, e da un mese a cena non guarda più il telefono."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "svoltare",
+      "en": "to turn (a vehicle)",
+      "example": "L'autobus svoltò a sinistra."
+    },
+    {
+      "it": "la faccenda",
+      "en": "matter, business",
+      "example": "È una faccenda privata."
+    },
+    {
+      "it": "comparire",
+      "en": "to appear",
+      "example": "Lidia comparve al braccio del ragazzo."
+    },
+    {
+      "it": "il guscio",
+      "en": "shell",
+      "example": "La tartaruga si era ritirata nel guscio."
+    },
+    {
+      "it": "rimandare",
+      "en": "to put off",
+      "example": "Per tre mesi ho rimandato."
+    },
+    {
+      "it": "piombare",
+      "en": "to turn up unannounced; to plunge",
+      "example": "Mi pareva scortese piombargli in casa."
+    },
+    {
+      "it": "porgere",
+      "en": "to hand, to hold out",
+      "example": "L'uomo le porse un fazzoletto."
+    },
+    {
+      "it": "il regolamento",
+      "en": "rules, regulations",
+      "example": "Ettore rispettava il regolamento."
+    },
+    {
+      "it": "la patta",
+      "en": "draw (in chess)",
+      "example": "Offro la patta."
+    },
+    {
+      "it": "una via d'uscita",
+      "en": "a way out",
+      "example": "Il nero avrebbe avuto una via d'uscita."
+    },
+    {
+      "it": "badare a",
+      "en": "to pay attention to",
+      "example": "Un pedone a cui nessuno bada."
+    },
+    {
+      "it": "agli atti",
+      "en": "on the record",
+      "example": "Che resti agli atti: avrei vinto io."
+    },
+    {
+      "it": "il reclamo",
+      "en": "complaint",
+      "example": "Ho fatto reclamo alla compagnia aerea."
+    },
+    {
+      "it": "a capotavola",
+      "en": "at the head of the table",
+      "example": "A capotavola misero il berretto."
+    },
+    {
+      "it": "la teglia",
+      "en": "baking tin",
+      "example": "Qualcuno arrivò con una teglia di lasagne."
+    },
+    {
+      "it": "sentirsi in colpa",
+      "en": "to feel guilty",
+      "example": "Poteva aprirla senza sentirsi in colpa."
+    }
+  ]
+}

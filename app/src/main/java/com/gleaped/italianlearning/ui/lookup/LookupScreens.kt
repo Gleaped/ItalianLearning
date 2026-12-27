@@ -177,7 +177,7 @@ class LookupViewModel(private val container: AppContainer) : ViewModel() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> Unit) {
+fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> Unit, onSay: (query: String) -> Unit = {}) {
     val container = LocalAppContainer.current
     val vm: LookupViewModel = viewModel(factory = LookupViewModel.factory(container))
     val recent by vm.recent.collectAsStateWithLifecycle(initialValue = emptyList())
@@ -307,6 +307,12 @@ fun LookupScreen(onBack: () -> Unit, onOpenEntry: (id: Long, form: String?) -> U
                                 ResultRow(group) { open(group.lemma) }
                                 HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
                             }
+                        }
+                    }
+                    // Several words are a sentence rather than an entry.
+                    if (vm.query.trim().count { it == ' ' } >= 2) {
+                        item {
+                            TextButton(onClick = { onSay(vm.query.trim()) }, modifier = Modifier.padding(horizontal = 8.dp)) { Text("Search it as a whole English sentence") }
                         }
                     }
                     item { SourcesLine(vm.sources) { showSources = true } }

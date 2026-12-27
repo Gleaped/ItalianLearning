@@ -20,4 +20,9 @@
     <include domain="file" path="words.txt" />
     <include domain="file" path="memory.txt" />
     <include domain="file" path="outside.json" />
+    <include domain="file" path="life.json" />
+    <include domain="file" path="stories.json" />
+    <include domain="file" path="gaps.json" />
+    <include domain="file" path="posta.json" />
+    <include domain="file" path="bivi.json" />
 </full-backup-content>

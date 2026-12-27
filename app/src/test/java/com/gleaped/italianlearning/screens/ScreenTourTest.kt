@@ -49,6 +49,18 @@ import com.gleaped.italianlearning.domain.progress.LessonCheckpoint
 import com.gleaped.italianlearning.ui.components.LocalAppContainer
 import com.gleaped.italianlearning.ui.home.HomeScreen
 import com.gleaped.italianlearning.ui.lesson.LessonScreen
+import com.gleaped.italianlearning.ui.life.LifeLetterScreen
+import com.gleaped.italianlearning.ui.life.LifeMomentScreen
+import com.gleaped.italianlearning.ui.life.LifeScreen
+import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.BivioScreen
+import com.gleaped.italianlearning.ui.life.FornelliScreen
+import com.gleaped.italianlearning.ui.life.PensieriScreen
+import com.gleaped.italianlearning.ui.life.PostaScreen
+import com.gleaped.italianlearning.ui.life.SayScreen
+import com.gleaped.italianlearning.ui.life.StoriesScreen
+import com.gleaped.italianlearning.domain.life.Gap
+import com.gleaped.italianlearning.domain.life.MyStory
 import com.gleaped.italianlearning.ui.progress.ProgressScreen
 import com.gleaped.italianlearning.ui.progress.VoiceScreen
 import com.gleaped.italianlearning.ui.review.ReviewScreen
@@ -496,6 +508,62 @@ class ScreenTourTest {
         shot("conversations")
         show(app, fontScale = LARGE) { HomeScreen(onCourse = {}) }
         shot("large-today")
+        show(app) { LifeScreen(onBack = {}, onOpen = {}) }
+        shot("life")
+        scrollShot("life-lower")
+        show(app) { LifeMomentScreen(id = "casa", onBack = {}, onOpenNeed = {}, onRehearse = {}) }
+        shot("life-moment")
+        scrollShot("life-moment-lower")
+        show(app) { LifeLetterScreen(onBack = {}, onOpen = {}) }
+        shot("life-letter")
+        show(app) { StoriesScreen(onBack = {}) }
+        shot("stories")
+        runBlocking { app.container.stories.put(MyStory("il-viaggio", "Il viaggio che racconto sempre", STORY, stage = 1)) }
+        show(app) { StoriesScreen(onBack = {}, startStory = "il-viaggio") }
+        shot("story-telling")
+        show(app) { StoriesScreen(onBack = {}, startStory = "che-figura") }
+        shot("story-writing")
+        show(app) { ADueScreen(onBack = {}) }
+        shot("a-due")
+        show(app) { ADueScreen(onBack = {}, startGame = "dilemmi") }
+        shot("a-due-game")
+        show(app) { PensieriScreen(onBack = {}) }
+        shot("pensieri")
+        show(app) { PensieriScreen(onBack = {}, startPlace = "fila") }
+        shot("pensieri-question")
+        show(app) { FornelliScreen(onBack = {}) }
+        shot("fornelli")
+        show(app) { FornelliScreen(onBack = {}, startRecipe = "carbonara") }
+        shot("fornelli-shopping")
+        show(app) { FornelliScreen(onBack = {}, startRecipe = "carbonara", startStep = 1) }
+        shot("fornelli-step")
+        show(app) { BivioScreen(onBack = {}) }
+        shot("bivio")
+        show(app) { BivioScreen(onBack = {}, startStory = "treno") }
+        shot("bivio-page")
+        runBlocking { app.container.bivi.put(com.gleaped.italianlearning.domain.life.BivioReading("treno", listOf("inizio", "sala", "camminata", "sveglia"), listOf("sveglia"))) }
+        show(app) { BivioScreen(onBack = {}, startStory = "treno") }
+        shot("bivio-ending")
+        show(app) { PostaScreen(onBack = {}) }
+        shot("posta")
+        runBlocking {
+            val day = java.time.LocalDate.now().toEpochDay()
+            app.container.posta.collect("A2", day - 2)
+            app.container.posta.received.value.orEmpty().filter { it.open }.forEach {
+                app.container.posta.answer(it.id, app.container.posta.book().letter(it.id)!!.model, day)
+            }
+        }
+        show(app) { PostaScreen(onBack = {}, startPerson = "giulia") }
+        shot("posta-giulia")
+        show(app) { SayScreen(onBack = {}, startQuery = "I'm running late") }
+        Thread.sleep(6000)
+        shot("say")
+        runBlocking {
+            app.container.gaps.put(Gap(1, "It's not my fault", "Non è colpa mia.", 0))
+            app.container.gaps.put(Gap(2, "I was about to call you", "", 0))
+        }
+        show(app) { SayScreen(onBack = {}) }
+        shot("say-list")
         show(app, fontScale = LARGE) { ProgressScreen(onBack = {}, onOpenUnit = {}, onOpenWriting = {}) }
         shot("large-progress")
         show(app, fontScale = LARGE) { SettingsScreen(section = "audio") }
@@ -588,6 +656,7 @@ class ScreenTourTest {
             "minimal-pair" to ("c1-15-l1" to 5), "trigger" to ("cg-08-l2" to 3), "gap-listen" to ("foto-b1-l1" to 3),
             "speak" to ("foto-b2-l2" to 9), "reading" to ("celi-09-l1" to 4), "transform" to ("cg-05-l3" to 7),
         )
+        const val STORY = "Tre anni fa siamo partiti per la Sardegna con una tenda. Il secondo giorno pioveva così forte che la strada era diventata un fiume. Una signora ci ha fatto entrare in casa senza chiederci niente."
         const val MISTAKE_UNIT = "b1-01"
         const val MISTAKE_LESSON = "b1-01-l3"
         const val MISTAKE_INDEX = 7

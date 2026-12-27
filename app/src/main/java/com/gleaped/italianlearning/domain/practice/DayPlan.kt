@@ -27,7 +27,7 @@ enum class SessionLength(val label: String, val minutes: Int) {
 }
 
 /** A lesson, text or scene the plan can offer. */
-data class PlanItem(val id: String, val title: String, val minutes: Int, val unitId: String = "")
+data class PlanItem(val id: String, val title: String, val minutes: Int, val unitId: String = "", val series: String = "")
 
 /** What there is to do today. */
 data class DayInput(
@@ -39,7 +39,7 @@ data class DayInput(
     val lesson: PlanItem? = null,
     /** A lesson added to a unit finished long ago. */
     val addedLesson: PlanItem? = null,
-    /** The next episode of the serial story. */
+    /** The next episode of a serial story. */
     val story: PlanItem? = null,
     val reading: PlanItem? = null,
     val listening: PlanItem? = null,
@@ -66,6 +66,10 @@ data class DayInput(
     val oralRehearsalDue: Boolean = false,
     /** A month since the last recording of "La tua voce nel tempo", and the microphone may be used. */
     val voiceDue: Boolean = false,
+    /** Somebody of La posta is waiting for an answer. */
+    val letterWaiting: Boolean = false,
+    /** One of the learner's own stories is due to be told again. */
+    val ownStoryDue: Boolean = false,
     /** The microphone may be used. Without it, what only works aloud stays out of the plan; the rest is typed. */
     val canSpeak: Boolean = true,
     /** Days until the exam; null when no date is set. */
@@ -234,6 +238,8 @@ object DayPlan {
         val aboveA1 = d.speakAvailable && d.level != StartLevel.A1.id
         // And every other time round a sentence of the learner's own with words known but never used.
         val speaking = when {
+            // Whoever has written a story of their own tells it when its day has come.
+            slot == 0 && !scene && d.ownStoryDue && d.canSpeak && !d.voiceDue -> OWN_STORY
             slot == 2 && !scene && d.wordsToUse && !d.voiceDue && Math.floorMod(Math.floorDiv(turn(d), TURNS), 2) == 0 -> OWN_SENTENCE
             slot == 4 && !scene && aboveA1 && d.canSpeak -> FLUENCY
             // On another, in place of a scene, the learner asks the questions.
@@ -290,7 +296,8 @@ object DayPlan {
             // Words that are only understood get their turn to be used, once for sure and once when nothing was missed.
             0 -> listOf(weak(d), OWN_SENTENCE.takeIf { d.wordsToUse }, drill, mix(d))
             5 -> listOf(OWN_SENTENCE.takeIf { d.wordsToUse }, weak(d), drill, mix(d))
-            else -> listOf(drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
+            // Twice in eight sessions there is a letter to answer, if one has come.
+            else -> listOf(LETTER.takeIf { d.letterWaiting }, drill, mix(d), text(d, listenFirst = true).takeIf { lesson == null })
         }.filterNotNull().firstOrNull { e -> main.none { it.kind == e.kind } && used + e.minutes <= room }
         val middle = main + listOfNotNull(extra)
         return if (slot % 2 == 1 && speaking != null) listOfNotNull(speaking) + middle + listOfNotNull(review)
@@ -314,6 +321,8 @@ object DayPlan {
 
     /** Once a month in place of the round of speaking. */
     private val VOICE = SessionStep(StepKind.SPEAK, "La tua voce", 3, route = VOICE_ROUTE)
+    private val LETTER = SessionStep(StepKind.DRILL, "La posta", 5, route = "letter")
+    private val OWN_STORY = SessionStep(StepKind.DRILL, "Le tue storie", 4, route = "own-story")
     private val REACTIONS = SessionStep(StepKind.DRILL, "Reagisci al volo", 3, route = "reactions")
     private val ASKING = SessionStep(StepKind.DRILL, "Fai tu le domande", 4, route = "asking")
     private val DESCRIBE = SessionStep(StepKind.DRILL, "Dillo con altre parole", 4, route = "describe")
@@ -365,7 +374,7 @@ object DayPlan {
     private fun text(d: DayInput, listenFirst: Boolean): SessionStep? {
         val read = d.reading?.let { textStep("${SessionStep.READ_PREFIX}${it.title}", it) }
         val listen = d.listening?.let { textStep("${SessionStep.LISTEN_PREFIX}${it.title}", it) }
-        val story = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) }
+        val story = d.story?.let { textStep("${it.series.ifEmpty { STORY_TITLE }}: ${it.title}", it) }
         return when {
             listenFirst -> listen ?: read ?: story
             inSeason(d) -> read ?: listen ?: story
@@ -441,9 +450,11 @@ object DayPlan {
      */
     fun more(d: DayInput, lessonToday: Boolean = true): SessionStep? {
         if (!lessonToday) d.lesson?.let { return lessonStep(it) }
-        val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+        val usual = d.story?.let { textStep("${it.series.ifEmpty { STORY_TITLE }}: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
+            LETTER.takeIf { d.letterWaiting },
+            OWN_STORY.takeIf { d.ownStoryDue && d.canSpeak },
             *ownRounds(d).toTypedArray(),
             REACTIONS.takeIf { d.level != StartLevel.A1.id },
             DESCRIBE.takeIf { d.level != StartLevel.A1.id },
@@ -454,6 +465,10 @@ object DayPlan {
             RAPID.takeIf { d.level != StartLevel.A1.id },
             ASKING.takeIf { d.level != StartLevel.A1.id },
             OWN_SENTENCE.takeIf { d.wordsToUse },
+            // Italian with something else to look forward to: a story to steer, a thought, a dish.
+            SessionStep(StepKind.DRILL, "Al bivio", 5, route = "bivio"),
+            SessionStep(StepKind.DRILL, "Tra te e te", 2, route = "pensieri"),
+            SessionStep(StepKind.DRILL, "Ai fornelli", 30, route = "fornelli"),
             // Whoever has time left may as well spend it among Italians.
             SessionStep(StepKind.DRILL, "Italiano vero", 15, route = REAL_ROUTE),
             SessionStep(StepKind.MIX, Practice.PROBE_TITLE, 5, Practice.UNIT_ID, Practice.PROBE_LESSON_ID).takeIf { d.probeAvailable },
@@ -468,6 +483,7 @@ object DayPlan {
             ?: steps.firstOrNull { it.kind == StepKind.LESSON }
             ?: steps.firstOrNull()
 
+    /** The first story, for an episode that does not name its own. */
     const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
     const val TABLE_ROUTE = "table"

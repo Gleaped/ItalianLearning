@@ -159,3 +159,19 @@ a1-festa/gift: Sì, è per te | È una bottiglia di vino | sì un piccolo regalo
 a1-festa/drink: Acqua | Vorrei un bicchiere di vino rosso | un caffè grazie
 a1-festa/music: Mi piace | Non mi piace molto, preferisco il jazz | sì è bellissima
 a1-festa/friend: Sì | No, non conosco nessuno | volentieri ciao anna
+b1-invito/what: Un gelato | Potremmo andare a vedere quella mostra di fotografie, se ti piace | facciamo un giro al mercato
+b1-invito/where: In stazione | Ci troviamo davanti alla scuola alle sette, va bene? | passo a prenderti io in macchina
+b1-invito/number: Tre quattro sette | Il mio numero è tre due otto, quarantuno, dodici, trenta | te lo scrivo qui
+b1-pranzo-dai-suoi/how: Al lavoro | Ci siamo conosciuti in treno, tra Bologna e Firenze, perché avevamo lo stesso posto | su internet
+b1-pranzo-dai-suoi/taste: Buonissimo | Secondo me ci vuole un po' di basilico, ma è già ottimo così | niente è perfetto
+b1-pranzo-dai-suoi/end_ok: Anch'io | Grazie, siete stati gentilissimi e mi sento già in famiglia | ero molto nervosa anch'io
+b1-meccanico/when: Quando freno | Lo fa soprattutto la mattina, quando fa freddo e parto da casa | solo in curva
+b1-meccanico/pickup: A piedi | Ecco le chiavi, viene a prendermi mia sorella tra dieci minuti | prendo il tram
+b2-incidente/facts: Ero fermo | L'auto A aspettava al semaforo rosso quando l'auto B l'ha colpita da dietro | che Lei mi ha tamponato
+b2-incidente/photo: Le firme | Dobbiamo scambiarci i numeri di telefono e fotografare le targhe | un paio di foto
+b2-incidente/sign: Capita | Si figuri, può succedere a tutti, l'importante è che nessuno si sia fatto male | grazie anche Lei
+b2-casa/greet: È bella | Mi piace molto la luce, ma il bagno mi sembra da rifare | un po' piccola
+b2-casa/ask: Le spese | Vorrei sapere perché i proprietari vendono e da quanto tempo è sul mercato | come sono i vicini
+b2-casa/terms: Il mutuo | Sì, vorrei che la macchia sul soffitto fosse riparata prima della consegna | le chiavi entro giugno
+b2-multa/why: La targa | Quel giorno ero al lavoro a Modena, a trecento chilometri da Bari | la macchina era dal meccanico
+b2-multa/deadline: Una copia | Vorrei sapere quanto tempo ci vuole prima di avere una risposta | no grazie tutto chiaro
