@@ -595,5 +595,11 @@ class ScreenTourTest {
         println("Screen tour: back")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
+        // A talk under way asks first.
+        val leave = rule.onAllNodes(hasText("Leave") and hasClickAction())
+        if (leave.fetchSemanticsNodes().isNotEmpty()) {
+            leave[0].performSemanticsAction(SemanticsActions.OnClick)
+            settle()
+        }
     }
 }
