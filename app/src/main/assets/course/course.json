@@ -1464,6 +1464,33 @@
       "summary": "4 listening texts at C1: Italian as it is spoken in Naples, Florence, Sicily and Sardinia, with questions.",
       "available": true,
       "module": "asc-c1"
+    },
+    {
+      "id": "lib-r-mossa-b1",
+      "level": "LET",
+      "order": 57,
+      "title": "Mossa in busta, prima parte",
+      "summary": "Part 1 of a story in twelve episodes, at B1 (about 249 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
+    },
+    {
+      "id": "lib-r-mossa-b2",
+      "level": "LET",
+      "order": 58,
+      "title": "Mossa in busta, seconda parte",
+      "summary": "Part 2 of a story in twelve episodes, at B2 (about 281 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
+    },
+    {
+      "id": "lib-r-mossa-c1",
+      "level": "LET",
+      "order": 59,
+      "title": "Mossa in busta, terza parte",
+      "summary": "Part 3 of a story in twelve episodes, at C1 (about 303 words each). A night bus, a chess game and an envelope nobody opened.",
+      "available": true,
+      "module": "storia"
     }
   ],
   "modules": [
@@ -1584,8 +1611,8 @@
     {
       "id": "storia",
       "level": "LET",
-      "title": "Racconto a puntate",
-      "description": "Una storia in sedici puntate, da A1 a B2. Comincia dalla prima: ogni parte è un po' più ricca."
+      "title": "Racconti a puntate",
+      "description": "Due storie a puntate. «La chiave di ottone» va da A1 a B2, «Mossa in busta» da B1 a C1. Comincia ogni storia dalla prima parte."
     },
     {
       "id": "let-a1",

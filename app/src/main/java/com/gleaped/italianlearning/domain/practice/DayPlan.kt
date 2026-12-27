@@ -27,7 +27,7 @@ enum class SessionLength(val label: String, val minutes: Int) {
 }
 
 /** A lesson, text or scene the plan can offer. */
-data class PlanItem(val id: String, val title: String, val minutes: Int, val unitId: String = "")
+data class PlanItem(val id: String, val title: String, val minutes: Int, val unitId: String = "", val series: String = "")
 
 /** What there is to do today. */
 data class DayInput(
@@ -39,7 +39,7 @@ data class DayInput(
     val lesson: PlanItem? = null,
     /** A lesson added to a unit finished long ago. */
     val addedLesson: PlanItem? = null,
-    /** The next episode of the serial story. */
+    /** The next episode of a serial story. */
     val story: PlanItem? = null,
     val reading: PlanItem? = null,
     val listening: PlanItem? = null,
@@ -328,7 +328,7 @@ object DayPlan {
     private fun text(d: DayInput, listenFirst: Boolean): SessionStep? {
         val read = d.reading?.let { textStep("${SessionStep.READ_PREFIX}${it.title}", it) }
         val listen = d.listening?.let { textStep("${SessionStep.LISTEN_PREFIX}${it.title}", it) }
-        val story = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) }
+        val story = d.story?.let { textStep("${it.series.ifEmpty { STORY_TITLE }}: ${it.title}", it) }
         return when {
             listenFirst -> listen ?: read ?: story
             inSeason(d) -> read ?: listen ?: story
@@ -402,7 +402,7 @@ object DayPlan {
      */
     fun more(d: DayInput, lessonToday: Boolean = true): SessionStep? {
         if (!lessonToday) d.lesson?.let { return lessonStep(it) }
-        val usual = d.story?.let { textStep("$STORY_TITLE: ${it.title}", it) } ?: d.scene?.let(::talkStep)
+        val usual = d.story?.let { textStep("${it.series.ifEmpty { STORY_TITLE }}: ${it.title}", it) } ?: d.scene?.let(::talkStep)
         if (!d.speakAvailable || (usual != null && d.round % 2 == 0)) return usual
         val extras = listOfNotNull(
             *ownRounds(d).toTypedArray(),
@@ -419,6 +419,7 @@ object DayPlan {
             ?: steps.firstOrNull { it.kind == StepKind.LESSON }
             ?: steps.firstOrNull()
 
+    /** The first story, for an episode that does not name its own. */
     const val STORY_TITLE = "La chiave di ottone"
     const val TALK_ROUTE = "conversation"
 

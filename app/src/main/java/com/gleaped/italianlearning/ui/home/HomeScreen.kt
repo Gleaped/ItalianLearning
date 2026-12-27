@@ -205,7 +205,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput {
     fun item(unit: CourseUnit, l: Lesson) = PlanItem(l.id, l.title, l.minutes, unit.id)
     fun text(t: TextSuggestion?): PlanItem? = t?.let { sug ->
         val minutes = o.content.units[sug.unitId]?.lessons?.firstOrNull { it.id == sug.lessonId }?.minutes ?: TEXT_MINUTES
-        PlanItem(sug.lessonId, sug.title, minutes, sug.unitId)
+        PlanItem(sug.lessonId, sug.title, minutes, sug.unitId, sug.series)
     }
     val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(emptyList())
     val revisit = rememberDrillRevisits()

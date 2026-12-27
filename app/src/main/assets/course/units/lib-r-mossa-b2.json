@@ -1,0 +1,786 @@
+{
+  "id": "lib-r-mossa-b2",
+  "level": "LET",
+  "title": "Mossa in busta, seconda parte",
+  "objective": "Alla fine dell'unità hai letto quattro puntate della storia «Mossa in busta» (livello B2).",
+  "grammarFocus": "Lettura estensiva: seguire una storia, i personaggi e quello che non dicono.",
+  "lessons": [
+    {
+      "id": "lib-r-mossa-b2-l1",
+      "title": "5. La giacca buona",
+      "minutes": 8,
+      "goal": "Finora: La partita è cominciata nel 1987 tra Ettore, un autista, e Lidia, che partì nella notte. Qualcuno la sta continuando.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b2-l1-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "5. La giacca buona",
+          "passage": "«E dov'è adesso, Ettore?» chiese Irene, benché dalla faccia di Ines avesse già capito.\n\n«È morto a gennaio. Eravamo in nove al funerale, contando il prete e un cane che era entrato per il freddo.»\n\nIrene tornò a casa a piedi, scendendo per i vicoli. Pioveva appena, quella pioggia di Genova che non cade: sta lì. Ormai le era chiaro chi scriveva. Se dall'altra parte ci fosse stato un amico di Ettore, avrebbe saputo del funerale. Poteva essere soltanto qualcuno che era stato via a lungo, e che tornando aveva cercato l'unica cosa rimasta al suo posto: l'ultimo autobus del giovedì.\n\nLidia Costa era tornata. E credeva che al volante del 36 ci fosse ancora lui.\n\nQuella notte Irene non riuscì a dormire. Si chiese perché una donna di quasi settant'anni non salisse semplicemente davanti, a salutarlo. Poi pensò che, da dove si sedeva, Lidia vedeva solo una nuca, un berretto e due mani sul volante; e che, dopo trentanove anni, forse una nuca è già abbastanza, forse è perfino troppo.\n\nLa mattina dopo andò al deposito prima del turno. Walter ascoltò tutta la storia senza fare battute, cosa che non gli succedeva dal 2006.\n\n«Ettore lo conoscevo» disse alla fine. «Mi ha insegnato lui a cambiare le cinghie. Non parlava mai, però ogni 15 di maggio veniva a lavorare con la giacca buona. Noi credevamo che fosse il suo compleanno.»\n\nIrene guardò la fila di autobus spenti. «Come faccio a dirglielo, Walter? Le ho già rubato cinque mosse.»\n\nLui ci pensò, strofinando una chiave inglese che era già pulita.\n\n«Prima trovala» disse. «Le brutte notizie si danno in faccia, non sul sedile.»",
+          "questions": [
+            {
+              "question": "Che cosa ha saputo Irene da Ines?",
+              "options": [
+                "Che Ettore si è sposato",
+                "Che Lidia vive a Genova",
+                "Che la partita era truccata",
+                "Che Ettore è morto"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Perché Irene pensa che scriva Lidia?",
+              "options": [
+                "Ha riconosciuto la scrittura",
+                "L'ha vista salire",
+                "Solo chi è stato via non sa del funerale",
+                "Glielo ha detto Walter"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa faceva Ettore ogni 15 maggio?",
+              "options": [
+                "Festeggiava il compleanno",
+                "Restava a casa",
+                "Andava al circolo",
+                "Si vestiva bene"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che consiglio dà Walter?",
+              "options": [
+                "Di scriverle la verità",
+                "Di parlarle di persona",
+                "Di finire la partita",
+                "Di dimenticare tutto"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b2-l1-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "«E dov'è adesso, Ettore?» ___ Irene, benché ___ faccia di Ines ___ già capito. «È morto a gennaio. Eravamo in nove al funerale, ___ il prete e un cane che era ___ per il freddo.»\n\nIrene tornò a casa a piedi, scendendo per i vicoli.",
+          "gaps": [
+            {
+              "answers": [
+                "chiese"
+              ],
+              "options": [
+                "contando",
+                "dalla",
+                "avesse",
+                "entrato",
+                "chiese"
+              ]
+            },
+            {
+              "answers": [
+                "dalla"
+              ],
+              "options": [
+                "contando",
+                "dalla",
+                "avesse",
+                "entrato",
+                "chiese"
+              ]
+            },
+            {
+              "answers": [
+                "avesse"
+              ],
+              "options": [
+                "contando",
+                "dalla",
+                "avesse",
+                "entrato",
+                "chiese"
+              ]
+            },
+            {
+              "answers": [
+                "contando"
+              ],
+              "options": [
+                "contando",
+                "dalla",
+                "avesse",
+                "entrato",
+                "chiese"
+              ]
+            },
+            {
+              "answers": [
+                "entrato"
+              ],
+              "options": [
+                "contando",
+                "dalla",
+                "avesse",
+                "entrato",
+                "chiese"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l1-c1",
+          "stage": "learn",
+          "front": "il funerale",
+          "back": "funeral",
+          "example": "Eravamo in nove al funerale, contando il prete e un cane che era entrato per il freddo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l1-c2",
+          "stage": "learn",
+          "front": "il volante",
+          "back": "steering wheel",
+          "example": "E credeva che al volante del 36 ci fosse ancora lui."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l1-c3",
+          "stage": "learn",
+          "front": "la nuca",
+          "back": "nape, back of the neck",
+          "example": "Il sole mi scaldava la nuca."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l1-c4",
+          "stage": "learn",
+          "front": "fare battute",
+          "back": "to crack jokes",
+          "example": "Walter ascoltò senza fare battute."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b2-l1-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Ha ragione Walter? Come daresti tu una brutta notizia?",
+          "keywords": [
+            "di persona|in faccia|telefono|lettera|direi|parlerei|scriverei",
+            "perché|se|prima"
+          ],
+          "modelAnswer": "Credo che Walter abbia ragione: una brutta notizia si dà di persona, perché così chi la riceve non resta solo. Prima chiederei se ha un momento per sedersi, e poi parlerei senza girarci intorno."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b2-l2",
+      "title": "6. Il ragazzo con le cuffie",
+      "minutes": 8,
+      "goal": "Finora: Chi scrive è Lidia, tornata dopo trentanove anni. Non sa che Ettore è morto. Irene deve trovarla.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b2-l2-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "6. Il ragazzo con le cuffie",
+          "passage": "Il giovedì seguente Irene contò i passeggeri uno per uno. Di donne sui settant'anni non ne salì nemmeno mezza. Eppure al capolinea la busta era lì.\n\nAllora ricontrollò il quaderno e notò una cosa che avrebbe dovuto vedere subito: c'era una sola persona presente ogni giovedì, senza eccezioni. Il ragazzo con le cuffie.\n\nLa settimana dopo, invece di spegnere il motore al capolinea, chiuse le porte.\n\n«Scusa» disse forte, senza girarsi. «Tu. Quello con lo zaino.»\n\nIl ragazzo si tolse le cuffie. Si capì subito che non stava ascoltando niente. «Io non ho fatto niente» disse, come dicono tutti quelli che hanno fatto qualcosa.\n\nSi chiamava Samir, aveva sedici anni e studiava, quando capitava, all'istituto nautico. Raccontò che in ottobre, in biblioteca, una signora l'aveva battuto a scacchi in undici mosse e poi gli aveva offerto una focaccia. Da allora giocavano insieme tutti i pomeriggi. Lei aveva una gamba malata e non poteva prendere l'autobus di notte, perciò gli aveva chiesto un favore: portare una busta il giovedì, ritirarne un'altra, non fare domande.\n\n«E tu non ne hai fatte?»\n\n«Una. Le ho chiesto perché non gli telefonava. Ha detto che certe persone, se le chiami, rispondono; se invece le aspetti, vengono.» Samir alzò le spalle. «A me sembrava una cosa da matti. Però da quando arrivano le risposte cammina meglio.»\n\nIrene sentì un peso nello stomaco. «Le hai mai detto chi guida?»\n\nIl ragazzo la guardò, e per la prima volta sembrò molto più giovane di sedici anni.\n\n«Le ho detto che c'è un autista con il berretto» mormorò. «Non mi ha chiesto altro. E io ho visto che era contenta, e non ho detto altro.»\n\nRestarono così, in due, sull'autobus acceso, ciascuno con la sua metà della stessa bugia.",
+          "questions": [
+            {
+              "question": "Come scopre Irene chi porta le buste?",
+              "options": [
+                "Lo vede nello specchio",
+                "Glielo dice un passeggero",
+                "Controlla i suoi appunti",
+                "Segue il ragazzo a casa"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Come ha conosciuto Lidia, Samir?",
+              "options": [
+                "Viaggiando sul 36",
+                "Studiando al nautico",
+                "Giocando in biblioteca",
+                "Lavorando in un forno"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Lidia non viene di persona?",
+              "options": [
+                "Ha paura del buio",
+                "Abita in un'altra città",
+                "Non sa la strada",
+                "Ha problemi a una gamba"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa ha nascosto Samir a Lidia?",
+              "options": [
+                "Che non guida un uomo",
+                "Che ha letto le lettere",
+                "Che non sa giocare",
+                "Che Ettore è morto"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b2-l2-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Il ___ seguente Irene contò i ___ uno per uno. Di donne sui settant'anni non ne salì nemmeno mezza. Eppure al ___ la busta era lì. Allora ricontrollò il ___ e notò una cosa che avrebbe dovuto ___ subito: c'era una sola persona presente ogni giovedì, senza eccezioni.",
+          "gaps": [
+            {
+              "answers": [
+                "giovedì"
+              ],
+              "options": [
+                "giovedì",
+                "quaderno",
+                "passeggeri",
+                "capolinea",
+                "vedere"
+              ]
+            },
+            {
+              "answers": [
+                "passeggeri"
+              ],
+              "options": [
+                "giovedì",
+                "quaderno",
+                "passeggeri",
+                "capolinea",
+                "vedere"
+              ]
+            },
+            {
+              "answers": [
+                "capolinea"
+              ],
+              "options": [
+                "giovedì",
+                "quaderno",
+                "passeggeri",
+                "capolinea",
+                "vedere"
+              ]
+            },
+            {
+              "answers": [
+                "quaderno"
+              ],
+              "options": [
+                "giovedì",
+                "quaderno",
+                "passeggeri",
+                "capolinea",
+                "vedere"
+              ]
+            },
+            {
+              "answers": [
+                "vedere"
+              ],
+              "options": [
+                "giovedì",
+                "quaderno",
+                "passeggeri",
+                "capolinea",
+                "vedere"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l2-c1",
+          "stage": "learn",
+          "front": "battere",
+          "back": "to beat",
+          "example": "Una signora l'aveva battuto in undici mosse."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l2-c2",
+          "stage": "learn",
+          "front": "ritirare",
+          "back": "to collect, to pick up",
+          "example": "Devo ritirare un pacco alla posta."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l2-c3",
+          "stage": "learn",
+          "front": "alzare le spalle",
+          "back": "to shrug",
+          "example": "Samir alzò le spalle."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l2-c4",
+          "stage": "learn",
+          "front": "mormorare",
+          "back": "to murmur",
+          "example": "«Non mi ha chiesto altro» mormorò."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b2-l2-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Samir ha fatto bene a non dire niente a Lidia? Perché?",
+          "keywords": [
+            "secondo me|penso|credo|fatto bene|fatto male|avrebbe",
+            "perché|ma|però|se"
+          ],
+          "modelAnswer": "Secondo me ha fatto male, ma lo capisco. Se avesse detto subito che guidava una donna, Lidia avrebbe scoperto tutto. Lui però vedeva che era felice, e a sedici anni è difficile spegnere la felicità di qualcuno."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b2-l3",
+      "title": "7. Focaccia e tè nero",
+      "minutes": 8,
+      "goal": "Finora: A portare le buste è Samir, un ragazzo che gioca a scacchi con Lidia. Anche lui le ha nascosto qualcosa.",
+      "takeaway": "Leggi per sapere come va a finire: le parole nuove si ricordano meglio in una storia.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b2-l3-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "7. Focaccia e tè nero",
+          "passage": "Lidia Costa abitava al quinto piano, in una casa che guardava il porto. Aveva i capelli bianchi, corti, e uno sguardo che ti metteva subito in svantaggio di un pedone.\n\nSamir l'aveva presentata come «una mia amica che gioca». Non era una bugia, ma nemmeno la verità, e Irene salì gli ultimi gradini sentendo il cuore nelle orecchie.\n\n«Un'amica che gioca» ripeté Lidia versando il tè. «Vediamo.»\n\nGiocarono. Irene perse in venti minuti. Mentre rimettevano a posto i pezzi, chiese, come se niente fosse, dove avesse imparato.\n\n«Al circolo dei caruggi. Ero l'unica donna, a parte Ines, che ci guardava tutti come compiti sbagliati.» Lidia sorrise alla scacchiera. «C'era un ragazzo che guidava gli autobus. Giocava male quando vinceva e benissimo quando perdeva. Per tre anni non mi disse niente. Io aspettavo, lui aspettava. Due stupidi con due tazze di caffè.»\n\n«E poi?»\n\n«Poi mi offrirono un posto da interprete a Rotterdam, su una nave che partiva quella notte. Pensai: se durante la partita mi chiede di restare, resto. Giocammo quattro ore. Alla ventitreesima mossa sospesero, lui scrisse qualcosa su un foglio, lo chiuse nella busta e mi diede la buonanotte.» Alzò la tazza. «La buonanotte, capisce? Così andai al porto.»\n\nSamir aveva smesso di masticare.\n\n«E adesso gioca di nuovo con lui» disse piano Irene.\n\n«Adesso sì. È diventato prudente, sa? Difende. Da giovane si buttava addosso alla gente come un temporale.» Lidia guardò fuori, verso le luci delle navi. «Mi chiedo che cosa gli sia successo.»\n\nEra il momento. Irene aprì la bocca. Lidia in quell'istante si voltò, con gli occhi lucidi e felici, e disse: «Ne prenda ancora, di focaccia. È quella buona.»\n\nE Irene ne prese ancora.",
+          "questions": [
+            {
+              "question": "Come presenta Samir Irene a Lidia?",
+              "options": [
+                "Come l'autista del 36",
+                "Come sua sorella",
+                "Come un'amica",
+                "Come un'insegnante"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Perché Lidia partì nel 1987?",
+              "options": [
+                "Aveva perso la partita",
+                "Ettore amava un'altra",
+                "Ettore non le chiese di restare",
+                "La sua famiglia era a Rotterdam"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa nota Lidia del gioco di «Ettore»?",
+              "options": [
+                "È peggiorato molto",
+                "È rimasto identico",
+                "È diventato più cauto",
+                "È diventato più veloce"
+              ],
+              "answer": 2
+            },
+            {
+              "question": "Che cosa fa Irene alla fine?",
+              "options": [
+                "Racconta tutto a Lidia",
+                "Esce senza salutare",
+                "Vince la partita",
+                "Non trova il coraggio di parlare"
+              ],
+              "answer": 3
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b2-l3-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "Lidia Costa ___ al quinto piano, in una casa che ___ il porto. Aveva i capelli bianchi, corti, e uno ___ che ti metteva ___ in svantaggio di un pedone. Samir l'aveva ___ come «una mia amica che gioca».",
+          "gaps": [
+            {
+              "answers": [
+                "abitava"
+              ],
+              "options": [
+                "guardava",
+                "presentata",
+                "abitava",
+                "subito",
+                "sguardo"
+              ]
+            },
+            {
+              "answers": [
+                "guardava"
+              ],
+              "options": [
+                "guardava",
+                "presentata",
+                "abitava",
+                "subito",
+                "sguardo"
+              ]
+            },
+            {
+              "answers": [
+                "sguardo"
+              ],
+              "options": [
+                "guardava",
+                "presentata",
+                "abitava",
+                "subito",
+                "sguardo"
+              ]
+            },
+            {
+              "answers": [
+                "subito"
+              ],
+              "options": [
+                "guardava",
+                "presentata",
+                "abitava",
+                "subito",
+                "sguardo"
+              ]
+            },
+            {
+              "answers": [
+                "presentata"
+              ],
+              "options": [
+                "guardava",
+                "presentata",
+                "abitava",
+                "subito",
+                "sguardo"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l3-c1",
+          "stage": "learn",
+          "front": "il gradino",
+          "back": "step, stair",
+          "example": "Salì gli ultimi gradini."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l3-c2",
+          "stage": "learn",
+          "front": "come se niente fosse",
+          "back": "as if nothing had happened, casually",
+          "example": "Mentre rimettevano a posto i pezzi, chiese, come se niente fosse, dove avesse imparato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l3-c3",
+          "stage": "learn",
+          "front": "buttarsi addosso",
+          "back": "to throw oneself on",
+          "example": "Si buttava addosso alla gente come un temporale."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l3-c4",
+          "stage": "learn",
+          "front": "gli occhi lucidi",
+          "back": "eyes bright with tears",
+          "example": "Si voltò con gli occhi lucidi."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b2-l3-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Se Ettore avesse parlato quella sera, che cosa sarebbe successo?",
+          "keywords": [
+            "se avesse|avesse",
+            "sarebbe|avrebbe|sarebbero|avrebbero"
+          ],
+          "modelAnswer": "Se Ettore le avesse chiesto di restare, Lidia non sarebbe partita. Forse avrebbero finito la partita il giorno dopo, e forse si sarebbero sposati. Oppure avrebbero litigato per chi aveva vinto."
+        }
+      ]
+    },
+    {
+      "id": "lib-r-mossa-b2-l4",
+      "title": "8. L'armadietto 41",
+      "minutes": 8,
+      "goal": "Finora: Lidia crede di giocare con Ettore. Irene l'ha conosciuta, ma non ha avuto il coraggio di dirle la verità.",
+      "takeaway": "Hai finito questa parte della storia. Prova a raccontarla a qualcuno.",
+      "exercises": [
+        {
+          "type": "reading",
+          "id": "lib-r-mossa-b2-l4-e1",
+          "stage": "practise",
+          "instruction": "Leggi il testo con calma, poi rispondi. Cerca nel testo la frase che conferma la tua scelta.",
+          "title": "8. L'armadietto 41",
+          "passage": "«Sei andata per dirglielo e hai mangiato la focaccia» riassunse Walter.\n\n«Era quella buona.»\n\nWalter la guardò a lungo. Poi, senza dire una parola, prese un mazzo di chiavi dal chiodo e le fece segno di seguirlo.\n\nIn fondo al deposito, dietro le gomme vecchie, c'era una fila di armadietti che nessuno usava più. Il numero 41 aveva ancora l'etichetta: PARODI E.\n\n«Quando è andato in pensione non l'ha svuotato» spiegò Walter. «Diceva che sarebbe passato. Poi, sai com'è. A gennaio avrei dovuto aprirlo io, ma non me la sono sentita.»\n\nLa chiave girò a fatica. Dentro c'erano un berretto, un ombrello, un pettine, una scacchiera da viaggio con i pezzi incollati dal tempo. Sull'interno dello sportello, attaccati con lo scotch, trentanove biglietti dell'autobus, uno per anno, tutti con la stessa data: 15 maggio.\n\nE in fondo, dentro una busta di plastica perché non prendesse umidità, un'altra busta, piccola, giallina, chiusa con la cera. Sopra, a macchina: «Circolo Scacchistico. Mossa in busta. Bianco: Parodi. Da aprire alla ripresa.»\n\n«Non l'ha mai aperta nessuno» disse Irene, a voce bassissima.\n\n«Nessuno ha mai ripreso.»\n\nIrene la tenne contro la luce. Si vedeva l'ombra di una scritta, ma non si riusciva a leggere. Le sarebbe bastato un dito. Per cinque settimane aveva fatto le mosse di quell'uomo; la mossa vera, l'unica che contava, era lì da trentanove anni.\n\n«Non è mia» disse alla fine.\n\n«No» confermò Walter. Si mise le mani in tasca e guardò il soffitto, che perdeva. «Però sai guidare. E quella signora, se non mi sbaglio, ha una gamba malata e un autobus che non passa mai sotto casa.»\n\nIrene ci mise qualche secondo.\n\n«Walter. È vietato.»\n\n«Vietatissimo» disse lui, felice.",
+          "questions": [
+            {
+              "question": "Che cosa contiene l'armadietto?",
+              "options": [
+                "Gomme vecchie",
+                "I registri del circolo",
+                "Le lettere di Lidia",
+                "Gli oggetti di Ettore"
+              ],
+              "answer": 3
+            },
+            {
+              "question": "Che cosa dimostrano i trentanove biglietti?",
+              "options": [
+                "Che Ettore viaggiava molto",
+                "Che Ettore non ha dimenticato",
+                "Che Ettore era ordinato",
+                "Che Ettore non pagava"
+              ],
+              "answer": 1
+            },
+            {
+              "question": "Perché Irene non apre la busta?",
+              "options": [
+                "Pensa che spetti a Lidia",
+                "Ha paura di Walter",
+                "Non riesce a romperla",
+                "Sa già che cosa c'è scritto"
+              ],
+              "answer": 0
+            },
+            {
+              "question": "Che cosa propone Walter?",
+              "options": [
+                "Di andare a prendere Lidia con l'autobus",
+                "Di spedire la busta",
+                "Di rubare un autobus",
+                "Di telefonare al circolo"
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "type": "cloze_text",
+          "id": "lib-r-mossa-b2-l4-e2",
+          "stage": "practise",
+          "title": "Completa il testo",
+          "instruction": "Completa il brano con le parole che mancano (le trovi qui sotto, in disordine).",
+          "text": "«Sei ___ per dirglielo e hai ___ la focaccia» riassunse Walter. «Era ___ buona.»\n\nWalter la guardò a lungo. Poi, senza dire una parola, ___ un mazzo di ___ dal chiodo e le fece segno di seguirlo.",
+          "gaps": [
+            {
+              "answers": [
+                "andata"
+              ],
+              "options": [
+                "chiavi",
+                "quella",
+                "mangiato",
+                "prese",
+                "andata"
+              ]
+            },
+            {
+              "answers": [
+                "mangiato"
+              ],
+              "options": [
+                "chiavi",
+                "quella",
+                "mangiato",
+                "prese",
+                "andata"
+              ]
+            },
+            {
+              "answers": [
+                "quella"
+              ],
+              "options": [
+                "chiavi",
+                "quella",
+                "mangiato",
+                "prese",
+                "andata"
+              ]
+            },
+            {
+              "answers": [
+                "prese"
+              ],
+              "options": [
+                "chiavi",
+                "quella",
+                "mangiato",
+                "prese",
+                "andata"
+              ]
+            },
+            {
+              "answers": [
+                "chiavi"
+              ],
+              "options": [
+                "chiavi",
+                "quella",
+                "mangiato",
+                "prese",
+                "andata"
+              ]
+            }
+          ],
+          "explanation": "Rileggi la frase intera: la parola giusta dipende da quello che viene prima e dopo."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l4-c1",
+          "stage": "learn",
+          "front": "l'armadietto",
+          "back": "locker",
+          "example": "L'armadietto numero 41 era di Ettore."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l4-c2",
+          "stage": "learn",
+          "front": "andare in pensione",
+          "back": "to retire",
+          "example": "Quando è andato in pensione non l'ha svuotato."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l4-c3",
+          "stage": "learn",
+          "front": "non sentirsela",
+          "back": "not to feel up to it",
+          "example": "Non me la sono sentita."
+        },
+        {
+          "type": "flashcard",
+          "id": "lib-r-mossa-b2-l4-c4",
+          "stage": "learn",
+          "front": "a fatica",
+          "back": "with difficulty",
+          "example": "La chiave girò a fatica."
+        },
+        {
+          "type": "speak_respond",
+          "id": "lib-r-mossa-b2-l4-s1",
+          "stage": "use",
+          "instruction": "Rispondi ad alta voce.",
+          "prompt": "Che cosa c'è scritto nella busta, secondo te?",
+          "keywords": [
+            "secondo me|penso|credo|forse|potrebbe|immagino"
+          ],
+          "modelAnswer": "Secondo me non c'è una mossa. Penso che Ettore abbia scritto quello che non riusciva a dire a voce, per esempio «Resta qui». E Lidia non l'ha mai saputo."
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "it": "il funerale",
+      "en": "funeral",
+      "example": "Eravamo in nove al funerale, contando il prete e un cane che era entrato per il freddo."
+    },
+    {
+      "it": "il volante",
+      "en": "steering wheel",
+      "example": "E credeva che al volante del 36 ci fosse ancora lui."
+    },
+    {
+      "it": "la nuca",
+      "en": "nape, back of the neck",
+      "example": "Il sole mi scaldava la nuca."
+    },
+    {
+      "it": "fare battute",
+      "en": "to crack jokes",
+      "example": "Walter ascoltò senza fare battute."
+    },
+    {
+      "it": "battere",
+      "en": "to beat",
+      "example": "Una signora l'aveva battuto in undici mosse."
+    },
+    {
+      "it": "ritirare",
+      "en": "to collect, to pick up",
+      "example": "Devo ritirare un pacco alla posta."
+    },
+    {
+      "it": "alzare le spalle",
+      "en": "to shrug",
+      "example": "Samir alzò le spalle."
+    },
+    {
+      "it": "mormorare",
+      "en": "to murmur",
+      "example": "«Non mi ha chiesto altro» mormorò."
+    },
+    {
+      "it": "il gradino",
+      "en": "step, stair",
+      "example": "Salì gli ultimi gradini."
+    },
+    {
+      "it": "come se niente fosse",
+      "en": "as if nothing had happened, casually",
+      "example": "Mentre rimettevano a posto i pezzi, chiese, come se niente fosse, dove avesse imparato."
+    },
+    {
+      "it": "buttarsi addosso",
+      "en": "to throw oneself on",
+      "example": "Si buttava addosso alla gente come un temporale."
+    },
+    {
+      "it": "gli occhi lucidi",
+      "en": "eyes bright with tears",
+      "example": "Si voltò con gli occhi lucidi."
+    },
+    {
+      "it": "l'armadietto",
+      "en": "locker",
+      "example": "L'armadietto numero 41 era di Ettore."
+    },
+    {
+      "it": "andare in pensione",
+      "en": "to retire",
+      "example": "Quando è andato in pensione non l'ha svuotato."
+    },
+    {
+      "it": "non sentirsela",
+      "en": "not to feel up to it",
+      "example": "Non me la sono sentita."
+    },
+    {
+      "it": "a fatica",
+      "en": "with difficulty",
+      "example": "La chiave girò a fatica."
+    }
+  ]
+}

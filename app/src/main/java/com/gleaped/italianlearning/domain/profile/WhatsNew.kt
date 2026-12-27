@@ -87,6 +87,7 @@ object WhatsNew {
         WhatsNewNote(103, "New: living in Italy. Twenty-two lessons on what nobody explains: the town hall and the rubbish, the rental contract, the bills, the family doctor, the job interview, and then what every Italian knows, from Sanremo and the maturità to football, superstitions, bad jokes, Fantozzi and Dante at the bar. They are at the end of A2, B1, B2 and C1."),
         WhatsNewNote(104, "New: La posta. Giulia, Marco, your landlady, a colleague, Zia Rosa and Dottor Riva write to you, one message a day at most, and wait for your answer. The app says what you may have left out, checks your Italian, and they write back. Oggi says when somebody has written, and all of it is in Pratica, Scrivere."),
         WhatsNewNote(105, "New: A due, for the evenings with an Italian beside you. Five games for two people and one phone: questions in turn, a word to explain without saying it, dilemmas, a story in three words, two truths and a lie. At the end your friend leaves you a sentence, and it comes back in Ripasso. In Pratica, Parlare."),
+        WhatsNewNote(106, "New: Mossa in busta, a second story in twelve episodes, from B1 to C1. A night bus from Genoa, a chess game broken off forty years ago, and an envelope nobody ever opened. It comes in the session of the day after La chiave di ottone, and it is in Impara, under Racconti a puntate."),
     )
 
     /** The newest note the learner has not dismissed yet. */

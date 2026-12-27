@@ -150,7 +150,7 @@ fun PracticeHubScreen(
         add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))
     }
     val readListen = buildList {
-        o?.nextEpisode?.let { e -> add(Drill("La chiave di ottone: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
+        o?.nextEpisode?.let { e -> add(Drill("${e.series}: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
         o?.readSuggestion?.let { r -> add(Drill("Leggere: ${r.title}", "You know about ${r.percent}% of the words", "5 min", { onOpenLesson(r.unitId, r.lessonId) })) }
         o?.listenSuggestion?.let { l -> add(Drill("Ascoltare: ${l.title}", "You know about ${l.percent}% of the words", "5 min", { onOpenLesson(l.unitId, l.lessonId) })) }
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))

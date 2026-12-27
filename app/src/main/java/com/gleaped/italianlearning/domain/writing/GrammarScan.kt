@@ -403,7 +403,7 @@ internal class GrammarScan(private val text: String, private val look: (String) 
             note(i, i + 1, "“chi” is singular in Italian: chi vuole, chi arriva.")
         }
         // "Marco e Lucia va", "io e Marco vado"
-        if (!follows(i) && (words[i].capital || person == "io") && follows(i + 3) && lower(i + 1) == "e" && isFinite(i + 3) && !words[i + 3].capital) {
+        if (!follows(i) && (words[i].capital || person == "io") && follows(i + 3) && lower(i + 1) == "e" && !words[i + 1].capital && isFinite(i + 3) && !words[i + 3].capital) {
             val withMe = w == "io" || lower(i + 2) == "io"
             if ((withMe || words[i + 2].capital) && !isVerbOnly(i)) {
                 val all = forms(i + 3)

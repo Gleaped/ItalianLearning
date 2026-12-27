@@ -181,9 +181,9 @@ object ReminderComposer {
         return ReminderContent(ReminderKind.REVIEW, title, body, target = ReminderTarget.Review)
     }
 
-    fun episode(title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
+    fun episode(story: String, title: String, minutes: Int, unitId: String, lessonId: String): ReminderContent = ReminderContent(
         ReminderKind.STORY,
-        "La chiave di ottone",
+        story,
         "The next episode is waiting: $title. About $minutes minutes.",
         target = ReminderTarget.Lesson(unitId, lessonId),
     )
