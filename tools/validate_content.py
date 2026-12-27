@@ -239,8 +239,11 @@ def check_unit(ref, r: Report):
     if not path.exists():
         r.error(uid, "unit file missing")
         return None
+    source = path.read_text(encoding="utf-8")
+    for m in re.finditer("[\u00ad\u200b-\u200d\u2060\ufeff]", source):
+        r.error(uid, f"invisible character in {source[max(0, m.start() - 20):m.end() + 20]!r}")
     try:
-        unit = json.loads(path.read_text(encoding="utf-8"))
+        unit = json.loads(source)
     except json.JSONDecodeError as ex:
         r.error(uid, f"invalid JSON: {ex}")
         return None

@@ -86,9 +86,21 @@ def spoken_without_name(text: str):
 # Spoken "c'ho" sounds like the word "ciò", but a voice that reads the letters says "co".
 SPOKEN_AVERE = re.compile(r"\b([Cc])'h(?=[oa])|\b([Cc])'(?=(?:abbiamo|avete|avev)\w*)")
 
+# Left as they are, a plus comes out as the English "plus" and "XII secolo" as nothing at all.
+CENTURIES = {"XI": "undicesimo", "XII": "dodicesimo", "XIII": "tredicesimo", "XIV": "quattordicesimo", "XV": "quindicesimo", "XVI": "sedicesimo", "XVII": "diciassettesimo", "XVIII": "diciottesimo", "XIX": "diciannovesimo", "XX": "ventesimo", "XXI": "ventunesimo"}
+SIGNS = [
+    (re.compile(r" \+ "), " più "),
+    (re.compile(r" × "), " per "),
+    (re.compile(r"(?<=\d) = (?=\d)"), " uguale "),
+    (re.compile(r"(?<=\d)/60\b"), " su sessanta"),
+    (re.compile(r"\b([XVI]{2,5})(?= secolo\b)"), lambda m: CENTURIES.get(m.group(1), m.group(1))),
+]
+
 
 def as_said(text: str) -> str:
     """[text] spelled the way it sounds, for the model only: the line keeps its own key."""
+    for sign, word in SIGNS:
+        text = sign.sub(word, text)
     text = re.sub(r"\b([Cc])'ho\b", r"\1iò", text)
     text = re.sub(r"\b([Cc])'ha\b", r"\1ià", text)
     return SPOKEN_AVERE.sub(lambda m: (m.group(1) or m.group(2)) + "i", text)

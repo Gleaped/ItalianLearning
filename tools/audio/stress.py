@@ -100,11 +100,15 @@ def early_words(text: str):
 
 
 def with_accents(text: str) -> str:
-    """[text] with the accent written on the words that go wrong: "sabato" becomes "sàbato"."""
+    """[text] with the accent written on the words that go wrong: "sabato" becomes "sàbato".
+
+    Not on a word that begins with it as "ùndici" or "ìsola" do: the voice then says another vowel, "indici" for
+    undici in one recording of ten (heard by a speech recogniser, Dec 27).
+    """
     def spell(m):
         word = m.group(0)
         spelled = data()["words"].get(word.lower())
-        if not spelled:
+        if not spelled or spelled[0] in "ùì":
             return word
         return "".join(s.upper() if w.isupper() else s for w, s in zip(word, spelled))
 
