@@ -166,6 +166,10 @@ class Heard private constructor(
 
         /** Everyday ways to say a plainer thing the scenes listen for. */
         private val EVERYDAY = listOf(
+            // First what a recogniser, or a quick thumb, spells another way.
+            "daccordo" to "d'accordo",
+            "(?:tutt[o']? ?)?apposto" to "tutto a posto",
+            "c'è(?= (?:l'h|l'av|n'è|la f(?:accio|ai|acciamo|ate|anno|aremo)(?!\\p{L})))" to "ce",
             "non ce la (?:faccio|fo)" to "non posso",
             "ci (?:sta|sto|stiamo)" to "sì va bene",
             "vabb[eè]'?" to "va bene",

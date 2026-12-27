@@ -1,6 +1,7 @@
 package com.gleaped.italianlearning.domain
 
 import com.gleaped.italianlearning.domain.conversation.Correction
+import com.gleaped.italianlearning.domain.conversation.Heard
 import com.gleaped.italianlearning.domain.conversation.LearnerErrors
 import com.gleaped.italianlearning.domain.grading.Freedom
 import com.gleaped.italianlearning.domain.grading.Grader
@@ -76,5 +77,13 @@ class FiguresHeardTest {
         assertEquals("a mezzogiorno e mezza", FiguresHeard.everyday("a 12:30"))
         assertEquals("il treno delle 16 e 20", FiguresHeard.everyday("il treno delle 16:20"))
         assertEquals("alle 7 e 20", FiguresHeard.everyday("alle 7:20"))
+    }
+
+    @Test
+    fun theScenesReadTheSameSoundsAlike() {
+        assertEquals("ce l'ho qui", Heard.of("c'è l'ho qui").text)
+        assertEquals("non posso", Heard.of("non c'è la faccio").text)
+        assertEquals("c'è la fermata qui", Heard.of("c'è la fermata qui").text)
+        assertEquals("d'accordo", Heard.of("daccordo").text)
     }
 }
