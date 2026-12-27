@@ -1,0 +1,603 @@
+{
+ "id": "b1-invito",
+ "title": "Ci vediamo?",
+ "level": "B1",
+ "setting": "You have been chatting with Giulia after the Italian course for weeks. Tonight you'd like to ask her out.",
+ "goal": "Invite her, find something you both like, agree on a day and a place.",
+ "partner": "Giulia",
+ "partnerVoice": "woman",
+ "minutes": 5,
+ "start": "greet",
+ "again": [
+  "Ehi, ancora tu! Che bello. Dimmi, che cosa combini?"
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Ehi, ciao! Vai già via anche tu? Pioveva così tanto, prima.",
+    "Ciao! Bella lezione, stasera. Tu torni a casa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bere",
+      "birra",
+      "vino",
+      "aperitivo",
+      "caffè",
+      "qualcosa da bere",
+      "bar"
+     ],
+     "next": "when",
+     "reply": [
+      "Un bicchiere? Ma sì, che bella idea."
+     ]
+    },
+    {
+     "match": [
+      "cena",
+      "mangiare",
+      "pizza",
+      "ristorante",
+      "cenare"
+     ],
+     "next": "when",
+     "reply": [
+      "A cena? Ma dai, che bella sorpresa."
+     ]
+    },
+    {
+     "match": [
+      "cinema",
+      "film",
+      "mostra",
+      "concerto",
+      "teatro",
+      "museo",
+      "passeggiata",
+      "fare un giro",
+      "camminare"
+     ],
+     "next": "when",
+     "reply": [
+      "Mi piacerebbe tanto, davvero."
+     ]
+    },
+    {
+     "match": [
+      "uscire",
+      "vederci",
+      "vedersi",
+      "ci vediamo",
+      "insieme",
+      "invitarti",
+      "libera",
+      "impegni",
+      "chiederti",
+      "ti va",
+      "stasera",
+      "sabato",
+      "domani",
+      "weekend",
+      "fine settimana"
+     ],
+     "next": "what",
+     "reply": [
+      "Aspetta, mi stai invitando? Che carino!"
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "no",
+      "casa",
+      "autobus",
+      "treno",
+      "vado",
+      "torno",
+      "macchina",
+      "stanco",
+      "stanca",
+      "tardi",
+      "non ancora",
+      "bella",
+      "lezione",
+      "difficile",
+      "pioggia",
+      "piove",
+      "a piedi"
+     ],
+     "next": "smile"
+    }
+   ],
+   "reprompt": [
+    "Volevi dirmi qualcosa?"
+   ],
+   "hint": "Ask her: Ti va di bere qualcosa? / Sabato hai impegni?",
+   "model": "Senti, ti va di bere qualcosa insieme, uno di questi giorni?",
+   "otherwise": "smile"
+  },
+  {
+   "id": "smile",
+   "say": [
+    "Peccato che il corso sia una volta sola alla settimana. Con te si parla bene."
+   ],
+   "expect": [
+    {
+     "match": [
+      "bere",
+      "birra",
+      "vino",
+      "aperitivo",
+      "caffè",
+      "bar",
+      "cena",
+      "mangiare",
+      "pizza",
+      "ristorante",
+      "cinema",
+      "film",
+      "mostra",
+      "concerto",
+      "passeggiata"
+     ],
+     "next": "when",
+     "reply": [
+      "Oh. Sì, mi piacerebbe!"
+     ]
+    },
+    {
+     "match": [
+      "uscire",
+      "vederci",
+      "ci vediamo",
+      "insieme",
+      "invitarti",
+      "libera",
+      "impegni",
+      "ti va",
+      "sabato",
+      "domani",
+      "weekend",
+      "settimana",
+      "fuori dal corso",
+      "una sera"
+     ],
+     "next": "what",
+     "reply": [
+      "Aspetta, mi stai invitando? Che carino!"
+     ]
+    },
+    {
+     "match": [
+      "anche",
+      "anch'io",
+      "anche a me",
+      "con te",
+      "grazie",
+      "bene",
+      "peccato",
+      "vero",
+      "hai ragione",
+      "davvero",
+      "piace"
+     ],
+     "next": "what",
+     "reply": [
+      "Allora dovremmo vederci anche fuori da qui, no?"
+     ]
+    }
+   ],
+   "reprompt": [
+    "E quindi?"
+   ],
+   "hint": "Now's the moment: Anche con te. Ti va di uscire, sabato?",
+   "model": "Anche con te. Ti va di uscire insieme, sabato?",
+   "otherwise": "what"
+  },
+  {
+   "id": "what",
+   "say": [
+    "E che cosa facciamo di bello?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bere",
+      "birra",
+      "vino",
+      "aperitivo",
+      "caffè",
+      "spritz",
+      "gelato",
+      "cioccolata"
+     ],
+     "next": "when",
+     "reply": [
+      "Perfetto, senza orari e senza cravatta."
+     ]
+    },
+    {
+     "match": [
+      "cena",
+      "cenare",
+      "mangiare",
+      "pizza",
+      "ristorante",
+      "trattoria",
+      "cucino",
+      "cucinare",
+      "pranzo",
+      "sushi"
+     ],
+     "next": "when",
+     "reply": [
+      "Io mangio tutto, ti avverto."
+     ]
+    },
+    {
+     "match": [
+      "cinema",
+      "film",
+      "mostra",
+      "concerto",
+      "teatro",
+      "museo",
+      "musica",
+      "ballare",
+      "libreria"
+     ],
+     "next": "when",
+     "reply": [
+      "Bello! Così poi abbiamo qualcosa di cui parlare."
+     ]
+    },
+    {
+     "match": [
+      "passeggiata",
+      "camminare",
+      "giro",
+      "parco",
+      "mare",
+      "lago",
+      "bicicletta",
+      "gita",
+      "montagna",
+      "centro",
+      "fiume",
+      "mercato"
+     ],
+     "next": "when",
+     "reply": [
+      "Mi piace. Camminando si parla meglio."
+     ]
+    },
+    {
+     "match": [
+      "decidi tu",
+      "non so",
+      "scegli tu",
+      "come vuoi",
+      "quello che vuoi",
+      "per me è uguale"
+     ],
+     "next": "when",
+     "reply": [
+      "Allora scelgo io: un aperitivo, e poi si vede."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Un film, una cena, una passeggiata?"
+   ],
+   "hint": "Suggest something: Potremmo andare al cinema. / Ti porto a mangiare una pizza.",
+   "model": "Potremmo fare una passeggiata in centro e poi mangiare una pizza.",
+   "otherwise": "when",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "when",
+   "say": [
+    "Venerdì però lavoro fino a tardi. Sabato, o domenica?",
+    "Venerdì no, che finisco tardi. Tu sabato o domenica ci sei?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "sabato"
+     ],
+     "next": "where",
+     "reply": [
+      "Sabato è perfetto."
+     ]
+    },
+    {
+     "match": [
+      "domenica"
+     ],
+     "next": "where",
+     "reply": [
+      "Domenica, con calma. Mi piace."
+     ]
+    },
+    {
+     "match": [
+      "non posso",
+      "nessuno dei due",
+      "lavoro anch'io",
+      "sono via",
+      "né sabato né domenica",
+      "settimana prossima",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "un altro giorno"
+     ],
+     "next": "where",
+     "reply": [
+      "Allora facciamo mercoledì, dopo il corso di yoga. Alle otto."
+     ]
+    },
+    {
+     "match": [
+      "uguale",
+      "tutti e due",
+      "quando vuoi",
+      "quando preferisci",
+      "scegli tu",
+      "entrambi",
+      "decidi tu"
+     ],
+     "next": "where",
+     "reply": [
+      "Allora sabato, così non devo aspettare fino a domenica."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Sabato o domenica?"
+   ],
+   "hint": "Choose: Sabato va benissimo. / Domenica preferisco.",
+   "model": "Sabato va benissimo, alle sette.",
+   "otherwise": "where"
+  },
+  {
+   "id": "where",
+   "say": [
+    "E dove ci troviamo?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "prendo",
+      "passo",
+      "vengo io",
+      "sotto casa",
+      "casa tua",
+      "vengo a prenderti",
+      "in macchina"
+     ],
+     "next": "number",
+     "reply": [
+      "Vieni tu? Che lusso. Suona a Marchetti, terzo piano."
+     ]
+    },
+    {
+     "match": [
+      "piazza",
+      "fontana",
+      "stazione",
+      "davanti",
+      "centro",
+      "duomo",
+      "metro",
+      "metropolitana",
+      "bar",
+      "cinema",
+      "qui",
+      "scuola",
+      "ristorante",
+      "ponte",
+      "fermata",
+      "parco",
+      "libreria",
+      "teatro"
+     ],
+     "next": "number",
+     "reply": [
+      "Va bene, ci sarò. Magari con cinque minuti di ritardo."
+     ]
+    },
+    {
+     "match": [
+      "decidi tu",
+      "non so",
+      "dove vuoi",
+      "dove preferisci",
+      "dimmi tu"
+     ],
+     "next": "number",
+     "reply": [
+      "Allora davanti alla fontana, in piazza. Non puoi sbagliare."
+     ]
+    }
+   ],
+   "reprompt": [
+    "In centro, o passi tu?"
+   ],
+   "hint": "Name a place: Davanti alla fontana, in piazza. / Passo a prenderti.",
+   "model": "Ci vediamo davanti alla fontana, in piazza.",
+   "otherwise": "number",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "number",
+   "say": [
+    "Senti, dammi il tuo numero, così se mi perdo ti chiamo."
+   ],
+   "expect": [
+    {
+     "match": [
+      "ecco",
+      "certo",
+      "sì",
+      "tre",
+      "numero",
+      "scrivo",
+      "scrivimi",
+      "te lo",
+      "ti mando",
+      "segna",
+      "è"
+     ],
+     "next": "bye",
+     "reply": [
+      "Fatto. Ti faccio uno squillo, così hai anche il mio."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il numero, dai, che arriva l'autobus!"
+   ],
+   "hint": "Give a number, a made-up one is fine: È tre quattro sette, dodici, trentacinque, sessanta.",
+   "model": "Certo: tre quattro sette, dodici, trentacinque, sessanta.",
+   "otherwise": "bye",
+   "anything": true,
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Ecco il mio autobus! Allora ciao. Ah: sono contenta che tu me l'abbia chiesto."
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Ti va di bere qualcosa?",
+   "en": "Do you feel like a drink?"
+  },
+  {
+   "it": "Sabato hai impegni?",
+   "en": "Have you got plans on Saturday?"
+  },
+  {
+   "it": "Passo a prenderti alle sette.",
+   "en": "I'll pick you up at seven."
+  },
+  {
+   "it": "Mi trovo bene con te.",
+   "en": "I feel good with you."
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "hai un ragazzo",
+    "sei fidanzata",
+    "fidanzato",
+    "sei single",
+    "stai con qualcuno"
+   ],
+   "say": [
+    "No, sono sola da un anno. E tu, scusa, perché me lo chiedi?"
+   ]
+  },
+  {
+   "match": [
+    "che cosa ti piace",
+    "cosa ti piace",
+    "ti piace mangiare"
+   ],
+   "say": [
+    "Mi piacciono le cose semplici: una pizza, una panchina, due chiacchiere."
+   ]
+  },
+  {
+   "match": [
+    "dove abiti",
+    "dove vivi"
+   ],
+   "say": [
+    "Abito dietro la stazione, sopra una pasticceria. È un problema serio."
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: her weekend is already full, and you have to find out whether she means it.",
+   "states": [
+    {
+     "id": "when",
+     "say": [
+      "Ah, che peccato, questo weekend non posso: vengono i miei."
+     ],
+     "expect": [
+      {
+       "match": [
+        "peccato",
+        "altra volta",
+        "un altro giorno",
+        "settimana prossima",
+        "prossima settimana",
+        "prossimo weekend",
+        "dopo",
+        "quando puoi",
+        "quando sei libera",
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "una sera"
+       ],
+       "next": "where",
+       "reply": [
+        "Sì, dai! Giovedì prossimo sono libera. E ci tengo, eh."
+       ]
+      },
+      {
+       "match": [
+        "capisco",
+        "va bene",
+        "non importa",
+        "non c'è problema",
+        "tranquilla",
+        "pazienza",
+        "figurati",
+        "fa niente"
+       ],
+       "next": "where",
+       "reply": [
+        "Però non scappare! Giovedì prossimo sono libera, e ci tengo."
+       ]
+      },
+      {
+       "match": [
+        "genitori",
+        "i tuoi",
+        "conoscerli",
+        "vengo anch'io",
+        "insieme a loro"
+       ],
+       "next": "where",
+       "reply": [
+        "I miei? Per carità, dopo cinque minuti scappi! Facciamo giovedì, noi due."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Un'altra sera?"
+     ],
+     "hint": "Don't give up, don't push: Peccato! Allora la settimana prossima?",
+     "model": "Peccato! Allora magari la settimana prossima?",
+     "otherwise": "where"
+    }
+   ]
+  }
+ ]
+}

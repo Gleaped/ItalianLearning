@@ -1,0 +1,712 @@
+{
+ "id": "b2-casa",
+ "title": "La casa giusta?",
+ "level": "B2",
+ "setting": "You are viewing a flat for sale. The agent is charming and in a hurry.",
+ "goal": "Ask about what you can't see, bargain on the price and don't let yourself be rushed into signing.",
+ "partner": "l'agente immobiliare",
+ "partnerVoice": "man",
+ "minutes": 8,
+ "start": "greet",
+ "again": [
+  "Eccoci di nuovo al terzo piano! Lo sapevo che questa casa Le era rimasta nel cuore."
+ ],
+ "states": [
+  {
+   "id": "greet",
+   "say": [
+    "Prego, si accomodi! Guardi che luce. E senta che silenzio. Allora, prima impressione?",
+    "Eccoci, terzo piano, doppia esposizione. Che cosa ne pensa?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "bella",
+      "bello",
+      "luminosa",
+      "luminoso",
+      "mi piace",
+      "grande",
+      "carina",
+      "silenziosa",
+      "bellissima",
+      "luce",
+      "stupenda",
+      "ampia"
+     ],
+     "next": "ask",
+     "reply": [
+      "Vero? Ha buon gusto, si vede subito."
+     ]
+    },
+    {
+     "match": [
+      "piccola",
+      "piccolo",
+      "buia",
+      "scura",
+      "vecchia",
+      "vecchio",
+      "rumore",
+      "umida",
+      "umidità",
+      "macchia",
+      "non mi piace",
+      "non mi convince",
+      "rovinata",
+      "da rifare",
+      "lavori",
+      "cara"
+     ],
+     "next": "ask",
+     "reply": [
+      "Eh, Lei guarda bene. Ma pensi a come può diventare!"
+     ]
+    },
+    {
+     "match": [
+      "vedere",
+      "bagno",
+      "cucina",
+      "camera",
+      "camere",
+      "balcone",
+      "terrazzo",
+      "cantina",
+      "garage"
+     ],
+     "next": "ask",
+     "reply": [
+      "Certo, giriamo con calma. Tanto è tutta da vedere."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Le piace?"
+   ],
+   "hint": "Say what strikes you: È luminosa, però la cucina è piccola.",
+   "model": "È molto luminosa, però la cucina mi sembra un po' piccola.",
+   "otherwise": "ask",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "ask",
+   "say": [
+    "Chieda pure tutto quello che vuole. Io non ho segreti."
+   ],
+   "expect": [
+    {
+     "match": [
+      "spese",
+      "condominio",
+      "condominiali",
+      "quanto si paga",
+      "al mese",
+      "riscaldamento"
+     ],
+     "next": "price",
+     "reply": [
+      "Centoventi euro al mese, riscaldamento compreso. E l'amministratore risponde al telefono."
+     ]
+    },
+    {
+     "match": [
+      "tetto",
+      "facciata",
+      "lavori",
+      "straordinari",
+      "ascensore",
+      "da fare"
+     ],
+     "next": "price",
+     "reply": [
+      "Ecco… si parla di rifare il tetto, l'anno prossimo. Fa bene a chiedere, non lo chiede mai nessuno."
+     ]
+    },
+    {
+     "match": [
+      "perché vendono",
+      "vendono",
+      "proprietari",
+      "proprietario",
+      "proprietaria",
+      "motivo",
+      "da quanto",
+      "quanto tempo",
+      "mercato"
+     ],
+     "next": "price",
+     "reply": [
+      "I proprietari si trasferiscono dalla figlia. È in vendita da… diciamo da qualche mese."
+     ]
+    },
+    {
+     "match": [
+      "vicini",
+      "vicino",
+      "rumore",
+      "quartiere",
+      "zona",
+      "parcheggio",
+      "scuola",
+      "scuole",
+      "mezzi",
+      "metro",
+      "supermercato",
+      "negozi",
+      "di notte"
+     ],
+     "next": "price",
+     "reply": [
+      "Zona tranquillissima. C'è un bar qui sotto, ma chiude presto. Quasi sempre."
+     ]
+    },
+    {
+     "match": [
+      "anno",
+      "costruita",
+      "costruito",
+      "vecchio",
+      "vecchia",
+      "impianto",
+      "impianti",
+      "caldaia",
+      "finestre",
+      "macchia",
+      "umidità",
+      "classe energetica",
+      "documenti",
+      "metri",
+      "quanti metri"
+     ],
+     "next": "price",
+     "reply": [
+      "Il palazzo è del sessantacinque, impianti rifatti dieci anni fa. I documenti glieli mando stasera."
+     ]
+    },
+    {
+     "match": [
+      "prezzo",
+      "costa",
+      "quanto costa",
+      "trattabile",
+      "sconto"
+     ],
+     "next": "price",
+     "reply": [
+      "Subito al sodo, mi piace."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Le spese, i vicini, i lavori?"
+   ],
+   "hint": "Ask about what doesn't show: Quanto sono le spese? Ci sono lavori da fare al tetto?",
+   "model": "Quanto si paga di spese al mese, e ci sono lavori in programma?",
+   "otherwise": "price",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "price",
+   "say": [
+    "Chiedono duecentodiecimila. Per questa zona è un regalo, mi creda."
+   ],
+   "expect": [
+    {
+     "match": [
+      "trattabile",
+      "sconto",
+      "scendere",
+      "meno",
+      "centonovanta",
+      "centottanta",
+      "duecento",
+      "centonovantamila",
+      "centottantamila",
+      "duecentomila",
+      "offro",
+      "offerta",
+      "proposta",
+      "abbassare"
+     ],
+     "next": "rush",
+     "reply": [
+      "Mah, qualcosa si può limare. Se mi fa una proposta scritta, io la porto."
+     ]
+    },
+    {
+     "match": [
+      "troppo",
+      "caro",
+      "cara",
+      "tanto",
+      "tantissimo",
+      "regalo",
+      "esagerato",
+      "non vale",
+      "alto",
+      "lavori",
+      "tetto"
+     ],
+     "next": "rush",
+     "reply": [
+      "Capisco. Consideri che cinquemila si possono anche discutere."
+     ]
+    },
+    {
+     "match": [
+      "mutuo",
+      "banca",
+      "ci devo pensare",
+      "pensarci",
+      "devo parlare",
+      "compagna",
+      "compagno",
+      "moglie",
+      "marito"
+     ],
+     "next": "rush",
+     "reply": [
+      "Certo, certo, sono decisioni importanti."
+     ]
+    },
+    {
+     "match": [
+      "va bene",
+      "d'accordo",
+      "sì",
+      "la prendo",
+      "perfetto",
+      "mi sembra giusto"
+     ],
+     "next": "rush",
+     "reply": [
+      "Così mi piace! Una persona decisa."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il prezzo come Le sembra?"
+   ],
+   "hint": "Bargain: Con il tetto da rifare mi sembra tanto. È trattabile?",
+   "model": "Mi sembra un po' alto, con i lavori da fare. È trattabile?",
+   "otherwise": "rush"
+  },
+  {
+   "id": "rush",
+   "say": [
+    "Le dico la verità: alle sei viene un'altra coppia, e quelli firmano. Ho qui la proposta: una firma e siamo tranquilli."
+   ],
+   "expect": [
+    {
+     "match": [
+      "leggere",
+      "leggerla",
+      "far leggere",
+      "notaio",
+      "avvocato",
+      "copia",
+      "a casa",
+      "con calma",
+      "una persona",
+      "prima di firmare",
+      "esperto"
+     ],
+     "next": "terms",
+     "reply": [
+      "È giusto, nessuno firma senza leggere. Le do una copia."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "non firmo",
+      "aspettare",
+      "domani",
+      "ci devo pensare",
+      "pensarci",
+      "ci penso",
+      "fretta",
+      "non oggi",
+      "troppo presto",
+      "devo pensare",
+      "altra coppia",
+      "pazienza",
+      "che firmino"
+     ],
+     "next": "terms",
+     "reply": [
+      "Va bene, va bene. L'altra coppia, a dire il vero, viene solo a vedere."
+     ]
+    },
+    {
+     "match": [
+      "caparra",
+      "vincolante",
+      "se ci ripenso",
+      "cambio idea",
+      "mutuo",
+      "se la banca",
+      "che cosa succede"
+     ],
+     "next": "terms",
+     "reply": [
+      "Bella domanda. Se la proposta viene accettata, è un impegno serio: la caparra si perde."
+     ]
+    },
+    {
+     "match": [
+      "sì",
+      "firmo",
+      "va bene",
+      "d'accordo",
+      "dove firmo",
+      "penna"
+     ],
+     "next": "sure"
+    }
+   ],
+   "reprompt": [
+    "Firmiamo?"
+   ],
+   "hint": "Slow him down: Non firmo niente senza averlo letto con calma.",
+   "model": "Prima di firmare vorrei farla leggere a una persona di fiducia.",
+   "otherwise": "terms"
+  },
+  {
+   "id": "sure",
+   "say": [
+    "Subito? Guardi, io sarei contentissimo. Ma almeno la legga: qui c'è scritto che lascia cinquemila euro."
+   ],
+   "expect": [
+    {
+     "match": [
+      "leggere",
+      "leggo",
+      "cinquemila",
+      "ha ragione",
+      "allora no",
+      "aspetti",
+      "aspetto",
+      "pensarci",
+      "meglio",
+      "copia",
+      "grazie",
+      "un momento"
+     ],
+     "next": "terms",
+     "reply": [
+      "Ecco, così si fa. Meglio un cliente lento che un cliente arrabbiato."
+     ]
+    },
+    {
+     "match": [
+      "firmo",
+      "non importa",
+      "va bene",
+      "sì",
+      "lo stesso"
+     ],
+     "next": "terms",
+     "reply": [
+      "No, senta, facciamo le cose per bene: la porta a casa e ne parliamo domani."
+     ]
+    }
+   ],
+   "reprompt": [
+    "La legge, prima?"
+   ],
+   "hint": "Think again: Ha ragione, prima la leggo.",
+   "model": "Ha ragione, aspetti: prima la leggo bene.",
+   "otherwise": "terms"
+  },
+  {
+   "id": "terms",
+   "say": [
+    "E se il prezzo andasse bene, avrebbe delle condizioni?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "mutuo",
+      "banca",
+      "a patto che",
+      "a condizione",
+      "finanziamento"
+     ],
+     "next": "last",
+     "reply": [
+      "A patto che la banca dia il mutuo: lo scriviamo, è normalissimo."
+     ]
+    },
+    {
+     "match": [
+      "tetto",
+      "lavori",
+      "spese",
+      "riparato",
+      "riparata",
+      "macchia",
+      "caldaia",
+      "per iscritto",
+      "iscritto",
+      "scritto",
+      "garanzia",
+      "impianti"
+     ],
+     "next": "last",
+     "reply": [
+      "Lo mettiamo per iscritto, così dormiamo tutti."
+     ]
+    },
+    {
+     "match": [
+      "mobili",
+      "cucina",
+      "armadio",
+      "consegna",
+      "entro",
+      "date",
+      "data",
+      "chiavi",
+      "giugno",
+      "settembre",
+      "mesi",
+      "libera",
+      "liberi"
+     ],
+     "next": "last",
+     "reply": [
+      "Si può fare, i proprietari non hanno fretta. Più o meno."
+     ]
+    },
+    {
+     "match": [
+      "no",
+      "nessuna",
+      "niente",
+      "non ho condizioni"
+     ],
+     "next": "last",
+     "reply": [
+      "Nessuna? Allora gliene suggerisco una io: scriva che dipende dal mutuo."
+     ]
+    }
+   ],
+   "reprompt": [
+    "Il mutuo, i lavori, la consegna?"
+   ],
+   "hint": "Set a condition: Sì, la compro a patto che la banca mi dia il mutuo.",
+   "model": "Sì: la comprerei a patto che la banca mi conceda il mutuo.",
+   "otherwise": "last",
+   "open": true,
+   "minContent": 1
+  },
+  {
+   "id": "last",
+   "say": [
+    "Allora restiamo così: Le mando tutto stasera. Quando la risento?"
+   ],
+   "expect": [
+    {
+     "match": [
+      "domani",
+      "dopodomani",
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica",
+      "settimana",
+      "giorni",
+      "sera",
+      "mattina",
+      "presto",
+      "la chiamo",
+      "chiamo io",
+      "richiamo",
+      "entro"
+     ],
+     "next": "bye",
+     "reply": [
+      "Perfetto, aspetto la Sua chiamata."
+     ]
+    },
+    {
+     "match": [
+      "non lo so",
+      "non so",
+      "vediamo",
+      "non mi interessa",
+      "no grazie",
+      "la ringrazio ma",
+      "altre case"
+     ],
+     "next": "byeno"
+    }
+   ],
+   "reprompt": [
+    "Domani, o in settimana?"
+   ],
+   "hint": "Say when you'll be in touch: La chiamo io entro giovedì.",
+   "model": "La chiamo io entro giovedì, dopo aver parlato con la banca.",
+   "otherwise": "bye",
+   "goal": true
+  },
+  {
+   "id": "bye",
+   "say": [
+    "Sa che cosa Le dico? Lei compra bene. Arrivederci, e guardi il soffitto quando esce: è originale!"
+   ],
+   "end": true
+  },
+  {
+   "id": "byeno",
+   "say": [
+    "Nessun problema. Le case sono come i treni: ne passa sempre un'altra. Arrivederci!"
+   ],
+   "end": true
+  }
+ ],
+ "phrases": [
+  {
+   "it": "Il prezzo è trattabile?",
+   "en": "Is the price negotiable?"
+  },
+  {
+   "it": "Ci sono lavori in programma?",
+   "en": "Is any work planned?"
+  },
+  {
+   "it": "Vorrei far leggere la proposta a qualcuno.",
+   "en": "I'd like somebody to read the offer."
+  },
+  {
+   "it": "La compro, a patto che…",
+   "en": "I'll buy it, provided…"
+  }
+ ],
+ "faq": [
+  {
+   "match": [
+    "quanti metri",
+    "quanto è grande",
+    "metri quadri"
+   ],
+   "say": [
+    "Ottantadue metri quadri, più il balcone e una cantina."
+   ]
+  },
+  {
+   "match": [
+    "a che piano",
+    "ascensore"
+   ],
+   "say": [
+    "Siamo al terzo piano, e l'ascensore c'è. Oggi riposa, ma c'è."
+   ]
+  },
+  {
+   "match": [
+    "agenzia",
+    "commissione",
+    "provvigione",
+    "quanto prendete"
+   ],
+   "say": [
+    "La nostra provvigione è il tre per cento. Anche su quella, volendo, si può parlare."
+   ]
+  }
+ ],
+ "twists": [
+  {
+   "setting": "This time: you notice a damp patch he hasn't mentioned.",
+   "states": [
+    {
+     "id": "ask",
+     "say": [
+      "Ah, vedo che guarda il soffitto. Quella? Ma no, è un'ombra."
+     ],
+     "expect": [
+      {
+       "match": [
+        "macchia",
+        "umidità",
+        "umida",
+        "acqua",
+        "perdita",
+        "bagnato",
+        "muffa",
+        "non è un'ombra",
+        "ombra",
+        "infiltrazione",
+        "bagnata",
+        "si vede"
+       ],
+       "next": "price",
+       "reply": [
+        "Sì, va bene: un po' d'acqua dal piano di sopra, l'anno scorso. Hanno già riparato tutto."
+       ]
+      },
+      {
+       "match": [
+        "tetto",
+        "bagno",
+        "vicino",
+        "sopra",
+        "perché",
+        "da dove",
+        "che cos'è",
+        "sicuro"
+       ],
+       "next": "price",
+       "reply": [
+        "E va bene. Una piccola perdita dal bagno di sopra. Riparata, glielo assicuro."
+       ]
+      },
+      {
+       "match": [
+        "per iscritto",
+        "iscritto",
+        "garanzia",
+        "scritto",
+        "prova",
+        "documento",
+        "fattura"
+       ],
+       "next": "price",
+       "reply": [
+        "Se vuole Le porto la fattura dell'idraulico. Con Lei non si scherza."
+       ]
+      },
+      {
+       "match": [
+        "sì",
+        "va bene",
+        "capisco",
+        "ho capito",
+        "non importa"
+       ],
+       "next": "price",
+       "reply": [
+        "Beh, a dire la verità… una perdita c'è stata. Ma è tutto riparato."
+       ]
+      }
+     ],
+     "reprompt": [
+      "Che cosa Le sembra?"
+     ],
+     "hint": "Don't let it go: A me sembra una macchia di umidità.",
+     "model": "A me sembra una macchia di umidità. Da dove arriva l'acqua?",
+     "otherwise": "price",
+     "open": true,
+     "minContent": 1
+    }
+   ]
+  }
+ ]
+}

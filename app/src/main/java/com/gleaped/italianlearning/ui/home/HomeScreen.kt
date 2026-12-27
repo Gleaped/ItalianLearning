@@ -55,6 +55,7 @@ import com.gleaped.italianlearning.domain.coverage.TextSuggestion
 import com.gleaped.italianlearning.domain.feedback.ErrorLog
 import com.gleaped.italianlearning.domain.practice.DailyDrill
 import com.gleaped.italianlearning.domain.practice.DayInput
+import com.gleaped.italianlearning.domain.life.Stories
 import com.gleaped.italianlearning.domain.practice.DayPlan
 import com.gleaped.italianlearning.domain.practice.EveningWords
 import com.gleaped.italianlearning.domain.practice.PlanItem
@@ -69,6 +70,8 @@ import com.gleaped.italianlearning.ui.components.ProgressBar
 import com.gleaped.italianlearning.ui.components.WeekTiles
 import com.gleaped.italianlearning.ui.components.WhatsNewDialog
 import com.gleaped.italianlearning.domain.progress.Skill
+import com.gleaped.italianlearning.ui.life.rememberLife
+import com.gleaped.italianlearning.ui.life.rememberPosta
 import com.gleaped.italianlearning.ui.practice.PracticeDoor
 import com.gleaped.italianlearning.ui.practice.rememberDrillRevisitsWhenRead
 import com.gleaped.italianlearning.ui.practice.rememberSundayTable
@@ -90,6 +93,9 @@ fun HomeScreen(
     onDoor: (PracticeDoor) -> Unit = {},
     onOpenUnit: (unitId: String) -> Unit = {},
     onEvening: () -> Unit = {},
+    /** The road of "La tua vita in italiano", or one moment of it. */
+    onLife: (momentId: String?) -> Unit = {},
+    onPosta: (person: String) -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val vm: OverviewViewModel = viewModel(factory = OverviewViewModel.factory(container))
@@ -172,7 +178,7 @@ fun HomeScreen(
 
         // Where you are on the way: the current level and, with a date, the exam.
         val ownGoal by remember { container.settings.settings.map { it.ownGoal }.distinctUntilChanged() }.collectAsStateWithLifecycle("")
-        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings, onSimulation = onOpenUnit)
+        PathCard(o, goal = ownGoal, onProgress = onProgress, onSettings = onExamSettings, onSimulation = onOpenUnit, onLife = onLife, onPosta = onPosta)
 
         // At most one short notice, last, and never on the first day.
         val recap by vm.recap.collectAsStateWithLifecycle()
@@ -213,7 +219,7 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     fun item(unit: CourseUnit, l: Lesson) = PlanItem(l.id, l.title, l.minutes, unit.id)
     fun text(t: TextSuggestion?): PlanItem? = t?.let { sug ->
         val minutes = o.content.units[sug.unitId]?.lessons?.firstOrNull { it.id == sug.lessonId }?.minutes ?: TEXT_MINUTES
-        PlanItem(sug.lessonId, sug.title, minutes, sug.unitId)
+        PlanItem(sug.lessonId, sug.title, minutes, sug.unitId, sug.series)
     }
     val errorLog by container.settings.errorLog.collectAsStateWithLifecycle(null)
     val revisit = rememberDrillRevisitsWhenRead()
@@ -240,11 +246,16 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
     val earTests by container.settings.earTests.collectAsStateWithLifecycle(null)
     val daysLeft = o.examDateEpochDay.takeIf { it > 0L }?.let { ExamPlan.daysLeft(it, today) }
     val canSpeak = canSpeak()
+    // Nobody writes before the first lesson.
+    val begun = o.completedLessons.isNotEmpty()
+    val posta = if (begun) rememberPosta() else null
+    val ownStories by container.stories.stories.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { container.stories.load() }
     val monthly = monthlyDue(today)
     val errors = errorLog
     val known = scenes
     val tests = earTests
-    if (errors == null || known == null || !logsRead || revisit == null || wordsToUse == null || canSpeak == null || monthly == null || sundayTable == null || tests == null) return null
+    if (errors == null || known == null || !logsRead || revisit == null || wordsToUse == null || canSpeak == null || monthly == null || sundayTable == null || tests == null || (begun && posta == null) || ownStories == null) return null
     return DayInput(
         round = round,
         level = level,
@@ -267,6 +278,8 @@ internal fun dayInput(o: Overview, round: Int, today: Long): DayInput? {
         canSpeak = canSpeak,
         shortExamWork = o.shortExam?.let { (u, l) -> item(u, l) },
         voiceDue = monthly.kind == MonthlyLook.Kind.VOICE,
+        letterWaiting = ready && posta?.waiting != null,
+        ownStoryDue = Stories.due(ownStories.orEmpty(), today).isNotEmpty(),
         examDaysLeft = daysLeft,
         oralRehearsalDue = DayPlan.rehearsalDue(daysLeft, OralLog.daysSinceRehearsal(oral, System.currentTimeMillis())),
         daysAway = o.daysAway,
@@ -395,7 +408,7 @@ private fun Notice(
 
 /** The current level with its bar, and the exam: days left once there is a date, a question from B1 until then. */
 @Composable
-private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit, onSimulation: (unitId: String) -> Unit) {
+private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettings: () -> Unit, onSimulation: (unitId: String) -> Unit, onLife: (momentId: String?) -> Unit, onPosta: (person: String) -> Unit) {
     val left = ExamPlan.daysLeft(o.examDateEpochDay, LocalDate.now().toEpochDay())
     val levels = o.progress.studyProgress()
     val current = levels.firstOrNull { it.completed < it.total } ?: levels.lastOrNull()
@@ -408,6 +421,17 @@ private fun PathCard(o: Overview, goal: String, onProgress: () -> Unit, onSettin
             }
             if (goal.isNotBlank()) {
                 Text(goal, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            // Somebody waiting for an answer comes first; else what it is all for, the next moment of a life in Italian.
+            val writer = if (o.completedLessons.isEmpty()) null else rememberPosta()?.waiting
+            if (writer != null) {
+                TextButton(onClick = { onPosta(writer.id) }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) {
+                    Text("${writer.name} ti ha scritto")
+                }
+            } else rememberLife()?.next?.let { step ->
+                TextButton(onClick = { onLife(step.moment.id) }, shape = RectangleShape, contentPadding = PaddingValues(0.dp)) {
+                    Text("Verso: ${step.moment.title}")
+                }
             }
             when {
                 o.examDateEpochDay > 0L && left > 1 -> Text("CELI 3 tra $left giorni", style = MaterialTheme.typography.bodyLarge)
