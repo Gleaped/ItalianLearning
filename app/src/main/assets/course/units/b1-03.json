@@ -178,7 +178,7 @@
           "instruction": "Rispondi ad alta voce.",
           "prompt": "Un amico ti scrive: «Mi mandi le foto di sabato?». Rispondi di sì e di' quando gliele mandi.",
           "keywords": [
-            "te le",
+            "te le|gliele|te ne|mandartele",
             "mando|manderò|invio|spedisco"
           ],
           "modelAnswer": "Sì, certo! Te le mando stasera, appena torno a casa. Sono venute benissimo!"

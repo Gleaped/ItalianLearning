@@ -158,7 +158,7 @@
           "instruction": "Rispondi ad alta voce in 2 frasi.",
           "prompt": "Che cosa farai domani dopo il lavoro? Usa il futuro.",
           "keywords": [
-            "farò|andrò|cucinerò|vedrò|guarderò|uscirò|tornerò|starò|leggerò"
+            "farò|andrò|cucinerò|vedrò|guarderò|uscirò|tornerò|starò|leggerò|mangerò|prenderò|comprerò|cenerò|dormirò|studierò|chiamerò|resterò|passerò|incontrerò|giocherò|correrò|mi riposerò|andremo|faremo|sarò|preparerò|pulirò"
           ],
           "modelAnswer": "Domani dopo il lavoro andrò in palestra e poi cucinerò qualcosa con calma. Stasera guarderò un film.",
           "stage": "use"
@@ -345,8 +345,8 @@
           "instruction": "Rispondi ad alta voce in 2–3 frasi.",
           "prompt": "Quali sono i tuoi progetti per il prossimo fine settimana?",
           "keywords": [
-            "sabato|domenica",
-            "farò|andrò|andremo|vedrò|starò|visiterò|faremo"
+            "sabato|domenica|fine settimana|venerdì",
+            "farò|andrò|andremo|vedrò|starò|visiterò|faremo|staremo|vedremo|partirò|partiremo|dormirò|leggerò|uscirò|usciremo|resterò|cucinerò|passerò|incontrerò|lavorerò|studierò|giocherò|mi riposerò"
           ],
           "modelAnswer": "Sabato mattina farò la spesa al mercato e poi pulirò casa. Domenica, se farà bel tempo, andrò in bici al lago con degli amici.",
           "explanation": "Plans in the future tense, plus a condition with se + future.",
@@ -539,7 +539,7 @@
           "prompt": "Che cosa farai nel fine settimana se farà bel tempo? E se pioverà?",
           "keywords": [
             "se",
-            "farà|pioverà"
+            "farà|pioverà|sarà|avrò|avremo"
           ],
           "modelAnswer": "Se farà bel tempo, andrò a camminare in collina con gli amici. Se invece pioverà, resteremo a casa e guarderemo un film. Quando saprò le previsioni, deciderò."
         }
@@ -721,7 +721,7 @@
           "prompt": "Che cosa avrai fatto entro la fine dell'anno? Parla di due o tre cose.",
           "keywords": [
             "entro",
-            "avrò"
+            "avrò|sarò|avremo|saremo"
           ],
           "modelAnswer": "Entro la fine dell'anno avrò finito questo corso e avrò letto almeno tre libri in italiano. Forse sarò anche andato in Sicilia.",
           "explanation": "Entro + futuro anteriore for what will be completed by a deadline.",

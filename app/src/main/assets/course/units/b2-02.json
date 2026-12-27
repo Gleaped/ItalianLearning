@@ -186,7 +186,7 @@
           "prompt": "Un collega straniero arriva nella tua città domani. Dagli tre consigli pratici con se + presente.",
           "keywords": [
             "se",
-            "prendi|vai|puoi|ti consiglio|devi|porta"
+            "prendi|vai|puoi|ti consiglio|devi|porta|vuoi|non perdere|visita|prova|evita|chiama|chiamami|mangia|assaggia|fai|compra|scendi|usa"
           ],
           "modelAnswer": "Se arrivi in treno, prendi l'autobus 12 per il centro. Se la sera hai fame, ti consiglio la trattoria vicino alla stazione. E se hai bisogno di qualcosa, chiamami pure."
         },
@@ -360,7 +360,7 @@
           "prompt": "Che cosa faresti se fossi il sindaco della tua città per un giorno?",
           "keywords": [
             "se fossi",
-            "farei|vorrei|costruirei|cambierei|metterei|aprirei|darei"
+            "farei|vorrei|costruirei|cambierei|metterei|aprirei|darei|renderei|chiuderei|ridurrei|pianterei|migliorerei|abbasserei|inviterei|organizzerei|toglierei|proverei|creerei|cercherei|investirei|aumenterei|riparerei"
           ],
           "modelAnswer": "Se fossi il sindaco, prima di tutto renderei gratuiti gli autobus. Poi aprirei più asili nido e farei piantare alberi in ogni quartiere."
         }

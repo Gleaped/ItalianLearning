@@ -83,4 +83,13 @@ class ConnectorsTest {
         }
         assertEquals("Fare una passeggiata", ConnectorDrill.question(coll.first { it.s == "___ una passeggiata" }).model)
     }
+
+    @Test
+    fun anotherWordWithTheSameBeginningAndMeaningIsRight() {
+        fun gap(answer: String) = gaps.first { it.answer == answer }
+        assertEquals(Verdict.CORRECT, ConnectorDrill.grade("pertanto", gap("perciò")).verdict)
+        assertEquals(Verdict.CORRECT, ConnectorDrill.grade("a condizione che", gap("a patto che")).verdict)
+        assertEquals(Verdict.CORRECT, ConnectorDrill.grade("dal momento che", gap("dato che")).verdict)
+        assertEquals(Verdict.WRONG, ConnectorDrill.grade("però", gap("perciò")).verdict)
+    }
 }
