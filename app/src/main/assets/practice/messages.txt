@@ -109,6 +109,45 @@ m|Stefano ha toccato un palo mentre parcheggiava, e si è rotta la luce dietro.
 m|L'ha già portata dal meccanico: è pronta domani alle cinque, e paga lui.
 m|Stasera, per farsi perdonare, vorrebbe portarti a cena nel posto di pesce che ti piace.
 b|Un palo! E va bene. Però stasera prendo l'aragosta.
+=marta-concerto|B1|woman|Marta|Davide|Marta was getting concert tickets for you, Davide and herself. Davide has been waiting all morning.
+s|Ragazzi, sono Marta. Sono in fila da due ore, e davanti a me ci sono ancora cinquanta persone.
+s|I biglietti da trenta euro sono finiti. Restano quelli da cinquanta, in piedi, o quelli da settanta, seduti.
+s|Io prenderei quelli in piedi, ma Davide ha mal di schiena, quindi chiedi a lui.
+s|Mi serve una risposta in fretta, perché ne vendono al massimo quattro a testa e stanno finendo.
+s|Ah, e il concerto non è più il dodici: l'hanno spostato al diciannove.
+p|where she is|Allora, ha preso i biglietti?|fila cod aspett person
+p|which tickets are left|E che cosa è rimasto?|cinquant settant 50 70 pied sedut
+p|what she would take herself|E lei che cosa vuole fare?|=lei pied prender
+p|why it is up to Davide|E perché devo decidere io?|schien
+p|the new date|Per il dodici ho già chiesto un giorno libero, comunque.|diciannov spostat 19 cambi
+r|sono in fila > è in fila
+r|davanti a me > davanti a lei
+r|io prenderei > lei prenderebbe
+r|mi serve > le serve
+m|Marta è ancora in fila: ci sono cinquanta persone davanti a lei.
+m|Restano biglietti da cinquanta euro in piedi, e da settanta seduti. Lei prenderebbe quelli in piedi, ma tu hai mal di schiena, quindi decidi tu.
+m|E il concerto è stato spostato al diciannove.
+b|In piedi, in piedi! La schiena si arrangia. Scrivile subito, dai!
+=bruno-orto|B1|man|Bruno|Elisa|Bruno next door is away, and you and Elisa look after his garden. Elisa asks what he wants this time.
+s|Ciao, sono Bruno, il vicino. Qui al mare si sta benissimo, ma penso sempre ai miei pomodori.
+s|Allora: vanno annaffiati la sera, mai la mattina, e solo la terra, non le foglie.
+s|Le zucchine raccoglietele quando sono piccole, e mangiatele voi, che poi diventano enormi.
+s|Se vedete un gatto rosso, non dategli da mangiare: è furbo, ha già tre famiglie.
+s|Io torno sabato, e vi porto una cassetta di pesce.
+p|when to water|I pomodori, immagino. Quando li dobbiamo annaffiare?|sera
+p|how to water|C'è un modo giusto anche per l'acqua?|terra fogli
+p|what to do with the courgettes|E tutte quelle zucchine?|zucchin raccogl mangi piccol
+p|the cat|Ieri c'era un gatto rosso, poverino, sembrava affamato.|gatt furb famigl
+p|when he comes back|E lui quando torna?|sabato
+r|i miei pomodori > i suoi pomodori
+r|torno sabato > torna sabato
+r|vi porto > ci porta
+r|penso sempre > pensa sempre
+m|Bruno sta benissimo, ma pensa sempre ai suoi pomodori: vanno annaffiati la sera, e solo la terra, non le foglie.
+m|Le zucchine dobbiamo raccoglierle piccole e mangiarle noi.
+m|Al gatto rosso non dobbiamo dare niente, perché ha già tre famiglie. Bruno torna sabato e ci porta del pesce.
+b|Tre famiglie? Quattro, da ieri. Ma questo a Bruno non lo diciamo.
+
 =preside|B2|woman|la professoressa Conti|Riccardo|The headmistress has left you a message about your friends' son Tommaso. His father Riccardo asks about it.
 s|Buongiorno, sono la professoressa Conti, della scuola di Tommaso. Non riesco a rintracciare i genitori, e lei è il primo numero sulla lista.
 s|Nulla di grave, non si preoccupi: Tommaso sta benissimo.
@@ -145,6 +184,48 @@ m|Il cliente di Milano ha accettato, a condizione che consegniamo entro la fine 
 m|Ferrari direbbe di sì, ma prima vorrebbe il tuo parere, perché il lavoro ricadrebbe su di te.
 m|Se accetti, ti dà due persone in più. Vuole una risposta entro stasera.
 b|Marzo è una follia. Ma con due persone in più... Va bene, gli scrivo subito.
+=nadia-lavoro|B2|woman|Nadia|Giorgio|Nadia had a job interview today. Her brother Giorgio pretends not to be nervous.
+s|Ciao, sono Nadia. Sono uscita adesso, e mi tremano ancora le mani.
+s|All'inizio è andata malissimo: mi hanno fatto aspettare un'ora e ho rovesciato il caffè sul tavolo del direttore.
+s|Poi però lui si è messo a ridere, e da quel momento abbiamo parlato come vecchi amici.
+s|Mi hanno offerto un contratto di un anno, ma a Trieste, non a Verona, e dovrei trasferirmi entro febbraio.
+s|Ho chiesto una settimana per pensarci. Non dire niente a mamma, per ora, che si preoccupa.
+p|how it began|Allora? È andata bene, no?|caff mal aspett rovesci
+p|how it turned round|E poi? Dopo il caffè?|ridere riso parlat amici
+p|what they offered|Ma il posto gliel'hanno dato o no?|contratt anno offert
+p|where the job is|A Verona, vero?|triest
+p|how long she has to decide|E lei che cosa ha risposto?|settiman pensar
+p|what to keep quiet|Chiamo subito mamma!|mamma preoccup
+r|sono uscita > è uscita
+r|ho rovesciato > ha rovesciato
+r|mi hanno offerto > le hanno offerto
+r|dovrei trasferirmi > dovrebbe trasferirsi
+r|ho chiesto > ha chiesto
+m|All'inizio è andata male: ha aspettato un'ora e ha rovesciato il caffè sul tavolo del direttore.
+m|Lui però si è messo a ridere, e poi hanno parlato come vecchi amici.
+m|Le hanno offerto un contratto di un anno, ma a Trieste, e dovrebbe trasferirsi entro febbraio.
+m|Ha chiesto una settimana per pensarci, e non vuole che mamma lo sappia, per ora.
+b|Il caffè sul direttore: tipico. Va bene, con mamma sto zitto. Ma Trieste... quanto ci si mette in treno?
+=ettore-documentario|B2|man|Ettore|Livia|Ettore films a documentary with Livia. She was ill today, and he rang you.
+s|Ciao, sono Ettore. Oggi abbiamo girato senza Livia, e si è sentita la mancanza.
+s|La prima intervista è saltata, perché il pescatore, all'ultimo momento, non ha voluto essere ripreso in faccia.
+s|In compenso ci ha portati in barca, e abbiamo filmato l'alba più bella che io abbia mai visto.
+s|Il problema è l'audio: con quel vento non si sente una parola, e bisognerà rifarlo in studio.
+s|Domani si ricomincia alle cinque, al molo vecchio. Se Livia sta meglio, che porti il microfono piccolo.
+p|the interview|Com'è andata l'intervista con il pescatore?|saltat facc volut ripres
+p|what they filmed instead|Quindi una giornata persa?|alba barc
+p|what went wrong|E tutto il resto a posto? Mi nascondi qualcosa.|audio vent sent studio
+p|when and where tomorrow|E domani a che ora si comincia?|cinque molo
+p|what she should bring|Devo portare qualcosa?|microfon
+r|abbiamo girato > hanno girato
+r|abbiamo filmato > hanno filmato
+r|io abbia mai visto > lui abbia mai visto
+m|L'intervista è saltata, perché il pescatore non ha voluto essere ripreso in faccia.
+m|Però li ha portati in barca, e hanno filmato un'alba bellissima.
+m|L'audio non è venuto bene per il vento, quindi bisogna rifarlo in studio.
+m|Domani si ricomincia alle cinque al molo vecchio, e dovresti portare il microfono piccolo.
+b|Alle cinque! Vabbè, un'alba così vale una bronchite. Il microfono è già nella borsa.
+
 =zia-eredita|C1|woman|la zia Ornella|Tommaso|Aunt Ornella never rings without a reason, and never gets to it. Her nephew Tommaso wants the short version.
 s|Tesoro, sono la zia Ornella. Ti chiamo fra un temporale e l'altro, che qui non smette da martedì e ho il gatto che non mi parla più.
 s|Dunque, è venuto il notaio, quello con le orecchie, per la casa al mare del povero Alfonso. Pare che spetti a Tommaso, figurati, a lui che si scotta con la luna.

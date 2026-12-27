@@ -137,6 +137,50 @@ n|When do they leave in the end?|On the second of August|On the first of August|
 n|Why Calabria?|It has the sea and the mountains|It is cheap|Chiara's mother lives there
 n|What did the dog do last time?|It ate a carpet|It ran away|It bit somebody
 
+=giuria|B1|Ilaria|Franco|tu|The village cake competition. You are on the jury with Ilaria and Franco.
+W|Allora, la numero uno: crostata di fichi. Che profumo!
+M|La base è bruciata. Guarda qui sotto, è nera.
+W|Bruciata! È ben cotta, Franco, ben cotta.
+q|W|Tu l'hai assaggiata? Com'è?|buon ottim squisit piac meravigl =sì deliz > Ecco! Un voto per i fichi.|brucia dur secc cattiv amar =no non > M: Vedi? Non sono solo io.|dolc zuccher tropp > M: Troppo dolce, è quello che dicevo anch'io.|> Va bene, passiamo avanti, se no facciamo notte.
+i|You saw who baked cake number two: Franco's wife. Tell them before they vote.|Scusate, ma la due l'ha fatta la moglie di Franco.|mogli franco spos > Tua moglie? Franco! E non dicevi niente?|> Un momento, c'è rumore. Chi l'ha fatta, la due?
+M|La due, invece, è un capolavoro. Cioccolato e pere. Dieci!
+W|Dieci? Di solito a te non piace niente.
+M|Eh, stavolta è diverso. Io la farei vincere subito.
+x|W
+M|Va bene, va bene, su quella non voto. Però è buona davvero.
+W|E la tre? Quella verde.
+M|Io una torta verde non la mangio. È contro natura.
+q|M|Secondo te di che cosa sa?|pistacch menta tè kiwi spinac verdur basilic zucchin limon mel > W: Può essere! Io ne prendo un altro pezzo per controllare.|=non boh ide > Appunto. Nessuno lo sa, e questo mi preoccupa.|> W: Secondo me è pistacchio. O sapone.
+W|Dobbiamo decidere. Il sindaco ci sta guardando.
+M|Il sindaco guarda le torte.
+q|W|Allora, chi vince?|=uno prim fich crostat > La crostata di fichi! Vittoria!|tutt nessun > Tutte e tre! Così mangiamo in pace.|=due second cioccolat pere > M: Lo dici tu, non io! La due.|=tre terz verd > M: La verde? Io mi dimetto.|> Va bene, scriviamo così.
+b|M|Bene, consegniamo la busta. E adesso, finalmente, si mangia sul serio.
+n|What does Franco say about the first cake?|It is burnt underneath|It is too sweet|It has no smell
+n|Why doesn't he want cake number three?|It is green|It has pears in it|His wife made it
+n|Who is watching them?|The mayor|The bakers|The children
+
+=gita|B1|Lucia|Pietro|tu|In the mountains with Lucia and Pietro, at a fork in the path.
+M|A destra. Sono sicuro, ci sono venuto da bambino.
+W|Trent'anni fa! E la mappa dice a sinistra.
+M|La mappa è vecchia.
+W|E tu no?
+q|M|Tu dove andresti?|destr > Ecco! Finalmente qualcuno che si fida.|sinistr mapp > W: La mappa, naturalmente. Grazie.|indietr torn cas > W: Non hai tutti i torti, ma il rifugio è vicino.|telefon gps cellul > W: Il telefono qui non prende, ho già provato.|> W: Intanto beviamo qualcosa e pensiamoci.
+i|You saw the sign further down: the refuge closes at four today. Tell them.|Guardate che oggi il rifugio chiude alle quattro.|chiu quattr cartell rifugi > Alle quattro? Ma sono già le tre! Muoviamoci!|> Come? Con questo vento non sento niente.
+W|Va bene, dieci minuti di pausa. Ho le gambe a pezzi.
+M|Facciamo mezz'ora, tanto il rifugio non scappa.
+W|E poi polenta e formaggio. Ci penso da stamattina.
+x|W
+M|Un'ora di salita in quaranta minuti. Ce la possiamo fare.
+W|Parla per te. Io ho queste scarpe nuove che mi stanno uccidendo.
+q|W|Tu non sei a pezzi?|=sì stanc mort pied gamb mal > Meno male, credevo di essere l'unica.|=no bene non ancor form > M: Beata gioventù! O beato allenamento.|> Coraggio, l'ultimo pezzo è il più bello.
+M|Senti che silenzio. Neanche un telefono.
+W|E neanche un bagno.
+q|M|Ti piace la montagna, o vieni solo per la polenta?|polent mangi formagg cib > W: Come me! La montagna è un contorno.|montagn piac silenzi ari natur panoram bell =sì > Lo sapevo. Un'anima bella.|tutt due entramb > W: Risposta perfetta.|> Va be', lassù la risposta viene da sola.
+b|W|Eccolo, vedo il tetto! E c'è ancora fumo dal camino. Corriamo!
+n|Why does Pietro think he knows the way?|He came here as a child|He has a new map|A friend told him
+n|What is wrong with Lucia's feet?|Her new shoes hurt|She has fallen|Her shoes are wet
+n|What is Lucia looking forward to?|Polenta and cheese|The view|A bath
+
 =condominio|B2|Dottoressa Neri|Signor Bruni|lei|A residents' meeting. You live on the first floor, and the lift is on the agenda.
 M|Allora, l'ascensore. Tremila euro a testa. Io abito al piano terra, e l'ascensore non l'ho mai preso in vita mia.
 W|Neanch'io ho mai usato il suo giardino, eppure l'acqua la pago.
@@ -179,6 +223,27 @@ b|W|Va bene, io vado, che alle due ho una riunione. Online, naturalmente, con ge
 n|How often would they have to be in the office?|Four days out of five|Every day|Three days out of five
 n|What does Alessio like about the office?|He isn't alone there|The canteen|The short way home
 n|What is funny about Federica's meeting?|It is online with people one floor down|Nobody knows what it is about|It is about working from home
+
+=ritardo-volo|B2|Silvia|Andrea|lei|Gate 14. Your flight to Cagliari is late, and Silvia and Andrea have been waiting for as long as you.
+W|Due ore, e nessuno che ci dica una parola. È questo che mi fa impazzire, non il ritardo.
+M|Avranno i loro motivi. Magari è il tempo.
+W|Il tempo? Ma se c'è un sole che spacca le pietre!
+q|W|Lei che ne pensa? Non è una vergogna?|=sì vergogn ragion accord incredibil assurd scandal > Oh, meno male, non sono io l'esagerata.|=no pazienz calm capit succed normal > M: Ecco, un po' di filosofia.|sicurezz tecnic guast motor > M: Appunto, meglio in ritardo che senza un motore.|> M: Intanto respiriamo, che non costa niente.
+i|You know the rule: after three hours the airline has to pay you 250 euros. Tell them.|Guardate che dopo tre ore la compagnia ci deve un rimborso di duecentocinquanta euro.|rimbors risarc duecent 250 tre compagni sold euro pag > Duecentocinquanta euro? A testa? Andrea, rimettiti seduto!|> Scusi, con questi annunci non si capisce niente. Diceva?
+M|Io vado al banco e chiedo se ci mettono su un altro volo.
+W|Ma sì, tanto qui non succede niente, e di soldi non se ne vedono mai.
+M|Ormai sono due ore e cinquanta. Peggio di così...
+x|W
+M|Allora altri dieci minuti e diventiamo ricchi.
+W|Per la prima volta in vita mia spero che l'aereo non arrivi.
+q|M|E lei che ci farebbe, con i duecentocinquanta?|cena mangi ristorant vin > W: Una cena di pesce sul porto, giusto. Prendo nota.|viagg volo torn bigliett > W: Un altro volo? Che coraggio!|risparmi metter conserv banc > Che persona saggia. Io li avrei già spesi.|regal famigli figli mogli marit amic > W: Che pensiero gentile. Andrea, impara.|> W: Bella idea. Io intanto comincio dal bar.
+M|Guardi, c'è un'hostess che corre verso di noi.
+W|Quando corrono non è mai una buona notizia.
+q|W|Ha capito che cosa ha detto?|imbarc part salir pront arriv aere =sì > M: Si parte? Proprio adesso? Che beffa!|cancell annull domani non =no > M: Io ho sentito solo «ci scusiamo». Mi sembra un cattivo segno.|> M: Io ho sentito «imbarco immediato». Mancavano tre minuti!
+b|M|Due ore e cinquantasette. Sono dei professionisti, non c'è che dire.
+n|What makes Silvia angrier than the delay?|That nobody tells them anything|That there is no food|That it is so hot
+n|What does Andrea suppose at first?|It is because of the weather|The crew is on strike|The plane is broken
+n|How late does the plane leave in the end?|Just under three hours|Just over three hours|Exactly two hours
 
 =cena-c1|C1|Beatrice|Riccardo|tu|Dinner at Beatrice's. Riccardo, a teacher, has just said that young people don't read any more.
 M|Glielo dico da vent'anni, ai miei studenti: se non leggete, qualcun altro penserà al posto vostro.

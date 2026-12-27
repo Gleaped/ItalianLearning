@@ -173,3 +173,21 @@ cena-c1|0|secondo me si legge in modo diverso|Oh, ecco
 cena-c1|1|veramente è di Umberto Eco|Eco! Hai
 cena-c1|2|lo dico sempre|Che rarità
 cena-c1|3|vi consiglio un romanzo di Elena Ferrante|Me lo segno
+giuria|0|è molto buona|Ecco! Un voto
+giuria|0|è un po' secca|Vedi? Non
+giuria|1|la numero due è di tua moglie|Tua moglie
+giuria|2|forse sa di pistacchio|Può essere
+giuria|3|per me la prima|La crostata
+giuria|3|tutte e tre|Tutte e tre
+gita|0|andrei a destra|Ecco
+gita|0|io guarderei la mappa|La mappa
+gita|1|il rifugio oggi chiude presto|Alle quattro
+gita|2|sì, sono stanchissimo|Meno male
+gita|2|no, sto bene|Beata
+gita|3|mi piace il silenzio|Lo sapevo
+ritardo-volo|0|ha ragione, è incredibile|Oh, meno
+ritardo-volo|0|bisogna avere pazienza|Ecco, un po'
+ritardo-volo|1|se il ritardo è di tre ore ci pagano|Duecentocinquanta
+ritardo-volo|2|farei un viaggio|Un altro volo
+ritardo-volo|3|sì, dobbiamo salire|Si parte
+ritardo-volo|3|credo che il volo è cancellato|Io ho sentito solo
