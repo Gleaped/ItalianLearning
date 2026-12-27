@@ -39,6 +39,10 @@ class ReminderReceiver : BroadcastReceiver() {
             runAsync { showSnoozed(context, container, unitId, tipId) }
             return
         }
+        if (intent.action == ReminderScheduler.ACTION_CALL) {
+            runAsync { ring(context, container) }
+            return
+        }
         if (intent.action != ReminderScheduler.ACTION_FIRE) return
         runAsync {
             val now = ZonedDateTime.now()
@@ -62,6 +66,19 @@ class ReminderReceiver : BroadcastReceiver() {
                 container.reminderScheduler.reschedule(now)
             }
         }
+    }
+}
+
+/** Somebody rings, once a day; the next one is not before tomorrow. */
+private suspend fun ring(context: Context, container: AppContainer) {
+    val now = ZonedDateTime.now()
+    val s = container.settings.current()
+    if (!s.surpriseCalls) return
+    try {
+        if (!s.remindersPaused) container.phoneCalls.next()?.let { Notifications.showCall(context, it) }
+    } finally {
+        container.settings.setNextCall(0)
+        container.reminderScheduler.scheduleCall(now.toLocalDate().plusDays(1).atStartOfDay(now.zone))
     }
 }
 
@@ -139,7 +156,10 @@ class BootReceiver : BroadcastReceiver() {
             Intent.ACTION_MY_PACKAGE_REPLACED,
             -> {
                 val container = (context.applicationContext as ItalianoApp).container
-                runAsync { container.reminderScheduler.reschedule() }
+                runAsync {
+                    container.reminderScheduler.reschedule()
+                    container.reminderScheduler.scheduleCall()
+                }
             }
         }
     }

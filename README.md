@@ -58,6 +58,8 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   recogniser, you can always **type instead** or **skip**.
 - **Review** — spaced repetition (FSRS with Again / Hard / Good / Easy; a word forgotten after months comes back tomorrow, then carries on from part of its old interval instead of from zero) over unit vocabulary and lesson
   flashcards, with a daily limit for new cards.
+  When more cards wait than a session shows, the weakest come first (easiest first only on the first three days after a
+  break), and two in three places for new words go to the unit being studied (`domain/srs/ReviewLoad.kt`).
   *Dillo in italiano* cards take a spoken answer: tap the microphone and say the word (the recogniser checks it, also
   inside a longer phrase), or type it, or just think it and reveal.
   A word that holds changes its question (`domain/srs/CardFaces.kt`): read, then only heard, then, for the 3,000 commonest
@@ -131,6 +133,34 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   1:30 and 1:00, the 4/3/2 fluency technique. Each round is measured offline from the microphone level alone: how much
   of the time you were speaking and how many long pauses (1.5 s or more) broke it up, so you see fluency grow within
   minutes. Only the numbers are kept (`fluency.txt`, in backups); you can listen to your last round before leaving.
+- **Fai tu le domande** — in Pratica → Parlare, and once in eight sessions: fourteen people to get to know, and nobody asks
+  for you. Six things to find out about each, in your own questions; the person answers, asks back, and says so when they did
+  not follow. A tap on an open line shows a question for it. `domain/conversation/Asking.kt`, `assets/practice/people.json`.
+- **Dillo con altre parole** — in Pratica → Parlare, and in the plan by turns with *Reagisci al volo*: a word in English, to be
+  described in Italian until Chiara or Marco guesses it. What is said adds up over the turns; half a description gets a wrong
+  guess, no clue gets a question. `domain/conversation/Describing.kt`, 125 words in `assets/practice/describe.txt`.
+- **Quattro chiacchiere** — in Pratica → Parlare, optional: free talk about eleven subjects with Giulia or Marco, played by Gemma 4
+  (E2B or E4B, fetched on request from Hugging Face) through LiteRT-LM, on the phone and offline. The app keeps the reins: the
+  opening, spare questions, "come si dice", "puoi ripetere", "sei una persona vera?" and all corrections are its own, and the
+  model's lines are tidied before they are spoken. *Prova generale* rehearses a talk that lies ahead: eight ready ones, or one
+  the learner describes. `domain/partner/FreeTalk.kt`, `speech/PartnerEngine.kt`.
+- **Fai da interprete** — in Pratica → Parlare and in the plan: Sam speaks only English, the other person only Italian, and the
+  learner speaks for both. Heard Italian becomes one of three English meanings; Sam's lines are said in Italian in any words, and
+  the app checks that every point came across, adding them up over the tries. `domain/conversation/Interpreting.kt`, 16 scenes
+  from A2 to C1 in `assets/practice/interpreter.txt`.
+- **Pronto?** — in Pratica → Parlare and in the plan: the phone rings, 14 callers from A1 to C1, nothing to read. Whatever the learner
+  answers moves the call on, and what the caller says to it depends on the answer; three questions afterwards check what was
+  understood. Switched on by the learner, one call a day comes as a notification between ten and eight.
+  `domain/conversation/Calls.kt`, `assets/practice/calls.txt`, `ReminderScheduler.scheduleCall`.
+- **Non sono d'accordo** — in Pratica → Parlare and in the plan: somebody holds an opinion and the learner the other one. The
+  app hears how an argument is made (a reason, an example, "è vero, ma…", a proposal), answers the likely arguments, and asks for
+  what is still missing. `domain/conversation/Arguing.kt`, 16 opinions from A2 to C1 in `assets/practice/opinions.txt`.
+- **A raffica** — in Pratica → Parlare and in the plan: eight sentences, one change (ieri, penso che, te lo do, se avessi), hands-free.
+  The sentence, the learner's version, the right one, and on; a slip is said again and comes back at the end. A pattern returns
+  when due. `domain/practice/Rapid.kt`, `assets/practice/rapid.txt`.
+- **La tua mossa** — in Pratica → Parlare and in the plan: the phrases that steer a talk. The screen names a move (agree, disagree,
+  buy time, ask what was meant, check, say no, break in, change the subject, take your leave, keep them talking), somebody
+  speaks, and the learner makes it. `domain/practice/Moves.kt`, 80 lines in `assets/practice/moves.txt`.
 - **Reagisci al volo** — in Pratica → Parlare: somebody tells you something (a stolen bike, a new job, an apology) and the
   microphone opens for your reaction. The app listens for the usual phrases (`domain/practice/Reactions.kt`), says so when one
   belongs to another kind of news, and asks you when it does not know yours. Lines in `assets/practice/reactions.txt`.

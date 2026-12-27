@@ -395,6 +395,7 @@ fun SpeechFallbackRow(
     enabled: Boolean,
     /** One more way on, between the two (a conversation's "Help me say it"). */
     between: (@Composable () -> Unit)? = null,
+    skipLabel: String = "Skip",
 ) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
@@ -404,7 +405,7 @@ fun SpeechFallbackRow(
             TextButton(onClick = onTypeInstead, enabled = enabled) { Text("Type instead") }
         }
         between?.invoke()
-        TextButton(onClick = onSkip, enabled = enabled) { Text("Skip") }
+        TextButton(onClick = onSkip, enabled = enabled) { Text(skipLabel) }
     }
 }
 

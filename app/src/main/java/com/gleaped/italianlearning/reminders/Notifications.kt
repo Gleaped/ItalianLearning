@@ -12,13 +12,20 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.gleaped.italianlearning.R
+import com.gleaped.italianlearning.domain.conversation.PhoneCall
 import com.gleaped.italianlearning.domain.reminders.ReminderContent
 import com.gleaped.italianlearning.domain.reminders.ReminderTarget
 
 object Notifications {
     const val CHANNEL_REMINDERS = "practice_reminders"
     const val CHANNEL_LISTENING = "listening"
+    const val CHANNEL_CALLS = "calls"
     private const val NOTIFICATION_ID = 1001
+    private const val CALL_ID = 1002
+    private const val REQUEST_CALL = 3
+
+    /** A call nobody answers stops: it is no list of things to do. */
+    private const val CALL_MS = 15 * 60_000L
     private const val REQUEST_CONTENT = 0
     private const val REQUEST_ACTION = 1
     private const val REQUEST_LATER = 2
@@ -45,7 +52,15 @@ object Notifications {
             description = context.getString(R.string.channel_listening_description)
             setShowBadge(false)
         }
-        context.getSystemService(NotificationManager::class.java)?.createNotificationChannels(listOf(channel, listening))
+        // High: a call that shows itself on the screen, like a real one.
+        val calls = NotificationChannel(
+            CHANNEL_CALLS,
+            context.getString(R.string.channel_calls_name),
+            NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = context.getString(R.string.channel_calls_description)
+        }
+        context.getSystemService(NotificationManager::class.java)?.createNotificationChannels(listOf(channel, listening, calls))
     }
 
     fun canPost(context: Context): Boolean {
@@ -60,6 +75,33 @@ object Notifications {
     // Permission is checked at the top of the function (lint cannot always see through the SDK check).
     @SuppressLint("MissingPermission")
     fun cancelReminder(context: Context) = NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+
+    /** "Pronto?": [call] is ringing. A tap answers. */
+    @SuppressLint("MissingPermission")
+    fun showCall(context: Context, call: PhoneCall) {
+        if (!canPost(context)) return
+        val answer = PendingIntent.getActivity(
+            context,
+            REQUEST_CALL,
+            DeepLinks.intentFor(context, ReminderTarget.Call(call.id)),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val text = "Drin, drin! A practice call from Italiano: tap to answer."
+        val builder = NotificationCompat.Builder(context, CHANNEL_CALLS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle("${call.caller} ti chiama")
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(answer)
+            .addAction(NotificationCompat.Action.Builder(R.drawable.ic_notification, "Rispondi", answer).build())
+            .setAutoCancel(true)
+            .setTimeoutAfter(CALL_MS)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+        NotificationManagerCompat.from(context).notify(CALL_ID, builder.build())
+    }
+
+    fun cancelCall(context: Context) = NotificationManagerCompat.from(context).cancel(CALL_ID)
 
     /**
      * Posts [content], replacing any reminder still showing. A quiz gets one button per option;

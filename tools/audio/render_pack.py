@@ -541,6 +541,26 @@ def capitalise(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
+# What whoever guesses may say about any word: DescribingEngine.common.
+# What the Italian says when only part has come across, and when nothing has (Interpreting.common).
+INTERPRET_LINES = ["Sì? E poi?", "Come, scusi?"]
+
+# What anybody with an opinion may say (ArguingEngine.common).
+ARGUE_LINES = [
+    "Mah, non mi convinci.", "Può darsi.", "Dici?", "Non la vedo così.", "Come, scusa?",
+    "Così è troppo facile! Non c'è proprio niente che diresti contro?", "Tutto qui? Spiegati meglio.",
+    "Su questo punto, almeno, mi darai ragione.", "E perché, secondo te?", "Dammi almeno una ragione.", "Fammi un esempio.",
+    "Ma a te è mai successo?", "E allora tu che cosa proponi?", "E tu, come faresti?",
+]
+
+DESCRIBE_LINES = [
+    "Dimmi, che cosa cerchi?", "E adesso, che cosa cerchi?", "Ma allora lo sai già!", "Prova a dirmelo con altre parole.",
+    "Mi arrendo! Che cos'è?", "Come, scusa?", "E a che cosa serve?", "Dove si trova, di solito?", "Com'è fatto?", "Di che cosa è fatto?",
+    "Che sapore ha?", "E come si usa?", "E che cosa fa questa persona?", "Fammi un esempio.", "In che situazione la incontri?",
+    "E che cosa ci si fa?", "E com'è?", "Dove vive?", "Che cosa fa di speciale?", "Quando succede, per esempio?", "E che cosa si fa?",
+]
+
+
 def collect_practice(out: Lines):
     """The Pratica drills' model sentences, each with its own speaker button."""
     practice = ASSETS / "practice"
@@ -575,14 +595,120 @@ def collect_practice(out: Lines):
                 out.add(line.split("|")[1].strip())
                 out.add(line.split("|")[4].strip())
     # Reagisci al volo: what one is told, and the two reactions shown (Reactions.parse).
-    f = practice / "reactions.txt"
-    if f.exists():
+    # and La tua mossa, whose lines are written the same way (Moves.parse).
+    for f in [practice / "reactions.txt", practice / "moves.txt"]:
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.startswith("#") and line.count("|") == 5:
                 fields = line.split("|")
                 out.add(fields[3].strip())
                 for model in fields[5].split("/"):
                     out.add(model.strip())
+    # A raffica: the sentence to change and the first answer, which is the one read aloud (Rapid.parse).
+    f = practice / "rapid.txt"
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and line[0] not in "#=" and line.count("|") == 1:
+                cue, answers = line.split("|")
+                out.add(cue.strip())
+                out.add(answers.split("/")[0].strip())
+    # Fai tu le domande: what each person says, in their own voice, and the question that finds each thing out (Asking.kt).
+    f = practice / "people.json"
+    if f.exists():
+        for p in json.loads(f.read_text(encoding="utf-8")):
+            voice = "a" if p["voice"] == "woman" else "b"
+            for line in [p["hello"], p["again"], p["invite"], p["bye"], "Come, scusi?" if p.get("lei") else "Come, scusa?"]:
+                out.add(line, voice)
+            for fact in p["facts"]:
+                for line in fact["say"] + ([fact["back"]] if fact.get("back") else []):
+                    out.add(line, voice)
+                out.add(fact["ask"])
+            for e in p.get("extra", []):
+                for line in e["say"]:
+                    out.add(line, voice)
+    # Fai da interprete: what the Italian says, in their own voice, and the ways to say Sam's lines (Interpreting.parse).
+    f = practice / "interpreter.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line[1:].split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                for common in INTERPRET_LINES:
+                    out.add(common, voice)
+            elif line.startswith(("<", "!")):
+                out.add(fields[0], voice)
+            elif line.startswith(">"):
+                for model in fields[2:]:
+                    out.add(model)
+    # Pronto?: everything the caller says, in their own voice (CallEngine.parse and pardon).
+    f = practice / "calls.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                out.add("Come, scusi?" if fields[5] == "lei" else "Come, scusa?", voice)
+            elif fields[0] == "t":
+                out.add(fields[1], voice)
+                for answer in fields[2:]:
+                    out.add(answer.split(">", 1)[1].strip(), voice)
+            elif fields[0] == "b":
+                out.add(fields[1], voice)
+    # Non sono d'accordo: everything the other says, in their own voice, and the two good arguments (ArguingEngine.parse).
+    f = practice / "opinions.txt"
+    if f.exists():
+        voice = "a"
+        for line in f.read_text(encoding="utf-8").splitlines():
+            fields = [x.strip() for x in line.split("|")]
+            if line.startswith("="):
+                voice = "a" if fields[2] == "woman" else "b"
+                for common in ARGUE_LINES:
+                    out.add(common, voice)
+            elif fields[0] in ("o", "c", "e"):
+                out.add(fields[1], voice)
+            elif fields[0] == "r":
+                out.add(fields[2], voice)
+            elif fields[0] == "m":
+                out.add(fields[1])
+    # Dillo con altre parole: the words take turns between the woman and the man who guess (Describing.kt).
+    f = practice / "describe.txt"
+    if f.exists():
+        rows = [line.split("|") for line in f.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
+        for i, fields in enumerate(rows):
+            word, near, model = fields[2].strip(), fields[5].strip(), fields[6].strip()
+            voice = "b" if i % 2 else "a"
+            out.add(("Ah, " if len(word) % 2 == 0 else "Ho capito: ") + word + "!", voice)
+            out.add(near, voice)
+            out.add(word)
+            out.add(model)
+        for line in DESCRIBE_LINES:
+            out.add(line, "a")
+            out.add(line, "b")
+    # Quattro chiacchiere: the written lines of the partner, in the friend's own voice (FreeTalk.lines). What the model says
+    # in between is new every time and has no recording.
+    free = ROOT / "app/src/main/java/com/gleaped/italianlearning/domain/partner/FreeTalk.kt"
+    if free.exists():
+        source = free.read_text(encoding="utf-8")
+        topics = source[source.index("enum class TalkTopic"):source.index("fun openingBy")]
+        for opening, asks in re.findall(r'\n        "([^"\n]*)",\n        listOf\((.*)\)', topics):
+            out.add(opening.replace("sopravvissuto anch'io", "sopravvissuta anch'io"), "a")
+            out.add(opening, "b")
+            for ask in re.findall(r'"([^"]*)"', asks):
+                out.add(ask, "a")
+                out.add(ask, "b")
+        # Prova generale: each part has one voice.
+        parts = source[source.index("enum class Rehearsal"):source.index("data class TalkPart")]
+        for man, opening, asks in re.findall(r'", "[^"\n]*", (true|false), (?:true|false),\n        "[^"\n]*",\n        "([^"\n]*)",\n        listOf\((.*)\)', parts):
+            out.add(opening, "b" if man == "true" else "a")
+            for ask in re.findall(r'"([^"]*)"', asks):
+                out.add(ask, "b" if man == "true" else "a")
+        own = re.findall(r'const val (?:WHO_I_AM|GET_HELP|BYE|BYE_FORMAL|OWN_OPENING|OWN_OPENING_FORMAL) = "([^"]*)"', source)
+        for asks in re.findall(r'val OWN_ASKS(?:_FORMAL)? = listOf\((.*)\)', source):
+            own += re.findall(r'"([^"]*)"', asks)
+        for line in own:
+            out.add(line, "a")
+            out.add(line, "b")
     # Dal vivo: every line in the voice written before it (LiveListening.parse); the stars only mark what is worth hearing.
     f = practice / "dalvivo.txt"
     if f.exists():

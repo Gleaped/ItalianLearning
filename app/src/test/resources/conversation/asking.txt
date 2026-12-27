@@ -1,0 +1,122 @@
+# What a learner may say to the people of "Fai tu le domande", as a recogniser writes it: person|words|the fact it finds (1 = the first),
+# "extra" for another answer, "tell" when nothing was asked, "none" when the person has no answer.
+chi-elisa|e tu da dove vieni|1
+chi-elisa|sei di firenze|1
+chi-elisa|dove vivi adesso|2
+chi-elisa|abiti qui vicino|2
+chi-elisa|e tu cosa fai qui|3
+chi-elisa|sei un'insegnante|3
+chi-elisa|quanti anni hai tu|4
+chi-elisa|hai un fratello|5
+chi-elisa|cosa ti piace fare la sera|6
+chi-elisa|ti piace la musica|6
+chi-elisa|sei sposata|extra
+chi-elisa|io abito a londra|tell
+chi-elisa|sono di manchester|tell
+chi-elisa|lavoro in un ospedale|tell
+chi-elisa|mi piace leggere e nuotare|tell
+chi-elisa|quante lingue parli|extra
+chi-paolo|che cosa fai nella vita|1
+chi-paolo|lavori qui vicino|1
+chi-paolo|quando ti alzi la mattina|2
+chi-paolo|hai dei bambini|3
+chi-paolo|sei sposato|extra
+chi-paolo|cosa mangi la mattina|4
+chi-paolo|cosa fai nel weekend|5
+chi-paolo|il quartiere è bello|6
+chi-paolo|sei italiano|extra
+chi-paolo|io mi alzo alle sette|tell
+chi-rosa|come si chiama lei|1
+chi-rosa|lei abita qui|2
+chi-rosa|dove abita signora|2
+chi-rosa|ha figli o nipoti|3
+chi-rosa|e il cane come si chiama|4
+chi-rosa|viene spesso al parco|5
+chi-rosa|lei è di roma|6
+chi-rosa|da dove viene|6
+chi-rosa|quanti anni ha|extra
+chi-rosa|mi chiamo alex|tell
+chi-karim|di dove sei|1
+chi-karim|vieni in macchina|2
+chi-karim|parli inglese|3
+chi-karim|ti piace cucinare|4
+chi-karim|giochi a calcio|5
+chi-karim|vivi da solo|6
+chi-karim|hai una ragazza|6
+chi-karim|vengo in treno|tell
+chi-chiara|dove sei stata|1
+chi-chiara|sei andata da sola|2
+chi-chiara|quanti giorni sei stata là|3
+chi-chiara|avete preso l'aereo|4
+chi-chiara|faceva caldo|5
+chi-chiara|qual è stata la cosa più bella|6
+chi-chiara|com'era il cibo|extra
+chi-chiara|dove avete dormito|extra
+chi-chiara|io sono andata in spagna|tell
+chi-davide|in che zona è|1
+chi-davide|è grande la casa|2
+chi-davide|quando ti sei trasferito|3
+chi-davide|come mai hai cambiato casa|4
+chi-davide|è cara|5
+chi-davide|quanto costa al mese|5
+chi-davide|hai fatto tutto da solo|6
+chi-davide|ti serve una mano|extra
+chi-franco|che mestiere faceva|1
+chi-franco|a che età ha iniziato|2
+chi-franco|a che ora si svegliava la mattina|3
+chi-franco|era un lavoro duro|4
+chi-franco|com'era la città una volta|5
+chi-franco|il forno c'è ancora|6
+chi-franco|come si fa il pane buono|extra
+chi-noemi|che cosa c'è nella custodia|1
+chi-noemi|da quanto tempo suoni|2
+chi-noemi|hai un gruppo|3
+chi-noemi|che tipo di musica suonate|4
+chi-noemi|che lavoro fai di giorno|5
+chi-noemi|quando suonate la prossima volta|6
+chi-noemi|come conosci giulio|extra
+chi-teresa|come mai hai lasciato il lavoro in banca|1
+chi-teresa|da quanti anni sei qui|2
+chi-teresa|i tuoi genitori erano contenti|3
+chi-teresa|quali sono i problemi più grandi|4
+chi-teresa|non ti manca milano|5
+chi-teresa|che cosa coltivate|6
+chi-teresa|quante capre avete|extra
+chi-teresa|sei felice qui|extra
+chi-matteo|sei un fumatore|1
+chi-matteo|che lavoro fai|2
+chi-matteo|hai un gatto|3
+chi-matteo|ti piace pulire|4
+chi-matteo|fino a quando vuoi restare|5
+chi-matteo|perché cambi casa|6
+chi-matteo|fai spesso feste|extra
+chi-ferri|che lavoro fa|1
+chi-ferri|e quando nevica come fa|2
+chi-ferri|perché proprio la montagna|3
+chi-ferri|le è mai successo qualcosa di divertente|4
+chi-ferri|non vorrebbe tornare in città|5
+chi-ferri|che cosa le piace fare nel tempo libero|6
+chi-ferri|dove va|extra
+chi-sergio|quanti anni ha la macchina|1
+chi-sergio|quanti chilometri ha fatto|2
+chi-sergio|ha fatto incidenti|3
+chi-sergio|come mai la vende|4
+chi-sergio|i documenti sono in regola|5
+chi-sergio|il prezzo è trattabile|6
+chi-sergio|posso provarla|extra
+chi-sergio|posso farla vedere da un meccanico|extra
+chi-lidia|come le vengono le idee|1
+chi-lidia|ha sempre fatto la scrittrice|2
+chi-lidia|sa già chi è il colpevole quando comincia|3
+chi-lidia|le recensioni la feriscono|4
+chi-lidia|c'è un personaggio che le somiglia|5
+chi-lidia|che cosa consiglia ai giovani|6
+chi-lidia|a che cosa sta lavorando adesso|extra
+chi-omar|mi racconti dell'incidente|1
+chi-omar|e i medici che dicevano|2
+chi-omar|hai mai pensato di mollare|3
+chi-omar|chi ti ha aiutato di più|4
+chi-omar|quante volte alla settimana ti allenavi|5
+chi-omar|che cosa hai sentito quando sei arrivato al traguardo|6
+chi-omar|hai perdonato l'automobilista|extra
+chi-omar|quale sarà la prossima gara|extra

@@ -37,6 +37,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
@@ -57,7 +59,13 @@ data class Drill(
     val detail: String,
     val minutes: String,
     val onOpen: () -> Unit,
+    /** Long lists are cut in parts: the drills with the same group stand together under its name. */
+    val group: String = "",
 )
+
+private const val WITH_SOMEBODY = "Con qualcuno · With somebody"
+private const val READY_WORDS = "Pronti in bocca · Quick answers"
+private const val ON_YOUR_OWN = "Per conto tuo · On your own"
 
 /** The doors of Pratica: what you feel like doing, each with one recommended round and then its list. */
 enum class PracticeDoor(val id: String, val title: String, val english: String) {
@@ -109,6 +117,14 @@ fun PracticeHubScreen(
     onFormal: () -> Unit = {},
     onFluency: () -> Unit = {},
     onReactions: () -> Unit = {},
+    onAsking: () -> Unit = {},
+    onDescribe: () -> Unit = {},
+    onMoves: () -> Unit = {},
+    onArgue: () -> Unit = {},
+    onInterpret: () -> Unit = {},
+    onCall: () -> Unit = {},
+    onRapid: () -> Unit = {},
+    onFreeTalk: () -> Unit = {},
     onOwnSentence: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -141,6 +157,15 @@ fun PracticeHubScreen(
 
     val speaking = buildList {
         add(Drill("Conversazione", "Talk with a partner who answers what you say", "5 min", onConversation))
+        add(Drill("Fai tu le domande", "Somebody new: ask your way to six things about them", "4 min", onAsking, WITH_SOMEBODY))
+        add(Drill("Fai da interprete", "Sam speaks only English: speak for both", "5 min", onInterpret, WITH_SOMEBODY))
+        add(Drill("Pronto?", "The phone rings: only a voice, and it wants something", "4 min", onCall, WITH_SOMEBODY))
+        add(Drill("Non sono d'accordo", "They have an opinion, you hold the other one", "5 min", onArgue, WITH_SOMEBODY))
+        add(Drill("Dillo con altre parole", "A word you don't have: describe it until they guess it", "4 min", onDescribe, WITH_SOMEBODY))
+        add(Drill("Quattro chiacchiere", "Talk about anything with a partner who lives on your phone", "5 min", onFreeTalk, WITH_SOMEBODY))
+        add(Drill("La tua mossa", "Agree, break in, change the subject, take your leave", "4 min", onMoves, READY_WORDS))
+        add(Drill("Reagisci al volo", "Somebody tells you something: react at once", "3 min", onReactions, READY_WORDS))
+        add(Drill("A raffica", "Hear a sentence, change it at speed: ieri, penso che, te lo do", "3 min", onRapid, READY_WORDS))
         if (o != null && o.speakAvailable) {
             add(
                 Drill(
@@ -148,13 +173,13 @@ fun PracticeHubScreen(
                     if (o.speakDoneToday) "Done today. Tap to say a few more" else "Things from your lessons to say aloud",
                     "${SpeakingMix.SIZE} min",
                     onSpeak,
+                    READY_WORDS,
                 ),
             )
         }
-        add(Drill("Reagisci al volo", "Somebody tells you something: react at once", "3 min", onReactions))
-        add(Drill("Una frase tua", "Words you know but don't use yet, in a sentence about you", "4 min", onOwnSentence))
-        add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency))
-        add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk))
+        add(Drill("Una frase tua", "Words you know but don't use yet, in a sentence about you", "4 min", onOwnSentence, ON_YOUR_OWN))
+        add(Drill("Scioltezza", "One story told three times, faster each time", "5 min", onFluency, ON_YOUR_OWN))
+        add(Drill("In cammino", "Hands-free: recall your words, or answer questions aloud", "5 min", onWalk, ON_YOUR_OWN))
     }
     val readListen = buildList {
         o?.nextEpisode?.let { e -> add(Drill("La chiave di ottone: ${e.title}", "The next episode of the story", "5 min", { onOpenLesson(e.unitId, e.lessonId) })) }
@@ -298,10 +323,20 @@ fun PracticeHubScreen(
             }
             if (drills.size > 1) {
                 Text("Scegli tu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    drills.drop(1).forEachIndexed { i, drill ->
-                        if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                        DrillRow(drill)
+                drills.drop(1).groupBy { it.group }.forEach { (group, rows) ->
+                    if (group.isNotEmpty()) {
+                        Text(
+                            group,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 4.dp).semantics { heading() },
+                        )
+                    }
+                    OutlinedCard(Modifier.fillMaxWidth()) {
+                        rows.forEachIndexed { i, drill ->
+                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                            DrillRow(drill)
+                        }
                     }
                 }
             }

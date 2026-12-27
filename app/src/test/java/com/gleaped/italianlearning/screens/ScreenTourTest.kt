@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -201,6 +203,56 @@ class ScreenTourTest {
             shot("drill-reactions-asking")
             open("Choose from three", scroll = false)
             shot("drill-reactions-choices")
+            back()
+            open("Fai tu le domande", scroll = false)
+            shot("asking")
+            open("Inizia", scroll = false)
+            shot("asking-talk")
+            says("Che lavoro fai?")
+            shot("asking-answered")
+            back()
+            back()
+            open("A raffica", scroll = false)
+            shot("rapid")
+            open("Inizia", scroll = false)
+            shot("rapid-running")
+            back()
+            open("Non sono d'accordo", scroll = false)
+            shot("argue")
+            open("Inizia", scroll = false)
+            shot("argue-talk")
+            says("Non sono d'accordo, perché secondo me non è sempre così")
+            says("Per esempio mia sorella fa il contrario ed è contenta")
+            shot("argue-under-way")
+            says("È vero, ma si potrebbe provare")
+            shot("argue-end")
+            back()
+            open("Fai da interprete", scroll = false)
+            shot("interpret")
+            open("Inizia", scroll = false)
+            shot("interpret-talk")
+            back()
+            open("Pronto?", scroll = false)
+            shot("call")
+            open("Fai squillare", scroll = false)
+            shot("call-ringing")
+            open("Rispondi", scroll = false)
+            shot("call-talk")
+            repeat(4) { says("Sì, va bene, grazie") }
+            shot("call-end")
+            back()
+            open("La tua mossa", scroll = false)
+            shot("moves")
+            open("Inizia", scroll = false)
+            shot("moves-talk")
+            back()
+            open("Dillo con altre parole", scroll = false)
+            shot("describe")
+            open("Inizia", scroll = false)
+            shot("describe-talk")
+            back()
+            open("Quattro chiacchiere", scroll = false)
+            shot("free-talk")
             back()
             toTopLevel()
         }
@@ -639,11 +691,25 @@ class ScreenTourTest {
             // A screen that is still reading its data gets a moment to show the button.
             repeat(3) { if (rule.onAllNodes(matcher).fetchSemanticsNodes().isEmpty()) settle() }
             val node = rule.onAllNodes(matcher)[0]
-            if (scroll) runCatching { node.performScrollTo() }
-            node.performClick()
+            if (scroll) {
+                runCatching { node.performScrollTo() }
+                node.performClick()
+            } else {
+                // Without scrolling the button may be below the edge, where no finger reaches it.
+                node.performSemanticsAction(SemanticsActions.OnClick)
+            }
             settle()
         }.onFailure { println("Screen tour: could not open $text (${it.message})") }
         println("Screen tour: opened $text")
+    }
+
+    /** Types [text] into a talk and sends it. */
+    private fun says(text: String) {
+        runCatching {
+            if (rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty()) open("Type instead", scroll = false)
+            type(text)
+            open("Send", scroll = false)
+        }.onFailure { println("Screen tour: could not say $text (${it.message})") }
     }
 
     private fun clickDescription(description: String) {
@@ -668,5 +734,11 @@ class ScreenTourTest {
         println("Screen tour: back")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
+        // A talk under way asks first.
+        val leave = rule.onAllNodes(hasText("Leave") and hasClickAction())
+        if (leave.fetchSemanticsNodes().isNotEmpty()) {
+            leave[0].performSemanticsAction(SemanticsActions.OnClick)
+            settle()
+        }
     }
 }

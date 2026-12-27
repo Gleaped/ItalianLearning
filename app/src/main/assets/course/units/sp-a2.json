@@ -1131,6 +1131,249 @@
           "modelAnswer": "Come, scusi? Non ho sentito bene l'ora. Può ripetere, per favore? Ah, alle quattro e mezza. Quindi, giovedì alle quattro e mezza. Perfetto, grazie mille!"
         }
       ]
+    },
+    {
+      "id": "sp-a2-l7",
+      "added": true,
+      "title": "E tu? E poi? E com'era?",
+      "minutes": 10,
+      "goal": "You can keep a chat going by asking about what the other person has just said.",
+      "takeaway": "Take a word they said and ask about it: e com'era? e con chi? e perché? Davvero? and ah sì? keep them talking.",
+      "exercises": [
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l7-e01",
+          "stage": "warmup",
+          "instruction": "Riscaldamento: completa la domanda.",
+          "sentence": "— Ieri sono andata al mare. — Che bello! E con ___ sei andata? — Con mia sorella.",
+          "answers": [
+            "chi"
+          ],
+          "explanation": "The preposition comes first in Italian: con chi, di dove, a che ora."
+        },
+        {
+          "type": "grammar_note",
+          "id": "sp-a2-l7-e02",
+          "stage": "learn",
+          "topic": "",
+          "title": "Una domanda dalle loro parole",
+          "body": "A chat goes on when your question comes out of what the other person has just said.\n\n| dicono | chiedi |\n|---|---|\n| un posto | ==E com'era?== / ==E dov'è?== |\n| una persona | ==E chi è?== / ==E com'è?== |\n| un'azione | ==E con chi?== / ==E com'è andata?== |\n| una decisione | ==Come mai?== |\n| una storia | ==E poi?== |\n\n> Before the question, a small word shows that you are listening: ==Davvero?== ==Ah sì?== ==Che bello!==",
+          "examples": [
+            {
+              "it": "Ho cambiato lavoro. — Davvero? Come mai?",
+              "en": "I've changed jobs. — Really? How come?"
+            },
+            {
+              "it": "Siamo stati a Lecce. — Che bello! E com'era?",
+              "en": "We went to Lecce. — How nice! And what was it like?"
+            }
+          ]
+        },
+        {
+          "type": "listen_choose",
+          "id": "sp-a2-l7-e03",
+          "stage": "practise",
+          "instruction": "Ascolta e rispondi.",
+          "audioText": "Ieri ho conosciuto il nuovo vicino. — Ah sì? E com'è? — Simpatico, ma suona la batteria. — Oddio! E a che ora la suona? — Ecco, questo è il problema: alle sette di mattina!",
+          "question": "Che problema c'è con il vicino?",
+          "options": [
+            "Fa rumore la mattina presto.",
+            "È poco simpatico.",
+            "Torna a casa tardi."
+          ],
+          "answer": 0,
+          "explanation": "Two short questions, and the whole story comes out: e com'è? e a che ora?"
+        },
+        {
+          "type": "match_pairs",
+          "id": "sp-a2-l7-e04",
+          "stage": "practise",
+          "instruction": "Abbina la frase alla domanda.",
+          "pairs": [
+            {
+              "left": "Domani parto.",
+              "right": "E dove vai?"
+            },
+            {
+              "left": "Ho mangiato in un posto nuovo.",
+              "right": "E com'era?"
+            },
+            {
+              "left": "Mia sorella ha trovato lavoro.",
+              "right": "E che lavoro fa?"
+            },
+            {
+              "left": "Non mangio più carne.",
+              "right": "Come mai?"
+            },
+            {
+              "left": "Sono tornato alle tre di notte!",
+              "right": "E dov'eri?"
+            }
+          ],
+          "explanation": "Each question picks up one word: partire, posto, lavoro, non più, le tre."
+        },
+        {
+          "type": "gap_fill",
+          "id": "sp-a2-l7-e05",
+          "stage": "practise",
+          "instruction": "Completa.",
+          "sentence": "— Ho comprato una macchina. — Davvero? E di ___ colore è? — Rossa!",
+          "answers": [
+            "che",
+            "quale"
+          ],
+          "explanation": "Di che colore è? What colour is it? Italian puts di in front."
+        },
+        {
+          "type": "multiple_choice",
+          "id": "sp-a2-l7-e06",
+          "stage": "practise",
+          "instruction": "Scegli la domanda che continua il discorso.",
+          "prompt": "Un'amica ti dice: «Sabato sono andata a un concerto.»",
+          "options": [
+            "E chi suonava?",
+            "Che tempo fa oggi?",
+            "Io sabato ho pulito la casa.",
+            "Va bene."
+          ],
+          "answer": 0,
+          "explanation": "The question stays with her concert. Telling about your own Saturday can wait for the next turn."
+        },
+        {
+          "type": "sort_buckets",
+          "id": "sp-a2-l7-e07",
+          "stage": "practise",
+          "instruction": "Tiene viva la conversazione o la chiude?",
+          "buckets": [
+            "la tiene viva",
+            "la chiude"
+          ],
+          "items": [
+            {
+              "text": "E poi?",
+              "bucket": 0
+            },
+            {
+              "text": "Va bene.",
+              "bucket": 1
+            },
+            {
+              "text": "Davvero? Racconta!",
+              "bucket": 0
+            },
+            {
+              "text": "Ho capito.",
+              "bucket": 1
+            },
+            {
+              "text": "Come mai?",
+              "bucket": 0
+            },
+            {
+              "text": "Sì, sì.",
+              "bucket": 1
+            }
+          ],
+          "explanation": "Ho capito and va bene sound like the end. E poi? asks for more."
+        },
+        {
+          "type": "transform",
+          "id": "sp-a2-l7-e08",
+          "stage": "practise",
+          "instruction": "Fai la domanda con la preposizione all'inizio.",
+          "source": "Vai al cinema con qualcuno.",
+          "cue": "Con chi…",
+          "answers": [
+            "Con chi vai al cinema?",
+            "Con chi ci vai?"
+          ],
+          "explanation": "Con chi vai? Never chi vai con."
+        },
+        {
+          "type": "shadow",
+          "id": "sp-a2-l7-e09",
+          "stage": "use",
+          "instruction": "Ascolta e ripeti subito dopo, con la stessa melodia.",
+          "text": "Davvero? Che bello! E com'era?",
+          "translation": "Really? How nice! And what was it like?"
+        },
+        {
+          "type": "roleplay",
+          "id": "sp-a2-l7-e10",
+          "stage": "use",
+          "partnerVoice": "man",
+          "instruction": "Rispondi ad alta voce.",
+          "scenario": "Lunedì mattina, in ufficio. Il tuo collega Davide torna dal fine settimana.",
+          "turns": [
+            {
+              "speaker": "npc",
+              "text": "Buongiorno! Che fine settimana, guarda… Sono stato in montagna."
+            },
+            {
+              "speaker": "you",
+              "text": "Che bello! E dove sei andato?",
+              "hint": "Chiedigli dove.",
+              "keywords": [
+                "dove|in che posto|in quale posto|quale montagna|che montagna"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Vicino a Bormio. Però è successa una cosa incredibile."
+            },
+            {
+              "speaker": "you",
+              "text": "Davvero? Che cosa è successo?",
+              "hint": "Chiedigli che cosa è successo.",
+              "keywords": [
+                "che cosa|cosa|successo|racconta|dimmi|davvero"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Sabato mattina apro la porta e davanti a me c'è un cervo. Enorme!"
+            },
+            {
+              "speaker": "you",
+              "text": "Oddio! E tu che cosa hai fatto?",
+              "hint": "Chiedigli che cosa ha fatto lui.",
+              "keywords": [
+                "hai fatto|e tu|poi|avevi paura|hai avuto paura"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Niente, ci siamo guardati. Lui, tranquillo, si è mangiato le mie carote e se n'è andato."
+            },
+            {
+              "speaker": "you",
+              "text": "Che storia! E hai fatto una foto?",
+              "hint": "Chiedigli ancora una cosa.",
+              "keywords": [
+                "foto|perché|quando|come|con chi|carote|poi|tornato|video|grande|dove"
+              ]
+            },
+            {
+              "speaker": "npc",
+              "text": "Certo, guarda qui! Lo so, sembra che sorrida."
+            }
+          ],
+          "explanation": "Four questions, and Davide has told you everything. That is how chats work."
+        },
+        {
+          "type": "speak_respond",
+          "id": "sp-a2-l7-e11",
+          "stage": "use",
+          "instruction": "Rispondi a voce.",
+          "prompt": "Un amico ti dice: «Sabato ho conosciuto una persona speciale.» Reagisci e fagli almeno tre domande.",
+          "keywords": [
+            "davvero|che bello|ma dai|racconta|wow|sono contento|sono contenta",
+            "chi|come|dove|quando|quanti|che cosa|cosa|di dove"
+          ],
+          "modelAnswer": "Ma dai, davvero? Racconta! E dove vi siete conosciuti? Come si chiama? E che cosa fa nella vita? Vi vedete ancora questa settimana?"
+        }
+      ]
     }
   ],
   "vocabulary": [],

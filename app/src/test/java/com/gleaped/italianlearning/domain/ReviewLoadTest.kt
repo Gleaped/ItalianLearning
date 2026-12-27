@@ -67,4 +67,21 @@ class ReviewLoadTest {
     @Test fun finishingTheCapMeansNothingElseIsEased() {
         assertFalse(ReviewLoad.eased(0, ReviewLoad.DAILY_CAP))
     }
+
+    @Test fun theWeakestWordsComeFirst() {
+        val recall = mapOf("casa" to 0.9, "sedia" to 0.5, "tetto" to 0.7)
+        assertEquals(listOf("sedia", "tetto"), ReviewLoad.pick(recall.keys.toList(), 2) { recall.getValue(it) })
+        assertEquals("all of them keep their order", recall.keys.toList(), ReviewLoad.pick(recall.keys.toList(), 3) { recall.getValue(it) })
+        assertEquals("an easy start after a break", listOf("casa", "tetto"), ReviewLoad.pick(recall.keys.toList(), 2, cap = 10) { recall.getValue(it) })
+    }
+
+    @Test fun wordsOfTheUnitStudiedNowDoNotWaitBehindOldOnes() {
+        fun words(order: List<String>, recent: List<String>, count: Int) = ReviewLoad.newWords(order, recent, count, { it }) { it.startsWith("d") }
+        assertEquals(listOf("n1", "n2", "o1"), words(listOf("o1", "o2", "o3"), listOf("n1", "n2", "n3"), 3))
+        assertEquals("own words lead", listOf("d1", "n1", "n2", "o1"), words(listOf("d1", "o1", "o2", "o3"), listOf("n1", "n2", "n3"), 4))
+        assertEquals("a unit nearly done", listOf("n1", "o1", "o2"), words(listOf("o1", "o2", "o3"), listOf("n1"), 3))
+        assertEquals("only one unit in the deck", listOf("n1", "n2", "n3"), words(listOf("n1", "n2", "n3"), listOf("n1", "n2", "n3"), 3))
+        assertEquals(listOf("d1", "d2"), words(listOf("d1", "d2"), listOf("n1", "n2"), 2))
+        assertEquals(emptyList<String>(), words(emptyList(), emptyList(), 0))
+    }
 }
