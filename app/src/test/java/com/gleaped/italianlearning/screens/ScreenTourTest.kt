@@ -48,6 +48,7 @@ import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.FornelliScreen
 import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
@@ -373,6 +374,12 @@ class ScreenTourTest {
         shot("pensieri")
         show(app) { PensieriScreen(onBack = {}, startPlace = "fila") }
         shot("pensieri-question")
+        show(app) { FornelliScreen(onBack = {}) }
+        shot("fornelli")
+        show(app) { FornelliScreen(onBack = {}, startRecipe = "carbonara") }
+        shot("fornelli-shopping")
+        show(app) { FornelliScreen(onBack = {}, startRecipe = "carbonara", startStep = 1) }
+        shot("fornelli-step")
         show(app) { PostaScreen(onBack = {}) }
         shot("posta")
         runBlocking {

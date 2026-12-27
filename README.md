@@ -181,6 +181,9 @@ and updated through [Obtainium](https://github.com/ImranR98/Obtainium).
   yourself, buying a home, a bump with the car, a fine that isn't yours.
 - **Six conversations to go with them** — a first date, lunch with your partner's family, the mechanic, a bump with the
   car, a flat for sale, a wrong fine (`tools/authoring/scenari.py`), each with a second version for the next visit.
+- **Ai fornelli** — in Pratica → Leggere e ascoltare: eight dishes (A1 to B2) that the learner really cooks while a cook
+  says each step in Italian, with a shopping list, timers and the screen kept on (`assets/life/fornelli.json`,
+  `tools/authoring/fornelli.py`).
 - **Come si dice…?** — in Pratica → Parlare, in the dictionary and behind the app icon: a whole English sentence finds
   its nearest Italian among 100,000 (the course's own and Tatoeba's, CC BY), offline. What you keep comes back in
   Ripasso, English first; what you did not find waits in a list (`assets/life/sentences.bin`,

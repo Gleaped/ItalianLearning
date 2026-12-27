@@ -1,0 +1,738 @@
+{
+ "recipes": [
+  {
+   "id": "bruschetta",
+   "title": "La bruschetta",
+   "english": "Toasted bread with tomatoes",
+   "level": "A1",
+   "minutes": 10,
+   "people": 2,
+   "cook": "Rosa",
+   "voice": "woman",
+   "hello": {
+    "it": "Ciao! Oggi facciamo la bruschetta. È facile e buona.",
+    "en": "Hi! Today we're making bruschetta. It's easy and good."
+   },
+   "shopping": [
+    {
+     "it": "quattro fette di pane",
+     "en": "four slices of bread"
+    },
+    {
+     "it": "due pomodori",
+     "en": "two tomatoes"
+    },
+    {
+     "it": "uno spicchio d'aglio",
+     "en": "a clove of garlic"
+    },
+    {
+     "it": "l'olio d'oliva",
+     "en": "olive oil"
+    },
+    {
+     "it": "il sale",
+     "en": "salt"
+    },
+    {
+     "it": "il basilico",
+     "en": "basil"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Lava i pomodori.",
+     "en": "Wash the tomatoes."
+    },
+    {
+     "it": "Taglia i pomodori a pezzi piccoli e mettili in una ciotola.",
+     "en": "Cut the tomatoes into small pieces and put them in a bowl."
+    },
+    {
+     "it": "Aggiungi l'olio, un po' di sale e il basilico. Mescola.",
+     "en": "Add the oil, a little salt and the basil. Stir."
+    },
+    {
+     "it": "Adesso il pane: metti le fette in una padella calda, senza olio.",
+     "en": "Now the bread: put the slices in a hot pan, without oil.",
+     "timer": 2
+    },
+    {
+     "it": "Gira il pane. Ancora due minuti.",
+     "en": "Turn the bread. Two more minutes.",
+     "timer": 2
+    },
+    {
+     "it": "Prendi l'aglio e passalo sul pane caldo. Piano, una volta sola!",
+     "en": "Take the garlic and rub it on the hot bread. Gently, just once!"
+    },
+    {
+     "it": "Metti i pomodori sul pane. È pronto!",
+     "en": "Put the tomatoes on the bread. It's ready!"
+    }
+   ],
+   "table": {
+    "it": "Si mangia subito, con le mani.",
+    "en": "You eat it straight away, with your hands."
+   },
+   "tell": {
+    "it": "Prima ho tagliato i pomodori, poi ho scaldato il pane. È buonissima!",
+    "en": "First I cut the tomatoes, then I toasted the bread. It's delicious!"
+   }
+  },
+  {
+   "id": "pomodoro",
+   "title": "Gli spaghetti al pomodoro",
+   "english": "Spaghetti with tomato sauce",
+   "level": "A1",
+   "minutes": 30,
+   "people": 2,
+   "cook": "Enzo",
+   "voice": "man",
+   "hello": {
+    "it": "Buongiorno! Hai fame? Bene: oggi spaghetti al pomodoro.",
+    "en": "Good morning! Are you hungry? Good: spaghetti with tomato sauce today."
+   },
+   "shopping": [
+    {
+     "it": "duecento grammi di spaghetti",
+     "en": "two hundred grams of spaghetti"
+    },
+    {
+     "it": "una scatola di pomodori pelati",
+     "en": "a tin of peeled tomatoes"
+    },
+    {
+     "it": "uno spicchio d'aglio",
+     "en": "a clove of garlic"
+    },
+    {
+     "it": "l'olio d'oliva",
+     "en": "olive oil"
+    },
+    {
+     "it": "il sale grosso",
+     "en": "coarse salt"
+    },
+    {
+     "it": "il basilico",
+     "en": "basil"
+    },
+    {
+     "it": "il parmigiano",
+     "en": "Parmesan"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Metti una pentola grande d'acqua sul fuoco.",
+     "en": "Put a big pan of water on the heat."
+    },
+    {
+     "it": "In una padella metti tre cucchiai d'olio e l'aglio intero. Il fuoco è basso.",
+     "en": "In a frying pan put three spoonfuls of oil and the whole garlic clove. The heat is low.",
+     "timer": 2
+    },
+    {
+     "it": "Aggiungi i pomodori e schiacciali con una forchetta. Metti un po' di sale.",
+     "en": "Add the tomatoes and squash them with a fork. Put in a little salt."
+    },
+    {
+     "it": "Il sugo cuoce piano piano. Ogni tanto mescola.",
+     "en": "The sauce cooks very slowly. Stir now and then.",
+     "timer": 15
+    },
+    {
+     "it": "L'acqua bolle? Metti il sale, e poi gli spaghetti. Non spezzarli, per favore!",
+     "en": "Is the water boiling? Put in the salt, then the spaghetti. Don't break them, please!"
+    },
+    {
+     "it": "Guarda i minuti sul pacco. Un minuto prima, assaggia.",
+     "en": "Look at the minutes on the packet. One minute before, taste."
+    },
+    {
+     "it": "Togli l'aglio dal sugo.",
+     "en": "Take the garlic out of the sauce."
+    },
+    {
+     "it": "Scola la pasta e mettila nella padella con il sugo. Mescola bene.",
+     "en": "Drain the pasta and put it in the pan with the sauce. Stir well.",
+     "timer": 1
+    },
+    {
+     "it": "Il basilico alla fine, sempre alla fine. A tavola!",
+     "en": "The basil at the end, always at the end. Dinner's ready!"
+    }
+   ],
+   "table": {
+    "it": "La pasta non aspetta: chiama tutti e siediti.",
+    "en": "Pasta doesn't wait: call everybody and sit down."
+   },
+   "tell": {
+    "it": "Ho fatto il sugo con i pelati, l'olio e l'aglio. La pasta è al dente e il basilico è fresco.",
+    "en": "I made the sauce with tinned tomatoes, oil and garlic. The pasta is al dente and the basil is fresh."
+   }
+  },
+  {
+   "id": "frittata",
+   "title": "La frittata di zucchine",
+   "english": "Courgette omelette",
+   "level": "A2",
+   "minutes": 25,
+   "people": 3,
+   "cook": "Lina",
+   "voice": "woman",
+   "hello": {
+    "it": "Oggi svuotiamo il frigo: con le uova e due zucchine si fa una cena.",
+    "en": "Today we're emptying the fridge: with eggs and two courgettes you can make dinner."
+   },
+   "shopping": [
+    {
+     "it": "sei uova",
+     "en": "six eggs"
+    },
+    {
+     "it": "due zucchine",
+     "en": "two courgettes"
+    },
+    {
+     "it": "mezza cipolla",
+     "en": "half an onion"
+    },
+    {
+     "it": "tre cucchiai di parmigiano",
+     "en": "three spoonfuls of Parmesan"
+    },
+    {
+     "it": "l'olio d'oliva",
+     "en": "olive oil"
+    },
+    {
+     "it": "il sale e il pepe",
+     "en": "salt and pepper"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Taglia la cipolla sottile. Se piangi, è normale.",
+     "en": "Slice the onion thinly. If you cry, that's normal."
+    },
+    {
+     "it": "Lava le zucchine, togli le punte e tagliale a rondelle.",
+     "en": "Wash the courgettes, take off the ends and cut them into rounds."
+    },
+    {
+     "it": "Scalda due cucchiai d'olio in una padella e fai cuocere la cipolla e le zucchine.",
+     "en": "Heat two spoonfuls of oil in a pan and cook the onion and the courgettes.",
+     "timer": 10
+    },
+    {
+     "it": "Intanto rompi le uova in una ciotola. Aggiungi il parmigiano, il sale e il pepe, e sbatti tutto con una forchetta.",
+     "en": "In the meantime break the eggs into a bowl. Add the Parmesan, salt and pepper, and beat it all with a fork."
+    },
+    {
+     "it": "Versa le uova nella padella, sopra le zucchine. Abbassa il fuoco e metti il coperchio.",
+     "en": "Pour the eggs into the pan, over the courgettes. Turn the heat down and put the lid on.",
+     "timer": 6
+    },
+    {
+     "it": "Adesso viene il bello: metti un piatto sopra la padella, tieni forte e gira tutto. Coraggio!",
+     "en": "Now comes the fun part: put a plate over the pan, hold tight and turn it all over. Be brave!"
+    },
+    {
+     "it": "Fai scivolare la frittata nella padella, dall'altra parte.",
+     "en": "Slide the omelette back into the pan, on the other side.",
+     "timer": 3
+    },
+    {
+     "it": "Spegni e lasciala riposare. È buona calda, ma fredda, nel panino, è ancora meglio.",
+     "en": "Turn it off and let it rest. It's good hot, but cold, in a sandwich, it's even better."
+    }
+   ],
+   "table": {
+    "it": "E se si è rotta, racconta che è una ricetta di famiglia.",
+    "en": "And if it broke, tell them it's a family recipe."
+   },
+   "tell": {
+    "it": "Ho cotto le zucchine con la cipolla, poi ho versato le uova. Quando l'ho girata avevo paura, ma non è caduta.",
+    "en": "I cooked the courgettes with the onion, then I poured in the eggs. When I turned it over I was scared, but it didn't fall."
+   }
+  },
+  {
+   "id": "tiramisu",
+   "title": "Il tiramisù",
+   "english": "Tiramisù",
+   "level": "A2",
+   "minutes": 30,
+   "people": 6,
+   "cook": "Gianni",
+   "voice": "man",
+   "hello": {
+    "it": "Il dolce più facile del mondo: non serve neanche il forno. Però bisogna farlo il giorno prima.",
+    "en": "The easiest dessert in the world: you don't even need the oven. But you have to make it the day before."
+   },
+   "shopping": [
+    {
+     "it": "quattro uova freschissime",
+     "en": "four very fresh eggs"
+    },
+    {
+     "it": "cento grammi di zucchero",
+     "en": "a hundred grams of sugar"
+    },
+    {
+     "it": "mezzo chilo di mascarpone",
+     "en": "half a kilo of mascarpone"
+    },
+    {
+     "it": "trecento grammi di savoiardi",
+     "en": "three hundred grams of sponge fingers"
+    },
+    {
+     "it": "sei tazzine di caffè",
+     "en": "six small cups of coffee"
+    },
+    {
+     "it": "il cacao amaro",
+     "en": "unsweetened cocoa"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Prepara il caffè e lascialo raffreddare in un piatto fondo.",
+     "en": "Make the coffee and let it cool in a deep plate."
+    },
+    {
+     "it": "Dividi le uova: i tuorli in una ciotola, gli albumi in un'altra.",
+     "en": "Separate the eggs: the yolks in one bowl, the whites in another."
+    },
+    {
+     "it": "Lavora i tuorli con lo zucchero, finché diventano chiari e gonfi.",
+     "en": "Beat the yolks with the sugar until they turn pale and fluffy.",
+     "timer": 5
+    },
+    {
+     "it": "Aggiungi il mascarpone, un cucchiaio alla volta, e mescola piano.",
+     "en": "Add the mascarpone, one spoonful at a time, and stir gently."
+    },
+    {
+     "it": "Monta gli albumi a neve. Se giri la ciotola e non cade niente, sono pronti.",
+     "en": "Whisk the egg whites until stiff. If you turn the bowl over and nothing falls out, they're ready."
+    },
+    {
+     "it": "Unisci gli albumi alla crema, dal basso verso l'alto, senza fretta.",
+     "en": "Fold the whites into the cream, from the bottom up, without hurrying."
+    },
+    {
+     "it": "Bagna i savoiardi nel caffè: un secondo per parte, non di più, altrimenti si rompono.",
+     "en": "Dip the sponge fingers in the coffee: one second each side, no more, otherwise they break."
+    },
+    {
+     "it": "Fai uno strato di savoiardi, uno di crema, e poi ricomincia.",
+     "en": "Make a layer of sponge fingers, one of cream, and then start again."
+    },
+    {
+     "it": "Copri e metti in frigo fino a domani. Il cacao si mette all'ultimo momento.",
+     "en": "Cover it and put it in the fridge until tomorrow. The cocoa goes on at the last moment."
+    }
+   ],
+   "table": {
+    "it": "Domani, quando lo porti in tavola, non dire quanto era facile.",
+    "en": "Tomorrow, when you bring it to the table, don't say how easy it was."
+   },
+   "tell": {
+    "it": "L'ho fatto ieri sera, perché deve riposare in frigo. La parte più difficile è stata non assaggiarlo.",
+    "en": "I made it last night, because it has to rest in the fridge. The hardest part was not tasting it."
+   }
+  },
+  {
+   "id": "carbonara",
+   "title": "La carbonara",
+   "english": "Spaghetti alla carbonara",
+   "level": "B1",
+   "minutes": 25,
+   "people": 2,
+   "cook": "Sandro",
+   "voice": "man",
+   "hello": {
+    "it": "Prima di cominciare, un patto: niente panna. Mai. Se sei d'accordo, andiamo avanti.",
+    "en": "Before we start, a deal: no cream. Ever. If you agree, let's go on."
+   },
+   "shopping": [
+    {
+     "it": "duecento grammi di spaghetti",
+     "en": "two hundred grams of spaghetti"
+    },
+    {
+     "it": "cento grammi di guanciale",
+     "en": "a hundred grams of cured pork cheek (or pancetta)"
+    },
+    {
+     "it": "tre tuorli e un uovo intero",
+     "en": "three yolks and one whole egg"
+    },
+    {
+     "it": "cinquanta grammi di pecorino romano",
+     "en": "fifty grams of pecorino romano"
+    },
+    {
+     "it": "il pepe nero",
+     "en": "black pepper"
+    },
+    {
+     "it": "il sale grosso",
+     "en": "coarse salt"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Metti l'acqua sul fuoco. Il sale mettilo quando bolle, e meno del solito: il pecorino è già salato.",
+     "en": "Put the water on. Add the salt when it boils, and less than usual: the pecorino is already salty."
+    },
+    {
+     "it": "Taglia il guanciale a listarelle e mettilo in una padella fredda, senza olio. Deve sciogliersi piano, nel suo grasso.",
+     "en": "Cut the guanciale into strips and put it in a cold pan, without oil. It has to melt slowly, in its own fat.",
+     "timer": 10
+    },
+    {
+     "it": "Intanto sbatti le uova con il pecorino e tanto pepe. Deve venirti una crema densa.",
+     "en": "In the meantime beat the eggs with the pecorino and plenty of pepper. You should get a thick cream."
+    },
+    {
+     "it": "Quando il guanciale è croccante, spegni il fuoco. Se lo assaggi, assaggiane un pezzo solo.",
+     "en": "When the guanciale is crisp, turn off the heat. If you taste it, taste one piece only."
+    },
+    {
+     "it": "Butta la pasta. Prima di scolarla, metti da parte una tazza dell'acqua di cottura: ti servirà.",
+     "en": "Put the pasta in. Before draining it, set aside a cup of the cooking water: you'll need it."
+    },
+    {
+     "it": "Scola la pasta al dente e girala nella padella con il guanciale, a fuoco spento.",
+     "en": "Drain the pasta al dente and toss it in the pan with the guanciale, with the heat off."
+    },
+    {
+     "it": "Adesso il momento delicato. Aspetta mezzo minuto, versa le uova e mescola in fretta: se la padella è troppo calda, ti ritrovi una frittata.",
+     "en": "Now the delicate moment. Wait half a minute, pour in the eggs and stir quickly: if the pan is too hot, you'll end up with an omelette."
+    },
+    {
+     "it": "Se la crema è troppo densa, aggiungi un po' dell'acqua che hai messo da parte.",
+     "en": "If the cream is too thick, add a little of the water you set aside."
+    },
+    {
+     "it": "Ancora pecorino, ancora pepe, e in tavola prima che si raffreddi.",
+     "en": "More pecorino, more pepper, and to the table before it gets cold."
+    }
+   ],
+   "table": {
+    "it": "Se un amico ti chiede dov'è la panna, cambia amico.",
+    "en": "If a friend asks you where the cream is, change friends."
+   },
+   "tell": {
+    "it": "Ho fatto sciogliere il guanciale a fuoco basso e ho unito le uova a fuoco spento, così non si sono cotte troppo.",
+    "en": "I let the guanciale melt over a low heat and added the eggs with the heat off, so they didn't overcook."
+   }
+  },
+  {
+   "id": "polpette",
+   "title": "Le polpette al sugo",
+   "english": "Meatballs in tomato sauce",
+   "level": "B1",
+   "minutes": 60,
+   "people": 4,
+   "cook": "Nonna Pina",
+   "voice": "woman",
+   "hello": {
+    "it": "Vieni, vieni, che oggi ti insegno le polpette. Lavati le mani, perché qui si lavora con quelle.",
+    "en": "Come in, come in, today I'll teach you meatballs. Wash your hands, because here we work with those."
+   },
+   "shopping": [
+    {
+     "it": "mezzo chilo di carne macinata",
+     "en": "half a kilo of minced meat"
+    },
+    {
+     "it": "due fette di pane vecchio",
+     "en": "two slices of stale bread"
+    },
+    {
+     "it": "un bicchiere di latte",
+     "en": "a glass of milk"
+    },
+    {
+     "it": "un uovo",
+     "en": "an egg"
+    },
+    {
+     "it": "cinquanta grammi di parmigiano",
+     "en": "fifty grams of Parmesan"
+    },
+    {
+     "it": "il prezzemolo",
+     "en": "parsley"
+    },
+    {
+     "it": "una bottiglia di passata di pomodoro",
+     "en": "a bottle of tomato passata"
+    },
+    {
+     "it": "mezza cipolla",
+     "en": "half an onion"
+    },
+    {
+     "it": "l'olio, il sale e il pepe",
+     "en": "oil, salt and pepper"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Bagna il pane nel latte e lascialo lì, finché non diventa morbido.",
+     "en": "Soak the bread in the milk and leave it there until it goes soft.",
+     "timer": 10
+    },
+    {
+     "it": "Strizzalo bene e mettilo in una ciotola con la carne, l'uovo, il parmigiano e il prezzemolo tritato.",
+     "en": "Squeeze it out well and put it in a bowl with the meat, the egg, the Parmesan and the chopped parsley."
+    },
+    {
+     "it": "Un pizzico di sale, un po' di pepe, e impasta con le mani. Se l'impasto si attacca, bagnati le dita.",
+     "en": "A pinch of salt, a little pepper, and mix it with your hands. If the mixture sticks, wet your fingers."
+    },
+    {
+     "it": "Fai delle palline grandi come una noce. Non serve che siano perfette: si vede che le hai fatte tu.",
+     "en": "Make little balls the size of a walnut. They don't need to be perfect: it shows that you made them."
+    },
+    {
+     "it": "In una pentola larga fai appassire la cipolla nell'olio, a fuoco basso.",
+     "en": "In a wide pan soften the onion in the oil, over a low heat.",
+     "timer": 5
+    },
+    {
+     "it": "Versa la passata, un mezzo bicchiere d'acqua e un po' di sale, e aspetta che cominci a bollire.",
+     "en": "Pour in the passata, half a glass of water and a little salt, and wait for it to start boiling."
+    },
+    {
+     "it": "Adesso metti le polpette nel sugo, una accanto all'altra. Non toccarle subito, altrimenti si rompono.",
+     "en": "Now put the meatballs in the sauce, side by side. Don't touch them straight away, otherwise they'll break."
+    },
+    {
+     "it": "Coperchio, fuoco basso e pazienza. A metà cottura girale con delicatezza.",
+     "en": "Lid on, low heat and patience. Halfway through, turn them gently.",
+     "timer": 30
+    },
+    {
+     "it": "Assaggia il sugo: se è acido, un pizzico di zucchero. E lascia riposare cinque minuti, che ustionarsi non è una tradizione.",
+     "en": "Taste the sauce: if it's sour, a pinch of sugar. And let it rest for five minutes, burning yourself isn't a tradition.",
+     "timer": 5
+    }
+   ],
+   "table": {
+    "it": "Il pane per il sugo deve stare già in tavola. E chi non fa la scarpetta non ha capito niente.",
+    "en": "The bread for the sauce must already be on the table. And whoever doesn't mop the plate has understood nothing."
+   },
+   "tell": {
+    "it": "Le ho cotte direttamente nel sugo, senza friggerle prima, e sono venute morbidissime. Con il pane abbiamo pulito anche la pentola.",
+    "en": "I cooked them straight in the sauce, without frying them first, and they came out really soft. We even cleaned the pan with the bread."
+   }
+  },
+  {
+   "id": "risotto",
+   "title": "Il risotto alla milanese",
+   "english": "Saffron risotto",
+   "level": "B2",
+   "minutes": 35,
+   "people": 4,
+   "cook": "Ambrogio",
+   "voice": "man",
+   "hello": {
+    "it": "Ti avverto: per venti minuti non puoi rispondere al telefono. Il risotto è geloso.",
+    "en": "I'm warning you: for twenty minutes you can't answer the phone. Risotto is jealous."
+   },
+   "shopping": [
+    {
+     "it": "trecentoventi grammi di riso Carnaroli",
+     "en": "three hundred and twenty grams of Carnaroli rice"
+    },
+    {
+     "it": "un litro e mezzo di brodo",
+     "en": "a litre and a half of stock"
+    },
+    {
+     "it": "una bustina di zafferano",
+     "en": "a sachet of saffron"
+    },
+    {
+     "it": "mezza cipolla",
+     "en": "half an onion"
+    },
+    {
+     "it": "mezzo bicchiere di vino bianco",
+     "en": "half a glass of white wine"
+    },
+    {
+     "it": "ottanta grammi di burro",
+     "en": "eighty grams of butter"
+    },
+    {
+     "it": "ottanta grammi di parmigiano",
+     "en": "eighty grams of Parmesan"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Tieni il brodo in caldo, a fuoco basso: se lo aggiungessi freddo, bloccheresti la cottura.",
+     "en": "Keep the stock hot, over a low heat: if you added it cold, you'd stop the cooking."
+    },
+    {
+     "it": "Trita la cipolla finissima, in modo che alla fine non si senta sotto i denti.",
+     "en": "Chop the onion very finely, so that at the end you don't feel it between your teeth."
+    },
+    {
+     "it": "Falla appassire in metà del burro senza che prenda colore.",
+     "en": "Soften it in half of the butter without letting it brown.",
+     "timer": 4
+    },
+    {
+     "it": "Versa il riso e fallo tostare, mescolando, finché i chicchi non diventano lucidi e scottano.",
+     "en": "Pour in the rice and toast it, stirring, until the grains become shiny and very hot.",
+     "timer": 2
+    },
+    {
+     "it": "Sfuma con il vino e aspetta che evapori del tutto. Quando non pizzica più il naso, ci siamo.",
+     "en": "Add the wine and wait until it has evaporated completely. When it no longer stings your nose, we're there."
+    },
+    {
+     "it": "Copri il riso con un mestolo o due di brodo. Man mano che lo assorbe, aggiungine altro, poco per volta.",
+     "en": "Cover the rice with a ladle or two of stock. As it absorbs it, add more, a little at a time.",
+     "timer": 12
+    },
+    {
+     "it": "Sciogli lo zafferano in mezzo mestolo di brodo e uniscilo al riso. Guarda che colore!",
+     "en": "Dissolve the saffron in half a ladle of stock and add it to the rice. Look at that colour!",
+     "timer": 4
+    },
+    {
+     "it": "Assaggia: il chicco dev'essere morbido fuori e ancora un po' resistente al centro.",
+     "en": "Taste: the grain must be soft outside and still a little firm in the middle."
+    },
+    {
+     "it": "Adesso la parte che tutti sbagliano: togli la pentola dal fuoco, aggiungi il resto del burro, freddo, e il parmigiano, e mescola con energia.",
+     "en": "Now the part that everybody gets wrong: take the pan off the heat, add the rest of the butter, cold, and the Parmesan, and stir energetically."
+    },
+    {
+     "it": "Coperchio, e lascialo riposare. Se inclini il piatto e il riso scivola come un'onda, hai vinto.",
+     "en": "Lid on, and let it rest. If you tilt the plate and the rice slides like a wave, you've won.",
+     "timer": 2
+    }
+   ],
+   "table": {
+    "it": "Sono le persone che aspettano il risotto, e mai il contrario.",
+    "en": "It's people who wait for the risotto, and never the other way round."
+   },
+   "tell": {
+    "it": "Ho tostato il riso prima di bagnarlo, ho aggiunto il brodo poco alla volta e l'ho mantecato fuori dal fuoco. Mantecare: è questa la parola che mi mancava.",
+    "en": "I toasted the rice before wetting it, added the stock little by little and stirred in the butter off the heat. Mantecare: that's the word I was missing."
+   }
+  },
+  {
+   "id": "torta",
+   "title": "La torta di mele",
+   "english": "Apple cake",
+   "level": "B2",
+   "minutes": 75,
+   "people": 8,
+   "cook": "Ornella",
+   "voice": "woman",
+   "hello": {
+    "it": "Questa è la torta che si fa quando piove, o quando qualcuno ha avuto una brutta giornata. O tutte e due le cose.",
+    "en": "This is the cake you make when it rains, or when somebody has had a bad day. Or both."
+   },
+   "shopping": [
+    {
+     "it": "tre mele",
+     "en": "three apples"
+    },
+    {
+     "it": "un limone",
+     "en": "a lemon"
+    },
+    {
+     "it": "tre uova",
+     "en": "three eggs"
+    },
+    {
+     "it": "centocinquanta grammi di zucchero",
+     "en": "a hundred and fifty grams of sugar"
+    },
+    {
+     "it": "duecento grammi di farina",
+     "en": "two hundred grams of flour"
+    },
+    {
+     "it": "cento grammi di burro",
+     "en": "a hundred grams of butter"
+    },
+    {
+     "it": "mezzo bicchiere di latte",
+     "en": "half a glass of milk"
+    },
+    {
+     "it": "una bustina di lievito per dolci",
+     "en": "a sachet of baking powder"
+    }
+   ],
+   "steps": [
+    {
+     "it": "Accendi il forno a centottanta gradi, così sarà pronto quando lo sarai anche tu.",
+     "en": "Turn the oven on to a hundred and eighty degrees, so it will be ready when you are."
+    },
+    {
+     "it": "Sbuccia le mele, tagliane due a fettine e una a cubetti. Bagnale con il limone, altrimenti diventano scure.",
+     "en": "Peel the apples, slice two of them and dice one. Wet them with the lemon, otherwise they go brown."
+    },
+    {
+     "it": "Fai sciogliere il burro e lascialo intiepidire: se fosse bollente, cuocerebbe le uova.",
+     "en": "Melt the butter and let it cool a little: if it were boiling, it would cook the eggs."
+    },
+    {
+     "it": "Monta le uova con lo zucchero finché non raddoppiano di volume. Qui non bisogna avere fretta.",
+     "en": "Whisk the eggs with the sugar until they double in volume. There must be no hurry here.",
+     "timer": 6
+    },
+    {
+     "it": "Unisci il burro e il latte, poi la farina e il lievito, setacciati insieme perché non si formino grumi.",
+     "en": "Add the butter and the milk, then the flour and the baking powder, sifted together so that no lumps form."
+    },
+    {
+     "it": "Aggiungi le mele a cubetti all'impasto e versa tutto in una teglia imburrata.",
+     "en": "Add the diced apples to the mixture and pour it all into a buttered tin."
+    },
+    {
+     "it": "Disponi le fettine a cerchio, come i petali di un fiore, e spolverale di zucchero.",
+     "en": "Arrange the slices in a circle, like the petals of a flower, and dust them with sugar."
+    },
+    {
+     "it": "In forno. E non aprirlo prima di mezz'ora, per quanto il profumo ti tenti.",
+     "en": "Into the oven. And don't open it for the first half hour, however much the smell tempts you.",
+     "timer": 45
+    },
+    {
+     "it": "Infila uno stuzzicadenti al centro: se esce asciutto, la torta è cotta. Se esce bagnato, dalle altri cinque minuti.",
+     "en": "Stick a toothpick in the middle: if it comes out dry, the cake is done. If it comes out wet, give it another five minutes."
+    },
+    {
+     "it": "Lasciala raffreddare nella teglia. Lo so, è la parte più dura.",
+     "en": "Let it cool in the tin. I know, it's the hardest part.",
+     "timer": 15
+    }
+   ],
+   "table": {
+    "it": "Portane una fetta a un vicino. È così che si comincia ad abitare in un posto.",
+    "en": "Take a slice to a neighbour. That's how you start living in a place."
+   },
+   "tell": {
+    "it": "Se avessi aperto il forno prima, si sarebbe sgonfiata. Invece ho aspettato, e una fetta è già finita dalla vicina del secondo piano.",
+    "en": "If I'd opened the oven earlier, it would have sunk. Instead I waited, and a slice has already ended up with the neighbour on the second floor."
+   }
+  }
+ ]
+}

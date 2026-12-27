@@ -108,6 +108,7 @@ fun PracticeHubScreen(
     onPosta: () -> Unit = {},
     onADue: () -> Unit = {},
     onPensieri: () -> Unit = {},
+    onFornelli: () -> Unit = {},
     onReactions: () -> Unit = {},
     onDictogloss: () -> Unit = {},
     onConversation: () -> Unit = {},
@@ -169,6 +170,7 @@ fun PracticeHubScreen(
         add(Drill("Dal mondo", "Bring any Italian here: an article, a message, subtitles", "", onOutside))
         add(Drill("Che hanno detto?", "Point the microphone at Italian you can't follow and read it", "", onOverheard))
         add(Drill("Italiano vero", "Podcasts, radio and series that suit your level", "", onReal))
+        add(Drill("Ai fornelli", "Cook a real dish while somebody tells you in Italian what to do", "30 min", onFornelli))
         add(Drill("Ricostruisci", "Hear a short text twice, then write it back", "5 min", onDictogloss))
         add(Drill("Radio", "Recordings and texts you know, with the screen off if you like", "10 min", onRadio))
     }

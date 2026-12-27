@@ -623,6 +623,15 @@ def collect_practice(out: Lines):
             for q in place.get("questions", []):
                 for part in ("ask", "short", "full"):
                     out.add(q.get(part, {}).get("it"))
+    # Ai fornelli: everything the cook says in the cook's voice (Fornelli.TIME_IS_UP in both), and how somebody tells it, which has no set speaker.
+    f = ASSETS / "life" / "fornelli.json"
+    if f.exists():
+        for r in json.loads(f.read_text(encoding="utf-8")).get("recipes", []):
+            voice = "b" if r.get("voice") == "man" else "a"
+            for said in [r.get("hello", {}), r.get("table", {}), *r.get("shopping", []), *r.get("steps", [])]:
+                out.add(said.get("it"), voice)
+            out.add("Ecco, il tempo è passato. Dai un'occhiata!", voice)
+            out.add(r.get("tell", {}).get("it"))
     # La posta: each letter and what comes back in its writer's voice, and the model answer.
     f = ASSETS / "life" / "posta.json"
     if f.exists():

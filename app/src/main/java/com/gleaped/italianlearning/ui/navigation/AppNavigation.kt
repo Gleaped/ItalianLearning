@@ -88,6 +88,7 @@ import com.gleaped.italianlearning.ui.life.LifeLetterScreen
 import com.gleaped.italianlearning.ui.life.LifeMomentScreen
 import com.gleaped.italianlearning.ui.life.LifeScreen
 import com.gleaped.italianlearning.ui.life.ADueScreen
+import com.gleaped.italianlearning.ui.life.FornelliScreen
 import com.gleaped.italianlearning.ui.life.PensieriScreen
 import com.gleaped.italianlearning.ui.life.PostaScreen
 import com.gleaped.italianlearning.ui.life.SayScreen
@@ -172,6 +173,7 @@ object Routes {
     const val LETTER_STEP = "letter"
     const val STORY_STEP = "own-story"
     const val PENSIERI = "pensieri"
+    const val FORNELLI = "fornelli"
     const val SAY = "say?q={q}"
 
     fun unit(id: String) = "unit/${Uri.encode(id)}"
@@ -464,6 +466,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     )
                 }
                 composable(Routes.A_DUE) { ADueScreen(onBack = { nav.popBackStack() }) }
+                composable(Routes.FORNELLI) { FornelliScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.PENSIERI) { PensieriScreen(onBack = { nav.popBackStack() }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } }) }
                 composable(Routes.POSTA, arguments = listOf(navArgument("p") { defaultValue = "" })) { entry ->
                     PostaScreen(onBack = { nav.popBackStack() }, startPerson = entry.arguments?.getString("p")?.ifEmpty { null }, onSay = { nav.navigate(Routes.say()) { launchSingleTop = true } })
@@ -581,6 +584,7 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onPosta = { go(Routes.posta()) },
                             onADue = { go(Routes.A_DUE) },
                             onPensieri = { go(Routes.PENSIERI) },
+                            onFornelli = { go(Routes.FORNELLI) },
                             onReactions = { go(Routes.REACTIONS) },
                             onDictogloss = { go(Routes.DICTOGLOSS) },
                             onLive = { go(Routes.LIVE) },

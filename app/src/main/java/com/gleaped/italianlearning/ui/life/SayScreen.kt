@@ -117,7 +117,11 @@ fun SayScreen(onBack: () -> Unit, startQuery: String = "") {
             Text("Something you wanted to say and couldn't? Write it in English, as a whole sentence.", style = MaterialTheme.typography.bodyLarge)
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it },
+                onValueChange = {
+                    query = it
+                    // Emptied by hand, the next sentence is a new one, not another try at the one that was tapped.
+                    if (it.isBlank()) gapId = null
+                },
                 placeholder = { Text("I'm running late") },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
