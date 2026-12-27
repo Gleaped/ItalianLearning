@@ -671,7 +671,16 @@ def collect_practice(out: Lines):
             for ask in re.findall(r'"([^"]*)"', asks):
                 out.add(ask, "a")
                 out.add(ask, "b")
-        for line in re.findall(r'const val (?:WHO_I_AM|GET_HELP|BYE) = "([^"]*)"', source):
+        # Prova generale: each part has one voice.
+        parts = source[source.index("enum class Rehearsal"):source.index("data class TalkPart")]
+        for man, opening, asks in re.findall(r'", "[^"\n]*", (true|false), (?:true|false),\n        "[^"\n]*",\n        "([^"\n]*)",\n        listOf\((.*)\)', parts):
+            out.add(opening, "b" if man == "true" else "a")
+            for ask in re.findall(r'"([^"]*)"', asks):
+                out.add(ask, "b" if man == "true" else "a")
+        own = re.findall(r'const val (?:WHO_I_AM|GET_HELP|BYE|BYE_FORMAL|OWN_OPENING|OWN_OPENING_FORMAL) = "([^"]*)"', source)
+        for asks in re.findall(r'val OWN_ASKS(?:_FORMAL)? = listOf\((.*)\)', source):
+            own += re.findall(r'"([^"]*)"', asks)
+        for line in own:
             out.add(line, "a")
             out.add(line, "b")
     # Dare del Lei: the model is the first Lei form, or the tu form the other way round.

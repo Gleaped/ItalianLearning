@@ -11,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,6 +43,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gleaped.italianlearning.domain.conversation.Correction
 import com.gleaped.italianlearning.domain.conversation.LearnerErrors
 import com.gleaped.italianlearning.domain.conversation.PartnerLines
+import com.gleaped.italianlearning.domain.partner.TalkPart
+import com.gleaped.italianlearning.domain.partner.Rehearsal
 import com.gleaped.italianlearning.domain.partner.FreeTalk
 import com.gleaped.italianlearning.domain.partner.Friend
 import com.gleaped.italianlearning.domain.partner.LocalReply
@@ -68,11 +72,11 @@ fun FreeTalkScreen(onBack: () -> Unit) {
     val partner = container.partner
     val state by partner.state.collectAsStateWithLifecycle()
     val level = rememberLearnerLevel()
-    var topicName by rememberSaveable { mutableStateOf<String?>(null) }
+    var part by remember { mutableStateOf<TalkPart?>(null) }
+    var rehearsing by rememberSaveable { mutableStateOf(false) }
     // Whoever comes back meets the other one: one talk each, by turns.
     var man by rememberSaveable { mutableStateOf(kotlin.random.Random.nextBoolean()) }
     var underWay by remember { mutableStateOf(false) }
-    val topic = topicName?.let { n -> TalkTopic.entries.firstOrNull { it.name == n } }
     LaunchedEffect(underWay) { GuidedSessionHolder.talking.value = underWay }
     DisposableEffect(Unit) {
         onDispose {
@@ -87,23 +91,24 @@ fun FreeTalkScreen(onBack: () -> Unit) {
         onLeave = {
             container.tts.stop()
             underWay = false
-            if (topic != null) topicName = null else onBack()
+            if (part != null) part = null else onBack()
         },
     )
-    androidx.activity.compose.BackHandler(enabled = !underWay && topic != null) { leave() }
+    androidx.activity.compose.BackHandler(enabled = !underWay && part != null) { leave() }
 
     Scaffold(
         topBar = {
             ItalianoTopBar(
-                title = { Text(topic?.label ?: "Quattro chiacchiere") },
+                title = { Text(part?.title ?: "Quattro chiacchiere") },
                 navigationIcon = { IconButton(onClick = leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
             )
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (level == null) return@Box
-            if (topic != null && state.installed != null) {
-                Chat(partner, topic, if (man) Friend.MARCO else Friend.GIULIA, level, onUnderWay = { underWay = it }, onExit = { topicName = null; man = !man })
+            val now = part
+            if (now != null && state.installed != null) {
+                Chat(partner, now, onUnderWay = { underWay = it }, onExit = { part = null; man = !man })
                 return@Box
             }
             Column(
@@ -118,6 +123,14 @@ fun FreeTalkScreen(onBack: () -> Unit) {
                 if (state.installed == null) {
                     PartnerDownload(partner)
                 } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = !rehearsing, onClick = { rehearsing = false }, label = { Text("Just chat") })
+                        FilterChip(selected = rehearsing, onClick = { rehearsing = true }, label = { Text("Prova generale") })
+                    }
+                    if (rehearsing) {
+                        Rehearsals(level) { part = it }
+                        return@Column
+                    }
                     val friend = if (man) Friend.MARCO else Friend.GIULIA
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -127,7 +140,7 @@ fun FreeTalkScreen(onBack: () -> Unit) {
                         TextButton(onClick = { man = !man }) { Text(if (man) "Giulia instead" else "Marco instead") }
                     }
                     TalkTopic.forLevel(level).forEach { t ->
-                        OutlinedCard(onClick = { topicName = t.name }, modifier = Modifier.fillMaxWidth()) {
+                        OutlinedCard(onClick = { part = FreeTalk.with(friend, t, level) }, modifier = Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(t.label, style = MaterialTheme.typography.titleMedium)
@@ -141,6 +154,53 @@ fun FreeTalkScreen(onBack: () -> Unit) {
                         Text("Remove the model (frees ${gigabytes(state.installed!!)})")
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Real talks that lie ahead, to try out first: the ready ones, and one the learner describes. */
+@Composable
+private fun Rehearsals(level: String, onStart: (TalkPart) -> Unit) {
+    var situation by rememberSaveable { mutableStateOf("") }
+    var man by rememberSaveable { mutableStateOf(false) }
+    var formal by rememberSaveable { mutableStateOf(true) }
+    Text(
+        "A conversation you will really have: try it out first. The other person will not make it too easy.",
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("La tua situazione", style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(
+                value = situation,
+                onValueChange = { situation = it.take(FreeTalk.OWN_LENGTH) },
+                label = { Text("Who will you talk to, and what about?") },
+                placeholder = { Text("On Monday I have to ask my boss for a week off in June") },
+                modifier = Modifier.fillMaxWidth(),
+                minLines = 2,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = !man, onClick = { man = false }, label = { Text("Woman") })
+                FilterChip(selected = man, onClick = { man = true }, label = { Text("Man") })
+                FilterChip(selected = formal, onClick = { formal = true }, label = { Text("Lei") })
+                FilterChip(selected = !formal, onClick = { formal = false }, label = { Text("Tu") })
+            }
+            Button(
+                onClick = { onStart(FreeTalk.rehearseOwn(situation, man, formal, level)) },
+                enabled = situation.isNotBlank(),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("Prova") }
+        }
+    }
+    Rehearsal.forLevel(level).forEach { r ->
+        OutlinedCard(onClick = { onStart(FreeTalk.rehearse(r, level)) }, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(r.label, style = MaterialTheme.typography.titleMedium)
+                    Text(r.english, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text(r.level, style = MaterialTheme.typography.labelMedium)
             }
         }
     }
@@ -185,14 +245,14 @@ private fun PartnerDownload(partner: PartnerEngine) {
 }
 
 @Composable
-private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level: String, onUnderWay: (Boolean) -> Unit, onExit: () -> Unit) {
+private fun Chat(partner: PartnerEngine, part: TalkPart, onUnderWay: (Boolean) -> Unit, onExit: () -> Unit) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
-    val instructions = remember(topic, friend, level) { FreeTalk.instructions(friend, topic, level) }
+    val instructions = part.instructions
     var lines by remember { mutableStateOf(PartnerLines()) }
     // The talk so far, as the model is to remember it.
     val history = remember { ArrayList<TalkLine>() }
-    val spares = remember { ArrayDeque(topic.asks.shuffled()) }
+    val spares = remember { ArrayDeque(part.asks.shuffled()) }
     val corrections = remember { LinkedHashMap<String, Correction>() }
     val askedWords = remember { mutableStateListOf<String>() }
     val mine = remember { ArrayList<String>() }
@@ -200,7 +260,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
     var over by remember { mutableStateOf(false) }
     var grammar by remember { mutableStateOf<List<WritingNote>>(emptyList()) }
     var sinceStart by remember { mutableStateOf(0) }
-    val talk = rememberTalk(topic to friend, friend.isMan, over || thinking)
+    val talk = rememberTalk(part, part.isMan, over || thinking)
 
     fun partnerSays(line: String, slow: Boolean = false, keep: Boolean = true) {
         if (keep) history += TalkLine(false, line)
@@ -209,7 +269,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
 
     LaunchedEffect(Unit) {
         lines = container.conversations.partnerLines()
-        partnerSays(topic.openingBy(friend))
+        partnerSays(part.opening)
         // The model wakes up while the first line is spoken.
         partner.begin(instructions, history.toList())
     }
@@ -256,7 +316,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
         }
         mine += said
         if (FreeTalk.leaves(said)) {
-            partnerSays(FreeTalk.BYE)
+            partnerSays(part.bye)
             finish()
             return
         }
@@ -267,7 +327,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
             history += TalkLine(true, said)
             if (++sinceStart % FRESH_EVERY == 0) partner.forget()
             val raw = partner.answer(said, instructions, before)
-            val line = raw?.let { FreeTalk.tidy(it, friend) }?.takeUnless { FreeTalk.repeats(it, history) } ?: spare()
+            val line = raw?.let { FreeTalk.tidy(it, part.partner) }?.takeUnless { FreeTalk.repeats(it, history) } ?: spare()
             thinking = false
             if (!over) partnerSays(line)
         }
@@ -275,7 +335,7 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
 
     TalkView(
         talk = talk,
-        partnerName = friend.label,
+        partnerName = part.partner,
         asking = !over && !thinking,
         onSaid = { say(it) },
         onSkip = { partnerSays(spare()) },
@@ -283,11 +343,11 @@ private fun Chat(partner: PartnerEngine, topic: TalkTopic, friend: Friend, level
             if (thinking) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator(Modifier.padding(4.dp))
-                    Text("${friend.label} is thinking…", style = MaterialTheme.typography.bodyMedium)
+                    Text("${part.partner} is thinking…", style = MaterialTheme.typography.bodyMedium)
                 }
             }
             if (!over && !thinking && mine.size >= 2) {
-                OutlinedButton(onClick = { partnerSays(FreeTalk.BYE); finish() }, modifier = Modifier.fillMaxWidth()) { Text("Say goodbye") }
+                OutlinedButton(onClick = { partnerSays(part.bye); finish() }, modifier = Modifier.fillMaxWidth()) { Text("Say goodbye") }
             }
             if (over) Afterwards(mine, corrections.values.toList(), grammar, askedWords, onExit)
         },

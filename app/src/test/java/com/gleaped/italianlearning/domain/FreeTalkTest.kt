@@ -4,6 +4,7 @@ import com.gleaped.italianlearning.domain.conversation.PartnerLines
 import com.gleaped.italianlearning.domain.partner.Friend
 import com.gleaped.italianlearning.domain.partner.FreeTalk
 import com.gleaped.italianlearning.domain.partner.LocalReply
+import com.gleaped.italianlearning.domain.partner.Rehearsal
 import com.gleaped.italianlearning.domain.partner.TalkLine
 import com.gleaped.italianlearning.domain.partner.TalkTopic
 import org.junit.Assert.assertEquals
@@ -13,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FreeTalkTest {
-    private fun tidy(raw: String) = FreeTalk.tidy(raw, Friend.GIULIA)
+    private fun tidy(raw: String) = FreeTalk.tidy(raw, "Giulia")
     private fun local(said: String) = FreeTalk.local(listOf(said), "Che bello!", { "E poi?" }, PartnerLines())?.kind
 
     @Test
@@ -45,6 +46,15 @@ class FreeTalkTest {
     fun goodbyes() {
         listOf("ciao", "adesso devo andare ciao", "ci sentiamo presto", "arrivederci").forEach { assertTrue(it, FreeTalk.leaves(it)) }
         listOf("domani vado al mare", "ciao come stai?", "devo andare dal medico domani mattina perché sto male", "vorrei andare a Roma").forEach { assertFalse(it, FreeTalk.leaves(it)) }
+    }
+
+    @Test
+    fun rehearsalsHaveWomenAndMenInEqualNumbers() {
+        assertEquals(Rehearsal.entries.size, Rehearsal.entries.count { it.isMan } * 2)
+        Rehearsal.entries.forEach { r -> assertTrue(r.name, FreeTalk.lines(if (r.isMan) Friend.MARCO else Friend.GIULIA).containsAll(r.asks + r.opening)) }
+        val own = FreeTalk.rehearseOwn("ask my boss for a week off", isMan = true, lei = true, level = "B1")
+        assertTrue("«ask my boss for a week off»" in own.instructions && "del Lei" in own.instructions)
+        assertEquals("Arrivederci, buona giornata!", own.bye)
     }
 
     @Test
