@@ -142,6 +142,8 @@ object Routes {
     const val MOVES = "moves"
     const val ARGUE = "argue"
     const val INTERPRET = "interpret"
+    const val COMPANY = "company"
+    const val RETELL = "retell"
     const val CALL = "call"
     const val CALL_FROM = "call/{callId}"
     const val RAPID = "rapid"
@@ -615,6 +617,8 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                             onArgue = { go(Routes.ARGUE) },
                             onInterpret = { go(Routes.INTERPRET) },
                             onCall = { go(Routes.CALL) },
+                            onRetell = { go(Routes.RETELL) },
+                            onCompany = { go(Routes.COMPANY) },
                             onRapid = { go(Routes.RAPID) },
                             onFreeTalk = { go(Routes.FREE_TALK) },
                             onOwnSentence = { go(Routes.OWN_SENTENCE) },
@@ -742,6 +746,20 @@ fun AppNavigation(deepLink: PendingDeepLink?, onDeepLinkHandled: (PendingDeepLin
                     com.gleaped.italianlearning.ui.conversation.DescribeScreen(
                         onBack = { nav.popBackStack() },
                         onFinished = if (session?.isCurrentDrill(Routes.DESCRIBE) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.COMPANY) {
+                    com.gleaped.italianlearning.ui.conversation.CompanyScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.COMPANY) == true) { { advanceSession() } } else null,
+                        finishLabel = nextLabel(),
+                    )
+                }
+                composable(Routes.RETELL) {
+                    com.gleaped.italianlearning.ui.conversation.RetellScreen(
+                        onBack = { nav.popBackStack() },
+                        onFinished = if (session?.isCurrentDrill(Routes.RETELL) == true) { { advanceSession() } } else null,
                         finishLabel = nextLabel(),
                     )
                 }

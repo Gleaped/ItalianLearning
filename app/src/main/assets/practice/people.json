@@ -2837,5 +2837,434 @@
     ]
    }
   ]
+ },
+ {
+  "id": "chi-ines",
+  "name": "Ines Valsecchi",
+  "level": "C1",
+  "voice": "woman",
+  "after": "c1-02",
+  "lei": true,
+  "setting": "At a dinner you sit next to Ines Valsecchi, who was a judge for forty years. She answers precisely, and only what she is asked.",
+  "hello": "Buonasera. Mi avevano promesso una persona curiosa alla mia destra. Vediamo se mantengono la parola.",
+  "again": "Ah, di nuovo Lei! L'altra volta mi ha fatto dire più di quanto volessi.",
+  "invite": "Chieda pure. Dopo quarant'anni di domande agli altri, me ne spetta qualcuna.",
+  "bye": "Si è fatto tardi, e la mia età ha i suoi orari. È stato un interrogatorio piacevolissimo.",
+  "facts": [
+   {
+    "find": "why she became a judge",
+    "ask": "Perché ha scelto di fare la giudice?",
+    "match": [
+     "perché ha scelt*",
+     "giudice",
+     "magistrat*",
+     "come mai",
+     "scelt*",
+     "che cosa l'ha spint*",
+     "vocazione"
+    ],
+    "say": [
+     "Per ostinazione. Mio padre sosteneva che una donna in tribunale potesse entrarci solo come imputata."
+    ]
+   },
+   {
+    "find": "which case she can't forget",
+    "ask": "Qual è il caso che non ha mai dimenticato?",
+    "match": [
+     "caso",
+     "dimenticat*",
+     "process*",
+     "ricorda di più",
+     "è rimast* impress*"
+    ],
+    "say": [
+     "Un ragazzo che aveva rubato un violino. Non per venderlo: per suonarlo."
+    ],
+    "back": "Lei che cosa avrebbe fatto, al mio posto?"
+   },
+   {
+    "find": "whether she ever got it wrong",
+    "ask": "Le è mai capitato di sbagliare?",
+    "match": [
+     "sbagliat*",
+     "sbagliare",
+     "error*",
+     "sbagli*",
+     "pentit*",
+     "rimors*"
+    ],
+    "say": [
+     "Sì, una volta almeno, e me ne sono accorta prima degli avvocati. Da allora diffido di chi non dubita mai."
+    ]
+   },
+   {
+    "find": "how she decided when it was hard",
+    "ask": "Come faceva a decidere nei casi più difficili?",
+    "match": [
+     "decid*",
+     "decis*",
+     "come faceva",
+     "dubb*",
+     "casi difficil*",
+     "metodo"
+    ],
+    "say": [
+     "Scrivevo due sentenze, una per parte, e ci dormivo sopra. Quella che la mattina mi faceva vergognare finiva nel cestino."
+    ]
+   },
+   {
+    "find": "whether she was afraid",
+    "ask": "Ha mai avuto paura?",
+    "match": [
+     "paura",
+     "minacc*",
+     "scort*",
+     "pericol*",
+     "minacciat*"
+    ],
+    "say": [
+     "Per tre anni ho vissuto con la scorta. Non è la paura che pesa: è non poter più comprare il pane da soli."
+    ],
+    "back": "E Lei, a che cosa non saprebbe rinunciare?"
+   },
+   {
+    "find": "what she misses",
+    "ask": "Che cosa le manca del lavoro?",
+    "match": [
+     "manca",
+     "mancan*",
+     "nostalgia",
+     "pensione",
+     "rimpian*"
+    ],
+    "say": [
+     "Il silenzio dell'aula un attimo prima della lettura. Il resto lo cedo volentieri."
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "famiglia",
+     "figli",
+     "marito",
+     "sposat*"
+    ],
+    "say": [
+     "Un marito, due figli e nessun avvocato in casa: era la condizione."
+    ]
+   },
+   {
+    "match": [
+     "giustizia",
+     "giusto",
+     "giust*"
+    ],
+    "say": [
+     "La giustizia è una cosa, la legge un'altra. Per quarant'anni ho cercato di farle parlare."
+    ]
+   },
+   {
+    "match": [
+     "consigli*",
+     "giovani",
+     "diresti a",
+     "direbbe a"
+    ],
+    "say": [
+     "Di ascoltare fino in fondo. La frase che conta arriva quasi sempre quando l'altro crede di aver finito."
+    ]
+   },
+   {
+    "match": [
+     "tempo libero",
+     "hobby",
+     "adesso",
+     "oggi",
+     "giornat*"
+    ],
+    "say": [
+     "Coltivo rose. Rispondono male alle sentenze e benissimo alla pazienza."
+    ]
+   },
+   {
+    "match": [
+     "violino",
+     "ragazzo",
+     "che fine"
+    ],
+    "say": [
+     "Suona nell'orchestra di Bergamo. Ogni Natale mi manda un biglietto, senza firma."
+    ]
+   },
+   {
+    "match": [
+     "donn*",
+     "colleghi",
+     "uomini",
+     "maschi*"
+    ],
+    "say": [
+     "I primi anni mi chiedevano se la giudice stesse per arrivare. Rispondevo che era già arrivata."
+    ]
+   },
+   {
+    "match": [
+     "dove",
+     "città",
+     "di dove"
+    ],
+    "say": [
+     "Sono di Lecco, e ho lavorato quasi sempre a Milano."
+    ]
+   },
+   {
+    "match": [
+     "film",
+     "serie",
+     "televisione",
+     "libri"
+    ],
+    "say": [
+     "I gialli li leggo dalla fine: deformazione professionale."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "età"
+    ],
+    "say": [
+     "Settantaquattro, e nessuna attenuante."
+    ]
+   },
+   {
+    "match": [
+     "vino",
+     "cena",
+     "mangi*",
+     "cibo",
+     "risotto"
+    ],
+    "say": [
+     "Il risotto, per esempio, è condannabile. Ma non lo dica a chi ci ospita."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chi-corrado",
+  "name": "Corrado",
+  "level": "C1",
+  "voice": "man",
+  "after": "c1-02",
+  "lei": false,
+  "setting": "On a night train you share a compartment with Corrado, who builds bridges and is afraid of heights.",
+  "hello": "Buonasera! Ti avverto: in treno non dormo mai, quindi o si parla o si contano le gallerie.",
+  "again": "Ma guarda chi si rivede! Avevamo lasciato a metà un paio di discorsi.",
+  "invite": "Dai, chiedi quello che vuoi, tanto fino a Salerno non si scende.",
+  "bye": "Ecco Salerno. Con te il viaggio è durato la metà. Se passi su uno dei miei ponti, pensami, ma guarda la strada!",
+  "facts": [
+   {
+    "find": "what he builds",
+    "ask": "Di che cosa ti occupi?",
+    "match": [
+     "lavoro",
+     "ti occupi",
+     "fai nella vita",
+     "cosa fai",
+     "mestiere",
+     "costru*"
+    ],
+    "say": [
+     "Progetto ponti. Detta così pare una metafora, e invece sono calcoli, cemento e riunioni interminabili."
+    ]
+   },
+   {
+    "find": "how he copes with his fear",
+    "ask": "Come fai, se soffri di vertigini?",
+    "match": [
+     "vertigini",
+     "paura",
+     "altezz*",
+     "come fai",
+     "soffr*",
+     "alto"
+    ],
+    "say": [
+     "Mi faccio bendare e accompagnare fino a metà, poi guardo solo l'orizzonte. Gli operai ormai ci hanno fatto un numero da circo."
+    ],
+    "back": "E tu, c'è qualcosa che fai lo stesso, pur avendone paura?"
+   },
+   {
+    "find": "which bridge he is proudest of",
+    "ask": "Di quale ponte vai più fiero?",
+    "match": [
+     "fier*",
+     "orgoglios*",
+     "preferit*",
+     "più bell*",
+     "quale ponte",
+     "prefer*"
+    ],
+    "say": [
+     "Una passerella di quaranta metri, in Lucania. Prima, per andare a scuola, i bambini facevano nove chilometri."
+    ]
+   },
+   {
+    "find": "what went wrong once",
+    "ask": "C'è stato un progetto andato storto?",
+    "match": [
+     "stort*",
+     "sbagliat*",
+     "fallit*",
+     "error*",
+     "problem*",
+     "andat* male",
+     "critic*"
+    ],
+    "say": [
+     "A Reggio il fiume, il primo inverno, ha cambiato letto. Il ponte c'era, ed era perfetto: mancava l'acqua sotto."
+    ]
+   },
+   {
+    "find": "why he takes the night train",
+    "ask": "Come mai viaggi di notte?",
+    "match": [
+     "notte",
+     "treno",
+     "notturn*",
+     "viaggi*",
+     "aereo",
+     "come mai"
+    ],
+    "say": [
+     "L'aereo è fuori discussione, per i motivi che sai. E poi di notte le idee fanno meno rumore."
+    ]
+   },
+   {
+    "find": "what he would build if money didn't matter",
+    "ask": "Che cosa costruiresti, se i soldi non contassero?",
+    "match": [
+     "se i soldi",
+     "soldi",
+     "sogn*",
+     "costruirest*",
+     "potess*",
+     "avessi",
+     "vorresti"
+    ],
+    "say": [
+     "Un ponte inutile: che parta da un prato, arrivi in un altro prato, e in mezzo abbia una panchina."
+    ],
+    "back": "E tu, con tutti quei soldi, che cosa faresti?"
+   }
+  ],
+  "extra": [
+   {
+    "match": [
+     "famiglia",
+     "figli",
+     "moglie",
+     "sposat*",
+     "compagn*"
+    ],
+    "say": [
+     "Ho una figlia che vuole fare la paracadutista. Il destino ha il senso dell'umorismo."
+    ]
+   },
+   {
+    "match": [
+     "dove abiti",
+     "dove vivi",
+     "di dove",
+     "casa"
+    ],
+    "say": [
+     "Vivo a Torino, al piano terra, naturalmente."
+    ]
+   },
+   {
+    "match": [
+     "studi*",
+     "università",
+     "ingegner*"
+    ],
+    "say": [
+     "Ingegneria, con un anno perso dietro alla filosofia. L'anno perso è quello che mi è servito di più."
+    ]
+   },
+   {
+    "match": [
+     "consigli*",
+     "giovani"
+    ],
+    "say": [
+     "Di andare a vedere i posti prima di disegnarli. Una carta non ti dice mai da che parte tira il vento."
+    ]
+   },
+   {
+    "match": [
+     "stretto",
+     "messina",
+     "sicilia"
+    ],
+    "say": [
+     "Ah, il ponte sullo Stretto! Ne riparliamo fra cent'anni, e saremo ancora alle premesse."
+    ]
+   },
+   {
+    "match": [
+     "sicur*",
+     "croll*",
+     "controll*",
+     "manutenzion*"
+    ],
+    "say": [
+     "Un ponte va curato come i denti: chi risparmia sui controlli paga dopo, e fa molto più male."
+    ]
+   },
+   {
+    "match": [
+     "quanti anni",
+     "età",
+     "quando"
+    ],
+    "say": [
+     "Cinquantuno. Come certi viadotti, e con qualche crepa in meno."
+    ]
+   },
+   {
+    "match": [
+     "mangi*",
+     "panin*",
+     "fame",
+     "cibo"
+    ],
+    "say": [
+     "Ho due panini alla frittata. Serviti: il viaggio è lungo e la frittata è di mia madre."
+    ]
+   },
+   {
+    "match": [
+     "salerno",
+     "perché vai",
+     "dove vai",
+     "scendi"
+    ],
+    "say": [
+     "Vado a Salerno per un sopralluogo. Un ponticello romano, e sta meglio dei miei."
+    ]
+   },
+   {
+    "match": [
+     "dorm*",
+     "sonno"
+    ],
+    "say": [
+     "Dormo solo sulle cose che non oscillano."
+    ]
+   }
+  ]
  }
 ]

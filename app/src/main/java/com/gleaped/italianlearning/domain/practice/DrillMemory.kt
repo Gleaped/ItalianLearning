@@ -22,6 +22,10 @@ enum class MemoryDrill(val key: String) {
     OPINIONS("opinioni"),
     /** Pronto?: the calls, right when what the caller wanted was understood. */
     CALLS("pronto"),
+    /** In compagnia: the scenes, right when the learner broke in and understood what was said. */
+    COMPANY("compagnia"),
+    /** Passaparola: the voice messages, right when most of one was passed on without help. */
+    MESSAGES("messaggi"),
     /** A raffica: whole patterns, right when most of the eight sentences were. */
     RAPID("raffica"),
     LIVE("live"),
