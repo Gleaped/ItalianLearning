@@ -44,6 +44,7 @@ import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.CheckButton
+import com.gleaped.italianlearning.ui.reading.NewWordsOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -210,6 +211,7 @@ private fun Message(
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
         LookupText(note.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
     }
+    NewWordsOf(remember(note) { note.lines.joinToString("\n") })
     Text("Rispondi", style = MaterialTheme.typography.titleLarge)
     Text("Say your answer aloud, as if you were recording it, before you look.", style = MaterialTheme.typography.bodyMedium)
     if (replies) {

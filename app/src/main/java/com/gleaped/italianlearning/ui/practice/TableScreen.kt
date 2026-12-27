@@ -62,6 +62,7 @@ import com.gleaped.italianlearning.ui.components.LookupText
 import com.gleaped.italianlearning.ui.components.VerdictLine
 import com.gleaped.italianlearning.ui.components.rememberLearnerLevel
 import com.gleaped.italianlearning.ui.lesson.CheckButton
+import com.gleaped.italianlearning.ui.reading.NewWordsOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -282,6 +283,7 @@ internal fun Meal(
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer), modifier = Modifier.fillMaxWidth()) {
         LookupText(talk.note, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(16.dp))
     }
+    NewWordsOf(remember(talk) { talk.turns.joinToString("\n") { it.text } })
 
     val asker = people.getValue(talk.asked.voice)
     Text("E tu?", style = MaterialTheme.typography.titleLarge)
