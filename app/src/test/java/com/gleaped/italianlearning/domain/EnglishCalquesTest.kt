@@ -43,6 +43,27 @@ class EnglishCalquesTest {
         Marco è più alto che Luca. | Marco è più alto di Luca.
         Preferisco il tè che il caffè. | Preferisco il tè al caffè.
         Quando ero giovane, sono andato al mare ogni estate. | Quando ero giovane, andavo al mare ogni estate.
+        Secondo di me è una buona idea. | Secondo me è una buona idea.
+        Gli italiani piace il calcio. | Agli italiani piace il calcio.
+        Mia madre piace cucinare. | A mia madre piace cucinare.
+        Ci vuole due ore per arrivare. | Ci vogliono due ore per arrivare.
+        Il treno prende tre ore. | Il treno ci mette tre ore.
+        Buon fortuna! | Buona fortuna!
+        Come bello! | Che bello!
+        Ho un sacco amici. | Ho un sacco di amici.
+        Quanto costa questi? | Quanto costano questi?
+        Fai parli inglese? | Parli inglese?
+        Voglio lui venire. | Voglio che lui venga.
+        Vado a cinema. | Vado al cinema.
+        Vado in letto. | Vado a letto.
+        Sono entrato la stanza. | Sono entrato nella stanza.
+        Ho visto a Marco ieri. | Ho visto Marco ieri.
+        Amo cucinando. | Amo cucinare.
+        Senza di dire niente. | Senza dire niente.
+        Se ero ricco, comprerei una casa. | Se fossi ricco, comprerei una casa.
+        La casa è stata costruito nel 1900. | La casa è stata costruita nel 1900.
+        Le ragazze sono stanchi. | Le ragazze sono stanche.
+        Quell'ragazza è bella. | Quella ragazza è bella.
     """.trimIndent().lines().map { it.substringBefore(" | ") to it.substringAfter(" | ") }
 
     @Test
@@ -61,6 +82,7 @@ class EnglishCalquesTest {
             "Lo conosco come le mie tasche.", "Il computer lavora tutta la notte.", "È sposato a Roma.", "Tom parla un tedesco molto buono.",
             "Parlo circa tre lingue.", "Sono interessato, però non ho tempo.", "Lei è andato a casa, signor Rossi?", "So che Marco ha ragione.",
             "La prossima settimana parto.", "Prima che arrivi Luca, mangiamo.", "Lavoro qui per due anni all'estero.", "È una ragazza tutta casa e chiesa.",
+            "Ci vuole un'ora.", "Ho chiesto aiuto a Marco.", "Il premio è andato a Tom.", "È stato stupendo.", "Quanto costa il biglietto?", "Quando è bello, esco.",
         )
         assertEquals(emptyList<String>(), right.filter { seen(it).isNotEmpty() })
     }

@@ -30,6 +30,12 @@ internal object EnglishCalques {
     private const val HER = "(?:[Mm]ia|[Tt]ua|[Ss]ua) (?:madre|sorella|moglie|nonna|figlia|zia|cugina|amica|collega|mamma|ragazza)|[Mm]amma|Maria|Anna|Giulia|Lucia|Chiara|Laura|Francesca|Elena|Paola|Silvia|Elisa|Marta|Carla|Claudia"
     private const val HIM = "(?:[Mm]io|[Tt]uo|[Ss]uo) (?:padre|fratello|marito|nonno|figlio|zio|cugino|amico|papà|ragazzo)|[Pp]apà|Marco|Paolo|Luca|Giovanni|Giuseppe|Antonio|Mario|Francesco|Carlo|Pietro|Stefano|Davide|Roberto"
 
+    private const val NAMES = "(?-i:Maria|Anna|Giulia|Lucia|Sara|Chiara|Laura|Francesca|Elena|Paola|Silvia|Elisa|Marta|Carla|Claudia|Marco|Paolo|Luca|Giovanni|Giuseppe|Antonio|Mario|Francesco|Carlo|Pietro|Stefano|Davide|Roberto|Tom|Mary|John)"
+    private const val CITY = "(?-i:Roma|Milano|Napoli|Torino|Firenze|Venezia|Bologna|Genova|Palermo|Parigi|Londra|Madrid|Berlino|Dublino|Boston|Verona|Siena|Pisa|Perugia)"
+    private const val INFINITIVE = "\\p{L}+(?:are|ere|ire)"
+    private const val TIME = "(?:minuti|ore|giorni|settimane|mesi|anni)"
+    private const val GO = "(?:vado|vai|va|andiamo|andate|vanno|andare|andato|andata|andati|andate)"
+
     /** The phrase inside the first group is what is shown; without a group, all of it. */
     private fun rule(pattern: String, message: String, topic: String? = null, written: Boolean = false, exact: Boolean = false) =
         Calque(if (exact) Regex(pattern) else Regex(pattern, RegexOption.IGNORE_CASE), message, topic, written)
@@ -87,7 +93,7 @@ internal object EnglishCalques {
             rule("${OPEN}guard(?:o|i|a|iamo|ate|ano|are|ato|avo) (?:alla|a la|alle) (?:televisione|tv|partita|foto)$SHUT", "“Guardare” takes its object directly: guardo la televisione.", "usi-preposizioni"),
             rule("${OPEN}(?:rispond(?:o|i|e|iamo|ere|ono)|$HAVE risposto) (?:la|le|questa|quella|il|i) (?:mi[ae] |tu[ae] |su[ae] )?(?:domand[ae]|telefono|messaggi[o]?|email|mail|lettera)$SHUT", "You answer “a” something: rispondo alla domanda.", "usi-preposizioni"),
             rule("${OPEN}ho telefonato (?:la mia|il mio|mia|mio|i miei|le mie|la|il) \\p{L}+", "You telephone “a” someone: ho telefonato alla mia amica.", "usi-preposizioni"),
-            rule("${OPEN}(?:ho|hai|abbiamo) (?:chiesto|detto|dato|scritto|risposto|regalato|telefonato) (?:lui|lei)$SHUT(?! stess)", "These verbs take “a”: ho chiesto a lui, or gli ho chiesto.", "pronomi-diretti-indiretti"),
+            rule("${OPEN}(?:ho|hai|abbiamo) (?:chiesto|detto|dato|scritto|risposto|regalato|telefonato|mostrato|mandato) (?:lui|lei)$SHUT(?! stess)", "These verbs take “a”: ho chiesto a lui, or gli ho chiesto.", "pronomi-diretti-indiretti"),
             rule("${OPEN}ha (?:chiesto|detto|dato|scritto|risposto|regalato|telefonato) (?:me|te)$SHUT", "These verbs take “a”: ha detto a me, or mi ha detto.", "pronomi-diretti-indiretti"),
             rule("${OPEN}(?:(?:chiedo|ho chiesto|abbiamo chiesto) (?-i:\\p{Lu}\\p{Ll}+) (?:di|se|un|una)|(?:dico|ho detto|abbiamo detto) (?-i:\\p{Lu}\\p{Ll}+) (?:la|di|che|una))$SHUT", "You ask and tell “a” someone: chiedo a Marco di aiutarmi, dico a Marco la verità.", "usi-preposizioni"),
             rule("$START((?:gli|le) (?:ho|hai|ha|abbiamo) (?:detto|dato|scritto|telefonato|chiesto|risposto) a (?-i:\\p{Lu}\\p{Ll}+|mi[oa]|tu[oa]))$SHUT", "The pronoun already says to whom: gli ho detto, or ho detto a Marco, not both.", "pronomi-diretti-indiretti"),
@@ -136,6 +142,72 @@ internal object EnglishCalques {
             // Comparing.
             rule("${OPEN}(?:è|sono|sei|era|ero) (?:più|meno) \\p{L}+[oaie] che (?:(?-i:\\p{Lu}\\p{Ll}+)|(?:mi|tu|su)[oa] \\p{L}+|l(?:ui|ei|oro)|noi|voi)$END", "Comparing two people or things takes “di”: più alto di Luca.", "comparativi-superlativi"),
             rule("${OPEN}preferisco $THE ?\\p{L}+ che $THE ?\\p{L}+$END", "You prefer one thing “a” another: preferisco il tè al caffè.", "usi-preposizioni"),
+            // Opinions.
+            rule("${OPEN}secondo di (?:me|te|lui|lei|noi|voi|loro)$SHUT|${START}secondo me che$SHUT", "“Secondo” stands by itself: secondo me è una buona idea."),
+            rule("${OPEN}(?:nella|in) mia opinione$SHUT", "“In my opinion” is “secondo me” or “a mio parere”."),
+            // Liking.
+            rule("${OPEN}(?:mi|ti|gli|le|ci|vi) (?:è|sono) piaciut[oa] (?:i|gli|le|quei|quegli|quelle) \\p{L}+", "The verb agrees with the thing: mi sono piaciuti i film, mi sono piaciute le lasagne.", "piacere"),
+            rule("$START((?:(?:gli|i|le) \\p{L}{4,}|mi[oa] \\p{L}+|$NAMES) piacciono) (?:$THE|quest\\p{L}+) ?\\p{L}+|$START((?:(?:gli|i) \\p{L}{4,}i|mi[oa] \\p{L}+|$NAMES) piace) (?:$THE ?\\p{L}+|\\p{L}{2,}(?:are|ere|ire)$SHUT)", "Whoever likes it takes “a”: a mia madre piace cucinare, agli italiani piace il calcio.", "piacere"),
+            rule("${OPEN}(?:madre|sorella|moglie|nonna|figlia|amica|mamma|zia) gli piac(?:e|ciono)$SHUT", "“To her” is “le”, and after “a mia madre” no pronoun is needed: a mia madre piace cucinare.", "piacere"),
+            // How long.
+            rule("${OPEN}ci vuole (?:(?!un)$MANY) $TIME$SHUT", "More than one takes “ci vogliono”: ci vogliono due ore."),
+            rule("${OPEN}ci vogliono (?:un|una|mezza|un['’]|mezz['’]) ?(?:ora|giorno|minuto|mese|anno|settimana)$SHUT(?! e)", "One takes “ci vuole”: ci vuole un’ora."),
+            rule("(?<!ci )${OPEN}(?:mi )?(?:prende|vuole|ha preso|prenderà) (?:un['’]ora|$MANY $TIME)(?=$END| (?:per|a) $INFINITIVE)", "How long something takes: ci vogliono due ore, ci metto due ore, il treno ci mette due ore."),
+            rule("${OPEN}(?:è|sono) stat[oi] $MANY $TIME che$SHUT", "Still going on: sono due anni che vivo qui, or vivo qui da due anni."),
+            rule("${OPEN}(?:sono|sei|è|siamo|ho|ha) stat[oaie] (?!quando|stup|trem|orr|rever)\\p{L}+(?:ando|endo)$SHUT", "“I have been doing” is the present with “da”: studio da tre anni. In the past: stavo studiando.", "stare-gerundio"),
+            // Exclamations and wishes.
+            rule("${OPEN}(?:che )?bel (?:giornata|idea|casa|ragazza|donna|canzone|città|vacanza|storia|foto|macchina|festa)$SHUT|${OPEN}buon (?:fortuna|notte|sera|giornata|serata|idea|vacanza|settimana|pasqua|domenica)$SHUT", "These are feminine: che bella giornata, buona fortuna.", "aggettivi"),
+            rule("${OPEN}buona (?:giorno|compleanno|natale|anno|viaggio|weekend|appetito|lavoro|pranzo)$SHUT", "These are masculine: buon giorno, buon viaggio.", "aggettivi"),
+            rule("$START((?:quanto|come|quale) (?:un |una )?(?:bell[oa]|buon[oa]|interessante|carin[oa]|stran[oa]|gentile|divertente|bravo|brava))(?=\\s*!)|$START(che un[a]? (?:bel|bell[oa]|buon|buona|brutt[oa]))$SHUT", "“How nice!” is “che” and the adjective: che bello! che bella giornata!"),
+            rule("(?<!non )${OPEN}(?:è|era|sono) così un[a]?$SHUT", "“Such a good film” is “un film così bello”."),
+            rule("${OPEN}grazie (?:per|di) (?:aiutar|invitar|chiamar|risponder|scriver|ascoltar|incontrar)(?:mi|ci|e)$SHUT|${OPEN}grazie (?:per|di) venire$SHUT", "Thanking for something done: grazie per avermi aiutato, grazie di essere venuto."),
+            rule("${OPEN}grazie per (?:tu[oa]|vostr[oa]|su[oa])$SHUT", "A possessive keeps the article: grazie per il tuo aiuto.", "possessivi"),
+            // Quantities.
+            rule("(?<!ne ho )(?<!ne ha )${OPEN}abbastanza di (?:soldi|tempo|cibo|acqua|pane|persone|posto|spazio|lavoro)$SHUT", "“Abbastanza” stands right before the noun: abbastanza soldi."),
+            rule("${OPEN}un sacco (?:i |gli |le )?(?:soldi|amici|cose|gente|persone|tempo|libri|lavoro|volte)$SHUT", "“Un sacco” takes “di”: un sacco di amici."),
+            rule("${OPEN}(?:qualche|ogni) volte$SHUT|${OPEN}alcune volta$SHUT", "Sometimes is “qualche volta” or “a volte”; every time is “ogni volta”."),
+            rule("${OPEN}(?:bicchiere|bottiglia|tazza|chilo|litro|pezzo|fetta) (?:acqua|vino|latte|birra|caffè|tè|pasta|pane|torta|pizza|formaggio|farina|zucchero)$SHUT", "A quantity takes “di” before what it measures: un bicchiere d’acqua.", written = true),
+            rule("${OPEN}quanto costa (?:quest[ie]|quell[ie]|quei|le|i|gli)$SHUT", "More than one thing: quanto costano?"),
+            rule("${OPEN}quanto costano (?:quest[oa]|quell[oa]|quel|il|la|lo|l['’]|un|una)$SHUT", "One thing: quanto costa?"),
+            // Asking and being asked.
+            rule("$START(mi chiamo (?:è|sono)|mio nome è)$SHUT", "Your name: mi chiamo Anna, or il mio nome è Anna."),
+            rule("$START(fai (?:tu )?(?:parli|abiti|hai|vivi|vuoi|conosci|sai|ti piace)|fai tu (?:lavori|studi)|fa (?:lui|lei) (?:parla|abita|lavora|vive|studia))$SHUT", "Italian asks without “do”: parli inglese?", "domande"),
+            rule("${OPEN}(?:posso|puoi|può) (?:ho|hai|ha|dice|dici|prendo|parlo|parla|aiuta|aiuti|sono|faccio|vado|vengo|mangio)$SHUT", "After “potere” comes the infinitive: posso avere, può dire.", "irregolari-modali", written = true),
+            rule("${OPEN}(?:posso|puoi|può|potete|voglio|vuoi|vorrei|devo|devi) $INFINITIVE (?:mi|ti|lo|gli) (?:dove|come|quando|cosa|che|se|il|la|un|una|per|con|a|di|domani|oggi)$SHUT", "The pronoun joins the end of the infinitive or goes before the first verb: puoi dirmi, mi puoi dire.", "posizione-pronomi"),
+            rule("${OPEN}(?:ho|hai|ha|abbiamo) non \\p{L}{2,}(?:ato|uto|ito)$SHUT", "“Non” goes before the helping verb: non ho mangiato.", "negazione"),
+            rule("${OPEN}(?:voglio|vuole|vuoi|vorrei|vogliono) (?:lui|lei|me|te|loro) (?:a |di )?(?:$INFINITIVE|\\p{L}{2,}(?:ar|er|ir)(?:mi|ti|lo|la|ci))$SHUT", "Wanting somebody else to do something takes “che” and the congiuntivo: voglio che lui venga.", "congiuntivo-uso"),
+            // Going places.
+            rule("${OPEN}$GO a (?:cinema|banca|supermercato|ristorante|bar|stazione|spiaggia|ospedale|ufficio|aeroporto|parco|mercato|museo|festa|università|farmacia)$SHUT", "Most places take the article after “a”: vado al cinema, alla stazione.", "usi-preposizioni"),
+            rule("${OPEN}$GO in (?:supermercato|cinema|bar|mercato|parco|museo|ristorante)$SHUT", "These places take “al”: vado al supermercato, al mare.", "usi-preposizioni"),
+            rule("${OPEN}$GO (?:al|in|nel) letto$SHUT(?! d)", "To bed is “a letto”, without an article: vado a letto.", "usi-preposizioni"),
+            rule("${OPEN}(?:vado|vai|andiamo) (?:a|al|alla) $NAMES$SHUT", "Going to a person takes “da”: vado da Marco.", "usi-preposizioni"),
+            rule("${OPEN}(?:part(?:o|i|iamo|ire)) a $CITY$SHUT|${OPEN}lasci(?:o|amo) per $CITY$SHUT", "Leaving for a place is “partire per”: parto per Roma.", "usi-preposizioni"),
+            rule("${OPEN}entr(?:o|i|a|iamo|are|ato|ata|ati) (?:la|il|l['’]) ?(?:casa|stanza|negozio|cucina|ufficio|bar|scuola|camera|classe|ristorante)$SHUT", "You enter “in” a place: entro in casa, sono entrato nella stanza.", "usi-preposizioni"),
+            rule("${OPEN}(?:esc[oi]|usciamo|uscire|uscit[oai]) (?:(?:la )?casa|la scuola|il negozio|l['’]ufficio|la stanza)$SHUT", "You go out “di” or “da” a place: esco di casa, esco dall’ufficio.", "usi-preposizioni"),
+            rule("${OPEN}(?:arriv|torn)(?:o|i|iamo|are|ato|ata|ati) casa$SHUT|${OPEN}$GO casa$SHUT", "Home, as a direction, is “a casa”: torno a casa.", "usi-preposizioni"),
+            rule("${OPEN}sal(?:go|i|ire|ito|ita) (?:su il treno|su l['’]autobus|l['’]autobus|il treno|l['’]aereo|la macchina|il tram|la metro)$SHUT", "You get on “su” or “in”: salgo sull’autobus, salgo in macchina.", "usi-preposizioni"),
+            rule("${OPEN}(?:scend(?:o|i|ere)|sces[oa]) (?:l['’]autobus|il treno|l['’]aereo|la macchina|il tram|la metro)$SHUT", "You get off “da”: scendo dall’autobus.", "usi-preposizioni"),
+            // Who it is done to.
+            rule("${OPEN}(?:ho parlato|parlo|parlerò|parlavo) (?:mi[oa] \\p{L}+|$NAMES)$SHUT", "You speak “con” or “a” someone: parlo con mia madre.", "usi-preposizioni"),
+            rule("${OPEN}(?:(?:ho|hai|ha|abbiamo) (?:visto|incontrato|chiamato|conosciuto|aiutato|baciato|sposato|salutato)|conosco|chiamo|amo) a (?:mi[oa] \\p{L}+|$NAMES)$SHUT", "Italian takes the person directly, without “a”: ho visto Marco, chiamo mia madre."),
+            rule("${OPEN}(?:ho|hai|ha|abbiamo) (?:dato|mostrato|regalato|mandato|scritto) $NAMES (?:il|la|un|una|le|i|dei)$SHUT", "You give something “a” someone: ho dato il libro a Marco.", "usi-preposizioni"),
+            rule("${OPEN}mi ricorda (?:a|di) (?:mi[oa] \\p{L}+|$NAMES)$SHUT", "To remind you of someone takes no preposition: mi ricorda mia nonna."),
+            rule("${OPEN}mi sono (?:dimenticat|ricordat)[oa] $INFINITIVE$SHUT", "“Dimenticarsi” and “ricordarsi” take “di”: mi sono dimenticato di chiudere.", "verbi-preposizioni"),
+            // -ing is not always -ndo.
+            rule("${OPEN}(?:amo|odio|adoro|detesto|mi piace|preferisco) (?!quando|stupendo|tremendo|orrendo)\\p{L}{2,}(?:ando|endo)$SHUT", "After these the second verb is an infinitive: mi piace nuotare, odio aspettare.", "modi-indefiniti"),
+            rule("$START((?!quando|essendo|avendo)\\p{L}{2,}(?:ando|endo)) (?:è|fa) (?:bene|male|divertente|bello|importante|difficile|facile|utile|noioso|rilassante|pericoloso)$SHUT", "An activity as a subject is the infinitive: nuotare è divertente.", "modi-indefiniti"),
+            rule("${OPEN}senza (?:di $INFINITIVE|\\p{L}{2,}(?:ando|endo))$SHUT", "“Senza” takes the infinitive directly: senza dire niente.", "modi-indefiniti"),
+            rule("$START(prima $INFINITIVE)$SHUT(?![^.!?]* poi)", "Before doing something is “prima di”: prima di mangiare.", "modi-indefiniti"),
+            rule("${OPEN}invece (?:mangiare|andare|studiare|lavorare|dormire|bere|prendere|fare|uscire|guardare|comprare|parlare)$SHUT(?=[^.!?]*,)", "Instead of doing something is “invece di”: invece di mangiare.", "modi-indefiniti"),
+            rule("$START(dopo (?:ho|abbiamo) \\p{L}+(?:ato|uto|ito)),", "After doing something: dopo aver mangiato, or dopo che ho mangiato.", "modi-indefiniti"),
+            rule("$START(se (?:io |tu |lui |lei )?(?:ero|eri|era|avevo|avevi|aveva|potevo|sapevo) [^.!?,]{2,30},? (?:non |mi |ti |lo |la |ci )*\\p{L}{2,}(?:rei|resti|rebbe|remmo))$SHUT", "An unreal “if” takes the congiuntivo imperfetto: se fossi ricco, comprerei una casa.", "periodo-ipotetico"),
+            // Endings that follow somebody or something.
+            rule("${OPEN}(?:è|era|sarà) stata (?!subito)\\p{L}{2,}(?:ato|uto|ito)$SHUT|${OPEN}(?:è|era|sarà) stato \\p{L}{2,}(?:ata|uta)$SHUT", "Both participles agree with the subject: la casa è stata costruita.", "forma-passiva"),
+            rule("$START((?:i|gli|le) (?:miei |mie |tuoi |tue |suoi |sue )?\\p{L}+ sono (?:molto |troppo |già )?(?:$MOVED|$DESCRIBED)[oa])$END|$START(le (?:mie |tue |sue )?(?:ragazze|amiche|donne|sorelle|figlie|studentesse|colleghe) sono (?:molto |troppo |già )?(?:$MOVED|$DESCRIBED)h?i)$SHUT", "The ending agrees with the subject: i ragazzi sono stanchi, le ragazze sono stanche."),
+            rule("$START(gli stati uniti (?:è|ha|era|aveva))$SHUT", "The country is plural in Italian: gli Stati Uniti sono, hanno."),
+            rule("$START((?:ogni|nessun|nessuna) (?:persona|studente|bambino|ragazzo|ragazza|famiglia|paese|città|italiano|lingua|cultura|uomo|donna) (?:non )?(?:hanno|sono|devono|vogliono|vanno|fanno|possono|parlano))$SHUT", "“Ogni” and “nessun” are followed by a singular verb: ogni persona ha un sogno.", "indefiniti"),
+            rule("$START(quest[ie] è|quell[ie] è|quest[ie] \\p{L}+[ie] è|quest[oa] sono (?:i|gli|le|dei|delle) \\p{L}+)$SHUT", "“Questo” agrees with what it points at: questo è mio fratello, questi sono i miei amici.", "dimostrativi"),
+            rule("(?<!\\p{L})(?:[Qq]uell|[Uu]n|[Dd]ell|[Aa]ll|[Nn]ell|[Ss]ull|[Dd]all|bell)['’](?=[bcdfgklmnpqrstvz][aeiourl])\\p{L}+", "The apostrophe stands only before a vowel: quella ragazza, una casa.", "articoli", written = true, exact = true),
             // Small letters.
             rule("(?<=[\\p{Ll},] )(?:Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre)$SHUT(?! (?:Santo|\\p{Lu}))", "Days and months have a small letter in Italian: lunedì, marzo.", null, written = true, exact = true),
             rule("(?<=(?:parlo|parla|parli|studio|studia|imparo|capisco|sono|insegno) )(?:Italiano|Italiana|Inglese|Americano|Americana|Francese|Spagnolo|Spagnola|Tedesco|Tedesca|Irlandese|Australiano|Australiana)$SHUT", "Languages and nationalities have a small letter in Italian: parlo italiano, sono americano.", null, written = true, exact = true),
