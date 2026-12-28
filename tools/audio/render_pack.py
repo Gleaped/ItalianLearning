@@ -52,7 +52,7 @@ TALKER_CODES = "abcdef"
 # How often a line with a wrongly stressed word is recorded again.
 REPAIRS = 4
 # With only a few sentences left, as when a run is there to mend them, there is time to go on trying.
-FEW, REPAIRS_OF_FEW = 60, 14
+FEW, REPAIRS_OF_FEW = 60, 30
 
 # Each run tries its luck anew: a line recorded again because it came out wrong must not come out the same.
 RUN = os.environ.get("GITHUB_RUN_NUMBER", "")
@@ -1325,7 +1325,8 @@ def cmd_render(args):
     if not todo:
         return
     # The last part of the time is for hearing the lines and repairing them.
-    deadline = time.time() + args.deadline_minutes * 60 * 0.8
+    start = time.time()
+    deadline = start + args.deadline_minutes * 60 * 0.8
     cloner = Cloner(args.base_model, refs)
     started, done_chars, skipped = time.time(), 0, 0
     takes = {}  # (key, chunk) -> samples, for the lines with words that are easily stressed wrongly
@@ -1376,7 +1377,7 @@ def cmd_render(args):
             continue
         break
     if takes:
-        repair(takes, items, cloner, out, sr, time.time() + args.deadline_minutes * 60 * 0.2)
+        repair(takes, items, cloner, out, sr, start + args.deadline_minutes * 60)
     print(f"shard done: {len(list(out.glob('*.m4a')))} files, {skipped} skipped", file=sys.stderr)
 
 
