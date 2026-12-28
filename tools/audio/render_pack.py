@@ -104,10 +104,68 @@ SIGNS = [
 ]
 
 
+UNITS = "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove".split()
+TENS = "venti trenta quaranta cinquanta sessanta settanta ottanta novanta".split()
+SHORT_FORMS = [
+    (re.compile(r"\bn\. (?=\d)"), "numero "),
+    (re.compile(r"\bArt\. (?=\d)"), "Articolo "),
+    (re.compile(r"\bSpett\.le\b"), "Spettabile"),
+    (re.compile(r"\bS\.V\."), "Signoria Vostra"),
+    (re.compile(r"\bS\.r\.l\."), "esse erre elle"),
+    (re.compile(r"\bu\.s\.(?=\s+[A-ZÈ]|$)"), "ultimo scorso."),
+    (re.compile(r"\bu\.s\."), "ultimo scorso"),
+    (re.compile(r"(?<=\d) h\b"), " ore"),
+    (re.compile(r"(?<=\d) min\b"), " minuti"),
+    (re.compile(r"(?<=\d) GHz\b"), " gigahertz"),
+]
+
+
+def in_words(n: int) -> str:
+    """A whole number below a million as it is said: 1965 is millenovecentosessantacinque."""
+    if n < 20:
+        return UNITS[n]
+    if n < 100:
+        tens, unit = divmod(n, 10)
+        word = TENS[tens - 2][:-1] if unit in (1, 8) else TENS[tens - 2]
+        return word + ("tré" if unit == 3 else UNITS[unit] if unit else "")
+    if n < 1000:
+        hundreds, rest = divmod(n, 100)
+        head = ("" if hundreds == 1 else UNITS[hundreds]) + "cento"
+        tail = in_words(rest) if rest else ""
+        return (head[:-1] if tail.startswith("ott") else head) + tail  # centottanta
+    thousands, rest = divmod(n, 1000)
+    head = "mille" if thousands == 1 else in_words(thousands).replace("tré", "tre") + "mila"
+    return head + (in_words(rest) if rest else "")
+
+
+def figures_said(text: str) -> str:
+    """Figures and the short forms of letters in words. Left as they are the voices garble them now and then: "nel 1265"
+    came out as "nel bodicento" and "il 17" as nothing Italian (heard by two speech recognisers, Dec 28)."""
+    for short, word in SHORT_FORMS:
+        text = short.sub(word, text)
+    if not re.search(r"\d", text):
+        return text
+    text = re.sub(r"\b(\d{1,3})\.(\d{3})\b", r"\1\2", text)  # 25.000
+    text = re.sub(r"\b1°", "primo", text)
+    text = re.sub(r"\b3ª", "terza", text)
+    text = re.sub(r"(?<=\d)[–-](?=\d)", ", ", text)  # 4–5 frasi
+    text = re.sub(r"\b1,(\d\d) euro\b", lambda m: f"un euro e {in_words(int(m[1]))}", text)
+    text = re.sub(r"\b(\d+),(\d\d) euro\b", lambda m: f"{in_words(int(m[1]))} euro e {in_words(int(m[2]))}", text)
+    text = re.sub(r"(?<=\d),(?=\d)", " virgola ", text)
+    # Half past eight is 8.30 or 8:30, a full hour 14.00; five past is "e zero cinque".
+    text = re.sub(r"\b(\d{1,2})[.:]00\b", r"\1", text)
+    text = re.sub(r"\b(\d{1,2})[.:]0(\d)\b", r"\1 e zero \2", text)
+    text = re.sub(r"\b(\d{1,2})[.:](\d\d)\b", r"\1 e \2", text)
+    text = re.sub(r"(?<=\d) ?%", " per cento", text)
+    text = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", text)  # B2, Luca82
+    return re.sub(r"\d+", lambda m: in_words(int(m[0])) if len(m[0]) < 7 else " ".join(UNITS[int(c)] for c in m[0]), text)
+
+
 def as_said(text: str) -> str:
     """[text] spelled the way it sounds, for the model only: the line keeps its own key."""
     for sign, word in SIGNS:
         text = sign.sub(word, text)
+    text = figures_said(text)
     text = re.sub(r"\b([Cc])'ho\b", r"\1iò", text)
     text = re.sub(r"\b([Cc])'ha\b", r"\1ià", text)
     return SPOKEN_AVERE.sub(lambda m: (m.group(1) or m.group(2)) + "i", text)
@@ -1057,7 +1115,7 @@ class Cloner:
         instead of 50%, with every word still clear (Dec 24)."""
         seed(int(hashlib.sha256(f"{voice}|{salt}|{texts[0]}|{RUN}".encode()).hexdigest()[:8], 16))
         wavs, sr = self.model.generate_voice_clone(
-            text=[as_said(stress.with_accents(t) if accents else t) for t in texts],
+            text=[stress.with_accents(as_said(t)) if accents else as_said(t) for t in texts],
             language=[LANGUAGE] * len(texts),
             voice_clone_prompt=self.prompt(voice) * len(texts),
             max_new_tokens=max_tokens(texts),
