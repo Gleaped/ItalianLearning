@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import wave
 import unicodedata
 import zipfile
 import zlib
@@ -283,6 +284,27 @@ def score(v, i, pause) -> float:
     return min(float((compare(v, i, j, pause) - compare(v, j, i, pause)) @ weights) / 2 for j in (i - 1, i + 1) if 0 <= j < len(v))
 
 
+def without_lead(file: Path):
+    """Cuts the silence (or faint noise) before the voice begins. With it, the aligner gives the first vowel of "Ottimo!" to the
+    silence and 30 ms of its own, and a word that is stressed well sounds wrong."""
+    import numpy as np
+
+    raw = file.read_bytes()
+    at = raw.index(b"data") + 8
+    x = np.frombuffer(raw[at:], dtype="<i2")
+    hop = RATE // 100
+    if len(x) < 20 * hop:
+        return
+    power = (x[: len(x) // hop * hop].reshape(-1, hop).astype(np.float64) ** 2).mean(1)
+    start = max(0, int(np.argmax(power > power.max() * 1e-3)) - 6) * hop
+    if start:
+        with wave.open(str(file), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(RATE)
+            w.writeframes(x[start:].tobytes())
+
+
 def listen(recordings, texts):
     """[recordings]: key -> bytes of a sound file. Returns key -> {word: score} for the listed words that could be measured."""
     import numpy as np
@@ -299,6 +321,7 @@ def listen(recordings, texts):
             source.write_bytes(recordings[k])
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(source), "-ar", str(RATE), "-ac", "1", str(folder / f"{k}.wav")], check=True)
             source.unlink()
+            without_lead(folder / f"{k}.wav")
 
         with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
             list(pool.map(decode, keys))
